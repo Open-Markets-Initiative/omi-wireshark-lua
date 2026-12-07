@@ -84,10 +84,10 @@ omi_miax_miaxoptions_mpf_mach_v1_0.fields.timestamp = ProtoField.new("Timestamp"
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_miax_miaxoptions_mpf_mach_v1_0.experts.undecoded = ProtoExpert.new("omi.miax.miaxoptions.mpf.mach.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_miax_miaxoptions_mpf_mach_v1_0.experts.trailing_bytes = ProtoExpert.new("omi.miax.miaxoptions.mpf.mach.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_miax_miaxoptions_mpf_mach_v1_0.experts.packet_length_too_small = ProtoExpert.new("omi.miax.miaxoptions.mpf.mach.v1.0.packetlengthtoosmall", "Packet Length too small to reach the end of its Mach Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
-omi_miax_miaxoptions_mpf_mach_v1_0.experts.sesm_packet_length_too_small = ProtoExpert.new("omi.miax.miaxoptions.mpf.mach.v1.0.sesmpacketlengthtoosmall", "Sesm Packet Length too small to reach the end of its Sesm Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_miaxoptions_mpf_mach_v1_0.experts.undecoded = ProtoExpert.new("miax.miaxoptions.mpf.mach.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_miaxoptions_mpf_mach_v1_0.experts.trailing_bytes = ProtoExpert.new("miax.miaxoptions.mpf.mach.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_miax_miaxoptions_mpf_mach_v1_0.experts.packet_length_too_small = ProtoExpert.new("miax.miaxoptions.mpf.mach.v1.0.packetlengthtoosmall", "Packet Length too small to reach the end of its Mach Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_miaxoptions_mpf_mach_v1_0.experts.sesm_packet_length_too_small = ProtoExpert.new("miax.miaxoptions.mpf.mach.v1.0.sesmpacketlengthtoosmall", "Sesm Packet Length too small to reach the end of its Sesm Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Miax MiaxOptions Mpf Mach 1.0 Formatting
@@ -251,6 +251,9 @@ miax_miaxoptions_mpf_mach_v1_0.end_sequence_number = {}
 -- Size: End Sequence Number
 miax_miaxoptions_mpf_mach_v1_0.end_sequence_number.size = 8
 
+-- Parse: End Sequence Number
+miax_miaxoptions_mpf_mach_v1_0.end_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: End Sequence Number
 miax_miaxoptions_mpf_mach_v1_0.end_sequence_number.display = function(value)
   return "End Sequence Number: "..value
@@ -260,7 +263,7 @@ end
 miax_miaxoptions_mpf_mach_v1_0.end_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_mpf_mach_v1_0.end_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_miaxoptions_mpf_mach_v1_0.end_sequence_number.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.end_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.end_sequence_number, range, value, display)
@@ -274,6 +277,9 @@ miax_miaxoptions_mpf_mach_v1_0.highest_sequence_number = {}
 -- Size: Highest Sequence Number
 miax_miaxoptions_mpf_mach_v1_0.highest_sequence_number.size = 8
 
+-- Parse: Highest Sequence Number
+miax_miaxoptions_mpf_mach_v1_0.highest_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Highest Sequence Number
 miax_miaxoptions_mpf_mach_v1_0.highest_sequence_number.display = function(value)
   return "Highest Sequence Number: "..value
@@ -283,7 +289,7 @@ end
 miax_miaxoptions_mpf_mach_v1_0.highest_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_mpf_mach_v1_0.highest_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_miaxoptions_mpf_mach_v1_0.highest_sequence_number.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.highest_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.highest_sequence_number, range, value, display)
@@ -296,6 +302,9 @@ miax_miaxoptions_mpf_mach_v1_0.login_status = {}
 
 -- Size: Login Status
 miax_miaxoptions_mpf_mach_v1_0.login_status.size = 1
+
+-- Parse: Login Status
+miax_miaxoptions_mpf_mach_v1_0.login_status.parse = TvbRange.string
 
 -- Display: Login Status
 miax_miaxoptions_mpf_mach_v1_0.login_status.display = function(value)
@@ -331,7 +340,7 @@ end
 miax_miaxoptions_mpf_mach_v1_0.login_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_mpf_mach_v1_0.login_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_mpf_mach_v1_0.login_status.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.login_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.login_status, range, value, display)
@@ -344,6 +353,9 @@ miax_miaxoptions_mpf_mach_v1_0.logout_reason = {}
 
 -- Size: Logout Reason
 miax_miaxoptions_mpf_mach_v1_0.logout_reason.size = 1
+
+-- Parse: Logout Reason
+miax_miaxoptions_mpf_mach_v1_0.logout_reason.parse = TvbRange.string
 
 -- Display: Logout Reason
 miax_miaxoptions_mpf_mach_v1_0.logout_reason.display = function(value)
@@ -367,7 +379,7 @@ end
 miax_miaxoptions_mpf_mach_v1_0.logout_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_mpf_mach_v1_0.logout_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_mpf_mach_v1_0.logout_reason.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.logout_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.logout_reason, range, value, display)
@@ -400,6 +412,9 @@ miax_miaxoptions_mpf_mach_v1_0.matching_engine_id = {}
 -- Size: Matching Engine Id
 miax_miaxoptions_mpf_mach_v1_0.matching_engine_id.size = 1
 
+-- Parse: Matching Engine Id
+miax_miaxoptions_mpf_mach_v1_0.matching_engine_id.parse = TvbRange.uint
+
 -- Display: Matching Engine Id
 miax_miaxoptions_mpf_mach_v1_0.matching_engine_id.display = function(value)
   return "Matching Engine Id: "..value
@@ -409,7 +424,7 @@ end
 miax_miaxoptions_mpf_mach_v1_0.matching_engine_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_mpf_mach_v1_0.matching_engine_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_miaxoptions_mpf_mach_v1_0.matching_engine_id.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.matching_engine_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.matching_engine_id, range, value, display)
@@ -422,6 +437,9 @@ miax_miaxoptions_mpf_mach_v1_0.message_type = {}
 
 -- Size: Message Type
 miax_miaxoptions_mpf_mach_v1_0.message_type.size = 1
+
+-- Parse: Message Type
+miax_miaxoptions_mpf_mach_v1_0.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 miax_miaxoptions_mpf_mach_v1_0.message_type.labels = {
@@ -437,7 +455,7 @@ end
 miax_miaxoptions_mpf_mach_v1_0.message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_mpf_mach_v1_0.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_mpf_mach_v1_0.message_type.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.message_type, range, value, display)
@@ -451,6 +469,9 @@ miax_miaxoptions_mpf_mach_v1_0.nanoseconds = {}
 -- Size: Nanoseconds
 miax_miaxoptions_mpf_mach_v1_0.nanoseconds.size = 4
 
+-- Parse: Nanoseconds
+miax_miaxoptions_mpf_mach_v1_0.nanoseconds.parse = TvbRange.le_uint
+
 -- Display: Nanoseconds
 miax_miaxoptions_mpf_mach_v1_0.nanoseconds.display = function(value)
   return "Nanoseconds: "..value
@@ -460,7 +481,7 @@ end
 miax_miaxoptions_mpf_mach_v1_0.nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_mpf_mach_v1_0.nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_miaxoptions_mpf_mach_v1_0.nanoseconds.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.nanoseconds, range, value, display)
@@ -474,6 +495,9 @@ miax_miaxoptions_mpf_mach_v1_0.number_of_matching_engines = {}
 -- Size: Number Of Matching Engines
 miax_miaxoptions_mpf_mach_v1_0.number_of_matching_engines.size = 1
 
+-- Parse: Number Of Matching Engines
+miax_miaxoptions_mpf_mach_v1_0.number_of_matching_engines.parse = TvbRange.uint
+
 -- Display: Number Of Matching Engines
 miax_miaxoptions_mpf_mach_v1_0.number_of_matching_engines.display = function(value)
   return "Number Of Matching Engines: "..value
@@ -483,7 +507,7 @@ end
 miax_miaxoptions_mpf_mach_v1_0.number_of_matching_engines.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_mpf_mach_v1_0.number_of_matching_engines.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_miaxoptions_mpf_mach_v1_0.number_of_matching_engines.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.number_of_matching_engines.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.number_of_matching_engines, range, value, display)
@@ -497,6 +521,9 @@ miax_miaxoptions_mpf_mach_v1_0.packet_length = {}
 -- Size: Packet Length
 miax_miaxoptions_mpf_mach_v1_0.packet_length.size = 2
 
+-- Parse: Packet Length
+miax_miaxoptions_mpf_mach_v1_0.packet_length.parse = TvbRange.le_uint
+
 -- Display: Packet Length
 miax_miaxoptions_mpf_mach_v1_0.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -506,7 +533,7 @@ end
 miax_miaxoptions_mpf_mach_v1_0.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_mpf_mach_v1_0.packet_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_miaxoptions_mpf_mach_v1_0.packet_length.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.packet_length, range, value, display)
@@ -519,6 +546,9 @@ miax_miaxoptions_mpf_mach_v1_0.packet_type = {}
 
 -- Size: Packet Type
 miax_miaxoptions_mpf_mach_v1_0.packet_type.size = 1
+
+-- Parse: Packet Type
+miax_miaxoptions_mpf_mach_v1_0.packet_type.parse = TvbRange.uint
 
 -- Display: Packet Type
 miax_miaxoptions_mpf_mach_v1_0.packet_type.labels = {
@@ -536,7 +566,7 @@ end
 miax_miaxoptions_mpf_mach_v1_0.packet_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_mpf_mach_v1_0.packet_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_miaxoptions_mpf_mach_v1_0.packet_type.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.packet_type, range, value, display)
@@ -549,6 +579,9 @@ miax_miaxoptions_mpf_mach_v1_0.refresh_message_type = {}
 
 -- Size: Refresh Message Type
 miax_miaxoptions_mpf_mach_v1_0.refresh_message_type.size = 1
+
+-- Parse: Refresh Message Type
+miax_miaxoptions_mpf_mach_v1_0.refresh_message_type.parse = TvbRange.string
 
 -- Display: Refresh Message Type
 miax_miaxoptions_mpf_mach_v1_0.refresh_message_type.labels = {
@@ -564,7 +597,7 @@ end
 miax_miaxoptions_mpf_mach_v1_0.refresh_message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_mpf_mach_v1_0.refresh_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_mpf_mach_v1_0.refresh_message_type.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.refresh_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.refresh_message_type, range, value, display)
@@ -578,6 +611,9 @@ miax_miaxoptions_mpf_mach_v1_0.requested_sequence_number = {}
 -- Size: Requested Sequence Number
 miax_miaxoptions_mpf_mach_v1_0.requested_sequence_number.size = 8
 
+-- Parse: Requested Sequence Number
+miax_miaxoptions_mpf_mach_v1_0.requested_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Requested Sequence Number
 miax_miaxoptions_mpf_mach_v1_0.requested_sequence_number.display = function(value)
   return "Requested Sequence Number: "..value
@@ -587,7 +623,7 @@ end
 miax_miaxoptions_mpf_mach_v1_0.requested_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_mpf_mach_v1_0.requested_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_miaxoptions_mpf_mach_v1_0.requested_sequence_number.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.requested_sequence_number, range, value, display)
@@ -601,6 +637,9 @@ miax_miaxoptions_mpf_mach_v1_0.requested_trading_session_id = {}
 -- Size: Requested Trading Session Id
 miax_miaxoptions_mpf_mach_v1_0.requested_trading_session_id.size = 1
 
+-- Parse: Requested Trading Session Id
+miax_miaxoptions_mpf_mach_v1_0.requested_trading_session_id.parse = TvbRange.uint
+
 -- Display: Requested Trading Session Id
 miax_miaxoptions_mpf_mach_v1_0.requested_trading_session_id.display = function(value)
   return "Requested Trading Session Id: "..value
@@ -610,7 +649,7 @@ end
 miax_miaxoptions_mpf_mach_v1_0.requested_trading_session_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_mpf_mach_v1_0.requested_trading_session_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_miaxoptions_mpf_mach_v1_0.requested_trading_session_id.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.requested_trading_session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.requested_trading_session_id, range, value, display)
@@ -623,6 +662,9 @@ miax_miaxoptions_mpf_mach_v1_0.seconds = {}
 
 -- Size: Seconds
 miax_miaxoptions_mpf_mach_v1_0.seconds.size = 4
+
+-- Parse: Seconds
+miax_miaxoptions_mpf_mach_v1_0.seconds.parse = TvbRange.le_uint
 
 -- Store: Seconds
 miax_miaxoptions_mpf_mach_v1_0.seconds.current = nil
@@ -640,7 +682,7 @@ end
 miax_miaxoptions_mpf_mach_v1_0.seconds.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_mpf_mach_v1_0.seconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_miaxoptions_mpf_mach_v1_0.seconds.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_miax_miaxoptions_mpf_mach_v1_0.fields.seconds
@@ -659,6 +701,9 @@ miax_miaxoptions_mpf_mach_v1_0.sequence_number = {}
 -- Size: Sequence Number
 miax_miaxoptions_mpf_mach_v1_0.sequence_number.size = 8
 
+-- Parse: Sequence Number
+miax_miaxoptions_mpf_mach_v1_0.sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Sequence Number
 miax_miaxoptions_mpf_mach_v1_0.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -668,7 +713,7 @@ end
 miax_miaxoptions_mpf_mach_v1_0.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_mpf_mach_v1_0.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_miaxoptions_mpf_mach_v1_0.sequence_number.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.sequence_number, range, value, display)
@@ -682,6 +727,9 @@ miax_miaxoptions_mpf_mach_v1_0.sequenced_message_type = {}
 -- Size: Sequenced Message Type
 miax_miaxoptions_mpf_mach_v1_0.sequenced_message_type.size = 1
 
+-- Parse: Sequenced Message Type
+miax_miaxoptions_mpf_mach_v1_0.sequenced_message_type.parse = TvbRange.string
+
 -- Display: Sequenced Message Type
 miax_miaxoptions_mpf_mach_v1_0.sequenced_message_type.display = function(value)
   return "Sequenced Message Type: "..value
@@ -691,7 +739,7 @@ end
 miax_miaxoptions_mpf_mach_v1_0.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_mpf_mach_v1_0.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_mpf_mach_v1_0.sequenced_message_type.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.sequenced_message_type, range, value, display)
@@ -705,6 +753,9 @@ miax_miaxoptions_mpf_mach_v1_0.sesm_packet_length = {}
 -- Size: Sesm Packet Length
 miax_miaxoptions_mpf_mach_v1_0.sesm_packet_length.size = 2
 
+-- Parse: Sesm Packet Length
+miax_miaxoptions_mpf_mach_v1_0.sesm_packet_length.parse = TvbRange.le_uint
+
 -- Display: Sesm Packet Length
 miax_miaxoptions_mpf_mach_v1_0.sesm_packet_length.display = function(value)
   return "Sesm Packet Length: "..value
@@ -714,7 +765,7 @@ end
 miax_miaxoptions_mpf_mach_v1_0.sesm_packet_length.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_mpf_mach_v1_0.sesm_packet_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_miaxoptions_mpf_mach_v1_0.sesm_packet_length.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.sesm_packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.sesm_packet_length, range, value, display)
@@ -727,6 +778,9 @@ miax_miaxoptions_mpf_mach_v1_0.sesm_packet_type = {}
 
 -- Size: Sesm Packet Type
 miax_miaxoptions_mpf_mach_v1_0.sesm_packet_type.size = 1
+
+-- Parse: Sesm Packet Type
+miax_miaxoptions_mpf_mach_v1_0.sesm_packet_type.parse = TvbRange.string
 
 -- Display: Sesm Packet Type
 miax_miaxoptions_mpf_mach_v1_0.sesm_packet_type.labels = {
@@ -752,7 +806,7 @@ end
 miax_miaxoptions_mpf_mach_v1_0.sesm_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_mpf_mach_v1_0.sesm_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_mpf_mach_v1_0.sesm_packet_type.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.sesm_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.sesm_packet_type, range, value, display)
@@ -789,6 +843,9 @@ miax_miaxoptions_mpf_mach_v1_0.session_number = {}
 -- Size: Session Number
 miax_miaxoptions_mpf_mach_v1_0.session_number.size = 1
 
+-- Parse: Session Number
+miax_miaxoptions_mpf_mach_v1_0.session_number.parse = TvbRange.uint
+
 -- Display: Session Number
 miax_miaxoptions_mpf_mach_v1_0.session_number.display = function(value)
   return "Session Number: "..value
@@ -798,7 +855,7 @@ end
 miax_miaxoptions_mpf_mach_v1_0.session_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_mpf_mach_v1_0.session_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_miaxoptions_mpf_mach_v1_0.session_number.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.session_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.session_number, range, value, display)
@@ -812,6 +869,9 @@ miax_miaxoptions_mpf_mach_v1_0.start_sequence_number = {}
 -- Size: Start Sequence Number
 miax_miaxoptions_mpf_mach_v1_0.start_sequence_number.size = 8
 
+-- Parse: Start Sequence Number
+miax_miaxoptions_mpf_mach_v1_0.start_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Start Sequence Number
 miax_miaxoptions_mpf_mach_v1_0.start_sequence_number.display = function(value)
   return "Start Sequence Number: "..value
@@ -821,7 +881,7 @@ end
 miax_miaxoptions_mpf_mach_v1_0.start_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_mpf_mach_v1_0.start_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_miaxoptions_mpf_mach_v1_0.start_sequence_number.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.start_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.start_sequence_number, range, value, display)
@@ -877,6 +937,9 @@ miax_miaxoptions_mpf_mach_v1_0.trading_session_id = {}
 -- Size: Trading Session Id
 miax_miaxoptions_mpf_mach_v1_0.trading_session_id.size = 1
 
+-- Parse: Trading Session Id
+miax_miaxoptions_mpf_mach_v1_0.trading_session_id.parse = TvbRange.uint
+
 -- Display: Trading Session Id
 miax_miaxoptions_mpf_mach_v1_0.trading_session_id.display = function(value)
   return "Trading Session Id: "..value
@@ -886,7 +949,7 @@ end
 miax_miaxoptions_mpf_mach_v1_0.trading_session_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_mpf_mach_v1_0.trading_session_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_miaxoptions_mpf_mach_v1_0.trading_session_id.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.trading_session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.trading_session_id, range, value, display)
@@ -899,6 +962,9 @@ miax_miaxoptions_mpf_mach_v1_0.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
 miax_miaxoptions_mpf_mach_v1_0.unsequenced_message_type.size = 1
+
+-- Parse: Unsequenced Message Type
+miax_miaxoptions_mpf_mach_v1_0.unsequenced_message_type.parse = TvbRange.string
 
 -- Display: Unsequenced Message Type
 miax_miaxoptions_mpf_mach_v1_0.unsequenced_message_type.labels = {
@@ -915,7 +981,7 @@ end
 miax_miaxoptions_mpf_mach_v1_0.unsequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_mpf_mach_v1_0.unsequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_mpf_mach_v1_0.unsequenced_message_type.parse(range)
   local display = miax_miaxoptions_mpf_mach_v1_0.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_mpf_mach_v1_0.fields.unsequenced_message_type, range, value, display)
@@ -952,6 +1018,9 @@ miax_miaxoptions_mpf_mach_v1_0.value = {}
 -- Size: Value
 miax_miaxoptions_mpf_mach_v1_0.value.size = 4
 
+-- Parse: Value
+miax_miaxoptions_mpf_mach_v1_0.value.parse = TvbRange.le_uint
+
 -- Display: Value
 miax_miaxoptions_mpf_mach_v1_0.value.display = function(value)
   return "Value: "..value
@@ -966,7 +1035,7 @@ end
 miax_miaxoptions_mpf_mach_v1_0.value.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_mpf_mach_v1_0.value.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = miax_miaxoptions_mpf_mach_v1_0.value.parse(range)
   local value = miax_miaxoptions_mpf_mach_v1_0.value.translate(raw)
   local display = miax_miaxoptions_mpf_mach_v1_0.value.display(value, buffer, offset, packet, parent)
 

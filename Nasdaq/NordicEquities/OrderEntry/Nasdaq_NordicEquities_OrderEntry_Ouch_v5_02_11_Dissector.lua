@@ -206,10 +206,10 @@ omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.sequenced_data_packet_
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.experts.not_a_number = ProtoExpert.new("omi.nasdaq.nordicequities.orderentry.ouch.v5.02.11.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.experts.undecoded = ProtoExpert.new("omi.nasdaq.nordicequities.orderentry.ouch.v5.02.11.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.experts.trailing_bytes = ProtoExpert.new("omi.nasdaq.nordicequities.orderentry.ouch.v5.02.11.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.experts.packet_length_too_small = ProtoExpert.new("omi.nasdaq.nordicequities.orderentry.ouch.v5.02.11.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.experts.not_a_number = ProtoExpert.new("nasdaq.nordicequities.orderentry.ouch.v5.02.11.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.experts.undecoded = ProtoExpert.new("nasdaq.nordicequities.orderentry.ouch.v5.02.11.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.experts.trailing_bytes = ProtoExpert.new("nasdaq.nordicequities.orderentry.ouch.v5.02.11.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.experts.packet_length_too_small = ProtoExpert.new("nasdaq.nordicequities.orderentry.ouch.v5.02.11.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Nasdaq NordicEquities OrderEntry Ouch 5.02.11 Formatting
@@ -444,6 +444,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.add_or_remove = {}
 -- Size: Add Or Remove
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.add_or_remove.size = 1
 
+-- Parse: Add Or Remove
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.add_or_remove.parse = TvbRange.string
+
 -- Display: Add Or Remove
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.add_or_remove.display = function(value)
   return "Add Or Remove: "..value
@@ -453,7 +456,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.add_or_remove.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.add_or_remove.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.add_or_remove.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.add_or_remove.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.add_or_remove, range, value, display)
@@ -466,6 +469,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.algo_indicator = {}
 
 -- Size: Algo Indicator
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.algo_indicator.size = 1
+
+-- Parse: Algo Indicator
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.algo_indicator.parse = TvbRange.string
 
 -- Display: Algo Indicator
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.algo_indicator.labels = {
@@ -481,7 +487,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.algo_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.algo_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.algo_indicator.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.algo_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.algo_indicator, range, value, display)
@@ -495,6 +501,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.appendage_length = {}
 -- Size: Appendage Length
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.appendage_length.size = 2
 
+-- Parse: Appendage Length
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.appendage_length.parse = TvbRange.uint
+
 -- Display: Appendage Length
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.appendage_length.display = function(value)
   return "Appendage Length: "..value
@@ -504,7 +513,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.appendage_length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.appendage_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.appendage_length.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.appendage_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.appendage_length, range, value, display)
@@ -517,6 +526,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.broken_trade_reason = {}
 
 -- Size: Broken Trade Reason
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.broken_trade_reason.size = 1
+
+-- Parse: Broken Trade Reason
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.broken_trade_reason.parse = TvbRange.string
 
 -- Display: Broken Trade Reason
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.broken_trade_reason.labels = {
@@ -534,7 +546,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.broken_trade_reason.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.broken_trade_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.broken_trade_reason.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.broken_trade_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.broken_trade_reason, range, value, display)
@@ -547,6 +559,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.buy_sell_indicator = {}
 
 -- Size: Buy Sell Indicator
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.buy_sell_indicator.size = 1
+
+-- Parse: Buy Sell Indicator
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.buy_sell_indicator.parse = TvbRange.string
 
 -- Display: Buy Sell Indicator
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.buy_sell_indicator.labels = {
@@ -562,7 +577,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.buy_sell_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.buy_sell_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.buy_sell_indicator.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.buy_sell_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.buy_sell_indicator, range, value, display)
@@ -575,6 +590,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.cancel_pending_reason = {}
 
 -- Size: Cancel Pending Reason
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.cancel_pending_reason.size = 1
+
+-- Parse: Cancel Pending Reason
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.cancel_pending_reason.parse = TvbRange.string
 
 -- Display: Cancel Pending Reason
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.cancel_pending_reason.labels = {
@@ -590,7 +608,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.cancel_pending_reason.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.cancel_pending_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.cancel_pending_reason.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.cancel_pending_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.cancel_pending_reason, range, value, display)
@@ -603,6 +621,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.cancel_reason = {}
 
 -- Size: Cancel Reason
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.cancel_reason.size = 1
+
+-- Parse: Cancel Reason
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.cancel_reason.parse = TvbRange.string
 
 -- Display: Cancel Reason
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.cancel_reason.labels = {
@@ -626,7 +647,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.cancel_reason.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.cancel_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.cancel_reason.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.cancel_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.cancel_reason, range, value, display)
@@ -640,6 +661,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.cancel_rejected_reason = {}
 -- Size: Cancel Rejected Reason
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.cancel_rejected_reason.size = 2
 
+-- Parse: Cancel Rejected Reason
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.cancel_rejected_reason.parse = TvbRange.uint
+
 -- Display: Cancel Rejected Reason
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.cancel_rejected_reason.display = function(value)
   return "Cancel Rejected Reason: "..value
@@ -649,7 +673,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.cancel_rejected_reason.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.cancel_rejected_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.cancel_rejected_reason.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.cancel_rejected_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.cancel_rejected_reason, range, value, display)
@@ -662,6 +686,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.capacity = {}
 
 -- Size: Capacity
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.capacity.size = 1
+
+-- Parse: Capacity
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.capacity.parse = TvbRange.string
 
 -- Display: Capacity
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.capacity.labels = {
@@ -683,7 +710,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.capacity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.capacity.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.capacity.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.capacity, range, value, display)
@@ -696,6 +723,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.clearing_account_type_value = {}
 
 -- Size: Clearing Account Type Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.clearing_account_type_value.size = 1
+
+-- Parse: Clearing Account Type Value
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.clearing_account_type_value.parse = TvbRange.string
 
 -- Display: Clearing Account Type Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.clearing_account_type_value.labels = {
@@ -711,7 +741,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.clearing_account_type_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.clearing_account_type_value.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.clearing_account_type_value.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.clearing_account_type_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.clearing_account_type_value, range, value, display)
@@ -771,6 +801,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.client_identifier = {}
 -- Size: Client Identifier
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.client_identifier.size = 4
 
+-- Parse: Client Identifier
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.client_identifier.parse = TvbRange.uint
+
 -- Display: Client Identifier
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.client_identifier.display = function(value)
   return "Client Identifier: "..value
@@ -780,7 +813,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.client_identifier.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.client_identifier.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.client_identifier.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.client_identifier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.client_identifier, range, value, display)
@@ -793,6 +826,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.client_packet_type = {}
 
 -- Size: Client Packet Type
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.client_packet_type.size = 1
+
+-- Parse: Client Packet Type
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.client_packet_type.parse = TvbRange.string
 
 -- Display: Client Packet Type
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.client_packet_type.labels = {
@@ -811,7 +847,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.client_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.client_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.client_packet_type.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.client_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.client_packet_type, range, value, display)
@@ -848,6 +884,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.conditional_type_value = {}
 -- Size: Conditional Type Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.conditional_type_value.size = 1
 
+-- Parse: Conditional Type Value
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.conditional_type_value.parse = TvbRange.string
+
 -- Display: Conditional Type Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.conditional_type_value.labels = {
   ["C"] = "Conditional Type Value: Conditional Order (C)",
@@ -862,7 +901,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.conditional_type_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.conditional_type_value.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.conditional_type_value.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.conditional_type_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.conditional_type_value, range, value, display)
@@ -899,6 +938,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.cross_type_value = {}
 -- Size: Cross Type Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.cross_type_value.size = 1
 
+-- Parse: Cross Type Value
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.cross_type_value.parse = TvbRange.string
+
 -- Display: Cross Type Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.cross_type_value.labels = {
   ["C"] = "Cross Type Value: Closing Cross (C)",
@@ -916,7 +958,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.cross_type_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.cross_type_value.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.cross_type_value.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.cross_type_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.cross_type_value, range, value, display)
@@ -930,6 +972,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.cum_rate = {}
 -- Size: Cum Rate
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.cum_rate.size = 2
 
+-- Parse: Cum Rate
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.cum_rate.parse = TvbRange.uint
+
 -- Display: Cum Rate
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.cum_rate.display = function(value)
   return "Cum Rate: "..value
@@ -939,7 +984,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.cum_rate.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.cum_rate.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.cum_rate.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.cum_rate.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.cum_rate, range, value, display)
@@ -953,6 +998,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.cumulative_quantity_value = {}
 -- Size: Cumulative Quantity Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.cumulative_quantity_value.size = 4
 
+-- Parse: Cumulative Quantity Value
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.cumulative_quantity_value.parse = TvbRange.uint
+
 -- Display: Cumulative Quantity Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.cumulative_quantity_value.display = function(value)
   return "Cumulative Quantity Value: "..value
@@ -962,7 +1010,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.cumulative_quantity_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.cumulative_quantity_value.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.cumulative_quantity_value.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.cumulative_quantity_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.cumulative_quantity_value, range, value, display)
@@ -975,6 +1023,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.customer_order_capacity_value = {
 
 -- Size: Customer Order Capacity Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.customer_order_capacity_value.size = 1
+
+-- Parse: Customer Order Capacity Value
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.customer_order_capacity_value.parse = TvbRange.string
 
 -- Display: Customer Order Capacity Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.customer_order_capacity_value.labels = {
@@ -989,7 +1040,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.customer_order_capacity_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.customer_order_capacity_value.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.customer_order_capacity_value.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.customer_order_capacity_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.customer_order_capacity_value, range, value, display)
@@ -1002,6 +1053,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.dea_indicator_value = {}
 
 -- Size: Dea Indicator Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.dea_indicator_value.size = 1
+
+-- Parse: Dea Indicator Value
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.dea_indicator_value.parse = TvbRange.string
 
 -- Display: Dea Indicator Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.dea_indicator_value.labels = {
@@ -1020,7 +1074,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.dea_indicator_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.dea_indicator_value.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.dea_indicator_value.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.dea_indicator_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.dea_indicator_value, range, value, display)
@@ -1053,6 +1107,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.decrement_quantity = {}
 -- Size: Decrement Quantity
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.decrement_quantity.size = 4
 
+-- Parse: Decrement Quantity
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.decrement_quantity.parse = TvbRange.uint
+
 -- Display: Decrement Quantity
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.decrement_quantity.display = function(value)
   return "Decrement Quantity: "..value
@@ -1062,7 +1119,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.decrement_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.decrement_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.decrement_quantity.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.decrement_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.decrement_quantity, range, value, display)
@@ -1075,6 +1132,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.display_price_value = {}
 
 -- Size: Display Price Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.display_price_value.size = 4
+
+-- Parse: Display Price Value
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.display_price_value.parse = TvbRange.uint
 
 -- Display: Display Price Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.display_price_value.display = function(value)
@@ -1090,7 +1150,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.display_price_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.display_price_value.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_nordicequities_orderentry_ouch_v5_02_11.display_price_value.parse(range)
   local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.display_price_value.translate(raw)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.display_price_value.display(value, buffer, offset, packet, parent)
 
@@ -1105,6 +1165,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.display_quantity_value = {}
 -- Size: Display Quantity Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.display_quantity_value.size = 4
 
+-- Parse: Display Quantity Value
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.display_quantity_value.parse = TvbRange.uint
+
 -- Display: Display Quantity Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.display_quantity_value.display = function(value)
   return "Display Quantity Value: "..value
@@ -1114,7 +1177,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.display_quantity_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.display_quantity_value.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.display_quantity_value.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.display_quantity_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.display_quantity_value, range, value, display)
@@ -1127,6 +1190,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.display_value = {}
 
 -- Size: Display Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.display_value.size = 1
+
+-- Parse: Display Value
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.display_value.parse = TvbRange.string
 
 -- Display: Display Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.display_value.labels = {
@@ -1146,7 +1212,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.display_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.display_value.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.display_value.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.display_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.display_value, range, value, display)
@@ -1159,6 +1225,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.event_code = {}
 
 -- Size: Event Code
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.event_code.size = 1
+
+-- Parse: Event Code
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.event_code.parse = TvbRange.string
 
 -- Display: Event Code
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.event_code.labels = {
@@ -1174,7 +1243,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.event_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.event_code.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.event_code, range, value, display)
@@ -1188,6 +1257,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.executed_quantity = {}
 -- Size: Executed Quantity
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.executed_quantity.size = 4
 
+-- Parse: Executed Quantity
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.executed_quantity.parse = TvbRange.uint
+
 -- Display: Executed Quantity
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.executed_quantity.display = function(value)
   return "Executed Quantity: "..value
@@ -1197,7 +1269,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.executed_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.executed_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.executed_quantity.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.executed_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.executed_quantity, range, value, display)
@@ -1210,6 +1282,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.execution_price = {}
 
 -- Size: Execution Price
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.execution_price.size = 4
+
+-- Parse: Execution Price
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.execution_price.parse = TvbRange.uint
 
 -- Display: Execution Price
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.execution_price.display = function(value)
@@ -1225,7 +1300,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.execution_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.execution_price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_nordicequities_orderentry_ouch_v5_02_11.execution_price.parse(range)
   local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.execution_price.translate(raw)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.execution_price.display(value, buffer, offset, packet, parent)
 
@@ -1240,6 +1315,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.execution_within_firm = {}
 -- Size: Execution Within Firm
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.execution_within_firm.size = 4
 
+-- Parse: Execution Within Firm
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.execution_within_firm.parse = TvbRange.uint
+
 -- Display: Execution Within Firm
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.execution_within_firm.display = function(value)
   return "Execution Within Firm: "..value
@@ -1249,7 +1327,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.execution_within_firm.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.execution_within_firm.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.execution_within_firm.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.execution_within_firm.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.execution_within_firm, range, value, display)
@@ -1263,6 +1341,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.expire_time_value = {}
 -- Size: Expire Time Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.expire_time_value.size = 2
 
+-- Parse: Expire Time Value
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.expire_time_value.parse = TvbRange.uint
+
 -- Display: Expire Time Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.expire_time_value.display = function(value)
   return "Expire Time Value: "..value
@@ -1272,7 +1353,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.expire_time_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.expire_time_value.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.expire_time_value.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.expire_time_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.expire_time_value, range, value, display)
@@ -1286,6 +1367,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.firm_up_id_value = {}
 -- Size: Firm Up Id Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.firm_up_id_value.size = 4
 
+-- Parse: Firm Up Id Value
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.firm_up_id_value.parse = TvbRange.uint
+
 -- Display: Firm Up Id Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.firm_up_id_value.display = function(value)
   return "Firm Up Id Value: "..value
@@ -1295,7 +1379,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.firm_up_id_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.firm_up_id_value.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.firm_up_id_value.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.firm_up_id_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.firm_up_id_value, range, value, display)
@@ -1332,6 +1416,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.instruction = {}
 -- Size: Instruction
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.instruction.size = 1
 
+-- Parse: Instruction
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.instruction.parse = TvbRange.string
+
 -- Display: Instruction
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.instruction.display = function(value)
   return "Instruction: "..value
@@ -1341,7 +1428,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.instruction.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.instruction.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.instruction.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.instruction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.instruction, range, value, display)
@@ -1355,6 +1442,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.instruction_status = {}
 -- Size: Instruction Status
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.instruction_status.size = 1
 
+-- Parse: Instruction Status
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.instruction_status.parse = TvbRange.string
+
 -- Display: Instruction Status
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.instruction_status.display = function(value)
   return "Instruction Status: "..value
@@ -1364,7 +1454,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.instruction_status.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.instruction_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.instruction_status.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.instruction_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.instruction_status, range, value, display)
@@ -1378,6 +1468,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.investment_decision_within_firm_s
 -- Size: Investment Decision Within Firm Short Code
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.investment_decision_within_firm_short_code.size = 4
 
+-- Parse: Investment Decision Within Firm Short Code
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.investment_decision_within_firm_short_code.parse = TvbRange.uint
+
 -- Display: Investment Decision Within Firm Short Code
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.investment_decision_within_firm_short_code.display = function(value)
   return "Investment Decision Within Firm Short Code: "..value
@@ -1387,7 +1480,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.investment_decision_within_firm_short_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.investment_decision_within_firm_short_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.investment_decision_within_firm_short_code.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.investment_decision_within_firm_short_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.investment_decision_within_firm_short_code, range, value, display)
@@ -1401,6 +1494,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.last_market = {}
 -- Size: Last Market
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.last_market.size = 1
 
+-- Parse: Last Market
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.last_market.parse = TvbRange.uint
+
 -- Display: Last Market
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.last_market.display = function(value)
   return "Last Market: "..value
@@ -1410,7 +1506,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.last_market.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.last_market.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.last_market.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.last_market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.last_market, range, value, display)
@@ -1424,6 +1520,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.length = {}
 -- Size: Length
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.length.size = 1
 
+-- Parse: Length
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.length.parse = TvbRange.uint
+
 -- Display: Length
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.length.display = function(value)
   return "Length: "..value
@@ -1433,7 +1532,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.length.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.length, range, value, display)
@@ -1446,6 +1545,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.liquidity_flag = {}
 
 -- Size: Liquidity Flag
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.liquidity_flag.size = 1
+
+-- Parse: Liquidity Flag
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.liquidity_flag.parse = TvbRange.string
 
 -- Display: Liquidity Flag
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.liquidity_flag.labels = {
@@ -1466,7 +1568,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.liquidity_flag.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.liquidity_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.liquidity_flag.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.liquidity_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.liquidity_flag, range, value, display)
@@ -1479,6 +1581,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.liquidity_provision_indicator_val
 
 -- Size: Liquidity Provision Indicator Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.liquidity_provision_indicator_value.size = 1
+
+-- Parse: Liquidity Provision Indicator Value
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.liquidity_provision_indicator_value.parse = TvbRange.string
 
 -- Display: Liquidity Provision Indicator Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.liquidity_provision_indicator_value.labels = {
@@ -1494,7 +1599,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.liquidity_provision_indicator_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.liquidity_provision_indicator_value.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.liquidity_provision_indicator_value.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.liquidity_provision_indicator_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.liquidity_provision_indicator_value, range, value, display)
@@ -1508,6 +1613,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.match_number = {}
 -- Size: Match Number
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.match_number.size = 4
 
+-- Parse: Match Number
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.match_number.parse = TvbRange.uint
+
 -- Display: Match Number
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.match_number.display = function(value)
   return "Match Number: "..value
@@ -1517,7 +1625,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.match_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.match_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.match_number.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.match_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.match_number, range, value, display)
@@ -1531,6 +1639,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.max_floor_value = {}
 -- Size: Max Floor Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.max_floor_value.size = 4
 
+-- Parse: Max Floor Value
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.max_floor_value.parse = TvbRange.uint
+
 -- Display: Max Floor Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.max_floor_value.display = function(value)
   return "Max Floor Value: "..value
@@ -1540,7 +1651,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.max_floor_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.max_floor_value.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.max_floor_value.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.max_floor_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.max_floor_value, range, value, display)
@@ -1554,6 +1665,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.max_rate_value = {}
 -- Size: Max Rate Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.max_rate_value.size = 2
 
+-- Parse: Max Rate Value
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.max_rate_value.parse = TvbRange.uint
+
 -- Display: Max Rate Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.max_rate_value.display = function(value)
   return "Max Rate Value: "..value
@@ -1563,7 +1677,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.max_rate_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.max_rate_value.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.max_rate_value.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.max_rate_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.max_rate_value, range, value, display)
@@ -1577,6 +1691,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.min_rate_value = {}
 -- Size: Min Rate Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.min_rate_value.size = 2
 
+-- Parse: Min Rate Value
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.min_rate_value.parse = TvbRange.uint
+
 -- Display: Min Rate Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.min_rate_value.display = function(value)
   return "Min Rate Value: "..value
@@ -1586,7 +1703,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.min_rate_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.min_rate_value.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.min_rate_value.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.min_rate_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.min_rate_value, range, value, display)
@@ -1600,6 +1717,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.minimum_quantity_value = {}
 -- Size: Minimum Quantity Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.minimum_quantity_value.size = 4
 
+-- Parse: Minimum Quantity Value
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.minimum_quantity_value.parse = TvbRange.uint
+
 -- Display: Minimum Quantity Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.minimum_quantity_value.display = function(value)
   return "Minimum Quantity Value: "..value
@@ -1609,7 +1729,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.minimum_quantity_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.minimum_quantity_value.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.minimum_quantity_value.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.minimum_quantity_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.minimum_quantity_value, range, value, display)
@@ -1623,6 +1743,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.mmo_refresh_reason = {}
 -- Size: Mmo Refresh Reason
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.mmo_refresh_reason.size = 1
 
+-- Parse: Mmo Refresh Reason
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.mmo_refresh_reason.parse = TvbRange.string
+
 -- Display: Mmo Refresh Reason
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.mmo_refresh_reason.display = function(value)
   return "Mmo Refresh Reason: "..value
@@ -1632,7 +1755,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.mmo_refresh_reason.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.mmo_refresh_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.mmo_refresh_reason.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.mmo_refresh_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.mmo_refresh_reason, range, value, display)
@@ -1646,6 +1769,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.new_user_ref_num = {}
 -- Size: New User Ref Num
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.new_user_ref_num.size = 4
 
+-- Parse: New User Ref Num
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.new_user_ref_num.parse = TvbRange.uint
+
 -- Display: New User Ref Num
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.new_user_ref_num.display = function(value)
   return "New User Ref Num: "..value
@@ -1655,7 +1781,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.new_user_ref_num.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.new_user_ref_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.new_user_ref_num.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.new_user_ref_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.new_user_ref_num, range, value, display)
@@ -1669,6 +1795,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.next_user_ref_num = {}
 -- Size: Next User Ref Num
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.next_user_ref_num.size = 4
 
+-- Parse: Next User Ref Num
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.next_user_ref_num.parse = TvbRange.uint
+
 -- Display: Next User Ref Num
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.next_user_ref_num.display = function(value)
   return "Next User Ref Num: "..value
@@ -1678,7 +1807,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.next_user_ref_num.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.next_user_ref_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.next_user_ref_num.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.next_user_ref_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.next_user_ref_num, range, value, display)
@@ -1692,6 +1821,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.order_book = {}
 -- Size: Order Book
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.order_book.size = 4
 
+-- Parse: Order Book
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.order_book.parse = TvbRange.uint
+
 -- Display: Order Book
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.order_book.display = function(value)
   return "Order Book: "..value
@@ -1701,7 +1833,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.order_book.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.order_book.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.order_book.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.order_book.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.order_book, range, value, display)
@@ -1714,6 +1846,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.order_condition_value = {}
 
 -- Size: Order Condition Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.order_condition_value.size = 1
+
+-- Parse: Order Condition Value
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.order_condition_value.parse = TvbRange.string
 
 -- Display: Order Condition Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.order_condition_value.labels = {
@@ -1735,7 +1870,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.order_condition_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.order_condition_value.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.order_condition_value.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.order_condition_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.order_condition_value, range, value, display)
@@ -1749,6 +1884,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.order_reference_number = {}
 -- Size: Order Reference Number
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.order_reference_number.size = 8
 
+-- Parse: Order Reference Number
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.order_reference_number.parse = TvbRange.uint64
+
 -- Display: Order Reference Number
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.order_reference_number.display = function(value)
   return "Order Reference Number: "..value
@@ -1758,7 +1896,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.order_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.order_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.order_reference_number.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.order_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.order_reference_number, range, value, display)
@@ -1795,6 +1933,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.orig_user_ref_num = {}
 -- Size: Orig User Ref Num
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.orig_user_ref_num.size = 4
 
+-- Parse: Orig User Ref Num
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.orig_user_ref_num.parse = TvbRange.uint
+
 -- Display: Orig User Ref Num
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.orig_user_ref_num.display = function(value)
   return "Orig User Ref Num: "..value
@@ -1804,7 +1945,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.orig_user_ref_num.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.orig_user_ref_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.orig_user_ref_num.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.orig_user_ref_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.orig_user_ref_num, range, value, display)
@@ -1818,6 +1959,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.original_order_entry_date_value =
 -- Size: Original Order Entry Date Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.original_order_entry_date_value.size = 4
 
+-- Parse: Original Order Entry Date Value
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.original_order_entry_date_value.parse = TvbRange.uint
+
 -- Display: Original Order Entry Date Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.original_order_entry_date_value.display = function(value)
   local year = math.floor(value / 10000)
@@ -1830,7 +1974,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.original_order_entry_date_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.original_order_entry_date_value.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.original_order_entry_date_value.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.original_order_entry_date_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.original_order_entry_date_value, range, value, display)
@@ -1844,6 +1988,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.original_order_reference_number_v
 -- Size: Original Order Reference Number Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.original_order_reference_number_value.size = 8
 
+-- Parse: Original Order Reference Number Value
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.original_order_reference_number_value.parse = TvbRange.uint64
+
 -- Display: Original Order Reference Number Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.original_order_reference_number_value.display = function(value)
   return "Original Order Reference Number Value: "..value
@@ -1853,7 +2000,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.original_order_reference_number_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.original_order_reference_number_value.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.original_order_reference_number_value.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.original_order_reference_number_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.original_order_reference_number_value, range, value, display)
@@ -1867,6 +2014,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.packet_length = {}
 -- Size: Packet Length
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.packet_length.size = 2
 
+-- Parse: Packet Length
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.packet_length.parse = TvbRange.uint
+
 -- Display: Packet Length
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -1876,7 +2026,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.packet_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.packet_length.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.packet_length, range, value, display)
@@ -1913,6 +2063,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.peg_difference_value = {}
 -- Size: Peg Difference Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.peg_difference_value.size = 4
 
+-- Parse: Peg Difference Value
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.peg_difference_value.parse = TvbRange.int
+
 -- Display: Peg Difference Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.peg_difference_value.display = function(value)
   return "Peg Difference Value: "..value
@@ -1922,7 +2075,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.peg_difference_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.peg_difference_value.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.peg_difference_value.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.peg_difference_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.peg_difference_value, range, value, display)
@@ -1935,6 +2088,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.peg_type_value = {}
 
 -- Size: Peg Type Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.peg_type_value.size = 1
+
+-- Parse: Peg Type Value
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.peg_type_value.parse = TvbRange.string
 
 -- Display: Peg Type Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.peg_type_value.labels = {
@@ -1951,7 +2107,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.peg_type_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.peg_type_value.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.peg_type_value.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.peg_type_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.peg_type_value, range, value, display)
@@ -1964,6 +2120,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.pending_order_reason = {}
 
 -- Size: Pending Order Reason
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.pending_order_reason.size = 1
+
+-- Parse: Pending Order Reason
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.pending_order_reason.parse = TvbRange.string
 
 -- Display: Pending Order Reason
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.pending_order_reason.labels = {
@@ -1978,7 +2137,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.pending_order_reason.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.pending_order_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.pending_order_reason.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.pending_order_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.pending_order_reason, range, value, display)
@@ -1991,6 +2150,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.price = {}
 
 -- Size: Price
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.price.size = 4
+
+-- Parse: Price
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.price.parse = TvbRange.uint
 
 -- Display: Price
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.price.display = function(value)
@@ -2006,7 +2168,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_nordicequities_orderentry_ouch_v5_02_11.price.parse(range)
   local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.price.translate(raw)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.price.display(value, buffer, offset, packet, parent)
 
@@ -2021,6 +2183,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.quantity = {}
 -- Size: Quantity
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.quantity.size = 4
 
+-- Parse: Quantity
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.quantity.parse = TvbRange.uint
+
 -- Display: Quantity
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.quantity.display = function(value)
   return "Quantity: "..value
@@ -2030,7 +2195,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.quantity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.quantity.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.quantity, range, value, display)
@@ -2044,6 +2209,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.random_reserve_value = {}
 -- Size: Random Reserve Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.random_reserve_value.size = 4
 
+-- Parse: Random Reserve Value
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.random_reserve_value.parse = TvbRange.uint
+
 -- Display: Random Reserve Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.random_reserve_value.display = function(value)
   return "Random Reserve Value: "..value
@@ -2053,7 +2221,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.random_reserve_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.random_reserve_value.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.random_reserve_value.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.random_reserve_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.random_reserve_value, range, value, display)
@@ -2067,6 +2235,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.reason = {}
 -- Size: Reason
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.reason.size = 2
 
+-- Parse: Reason
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.reason.parse = TvbRange.uint
+
 -- Display: Reason
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.reason.display = function(value)
   return "Reason: "..value
@@ -2076,7 +2247,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.reason.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.reason.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.reason, range, value, display)
@@ -2089,6 +2260,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.reject_reason_code = {}
 
 -- Size: Reject Reason Code
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.reject_reason_code.size = 1
+
+-- Parse: Reject Reason Code
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.reject_reason_code.parse = TvbRange.string
 
 -- Display: Reject Reason Code
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.reject_reason_code.labels = {
@@ -2104,7 +2278,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.reject_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.reject_reason_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.reject_reason_code.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.reject_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.reject_reason_code, range, value, display)
@@ -2118,6 +2292,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.rejected_order_reason = {}
 -- Size: Rejected Order Reason
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.rejected_order_reason.size = 2
 
+-- Parse: Rejected Order Reason
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.rejected_order_reason.parse = TvbRange.uint
+
 -- Display: Rejected Order Reason
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.rejected_order_reason.display = function(value)
   return "Rejected Order Reason: "..value
@@ -2127,7 +2304,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.rejected_order_reason.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.rejected_order_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.rejected_order_reason.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.rejected_order_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.rejected_order_reason, range, value, display)
@@ -2141,6 +2318,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.replace_pending_reason = {}
 -- Size: Replace Pending Reason
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.replace_pending_reason.size = 1
 
+-- Parse: Replace Pending Reason
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.replace_pending_reason.parse = TvbRange.string
+
 -- Display: Replace Pending Reason
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.replace_pending_reason.display = function(value)
   return "Replace Pending Reason: "..value
@@ -2150,7 +2330,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.replace_pending_reason.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.replace_pending_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.replace_pending_reason.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.replace_pending_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.replace_pending_reason, range, value, display)
@@ -2225,6 +2405,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.restate_reason = {}
 -- Size: Restate Reason
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.restate_reason.size = 1
 
+-- Parse: Restate Reason
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.restate_reason.parse = TvbRange.string
+
 -- Display: Restate Reason
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.restate_reason.labels = {
   ["R"] = "Restate Reason: Refresh Of Display (R)",
@@ -2240,7 +2423,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.restate_reason.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.restate_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.restate_reason.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.restate_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.restate_reason, range, value, display)
@@ -2254,6 +2437,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.secondary_order_reference_number_
 -- Size: Secondary Order Reference Number Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.secondary_order_reference_number_value.size = 8
 
+-- Parse: Secondary Order Reference Number Value
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.secondary_order_reference_number_value.parse = TvbRange.uint64
+
 -- Display: Secondary Order Reference Number Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.secondary_order_reference_number_value.display = function(value)
   return "Secondary Order Reference Number Value: "..value
@@ -2263,7 +2449,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.secondary_order_reference_number_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.secondary_order_reference_number_value.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.secondary_order_reference_number_value.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.secondary_order_reference_number_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.secondary_order_reference_number_value, range, value, display)
@@ -2276,6 +2462,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.sequenced_message_type.size = 1
+
+-- Parse: Sequenced Message Type
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.sequenced_message_type.parse = TvbRange.string
 
 -- Display: Sequenced Message Type
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.sequenced_message_type.labels = {
@@ -2306,7 +2495,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.sequenced_message_type.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.sequenced_message_type, range, value, display)
@@ -2319,6 +2508,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.server_packet_type = {}
 
 -- Size: Server Packet Type
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.server_packet_type.size = 1
+
+-- Parse: Server Packet Type
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.server_packet_type.parse = TvbRange.string
 
 -- Display: Server Packet Type
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.server_packet_type.labels = {
@@ -2338,7 +2530,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.server_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.server_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.server_packet_type.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.server_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.server_packet_type, range, value, display)
@@ -2351,6 +2543,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.status = {}
 
 -- Size: Status
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.status.size = 1
+
+-- Parse: Status
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.status.parse = TvbRange.string
 
 -- Display: Status
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.status.labels = {
@@ -2366,7 +2561,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.status.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.status.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.status, range, value, display)
@@ -2379,6 +2574,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.stp_action_value = {}
 
 -- Size: Stp Action Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.stp_action_value.size = 1
+
+-- Parse: Stp Action Value
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.stp_action_value.parse = TvbRange.string
 
 -- Display: Stp Action Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.stp_action_value.labels = {
@@ -2396,7 +2594,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.stp_action_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.stp_action_value.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.stp_action_value.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.stp_action_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.stp_action_value, range, value, display)
@@ -2409,6 +2607,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.stp_level_value = {}
 
 -- Size: Stp Level Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.stp_level_value.size = 1
+
+-- Parse: Stp Level Value
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.stp_level_value.parse = TvbRange.string
 
 -- Display: Stp Level Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.stp_level_value.labels = {
@@ -2425,7 +2626,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.stp_level_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.stp_level_value.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.stp_level_value.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.stp_level_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.stp_level_value, range, value, display)
@@ -2462,6 +2663,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.tag = {}
 -- Size: Tag
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.tag.size = 1
 
+-- Parse: Tag
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.tag.parse = TvbRange.uint
+
 -- Display: Tag
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.tag.display = function(value)
   return "Tag: "..value
@@ -2471,7 +2675,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.tag.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.tag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.tag.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.tag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.tag, range, value, display)
@@ -2484,6 +2688,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.target_strategy_value = {}
 
 -- Size: Target Strategy Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.target_strategy_value.size = 1
+
+-- Parse: Target Strategy Value
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.target_strategy_value.parse = TvbRange.string
 
 -- Display: Target Strategy Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.target_strategy_value.labels = {
@@ -2501,7 +2708,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.target_strategy_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.target_strategy_value.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.target_strategy_value.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.target_strategy_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.target_strategy_value, range, value, display)
@@ -2514,6 +2721,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.time_in_force_value = {}
 
 -- Size: Time In Force Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.time_in_force_value.size = 1
+
+-- Parse: Time In Force Value
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.time_in_force_value.parse = TvbRange.string
 
 -- Display: Time In Force Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.time_in_force_value.labels = {
@@ -2532,7 +2742,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.time_in_force_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.time_in_force_value.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.time_in_force_value.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.time_in_force_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.time_in_force_value, range, value, display)
@@ -2545,6 +2755,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.timestamp = {}
 
 -- Size: Timestamp
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.timestamp.size = 8
+
+-- Parse: Timestamp
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.timestamp.parse = TvbRange.uint64
 
 -- Display: Timestamp
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.timestamp.display = function(value, buffer, offset, packet, parent)
@@ -2579,7 +2792,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.timestamp.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.timestamp.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.timestamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.timestamp, range, value, display)
@@ -2592,6 +2805,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.trading_at_closing_price_value = 
 
 -- Size: Trading At Closing Price Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.trading_at_closing_price_value.size = 1
+
+-- Parse: Trading At Closing Price Value
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.trading_at_closing_price_value.parse = TvbRange.string
 
 -- Display: Trading At Closing Price Value
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.trading_at_closing_price_value.labels = {
@@ -2607,7 +2823,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.trading_at_closing_price_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.trading_at_closing_price_value.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.trading_at_closing_price_value.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.trading_at_closing_price_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.trading_at_closing_price_value, range, value, display)
@@ -2620,6 +2836,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.trading_mode = {}
 
 -- Size: Trading Mode
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.trading_mode.size = 1
+
+-- Parse: Trading Mode
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.trading_mode.parse = TvbRange.string
 
 -- Display: Trading Mode
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.trading_mode.labels = {
@@ -2641,7 +2860,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.trading_mode.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.trading_mode.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.trading_mode.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.trading_mode.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.trading_mode, range, value, display)
@@ -2654,6 +2873,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.transaction_category = {}
 
 -- Size: Transaction Category
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.transaction_category.size = 1
+
+-- Parse: Transaction Category
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.transaction_category.parse = TvbRange.string
 
 -- Display: Transaction Category
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.transaction_category.labels = {
@@ -2669,7 +2891,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.transaction_category.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.transaction_category.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.transaction_category.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.transaction_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.transaction_category, range, value, display)
@@ -2682,6 +2904,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.transaction_type_algo_indicator =
 
 -- Size: Transaction Type Algo Indicator
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.transaction_type_algo_indicator.size = 1
+
+-- Parse: Transaction Type Algo Indicator
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.transaction_type_algo_indicator.parse = TvbRange.string
 
 -- Display: Transaction Type Algo Indicator
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.transaction_type_algo_indicator.labels = {
@@ -2697,7 +2922,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.transaction_type_algo_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.transaction_type_algo_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.transaction_type_algo_indicator.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.transaction_type_algo_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.transaction_type_algo_indicator, range, value, display)
@@ -2710,6 +2935,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.transaction_type_benchmark_or_ref
 
 -- Size: Transaction Type Benchmark Or Reference Price Indicator
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.transaction_type_benchmark_or_reference_price_indicator.size = 1
+
+-- Parse: Transaction Type Benchmark Or Reference Price Indicator
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.transaction_type_benchmark_or_reference_price_indicator.parse = TvbRange.string
 
 -- Display: Transaction Type Benchmark Or Reference Price Indicator
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.transaction_type_benchmark_or_reference_price_indicator.labels = {
@@ -2726,7 +2954,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.transaction_type_benchmark_or_reference_price_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.transaction_type_benchmark_or_reference_price_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.transaction_type_benchmark_or_reference_price_indicator.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.transaction_type_benchmark_or_reference_price_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.transaction_type_benchmark_or_reference_price_indicator, range, value, display)
@@ -2739,6 +2967,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.unsequenced_message_type.size = 1
+
+-- Parse: Unsequenced Message Type
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.unsequenced_message_type.parse = TvbRange.string
 
 -- Display: Unsequenced Message Type
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.unsequenced_message_type.labels = {
@@ -2757,7 +2988,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.unsequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.unsequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.unsequenced_message_type.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.unsequenced_message_type, range, value, display)
@@ -2794,6 +3025,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.user_ref_num = {}
 -- Size: User Ref Num
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.user_ref_num.size = 4
 
+-- Parse: User Ref Num
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.user_ref_num.parse = TvbRange.uint
+
 -- Display: User Ref Num
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.user_ref_num.display = function(value)
   return "User Ref Num: "..value
@@ -2803,7 +3037,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.user_ref_num.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_orderentry_ouch_v5_02_11.user_ref_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.user_ref_num.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.user_ref_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.user_ref_num, range, value, display)
@@ -4923,6 +5157,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.liquidity_attributes = {}
 -- Size: Liquidity Attributes
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.liquidity_attributes.size = 1
 
+-- Parse: Liquidity Attributes
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.liquidity_attributes.parse = TvbRange.le_uint
+
 -- Display: Liquidity Attributes
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.liquidity_attributes.display = function(range, value, packet, parent)
   local flags = {}
@@ -4966,7 +5203,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.liquidity_attributes.dissect = function(buffer, offset, packet, parent)
   local size = nasdaq_nordicequities_orderentry_ouch_v5_02_11.liquidity_attributes.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.liquidity_attributes.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.liquidity_attributes.display(range, value, packet, parent)
   local element = parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.liquidity_attributes, range, display)
 
@@ -5323,6 +5560,9 @@ nasdaq_nordicequities_orderentry_ouch_v5_02_11.party_role_qualifier = {}
 -- Size: Party Role Qualifier
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.party_role_qualifier.size = 1
 
+-- Parse: Party Role Qualifier
+nasdaq_nordicequities_orderentry_ouch_v5_02_11.party_role_qualifier.parse = TvbRange.le_uint
+
 -- Display: Party Role Qualifier
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.party_role_qualifier.display = function(range, value, packet, parent)
   local flags = {}
@@ -5357,7 +5597,7 @@ end
 nasdaq_nordicequities_orderentry_ouch_v5_02_11.party_role_qualifier.dissect = function(buffer, offset, packet, parent)
   local size = nasdaq_nordicequities_orderentry_ouch_v5_02_11.party_role_qualifier.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = nasdaq_nordicequities_orderentry_ouch_v5_02_11.party_role_qualifier.parse(range)
   local display = nasdaq_nordicequities_orderentry_ouch_v5_02_11.party_role_qualifier.display(range, value, packet, parent)
   local element = parent:add(omi_nasdaq_nordicequities_orderentry_ouch_v5_02_11.fields.party_role_qualifier, range, display)
 

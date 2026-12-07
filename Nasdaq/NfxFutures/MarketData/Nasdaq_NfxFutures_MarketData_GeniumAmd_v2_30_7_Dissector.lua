@@ -232,6 +232,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.block_lot_size = {}
 -- Size: Block Lot Size
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.block_lot_size.size = 4
 
+-- Parse: Block Lot Size
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.block_lot_size.parse = TvbRange.uint
+
 -- Display: Block Lot Size
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.block_lot_size.display = function(value)
   return "Block Lot Size: "..value
@@ -241,7 +244,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.block_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.block_lot_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.block_lot_size.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.block_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.block_lot_size, range, value, display)
@@ -255,6 +258,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.combination_order_book_id = {}
 -- Size: Combination Order Book Id
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.combination_order_book_id.size = 4
 
+-- Parse: Combination Order Book Id
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.combination_order_book_id.parse = TvbRange.uint
+
 -- Display: Combination Order Book Id
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.combination_order_book_id.display = function(value)
   return "Combination Order Book Id: "..value
@@ -264,7 +270,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.combination_order_book_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.combination_order_book_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.combination_order_book_id.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.combination_order_book_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.combination_order_book_id, range, value, display)
@@ -278,6 +284,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.combo_group_id = {}
 -- Size: Combo Group Id
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.combo_group_id.size = 4
 
+-- Parse: Combo Group Id
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.combo_group_id.parse = TvbRange.uint
+
 -- Display: Combo Group Id
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.combo_group_id.display = function(value)
   return "Combo Group Id: "..value
@@ -287,7 +296,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.combo_group_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.combo_group_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.combo_group_id.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.combo_group_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.combo_group_id, range, value, display)
@@ -300,6 +309,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.event_code = {}
 
 -- Size: Event Code
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.event_code.size = 1
+
+-- Parse: Event Code
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.event_code.parse = TvbRange.string
 
 -- Display: Event Code
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.event_code.labels = {
@@ -315,7 +327,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.event_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.event_code.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.event_code, range, value, display)
@@ -329,6 +341,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.expiration_date = {}
 -- Size: Expiration Date
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.expiration_date.size = 4
 
+-- Parse: Expiration Date
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.expiration_date.parse = TvbRange.uint
+
 -- Display: Expiration Date
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.expiration_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -341,7 +356,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.expiration_date.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.expiration_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.expiration_date.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.expiration_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.expiration_date, range, value, display)
@@ -354,6 +369,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.financial_product = {}
 
 -- Size: Financial Product
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.financial_product.size = 1
+
+-- Parse: Financial Product
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.financial_product.parse = TvbRange.uint
 
 -- Display: Financial Product
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.financial_product.labels = {
@@ -383,7 +401,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.financial_product.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.financial_product.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.financial_product.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.financial_product.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.financial_product, range, value, display)
@@ -420,6 +438,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_delta = {}
 -- Size: Leg Delta
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_delta.size = 4
 
+-- Parse: Leg Delta
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_delta.parse = TvbRange.uint
+
 -- Display: Leg Delta
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_delta.display = function(value)
   return "Leg Delta: "..value
@@ -429,7 +450,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_delta.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_delta.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_delta.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_delta.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.leg_delta, range, value, display)
@@ -443,6 +464,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_order_book_id = {}
 -- Size: Leg Order Book Id
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_order_book_id.size = 4
 
+-- Parse: Leg Order Book Id
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_order_book_id.parse = TvbRange.uint
+
 -- Display: Leg Order Book Id
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_order_book_id.display = function(value)
   return "Leg Order Book Id: "..value
@@ -452,7 +476,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_order_book_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_order_book_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_order_book_id.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_order_book_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.leg_order_book_id, range, value, display)
@@ -466,6 +490,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_price_future = {}
 -- Size: Leg Price Future
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_price_future.size = 4
 
+-- Parse: Leg Price Future
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_price_future.parse = TvbRange.uint
+
 -- Display: Leg Price Future
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_price_future.display = function(value)
   return "Leg Price Future: "..value
@@ -475,7 +502,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_price_future.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_price_future.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_price_future.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_price_future.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.leg_price_future, range, value, display)
@@ -489,6 +516,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_quantity_future = {}
 -- Size: Leg Quantity Future
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_quantity_future.size = 4
 
+-- Parse: Leg Quantity Future
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_quantity_future.parse = TvbRange.uint
+
 -- Display: Leg Quantity Future
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_quantity_future.display = function(value)
   return "Leg Quantity Future: "..value
@@ -498,7 +528,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_quantity_future.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_quantity_future.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_quantity_future.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_quantity_future.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.leg_quantity_future, range, value, display)
@@ -512,6 +542,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_ratio = {}
 -- Size: Leg Ratio
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_ratio.size = 4
 
+-- Parse: Leg Ratio
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_ratio.parse = TvbRange.uint
+
 -- Display: Leg Ratio
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_ratio.display = function(value)
   return "Leg Ratio: "..value
@@ -521,7 +554,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_ratio.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_ratio.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_ratio.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_ratio.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.leg_ratio, range, value, display)
@@ -534,6 +567,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_side = {}
 
 -- Size: Leg Side
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_side.size = 1
+
+-- Parse: Leg Side
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_side.parse = TvbRange.string
 
 -- Display: Leg Side
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_side.labels = {
@@ -549,7 +585,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_side.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_side.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.leg_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.leg_side, range, value, display)
@@ -586,6 +622,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.market_id = {}
 -- Size: Market Id
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.market_id.size = 2
 
+-- Parse: Market Id
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.market_id.parse = TvbRange.uint
+
 -- Display: Market Id
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.market_id.display = function(value)
   return "Market Id: "..value
@@ -595,7 +634,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.market_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.market_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.market_id.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.market_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.market_id, range, value, display)
@@ -609,6 +648,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.match_id = {}
 -- Size: Match Id
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.match_id.size = 8
 
+-- Parse: Match Id
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.match_id.parse = TvbRange.uint64
+
 -- Display: Match Id
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.match_id.display = function(value)
   return "Match Id: "..value
@@ -618,7 +660,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.match_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.match_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.match_id.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.match_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.match_id, range, value, display)
@@ -632,6 +674,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_count = {}
 -- Size: Message Count
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_count.size = 2
 
+-- Parse: Message Count
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_count.display = function(value)
   return "Message Count: "..value
@@ -641,7 +686,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_count.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_count.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.message_count, range, value, display)
@@ -655,6 +700,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_length = {}
 -- Size: Message Length
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_length.size = 2
 
+-- Parse: Message Length
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_length.display = function(value)
   return "Message Length: "..value
@@ -664,7 +712,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_length.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.message_length, range, value, display)
@@ -678,6 +726,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_type = {}
 -- Size: Message Type
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_type.size = 1
 
+-- Parse: Message Type
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_type.parse = TvbRange.string
+
 -- Display: Message Type
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_type.display = function(value)
   return "Message Type: "..value
@@ -687,7 +738,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_type.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.message_type, range, value, display)
@@ -701,6 +752,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.minimum_quantity_and_multiple = {
 -- Size: Minimum Quantity And Multiple
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.minimum_quantity_and_multiple.size = 4
 
+-- Parse: Minimum Quantity And Multiple
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.minimum_quantity_and_multiple.parse = TvbRange.uint
+
 -- Display: Minimum Quantity And Multiple
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.minimum_quantity_and_multiple.display = function(value)
   return "Minimum Quantity And Multiple: "..value
@@ -710,7 +764,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.minimum_quantity_and_multiple.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.minimum_quantity_and_multiple.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.minimum_quantity_and_multiple.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.minimum_quantity_and_multiple.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.minimum_quantity_and_multiple, range, value, display)
@@ -724,6 +778,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.nominal_value = {}
 -- Size: Nominal Value
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.nominal_value.size = 8
 
+-- Parse: Nominal Value
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.nominal_value.parse = TvbRange.uint64
+
 -- Display: Nominal Value
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.nominal_value.display = function(value)
   return "Nominal Value: "..value
@@ -733,7 +790,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.nominal_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.nominal_value.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.nominal_value.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.nominal_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.nominal_value, range, value, display)
@@ -747,6 +804,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_nominal_val
 -- Size: Number Of Decimals In Nominal Value
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_nominal_value.size = 2
 
+-- Parse: Number Of Decimals In Nominal Value
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_nominal_value.parse = TvbRange.uint
+
 -- Display: Number Of Decimals In Nominal Value
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_nominal_value.display = function(value)
   return "Number Of Decimals In Nominal Value: "..value
@@ -756,7 +816,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_nominal_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_nominal_value.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_nominal_value.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_nominal_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.number_of_decimals_in_nominal_value, range, value, display)
@@ -770,6 +830,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_price = {}
 -- Size: Number Of Decimals In Price
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_price.size = 2
 
+-- Parse: Number Of Decimals In Price
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_price.parse = TvbRange.uint
+
 -- Display: Number Of Decimals In Price
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_price.display = function(value)
   return "Number Of Decimals In Price: "..value
@@ -779,7 +842,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_price.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.number_of_decimals_in_price, range, value, display)
@@ -793,6 +856,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_strike_pric
 -- Size: Number Of Decimals In Strike Price
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_strike_price.size = 2
 
+-- Parse: Number Of Decimals In Strike Price
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_strike_price.parse = TvbRange.uint
+
 -- Display: Number Of Decimals In Strike Price
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_strike_price.display = function(value)
   return "Number Of Decimals In Strike Price: "..value
@@ -802,7 +868,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_strike_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_strike_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_strike_price.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_decimals_in_strike_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.number_of_decimals_in_strike_price, range, value, display)
@@ -816,6 +882,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_legs = {}
 -- Size: Number Of Legs
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_legs.size = 1
 
+-- Parse: Number Of Legs
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_legs.parse = TvbRange.uint
+
 -- Display: Number Of Legs
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_legs.display = function(value)
   return "Number Of Legs: "..value
@@ -825,7 +894,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_legs.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_legs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_legs.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.number_of_legs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.number_of_legs, range, value, display)
@@ -839,6 +908,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.odd_lot_size = {}
 -- Size: Odd Lot Size
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.odd_lot_size.size = 4
 
+-- Parse: Odd Lot Size
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.odd_lot_size.parse = TvbRange.uint
+
 -- Display: Odd Lot Size
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.odd_lot_size.display = function(value)
   return "Odd Lot Size: "..value
@@ -848,7 +920,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.odd_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.odd_lot_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.odd_lot_size.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.odd_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.odd_lot_size, range, value, display)
@@ -862,6 +934,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.open_interest = {}
 -- Size: Open Interest
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.open_interest.size = 8
 
+-- Parse: Open Interest
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.open_interest.parse = TvbRange.uint64
+
 -- Display: Open Interest
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.open_interest.display = function(value)
   return "Open Interest: "..value
@@ -871,7 +946,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.open_interest.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.open_interest.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.open_interest.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.open_interest.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.open_interest, range, value, display)
@@ -885,11 +960,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.order_book_id = {}
 -- Size: Order Book Id
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.order_book_id.size = 4
 
+-- Parse: Order Book Id
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.order_book_id.parse = TvbRange.uint
+
 -- Lookup: Order Book Id
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.order_book_id.lookup = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.order_book_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.order_book_id.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.order_book_id.display(value, buffer, offset, packet, parent)
 
   if not show.records then
@@ -939,7 +1017,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.order_book_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.order_book_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.order_book_id.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.order_book_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.order_book_id, range, value, display)
@@ -953,6 +1031,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price = {}
 -- Size: Price
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price.size = 4
 
+-- Parse: Price
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price.parse = TvbRange.int
+
 -- Display: Price
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price.display = function(value)
   return "Price: "..value
@@ -962,7 +1043,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.price, range, value, display)
@@ -976,6 +1057,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_from = {}
 -- Size: Price From
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_from.size = 4
 
+-- Parse: Price From
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_from.parse = TvbRange.int
+
 -- Display: Price From
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_from.display = function(value)
   return "Price From: "..value
@@ -985,7 +1069,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_from.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_from.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_from.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_from.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.price_from, range, value, display)
@@ -999,6 +1083,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_to = {}
 -- Size: Price To
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_to.size = 4
 
+-- Parse: Price To
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_to.parse = TvbRange.int
+
 -- Display: Price To
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_to.display = function(value)
   return "Price To: "..value
@@ -1008,7 +1095,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_to.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_to.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_to.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_to.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.price_to, range, value, display)
@@ -1021,6 +1108,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_type = {}
 
 -- Size: Price Type
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_type.size = 1
+
+-- Parse: Price Type
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_type.parse = TvbRange.string
 
 -- Display: Price Type
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_type.labels = {
@@ -1038,7 +1128,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_type.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.price_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.price_type, range, value, display)
@@ -1051,6 +1141,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.put_or_call = {}
 
 -- Size: Put Or Call
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.put_or_call.size = 1
+
+-- Parse: Put Or Call
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.put_or_call.parse = TvbRange.uint
 
 -- Display: Put Or Call
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.put_or_call.labels = {
@@ -1066,7 +1159,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.put_or_call.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.put_or_call.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.put_or_call.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.put_or_call.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.put_or_call, range, value, display)
@@ -1103,6 +1196,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.round_lot_size = {}
 -- Size: Round Lot Size
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.round_lot_size.size = 4
 
+-- Parse: Round Lot Size
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.round_lot_size.parse = TvbRange.uint
+
 -- Display: Round Lot Size
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.round_lot_size.display = function(value)
   return "Round Lot Size: "..value
@@ -1112,7 +1208,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.round_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.round_lot_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.round_lot_size.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.round_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.round_lot_size, range, value, display)
@@ -1126,6 +1222,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.second = {}
 -- Size: Second
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.second.size = 4
 
+-- Parse: Second
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.second.parse = TvbRange.uint
+
 -- Display: Second
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.second.display = function(value)
   return "Second: "..value
@@ -1135,7 +1234,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.second.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.second.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.second.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.second.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.second, range, value, display)
@@ -1172,6 +1271,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.sequence_number = {}
 -- Size: Sequence Number
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.sequence_number.size = 8
 
+-- Parse: Sequence Number
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.sequence_number.parse = TvbRange.uint64
+
 -- Display: Sequence Number
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1181,7 +1283,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.sequence_number.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.sequence_number, range, value, display)
@@ -1257,6 +1359,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.strategy_subtype = {}
 -- Size: Strategy Subtype
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.strategy_subtype.size = 1
 
+-- Parse: Strategy Subtype
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.strategy_subtype.parse = TvbRange.uint
+
 -- Display: Strategy Subtype
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.strategy_subtype.labels = {
   [0] = "Strategy Subtype: Not Applicable (0)",
@@ -1271,7 +1376,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.strategy_subtype.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.strategy_subtype.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.strategy_subtype.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.strategy_subtype.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.strategy_subtype, range, value, display)
@@ -1285,6 +1390,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.strike_price = {}
 -- Size: Strike Price
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.strike_price.size = 4
 
+-- Parse: Strike Price
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.strike_price.parse = TvbRange.int
+
 -- Display: Strike Price
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.strike_price.display = function(value)
   return "Strike Price: "..value
@@ -1294,7 +1402,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.strike_price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.strike_price.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.strike_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.strike_price, range, value, display)
@@ -1331,6 +1439,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.tick_size = {}
 -- Size: Tick Size
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.tick_size.size = 8
 
+-- Parse: Tick Size
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.tick_size.parse = TvbRange.int64
+
 -- Display: Tick Size
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.tick_size.display = function(value)
   return "Tick Size: "..value
@@ -1340,7 +1451,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.tick_size.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.tick_size.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.tick_size.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.tick_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.tick_size, range, value, display)
@@ -1354,11 +1465,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_agreement = {}
 -- Size: Time Of Trade Agreement
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_agreement.size = 8
 
+-- Parse: Time Of Trade Agreement
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_agreement.parse = TvbRange.uint64
+
 -- Dissect: Time Of Trade Agreement
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_agreement.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_agreement.size
   local range = buffer(offset, length)
-  local packed = range:uint64()
+  local packed = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_agreement.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.time_of_trade_agreement_utc
@@ -1400,11 +1514,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_dissemination = {}
 -- Size: Time Of Trade Dissemination
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_dissemination.size = 8
 
+-- Parse: Time Of Trade Dissemination
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_dissemination.parse = TvbRange.uint64
+
 -- Dissect: Time Of Trade Dissemination
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_dissemination.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_dissemination.size
   local range = buffer(offset, length)
-  local packed = range:uint64()
+  local packed = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_dissemination.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.time_of_trade_dissemination_utc
@@ -1446,11 +1563,14 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_execution = {}
 -- Size: Time Of Trade Execution
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_execution.size = 8
 
+-- Parse: Time Of Trade Execution
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_execution.parse = TvbRange.uint64
+
 -- Dissect: Time Of Trade Execution
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_execution.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_execution.size
   local range = buffer(offset, length)
-  local packed = range:uint64()
+  local packed = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.time_of_trade_execution.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.time_of_trade_execution_utc
@@ -1492,6 +1612,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.timestamp_nanoseconds = {}
 -- Size: Timestamp Nanoseconds
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.timestamp_nanoseconds.size = 4
 
+-- Parse: Timestamp Nanoseconds
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.timestamp_nanoseconds.parse = TvbRange.uint
+
 -- Display: Timestamp Nanoseconds
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.timestamp_nanoseconds.display = function(value)
   return "Timestamp Nanoseconds: "..value
@@ -1501,7 +1624,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.timestamp_nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.timestamp_nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.timestamp_nanoseconds.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.timestamp_nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.timestamp_nanoseconds, range, value, display)
@@ -1515,6 +1638,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.trade_price = {}
 -- Size: Trade Price
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.trade_price.size = 4
 
+-- Parse: Trade Price
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.trade_price.parse = TvbRange.int
+
 -- Display: Trade Price
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.trade_price.display = function(value)
   return "Trade Price: "..value
@@ -1524,7 +1650,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.trade_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.trade_price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.trade_price.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.trade_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.trade_price, range, value, display)
@@ -1537,6 +1663,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.trade_type = {}
 
 -- Size: Trade Type
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.trade_type.size = 2
+
+-- Parse: Trade Type
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.trade_type.parse = TvbRange.uint
 
 -- Display: Trade Type
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.trade_type.labels = {
@@ -1554,7 +1683,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.trade_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.trade_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.trade_type.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.trade_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.trade_type, range, value, display)
@@ -1568,6 +1697,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.traded_quantity = {}
 -- Size: Traded Quantity
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.traded_quantity.size = 8
 
+-- Parse: Traded Quantity
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.traded_quantity.parse = TvbRange.uint64
+
 -- Display: Traded Quantity
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.traded_quantity.display = function(value)
   return "Traded Quantity: "..value
@@ -1577,7 +1709,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.traded_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.traded_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.traded_quantity.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.traded_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.traded_quantity, range, value, display)
@@ -1614,6 +1746,9 @@ nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.underlying_order_book_id = {}
 -- Size: Underlying Order Book Id
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.underlying_order_book_id.size = 4
 
+-- Parse: Underlying Order Book Id
+nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.underlying_order_book_id.parse = TvbRange.uint
+
 -- Display: Underlying Order Book Id
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.underlying_order_book_id.display = function(value)
   return "Underlying Order Book Id: "..value
@@ -1623,7 +1758,7 @@ end
 nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.underlying_order_book_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.underlying_order_book_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.underlying_order_book_id.parse(range)
   local display = nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.underlying_order_book_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nfxfutures_marketdata_geniumamd_v2_30_7.fields.underlying_order_book_id, range, value, display)

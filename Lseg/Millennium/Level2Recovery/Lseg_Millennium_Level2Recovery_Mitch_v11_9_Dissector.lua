@@ -85,11 +85,11 @@ omi_lseg_millennium_level2recovery_mitch_v11_9.fields.timestamp = ProtoField.new
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_lseg_millennium_level2recovery_mitch_v11_9.experts.undecoded = ProtoExpert.new("omi.lseg.millennium.level2recovery.mitch.v11.9.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_lseg_millennium_level2recovery_mitch_v11_9.experts.trailing_bytes = ProtoExpert.new("omi.lseg.millennium.level2recovery.mitch.v11.9.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_lseg_millennium_level2recovery_mitch_v11_9.experts.length_too_small = ProtoExpert.new("omi.lseg.millennium.level2recovery.mitch.v11.9.lengthtoosmall", "Length too small to reach the end of its Unit Header", expert.group.MALFORMED, expert.severity.ERROR)
-omi_lseg_millennium_level2recovery_mitch_v11_9.experts.message_length_too_small = ProtoExpert.new("omi.lseg.millennium.level2recovery.mitch.v11.9.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
-omi_lseg_millennium_level2recovery_mitch_v11_9.experts.uncounted = ProtoExpert.new("omi.lseg.millennium.level2recovery.mitch.v11.9.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
+omi_lseg_millennium_level2recovery_mitch_v11_9.experts.undecoded = ProtoExpert.new("lseg.millennium.level2recovery.mitch.v11.9.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_lseg_millennium_level2recovery_mitch_v11_9.experts.trailing_bytes = ProtoExpert.new("lseg.millennium.level2recovery.mitch.v11.9.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_lseg_millennium_level2recovery_mitch_v11_9.experts.length_too_small = ProtoExpert.new("lseg.millennium.level2recovery.mitch.v11.9.lengthtoosmall", "Length too small to reach the end of its Unit Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_lseg_millennium_level2recovery_mitch_v11_9.experts.message_length_too_small = ProtoExpert.new("lseg.millennium.level2recovery.mitch.v11.9.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_lseg_millennium_level2recovery_mitch_v11_9.experts.uncounted = ProtoExpert.new("lseg.millennium.level2recovery.mitch.v11.9.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Lseg Millennium Level2Recovery Mitch 11.9 Formatting
@@ -241,6 +241,9 @@ lseg_millennium_level2recovery_mitch_v11_9.book_type = {}
 -- Size: Book Type
 lseg_millennium_level2recovery_mitch_v11_9.book_type.size = 1
 
+-- Parse: Book Type
+lseg_millennium_level2recovery_mitch_v11_9.book_type.parse = TvbRange.uint
+
 -- Display: Book Type
 lseg_millennium_level2recovery_mitch_v11_9.book_type.labels = {
   [1] = "Book Type: On Book (1)",
@@ -256,7 +259,7 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.book_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_level2recovery_mitch_v11_9.book_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_level2recovery_mitch_v11_9.book_type.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.book_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.book_type, range, value, display)
@@ -270,6 +273,9 @@ lseg_millennium_level2recovery_mitch_v11_9.instrument_id = {}
 -- Size: Instrument Id
 lseg_millennium_level2recovery_mitch_v11_9.instrument_id.size = 4
 
+-- Parse: Instrument Id
+lseg_millennium_level2recovery_mitch_v11_9.instrument_id.parse = TvbRange.le_uint
+
 -- Display: Instrument Id
 lseg_millennium_level2recovery_mitch_v11_9.instrument_id.display = function(value)
   return "Instrument Id: "..value
@@ -279,7 +285,7 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_level2recovery_mitch_v11_9.instrument_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_millennium_level2recovery_mitch_v11_9.instrument_id.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.instrument_id, range, value, display)
@@ -293,6 +299,9 @@ lseg_millennium_level2recovery_mitch_v11_9.length = {}
 -- Size: Length
 lseg_millennium_level2recovery_mitch_v11_9.length.size = 2
 
+-- Parse: Length
+lseg_millennium_level2recovery_mitch_v11_9.length.parse = TvbRange.le_uint
+
 -- Display: Length
 lseg_millennium_level2recovery_mitch_v11_9.length.display = function(value)
   return "Length: "..value
@@ -302,7 +311,7 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.length.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_level2recovery_mitch_v11_9.length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_millennium_level2recovery_mitch_v11_9.length.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.length, range, value, display)
@@ -315,6 +324,9 @@ lseg_millennium_level2recovery_mitch_v11_9.login_status = {}
 
 -- Size: Login Status
 lseg_millennium_level2recovery_mitch_v11_9.login_status.size = 1
+
+-- Parse: Login Status
+lseg_millennium_level2recovery_mitch_v11_9.login_status.parse = TvbRange.string
 
 -- Display: Login Status
 lseg_millennium_level2recovery_mitch_v11_9.login_status.labels = {
@@ -334,7 +346,7 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.login_status.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_level2recovery_mitch_v11_9.login_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lseg_millennium_level2recovery_mitch_v11_9.login_status.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.login_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.login_status, range, value, display)
@@ -348,6 +360,9 @@ lseg_millennium_level2recovery_mitch_v11_9.market_data_group = {}
 -- Size: Market Data Group
 lseg_millennium_level2recovery_mitch_v11_9.market_data_group.size = 1
 
+-- Parse: Market Data Group
+lseg_millennium_level2recovery_mitch_v11_9.market_data_group.parse = TvbRange.string
+
 -- Display: Market Data Group
 lseg_millennium_level2recovery_mitch_v11_9.market_data_group.display = function(value)
   return "Market Data Group: "..value
@@ -357,7 +372,7 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.market_data_group.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_level2recovery_mitch_v11_9.market_data_group.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lseg_millennium_level2recovery_mitch_v11_9.market_data_group.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.market_data_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.market_data_group, range, value, display)
@@ -371,6 +386,9 @@ lseg_millennium_level2recovery_mitch_v11_9.message_count = {}
 -- Size: Message Count
 lseg_millennium_level2recovery_mitch_v11_9.message_count.size = 1
 
+-- Parse: Message Count
+lseg_millennium_level2recovery_mitch_v11_9.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 lseg_millennium_level2recovery_mitch_v11_9.message_count.display = function(value)
   return "Message Count: "..value
@@ -380,7 +398,7 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.message_count.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_level2recovery_mitch_v11_9.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_level2recovery_mitch_v11_9.message_count.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.message_count, range, value, display)
@@ -394,6 +412,9 @@ lseg_millennium_level2recovery_mitch_v11_9.message_length = {}
 -- Size: Message Length
 lseg_millennium_level2recovery_mitch_v11_9.message_length.size = 1
 
+-- Parse: Message Length
+lseg_millennium_level2recovery_mitch_v11_9.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 lseg_millennium_level2recovery_mitch_v11_9.message_length.display = function(value)
   return "Message Length: "..value
@@ -403,7 +424,7 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.message_length.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_level2recovery_mitch_v11_9.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_level2recovery_mitch_v11_9.message_length.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.message_length, range, value, display)
@@ -416,6 +437,9 @@ lseg_millennium_level2recovery_mitch_v11_9.message_type = {}
 
 -- Size: Message Type
 lseg_millennium_level2recovery_mitch_v11_9.message_type.size = 1
+
+-- Parse: Message Type
+lseg_millennium_level2recovery_mitch_v11_9.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 lseg_millennium_level2recovery_mitch_v11_9.message_type.display = function(value)
@@ -457,7 +481,7 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.message_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_level2recovery_mitch_v11_9.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_level2recovery_mitch_v11_9.message_type.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.message_type, range, value, display)
@@ -471,6 +495,9 @@ lseg_millennium_level2recovery_mitch_v11_9.nanosecond = {}
 -- Size: Nanosecond
 lseg_millennium_level2recovery_mitch_v11_9.nanosecond.size = 4
 
+-- Parse: Nanosecond
+lseg_millennium_level2recovery_mitch_v11_9.nanosecond.parse = TvbRange.le_uint
+
 -- Display: Nanosecond
 lseg_millennium_level2recovery_mitch_v11_9.nanosecond.display = function(value)
   return "Nanosecond: "..value
@@ -480,7 +507,7 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.nanosecond.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_level2recovery_mitch_v11_9.nanosecond.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_millennium_level2recovery_mitch_v11_9.nanosecond.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.nanosecond.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.nanosecond, range, value, display)
@@ -494,6 +521,9 @@ lseg_millennium_level2recovery_mitch_v11_9.new_end_time = {}
 -- Size: New End Time
 lseg_millennium_level2recovery_mitch_v11_9.new_end_time.size = 8
 
+-- Parse: New End Time
+lseg_millennium_level2recovery_mitch_v11_9.new_end_time.parse = TvbRange.string
+
 -- Display: New End Time
 lseg_millennium_level2recovery_mitch_v11_9.new_end_time.display = function(value)
   return "New End Time: "..value
@@ -503,7 +533,7 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.new_end_time.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_level2recovery_mitch_v11_9.new_end_time.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lseg_millennium_level2recovery_mitch_v11_9.new_end_time.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.new_end_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.new_end_time, range, value, display)
@@ -517,6 +547,9 @@ lseg_millennium_level2recovery_mitch_v11_9.order_count = {}
 -- Size: Order Count
 lseg_millennium_level2recovery_mitch_v11_9.order_count.size = 4
 
+-- Parse: Order Count
+lseg_millennium_level2recovery_mitch_v11_9.order_count.parse = TvbRange.le_uint
+
 -- Display: Order Count
 lseg_millennium_level2recovery_mitch_v11_9.order_count.display = function(value)
   return "Order Count: "..value
@@ -526,7 +559,7 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.order_count.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_level2recovery_mitch_v11_9.order_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_millennium_level2recovery_mitch_v11_9.order_count.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.order_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.order_count, range, value, display)
@@ -540,6 +573,9 @@ lseg_millennium_level2recovery_mitch_v11_9.order_id = {}
 -- Size: Order Id
 lseg_millennium_level2recovery_mitch_v11_9.order_id.size = 8
 
+-- Parse: Order Id
+lseg_millennium_level2recovery_mitch_v11_9.order_id.parse = TvbRange.le_uint64
+
 -- Display: Order Id
 lseg_millennium_level2recovery_mitch_v11_9.order_id.display = function(value)
   return "Order Id: "..value
@@ -549,7 +585,7 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.order_id.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_level2recovery_mitch_v11_9.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lseg_millennium_level2recovery_mitch_v11_9.order_id.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.order_id, range, value, display)
@@ -586,6 +622,9 @@ lseg_millennium_level2recovery_mitch_v11_9.price = {}
 -- Size: Price
 lseg_millennium_level2recovery_mitch_v11_9.price.size = 8
 
+-- Parse: Price
+lseg_millennium_level2recovery_mitch_v11_9.price.parse = TvbRange.le_int64
+
 -- Display: Price
 lseg_millennium_level2recovery_mitch_v11_9.price.display = function(value)
   return "Price: "..value
@@ -600,7 +639,7 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.price.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_level2recovery_mitch_v11_9.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = lseg_millennium_level2recovery_mitch_v11_9.price.parse(range)
   local value = lseg_millennium_level2recovery_mitch_v11_9.price.translate(raw)
   local display = lseg_millennium_level2recovery_mitch_v11_9.price.display(value, buffer, offset, packet, parent)
 
@@ -615,6 +654,9 @@ lseg_millennium_level2recovery_mitch_v11_9.quantity = {}
 -- Size: Quantity
 lseg_millennium_level2recovery_mitch_v11_9.quantity.size = 4
 
+-- Parse: Quantity
+lseg_millennium_level2recovery_mitch_v11_9.quantity.parse = TvbRange.le_uint
+
 -- Display: Quantity
 lseg_millennium_level2recovery_mitch_v11_9.quantity.display = function(value)
   return "Quantity: "..value
@@ -624,7 +666,7 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.quantity.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_level2recovery_mitch_v11_9.quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_millennium_level2recovery_mitch_v11_9.quantity.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.quantity, range, value, display)
@@ -661,6 +703,9 @@ lseg_millennium_level2recovery_mitch_v11_9.reserved_10 = {}
 -- Size: Reserved 10
 lseg_millennium_level2recovery_mitch_v11_9.reserved_10.size = 10
 
+-- Parse: Reserved 10
+lseg_millennium_level2recovery_mitch_v11_9.reserved_10.parse = TvbRange.bytes
+
 -- Display: Reserved 10
 lseg_millennium_level2recovery_mitch_v11_9.reserved_10.display = function(value)
   return "Reserved 10: "..value
@@ -670,7 +715,7 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.reserved_10.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_level2recovery_mitch_v11_9.reserved_10.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_millennium_level2recovery_mitch_v11_9.reserved_10.parse(range):tohex(false, " ")
   local display = lseg_millennium_level2recovery_mitch_v11_9.reserved_10.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.reserved_10, range, range:raw(), display)
@@ -684,6 +729,9 @@ lseg_millennium_level2recovery_mitch_v11_9.reserved_a = {}
 -- Size: Reserved A
 lseg_millennium_level2recovery_mitch_v11_9.reserved_a.size = 1
 
+-- Parse: Reserved A
+lseg_millennium_level2recovery_mitch_v11_9.reserved_a.parse = TvbRange.bytes
+
 -- Display: Reserved A
 lseg_millennium_level2recovery_mitch_v11_9.reserved_a.display = function(value)
   return "Reserved A: "..value
@@ -693,7 +741,7 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.reserved_a.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_level2recovery_mitch_v11_9.reserved_a.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_millennium_level2recovery_mitch_v11_9.reserved_a.parse(range):tohex(false, " ")
   local display = lseg_millennium_level2recovery_mitch_v11_9.reserved_a.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.reserved_a, range, range:raw(), display)
@@ -707,6 +755,9 @@ lseg_millennium_level2recovery_mitch_v11_9.reserved_b = {}
 -- Size: Reserved B
 lseg_millennium_level2recovery_mitch_v11_9.reserved_b.size = 1
 
+-- Parse: Reserved B
+lseg_millennium_level2recovery_mitch_v11_9.reserved_b.parse = TvbRange.bytes
+
 -- Display: Reserved B
 lseg_millennium_level2recovery_mitch_v11_9.reserved_b.display = function(value)
   return "Reserved B: "..value
@@ -716,7 +767,7 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.reserved_b.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_level2recovery_mitch_v11_9.reserved_b.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_millennium_level2recovery_mitch_v11_9.reserved_b.parse(range):tohex(false, " ")
   local display = lseg_millennium_level2recovery_mitch_v11_9.reserved_b.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.reserved_b, range, range:raw(), display)
@@ -729,6 +780,9 @@ lseg_millennium_level2recovery_mitch_v11_9.seconds = {}
 
 -- Size: Seconds
 lseg_millennium_level2recovery_mitch_v11_9.seconds.size = 4
+
+-- Parse: Seconds
+lseg_millennium_level2recovery_mitch_v11_9.seconds.parse = TvbRange.le_uint
 
 -- Store: Seconds
 lseg_millennium_level2recovery_mitch_v11_9.seconds.current = nil
@@ -749,7 +803,7 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.seconds.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_level2recovery_mitch_v11_9.seconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_millennium_level2recovery_mitch_v11_9.seconds.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.seconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.seconds, range, value, display)
@@ -796,6 +850,9 @@ lseg_millennium_level2recovery_mitch_v11_9.sequence_number = {}
 -- Size: Sequence Number
 lseg_millennium_level2recovery_mitch_v11_9.sequence_number.size = 4
 
+-- Parse: Sequence Number
+lseg_millennium_level2recovery_mitch_v11_9.sequence_number.parse = TvbRange.le_uint
+
 -- Display: Sequence Number
 lseg_millennium_level2recovery_mitch_v11_9.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -805,7 +862,7 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_level2recovery_mitch_v11_9.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_millennium_level2recovery_mitch_v11_9.sequence_number.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.sequence_number, range, value, display)
@@ -818,6 +875,9 @@ lseg_millennium_level2recovery_mitch_v11_9.session_change_reason = {}
 
 -- Size: Session Change Reason
 lseg_millennium_level2recovery_mitch_v11_9.session_change_reason.size = 1
+
+-- Parse: Session Change Reason
+lseg_millennium_level2recovery_mitch_v11_9.session_change_reason.parse = TvbRange.uint
 
 -- Display: Session Change Reason
 lseg_millennium_level2recovery_mitch_v11_9.session_change_reason.labels = {
@@ -837,7 +897,7 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.session_change_reason.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_level2recovery_mitch_v11_9.session_change_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_level2recovery_mitch_v11_9.session_change_reason.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.session_change_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.session_change_reason, range, value, display)
@@ -850,6 +910,9 @@ lseg_millennium_level2recovery_mitch_v11_9.side = {}
 
 -- Size: Side
 lseg_millennium_level2recovery_mitch_v11_9.side.size = 1
+
+-- Parse: Side
+lseg_millennium_level2recovery_mitch_v11_9.side.parse = TvbRange.string
 
 -- Display: Side
 lseg_millennium_level2recovery_mitch_v11_9.side.labels = {
@@ -865,7 +928,7 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.side.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_level2recovery_mitch_v11_9.side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lseg_millennium_level2recovery_mitch_v11_9.side.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.side, range, value, display)
@@ -878,6 +941,9 @@ lseg_millennium_level2recovery_mitch_v11_9.snapshot_status = {}
 
 -- Size: Snapshot Status
 lseg_millennium_level2recovery_mitch_v11_9.snapshot_status.size = 1
+
+-- Parse: Snapshot Status
+lseg_millennium_level2recovery_mitch_v11_9.snapshot_status.parse = TvbRange.string
 
 -- Display: Snapshot Status
 lseg_millennium_level2recovery_mitch_v11_9.snapshot_status.labels = {
@@ -899,7 +965,7 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.snapshot_status.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_level2recovery_mitch_v11_9.snapshot_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lseg_millennium_level2recovery_mitch_v11_9.snapshot_status.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.snapshot_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.snapshot_status, range, value, display)
@@ -912,6 +978,9 @@ lseg_millennium_level2recovery_mitch_v11_9.trading_status = {}
 
 -- Size: Trading Status
 lseg_millennium_level2recovery_mitch_v11_9.trading_status.size = 1
+
+-- Parse: Trading Status
+lseg_millennium_level2recovery_mitch_v11_9.trading_status.parse = TvbRange.string
 
 -- Display: Trading Status
 lseg_millennium_level2recovery_mitch_v11_9.trading_status.display = function(value)
@@ -983,7 +1052,7 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.trading_status.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_level2recovery_mitch_v11_9.trading_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lseg_millennium_level2recovery_mitch_v11_9.trading_status.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.trading_status, range, value, display)
@@ -1092,6 +1161,9 @@ lseg_millennium_level2recovery_mitch_v11_9.add_attributed_order_flags = {}
 -- Size: Add Attributed Order Flags
 lseg_millennium_level2recovery_mitch_v11_9.add_attributed_order_flags.size = 1
 
+-- Parse: Add Attributed Order Flags
+lseg_millennium_level2recovery_mitch_v11_9.add_attributed_order_flags.parse = TvbRange.le_uint
+
 -- Display: Add Attributed Order Flags
 lseg_millennium_level2recovery_mitch_v11_9.add_attributed_order_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -1128,7 +1200,7 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.add_attributed_order_flags.dissect = function(buffer, offset, packet, parent)
   local size = lseg_millennium_level2recovery_mitch_v11_9.add_attributed_order_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = lseg_millennium_level2recovery_mitch_v11_9.add_attributed_order_flags.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.add_attributed_order_flags.display(range, value, packet, parent)
   local element = parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.add_attributed_order_flags, range, display)
 
@@ -1229,6 +1301,9 @@ lseg_millennium_level2recovery_mitch_v11_9.add_order_flags = {}
 -- Size: Add Order Flags
 lseg_millennium_level2recovery_mitch_v11_9.add_order_flags.size = 1
 
+-- Parse: Add Order Flags
+lseg_millennium_level2recovery_mitch_v11_9.add_order_flags.parse = TvbRange.le_uint
+
 -- Display: Add Order Flags
 lseg_millennium_level2recovery_mitch_v11_9.add_order_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -1276,7 +1351,7 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.add_order_flags.dissect = function(buffer, offset, packet, parent)
   local size = lseg_millennium_level2recovery_mitch_v11_9.add_order_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = lseg_millennium_level2recovery_mitch_v11_9.add_order_flags.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.add_order_flags.display(range, value, packet, parent)
   local element = parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.add_order_flags, range, display)
 
@@ -1381,6 +1456,9 @@ lseg_millennium_level2recovery_mitch_v11_9.symbol_status_flags = {}
 -- Size: Symbol Status Flags
 lseg_millennium_level2recovery_mitch_v11_9.symbol_status_flags.size = 1
 
+-- Parse: Symbol Status Flags
+lseg_millennium_level2recovery_mitch_v11_9.symbol_status_flags.parse = TvbRange.le_uint
+
 -- Display: Symbol Status Flags
 lseg_millennium_level2recovery_mitch_v11_9.symbol_status_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -1410,7 +1488,7 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.symbol_status_flags.dissect = function(buffer, offset, packet, parent)
   local size = lseg_millennium_level2recovery_mitch_v11_9.symbol_status_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = lseg_millennium_level2recovery_mitch_v11_9.symbol_status_flags.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.symbol_status_flags.display(range, value, packet, parent)
   local element = parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.symbol_status_flags, range, display)
 
@@ -1575,6 +1653,9 @@ lseg_millennium_level2recovery_mitch_v11_9.snapshot_complete_flags = {}
 -- Size: Snapshot Complete Flags
 lseg_millennium_level2recovery_mitch_v11_9.snapshot_complete_flags.size = 1
 
+-- Parse: Snapshot Complete Flags
+lseg_millennium_level2recovery_mitch_v11_9.snapshot_complete_flags.parse = TvbRange.le_uint
+
 -- Display: Snapshot Complete Flags
 lseg_millennium_level2recovery_mitch_v11_9.snapshot_complete_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -1615,7 +1696,7 @@ end
 lseg_millennium_level2recovery_mitch_v11_9.snapshot_complete_flags.dissect = function(buffer, offset, packet, parent)
   local size = lseg_millennium_level2recovery_mitch_v11_9.snapshot_complete_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = lseg_millennium_level2recovery_mitch_v11_9.snapshot_complete_flags.parse(range)
   local display = lseg_millennium_level2recovery_mitch_v11_9.snapshot_complete_flags.display(range, value, packet, parent)
   local element = parent:add(omi_lseg_millennium_level2recovery_mitch_v11_9.fields.snapshot_complete_flags, range, display)
 

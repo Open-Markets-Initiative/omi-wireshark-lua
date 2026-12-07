@@ -298,6 +298,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.algorithmic_indicator = {}
 -- Size: Algorithmic Indicator
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.algorithmic_indicator.size = 1
 
+-- Parse: Algorithmic Indicator
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.algorithmic_indicator.parse = TvbRange.string
+
 -- Display: Algorithmic Indicator
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.algorithmic_indicator.display = function(value)
   return "Algorithmic Indicator: "..value
@@ -307,7 +310,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.algorithmic_indicator.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.algorithmic_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.algorithmic_indicator.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.algorithmic_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.algorithmic_indicator, range, value, display)
@@ -320,6 +323,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.algorithmic_trade = {}
 
 -- Size: Algorithmic Trade
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.algorithmic_trade.size = 1
+
+-- Parse: Algorithmic Trade
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.algorithmic_trade.parse = TvbRange.string
 
 -- Display: Algorithmic Trade
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.algorithmic_trade.labels = {
@@ -335,7 +341,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.algorithmic_trade.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.algorithmic_trade.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.algorithmic_trade.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.algorithmic_trade.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.algorithmic_trade, range, value, display)
@@ -349,6 +355,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_end_offset = {}
 -- Size: Auction End Offset
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_end_offset.size = 4
 
+-- Parse: Auction End Offset
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_end_offset.parse = TvbRange.le_uint
+
 -- Display: Auction End Offset
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_end_offset.display = function(value)
   return "Auction End Offset: "..value
@@ -358,7 +367,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_end_offset.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_end_offset.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_end_offset.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_end_offset.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.auction_end_offset, range, value, display)
@@ -372,6 +381,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_id = {}
 -- Size: Auction Id
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_id.size = 8
 
+-- Parse: Auction Id
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_id.parse = TvbRange.le_uint64
+
 -- Display: Auction Id
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_id.display = function(value)
   return "Auction Id: "..value
@@ -381,7 +393,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_id.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.auction_id, range, value, display)
@@ -394,6 +406,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_only_price = {}
 
 -- Size: Auction Only Price
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_only_price.size = 8
+
+-- Parse: Auction Only Price
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_only_price.parse = TvbRange.le_int64
 
 -- Display: Auction Only Price
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_only_price.display = function(value)
@@ -409,7 +424,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_only_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_only_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_only_price.parse(range)
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_only_price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_only_price.display(value, buffer, offset, packet, parent)
 
@@ -424,6 +439,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_opening_type = {}
 -- Size: Auction Opening Type
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_opening_type.size = 1
 
+-- Parse: Auction Opening Type
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_opening_type.parse = TvbRange.string
+
 -- Display: Auction Opening Type
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_opening_type.display = function(value)
   return "Auction Opening Type: "..value
@@ -433,7 +451,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_opening_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_opening_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_opening_type.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_opening_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.auction_opening_type, range, value, display)
@@ -446,6 +464,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_type = {}
 
 -- Size: Auction Type
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_type.size = 1
+
+-- Parse: Auction Type
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_type.parse = TvbRange.string
 
 -- Display: Auction Type
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_type.labels = {
@@ -462,7 +483,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_type.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.auction_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.auction_type, range, value, display)
@@ -475,6 +496,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.benchmark_reference_price_
 
 -- Size: Benchmark Reference Price Indicator
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.benchmark_reference_price_indicator.size = 1
+
+-- Parse: Benchmark Reference Price Indicator
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.benchmark_reference_price_indicator.parse = TvbRange.string
 
 -- Display: Benchmark Reference Price Indicator
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.benchmark_reference_price_indicator.labels = {
@@ -491,7 +515,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.benchmark_reference_price_indicator.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.benchmark_reference_price_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.benchmark_reference_price_indicator.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.benchmark_reference_price_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.benchmark_reference_price_indicator, range, value, display)
@@ -505,6 +529,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.block_volume = {}
 -- Size: Block Volume
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.block_volume.size = 4
 
+-- Parse: Block Volume
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.block_volume.parse = TvbRange.le_uint
+
 -- Display: Block Volume
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.block_volume.display = function(value)
   return "Block Volume: "..value
@@ -514,7 +541,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.block_volume.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.block_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.block_volume.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.block_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.block_volume, range, value, display)
@@ -528,6 +555,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.buy_contracts = {}
 -- Size: Buy Contracts
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.buy_contracts.size = 4
 
+-- Parse: Buy Contracts
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.buy_contracts.parse = TvbRange.le_uint
+
 -- Display: Buy Contracts
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.buy_contracts.display = function(value)
   return "Buy Contracts: "..value
@@ -537,7 +567,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.buy_contracts.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.buy_contracts.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.buy_contracts.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.buy_contracts.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.buy_contracts, range, value, display)
@@ -550,6 +580,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.call_put = {}
 
 -- Size: Call Put
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.call_put.size = 1
+
+-- Parse: Call Put
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.call_put.parse = TvbRange.string
 
 -- Display: Call Put
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.call_put.labels = {
@@ -565,7 +598,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.call_put.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.call_put.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.call_put.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.call_put.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.call_put, range, value, display)
@@ -579,6 +612,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_long =
 -- Size: Cancelled Contracts Long
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_long.size = 4
 
+-- Parse: Cancelled Contracts Long
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_long.parse = TvbRange.le_uint
+
 -- Display: Cancelled Contracts Long
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_long.display = function(value)
   return "Cancelled Contracts Long: "..value
@@ -588,7 +624,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_long.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_long.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_long.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.cancelled_contracts_long, range, value, display)
@@ -602,6 +638,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_short 
 -- Size: Cancelled Contracts Short
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_short.size = 2
 
+-- Parse: Cancelled Contracts Short
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_short.parse = TvbRange.le_uint
+
 -- Display: Cancelled Contracts Short
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_short.display = function(value)
   return "Cancelled Contracts Short: "..value
@@ -611,7 +650,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_short.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_short.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cancelled_contracts_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.cancelled_contracts_short, range, value, display)
@@ -624,6 +663,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cboe_trade_flags = {}
 
 -- Size: Cboe Trade Flags
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cboe_trade_flags.size = 1
+
+-- Parse: Cboe Trade Flags
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cboe_trade_flags.parse = TvbRange.string
 
 -- Display: Cboe Trade Flags
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cboe_trade_flags.labels = {
@@ -641,7 +683,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cboe_trade_flags.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cboe_trade_flags.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cboe_trade_flags.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.cboe_trade_flags.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.cboe_trade_flags, range, value, display)
@@ -654,6 +696,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.close_price = {}
 
 -- Size: Close Price
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.close_price.size = 8
+
+-- Parse: Close Price
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.close_price.parse = TvbRange.le_uint64
 
 -- Display: Close Price
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.close_price.display = function(value)
@@ -669,7 +714,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.close_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.close_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.close_price.parse(range)
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.close_price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.close_price.display(value, buffer, offset, packet, parent)
 
@@ -707,6 +752,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_bid_price
 -- Size: Composite Market Bid Price
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_bid_price.size = 8
 
+-- Parse: Composite Market Bid Price
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_bid_price.parse = TvbRange.le_int64
+
 -- Display: Composite Market Bid Price
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_bid_price.display = function(value)
   return "Composite Market Bid Price: "..value
@@ -721,7 +769,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_bid_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_bid_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_bid_price.parse(range)
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_bid_price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_bid_price.display(value, buffer, offset, packet, parent)
 
@@ -735,6 +783,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_offer_pri
 
 -- Size: Composite Market Offer Price
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_offer_price.size = 8
+
+-- Parse: Composite Market Offer Price
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_offer_price.parse = TvbRange.le_int64
 
 -- Display: Composite Market Offer Price
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_offer_price.display = function(value)
@@ -750,7 +801,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_offer_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_offer_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_offer_price.parse(range)
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_offer_price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.composite_market_offer_price.display(value, buffer, offset, packet, parent)
 
@@ -765,6 +816,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contract_size = {}
 -- Size: Contract Size
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contract_size.size = 2
 
+-- Parse: Contract Size
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contract_size.parse = TvbRange.le_uint
+
 -- Display: Contract Size
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contract_size.display = function(value)
   return "Contract Size: "..value
@@ -774,7 +828,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contract_size.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contract_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contract_size.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contract_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.contract_size, range, value, display)
@@ -788,6 +842,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_extended = {}
 -- Size: Contracts Extended
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_extended.size = 8
 
+-- Parse: Contracts Extended
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_extended.parse = TvbRange.le_uint64
+
 -- Display: Contracts Extended
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_extended.display = function(value)
   return "Contracts Extended: "..value
@@ -797,7 +854,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_extended.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_extended.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_extended.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_extended.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.contracts_extended, range, value, display)
@@ -811,6 +868,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_long = {}
 -- Size: Contracts Long
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_long.size = 4
 
+-- Parse: Contracts Long
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_long.parse = TvbRange.le_uint
+
 -- Display: Contracts Long
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_long.display = function(value)
   return "Contracts Long: "..value
@@ -820,7 +880,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_long.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_long.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_long.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.contracts_long, range, value, display)
@@ -834,6 +894,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_short = {}
 -- Size: Contracts Short
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_short.size = 2
 
+-- Parse: Contracts Short
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_short.parse = TvbRange.le_uint
+
 -- Display: Contracts Short
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_short.display = function(value)
   return "Contracts Short: "..value
@@ -843,7 +906,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_short.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_short.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.contracts_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.contracts_short, range, value, display)
@@ -856,6 +919,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.crossing_trade = {}
 
 -- Size: Crossing Trade
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.crossing_trade.size = 1
+
+-- Parse: Crossing Trade
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.crossing_trade.parse = TvbRange.string
 
 -- Display: Crossing Trade
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.crossing_trade.labels = {
@@ -871,7 +937,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.crossing_trade.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.crossing_trade.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.crossing_trade.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.crossing_trade.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.crossing_trade, range, value, display)
@@ -908,6 +974,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.customer_indicator = {}
 -- Size: Customer Indicator
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.customer_indicator.size = 1
 
+-- Parse: Customer Indicator
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.customer_indicator.parse = TvbRange.string
+
 -- Display: Customer Indicator
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.customer_indicator.labels = {
   ["N"] = "Customer Indicator: Non Customer (N)",
@@ -922,7 +991,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.customer_indicator.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.customer_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.customer_indicator.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.customer_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.customer_indicator, range, value, display)
@@ -935,6 +1004,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.deferral_or_enrichment_typ
 
 -- Size: Deferral Or Enrichment Type
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.deferral_or_enrichment_type.size = 1
+
+-- Parse: Deferral Or Enrichment Type
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.deferral_or_enrichment_type.parse = TvbRange.string
 
 -- Display: Deferral Or Enrichment Type
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.deferral_or_enrichment_type.labels = {
@@ -960,7 +1032,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.deferral_or_enrichment_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.deferral_or_enrichment_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.deferral_or_enrichment_type.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.deferral_or_enrichment_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.deferral_or_enrichment_type, range, value, display)
@@ -973,6 +1045,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.duplicative_indicator = {}
 
 -- Size: Duplicative Indicator
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.duplicative_indicator.size = 1
+
+-- Parse: Duplicative Indicator
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.duplicative_indicator.parse = TvbRange.string
 
 -- Display: Duplicative Indicator
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.duplicative_indicator.labels = {
@@ -988,7 +1063,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.duplicative_indicator.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.duplicative_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.duplicative_indicator.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.duplicative_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.duplicative_indicator, range, value, display)
@@ -1002,6 +1077,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.ecrp_volume = {}
 -- Size: Ecrp Volume
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.ecrp_volume.size = 4
 
+-- Parse: Ecrp Volume
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.ecrp_volume.parse = TvbRange.le_uint
+
 -- Display: Ecrp Volume
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.ecrp_volume.display = function(value)
   return "Ecrp Volume: "..value
@@ -1011,7 +1089,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.ecrp_volume.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.ecrp_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.ecrp_volume.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.ecrp_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.ecrp_volume, range, value, display)
@@ -1024,6 +1102,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.ex_cum_dividend = {}
 
 -- Size: Ex Cum Dividend
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.ex_cum_dividend.size = 1
+
+-- Parse: Ex Cum Dividend
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.ex_cum_dividend.parse = TvbRange.string
 
 -- Display: Ex Cum Dividend
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.ex_cum_dividend.labels = {
@@ -1039,7 +1120,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.ex_cum_dividend.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.ex_cum_dividend.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.ex_cum_dividend.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.ex_cum_dividend.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.ex_cum_dividend, range, value, display)
@@ -1053,6 +1134,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.executed_quantity = {}
 -- Size: Executed Quantity
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.executed_quantity.size = 4
 
+-- Parse: Executed Quantity
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.executed_quantity.parse = TvbRange.le_uint
+
 -- Display: Executed Quantity
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.executed_quantity.display = function(value)
   return "Executed Quantity: "..value
@@ -1062,7 +1146,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.executed_quantity.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.executed_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.executed_quantity.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.executed_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.executed_quantity, range, value, display)
@@ -1076,6 +1160,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.execution_id = {}
 -- Size: Execution Id
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.execution_id.size = 8
 
+-- Parse: Execution Id
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.execution_id.parse = TvbRange.le_uint64
+
 -- Display: Execution Id
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.execution_id.display = function(value)
   return "Execution Id: "..value
@@ -1085,7 +1172,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.execution_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.execution_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.execution_id.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.execution_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.execution_id, range, value, display)
@@ -1122,6 +1209,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.expiration_date = {}
 -- Size: Expiration Date
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.expiration_date.size = 4
 
+-- Parse: Expiration Date
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.expiration_date.parse = TvbRange.le_uint
+
 -- Display: Expiration Date
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.expiration_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -1134,7 +1224,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.expiration_date.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.expiration_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.expiration_date.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.expiration_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.expiration_date, range, value, display)
@@ -1147,6 +1237,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.high_price = {}
 
 -- Size: High Price
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.high_price.size = 8
+
+-- Parse: High Price
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.high_price.parse = TvbRange.le_uint64
 
 -- Display: High Price
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.high_price.display = function(value)
@@ -1162,7 +1255,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.high_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.high_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.high_price.parse(range)
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.high_price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.high_price.display(value, buffer, offset, packet, parent)
 
@@ -1176,6 +1269,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.indicative_price = {}
 
 -- Size: Indicative Price
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.indicative_price.size = 8
+
+-- Parse: Indicative Price
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.indicative_price.parse = TvbRange.le_int64
 
 -- Display: Indicative Price
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.indicative_price.display = function(value)
@@ -1191,7 +1287,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.indicative_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.indicative_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.indicative_price.parse(range)
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.indicative_price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.indicative_price.display(value, buffer, offset, packet, parent)
 
@@ -1205,6 +1301,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.is_fast = {}
 
 -- Size: Is Fast
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.is_fast.size = 1
+
+-- Parse: Is Fast
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.is_fast.parse = TvbRange.uint
 
 -- Display: Is Fast
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.is_fast.labels = {
@@ -1220,7 +1319,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.is_fast.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.is_fast.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.is_fast.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.is_fast.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.is_fast, range, value, display)
@@ -1233,6 +1332,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.issue = {}
 
 -- Size: Issue
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.issue.size = 1
+
+-- Parse: Issue
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.issue.parse = TvbRange.string
 
 -- Display: Issue
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.issue.labels = {
@@ -1248,7 +1350,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.issue.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.issue.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.issue.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.issue.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.issue, range, value, display)
@@ -1262,6 +1364,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_count = {}
 -- Size: Leg Count
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_count.size = 1
 
+-- Parse: Leg Count
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_count.parse = TvbRange.uint
+
 -- Display: Leg Count
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_count.display = function(value)
   return "Leg Count: "..value
@@ -1271,7 +1376,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_count.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.leg_count, range, value, display)
@@ -1285,6 +1390,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_ratio = {}
 -- Size: Leg Ratio
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_ratio.size = 4
 
+-- Parse: Leg Ratio
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_ratio.parse = TvbRange.le_int
+
 -- Display: Leg Ratio
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_ratio.display = function(value)
   return "Leg Ratio: "..value
@@ -1294,7 +1402,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_ratio.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_ratio.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_ratio.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.leg_ratio.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.leg_ratio, range, value, display)
@@ -1331,6 +1439,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.length = {}
 -- Size: Length
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.length.size = 2
 
+-- Parse: Length
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.length.parse = TvbRange.le_uint
+
 -- Display: Length
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.length.display = function(value)
   return "Length: "..value
@@ -1340,7 +1451,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.length.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.length, range, value, display)
@@ -1353,6 +1464,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.listing_state = {}
 
 -- Size: Listing State
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.listing_state.size = 1
+
+-- Parse: Listing State
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.listing_state.parse = TvbRange.string
 
 -- Display: Listing State
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.listing_state.labels = {
@@ -1369,7 +1483,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.listing_state.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.listing_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.listing_state.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.listing_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.listing_state, range, value, display)
@@ -1382,6 +1496,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.low_price = {}
 
 -- Size: Low Price
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.low_price.size = 8
+
+-- Parse: Low Price
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.low_price.parse = TvbRange.le_uint64
 
 -- Display: Low Price
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.low_price.display = function(value)
@@ -1397,7 +1514,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.low_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.low_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.low_price.parse(range)
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.low_price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.low_price.display(value, buffer, offset, packet, parent)
 
@@ -1411,6 +1528,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.market_mechanism = {}
 
 -- Size: Market Mechanism
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.market_mechanism.size = 1
+
+-- Parse: Market Mechanism
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.market_mechanism.parse = TvbRange.string
 
 -- Display: Market Mechanism
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.market_mechanism.labels = {
@@ -1431,7 +1551,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.market_mechanism.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.market_mechanism.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.market_mechanism.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.market_mechanism.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.market_mechanism, range, value, display)
@@ -1445,6 +1565,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_count = {}
 -- Size: Message Count
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_count.size = 1
 
+-- Parse: Message Count
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_count.display = function(value)
   return "Message Count: "..value
@@ -1454,7 +1577,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_count.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.message_count, range, value, display)
@@ -1468,6 +1591,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_length = {}
 -- Size: Message Length
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_length.size = 1
 
+-- Parse: Message Length
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_length.display = function(value)
   return "Message Length: "..value
@@ -1477,7 +1603,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_length.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.message_length, range, value, display)
@@ -1490,6 +1616,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_type = {}
 
 -- Size: Message Type
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_type.size = 1
+
+-- Parse: Message Type
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_type.display = function(value)
@@ -1597,7 +1726,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_type.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.message_type, range, value, display)
@@ -1610,6 +1739,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.modification_indicator = {
 
 -- Size: Modification Indicator
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.modification_indicator.size = 1
+
+-- Parse: Modification Indicator
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.modification_indicator.parse = TvbRange.string
 
 -- Display: Modification Indicator
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.modification_indicator.labels = {
@@ -1626,7 +1758,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.modification_indicator.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.modification_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.modification_indicator.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.modification_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.modification_indicator, range, value, display)
@@ -1639,6 +1771,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.multiplier = {}
 
 -- Size: Multiplier
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.multiplier.size = 4
+
+-- Parse: Multiplier
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.multiplier.parse = TvbRange.le_uint
 
 -- Display: Multiplier
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.multiplier.display = function(value)
@@ -1654,7 +1789,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.multiplier.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.multiplier.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.multiplier.parse(range)
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.multiplier.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.multiplier.display(value, buffer, offset, packet, parent)
 
@@ -1668,6 +1803,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.negotiated_trade = {}
 
 -- Size: Negotiated Trade
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.negotiated_trade.size = 1
+
+-- Parse: Negotiated Trade
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.negotiated_trade.parse = TvbRange.string
 
 -- Display: Negotiated Trade
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.negotiated_trade.labels = {
@@ -1689,7 +1827,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.negotiated_trade.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.negotiated_trade.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.negotiated_trade.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.negotiated_trade.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.negotiated_trade, range, value, display)
@@ -1702,6 +1840,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.off_book_automated_indicat
 
 -- Size: Off Book Automated Indicator
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.off_book_automated_indicator.size = 1
+
+-- Parse: Off Book Automated Indicator
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.off_book_automated_indicator.parse = TvbRange.string
 
 -- Display: Off Book Automated Indicator
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.off_book_automated_indicator.labels = {
@@ -1718,7 +1859,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.off_book_automated_indicator.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.off_book_automated_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.off_book_automated_indicator.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.off_book_automated_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.off_book_automated_indicator, range, value, display)
@@ -1732,6 +1873,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.open_interest = {}
 -- Size: Open Interest
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.open_interest.size = 4
 
+-- Parse: Open Interest
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.open_interest.parse = TvbRange.le_uint
+
 -- Display: Open Interest
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.open_interest.display = function(value)
   return "Open Interest: "..value
@@ -1741,7 +1885,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.open_interest.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.open_interest.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.open_interest.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.open_interest.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.open_interest, range, value, display)
@@ -1754,6 +1898,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.open_price = {}
 
 -- Size: Open Price
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.open_price.size = 8
+
+-- Parse: Open Price
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.open_price.parse = TvbRange.le_uint64
 
 -- Display: Open Price
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.open_price.display = function(value)
@@ -1769,7 +1916,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.open_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.open_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.open_price.parse(range)
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.open_price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.open_price.display(value, buffer, offset, packet, parent)
 
@@ -1783,6 +1930,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.opening_condition = {}
 
 -- Size: Opening Condition
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.opening_condition.size = 1
+
+-- Parse: Opening Condition
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.opening_condition.parse = TvbRange.string
 
 -- Display: Opening Condition
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.opening_condition.labels = {
@@ -1801,7 +1951,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.opening_condition.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.opening_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.opening_condition.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.opening_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.opening_condition, range, value, display)
@@ -1815,6 +1965,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.order_id = {}
 -- Size: Order Id
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.order_id.size = 8
 
+-- Parse: Order Id
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.order_id.parse = TvbRange.le_uint64
+
 -- Display: Order Id
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.order_id.display = function(value)
   return "Order Id: "..value
@@ -1824,7 +1977,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.order_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.order_id.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.order_id, range, value, display)
@@ -1861,6 +2014,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price = {}
 -- Size: Price
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price.size = 8
 
+-- Parse: Price
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price.parse = TvbRange.le_int64
+
 -- Display: Price
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price.display = function(value)
   return "Price: "..value
@@ -1875,7 +2031,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price.parse(range)
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price.display(value, buffer, offset, packet, parent)
 
@@ -1889,6 +2045,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_formation_discovery_
 
 -- Size: Price Formation Discovery Process
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_formation_discovery_process.size = 1
+
+-- Parse: Price Formation Discovery Process
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_formation_discovery_process.parse = TvbRange.string
 
 -- Display: Price Formation Discovery Process
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_formation_discovery_process.labels = {
@@ -1906,7 +2065,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_formation_discovery_process.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_formation_discovery_process.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_formation_discovery_process.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_formation_discovery_process.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.price_formation_discovery_process, range, value, display)
@@ -1919,6 +2078,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_increment = {}
 
 -- Size: Price Increment
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_increment.size = 8
+
+-- Parse: Price Increment
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_increment.parse = TvbRange.le_int64
 
 -- Display: Price Increment
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_increment.display = function(value)
@@ -1934,7 +2096,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_increment.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_increment.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_increment.parse(range)
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_increment.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_increment.display(value, buffer, offset, packet, parent)
 
@@ -1948,6 +2110,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level = {}
 
 -- Size: Price Level
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level.size = 8
+
+-- Parse: Price Level
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level.parse = TvbRange.le_int64
 
 -- Display: Price Level
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level.display = function(value)
@@ -1963,7 +2128,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level.parse(range)
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level.display(value, buffer, offset, packet, parent)
 
@@ -1978,6 +2143,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level_count = {}
 -- Size: Price Level Count
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level_count.size = 1
 
+-- Parse: Price Level Count
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level_count.parse = TvbRange.uint
+
 -- Display: Price Level Count
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level_count.display = function(value)
   return "Price Level Count: "..value
@@ -1987,7 +2155,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level_count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level_count.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_level_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.price_level_count, range, value, display)
@@ -2000,6 +2168,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_short = {}
 
 -- Size: Price Short
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_short.size = 2
+
+-- Parse: Price Short
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_short.parse = TvbRange.le_int
 
 -- Display: Price Short
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_short.display = function(value)
@@ -2015,7 +2186,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_short.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_short.parse(range)
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_short.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.price_short.display(value, buffer, offset, packet, parent)
 
@@ -2076,6 +2247,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.publication_mode_deferral_
 -- Size: Publication Mode Deferral Reason
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.publication_mode_deferral_reason.size = 1
 
+-- Parse: Publication Mode Deferral Reason
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.publication_mode_deferral_reason.parse = TvbRange.string
+
 -- Display: Publication Mode Deferral Reason
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.publication_mode_deferral_reason.labels = {
   ["1"] = "Publication Mode Deferral Reason: Trade Report Reported Late Without Permitted Deferral (1)",
@@ -2095,7 +2269,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.publication_mode_deferral_reason.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.publication_mode_deferral_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.publication_mode_deferral_reason.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.publication_mode_deferral_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.publication_mode_deferral_reason, range, value, display)
@@ -2109,6 +2283,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.quantity = {}
 -- Size: Quantity
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.quantity.size = 4
 
+-- Parse: Quantity
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.quantity.parse = TvbRange.le_uint
+
 -- Display: Quantity
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.quantity.display = function(value)
   return "Quantity: "..value
@@ -2118,7 +2295,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.quantity.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.quantity.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.quantity, range, value, display)
@@ -2132,6 +2309,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.quantity_short = {}
 -- Size: Quantity Short
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.quantity_short.size = 2
 
+-- Parse: Quantity Short
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.quantity_short.parse = TvbRange.le_uint
+
 -- Display: Quantity Short
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.quantity_short.display = function(value)
   return "Quantity Short: "..value
@@ -2141,7 +2321,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.quantity_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.quantity_short.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.quantity_short.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.quantity_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.quantity_short, range, value, display)
@@ -2154,6 +2334,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reference_price = {}
 
 -- Size: Reference Price
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reference_price.size = 8
+
+-- Parse: Reference Price
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reference_price.parse = TvbRange.le_int64
 
 -- Display: Reference Price
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reference_price.display = function(value)
@@ -2169,7 +2352,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reference_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reference_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reference_price.parse(range)
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reference_price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reference_price.display(value, buffer, offset, packet, parent)
 
@@ -2184,6 +2367,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.remaining_quantity = {}
 -- Size: Remaining Quantity
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.remaining_quantity.size = 4
 
+-- Parse: Remaining Quantity
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.remaining_quantity.parse = TvbRange.le_uint
+
 -- Display: Remaining Quantity
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.remaining_quantity.display = function(value)
   return "Remaining Quantity: "..value
@@ -2193,7 +2379,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.remaining_quantity.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.remaining_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.remaining_quantity.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.remaining_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.remaining_quantity, range, value, display)
@@ -2207,6 +2393,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reserved_3 = {}
 -- Size: Reserved 3
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reserved_3.size = 3
 
+-- Parse: Reserved 3
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reserved_3.parse = TvbRange.bytes
+
 -- Display: Reserved 3
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reserved_3.display = function(value)
   return "Reserved 3: "..value
@@ -2216,7 +2405,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reserved_3.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reserved_3.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reserved_3.parse(range):tohex(false, " ")
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.reserved_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.reserved_3, range, range:raw(), display)
@@ -2230,6 +2419,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.sell_contracts = {}
 -- Size: Sell Contracts
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.sell_contracts.size = 4
 
+-- Parse: Sell Contracts
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.sell_contracts.parse = TvbRange.le_uint
+
 -- Display: Sell Contracts
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.sell_contracts.display = function(value)
   return "Sell Contracts: "..value
@@ -2239,7 +2431,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.sell_contracts.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.sell_contracts.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.sell_contracts.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.sell_contracts.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.sell_contracts, range, value, display)
@@ -2253,6 +2445,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.sequence = {}
 -- Size: Sequence
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.sequence.size = 4
 
+-- Parse: Sequence
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.sequence.parse = TvbRange.le_uint
+
 -- Display: Sequence
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.sequence.display = function(value)
   return "Sequence: "..value
@@ -2262,7 +2457,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.sequence.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.sequence.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.sequence, range, value, display)
@@ -2275,6 +2470,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.settlement_price = {}
 
 -- Size: Settlement Price
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.settlement_price.size = 8
+
+-- Parse: Settlement Price
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.settlement_price.parse = TvbRange.le_uint64
 
 -- Display: Settlement Price
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.settlement_price.display = function(value)
@@ -2290,7 +2488,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.settlement_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.settlement_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.settlement_price.parse(range)
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.settlement_price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.settlement_price.display(value, buffer, offset, packet, parent)
 
@@ -2305,6 +2503,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.side = {}
 -- Size: Side
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.side.size = 1
 
+-- Parse: Side
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.side.parse = TvbRange.string
+
 -- Display: Side
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.side.display = function(value)
   return "Side: "..value
@@ -2314,7 +2515,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.side.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.side.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.side, range, value, display)
@@ -2327,6 +2528,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.side_indicator = {}
 
 -- Size: Side Indicator
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.side_indicator.size = 1
+
+-- Parse: Side Indicator
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.side_indicator.parse = TvbRange.string
 
 -- Display: Side Indicator
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.side_indicator.labels = {
@@ -2342,7 +2546,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.side_indicator.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.side_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.side_indicator.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.side_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.side_indicator, range, value, display)
@@ -2356,6 +2560,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.special_dividend = {}
 -- Size: Special Dividend
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.special_dividend.size = 1
 
+-- Parse: Special Dividend
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.special_dividend.parse = TvbRange.string
+
 -- Display: Special Dividend
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.special_dividend.display = function(value)
   return "Special Dividend: "..value
@@ -2365,7 +2572,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.special_dividend.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.special_dividend.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.special_dividend.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.special_dividend.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.special_dividend, range, value, display)
@@ -2378,6 +2585,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.status = {}
 
 -- Size: Status
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.status.size = 1
+
+-- Parse: Status
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.status.parse = TvbRange.string
 
 -- Display: Status
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.status.labels = {
@@ -2397,7 +2607,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.status.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.status, range, value, display)
@@ -2410,6 +2620,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.strike_price = {}
 
 -- Size: Strike Price
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.strike_price.size = 8
+
+-- Parse: Strike Price
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.strike_price.parse = TvbRange.le_int64
 
 -- Display: Strike Price
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.strike_price.display = function(value)
@@ -2425,7 +2638,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.strike_price.parse(range)
   local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.strike_price.translate(raw)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.strike_price.display(value, buffer, offset, packet, parent)
 
@@ -2509,6 +2722,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time = {}
 -- Size: Time
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time.size = 4
 
+-- Parse: Time
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time.parse = TvbRange.le_uint
+
 -- Store: Time
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time.current = nil
 
@@ -2528,7 +2744,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.time, range, value, display)
@@ -2542,6 +2758,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time_offset = {}
 -- Size: Time Offset
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time_offset.size = 4
 
+-- Parse: Time Offset
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time_offset.parse = TvbRange.le_uint
+
 -- Display: Time Offset
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time_offset.display = function(value)
   return "Time Offset: "..value
@@ -2551,7 +2770,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time_offset.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time_offset.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time_offset.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.time_offset.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.time_offset, range, value, display)
@@ -2565,6 +2784,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.total_volume = {}
 -- Size: Total Volume
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.total_volume.size = 4
 
+-- Parse: Total Volume
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.total_volume.parse = TvbRange.le_uint
+
 -- Display: Total Volume
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.total_volume.display = function(value)
   return "Total Volume: "..value
@@ -2574,7 +2796,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.total_volume.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.total_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.total_volume.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.total_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.total_volume, range, value, display)
@@ -2588,6 +2810,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_date = {}
 -- Size: Trade Date
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_date.size = 4
 
+-- Parse: Trade Date
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_date.parse = TvbRange.le_uint
+
 -- Display: Trade Date
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -2600,7 +2825,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_date.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_date.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.trade_date, range, value, display)
@@ -2614,6 +2839,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_id = {}
 -- Size: Trade Id
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_id.size = 8
 
+-- Parse: Trade Id
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_id.parse = TvbRange.le_uint64
+
 -- Display: Trade Id
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -2623,7 +2851,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_id.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.trade_id, range, value, display)
@@ -2637,11 +2865,14 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_timestamp = {}
 -- Size: Trade Timestamp
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_timestamp.size = 8
 
+-- Parse: Trade Timestamp
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Trade Timestamp
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trade_timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.trade_timestamp
@@ -2659,6 +2890,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trading_mode = {}
 
 -- Size: Trading Mode
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trading_mode.size = 1
+
+-- Parse: Trading Mode
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trading_mode.parse = TvbRange.string
 
 -- Display: Trading Mode
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trading_mode.labels = {
@@ -2683,7 +2917,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trading_mode.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trading_mode.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trading_mode.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.trading_mode.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.trading_mode, range, value, display)
@@ -2696,6 +2930,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.transaction_category = {}
 
 -- Size: Transaction Category
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.transaction_category.size = 1
+
+-- Parse: Transaction Category
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.transaction_category.parse = TvbRange.string
 
 -- Display: Transaction Category
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.transaction_category.labels = {
@@ -2714,7 +2951,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.transaction_category.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.transaction_category.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.transaction_category.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.transaction_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.transaction_category, range, value, display)
@@ -2728,6 +2965,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.unit = {}
 -- Size: Unit
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.unit.size = 1
 
+-- Parse: Unit
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.unit.parse = TvbRange.uint
+
 -- Display: Unit
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.unit.display = function(value)
   return "Unit: "..value
@@ -2737,7 +2977,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.unit.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.unit.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.unit.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.unit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.unit, range, value, display)
@@ -2751,6 +2991,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.volume = {}
 -- Size: Volume
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.volume.size = 4
 
+-- Parse: Volume
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.volume.parse = TvbRange.le_uint
+
 -- Display: Volume
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.volume.display = function(value)
   return "Volume: "..value
@@ -2760,7 +3003,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.volume.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.volume.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.volume, range, value, display)
@@ -2773,6 +3016,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.width_type = {}
 
 -- Size: Width Type
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.width_type.size = 1
+
+-- Parse: Width Type
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.width_type.parse = TvbRange.string
 
 -- Display: Width Type
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.width_type.labels = {
@@ -2787,7 +3033,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.width_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.width_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.width_type.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.width_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.width_type, range, value, display)
@@ -2940,6 +3186,9 @@ cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.summary_flags = {}
 -- Size: Summary Flags
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.summary_flags.size = 1
 
+-- Parse: Summary Flags
+cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.summary_flags.parse = TvbRange.le_uint
+
 -- Display: Summary Flags
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.summary_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -2986,7 +3235,7 @@ end
 cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.summary_flags.dissect = function(buffer, offset, packet, parent)
   local size = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.summary_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.summary_flags.parse(range)
   local display = cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.summary_flags.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_cedxderivatives_multicastdepthofbook_pitch_v1_11.fields.summary_flags, range, display)
 

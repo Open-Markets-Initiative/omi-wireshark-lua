@@ -429,6 +429,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.accrued_interest_table_entry_date = {}
 -- Size: Accrued Interest Table Entry Date
 gpw_wse_streamfulldepth_wats_v1_7_6_20.accrued_interest_table_entry_date.size = 4
 
+-- Parse: Accrued Interest Table Entry Date
+gpw_wse_streamfulldepth_wats_v1_7_6_20.accrued_interest_table_entry_date.parse = TvbRange.le_uint
+
 -- Display: Accrued Interest Table Entry Date
 gpw_wse_streamfulldepth_wats_v1_7_6_20.accrued_interest_table_entry_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -441,7 +444,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.accrued_interest_table_entry_date.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.accrued_interest_table_entry_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.accrued_interest_table_entry_date.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.accrued_interest_table_entry_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.accrued_interest_table_entry_date, range, value, display)
@@ -454,6 +457,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.accrued_interest_table_entry_value = {}
 
 -- Size: Accrued Interest Table Entry Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.accrued_interest_table_entry_value.size = 8
+
+-- Parse: Accrued Interest Table Entry Value
+gpw_wse_streamfulldepth_wats_v1_7_6_20.accrued_interest_table_entry_value.parse = TvbRange.le_int64
 
 -- Display: Accrued Interest Table Entry Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.accrued_interest_table_entry_value.display = function(value)
@@ -469,7 +475,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.accrued_interest_table_entry_value.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.accrued_interest_table_entry_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.accrued_interest_table_entry_value.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.accrued_interest_table_entry_value.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.accrued_interest_table_entry_value.display(value, buffer, offset, packet, parent)
 
@@ -483,6 +489,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.accrued_interest_value = {}
 
 -- Size: Accrued Interest Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.accrued_interest_value.size = 8
+
+-- Parse: Accrued Interest Value
+gpw_wse_streamfulldepth_wats_v1_7_6_20.accrued_interest_value.parse = TvbRange.le_int64
 
 -- Display: Accrued Interest Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.accrued_interest_value.display = function(value)
@@ -498,7 +507,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.accrued_interest_value.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.accrued_interest_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.accrued_interest_value.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.accrued_interest_value.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.accrued_interest_value.display(value, buffer, offset, packet, parent)
 
@@ -512,6 +521,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.accumulated_interest = {}
 
 -- Size: Accumulated Interest
 gpw_wse_streamfulldepth_wats_v1_7_6_20.accumulated_interest.size = 8
+
+-- Parse: Accumulated Interest
+gpw_wse_streamfulldepth_wats_v1_7_6_20.accumulated_interest.parse = TvbRange.le_int64
 
 -- Display: Accumulated Interest
 gpw_wse_streamfulldepth_wats_v1_7_6_20.accumulated_interest.display = function(value)
@@ -527,7 +539,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.accumulated_interest.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.accumulated_interest.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.accumulated_interest.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.accumulated_interest.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.accumulated_interest.display(value, buffer, offset, packet, parent)
 
@@ -541,6 +553,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.adjusted_closing_price = {}
 
 -- Size: Adjusted Closing Price
 gpw_wse_streamfulldepth_wats_v1_7_6_20.adjusted_closing_price.size = 8
+
+-- Parse: Adjusted Closing Price
+gpw_wse_streamfulldepth_wats_v1_7_6_20.adjusted_closing_price.parse = TvbRange.le_int64
 
 -- Display: Adjusted Closing Price
 gpw_wse_streamfulldepth_wats_v1_7_6_20.adjusted_closing_price.display = function(value)
@@ -556,7 +571,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.adjusted_closing_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.adjusted_closing_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.adjusted_closing_price.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.adjusted_closing_price.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.adjusted_closing_price.display(value, buffer, offset, packet, parent)
 
@@ -570,6 +585,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.adjusted_closing_price_reason = {}
 
 -- Size: Adjusted Closing Price Reason
 gpw_wse_streamfulldepth_wats_v1_7_6_20.adjusted_closing_price_reason.size = 1
+
+-- Parse: Adjusted Closing Price Reason
+gpw_wse_streamfulldepth_wats_v1_7_6_20.adjusted_closing_price_reason.parse = TvbRange.uint
 
 -- Display: Adjusted Closing Price Reason
 gpw_wse_streamfulldepth_wats_v1_7_6_20.adjusted_closing_price_reason.labels = {
@@ -593,7 +611,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.adjusted_closing_price_reason.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.adjusted_closing_price_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.adjusted_closing_price_reason.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.adjusted_closing_price_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.adjusted_closing_price_reason, range, value, display)
@@ -606,6 +624,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.auction_type = {}
 
 -- Size: Auction Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.auction_type.size = 1
+
+-- Parse: Auction Type
+gpw_wse_streamfulldepth_wats_v1_7_6_20.auction_type.parse = TvbRange.uint
 
 -- Display: Auction Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.auction_type.labels = {
@@ -628,7 +649,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.auction_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.auction_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.auction_type.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.auction_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.auction_type, range, value, display)
@@ -641,6 +662,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.best_buy_level = {}
 
 -- Size: Best Buy Level
 gpw_wse_streamfulldepth_wats_v1_7_6_20.best_buy_level.size = 8
+
+-- Parse: Best Buy Level
+gpw_wse_streamfulldepth_wats_v1_7_6_20.best_buy_level.parse = TvbRange.le_int64
 
 -- Display: Best Buy Level
 gpw_wse_streamfulldepth_wats_v1_7_6_20.best_buy_level.display = function(value)
@@ -656,7 +680,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.best_buy_level.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.best_buy_level.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.best_buy_level.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.best_buy_level.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.best_buy_level.display(value, buffer, offset, packet, parent)
 
@@ -671,6 +695,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.best_buy_level_quantity = {}
 -- Size: Best Buy Level Quantity
 gpw_wse_streamfulldepth_wats_v1_7_6_20.best_buy_level_quantity.size = 8
 
+-- Parse: Best Buy Level Quantity
+gpw_wse_streamfulldepth_wats_v1_7_6_20.best_buy_level_quantity.parse = TvbRange.le_uint64
+
 -- Display: Best Buy Level Quantity
 gpw_wse_streamfulldepth_wats_v1_7_6_20.best_buy_level_quantity.display = function(value)
   return "Best Buy Level Quantity: "..value
@@ -680,7 +707,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.best_buy_level_quantity.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.best_buy_level_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.best_buy_level_quantity.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.best_buy_level_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.best_buy_level_quantity, range, value, display)
@@ -693,6 +720,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.best_sell_level = {}
 
 -- Size: Best Sell Level
 gpw_wse_streamfulldepth_wats_v1_7_6_20.best_sell_level.size = 8
+
+-- Parse: Best Sell Level
+gpw_wse_streamfulldepth_wats_v1_7_6_20.best_sell_level.parse = TvbRange.le_int64
 
 -- Display: Best Sell Level
 gpw_wse_streamfulldepth_wats_v1_7_6_20.best_sell_level.display = function(value)
@@ -708,7 +738,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.best_sell_level.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.best_sell_level.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.best_sell_level.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.best_sell_level.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.best_sell_level.display(value, buffer, offset, packet, parent)
 
@@ -723,6 +753,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.best_sell_level_quantity = {}
 -- Size: Best Sell Level Quantity
 gpw_wse_streamfulldepth_wats_v1_7_6_20.best_sell_level_quantity.size = 8
 
+-- Parse: Best Sell Level Quantity
+gpw_wse_streamfulldepth_wats_v1_7_6_20.best_sell_level_quantity.parse = TvbRange.le_uint64
+
 -- Display: Best Sell Level Quantity
 gpw_wse_streamfulldepth_wats_v1_7_6_20.best_sell_level_quantity.display = function(value)
   return "Best Sell Level Quantity: "..value
@@ -732,7 +765,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.best_sell_level_quantity.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.best_sell_level_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.best_sell_level_quantity.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.best_sell_level_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.best_sell_level_quantity, range, value, display)
@@ -745,6 +778,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.bond_coupon_type = {}
 
 -- Size: Bond Coupon Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.bond_coupon_type.size = 1
+
+-- Parse: Bond Coupon Type
+gpw_wse_streamfulldepth_wats_v1_7_6_20.bond_coupon_type.parse = TvbRange.uint
 
 -- Display: Bond Coupon Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.bond_coupon_type.labels = {
@@ -763,7 +799,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.bond_coupon_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.bond_coupon_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.bond_coupon_type.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.bond_coupon_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.bond_coupon_type, range, value, display)
@@ -777,6 +813,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.calendar_exception_date = {}
 -- Size: Calendar Exception Date
 gpw_wse_streamfulldepth_wats_v1_7_6_20.calendar_exception_date.size = 4
 
+-- Parse: Calendar Exception Date
+gpw_wse_streamfulldepth_wats_v1_7_6_20.calendar_exception_date.parse = TvbRange.le_uint
+
 -- Display: Calendar Exception Date
 gpw_wse_streamfulldepth_wats_v1_7_6_20.calendar_exception_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -789,7 +828,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.calendar_exception_date.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.calendar_exception_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.calendar_exception_date.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.calendar_exception_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.calendar_exception_date, range, value, display)
@@ -802,6 +841,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.calendar_exception_type = {}
 
 -- Size: Calendar Exception Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.calendar_exception_type.size = 1
+
+-- Parse: Calendar Exception Type
+gpw_wse_streamfulldepth_wats_v1_7_6_20.calendar_exception_type.parse = TvbRange.uint
 
 -- Display: Calendar Exception Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.calendar_exception_type.labels = {
@@ -817,7 +859,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.calendar_exception_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.calendar_exception_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.calendar_exception_type.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.calendar_exception_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.calendar_exception_type, range, value, display)
@@ -831,6 +873,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.calendar_id = {}
 -- Size: Calendar Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.calendar_id.size = 4
 
+-- Parse: Calendar Id
+gpw_wse_streamfulldepth_wats_v1_7_6_20.calendar_id.parse = TvbRange.le_uint
+
 -- Display: Calendar Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.calendar_id.display = function(value)
   return "Calendar Id: "..value
@@ -840,7 +885,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.calendar_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.calendar_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.calendar_id.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.calendar_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.calendar_id, range, value, display)
@@ -854,6 +899,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.cfi = {}
 -- Size: Cfi
 gpw_wse_streamfulldepth_wats_v1_7_6_20.cfi.size = 6
 
+-- Parse: Cfi
+gpw_wse_streamfulldepth_wats_v1_7_6_20.cfi.parse = TvbRange.string
+
 -- Display: Cfi
 gpw_wse_streamfulldepth_wats_v1_7_6_20.cfi.display = function(value)
   return "Cfi: "..value
@@ -863,7 +911,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.cfi.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.cfi.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.cfi.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.cfi.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.cfi, range, value, display)
@@ -877,6 +925,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.clat_id = {}
 -- Size: Clat Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.clat_id.size = 4
 
+-- Parse: Clat Id
+gpw_wse_streamfulldepth_wats_v1_7_6_20.clat_id.parse = TvbRange.le_uint
+
 -- Display: Clat Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.clat_id.display = function(value)
   return "Clat Id: "..value
@@ -886,7 +937,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.clat_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.clat_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.clat_id.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.clat_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.clat_id, range, value, display)
@@ -899,6 +950,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_capitalisation_portfolio = {}
 
 -- Size: Closing Capitalisation Portfolio
 gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_capitalisation_portfolio.size = 8
+
+-- Parse: Closing Capitalisation Portfolio
+gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_capitalisation_portfolio.parse = TvbRange.le_int64
 
 -- Display: Closing Capitalisation Portfolio
 gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_capitalisation_portfolio.display = function(value)
@@ -914,7 +968,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_capitalisation_portfolio.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_capitalisation_portfolio.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_capitalisation_portfolio.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_capitalisation_portfolio.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_capitalisation_portfolio.display(value, buffer, offset, packet, parent)
 
@@ -928,6 +982,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_index_value = {}
 
 -- Size: Closing Index Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_index_value.size = 8
+
+-- Parse: Closing Index Value
+gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_index_value.parse = TvbRange.le_int64
 
 -- Display: Closing Index Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_index_value.display = function(value)
@@ -943,7 +1000,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_index_value.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_index_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_index_value.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_index_value.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_index_value.display(value, buffer, offset, packet, parent)
 
@@ -957,6 +1014,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_price = {}
 
 -- Size: Closing Price
 gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_price.size = 8
+
+-- Parse: Closing Price
+gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_price.parse = TvbRange.le_int64
 
 -- Display: Closing Price
 gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_price.display = function(value)
@@ -972,7 +1032,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_price.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_price.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_price.display(value, buffer, offset, packet, parent)
 
@@ -986,6 +1046,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_price_type = {}
 
 -- Size: Closing Price Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_price_type.size = 1
+
+-- Parse: Closing Price Type
+gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_price_type.parse = TvbRange.uint
 
 -- Display: Closing Price Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_price_type.labels = {
@@ -1005,7 +1068,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_price_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_price_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_price_type.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.closing_price_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.closing_price_type, range, value, display)
@@ -1018,6 +1081,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_expression = {}
 
 -- Size: Collar Expression
 gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_expression.size = 1
+
+-- Parse: Collar Expression
+gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_expression.parse = TvbRange.uint
 
 -- Display: Collar Expression
 gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_expression.labels = {
@@ -1033,7 +1099,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_expression.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_expression.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_expression.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_expression.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.collar_expression, range, value, display)
@@ -1047,6 +1113,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_group_id = {}
 -- Size: Collar Group Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_group_id.size = 4
 
+-- Parse: Collar Group Id
+gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_group_id.parse = TvbRange.le_uint
+
 -- Display: Collar Group Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_group_id.display = function(value)
   return "Collar Group Id: "..value
@@ -1056,7 +1125,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_group_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_group_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_group_id.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_group_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.collar_group_id, range, value, display)
@@ -1069,6 +1138,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_lower_ask = {}
 
 -- Size: Collar Lower Ask
 gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_lower_ask.size = 8
+
+-- Parse: Collar Lower Ask
+gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_lower_ask.parse = TvbRange.le_int64
 
 -- Display: Collar Lower Ask
 gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_lower_ask.display = function(value)
@@ -1084,7 +1156,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_lower_ask.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_lower_ask.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_lower_ask.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_lower_ask.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_lower_ask.display(value, buffer, offset, packet, parent)
 
@@ -1098,6 +1170,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_lower_bid = {}
 
 -- Size: Collar Lower Bid
 gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_lower_bid.size = 8
+
+-- Parse: Collar Lower Bid
+gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_lower_bid.parse = TvbRange.le_int64
 
 -- Display: Collar Lower Bid
 gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_lower_bid.display = function(value)
@@ -1113,7 +1188,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_lower_bid.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_lower_bid.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_lower_bid.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_lower_bid.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_lower_bid.display(value, buffer, offset, packet, parent)
 
@@ -1127,6 +1202,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_lower_bound = {}
 
 -- Size: Collar Lower Bound
 gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_lower_bound.size = 8
+
+-- Parse: Collar Lower Bound
+gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_lower_bound.parse = TvbRange.le_int64
 
 -- Display: Collar Lower Bound
 gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_lower_bound.display = function(value)
@@ -1142,7 +1220,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_lower_bound.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_lower_bound.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_lower_bound.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_lower_bound.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_lower_bound.display(value, buffer, offset, packet, parent)
 
@@ -1156,6 +1234,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_mode = {}
 
 -- Size: Collar Mode
 gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_mode.size = 1
+
+-- Parse: Collar Mode
+gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_mode.parse = TvbRange.uint
 
 -- Display: Collar Mode
 gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_mode.labels = {
@@ -1171,7 +1252,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_mode.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_mode.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_mode.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_mode.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.collar_mode, range, value, display)
@@ -1185,6 +1266,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_table_id = {}
 -- Size: Collar Table Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_table_id.size = 4
 
+-- Parse: Collar Table Id
+gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_table_id.parse = TvbRange.le_uint
+
 -- Display: Collar Table Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_table_id.display = function(value)
   return "Collar Table Id: "..value
@@ -1194,7 +1278,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_table_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_table_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_table_id.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_table_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.collar_table_id, range, value, display)
@@ -1207,6 +1291,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_type = {}
 
 -- Size: Collar Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_type.size = 1
+
+-- Parse: Collar Type
+gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_type.parse = TvbRange.uint
 
 -- Display: Collar Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_type.labels = {
@@ -1222,7 +1309,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_type.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.collar_type, range, value, display)
@@ -1235,6 +1322,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_upper_ask = {}
 
 -- Size: Collar Upper Ask
 gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_upper_ask.size = 8
+
+-- Parse: Collar Upper Ask
+gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_upper_ask.parse = TvbRange.le_int64
 
 -- Display: Collar Upper Ask
 gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_upper_ask.display = function(value)
@@ -1250,7 +1340,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_upper_ask.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_upper_ask.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_upper_ask.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_upper_ask.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_upper_ask.display(value, buffer, offset, packet, parent)
 
@@ -1264,6 +1354,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_upper_bid = {}
 
 -- Size: Collar Upper Bid
 gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_upper_bid.size = 8
+
+-- Parse: Collar Upper Bid
+gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_upper_bid.parse = TvbRange.le_int64
 
 -- Display: Collar Upper Bid
 gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_upper_bid.display = function(value)
@@ -1279,7 +1372,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_upper_bid.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_upper_bid.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_upper_bid.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_upper_bid.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_upper_bid.display(value, buffer, offset, packet, parent)
 
@@ -1293,6 +1386,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_value = {}
 
 -- Size: Collar Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_value.size = 8
+
+-- Parse: Collar Value
+gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_value.parse = TvbRange.le_int64
 
 -- Display: Collar Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_value.display = function(value)
@@ -1308,7 +1404,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_value.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_value.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_value.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.collar_value.display(value, buffer, offset, packet, parent)
 
@@ -1322,6 +1418,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.correction_coefficient = {}
 
 -- Size: Correction Coefficient
 gpw_wse_streamfulldepth_wats_v1_7_6_20.correction_coefficient.size = 8
+
+-- Parse: Correction Coefficient
+gpw_wse_streamfulldepth_wats_v1_7_6_20.correction_coefficient.parse = TvbRange.le_int64
 
 -- Display: Correction Coefficient
 gpw_wse_streamfulldepth_wats_v1_7_6_20.correction_coefficient.display = function(value)
@@ -1337,7 +1436,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.correction_coefficient.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.correction_coefficient.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.correction_coefficient.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.correction_coefficient.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.correction_coefficient.display(value, buffer, offset, packet, parent)
 
@@ -1352,6 +1451,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.count = {}
 -- Size: Count
 gpw_wse_streamfulldepth_wats_v1_7_6_20.count.size = 1
 
+-- Parse: Count
+gpw_wse_streamfulldepth_wats_v1_7_6_20.count.parse = TvbRange.uint
+
 -- Display: Count
 gpw_wse_streamfulldepth_wats_v1_7_6_20.count.display = function(value)
   return "Count: "..value
@@ -1361,7 +1463,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.count.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.count.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.count, range, value, display)
@@ -1374,6 +1476,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.currency = {}
 
 -- Size: Currency
 gpw_wse_streamfulldepth_wats_v1_7_6_20.currency.size = 2
+
+-- Parse: Currency
+gpw_wse_streamfulldepth_wats_v1_7_6_20.currency.parse = TvbRange.le_uint
 
 -- Display: Currency
 gpw_wse_streamfulldepth_wats_v1_7_6_20.currency.labels = {
@@ -1567,7 +1672,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.currency.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.currency.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.currency.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.currency.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.currency, range, value, display)
@@ -1581,6 +1686,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.date = {}
 -- Size: Date
 gpw_wse_streamfulldepth_wats_v1_7_6_20.date.size = 4
 
+-- Parse: Date
+gpw_wse_streamfulldepth_wats_v1_7_6_20.date.parse = TvbRange.le_uint
+
 -- Display: Date
 gpw_wse_streamfulldepth_wats_v1_7_6_20.date.display = function(value)
   local year = math.floor(value / 10000)
@@ -1593,7 +1701,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.date.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.date.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.date, range, value, display)
@@ -1607,6 +1715,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.date_validity = {}
 -- Size: Date Validity
 gpw_wse_streamfulldepth_wats_v1_7_6_20.date_validity.size = 4
 
+-- Parse: Date Validity
+gpw_wse_streamfulldepth_wats_v1_7_6_20.date_validity.parse = TvbRange.le_uint
+
 -- Display: Date Validity
 gpw_wse_streamfulldepth_wats_v1_7_6_20.date_validity.display = function(value)
   local year = math.floor(value / 10000)
@@ -1619,7 +1730,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.date_validity.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.date_validity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.date_validity.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.date_validity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.date_validity, range, value, display)
@@ -1633,6 +1744,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.days_since_last_publication = {}
 -- Size: Days Since Last Publication
 gpw_wse_streamfulldepth_wats_v1_7_6_20.days_since_last_publication.size = 1
 
+-- Parse: Days Since Last Publication
+gpw_wse_streamfulldepth_wats_v1_7_6_20.days_since_last_publication.parse = TvbRange.uint
+
 -- Display: Days Since Last Publication
 gpw_wse_streamfulldepth_wats_v1_7_6_20.days_since_last_publication.display = function(value)
   return "Days Since Last Publication: "..value
@@ -1642,7 +1756,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.days_since_last_publication.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.days_since_last_publication.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.days_since_last_publication.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.days_since_last_publication.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.days_since_last_publication, range, value, display)
@@ -1655,6 +1769,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.delta = {}
 
 -- Size: Delta
 gpw_wse_streamfulldepth_wats_v1_7_6_20.delta.size = 8
+
+-- Parse: Delta
+gpw_wse_streamfulldepth_wats_v1_7_6_20.delta.parse = TvbRange.le_int64
 
 -- Display: Delta
 gpw_wse_streamfulldepth_wats_v1_7_6_20.delta.display = function(value)
@@ -1670,7 +1787,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.delta.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.delta.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.delta.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.delta.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.delta.display(value, buffer, offset, packet, parent)
 
@@ -1685,6 +1802,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.description = {}
 -- Size: Description
 gpw_wse_streamfulldepth_wats_v1_7_6_20.description.size = 64
 
+-- Parse: Description
+gpw_wse_streamfulldepth_wats_v1_7_6_20.description.parse = TvbRange.string
+
 -- Display: Description
 gpw_wse_streamfulldepth_wats_v1_7_6_20.description.display = function(value)
   return "Description: "..value
@@ -1694,7 +1814,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.description.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.description.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.description.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.description.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.description, range, value, display)
@@ -1707,6 +1827,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.difference_central_spread = {}
 
 -- Size: Difference Central Spread
 gpw_wse_streamfulldepth_wats_v1_7_6_20.difference_central_spread.size = 8
+
+-- Parse: Difference Central Spread
+gpw_wse_streamfulldepth_wats_v1_7_6_20.difference_central_spread.parse = TvbRange.le_int64
 
 -- Display: Difference Central Spread
 gpw_wse_streamfulldepth_wats_v1_7_6_20.difference_central_spread.display = function(value)
@@ -1722,7 +1845,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.difference_central_spread.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.difference_central_spread.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.difference_central_spread.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.difference_central_spread.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.difference_central_spread.display(value, buffer, offset, packet, parent)
 
@@ -1737,6 +1860,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.dividend = {}
 -- Size: Dividend
 gpw_wse_streamfulldepth_wats_v1_7_6_20.dividend.size = 1
 
+-- Parse: Dividend
+gpw_wse_streamfulldepth_wats_v1_7_6_20.dividend.parse = TvbRange.uint
+
 -- Display: Dividend
 gpw_wse_streamfulldepth_wats_v1_7_6_20.dividend.display = function(value)
   return "Dividend: "..value
@@ -1746,7 +1872,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.dividend.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.dividend.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.dividend.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.dividend.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.dividend, range, value, display)
@@ -1759,6 +1885,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.dividend_rate = {}
 
 -- Size: Dividend Rate
 gpw_wse_streamfulldepth_wats_v1_7_6_20.dividend_rate.size = 8
+
+-- Parse: Dividend Rate
+gpw_wse_streamfulldepth_wats_v1_7_6_20.dividend_rate.parse = TvbRange.le_int64
 
 -- Display: Dividend Rate
 gpw_wse_streamfulldepth_wats_v1_7_6_20.dividend_rate.display = function(value)
@@ -1774,7 +1903,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.dividend_rate.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.dividend_rate.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.dividend_rate.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.dividend_rate.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.dividend_rate.display(value, buffer, offset, packet, parent)
 
@@ -1789,6 +1918,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.dynamic_collar_volatility_auction_id = {}
 -- Size: Dynamic Collar Volatility Auction Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.dynamic_collar_volatility_auction_id.size = 4
 
+-- Parse: Dynamic Collar Volatility Auction Id
+gpw_wse_streamfulldepth_wats_v1_7_6_20.dynamic_collar_volatility_auction_id.parse = TvbRange.le_uint
+
 -- Display: Dynamic Collar Volatility Auction Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.dynamic_collar_volatility_auction_id.display = function(value)
   return "Dynamic Collar Volatility Auction Id: "..value
@@ -1798,7 +1930,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.dynamic_collar_volatility_auction_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.dynamic_collar_volatility_auction_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.dynamic_collar_volatility_auction_id.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.dynamic_collar_volatility_auction_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.dynamic_collar_volatility_auction_id, range, value, display)
@@ -1812,6 +1944,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.encryption_key_id = {}
 -- Size: Encryption Key Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.encryption_key_id.size = 4
 
+-- Parse: Encryption Key Id
+gpw_wse_streamfulldepth_wats_v1_7_6_20.encryption_key_id.parse = TvbRange.le_uint
+
 -- Display: Encryption Key Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.encryption_key_id.display = function(value)
   return "Encryption Key Id: "..value
@@ -1821,7 +1956,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.encryption_key_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.encryption_key_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.encryption_key_id.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.encryption_key_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.encryption_key_id, range, value, display)
@@ -1835,6 +1970,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.encryption_offset = {}
 -- Size: Encryption Offset
 gpw_wse_streamfulldepth_wats_v1_7_6_20.encryption_offset.size = 8
 
+-- Parse: Encryption Offset
+gpw_wse_streamfulldepth_wats_v1_7_6_20.encryption_offset.parse = TvbRange.le_uint64
+
 -- Display: Encryption Offset
 gpw_wse_streamfulldepth_wats_v1_7_6_20.encryption_offset.display = function(value)
   return "Encryption Offset: "..value
@@ -1844,7 +1982,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.encryption_offset.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.encryption_offset.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.encryption_offset.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.encryption_offset.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.encryption_offset, range, value, display)
@@ -1858,6 +1996,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.end_trading_date = {}
 -- Size: End Trading Date
 gpw_wse_streamfulldepth_wats_v1_7_6_20.end_trading_date.size = 4
 
+-- Parse: End Trading Date
+gpw_wse_streamfulldepth_wats_v1_7_6_20.end_trading_date.parse = TvbRange.le_uint
+
 -- Display: End Trading Date
 gpw_wse_streamfulldepth_wats_v1_7_6_20.end_trading_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -1870,7 +2011,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.end_trading_date.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.end_trading_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.end_trading_date.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.end_trading_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.end_trading_date, range, value, display)
@@ -1884,6 +2025,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.entry_number = {}
 -- Size: Entry Number
 gpw_wse_streamfulldepth_wats_v1_7_6_20.entry_number.size = 1
 
+-- Parse: Entry Number
+gpw_wse_streamfulldepth_wats_v1_7_6_20.entry_number.parse = TvbRange.uint
+
 -- Display: Entry Number
 gpw_wse_streamfulldepth_wats_v1_7_6_20.entry_number.display = function(value)
   return "Entry Number: "..value
@@ -1893,7 +2037,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.entry_number.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.entry_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.entry_number.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.entry_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.entry_number, range, value, display)
@@ -1906,6 +2050,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.event_type = {}
 
 -- Size: Event Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.event_type.size = 1
+
+-- Parse: Event Type
+gpw_wse_streamfulldepth_wats_v1_7_6_20.event_type.parse = TvbRange.uint
 
 -- Display: Event Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.event_type.labels = {
@@ -1922,7 +2069,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.event_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.event_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.event_type.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.event_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.event_type, range, value, display)
@@ -1935,6 +2082,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.execution_price = {}
 
 -- Size: Execution Price
 gpw_wse_streamfulldepth_wats_v1_7_6_20.execution_price.size = 8
+
+-- Parse: Execution Price
+gpw_wse_streamfulldepth_wats_v1_7_6_20.execution_price.parse = TvbRange.le_int64
 
 -- Display: Execution Price
 gpw_wse_streamfulldepth_wats_v1_7_6_20.execution_price.display = function(value)
@@ -1950,7 +2100,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.execution_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.execution_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.execution_price.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.execution_price.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.execution_price.display(value, buffer, offset, packet, parent)
 
@@ -1965,6 +2115,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.execution_quantity = {}
 -- Size: Execution Quantity
 gpw_wse_streamfulldepth_wats_v1_7_6_20.execution_quantity.size = 8
 
+-- Parse: Execution Quantity
+gpw_wse_streamfulldepth_wats_v1_7_6_20.execution_quantity.parse = TvbRange.le_uint64
+
 -- Display: Execution Quantity
 gpw_wse_streamfulldepth_wats_v1_7_6_20.execution_quantity.display = function(value)
   return "Execution Quantity: "..value
@@ -1974,7 +2127,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.execution_quantity.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.execution_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.execution_quantity.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.execution_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.execution_quantity, range, value, display)
@@ -1987,6 +2140,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.exercise_type = {}
 
 -- Size: Exercise Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.exercise_type.size = 1
+
+-- Parse: Exercise Type
+gpw_wse_streamfulldepth_wats_v1_7_6_20.exercise_type.parse = TvbRange.uint
 
 -- Display: Exercise Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.exercise_type.labels = {
@@ -2003,7 +2159,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.exercise_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.exercise_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.exercise_type.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.exercise_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.exercise_type, range, value, display)
@@ -2017,6 +2173,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.expiry_date = {}
 -- Size: Expiry Date
 gpw_wse_streamfulldepth_wats_v1_7_6_20.expiry_date.size = 4
 
+-- Parse: Expiry Date
+gpw_wse_streamfulldepth_wats_v1_7_6_20.expiry_date.parse = TvbRange.le_uint
+
 -- Display: Expiry Date
 gpw_wse_streamfulldepth_wats_v1_7_6_20.expiry_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -2029,7 +2188,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.expiry_date.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.expiry_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.expiry_date.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.expiry_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.expiry_date, range, value, display)
@@ -2043,6 +2202,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.ext_dynamic_collar_volatility_auction_id 
 -- Size: Ext Dynamic Collar Volatility Auction Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.ext_dynamic_collar_volatility_auction_id.size = 4
 
+-- Parse: Ext Dynamic Collar Volatility Auction Id
+gpw_wse_streamfulldepth_wats_v1_7_6_20.ext_dynamic_collar_volatility_auction_id.parse = TvbRange.le_uint
+
 -- Display: Ext Dynamic Collar Volatility Auction Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.ext_dynamic_collar_volatility_auction_id.display = function(value)
   return "Ext Dynamic Collar Volatility Auction Id: "..value
@@ -2052,7 +2214,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.ext_dynamic_collar_volatility_auction_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.ext_dynamic_collar_volatility_auction_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.ext_dynamic_collar_volatility_auction_id.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.ext_dynamic_collar_volatility_auction_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.ext_dynamic_collar_volatility_auction_id, range, value, display)
@@ -2066,6 +2228,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.ext_static_collar_volatility_auction_id =
 -- Size: Ext Static Collar Volatility Auction Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.ext_static_collar_volatility_auction_id.size = 4
 
+-- Parse: Ext Static Collar Volatility Auction Id
+gpw_wse_streamfulldepth_wats_v1_7_6_20.ext_static_collar_volatility_auction_id.parse = TvbRange.le_uint
+
 -- Display: Ext Static Collar Volatility Auction Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.ext_static_collar_volatility_auction_id.display = function(value)
   return "Ext Static Collar Volatility Auction Id: "..value
@@ -2075,7 +2240,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.ext_static_collar_volatility_auction_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.ext_static_collar_volatility_auction_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.ext_static_collar_volatility_auction_id.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.ext_static_collar_volatility_auction_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.ext_static_collar_volatility_auction_id, range, value, display)
@@ -2089,6 +2254,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.external_underlying_id = {}
 -- Size: External Underlying Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.external_underlying_id.size = 4
 
+-- Parse: External Underlying Id
+gpw_wse_streamfulldepth_wats_v1_7_6_20.external_underlying_id.parse = TvbRange.le_uint
+
 -- Display: External Underlying Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.external_underlying_id.display = function(value)
   return "External Underlying Id: "..value
@@ -2098,7 +2266,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.external_underlying_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.external_underlying_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.external_underlying_id.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.external_underlying_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.external_underlying_id, range, value, display)
@@ -2112,6 +2280,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.first_trading_date = {}
 -- Size: First Trading Date
 gpw_wse_streamfulldepth_wats_v1_7_6_20.first_trading_date.size = 4
 
+-- Parse: First Trading Date
+gpw_wse_streamfulldepth_wats_v1_7_6_20.first_trading_date.parse = TvbRange.le_uint
+
 -- Display: First Trading Date
 gpw_wse_streamfulldepth_wats_v1_7_6_20.first_trading_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -2124,7 +2295,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.first_trading_date.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.first_trading_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.first_trading_date.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.first_trading_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.first_trading_date, range, value, display)
@@ -2138,6 +2309,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.fisn = {}
 -- Size: Fisn
 gpw_wse_streamfulldepth_wats_v1_7_6_20.fisn.size = 35
 
+-- Parse: Fisn
+gpw_wse_streamfulldepth_wats_v1_7_6_20.fisn.parse = TvbRange.string
+
 -- Display: Fisn
 gpw_wse_streamfulldepth_wats_v1_7_6_20.fisn.display = function(value)
   return "Fisn: "..value
@@ -2147,7 +2321,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.fisn.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.fisn.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.fisn.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.fisn.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.fisn, range, value, display)
@@ -2160,6 +2334,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.gamma = {}
 
 -- Size: Gamma
 gpw_wse_streamfulldepth_wats_v1_7_6_20.gamma.size = 8
+
+-- Parse: Gamma
+gpw_wse_streamfulldepth_wats_v1_7_6_20.gamma.parse = TvbRange.le_int64
 
 -- Display: Gamma
 gpw_wse_streamfulldepth_wats_v1_7_6_20.gamma.display = function(value)
@@ -2175,7 +2352,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.gamma.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.gamma.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.gamma.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.gamma.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.gamma.display(value, buffer, offset, packet, parent)
 
@@ -2189,6 +2366,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.iceberg_min_value = {}
 
 -- Size: Iceberg Min Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.iceberg_min_value.size = 8
+
+-- Parse: Iceberg Min Value
+gpw_wse_streamfulldepth_wats_v1_7_6_20.iceberg_min_value.parse = TvbRange.le_int64
 
 -- Display: Iceberg Min Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.iceberg_min_value.display = function(value)
@@ -2204,7 +2384,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.iceberg_min_value.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.iceberg_min_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.iceberg_min_value.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.iceberg_min_value.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.iceberg_min_value.display(value, buffer, offset, packet, parent)
 
@@ -2219,6 +2399,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.id = {}
 -- Size: Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.id.size = 4
 
+-- Parse: Id
+gpw_wse_streamfulldepth_wats_v1_7_6_20.id.parse = TvbRange.le_uint
+
 -- Display: Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.id.display = function(value)
   return "Id: "..value
@@ -2228,7 +2411,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.id.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.id, range, value, display)
@@ -2241,6 +2424,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.ind_index_opening_portfolio = {}
 
 -- Size: Ind Index Opening Portfolio
 gpw_wse_streamfulldepth_wats_v1_7_6_20.ind_index_opening_portfolio.size = 8
+
+-- Parse: Ind Index Opening Portfolio
+gpw_wse_streamfulldepth_wats_v1_7_6_20.ind_index_opening_portfolio.parse = TvbRange.le_int64
 
 -- Display: Ind Index Opening Portfolio
 gpw_wse_streamfulldepth_wats_v1_7_6_20.ind_index_opening_portfolio.display = function(value)
@@ -2256,7 +2442,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.ind_index_opening_portfolio.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.ind_index_opening_portfolio.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.ind_index_opening_portfolio.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.ind_index_opening_portfolio.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.ind_index_opening_portfolio.display(value, buffer, offset, packet, parent)
 
@@ -2270,6 +2456,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.index_base_capitalisation = {}
 
 -- Size: Index Base Capitalisation
 gpw_wse_streamfulldepth_wats_v1_7_6_20.index_base_capitalisation.size = 8
+
+-- Parse: Index Base Capitalisation
+gpw_wse_streamfulldepth_wats_v1_7_6_20.index_base_capitalisation.parse = TvbRange.le_int64
 
 -- Display: Index Base Capitalisation
 gpw_wse_streamfulldepth_wats_v1_7_6_20.index_base_capitalisation.display = function(value)
@@ -2285,7 +2474,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.index_base_capitalisation.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_base_capitalisation.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_base_capitalisation.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_base_capitalisation.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_base_capitalisation.display(value, buffer, offset, packet, parent)
 
@@ -2300,6 +2489,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.index_base_date = {}
 -- Size: Index Base Date
 gpw_wse_streamfulldepth_wats_v1_7_6_20.index_base_date.size = 4
 
+-- Parse: Index Base Date
+gpw_wse_streamfulldepth_wats_v1_7_6_20.index_base_date.parse = TvbRange.le_uint
+
 -- Display: Index Base Date
 gpw_wse_streamfulldepth_wats_v1_7_6_20.index_base_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -2312,7 +2504,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.index_base_date.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_base_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_base_date.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_base_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.index_base_date, range, value, display)
@@ -2325,6 +2517,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.index_base_value = {}
 
 -- Size: Index Base Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.index_base_value.size = 8
+
+-- Parse: Index Base Value
+gpw_wse_streamfulldepth_wats_v1_7_6_20.index_base_value.parse = TvbRange.le_int64
 
 -- Display: Index Base Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.index_base_value.display = function(value)
@@ -2340,7 +2535,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.index_base_value.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_base_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_base_value.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_base_value.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_base_value.display(value, buffer, offset, packet, parent)
 
@@ -2355,6 +2550,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.index_id = {}
 -- Size: Index Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.index_id.size = 4
 
+-- Parse: Index Id
+gpw_wse_streamfulldepth_wats_v1_7_6_20.index_id.parse = TvbRange.le_uint
+
 -- Display: Index Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.index_id.display = function(value)
   return "Index Id: "..value
@@ -2364,7 +2562,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.index_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_id.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.index_id, range, value, display)
@@ -2377,6 +2575,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.index_level_code = {}
 
 -- Size: Index Level Code
 gpw_wse_streamfulldepth_wats_v1_7_6_20.index_level_code.size = 1
+
+-- Parse: Index Level Code
+gpw_wse_streamfulldepth_wats_v1_7_6_20.index_level_code.parse = TvbRange.uint
 
 -- Display: Index Level Code
 gpw_wse_streamfulldepth_wats_v1_7_6_20.index_level_code.labels = {
@@ -2398,7 +2599,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.index_level_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_level_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_level_code.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_level_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.index_level_code, range, value, display)
@@ -2411,6 +2612,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.index_publication_schedule = {}
 
 -- Size: Index Publication Schedule
 gpw_wse_streamfulldepth_wats_v1_7_6_20.index_publication_schedule.size = 1
+
+-- Parse: Index Publication Schedule
+gpw_wse_streamfulldepth_wats_v1_7_6_20.index_publication_schedule.parse = TvbRange.uint
 
 -- Display: Index Publication Schedule
 gpw_wse_streamfulldepth_wats_v1_7_6_20.index_publication_schedule.labels = {
@@ -2427,7 +2631,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.index_publication_schedule.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_publication_schedule.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_publication_schedule.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_publication_schedule.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.index_publication_schedule, range, value, display)
@@ -2440,6 +2644,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.index_type = {}
 
 -- Size: Index Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.index_type.size = 1
+
+-- Parse: Index Type
+gpw_wse_streamfulldepth_wats_v1_7_6_20.index_type.parse = TvbRange.uint
 
 -- Display: Index Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.index_type.labels = {
@@ -2459,7 +2666,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.index_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_type.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.index_type, range, value, display)
@@ -2472,6 +2679,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.index_underlying_type = {}
 
 -- Size: Index Underlying Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.index_underlying_type.size = 1
+
+-- Parse: Index Underlying Type
+gpw_wse_streamfulldepth_wats_v1_7_6_20.index_underlying_type.parse = TvbRange.uint
 
 -- Display: Index Underlying Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.index_underlying_type.labels = {
@@ -2488,7 +2698,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.index_underlying_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_underlying_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_underlying_type.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_underlying_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.index_underlying_type, range, value, display)
@@ -2501,6 +2711,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.index_value = {}
 
 -- Size: Index Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.index_value.size = 8
+
+-- Parse: Index Value
+gpw_wse_streamfulldepth_wats_v1_7_6_20.index_value.parse = TvbRange.le_int64
 
 -- Display: Index Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.index_value.display = function(value)
@@ -2516,7 +2729,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.index_value.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_value.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_value.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_value.display(value, buffer, offset, packet, parent)
 
@@ -2530,6 +2743,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.index_value_ask = {}
 
 -- Size: Index Value Ask
 gpw_wse_streamfulldepth_wats_v1_7_6_20.index_value_ask.size = 8
+
+-- Parse: Index Value Ask
+gpw_wse_streamfulldepth_wats_v1_7_6_20.index_value_ask.parse = TvbRange.le_int64
 
 -- Display: Index Value Ask
 gpw_wse_streamfulldepth_wats_v1_7_6_20.index_value_ask.display = function(value)
@@ -2545,7 +2761,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.index_value_ask.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_value_ask.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_value_ask.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_value_ask.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_value_ask.display(value, buffer, offset, packet, parent)
 
@@ -2559,6 +2775,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.index_value_bid = {}
 
 -- Size: Index Value Bid
 gpw_wse_streamfulldepth_wats_v1_7_6_20.index_value_bid.size = 8
+
+-- Parse: Index Value Bid
+gpw_wse_streamfulldepth_wats_v1_7_6_20.index_value_bid.parse = TvbRange.le_int64
 
 -- Display: Index Value Bid
 gpw_wse_streamfulldepth_wats_v1_7_6_20.index_value_bid.display = function(value)
@@ -2574,7 +2793,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.index_value_bid.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_value_bid.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_value_bid.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_value_bid.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.index_value_bid.display(value, buffer, offset, packet, parent)
 
@@ -2589,6 +2808,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.indexation_table_entry_date = {}
 -- Size: Indexation Table Entry Date
 gpw_wse_streamfulldepth_wats_v1_7_6_20.indexation_table_entry_date.size = 4
 
+-- Parse: Indexation Table Entry Date
+gpw_wse_streamfulldepth_wats_v1_7_6_20.indexation_table_entry_date.parse = TvbRange.le_uint
+
 -- Display: Indexation Table Entry Date
 gpw_wse_streamfulldepth_wats_v1_7_6_20.indexation_table_entry_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -2601,7 +2823,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.indexation_table_entry_date.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.indexation_table_entry_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.indexation_table_entry_date.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.indexation_table_entry_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.indexation_table_entry_date, range, value, display)
@@ -2614,6 +2836,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.indexation_table_entry_value = {}
 
 -- Size: Indexation Table Entry Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.indexation_table_entry_value.size = 8
+
+-- Parse: Indexation Table Entry Value
+gpw_wse_streamfulldepth_wats_v1_7_6_20.indexation_table_entry_value.parse = TvbRange.le_int64
 
 -- Display: Indexation Table Entry Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.indexation_table_entry_value.display = function(value)
@@ -2629,7 +2854,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.indexation_table_entry_value.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.indexation_table_entry_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.indexation_table_entry_value.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.indexation_table_entry_value.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.indexation_table_entry_value.display(value, buffer, offset, packet, parent)
 
@@ -2643,6 +2868,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.indicative_matching_price = {}
 
 -- Size: Indicative Matching Price
 gpw_wse_streamfulldepth_wats_v1_7_6_20.indicative_matching_price.size = 8
+
+-- Parse: Indicative Matching Price
+gpw_wse_streamfulldepth_wats_v1_7_6_20.indicative_matching_price.parse = TvbRange.le_int64
 
 -- Display: Indicative Matching Price
 gpw_wse_streamfulldepth_wats_v1_7_6_20.indicative_matching_price.display = function(value)
@@ -2658,7 +2886,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.indicative_matching_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.indicative_matching_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.indicative_matching_price.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.indicative_matching_price.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.indicative_matching_price.display(value, buffer, offset, packet, parent)
 
@@ -2673,6 +2901,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.indicative_matching_volume = {}
 -- Size: Indicative Matching Volume
 gpw_wse_streamfulldepth_wats_v1_7_6_20.indicative_matching_volume.size = 8
 
+-- Parse: Indicative Matching Volume
+gpw_wse_streamfulldepth_wats_v1_7_6_20.indicative_matching_volume.parse = TvbRange.le_uint64
+
 -- Display: Indicative Matching Volume
 gpw_wse_streamfulldepth_wats_v1_7_6_20.indicative_matching_volume.display = function(value)
   return "Indicative Matching Volume: "..value
@@ -2682,7 +2913,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.indicative_matching_volume.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.indicative_matching_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.indicative_matching_volume.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.indicative_matching_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.indicative_matching_volume, range, value, display)
@@ -2696,6 +2927,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.initial_phase_id = {}
 -- Size: Initial Phase Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.initial_phase_id.size = 4
 
+-- Parse: Initial Phase Id
+gpw_wse_streamfulldepth_wats_v1_7_6_20.initial_phase_id.parse = TvbRange.le_uint
+
 -- Display: Initial Phase Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.initial_phase_id.display = function(value)
   return "Initial Phase Id: "..value
@@ -2705,7 +2939,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.initial_phase_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.initial_phase_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.initial_phase_id.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.initial_phase_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.initial_phase_id, range, value, display)
@@ -2719,6 +2953,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.instrument_id = {}
 -- Size: Instrument Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.instrument_id.size = 4
 
+-- Parse: Instrument Id
+gpw_wse_streamfulldepth_wats_v1_7_6_20.instrument_id.parse = TvbRange.le_uint
+
 -- Display: Instrument Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.instrument_id.display = function(value)
   return "Instrument Id: "..value
@@ -2728,7 +2965,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.instrument_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.instrument_id.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.instrument_id, range, value, display)
@@ -2742,6 +2979,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.instrument_packet = {}
 -- Size: Instrument Packet
 gpw_wse_streamfulldepth_wats_v1_7_6_20.instrument_packet.size = 8
 
+-- Parse: Instrument Packet
+gpw_wse_streamfulldepth_wats_v1_7_6_20.instrument_packet.parse = TvbRange.le_uint64
+
 -- Display: Instrument Packet
 gpw_wse_streamfulldepth_wats_v1_7_6_20.instrument_packet.display = function(value)
   return "Instrument Packet: "..value
@@ -2751,7 +2991,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.instrument_packet.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.instrument_packet.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.instrument_packet.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.instrument_packet.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.instrument_packet, range, value, display)
@@ -2764,6 +3004,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.interest_rate = {}
 
 -- Size: Interest Rate
 gpw_wse_streamfulldepth_wats_v1_7_6_20.interest_rate.size = 8
+
+-- Parse: Interest Rate
+gpw_wse_streamfulldepth_wats_v1_7_6_20.interest_rate.parse = TvbRange.le_int64
 
 -- Display: Interest Rate
 gpw_wse_streamfulldepth_wats_v1_7_6_20.interest_rate.display = function(value)
@@ -2779,7 +3022,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.interest_rate.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.interest_rate.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.interest_rate.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.interest_rate.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.interest_rate.display(value, buffer, offset, packet, parent)
 
@@ -2794,6 +3037,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.interim_dividend_right = {}
 -- Size: Interim Dividend Right
 gpw_wse_streamfulldepth_wats_v1_7_6_20.interim_dividend_right.size = 1
 
+-- Parse: Interim Dividend Right
+gpw_wse_streamfulldepth_wats_v1_7_6_20.interim_dividend_right.parse = TvbRange.uint
+
 -- Display: Interim Dividend Right
 gpw_wse_streamfulldepth_wats_v1_7_6_20.interim_dividend_right.display = function(value)
   return "Interim Dividend Right: "..value
@@ -2803,7 +3049,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.interim_dividend_right.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.interim_dividend_right.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.interim_dividend_right.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.interim_dividend_right.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.interim_dividend_right, range, value, display)
@@ -2817,6 +3063,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.is_correction = {}
 -- Size: Is Correction
 gpw_wse_streamfulldepth_wats_v1_7_6_20.is_correction.size = 1
 
+-- Parse: Is Correction
+gpw_wse_streamfulldepth_wats_v1_7_6_20.is_correction.parse = TvbRange.uint
+
 -- Display: Is Correction
 gpw_wse_streamfulldepth_wats_v1_7_6_20.is_correction.display = function(value)
   return "Is Correction: "..value
@@ -2826,7 +3075,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.is_correction.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.is_correction.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.is_correction.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.is_correction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.is_correction, range, value, display)
@@ -2840,6 +3089,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.is_encrypted = {}
 -- Size: Is Encrypted
 gpw_wse_streamfulldepth_wats_v1_7_6_20.is_encrypted.size = 1
 
+-- Parse: Is Encrypted
+gpw_wse_streamfulldepth_wats_v1_7_6_20.is_encrypted.parse = TvbRange.uint
+
 -- Display: Is Encrypted
 gpw_wse_streamfulldepth_wats_v1_7_6_20.is_encrypted.display = function(value)
   return "Is Encrypted: "..value
@@ -2849,7 +3101,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.is_encrypted.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.is_encrypted.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.is_encrypted.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.is_encrypted.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.is_encrypted, range, value, display)
@@ -2862,6 +3114,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.is_leverage = {}
 
 -- Size: Is Leverage
 gpw_wse_streamfulldepth_wats_v1_7_6_20.is_leverage.size = 1
+
+-- Parse: Is Leverage
+gpw_wse_streamfulldepth_wats_v1_7_6_20.is_leverage.parse = TvbRange.uint
 
 -- Display: Is Leverage
 gpw_wse_streamfulldepth_wats_v1_7_6_20.is_leverage.labels = {
@@ -2878,7 +3133,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.is_leverage.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.is_leverage.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.is_leverage.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.is_leverage.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.is_leverage, range, value, display)
@@ -2892,6 +3147,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.issue_size = {}
 -- Size: Issue Size
 gpw_wse_streamfulldepth_wats_v1_7_6_20.issue_size.size = 8
 
+-- Parse: Issue Size
+gpw_wse_streamfulldepth_wats_v1_7_6_20.issue_size.parse = TvbRange.le_uint64
+
 -- Display: Issue Size
 gpw_wse_streamfulldepth_wats_v1_7_6_20.issue_size.display = function(value)
   return "Issue Size: "..value
@@ -2901,7 +3159,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.issue_size.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.issue_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.issue_size.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.issue_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.issue_size, range, value, display)
@@ -2915,6 +3173,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.issuer = {}
 -- Size: Issuer
 gpw_wse_streamfulldepth_wats_v1_7_6_20.issuer.size = 150
 
+-- Parse: Issuer
+gpw_wse_streamfulldepth_wats_v1_7_6_20.issuer.parse = TvbRange.string
+
 -- Display: Issuer
 gpw_wse_streamfulldepth_wats_v1_7_6_20.issuer.display = function(value)
   return "Issuer: "..value
@@ -2924,7 +3185,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.issuer.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.issuer.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.issuer.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.issuer.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.issuer, range, value, display)
@@ -2937,6 +3198,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.issuer_reg_country = {}
 
 -- Size: Issuer Reg Country
 gpw_wse_streamfulldepth_wats_v1_7_6_20.issuer_reg_country.size = 2
+
+-- Parse: Issuer Reg Country
+gpw_wse_streamfulldepth_wats_v1_7_6_20.issuer_reg_country.parse = TvbRange.le_uint
 
 -- Display: Issuer Reg Country
 gpw_wse_streamfulldepth_wats_v1_7_6_20.issuer_reg_country.labels = {
@@ -3199,7 +3463,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.issuer_reg_country.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.issuer_reg_country.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.issuer_reg_country.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.issuer_reg_country.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.issuer_reg_country, range, value, display)
@@ -3213,6 +3477,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.kid = {}
 -- Size: Kid
 gpw_wse_streamfulldepth_wats_v1_7_6_20.kid.size = 128
 
+-- Parse: Kid
+gpw_wse_streamfulldepth_wats_v1_7_6_20.kid.parse = TvbRange.string
+
 -- Display: Kid
 gpw_wse_streamfulldepth_wats_v1_7_6_20.kid.display = function(value)
   return "Kid: "..value
@@ -3222,7 +3489,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.kid.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.kid.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.kid.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.kid.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.kid, range, value, display)
@@ -3236,6 +3503,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.kid_issue_date = {}
 -- Size: Kid Issue Date
 gpw_wse_streamfulldepth_wats_v1_7_6_20.kid_issue_date.size = 4
 
+-- Parse: Kid Issue Date
+gpw_wse_streamfulldepth_wats_v1_7_6_20.kid_issue_date.parse = TvbRange.le_uint
+
 -- Display: Kid Issue Date
 gpw_wse_streamfulldepth_wats_v1_7_6_20.kid_issue_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -3248,7 +3518,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.kid_issue_date.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.kid_issue_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.kid_issue_date.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.kid_issue_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.kid_issue_date, range, value, display)
@@ -3262,6 +3532,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.last_trade_date = {}
 -- Size: Last Trade Date
 gpw_wse_streamfulldepth_wats_v1_7_6_20.last_trade_date.size = 4
 
+-- Parse: Last Trade Date
+gpw_wse_streamfulldepth_wats_v1_7_6_20.last_trade_date.parse = TvbRange.le_uint
+
 -- Display: Last Trade Date
 gpw_wse_streamfulldepth_wats_v1_7_6_20.last_trade_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -3274,7 +3547,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.last_trade_date.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.last_trade_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.last_trade_date.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.last_trade_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.last_trade_date, range, value, display)
@@ -3287,6 +3560,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.last_traded_price = {}
 
 -- Size: Last Traded Price
 gpw_wse_streamfulldepth_wats_v1_7_6_20.last_traded_price.size = 8
+
+-- Parse: Last Traded Price
+gpw_wse_streamfulldepth_wats_v1_7_6_20.last_traded_price.parse = TvbRange.le_int64
 
 -- Display: Last Traded Price
 gpw_wse_streamfulldepth_wats_v1_7_6_20.last_traded_price.display = function(value)
@@ -3302,7 +3578,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.last_traded_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.last_traded_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.last_traded_price.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.last_traded_price.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.last_traded_price.display(value, buffer, offset, packet, parent)
 
@@ -3317,6 +3593,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.last_trading_date = {}
 -- Size: Last Trading Date
 gpw_wse_streamfulldepth_wats_v1_7_6_20.last_trading_date.size = 4
 
+-- Parse: Last Trading Date
+gpw_wse_streamfulldepth_wats_v1_7_6_20.last_trading_date.parse = TvbRange.le_uint
+
 -- Display: Last Trading Date
 gpw_wse_streamfulldepth_wats_v1_7_6_20.last_trading_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -3329,7 +3608,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.last_trading_date.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.last_trading_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.last_trading_date.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.last_trading_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.last_trading_date, range, value, display)
@@ -3343,6 +3622,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.liquidity = {}
 -- Size: Liquidity
 gpw_wse_streamfulldepth_wats_v1_7_6_20.liquidity.size = 1
 
+-- Parse: Liquidity
+gpw_wse_streamfulldepth_wats_v1_7_6_20.liquidity.parse = TvbRange.uint
+
 -- Display: Liquidity
 gpw_wse_streamfulldepth_wats_v1_7_6_20.liquidity.display = function(value)
   return "Liquidity: "..value
@@ -3352,7 +3634,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.liquidity.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.liquidity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.liquidity.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.liquidity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.liquidity, range, value, display)
@@ -3366,6 +3648,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.liquidity_support_pge = {}
 -- Size: Liquidity Support Pge
 gpw_wse_streamfulldepth_wats_v1_7_6_20.liquidity_support_pge.size = 1
 
+-- Parse: Liquidity Support Pge
+gpw_wse_streamfulldepth_wats_v1_7_6_20.liquidity_support_pge.parse = TvbRange.uint
+
 -- Display: Liquidity Support Pge
 gpw_wse_streamfulldepth_wats_v1_7_6_20.liquidity_support_pge.display = function(value)
   return "Liquidity Support Pge: "..value
@@ -3375,7 +3660,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.liquidity_support_pge.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.liquidity_support_pge.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.liquidity_support_pge.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.liquidity_support_pge.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.liquidity_support_pge, range, value, display)
@@ -3389,6 +3674,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.lot_size = {}
 -- Size: Lot Size
 gpw_wse_streamfulldepth_wats_v1_7_6_20.lot_size.size = 4
 
+-- Parse: Lot Size
+gpw_wse_streamfulldepth_wats_v1_7_6_20.lot_size.parse = TvbRange.le_uint
+
 -- Display: Lot Size
 gpw_wse_streamfulldepth_wats_v1_7_6_20.lot_size.display = function(value)
   return "Lot Size: "..value
@@ -3398,7 +3686,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.lot_size.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.lot_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.lot_size.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.lot_size, range, value, display)
@@ -3411,6 +3699,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.lower = {}
 
 -- Size: Lower
 gpw_wse_streamfulldepth_wats_v1_7_6_20.lower.size = 8
+
+-- Parse: Lower
+gpw_wse_streamfulldepth_wats_v1_7_6_20.lower.parse = TvbRange.le_int64
 
 -- Display: Lower
 gpw_wse_streamfulldepth_wats_v1_7_6_20.lower.display = function(value)
@@ -3426,7 +3717,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.lower.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.lower.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.lower.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.lower.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.lower.display(value, buffer, offset, packet, parent)
 
@@ -3440,6 +3731,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_ask = {}
 
 -- Size: Lower Ask
 gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_ask.size = 8
+
+-- Parse: Lower Ask
+gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_ask.parse = TvbRange.le_int64
 
 -- Display: Lower Ask
 gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_ask.display = function(value)
@@ -3455,7 +3749,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_ask.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_ask.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_ask.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_ask.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_ask.display(value, buffer, offset, packet, parent)
 
@@ -3469,6 +3763,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_bid = {}
 
 -- Size: Lower Bid
 gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_bid.size = 8
+
+-- Parse: Lower Bid
+gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_bid.parse = TvbRange.le_int64
 
 -- Display: Lower Bid
 gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_bid.display = function(value)
@@ -3484,7 +3781,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_bid.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_bid.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_bid.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_bid.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_bid.display(value, buffer, offset, packet, parent)
 
@@ -3498,6 +3795,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_bound = {}
 
 -- Size: Lower Bound
 gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_bound.size = 8
+
+-- Parse: Lower Bound
+gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_bound.parse = TvbRange.le_int64
 
 -- Display: Lower Bound
 gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_bound.display = function(value)
@@ -3513,7 +3813,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_bound.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_bound.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_bound.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_bound.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_bound.display(value, buffer, offset, packet, parent)
 
@@ -3528,6 +3828,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_liquidity = {}
 -- Size: Lower Liquidity
 gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_liquidity.size = 1
 
+-- Parse: Lower Liquidity
+gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_liquidity.parse = TvbRange.uint
+
 -- Display: Lower Liquidity
 gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_liquidity.display = function(value)
   return "Lower Liquidity: "..value
@@ -3537,7 +3840,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_liquidity.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_liquidity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_liquidity.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.lower_liquidity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.lower_liquidity, range, value, display)
@@ -3550,6 +3853,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.marker_price_change = {}
 
 -- Size: Marker Price Change
 gpw_wse_streamfulldepth_wats_v1_7_6_20.marker_price_change.size = 1
+
+-- Parse: Marker Price Change
+gpw_wse_streamfulldepth_wats_v1_7_6_20.marker_price_change.parse = TvbRange.uint
 
 -- Display: Marker Price Change
 gpw_wse_streamfulldepth_wats_v1_7_6_20.marker_price_change.labels = {
@@ -3567,7 +3873,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.marker_price_change.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.marker_price_change.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.marker_price_change.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.marker_price_change.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.marker_price_change, range, value, display)
@@ -3581,6 +3887,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.market = {}
 -- Size: Market
 gpw_wse_streamfulldepth_wats_v1_7_6_20.market.size = 1
 
+-- Parse: Market
+gpw_wse_streamfulldepth_wats_v1_7_6_20.market.parse = TvbRange.uint
+
 -- Display: Market
 gpw_wse_streamfulldepth_wats_v1_7_6_20.market.display = function(value)
   return "Market: "..value
@@ -3590,7 +3899,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.market.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.market.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.market.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.market, range, value, display)
@@ -3604,6 +3913,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.market_id = {}
 -- Size: Market Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.market_id.size = 4
 
+-- Parse: Market Id
+gpw_wse_streamfulldepth_wats_v1_7_6_20.market_id.parse = TvbRange.string
+
 -- Display: Market Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.market_id.display = function(value)
   return "Market Id: "..value
@@ -3613,7 +3925,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.market_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.market_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.market_id.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.market_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.market_id, range, value, display)
@@ -3626,6 +3938,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.market_model_type = {}
 
 -- Size: Market Model Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.market_model_type.size = 1
+
+-- Parse: Market Model Type
+gpw_wse_streamfulldepth_wats_v1_7_6_20.market_model_type.parse = TvbRange.uint
 
 -- Display: Market Model Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.market_model_type.labels = {
@@ -3647,7 +3962,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.market_model_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.market_model_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.market_model_type.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.market_model_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.market_model_type, range, value, display)
@@ -3661,6 +3976,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.market_structure_id = {}
 -- Size: Market Structure Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.market_structure_id.size = 4
 
+-- Parse: Market Structure Id
+gpw_wse_streamfulldepth_wats_v1_7_6_20.market_structure_id.parse = TvbRange.le_uint
+
 -- Display: Market Structure Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.market_structure_id.display = function(value)
   return "Market Structure Id: "..value
@@ -3670,7 +3988,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.market_structure_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.market_structure_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.market_structure_id.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.market_structure_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.market_structure_id, range, value, display)
@@ -3684,6 +4002,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.max_depth = {}
 -- Size: Max Depth
 gpw_wse_streamfulldepth_wats_v1_7_6_20.max_depth.size = 1
 
+-- Parse: Max Depth
+gpw_wse_streamfulldepth_wats_v1_7_6_20.max_depth.parse = TvbRange.uint
+
 -- Display: Max Depth
 gpw_wse_streamfulldepth_wats_v1_7_6_20.max_depth.display = function(value)
   return "Max Depth: "..value
@@ -3693,7 +4014,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.max_depth.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.max_depth.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.max_depth.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.max_depth.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.max_depth, range, value, display)
@@ -3706,6 +4027,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.max_price = {}
 
 -- Size: Max Price
 gpw_wse_streamfulldepth_wats_v1_7_6_20.max_price.size = 8
+
+-- Parse: Max Price
+gpw_wse_streamfulldepth_wats_v1_7_6_20.max_price.parse = TvbRange.le_int64
 
 -- Display: Max Price
 gpw_wse_streamfulldepth_wats_v1_7_6_20.max_price.display = function(value)
@@ -3721,7 +4045,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.max_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.max_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.max_price.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.max_price.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.max_price.display(value, buffer, offset, packet, parent)
 
@@ -3736,6 +4060,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.message_length = {}
 -- Size: Message Length
 gpw_wse_streamfulldepth_wats_v1_7_6_20.message_length.size = 2
 
+-- Parse: Message Length
+gpw_wse_streamfulldepth_wats_v1_7_6_20.message_length.parse = TvbRange.le_uint
+
 -- Display: Message Length
 gpw_wse_streamfulldepth_wats_v1_7_6_20.message_length.display = function(value)
   return "Message Length: "..value
@@ -3745,7 +4072,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.message_length.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.message_length.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.message_length, range, value, display)
@@ -3758,6 +4085,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.message_type = {}
 
 -- Size: Message Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.message_type.size = 2
+
+-- Parse: Message Type
+gpw_wse_streamfulldepth_wats_v1_7_6_20.message_type.parse = TvbRange.le_uint
 
 -- Display: Message Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.message_type.labels = {
@@ -3807,7 +4137,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.message_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.message_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.message_type.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.message_type, range, value, display)
@@ -3821,6 +4151,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.message_version = {}
 -- Size: Message Version
 gpw_wse_streamfulldepth_wats_v1_7_6_20.message_version.size = 2
 
+-- Parse: Message Version
+gpw_wse_streamfulldepth_wats_v1_7_6_20.message_version.parse = TvbRange.le_uint
+
 -- Display: Message Version
 gpw_wse_streamfulldepth_wats_v1_7_6_20.message_version.display = function(value)
   return "Message Version: "..value
@@ -3830,7 +4163,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.message_version.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.message_version.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.message_version.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.message_version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.message_version, range, value, display)
@@ -3844,6 +4177,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.mic = {}
 -- Size: Mic
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mic.size = 4
 
+-- Parse: Mic
+gpw_wse_streamfulldepth_wats_v1_7_6_20.mic.parse = TvbRange.string
+
 -- Display: Mic
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mic.display = function(value)
   return "Mic: "..value
@@ -3853,7 +4189,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mic.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.mic.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.mic.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.mic.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.mic, range, value, display)
@@ -3866,6 +4202,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.mid_spread_index = {}
 
 -- Size: Mid Spread Index
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mid_spread_index.size = 8
+
+-- Parse: Mid Spread Index
+gpw_wse_streamfulldepth_wats_v1_7_6_20.mid_spread_index.parse = TvbRange.le_int64
 
 -- Display: Mid Spread Index
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mid_spread_index.display = function(value)
@@ -3881,7 +4220,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mid_spread_index.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.mid_spread_index.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.mid_spread_index.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.mid_spread_index.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.mid_spread_index.display(value, buffer, offset, packet, parent)
 
@@ -3895,6 +4234,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.min_price = {}
 
 -- Size: Min Price
 gpw_wse_streamfulldepth_wats_v1_7_6_20.min_price.size = 8
+
+-- Parse: Min Price
+gpw_wse_streamfulldepth_wats_v1_7_6_20.min_price.parse = TvbRange.le_int64
 
 -- Display: Min Price
 gpw_wse_streamfulldepth_wats_v1_7_6_20.min_price.display = function(value)
@@ -3910,7 +4252,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.min_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.min_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.min_price.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.min_price.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.min_price.display(value, buffer, offset, packet, parent)
 
@@ -3925,6 +4267,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.mm_buy_quote_level = {}
 -- Size: Mm Buy Quote Level
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mm_buy_quote_level.size = 1
 
+-- Parse: Mm Buy Quote Level
+gpw_wse_streamfulldepth_wats_v1_7_6_20.mm_buy_quote_level.parse = TvbRange.uint
+
 -- Display: Mm Buy Quote Level
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mm_buy_quote_level.display = function(value)
   return "Mm Buy Quote Level: "..value
@@ -3934,7 +4279,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mm_buy_quote_level.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.mm_buy_quote_level.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.mm_buy_quote_level.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.mm_buy_quote_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.mm_buy_quote_level, range, value, display)
@@ -3948,6 +4293,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.mm_quote = {}
 -- Size: Mm Quote
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mm_quote.size = 1
 
+-- Parse: Mm Quote
+gpw_wse_streamfulldepth_wats_v1_7_6_20.mm_quote.parse = TvbRange.uint
+
 -- Display: Mm Quote
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mm_quote.display = function(value)
   return "Mm Quote: "..value
@@ -3957,7 +4305,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mm_quote.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.mm_quote.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.mm_quote.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.mm_quote.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.mm_quote, range, value, display)
@@ -3971,6 +4319,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.mm_sell_quote_level = {}
 -- Size: Mm Sell Quote Level
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mm_sell_quote_level.size = 1
 
+-- Parse: Mm Sell Quote Level
+gpw_wse_streamfulldepth_wats_v1_7_6_20.mm_sell_quote_level.parse = TvbRange.uint
+
 -- Display: Mm Sell Quote Level
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mm_sell_quote_level.display = function(value)
   return "Mm Sell Quote Level: "..value
@@ -3980,7 +4331,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mm_sell_quote_level.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.mm_sell_quote_level.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.mm_sell_quote_level.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.mm_sell_quote_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.mm_sell_quote_level, range, value, display)
@@ -3993,6 +4344,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_agency_cross_trade_indicator = {}
 
 -- Size: Mmt Agency Cross Trade Indicator
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_agency_cross_trade_indicator.size = 1
+
+-- Parse: Mmt Agency Cross Trade Indicator
+gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_agency_cross_trade_indicator.parse = TvbRange.uint
 
 -- Display: Mmt Agency Cross Trade Indicator
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_agency_cross_trade_indicator.labels = {
@@ -4008,7 +4362,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_agency_cross_trade_indicator.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_agency_cross_trade_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_agency_cross_trade_indicator.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_agency_cross_trade_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.mmt_agency_cross_trade_indicator, range, value, display)
@@ -4021,6 +4375,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_algorithmic_indicator = {}
 
 -- Size: Mmt Algorithmic Indicator
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_algorithmic_indicator.size = 1
+
+-- Parse: Mmt Algorithmic Indicator
+gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_algorithmic_indicator.parse = TvbRange.uint
 
 -- Display: Mmt Algorithmic Indicator
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_algorithmic_indicator.labels = {
@@ -4036,7 +4393,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_algorithmic_indicator.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_algorithmic_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_algorithmic_indicator.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_algorithmic_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.mmt_algorithmic_indicator, range, value, display)
@@ -4049,6 +4406,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_benchmark_reference_price_indicator =
 
 -- Size: Mmt Benchmark Reference Price Indicator
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_benchmark_reference_price_indicator.size = 1
+
+-- Parse: Mmt Benchmark Reference Price Indicator
+gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_benchmark_reference_price_indicator.parse = TvbRange.uint
 
 -- Display: Mmt Benchmark Reference Price Indicator
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_benchmark_reference_price_indicator.labels = {
@@ -4065,7 +4425,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_benchmark_reference_price_indicator.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_benchmark_reference_price_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_benchmark_reference_price_indicator.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_benchmark_reference_price_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.mmt_benchmark_reference_price_indicator, range, value, display)
@@ -4078,6 +4438,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_market_mechanism = {}
 
 -- Size: Mmt Market Mechanism
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_market_mechanism.size = 1
+
+-- Parse: Mmt Market Mechanism
+gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_market_mechanism.parse = TvbRange.uint
 
 -- Display: Mmt Market Mechanism
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_market_mechanism.labels = {
@@ -4098,7 +4461,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_market_mechanism.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_market_mechanism.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_market_mechanism.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_market_mechanism.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.mmt_market_mechanism, range, value, display)
@@ -4111,6 +4474,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_modification_indicator = {}
 
 -- Size: Mmt Modification Indicator
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_modification_indicator.size = 1
+
+-- Parse: Mmt Modification Indicator
+gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_modification_indicator.parse = TvbRange.uint
 
 -- Display: Mmt Modification Indicator
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_modification_indicator.labels = {
@@ -4127,7 +4493,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_modification_indicator.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_modification_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_modification_indicator.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_modification_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.mmt_modification_indicator, range, value, display)
@@ -4140,6 +4506,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_negotiation_indicator = {}
 
 -- Size: Mmt Negotiation Indicator
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_negotiation_indicator.size = 1
+
+-- Parse: Mmt Negotiation Indicator
+gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_negotiation_indicator.parse = TvbRange.uint
 
 -- Display: Mmt Negotiation Indicator
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_negotiation_indicator.labels = {
@@ -4161,7 +4530,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_negotiation_indicator.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_negotiation_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_negotiation_indicator.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_negotiation_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.mmt_negotiation_indicator, range, value, display)
@@ -4174,6 +4543,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_off_book_automated_indicator = {}
 
 -- Size: Mmt Off Book Automated Indicator
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_off_book_automated_indicator.size = 1
+
+-- Parse: Mmt Off Book Automated Indicator
+gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_off_book_automated_indicator.parse = TvbRange.uint
 
 -- Display: Mmt Off Book Automated Indicator
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_off_book_automated_indicator.labels = {
@@ -4190,7 +4562,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_off_book_automated_indicator.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_off_book_automated_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_off_book_automated_indicator.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_off_book_automated_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.mmt_off_book_automated_indicator, range, value, display)
@@ -4203,6 +4575,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_ordinary_trade_indicator = {}
 
 -- Size: Mmt Ordinary Trade Indicator
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_ordinary_trade_indicator.size = 1
+
+-- Parse: Mmt Ordinary Trade Indicator
+gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_ordinary_trade_indicator.parse = TvbRange.uint
 
 -- Display: Mmt Ordinary Trade Indicator
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_ordinary_trade_indicator.labels = {
@@ -4220,7 +4595,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_ordinary_trade_indicator.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_ordinary_trade_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_ordinary_trade_indicator.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_ordinary_trade_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.mmt_ordinary_trade_indicator, range, value, display)
@@ -4233,6 +4608,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_post_trade_deferral_reason = {}
 
 -- Size: Mmt Post Trade Deferral Reason
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_post_trade_deferral_reason.size = 1
+
+-- Parse: Mmt Post Trade Deferral Reason
+gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_post_trade_deferral_reason.parse = TvbRange.uint
 
 -- Display: Mmt Post Trade Deferral Reason
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_post_trade_deferral_reason.labels = {
@@ -4253,7 +4631,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_post_trade_deferral_reason.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_post_trade_deferral_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_post_trade_deferral_reason.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_post_trade_deferral_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.mmt_post_trade_deferral_reason, range, value, display)
@@ -4266,6 +4644,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_post_trade_deferral_type = {}
 
 -- Size: Mmt Post Trade Deferral Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_post_trade_deferral_type.size = 1
+
+-- Parse: Mmt Post Trade Deferral Type
+gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_post_trade_deferral_type.parse = TvbRange.uint
 
 -- Display: Mmt Post Trade Deferral Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_post_trade_deferral_type.labels = {
@@ -4286,7 +4667,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_post_trade_deferral_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_post_trade_deferral_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_post_trade_deferral_type.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_post_trade_deferral_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.mmt_post_trade_deferral_type, range, value, display)
@@ -4299,6 +4680,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_special_dividend_indicator = {}
 
 -- Size: Mmt Special Dividend Indicator
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_special_dividend_indicator.size = 1
+
+-- Parse: Mmt Special Dividend Indicator
+gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_special_dividend_indicator.parse = TvbRange.uint
 
 -- Display: Mmt Special Dividend Indicator
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_special_dividend_indicator.labels = {
@@ -4314,7 +4698,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_special_dividend_indicator.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_special_dividend_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_special_dividend_indicator.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_special_dividend_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.mmt_special_dividend_indicator, range, value, display)
@@ -4327,6 +4711,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_trading_mode = {}
 
 -- Size: Mmt Trading Mode
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_trading_mode.size = 1
+
+-- Parse: Mmt Trading Mode
+gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_trading_mode.parse = TvbRange.uint
 
 -- Display: Mmt Trading Mode
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_trading_mode.labels = {
@@ -4351,7 +4738,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_trading_mode.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_trading_mode.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_trading_mode.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_trading_mode.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.mmt_trading_mode, range, value, display)
@@ -4364,6 +4751,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_transaction_category = {}
 
 -- Size: Mmt Transaction Category
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_transaction_category.size = 1
+
+-- Parse: Mmt Transaction Category
+gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_transaction_category.parse = TvbRange.uint
 
 -- Display: Mmt Transaction Category
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_transaction_category.labels = {
@@ -4382,7 +4772,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_transaction_category.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_transaction_category.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_transaction_category.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.mmt_transaction_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.mmt_transaction_category, range, value, display)
@@ -4395,6 +4785,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.multiplier = {}
 
 -- Size: Multiplier
 gpw_wse_streamfulldepth_wats_v1_7_6_20.multiplier.size = 8
+
+-- Parse: Multiplier
+gpw_wse_streamfulldepth_wats_v1_7_6_20.multiplier.parse = TvbRange.le_int64
 
 -- Display: Multiplier
 gpw_wse_streamfulldepth_wats_v1_7_6_20.multiplier.display = function(value)
@@ -4410,7 +4803,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.multiplier.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.multiplier.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.multiplier.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.multiplier.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.multiplier.display(value, buffer, offset, packet, parent)
 
@@ -4425,6 +4818,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.name = {}
 -- Size: Name
 gpw_wse_streamfulldepth_wats_v1_7_6_20.name.size = 50
 
+-- Parse: Name
+gpw_wse_streamfulldepth_wats_v1_7_6_20.name.parse = TvbRange.string
+
 -- Display: Name
 gpw_wse_streamfulldepth_wats_v1_7_6_20.name.display = function(value)
   return "Name: "..value
@@ -4434,7 +4830,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.name.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.name.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.name.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.name.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.name, range, value, display)
@@ -4448,6 +4844,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.news_id = {}
 -- Size: News Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.news_id.size = 4
 
+-- Parse: News Id
+gpw_wse_streamfulldepth_wats_v1_7_6_20.news_id.parse = TvbRange.le_uint
+
 -- Display: News Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.news_id.display = function(value)
   return "News Id: "..value
@@ -4457,7 +4856,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.news_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.news_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.news_id.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.news_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.news_id, range, value, display)
@@ -4471,6 +4870,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.no_trades = {}
 -- Size: No Trades
 gpw_wse_streamfulldepth_wats_v1_7_6_20.no_trades.size = 8
 
+-- Parse: No Trades
+gpw_wse_streamfulldepth_wats_v1_7_6_20.no_trades.parse = TvbRange.le_uint64
+
 -- Display: No Trades
 gpw_wse_streamfulldepth_wats_v1_7_6_20.no_trades.display = function(value)
   return "No Trades: "..value
@@ -4480,7 +4882,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.no_trades.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.no_trades.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.no_trades.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.no_trades.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.no_trades, range, value, display)
@@ -4493,6 +4895,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.nominal_currency = {}
 
 -- Size: Nominal Currency
 gpw_wse_streamfulldepth_wats_v1_7_6_20.nominal_currency.size = 2
+
+-- Parse: Nominal Currency
+gpw_wse_streamfulldepth_wats_v1_7_6_20.nominal_currency.parse = TvbRange.le_uint
 
 -- Display: Nominal Currency
 gpw_wse_streamfulldepth_wats_v1_7_6_20.nominal_currency.labels = {
@@ -4686,7 +5091,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.nominal_currency.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.nominal_currency.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.nominal_currency.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.nominal_currency.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.nominal_currency, range, value, display)
@@ -4699,6 +5104,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.nominal_value = {}
 
 -- Size: Nominal Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.nominal_value.size = 8
+
+-- Parse: Nominal Value
+gpw_wse_streamfulldepth_wats_v1_7_6_20.nominal_value.parse = TvbRange.le_int64
 
 -- Display: Nominal Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.nominal_value.display = function(value)
@@ -4714,7 +5122,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.nominal_value.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.nominal_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.nominal_value.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.nominal_value.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.nominal_value.display(value, buffer, offset, packet, parent)
 
@@ -4728,6 +5136,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.nominal_value_type = {}
 
 -- Size: Nominal Value Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.nominal_value_type.size = 1
+
+-- Parse: Nominal Value Type
+gpw_wse_streamfulldepth_wats_v1_7_6_20.nominal_value_type.parse = TvbRange.uint
 
 -- Display: Nominal Value Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.nominal_value_type.labels = {
@@ -4743,7 +5154,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.nominal_value_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.nominal_value_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.nominal_value_type.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.nominal_value_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.nominal_value_type, range, value, display)
@@ -4757,6 +5168,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.num_of_active_instruments = {}
 -- Size: Num Of Active Instruments
 gpw_wse_streamfulldepth_wats_v1_7_6_20.num_of_active_instruments.size = 2
 
+-- Parse: Num Of Active Instruments
+gpw_wse_streamfulldepth_wats_v1_7_6_20.num_of_active_instruments.parse = TvbRange.le_uint
+
 -- Display: Num Of Active Instruments
 gpw_wse_streamfulldepth_wats_v1_7_6_20.num_of_active_instruments.display = function(value)
   return "Num Of Active Instruments: "..value
@@ -4766,7 +5180,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.num_of_active_instruments.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.num_of_active_instruments.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.num_of_active_instruments.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.num_of_active_instruments.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.num_of_active_instruments, range, value, display)
@@ -4780,6 +5194,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.num_of_components = {}
 -- Size: Num Of Components
 gpw_wse_streamfulldepth_wats_v1_7_6_20.num_of_components.size = 2
 
+-- Parse: Num Of Components
+gpw_wse_streamfulldepth_wats_v1_7_6_20.num_of_components.parse = TvbRange.le_uint
+
 -- Display: Num Of Components
 gpw_wse_streamfulldepth_wats_v1_7_6_20.num_of_components.display = function(value)
   return "Num Of Components: "..value
@@ -4789,7 +5206,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.num_of_components.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.num_of_components.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.num_of_components.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.num_of_components.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.num_of_components, range, value, display)
@@ -4803,6 +5220,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.number_of_dividends = {}
 -- Size: Number Of Dividends
 gpw_wse_streamfulldepth_wats_v1_7_6_20.number_of_dividends.size = 2
 
+-- Parse: Number Of Dividends
+gpw_wse_streamfulldepth_wats_v1_7_6_20.number_of_dividends.parse = TvbRange.le_uint
+
 -- Display: Number Of Dividends
 gpw_wse_streamfulldepth_wats_v1_7_6_20.number_of_dividends.display = function(value)
   return "Number Of Dividends: "..value
@@ -4812,7 +5232,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.number_of_dividends.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.number_of_dividends.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.number_of_dividends.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.number_of_dividends.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.number_of_dividends, range, value, display)
@@ -4826,6 +5246,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.open_positions = {}
 -- Size: Open Positions
 gpw_wse_streamfulldepth_wats_v1_7_6_20.open_positions.size = 4
 
+-- Parse: Open Positions
+gpw_wse_streamfulldepth_wats_v1_7_6_20.open_positions.parse = TvbRange.le_uint
+
 -- Display: Open Positions
 gpw_wse_streamfulldepth_wats_v1_7_6_20.open_positions.display = function(value)
   return "Open Positions: "..value
@@ -4835,7 +5258,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.open_positions.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.open_positions.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.open_positions.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.open_positions.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.open_positions, range, value, display)
@@ -4848,6 +5271,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.opening_index_value = {}
 
 -- Size: Opening Index Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.opening_index_value.size = 8
+
+-- Parse: Opening Index Value
+gpw_wse_streamfulldepth_wats_v1_7_6_20.opening_index_value.parse = TvbRange.le_int64
 
 -- Display: Opening Index Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.opening_index_value.display = function(value)
@@ -4863,7 +5289,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.opening_index_value.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.opening_index_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.opening_index_value.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.opening_index_value.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.opening_index_value.display(value, buffer, offset, packet, parent)
 
@@ -4877,6 +5303,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.opening_price = {}
 
 -- Size: Opening Price
 gpw_wse_streamfulldepth_wats_v1_7_6_20.opening_price.size = 8
+
+-- Parse: Opening Price
+gpw_wse_streamfulldepth_wats_v1_7_6_20.opening_price.parse = TvbRange.le_int64
 
 -- Display: Opening Price
 gpw_wse_streamfulldepth_wats_v1_7_6_20.opening_price.display = function(value)
@@ -4892,7 +5321,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.opening_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.opening_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.opening_price.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.opening_price.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.opening_price.display(value, buffer, offset, packet, parent)
 
@@ -4906,6 +5335,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.option_type = {}
 
 -- Size: Option Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.option_type.size = 1
+
+-- Parse: Option Type
+gpw_wse_streamfulldepth_wats_v1_7_6_20.option_type.parse = TvbRange.uint
 
 -- Display: Option Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.option_type.labels = {
@@ -4922,7 +5354,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.option_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.option_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.option_type.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.option_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.option_type, range, value, display)
@@ -4935,6 +5367,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.options_strike_price = {}
 
 -- Size: Options Strike Price
 gpw_wse_streamfulldepth_wats_v1_7_6_20.options_strike_price.size = 8
+
+-- Parse: Options Strike Price
+gpw_wse_streamfulldepth_wats_v1_7_6_20.options_strike_price.parse = TvbRange.le_int64
 
 -- Display: Options Strike Price
 gpw_wse_streamfulldepth_wats_v1_7_6_20.options_strike_price.display = function(value)
@@ -4950,7 +5385,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.options_strike_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.options_strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.options_strike_price.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.options_strike_price.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.options_strike_price.display(value, buffer, offset, packet, parent)
 
@@ -4964,6 +5399,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.order_book_event_type = {}
 
 -- Size: Order Book Event Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.order_book_event_type.size = 1
+
+-- Parse: Order Book Event Type
+gpw_wse_streamfulldepth_wats_v1_7_6_20.order_book_event_type.parse = TvbRange.uint
 
 -- Display: Order Book Event Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.order_book_event_type.labels = {
@@ -4980,7 +5418,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.order_book_event_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.order_book_event_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.order_book_event_type.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.order_book_event_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.order_book_event_type, range, value, display)
@@ -4994,6 +5432,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.order_count = {}
 -- Size: Order Count
 gpw_wse_streamfulldepth_wats_v1_7_6_20.order_count.size = 2
 
+-- Parse: Order Count
+gpw_wse_streamfulldepth_wats_v1_7_6_20.order_count.parse = TvbRange.le_uint
+
 -- Display: Order Count
 gpw_wse_streamfulldepth_wats_v1_7_6_20.order_count.display = function(value)
   return "Order Count: "..value
@@ -5003,7 +5444,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.order_count.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.order_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.order_count.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.order_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.order_count, range, value, display)
@@ -5017,6 +5458,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.order_dynamic_collar_table_id = {}
 -- Size: Order Dynamic Collar Table Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.order_dynamic_collar_table_id.size = 4
 
+-- Parse: Order Dynamic Collar Table Id
+gpw_wse_streamfulldepth_wats_v1_7_6_20.order_dynamic_collar_table_id.parse = TvbRange.le_uint
+
 -- Display: Order Dynamic Collar Table Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.order_dynamic_collar_table_id.display = function(value)
   return "Order Dynamic Collar Table Id: "..value
@@ -5026,7 +5470,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.order_dynamic_collar_table_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.order_dynamic_collar_table_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.order_dynamic_collar_table_id.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.order_dynamic_collar_table_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.order_dynamic_collar_table_id, range, value, display)
@@ -5040,6 +5484,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.order_static_collar_table_id = {}
 -- Size: Order Static Collar Table Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.order_static_collar_table_id.size = 4
 
+-- Parse: Order Static Collar Table Id
+gpw_wse_streamfulldepth_wats_v1_7_6_20.order_static_collar_table_id.parse = TvbRange.le_uint
+
 -- Display: Order Static Collar Table Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.order_static_collar_table_id.display = function(value)
   return "Order Static Collar Table Id: "..value
@@ -5049,7 +5496,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.order_static_collar_table_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.order_static_collar_table_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.order_static_collar_table_id.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.order_static_collar_table_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.order_static_collar_table_id, range, value, display)
@@ -5063,6 +5510,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.parent_id = {}
 -- Size: Parent Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.parent_id.size = 4
 
+-- Parse: Parent Id
+gpw_wse_streamfulldepth_wats_v1_7_6_20.parent_id.parse = TvbRange.le_uint
+
 -- Display: Parent Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.parent_id.display = function(value)
   return "Parent Id: "..value
@@ -5072,7 +5522,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.parent_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.parent_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.parent_id.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.parent_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.parent_id, range, value, display)
@@ -5085,6 +5535,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.pct_change = {}
 
 -- Size: Pct Change
 gpw_wse_streamfulldepth_wats_v1_7_6_20.pct_change.size = 8
+
+-- Parse: Pct Change
+gpw_wse_streamfulldepth_wats_v1_7_6_20.pct_change.parse = TvbRange.le_int64
 
 -- Display: Pct Change
 gpw_wse_streamfulldepth_wats_v1_7_6_20.pct_change.display = function(value)
@@ -5100,7 +5553,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.pct_change.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.pct_change.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.pct_change.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.pct_change.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.pct_change.display(value, buffer, offset, packet, parent)
 
@@ -5114,6 +5567,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.pct_change_index_val_prev_session = {}
 
 -- Size: Pct Change Index Val Prev Session
 gpw_wse_streamfulldepth_wats_v1_7_6_20.pct_change_index_val_prev_session.size = 8
+
+-- Parse: Pct Change Index Val Prev Session
+gpw_wse_streamfulldepth_wats_v1_7_6_20.pct_change_index_val_prev_session.parse = TvbRange.le_int64
 
 -- Display: Pct Change Index Val Prev Session
 gpw_wse_streamfulldepth_wats_v1_7_6_20.pct_change_index_val_prev_session.display = function(value)
@@ -5129,7 +5585,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.pct_change_index_val_prev_session.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.pct_change_index_val_prev_session.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.pct_change_index_val_prev_session.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.pct_change_index_val_prev_session.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.pct_change_index_val_prev_session.display(value, buffer, offset, packet, parent)
 
@@ -5143,6 +5599,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.pct_change_index_val_prev_year = {}
 
 -- Size: Pct Change Index Val Prev Year
 gpw_wse_streamfulldepth_wats_v1_7_6_20.pct_change_index_val_prev_year.size = 8
+
+-- Parse: Pct Change Index Val Prev Year
+gpw_wse_streamfulldepth_wats_v1_7_6_20.pct_change_index_val_prev_year.parse = TvbRange.le_int64
 
 -- Display: Pct Change Index Val Prev Year
 gpw_wse_streamfulldepth_wats_v1_7_6_20.pct_change_index_val_prev_year.display = function(value)
@@ -5158,7 +5617,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.pct_change_index_val_prev_year.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.pct_change_index_val_prev_year.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.pct_change_index_val_prev_year.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.pct_change_index_val_prev_year.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.pct_change_index_val_prev_year.display(value, buffer, offset, packet, parent)
 
@@ -5172,6 +5631,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.pos_type = {}
 
 -- Size: Pos Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.pos_type.size = 1
+
+-- Parse: Pos Type
+gpw_wse_streamfulldepth_wats_v1_7_6_20.pos_type.parse = TvbRange.uint
 
 -- Display: Pos Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.pos_type.labels = {
@@ -5188,7 +5650,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.pos_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.pos_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.pos_type.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.pos_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.pos_type, range, value, display)
@@ -5201,6 +5663,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_max_price = {}
 
 -- Size: Pre Trade Check Max Price
 gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_max_price.size = 8
+
+-- Parse: Pre Trade Check Max Price
+gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_max_price.parse = TvbRange.le_int64
 
 -- Display: Pre Trade Check Max Price
 gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_max_price.display = function(value)
@@ -5216,7 +5681,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_max_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_max_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_max_price.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_max_price.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_max_price.display(value, buffer, offset, packet, parent)
 
@@ -5231,6 +5696,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_max_quantity = {}
 -- Size: Pre Trade Check Max Quantity
 gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_max_quantity.size = 8
 
+-- Parse: Pre Trade Check Max Quantity
+gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_max_quantity.parse = TvbRange.le_uint64
+
 -- Display: Pre Trade Check Max Quantity
 gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_max_quantity.display = function(value)
   return "Pre Trade Check Max Quantity: "..value
@@ -5240,7 +5708,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_max_quantity.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_max_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_max_quantity.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_max_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.pre_trade_check_max_quantity, range, value, display)
@@ -5253,6 +5721,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_max_value = {}
 
 -- Size: Pre Trade Check Max Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_max_value.size = 8
+
+-- Parse: Pre Trade Check Max Value
+gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_max_value.parse = TvbRange.le_int64
 
 -- Display: Pre Trade Check Max Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_max_value.display = function(value)
@@ -5268,7 +5739,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_max_value.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_max_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_max_value.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_max_value.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_max_value.display(value, buffer, offset, packet, parent)
 
@@ -5282,6 +5753,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_min_price = {}
 
 -- Size: Pre Trade Check Min Price
 gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_min_price.size = 8
+
+-- Parse: Pre Trade Check Min Price
+gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_min_price.parse = TvbRange.le_int64
 
 -- Display: Pre Trade Check Min Price
 gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_min_price.display = function(value)
@@ -5297,7 +5771,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_min_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_min_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_min_price.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_min_price.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_min_price.display(value, buffer, offset, packet, parent)
 
@@ -5312,6 +5786,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_min_quantity = {}
 -- Size: Pre Trade Check Min Quantity
 gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_min_quantity.size = 8
 
+-- Parse: Pre Trade Check Min Quantity
+gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_min_quantity.parse = TvbRange.le_uint64
+
 -- Display: Pre Trade Check Min Quantity
 gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_min_quantity.display = function(value)
   return "Pre Trade Check Min Quantity: "..value
@@ -5321,7 +5798,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_min_quantity.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_min_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_min_quantity.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_min_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.pre_trade_check_min_quantity, range, value, display)
@@ -5334,6 +5811,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_min_value = {}
 
 -- Size: Pre Trade Check Min Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_min_value.size = 8
+
+-- Parse: Pre Trade Check Min Value
+gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_min_value.parse = TvbRange.le_int64
 
 -- Display: Pre Trade Check Min Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_min_value.display = function(value)
@@ -5349,7 +5829,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_min_value.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_min_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_min_value.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_min_value.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.pre_trade_check_min_value.display(value, buffer, offset, packet, parent)
 
@@ -5363,6 +5843,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.price = {}
 
 -- Size: Price
 gpw_wse_streamfulldepth_wats_v1_7_6_20.price.size = 8
+
+-- Parse: Price
+gpw_wse_streamfulldepth_wats_v1_7_6_20.price.parse = TvbRange.le_int64
 
 -- Display: Price
 gpw_wse_streamfulldepth_wats_v1_7_6_20.price.display = function(value)
@@ -5378,7 +5861,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.price.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.price.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.price.display(value, buffer, offset, packet, parent)
 
@@ -5392,6 +5875,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.price_currency = {}
 
 -- Size: Price Currency
 gpw_wse_streamfulldepth_wats_v1_7_6_20.price_currency.size = 2
+
+-- Parse: Price Currency
+gpw_wse_streamfulldepth_wats_v1_7_6_20.price_currency.parse = TvbRange.le_uint
 
 -- Display: Price Currency
 gpw_wse_streamfulldepth_wats_v1_7_6_20.price_currency.labels = {
@@ -5585,7 +6071,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.price_currency.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.price_currency.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.price_currency.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.price_currency.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.price_currency, range, value, display)
@@ -5598,6 +6084,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.price_expression_type = {}
 
 -- Size: Price Expression Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.price_expression_type.size = 1
+
+-- Parse: Price Expression Type
+gpw_wse_streamfulldepth_wats_v1_7_6_20.price_expression_type.parse = TvbRange.uint
 
 -- Display: Price Expression Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.price_expression_type.labels = {
@@ -5614,7 +6103,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.price_expression_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.price_expression_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.price_expression_type.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.price_expression_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.price_expression_type, range, value, display)
@@ -5627,6 +6116,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.price_notation = {}
 
 -- Size: Price Notation
 gpw_wse_streamfulldepth_wats_v1_7_6_20.price_notation.size = 1
+
+-- Parse: Price Notation
+gpw_wse_streamfulldepth_wats_v1_7_6_20.price_notation.parse = TvbRange.uint
 
 -- Display: Price Notation
 gpw_wse_streamfulldepth_wats_v1_7_6_20.price_notation.labels = {
@@ -5643,7 +6135,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.price_notation.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.price_notation.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.price_notation.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.price_notation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.price_notation, range, value, display)
@@ -5656,6 +6148,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.price_update_type = {}
 
 -- Size: Price Update Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.price_update_type.size = 1
+
+-- Parse: Price Update Type
+gpw_wse_streamfulldepth_wats_v1_7_6_20.price_update_type.parse = TvbRange.uint
 
 -- Display: Price Update Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.price_update_type.labels = {
@@ -5675,7 +6170,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.price_update_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.price_update_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.price_update_type.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.price_update_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.price_update_type, range, value, display)
@@ -5688,6 +6183,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.priority_flag = {}
 
 -- Size: Priority Flag
 gpw_wse_streamfulldepth_wats_v1_7_6_20.priority_flag.size = 1
+
+-- Parse: Priority Flag
+gpw_wse_streamfulldepth_wats_v1_7_6_20.priority_flag.parse = TvbRange.uint
 
 -- Display: Priority Flag
 gpw_wse_streamfulldepth_wats_v1_7_6_20.priority_flag.labels = {
@@ -5703,7 +6201,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.priority_flag.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.priority_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.priority_flag.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.priority_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.priority_flag, range, value, display)
@@ -5717,6 +6215,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.product_code = {}
 -- Size: Product Code
 gpw_wse_streamfulldepth_wats_v1_7_6_20.product_code.size = 20
 
+-- Parse: Product Code
+gpw_wse_streamfulldepth_wats_v1_7_6_20.product_code.parse = TvbRange.string
+
 -- Display: Product Code
 gpw_wse_streamfulldepth_wats_v1_7_6_20.product_code.display = function(value)
   return "Product Code: "..value
@@ -5726,7 +6227,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.product_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.product_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.product_code.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.product_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.product_code, range, value, display)
@@ -5740,6 +6241,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.product_id = {}
 -- Size: Product Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.product_id.size = 4
 
+-- Parse: Product Id
+gpw_wse_streamfulldepth_wats_v1_7_6_20.product_id.parse = TvbRange.le_uint
+
 -- Display: Product Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.product_id.display = function(value)
   return "Product Id: "..value
@@ -5749,7 +6253,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.product_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.product_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.product_id.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.product_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.product_id, range, value, display)
@@ -5763,6 +6267,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.product_identification = {}
 -- Size: Product Identification
 gpw_wse_streamfulldepth_wats_v1_7_6_20.product_identification.size = 30
 
+-- Parse: Product Identification
+gpw_wse_streamfulldepth_wats_v1_7_6_20.product_identification.parse = TvbRange.string
+
 -- Display: Product Identification
 gpw_wse_streamfulldepth_wats_v1_7_6_20.product_identification.display = function(value)
   return "Product Identification: "..value
@@ -5772,7 +6279,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.product_identification.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.product_identification.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.product_identification.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.product_identification.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.product_identification, range, value, display)
@@ -5785,6 +6292,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.product_identification_type = {}
 
 -- Size: Product Identification Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.product_identification_type.size = 1
+
+-- Parse: Product Identification Type
+gpw_wse_streamfulldepth_wats_v1_7_6_20.product_identification_type.parse = TvbRange.uint
 
 -- Display: Product Identification Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.product_identification_type.labels = {
@@ -5800,7 +6310,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.product_identification_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.product_identification_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.product_identification_type.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.product_identification_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.product_identification_type, range, value, display)
@@ -5814,6 +6324,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.product_name = {}
 -- Size: Product Name
 gpw_wse_streamfulldepth_wats_v1_7_6_20.product_name.size = 50
 
+-- Parse: Product Name
+gpw_wse_streamfulldepth_wats_v1_7_6_20.product_name.parse = TvbRange.string
+
 -- Display: Product Name
 gpw_wse_streamfulldepth_wats_v1_7_6_20.product_name.display = function(value)
   return "Product Name: "..value
@@ -5823,7 +6336,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.product_name.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.product_name.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.product_name.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.product_name.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.product_name, range, value, display)
@@ -5836,6 +6349,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.product_subtype = {}
 
 -- Size: Product Subtype
 gpw_wse_streamfulldepth_wats_v1_7_6_20.product_subtype.size = 1
+
+-- Parse: Product Subtype
+gpw_wse_streamfulldepth_wats_v1_7_6_20.product_subtype.parse = TvbRange.uint
 
 -- Display: Product Subtype
 gpw_wse_streamfulldepth_wats_v1_7_6_20.product_subtype.labels = {
@@ -5905,7 +6421,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.product_subtype.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.product_subtype.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.product_subtype.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.product_subtype.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.product_subtype, range, value, display)
@@ -5918,6 +6434,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.product_summary_multiplier = {}
 
 -- Size: Product Summary Multiplier
 gpw_wse_streamfulldepth_wats_v1_7_6_20.product_summary_multiplier.size = 8
+
+-- Parse: Product Summary Multiplier
+gpw_wse_streamfulldepth_wats_v1_7_6_20.product_summary_multiplier.parse = TvbRange.le_int64
 
 -- Display: Product Summary Multiplier
 gpw_wse_streamfulldepth_wats_v1_7_6_20.product_summary_multiplier.display = function(value)
@@ -5933,7 +6452,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.product_summary_multiplier.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.product_summary_multiplier.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.product_summary_multiplier.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.product_summary_multiplier.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.product_summary_multiplier.display(value, buffer, offset, packet, parent)
 
@@ -5947,6 +6466,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.product_type = {}
 
 -- Size: Product Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.product_type.size = 1
+
+-- Parse: Product Type
+gpw_wse_streamfulldepth_wats_v1_7_6_20.product_type.parse = TvbRange.uint
 
 -- Display: Product Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.product_type.labels = {
@@ -5968,7 +6490,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.product_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.product_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.product_type.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.product_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.product_type, range, value, display)
@@ -5982,6 +6504,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.public_order_id = {}
 -- Size: Public Order Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.public_order_id.size = 8
 
+-- Parse: Public Order Id
+gpw_wse_streamfulldepth_wats_v1_7_6_20.public_order_id.parse = TvbRange.le_uint64
+
 -- Display: Public Order Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.public_order_id.display = function(value)
   return "Public Order Id: "..value
@@ -5991,7 +6516,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.public_order_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.public_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.public_order_id.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.public_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.public_order_id, range, value, display)
@@ -6005,6 +6530,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.publication_order = {}
 -- Size: Publication Order
 gpw_wse_streamfulldepth_wats_v1_7_6_20.publication_order.size = 2
 
+-- Parse: Publication Order
+gpw_wse_streamfulldepth_wats_v1_7_6_20.publication_order.parse = TvbRange.le_uint
+
 -- Display: Publication Order
 gpw_wse_streamfulldepth_wats_v1_7_6_20.publication_order.display = function(value)
   return "Publication Order: "..value
@@ -6014,7 +6542,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.publication_order.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.publication_order.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.publication_order.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.publication_order.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.publication_order, range, value, display)
@@ -6028,11 +6556,14 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.publication_timestamp = {}
 -- Size: Publication Timestamp
 gpw_wse_streamfulldepth_wats_v1_7_6_20.publication_timestamp.size = 8
 
+-- Parse: Publication Timestamp
+gpw_wse_streamfulldepth_wats_v1_7_6_20.publication_timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Publication Timestamp
 gpw_wse_streamfulldepth_wats_v1_7_6_20.publication_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.publication_timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.publication_timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.publication_timestamp
@@ -6051,6 +6582,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.quantity = {}
 -- Size: Quantity
 gpw_wse_streamfulldepth_wats_v1_7_6_20.quantity.size = 8
 
+-- Parse: Quantity
+gpw_wse_streamfulldepth_wats_v1_7_6_20.quantity.parse = TvbRange.le_uint64
+
 -- Display: Quantity
 gpw_wse_streamfulldepth_wats_v1_7_6_20.quantity.display = function(value)
   return "Quantity: "..value
@@ -6060,7 +6594,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.quantity.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.quantity.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.quantity, range, value, display)
@@ -6073,6 +6607,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.quotation_system = {}
 
 -- Size: Quotation System
 gpw_wse_streamfulldepth_wats_v1_7_6_20.quotation_system.size = 1
+
+-- Parse: Quotation System
+gpw_wse_streamfulldepth_wats_v1_7_6_20.quotation_system.parse = TvbRange.uint
 
 -- Display: Quotation System
 gpw_wse_streamfulldepth_wats_v1_7_6_20.quotation_system.labels = {
@@ -6090,7 +6627,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.quotation_system.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.quotation_system.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.quotation_system.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.quotation_system.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.quotation_system, range, value, display)
@@ -6104,6 +6641,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.reference_instrument_id = {}
 -- Size: Reference Instrument Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.reference_instrument_id.size = 4
 
+-- Parse: Reference Instrument Id
+gpw_wse_streamfulldepth_wats_v1_7_6_20.reference_instrument_id.parse = TvbRange.le_uint
+
 -- Display: Reference Instrument Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.reference_instrument_id.display = function(value)
   return "Reference Instrument Id: "..value
@@ -6113,7 +6653,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.reference_instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.reference_instrument_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.reference_instrument_id.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.reference_instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.reference_instrument_id, range, value, display)
@@ -6126,6 +6666,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.reference_price = {}
 
 -- Size: Reference Price
 gpw_wse_streamfulldepth_wats_v1_7_6_20.reference_price.size = 8
+
+-- Parse: Reference Price
+gpw_wse_streamfulldepth_wats_v1_7_6_20.reference_price.parse = TvbRange.le_int64
 
 -- Display: Reference Price
 gpw_wse_streamfulldepth_wats_v1_7_6_20.reference_price.display = function(value)
@@ -6141,7 +6684,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.reference_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.reference_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.reference_price.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.reference_price.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.reference_price.display(value, buffer, offset, packet, parent)
 
@@ -6155,6 +6698,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.rho = {}
 
 -- Size: Rho
 gpw_wse_streamfulldepth_wats_v1_7_6_20.rho.size = 8
+
+-- Parse: Rho
+gpw_wse_streamfulldepth_wats_v1_7_6_20.rho.parse = TvbRange.le_int64
 
 -- Display: Rho
 gpw_wse_streamfulldepth_wats_v1_7_6_20.rho.display = function(value)
@@ -6170,7 +6716,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.rho.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.rho.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.rho.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.rho.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.rho.display(value, buffer, offset, packet, parent)
 
@@ -6185,6 +6731,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.scenario_name = {}
 -- Size: Scenario Name
 gpw_wse_streamfulldepth_wats_v1_7_6_20.scenario_name.size = 200
 
+-- Parse: Scenario Name
+gpw_wse_streamfulldepth_wats_v1_7_6_20.scenario_name.parse = TvbRange.string
+
 -- Display: Scenario Name
 gpw_wse_streamfulldepth_wats_v1_7_6_20.scenario_name.display = function(value)
   return "Scenario Name: "..value
@@ -6194,7 +6743,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.scenario_name.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.scenario_name.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.scenario_name.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.scenario_name.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.scenario_name, range, value, display)
@@ -6208,6 +6757,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.sector = {}
 -- Size: Sector
 gpw_wse_streamfulldepth_wats_v1_7_6_20.sector.size = 2
 
+-- Parse: Sector
+gpw_wse_streamfulldepth_wats_v1_7_6_20.sector.parse = TvbRange.le_uint
+
 -- Display: Sector
 gpw_wse_streamfulldepth_wats_v1_7_6_20.sector.display = function(value)
   return "Sector: "..value
@@ -6217,7 +6769,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.sector.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.sector.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.sector.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.sector.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.sector, range, value, display)
@@ -6231,6 +6783,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.sequence_number = {}
 -- Size: Sequence Number
 gpw_wse_streamfulldepth_wats_v1_7_6_20.sequence_number.size = 4
 
+-- Parse: Sequence Number
+gpw_wse_streamfulldepth_wats_v1_7_6_20.sequence_number.parse = TvbRange.le_uint
+
 -- Display: Sequence Number
 gpw_wse_streamfulldepth_wats_v1_7_6_20.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -6240,7 +6795,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.sequence_number.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.sequence_number, range, value, display)
@@ -6253,6 +6808,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.session_avg = {}
 
 -- Size: Session Avg
 gpw_wse_streamfulldepth_wats_v1_7_6_20.session_avg.size = 8
+
+-- Parse: Session Avg
+gpw_wse_streamfulldepth_wats_v1_7_6_20.session_avg.parse = TvbRange.le_int64
 
 -- Display: Session Avg
 gpw_wse_streamfulldepth_wats_v1_7_6_20.session_avg.display = function(value)
@@ -6268,7 +6826,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.session_avg.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.session_avg.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.session_avg.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.session_avg.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.session_avg.display(value, buffer, offset, packet, parent)
 
@@ -6283,6 +6841,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.session_date = {}
 -- Size: Session Date
 gpw_wse_streamfulldepth_wats_v1_7_6_20.session_date.size = 4
 
+-- Parse: Session Date
+gpw_wse_streamfulldepth_wats_v1_7_6_20.session_date.parse = TvbRange.le_uint
+
 -- Display: Session Date
 gpw_wse_streamfulldepth_wats_v1_7_6_20.session_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -6295,7 +6856,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.session_date.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.session_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.session_date.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.session_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.session_date, range, value, display)
@@ -6308,6 +6869,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.session_high = {}
 
 -- Size: Session High
 gpw_wse_streamfulldepth_wats_v1_7_6_20.session_high.size = 8
+
+-- Parse: Session High
+gpw_wse_streamfulldepth_wats_v1_7_6_20.session_high.parse = TvbRange.le_int64
 
 -- Display: Session High
 gpw_wse_streamfulldepth_wats_v1_7_6_20.session_high.display = function(value)
@@ -6323,7 +6887,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.session_high.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.session_high.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.session_high.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.session_high.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.session_high.display(value, buffer, offset, packet, parent)
 
@@ -6338,6 +6902,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.session_id = {}
 -- Size: Session Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.session_id.size = 2
 
+-- Parse: Session Id
+gpw_wse_streamfulldepth_wats_v1_7_6_20.session_id.parse = TvbRange.le_uint
+
 -- Display: Session Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.session_id.display = function(value)
   return "Session Id: "..value
@@ -6347,7 +6914,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.session_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.session_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.session_id.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.session_id, range, value, display)
@@ -6360,6 +6927,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.session_low = {}
 
 -- Size: Session Low
 gpw_wse_streamfulldepth_wats_v1_7_6_20.session_low.size = 8
+
+-- Parse: Session Low
+gpw_wse_streamfulldepth_wats_v1_7_6_20.session_low.parse = TvbRange.le_int64
 
 -- Display: Session Low
 gpw_wse_streamfulldepth_wats_v1_7_6_20.session_low.display = function(value)
@@ -6375,7 +6945,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.session_low.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.session_low.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.session_low.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.session_low.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.session_low.display(value, buffer, offset, packet, parent)
 
@@ -6390,6 +6960,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_calendar_id = {}
 -- Size: Settlement Calendar Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_calendar_id.size = 4
 
+-- Parse: Settlement Calendar Id
+gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_calendar_id.parse = TvbRange.le_uint
+
 -- Display: Settlement Calendar Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_calendar_id.display = function(value)
   return "Settlement Calendar Id: "..value
@@ -6399,7 +6972,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_calendar_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_calendar_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_calendar_id.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_calendar_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.settlement_calendar_id, range, value, display)
@@ -6413,6 +6986,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_date = {}
 -- Size: Settlement Date
 gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_date.size = 4
 
+-- Parse: Settlement Date
+gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_date.parse = TvbRange.le_uint
+
 -- Display: Settlement Date
 gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -6425,7 +7001,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_date.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_date.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.settlement_date, range, value, display)
@@ -6438,6 +7014,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_price = {}
 
 -- Size: Settlement Price
 gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_price.size = 8
+
+-- Parse: Settlement Price
+gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_price.parse = TvbRange.le_int64
 
 -- Display: Settlement Price
 gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_price.display = function(value)
@@ -6453,7 +7032,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_price.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_price.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_price.display(value, buffer, offset, packet, parent)
 
@@ -6467,6 +7046,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_type = {}
 
 -- Size: Settlement Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_type.size = 1
+
+-- Parse: Settlement Type
+gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_type.parse = TvbRange.uint
 
 -- Display: Settlement Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_type.labels = {
@@ -6483,7 +7065,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_type.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.settlement_type, range, value, display)
@@ -6496,6 +7078,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_value = {}
 
 -- Size: Settlement Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_value.size = 8
+
+-- Parse: Settlement Value
+gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_value.parse = TvbRange.le_int64
 
 -- Display: Settlement Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_value.display = function(value)
@@ -6511,7 +7096,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_value.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_value.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_value.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.settlement_value.display(value, buffer, offset, packet, parent)
 
@@ -6525,6 +7110,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.side = {}
 
 -- Size: Side
 gpw_wse_streamfulldepth_wats_v1_7_6_20.side.size = 1
+
+-- Parse: Side
+gpw_wse_streamfulldepth_wats_v1_7_6_20.side.parse = TvbRange.uint
 
 -- Display: Side
 gpw_wse_streamfulldepth_wats_v1_7_6_20.side.labels = {
@@ -6540,7 +7128,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.side.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.side.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.side, range, value, display)
@@ -6554,11 +7142,14 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.source_timestamp = {}
 -- Size: Source Timestamp
 gpw_wse_streamfulldepth_wats_v1_7_6_20.source_timestamp.size = 8
 
+-- Parse: Source Timestamp
+gpw_wse_streamfulldepth_wats_v1_7_6_20.source_timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Source Timestamp
 gpw_wse_streamfulldepth_wats_v1_7_6_20.source_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.source_timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.source_timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.source_timestamp
@@ -6577,6 +7168,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.split = {}
 -- Size: Split
 gpw_wse_streamfulldepth_wats_v1_7_6_20.split.size = 1
 
+-- Parse: Split
+gpw_wse_streamfulldepth_wats_v1_7_6_20.split.parse = TvbRange.uint
+
 -- Display: Split
 gpw_wse_streamfulldepth_wats_v1_7_6_20.split.display = function(value)
   return "Split: "..value
@@ -6586,7 +7180,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.split.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.split.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.split.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.split.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.split, range, value, display)
@@ -6600,6 +7194,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.static_collar_volatility_auction_id = {}
 -- Size: Static Collar Volatility Auction Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.static_collar_volatility_auction_id.size = 4
 
+-- Parse: Static Collar Volatility Auction Id
+gpw_wse_streamfulldepth_wats_v1_7_6_20.static_collar_volatility_auction_id.parse = TvbRange.le_uint
+
 -- Display: Static Collar Volatility Auction Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.static_collar_volatility_auction_id.display = function(value)
   return "Static Collar Volatility Auction Id: "..value
@@ -6609,7 +7206,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.static_collar_volatility_auction_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.static_collar_volatility_auction_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.static_collar_volatility_auction_id.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.static_collar_volatility_auction_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.static_collar_volatility_auction_id, range, value, display)
@@ -6622,6 +7219,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.status = {}
 
 -- Size: Status
 gpw_wse_streamfulldepth_wats_v1_7_6_20.status.size = 1
+
+-- Parse: Status
+gpw_wse_streamfulldepth_wats_v1_7_6_20.status.parse = TvbRange.uint
 
 -- Display: Status
 gpw_wse_streamfulldepth_wats_v1_7_6_20.status.labels = {
@@ -6644,7 +7244,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.status.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.status.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.status, range, value, display)
@@ -6658,6 +7258,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.stream_id = {}
 -- Size: Stream Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.stream_id.size = 1
 
+-- Parse: Stream Id
+gpw_wse_streamfulldepth_wats_v1_7_6_20.stream_id.parse = TvbRange.uint
+
 -- Display: Stream Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.stream_id.display = function(value)
   return "Stream Id: "..value
@@ -6667,7 +7270,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.stream_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.stream_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.stream_id.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.stream_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.stream_id, range, value, display)
@@ -6681,6 +7284,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.stressed_market = {}
 -- Size: Stressed Market
 gpw_wse_streamfulldepth_wats_v1_7_6_20.stressed_market.size = 1
 
+-- Parse: Stressed Market
+gpw_wse_streamfulldepth_wats_v1_7_6_20.stressed_market.parse = TvbRange.uint
+
 -- Display: Stressed Market
 gpw_wse_streamfulldepth_wats_v1_7_6_20.stressed_market.display = function(value)
   return "Stressed Market: "..value
@@ -6690,7 +7296,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.stressed_market.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.stressed_market.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.stressed_market.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.stressed_market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.stressed_market, range, value, display)
@@ -6703,6 +7309,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.strike_price = {}
 
 -- Size: Strike Price
 gpw_wse_streamfulldepth_wats_v1_7_6_20.strike_price.size = 8
+
+-- Parse: Strike Price
+gpw_wse_streamfulldepth_wats_v1_7_6_20.strike_price.parse = TvbRange.le_int64
 
 -- Display: Strike Price
 gpw_wse_streamfulldepth_wats_v1_7_6_20.strike_price.display = function(value)
@@ -6718,7 +7327,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.strike_price.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.strike_price.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.strike_price.display(value, buffer, offset, packet, parent)
 
@@ -6732,6 +7341,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.strike_price_currency = {}
 
 -- Size: Strike Price Currency
 gpw_wse_streamfulldepth_wats_v1_7_6_20.strike_price_currency.size = 2
+
+-- Parse: Strike Price Currency
+gpw_wse_streamfulldepth_wats_v1_7_6_20.strike_price_currency.parse = TvbRange.le_uint
 
 -- Display: Strike Price Currency
 gpw_wse_streamfulldepth_wats_v1_7_6_20.strike_price_currency.labels = {
@@ -6925,7 +7537,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.strike_price_currency.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.strike_price_currency.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.strike_price_currency.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.strike_price_currency.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.strike_price_currency, range, value, display)
@@ -6939,6 +7551,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.subscription_right = {}
 -- Size: Subscription Right
 gpw_wse_streamfulldepth_wats_v1_7_6_20.subscription_right.size = 1
 
+-- Parse: Subscription Right
+gpw_wse_streamfulldepth_wats_v1_7_6_20.subscription_right.parse = TvbRange.uint
+
 -- Display: Subscription Right
 gpw_wse_streamfulldepth_wats_v1_7_6_20.subscription_right.display = function(value)
   return "Subscription Right: "..value
@@ -6948,7 +7563,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.subscription_right.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.subscription_right.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.subscription_right.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.subscription_right.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.subscription_right, range, value, display)
@@ -6962,6 +7577,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.suspended = {}
 -- Size: Suspended
 gpw_wse_streamfulldepth_wats_v1_7_6_20.suspended.size = 1
 
+-- Parse: Suspended
+gpw_wse_streamfulldepth_wats_v1_7_6_20.suspended.parse = TvbRange.uint
+
 -- Display: Suspended
 gpw_wse_streamfulldepth_wats_v1_7_6_20.suspended.display = function(value)
   return "Suspended: "..value
@@ -6971,7 +7589,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.suspended.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.suspended.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.suspended.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.suspended.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.suspended, range, value, display)
@@ -6985,6 +7603,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.text = {}
 -- Size: Text
 gpw_wse_streamfulldepth_wats_v1_7_6_20.text.size = 800
 
+-- Parse: Text
+gpw_wse_streamfulldepth_wats_v1_7_6_20.text.parse = TvbRange.string
+
 -- Display: Text
 gpw_wse_streamfulldepth_wats_v1_7_6_20.text.display = function(value)
   return "Text: "..value
@@ -6994,7 +7615,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.text.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.text.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.text.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.text.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.text, range, value, display)
@@ -7007,6 +7628,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.theta = {}
 
 -- Size: Theta
 gpw_wse_streamfulldepth_wats_v1_7_6_20.theta.size = 8
+
+-- Parse: Theta
+gpw_wse_streamfulldepth_wats_v1_7_6_20.theta.parse = TvbRange.le_int64
 
 -- Display: Theta
 gpw_wse_streamfulldepth_wats_v1_7_6_20.theta.display = function(value)
@@ -7022,7 +7646,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.theta.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.theta.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.theta.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.theta.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.theta.display(value, buffer, offset, packet, parent)
 
@@ -7036,6 +7660,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.threshold_max = {}
 
 -- Size: Threshold Max
 gpw_wse_streamfulldepth_wats_v1_7_6_20.threshold_max.size = 8
+
+-- Parse: Threshold Max
+gpw_wse_streamfulldepth_wats_v1_7_6_20.threshold_max.parse = TvbRange.le_int64
 
 -- Display: Threshold Max
 gpw_wse_streamfulldepth_wats_v1_7_6_20.threshold_max.display = function(value)
@@ -7051,7 +7678,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.threshold_max.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.threshold_max.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.threshold_max.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.threshold_max.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.threshold_max.display(value, buffer, offset, packet, parent)
 
@@ -7065,6 +7692,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.threshold_min = {}
 
 -- Size: Threshold Min
 gpw_wse_streamfulldepth_wats_v1_7_6_20.threshold_min.size = 8
+
+-- Parse: Threshold Min
+gpw_wse_streamfulldepth_wats_v1_7_6_20.threshold_min.parse = TvbRange.le_int64
 
 -- Display: Threshold Min
 gpw_wse_streamfulldepth_wats_v1_7_6_20.threshold_min.display = function(value)
@@ -7080,7 +7710,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.threshold_min.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.threshold_min.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.threshold_min.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.threshold_min.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.threshold_min.display(value, buffer, offset, packet, parent)
 
@@ -7094,6 +7724,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.tick_size = {}
 
 -- Size: Tick Size
 gpw_wse_streamfulldepth_wats_v1_7_6_20.tick_size.size = 8
+
+-- Parse: Tick Size
+gpw_wse_streamfulldepth_wats_v1_7_6_20.tick_size.parse = TvbRange.le_int64
 
 -- Display: Tick Size
 gpw_wse_streamfulldepth_wats_v1_7_6_20.tick_size.display = function(value)
@@ -7109,7 +7742,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.tick_size.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.tick_size.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.tick_size.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.tick_size.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.tick_size.display(value, buffer, offset, packet, parent)
 
@@ -7124,6 +7757,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.tick_table_id = {}
 -- Size: Tick Table Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.tick_table_id.size = 4
 
+-- Parse: Tick Table Id
+gpw_wse_streamfulldepth_wats_v1_7_6_20.tick_table_id.parse = TvbRange.le_uint
+
 -- Display: Tick Table Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.tick_table_id.display = function(value)
   return "Tick Table Id: "..value
@@ -7133,7 +7769,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.tick_table_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.tick_table_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.tick_table_id.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.tick_table_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.tick_table_id, range, value, display)
@@ -7147,11 +7783,14 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.timestamp = {}
 -- Size: Timestamp
 gpw_wse_streamfulldepth_wats_v1_7_6_20.timestamp.size = 8
 
+-- Parse: Timestamp
+gpw_wse_streamfulldepth_wats_v1_7_6_20.timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Timestamp
 gpw_wse_streamfulldepth_wats_v1_7_6_20.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.timestamp
@@ -7170,6 +7809,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.title = {}
 -- Size: Title
 gpw_wse_streamfulldepth_wats_v1_7_6_20.title.size = 80
 
+-- Parse: Title
+gpw_wse_streamfulldepth_wats_v1_7_6_20.title.parse = TvbRange.string
+
 -- Display: Title
 gpw_wse_streamfulldepth_wats_v1_7_6_20.title.display = function(value)
   return "Title: "..value
@@ -7179,7 +7821,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.title.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.title.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.title.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.title.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.title, range, value, display)
@@ -7193,6 +7835,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.total = {}
 -- Size: Total
 gpw_wse_streamfulldepth_wats_v1_7_6_20.total.size = 1
 
+-- Parse: Total
+gpw_wse_streamfulldepth_wats_v1_7_6_20.total.parse = TvbRange.uint
+
 -- Display: Total
 gpw_wse_streamfulldepth_wats_v1_7_6_20.total.display = function(value)
   return "Total: "..value
@@ -7202,7 +7847,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.total.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.total.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.total.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.total.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.total, range, value, display)
@@ -7216,6 +7861,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.total_buy_quantity_at_imp = {}
 -- Size: Total Buy Quantity At Imp
 gpw_wse_streamfulldepth_wats_v1_7_6_20.total_buy_quantity_at_imp.size = 8
 
+-- Parse: Total Buy Quantity At Imp
+gpw_wse_streamfulldepth_wats_v1_7_6_20.total_buy_quantity_at_imp.parse = TvbRange.le_uint64
+
 -- Display: Total Buy Quantity At Imp
 gpw_wse_streamfulldepth_wats_v1_7_6_20.total_buy_quantity_at_imp.display = function(value)
   return "Total Buy Quantity At Imp: "..value
@@ -7225,7 +7873,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.total_buy_quantity_at_imp.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.total_buy_quantity_at_imp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.total_buy_quantity_at_imp.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.total_buy_quantity_at_imp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.total_buy_quantity_at_imp, range, value, display)
@@ -7239,6 +7887,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.total_sell_quantity_at_imp = {}
 -- Size: Total Sell Quantity At Imp
 gpw_wse_streamfulldepth_wats_v1_7_6_20.total_sell_quantity_at_imp.size = 8
 
+-- Parse: Total Sell Quantity At Imp
+gpw_wse_streamfulldepth_wats_v1_7_6_20.total_sell_quantity_at_imp.parse = TvbRange.le_uint64
+
 -- Display: Total Sell Quantity At Imp
 gpw_wse_streamfulldepth_wats_v1_7_6_20.total_sell_quantity_at_imp.display = function(value)
   return "Total Sell Quantity At Imp: "..value
@@ -7248,7 +7899,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.total_sell_quantity_at_imp.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.total_sell_quantity_at_imp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.total_sell_quantity_at_imp.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.total_sell_quantity_at_imp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.total_sell_quantity_at_imp, range, value, display)
@@ -7261,6 +7912,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.total_value = {}
 
 -- Size: Total Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.total_value.size = 8
+
+-- Parse: Total Value
+gpw_wse_streamfulldepth_wats_v1_7_6_20.total_value.parse = TvbRange.le_int64
 
 -- Display: Total Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.total_value.display = function(value)
@@ -7276,7 +7930,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.total_value.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.total_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.total_value.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.total_value.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.total_value.display(value, buffer, offset, packet, parent)
 
@@ -7291,6 +7945,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.total_volume = {}
 -- Size: Total Volume
 gpw_wse_streamfulldepth_wats_v1_7_6_20.total_volume.size = 8
 
+-- Parse: Total Volume
+gpw_wse_streamfulldepth_wats_v1_7_6_20.total_volume.parse = TvbRange.le_uint64
+
 -- Display: Total Volume
 gpw_wse_streamfulldepth_wats_v1_7_6_20.total_volume.display = function(value)
   return "Total Volume: "..value
@@ -7300,7 +7957,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.total_volume.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.total_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.total_volume.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.total_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.total_volume, range, value, display)
@@ -7314,6 +7971,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_dynamic_collar_table_id = {}
 -- Size: Trade Dynamic Collar Table Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_dynamic_collar_table_id.size = 4
 
+-- Parse: Trade Dynamic Collar Table Id
+gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_dynamic_collar_table_id.parse = TvbRange.le_uint
+
 -- Display: Trade Dynamic Collar Table Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_dynamic_collar_table_id.display = function(value)
   return "Trade Dynamic Collar Table Id: "..value
@@ -7323,7 +7983,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_dynamic_collar_table_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_dynamic_collar_table_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_dynamic_collar_table_id.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_dynamic_collar_table_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.trade_dynamic_collar_table_id, range, value, display)
@@ -7337,6 +7997,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_id = {}
 -- Size: Trade Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_id.size = 4
 
+-- Parse: Trade Id
+gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_id.parse = TvbRange.le_uint
+
 -- Display: Trade Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -7346,7 +8009,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_id.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.trade_id, range, value, display)
@@ -7359,6 +8022,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_nominal_value = {}
 
 -- Size: Trade Nominal Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_nominal_value.size = 8
+
+-- Parse: Trade Nominal Value
+gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_nominal_value.parse = TvbRange.le_int64
 
 -- Display: Trade Nominal Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_nominal_value.display = function(value)
@@ -7374,7 +8040,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_nominal_value.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_nominal_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_nominal_value.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_nominal_value.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_nominal_value.display(value, buffer, offset, packet, parent)
 
@@ -7388,6 +8054,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_settlement_value = {}
 
 -- Size: Trade Settlement Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_settlement_value.size = 8
+
+-- Parse: Trade Settlement Value
+gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_settlement_value.parse = TvbRange.le_int64
 
 -- Display: Trade Settlement Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_settlement_value.display = function(value)
@@ -7403,7 +8072,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_settlement_value.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_settlement_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_settlement_value.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_settlement_value.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_settlement_value.display(value, buffer, offset, packet, parent)
 
@@ -7418,6 +8087,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_static_collar_table_id = {}
 -- Size: Trade Static Collar Table Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_static_collar_table_id.size = 4
 
+-- Parse: Trade Static Collar Table Id
+gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_static_collar_table_id.parse = TvbRange.le_uint
+
 -- Display: Trade Static Collar Table Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_static_collar_table_id.display = function(value)
   return "Trade Static Collar Table Id: "..value
@@ -7427,7 +8099,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_static_collar_table_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_static_collar_table_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_static_collar_table_id.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_static_collar_table_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.trade_static_collar_table_id, range, value, display)
@@ -7441,6 +8113,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_to_be_cleared = {}
 -- Size: Trade To Be Cleared
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_to_be_cleared.size = 1
 
+-- Parse: Trade To Be Cleared
+gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_to_be_cleared.parse = TvbRange.uint
+
 -- Display: Trade To Be Cleared
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_to_be_cleared.display = function(value)
   return "Trade To Be Cleared: "..value
@@ -7450,7 +8125,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_to_be_cleared.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_to_be_cleared.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_to_be_cleared.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.trade_to_be_cleared.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.trade_to_be_cleared, range, value, display)
@@ -7463,6 +8138,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_currency = {}
 
 -- Size: Trading Currency
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_currency.size = 2
+
+-- Parse: Trading Currency
+gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_currency.parse = TvbRange.le_uint
 
 -- Display: Trading Currency
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_currency.labels = {
@@ -7656,7 +8334,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_currency.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_currency.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_currency.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_currency.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.trading_currency, range, value, display)
@@ -7670,6 +8348,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_id = {}
 -- Size: Trading Phase Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_id.size = 4
 
+-- Parse: Trading Phase Id
+gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_id.parse = TvbRange.le_uint
+
 -- Display: Trading Phase Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_id.display = function(value)
   return "Trading Phase Id: "..value
@@ -7679,7 +8360,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_id.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.trading_phase_id, range, value, display)
@@ -7693,6 +8374,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_max_block_settlement_cycle 
 -- Size: Trading Phase Max Block Settlement Cycle
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_max_block_settlement_cycle.size = 1
 
+-- Parse: Trading Phase Max Block Settlement Cycle
+gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_max_block_settlement_cycle.parse = TvbRange.uint
+
 -- Display: Trading Phase Max Block Settlement Cycle
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_max_block_settlement_cycle.display = function(value)
   return "Trading Phase Max Block Settlement Cycle: "..value
@@ -7702,7 +8386,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_max_block_settlement_cycle.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_max_block_settlement_cycle.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_max_block_settlement_cycle.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_max_block_settlement_cycle.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.trading_phase_max_block_settlement_cycle, range, value, display)
@@ -7716,6 +8400,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_settlement_cycle = {}
 -- Size: Trading Phase Settlement Cycle
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_settlement_cycle.size = 1
 
+-- Parse: Trading Phase Settlement Cycle
+gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_settlement_cycle.parse = TvbRange.uint
+
 -- Display: Trading Phase Settlement Cycle
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_settlement_cycle.display = function(value)
   return "Trading Phase Settlement Cycle: "..value
@@ -7725,7 +8412,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_settlement_cycle.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_settlement_cycle.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_settlement_cycle.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_settlement_cycle.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.trading_phase_settlement_cycle, range, value, display)
@@ -7739,11 +8426,14 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_start_time = {}
 -- Size: Trading Phase Start Time
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_start_time.size = 8
 
+-- Parse: Trading Phase Start Time
+gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_start_time.parse = TvbRange.le_uint64
+
 -- Dissect: Trading Phase Start Time
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_start_time.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_start_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_start_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.trading_phase_start_time
@@ -7761,6 +8451,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_type = {}
 
 -- Size: Trading Phase Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_type.size = 1
+
+-- Parse: Trading Phase Type
+gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_type.parse = TvbRange.uint
 
 -- Display: Trading Phase Type
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_type.labels = {
@@ -7797,7 +8490,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_type.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_phase_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.trading_phase_type, range, value, display)
@@ -7811,6 +8504,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_schedule_id = {}
 -- Size: Trading Schedule Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_schedule_id.size = 4
 
+-- Parse: Trading Schedule Id
+gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_schedule_id.parse = TvbRange.le_uint
+
 -- Display: Trading Schedule Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_schedule_id.display = function(value)
   return "Trading Schedule Id: "..value
@@ -7820,7 +8516,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_schedule_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_schedule_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_schedule_id.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_schedule_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.trading_schedule_id, range, value, display)
@@ -7833,6 +8529,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_session_event = {}
 
 -- Size: Trading Session Event
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_session_event.size = 1
+
+-- Parse: Trading Session Event
+gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_session_event.parse = TvbRange.uint
 
 -- Display: Trading Session Event
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_session_event.labels = {
@@ -7857,7 +8556,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_session_event.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_session_event.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_session_event.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_session_event.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.trading_session_event, range, value, display)
@@ -7871,11 +8570,14 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_timestamp = {}
 -- Size: Trading Timestamp
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_timestamp.size = 8
 
+-- Parse: Trading Timestamp
+gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Trading Timestamp
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.trading_timestamp
@@ -7894,6 +8596,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_value = {}
 -- Size: Trading Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_value.size = 8
 
+-- Parse: Trading Value
+gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_value.parse = TvbRange.le_int64
+
 -- Display: Trading Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_value.display = function(value)
   return "Trading Value: "..value
@@ -7908,7 +8613,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_value.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_value.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_value.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_value.display(value, buffer, offset, packet, parent)
 
@@ -7922,6 +8627,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_value_currency = {}
 
 -- Size: Trading Value Currency
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_value_currency.size = 8
+
+-- Parse: Trading Value Currency
+gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_value_currency.parse = TvbRange.le_int64
 
 -- Display: Trading Value Currency
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_value_currency.display = function(value)
@@ -7937,7 +8645,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_value_currency.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_value_currency.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_value_currency.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_value_currency.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.trading_value_currency.display(value, buffer, offset, packet, parent)
 
@@ -7952,6 +8660,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.uncrossing = {}
 -- Size: Uncrossing
 gpw_wse_streamfulldepth_wats_v1_7_6_20.uncrossing.size = 1
 
+-- Parse: Uncrossing
+gpw_wse_streamfulldepth_wats_v1_7_6_20.uncrossing.parse = TvbRange.uint
+
 -- Display: Uncrossing
 gpw_wse_streamfulldepth_wats_v1_7_6_20.uncrossing.display = function(value)
   return "Uncrossing: "..value
@@ -7961,7 +8672,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.uncrossing.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.uncrossing.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.uncrossing.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.uncrossing.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.uncrossing, range, value, display)
@@ -7975,6 +8686,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.underlying_instrument_id = {}
 -- Size: Underlying Instrument Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.underlying_instrument_id.size = 4
 
+-- Parse: Underlying Instrument Id
+gpw_wse_streamfulldepth_wats_v1_7_6_20.underlying_instrument_id.parse = TvbRange.le_uint
+
 -- Display: Underlying Instrument Id
 gpw_wse_streamfulldepth_wats_v1_7_6_20.underlying_instrument_id.display = function(value)
   return "Underlying Instrument Id: "..value
@@ -7984,7 +8698,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.underlying_instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.underlying_instrument_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.underlying_instrument_id.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.underlying_instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.underlying_instrument_id, range, value, display)
@@ -7997,6 +8711,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.upper = {}
 
 -- Size: Upper
 gpw_wse_streamfulldepth_wats_v1_7_6_20.upper.size = 8
+
+-- Parse: Upper
+gpw_wse_streamfulldepth_wats_v1_7_6_20.upper.parse = TvbRange.le_int64
 
 -- Display: Upper
 gpw_wse_streamfulldepth_wats_v1_7_6_20.upper.display = function(value)
@@ -8012,7 +8729,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.upper.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.upper.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.upper.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.upper.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.upper.display(value, buffer, offset, packet, parent)
 
@@ -8026,6 +8743,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.upper_ask = {}
 
 -- Size: Upper Ask
 gpw_wse_streamfulldepth_wats_v1_7_6_20.upper_ask.size = 8
+
+-- Parse: Upper Ask
+gpw_wse_streamfulldepth_wats_v1_7_6_20.upper_ask.parse = TvbRange.le_int64
 
 -- Display: Upper Ask
 gpw_wse_streamfulldepth_wats_v1_7_6_20.upper_ask.display = function(value)
@@ -8041,7 +8761,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.upper_ask.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.upper_ask.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.upper_ask.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.upper_ask.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.upper_ask.display(value, buffer, offset, packet, parent)
 
@@ -8055,6 +8775,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.upper_bid = {}
 
 -- Size: Upper Bid
 gpw_wse_streamfulldepth_wats_v1_7_6_20.upper_bid.size = 8
+
+-- Parse: Upper Bid
+gpw_wse_streamfulldepth_wats_v1_7_6_20.upper_bid.parse = TvbRange.le_int64
 
 -- Display: Upper Bid
 gpw_wse_streamfulldepth_wats_v1_7_6_20.upper_bid.display = function(value)
@@ -8070,7 +8793,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.upper_bid.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.upper_bid.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.upper_bid.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.upper_bid.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.upper_bid.display(value, buffer, offset, packet, parent)
 
@@ -8084,6 +8807,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.us_indicator = {}
 
 -- Size: Us Indicator
 gpw_wse_streamfulldepth_wats_v1_7_6_20.us_indicator.size = 1
+
+-- Parse: Us Indicator
+gpw_wse_streamfulldepth_wats_v1_7_6_20.us_indicator.parse = TvbRange.uint
 
 -- Display: Us Indicator
 gpw_wse_streamfulldepth_wats_v1_7_6_20.us_indicator.labels = {
@@ -8100,7 +8826,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.us_indicator.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.us_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.us_indicator.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.us_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.us_indicator, range, value, display)
@@ -8113,6 +8839,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.value = {}
 
 -- Size: Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.value.size = 8
+
+-- Parse: Value
+gpw_wse_streamfulldepth_wats_v1_7_6_20.value.parse = TvbRange.le_int64
 
 -- Display: Value
 gpw_wse_streamfulldepth_wats_v1_7_6_20.value.display = function(value)
@@ -8128,7 +8857,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.value.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.value.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.value.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.value.display(value, buffer, offset, packet, parent)
 
@@ -8142,6 +8871,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.value_ask = {}
 
 -- Size: Value Ask
 gpw_wse_streamfulldepth_wats_v1_7_6_20.value_ask.size = 8
+
+-- Parse: Value Ask
+gpw_wse_streamfulldepth_wats_v1_7_6_20.value_ask.parse = TvbRange.le_int64
 
 -- Display: Value Ask
 gpw_wse_streamfulldepth_wats_v1_7_6_20.value_ask.display = function(value)
@@ -8157,7 +8889,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.value_ask.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.value_ask.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.value_ask.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.value_ask.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.value_ask.display(value, buffer, offset, packet, parent)
 
@@ -8172,6 +8904,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.value_at_risk = {}
 -- Size: Value At Risk
 gpw_wse_streamfulldepth_wats_v1_7_6_20.value_at_risk.size = 1
 
+-- Parse: Value At Risk
+gpw_wse_streamfulldepth_wats_v1_7_6_20.value_at_risk.parse = TvbRange.uint
+
 -- Display: Value At Risk
 gpw_wse_streamfulldepth_wats_v1_7_6_20.value_at_risk.display = function(value)
   return "Value At Risk: "..value
@@ -8181,7 +8916,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.value_at_risk.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.value_at_risk.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.value_at_risk.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.value_at_risk.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.value_at_risk, range, value, display)
@@ -8194,6 +8929,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.value_bid = {}
 
 -- Size: Value Bid
 gpw_wse_streamfulldepth_wats_v1_7_6_20.value_bid.size = 8
+
+-- Parse: Value Bid
+gpw_wse_streamfulldepth_wats_v1_7_6_20.value_bid.parse = TvbRange.le_int64
 
 -- Display: Value Bid
 gpw_wse_streamfulldepth_wats_v1_7_6_20.value_bid.display = function(value)
@@ -8209,7 +8947,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.value_bid.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.value_bid.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.value_bid.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.value_bid.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.value_bid.display(value, buffer, offset, packet, parent)
 
@@ -8223,6 +8961,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.vega = {}
 
 -- Size: Vega
 gpw_wse_streamfulldepth_wats_v1_7_6_20.vega.size = 8
+
+-- Parse: Vega
+gpw_wse_streamfulldepth_wats_v1_7_6_20.vega.parse = TvbRange.le_int64
 
 -- Display: Vega
 gpw_wse_streamfulldepth_wats_v1_7_6_20.vega.display = function(value)
@@ -8238,7 +8979,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.vega.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.vega.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.vega.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.vega.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.vega.display(value, buffer, offset, packet, parent)
 
@@ -8253,6 +8994,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.version_number = {}
 -- Size: Version Number
 gpw_wse_streamfulldepth_wats_v1_7_6_20.version_number.size = 1
 
+-- Parse: Version Number
+gpw_wse_streamfulldepth_wats_v1_7_6_20.version_number.parse = TvbRange.uint
+
 -- Display: Version Number
 gpw_wse_streamfulldepth_wats_v1_7_6_20.version_number.display = function(value)
   return "Version Number: "..value
@@ -8262,7 +9006,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.version_number.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.version_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.version_number.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.version_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.version_number, range, value, display)
@@ -8275,6 +9019,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.volatility = {}
 
 -- Size: Volatility
 gpw_wse_streamfulldepth_wats_v1_7_6_20.volatility.size = 8
+
+-- Parse: Volatility
+gpw_wse_streamfulldepth_wats_v1_7_6_20.volatility.parse = TvbRange.le_int64
 
 -- Display: Volatility
 gpw_wse_streamfulldepth_wats_v1_7_6_20.volatility.display = function(value)
@@ -8290,7 +9037,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.volatility.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.volatility.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.volatility.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.volatility.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.volatility.display(value, buffer, offset, packet, parent)
 
@@ -8304,6 +9051,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.vwap = {}
 
 -- Size: Vwap
 gpw_wse_streamfulldepth_wats_v1_7_6_20.vwap.size = 8
+
+-- Parse: Vwap
+gpw_wse_streamfulldepth_wats_v1_7_6_20.vwap.parse = TvbRange.le_int64
 
 -- Display: Vwap
 gpw_wse_streamfulldepth_wats_v1_7_6_20.vwap.display = function(value)
@@ -8319,7 +9069,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.vwap.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.vwap.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_streamfulldepth_wats_v1_7_6_20.vwap.parse(range)
   local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.vwap.translate(raw)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.vwap.display(value, buffer, offset, packet, parent)
 
@@ -8334,6 +9084,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.weekdays = {}
 -- Size: Weekdays
 gpw_wse_streamfulldepth_wats_v1_7_6_20.weekdays.size = 1
 
+-- Parse: Weekdays
+gpw_wse_streamfulldepth_wats_v1_7_6_20.weekdays.parse = TvbRange.uint
+
 -- Display: Weekdays
 gpw_wse_streamfulldepth_wats_v1_7_6_20.weekdays.display = function(value)
   return "Weekdays: "..value
@@ -8343,7 +9096,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.weekdays.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_streamfulldepth_wats_v1_7_6_20.weekdays.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.weekdays.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.weekdays.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.weekdays, range, value, display)
@@ -8751,6 +9504,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.presence_flags_index_summary_presence_fla
 -- Size: Presence Flags Index Summary Presence Flags
 gpw_wse_streamfulldepth_wats_v1_7_6_20.presence_flags_index_summary_presence_flags.size = 1
 
+-- Parse: Presence Flags Index Summary Presence Flags
+gpw_wse_streamfulldepth_wats_v1_7_6_20.presence_flags_index_summary_presence_flags.parse = TvbRange.le_uint
+
 -- Display: Presence Flags Index Summary Presence Flags
 gpw_wse_streamfulldepth_wats_v1_7_6_20.presence_flags_index_summary_presence_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -8777,7 +9533,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.presence_flags_index_summary_presence_flags.dissect = function(buffer, offset, packet, parent)
   local size = gpw_wse_streamfulldepth_wats_v1_7_6_20.presence_flags_index_summary_presence_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.presence_flags_index_summary_presence_flags.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.presence_flags_index_summary_presence_flags.display(range, value, packet, parent)
   local element = parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.presence_flags_index_summary_presence_flags, range, display)
 
@@ -8874,6 +9630,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.presence_flags_real_time_index_presence_f
 -- Size: Presence Flags Real Time Index Presence Flags
 gpw_wse_streamfulldepth_wats_v1_7_6_20.presence_flags_real_time_index_presence_flags.size = 1
 
+-- Parse: Presence Flags Real Time Index Presence Flags
+gpw_wse_streamfulldepth_wats_v1_7_6_20.presence_flags_real_time_index_presence_flags.parse = TvbRange.le_uint
+
 -- Display: Presence Flags Real Time Index Presence Flags
 gpw_wse_streamfulldepth_wats_v1_7_6_20.presence_flags_real_time_index_presence_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -8928,7 +9687,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.presence_flags_real_time_index_presence_flags.dissect = function(buffer, offset, packet, parent)
   local size = gpw_wse_streamfulldepth_wats_v1_7_6_20.presence_flags_real_time_index_presence_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.presence_flags_real_time_index_presence_flags.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.presence_flags_real_time_index_presence_flags.display(range, value, packet, parent)
   local element = parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.presence_flags_real_time_index_presence_flags, range, display)
 
@@ -9097,6 +9856,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.price_ytm_presence = {}
 -- Size: Price Ytm Presence
 gpw_wse_streamfulldepth_wats_v1_7_6_20.price_ytm_presence.size = 2
 
+-- Parse: Price Ytm Presence
+gpw_wse_streamfulldepth_wats_v1_7_6_20.price_ytm_presence.parse = TvbRange.le_uint
+
 -- Display: Price Ytm Presence
 gpw_wse_streamfulldepth_wats_v1_7_6_20.price_ytm_presence.display = function(range, value, packet, parent)
   local flags = {}
@@ -9158,7 +9920,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.price_ytm_presence.dissect = function(buffer, offset, packet, parent)
   local size = gpw_wse_streamfulldepth_wats_v1_7_6_20.price_ytm_presence.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.price_ytm_presence.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.price_ytm_presence.display(range, value, packet, parent)
   local element = parent:add_le(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.price_ytm_presence, range, display)
 
@@ -10795,6 +11557,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.presence_flags_index_portfolio_entry_pres
 -- Size: Presence Flags Index Portfolio Entry Presence Flags
 gpw_wse_streamfulldepth_wats_v1_7_6_20.presence_flags_index_portfolio_entry_presence_flags.size = 1
 
+-- Parse: Presence Flags Index Portfolio Entry Presence Flags
+gpw_wse_streamfulldepth_wats_v1_7_6_20.presence_flags_index_portfolio_entry_presence_flags.parse = TvbRange.le_uint
+
 -- Display: Presence Flags Index Portfolio Entry Presence Flags
 gpw_wse_streamfulldepth_wats_v1_7_6_20.presence_flags_index_portfolio_entry_presence_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -10821,7 +11586,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.presence_flags_index_portfolio_entry_presence_flags.dissect = function(buffer, offset, packet, parent)
   local size = gpw_wse_streamfulldepth_wats_v1_7_6_20.presence_flags_index_portfolio_entry_presence_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.presence_flags_index_portfolio_entry_presence_flags.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.presence_flags_index_portfolio_entry_presence_flags.display(range, value, packet, parent)
   local element = parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.presence_flags_index_portfolio_entry_presence_flags, range, display)
 
@@ -11090,6 +11855,9 @@ gpw_wse_streamfulldepth_wats_v1_7_6_20.presence_flags_index_params_presence_flag
 -- Size: Presence Flags Index Params Presence Flags
 gpw_wse_streamfulldepth_wats_v1_7_6_20.presence_flags_index_params_presence_flags.size = 1
 
+-- Parse: Presence Flags Index Params Presence Flags
+gpw_wse_streamfulldepth_wats_v1_7_6_20.presence_flags_index_params_presence_flags.parse = TvbRange.le_uint
+
 -- Display: Presence Flags Index Params Presence Flags
 gpw_wse_streamfulldepth_wats_v1_7_6_20.presence_flags_index_params_presence_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -11123,7 +11891,7 @@ end
 gpw_wse_streamfulldepth_wats_v1_7_6_20.presence_flags_index_params_presence_flags.dissect = function(buffer, offset, packet, parent)
   local size = gpw_wse_streamfulldepth_wats_v1_7_6_20.presence_flags_index_params_presence_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = gpw_wse_streamfulldepth_wats_v1_7_6_20.presence_flags_index_params_presence_flags.parse(range)
   local display = gpw_wse_streamfulldepth_wats_v1_7_6_20.presence_flags_index_params_presence_flags.display(range, value, packet, parent)
   local element = parent:add(omi_gpw_wse_streamfulldepth_wats_v1_7_6_20.fields.presence_flags_index_params_presence_flags, range, display)
 

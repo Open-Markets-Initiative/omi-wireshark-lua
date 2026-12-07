@@ -2115,7 +2115,7 @@ omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.units_index = ProtoFiel
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.experts.message_length_too_small = ProtoExpert.new("omi.cboe.bxeequities.binaryorderentry.boe.v2.0.41.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.experts.message_length_too_small = ProtoExpert.new("cboe.bxeequities.binaryorderentry.boe.v2.0.41.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Cboe BxeEquities BinaryOrderEntry Boe 2.0.41 Formatting
@@ -2891,6 +2891,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.client_id = {}
 -- Size: Client Id
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.client_id.size = 4
 
+-- Parse: Client Id
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.client_id.parse = TvbRange.le_uint
+
 -- Display: Client Id
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.client_id.labels = {
   [0] = "Client Id: None (0)",
@@ -2906,7 +2909,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.client_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.client_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.client_id.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.client_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.client_id, range, value, display)
@@ -2920,6 +2923,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.client_qualified_role = {}
 -- Size: Client Qualified Role
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.client_qualified_role.size = 1
 
+-- Parse: Client Qualified Role
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.client_qualified_role.parse = TvbRange.uint
+
 -- Display: Client Qualified Role
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.client_qualified_role.display = function(value)
   return "Client Qualified Role: "..value
@@ -2929,7 +2935,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.client_qualified_role.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.client_qualified_role.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.client_qualified_role.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.client_qualified_role.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.client_qualified_role, range, value, display)
@@ -2987,6 +2993,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.corrected_price = {}
 -- Size: Corrected Price
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.corrected_price.size = 8
 
+-- Parse: Corrected Price
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.corrected_price.parse = TvbRange.le_int64
+
 -- Display: Corrected Price
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.corrected_price.display = function(value)
   return "Corrected Price: "..value
@@ -3001,7 +3010,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.corrected_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.corrected_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cboe_bxeequities_binaryorderentry_boe_v2_0_41.corrected_price.parse(range)
   local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.corrected_price.translate(raw)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.corrected_price.display(value, buffer, offset, packet, parent)
 
@@ -3016,6 +3025,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.corrected_size = {}
 -- Size: Corrected Size
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.corrected_size.size = 4
 
+-- Parse: Corrected Size
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.corrected_size.parse = TvbRange.le_uint
+
 -- Display: Corrected Size
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.corrected_size.display = function(value)
   return "Corrected Size: "..value
@@ -3025,7 +3037,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.corrected_size.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.corrected_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.corrected_size.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.corrected_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.corrected_size, range, value, display)
@@ -3179,6 +3191,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.display_price = {}
 -- Size: Display Price
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.display_price.size = 8
 
+-- Parse: Display Price
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.display_price.parse = TvbRange.le_int64
+
 -- Display: Display Price
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.display_price.display = function(value)
   return "Display Price: "..value
@@ -3193,7 +3208,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.display_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.display_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cboe_bxeequities_binaryorderentry_boe_v2_0_41.display_price.parse(range)
   local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.display_price.translate(raw)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.display_price.display(value, buffer, offset, packet, parent)
 
@@ -3208,6 +3223,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.exec_id = {}
 -- Size: Exec Id
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.exec_id.size = 8
 
+-- Parse: Exec Id
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.exec_id.parse = TvbRange.le_uint64
+
 -- Display: Exec Id
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.exec_id.display = function(value)
   return "Exec Id: "..value
@@ -3217,7 +3235,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.exec_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.exec_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.exec_id.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.exec_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.exec_id, range, value, display)
@@ -3297,6 +3315,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.exec_ref_id = {}
 -- Size: Exec Ref Id
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.exec_ref_id.size = 8
 
+-- Parse: Exec Ref Id
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.exec_ref_id.parse = TvbRange.le_uint64
+
 -- Display: Exec Ref Id
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.exec_ref_id.display = function(value)
   return "Exec Ref Id: "..value
@@ -3306,7 +3327,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.exec_ref_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.exec_ref_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.exec_ref_id.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.exec_ref_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.exec_ref_id, range, value, display)
@@ -3371,6 +3392,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.executor_id = {}
 -- Size: Executor Id
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.executor_id.size = 4
 
+-- Parse: Executor Id
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.executor_id.parse = TvbRange.le_uint
+
 -- Display: Executor Id
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.executor_id.display = function(value)
   return "Executor Id: "..value
@@ -3380,7 +3404,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.executor_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.executor_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.executor_id.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.executor_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.executor_id, range, value, display)
@@ -3394,6 +3418,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.executor_qualified_role = {}
 -- Size: Executor Qualified Role
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.executor_qualified_role.size = 1
 
+-- Parse: Executor Qualified Role
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.executor_qualified_role.parse = TvbRange.uint
+
 -- Display: Executor Qualified Role
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.executor_qualified_role.display = function(value)
   return "Executor Qualified Role: "..value
@@ -3403,7 +3430,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.executor_qualified_role.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.executor_qualified_role.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.executor_qualified_role.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.executor_qualified_role.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.executor_qualified_role, range, value, display)
@@ -3417,11 +3444,14 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.expire_time = {}
 -- Size: Expire Time
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.expire_time.size = 8
 
+-- Parse: Expire Time
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.expire_time.parse = TvbRange.le_uint64
+
 -- Dissect: Expire Time
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.expire_time.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.expire_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.expire_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.expire_time
@@ -3484,6 +3514,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.gross_trade_amt = {}
 -- Size: Gross Trade Amt
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.gross_trade_amt.size = 8
 
+-- Parse: Gross Trade Amt
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.gross_trade_amt.parse = TvbRange.le_int64
+
 -- Display: Gross Trade Amt
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.gross_trade_amt.display = function(value)
   return "Gross Trade Amt: "..value
@@ -3498,7 +3531,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.gross_trade_amt.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.gross_trade_amt.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cboe_bxeequities_binaryorderentry_boe_v2_0_41.gross_trade_amt.parse(range)
   local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.gross_trade_amt.translate(raw)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.gross_trade_amt.display(value, buffer, offset, packet, parent)
 
@@ -3561,6 +3594,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.investor_id = {}
 -- Size: Investor Id
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.investor_id.size = 4
 
+-- Parse: Investor Id
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.investor_id.parse = TvbRange.le_uint
+
 -- Display: Investor Id
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.investor_id.display = function(value)
   return "Investor Id: "..value
@@ -3570,7 +3606,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.investor_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.investor_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.investor_id.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.investor_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.investor_id, range, value, display)
@@ -3584,6 +3620,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.investor_qualified_role = {}
 -- Size: Investor Qualified Role
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.investor_qualified_role.size = 1
 
+-- Parse: Investor Qualified Role
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.investor_qualified_role.parse = TvbRange.uint
+
 -- Display: Investor Qualified Role
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.investor_qualified_role.display = function(value)
   return "Investor Qualified Role: "..value
@@ -3593,7 +3632,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.investor_qualified_role.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.investor_qualified_role.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.investor_qualified_role.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.investor_qualified_role.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.investor_qualified_role, range, value, display)
@@ -3607,6 +3646,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.large_size = {}
 -- Size: Large Size
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.large_size.size = 8
 
+-- Parse: Large Size
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.large_size.parse = TvbRange.le_uint64
+
 -- Display: Large Size
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.large_size.display = function(value)
   return "Large Size: "..value
@@ -3616,7 +3658,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.large_size.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.large_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.large_size.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.large_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.large_size, range, value, display)
@@ -3674,6 +3716,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.last_px = {}
 -- Size: Last Px
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.last_px.size = 8
 
+-- Parse: Last Px
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.last_px.parse = TvbRange.le_int64
+
 -- Display: Last Px
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.last_px.display = function(value)
   return "Last Px: "..value
@@ -3688,7 +3733,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.last_px.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.last_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cboe_bxeequities_binaryorderentry_boe_v2_0_41.last_px.parse(range)
   local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.last_px.translate(raw)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.last_px.display(value, buffer, offset, packet, parent)
 
@@ -3703,6 +3748,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.last_received_sequence_number = {}
 -- Size: Last Received Sequence Number
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.last_received_sequence_number.size = 4
 
+-- Parse: Last Received Sequence Number
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.last_received_sequence_number.parse = TvbRange.le_uint
+
 -- Display: Last Received Sequence Number
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.last_received_sequence_number.display = function(value)
   return "Last Received Sequence Number: "..value
@@ -3712,7 +3760,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.last_received_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.last_received_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.last_received_sequence_number.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.last_received_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.last_received_sequence_number, range, value, display)
@@ -3726,6 +3774,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.last_shares = {}
 -- Size: Last Shares
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.last_shares.size = 4
 
+-- Parse: Last Shares
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.last_shares.parse = TvbRange.le_uint
+
 -- Display: Last Shares
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.last_shares.display = function(value)
   return "Last Shares: "..value
@@ -3735,7 +3786,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.last_shares.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.last_shares.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.last_shares.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.last_shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.last_shares, range, value, display)
@@ -3749,6 +3800,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.leaves_qty = {}
 -- Size: Leaves Qty
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.leaves_qty.size = 4
 
+-- Parse: Leaves Qty
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.leaves_qty.parse = TvbRange.le_uint
+
 -- Display: Leaves Qty
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.leaves_qty.display = function(value)
   return "Leaves Qty: "..value
@@ -3758,7 +3812,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.leaves_qty.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.leaves_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.leaves_qty.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.leaves_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.leaves_qty, range, value, display)
@@ -4031,6 +4085,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.match_type = {}
 -- Size: Match Type
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.match_type.size = 1
 
+-- Parse: Match Type
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.match_type.parse = TvbRange.uint
+
 -- Display: Match Type
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.match_type.display = function(value)
   return "Match Type: "..value
@@ -4040,7 +4097,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.match_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.match_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.match_type.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.match_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.match_type, range, value, display)
@@ -4054,6 +4111,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.matching_unit = {}
 -- Size: Matching Unit
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.matching_unit.size = 1
 
+-- Parse: Matching Unit
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.matching_unit.parse = TvbRange.uint
+
 -- Display: Matching Unit
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.matching_unit.display = function(value)
   return "Matching Unit: "..value
@@ -4063,7 +4123,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.matching_unit.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.matching_unit.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.matching_unit.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.matching_unit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.matching_unit, range, value, display)
@@ -4077,6 +4137,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.max_floor = {}
 -- Size: Max Floor
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.max_floor.size = 4
 
+-- Parse: Max Floor
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.max_floor.parse = TvbRange.le_uint
+
 -- Display: Max Floor
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.max_floor.display = function(value)
   return "Max Floor: "..value
@@ -4086,7 +4149,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.max_floor.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.max_floor.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.max_floor.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.max_floor.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.max_floor, range, value, display)
@@ -4100,6 +4163,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.message_length = {}
 -- Size: Message Length
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.message_length.size = 2
 
+-- Parse: Message Length
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.message_length.parse = TvbRange.le_uint
+
 -- Display: Message Length
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.message_length.display = function(value)
   return "Message Length: "..value
@@ -4109,7 +4175,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.message_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.message_length.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.message_length, range, value, display)
@@ -4122,6 +4188,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.message_type = {}
 
 -- Size: Message Type
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.message_type.size = 1
+
+-- Parse: Message Type
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.message_type.display = function(value)
@@ -4205,7 +4274,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.message_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.message_type.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.message_type, range, value, display)
@@ -4219,6 +4288,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.min_qty = {}
 -- Size: Min Qty
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.min_qty.size = 4
 
+-- Parse: Min Qty
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.min_qty.parse = TvbRange.le_uint
+
 -- Display: Min Qty
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.min_qty.display = function(value)
   return "Min Qty: "..value
@@ -4228,7 +4300,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.min_qty.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.min_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.min_qty.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.min_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.min_qty, range, value, display)
@@ -4374,6 +4446,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.no_sides = {}
 -- Size: No Sides
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.no_sides.size = 1
 
+-- Parse: No Sides
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.no_sides.parse = TvbRange.uint
+
 -- Display: No Sides
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.no_sides.display = function(value)
   return "No Sides: "..value
@@ -4383,7 +4458,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.no_sides.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.no_sides.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.no_sides.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.no_sides.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.no_sides, range, value, display)
@@ -4397,6 +4472,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.no_unspecified_unit_replay = {}
 -- Size: No Unspecified Unit Replay
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.no_unspecified_unit_replay.size = 1
 
+-- Parse: No Unspecified Unit Replay
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.no_unspecified_unit_replay.parse = TvbRange.uint
+
 -- Display: No Unspecified Unit Replay
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.no_unspecified_unit_replay.display = function(value)
   return "No Unspecified Unit Replay: "..value
@@ -4406,7 +4484,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.no_unspecified_unit_replay.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.no_unspecified_unit_replay.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.no_unspecified_unit_replay.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.no_unspecified_unit_replay.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.no_unspecified_unit_replay, range, value, display)
@@ -4420,6 +4498,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_cancel_order_v_2_bitfiel
 -- Size: Number Of Cancel Order V 2 Bitfields
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_cancel_order_v_2_bitfields.size = 1
 
+-- Parse: Number Of Cancel Order V 2 Bitfields
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_cancel_order_v_2_bitfields.parse = TvbRange.uint
+
 -- Display: Number Of Cancel Order V 2 Bitfields
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_cancel_order_v_2_bitfields.display = function(value)
   return "Number Of Cancel Order V 2 Bitfields: "..value
@@ -4429,7 +4510,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_cancel_order_v_2_bitfields.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_cancel_order_v_2_bitfields.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_cancel_order_v_2_bitfields.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_cancel_order_v_2_bitfields.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.number_of_cancel_order_v_2_bitfields, range, value, display)
@@ -4443,6 +4524,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_modify_order_v_2_bitfiel
 -- Size: Number Of Modify Order V 2 Bitfields
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_modify_order_v_2_bitfields.size = 1
 
+-- Parse: Number Of Modify Order V 2 Bitfields
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_modify_order_v_2_bitfields.parse = TvbRange.uint
+
 -- Display: Number Of Modify Order V 2 Bitfields
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_modify_order_v_2_bitfields.display = function(value)
   return "Number Of Modify Order V 2 Bitfields: "..value
@@ -4452,7 +4536,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_modify_order_v_2_bitfields.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_modify_order_v_2_bitfields.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_modify_order_v_2_bitfields.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_modify_order_v_2_bitfields.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.number_of_modify_order_v_2_bitfields, range, value, display)
@@ -4466,6 +4550,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_new_order_v_2_bitfields 
 -- Size: Number Of New Order V 2 Bitfields
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_new_order_v_2_bitfields.size = 1
 
+-- Parse: Number Of New Order V 2 Bitfields
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_new_order_v_2_bitfields.parse = TvbRange.uint
+
 -- Display: Number Of New Order V 2 Bitfields
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_new_order_v_2_bitfields.display = function(value)
   return "Number Of New Order V 2 Bitfields: "..value
@@ -4475,7 +4562,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_new_order_v_2_bitfields.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_new_order_v_2_bitfields.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_new_order_v_2_bitfields.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_new_order_v_2_bitfields.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.number_of_new_order_v_2_bitfields, range, value, display)
@@ -4489,6 +4576,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_param_groups = {}
 -- Size: Number Of Param Groups
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_param_groups.size = 1
 
+-- Parse: Number Of Param Groups
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_param_groups.parse = TvbRange.uint
+
 -- Display: Number Of Param Groups
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_param_groups.display = function(value)
   return "Number Of Param Groups: "..value
@@ -4498,7 +4588,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_param_groups.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_param_groups.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_param_groups.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_param_groups.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.number_of_param_groups, range, value, display)
@@ -4512,6 +4602,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_return_bitfields = {}
 -- Size: Number Of Return Bitfields
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_return_bitfields.size = 1
 
+-- Parse: Number Of Return Bitfields
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_return_bitfields.parse = TvbRange.uint
+
 -- Display: Number Of Return Bitfields
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_return_bitfields.display = function(value)
   return "Number Of Return Bitfields: "..value
@@ -4521,7 +4614,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_return_bitfields.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_return_bitfields.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_return_bitfields.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_return_bitfields.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.number_of_return_bitfields, range, value, display)
@@ -4535,6 +4628,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_trade_capture_report_v_2
 -- Size: Number Of Trade Capture Report V 2 Bitfields
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_trade_capture_report_v_2_bitfields.size = 1
 
+-- Parse: Number Of Trade Capture Report V 2 Bitfields
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_trade_capture_report_v_2_bitfields.parse = TvbRange.uint
+
 -- Display: Number Of Trade Capture Report V 2 Bitfields
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_trade_capture_report_v_2_bitfields.display = function(value)
   return "Number Of Trade Capture Report V 2 Bitfields: "..value
@@ -4544,7 +4640,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_trade_capture_report_v_2_bitfields.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_trade_capture_report_v_2_bitfields.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_trade_capture_report_v_2_bitfields.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_trade_capture_report_v_2_bitfields.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.number_of_trade_capture_report_v_2_bitfields, range, value, display)
@@ -4558,6 +4654,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_units = {}
 -- Size: Number Of Units
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_units.size = 1
 
+-- Parse: Number Of Units
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_units.parse = TvbRange.uint
+
 -- Display: Number Of Units
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_units.display = function(value)
   return "Number Of Units: "..value
@@ -4567,7 +4666,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_units.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_units.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_units.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.number_of_units.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.number_of_units, range, value, display)
@@ -4632,6 +4731,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_category = {}
 -- Size: Order Category
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_category.size = 1
 
+-- Parse: Order Category
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_category.parse = TvbRange.uint
+
 -- Display: Order Category
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_category.labels = {
   [0] = "Order Category: Not A Negotiated Trade (0)",
@@ -4646,7 +4748,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_category.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_category.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_category.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_category, range, value, display)
@@ -4660,6 +4762,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_id = {}
 -- Size: Order Id
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_id.size = 8
 
+-- Parse: Order Id
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_id.parse = TvbRange.le_uint64
+
 -- Display: Order Id
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_id.display = function(value)
   return "Order Id: "..value
@@ -4669,7 +4774,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_id.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_id, range, value, display)
@@ -4731,6 +4836,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_qty = {}
 -- Size: Order Qty
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_qty.size = 4
 
+-- Parse: Order Qty
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_qty.parse = TvbRange.le_uint
+
 -- Display: Order Qty
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_qty.display = function(value)
   return "Order Qty: "..value
@@ -4740,7 +4848,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_qty.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_qty.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_qty, range, value, display)
@@ -4930,11 +5038,14 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.orig_time = {}
 -- Size: Orig Time
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.orig_time.size = 8
 
+-- Parse: Orig Time
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.orig_time.parse = TvbRange.le_uint64
+
 -- Dissect: Orig Time
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.orig_time.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.orig_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.orig_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.orig_time
@@ -4953,6 +5064,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.param_group_length = {}
 -- Size: Param Group Length
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.param_group_length.size = 2
 
+-- Parse: Param Group Length
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.param_group_length.parse = TvbRange.le_uint
+
 -- Display: Param Group Length
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.param_group_length.display = function(value)
   return "Param Group Length: "..value
@@ -4962,7 +5076,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.param_group_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.param_group_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.param_group_length.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.param_group_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.param_group_length, range, value, display)
@@ -4976,6 +5090,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.param_group_type = {}
 -- Size: Param Group Type
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.param_group_type.size = 1
 
+-- Parse: Param Group Type
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.param_group_type.parse = TvbRange.uint
+
 -- Display: Param Group Type
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.param_group_type.display = function(value)
   return "Param Group Type: "..value
@@ -4985,7 +5102,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.param_group_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.param_group_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.param_group_type.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.param_group_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.param_group_type, range, value, display)
@@ -5138,6 +5255,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.peg_difference = {}
 -- Size: Peg Difference
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.peg_difference.size = 8
 
+-- Parse: Peg Difference
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.peg_difference.parse = TvbRange.le_int64
+
 -- Display: Peg Difference
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.peg_difference.display = function(value)
   return "Peg Difference: "..value
@@ -5152,7 +5272,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.peg_difference.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.peg_difference.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cboe_bxeequities_binaryorderentry_boe_v2_0_41.peg_difference.parse(range)
   local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.peg_difference.translate(raw)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.peg_difference.display(value, buffer, offset, packet, parent)
 
@@ -5211,6 +5331,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.price = {}
 -- Size: Price
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.price.size = 8
 
+-- Parse: Price
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.price.parse = TvbRange.le_int64
+
 -- Display: Price
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.price.display = function(value)
   return "Price: "..value
@@ -5225,7 +5348,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cboe_bxeequities_binaryorderentry_boe_v2_0_41.price.parse(range)
   local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.price.translate(raw)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.price.display(value, buffer, offset, packet, parent)
 
@@ -5420,11 +5543,14 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.report_time = {}
 -- Size: Report Time
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.report_time.size = 8
 
+-- Parse: Report Time
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.report_time.parse = TvbRange.le_uint64
+
 -- Dissect: Report Time
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.report_time.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.report_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.report_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.report_time
@@ -5443,6 +5569,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.reserved_1 = {}
 -- Size: Reserved 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.reserved_1.size = 1
 
+-- Parse: Reserved 1
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -5452,7 +5581,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.reserved_1.parse(range):tohex(false, " ")
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.reserved_1, range, range:raw(), display)
@@ -5523,6 +5652,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.return_bitfield = {}
 -- Size: Return Bitfield
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.return_bitfield.size = 1
 
+-- Parse: Return Bitfield
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.return_bitfield.parse = TvbRange.uint
+
 -- Display: Return Bitfield
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.return_bitfield.display = function(value)
   return "Return Bitfield: "..value
@@ -5532,7 +5664,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.return_bitfield.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.return_bitfield.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.return_bitfield.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.return_bitfield.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.return_bitfield, range, value, display)
@@ -5590,11 +5722,14 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.rpt_time = {}
 -- Size: Rpt Time
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.rpt_time.size = 8
 
+-- Parse: Rpt Time
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.rpt_time.parse = TvbRange.le_uint64
+
 -- Dissect: Rpt Time
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.rpt_time.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.rpt_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.rpt_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.rpt_time
@@ -5613,6 +5748,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.secondary_order_id = {}
 -- Size: Secondary Order Id
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.secondary_order_id.size = 8
 
+-- Parse: Secondary Order Id
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.secondary_order_id.parse = TvbRange.le_uint64
+
 -- Display: Secondary Order Id
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.secondary_order_id.display = function(value)
   return "Secondary Order Id: "..value
@@ -5622,7 +5760,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.secondary_order_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.secondary_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.secondary_order_id.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.secondary_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.secondary_order_id, range, value, display)
@@ -5636,6 +5774,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.secondary_trd_type = {}
 -- Size: Secondary Trd Type
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.secondary_trd_type.size = 1
 
+-- Parse: Secondary Trd Type
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.secondary_trd_type.parse = TvbRange.uint
+
 -- Display: Secondary Trd Type
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.secondary_trd_type.display = function(value)
   return "Secondary Trd Type: "..value
@@ -5645,7 +5786,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.secondary_trd_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.secondary_trd_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.secondary_trd_type.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.secondary_trd_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.secondary_trd_type, range, value, display)
@@ -5747,6 +5888,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.sequence_number = {}
 -- Size: Sequence Number
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.sequence_number.size = 4
 
+-- Parse: Sequence Number
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.sequence_number.parse = TvbRange.le_uint
+
 -- Display: Sequence Number
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -5756,7 +5900,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.sequence_number.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.sequence_number, range, value, display)
@@ -5814,11 +5958,14 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.settlement_date = {}
 -- Size: Settlement Date
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.settlement_date.size = 8
 
+-- Parse: Settlement Date
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.settlement_date.parse = TvbRange.le_uint64
+
 -- Dissect: Settlement Date
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.settlement_date.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.settlement_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.settlement_date.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.settlement_date
@@ -5837,6 +5984,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.settlement_price = {}
 -- Size: Settlement Price
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.settlement_price.size = 8
 
+-- Parse: Settlement Price
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.settlement_price.parse = TvbRange.le_uint64
+
 -- Display: Settlement Price
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.settlement_price.display = function(value)
   return "Settlement Price: "..value
@@ -5851,7 +6001,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.settlement_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.settlement_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_bxeequities_binaryorderentry_boe_v2_0_41.settlement_price.parse(range)
   local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.settlement_price.translate(raw)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.settlement_price.display(value, buffer, offset, packet, parent)
 
@@ -5923,6 +6073,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.start_of_message = {}
 -- Size: Start Of Message
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.start_of_message.size = 2
 
+-- Parse: Start Of Message
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.start_of_message.parse = TvbRange.le_uint
+
 -- Display: Start Of Message
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.start_of_message.display = function(value)
   return "Start Of Message: "..value
@@ -5932,7 +6085,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.start_of_message.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.start_of_message.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.start_of_message.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.start_of_message.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.start_of_message, range, value, display)
@@ -6154,6 +6307,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.tolerance = {}
 -- Size: Tolerance
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.tolerance.size = 2
 
+-- Parse: Tolerance
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.tolerance.parse = TvbRange.le_uint
+
 -- Display: Tolerance
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.tolerance.display = function(value)
   return "Tolerance: "..value
@@ -6163,7 +6319,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.tolerance.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.tolerance.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.tolerance.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.tolerance.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.tolerance, range, value, display)
@@ -6176,6 +6332,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_last_px = {}
 
 -- Size: Trade Capture Last Px
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_last_px.size = 8
+
+-- Parse: Trade Capture Last Px
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_last_px.parse = TvbRange.le_uint64
 
 -- Display: Trade Capture Last Px
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_last_px.display = function(value)
@@ -6191,7 +6350,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_last_px.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_last_px.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_last_px.parse(range)
   local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_last_px.translate(raw)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_last_px.display(value, buffer, offset, packet, parent)
 
@@ -6206,6 +6365,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_handling_instruction = {}
 -- Size: Trade Handling Instruction
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_handling_instruction.size = 1
 
+-- Parse: Trade Handling Instruction
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_handling_instruction.parse = TvbRange.uint
+
 -- Display: Trade Handling Instruction
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_handling_instruction.display = function(value)
   return "Trade Handling Instruction: "..value
@@ -6215,7 +6377,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_handling_instruction.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_handling_instruction.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_handling_instruction.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_handling_instruction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_handling_instruction, range, value, display)
@@ -6229,6 +6391,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_id = {}
 -- Size: Trade Id
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_id.size = 8
 
+-- Parse: Trade Id
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_id.parse = TvbRange.le_uint64
+
 -- Display: Trade Id
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -6238,7 +6403,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_id.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_id, range, value, display)
@@ -6293,6 +6458,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_price_condition = {}
 -- Size: Trade Price Condition
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_price_condition.size = 1
 
+-- Parse: Trade Price Condition
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_price_condition.parse = TvbRange.uint
+
 -- Display: Trade Price Condition
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_price_condition.labels = {
   [0] = "Trade Price Condition: Cum Dividend (0)",
@@ -6307,7 +6475,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_price_condition.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_price_condition.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_price_condition.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_price_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_price_condition, range, value, display)
@@ -6320,6 +6488,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_publish_ind = {}
 
 -- Size: Trade Publish Ind
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_publish_ind.size = 1
+
+-- Parse: Trade Publish Ind
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_publish_ind.parse = TvbRange.uint
 
 -- Display: Trade Publish Ind
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_publish_ind.labels = {
@@ -6336,7 +6507,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_publish_ind.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_publish_ind.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_publish_ind.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_publish_ind.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_publish_ind, range, value, display)
@@ -6349,6 +6520,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_publish_indicator = {}
 
 -- Size: Trade Publish Indicator
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_publish_indicator.size = 1
+
+-- Parse: Trade Publish Indicator
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_publish_indicator.parse = TvbRange.uint
 
 -- Display: Trade Publish Indicator
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_publish_indicator.labels = {
@@ -6365,7 +6539,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_publish_indicator.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_publish_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_publish_indicator.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_publish_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_publish_indicator, range, value, display)
@@ -6467,6 +6641,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_report_trans_type = {}
 -- Size: Trade Report Trans Type
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_report_trans_type.size = 1
 
+-- Parse: Trade Report Trans Type
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_report_trans_type.parse = TvbRange.uint
+
 -- Display: Trade Report Trans Type
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_report_trans_type.labels = {
   [0] = "Trade Report Trans Type: New (0)",
@@ -6483,7 +6660,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_report_trans_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_report_trans_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_report_trans_type.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_report_trans_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_report_trans_type, range, value, display)
@@ -6496,6 +6673,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_report_type = {}
 
 -- Size: Trade Report Type
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_report_type.size = 1
+
+-- Parse: Trade Report Type
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_report_type.parse = TvbRange.uint
 
 -- Display: Trade Report Type
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_report_type.labels = {
@@ -6511,7 +6691,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_report_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_report_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_report_type.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_report_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_report_type, range, value, display)
@@ -6525,6 +6705,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_report_type_return = {}
 -- Size: Trade Report Type Return
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_report_type_return.size = 2
 
+-- Parse: Trade Report Type Return
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_report_type_return.parse = TvbRange.le_uint
+
 -- Display: Trade Report Type Return
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_report_type_return.display = function(value)
   return "Trade Report Type Return: "..value
@@ -6534,7 +6717,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_report_type_return.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_report_type_return.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_report_type_return.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_report_type_return.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_report_type_return, range, value, display)
@@ -6548,11 +6731,14 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_time = {}
 -- Size: Trade Time
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_time.size = 8
 
+-- Parse: Trade Time
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_time.parse = TvbRange.le_uint64
+
 -- Dissect: Trade Time
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_time.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_time
@@ -6570,6 +6756,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trading_session_sub_id = {}
 
 -- Size: Trading Session Sub Id
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trading_session_sub_id.size = 1
+
+-- Parse: Trading Session Sub Id
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trading_session_sub_id.parse = TvbRange.uint
 
 -- Display: Trading Session Sub Id
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trading_session_sub_id.labels = {
@@ -6590,7 +6779,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trading_session_sub_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trading_session_sub_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trading_session_sub_id.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trading_session_sub_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trading_session_sub_id, range, value, display)
@@ -6652,11 +6841,14 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.transaction_time = {}
 -- Size: Transaction Time
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.transaction_time.size = 8
 
+-- Parse: Transaction Time
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.transaction_time.parse = TvbRange.le_uint64
+
 -- Dissect: Transaction Time
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.transaction_time.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.transaction_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.transaction_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.transaction_time
@@ -6675,6 +6867,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trd_sub_type = {}
 -- Size: Trd Sub Type
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trd_sub_type.size = 1
 
+-- Parse: Trd Sub Type
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trd_sub_type.parse = TvbRange.uint
+
 -- Display: Trd Sub Type
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trd_sub_type.display = function(value)
   return "Trd Sub Type: "..value
@@ -6684,7 +6879,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trd_sub_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trd_sub_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trd_sub_type.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trd_sub_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trd_sub_type, range, value, display)
@@ -6698,6 +6893,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.unit_number = {}
 -- Size: Unit Number
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.unit_number.size = 1
 
+-- Parse: Unit Number
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.unit_number.parse = TvbRange.uint
+
 -- Display: Unit Number
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.unit_number.display = function(value)
   return "Unit Number: "..value
@@ -6707,7 +6905,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.unit_number.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.unit_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.unit_number.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.unit_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.unit_number, range, value, display)
@@ -6721,6 +6919,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.unit_sequence = {}
 -- Size: Unit Sequence
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.unit_sequence.size = 4
 
+-- Parse: Unit Sequence
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.unit_sequence.parse = TvbRange.le_uint
+
 -- Display: Unit Sequence
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.unit_sequence.display = function(value)
   return "Unit Sequence: "..value
@@ -6730,7 +6931,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.unit_sequence.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.unit_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.unit_sequence.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.unit_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.unit_sequence, range, value, display)
@@ -6892,6 +7093,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.working_price = {}
 -- Size: Working Price
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.working_price.size = 8
 
+-- Parse: Working Price
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.working_price.parse = TvbRange.le_int64
+
 -- Display: Working Price
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.working_price.display = function(value)
   return "Working Price: "..value
@@ -6906,7 +7110,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.working_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_binaryorderentry_boe_v2_0_41.working_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cboe_bxeequities_binaryorderentry_boe_v2_0_41.working_price.parse(range)
   local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.working_price.translate(raw)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.working_price.display(value, buffer, offset, packet, parent)
 
@@ -7012,6 +7216,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_r
 -- Size: Trade Capture Report Decline V 2 Return Bitfield 15
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_15.size = 1
 
+-- Parse: Trade Capture Report Decline V 2 Return Bitfield 15
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_15.parse = TvbRange.le_uint
+
 -- Display: Trade Capture Report Decline V 2 Return Bitfield 15
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_15.display = function(range, value, packet, parent)
   local flags = {}
@@ -7084,7 +7291,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_15.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_15.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_15.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_15.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_decline_v_2_return_bitfield_15, range, display)
 
@@ -7100,6 +7307,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_r
 
 -- Size: Trade Capture Report Decline V 2 Return Bitfield 14
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_14.size = 1
+
+-- Parse: Trade Capture Report Decline V 2 Return Bitfield 14
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_14.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Decline V 2 Return Bitfield 14
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_14.display = function(range, value, packet, parent)
@@ -7173,7 +7383,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_14.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_14.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_14.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_14.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_decline_v_2_return_bitfield_14, range, display)
 
@@ -7189,6 +7399,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_r
 
 -- Size: Trade Capture Report Decline V 2 Return Bitfield 13
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_13.size = 1
+
+-- Parse: Trade Capture Report Decline V 2 Return Bitfield 13
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_13.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Decline V 2 Return Bitfield 13
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_13.display = function(range, value, packet, parent)
@@ -7262,7 +7475,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_13.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_13.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_13.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_13.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_decline_v_2_return_bitfield_13, range, display)
 
@@ -7278,6 +7491,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_r
 
 -- Size: Trade Capture Report Decline V 2 Return Bitfield 12
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_12.size = 1
+
+-- Parse: Trade Capture Report Decline V 2 Return Bitfield 12
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_12.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Decline V 2 Return Bitfield 12
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_12.display = function(range, value, packet, parent)
@@ -7351,7 +7567,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_12.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_12.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_12.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_12.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_decline_v_2_return_bitfield_12, range, display)
 
@@ -7367,6 +7583,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_r
 
 -- Size: Trade Capture Report Decline V 2 Return Bitfield 11
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_11.size = 1
+
+-- Parse: Trade Capture Report Decline V 2 Return Bitfield 11
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_11.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Decline V 2 Return Bitfield 11
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_11.display = function(range, value, packet, parent)
@@ -7440,7 +7659,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_11.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_11.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_11.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_11.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_decline_v_2_return_bitfield_11, range, display)
 
@@ -7456,6 +7675,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_r
 
 -- Size: Trade Capture Report Decline V 2 Return Bitfield 10
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_10.size = 1
+
+-- Parse: Trade Capture Report Decline V 2 Return Bitfield 10
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_10.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Decline V 2 Return Bitfield 10
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_10.display = function(range, value, packet, parent)
@@ -7529,7 +7751,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_10.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_10.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_10.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_10.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_decline_v_2_return_bitfield_10, range, display)
 
@@ -7545,6 +7767,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_r
 
 -- Size: Trade Capture Report Decline V 2 Return Bitfield 9
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_9.size = 1
+
+-- Parse: Trade Capture Report Decline V 2 Return Bitfield 9
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_9.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Decline V 2 Return Bitfield 9
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_9.display = function(range, value, packet, parent)
@@ -7618,7 +7843,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_9.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_9.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_9.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_9.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_decline_v_2_return_bitfield_9, range, display)
 
@@ -7634,6 +7859,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_r
 
 -- Size: Trade Capture Report Decline V 2 Return Bitfield 8
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_8.size = 1
+
+-- Parse: Trade Capture Report Decline V 2 Return Bitfield 8
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_8.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Decline V 2 Return Bitfield 8
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_8.display = function(range, value, packet, parent)
@@ -7707,7 +7935,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_8.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_8.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_8.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_8.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_decline_v_2_return_bitfield_8, range, display)
 
@@ -7723,6 +7951,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_r
 
 -- Size: Trade Capture Report Decline V 2 Return Bitfield 7
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_7.size = 1
+
+-- Parse: Trade Capture Report Decline V 2 Return Bitfield 7
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_7.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Decline V 2 Return Bitfield 7
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_7.display = function(range, value, packet, parent)
@@ -7796,7 +8027,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_7.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_7.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_7.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_7.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_decline_v_2_return_bitfield_7, range, display)
 
@@ -7812,6 +8043,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_r
 
 -- Size: Trade Capture Report Decline V 2 Return Bitfield 6
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_6.size = 1
+
+-- Parse: Trade Capture Report Decline V 2 Return Bitfield 6
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_6.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Decline V 2 Return Bitfield 6
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_6.display = function(range, value, packet, parent)
@@ -7885,7 +8119,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_6.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_6.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_6.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_6.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_decline_v_2_return_bitfield_6, range, display)
 
@@ -7901,6 +8135,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_r
 
 -- Size: Trade Capture Report Decline V 2 Return Bitfield 5
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_5.size = 1
+
+-- Parse: Trade Capture Report Decline V 2 Return Bitfield 5
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_5.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Decline V 2 Return Bitfield 5
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_5.display = function(range, value, packet, parent)
@@ -7974,7 +8211,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_5.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_5.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_5.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_5.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_decline_v_2_return_bitfield_5, range, display)
 
@@ -7990,6 +8227,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_r
 
 -- Size: Trade Capture Report Decline V 2 Return Bitfield 4
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_4.size = 1
+
+-- Parse: Trade Capture Report Decline V 2 Return Bitfield 4
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_4.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Decline V 2 Return Bitfield 4
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_4.display = function(range, value, packet, parent)
@@ -8063,7 +8303,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_4.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_4.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_4.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_4.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_decline_v_2_return_bitfield_4, range, display)
 
@@ -8079,6 +8319,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_r
 
 -- Size: Trade Capture Report Decline V 2 Return Bitfield 3
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_3.size = 1
+
+-- Parse: Trade Capture Report Decline V 2 Return Bitfield 3
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_3.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Decline V 2 Return Bitfield 3
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_3.display = function(range, value, packet, parent)
@@ -8152,7 +8395,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_3.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_3.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_3.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_3.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_decline_v_2_return_bitfield_3, range, display)
 
@@ -8168,6 +8411,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_r
 
 -- Size: Trade Capture Report Decline V 2 Return Bitfield 2
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_2.size = 1
+
+-- Parse: Trade Capture Report Decline V 2 Return Bitfield 2
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_2.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Decline V 2 Return Bitfield 2
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_2.display = function(range, value, packet, parent)
@@ -8241,7 +8487,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_2.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_2.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_2.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_2.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_decline_v_2_return_bitfield_2, range, display)
 
@@ -8257,6 +8503,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_r
 
 -- Size: Trade Capture Report Decline V 2 Return Bitfield 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_1.size = 1
+
+-- Parse: Trade Capture Report Decline V 2 Return Bitfield 1
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_1.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Decline V 2 Return Bitfield 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_1.display = function(range, value, packet, parent)
@@ -8330,7 +8579,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_1.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_1.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_1.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_decline_v_2_return_bitfield_1.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_decline_v_2_return_bitfield_1, range, display)
 
@@ -8816,6 +9065,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_b
 -- Size: Trade Capture Confirm V 2 Return Bitfield 15
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_15.size = 1
 
+-- Parse: Trade Capture Confirm V 2 Return Bitfield 15
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_15.parse = TvbRange.le_uint
+
 -- Display: Trade Capture Confirm V 2 Return Bitfield 15
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_15.display = function(range, value, packet, parent)
   local flags = {}
@@ -8888,7 +9140,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_15.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_15.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_15.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_15.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_confirm_v_2_return_bitfield_15, range, display)
 
@@ -8904,6 +9156,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_b
 
 -- Size: Trade Capture Confirm V 2 Return Bitfield 14
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_14.size = 1
+
+-- Parse: Trade Capture Confirm V 2 Return Bitfield 14
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_14.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Confirm V 2 Return Bitfield 14
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_14.display = function(range, value, packet, parent)
@@ -8977,7 +9232,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_14.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_14.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_14.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_14.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_confirm_v_2_return_bitfield_14, range, display)
 
@@ -8993,6 +9248,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_b
 
 -- Size: Trade Capture Confirm V 2 Return Bitfield 13
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_13.size = 1
+
+-- Parse: Trade Capture Confirm V 2 Return Bitfield 13
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_13.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Confirm V 2 Return Bitfield 13
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_13.display = function(range, value, packet, parent)
@@ -9066,7 +9324,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_13.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_13.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_13.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_13.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_confirm_v_2_return_bitfield_13, range, display)
 
@@ -9082,6 +9340,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_b
 
 -- Size: Trade Capture Confirm V 2 Return Bitfield 12
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_12.size = 1
+
+-- Parse: Trade Capture Confirm V 2 Return Bitfield 12
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_12.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Confirm V 2 Return Bitfield 12
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_12.display = function(range, value, packet, parent)
@@ -9155,7 +9416,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_12.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_12.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_12.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_12.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_confirm_v_2_return_bitfield_12, range, display)
 
@@ -9171,6 +9432,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_b
 
 -- Size: Trade Capture Confirm V 2 Return Bitfield 11
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_11.size = 1
+
+-- Parse: Trade Capture Confirm V 2 Return Bitfield 11
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_11.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Confirm V 2 Return Bitfield 11
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_11.display = function(range, value, packet, parent)
@@ -9244,7 +9508,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_11.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_11.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_11.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_11.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_confirm_v_2_return_bitfield_11, range, display)
 
@@ -9260,6 +9524,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_b
 
 -- Size: Trade Capture Confirm V 2 Return Bitfield 10
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_10.size = 1
+
+-- Parse: Trade Capture Confirm V 2 Return Bitfield 10
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_10.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Confirm V 2 Return Bitfield 10
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_10.display = function(range, value, packet, parent)
@@ -9333,7 +9600,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_10.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_10.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_10.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_10.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_confirm_v_2_return_bitfield_10, range, display)
 
@@ -9349,6 +9616,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_b
 
 -- Size: Trade Capture Confirm V 2 Return Bitfield 9
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_9.size = 1
+
+-- Parse: Trade Capture Confirm V 2 Return Bitfield 9
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_9.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Confirm V 2 Return Bitfield 9
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_9.display = function(range, value, packet, parent)
@@ -9422,7 +9692,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_9.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_9.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_9.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_9.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_confirm_v_2_return_bitfield_9, range, display)
 
@@ -9438,6 +9708,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_b
 
 -- Size: Trade Capture Confirm V 2 Return Bitfield 8
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_8.size = 1
+
+-- Parse: Trade Capture Confirm V 2 Return Bitfield 8
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_8.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Confirm V 2 Return Bitfield 8
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_8.display = function(range, value, packet, parent)
@@ -9511,7 +9784,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_8.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_8.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_8.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_8.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_confirm_v_2_return_bitfield_8, range, display)
 
@@ -9527,6 +9800,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_b
 
 -- Size: Trade Capture Confirm V 2 Return Bitfield 7
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_7.size = 1
+
+-- Parse: Trade Capture Confirm V 2 Return Bitfield 7
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_7.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Confirm V 2 Return Bitfield 7
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_7.display = function(range, value, packet, parent)
@@ -9600,7 +9876,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_7.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_7.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_7.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_7.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_confirm_v_2_return_bitfield_7, range, display)
 
@@ -9616,6 +9892,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_b
 
 -- Size: Trade Capture Confirm V 2 Return Bitfield 6
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_6.size = 1
+
+-- Parse: Trade Capture Confirm V 2 Return Bitfield 6
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_6.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Confirm V 2 Return Bitfield 6
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_6.display = function(range, value, packet, parent)
@@ -9689,7 +9968,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_6.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_6.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_6.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_6.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_confirm_v_2_return_bitfield_6, range, display)
 
@@ -9705,6 +9984,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_b
 
 -- Size: Trade Capture Confirm V 2 Return Bitfield 5
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_5.size = 1
+
+-- Parse: Trade Capture Confirm V 2 Return Bitfield 5
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_5.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Confirm V 2 Return Bitfield 5
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_5.display = function(range, value, packet, parent)
@@ -9778,7 +10060,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_5.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_5.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_5.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_5.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_confirm_v_2_return_bitfield_5, range, display)
 
@@ -9794,6 +10076,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_b
 
 -- Size: Trade Capture Confirm V 2 Return Bitfield 4
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_4.size = 1
+
+-- Parse: Trade Capture Confirm V 2 Return Bitfield 4
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_4.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Confirm V 2 Return Bitfield 4
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_4.display = function(range, value, packet, parent)
@@ -9867,7 +10152,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_4.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_4.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_4.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_4.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_confirm_v_2_return_bitfield_4, range, display)
 
@@ -9883,6 +10168,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_b
 
 -- Size: Trade Capture Confirm V 2 Return Bitfield 3
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_3.size = 1
+
+-- Parse: Trade Capture Confirm V 2 Return Bitfield 3
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_3.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Confirm V 2 Return Bitfield 3
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_3.display = function(range, value, packet, parent)
@@ -9956,7 +10244,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_3.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_3.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_3.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_3.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_confirm_v_2_return_bitfield_3, range, display)
 
@@ -9972,6 +10260,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_b
 
 -- Size: Trade Capture Confirm V 2 Return Bitfield 2
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_2.size = 1
+
+-- Parse: Trade Capture Confirm V 2 Return Bitfield 2
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_2.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Confirm V 2 Return Bitfield 2
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_2.display = function(range, value, packet, parent)
@@ -10045,7 +10336,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_2.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_2.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_2.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_2.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_confirm_v_2_return_bitfield_2, range, display)
 
@@ -10061,6 +10352,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_b
 
 -- Size: Trade Capture Confirm V 2 Return Bitfield 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_1.size = 1
+
+-- Parse: Trade Capture Confirm V 2 Return Bitfield 1
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_1.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Confirm V 2 Return Bitfield 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_1.display = function(range, value, packet, parent)
@@ -10134,7 +10428,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_1.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_1.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_1.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_confirm_v_2_return_bitfield_1.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_confirm_v_2_return_bitfield_1, range, display)
 
@@ -10650,6 +10944,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_re
 -- Size: Trade Capture Report Reject V 2 Return Bitfield 15
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_15.size = 1
 
+-- Parse: Trade Capture Report Reject V 2 Return Bitfield 15
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_15.parse = TvbRange.le_uint
+
 -- Display: Trade Capture Report Reject V 2 Return Bitfield 15
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_15.display = function(range, value, packet, parent)
   local flags = {}
@@ -10722,7 +11019,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_15.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_15.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_15.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_15.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_reject_v_2_return_bitfield_15, range, display)
 
@@ -10738,6 +11035,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_re
 
 -- Size: Trade Capture Report Reject V 2 Return Bitfield 14
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_14.size = 1
+
+-- Parse: Trade Capture Report Reject V 2 Return Bitfield 14
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_14.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Reject V 2 Return Bitfield 14
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_14.display = function(range, value, packet, parent)
@@ -10811,7 +11111,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_14.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_14.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_14.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_14.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_reject_v_2_return_bitfield_14, range, display)
 
@@ -10827,6 +11127,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_re
 
 -- Size: Trade Capture Report Reject V 2 Return Bitfield 13
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_13.size = 1
+
+-- Parse: Trade Capture Report Reject V 2 Return Bitfield 13
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_13.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Reject V 2 Return Bitfield 13
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_13.display = function(range, value, packet, parent)
@@ -10900,7 +11203,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_13.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_13.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_13.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_13.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_reject_v_2_return_bitfield_13, range, display)
 
@@ -10916,6 +11219,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_re
 
 -- Size: Trade Capture Report Reject V 2 Return Bitfield 12
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_12.size = 1
+
+-- Parse: Trade Capture Report Reject V 2 Return Bitfield 12
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_12.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Reject V 2 Return Bitfield 12
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_12.display = function(range, value, packet, parent)
@@ -10989,7 +11295,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_12.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_12.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_12.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_12.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_reject_v_2_return_bitfield_12, range, display)
 
@@ -11005,6 +11311,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_re
 
 -- Size: Trade Capture Report Reject V 2 Return Bitfield 11
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_11.size = 1
+
+-- Parse: Trade Capture Report Reject V 2 Return Bitfield 11
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_11.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Reject V 2 Return Bitfield 11
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_11.display = function(range, value, packet, parent)
@@ -11078,7 +11387,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_11.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_11.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_11.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_11.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_reject_v_2_return_bitfield_11, range, display)
 
@@ -11094,6 +11403,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_re
 
 -- Size: Trade Capture Report Reject V 2 Return Bitfield 10
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_10.size = 1
+
+-- Parse: Trade Capture Report Reject V 2 Return Bitfield 10
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_10.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Reject V 2 Return Bitfield 10
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_10.display = function(range, value, packet, parent)
@@ -11167,7 +11479,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_10.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_10.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_10.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_10.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_reject_v_2_return_bitfield_10, range, display)
 
@@ -11183,6 +11495,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_re
 
 -- Size: Trade Capture Report Reject V 2 Return Bitfield 9
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_9.size = 1
+
+-- Parse: Trade Capture Report Reject V 2 Return Bitfield 9
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_9.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Reject V 2 Return Bitfield 9
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_9.display = function(range, value, packet, parent)
@@ -11256,7 +11571,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_9.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_9.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_9.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_9.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_reject_v_2_return_bitfield_9, range, display)
 
@@ -11272,6 +11587,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_re
 
 -- Size: Trade Capture Report Reject V 2 Return Bitfield 8
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_8.size = 1
+
+-- Parse: Trade Capture Report Reject V 2 Return Bitfield 8
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_8.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Reject V 2 Return Bitfield 8
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_8.display = function(range, value, packet, parent)
@@ -11345,7 +11663,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_8.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_8.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_8.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_8.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_reject_v_2_return_bitfield_8, range, display)
 
@@ -11361,6 +11679,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_re
 
 -- Size: Trade Capture Report Reject V 2 Return Bitfield 7
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_7.size = 1
+
+-- Parse: Trade Capture Report Reject V 2 Return Bitfield 7
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_7.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Reject V 2 Return Bitfield 7
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_7.display = function(range, value, packet, parent)
@@ -11434,7 +11755,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_7.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_7.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_7.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_7.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_reject_v_2_return_bitfield_7, range, display)
 
@@ -11450,6 +11771,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_re
 
 -- Size: Trade Capture Report Reject V 2 Return Bitfield 6
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_6.size = 1
+
+-- Parse: Trade Capture Report Reject V 2 Return Bitfield 6
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_6.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Reject V 2 Return Bitfield 6
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_6.display = function(range, value, packet, parent)
@@ -11523,7 +11847,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_6.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_6.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_6.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_6.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_reject_v_2_return_bitfield_6, range, display)
 
@@ -11539,6 +11863,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_re
 
 -- Size: Trade Capture Report Reject V 2 Return Bitfield 5
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_5.size = 1
+
+-- Parse: Trade Capture Report Reject V 2 Return Bitfield 5
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_5.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Reject V 2 Return Bitfield 5
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_5.display = function(range, value, packet, parent)
@@ -11612,7 +11939,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_5.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_5.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_5.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_5.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_reject_v_2_return_bitfield_5, range, display)
 
@@ -11628,6 +11955,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_re
 
 -- Size: Trade Capture Report Reject V 2 Return Bitfield 4
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_4.size = 1
+
+-- Parse: Trade Capture Report Reject V 2 Return Bitfield 4
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_4.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Reject V 2 Return Bitfield 4
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_4.display = function(range, value, packet, parent)
@@ -11701,7 +12031,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_4.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_4.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_4.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_4.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_reject_v_2_return_bitfield_4, range, display)
 
@@ -11717,6 +12047,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_re
 
 -- Size: Trade Capture Report Reject V 2 Return Bitfield 3
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_3.size = 1
+
+-- Parse: Trade Capture Report Reject V 2 Return Bitfield 3
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_3.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Reject V 2 Return Bitfield 3
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_3.display = function(range, value, packet, parent)
@@ -11790,7 +12123,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_3.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_3.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_3.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_3.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_reject_v_2_return_bitfield_3, range, display)
 
@@ -11806,6 +12139,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_re
 
 -- Size: Trade Capture Report Reject V 2 Return Bitfield 2
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_2.size = 1
+
+-- Parse: Trade Capture Report Reject V 2 Return Bitfield 2
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_2.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Reject V 2 Return Bitfield 2
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_2.display = function(range, value, packet, parent)
@@ -11879,7 +12215,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_2.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_2.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_2.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_2.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_reject_v_2_return_bitfield_2, range, display)
 
@@ -11895,6 +12231,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_re
 
 -- Size: Trade Capture Report Reject V 2 Return Bitfield 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_1.size = 1
+
+-- Parse: Trade Capture Report Reject V 2 Return Bitfield 1
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_1.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Reject V 2 Return Bitfield 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_1.display = function(range, value, packet, parent)
@@ -11968,7 +12307,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_1.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_1.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_1.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_reject_v_2_return_bitfield_1.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_reject_v_2_return_bitfield_1, range, display)
 
@@ -12421,6 +12760,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgmen
 -- Size: Trade Capture Report Acknowledgment V 2 Return Bitfield 15
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_15.size = 1
 
+-- Parse: Trade Capture Report Acknowledgment V 2 Return Bitfield 15
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_15.parse = TvbRange.le_uint
+
 -- Display: Trade Capture Report Acknowledgment V 2 Return Bitfield 15
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_15.display = function(range, value, packet, parent)
   local flags = {}
@@ -12493,7 +12835,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_15.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_15.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_15.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_15.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_acknowledgment_v_2_return_bitfield_15, range, display)
 
@@ -12509,6 +12851,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgmen
 
 -- Size: Trade Capture Report Acknowledgment V 2 Return Bitfield 14
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_14.size = 1
+
+-- Parse: Trade Capture Report Acknowledgment V 2 Return Bitfield 14
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_14.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Acknowledgment V 2 Return Bitfield 14
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_14.display = function(range, value, packet, parent)
@@ -12582,7 +12927,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_14.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_14.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_14.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_14.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_acknowledgment_v_2_return_bitfield_14, range, display)
 
@@ -12598,6 +12943,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgmen
 
 -- Size: Trade Capture Report Acknowledgment V 2 Return Bitfield 13
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_13.size = 1
+
+-- Parse: Trade Capture Report Acknowledgment V 2 Return Bitfield 13
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_13.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Acknowledgment V 2 Return Bitfield 13
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_13.display = function(range, value, packet, parent)
@@ -12671,7 +13019,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_13.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_13.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_13.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_13.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_acknowledgment_v_2_return_bitfield_13, range, display)
 
@@ -12687,6 +13035,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgmen
 
 -- Size: Trade Capture Report Acknowledgment V 2 Return Bitfield 12
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_12.size = 1
+
+-- Parse: Trade Capture Report Acknowledgment V 2 Return Bitfield 12
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_12.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Acknowledgment V 2 Return Bitfield 12
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_12.display = function(range, value, packet, parent)
@@ -12760,7 +13111,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_12.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_12.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_12.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_12.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_acknowledgment_v_2_return_bitfield_12, range, display)
 
@@ -12776,6 +13127,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgmen
 
 -- Size: Trade Capture Report Acknowledgment V 2 Return Bitfield 11
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_11.size = 1
+
+-- Parse: Trade Capture Report Acknowledgment V 2 Return Bitfield 11
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_11.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Acknowledgment V 2 Return Bitfield 11
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_11.display = function(range, value, packet, parent)
@@ -12849,7 +13203,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_11.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_11.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_11.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_11.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_acknowledgment_v_2_return_bitfield_11, range, display)
 
@@ -12865,6 +13219,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgmen
 
 -- Size: Trade Capture Report Acknowledgment V 2 Return Bitfield 10
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_10.size = 1
+
+-- Parse: Trade Capture Report Acknowledgment V 2 Return Bitfield 10
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_10.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Acknowledgment V 2 Return Bitfield 10
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_10.display = function(range, value, packet, parent)
@@ -12938,7 +13295,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_10.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_10.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_10.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_10.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_acknowledgment_v_2_return_bitfield_10, range, display)
 
@@ -12954,6 +13311,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgmen
 
 -- Size: Trade Capture Report Acknowledgment V 2 Return Bitfield 9
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_9.size = 1
+
+-- Parse: Trade Capture Report Acknowledgment V 2 Return Bitfield 9
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_9.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Acknowledgment V 2 Return Bitfield 9
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_9.display = function(range, value, packet, parent)
@@ -13027,7 +13387,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_9.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_9.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_9.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_9.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_acknowledgment_v_2_return_bitfield_9, range, display)
 
@@ -13043,6 +13403,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgmen
 
 -- Size: Trade Capture Report Acknowledgment V 2 Return Bitfield 8
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_8.size = 1
+
+-- Parse: Trade Capture Report Acknowledgment V 2 Return Bitfield 8
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_8.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Acknowledgment V 2 Return Bitfield 8
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_8.display = function(range, value, packet, parent)
@@ -13116,7 +13479,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_8.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_8.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_8.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_8.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_acknowledgment_v_2_return_bitfield_8, range, display)
 
@@ -13132,6 +13495,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgmen
 
 -- Size: Trade Capture Report Acknowledgment V 2 Return Bitfield 7
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_7.size = 1
+
+-- Parse: Trade Capture Report Acknowledgment V 2 Return Bitfield 7
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_7.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Acknowledgment V 2 Return Bitfield 7
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_7.display = function(range, value, packet, parent)
@@ -13205,7 +13571,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_7.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_7.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_7.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_7.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_acknowledgment_v_2_return_bitfield_7, range, display)
 
@@ -13221,6 +13587,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgmen
 
 -- Size: Trade Capture Report Acknowledgment V 2 Return Bitfield 6
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_6.size = 1
+
+-- Parse: Trade Capture Report Acknowledgment V 2 Return Bitfield 6
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_6.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Acknowledgment V 2 Return Bitfield 6
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_6.display = function(range, value, packet, parent)
@@ -13294,7 +13663,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_6.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_6.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_6.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_6.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_acknowledgment_v_2_return_bitfield_6, range, display)
 
@@ -13310,6 +13679,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgmen
 
 -- Size: Trade Capture Report Acknowledgment V 2 Return Bitfield 5
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_5.size = 1
+
+-- Parse: Trade Capture Report Acknowledgment V 2 Return Bitfield 5
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_5.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Acknowledgment V 2 Return Bitfield 5
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_5.display = function(range, value, packet, parent)
@@ -13383,7 +13755,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_5.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_5.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_5.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_5.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_acknowledgment_v_2_return_bitfield_5, range, display)
 
@@ -13399,6 +13771,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgmen
 
 -- Size: Trade Capture Report Acknowledgment V 2 Return Bitfield 4
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_4.size = 1
+
+-- Parse: Trade Capture Report Acknowledgment V 2 Return Bitfield 4
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_4.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Acknowledgment V 2 Return Bitfield 4
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_4.display = function(range, value, packet, parent)
@@ -13472,7 +13847,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_4.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_4.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_4.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_4.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_acknowledgment_v_2_return_bitfield_4, range, display)
 
@@ -13488,6 +13863,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgmen
 
 -- Size: Trade Capture Report Acknowledgment V 2 Return Bitfield 3
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_3.size = 1
+
+-- Parse: Trade Capture Report Acknowledgment V 2 Return Bitfield 3
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_3.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Acknowledgment V 2 Return Bitfield 3
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_3.display = function(range, value, packet, parent)
@@ -13561,7 +13939,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_3.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_3.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_3.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_3.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_acknowledgment_v_2_return_bitfield_3, range, display)
 
@@ -13577,6 +13955,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgmen
 
 -- Size: Trade Capture Report Acknowledgment V 2 Return Bitfield 2
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_2.size = 1
+
+-- Parse: Trade Capture Report Acknowledgment V 2 Return Bitfield 2
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_2.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Acknowledgment V 2 Return Bitfield 2
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_2.display = function(range, value, packet, parent)
@@ -13650,7 +14031,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_2.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_2.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_2.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_2.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_acknowledgment_v_2_return_bitfield_2, range, display)
 
@@ -13666,6 +14047,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgmen
 
 -- Size: Trade Capture Report Acknowledgment V 2 Return Bitfield 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_1.size = 1
+
+-- Parse: Trade Capture Report Acknowledgment V 2 Return Bitfield 1
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_1.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report Acknowledgment V 2 Return Bitfield 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_1.display = function(range, value, packet, parent)
@@ -13739,7 +14123,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_1.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_1.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_1.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_acknowledgment_v_2_return_bitfield_1.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_acknowledgment_v_2_return_bitfield_1, range, display)
 
@@ -14100,6 +14484,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_
 -- Size: Trade Cancelor Correct V 2 Return Bitfield 15
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_15.size = 1
 
+-- Parse: Trade Cancelor Correct V 2 Return Bitfield 15
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_15.parse = TvbRange.le_uint
+
 -- Display: Trade Cancelor Correct V 2 Return Bitfield 15
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_15.display = function(range, value, packet, parent)
   local flags = {}
@@ -14172,7 +14559,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_15.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_15.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_15.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_15.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_cancelor_correct_v_2_return_bitfield_15, range, display)
 
@@ -14188,6 +14575,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_
 
 -- Size: Trade Cancelor Correct V 2 Return Bitfield 14
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_14.size = 1
+
+-- Parse: Trade Cancelor Correct V 2 Return Bitfield 14
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_14.parse = TvbRange.le_uint
 
 -- Display: Trade Cancelor Correct V 2 Return Bitfield 14
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_14.display = function(range, value, packet, parent)
@@ -14261,7 +14651,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_14.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_14.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_14.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_14.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_cancelor_correct_v_2_return_bitfield_14, range, display)
 
@@ -14277,6 +14667,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_
 
 -- Size: Trade Cancelor Correct V 2 Return Bitfield 13
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_13.size = 1
+
+-- Parse: Trade Cancelor Correct V 2 Return Bitfield 13
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_13.parse = TvbRange.le_uint
 
 -- Display: Trade Cancelor Correct V 2 Return Bitfield 13
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_13.display = function(range, value, packet, parent)
@@ -14350,7 +14743,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_13.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_13.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_13.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_13.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_cancelor_correct_v_2_return_bitfield_13, range, display)
 
@@ -14366,6 +14759,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_
 
 -- Size: Trade Cancelor Correct V 2 Return Bitfield 12
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_12.size = 1
+
+-- Parse: Trade Cancelor Correct V 2 Return Bitfield 12
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_12.parse = TvbRange.le_uint
 
 -- Display: Trade Cancelor Correct V 2 Return Bitfield 12
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_12.display = function(range, value, packet, parent)
@@ -14439,7 +14835,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_12.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_12.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_12.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_12.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_cancelor_correct_v_2_return_bitfield_12, range, display)
 
@@ -14455,6 +14851,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_
 
 -- Size: Trade Cancelor Correct V 2 Return Bitfield 11
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_11.size = 1
+
+-- Parse: Trade Cancelor Correct V 2 Return Bitfield 11
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_11.parse = TvbRange.le_uint
 
 -- Display: Trade Cancelor Correct V 2 Return Bitfield 11
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_11.display = function(range, value, packet, parent)
@@ -14528,7 +14927,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_11.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_11.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_11.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_11.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_cancelor_correct_v_2_return_bitfield_11, range, display)
 
@@ -14544,6 +14943,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_
 
 -- Size: Trade Cancelor Correct V 2 Return Bitfield 10
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_10.size = 1
+
+-- Parse: Trade Cancelor Correct V 2 Return Bitfield 10
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_10.parse = TvbRange.le_uint
 
 -- Display: Trade Cancelor Correct V 2 Return Bitfield 10
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_10.display = function(range, value, packet, parent)
@@ -14617,7 +15019,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_10.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_10.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_10.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_10.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_cancelor_correct_v_2_return_bitfield_10, range, display)
 
@@ -14633,6 +15035,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_
 
 -- Size: Trade Cancelor Correct V 2 Return Bitfield 9
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_9.size = 1
+
+-- Parse: Trade Cancelor Correct V 2 Return Bitfield 9
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_9.parse = TvbRange.le_uint
 
 -- Display: Trade Cancelor Correct V 2 Return Bitfield 9
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_9.display = function(range, value, packet, parent)
@@ -14706,7 +15111,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_9.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_9.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_9.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_9.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_cancelor_correct_v_2_return_bitfield_9, range, display)
 
@@ -14722,6 +15127,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_
 
 -- Size: Trade Cancelor Correct V 2 Return Bitfield 8
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_8.size = 1
+
+-- Parse: Trade Cancelor Correct V 2 Return Bitfield 8
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_8.parse = TvbRange.le_uint
 
 -- Display: Trade Cancelor Correct V 2 Return Bitfield 8
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_8.display = function(range, value, packet, parent)
@@ -14795,7 +15203,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_8.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_8.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_8.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_8.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_cancelor_correct_v_2_return_bitfield_8, range, display)
 
@@ -14811,6 +15219,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_
 
 -- Size: Trade Cancelor Correct V 2 Return Bitfield 7
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_7.size = 1
+
+-- Parse: Trade Cancelor Correct V 2 Return Bitfield 7
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_7.parse = TvbRange.le_uint
 
 -- Display: Trade Cancelor Correct V 2 Return Bitfield 7
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_7.display = function(range, value, packet, parent)
@@ -14884,7 +15295,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_7.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_7.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_7.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_7.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_cancelor_correct_v_2_return_bitfield_7, range, display)
 
@@ -14900,6 +15311,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_
 
 -- Size: Trade Cancelor Correct V 2 Return Bitfield 6
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_6.size = 1
+
+-- Parse: Trade Cancelor Correct V 2 Return Bitfield 6
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_6.parse = TvbRange.le_uint
 
 -- Display: Trade Cancelor Correct V 2 Return Bitfield 6
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_6.display = function(range, value, packet, parent)
@@ -14973,7 +15387,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_6.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_6.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_6.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_6.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_cancelor_correct_v_2_return_bitfield_6, range, display)
 
@@ -14989,6 +15403,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_
 
 -- Size: Trade Cancelor Correct V 2 Return Bitfield 5
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_5.size = 1
+
+-- Parse: Trade Cancelor Correct V 2 Return Bitfield 5
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_5.parse = TvbRange.le_uint
 
 -- Display: Trade Cancelor Correct V 2 Return Bitfield 5
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_5.display = function(range, value, packet, parent)
@@ -15062,7 +15479,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_5.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_5.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_5.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_5.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_cancelor_correct_v_2_return_bitfield_5, range, display)
 
@@ -15078,6 +15495,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_
 
 -- Size: Trade Cancelor Correct V 2 Return Bitfield 4
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_4.size = 1
+
+-- Parse: Trade Cancelor Correct V 2 Return Bitfield 4
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_4.parse = TvbRange.le_uint
 
 -- Display: Trade Cancelor Correct V 2 Return Bitfield 4
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_4.display = function(range, value, packet, parent)
@@ -15151,7 +15571,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_4.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_4.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_4.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_4.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_cancelor_correct_v_2_return_bitfield_4, range, display)
 
@@ -15167,6 +15587,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_
 
 -- Size: Trade Cancelor Correct V 2 Return Bitfield 3
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_3.size = 1
+
+-- Parse: Trade Cancelor Correct V 2 Return Bitfield 3
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_3.parse = TvbRange.le_uint
 
 -- Display: Trade Cancelor Correct V 2 Return Bitfield 3
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_3.display = function(range, value, packet, parent)
@@ -15240,7 +15663,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_3.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_3.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_3.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_3.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_cancelor_correct_v_2_return_bitfield_3, range, display)
 
@@ -15256,6 +15679,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_
 
 -- Size: Trade Cancelor Correct V 2 Return Bitfield 2
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_2.size = 1
+
+-- Parse: Trade Cancelor Correct V 2 Return Bitfield 2
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_2.parse = TvbRange.le_uint
 
 -- Display: Trade Cancelor Correct V 2 Return Bitfield 2
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_2.display = function(range, value, packet, parent)
@@ -15329,7 +15755,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_2.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_2.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_2.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_2.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_cancelor_correct_v_2_return_bitfield_2, range, display)
 
@@ -15345,6 +15771,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_
 
 -- Size: Trade Cancelor Correct V 2 Return Bitfield 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_1.size = 1
+
+-- Parse: Trade Cancelor Correct V 2 Return Bitfield 1
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_1.parse = TvbRange.le_uint
 
 -- Display: Trade Cancelor Correct V 2 Return Bitfield 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_1.display = function(range, value, packet, parent)
@@ -15418,7 +15847,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_1.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_1.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_1.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_cancelor_correct_v_2_return_bitfield_1.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_cancelor_correct_v_2_return_bitfield_1, range, display)
 
@@ -15765,6 +16194,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfiel
 -- Size: Order Execution V 2 Return Bitfield 15
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_15.size = 1
 
+-- Parse: Order Execution V 2 Return Bitfield 15
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_15.parse = TvbRange.le_uint
+
 -- Display: Order Execution V 2 Return Bitfield 15
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_15.display = function(range, value, packet, parent)
   local flags = {}
@@ -15837,7 +16269,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_15.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_15.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_15.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_15.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_execution_v_2_return_bitfield_15, range, display)
 
@@ -15853,6 +16285,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfiel
 
 -- Size: Order Execution V 2 Return Bitfield 14
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_14.size = 1
+
+-- Parse: Order Execution V 2 Return Bitfield 14
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_14.parse = TvbRange.le_uint
 
 -- Display: Order Execution V 2 Return Bitfield 14
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_14.display = function(range, value, packet, parent)
@@ -15926,7 +16361,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_14.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_14.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_14.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_14.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_execution_v_2_return_bitfield_14, range, display)
 
@@ -15942,6 +16377,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfiel
 
 -- Size: Order Execution V 2 Return Bitfield 13
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_13.size = 1
+
+-- Parse: Order Execution V 2 Return Bitfield 13
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_13.parse = TvbRange.le_uint
 
 -- Display: Order Execution V 2 Return Bitfield 13
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_13.display = function(range, value, packet, parent)
@@ -16015,7 +16453,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_13.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_13.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_13.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_13.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_execution_v_2_return_bitfield_13, range, display)
 
@@ -16031,6 +16469,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfiel
 
 -- Size: Order Execution V 2 Return Bitfield 12
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_12.size = 1
+
+-- Parse: Order Execution V 2 Return Bitfield 12
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_12.parse = TvbRange.le_uint
 
 -- Display: Order Execution V 2 Return Bitfield 12
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_12.display = function(range, value, packet, parent)
@@ -16104,7 +16545,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_12.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_12.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_12.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_12.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_execution_v_2_return_bitfield_12, range, display)
 
@@ -16120,6 +16561,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfiel
 
 -- Size: Order Execution V 2 Return Bitfield 11
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_11.size = 1
+
+-- Parse: Order Execution V 2 Return Bitfield 11
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_11.parse = TvbRange.le_uint
 
 -- Display: Order Execution V 2 Return Bitfield 11
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_11.display = function(range, value, packet, parent)
@@ -16193,7 +16637,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_11.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_11.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_11.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_11.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_execution_v_2_return_bitfield_11, range, display)
 
@@ -16209,6 +16653,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfiel
 
 -- Size: Order Execution V 2 Return Bitfield 10
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_10.size = 1
+
+-- Parse: Order Execution V 2 Return Bitfield 10
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_10.parse = TvbRange.le_uint
 
 -- Display: Order Execution V 2 Return Bitfield 10
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_10.display = function(range, value, packet, parent)
@@ -16282,7 +16729,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_10.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_10.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_10.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_10.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_execution_v_2_return_bitfield_10, range, display)
 
@@ -16298,6 +16745,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfiel
 
 -- Size: Order Execution V 2 Return Bitfield 9
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_9.size = 1
+
+-- Parse: Order Execution V 2 Return Bitfield 9
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_9.parse = TvbRange.le_uint
 
 -- Display: Order Execution V 2 Return Bitfield 9
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_9.display = function(range, value, packet, parent)
@@ -16371,7 +16821,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_9.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_9.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_9.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_9.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_execution_v_2_return_bitfield_9, range, display)
 
@@ -16387,6 +16837,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfiel
 
 -- Size: Order Execution V 2 Return Bitfield 8
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_8.size = 1
+
+-- Parse: Order Execution V 2 Return Bitfield 8
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_8.parse = TvbRange.le_uint
 
 -- Display: Order Execution V 2 Return Bitfield 8
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_8.display = function(range, value, packet, parent)
@@ -16460,7 +16913,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_8.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_8.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_8.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_8.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_execution_v_2_return_bitfield_8, range, display)
 
@@ -16476,6 +16929,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfiel
 
 -- Size: Order Execution V 2 Return Bitfield 7
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_7.size = 1
+
+-- Parse: Order Execution V 2 Return Bitfield 7
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_7.parse = TvbRange.le_uint
 
 -- Display: Order Execution V 2 Return Bitfield 7
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_7.display = function(range, value, packet, parent)
@@ -16549,7 +17005,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_7.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_7.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_7.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_7.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_execution_v_2_return_bitfield_7, range, display)
 
@@ -16565,6 +17021,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfiel
 
 -- Size: Order Execution V 2 Return Bitfield 6
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_6.size = 1
+
+-- Parse: Order Execution V 2 Return Bitfield 6
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_6.parse = TvbRange.le_uint
 
 -- Display: Order Execution V 2 Return Bitfield 6
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_6.display = function(range, value, packet, parent)
@@ -16638,7 +17097,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_6.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_6.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_6.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_6.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_execution_v_2_return_bitfield_6, range, display)
 
@@ -16654,6 +17113,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfiel
 
 -- Size: Order Execution V 2 Return Bitfield 5
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_5.size = 1
+
+-- Parse: Order Execution V 2 Return Bitfield 5
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_5.parse = TvbRange.le_uint
 
 -- Display: Order Execution V 2 Return Bitfield 5
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_5.display = function(range, value, packet, parent)
@@ -16727,7 +17189,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_5.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_5.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_5.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_5.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_execution_v_2_return_bitfield_5, range, display)
 
@@ -16743,6 +17205,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfiel
 
 -- Size: Order Execution V 2 Return Bitfield 4
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_4.size = 1
+
+-- Parse: Order Execution V 2 Return Bitfield 4
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_4.parse = TvbRange.le_uint
 
 -- Display: Order Execution V 2 Return Bitfield 4
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_4.display = function(range, value, packet, parent)
@@ -16816,7 +17281,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_4.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_4.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_4.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_4.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_execution_v_2_return_bitfield_4, range, display)
 
@@ -16832,6 +17297,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfiel
 
 -- Size: Order Execution V 2 Return Bitfield 3
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_3.size = 1
+
+-- Parse: Order Execution V 2 Return Bitfield 3
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_3.parse = TvbRange.le_uint
 
 -- Display: Order Execution V 2 Return Bitfield 3
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_3.display = function(range, value, packet, parent)
@@ -16905,7 +17373,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_3.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_3.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_3.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_3.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_execution_v_2_return_bitfield_3, range, display)
 
@@ -16921,6 +17389,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfiel
 
 -- Size: Order Execution V 2 Return Bitfield 2
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_2.size = 1
+
+-- Parse: Order Execution V 2 Return Bitfield 2
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_2.parse = TvbRange.le_uint
 
 -- Display: Order Execution V 2 Return Bitfield 2
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_2.display = function(range, value, packet, parent)
@@ -16994,7 +17465,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_2.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_2.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_2.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_2.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_execution_v_2_return_bitfield_2, range, display)
 
@@ -17010,6 +17481,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfiel
 
 -- Size: Order Execution V 2 Return Bitfield 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_1.size = 1
+
+-- Parse: Order Execution V 2 Return Bitfield 1
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_1.parse = TvbRange.le_uint
 
 -- Display: Order Execution V 2 Return Bitfield 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_1.display = function(range, value, packet, parent)
@@ -17083,7 +17557,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_1.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_1.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_1.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_execution_v_2_return_bitfield_1.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_execution_v_2_return_bitfield_1, range, display)
 
@@ -17664,6 +18138,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfiel
 -- Size: Cancel Rejected V 2 Return Bitfield 15
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_15.size = 1
 
+-- Parse: Cancel Rejected V 2 Return Bitfield 15
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_15.parse = TvbRange.le_uint
+
 -- Display: Cancel Rejected V 2 Return Bitfield 15
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_15.display = function(range, value, packet, parent)
   local flags = {}
@@ -17736,7 +18213,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_15.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_15.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_15.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_15.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.cancel_rejected_v_2_return_bitfield_15, range, display)
 
@@ -17752,6 +18229,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfiel
 
 -- Size: Cancel Rejected V 2 Return Bitfield 14
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_14.size = 1
+
+-- Parse: Cancel Rejected V 2 Return Bitfield 14
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_14.parse = TvbRange.le_uint
 
 -- Display: Cancel Rejected V 2 Return Bitfield 14
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_14.display = function(range, value, packet, parent)
@@ -17825,7 +18305,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_14.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_14.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_14.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_14.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.cancel_rejected_v_2_return_bitfield_14, range, display)
 
@@ -17841,6 +18321,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfiel
 
 -- Size: Cancel Rejected V 2 Return Bitfield 13
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_13.size = 1
+
+-- Parse: Cancel Rejected V 2 Return Bitfield 13
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_13.parse = TvbRange.le_uint
 
 -- Display: Cancel Rejected V 2 Return Bitfield 13
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_13.display = function(range, value, packet, parent)
@@ -17914,7 +18397,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_13.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_13.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_13.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_13.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.cancel_rejected_v_2_return_bitfield_13, range, display)
 
@@ -17930,6 +18413,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfiel
 
 -- Size: Cancel Rejected V 2 Return Bitfield 12
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_12.size = 1
+
+-- Parse: Cancel Rejected V 2 Return Bitfield 12
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_12.parse = TvbRange.le_uint
 
 -- Display: Cancel Rejected V 2 Return Bitfield 12
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_12.display = function(range, value, packet, parent)
@@ -18003,7 +18489,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_12.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_12.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_12.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_12.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.cancel_rejected_v_2_return_bitfield_12, range, display)
 
@@ -18019,6 +18505,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfiel
 
 -- Size: Cancel Rejected V 2 Return Bitfield 11
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_11.size = 1
+
+-- Parse: Cancel Rejected V 2 Return Bitfield 11
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_11.parse = TvbRange.le_uint
 
 -- Display: Cancel Rejected V 2 Return Bitfield 11
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_11.display = function(range, value, packet, parent)
@@ -18092,7 +18581,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_11.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_11.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_11.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_11.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.cancel_rejected_v_2_return_bitfield_11, range, display)
 
@@ -18108,6 +18597,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfiel
 
 -- Size: Cancel Rejected V 2 Return Bitfield 10
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_10.size = 1
+
+-- Parse: Cancel Rejected V 2 Return Bitfield 10
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_10.parse = TvbRange.le_uint
 
 -- Display: Cancel Rejected V 2 Return Bitfield 10
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_10.display = function(range, value, packet, parent)
@@ -18181,7 +18673,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_10.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_10.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_10.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_10.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.cancel_rejected_v_2_return_bitfield_10, range, display)
 
@@ -18197,6 +18689,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfiel
 
 -- Size: Cancel Rejected V 2 Return Bitfield 9
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_9.size = 1
+
+-- Parse: Cancel Rejected V 2 Return Bitfield 9
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_9.parse = TvbRange.le_uint
 
 -- Display: Cancel Rejected V 2 Return Bitfield 9
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_9.display = function(range, value, packet, parent)
@@ -18270,7 +18765,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_9.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_9.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_9.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_9.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.cancel_rejected_v_2_return_bitfield_9, range, display)
 
@@ -18286,6 +18781,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfiel
 
 -- Size: Cancel Rejected V 2 Return Bitfield 8
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_8.size = 1
+
+-- Parse: Cancel Rejected V 2 Return Bitfield 8
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_8.parse = TvbRange.le_uint
 
 -- Display: Cancel Rejected V 2 Return Bitfield 8
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_8.display = function(range, value, packet, parent)
@@ -18359,7 +18857,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_8.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_8.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_8.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_8.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.cancel_rejected_v_2_return_bitfield_8, range, display)
 
@@ -18375,6 +18873,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfiel
 
 -- Size: Cancel Rejected V 2 Return Bitfield 7
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_7.size = 1
+
+-- Parse: Cancel Rejected V 2 Return Bitfield 7
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_7.parse = TvbRange.le_uint
 
 -- Display: Cancel Rejected V 2 Return Bitfield 7
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_7.display = function(range, value, packet, parent)
@@ -18448,7 +18949,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_7.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_7.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_7.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_7.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.cancel_rejected_v_2_return_bitfield_7, range, display)
 
@@ -18464,6 +18965,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfiel
 
 -- Size: Cancel Rejected V 2 Return Bitfield 6
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_6.size = 1
+
+-- Parse: Cancel Rejected V 2 Return Bitfield 6
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_6.parse = TvbRange.le_uint
 
 -- Display: Cancel Rejected V 2 Return Bitfield 6
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_6.display = function(range, value, packet, parent)
@@ -18537,7 +19041,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_6.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_6.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_6.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_6.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.cancel_rejected_v_2_return_bitfield_6, range, display)
 
@@ -18553,6 +19057,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfiel
 
 -- Size: Cancel Rejected V 2 Return Bitfield 5
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_5.size = 1
+
+-- Parse: Cancel Rejected V 2 Return Bitfield 5
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_5.parse = TvbRange.le_uint
 
 -- Display: Cancel Rejected V 2 Return Bitfield 5
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_5.display = function(range, value, packet, parent)
@@ -18626,7 +19133,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_5.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_5.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_5.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_5.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.cancel_rejected_v_2_return_bitfield_5, range, display)
 
@@ -18642,6 +19149,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfiel
 
 -- Size: Cancel Rejected V 2 Return Bitfield 4
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_4.size = 1
+
+-- Parse: Cancel Rejected V 2 Return Bitfield 4
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_4.parse = TvbRange.le_uint
 
 -- Display: Cancel Rejected V 2 Return Bitfield 4
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_4.display = function(range, value, packet, parent)
@@ -18715,7 +19225,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_4.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_4.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_4.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_4.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.cancel_rejected_v_2_return_bitfield_4, range, display)
 
@@ -18731,6 +19241,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfiel
 
 -- Size: Cancel Rejected V 2 Return Bitfield 3
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_3.size = 1
+
+-- Parse: Cancel Rejected V 2 Return Bitfield 3
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_3.parse = TvbRange.le_uint
 
 -- Display: Cancel Rejected V 2 Return Bitfield 3
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_3.display = function(range, value, packet, parent)
@@ -18804,7 +19317,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_3.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_3.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_3.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_3.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.cancel_rejected_v_2_return_bitfield_3, range, display)
 
@@ -18820,6 +19333,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfiel
 
 -- Size: Cancel Rejected V 2 Return Bitfield 2
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_2.size = 1
+
+-- Parse: Cancel Rejected V 2 Return Bitfield 2
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_2.parse = TvbRange.le_uint
 
 -- Display: Cancel Rejected V 2 Return Bitfield 2
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_2.display = function(range, value, packet, parent)
@@ -18893,7 +19409,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_2.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_2.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_2.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_2.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.cancel_rejected_v_2_return_bitfield_2, range, display)
 
@@ -18909,6 +19425,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfiel
 
 -- Size: Cancel Rejected V 2 Return Bitfield 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_1.size = 1
+
+-- Parse: Cancel Rejected V 2 Return Bitfield 1
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_1.parse = TvbRange.le_uint
 
 -- Display: Cancel Rejected V 2 Return Bitfield 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_1.display = function(range, value, packet, parent)
@@ -18982,7 +19501,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_1.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_1.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_1.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_rejected_v_2_return_bitfield_1.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.cancel_rejected_v_2_return_bitfield_1, range, display)
 
@@ -19440,6 +19959,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfiel
 -- Size: Order Cancelled V 2 Return Bitfield 15
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_15.size = 1
 
+-- Parse: Order Cancelled V 2 Return Bitfield 15
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_15.parse = TvbRange.le_uint
+
 -- Display: Order Cancelled V 2 Return Bitfield 15
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_15.display = function(range, value, packet, parent)
   local flags = {}
@@ -19512,7 +20034,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_15.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_15.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_15.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_15.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_cancelled_v_2_return_bitfield_15, range, display)
 
@@ -19528,6 +20050,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfiel
 
 -- Size: Order Cancelled V 2 Return Bitfield 14
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_14.size = 1
+
+-- Parse: Order Cancelled V 2 Return Bitfield 14
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_14.parse = TvbRange.le_uint
 
 -- Display: Order Cancelled V 2 Return Bitfield 14
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_14.display = function(range, value, packet, parent)
@@ -19601,7 +20126,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_14.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_14.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_14.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_14.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_cancelled_v_2_return_bitfield_14, range, display)
 
@@ -19617,6 +20142,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfiel
 
 -- Size: Order Cancelled V 2 Return Bitfield 13
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_13.size = 1
+
+-- Parse: Order Cancelled V 2 Return Bitfield 13
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_13.parse = TvbRange.le_uint
 
 -- Display: Order Cancelled V 2 Return Bitfield 13
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_13.display = function(range, value, packet, parent)
@@ -19690,7 +20218,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_13.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_13.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_13.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_13.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_cancelled_v_2_return_bitfield_13, range, display)
 
@@ -19706,6 +20234,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfiel
 
 -- Size: Order Cancelled V 2 Return Bitfield 12
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_12.size = 1
+
+-- Parse: Order Cancelled V 2 Return Bitfield 12
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_12.parse = TvbRange.le_uint
 
 -- Display: Order Cancelled V 2 Return Bitfield 12
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_12.display = function(range, value, packet, parent)
@@ -19779,7 +20310,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_12.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_12.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_12.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_12.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_cancelled_v_2_return_bitfield_12, range, display)
 
@@ -19795,6 +20326,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfiel
 
 -- Size: Order Cancelled V 2 Return Bitfield 11
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_11.size = 1
+
+-- Parse: Order Cancelled V 2 Return Bitfield 11
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_11.parse = TvbRange.le_uint
 
 -- Display: Order Cancelled V 2 Return Bitfield 11
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_11.display = function(range, value, packet, parent)
@@ -19868,7 +20402,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_11.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_11.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_11.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_11.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_cancelled_v_2_return_bitfield_11, range, display)
 
@@ -19884,6 +20418,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfiel
 
 -- Size: Order Cancelled V 2 Return Bitfield 10
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_10.size = 1
+
+-- Parse: Order Cancelled V 2 Return Bitfield 10
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_10.parse = TvbRange.le_uint
 
 -- Display: Order Cancelled V 2 Return Bitfield 10
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_10.display = function(range, value, packet, parent)
@@ -19957,7 +20494,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_10.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_10.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_10.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_10.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_cancelled_v_2_return_bitfield_10, range, display)
 
@@ -19973,6 +20510,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfiel
 
 -- Size: Order Cancelled V 2 Return Bitfield 9
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_9.size = 1
+
+-- Parse: Order Cancelled V 2 Return Bitfield 9
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_9.parse = TvbRange.le_uint
 
 -- Display: Order Cancelled V 2 Return Bitfield 9
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_9.display = function(range, value, packet, parent)
@@ -20046,7 +20586,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_9.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_9.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_9.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_9.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_cancelled_v_2_return_bitfield_9, range, display)
 
@@ -20062,6 +20602,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfiel
 
 -- Size: Order Cancelled V 2 Return Bitfield 8
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_8.size = 1
+
+-- Parse: Order Cancelled V 2 Return Bitfield 8
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_8.parse = TvbRange.le_uint
 
 -- Display: Order Cancelled V 2 Return Bitfield 8
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_8.display = function(range, value, packet, parent)
@@ -20135,7 +20678,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_8.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_8.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_8.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_8.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_cancelled_v_2_return_bitfield_8, range, display)
 
@@ -20151,6 +20694,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfiel
 
 -- Size: Order Cancelled V 2 Return Bitfield 7
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_7.size = 1
+
+-- Parse: Order Cancelled V 2 Return Bitfield 7
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_7.parse = TvbRange.le_uint
 
 -- Display: Order Cancelled V 2 Return Bitfield 7
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_7.display = function(range, value, packet, parent)
@@ -20224,7 +20770,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_7.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_7.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_7.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_7.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_cancelled_v_2_return_bitfield_7, range, display)
 
@@ -20240,6 +20786,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfiel
 
 -- Size: Order Cancelled V 2 Return Bitfield 6
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_6.size = 1
+
+-- Parse: Order Cancelled V 2 Return Bitfield 6
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_6.parse = TvbRange.le_uint
 
 -- Display: Order Cancelled V 2 Return Bitfield 6
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_6.display = function(range, value, packet, parent)
@@ -20313,7 +20862,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_6.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_6.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_6.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_6.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_cancelled_v_2_return_bitfield_6, range, display)
 
@@ -20329,6 +20878,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfiel
 
 -- Size: Order Cancelled V 2 Return Bitfield 5
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_5.size = 1
+
+-- Parse: Order Cancelled V 2 Return Bitfield 5
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_5.parse = TvbRange.le_uint
 
 -- Display: Order Cancelled V 2 Return Bitfield 5
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_5.display = function(range, value, packet, parent)
@@ -20402,7 +20954,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_5.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_5.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_5.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_5.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_cancelled_v_2_return_bitfield_5, range, display)
 
@@ -20418,6 +20970,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfiel
 
 -- Size: Order Cancelled V 2 Return Bitfield 4
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_4.size = 1
+
+-- Parse: Order Cancelled V 2 Return Bitfield 4
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_4.parse = TvbRange.le_uint
 
 -- Display: Order Cancelled V 2 Return Bitfield 4
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_4.display = function(range, value, packet, parent)
@@ -20491,7 +21046,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_4.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_4.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_4.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_4.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_cancelled_v_2_return_bitfield_4, range, display)
 
@@ -20507,6 +21062,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfiel
 
 -- Size: Order Cancelled V 2 Return Bitfield 3
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_3.size = 1
+
+-- Parse: Order Cancelled V 2 Return Bitfield 3
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_3.parse = TvbRange.le_uint
 
 -- Display: Order Cancelled V 2 Return Bitfield 3
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_3.display = function(range, value, packet, parent)
@@ -20580,7 +21138,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_3.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_3.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_3.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_3.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_cancelled_v_2_return_bitfield_3, range, display)
 
@@ -20596,6 +21154,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfiel
 
 -- Size: Order Cancelled V 2 Return Bitfield 2
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_2.size = 1
+
+-- Parse: Order Cancelled V 2 Return Bitfield 2
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_2.parse = TvbRange.le_uint
 
 -- Display: Order Cancelled V 2 Return Bitfield 2
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_2.display = function(range, value, packet, parent)
@@ -20669,7 +21230,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_2.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_2.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_2.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_2.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_cancelled_v_2_return_bitfield_2, range, display)
 
@@ -20685,6 +21246,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfiel
 
 -- Size: Order Cancelled V 2 Return Bitfield 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_1.size = 1
+
+-- Parse: Order Cancelled V 2 Return Bitfield 1
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_1.parse = TvbRange.le_uint
 
 -- Display: Order Cancelled V 2 Return Bitfield 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_1.display = function(range, value, packet, parent)
@@ -20758,7 +21322,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_1.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_1.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_1.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_cancelled_v_2_return_bitfield_1.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_cancelled_v_2_return_bitfield_1, range, display)
 
@@ -21357,6 +21921,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bi
 -- Size: User Modify Rejected V 2 Return Bitfield 15
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_15.size = 1
 
+-- Parse: User Modify Rejected V 2 Return Bitfield 15
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_15.parse = TvbRange.le_uint
+
 -- Display: User Modify Rejected V 2 Return Bitfield 15
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_15.display = function(range, value, packet, parent)
   local flags = {}
@@ -21429,7 +21996,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_15.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_15.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_15.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_15.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.user_modify_rejected_v_2_return_bitfield_15, range, display)
 
@@ -21445,6 +22012,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bi
 
 -- Size: User Modify Rejected V 2 Return Bitfield 14
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_14.size = 1
+
+-- Parse: User Modify Rejected V 2 Return Bitfield 14
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_14.parse = TvbRange.le_uint
 
 -- Display: User Modify Rejected V 2 Return Bitfield 14
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_14.display = function(range, value, packet, parent)
@@ -21518,7 +22088,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_14.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_14.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_14.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_14.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.user_modify_rejected_v_2_return_bitfield_14, range, display)
 
@@ -21534,6 +22104,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bi
 
 -- Size: User Modify Rejected V 2 Return Bitfield 13
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_13.size = 1
+
+-- Parse: User Modify Rejected V 2 Return Bitfield 13
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_13.parse = TvbRange.le_uint
 
 -- Display: User Modify Rejected V 2 Return Bitfield 13
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_13.display = function(range, value, packet, parent)
@@ -21607,7 +22180,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_13.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_13.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_13.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_13.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.user_modify_rejected_v_2_return_bitfield_13, range, display)
 
@@ -21623,6 +22196,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bi
 
 -- Size: User Modify Rejected V 2 Return Bitfield 12
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_12.size = 1
+
+-- Parse: User Modify Rejected V 2 Return Bitfield 12
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_12.parse = TvbRange.le_uint
 
 -- Display: User Modify Rejected V 2 Return Bitfield 12
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_12.display = function(range, value, packet, parent)
@@ -21696,7 +22272,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_12.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_12.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_12.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_12.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.user_modify_rejected_v_2_return_bitfield_12, range, display)
 
@@ -21712,6 +22288,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bi
 
 -- Size: User Modify Rejected V 2 Return Bitfield 11
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_11.size = 1
+
+-- Parse: User Modify Rejected V 2 Return Bitfield 11
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_11.parse = TvbRange.le_uint
 
 -- Display: User Modify Rejected V 2 Return Bitfield 11
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_11.display = function(range, value, packet, parent)
@@ -21785,7 +22364,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_11.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_11.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_11.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_11.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.user_modify_rejected_v_2_return_bitfield_11, range, display)
 
@@ -21801,6 +22380,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bi
 
 -- Size: User Modify Rejected V 2 Return Bitfield 10
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_10.size = 1
+
+-- Parse: User Modify Rejected V 2 Return Bitfield 10
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_10.parse = TvbRange.le_uint
 
 -- Display: User Modify Rejected V 2 Return Bitfield 10
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_10.display = function(range, value, packet, parent)
@@ -21874,7 +22456,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_10.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_10.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_10.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_10.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.user_modify_rejected_v_2_return_bitfield_10, range, display)
 
@@ -21890,6 +22472,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bi
 
 -- Size: User Modify Rejected V 2 Return Bitfield 9
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_9.size = 1
+
+-- Parse: User Modify Rejected V 2 Return Bitfield 9
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_9.parse = TvbRange.le_uint
 
 -- Display: User Modify Rejected V 2 Return Bitfield 9
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_9.display = function(range, value, packet, parent)
@@ -21963,7 +22548,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_9.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_9.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_9.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_9.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.user_modify_rejected_v_2_return_bitfield_9, range, display)
 
@@ -21979,6 +22564,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bi
 
 -- Size: User Modify Rejected V 2 Return Bitfield 8
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_8.size = 1
+
+-- Parse: User Modify Rejected V 2 Return Bitfield 8
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_8.parse = TvbRange.le_uint
 
 -- Display: User Modify Rejected V 2 Return Bitfield 8
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_8.display = function(range, value, packet, parent)
@@ -22052,7 +22640,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_8.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_8.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_8.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_8.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.user_modify_rejected_v_2_return_bitfield_8, range, display)
 
@@ -22068,6 +22656,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bi
 
 -- Size: User Modify Rejected V 2 Return Bitfield 7
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_7.size = 1
+
+-- Parse: User Modify Rejected V 2 Return Bitfield 7
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_7.parse = TvbRange.le_uint
 
 -- Display: User Modify Rejected V 2 Return Bitfield 7
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_7.display = function(range, value, packet, parent)
@@ -22141,7 +22732,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_7.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_7.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_7.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_7.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.user_modify_rejected_v_2_return_bitfield_7, range, display)
 
@@ -22157,6 +22748,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bi
 
 -- Size: User Modify Rejected V 2 Return Bitfield 6
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_6.size = 1
+
+-- Parse: User Modify Rejected V 2 Return Bitfield 6
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_6.parse = TvbRange.le_uint
 
 -- Display: User Modify Rejected V 2 Return Bitfield 6
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_6.display = function(range, value, packet, parent)
@@ -22230,7 +22824,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_6.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_6.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_6.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_6.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.user_modify_rejected_v_2_return_bitfield_6, range, display)
 
@@ -22246,6 +22840,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bi
 
 -- Size: User Modify Rejected V 2 Return Bitfield 5
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_5.size = 1
+
+-- Parse: User Modify Rejected V 2 Return Bitfield 5
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_5.parse = TvbRange.le_uint
 
 -- Display: User Modify Rejected V 2 Return Bitfield 5
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_5.display = function(range, value, packet, parent)
@@ -22319,7 +22916,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_5.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_5.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_5.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_5.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.user_modify_rejected_v_2_return_bitfield_5, range, display)
 
@@ -22335,6 +22932,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bi
 
 -- Size: User Modify Rejected V 2 Return Bitfield 4
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_4.size = 1
+
+-- Parse: User Modify Rejected V 2 Return Bitfield 4
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_4.parse = TvbRange.le_uint
 
 -- Display: User Modify Rejected V 2 Return Bitfield 4
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_4.display = function(range, value, packet, parent)
@@ -22408,7 +23008,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_4.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_4.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_4.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_4.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.user_modify_rejected_v_2_return_bitfield_4, range, display)
 
@@ -22424,6 +23024,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bi
 
 -- Size: User Modify Rejected V 2 Return Bitfield 3
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_3.size = 1
+
+-- Parse: User Modify Rejected V 2 Return Bitfield 3
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_3.parse = TvbRange.le_uint
 
 -- Display: User Modify Rejected V 2 Return Bitfield 3
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_3.display = function(range, value, packet, parent)
@@ -22497,7 +23100,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_3.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_3.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_3.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_3.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.user_modify_rejected_v_2_return_bitfield_3, range, display)
 
@@ -22513,6 +23116,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bi
 
 -- Size: User Modify Rejected V 2 Return Bitfield 2
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_2.size = 1
+
+-- Parse: User Modify Rejected V 2 Return Bitfield 2
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_2.parse = TvbRange.le_uint
 
 -- Display: User Modify Rejected V 2 Return Bitfield 2
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_2.display = function(range, value, packet, parent)
@@ -22586,7 +23192,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_2.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_2.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_2.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_2.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.user_modify_rejected_v_2_return_bitfield_2, range, display)
 
@@ -22602,6 +23208,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bi
 
 -- Size: User Modify Rejected V 2 Return Bitfield 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_1.size = 1
+
+-- Parse: User Modify Rejected V 2 Return Bitfield 1
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_1.parse = TvbRange.le_uint
 
 -- Display: User Modify Rejected V 2 Return Bitfield 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_1.display = function(range, value, packet, parent)
@@ -22675,7 +23284,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_1.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_1.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_1.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.user_modify_rejected_v_2_return_bitfield_1.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.user_modify_rejected_v_2_return_bitfield_1, range, display)
 
@@ -22926,6 +23535,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield
 -- Size: Order Restated V 2 Return Bitfield 15
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_15.size = 1
 
+-- Parse: Order Restated V 2 Return Bitfield 15
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_15.parse = TvbRange.le_uint
+
 -- Display: Order Restated V 2 Return Bitfield 15
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_15.display = function(range, value, packet, parent)
   local flags = {}
@@ -22998,7 +23610,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_15.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_15.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_15.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_15.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_restated_v_2_return_bitfield_15, range, display)
 
@@ -23014,6 +23626,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield
 
 -- Size: Order Restated V 2 Return Bitfield 14
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_14.size = 1
+
+-- Parse: Order Restated V 2 Return Bitfield 14
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_14.parse = TvbRange.le_uint
 
 -- Display: Order Restated V 2 Return Bitfield 14
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_14.display = function(range, value, packet, parent)
@@ -23087,7 +23702,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_14.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_14.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_14.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_14.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_restated_v_2_return_bitfield_14, range, display)
 
@@ -23103,6 +23718,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield
 
 -- Size: Order Restated V 2 Return Bitfield 13
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_13.size = 1
+
+-- Parse: Order Restated V 2 Return Bitfield 13
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_13.parse = TvbRange.le_uint
 
 -- Display: Order Restated V 2 Return Bitfield 13
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_13.display = function(range, value, packet, parent)
@@ -23176,7 +23794,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_13.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_13.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_13.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_13.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_restated_v_2_return_bitfield_13, range, display)
 
@@ -23192,6 +23810,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield
 
 -- Size: Order Restated V 2 Return Bitfield 12
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_12.size = 1
+
+-- Parse: Order Restated V 2 Return Bitfield 12
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_12.parse = TvbRange.le_uint
 
 -- Display: Order Restated V 2 Return Bitfield 12
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_12.display = function(range, value, packet, parent)
@@ -23265,7 +23886,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_12.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_12.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_12.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_12.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_restated_v_2_return_bitfield_12, range, display)
 
@@ -23281,6 +23902,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield
 
 -- Size: Order Restated V 2 Return Bitfield 11
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_11.size = 1
+
+-- Parse: Order Restated V 2 Return Bitfield 11
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_11.parse = TvbRange.le_uint
 
 -- Display: Order Restated V 2 Return Bitfield 11
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_11.display = function(range, value, packet, parent)
@@ -23354,7 +23978,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_11.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_11.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_11.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_11.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_restated_v_2_return_bitfield_11, range, display)
 
@@ -23370,6 +23994,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield
 
 -- Size: Order Restated V 2 Return Bitfield 10
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_10.size = 1
+
+-- Parse: Order Restated V 2 Return Bitfield 10
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_10.parse = TvbRange.le_uint
 
 -- Display: Order Restated V 2 Return Bitfield 10
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_10.display = function(range, value, packet, parent)
@@ -23443,7 +24070,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_10.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_10.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_10.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_10.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_restated_v_2_return_bitfield_10, range, display)
 
@@ -23459,6 +24086,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield
 
 -- Size: Order Restated V 2 Return Bitfield 9
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_9.size = 1
+
+-- Parse: Order Restated V 2 Return Bitfield 9
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_9.parse = TvbRange.le_uint
 
 -- Display: Order Restated V 2 Return Bitfield 9
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_9.display = function(range, value, packet, parent)
@@ -23532,7 +24162,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_9.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_9.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_9.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_9.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_restated_v_2_return_bitfield_9, range, display)
 
@@ -23548,6 +24178,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield
 
 -- Size: Order Restated V 2 Return Bitfield 8
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_8.size = 1
+
+-- Parse: Order Restated V 2 Return Bitfield 8
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_8.parse = TvbRange.le_uint
 
 -- Display: Order Restated V 2 Return Bitfield 8
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_8.display = function(range, value, packet, parent)
@@ -23621,7 +24254,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_8.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_8.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_8.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_8.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_restated_v_2_return_bitfield_8, range, display)
 
@@ -23637,6 +24270,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield
 
 -- Size: Order Restated V 2 Return Bitfield 7
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_7.size = 1
+
+-- Parse: Order Restated V 2 Return Bitfield 7
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_7.parse = TvbRange.le_uint
 
 -- Display: Order Restated V 2 Return Bitfield 7
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_7.display = function(range, value, packet, parent)
@@ -23710,7 +24346,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_7.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_7.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_7.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_7.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_restated_v_2_return_bitfield_7, range, display)
 
@@ -23726,6 +24362,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield
 
 -- Size: Order Restated V 2 Return Bitfield 6
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_6.size = 1
+
+-- Parse: Order Restated V 2 Return Bitfield 6
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_6.parse = TvbRange.le_uint
 
 -- Display: Order Restated V 2 Return Bitfield 6
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_6.display = function(range, value, packet, parent)
@@ -23799,7 +24438,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_6.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_6.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_6.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_6.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_restated_v_2_return_bitfield_6, range, display)
 
@@ -23815,6 +24454,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield
 
 -- Size: Order Restated V 2 Return Bitfield 5
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_5.size = 1
+
+-- Parse: Order Restated V 2 Return Bitfield 5
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_5.parse = TvbRange.le_uint
 
 -- Display: Order Restated V 2 Return Bitfield 5
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_5.display = function(range, value, packet, parent)
@@ -23888,7 +24530,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_5.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_5.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_5.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_5.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_restated_v_2_return_bitfield_5, range, display)
 
@@ -23904,6 +24546,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield
 
 -- Size: Order Restated V 2 Return Bitfield 4
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_4.size = 1
+
+-- Parse: Order Restated V 2 Return Bitfield 4
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_4.parse = TvbRange.le_uint
 
 -- Display: Order Restated V 2 Return Bitfield 4
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_4.display = function(range, value, packet, parent)
@@ -23977,7 +24622,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_4.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_4.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_4.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_4.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_restated_v_2_return_bitfield_4, range, display)
 
@@ -23993,6 +24638,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield
 
 -- Size: Order Restated V 2 Return Bitfield 3
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_3.size = 1
+
+-- Parse: Order Restated V 2 Return Bitfield 3
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_3.parse = TvbRange.le_uint
 
 -- Display: Order Restated V 2 Return Bitfield 3
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_3.display = function(range, value, packet, parent)
@@ -24066,7 +24714,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_3.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_3.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_3.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_3.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_restated_v_2_return_bitfield_3, range, display)
 
@@ -24082,6 +24730,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield
 
 -- Size: Order Restated V 2 Return Bitfield 2
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_2.size = 1
+
+-- Parse: Order Restated V 2 Return Bitfield 2
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_2.parse = TvbRange.le_uint
 
 -- Display: Order Restated V 2 Return Bitfield 2
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_2.display = function(range, value, packet, parent)
@@ -24155,7 +24806,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_2.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_2.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_2.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_2.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_restated_v_2_return_bitfield_2, range, display)
 
@@ -24171,6 +24822,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield
 
 -- Size: Order Restated V 2 Return Bitfield 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_1.size = 1
+
+-- Parse: Order Restated V 2 Return Bitfield 1
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_1.parse = TvbRange.le_uint
 
 -- Display: Order Restated V 2 Return Bitfield 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_1.display = function(range, value, packet, parent)
@@ -24244,7 +24898,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_1.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_1.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_1.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_restated_v_2_return_bitfield_1.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_restated_v_2_return_bitfield_1, range, display)
 
@@ -24846,6 +25500,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield
 -- Size: Order Modified V 2 Return Bitfield 15
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_15.size = 1
 
+-- Parse: Order Modified V 2 Return Bitfield 15
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_15.parse = TvbRange.le_uint
+
 -- Display: Order Modified V 2 Return Bitfield 15
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_15.display = function(range, value, packet, parent)
   local flags = {}
@@ -24918,7 +25575,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_15.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_15.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_15.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_15.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_modified_v_2_return_bitfield_15, range, display)
 
@@ -24934,6 +25591,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield
 
 -- Size: Order Modified V 2 Return Bitfield 14
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_14.size = 1
+
+-- Parse: Order Modified V 2 Return Bitfield 14
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_14.parse = TvbRange.le_uint
 
 -- Display: Order Modified V 2 Return Bitfield 14
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_14.display = function(range, value, packet, parent)
@@ -25007,7 +25667,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_14.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_14.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_14.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_14.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_modified_v_2_return_bitfield_14, range, display)
 
@@ -25023,6 +25683,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield
 
 -- Size: Order Modified V 2 Return Bitfield 13
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_13.size = 1
+
+-- Parse: Order Modified V 2 Return Bitfield 13
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_13.parse = TvbRange.le_uint
 
 -- Display: Order Modified V 2 Return Bitfield 13
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_13.display = function(range, value, packet, parent)
@@ -25096,7 +25759,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_13.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_13.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_13.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_13.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_modified_v_2_return_bitfield_13, range, display)
 
@@ -25112,6 +25775,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield
 
 -- Size: Order Modified V 2 Return Bitfield 12
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_12.size = 1
+
+-- Parse: Order Modified V 2 Return Bitfield 12
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_12.parse = TvbRange.le_uint
 
 -- Display: Order Modified V 2 Return Bitfield 12
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_12.display = function(range, value, packet, parent)
@@ -25185,7 +25851,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_12.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_12.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_12.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_12.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_modified_v_2_return_bitfield_12, range, display)
 
@@ -25201,6 +25867,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield
 
 -- Size: Order Modified V 2 Return Bitfield 11
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_11.size = 1
+
+-- Parse: Order Modified V 2 Return Bitfield 11
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_11.parse = TvbRange.le_uint
 
 -- Display: Order Modified V 2 Return Bitfield 11
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_11.display = function(range, value, packet, parent)
@@ -25274,7 +25943,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_11.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_11.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_11.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_11.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_modified_v_2_return_bitfield_11, range, display)
 
@@ -25290,6 +25959,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield
 
 -- Size: Order Modified V 2 Return Bitfield 10
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_10.size = 1
+
+-- Parse: Order Modified V 2 Return Bitfield 10
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_10.parse = TvbRange.le_uint
 
 -- Display: Order Modified V 2 Return Bitfield 10
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_10.display = function(range, value, packet, parent)
@@ -25363,7 +26035,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_10.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_10.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_10.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_10.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_modified_v_2_return_bitfield_10, range, display)
 
@@ -25379,6 +26051,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield
 
 -- Size: Order Modified V 2 Return Bitfield 9
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_9.size = 1
+
+-- Parse: Order Modified V 2 Return Bitfield 9
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_9.parse = TvbRange.le_uint
 
 -- Display: Order Modified V 2 Return Bitfield 9
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_9.display = function(range, value, packet, parent)
@@ -25452,7 +26127,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_9.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_9.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_9.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_9.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_modified_v_2_return_bitfield_9, range, display)
 
@@ -25468,6 +26143,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield
 
 -- Size: Order Modified V 2 Return Bitfield 8
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_8.size = 1
+
+-- Parse: Order Modified V 2 Return Bitfield 8
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_8.parse = TvbRange.le_uint
 
 -- Display: Order Modified V 2 Return Bitfield 8
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_8.display = function(range, value, packet, parent)
@@ -25541,7 +26219,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_8.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_8.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_8.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_8.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_modified_v_2_return_bitfield_8, range, display)
 
@@ -25557,6 +26235,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield
 
 -- Size: Order Modified V 2 Return Bitfield 7
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_7.size = 1
+
+-- Parse: Order Modified V 2 Return Bitfield 7
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_7.parse = TvbRange.le_uint
 
 -- Display: Order Modified V 2 Return Bitfield 7
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_7.display = function(range, value, packet, parent)
@@ -25630,7 +26311,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_7.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_7.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_7.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_7.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_modified_v_2_return_bitfield_7, range, display)
 
@@ -25646,6 +26327,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield
 
 -- Size: Order Modified V 2 Return Bitfield 6
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_6.size = 1
+
+-- Parse: Order Modified V 2 Return Bitfield 6
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_6.parse = TvbRange.le_uint
 
 -- Display: Order Modified V 2 Return Bitfield 6
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_6.display = function(range, value, packet, parent)
@@ -25719,7 +26403,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_6.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_6.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_6.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_6.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_modified_v_2_return_bitfield_6, range, display)
 
@@ -25735,6 +26419,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield
 
 -- Size: Order Modified V 2 Return Bitfield 5
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_5.size = 1
+
+-- Parse: Order Modified V 2 Return Bitfield 5
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_5.parse = TvbRange.le_uint
 
 -- Display: Order Modified V 2 Return Bitfield 5
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_5.display = function(range, value, packet, parent)
@@ -25808,7 +26495,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_5.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_5.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_5.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_5.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_modified_v_2_return_bitfield_5, range, display)
 
@@ -25824,6 +26511,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield
 
 -- Size: Order Modified V 2 Return Bitfield 4
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_4.size = 1
+
+-- Parse: Order Modified V 2 Return Bitfield 4
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_4.parse = TvbRange.le_uint
 
 -- Display: Order Modified V 2 Return Bitfield 4
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_4.display = function(range, value, packet, parent)
@@ -25897,7 +26587,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_4.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_4.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_4.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_4.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_modified_v_2_return_bitfield_4, range, display)
 
@@ -25913,6 +26603,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield
 
 -- Size: Order Modified V 2 Return Bitfield 3
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_3.size = 1
+
+-- Parse: Order Modified V 2 Return Bitfield 3
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_3.parse = TvbRange.le_uint
 
 -- Display: Order Modified V 2 Return Bitfield 3
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_3.display = function(range, value, packet, parent)
@@ -25986,7 +26679,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_3.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_3.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_3.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_3.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_modified_v_2_return_bitfield_3, range, display)
 
@@ -26002,6 +26695,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield
 
 -- Size: Order Modified V 2 Return Bitfield 2
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_2.size = 1
+
+-- Parse: Order Modified V 2 Return Bitfield 2
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_2.parse = TvbRange.le_uint
 
 -- Display: Order Modified V 2 Return Bitfield 2
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_2.display = function(range, value, packet, parent)
@@ -26075,7 +26771,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_2.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_2.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_2.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_2.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_modified_v_2_return_bitfield_2, range, display)
 
@@ -26091,6 +26787,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield
 
 -- Size: Order Modified V 2 Return Bitfield 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_1.size = 1
+
+-- Parse: Order Modified V 2 Return Bitfield 1
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_1.parse = TvbRange.le_uint
 
 -- Display: Order Modified V 2 Return Bitfield 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_1.display = function(range, value, packet, parent)
@@ -26164,7 +26863,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_1.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_1.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_1.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_modified_v_2_return_bitfield_1.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_modified_v_2_return_bitfield_1, range, display)
 
@@ -26709,6 +27408,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield
 -- Size: Order Rejected V 2 Return Bitfield 15
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_15.size = 1
 
+-- Parse: Order Rejected V 2 Return Bitfield 15
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_15.parse = TvbRange.le_uint
+
 -- Display: Order Rejected V 2 Return Bitfield 15
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_15.display = function(range, value, packet, parent)
   local flags = {}
@@ -26781,7 +27483,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_15.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_15.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_15.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_15.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_rejected_v_2_return_bitfield_15, range, display)
 
@@ -26797,6 +27499,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield
 
 -- Size: Order Rejected V 2 Return Bitfield 14
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_14.size = 1
+
+-- Parse: Order Rejected V 2 Return Bitfield 14
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_14.parse = TvbRange.le_uint
 
 -- Display: Order Rejected V 2 Return Bitfield 14
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_14.display = function(range, value, packet, parent)
@@ -26870,7 +27575,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_14.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_14.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_14.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_14.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_rejected_v_2_return_bitfield_14, range, display)
 
@@ -26886,6 +27591,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield
 
 -- Size: Order Rejected V 2 Return Bitfield 13
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_13.size = 1
+
+-- Parse: Order Rejected V 2 Return Bitfield 13
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_13.parse = TvbRange.le_uint
 
 -- Display: Order Rejected V 2 Return Bitfield 13
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_13.display = function(range, value, packet, parent)
@@ -26959,7 +27667,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_13.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_13.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_13.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_13.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_rejected_v_2_return_bitfield_13, range, display)
 
@@ -26975,6 +27683,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield
 
 -- Size: Order Rejected V 2 Return Bitfield 12
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_12.size = 1
+
+-- Parse: Order Rejected V 2 Return Bitfield 12
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_12.parse = TvbRange.le_uint
 
 -- Display: Order Rejected V 2 Return Bitfield 12
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_12.display = function(range, value, packet, parent)
@@ -27048,7 +27759,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_12.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_12.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_12.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_12.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_rejected_v_2_return_bitfield_12, range, display)
 
@@ -27064,6 +27775,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield
 
 -- Size: Order Rejected V 2 Return Bitfield 11
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_11.size = 1
+
+-- Parse: Order Rejected V 2 Return Bitfield 11
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_11.parse = TvbRange.le_uint
 
 -- Display: Order Rejected V 2 Return Bitfield 11
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_11.display = function(range, value, packet, parent)
@@ -27137,7 +27851,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_11.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_11.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_11.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_11.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_rejected_v_2_return_bitfield_11, range, display)
 
@@ -27153,6 +27867,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield
 
 -- Size: Order Rejected V 2 Return Bitfield 10
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_10.size = 1
+
+-- Parse: Order Rejected V 2 Return Bitfield 10
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_10.parse = TvbRange.le_uint
 
 -- Display: Order Rejected V 2 Return Bitfield 10
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_10.display = function(range, value, packet, parent)
@@ -27226,7 +27943,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_10.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_10.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_10.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_10.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_rejected_v_2_return_bitfield_10, range, display)
 
@@ -27242,6 +27959,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield
 
 -- Size: Order Rejected V 2 Return Bitfield 9
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_9.size = 1
+
+-- Parse: Order Rejected V 2 Return Bitfield 9
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_9.parse = TvbRange.le_uint
 
 -- Display: Order Rejected V 2 Return Bitfield 9
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_9.display = function(range, value, packet, parent)
@@ -27315,7 +28035,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_9.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_9.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_9.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_9.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_rejected_v_2_return_bitfield_9, range, display)
 
@@ -27331,6 +28051,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield
 
 -- Size: Order Rejected V 2 Return Bitfield 8
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_8.size = 1
+
+-- Parse: Order Rejected V 2 Return Bitfield 8
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_8.parse = TvbRange.le_uint
 
 -- Display: Order Rejected V 2 Return Bitfield 8
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_8.display = function(range, value, packet, parent)
@@ -27404,7 +28127,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_8.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_8.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_8.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_8.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_rejected_v_2_return_bitfield_8, range, display)
 
@@ -27420,6 +28143,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield
 
 -- Size: Order Rejected V 2 Return Bitfield 7
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_7.size = 1
+
+-- Parse: Order Rejected V 2 Return Bitfield 7
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_7.parse = TvbRange.le_uint
 
 -- Display: Order Rejected V 2 Return Bitfield 7
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_7.display = function(range, value, packet, parent)
@@ -27493,7 +28219,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_7.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_7.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_7.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_7.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_rejected_v_2_return_bitfield_7, range, display)
 
@@ -27509,6 +28235,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield
 
 -- Size: Order Rejected V 2 Return Bitfield 6
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_6.size = 1
+
+-- Parse: Order Rejected V 2 Return Bitfield 6
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_6.parse = TvbRange.le_uint
 
 -- Display: Order Rejected V 2 Return Bitfield 6
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_6.display = function(range, value, packet, parent)
@@ -27582,7 +28311,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_6.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_6.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_6.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_6.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_rejected_v_2_return_bitfield_6, range, display)
 
@@ -27598,6 +28327,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield
 
 -- Size: Order Rejected V 2 Return Bitfield 5
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_5.size = 1
+
+-- Parse: Order Rejected V 2 Return Bitfield 5
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_5.parse = TvbRange.le_uint
 
 -- Display: Order Rejected V 2 Return Bitfield 5
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_5.display = function(range, value, packet, parent)
@@ -27671,7 +28403,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_5.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_5.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_5.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_5.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_rejected_v_2_return_bitfield_5, range, display)
 
@@ -27687,6 +28419,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield
 
 -- Size: Order Rejected V 2 Return Bitfield 4
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_4.size = 1
+
+-- Parse: Order Rejected V 2 Return Bitfield 4
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_4.parse = TvbRange.le_uint
 
 -- Display: Order Rejected V 2 Return Bitfield 4
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_4.display = function(range, value, packet, parent)
@@ -27760,7 +28495,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_4.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_4.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_4.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_4.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_rejected_v_2_return_bitfield_4, range, display)
 
@@ -27776,6 +28511,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield
 
 -- Size: Order Rejected V 2 Return Bitfield 3
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_3.size = 1
+
+-- Parse: Order Rejected V 2 Return Bitfield 3
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_3.parse = TvbRange.le_uint
 
 -- Display: Order Rejected V 2 Return Bitfield 3
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_3.display = function(range, value, packet, parent)
@@ -27849,7 +28587,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_3.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_3.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_3.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_3.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_rejected_v_2_return_bitfield_3, range, display)
 
@@ -27865,6 +28603,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield
 
 -- Size: Order Rejected V 2 Return Bitfield 2
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_2.size = 1
+
+-- Parse: Order Rejected V 2 Return Bitfield 2
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_2.parse = TvbRange.le_uint
 
 -- Display: Order Rejected V 2 Return Bitfield 2
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_2.display = function(range, value, packet, parent)
@@ -27938,7 +28679,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_2.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_2.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_2.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_2.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_rejected_v_2_return_bitfield_2, range, display)
 
@@ -27954,6 +28695,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield
 
 -- Size: Order Rejected V 2 Return Bitfield 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_1.size = 1
+
+-- Parse: Order Rejected V 2 Return Bitfield 1
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_1.parse = TvbRange.le_uint
 
 -- Display: Order Rejected V 2 Return Bitfield 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_1.display = function(range, value, packet, parent)
@@ -28027,7 +28771,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_1.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_1.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_1.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_rejected_v_2_return_bitfield_1.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_rejected_v_2_return_bitfield_1, range, display)
 
@@ -28548,6 +29292,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bi
 -- Size: Order Acknowledgment V 2 Return Bitfield 15
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_15.size = 1
 
+-- Parse: Order Acknowledgment V 2 Return Bitfield 15
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_15.parse = TvbRange.le_uint
+
 -- Display: Order Acknowledgment V 2 Return Bitfield 15
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_15.display = function(range, value, packet, parent)
   local flags = {}
@@ -28620,7 +29367,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_15.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_15.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_15.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_15.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_acknowledgment_v_2_return_bitfield_15, range, display)
 
@@ -28636,6 +29383,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bi
 
 -- Size: Order Acknowledgment V 2 Return Bitfield 14
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_14.size = 1
+
+-- Parse: Order Acknowledgment V 2 Return Bitfield 14
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_14.parse = TvbRange.le_uint
 
 -- Display: Order Acknowledgment V 2 Return Bitfield 14
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_14.display = function(range, value, packet, parent)
@@ -28709,7 +29459,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_14.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_14.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_14.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_14.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_acknowledgment_v_2_return_bitfield_14, range, display)
 
@@ -28725,6 +29475,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bi
 
 -- Size: Order Acknowledgment V 2 Return Bitfield 13
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_13.size = 1
+
+-- Parse: Order Acknowledgment V 2 Return Bitfield 13
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_13.parse = TvbRange.le_uint
 
 -- Display: Order Acknowledgment V 2 Return Bitfield 13
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_13.display = function(range, value, packet, parent)
@@ -28798,7 +29551,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_13.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_13.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_13.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_13.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_acknowledgment_v_2_return_bitfield_13, range, display)
 
@@ -28814,6 +29567,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bi
 
 -- Size: Order Acknowledgment V 2 Return Bitfield 12
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_12.size = 1
+
+-- Parse: Order Acknowledgment V 2 Return Bitfield 12
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_12.parse = TvbRange.le_uint
 
 -- Display: Order Acknowledgment V 2 Return Bitfield 12
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_12.display = function(range, value, packet, parent)
@@ -28887,7 +29643,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_12.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_12.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_12.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_12.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_acknowledgment_v_2_return_bitfield_12, range, display)
 
@@ -28903,6 +29659,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bi
 
 -- Size: Order Acknowledgment V 2 Return Bitfield 11
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_11.size = 1
+
+-- Parse: Order Acknowledgment V 2 Return Bitfield 11
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_11.parse = TvbRange.le_uint
 
 -- Display: Order Acknowledgment V 2 Return Bitfield 11
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_11.display = function(range, value, packet, parent)
@@ -28976,7 +29735,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_11.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_11.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_11.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_11.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_acknowledgment_v_2_return_bitfield_11, range, display)
 
@@ -28992,6 +29751,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bi
 
 -- Size: Order Acknowledgment V 2 Return Bitfield 10
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_10.size = 1
+
+-- Parse: Order Acknowledgment V 2 Return Bitfield 10
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_10.parse = TvbRange.le_uint
 
 -- Display: Order Acknowledgment V 2 Return Bitfield 10
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_10.display = function(range, value, packet, parent)
@@ -29065,7 +29827,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_10.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_10.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_10.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_10.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_acknowledgment_v_2_return_bitfield_10, range, display)
 
@@ -29081,6 +29843,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bi
 
 -- Size: Order Acknowledgment V 2 Return Bitfield 9
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_9.size = 1
+
+-- Parse: Order Acknowledgment V 2 Return Bitfield 9
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_9.parse = TvbRange.le_uint
 
 -- Display: Order Acknowledgment V 2 Return Bitfield 9
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_9.display = function(range, value, packet, parent)
@@ -29154,7 +29919,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_9.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_9.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_9.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_9.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_acknowledgment_v_2_return_bitfield_9, range, display)
 
@@ -29170,6 +29935,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bi
 
 -- Size: Order Acknowledgment V 2 Return Bitfield 8
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_8.size = 1
+
+-- Parse: Order Acknowledgment V 2 Return Bitfield 8
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_8.parse = TvbRange.le_uint
 
 -- Display: Order Acknowledgment V 2 Return Bitfield 8
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_8.display = function(range, value, packet, parent)
@@ -29243,7 +30011,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_8.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_8.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_8.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_8.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_acknowledgment_v_2_return_bitfield_8, range, display)
 
@@ -29259,6 +30027,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bi
 
 -- Size: Order Acknowledgment V 2 Return Bitfield 7
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_7.size = 1
+
+-- Parse: Order Acknowledgment V 2 Return Bitfield 7
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_7.parse = TvbRange.le_uint
 
 -- Display: Order Acknowledgment V 2 Return Bitfield 7
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_7.display = function(range, value, packet, parent)
@@ -29332,7 +30103,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_7.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_7.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_7.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_7.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_acknowledgment_v_2_return_bitfield_7, range, display)
 
@@ -29348,6 +30119,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bi
 
 -- Size: Order Acknowledgment V 2 Return Bitfield 6
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_6.size = 1
+
+-- Parse: Order Acknowledgment V 2 Return Bitfield 6
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_6.parse = TvbRange.le_uint
 
 -- Display: Order Acknowledgment V 2 Return Bitfield 6
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_6.display = function(range, value, packet, parent)
@@ -29421,7 +30195,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_6.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_6.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_6.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_6.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_acknowledgment_v_2_return_bitfield_6, range, display)
 
@@ -29437,6 +30211,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bi
 
 -- Size: Order Acknowledgment V 2 Return Bitfield 5
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_5.size = 1
+
+-- Parse: Order Acknowledgment V 2 Return Bitfield 5
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_5.parse = TvbRange.le_uint
 
 -- Display: Order Acknowledgment V 2 Return Bitfield 5
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_5.display = function(range, value, packet, parent)
@@ -29510,7 +30287,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_5.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_5.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_5.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_5.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_acknowledgment_v_2_return_bitfield_5, range, display)
 
@@ -29526,6 +30303,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bi
 
 -- Size: Order Acknowledgment V 2 Return Bitfield 4
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_4.size = 1
+
+-- Parse: Order Acknowledgment V 2 Return Bitfield 4
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_4.parse = TvbRange.le_uint
 
 -- Display: Order Acknowledgment V 2 Return Bitfield 4
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_4.display = function(range, value, packet, parent)
@@ -29599,7 +30379,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_4.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_4.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_4.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_4.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_acknowledgment_v_2_return_bitfield_4, range, display)
 
@@ -29615,6 +30395,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bi
 
 -- Size: Order Acknowledgment V 2 Return Bitfield 3
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_3.size = 1
+
+-- Parse: Order Acknowledgment V 2 Return Bitfield 3
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_3.parse = TvbRange.le_uint
 
 -- Display: Order Acknowledgment V 2 Return Bitfield 3
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_3.display = function(range, value, packet, parent)
@@ -29688,7 +30471,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_3.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_3.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_3.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_3.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_acknowledgment_v_2_return_bitfield_3, range, display)
 
@@ -29704,6 +30487,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bi
 
 -- Size: Order Acknowledgment V 2 Return Bitfield 2
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_2.size = 1
+
+-- Parse: Order Acknowledgment V 2 Return Bitfield 2
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_2.parse = TvbRange.le_uint
 
 -- Display: Order Acknowledgment V 2 Return Bitfield 2
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_2.display = function(range, value, packet, parent)
@@ -29777,7 +30563,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_2.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_2.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_2.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_2.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_acknowledgment_v_2_return_bitfield_2, range, display)
 
@@ -29793,6 +30579,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bi
 
 -- Size: Order Acknowledgment V 2 Return Bitfield 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_1.size = 1
+
+-- Parse: Order Acknowledgment V 2 Return Bitfield 1
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_1.parse = TvbRange.le_uint
 
 -- Display: Order Acknowledgment V 2 Return Bitfield 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_1.display = function(range, value, packet, parent)
@@ -29866,7 +30655,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_1.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_1.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_1.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.order_acknowledgment_v_2_return_bitfield_1.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.order_acknowledgment_v_2_return_bitfield_1, range, display)
 
@@ -30539,6 +31328,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_
 -- Size: Trade Capture Report V 2 Bitfield 6
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_6.size = 1
 
+-- Parse: Trade Capture Report V 2 Bitfield 6
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_6.parse = TvbRange.le_uint
+
 -- Display: Trade Capture Report V 2 Bitfield 6
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_6.display = function(range, value, packet, parent)
   local flags = {}
@@ -30611,7 +31403,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_6.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_6.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_6.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_6.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_v_2_bitfield_6, range, display)
 
@@ -30627,6 +31419,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_
 
 -- Size: Trade Capture Report V 2 Bitfield 5
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_5.size = 1
+
+-- Parse: Trade Capture Report V 2 Bitfield 5
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_5.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report V 2 Bitfield 5
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_5.display = function(range, value, packet, parent)
@@ -30700,7 +31495,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_5.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_5.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_5.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_5.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_v_2_bitfield_5, range, display)
 
@@ -30716,6 +31511,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_
 
 -- Size: Trade Capture Report V 2 Bitfield 4
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_4.size = 1
+
+-- Parse: Trade Capture Report V 2 Bitfield 4
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_4.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report V 2 Bitfield 4
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_4.display = function(range, value, packet, parent)
@@ -30789,7 +31587,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_4.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_4.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_4.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_4.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_v_2_bitfield_4, range, display)
 
@@ -30805,6 +31603,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_
 
 -- Size: Trade Capture Report V 2 Bitfield 3
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_3.size = 1
+
+-- Parse: Trade Capture Report V 2 Bitfield 3
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_3.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report V 2 Bitfield 3
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_3.display = function(range, value, packet, parent)
@@ -30878,7 +31679,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_3.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_3.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_3.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_3.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_v_2_bitfield_3, range, display)
 
@@ -30894,6 +31695,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_
 
 -- Size: Trade Capture Report V 2 Bitfield 2
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_2.size = 1
+
+-- Parse: Trade Capture Report V 2 Bitfield 2
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_2.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report V 2 Bitfield 2
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_2.display = function(range, value, packet, parent)
@@ -30967,7 +31771,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_2.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_2.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_2.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_2.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_v_2_bitfield_2, range, display)
 
@@ -30983,6 +31787,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_
 
 -- Size: Trade Capture Report V 2 Bitfield 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_1.size = 1
+
+-- Parse: Trade Capture Report V 2 Bitfield 1
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_1.parse = TvbRange.le_uint
 
 -- Display: Trade Capture Report V 2 Bitfield 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_1.display = function(range, value, packet, parent)
@@ -31056,7 +31863,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_1.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_1.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_1.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.trade_capture_report_v_2_bitfield_1.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.trade_capture_report_v_2_bitfield_1, range, display)
 
@@ -31476,6 +32283,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.modify_order_v_2_bitfield_2 = {}
 -- Size: Modify Order V 2 Bitfield 2
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.modify_order_v_2_bitfield_2.size = 1
 
+-- Parse: Modify Order V 2 Bitfield 2
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.modify_order_v_2_bitfield_2.parse = TvbRange.le_uint
+
 -- Display: Modify Order V 2 Bitfield 2
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.modify_order_v_2_bitfield_2.display = function(range, value, packet, parent)
   local flags = {}
@@ -31548,7 +32358,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.modify_order_v_2_bitfield_2.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.modify_order_v_2_bitfield_2.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.modify_order_v_2_bitfield_2.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.modify_order_v_2_bitfield_2.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.modify_order_v_2_bitfield_2, range, display)
 
@@ -31564,6 +32374,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.modify_order_v_2_bitfield_1 = {}
 
 -- Size: Modify Order V 2 Bitfield 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.modify_order_v_2_bitfield_1.size = 1
+
+-- Parse: Modify Order V 2 Bitfield 1
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.modify_order_v_2_bitfield_1.parse = TvbRange.le_uint
 
 -- Display: Modify Order V 2 Bitfield 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.modify_order_v_2_bitfield_1.display = function(range, value, packet, parent)
@@ -31637,7 +32450,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.modify_order_v_2_bitfield_1.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.modify_order_v_2_bitfield_1.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.modify_order_v_2_bitfield_1.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.modify_order_v_2_bitfield_1.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.modify_order_v_2_bitfield_1, range, display)
 
@@ -31768,6 +32581,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_order_v_2_bitfield_2 = {}
 -- Size: Cancel Order V 2 Bitfield 2
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_order_v_2_bitfield_2.size = 1
 
+-- Parse: Cancel Order V 2 Bitfield 2
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_order_v_2_bitfield_2.parse = TvbRange.le_uint
+
 -- Display: Cancel Order V 2 Bitfield 2
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_order_v_2_bitfield_2.display = function(range, value, packet, parent)
   local flags = {}
@@ -31840,7 +32656,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_order_v_2_bitfield_2.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_order_v_2_bitfield_2.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_order_v_2_bitfield_2.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_order_v_2_bitfield_2.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.cancel_order_v_2_bitfield_2, range, display)
 
@@ -31856,6 +32672,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_order_v_2_bitfield_1 = {}
 
 -- Size: Cancel Order V 2 Bitfield 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_order_v_2_bitfield_1.size = 1
+
+-- Parse: Cancel Order V 2 Bitfield 1
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_order_v_2_bitfield_1.parse = TvbRange.le_uint
 
 -- Display: Cancel Order V 2 Bitfield 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_order_v_2_bitfield_1.display = function(range, value, packet, parent)
@@ -31929,7 +32748,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_order_v_2_bitfield_1.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_order_v_2_bitfield_1.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_order_v_2_bitfield_1.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.cancel_order_v_2_bitfield_1.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.cancel_order_v_2_bitfield_1, range, display)
 
@@ -32030,6 +32849,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_8 = {}
 -- Size: New Order V 2 Bitfield 8
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_8.size = 1
 
+-- Parse: New Order V 2 Bitfield 8
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_8.parse = TvbRange.le_uint
+
 -- Display: New Order V 2 Bitfield 8
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_8.display = function(range, value, packet, parent)
   local flags = {}
@@ -32102,7 +32924,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_8.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_8.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_8.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_8.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.new_order_v_2_bitfield_8, range, display)
 
@@ -32118,6 +32940,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_7 = {}
 
 -- Size: New Order V 2 Bitfield 7
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_7.size = 1
+
+-- Parse: New Order V 2 Bitfield 7
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_7.parse = TvbRange.le_uint
 
 -- Display: New Order V 2 Bitfield 7
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_7.display = function(range, value, packet, parent)
@@ -32191,7 +33016,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_7.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_7.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_7.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_7.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.new_order_v_2_bitfield_7, range, display)
 
@@ -32207,6 +33032,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_6 = {}
 
 -- Size: New Order V 2 Bitfield 6
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_6.size = 1
+
+-- Parse: New Order V 2 Bitfield 6
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_6.parse = TvbRange.le_uint
 
 -- Display: New Order V 2 Bitfield 6
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_6.display = function(range, value, packet, parent)
@@ -32280,7 +33108,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_6.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_6.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_6.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_6.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.new_order_v_2_bitfield_6, range, display)
 
@@ -32296,6 +33124,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_5 = {}
 
 -- Size: New Order V 2 Bitfield 5
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_5.size = 1
+
+-- Parse: New Order V 2 Bitfield 5
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_5.parse = TvbRange.le_uint
 
 -- Display: New Order V 2 Bitfield 5
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_5.display = function(range, value, packet, parent)
@@ -32369,7 +33200,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_5.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_5.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_5.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_5.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.new_order_v_2_bitfield_5, range, display)
 
@@ -32385,6 +33216,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_4 = {}
 
 -- Size: New Order V 2 Bitfield 4
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_4.size = 1
+
+-- Parse: New Order V 2 Bitfield 4
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_4.parse = TvbRange.le_uint
 
 -- Display: New Order V 2 Bitfield 4
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_4.display = function(range, value, packet, parent)
@@ -32458,7 +33292,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_4.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_4.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_4.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_4.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.new_order_v_2_bitfield_4, range, display)
 
@@ -32474,6 +33308,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_3 = {}
 
 -- Size: New Order V 2 Bitfield 3
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_3.size = 1
+
+-- Parse: New Order V 2 Bitfield 3
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_3.parse = TvbRange.le_uint
 
 -- Display: New Order V 2 Bitfield 3
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_3.display = function(range, value, packet, parent)
@@ -32547,7 +33384,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_3.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_3.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_3.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_3.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.new_order_v_2_bitfield_3, range, display)
 
@@ -32563,6 +33400,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_2 = {}
 
 -- Size: New Order V 2 Bitfield 2
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_2.size = 1
+
+-- Parse: New Order V 2 Bitfield 2
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_2.parse = TvbRange.le_uint
 
 -- Display: New Order V 2 Bitfield 2
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_2.display = function(range, value, packet, parent)
@@ -32636,7 +33476,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_2.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_2.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_2.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_2.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.new_order_v_2_bitfield_2, range, display)
 
@@ -32652,6 +33492,9 @@ cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_1 = {}
 
 -- Size: New Order V 2 Bitfield 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_1.size = 1
+
+-- Parse: New Order V 2 Bitfield 1
+cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_1.parse = TvbRange.le_uint
 
 -- Display: New Order V 2 Bitfield 1
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_1.display = function(range, value, packet, parent)
@@ -32725,7 +33568,7 @@ end
 cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_1.dissect = function(buffer, offset, packet, parent)
   local size = cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_1.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_1.parse(range)
   local display = cboe_bxeequities_binaryorderentry_boe_v2_0_41.new_order_v_2_bitfield_1.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_bxeequities_binaryorderentry_boe_v2_0_41.fields.new_order_v_2_bitfield_1, range, display)
 

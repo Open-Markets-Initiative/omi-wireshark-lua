@@ -59,9 +59,9 @@ omi_nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.fields.server_message_
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.experts.undecoded = ProtoExpert.new("omi.nyse.amexequities.integratedfeedrequest.pillar.v2.5.g.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.experts.trailing_bytes = ProtoExpert.new("omi.nyse.amexequities.integratedfeedrequest.pillar.v2.5.g.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.experts.pkt_size_too_small = ProtoExpert.new("omi.nyse.amexequities.integratedfeedrequest.pillar.v2.5.g.pktsizetoosmall", "Pkt Size too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.experts.undecoded = ProtoExpert.new("nyse.amexequities.integratedfeedrequest.pillar.v2.5.g.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.experts.trailing_bytes = ProtoExpert.new("nyse.amexequities.integratedfeedrequest.pillar.v2.5.g.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.experts.pkt_size_too_small = ProtoExpert.new("nyse.amexequities.integratedfeedrequest.pillar.v2.5.g.pktsizetoosmall", "Pkt Size too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Nyse AmexEquities IntegratedFeedRequest Pillar 2.5.g Formatting
@@ -152,6 +152,9 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.begin_seq_num = {}
 -- Size: Begin Seq Num
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.begin_seq_num.size = 4
 
+-- Parse: Begin Seq Num
+nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.begin_seq_num.parse = TvbRange.le_uint
+
 -- Display: Begin Seq Num
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.begin_seq_num.display = function(value)
   return "Begin Seq Num: "..value
@@ -161,7 +164,7 @@ end
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.begin_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.begin_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.begin_seq_num.parse(range)
   local display = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.begin_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.fields.begin_seq_num, range, value, display)
@@ -175,6 +178,9 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.channel_id = {}
 -- Size: Channel Id
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.channel_id.size = 1
 
+-- Parse: Channel Id
+nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.channel_id.parse = TvbRange.uint
+
 -- Display: Channel Id
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.channel_id.display = function(value)
   return "Channel Id: "..value
@@ -184,7 +190,7 @@ end
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.channel_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.channel_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.channel_id.parse(range)
   local display = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.channel_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.fields.channel_id, range, value, display)
@@ -197,6 +203,9 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.delivery_flag = {}
 
 -- Size: Delivery Flag
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.delivery_flag.size = 1
+
+-- Parse: Delivery Flag
+nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.delivery_flag.parse = TvbRange.uint
 
 -- Display: Delivery Flag
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.delivery_flag.labels = {
@@ -221,7 +230,7 @@ end
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.delivery_flag.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.delivery_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.delivery_flag.parse(range)
   local display = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.delivery_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.fields.delivery_flag, range, value, display)
@@ -235,6 +244,9 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.end_seq_num = {}
 -- Size: End Seq Num
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.end_seq_num.size = 4
 
+-- Parse: End Seq Num
+nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.end_seq_num.parse = TvbRange.le_uint
+
 -- Display: End Seq Num
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.end_seq_num.display = function(value)
   return "End Seq Num: "..value
@@ -244,7 +256,7 @@ end
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.end_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.end_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.end_seq_num.parse(range)
   local display = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.end_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.fields.end_seq_num, range, value, display)
@@ -258,6 +270,9 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.message_size = {}
 -- Size: Message Size
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.message_size.size = 2
 
+-- Parse: Message Size
+nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.message_size.parse = TvbRange.le_uint
+
 -- Display: Message Size
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.message_size.display = function(value)
   return "Message Size: "..value
@@ -267,7 +282,7 @@ end
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.message_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.message_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.message_size.parse(range)
   local display = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.message_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.fields.message_size, range, value, display)
@@ -280,6 +295,9 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.message_type = {}
 
 -- Size: Message Type
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.message_type.size = 2
+
+-- Parse: Message Type
+nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.message_type.parse = TvbRange.le_uint
 
 -- Display: Message Type
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.message_type.labels = {
@@ -298,7 +316,7 @@ end
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.message_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.message_type.parse(range)
   local display = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.fields.message_type, range, value, display)
@@ -312,6 +330,9 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.nanoseconds = {}
 -- Size: Nanoseconds
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.nanoseconds.size = 4
 
+-- Parse: Nanoseconds
+nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.nanoseconds.parse = TvbRange.le_uint
+
 -- Display: Nanoseconds
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.nanoseconds.display = function(value)
   return "Nanoseconds: "..value
@@ -321,7 +342,7 @@ end
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.nanoseconds.parse(range)
   local display = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.fields.nanoseconds, range, value, display)
@@ -335,6 +356,9 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.number_msgs = {}
 -- Size: Number Msgs
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.number_msgs.size = 1
 
+-- Parse: Number Msgs
+nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.number_msgs.parse = TvbRange.uint
+
 -- Display: Number Msgs
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.number_msgs.display = function(value)
   return "Number Msgs: "..value
@@ -344,7 +368,7 @@ end
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.number_msgs.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.number_msgs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.number_msgs.parse(range)
   local display = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.number_msgs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.fields.number_msgs, range, value, display)
@@ -358,6 +382,9 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.pkt_size = {}
 -- Size: Pkt Size
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.pkt_size.size = 2
 
+-- Parse: Pkt Size
+nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.pkt_size.parse = TvbRange.le_uint
+
 -- Display: Pkt Size
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.pkt_size.display = function(value)
   return "Pkt Size: "..value
@@ -367,7 +394,7 @@ end
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.pkt_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.pkt_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.pkt_size.parse(range)
   local display = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.pkt_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.fields.pkt_size, range, value, display)
@@ -381,6 +408,9 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.product_id = {}
 -- Size: Product Id
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.product_id.size = 1
 
+-- Parse: Product Id
+nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.product_id.parse = TvbRange.uint
+
 -- Display: Product Id
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.product_id.display = function(value)
   return "Product Id: "..value
@@ -390,7 +420,7 @@ end
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.product_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.product_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.product_id.parse(range)
   local display = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.product_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.fields.product_id, range, value, display)
@@ -404,6 +434,9 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.request_seq_num = {}
 -- Size: Request Seq Num
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.request_seq_num.size = 4
 
+-- Parse: Request Seq Num
+nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.request_seq_num.parse = TvbRange.le_uint
+
 -- Display: Request Seq Num
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.request_seq_num.display = function(value)
   return "Request Seq Num: "..value
@@ -413,7 +446,7 @@ end
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.request_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.request_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.request_seq_num.parse(range)
   local display = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.request_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.fields.request_seq_num, range, value, display)
@@ -426,6 +459,9 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.retransmit_method = {}
 
 -- Size: Retransmit Method
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.retransmit_method.size = 1
+
+-- Parse: Retransmit Method
+nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.retransmit_method.parse = TvbRange.uint
 
 -- Display: Retransmit Method
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.retransmit_method.labels = {
@@ -440,7 +476,7 @@ end
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.retransmit_method.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.retransmit_method.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.retransmit_method.parse(range)
   local display = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.retransmit_method.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.fields.retransmit_method, range, value, display)
@@ -454,11 +490,14 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.seconds = {}
 -- Size: Seconds
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.seconds.size = 4
 
+-- Parse: Seconds
+nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.seconds.parse = TvbRange.le_uint
+
 -- Dissect: Seconds
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.seconds.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.seconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.seconds.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.fields.seconds
@@ -477,6 +516,9 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.seq_num = {}
 -- Size: Seq Num
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.seq_num.size = 4
 
+-- Parse: Seq Num
+nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.seq_num.parse = TvbRange.le_uint
+
 -- Display: Seq Num
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.seq_num.display = function(value)
   return "Seq Num: "..value
@@ -486,7 +528,7 @@ end
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.seq_num.parse(range)
   local display = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.fields.seq_num, range, value, display)
@@ -603,6 +645,9 @@ nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.symbol_index = {}
 -- Size: Symbol Index
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.symbol_index.size = 4
 
+-- Parse: Symbol Index
+nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.symbol_index.parse = TvbRange.le_uint
+
 -- Display: Symbol Index
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.symbol_index.display = function(value)
   return "Symbol Index: "..value
@@ -612,7 +657,7 @@ end
 nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.symbol_index.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.symbol_index.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.symbol_index.parse(range)
   local display = nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.symbol_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeedrequest_pillar_v2_5_g.fields.symbol_index, range, value, display)

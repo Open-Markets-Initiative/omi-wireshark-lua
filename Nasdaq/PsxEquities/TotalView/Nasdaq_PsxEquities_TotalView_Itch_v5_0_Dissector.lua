@@ -269,6 +269,9 @@ nasdaq_psxequities_totalview_itch_v5_0.auction_collar_extension = {}
 -- Size: Auction Collar Extension
 nasdaq_psxequities_totalview_itch_v5_0.auction_collar_extension.size = 4
 
+-- Parse: Auction Collar Extension
+nasdaq_psxequities_totalview_itch_v5_0.auction_collar_extension.parse = TvbRange.uint
+
 -- Display: Auction Collar Extension
 nasdaq_psxequities_totalview_itch_v5_0.auction_collar_extension.display = function(value)
   return "Auction Collar Extension: "..value
@@ -278,7 +281,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.auction_collar_extension.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.auction_collar_extension.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.auction_collar_extension.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.auction_collar_extension.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.auction_collar_extension, range, value, display)
@@ -291,6 +294,9 @@ nasdaq_psxequities_totalview_itch_v5_0.auction_collar_reference_price = {}
 
 -- Size: Auction Collar Reference Price
 nasdaq_psxequities_totalview_itch_v5_0.auction_collar_reference_price.size = 4
+
+-- Parse: Auction Collar Reference Price
+nasdaq_psxequities_totalview_itch_v5_0.auction_collar_reference_price.parse = TvbRange.uint
 
 -- Display: Auction Collar Reference Price
 nasdaq_psxequities_totalview_itch_v5_0.auction_collar_reference_price.display = function(value)
@@ -306,7 +312,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.auction_collar_reference_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.auction_collar_reference_price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_psxequities_totalview_itch_v5_0.auction_collar_reference_price.parse(range)
   local value = nasdaq_psxequities_totalview_itch_v5_0.auction_collar_reference_price.translate(raw)
   local display = nasdaq_psxequities_totalview_itch_v5_0.auction_collar_reference_price.display(value, buffer, offset, packet, parent)
 
@@ -320,6 +326,9 @@ nasdaq_psxequities_totalview_itch_v5_0.authenticity = {}
 
 -- Size: Authenticity
 nasdaq_psxequities_totalview_itch_v5_0.authenticity.size = 1
+
+-- Parse: Authenticity
+nasdaq_psxequities_totalview_itch_v5_0.authenticity.parse = TvbRange.string
 
 -- Display: Authenticity
 nasdaq_psxequities_totalview_itch_v5_0.authenticity.labels = {
@@ -335,7 +344,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.authenticity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.authenticity.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.authenticity.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.authenticity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.authenticity, range, value, display)
@@ -348,6 +357,9 @@ nasdaq_psxequities_totalview_itch_v5_0.breached_level = {}
 
 -- Size: Breached Level
 nasdaq_psxequities_totalview_itch_v5_0.breached_level.size = 1
+
+-- Parse: Breached Level
+nasdaq_psxequities_totalview_itch_v5_0.breached_level.parse = TvbRange.string
 
 -- Display: Breached Level
 nasdaq_psxequities_totalview_itch_v5_0.breached_level.labels = {
@@ -364,7 +376,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.breached_level.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.breached_level.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.breached_level.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.breached_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.breached_level, range, value, display)
@@ -377,6 +389,9 @@ nasdaq_psxequities_totalview_itch_v5_0.buy_sell_indicator = {}
 
 -- Size: Buy Sell Indicator
 nasdaq_psxequities_totalview_itch_v5_0.buy_sell_indicator.size = 1
+
+-- Parse: Buy Sell Indicator
+nasdaq_psxequities_totalview_itch_v5_0.buy_sell_indicator.parse = TvbRange.string
 
 -- Display: Buy Sell Indicator
 nasdaq_psxequities_totalview_itch_v5_0.buy_sell_indicator.labels = {
@@ -392,7 +407,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.buy_sell_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.buy_sell_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.buy_sell_indicator.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.buy_sell_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.buy_sell_indicator, range, value, display)
@@ -406,6 +421,9 @@ nasdaq_psxequities_totalview_itch_v5_0.cancelled_shares = {}
 -- Size: Cancelled Shares
 nasdaq_psxequities_totalview_itch_v5_0.cancelled_shares.size = 4
 
+-- Parse: Cancelled Shares
+nasdaq_psxequities_totalview_itch_v5_0.cancelled_shares.parse = TvbRange.uint
+
 -- Display: Cancelled Shares
 nasdaq_psxequities_totalview_itch_v5_0.cancelled_shares.display = function(value)
   return "Cancelled Shares: "..value
@@ -415,7 +433,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.cancelled_shares.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.cancelled_shares.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.cancelled_shares.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.cancelled_shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.cancelled_shares, range, value, display)
@@ -428,6 +446,9 @@ nasdaq_psxequities_totalview_itch_v5_0.cross_price = {}
 
 -- Size: Cross Price
 nasdaq_psxequities_totalview_itch_v5_0.cross_price.size = 4
+
+-- Parse: Cross Price
+nasdaq_psxequities_totalview_itch_v5_0.cross_price.parse = TvbRange.uint
 
 -- Display: Cross Price
 nasdaq_psxequities_totalview_itch_v5_0.cross_price.display = function(value)
@@ -443,7 +464,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.cross_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.cross_price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_psxequities_totalview_itch_v5_0.cross_price.parse(range)
   local value = nasdaq_psxequities_totalview_itch_v5_0.cross_price.translate(raw)
   local display = nasdaq_psxequities_totalview_itch_v5_0.cross_price.display(value, buffer, offset, packet, parent)
 
@@ -458,6 +479,9 @@ nasdaq_psxequities_totalview_itch_v5_0.cross_shares = {}
 -- Size: Cross Shares
 nasdaq_psxequities_totalview_itch_v5_0.cross_shares.size = 8
 
+-- Parse: Cross Shares
+nasdaq_psxequities_totalview_itch_v5_0.cross_shares.parse = TvbRange.uint64
+
 -- Display: Cross Shares
 nasdaq_psxequities_totalview_itch_v5_0.cross_shares.display = function(value)
   return "Cross Shares: "..value
@@ -467,7 +491,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.cross_shares.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.cross_shares.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.cross_shares.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.cross_shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.cross_shares, range, value, display)
@@ -480,6 +504,9 @@ nasdaq_psxequities_totalview_itch_v5_0.cross_type = {}
 
 -- Size: Cross Type
 nasdaq_psxequities_totalview_itch_v5_0.cross_type.size = 1
+
+-- Parse: Cross Type
+nasdaq_psxequities_totalview_itch_v5_0.cross_type.parse = TvbRange.string
 
 -- Display: Cross Type
 nasdaq_psxequities_totalview_itch_v5_0.cross_type.labels = {
@@ -497,7 +524,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.cross_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.cross_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.cross_type.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.cross_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.cross_type, range, value, display)
@@ -510,6 +537,9 @@ nasdaq_psxequities_totalview_itch_v5_0.current_reference_price = {}
 
 -- Size: Current Reference Price
 nasdaq_psxequities_totalview_itch_v5_0.current_reference_price.size = 4
+
+-- Parse: Current Reference Price
+nasdaq_psxequities_totalview_itch_v5_0.current_reference_price.parse = TvbRange.uint
 
 -- Display: Current Reference Price
 nasdaq_psxequities_totalview_itch_v5_0.current_reference_price.display = function(value)
@@ -525,7 +555,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.current_reference_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.current_reference_price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_psxequities_totalview_itch_v5_0.current_reference_price.parse(range)
   local value = nasdaq_psxequities_totalview_itch_v5_0.current_reference_price.translate(raw)
   local display = nasdaq_psxequities_totalview_itch_v5_0.current_reference_price.display(value, buffer, offset, packet, parent)
 
@@ -539,6 +569,9 @@ nasdaq_psxequities_totalview_itch_v5_0.etp_flag = {}
 
 -- Size: Etp Flag
 nasdaq_psxequities_totalview_itch_v5_0.etp_flag.size = 1
+
+-- Parse: Etp Flag
+nasdaq_psxequities_totalview_itch_v5_0.etp_flag.parse = TvbRange.string
 
 -- Display: Etp Flag
 nasdaq_psxequities_totalview_itch_v5_0.etp_flag.display = function(value)
@@ -559,7 +592,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.etp_flag.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.etp_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.etp_flag.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.etp_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.etp_flag, range, value, display)
@@ -573,6 +606,9 @@ nasdaq_psxequities_totalview_itch_v5_0.etp_leverage_factor = {}
 -- Size: Etp Leverage Factor
 nasdaq_psxequities_totalview_itch_v5_0.etp_leverage_factor.size = 4
 
+-- Parse: Etp Leverage Factor
+nasdaq_psxequities_totalview_itch_v5_0.etp_leverage_factor.parse = TvbRange.uint
+
 -- Display: Etp Leverage Factor
 nasdaq_psxequities_totalview_itch_v5_0.etp_leverage_factor.display = function(value)
   return "Etp Leverage Factor: "..value
@@ -582,7 +618,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.etp_leverage_factor.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.etp_leverage_factor.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.etp_leverage_factor.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.etp_leverage_factor.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.etp_leverage_factor, range, value, display)
@@ -595,6 +631,9 @@ nasdaq_psxequities_totalview_itch_v5_0.event_code = {}
 
 -- Size: Event Code
 nasdaq_psxequities_totalview_itch_v5_0.event_code.size = 1
+
+-- Parse: Event Code
+nasdaq_psxequities_totalview_itch_v5_0.event_code.parse = TvbRange.string
 
 -- Display: Event Code
 nasdaq_psxequities_totalview_itch_v5_0.event_code.labels = {
@@ -614,7 +653,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.event_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.event_code.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.event_code, range, value, display)
@@ -628,6 +667,9 @@ nasdaq_psxequities_totalview_itch_v5_0.executed_shares = {}
 -- Size: Executed Shares
 nasdaq_psxequities_totalview_itch_v5_0.executed_shares.size = 4
 
+-- Parse: Executed Shares
+nasdaq_psxequities_totalview_itch_v5_0.executed_shares.parse = TvbRange.uint
+
 -- Display: Executed Shares
 nasdaq_psxequities_totalview_itch_v5_0.executed_shares.display = function(value)
   return "Executed Shares: "..value
@@ -637,7 +679,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.executed_shares.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.executed_shares.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.executed_shares.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.executed_shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.executed_shares, range, value, display)
@@ -650,6 +692,9 @@ nasdaq_psxequities_totalview_itch_v5_0.execution_price = {}
 
 -- Size: Execution Price
 nasdaq_psxequities_totalview_itch_v5_0.execution_price.size = 4
+
+-- Parse: Execution Price
+nasdaq_psxequities_totalview_itch_v5_0.execution_price.parse = TvbRange.uint
 
 -- Display: Execution Price
 nasdaq_psxequities_totalview_itch_v5_0.execution_price.display = function(value)
@@ -665,7 +710,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.execution_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.execution_price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_psxequities_totalview_itch_v5_0.execution_price.parse(range)
   local value = nasdaq_psxequities_totalview_itch_v5_0.execution_price.translate(raw)
   local display = nasdaq_psxequities_totalview_itch_v5_0.execution_price.display(value, buffer, offset, packet, parent)
 
@@ -679,6 +724,9 @@ nasdaq_psxequities_totalview_itch_v5_0.far_price = {}
 
 -- Size: Far Price
 nasdaq_psxequities_totalview_itch_v5_0.far_price.size = 4
+
+-- Parse: Far Price
+nasdaq_psxequities_totalview_itch_v5_0.far_price.parse = TvbRange.uint
 
 -- Display: Far Price
 nasdaq_psxequities_totalview_itch_v5_0.far_price.display = function(value)
@@ -694,7 +742,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.far_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.far_price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_psxequities_totalview_itch_v5_0.far_price.parse(range)
   local value = nasdaq_psxequities_totalview_itch_v5_0.far_price.translate(raw)
   local display = nasdaq_psxequities_totalview_itch_v5_0.far_price.display(value, buffer, offset, packet, parent)
 
@@ -708,6 +756,9 @@ nasdaq_psxequities_totalview_itch_v5_0.financial_status_indicator = {}
 
 -- Size: Financial Status Indicator
 nasdaq_psxequities_totalview_itch_v5_0.financial_status_indicator.size = 1
+
+-- Parse: Financial Status Indicator
+nasdaq_psxequities_totalview_itch_v5_0.financial_status_indicator.parse = TvbRange.string
 
 -- Display: Financial Status Indicator
 nasdaq_psxequities_totalview_itch_v5_0.financial_status_indicator.display = function(value)
@@ -752,7 +803,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.financial_status_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.financial_status_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.financial_status_indicator.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.financial_status_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.financial_status_indicator, range, value, display)
@@ -765,6 +816,9 @@ nasdaq_psxequities_totalview_itch_v5_0.imbalance_direction = {}
 
 -- Size: Imbalance Direction
 nasdaq_psxequities_totalview_itch_v5_0.imbalance_direction.size = 1
+
+-- Parse: Imbalance Direction
+nasdaq_psxequities_totalview_itch_v5_0.imbalance_direction.parse = TvbRange.string
 
 -- Display: Imbalance Direction
 nasdaq_psxequities_totalview_itch_v5_0.imbalance_direction.labels = {
@@ -782,7 +836,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.imbalance_direction.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.imbalance_direction.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.imbalance_direction.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.imbalance_direction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.imbalance_direction, range, value, display)
@@ -796,6 +850,9 @@ nasdaq_psxequities_totalview_itch_v5_0.imbalance_shares = {}
 -- Size: Imbalance Shares
 nasdaq_psxequities_totalview_itch_v5_0.imbalance_shares.size = 8
 
+-- Parse: Imbalance Shares
+nasdaq_psxequities_totalview_itch_v5_0.imbalance_shares.parse = TvbRange.uint64
+
 -- Display: Imbalance Shares
 nasdaq_psxequities_totalview_itch_v5_0.imbalance_shares.display = function(value)
   return "Imbalance Shares: "..value
@@ -805,7 +862,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.imbalance_shares.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.imbalance_shares.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.imbalance_shares.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.imbalance_shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.imbalance_shares, range, value, display)
@@ -818,6 +875,9 @@ nasdaq_psxequities_totalview_itch_v5_0.inverse_indicator = {}
 
 -- Size: Inverse Indicator
 nasdaq_psxequities_totalview_itch_v5_0.inverse_indicator.size = 1
+
+-- Parse: Inverse Indicator
+nasdaq_psxequities_totalview_itch_v5_0.inverse_indicator.parse = TvbRange.string
 
 -- Display: Inverse Indicator
 nasdaq_psxequities_totalview_itch_v5_0.inverse_indicator.labels = {
@@ -833,7 +893,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.inverse_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.inverse_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.inverse_indicator.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.inverse_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.inverse_indicator, range, value, display)
@@ -846,6 +906,9 @@ nasdaq_psxequities_totalview_itch_v5_0.ipo_flag = {}
 
 -- Size: Ipo Flag
 nasdaq_psxequities_totalview_itch_v5_0.ipo_flag.size = 1
+
+-- Parse: Ipo Flag
+nasdaq_psxequities_totalview_itch_v5_0.ipo_flag.parse = TvbRange.string
 
 -- Display: Ipo Flag
 nasdaq_psxequities_totalview_itch_v5_0.ipo_flag.display = function(value)
@@ -866,7 +929,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.ipo_flag.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.ipo_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.ipo_flag.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.ipo_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.ipo_flag, range, value, display)
@@ -880,6 +943,9 @@ nasdaq_psxequities_totalview_itch_v5_0.issue_classification = {}
 -- Size: Issue Classification
 nasdaq_psxequities_totalview_itch_v5_0.issue_classification.size = 1
 
+-- Parse: Issue Classification
+nasdaq_psxequities_totalview_itch_v5_0.issue_classification.parse = TvbRange.string
+
 -- Display: Issue Classification
 nasdaq_psxequities_totalview_itch_v5_0.issue_classification.display = function(value)
   return "Issue Classification: "..value
@@ -889,7 +955,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.issue_classification.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.issue_classification.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.issue_classification.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.issue_classification.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.issue_classification, range, value, display)
@@ -926,6 +992,9 @@ nasdaq_psxequities_totalview_itch_v5_0.level_1 = {}
 -- Size: Level 1
 nasdaq_psxequities_totalview_itch_v5_0.level_1.size = 8
 
+-- Parse: Level 1
+nasdaq_psxequities_totalview_itch_v5_0.level_1.parse = TvbRange.uint64
+
 -- Display: Level 1
 nasdaq_psxequities_totalview_itch_v5_0.level_1.display = function(value)
   return "Level 1: "..value
@@ -940,7 +1009,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.level_1.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.level_1.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_psxequities_totalview_itch_v5_0.level_1.parse(range)
   local value = nasdaq_psxequities_totalview_itch_v5_0.level_1.translate(raw)
   local display = nasdaq_psxequities_totalview_itch_v5_0.level_1.display(value, buffer, offset, packet, parent)
 
@@ -954,6 +1023,9 @@ nasdaq_psxequities_totalview_itch_v5_0.level_2 = {}
 
 -- Size: Level 2
 nasdaq_psxequities_totalview_itch_v5_0.level_2.size = 8
+
+-- Parse: Level 2
+nasdaq_psxequities_totalview_itch_v5_0.level_2.parse = TvbRange.uint64
 
 -- Display: Level 2
 nasdaq_psxequities_totalview_itch_v5_0.level_2.display = function(value)
@@ -969,7 +1041,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.level_2.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.level_2.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_psxequities_totalview_itch_v5_0.level_2.parse(range)
   local value = nasdaq_psxequities_totalview_itch_v5_0.level_2.translate(raw)
   local display = nasdaq_psxequities_totalview_itch_v5_0.level_2.display(value, buffer, offset, packet, parent)
 
@@ -983,6 +1055,9 @@ nasdaq_psxequities_totalview_itch_v5_0.level_3 = {}
 
 -- Size: Level 3
 nasdaq_psxequities_totalview_itch_v5_0.level_3.size = 8
+
+-- Parse: Level 3
+nasdaq_psxequities_totalview_itch_v5_0.level_3.parse = TvbRange.uint64
 
 -- Display: Level 3
 nasdaq_psxequities_totalview_itch_v5_0.level_3.display = function(value)
@@ -998,7 +1073,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.level_3.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.level_3.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_psxequities_totalview_itch_v5_0.level_3.parse(range)
   local value = nasdaq_psxequities_totalview_itch_v5_0.level_3.translate(raw)
   local display = nasdaq_psxequities_totalview_itch_v5_0.level_3.display(value, buffer, offset, packet, parent)
 
@@ -1013,11 +1088,14 @@ nasdaq_psxequities_totalview_itch_v5_0.locate_code = {}
 -- Size: Locate Code
 nasdaq_psxequities_totalview_itch_v5_0.locate_code.size = 2
 
+-- Parse: Locate Code
+nasdaq_psxequities_totalview_itch_v5_0.locate_code.parse = TvbRange.uint
+
 -- Lookup: Locate Code
 nasdaq_psxequities_totalview_itch_v5_0.locate_code.lookup = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.locate_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.locate_code.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.locate_code.display(value, buffer, offset, packet, parent)
 
   if not show.records then
@@ -1118,7 +1196,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.locate_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.locate_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.locate_code.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.locate_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.locate_code, range, value, display)
@@ -1131,6 +1209,9 @@ nasdaq_psxequities_totalview_itch_v5_0.lower_auction_collar_price = {}
 
 -- Size: Lower Auction Collar Price
 nasdaq_psxequities_totalview_itch_v5_0.lower_auction_collar_price.size = 4
+
+-- Parse: Lower Auction Collar Price
+nasdaq_psxequities_totalview_itch_v5_0.lower_auction_collar_price.parse = TvbRange.uint
 
 -- Display: Lower Auction Collar Price
 nasdaq_psxequities_totalview_itch_v5_0.lower_auction_collar_price.display = function(value)
@@ -1146,7 +1227,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.lower_auction_collar_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.lower_auction_collar_price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_psxequities_totalview_itch_v5_0.lower_auction_collar_price.parse(range)
   local value = nasdaq_psxequities_totalview_itch_v5_0.lower_auction_collar_price.translate(raw)
   local display = nasdaq_psxequities_totalview_itch_v5_0.lower_auction_collar_price.display(value, buffer, offset, packet, parent)
 
@@ -1160,6 +1241,9 @@ nasdaq_psxequities_totalview_itch_v5_0.luld_reference_price_tier = {}
 
 -- Size: Luld Reference Price Tier
 nasdaq_psxequities_totalview_itch_v5_0.luld_reference_price_tier.size = 1
+
+-- Parse: Luld Reference Price Tier
+nasdaq_psxequities_totalview_itch_v5_0.luld_reference_price_tier.parse = TvbRange.string
 
 -- Display: Luld Reference Price Tier
 nasdaq_psxequities_totalview_itch_v5_0.luld_reference_price_tier.display = function(value)
@@ -1180,7 +1264,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.luld_reference_price_tier.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.luld_reference_price_tier.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.luld_reference_price_tier.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.luld_reference_price_tier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.luld_reference_price_tier, range, value, display)
@@ -1193,6 +1277,9 @@ nasdaq_psxequities_totalview_itch_v5_0.market_category = {}
 
 -- Size: Market Category
 nasdaq_psxequities_totalview_itch_v5_0.market_category.size = 1
+
+-- Parse: Market Category
+nasdaq_psxequities_totalview_itch_v5_0.market_category.parse = TvbRange.string
 
 -- Display: Market Category
 nasdaq_psxequities_totalview_itch_v5_0.market_category.display = function(value)
@@ -1234,7 +1321,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.market_category.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.market_category.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.market_category.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.market_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.market_category, range, value, display)
@@ -1247,6 +1334,9 @@ nasdaq_psxequities_totalview_itch_v5_0.market_code = {}
 
 -- Size: Market Code
 nasdaq_psxequities_totalview_itch_v5_0.market_code.size = 1
+
+-- Parse: Market Code
+nasdaq_psxequities_totalview_itch_v5_0.market_code.parse = TvbRange.string
 
 -- Display: Market Code
 nasdaq_psxequities_totalview_itch_v5_0.market_code.labels = {
@@ -1263,7 +1353,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.market_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.market_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.market_code.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.market_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.market_code, range, value, display)
@@ -1276,6 +1366,9 @@ nasdaq_psxequities_totalview_itch_v5_0.market_maker_mode = {}
 
 -- Size: Market Maker Mode
 nasdaq_psxequities_totalview_itch_v5_0.market_maker_mode.size = 1
+
+-- Parse: Market Maker Mode
+nasdaq_psxequities_totalview_itch_v5_0.market_maker_mode.parse = TvbRange.string
 
 -- Display: Market Maker Mode
 nasdaq_psxequities_totalview_itch_v5_0.market_maker_mode.labels = {
@@ -1294,7 +1387,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.market_maker_mode.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.market_maker_mode.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.market_maker_mode.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.market_maker_mode.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.market_maker_mode, range, value, display)
@@ -1307,6 +1400,9 @@ nasdaq_psxequities_totalview_itch_v5_0.market_participant_state = {}
 
 -- Size: Market Participant State
 nasdaq_psxequities_totalview_itch_v5_0.market_participant_state.size = 1
+
+-- Parse: Market Participant State
+nasdaq_psxequities_totalview_itch_v5_0.market_participant_state.parse = TvbRange.string
 
 -- Display: Market Participant State
 nasdaq_psxequities_totalview_itch_v5_0.market_participant_state.labels = {
@@ -1325,7 +1421,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.market_participant_state.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.market_participant_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.market_participant_state.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.market_participant_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.market_participant_state, range, value, display)
@@ -1339,6 +1435,9 @@ nasdaq_psxequities_totalview_itch_v5_0.match_number = {}
 -- Size: Match Number
 nasdaq_psxequities_totalview_itch_v5_0.match_number.size = 8
 
+-- Parse: Match Number
+nasdaq_psxequities_totalview_itch_v5_0.match_number.parse = TvbRange.uint64
+
 -- Display: Match Number
 nasdaq_psxequities_totalview_itch_v5_0.match_number.display = function(value)
   return "Match Number: "..value
@@ -1348,7 +1447,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.match_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.match_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.match_number.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.match_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.match_number, range, value, display)
@@ -1362,6 +1461,9 @@ nasdaq_psxequities_totalview_itch_v5_0.message_count = {}
 -- Size: Message Count
 nasdaq_psxequities_totalview_itch_v5_0.message_count.size = 2
 
+-- Parse: Message Count
+nasdaq_psxequities_totalview_itch_v5_0.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 nasdaq_psxequities_totalview_itch_v5_0.message_count.display = function(value)
   return "Message Count: "..value
@@ -1371,7 +1473,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.message_count.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.message_count.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.message_count, range, value, display)
@@ -1385,6 +1487,9 @@ nasdaq_psxequities_totalview_itch_v5_0.message_length = {}
 -- Size: Message Length
 nasdaq_psxequities_totalview_itch_v5_0.message_length.size = 2
 
+-- Parse: Message Length
+nasdaq_psxequities_totalview_itch_v5_0.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 nasdaq_psxequities_totalview_itch_v5_0.message_length.display = function(value)
   return "Message Length: "..value
@@ -1394,7 +1499,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.message_length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.message_length.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.message_length, range, value, display)
@@ -1407,6 +1512,9 @@ nasdaq_psxequities_totalview_itch_v5_0.message_type = {}
 
 -- Size: Message Type
 nasdaq_psxequities_totalview_itch_v5_0.message_type.size = 1
+
+-- Parse: Message Type
+nasdaq_psxequities_totalview_itch_v5_0.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 nasdaq_psxequities_totalview_itch_v5_0.message_type.labels = {
@@ -1440,7 +1548,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.message_type.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.message_type, range, value, display)
@@ -1477,6 +1585,9 @@ nasdaq_psxequities_totalview_itch_v5_0.near_price = {}
 -- Size: Near Price
 nasdaq_psxequities_totalview_itch_v5_0.near_price.size = 4
 
+-- Parse: Near Price
+nasdaq_psxequities_totalview_itch_v5_0.near_price.parse = TvbRange.uint
+
 -- Display: Near Price
 nasdaq_psxequities_totalview_itch_v5_0.near_price.display = function(value)
   return "Near Price: "..value
@@ -1491,7 +1602,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.near_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.near_price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_psxequities_totalview_itch_v5_0.near_price.parse(range)
   local value = nasdaq_psxequities_totalview_itch_v5_0.near_price.translate(raw)
   local display = nasdaq_psxequities_totalview_itch_v5_0.near_price.display(value, buffer, offset, packet, parent)
 
@@ -1506,6 +1617,9 @@ nasdaq_psxequities_totalview_itch_v5_0.new_order_reference_number = {}
 -- Size: New Order Reference Number
 nasdaq_psxequities_totalview_itch_v5_0.new_order_reference_number.size = 8
 
+-- Parse: New Order Reference Number
+nasdaq_psxequities_totalview_itch_v5_0.new_order_reference_number.parse = TvbRange.uint64
+
 -- Display: New Order Reference Number
 nasdaq_psxequities_totalview_itch_v5_0.new_order_reference_number.display = function(value)
   return "New Order Reference Number: "..value
@@ -1515,7 +1629,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.new_order_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.new_order_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.new_order_reference_number.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.new_order_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.new_order_reference_number, range, value, display)
@@ -1528,6 +1642,9 @@ nasdaq_psxequities_totalview_itch_v5_0.operational_halt_action = {}
 
 -- Size: Operational Halt Action
 nasdaq_psxequities_totalview_itch_v5_0.operational_halt_action.size = 1
+
+-- Parse: Operational Halt Action
+nasdaq_psxequities_totalview_itch_v5_0.operational_halt_action.parse = TvbRange.string
 
 -- Display: Operational Halt Action
 nasdaq_psxequities_totalview_itch_v5_0.operational_halt_action.labels = {
@@ -1543,7 +1660,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.operational_halt_action.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.operational_halt_action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.operational_halt_action.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.operational_halt_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.operational_halt_action, range, value, display)
@@ -1557,6 +1674,9 @@ nasdaq_psxequities_totalview_itch_v5_0.order_reference_number = {}
 -- Size: Order Reference Number
 nasdaq_psxequities_totalview_itch_v5_0.order_reference_number.size = 8
 
+-- Parse: Order Reference Number
+nasdaq_psxequities_totalview_itch_v5_0.order_reference_number.parse = TvbRange.uint64
+
 -- Display: Order Reference Number
 nasdaq_psxequities_totalview_itch_v5_0.order_reference_number.display = function(value)
   return "Order Reference Number: "..value
@@ -1566,7 +1686,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.order_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.order_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.order_reference_number.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.order_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.order_reference_number, range, value, display)
@@ -1580,6 +1700,9 @@ nasdaq_psxequities_totalview_itch_v5_0.original_order_reference_number = {}
 -- Size: Original Order Reference Number
 nasdaq_psxequities_totalview_itch_v5_0.original_order_reference_number.size = 8
 
+-- Parse: Original Order Reference Number
+nasdaq_psxequities_totalview_itch_v5_0.original_order_reference_number.parse = TvbRange.uint64
+
 -- Display: Original Order Reference Number
 nasdaq_psxequities_totalview_itch_v5_0.original_order_reference_number.display = function(value)
   return "Original Order Reference Number: "..value
@@ -1589,7 +1712,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.original_order_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.original_order_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.original_order_reference_number.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.original_order_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.original_order_reference_number, range, value, display)
@@ -1603,6 +1726,9 @@ nasdaq_psxequities_totalview_itch_v5_0.paired_shares = {}
 -- Size: Paired Shares
 nasdaq_psxequities_totalview_itch_v5_0.paired_shares.size = 8
 
+-- Parse: Paired Shares
+nasdaq_psxequities_totalview_itch_v5_0.paired_shares.parse = TvbRange.uint64
+
 -- Display: Paired Shares
 nasdaq_psxequities_totalview_itch_v5_0.paired_shares.display = function(value)
   return "Paired Shares: "..value
@@ -1612,7 +1738,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.paired_shares.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.paired_shares.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.paired_shares.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.paired_shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.paired_shares, range, value, display)
@@ -1625,6 +1751,9 @@ nasdaq_psxequities_totalview_itch_v5_0.price = {}
 
 -- Size: Price
 nasdaq_psxequities_totalview_itch_v5_0.price.size = 4
+
+-- Parse: Price
+nasdaq_psxequities_totalview_itch_v5_0.price.parse = TvbRange.uint
 
 -- Display: Price
 nasdaq_psxequities_totalview_itch_v5_0.price.display = function(value)
@@ -1640,7 +1769,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_psxequities_totalview_itch_v5_0.price.parse(range)
   local value = nasdaq_psxequities_totalview_itch_v5_0.price.translate(raw)
   local display = nasdaq_psxequities_totalview_itch_v5_0.price.display(value, buffer, offset, packet, parent)
 
@@ -1654,6 +1783,9 @@ nasdaq_psxequities_totalview_itch_v5_0.price_variation_indicator = {}
 
 -- Size: Price Variation Indicator
 nasdaq_psxequities_totalview_itch_v5_0.price_variation_indicator.size = 1
+
+-- Parse: Price Variation Indicator
+nasdaq_psxequities_totalview_itch_v5_0.price_variation_indicator.parse = TvbRange.string
 
 -- Display: Price Variation Indicator
 nasdaq_psxequities_totalview_itch_v5_0.price_variation_indicator.display = function(value)
@@ -1707,7 +1839,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.price_variation_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.price_variation_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.price_variation_indicator.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.price_variation_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.price_variation_indicator, range, value, display)
@@ -1720,6 +1852,9 @@ nasdaq_psxequities_totalview_itch_v5_0.primary_market_maker = {}
 
 -- Size: Primary Market Maker
 nasdaq_psxequities_totalview_itch_v5_0.primary_market_maker.size = 1
+
+-- Parse: Primary Market Maker
+nasdaq_psxequities_totalview_itch_v5_0.primary_market_maker.parse = TvbRange.string
 
 -- Display: Primary Market Maker
 nasdaq_psxequities_totalview_itch_v5_0.primary_market_maker.labels = {
@@ -1735,7 +1870,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.primary_market_maker.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.primary_market_maker.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.primary_market_maker.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.primary_market_maker.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.primary_market_maker, range, value, display)
@@ -1748,6 +1883,9 @@ nasdaq_psxequities_totalview_itch_v5_0.printable = {}
 
 -- Size: Printable
 nasdaq_psxequities_totalview_itch_v5_0.printable.size = 1
+
+-- Parse: Printable
+nasdaq_psxequities_totalview_itch_v5_0.printable.parse = TvbRange.string
 
 -- Display: Printable
 nasdaq_psxequities_totalview_itch_v5_0.printable.labels = {
@@ -1763,7 +1901,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.printable.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.printable.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.printable.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.printable.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.printable, range, value, display)
@@ -1800,6 +1938,9 @@ nasdaq_psxequities_totalview_itch_v5_0.reg_sho_action = {}
 -- Size: Reg Sho Action
 nasdaq_psxequities_totalview_itch_v5_0.reg_sho_action.size = 1
 
+-- Parse: Reg Sho Action
+nasdaq_psxequities_totalview_itch_v5_0.reg_sho_action.parse = TvbRange.string
+
 -- Display: Reg Sho Action
 nasdaq_psxequities_totalview_itch_v5_0.reg_sho_action.labels = {
   ["0"] = "Reg Sho Action: No Price Test (0)",
@@ -1815,7 +1956,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.reg_sho_action.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.reg_sho_action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.reg_sho_action.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.reg_sho_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.reg_sho_action, range, value, display)
@@ -1829,6 +1970,9 @@ nasdaq_psxequities_totalview_itch_v5_0.reserved = {}
 -- Size: Reserved
 nasdaq_psxequities_totalview_itch_v5_0.reserved.size = 1
 
+-- Parse: Reserved
+nasdaq_psxequities_totalview_itch_v5_0.reserved.parse = TvbRange.bytes
+
 -- Display: Reserved
 nasdaq_psxequities_totalview_itch_v5_0.reserved.display = function(value)
   return "Reserved: "..value
@@ -1838,7 +1982,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.reserved.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.reserved.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nasdaq_psxequities_totalview_itch_v5_0.reserved.parse(range):tohex(false, " ")
   local display = nasdaq_psxequities_totalview_itch_v5_0.reserved.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.reserved, range, range:raw(), display)
@@ -1852,6 +1996,9 @@ nasdaq_psxequities_totalview_itch_v5_0.round_lot_size = {}
 -- Size: Round Lot Size
 nasdaq_psxequities_totalview_itch_v5_0.round_lot_size.size = 4
 
+-- Parse: Round Lot Size
+nasdaq_psxequities_totalview_itch_v5_0.round_lot_size.parse = TvbRange.uint
+
 -- Display: Round Lot Size
 nasdaq_psxequities_totalview_itch_v5_0.round_lot_size.display = function(value)
   return "Round Lot Size: "..value
@@ -1861,7 +2008,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.round_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.round_lot_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.round_lot_size.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.round_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.round_lot_size, range, value, display)
@@ -1874,6 +2021,9 @@ nasdaq_psxequities_totalview_itch_v5_0.round_lots_only = {}
 
 -- Size: Round Lots Only
 nasdaq_psxequities_totalview_itch_v5_0.round_lots_only.size = 1
+
+-- Parse: Round Lots Only
+nasdaq_psxequities_totalview_itch_v5_0.round_lots_only.parse = TvbRange.string
 
 -- Display: Round Lots Only
 nasdaq_psxequities_totalview_itch_v5_0.round_lots_only.labels = {
@@ -1889,7 +2039,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.round_lots_only.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.round_lots_only.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.round_lots_only.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.round_lots_only.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.round_lots_only, range, value, display)
@@ -1903,6 +2053,9 @@ nasdaq_psxequities_totalview_itch_v5_0.sequence_number = {}
 -- Size: Sequence Number
 nasdaq_psxequities_totalview_itch_v5_0.sequence_number.size = 8
 
+-- Parse: Sequence Number
+nasdaq_psxequities_totalview_itch_v5_0.sequence_number.parse = TvbRange.uint64
+
 -- Display: Sequence Number
 nasdaq_psxequities_totalview_itch_v5_0.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1912,7 +2065,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.sequence_number.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.sequence_number, range, value, display)
@@ -1965,6 +2118,9 @@ nasdaq_psxequities_totalview_itch_v5_0.shares = {}
 -- Size: Shares
 nasdaq_psxequities_totalview_itch_v5_0.shares.size = 4
 
+-- Parse: Shares
+nasdaq_psxequities_totalview_itch_v5_0.shares.parse = TvbRange.uint
+
 -- Display: Shares
 nasdaq_psxequities_totalview_itch_v5_0.shares.display = function(value)
   return "Shares: "..value
@@ -1974,7 +2130,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.shares.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.shares.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.shares.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.shares, range, value, display)
@@ -1987,6 +2143,9 @@ nasdaq_psxequities_totalview_itch_v5_0.short_sale_threshold_indicator = {}
 
 -- Size: Short Sale Threshold Indicator
 nasdaq_psxequities_totalview_itch_v5_0.short_sale_threshold_indicator.size = 1
+
+-- Parse: Short Sale Threshold Indicator
+nasdaq_psxequities_totalview_itch_v5_0.short_sale_threshold_indicator.parse = TvbRange.string
 
 -- Display: Short Sale Threshold Indicator
 nasdaq_psxequities_totalview_itch_v5_0.short_sale_threshold_indicator.display = function(value)
@@ -2007,7 +2166,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.short_sale_threshold_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.short_sale_threshold_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.short_sale_threshold_indicator.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.short_sale_threshold_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.short_sale_threshold_indicator, range, value, display)
@@ -2044,11 +2203,14 @@ nasdaq_psxequities_totalview_itch_v5_0.stock_locate = {}
 -- Size: Stock Locate
 nasdaq_psxequities_totalview_itch_v5_0.stock_locate.size = 2
 
+-- Parse: Stock Locate
+nasdaq_psxequities_totalview_itch_v5_0.stock_locate.parse = TvbRange.uint
+
 -- Lookup: Stock Locate
 nasdaq_psxequities_totalview_itch_v5_0.stock_locate.lookup = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.stock_locate.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.stock_locate.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.stock_locate.display(value, buffer, offset, packet, parent)
 
   if not show.records then
@@ -2149,7 +2311,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.stock_locate.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.stock_locate.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.stock_locate.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.stock_locate.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.stock_locate, range, value, display)
@@ -2162,6 +2324,9 @@ nasdaq_psxequities_totalview_itch_v5_0.timestamp = {}
 
 -- Size: Timestamp
 nasdaq_psxequities_totalview_itch_v5_0.timestamp.size = 6
+
+-- Parse: Timestamp
+nasdaq_psxequities_totalview_itch_v5_0.timestamp.parse = TvbRange.uint64
 
 -- Display: Timestamp
 nasdaq_psxequities_totalview_itch_v5_0.timestamp.display = function(value, buffer, offset, packet, parent)
@@ -2203,7 +2368,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.timestamp.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.timestamp.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.timestamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.timestamp, range, value, display)
@@ -2217,6 +2382,9 @@ nasdaq_psxequities_totalview_itch_v5_0.tracking_number = {}
 -- Size: Tracking Number
 nasdaq_psxequities_totalview_itch_v5_0.tracking_number.size = 2
 
+-- Parse: Tracking Number
+nasdaq_psxequities_totalview_itch_v5_0.tracking_number.parse = TvbRange.uint
+
 -- Display: Tracking Number
 nasdaq_psxequities_totalview_itch_v5_0.tracking_number.display = function(value)
   return "Tracking Number: "..value
@@ -2226,7 +2394,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.tracking_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.tracking_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.tracking_number.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.tracking_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.tracking_number, range, value, display)
@@ -2239,6 +2407,9 @@ nasdaq_psxequities_totalview_itch_v5_0.trading_state = {}
 
 -- Size: Trading State
 nasdaq_psxequities_totalview_itch_v5_0.trading_state.size = 1
+
+-- Parse: Trading State
+nasdaq_psxequities_totalview_itch_v5_0.trading_state.parse = TvbRange.string
 
 -- Display: Trading State
 nasdaq_psxequities_totalview_itch_v5_0.trading_state.labels = {
@@ -2256,7 +2427,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.trading_state.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.trading_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_psxequities_totalview_itch_v5_0.trading_state.parse(range)
   local display = nasdaq_psxequities_totalview_itch_v5_0.trading_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_totalview_itch_v5_0.fields.trading_state, range, value, display)
@@ -2269,6 +2440,9 @@ nasdaq_psxequities_totalview_itch_v5_0.upper_auction_collar_price = {}
 
 -- Size: Upper Auction Collar Price
 nasdaq_psxequities_totalview_itch_v5_0.upper_auction_collar_price.size = 4
+
+-- Parse: Upper Auction Collar Price
+nasdaq_psxequities_totalview_itch_v5_0.upper_auction_collar_price.parse = TvbRange.uint
 
 -- Display: Upper Auction Collar Price
 nasdaq_psxequities_totalview_itch_v5_0.upper_auction_collar_price.display = function(value)
@@ -2284,7 +2458,7 @@ end
 nasdaq_psxequities_totalview_itch_v5_0.upper_auction_collar_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_totalview_itch_v5_0.upper_auction_collar_price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_psxequities_totalview_itch_v5_0.upper_auction_collar_price.parse(range)
   local value = nasdaq_psxequities_totalview_itch_v5_0.upper_auction_collar_price.translate(raw)
   local display = nasdaq_psxequities_totalview_itch_v5_0.upper_auction_collar_price.display(value, buffer, offset, packet, parent)
 

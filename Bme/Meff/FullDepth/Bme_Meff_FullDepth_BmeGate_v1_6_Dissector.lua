@@ -247,9 +247,9 @@ omi_bme_meff_fulldepth_bmegate_v1_6.fields.statistics_repeating_group_index = Pr
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_bme_meff_fulldepth_bmegate_v1_6.experts.undecoded = ProtoExpert.new("omi.bme.meff.fulldepth.bmegate.v1.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_bme_meff_fulldepth_bmegate_v1_6.experts.trailing_bytes = ProtoExpert.new("omi.bme.meff.fulldepth.bmegate.v1.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_bme_meff_fulldepth_bmegate_v1_6.experts.message_size_too_small = ProtoExpert.new("omi.bme.meff.fulldepth.bmegate.v1.6.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_bme_meff_fulldepth_bmegate_v1_6.experts.undecoded = ProtoExpert.new("bme.meff.fulldepth.bmegate.v1.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_bme_meff_fulldepth_bmegate_v1_6.experts.trailing_bytes = ProtoExpert.new("bme.meff.fulldepth.bmegate.v1.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_bme_meff_fulldepth_bmegate_v1_6.experts.message_size_too_small = ProtoExpert.new("bme.meff.fulldepth.bmegate.v1.6.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Bme Meff FullDepth BmeGate 1.6 Formatting
@@ -330,6 +330,9 @@ bme_meff_fulldepth_bmegate_v1_6.adjustments_rule = {}
 -- Size: Adjustments Rule
 bme_meff_fulldepth_bmegate_v1_6.adjustments_rule.size = 1
 
+-- Parse: Adjustments Rule
+bme_meff_fulldepth_bmegate_v1_6.adjustments_rule.parse = TvbRange.string
+
 -- Display: Adjustments Rule
 bme_meff_fulldepth_bmegate_v1_6.adjustments_rule.labels = {
   ["E"] = "Adjustments Rule: Extraordinary Dividend Adjustments Only (E)",
@@ -344,7 +347,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.adjustments_rule.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.adjustments_rule.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_meff_fulldepth_bmegate_v1_6.adjustments_rule.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.adjustments_rule.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.adjustments_rule, range, value, display)
@@ -357,6 +360,9 @@ bme_meff_fulldepth_bmegate_v1_6.admission_requested_by_issuer = {}
 
 -- Size: Admission Requested By Issuer
 bme_meff_fulldepth_bmegate_v1_6.admission_requested_by_issuer.size = 1
+
+-- Parse: Admission Requested By Issuer
+bme_meff_fulldepth_bmegate_v1_6.admission_requested_by_issuer.parse = TvbRange.uint
 
 -- Display: Admission Requested By Issuer
 bme_meff_fulldepth_bmegate_v1_6.admission_requested_by_issuer.display = function(value)
@@ -377,7 +383,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.admission_requested_by_issuer.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.admission_requested_by_issuer.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.admission_requested_by_issuer.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.admission_requested_by_issuer.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.admission_requested_by_issuer, range, value, display)
@@ -390,6 +396,9 @@ bme_meff_fulldepth_bmegate_v1_6.algo_flag = {}
 
 -- Size: Algo Flag
 bme_meff_fulldepth_bmegate_v1_6.algo_flag.size = 1
+
+-- Parse: Algo Flag
+bme_meff_fulldepth_bmegate_v1_6.algo_flag.parse = TvbRange.uint
 
 -- Display: Algo Flag
 bme_meff_fulldepth_bmegate_v1_6.algo_flag.display = function(value)
@@ -410,7 +419,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.algo_flag.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.algo_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.algo_flag.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.algo_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.algo_flag, range, value, display)
@@ -424,6 +433,9 @@ bme_meff_fulldepth_bmegate_v1_6.amended_trade_date = {}
 -- Size: Amended Trade Date
 bme_meff_fulldepth_bmegate_v1_6.amended_trade_date.size = 4
 
+-- Parse: Amended Trade Date
+bme_meff_fulldepth_bmegate_v1_6.amended_trade_date.parse = TvbRange.le_int
+
 -- Display: Amended Trade Date
 bme_meff_fulldepth_bmegate_v1_6.amended_trade_date.display = function(value)
   return string.format("Amended Trade Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -433,7 +445,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.amended_trade_date.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.amended_trade_date.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = bme_meff_fulldepth_bmegate_v1_6.amended_trade_date.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.amended_trade_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.amended_trade_date, range, value, display)
@@ -446,6 +458,9 @@ bme_meff_fulldepth_bmegate_v1_6.amended_trade_type = {}
 
 -- Size: Amended Trade Type
 bme_meff_fulldepth_bmegate_v1_6.amended_trade_type.size = 1
+
+-- Parse: Amended Trade Type
+bme_meff_fulldepth_bmegate_v1_6.amended_trade_type.parse = TvbRange.string
 
 -- Display: Amended Trade Type
 bme_meff_fulldepth_bmegate_v1_6.amended_trade_type.labels = {
@@ -471,7 +486,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.amended_trade_type.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.amended_trade_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_meff_fulldepth_bmegate_v1_6.amended_trade_type.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.amended_trade_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.amended_trade_type, range, value, display)
@@ -485,6 +500,9 @@ bme_meff_fulldepth_bmegate_v1_6.ask_orders_1 = {}
 -- Size: Ask Orders 1
 bme_meff_fulldepth_bmegate_v1_6.ask_orders_1.size = 2
 
+-- Parse: Ask Orders 1
+bme_meff_fulldepth_bmegate_v1_6.ask_orders_1.parse = TvbRange.le_uint
+
 -- Display: Ask Orders 1
 bme_meff_fulldepth_bmegate_v1_6.ask_orders_1.display = function(value)
   return "Ask Orders 1: "..value
@@ -494,7 +512,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.ask_orders_1.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.ask_orders_1.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.ask_orders_1.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.ask_orders_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.ask_orders_1, range, value, display)
@@ -508,6 +526,9 @@ bme_meff_fulldepth_bmegate_v1_6.ask_orders_2 = {}
 -- Size: Ask Orders 2
 bme_meff_fulldepth_bmegate_v1_6.ask_orders_2.size = 2
 
+-- Parse: Ask Orders 2
+bme_meff_fulldepth_bmegate_v1_6.ask_orders_2.parse = TvbRange.le_uint
+
 -- Display: Ask Orders 2
 bme_meff_fulldepth_bmegate_v1_6.ask_orders_2.display = function(value)
   return "Ask Orders 2: "..value
@@ -517,7 +538,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.ask_orders_2.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.ask_orders_2.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.ask_orders_2.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.ask_orders_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.ask_orders_2, range, value, display)
@@ -531,6 +552,9 @@ bme_meff_fulldepth_bmegate_v1_6.ask_orders_3 = {}
 -- Size: Ask Orders 3
 bme_meff_fulldepth_bmegate_v1_6.ask_orders_3.size = 2
 
+-- Parse: Ask Orders 3
+bme_meff_fulldepth_bmegate_v1_6.ask_orders_3.parse = TvbRange.le_uint
+
 -- Display: Ask Orders 3
 bme_meff_fulldepth_bmegate_v1_6.ask_orders_3.display = function(value)
   return "Ask Orders 3: "..value
@@ -540,7 +564,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.ask_orders_3.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.ask_orders_3.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.ask_orders_3.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.ask_orders_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.ask_orders_3, range, value, display)
@@ -554,6 +578,9 @@ bme_meff_fulldepth_bmegate_v1_6.ask_orders_4 = {}
 -- Size: Ask Orders 4
 bme_meff_fulldepth_bmegate_v1_6.ask_orders_4.size = 2
 
+-- Parse: Ask Orders 4
+bme_meff_fulldepth_bmegate_v1_6.ask_orders_4.parse = TvbRange.le_uint
+
 -- Display: Ask Orders 4
 bme_meff_fulldepth_bmegate_v1_6.ask_orders_4.display = function(value)
   return "Ask Orders 4: "..value
@@ -563,7 +590,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.ask_orders_4.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.ask_orders_4.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.ask_orders_4.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.ask_orders_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.ask_orders_4, range, value, display)
@@ -577,6 +604,9 @@ bme_meff_fulldepth_bmegate_v1_6.ask_orders_5 = {}
 -- Size: Ask Orders 5
 bme_meff_fulldepth_bmegate_v1_6.ask_orders_5.size = 2
 
+-- Parse: Ask Orders 5
+bme_meff_fulldepth_bmegate_v1_6.ask_orders_5.parse = TvbRange.le_uint
+
 -- Display: Ask Orders 5
 bme_meff_fulldepth_bmegate_v1_6.ask_orders_5.display = function(value)
   return "Ask Orders 5: "..value
@@ -586,7 +616,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.ask_orders_5.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.ask_orders_5.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.ask_orders_5.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.ask_orders_5.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.ask_orders_5, range, value, display)
@@ -599,6 +629,9 @@ bme_meff_fulldepth_bmegate_v1_6.ask_px_1 = {}
 
 -- Size: Ask Px 1
 bme_meff_fulldepth_bmegate_v1_6.ask_px_1.size = 8
+
+-- Parse: Ask Px 1
+bme_meff_fulldepth_bmegate_v1_6.ask_px_1.parse = TvbRange.le_int64
 
 -- Display: Ask Px 1
 bme_meff_fulldepth_bmegate_v1_6.ask_px_1.display = function(raw, value)
@@ -624,7 +657,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.ask_px_1.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.ask_px_1.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.ask_px_1.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.ask_px_1.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.ask_px_1.display(raw, value, buffer, offset, packet, parent)
 
@@ -638,6 +671,9 @@ bme_meff_fulldepth_bmegate_v1_6.ask_px_2 = {}
 
 -- Size: Ask Px 2
 bme_meff_fulldepth_bmegate_v1_6.ask_px_2.size = 8
+
+-- Parse: Ask Px 2
+bme_meff_fulldepth_bmegate_v1_6.ask_px_2.parse = TvbRange.le_int64
 
 -- Display: Ask Px 2
 bme_meff_fulldepth_bmegate_v1_6.ask_px_2.display = function(raw, value)
@@ -663,7 +699,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.ask_px_2.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.ask_px_2.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.ask_px_2.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.ask_px_2.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.ask_px_2.display(raw, value, buffer, offset, packet, parent)
 
@@ -677,6 +713,9 @@ bme_meff_fulldepth_bmegate_v1_6.ask_px_3 = {}
 
 -- Size: Ask Px 3
 bme_meff_fulldepth_bmegate_v1_6.ask_px_3.size = 8
+
+-- Parse: Ask Px 3
+bme_meff_fulldepth_bmegate_v1_6.ask_px_3.parse = TvbRange.le_int64
 
 -- Display: Ask Px 3
 bme_meff_fulldepth_bmegate_v1_6.ask_px_3.display = function(raw, value)
@@ -702,7 +741,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.ask_px_3.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.ask_px_3.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.ask_px_3.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.ask_px_3.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.ask_px_3.display(raw, value, buffer, offset, packet, parent)
 
@@ -716,6 +755,9 @@ bme_meff_fulldepth_bmegate_v1_6.ask_px_4 = {}
 
 -- Size: Ask Px 4
 bme_meff_fulldepth_bmegate_v1_6.ask_px_4.size = 8
+
+-- Parse: Ask Px 4
+bme_meff_fulldepth_bmegate_v1_6.ask_px_4.parse = TvbRange.le_int64
 
 -- Display: Ask Px 4
 bme_meff_fulldepth_bmegate_v1_6.ask_px_4.display = function(raw, value)
@@ -741,7 +783,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.ask_px_4.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.ask_px_4.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.ask_px_4.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.ask_px_4.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.ask_px_4.display(raw, value, buffer, offset, packet, parent)
 
@@ -755,6 +797,9 @@ bme_meff_fulldepth_bmegate_v1_6.ask_px_5 = {}
 
 -- Size: Ask Px 5
 bme_meff_fulldepth_bmegate_v1_6.ask_px_5.size = 8
+
+-- Parse: Ask Px 5
+bme_meff_fulldepth_bmegate_v1_6.ask_px_5.parse = TvbRange.le_int64
 
 -- Display: Ask Px 5
 bme_meff_fulldepth_bmegate_v1_6.ask_px_5.display = function(raw, value)
@@ -780,7 +825,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.ask_px_5.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.ask_px_5.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.ask_px_5.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.ask_px_5.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.ask_px_5.display(raw, value, buffer, offset, packet, parent)
 
@@ -795,6 +840,9 @@ bme_meff_fulldepth_bmegate_v1_6.ask_size_1 = {}
 -- Size: Ask Size 1
 bme_meff_fulldepth_bmegate_v1_6.ask_size_1.size = 4
 
+-- Parse: Ask Size 1
+bme_meff_fulldepth_bmegate_v1_6.ask_size_1.parse = TvbRange.le_uint
+
 -- Display: Ask Size 1
 bme_meff_fulldepth_bmegate_v1_6.ask_size_1.display = function(value)
   return "Ask Size 1: "..value
@@ -804,7 +852,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.ask_size_1.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.ask_size_1.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.ask_size_1.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.ask_size_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.ask_size_1, range, value, display)
@@ -818,6 +866,9 @@ bme_meff_fulldepth_bmegate_v1_6.ask_size_2 = {}
 -- Size: Ask Size 2
 bme_meff_fulldepth_bmegate_v1_6.ask_size_2.size = 4
 
+-- Parse: Ask Size 2
+bme_meff_fulldepth_bmegate_v1_6.ask_size_2.parse = TvbRange.le_uint
+
 -- Display: Ask Size 2
 bme_meff_fulldepth_bmegate_v1_6.ask_size_2.display = function(value)
   return "Ask Size 2: "..value
@@ -827,7 +878,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.ask_size_2.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.ask_size_2.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.ask_size_2.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.ask_size_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.ask_size_2, range, value, display)
@@ -841,6 +892,9 @@ bme_meff_fulldepth_bmegate_v1_6.ask_size_3 = {}
 -- Size: Ask Size 3
 bme_meff_fulldepth_bmegate_v1_6.ask_size_3.size = 4
 
+-- Parse: Ask Size 3
+bme_meff_fulldepth_bmegate_v1_6.ask_size_3.parse = TvbRange.le_uint
+
 -- Display: Ask Size 3
 bme_meff_fulldepth_bmegate_v1_6.ask_size_3.display = function(value)
   return "Ask Size 3: "..value
@@ -850,7 +904,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.ask_size_3.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.ask_size_3.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.ask_size_3.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.ask_size_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.ask_size_3, range, value, display)
@@ -864,6 +918,9 @@ bme_meff_fulldepth_bmegate_v1_6.ask_size_4 = {}
 -- Size: Ask Size 4
 bme_meff_fulldepth_bmegate_v1_6.ask_size_4.size = 4
 
+-- Parse: Ask Size 4
+bme_meff_fulldepth_bmegate_v1_6.ask_size_4.parse = TvbRange.le_uint
+
 -- Display: Ask Size 4
 bme_meff_fulldepth_bmegate_v1_6.ask_size_4.display = function(value)
   return "Ask Size 4: "..value
@@ -873,7 +930,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.ask_size_4.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.ask_size_4.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.ask_size_4.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.ask_size_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.ask_size_4, range, value, display)
@@ -887,6 +944,9 @@ bme_meff_fulldepth_bmegate_v1_6.ask_size_5 = {}
 -- Size: Ask Size 5
 bme_meff_fulldepth_bmegate_v1_6.ask_size_5.size = 4
 
+-- Parse: Ask Size 5
+bme_meff_fulldepth_bmegate_v1_6.ask_size_5.parse = TvbRange.le_uint
+
 -- Display: Ask Size 5
 bme_meff_fulldepth_bmegate_v1_6.ask_size_5.display = function(value)
   return "Ask Size 5: "..value
@@ -896,7 +956,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.ask_size_5.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.ask_size_5.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.ask_size_5.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.ask_size_5.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.ask_size_5, range, value, display)
@@ -988,6 +1048,9 @@ bme_meff_fulldepth_bmegate_v1_6.benc_rfpt_flag = {}
 -- Size: Benc Rfpt Flag
 bme_meff_fulldepth_bmegate_v1_6.benc_rfpt_flag.size = 1
 
+-- Parse: Benc Rfpt Flag
+bme_meff_fulldepth_bmegate_v1_6.benc_rfpt_flag.parse = TvbRange.string
+
 -- Display: Benc Rfpt Flag
 bme_meff_fulldepth_bmegate_v1_6.benc_rfpt_flag.display = function(value)
   if value == " " then
@@ -1004,7 +1067,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.benc_rfpt_flag.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.benc_rfpt_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_meff_fulldepth_bmegate_v1_6.benc_rfpt_flag.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.benc_rfpt_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.benc_rfpt_flag, range, value, display)
@@ -1018,6 +1081,9 @@ bme_meff_fulldepth_bmegate_v1_6.bid_orders_1 = {}
 -- Size: Bid Orders 1
 bme_meff_fulldepth_bmegate_v1_6.bid_orders_1.size = 2
 
+-- Parse: Bid Orders 1
+bme_meff_fulldepth_bmegate_v1_6.bid_orders_1.parse = TvbRange.le_uint
+
 -- Display: Bid Orders 1
 bme_meff_fulldepth_bmegate_v1_6.bid_orders_1.display = function(value)
   return "Bid Orders 1: "..value
@@ -1027,7 +1093,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.bid_orders_1.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.bid_orders_1.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.bid_orders_1.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.bid_orders_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.bid_orders_1, range, value, display)
@@ -1041,6 +1107,9 @@ bme_meff_fulldepth_bmegate_v1_6.bid_orders_2 = {}
 -- Size: Bid Orders 2
 bme_meff_fulldepth_bmegate_v1_6.bid_orders_2.size = 2
 
+-- Parse: Bid Orders 2
+bme_meff_fulldepth_bmegate_v1_6.bid_orders_2.parse = TvbRange.le_uint
+
 -- Display: Bid Orders 2
 bme_meff_fulldepth_bmegate_v1_6.bid_orders_2.display = function(value)
   return "Bid Orders 2: "..value
@@ -1050,7 +1119,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.bid_orders_2.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.bid_orders_2.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.bid_orders_2.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.bid_orders_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.bid_orders_2, range, value, display)
@@ -1064,6 +1133,9 @@ bme_meff_fulldepth_bmegate_v1_6.bid_orders_3 = {}
 -- Size: Bid Orders 3
 bme_meff_fulldepth_bmegate_v1_6.bid_orders_3.size = 2
 
+-- Parse: Bid Orders 3
+bme_meff_fulldepth_bmegate_v1_6.bid_orders_3.parse = TvbRange.le_uint
+
 -- Display: Bid Orders 3
 bme_meff_fulldepth_bmegate_v1_6.bid_orders_3.display = function(value)
   return "Bid Orders 3: "..value
@@ -1073,7 +1145,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.bid_orders_3.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.bid_orders_3.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.bid_orders_3.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.bid_orders_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.bid_orders_3, range, value, display)
@@ -1087,6 +1159,9 @@ bme_meff_fulldepth_bmegate_v1_6.bid_orders_4 = {}
 -- Size: Bid Orders 4
 bme_meff_fulldepth_bmegate_v1_6.bid_orders_4.size = 2
 
+-- Parse: Bid Orders 4
+bme_meff_fulldepth_bmegate_v1_6.bid_orders_4.parse = TvbRange.le_uint
+
 -- Display: Bid Orders 4
 bme_meff_fulldepth_bmegate_v1_6.bid_orders_4.display = function(value)
   return "Bid Orders 4: "..value
@@ -1096,7 +1171,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.bid_orders_4.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.bid_orders_4.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.bid_orders_4.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.bid_orders_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.bid_orders_4, range, value, display)
@@ -1110,6 +1185,9 @@ bme_meff_fulldepth_bmegate_v1_6.bid_orders_5 = {}
 -- Size: Bid Orders 5
 bme_meff_fulldepth_bmegate_v1_6.bid_orders_5.size = 2
 
+-- Parse: Bid Orders 5
+bme_meff_fulldepth_bmegate_v1_6.bid_orders_5.parse = TvbRange.le_uint
+
 -- Display: Bid Orders 5
 bme_meff_fulldepth_bmegate_v1_6.bid_orders_5.display = function(value)
   return "Bid Orders 5: "..value
@@ -1119,7 +1197,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.bid_orders_5.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.bid_orders_5.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.bid_orders_5.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.bid_orders_5.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.bid_orders_5, range, value, display)
@@ -1132,6 +1210,9 @@ bme_meff_fulldepth_bmegate_v1_6.bid_px_1 = {}
 
 -- Size: Bid Px 1
 bme_meff_fulldepth_bmegate_v1_6.bid_px_1.size = 8
+
+-- Parse: Bid Px 1
+bme_meff_fulldepth_bmegate_v1_6.bid_px_1.parse = TvbRange.le_int64
 
 -- Display: Bid Px 1
 bme_meff_fulldepth_bmegate_v1_6.bid_px_1.display = function(raw, value)
@@ -1157,7 +1238,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.bid_px_1.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.bid_px_1.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.bid_px_1.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.bid_px_1.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.bid_px_1.display(raw, value, buffer, offset, packet, parent)
 
@@ -1171,6 +1252,9 @@ bme_meff_fulldepth_bmegate_v1_6.bid_px_2 = {}
 
 -- Size: Bid Px 2
 bme_meff_fulldepth_bmegate_v1_6.bid_px_2.size = 8
+
+-- Parse: Bid Px 2
+bme_meff_fulldepth_bmegate_v1_6.bid_px_2.parse = TvbRange.le_int64
 
 -- Display: Bid Px 2
 bme_meff_fulldepth_bmegate_v1_6.bid_px_2.display = function(raw, value)
@@ -1196,7 +1280,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.bid_px_2.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.bid_px_2.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.bid_px_2.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.bid_px_2.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.bid_px_2.display(raw, value, buffer, offset, packet, parent)
 
@@ -1210,6 +1294,9 @@ bme_meff_fulldepth_bmegate_v1_6.bid_px_3 = {}
 
 -- Size: Bid Px 3
 bme_meff_fulldepth_bmegate_v1_6.bid_px_3.size = 8
+
+-- Parse: Bid Px 3
+bme_meff_fulldepth_bmegate_v1_6.bid_px_3.parse = TvbRange.le_int64
 
 -- Display: Bid Px 3
 bme_meff_fulldepth_bmegate_v1_6.bid_px_3.display = function(raw, value)
@@ -1235,7 +1322,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.bid_px_3.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.bid_px_3.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.bid_px_3.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.bid_px_3.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.bid_px_3.display(raw, value, buffer, offset, packet, parent)
 
@@ -1249,6 +1336,9 @@ bme_meff_fulldepth_bmegate_v1_6.bid_px_4 = {}
 
 -- Size: Bid Px 4
 bme_meff_fulldepth_bmegate_v1_6.bid_px_4.size = 8
+
+-- Parse: Bid Px 4
+bme_meff_fulldepth_bmegate_v1_6.bid_px_4.parse = TvbRange.le_int64
 
 -- Display: Bid Px 4
 bme_meff_fulldepth_bmegate_v1_6.bid_px_4.display = function(raw, value)
@@ -1274,7 +1364,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.bid_px_4.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.bid_px_4.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.bid_px_4.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.bid_px_4.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.bid_px_4.display(raw, value, buffer, offset, packet, parent)
 
@@ -1288,6 +1378,9 @@ bme_meff_fulldepth_bmegate_v1_6.bid_px_5 = {}
 
 -- Size: Bid Px 5
 bme_meff_fulldepth_bmegate_v1_6.bid_px_5.size = 8
+
+-- Parse: Bid Px 5
+bme_meff_fulldepth_bmegate_v1_6.bid_px_5.parse = TvbRange.le_int64
 
 -- Display: Bid Px 5
 bme_meff_fulldepth_bmegate_v1_6.bid_px_5.display = function(raw, value)
@@ -1313,7 +1406,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.bid_px_5.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.bid_px_5.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.bid_px_5.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.bid_px_5.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.bid_px_5.display(raw, value, buffer, offset, packet, parent)
 
@@ -1328,6 +1421,9 @@ bme_meff_fulldepth_bmegate_v1_6.bid_size_1 = {}
 -- Size: Bid Size 1
 bme_meff_fulldepth_bmegate_v1_6.bid_size_1.size = 4
 
+-- Parse: Bid Size 1
+bme_meff_fulldepth_bmegate_v1_6.bid_size_1.parse = TvbRange.le_uint
+
 -- Display: Bid Size 1
 bme_meff_fulldepth_bmegate_v1_6.bid_size_1.display = function(value)
   return "Bid Size 1: "..value
@@ -1337,7 +1433,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.bid_size_1.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.bid_size_1.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.bid_size_1.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.bid_size_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.bid_size_1, range, value, display)
@@ -1351,6 +1447,9 @@ bme_meff_fulldepth_bmegate_v1_6.bid_size_2 = {}
 -- Size: Bid Size 2
 bme_meff_fulldepth_bmegate_v1_6.bid_size_2.size = 4
 
+-- Parse: Bid Size 2
+bme_meff_fulldepth_bmegate_v1_6.bid_size_2.parse = TvbRange.le_uint
+
 -- Display: Bid Size 2
 bme_meff_fulldepth_bmegate_v1_6.bid_size_2.display = function(value)
   return "Bid Size 2: "..value
@@ -1360,7 +1459,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.bid_size_2.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.bid_size_2.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.bid_size_2.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.bid_size_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.bid_size_2, range, value, display)
@@ -1374,6 +1473,9 @@ bme_meff_fulldepth_bmegate_v1_6.bid_size_3 = {}
 -- Size: Bid Size 3
 bme_meff_fulldepth_bmegate_v1_6.bid_size_3.size = 4
 
+-- Parse: Bid Size 3
+bme_meff_fulldepth_bmegate_v1_6.bid_size_3.parse = TvbRange.le_uint
+
 -- Display: Bid Size 3
 bme_meff_fulldepth_bmegate_v1_6.bid_size_3.display = function(value)
   return "Bid Size 3: "..value
@@ -1383,7 +1485,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.bid_size_3.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.bid_size_3.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.bid_size_3.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.bid_size_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.bid_size_3, range, value, display)
@@ -1397,6 +1499,9 @@ bme_meff_fulldepth_bmegate_v1_6.bid_size_4 = {}
 -- Size: Bid Size 4
 bme_meff_fulldepth_bmegate_v1_6.bid_size_4.size = 4
 
+-- Parse: Bid Size 4
+bme_meff_fulldepth_bmegate_v1_6.bid_size_4.parse = TvbRange.le_uint
+
 -- Display: Bid Size 4
 bme_meff_fulldepth_bmegate_v1_6.bid_size_4.display = function(value)
   return "Bid Size 4: "..value
@@ -1406,7 +1511,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.bid_size_4.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.bid_size_4.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.bid_size_4.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.bid_size_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.bid_size_4, range, value, display)
@@ -1420,6 +1525,9 @@ bme_meff_fulldepth_bmegate_v1_6.bid_size_5 = {}
 -- Size: Bid Size 5
 bme_meff_fulldepth_bmegate_v1_6.bid_size_5.size = 4
 
+-- Parse: Bid Size 5
+bme_meff_fulldepth_bmegate_v1_6.bid_size_5.parse = TvbRange.le_uint
+
 -- Display: Bid Size 5
 bme_meff_fulldepth_bmegate_v1_6.bid_size_5.display = function(value)
   return "Bid Size 5: "..value
@@ -1429,7 +1537,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.bid_size_5.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.bid_size_5.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.bid_size_5.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.bid_size_5.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.bid_size_5, range, value, display)
@@ -1443,6 +1551,9 @@ bme_meff_fulldepth_bmegate_v1_6.buy_rf_qs_number = {}
 -- Size: Buy Rf Qs Number
 bme_meff_fulldepth_bmegate_v1_6.buy_rf_qs_number.size = 2
 
+-- Parse: Buy Rf Qs Number
+bme_meff_fulldepth_bmegate_v1_6.buy_rf_qs_number.parse = TvbRange.le_uint
+
 -- Display: Buy Rf Qs Number
 bme_meff_fulldepth_bmegate_v1_6.buy_rf_qs_number.display = function(value)
   return "Buy Rf Qs Number: "..value
@@ -1452,7 +1563,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.buy_rf_qs_number.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.buy_rf_qs_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.buy_rf_qs_number.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.buy_rf_qs_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.buy_rf_qs_number, range, value, display)
@@ -1545,6 +1656,9 @@ bme_meff_fulldepth_bmegate_v1_6.commodity_derivative_indicator = {}
 -- Size: Commodity Derivative Indicator
 bme_meff_fulldepth_bmegate_v1_6.commodity_derivative_indicator.size = 1
 
+-- Parse: Commodity Derivative Indicator
+bme_meff_fulldepth_bmegate_v1_6.commodity_derivative_indicator.parse = TvbRange.string
+
 -- Display: Commodity Derivative Indicator
 bme_meff_fulldepth_bmegate_v1_6.commodity_derivative_indicator.labels = {
   ["S"] = "Commodity Derivative Indicator: Commodity Derivative (S)",
@@ -1560,7 +1674,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.commodity_derivative_indicator.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.commodity_derivative_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_meff_fulldepth_bmegate_v1_6.commodity_derivative_indicator.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.commodity_derivative_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.commodity_derivative_indicator, range, value, display)
@@ -1573,6 +1687,9 @@ bme_meff_fulldepth_bmegate_v1_6.contract_multiplier = {}
 
 -- Size: Contract Multiplier
 bme_meff_fulldepth_bmegate_v1_6.contract_multiplier.size = 8
+
+-- Parse: Contract Multiplier
+bme_meff_fulldepth_bmegate_v1_6.contract_multiplier.parse = TvbRange.le_int64
 
 -- Display: Contract Multiplier
 bme_meff_fulldepth_bmegate_v1_6.contract_multiplier.display = function(value)
@@ -1588,7 +1705,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.contract_multiplier.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.contract_multiplier.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.contract_multiplier.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.contract_multiplier.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.contract_multiplier.display(value, buffer, offset, packet, parent)
 
@@ -1642,6 +1759,9 @@ bme_meff_fulldepth_bmegate_v1_6.data_code = {}
 -- Size: Data Code
 bme_meff_fulldepth_bmegate_v1_6.data_code.size = 1
 
+-- Parse: Data Code
+bme_meff_fulldepth_bmegate_v1_6.data_code.parse = TvbRange.string
+
 -- Display: Data Code
 bme_meff_fulldepth_bmegate_v1_6.data_code.labels = {
   ["D"] = "Data Code: Average Price (D)",
@@ -1677,7 +1797,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.data_code.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.data_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_meff_fulldepth_bmegate_v1_6.data_code.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.data_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.data_code, range, value, display)
@@ -1691,6 +1811,9 @@ bme_meff_fulldepth_bmegate_v1_6.data_count = {}
 -- Size: Data Count
 bme_meff_fulldepth_bmegate_v1_6.data_count.size = 1
 
+-- Parse: Data Count
+bme_meff_fulldepth_bmegate_v1_6.data_count.parse = TvbRange.uint
+
 -- Display: Data Count
 bme_meff_fulldepth_bmegate_v1_6.data_count.display = function(value)
   return "Data Count: "..value
@@ -1700,7 +1823,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.data_count.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.data_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.data_count.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.data_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.data_count, range, value, display)
@@ -1714,6 +1837,9 @@ bme_meff_fulldepth_bmegate_v1_6.data_value = {}
 -- Size: Data Value
 bme_meff_fulldepth_bmegate_v1_6.data_value.size = 8
 
+-- Parse: Data Value
+bme_meff_fulldepth_bmegate_v1_6.data_value.parse = TvbRange.le_int64
+
 -- Display: Data Value
 bme_meff_fulldepth_bmegate_v1_6.data_value.display = function(value)
   return "Data Value: "..value
@@ -1723,7 +1849,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.data_value.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.data_value.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = bme_meff_fulldepth_bmegate_v1_6.data_value.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.data_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.data_value, range, value, display)
@@ -1736,6 +1862,9 @@ bme_meff_fulldepth_bmegate_v1_6.deferral_waiver = {}
 
 -- Size: Deferral Waiver
 bme_meff_fulldepth_bmegate_v1_6.deferral_waiver.size = 1
+
+-- Parse: Deferral Waiver
+bme_meff_fulldepth_bmegate_v1_6.deferral_waiver.parse = TvbRange.string
 
 -- Display: Deferral Waiver
 bme_meff_fulldepth_bmegate_v1_6.deferral_waiver.display = function(value)
@@ -1759,7 +1888,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.deferral_waiver.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.deferral_waiver.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_meff_fulldepth_bmegate_v1_6.deferral_waiver.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.deferral_waiver.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.deferral_waiver, range, value, display)
@@ -1772,6 +1901,9 @@ bme_meff_fulldepth_bmegate_v1_6.designation = {}
 
 -- Size: Designation
 bme_meff_fulldepth_bmegate_v1_6.designation.size = 1
+
+-- Parse: Designation
+bme_meff_fulldepth_bmegate_v1_6.designation.parse = TvbRange.string
 
 -- Display: Designation
 bme_meff_fulldepth_bmegate_v1_6.designation.labels = {
@@ -1794,7 +1926,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.designation.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.designation.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_meff_fulldepth_bmegate_v1_6.designation.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.designation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.designation, range, value, display)
@@ -1808,6 +1940,9 @@ bme_meff_fulldepth_bmegate_v1_6.display_qty = {}
 -- Size: Display Qty
 bme_meff_fulldepth_bmegate_v1_6.display_qty.size = 4
 
+-- Parse: Display Qty
+bme_meff_fulldepth_bmegate_v1_6.display_qty.parse = TvbRange.le_uint
+
 -- Display: Display Qty
 bme_meff_fulldepth_bmegate_v1_6.display_qty.display = function(value)
   return "Display Qty: "..value
@@ -1817,7 +1952,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.display_qty.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.display_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.display_qty.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.display_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.display_qty, range, value, display)
@@ -1831,6 +1966,9 @@ bme_meff_fulldepth_bmegate_v1_6.display_qty_2 = {}
 -- Size: Display Qty 2
 bme_meff_fulldepth_bmegate_v1_6.display_qty_2.size = 4
 
+-- Parse: Display Qty 2
+bme_meff_fulldepth_bmegate_v1_6.display_qty_2.parse = TvbRange.le_uint
+
 -- Display: Display Qty 2
 bme_meff_fulldepth_bmegate_v1_6.display_qty_2.display = function(value)
   return "Display Qty 2: "..value
@@ -1840,7 +1978,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.display_qty_2.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.display_qty_2.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.display_qty_2.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.display_qty_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.display_qty_2, range, value, display)
@@ -1893,6 +2031,9 @@ bme_meff_fulldepth_bmegate_v1_6.entry_date = {}
 -- Size: Entry Date
 bme_meff_fulldepth_bmegate_v1_6.entry_date.size = 4
 
+-- Parse: Entry Date
+bme_meff_fulldepth_bmegate_v1_6.entry_date.parse = TvbRange.le_int
+
 -- Display: Entry Date
 bme_meff_fulldepth_bmegate_v1_6.entry_date.display = function(value)
   return string.format("Entry Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -1902,7 +2043,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.entry_date.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.entry_date.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = bme_meff_fulldepth_bmegate_v1_6.entry_date.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.entry_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.entry_date, range, value, display)
@@ -1916,6 +2057,9 @@ bme_meff_fulldepth_bmegate_v1_6.entry_date_2 = {}
 -- Size: Entry Date 2
 bme_meff_fulldepth_bmegate_v1_6.entry_date_2.size = 4
 
+-- Parse: Entry Date 2
+bme_meff_fulldepth_bmegate_v1_6.entry_date_2.parse = TvbRange.le_int
+
 -- Display: Entry Date 2
 bme_meff_fulldepth_bmegate_v1_6.entry_date_2.display = function(value)
   return string.format("Entry Date 2: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -1925,7 +2069,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.entry_date_2.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.entry_date_2.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = bme_meff_fulldepth_bmegate_v1_6.entry_date_2.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.entry_date_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.entry_date_2, range, value, display)
@@ -1978,6 +2122,9 @@ bme_meff_fulldepth_bmegate_v1_6.exec_ref_id = {}
 -- Size: Exec Ref Id
 bme_meff_fulldepth_bmegate_v1_6.exec_ref_id.size = 4
 
+-- Parse: Exec Ref Id
+bme_meff_fulldepth_bmegate_v1_6.exec_ref_id.parse = TvbRange.le_uint
+
 -- Display: Exec Ref Id
 bme_meff_fulldepth_bmegate_v1_6.exec_ref_id.display = function(value)
   return "Exec Ref Id: "..value
@@ -1987,7 +2134,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.exec_ref_id.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.exec_ref_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.exec_ref_id.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.exec_ref_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.exec_ref_id, range, value, display)
@@ -2000,6 +2147,9 @@ bme_meff_fulldepth_bmegate_v1_6.exercise_style = {}
 
 -- Size: Exercise Style
 bme_meff_fulldepth_bmegate_v1_6.exercise_style.size = 1
+
+-- Parse: Exercise Style
+bme_meff_fulldepth_bmegate_v1_6.exercise_style.parse = TvbRange.string
 
 -- Display: Exercise Style
 bme_meff_fulldepth_bmegate_v1_6.exercise_style.labels = {
@@ -2016,7 +2166,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.exercise_style.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.exercise_style.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_meff_fulldepth_bmegate_v1_6.exercise_style.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.exercise_style.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.exercise_style, range, value, display)
@@ -2030,6 +2180,9 @@ bme_meff_fulldepth_bmegate_v1_6.expected_sequence_number = {}
 -- Size: Expected Sequence Number
 bme_meff_fulldepth_bmegate_v1_6.expected_sequence_number.size = 4
 
+-- Parse: Expected Sequence Number
+bme_meff_fulldepth_bmegate_v1_6.expected_sequence_number.parse = TvbRange.le_uint
+
 -- Display: Expected Sequence Number
 bme_meff_fulldepth_bmegate_v1_6.expected_sequence_number.display = function(value)
   return "Expected Sequence Number: "..value
@@ -2039,7 +2192,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.expected_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.expected_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.expected_sequence_number.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.expected_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.expected_sequence_number, range, value, display)
@@ -2177,6 +2330,9 @@ bme_meff_fulldepth_bmegate_v1_6.flexible_indicator = {}
 -- Size: Flexible Indicator
 bme_meff_fulldepth_bmegate_v1_6.flexible_indicator.size = 1
 
+-- Parse: Flexible Indicator
+bme_meff_fulldepth_bmegate_v1_6.flexible_indicator.parse = TvbRange.string
+
 -- Display: Flexible Indicator
 bme_meff_fulldepth_bmegate_v1_6.flexible_indicator.labels = {
   ["Y"] = "Flexible Indicator: Flexible (Y)",
@@ -2191,7 +2347,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.flexible_indicator.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.flexible_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_meff_fulldepth_bmegate_v1_6.flexible_indicator.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.flexible_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.flexible_indicator, range, value, display)
@@ -2244,6 +2400,9 @@ bme_meff_fulldepth_bmegate_v1_6.gross_trade_amt = {}
 -- Size: Gross Trade Amt
 bme_meff_fulldepth_bmegate_v1_6.gross_trade_amt.size = 8
 
+-- Parse: Gross Trade Amt
+bme_meff_fulldepth_bmegate_v1_6.gross_trade_amt.parse = TvbRange.le_int64
+
 -- Display: Gross Trade Amt
 bme_meff_fulldepth_bmegate_v1_6.gross_trade_amt.display = function(value)
   return "Gross Trade Amt: "..value
@@ -2258,7 +2417,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.gross_trade_amt.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.gross_trade_amt.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.gross_trade_amt.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.gross_trade_amt.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.gross_trade_amt.display(value, buffer, offset, packet, parent)
 
@@ -2273,6 +2432,9 @@ bme_meff_fulldepth_bmegate_v1_6.heart_bt_int = {}
 -- Size: Heart Bt Int
 bme_meff_fulldepth_bmegate_v1_6.heart_bt_int.size = 1
 
+-- Parse: Heart Bt Int
+bme_meff_fulldepth_bmegate_v1_6.heart_bt_int.parse = TvbRange.uint
+
 -- Display: Heart Bt Int
 bme_meff_fulldepth_bmegate_v1_6.heart_bt_int.display = function(value)
   return "Heart Bt Int: "..value
@@ -2282,7 +2444,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.heart_bt_int.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.heart_bt_int.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.heart_bt_int.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.heart_bt_int.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.heart_bt_int, range, value, display)
@@ -2295,6 +2457,9 @@ bme_meff_fulldepth_bmegate_v1_6.high_limit_price = {}
 
 -- Size: High Limit Price
 bme_meff_fulldepth_bmegate_v1_6.high_limit_price.size = 8
+
+-- Parse: High Limit Price
+bme_meff_fulldepth_bmegate_v1_6.high_limit_price.parse = TvbRange.le_int64
 
 -- Display: High Limit Price
 bme_meff_fulldepth_bmegate_v1_6.high_limit_price.display = function(value)
@@ -2310,7 +2475,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.high_limit_price.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.high_limit_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.high_limit_price.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.high_limit_price.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.high_limit_price.display(value, buffer, offset, packet, parent)
 
@@ -2324,6 +2489,9 @@ bme_meff_fulldepth_bmegate_v1_6.ioi_price = {}
 
 -- Size: Ioi Price
 bme_meff_fulldepth_bmegate_v1_6.ioi_price.size = 8
+
+-- Parse: Ioi Price
+bme_meff_fulldepth_bmegate_v1_6.ioi_price.parse = TvbRange.le_int64
 
 -- Display: Ioi Price
 bme_meff_fulldepth_bmegate_v1_6.ioi_price.display = function(value)
@@ -2339,7 +2507,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.ioi_price.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.ioi_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.ioi_price.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.ioi_price.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.ioi_price.display(value, buffer, offset, packet, parent)
 
@@ -2353,6 +2521,9 @@ bme_meff_fulldepth_bmegate_v1_6.ioi_qlty_ind = {}
 
 -- Size: Ioi Qlty Ind
 bme_meff_fulldepth_bmegate_v1_6.ioi_qlty_ind.size = 1
+
+-- Parse: Ioi Qlty Ind
+bme_meff_fulldepth_bmegate_v1_6.ioi_qlty_ind.parse = TvbRange.string
 
 -- Display: Ioi Qlty Ind
 bme_meff_fulldepth_bmegate_v1_6.ioi_qlty_ind.labels = {
@@ -2368,7 +2539,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.ioi_qlty_ind.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.ioi_qlty_ind.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_meff_fulldepth_bmegate_v1_6.ioi_qlty_ind.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.ioi_qlty_ind.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.ioi_qlty_ind, range, value, display)
@@ -2382,6 +2553,9 @@ bme_meff_fulldepth_bmegate_v1_6.ioi_qty = {}
 -- Size: Ioi Qty
 bme_meff_fulldepth_bmegate_v1_6.ioi_qty.size = 4
 
+-- Parse: Ioi Qty
+bme_meff_fulldepth_bmegate_v1_6.ioi_qty.parse = TvbRange.le_uint
+
 -- Display: Ioi Qty
 bme_meff_fulldepth_bmegate_v1_6.ioi_qty.display = function(value)
   return "Ioi Qty: "..value
@@ -2391,7 +2565,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.ioi_qty.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.ioi_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.ioi_qty.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.ioi_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.ioi_qty, range, value, display)
@@ -2404,6 +2578,9 @@ bme_meff_fulldepth_bmegate_v1_6.ioi_trans_type = {}
 
 -- Size: Ioi Trans Type
 bme_meff_fulldepth_bmegate_v1_6.ioi_trans_type.size = 1
+
+-- Parse: Ioi Trans Type
+bme_meff_fulldepth_bmegate_v1_6.ioi_trans_type.parse = TvbRange.string
 
 -- Display: Ioi Trans Type
 bme_meff_fulldepth_bmegate_v1_6.ioi_trans_type.labels = {
@@ -2420,7 +2597,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.ioi_trans_type.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.ioi_trans_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_meff_fulldepth_bmegate_v1_6.ioi_trans_type.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.ioi_trans_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.ioi_trans_type, range, value, display)
@@ -2434,6 +2611,9 @@ bme_meff_fulldepth_bmegate_v1_6.ioiid = {}
 -- Size: Ioiid
 bme_meff_fulldepth_bmegate_v1_6.ioiid.size = 4
 
+-- Parse: Ioiid
+bme_meff_fulldepth_bmegate_v1_6.ioiid.parse = TvbRange.le_uint
+
 -- Display: Ioiid
 bme_meff_fulldepth_bmegate_v1_6.ioiid.display = function(value)
   return "Ioiid: "..value
@@ -2443,7 +2623,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.ioiid.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.ioiid.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.ioiid.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.ioiid.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.ioiid, range, value, display)
@@ -2457,6 +2637,9 @@ bme_meff_fulldepth_bmegate_v1_6.issue_date = {}
 -- Size: Issue Date
 bme_meff_fulldepth_bmegate_v1_6.issue_date.size = 4
 
+-- Parse: Issue Date
+bme_meff_fulldepth_bmegate_v1_6.issue_date.parse = TvbRange.le_int
+
 -- Display: Issue Date
 bme_meff_fulldepth_bmegate_v1_6.issue_date.display = function(value)
   return string.format("Issue Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -2466,7 +2649,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.issue_date.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.issue_date.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = bme_meff_fulldepth_bmegate_v1_6.issue_date.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.issue_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.issue_date, range, value, display)
@@ -2519,6 +2702,9 @@ bme_meff_fulldepth_bmegate_v1_6.last_change_flag = {}
 -- Size: Last Change Flag
 bme_meff_fulldepth_bmegate_v1_6.last_change_flag.size = 1
 
+-- Parse: Last Change Flag
+bme_meff_fulldepth_bmegate_v1_6.last_change_flag.parse = TvbRange.uint
+
 -- Display: Last Change Flag
 bme_meff_fulldepth_bmegate_v1_6.last_change_flag.display = function(value)
   if value == 0 then
@@ -2538,7 +2724,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.last_change_flag.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.last_change_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.last_change_flag.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.last_change_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.last_change_flag, range, value, display)
@@ -2551,6 +2737,9 @@ bme_meff_fulldepth_bmegate_v1_6.last_px = {}
 
 -- Size: Last Px
 bme_meff_fulldepth_bmegate_v1_6.last_px.size = 8
+
+-- Parse: Last Px
+bme_meff_fulldepth_bmegate_v1_6.last_px.parse = TvbRange.le_int64
 
 -- Display: Last Px
 bme_meff_fulldepth_bmegate_v1_6.last_px.display = function(value)
@@ -2566,7 +2755,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.last_px.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.last_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.last_px.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.last_px.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.last_px.display(value, buffer, offset, packet, parent)
 
@@ -2581,6 +2770,9 @@ bme_meff_fulldepth_bmegate_v1_6.last_qty = {}
 -- Size: Last Qty
 bme_meff_fulldepth_bmegate_v1_6.last_qty.size = 4
 
+-- Parse: Last Qty
+bme_meff_fulldepth_bmegate_v1_6.last_qty.parse = TvbRange.le_uint
+
 -- Display: Last Qty
 bme_meff_fulldepth_bmegate_v1_6.last_qty.display = function(value)
   return "Last Qty: "..value
@@ -2590,7 +2782,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.last_qty.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.last_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.last_qty.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.last_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.last_qty, range, value, display)
@@ -2604,6 +2796,9 @@ bme_meff_fulldepth_bmegate_v1_6.last_trading_day = {}
 -- Size: Last Trading Day
 bme_meff_fulldepth_bmegate_v1_6.last_trading_day.size = 4
 
+-- Parse: Last Trading Day
+bme_meff_fulldepth_bmegate_v1_6.last_trading_day.parse = TvbRange.le_int
+
 -- Display: Last Trading Day
 bme_meff_fulldepth_bmegate_v1_6.last_trading_day.display = function(value)
   return string.format("Last Trading Day: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -2613,7 +2808,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.last_trading_day.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.last_trading_day.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = bme_meff_fulldepth_bmegate_v1_6.last_trading_day.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.last_trading_day.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.last_trading_day, range, value, display)
@@ -2626,6 +2821,9 @@ bme_meff_fulldepth_bmegate_v1_6.leg_price_1 = {}
 
 -- Size: Leg Price 1
 bme_meff_fulldepth_bmegate_v1_6.leg_price_1.size = 8
+
+-- Parse: Leg Price 1
+bme_meff_fulldepth_bmegate_v1_6.leg_price_1.parse = TvbRange.le_int64
 
 -- Display: Leg Price 1
 bme_meff_fulldepth_bmegate_v1_6.leg_price_1.display = function(value)
@@ -2641,7 +2839,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.leg_price_1.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.leg_price_1.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.leg_price_1.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.leg_price_1.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.leg_price_1.display(value, buffer, offset, packet, parent)
 
@@ -2655,6 +2853,9 @@ bme_meff_fulldepth_bmegate_v1_6.leg_price_2 = {}
 
 -- Size: Leg Price 2
 bme_meff_fulldepth_bmegate_v1_6.leg_price_2.size = 8
+
+-- Parse: Leg Price 2
+bme_meff_fulldepth_bmegate_v1_6.leg_price_2.parse = TvbRange.le_int64
 
 -- Display: Leg Price 2
 bme_meff_fulldepth_bmegate_v1_6.leg_price_2.display = function(value)
@@ -2670,7 +2871,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.leg_price_2.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.leg_price_2.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.leg_price_2.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.leg_price_2.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.leg_price_2.display(value, buffer, offset, packet, parent)
 
@@ -2684,6 +2885,9 @@ bme_meff_fulldepth_bmegate_v1_6.leg_price_3 = {}
 
 -- Size: Leg Price 3
 bme_meff_fulldepth_bmegate_v1_6.leg_price_3.size = 8
+
+-- Parse: Leg Price 3
+bme_meff_fulldepth_bmegate_v1_6.leg_price_3.parse = TvbRange.le_int64
 
 -- Display: Leg Price 3
 bme_meff_fulldepth_bmegate_v1_6.leg_price_3.display = function(value)
@@ -2699,7 +2903,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.leg_price_3.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.leg_price_3.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.leg_price_3.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.leg_price_3.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.leg_price_3.display(value, buffer, offset, packet, parent)
 
@@ -2713,6 +2917,9 @@ bme_meff_fulldepth_bmegate_v1_6.leg_price_4 = {}
 
 -- Size: Leg Price 4
 bme_meff_fulldepth_bmegate_v1_6.leg_price_4.size = 8
+
+-- Parse: Leg Price 4
+bme_meff_fulldepth_bmegate_v1_6.leg_price_4.parse = TvbRange.le_int64
 
 -- Display: Leg Price 4
 bme_meff_fulldepth_bmegate_v1_6.leg_price_4.display = function(value)
@@ -2728,7 +2935,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.leg_price_4.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.leg_price_4.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.leg_price_4.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.leg_price_4.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.leg_price_4.display(value, buffer, offset, packet, parent)
 
@@ -2742,6 +2949,9 @@ bme_meff_fulldepth_bmegate_v1_6.leg_price_5 = {}
 
 -- Size: Leg Price 5
 bme_meff_fulldepth_bmegate_v1_6.leg_price_5.size = 8
+
+-- Parse: Leg Price 5
+bme_meff_fulldepth_bmegate_v1_6.leg_price_5.parse = TvbRange.le_int64
 
 -- Display: Leg Price 5
 bme_meff_fulldepth_bmegate_v1_6.leg_price_5.display = function(value)
@@ -2757,7 +2967,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.leg_price_5.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.leg_price_5.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.leg_price_5.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.leg_price_5.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.leg_price_5.display(value, buffer, offset, packet, parent)
 
@@ -2772,6 +2982,9 @@ bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_1 = {}
 -- Size: Leg Ratio Qty 1
 bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_1.size = 4
 
+-- Parse: Leg Ratio Qty 1
+bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_1.parse = TvbRange.le_uint
+
 -- Display: Leg Ratio Qty 1
 bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_1.display = function(value)
   return "Leg Ratio Qty 1: "..value
@@ -2781,7 +2994,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_1.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_1.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_1.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.leg_ratio_qty_1, range, value, display)
@@ -2795,6 +3008,9 @@ bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_2 = {}
 -- Size: Leg Ratio Qty 2
 bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_2.size = 4
 
+-- Parse: Leg Ratio Qty 2
+bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_2.parse = TvbRange.le_uint
+
 -- Display: Leg Ratio Qty 2
 bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_2.display = function(value)
   return "Leg Ratio Qty 2: "..value
@@ -2804,7 +3020,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_2.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_2.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_2.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.leg_ratio_qty_2, range, value, display)
@@ -2818,6 +3034,9 @@ bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_3 = {}
 -- Size: Leg Ratio Qty 3
 bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_3.size = 4
 
+-- Parse: Leg Ratio Qty 3
+bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_3.parse = TvbRange.le_uint
+
 -- Display: Leg Ratio Qty 3
 bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_3.display = function(value)
   return "Leg Ratio Qty 3: "..value
@@ -2827,7 +3046,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_3.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_3.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_3.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.leg_ratio_qty_3, range, value, display)
@@ -2841,6 +3060,9 @@ bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_4 = {}
 -- Size: Leg Ratio Qty 4
 bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_4.size = 4
 
+-- Parse: Leg Ratio Qty 4
+bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_4.parse = TvbRange.le_uint
+
 -- Display: Leg Ratio Qty 4
 bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_4.display = function(value)
   return "Leg Ratio Qty 4: "..value
@@ -2850,7 +3072,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_4.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_4.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_4.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.leg_ratio_qty_4, range, value, display)
@@ -2864,6 +3086,9 @@ bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_5 = {}
 -- Size: Leg Ratio Qty 5
 bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_5.size = 4
 
+-- Parse: Leg Ratio Qty 5
+bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_5.parse = TvbRange.le_uint
+
 -- Display: Leg Ratio Qty 5
 bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_5.display = function(value)
   return "Leg Ratio Qty 5: "..value
@@ -2873,7 +3098,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_5.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_5.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_5.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.leg_ratio_qty_5.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.leg_ratio_qty_5, range, value, display)
@@ -2886,6 +3111,9 @@ bme_meff_fulldepth_bmegate_v1_6.leg_side_1 = {}
 
 -- Size: Leg Side 1
 bme_meff_fulldepth_bmegate_v1_6.leg_side_1.size = 1
+
+-- Parse: Leg Side 1
+bme_meff_fulldepth_bmegate_v1_6.leg_side_1.parse = TvbRange.string
 
 -- Display: Leg Side 1
 bme_meff_fulldepth_bmegate_v1_6.leg_side_1.labels = {
@@ -2901,7 +3129,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.leg_side_1.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.leg_side_1.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_meff_fulldepth_bmegate_v1_6.leg_side_1.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.leg_side_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.leg_side_1, range, value, display)
@@ -2914,6 +3142,9 @@ bme_meff_fulldepth_bmegate_v1_6.leg_side_2 = {}
 
 -- Size: Leg Side 2
 bme_meff_fulldepth_bmegate_v1_6.leg_side_2.size = 1
+
+-- Parse: Leg Side 2
+bme_meff_fulldepth_bmegate_v1_6.leg_side_2.parse = TvbRange.string
 
 -- Display: Leg Side 2
 bme_meff_fulldepth_bmegate_v1_6.leg_side_2.labels = {
@@ -2929,7 +3160,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.leg_side_2.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.leg_side_2.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_meff_fulldepth_bmegate_v1_6.leg_side_2.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.leg_side_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.leg_side_2, range, value, display)
@@ -2942,6 +3173,9 @@ bme_meff_fulldepth_bmegate_v1_6.leg_side_3 = {}
 
 -- Size: Leg Side 3
 bme_meff_fulldepth_bmegate_v1_6.leg_side_3.size = 1
+
+-- Parse: Leg Side 3
+bme_meff_fulldepth_bmegate_v1_6.leg_side_3.parse = TvbRange.string
 
 -- Display: Leg Side 3
 bme_meff_fulldepth_bmegate_v1_6.leg_side_3.labels = {
@@ -2957,7 +3191,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.leg_side_3.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.leg_side_3.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_meff_fulldepth_bmegate_v1_6.leg_side_3.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.leg_side_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.leg_side_3, range, value, display)
@@ -2970,6 +3204,9 @@ bme_meff_fulldepth_bmegate_v1_6.leg_side_4 = {}
 
 -- Size: Leg Side 4
 bme_meff_fulldepth_bmegate_v1_6.leg_side_4.size = 1
+
+-- Parse: Leg Side 4
+bme_meff_fulldepth_bmegate_v1_6.leg_side_4.parse = TvbRange.string
 
 -- Display: Leg Side 4
 bme_meff_fulldepth_bmegate_v1_6.leg_side_4.labels = {
@@ -2985,7 +3222,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.leg_side_4.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.leg_side_4.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_meff_fulldepth_bmegate_v1_6.leg_side_4.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.leg_side_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.leg_side_4, range, value, display)
@@ -2998,6 +3235,9 @@ bme_meff_fulldepth_bmegate_v1_6.leg_side_5 = {}
 
 -- Size: Leg Side 5
 bme_meff_fulldepth_bmegate_v1_6.leg_side_5.size = 1
+
+-- Parse: Leg Side 5
+bme_meff_fulldepth_bmegate_v1_6.leg_side_5.parse = TvbRange.string
 
 -- Display: Leg Side 5
 bme_meff_fulldepth_bmegate_v1_6.leg_side_5.labels = {
@@ -3013,7 +3253,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.leg_side_5.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.leg_side_5.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_meff_fulldepth_bmegate_v1_6.leg_side_5.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.leg_side_5.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.leg_side_5, range, value, display)
@@ -3222,6 +3462,9 @@ bme_meff_fulldepth_bmegate_v1_6.li_spost = {}
 -- Size: Li Spost
 bme_meff_fulldepth_bmegate_v1_6.li_spost.size = 8
 
+-- Parse: Li Spost
+bme_meff_fulldepth_bmegate_v1_6.li_spost.parse = TvbRange.le_int64
+
 -- Display: Li Spost
 bme_meff_fulldepth_bmegate_v1_6.li_spost.display = function(value)
   return "Li Spost: "..value
@@ -3236,7 +3479,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.li_spost.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.li_spost.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.li_spost.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.li_spost.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.li_spost.display(value, buffer, offset, packet, parent)
 
@@ -3250,6 +3493,9 @@ bme_meff_fulldepth_bmegate_v1_6.li_spre = {}
 
 -- Size: Li Spre
 bme_meff_fulldepth_bmegate_v1_6.li_spre.size = 8
+
+-- Parse: Li Spre
+bme_meff_fulldepth_bmegate_v1_6.li_spre.parse = TvbRange.le_int64
 
 -- Display: Li Spre
 bme_meff_fulldepth_bmegate_v1_6.li_spre.display = function(value)
@@ -3265,7 +3511,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.li_spre.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.li_spre.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.li_spre.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.li_spre.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.li_spre.display(value, buffer, offset, packet, parent)
 
@@ -3279,6 +3525,9 @@ bme_meff_fulldepth_bmegate_v1_6.liquid_instrument = {}
 
 -- Size: Liquid Instrument
 bme_meff_fulldepth_bmegate_v1_6.liquid_instrument.size = 1
+
+-- Parse: Liquid Instrument
+bme_meff_fulldepth_bmegate_v1_6.liquid_instrument.parse = TvbRange.uint
 
 -- Display: Liquid Instrument
 bme_meff_fulldepth_bmegate_v1_6.liquid_instrument.display = function(value)
@@ -3299,7 +3548,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.liquid_instrument.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.liquid_instrument.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.liquid_instrument.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.liquid_instrument.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.liquid_instrument, range, value, display)
@@ -3312,6 +3561,9 @@ bme_meff_fulldepth_bmegate_v1_6.logout_reason = {}
 
 -- Size: Logout Reason
 bme_meff_fulldepth_bmegate_v1_6.logout_reason.size = 1
+
+-- Parse: Logout Reason
+bme_meff_fulldepth_bmegate_v1_6.logout_reason.parse = TvbRange.uint
 
 -- Display: Logout Reason
 bme_meff_fulldepth_bmegate_v1_6.logout_reason.labels = {
@@ -3333,7 +3585,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.logout_reason.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.logout_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.logout_reason.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.logout_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.logout_reason, range, value, display)
@@ -3346,6 +3598,9 @@ bme_meff_fulldepth_bmegate_v1_6.low_limit_price = {}
 
 -- Size: Low Limit Price
 bme_meff_fulldepth_bmegate_v1_6.low_limit_price.size = 8
+
+-- Parse: Low Limit Price
+bme_meff_fulldepth_bmegate_v1_6.low_limit_price.parse = TvbRange.le_int64
 
 -- Display: Low Limit Price
 bme_meff_fulldepth_bmegate_v1_6.low_limit_price.display = function(value)
@@ -3361,7 +3616,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.low_limit_price.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.low_limit_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.low_limit_price.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.low_limit_price.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.low_limit_price.display(value, buffer, offset, packet, parent)
 
@@ -3414,6 +3669,9 @@ bme_meff_fulldepth_bmegate_v1_6.market_mechanism = {}
 -- Size: Market Mechanism
 bme_meff_fulldepth_bmegate_v1_6.market_mechanism.size = 1
 
+-- Parse: Market Mechanism
+bme_meff_fulldepth_bmegate_v1_6.market_mechanism.parse = TvbRange.string
+
 -- Display: Market Mechanism
 bme_meff_fulldepth_bmegate_v1_6.market_mechanism.labels = {
   ["0"] = "Market Mechanism: Central Limit Order Book (0)",
@@ -3429,7 +3687,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.market_mechanism.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.market_mechanism.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_meff_fulldepth_bmegate_v1_6.market_mechanism.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.market_mechanism.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.market_mechanism, range, value, display)
@@ -3483,6 +3741,9 @@ bme_meff_fulldepth_bmegate_v1_6.maturity_date = {}
 -- Size: Maturity Date
 bme_meff_fulldepth_bmegate_v1_6.maturity_date.size = 4
 
+-- Parse: Maturity Date
+bme_meff_fulldepth_bmegate_v1_6.maturity_date.parse = TvbRange.le_int
+
 -- Display: Maturity Date
 bme_meff_fulldepth_bmegate_v1_6.maturity_date.display = function(value)
   return string.format("Maturity Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -3492,7 +3753,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.maturity_date.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.maturity_date.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = bme_meff_fulldepth_bmegate_v1_6.maturity_date.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.maturity_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.maturity_date, range, value, display)
@@ -3545,6 +3806,9 @@ bme_meff_fulldepth_bmegate_v1_6.maturity_month_year_increment = {}
 -- Size: Maturity Month Year Increment
 bme_meff_fulldepth_bmegate_v1_6.maturity_month_year_increment.size = 1
 
+-- Parse: Maturity Month Year Increment
+bme_meff_fulldepth_bmegate_v1_6.maturity_month_year_increment.parse = TvbRange.uint
+
 -- Display: Maturity Month Year Increment
 bme_meff_fulldepth_bmegate_v1_6.maturity_month_year_increment.display = function(value)
   return "Maturity Month Year Increment: "..value
@@ -3554,7 +3818,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.maturity_month_year_increment.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.maturity_month_year_increment.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.maturity_month_year_increment.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.maturity_month_year_increment.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.maturity_month_year_increment, range, value, display)
@@ -3567,6 +3831,9 @@ bme_meff_fulldepth_bmegate_v1_6.maturity_month_year_increment_units = {}
 
 -- Size: Maturity Month Year Increment Units
 bme_meff_fulldepth_bmegate_v1_6.maturity_month_year_increment_units.size = 1
+
+-- Parse: Maturity Month Year Increment Units
+bme_meff_fulldepth_bmegate_v1_6.maturity_month_year_increment_units.parse = TvbRange.string
 
 -- Display: Maturity Month Year Increment Units
 bme_meff_fulldepth_bmegate_v1_6.maturity_month_year_increment_units.labels = {
@@ -3584,7 +3851,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.maturity_month_year_increment_units.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.maturity_month_year_increment_units.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_meff_fulldepth_bmegate_v1_6.maturity_month_year_increment_units.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.maturity_month_year_increment_units.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.maturity_month_year_increment_units, range, value, display)
@@ -3597,6 +3864,9 @@ bme_meff_fulldepth_bmegate_v1_6.maximum_order_size = {}
 
 -- Size: Maximum Order Size
 bme_meff_fulldepth_bmegate_v1_6.maximum_order_size.size = 8
+
+-- Parse: Maximum Order Size
+bme_meff_fulldepth_bmegate_v1_6.maximum_order_size.parse = TvbRange.le_int64
 
 -- Display: Maximum Order Size
 bme_meff_fulldepth_bmegate_v1_6.maximum_order_size.display = function(value)
@@ -3612,7 +3882,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.maximum_order_size.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.maximum_order_size.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.maximum_order_size.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.maximum_order_size.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.maximum_order_size.display(value, buffer, offset, packet, parent)
 
@@ -3627,6 +3897,9 @@ bme_meff_fulldepth_bmegate_v1_6.message_size = {}
 -- Size: Message Size
 bme_meff_fulldepth_bmegate_v1_6.message_size.size = 2
 
+-- Parse: Message Size
+bme_meff_fulldepth_bmegate_v1_6.message_size.parse = TvbRange.le_uint
+
 -- Display: Message Size
 bme_meff_fulldepth_bmegate_v1_6.message_size.display = function(value)
   return "Message Size: "..value
@@ -3636,7 +3909,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.message_size.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.message_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.message_size.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.message_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.message_size, range, value, display)
@@ -3649,6 +3922,9 @@ bme_meff_fulldepth_bmegate_v1_6.message_type = {}
 
 -- Size: Message Type
 bme_meff_fulldepth_bmegate_v1_6.message_type.size = 1
+
+-- Parse: Message Type
+bme_meff_fulldepth_bmegate_v1_6.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 bme_meff_fulldepth_bmegate_v1_6.message_type.display = function(value)
@@ -3729,7 +4005,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.message_type.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.message_type.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.message_type, range, value, display)
@@ -3742,6 +4018,9 @@ bme_meff_fulldepth_bmegate_v1_6.mid_buy_price = {}
 
 -- Size: Mid Buy Price
 bme_meff_fulldepth_bmegate_v1_6.mid_buy_price.size = 8
+
+-- Parse: Mid Buy Price
+bme_meff_fulldepth_bmegate_v1_6.mid_buy_price.parse = TvbRange.le_int64
 
 -- Display: Mid Buy Price
 bme_meff_fulldepth_bmegate_v1_6.mid_buy_price.display = function(value)
@@ -3757,7 +4036,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.mid_buy_price.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.mid_buy_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.mid_buy_price.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.mid_buy_price.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.mid_buy_price.display(value, buffer, offset, packet, parent)
 
@@ -3772,6 +4051,9 @@ bme_meff_fulldepth_bmegate_v1_6.mid_buy_volume = {}
 -- Size: Mid Buy Volume
 bme_meff_fulldepth_bmegate_v1_6.mid_buy_volume.size = 4
 
+-- Parse: Mid Buy Volume
+bme_meff_fulldepth_bmegate_v1_6.mid_buy_volume.parse = TvbRange.le_uint
+
 -- Display: Mid Buy Volume
 bme_meff_fulldepth_bmegate_v1_6.mid_buy_volume.display = function(value)
   return "Mid Buy Volume: "..value
@@ -3781,7 +4063,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.mid_buy_volume.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.mid_buy_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.mid_buy_volume.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.mid_buy_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.mid_buy_volume, range, value, display)
@@ -3794,6 +4076,9 @@ bme_meff_fulldepth_bmegate_v1_6.mid_sell_price = {}
 
 -- Size: Mid Sell Price
 bme_meff_fulldepth_bmegate_v1_6.mid_sell_price.size = 8
+
+-- Parse: Mid Sell Price
+bme_meff_fulldepth_bmegate_v1_6.mid_sell_price.parse = TvbRange.le_int64
 
 -- Display: Mid Sell Price
 bme_meff_fulldepth_bmegate_v1_6.mid_sell_price.display = function(value)
@@ -3809,7 +4094,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.mid_sell_price.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.mid_sell_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.mid_sell_price.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.mid_sell_price.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.mid_sell_price.display(value, buffer, offset, packet, parent)
 
@@ -3824,6 +4109,9 @@ bme_meff_fulldepth_bmegate_v1_6.mid_sell_volume = {}
 -- Size: Mid Sell Volume
 bme_meff_fulldepth_bmegate_v1_6.mid_sell_volume.size = 4
 
+-- Parse: Mid Sell Volume
+bme_meff_fulldepth_bmegate_v1_6.mid_sell_volume.parse = TvbRange.le_uint
+
 -- Display: Mid Sell Volume
 bme_meff_fulldepth_bmegate_v1_6.mid_sell_volume.display = function(value)
   return "Mid Sell Volume: "..value
@@ -3833,7 +4121,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.mid_sell_volume.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.mid_sell_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.mid_sell_volume.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.mid_sell_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.mid_sell_volume, range, value, display)
@@ -3846,6 +4134,9 @@ bme_meff_fulldepth_bmegate_v1_6.min_price_increment = {}
 
 -- Size: Min Price Increment
 bme_meff_fulldepth_bmegate_v1_6.min_price_increment.size = 8
+
+-- Parse: Min Price Increment
+bme_meff_fulldepth_bmegate_v1_6.min_price_increment.parse = TvbRange.le_int64
 
 -- Display: Min Price Increment
 bme_meff_fulldepth_bmegate_v1_6.min_price_increment.display = function(value)
@@ -3861,7 +4152,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.min_price_increment.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.min_price_increment.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.min_price_increment.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.min_price_increment.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.min_price_increment.display(value, buffer, offset, packet, parent)
 
@@ -3876,6 +4167,9 @@ bme_meff_fulldepth_bmegate_v1_6.min_trade_vol = {}
 -- Size: Min Trade Vol
 bme_meff_fulldepth_bmegate_v1_6.min_trade_vol.size = 4
 
+-- Parse: Min Trade Vol
+bme_meff_fulldepth_bmegate_v1_6.min_trade_vol.parse = TvbRange.le_uint
+
 -- Display: Min Trade Vol
 bme_meff_fulldepth_bmegate_v1_6.min_trade_vol.display = function(value)
   return "Min Trade Vol: "..value
@@ -3885,7 +4179,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.min_trade_vol.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.min_trade_vol.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.min_trade_vol.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.min_trade_vol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.min_trade_vol, range, value, display)
@@ -3899,6 +4193,9 @@ bme_meff_fulldepth_bmegate_v1_6.modality_mask_b_4 = {}
 -- Size: Modality Mask B 4
 bme_meff_fulldepth_bmegate_v1_6.modality_mask_b_4.size = 4
 
+-- Parse: Modality Mask B 4
+bme_meff_fulldepth_bmegate_v1_6.modality_mask_b_4.parse = TvbRange.le_uint
+
 -- Display: Modality Mask B 4
 bme_meff_fulldepth_bmegate_v1_6.modality_mask_b_4.display = function(value)
   return "Modality Mask B 4: "..value
@@ -3908,7 +4205,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.modality_mask_b_4.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.modality_mask_b_4.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.modality_mask_b_4.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.modality_mask_b_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.modality_mask_b_4, range, value, display)
@@ -3921,6 +4218,9 @@ bme_meff_fulldepth_bmegate_v1_6.network_status_value = {}
 
 -- Size: Network Status Value
 bme_meff_fulldepth_bmegate_v1_6.network_status_value.size = 1
+
+-- Parse: Network Status Value
+bme_meff_fulldepth_bmegate_v1_6.network_status_value.parse = TvbRange.uint
 
 -- Display: Network Status Value
 bme_meff_fulldepth_bmegate_v1_6.network_status_value.labels = {
@@ -3938,7 +4238,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.network_status_value.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.network_status_value.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.network_status_value.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.network_status_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.network_status_value, range, value, display)
@@ -3991,6 +4291,9 @@ bme_meff_fulldepth_bmegate_v1_6.non_availability_reason = {}
 -- Size: Non Availability Reason
 bme_meff_fulldepth_bmegate_v1_6.non_availability_reason.size = 1
 
+-- Parse: Non Availability Reason
+bme_meff_fulldepth_bmegate_v1_6.non_availability_reason.parse = TvbRange.uint
+
 -- Display: Non Availability Reason
 bme_meff_fulldepth_bmegate_v1_6.non_availability_reason.labels = {
   [0] = "Non Availability Reason: Not Halted (0)",
@@ -4008,7 +4311,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.non_availability_reason.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.non_availability_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.non_availability_reason.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.non_availability_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.non_availability_reason, range, value, display)
@@ -4022,6 +4325,9 @@ bme_meff_fulldepth_bmegate_v1_6.number_of_decimals = {}
 -- Size: Number Of Decimals
 bme_meff_fulldepth_bmegate_v1_6.number_of_decimals.size = 1
 
+-- Parse: Number Of Decimals
+bme_meff_fulldepth_bmegate_v1_6.number_of_decimals.parse = TvbRange.uint
+
 -- Display: Number Of Decimals
 bme_meff_fulldepth_bmegate_v1_6.number_of_decimals.display = function(value)
   return "Number Of Decimals: "..value
@@ -4031,7 +4337,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.number_of_decimals.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.number_of_decimals.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.number_of_decimals.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.number_of_decimals.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.number_of_decimals, range, value, display)
@@ -4045,6 +4351,9 @@ bme_meff_fulldepth_bmegate_v1_6.opt_attribute = {}
 -- Size: Opt Attribute
 bme_meff_fulldepth_bmegate_v1_6.opt_attribute.size = 1
 
+-- Parse: Opt Attribute
+bme_meff_fulldepth_bmegate_v1_6.opt_attribute.parse = TvbRange.string
+
 -- Display: Opt Attribute
 bme_meff_fulldepth_bmegate_v1_6.opt_attribute.display = function(value)
   return "Opt Attribute: "..value
@@ -4054,7 +4363,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.opt_attribute.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.opt_attribute.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_meff_fulldepth_bmegate_v1_6.opt_attribute.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.opt_attribute.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.opt_attribute, range, value, display)
@@ -4068,6 +4377,9 @@ bme_meff_fulldepth_bmegate_v1_6.order_number_of_decimals = {}
 -- Size: Order Number Of Decimals
 bme_meff_fulldepth_bmegate_v1_6.order_number_of_decimals.size = 1
 
+-- Parse: Order Number Of Decimals
+bme_meff_fulldepth_bmegate_v1_6.order_number_of_decimals.parse = TvbRange.uint
+
 -- Display: Order Number Of Decimals
 bme_meff_fulldepth_bmegate_v1_6.order_number_of_decimals.display = function(value)
   return "Order Number Of Decimals: "..value
@@ -4077,7 +4389,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.order_number_of_decimals.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.order_number_of_decimals.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.order_number_of_decimals.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.order_number_of_decimals.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.order_number_of_decimals, range, value, display)
@@ -4090,6 +4402,9 @@ bme_meff_fulldepth_bmegate_v1_6.post_deferral_publication_type = {}
 
 -- Size: Post Deferral Publication Type
 bme_meff_fulldepth_bmegate_v1_6.post_deferral_publication_type.size = 1
+
+-- Parse: Post Deferral Publication Type
+bme_meff_fulldepth_bmegate_v1_6.post_deferral_publication_type.parse = TvbRange.string
 
 -- Display: Post Deferral Publication Type
 bme_meff_fulldepth_bmegate_v1_6.post_deferral_publication_type.display = function(value)
@@ -4107,7 +4422,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.post_deferral_publication_type.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.post_deferral_publication_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_meff_fulldepth_bmegate_v1_6.post_deferral_publication_type.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.post_deferral_publication_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.post_deferral_publication_type, range, value, display)
@@ -4120,6 +4435,9 @@ bme_meff_fulldepth_bmegate_v1_6.pre_trade_transparency_waiver = {}
 
 -- Size: Pre Trade Transparency Waiver
 bme_meff_fulldepth_bmegate_v1_6.pre_trade_transparency_waiver.size = 1
+
+-- Parse: Pre Trade Transparency Waiver
+bme_meff_fulldepth_bmegate_v1_6.pre_trade_transparency_waiver.parse = TvbRange.string
 
 -- Display: Pre Trade Transparency Waiver
 bme_meff_fulldepth_bmegate_v1_6.pre_trade_transparency_waiver.display = function(value)
@@ -4134,7 +4452,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.pre_trade_transparency_waiver.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.pre_trade_transparency_waiver.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_meff_fulldepth_bmegate_v1_6.pre_trade_transparency_waiver.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.pre_trade_transparency_waiver.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.pre_trade_transparency_waiver, range, value, display)
@@ -4147,6 +4465,9 @@ bme_meff_fulldepth_bmegate_v1_6.price = {}
 
 -- Size: Price
 bme_meff_fulldepth_bmegate_v1_6.price.size = 8
+
+-- Parse: Price
+bme_meff_fulldepth_bmegate_v1_6.price.parse = TvbRange.le_int64
 
 -- Display: Price
 bme_meff_fulldepth_bmegate_v1_6.price.display = function(value)
@@ -4162,7 +4483,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.price.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.price.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.price.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.price.display(value, buffer, offset, packet, parent)
 
@@ -4176,6 +4497,9 @@ bme_meff_fulldepth_bmegate_v1_6.price_2 = {}
 
 -- Size: Price 2
 bme_meff_fulldepth_bmegate_v1_6.price_2.size = 8
+
+-- Parse: Price 2
+bme_meff_fulldepth_bmegate_v1_6.price_2.parse = TvbRange.le_int64
 
 -- Display: Price 2
 bme_meff_fulldepth_bmegate_v1_6.price_2.display = function(value)
@@ -4191,7 +4515,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.price_2.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.price_2.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.price_2.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.price_2.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.price_2.display(value, buffer, offset, packet, parent)
 
@@ -4206,6 +4530,9 @@ bme_meff_fulldepth_bmegate_v1_6.priority = {}
 -- Size: Priority
 bme_meff_fulldepth_bmegate_v1_6.priority.size = 4
 
+-- Parse: Priority
+bme_meff_fulldepth_bmegate_v1_6.priority.parse = TvbRange.le_uint
+
 -- Display: Priority
 bme_meff_fulldepth_bmegate_v1_6.priority.display = function(value)
   return "Priority: "..value
@@ -4215,7 +4542,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.priority.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.priority.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.priority.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.priority.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.priority, range, value, display)
@@ -4229,6 +4556,9 @@ bme_meff_fulldepth_bmegate_v1_6.priority_2 = {}
 -- Size: Priority 2
 bme_meff_fulldepth_bmegate_v1_6.priority_2.size = 4
 
+-- Parse: Priority 2
+bme_meff_fulldepth_bmegate_v1_6.priority_2.parse = TvbRange.le_uint
+
 -- Display: Priority 2
 bme_meff_fulldepth_bmegate_v1_6.priority_2.display = function(value)
   return "Priority 2: "..value
@@ -4238,7 +4568,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.priority_2.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.priority_2.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.priority_2.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.priority_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.priority_2, range, value, display)
@@ -4299,11 +4629,14 @@ bme_meff_fulldepth_bmegate_v1_6.publish_date_and_time = {}
 -- Size: Publish Date And Time
 bme_meff_fulldepth_bmegate_v1_6.publish_date_and_time.size = 8
 
+-- Parse: Publish Date And Time
+bme_meff_fulldepth_bmegate_v1_6.publish_date_and_time.parse = TvbRange.le_int64
+
 -- Dissect: Publish Date And Time
 bme_meff_fulldepth_bmegate_v1_6.publish_date_and_time.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.publish_date_and_time.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = bme_meff_fulldepth_bmegate_v1_6.publish_date_and_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_bme_meff_fulldepth_bmegate_v1_6.fields.publish_date_and_time
@@ -4322,6 +4655,9 @@ bme_meff_fulldepth_bmegate_v1_6.put_or_call = {}
 -- Size: Put Or Call
 bme_meff_fulldepth_bmegate_v1_6.put_or_call.size = 1
 
+-- Parse: Put Or Call
+bme_meff_fulldepth_bmegate_v1_6.put_or_call.parse = TvbRange.string
+
 -- Display: Put Or Call
 bme_meff_fulldepth_bmegate_v1_6.put_or_call.labels = {
   ["C"] = "Put Or Call: Call (C)",
@@ -4337,7 +4673,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.put_or_call.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.put_or_call.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_meff_fulldepth_bmegate_v1_6.put_or_call.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.put_or_call.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.put_or_call, range, value, display)
@@ -4390,6 +4726,9 @@ bme_meff_fulldepth_bmegate_v1_6.retail_cl_ask_flag_1 = {}
 -- Size: Retail Cl Ask Flag 1
 bme_meff_fulldepth_bmegate_v1_6.retail_cl_ask_flag_1.size = 1
 
+-- Parse: Retail Cl Ask Flag 1
+bme_meff_fulldepth_bmegate_v1_6.retail_cl_ask_flag_1.parse = TvbRange.uint
+
 -- Display: Retail Cl Ask Flag 1
 bme_meff_fulldepth_bmegate_v1_6.retail_cl_ask_flag_1.display = function(value)
   if value == 0 then
@@ -4409,7 +4748,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.retail_cl_ask_flag_1.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.retail_cl_ask_flag_1.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.retail_cl_ask_flag_1.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.retail_cl_ask_flag_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.retail_cl_ask_flag_1, range, value, display)
@@ -4422,6 +4761,9 @@ bme_meff_fulldepth_bmegate_v1_6.retail_cl_bid_flag_1 = {}
 
 -- Size: Retail Cl Bid Flag 1
 bme_meff_fulldepth_bmegate_v1_6.retail_cl_bid_flag_1.size = 1
+
+-- Parse: Retail Cl Bid Flag 1
+bme_meff_fulldepth_bmegate_v1_6.retail_cl_bid_flag_1.parse = TvbRange.uint
 
 -- Display: Retail Cl Bid Flag 1
 bme_meff_fulldepth_bmegate_v1_6.retail_cl_bid_flag_1.display = function(value)
@@ -4442,7 +4784,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.retail_cl_bid_flag_1.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.retail_cl_bid_flag_1.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.retail_cl_bid_flag_1.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.retail_cl_bid_flag_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.retail_cl_bid_flag_1, range, value, display)
@@ -4455,6 +4797,9 @@ bme_meff_fulldepth_bmegate_v1_6.retail_cl_flag = {}
 
 -- Size: Retail Cl Flag
 bme_meff_fulldepth_bmegate_v1_6.retail_cl_flag.size = 1
+
+-- Parse: Retail Cl Flag
+bme_meff_fulldepth_bmegate_v1_6.retail_cl_flag.parse = TvbRange.uint
 
 -- Display: Retail Cl Flag
 bme_meff_fulldepth_bmegate_v1_6.retail_cl_flag.display = function(value)
@@ -4475,7 +4820,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.retail_cl_flag.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.retail_cl_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.retail_cl_flag.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.retail_cl_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.retail_cl_flag, range, value, display)
@@ -4488,6 +4833,9 @@ bme_meff_fulldepth_bmegate_v1_6.retail_cl_flag_2 = {}
 
 -- Size: Retail Cl Flag 2
 bme_meff_fulldepth_bmegate_v1_6.retail_cl_flag_2.size = 1
+
+-- Parse: Retail Cl Flag 2
+bme_meff_fulldepth_bmegate_v1_6.retail_cl_flag_2.parse = TvbRange.uint
 
 -- Display: Retail Cl Flag 2
 bme_meff_fulldepth_bmegate_v1_6.retail_cl_flag_2.display = function(value)
@@ -4508,7 +4856,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.retail_cl_flag_2.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.retail_cl_flag_2.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.retail_cl_flag_2.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.retail_cl_flag_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.retail_cl_flag_2, range, value, display)
@@ -4522,6 +4870,9 @@ bme_meff_fulldepth_bmegate_v1_6.rfqid = {}
 -- Size: Rfqid
 bme_meff_fulldepth_bmegate_v1_6.rfqid.size = 4
 
+-- Parse: Rfqid
+bme_meff_fulldepth_bmegate_v1_6.rfqid.parse = TvbRange.le_uint
+
 -- Display: Rfqid
 bme_meff_fulldepth_bmegate_v1_6.rfqid.display = function(value)
   return "Rfqid: "..value
@@ -4531,7 +4882,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.rfqid.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.rfqid.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.rfqid.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.rfqid.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.rfqid, range, value, display)
@@ -4545,6 +4896,9 @@ bme_meff_fulldepth_bmegate_v1_6.round_lot = {}
 -- Size: Round Lot
 bme_meff_fulldepth_bmegate_v1_6.round_lot.size = 4
 
+-- Parse: Round Lot
+bme_meff_fulldepth_bmegate_v1_6.round_lot.parse = TvbRange.le_uint
+
 -- Display: Round Lot
 bme_meff_fulldepth_bmegate_v1_6.round_lot.display = function(value)
   return "Round Lot: "..value
@@ -4554,7 +4908,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.round_lot.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.round_lot.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.round_lot.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.round_lot.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.round_lot, range, value, display)
@@ -4607,6 +4961,9 @@ bme_meff_fulldepth_bmegate_v1_6.secondary_order_id = {}
 -- Size: Secondary Order Id
 bme_meff_fulldepth_bmegate_v1_6.secondary_order_id.size = 4
 
+-- Parse: Secondary Order Id
+bme_meff_fulldepth_bmegate_v1_6.secondary_order_id.parse = TvbRange.le_uint
+
 -- Display: Secondary Order Id
 bme_meff_fulldepth_bmegate_v1_6.secondary_order_id.display = function(value)
   return "Secondary Order Id: "..value
@@ -4616,7 +4973,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.secondary_order_id.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.secondary_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.secondary_order_id.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.secondary_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.secondary_order_id, range, value, display)
@@ -4630,6 +4987,9 @@ bme_meff_fulldepth_bmegate_v1_6.secondary_order_id_2 = {}
 -- Size: Secondary Order Id 2
 bme_meff_fulldepth_bmegate_v1_6.secondary_order_id_2.size = 4
 
+-- Parse: Secondary Order Id 2
+bme_meff_fulldepth_bmegate_v1_6.secondary_order_id_2.parse = TvbRange.le_uint
+
 -- Display: Secondary Order Id 2
 bme_meff_fulldepth_bmegate_v1_6.secondary_order_id_2.display = function(value)
   return "Secondary Order Id 2: "..value
@@ -4639,7 +4999,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.secondary_order_id_2.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.secondary_order_id_2.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.secondary_order_id_2.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.secondary_order_id_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.secondary_order_id_2, range, value, display)
@@ -4652,6 +5012,9 @@ bme_meff_fulldepth_bmegate_v1_6.security_code = {}
 
 -- Size: Security Code
 bme_meff_fulldepth_bmegate_v1_6.security_code.size = 4
+
+-- Parse: Security Code
+bme_meff_fulldepth_bmegate_v1_6.security_code.parse = TvbRange.le_uint
 
 -- Display: Security Code
 bme_meff_fulldepth_bmegate_v1_6.security_code.display = function(value)
@@ -4667,7 +5030,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.security_code.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.security_code.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.security_code.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.security_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.security_code, range, value, display)
@@ -5143,6 +5506,9 @@ bme_meff_fulldepth_bmegate_v1_6.security_trading_status = {}
 -- Size: Security Trading Status
 bme_meff_fulldepth_bmegate_v1_6.security_trading_status.size = 1
 
+-- Parse: Security Trading Status
+bme_meff_fulldepth_bmegate_v1_6.security_trading_status.parse = TvbRange.uint
+
 -- Display: Security Trading Status
 bme_meff_fulldepth_bmegate_v1_6.security_trading_status.labels = {
   [17] = "Security Trading Status: Ready To Trade (17)",
@@ -5163,7 +5529,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.security_trading_status.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.security_trading_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.security_trading_status.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.security_trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.security_trading_status, range, value, display)
@@ -5221,6 +5587,9 @@ bme_meff_fulldepth_bmegate_v1_6.self_match_prevention = {}
 -- Size: Self Match Prevention
 bme_meff_fulldepth_bmegate_v1_6.self_match_prevention.size = 1
 
+-- Parse: Self Match Prevention
+bme_meff_fulldepth_bmegate_v1_6.self_match_prevention.parse = TvbRange.uint
+
 -- Display: Self Match Prevention
 bme_meff_fulldepth_bmegate_v1_6.self_match_prevention.display = function(value)
   if value == 0 then
@@ -5240,7 +5609,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.self_match_prevention.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.self_match_prevention.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.self_match_prevention.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.self_match_prevention.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.self_match_prevention, range, value, display)
@@ -5254,6 +5623,9 @@ bme_meff_fulldepth_bmegate_v1_6.sell_rf_qs_number = {}
 -- Size: Sell Rf Qs Number
 bme_meff_fulldepth_bmegate_v1_6.sell_rf_qs_number.size = 2
 
+-- Parse: Sell Rf Qs Number
+bme_meff_fulldepth_bmegate_v1_6.sell_rf_qs_number.parse = TvbRange.le_uint
+
 -- Display: Sell Rf Qs Number
 bme_meff_fulldepth_bmegate_v1_6.sell_rf_qs_number.display = function(value)
   return "Sell Rf Qs Number: "..value
@@ -5263,7 +5635,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.sell_rf_qs_number.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.sell_rf_qs_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.sell_rf_qs_number.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.sell_rf_qs_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.sell_rf_qs_number, range, value, display)
@@ -5277,6 +5649,9 @@ bme_meff_fulldepth_bmegate_v1_6.sequence_number = {}
 -- Size: Sequence Number
 bme_meff_fulldepth_bmegate_v1_6.sequence_number.size = 4
 
+-- Parse: Sequence Number
+bme_meff_fulldepth_bmegate_v1_6.sequence_number.parse = TvbRange.le_uint
+
 -- Display: Sequence Number
 bme_meff_fulldepth_bmegate_v1_6.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -5286,7 +5661,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.sequence_number.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.sequence_number, range, value, display)
@@ -5300,6 +5675,9 @@ bme_meff_fulldepth_bmegate_v1_6.sequence_number_to = {}
 -- Size: Sequence Number To
 bme_meff_fulldepth_bmegate_v1_6.sequence_number_to.size = 4
 
+-- Parse: Sequence Number To
+bme_meff_fulldepth_bmegate_v1_6.sequence_number_to.parse = TvbRange.le_uint
+
 -- Display: Sequence Number To
 bme_meff_fulldepth_bmegate_v1_6.sequence_number_to.display = function(value)
   return "Sequence Number To: "..value
@@ -5309,7 +5687,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.sequence_number_to.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.sequence_number_to.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.sequence_number_to.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.sequence_number_to.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.sequence_number_to, range, value, display)
@@ -5323,6 +5701,9 @@ bme_meff_fulldepth_bmegate_v1_6.session_date = {}
 -- Size: Session Date
 bme_meff_fulldepth_bmegate_v1_6.session_date.size = 4
 
+-- Parse: Session Date
+bme_meff_fulldepth_bmegate_v1_6.session_date.parse = TvbRange.le_int
+
 -- Display: Session Date
 bme_meff_fulldepth_bmegate_v1_6.session_date.display = function(value)
   return string.format("Session Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -5332,7 +5713,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.session_date.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.session_date.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = bme_meff_fulldepth_bmegate_v1_6.session_date.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.session_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.session_date, range, value, display)
@@ -5345,6 +5726,9 @@ bme_meff_fulldepth_bmegate_v1_6.settl_method = {}
 
 -- Size: Settl Method
 bme_meff_fulldepth_bmegate_v1_6.settl_method.size = 1
+
+-- Parse: Settl Method
+bme_meff_fulldepth_bmegate_v1_6.settl_method.parse = TvbRange.string
 
 -- Display: Settl Method
 bme_meff_fulldepth_bmegate_v1_6.settl_method.labels = {
@@ -5360,7 +5744,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.settl_method.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.settl_method.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_meff_fulldepth_bmegate_v1_6.settl_method.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.settl_method.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.settl_method, range, value, display)
@@ -5418,6 +5802,9 @@ bme_meff_fulldepth_bmegate_v1_6.sst_ipost = {}
 -- Size: Sst Ipost
 bme_meff_fulldepth_bmegate_v1_6.sst_ipost.size = 8
 
+-- Parse: Sst Ipost
+bme_meff_fulldepth_bmegate_v1_6.sst_ipost.parse = TvbRange.le_int64
+
 -- Display: Sst Ipost
 bme_meff_fulldepth_bmegate_v1_6.sst_ipost.display = function(value)
   return "Sst Ipost: "..value
@@ -5432,7 +5819,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.sst_ipost.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.sst_ipost.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.sst_ipost.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.sst_ipost.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.sst_ipost.display(value, buffer, offset, packet, parent)
 
@@ -5446,6 +5833,9 @@ bme_meff_fulldepth_bmegate_v1_6.sst_ipre = {}
 
 -- Size: Sst Ipre
 bme_meff_fulldepth_bmegate_v1_6.sst_ipre.size = 8
+
+-- Parse: Sst Ipre
+bme_meff_fulldepth_bmegate_v1_6.sst_ipre.parse = TvbRange.le_int64
 
 -- Display: Sst Ipre
 bme_meff_fulldepth_bmegate_v1_6.sst_ipre.display = function(value)
@@ -5461,7 +5851,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.sst_ipre.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.sst_ipre.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.sst_ipre.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.sst_ipre.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.sst_ipre.display(value, buffer, offset, packet, parent)
 
@@ -5554,6 +5944,9 @@ bme_meff_fulldepth_bmegate_v1_6.strategy_trd_match_id = {}
 -- Size: Strategy Trd Match Id
 bme_meff_fulldepth_bmegate_v1_6.strategy_trd_match_id.size = 4
 
+-- Parse: Strategy Trd Match Id
+bme_meff_fulldepth_bmegate_v1_6.strategy_trd_match_id.parse = TvbRange.le_uint
+
 -- Display: Strategy Trd Match Id
 bme_meff_fulldepth_bmegate_v1_6.strategy_trd_match_id.display = function(value)
   return "Strategy Trd Match Id: "..value
@@ -5563,7 +5956,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.strategy_trd_match_id.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.strategy_trd_match_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.strategy_trd_match_id.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.strategy_trd_match_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.strategy_trd_match_id, range, value, display)
@@ -5576,6 +5969,9 @@ bme_meff_fulldepth_bmegate_v1_6.strike_price = {}
 
 -- Size: Strike Price
 bme_meff_fulldepth_bmegate_v1_6.strike_price.size = 8
+
+-- Parse: Strike Price
+bme_meff_fulldepth_bmegate_v1_6.strike_price.parse = TvbRange.le_int64
 
 -- Display: Strike Price
 bme_meff_fulldepth_bmegate_v1_6.strike_price.display = function(value)
@@ -5591,7 +5987,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.strike_price.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.strike_price.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.strike_price.display(value, buffer, offset, packet, parent)
 
@@ -5605,6 +6001,9 @@ bme_meff_fulldepth_bmegate_v1_6.strike_value = {}
 
 -- Size: Strike Value
 bme_meff_fulldepth_bmegate_v1_6.strike_value.size = 8
+
+-- Parse: Strike Value
+bme_meff_fulldepth_bmegate_v1_6.strike_value.parse = TvbRange.le_int64
 
 -- Display: Strike Value
 bme_meff_fulldepth_bmegate_v1_6.strike_value.display = function(value)
@@ -5620,7 +6019,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.strike_value.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.strike_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.strike_value.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.strike_value.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.strike_value.display(value, buffer, offset, packet, parent)
 
@@ -5752,6 +6151,9 @@ bme_meff_fulldepth_bmegate_v1_6.test_production_ind = {}
 -- Size: Test Production Ind
 bme_meff_fulldepth_bmegate_v1_6.test_production_ind.size = 1
 
+-- Parse: Test Production Ind
+bme_meff_fulldepth_bmegate_v1_6.test_production_ind.parse = TvbRange.string
+
 -- Display: Test Production Ind
 bme_meff_fulldepth_bmegate_v1_6.test_production_ind.labels = {
   ["T"] = "Test Production Ind: Test (T)",
@@ -5766,7 +6168,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.test_production_ind.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.test_production_ind.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_meff_fulldepth_bmegate_v1_6.test_production_ind.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.test_production_ind.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.test_production_ind, range, value, display)
@@ -5779,6 +6181,9 @@ bme_meff_fulldepth_bmegate_v1_6.trad_ses_status = {}
 
 -- Size: Trad Ses Status
 bme_meff_fulldepth_bmegate_v1_6.trad_ses_status.size = 1
+
+-- Parse: Trad Ses Status
+bme_meff_fulldepth_bmegate_v1_6.trad_ses_status.parse = TvbRange.uint
 
 -- Display: Trad Ses Status
 bme_meff_fulldepth_bmegate_v1_6.trad_ses_status.labels = {
@@ -5798,7 +6203,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.trad_ses_status.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.trad_ses_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.trad_ses_status.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.trad_ses_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.trad_ses_status, range, value, display)
@@ -5812,11 +6217,14 @@ bme_meff_fulldepth_bmegate_v1_6.trade_date = {}
 -- Size: Trade Date
 bme_meff_fulldepth_bmegate_v1_6.trade_date.size = 8
 
+-- Parse: Trade Date
+bme_meff_fulldepth_bmegate_v1_6.trade_date.parse = TvbRange.le_int64
+
 -- Dissect: Trade Date
 bme_meff_fulldepth_bmegate_v1_6.trade_date.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.trade_date.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = bme_meff_fulldepth_bmegate_v1_6.trade_date.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_bme_meff_fulldepth_bmegate_v1_6.fields.trade_date
@@ -5835,6 +6243,9 @@ bme_meff_fulldepth_bmegate_v1_6.trade_price_condition = {}
 -- Size: Trade Price Condition
 bme_meff_fulldepth_bmegate_v1_6.trade_price_condition.size = 1
 
+-- Parse: Trade Price Condition
+bme_meff_fulldepth_bmegate_v1_6.trade_price_condition.parse = TvbRange.string
+
 -- Display: Trade Price Condition
 bme_meff_fulldepth_bmegate_v1_6.trade_price_condition.display = function(value)
   if value == " " then
@@ -5851,7 +6262,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.trade_price_condition.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.trade_price_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_meff_fulldepth_bmegate_v1_6.trade_price_condition.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.trade_price_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.trade_price_condition, range, value, display)
@@ -5865,6 +6276,9 @@ bme_meff_fulldepth_bmegate_v1_6.trade_session_date = {}
 -- Size: Trade Session Date
 bme_meff_fulldepth_bmegate_v1_6.trade_session_date.size = 4
 
+-- Parse: Trade Session Date
+bme_meff_fulldepth_bmegate_v1_6.trade_session_date.parse = TvbRange.le_int
+
 -- Display: Trade Session Date
 bme_meff_fulldepth_bmegate_v1_6.trade_session_date.display = function(value)
   return string.format("Trade Session Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -5874,7 +6288,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.trade_session_date.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.trade_session_date.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = bme_meff_fulldepth_bmegate_v1_6.trade_session_date.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.trade_session_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.trade_session_date, range, value, display)
@@ -5887,6 +6301,9 @@ bme_meff_fulldepth_bmegate_v1_6.trade_type = {}
 
 -- Size: Trade Type
 bme_meff_fulldepth_bmegate_v1_6.trade_type.size = 1
+
+-- Parse: Trade Type
+bme_meff_fulldepth_bmegate_v1_6.trade_type.parse = TvbRange.string
 
 -- Display: Trade Type
 bme_meff_fulldepth_bmegate_v1_6.trade_type.labels = {
@@ -5912,7 +6329,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.trade_type.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.trade_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_meff_fulldepth_bmegate_v1_6.trade_type.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.trade_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.trade_type, range, value, display)
@@ -5925,6 +6342,9 @@ bme_meff_fulldepth_bmegate_v1_6.trading_obligation = {}
 
 -- Size: Trading Obligation
 bme_meff_fulldepth_bmegate_v1_6.trading_obligation.size = 1
+
+-- Parse: Trading Obligation
+bme_meff_fulldepth_bmegate_v1_6.trading_obligation.parse = TvbRange.uint
 
 -- Display: Trading Obligation
 bme_meff_fulldepth_bmegate_v1_6.trading_obligation.display = function(value)
@@ -5945,7 +6365,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.trading_obligation.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.trading_obligation.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.trading_obligation.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.trading_obligation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.trading_obligation, range, value, display)
@@ -5958,6 +6378,9 @@ bme_meff_fulldepth_bmegate_v1_6.trading_session_id = {}
 
 -- Size: Trading Session Id
 bme_meff_fulldepth_bmegate_v1_6.trading_session_id.size = 1
+
+-- Parse: Trading Session Id
+bme_meff_fulldepth_bmegate_v1_6.trading_session_id.parse = TvbRange.uint
 
 -- Display: Trading Session Id
 bme_meff_fulldepth_bmegate_v1_6.trading_session_id.labels = {
@@ -5982,7 +6405,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.trading_session_id.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.trading_session_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.trading_session_id.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.trading_session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.trading_session_id, range, value, display)
@@ -5995,6 +6418,9 @@ bme_meff_fulldepth_bmegate_v1_6.trading_session_sub_id = {}
 
 -- Size: Trading Session Sub Id
 bme_meff_fulldepth_bmegate_v1_6.trading_session_sub_id.size = 1
+
+-- Parse: Trading Session Sub Id
+bme_meff_fulldepth_bmegate_v1_6.trading_session_sub_id.parse = TvbRange.uint
 
 -- Display: Trading Session Sub Id
 bme_meff_fulldepth_bmegate_v1_6.trading_session_sub_id.labels = {
@@ -6018,7 +6444,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.trading_session_sub_id.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.trading_session_sub_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.trading_session_sub_id.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.trading_session_sub_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.trading_session_sub_id, range, value, display)
@@ -6031,6 +6457,9 @@ bme_meff_fulldepth_bmegate_v1_6.transaction_category = {}
 
 -- Size: Transaction Category
 bme_meff_fulldepth_bmegate_v1_6.transaction_category.size = 1
+
+-- Parse: Transaction Category
+bme_meff_fulldepth_bmegate_v1_6.transaction_category.parse = TvbRange.string
 
 -- Display: Transaction Category
 bme_meff_fulldepth_bmegate_v1_6.transaction_category.display = function(value)
@@ -6051,7 +6480,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.transaction_category.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.transaction_category.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_meff_fulldepth_bmegate_v1_6.transaction_category.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.transaction_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.transaction_category, range, value, display)
@@ -6065,11 +6494,14 @@ bme_meff_fulldepth_bmegate_v1_6.transaction_date_and_time = {}
 -- Size: Transaction Date And Time
 bme_meff_fulldepth_bmegate_v1_6.transaction_date_and_time.size = 8
 
+-- Parse: Transaction Date And Time
+bme_meff_fulldepth_bmegate_v1_6.transaction_date_and_time.parse = TvbRange.le_int64
+
 -- Dissect: Transaction Date And Time
 bme_meff_fulldepth_bmegate_v1_6.transaction_date_and_time.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.transaction_date_and_time.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = bme_meff_fulldepth_bmegate_v1_6.transaction_date_and_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_bme_meff_fulldepth_bmegate_v1_6.fields.transaction_date_and_time
@@ -6088,6 +6520,9 @@ bme_meff_fulldepth_bmegate_v1_6.trd_match_id = {}
 -- Size: Trd Match Id
 bme_meff_fulldepth_bmegate_v1_6.trd_match_id.size = 4
 
+-- Parse: Trd Match Id
+bme_meff_fulldepth_bmegate_v1_6.trd_match_id.parse = TvbRange.le_uint
+
 -- Display: Trd Match Id
 bme_meff_fulldepth_bmegate_v1_6.trd_match_id.display = function(value)
   return "Trd Match Id: "..value
@@ -6097,7 +6532,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.trd_match_id.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.trd_match_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.trd_match_id.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.trd_match_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.trd_match_id, range, value, display)
@@ -6345,6 +6780,9 @@ bme_meff_fulldepth_bmegate_v1_6.x_rolling_buyer_markup = {}
 -- Size: X Rolling Buyer Markup
 bme_meff_fulldepth_bmegate_v1_6.x_rolling_buyer_markup.size = 8
 
+-- Parse: X Rolling Buyer Markup
+bme_meff_fulldepth_bmegate_v1_6.x_rolling_buyer_markup.parse = TvbRange.le_int64
+
 -- Display: X Rolling Buyer Markup
 bme_meff_fulldepth_bmegate_v1_6.x_rolling_buyer_markup.display = function(value)
   return "X Rolling Buyer Markup: "..value
@@ -6359,7 +6797,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.x_rolling_buyer_markup.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.x_rolling_buyer_markup.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.x_rolling_buyer_markup.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.x_rolling_buyer_markup.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.x_rolling_buyer_markup.display(value, buffer, offset, packet, parent)
 
@@ -6373,6 +6811,9 @@ bme_meff_fulldepth_bmegate_v1_6.x_rolling_closing_type = {}
 
 -- Size: X Rolling Closing Type
 bme_meff_fulldepth_bmegate_v1_6.x_rolling_closing_type.size = 1
+
+-- Parse: X Rolling Closing Type
+bme_meff_fulldepth_bmegate_v1_6.x_rolling_closing_type.parse = TvbRange.string
 
 -- Display: X Rolling Closing Type
 bme_meff_fulldepth_bmegate_v1_6.x_rolling_closing_type.labels = {
@@ -6390,7 +6831,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.x_rolling_closing_type.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.x_rolling_closing_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_meff_fulldepth_bmegate_v1_6.x_rolling_closing_type.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.x_rolling_closing_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.x_rolling_closing_type, range, value, display)
@@ -6404,6 +6845,9 @@ bme_meff_fulldepth_bmegate_v1_6.x_rolling_dividend_pay_date_diff = {}
 -- Size: X Rolling Dividend Pay Date Diff
 bme_meff_fulldepth_bmegate_v1_6.x_rolling_dividend_pay_date_diff.size = 2
 
+-- Parse: X Rolling Dividend Pay Date Diff
+bme_meff_fulldepth_bmegate_v1_6.x_rolling_dividend_pay_date_diff.parse = TvbRange.le_uint
+
 -- Display: X Rolling Dividend Pay Date Diff
 bme_meff_fulldepth_bmegate_v1_6.x_rolling_dividend_pay_date_diff.display = function(value)
   return "X Rolling Dividend Pay Date Diff: "..value
@@ -6413,7 +6857,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.x_rolling_dividend_pay_date_diff.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.x_rolling_dividend_pay_date_diff.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_meff_fulldepth_bmegate_v1_6.x_rolling_dividend_pay_date_diff.parse(range)
   local display = bme_meff_fulldepth_bmegate_v1_6.x_rolling_dividend_pay_date_diff.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_meff_fulldepth_bmegate_v1_6.fields.x_rolling_dividend_pay_date_diff, range, value, display)
@@ -6426,6 +6870,9 @@ bme_meff_fulldepth_bmegate_v1_6.x_rolling_dividend_percentage = {}
 
 -- Size: X Rolling Dividend Percentage
 bme_meff_fulldepth_bmegate_v1_6.x_rolling_dividend_percentage.size = 8
+
+-- Parse: X Rolling Dividend Percentage
+bme_meff_fulldepth_bmegate_v1_6.x_rolling_dividend_percentage.parse = TvbRange.le_int64
 
 -- Display: X Rolling Dividend Percentage
 bme_meff_fulldepth_bmegate_v1_6.x_rolling_dividend_percentage.display = function(value)
@@ -6441,7 +6888,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.x_rolling_dividend_percentage.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.x_rolling_dividend_percentage.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.x_rolling_dividend_percentage.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.x_rolling_dividend_percentage.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.x_rolling_dividend_percentage.display(value, buffer, offset, packet, parent)
 
@@ -6550,6 +6997,9 @@ bme_meff_fulldepth_bmegate_v1_6.x_rolling_seller_markup = {}
 -- Size: X Rolling Seller Markup
 bme_meff_fulldepth_bmegate_v1_6.x_rolling_seller_markup.size = 8
 
+-- Parse: X Rolling Seller Markup
+bme_meff_fulldepth_bmegate_v1_6.x_rolling_seller_markup.parse = TvbRange.le_int64
+
 -- Display: X Rolling Seller Markup
 bme_meff_fulldepth_bmegate_v1_6.x_rolling_seller_markup.display = function(value)
   return "X Rolling Seller Markup: "..value
@@ -6564,7 +7014,7 @@ end
 bme_meff_fulldepth_bmegate_v1_6.x_rolling_seller_markup.dissect = function(buffer, offset, packet, parent)
   local length = bme_meff_fulldepth_bmegate_v1_6.x_rolling_seller_markup.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_meff_fulldepth_bmegate_v1_6.x_rolling_seller_markup.parse(range)
   local value = bme_meff_fulldepth_bmegate_v1_6.x_rolling_seller_markup.translate(raw)
   local display = bme_meff_fulldepth_bmegate_v1_6.x_rolling_seller_markup.display(value, buffer, offset, packet, parent)
 

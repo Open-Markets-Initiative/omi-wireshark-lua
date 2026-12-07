@@ -214,8 +214,8 @@ omi_nasdaq_utp_input_utp_v4_0_b.fields.short_form_return_price_level_attachment_
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nasdaq_utp_input_utp_v4_0_b.experts.not_a_number = ProtoExpert.new("omi.nasdaq.utp.input.utp.v4.0.b.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_nasdaq_utp_input_utp_v4_0_b.experts.packet_length_too_small = ProtoExpert.new("omi.nasdaq.utp.input.utp.v4.0.b.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Tcp Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_utp_input_utp_v4_0_b.experts.not_a_number = ProtoExpert.new("nasdaq.utp.input.utp.v4.0.b.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nasdaq_utp_input_utp_v4_0_b.experts.packet_length_too_small = ProtoExpert.new("nasdaq.utp.input.utp.v4.0.b.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Tcp Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Nasdaq Utp Input Utp 4.0.b Formatting
@@ -410,6 +410,9 @@ nasdaq_utp_input_utp_v4_0_b.action = {}
 -- Size: Action
 nasdaq_utp_input_utp_v4_0_b.action.size = 1
 
+-- Parse: Action
+nasdaq_utp_input_utp_v4_0_b.action.parse = TvbRange.string
+
 -- Display: Action
 nasdaq_utp_input_utp_v4_0_b.action.labels = {
   ["H"] = "Action: Trading Halt (H)",
@@ -429,7 +432,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.action.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_utp_input_utp_v4_0_b.action.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.action, range, value, display)
@@ -443,6 +446,9 @@ nasdaq_utp_input_utp_v4_0_b.action_sequence = {}
 -- Size: Action Sequence
 nasdaq_utp_input_utp_v4_0_b.action_sequence.size = 4
 
+-- Parse: Action Sequence
+nasdaq_utp_input_utp_v4_0_b.action_sequence.parse = TvbRange.uint
+
 -- Display: Action Sequence
 nasdaq_utp_input_utp_v4_0_b.action_sequence.display = function(value)
   return "Action Sequence: "..value
@@ -452,7 +458,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.action_sequence.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.action_sequence.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_utp_input_utp_v4_0_b.action_sequence.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.action_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.action_sequence, range, value, display)
@@ -466,11 +472,14 @@ nasdaq_utp_input_utp_v4_0_b.action_time = {}
 -- Size: Action Time
 nasdaq_utp_input_utp_v4_0_b.action_time.size = 8
 
+-- Parse: Action Time
+nasdaq_utp_input_utp_v4_0_b.action_time.parse = TvbRange.uint64
+
 -- Dissect: Action Time
 nasdaq_utp_input_utp_v4_0_b.action_time.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.action_time.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_utp_input_utp_v4_0_b.action_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nasdaq_utp_input_utp_v4_0_b.fields.action_time
@@ -489,6 +498,9 @@ nasdaq_utp_input_utp_v4_0_b.ask_long = {}
 -- Size: Ask Long
 nasdaq_utp_input_utp_v4_0_b.ask_long.size = 8
 
+-- Parse: Ask Long
+nasdaq_utp_input_utp_v4_0_b.ask_long.parse = TvbRange.uint64
+
 -- Display: Ask Long
 nasdaq_utp_input_utp_v4_0_b.ask_long.display = function(value)
   return "Ask Long: "..value
@@ -503,7 +515,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.ask_long.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.ask_long.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_utp_input_utp_v4_0_b.ask_long.parse(range)
   local value = nasdaq_utp_input_utp_v4_0_b.ask_long.translate(raw)
   local display = nasdaq_utp_input_utp_v4_0_b.ask_long.display(value, buffer, offset, packet, parent)
 
@@ -517,6 +529,9 @@ nasdaq_utp_input_utp_v4_0_b.ask_short = {}
 
 -- Size: Ask Short
 nasdaq_utp_input_utp_v4_0_b.ask_short.size = 2
+
+-- Parse: Ask Short
+nasdaq_utp_input_utp_v4_0_b.ask_short.parse = TvbRange.uint
 
 -- Display: Ask Short
 nasdaq_utp_input_utp_v4_0_b.ask_short.display = function(value)
@@ -532,7 +547,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.ask_short.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.ask_short.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_utp_input_utp_v4_0_b.ask_short.parse(range)
   local value = nasdaq_utp_input_utp_v4_0_b.ask_short.translate(raw)
   local display = nasdaq_utp_input_utp_v4_0_b.ask_short.display(value, buffer, offset, packet, parent)
 
@@ -547,6 +562,9 @@ nasdaq_utp_input_utp_v4_0_b.ask_size_long = {}
 -- Size: Ask Size Long
 nasdaq_utp_input_utp_v4_0_b.ask_size_long.size = 4
 
+-- Parse: Ask Size Long
+nasdaq_utp_input_utp_v4_0_b.ask_size_long.parse = TvbRange.uint
+
 -- Display: Ask Size Long
 nasdaq_utp_input_utp_v4_0_b.ask_size_long.display = function(value)
   return "Ask Size Long: "..value
@@ -556,7 +574,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.ask_size_long.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.ask_size_long.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_utp_input_utp_v4_0_b.ask_size_long.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.ask_size_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.ask_size_long, range, value, display)
@@ -570,6 +588,9 @@ nasdaq_utp_input_utp_v4_0_b.ask_size_short = {}
 -- Size: Ask Size Short
 nasdaq_utp_input_utp_v4_0_b.ask_size_short.size = 2
 
+-- Parse: Ask Size Short
+nasdaq_utp_input_utp_v4_0_b.ask_size_short.parse = TvbRange.uint
+
 -- Display: Ask Size Short
 nasdaq_utp_input_utp_v4_0_b.ask_size_short.display = function(value)
   return "Ask Size Short: "..value
@@ -579,7 +600,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.ask_size_short.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.ask_size_short.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_utp_input_utp_v4_0_b.ask_size_short.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.ask_size_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.ask_size_short, range, value, display)
@@ -592,6 +613,9 @@ nasdaq_utp_input_utp_v4_0_b.bbo_ask = {}
 
 -- Size: Bbo Ask
 nasdaq_utp_input_utp_v4_0_b.bbo_ask.size = 8
+
+-- Parse: Bbo Ask
+nasdaq_utp_input_utp_v4_0_b.bbo_ask.parse = TvbRange.uint64
 
 -- Display: Bbo Ask
 nasdaq_utp_input_utp_v4_0_b.bbo_ask.display = function(value)
@@ -607,7 +631,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.bbo_ask.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.bbo_ask.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_utp_input_utp_v4_0_b.bbo_ask.parse(range)
   local value = nasdaq_utp_input_utp_v4_0_b.bbo_ask.translate(raw)
   local display = nasdaq_utp_input_utp_v4_0_b.bbo_ask.display(value, buffer, offset, packet, parent)
 
@@ -645,6 +669,9 @@ nasdaq_utp_input_utp_v4_0_b.bbo_ask_price = {}
 -- Size: Bbo Ask Price
 nasdaq_utp_input_utp_v4_0_b.bbo_ask_price.size = 8
 
+-- Parse: Bbo Ask Price
+nasdaq_utp_input_utp_v4_0_b.bbo_ask_price.parse = TvbRange.uint64
+
 -- Display: Bbo Ask Price
 nasdaq_utp_input_utp_v4_0_b.bbo_ask_price.display = function(value)
   return "Bbo Ask Price: "..value
@@ -659,7 +686,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.bbo_ask_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.bbo_ask_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_utp_input_utp_v4_0_b.bbo_ask_price.parse(range)
   local value = nasdaq_utp_input_utp_v4_0_b.bbo_ask_price.translate(raw)
   local display = nasdaq_utp_input_utp_v4_0_b.bbo_ask_price.display(value, buffer, offset, packet, parent)
 
@@ -674,6 +701,9 @@ nasdaq_utp_input_utp_v4_0_b.bbo_ask_size = {}
 -- Size: Bbo Ask Size
 nasdaq_utp_input_utp_v4_0_b.bbo_ask_size.size = 4
 
+-- Parse: Bbo Ask Size
+nasdaq_utp_input_utp_v4_0_b.bbo_ask_size.parse = TvbRange.uint
+
 -- Display: Bbo Ask Size
 nasdaq_utp_input_utp_v4_0_b.bbo_ask_size.display = function(value)
   return "Bbo Ask Size: "..value
@@ -683,7 +713,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.bbo_ask_size.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.bbo_ask_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_utp_input_utp_v4_0_b.bbo_ask_size.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.bbo_ask_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.bbo_ask_size, range, value, display)
@@ -696,6 +726,9 @@ nasdaq_utp_input_utp_v4_0_b.bbo_bid = {}
 
 -- Size: Bbo Bid
 nasdaq_utp_input_utp_v4_0_b.bbo_bid.size = 8
+
+-- Parse: Bbo Bid
+nasdaq_utp_input_utp_v4_0_b.bbo_bid.parse = TvbRange.uint64
 
 -- Display: Bbo Bid
 nasdaq_utp_input_utp_v4_0_b.bbo_bid.display = function(value)
@@ -711,7 +744,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.bbo_bid.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.bbo_bid.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_utp_input_utp_v4_0_b.bbo_bid.parse(range)
   local value = nasdaq_utp_input_utp_v4_0_b.bbo_bid.translate(raw)
   local display = nasdaq_utp_input_utp_v4_0_b.bbo_bid.display(value, buffer, offset, packet, parent)
 
@@ -749,6 +782,9 @@ nasdaq_utp_input_utp_v4_0_b.bbo_bid_price = {}
 -- Size: Bbo Bid Price
 nasdaq_utp_input_utp_v4_0_b.bbo_bid_price.size = 8
 
+-- Parse: Bbo Bid Price
+nasdaq_utp_input_utp_v4_0_b.bbo_bid_price.parse = TvbRange.uint64
+
 -- Display: Bbo Bid Price
 nasdaq_utp_input_utp_v4_0_b.bbo_bid_price.display = function(value)
   return "Bbo Bid Price: "..value
@@ -763,7 +799,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.bbo_bid_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.bbo_bid_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_utp_input_utp_v4_0_b.bbo_bid_price.parse(range)
   local value = nasdaq_utp_input_utp_v4_0_b.bbo_bid_price.translate(raw)
   local display = nasdaq_utp_input_utp_v4_0_b.bbo_bid_price.display(value, buffer, offset, packet, parent)
 
@@ -778,6 +814,9 @@ nasdaq_utp_input_utp_v4_0_b.bbo_bid_size = {}
 -- Size: Bbo Bid Size
 nasdaq_utp_input_utp_v4_0_b.bbo_bid_size.size = 4
 
+-- Parse: Bbo Bid Size
+nasdaq_utp_input_utp_v4_0_b.bbo_bid_size.parse = TvbRange.uint
+
 -- Display: Bbo Bid Size
 nasdaq_utp_input_utp_v4_0_b.bbo_bid_size.display = function(value)
   return "Bbo Bid Size: "..value
@@ -787,7 +826,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.bbo_bid_size.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.bbo_bid_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_utp_input_utp_v4_0_b.bbo_bid_size.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.bbo_bid_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.bbo_bid_size, range, value, display)
@@ -800,6 +839,9 @@ nasdaq_utp_input_utp_v4_0_b.bbo_cond = {}
 
 -- Size: Bbo Cond
 nasdaq_utp_input_utp_v4_0_b.bbo_cond.size = 1
+
+-- Parse: Bbo Cond
+nasdaq_utp_input_utp_v4_0_b.bbo_cond.parse = TvbRange.string
 
 -- Display: Bbo Cond
 nasdaq_utp_input_utp_v4_0_b.bbo_cond.labels = {
@@ -822,7 +864,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.bbo_cond.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.bbo_cond.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_utp_input_utp_v4_0_b.bbo_cond.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.bbo_cond.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.bbo_cond, range, value, display)
@@ -835,6 +877,9 @@ nasdaq_utp_input_utp_v4_0_b.bbo_indicator = {}
 
 -- Size: Bbo Indicator
 nasdaq_utp_input_utp_v4_0_b.bbo_indicator.size = 1
+
+-- Parse: Bbo Indicator
+nasdaq_utp_input_utp_v4_0_b.bbo_indicator.parse = TvbRange.string
 
 -- Display: Bbo Indicator
 nasdaq_utp_input_utp_v4_0_b.bbo_indicator.labels = {
@@ -850,7 +895,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.bbo_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.bbo_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_utp_input_utp_v4_0_b.bbo_indicator.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.bbo_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.bbo_indicator, range, value, display)
@@ -863,6 +908,9 @@ nasdaq_utp_input_utp_v4_0_b.bid_long = {}
 
 -- Size: Bid Long
 nasdaq_utp_input_utp_v4_0_b.bid_long.size = 8
+
+-- Parse: Bid Long
+nasdaq_utp_input_utp_v4_0_b.bid_long.parse = TvbRange.uint64
 
 -- Display: Bid Long
 nasdaq_utp_input_utp_v4_0_b.bid_long.display = function(value)
@@ -878,7 +926,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.bid_long.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.bid_long.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_utp_input_utp_v4_0_b.bid_long.parse(range)
   local value = nasdaq_utp_input_utp_v4_0_b.bid_long.translate(raw)
   local display = nasdaq_utp_input_utp_v4_0_b.bid_long.display(value, buffer, offset, packet, parent)
 
@@ -892,6 +940,9 @@ nasdaq_utp_input_utp_v4_0_b.bid_short = {}
 
 -- Size: Bid Short
 nasdaq_utp_input_utp_v4_0_b.bid_short.size = 2
+
+-- Parse: Bid Short
+nasdaq_utp_input_utp_v4_0_b.bid_short.parse = TvbRange.uint
 
 -- Display: Bid Short
 nasdaq_utp_input_utp_v4_0_b.bid_short.display = function(value)
@@ -907,7 +958,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.bid_short.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.bid_short.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_utp_input_utp_v4_0_b.bid_short.parse(range)
   local value = nasdaq_utp_input_utp_v4_0_b.bid_short.translate(raw)
   local display = nasdaq_utp_input_utp_v4_0_b.bid_short.display(value, buffer, offset, packet, parent)
 
@@ -922,6 +973,9 @@ nasdaq_utp_input_utp_v4_0_b.bid_size_long = {}
 -- Size: Bid Size Long
 nasdaq_utp_input_utp_v4_0_b.bid_size_long.size = 4
 
+-- Parse: Bid Size Long
+nasdaq_utp_input_utp_v4_0_b.bid_size_long.parse = TvbRange.uint
+
 -- Display: Bid Size Long
 nasdaq_utp_input_utp_v4_0_b.bid_size_long.display = function(value)
   return "Bid Size Long: "..value
@@ -931,7 +985,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.bid_size_long.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.bid_size_long.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_utp_input_utp_v4_0_b.bid_size_long.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.bid_size_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.bid_size_long, range, value, display)
@@ -945,6 +999,9 @@ nasdaq_utp_input_utp_v4_0_b.bid_size_short = {}
 -- Size: Bid Size Short
 nasdaq_utp_input_utp_v4_0_b.bid_size_short.size = 2
 
+-- Parse: Bid Size Short
+nasdaq_utp_input_utp_v4_0_b.bid_size_short.parse = TvbRange.uint
+
 -- Display: Bid Size Short
 nasdaq_utp_input_utp_v4_0_b.bid_size_short.display = function(value)
   return "Bid Size Short: "..value
@@ -954,7 +1011,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.bid_size_short.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.bid_size_short.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_utp_input_utp_v4_0_b.bid_size_short.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.bid_size_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.bid_size_short, range, value, display)
@@ -967,6 +1024,9 @@ nasdaq_utp_input_utp_v4_0_b.cancel_type = {}
 
 -- Size: Cancel Type
 nasdaq_utp_input_utp_v4_0_b.cancel_type.size = 1
+
+-- Parse: Cancel Type
+nasdaq_utp_input_utp_v4_0_b.cancel_type.parse = TvbRange.string
 
 -- Display: Cancel Type
 nasdaq_utp_input_utp_v4_0_b.cancel_type.labels = {
@@ -982,7 +1042,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.cancel_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.cancel_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_utp_input_utp_v4_0_b.cancel_type.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.cancel_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.cancel_type, range, value, display)
@@ -995,6 +1055,9 @@ nasdaq_utp_input_utp_v4_0_b.client_packet_type = {}
 
 -- Size: Client Packet Type
 nasdaq_utp_input_utp_v4_0_b.client_packet_type.size = 1
+
+-- Parse: Client Packet Type
+nasdaq_utp_input_utp_v4_0_b.client_packet_type.parse = TvbRange.string
 
 -- Display: Client Packet Type
 nasdaq_utp_input_utp_v4_0_b.client_packet_type.labels = {
@@ -1013,7 +1076,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.client_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.client_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_utp_input_utp_v4_0_b.client_packet_type.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.client_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.client_packet_type, range, value, display)
@@ -1026,6 +1089,9 @@ nasdaq_utp_input_utp_v4_0_b.collar_down_price = {}
 
 -- Size: Collar Down Price
 nasdaq_utp_input_utp_v4_0_b.collar_down_price.size = 8
+
+-- Parse: Collar Down Price
+nasdaq_utp_input_utp_v4_0_b.collar_down_price.parse = TvbRange.uint64
 
 -- Display: Collar Down Price
 nasdaq_utp_input_utp_v4_0_b.collar_down_price.display = function(value)
@@ -1041,7 +1107,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.collar_down_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.collar_down_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_utp_input_utp_v4_0_b.collar_down_price.parse(range)
   local value = nasdaq_utp_input_utp_v4_0_b.collar_down_price.translate(raw)
   local display = nasdaq_utp_input_utp_v4_0_b.collar_down_price.display(value, buffer, offset, packet, parent)
 
@@ -1056,6 +1122,9 @@ nasdaq_utp_input_utp_v4_0_b.collar_extension = {}
 -- Size: Collar Extension
 nasdaq_utp_input_utp_v4_0_b.collar_extension.size = 1
 
+-- Parse: Collar Extension
+nasdaq_utp_input_utp_v4_0_b.collar_extension.parse = TvbRange.string
+
 -- Display: Collar Extension
 nasdaq_utp_input_utp_v4_0_b.collar_extension.display = function(value)
   return "Collar Extension: "..value
@@ -1065,7 +1134,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.collar_extension.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.collar_extension.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_utp_input_utp_v4_0_b.collar_extension.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.collar_extension.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.collar_extension, range, value, display)
@@ -1078,6 +1147,9 @@ nasdaq_utp_input_utp_v4_0_b.collar_reference_price = {}
 
 -- Size: Collar Reference Price
 nasdaq_utp_input_utp_v4_0_b.collar_reference_price.size = 8
+
+-- Parse: Collar Reference Price
+nasdaq_utp_input_utp_v4_0_b.collar_reference_price.parse = TvbRange.uint64
 
 -- Display: Collar Reference Price
 nasdaq_utp_input_utp_v4_0_b.collar_reference_price.display = function(value)
@@ -1093,7 +1165,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.collar_reference_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.collar_reference_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_utp_input_utp_v4_0_b.collar_reference_price.parse(range)
   local value = nasdaq_utp_input_utp_v4_0_b.collar_reference_price.translate(raw)
   local display = nasdaq_utp_input_utp_v4_0_b.collar_reference_price.display(value, buffer, offset, packet, parent)
 
@@ -1107,6 +1179,9 @@ nasdaq_utp_input_utp_v4_0_b.collar_up_price = {}
 
 -- Size: Collar Up Price
 nasdaq_utp_input_utp_v4_0_b.collar_up_price.size = 8
+
+-- Parse: Collar Up Price
+nasdaq_utp_input_utp_v4_0_b.collar_up_price.parse = TvbRange.uint64
 
 -- Display: Collar Up Price
 nasdaq_utp_input_utp_v4_0_b.collar_up_price.display = function(value)
@@ -1122,7 +1197,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.collar_up_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.collar_up_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_utp_input_utp_v4_0_b.collar_up_price.parse(range)
   local value = nasdaq_utp_input_utp_v4_0_b.collar_up_price.translate(raw)
   local display = nasdaq_utp_input_utp_v4_0_b.collar_up_price.display(value, buffer, offset, packet, parent)
 
@@ -1136,6 +1211,9 @@ nasdaq_utp_input_utp_v4_0_b.cond = {}
 
 -- Size: Cond
 nasdaq_utp_input_utp_v4_0_b.cond.size = 1
+
+-- Parse: Cond
+nasdaq_utp_input_utp_v4_0_b.cond.parse = TvbRange.string
 
 -- Display: Cond
 nasdaq_utp_input_utp_v4_0_b.cond.labels = {
@@ -1163,7 +1241,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.cond.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.cond.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_utp_input_utp_v4_0_b.cond.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.cond.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.cond, range, value, display)
@@ -1196,6 +1274,9 @@ nasdaq_utp_input_utp_v4_0_b.feed_sequence = {}
 -- Size: Feed Sequence
 nasdaq_utp_input_utp_v4_0_b.feed_sequence.size = 8
 
+-- Parse: Feed Sequence
+nasdaq_utp_input_utp_v4_0_b.feed_sequence.parse = TvbRange.uint64
+
 -- Display: Feed Sequence
 nasdaq_utp_input_utp_v4_0_b.feed_sequence.display = function(value)
   return "Feed Sequence: "..value
@@ -1205,7 +1286,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.feed_sequence.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.feed_sequence.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_utp_input_utp_v4_0_b.feed_sequence.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.feed_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.feed_sequence, range, value, display)
@@ -1242,6 +1323,9 @@ nasdaq_utp_input_utp_v4_0_b.inbound_administrative_messages_message_type = {}
 -- Size: Inbound Administrative Messages Message Type
 nasdaq_utp_input_utp_v4_0_b.inbound_administrative_messages_message_type.size = 1
 
+-- Parse: Inbound Administrative Messages Message Type
+nasdaq_utp_input_utp_v4_0_b.inbound_administrative_messages_message_type.parse = TvbRange.string
+
 -- Display: Inbound Administrative Messages Message Type
 nasdaq_utp_input_utp_v4_0_b.inbound_administrative_messages_message_type.display = function(value)
   return "Inbound Administrative Messages Message Type: "..value
@@ -1251,7 +1335,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.inbound_administrative_messages_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.inbound_administrative_messages_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_utp_input_utp_v4_0_b.inbound_administrative_messages_message_type.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.inbound_administrative_messages_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.inbound_administrative_messages_message_type, range, value, display)
@@ -1265,6 +1349,9 @@ nasdaq_utp_input_utp_v4_0_b.inbound_control_messages_message_type = {}
 -- Size: Inbound Control Messages Message Type
 nasdaq_utp_input_utp_v4_0_b.inbound_control_messages_message_type.size = 1
 
+-- Parse: Inbound Control Messages Message Type
+nasdaq_utp_input_utp_v4_0_b.inbound_control_messages_message_type.parse = TvbRange.string
+
 -- Display: Inbound Control Messages Message Type
 nasdaq_utp_input_utp_v4_0_b.inbound_control_messages_message_type.display = function(value)
   return "Inbound Control Messages Message Type: "..value
@@ -1274,7 +1361,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.inbound_control_messages_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.inbound_control_messages_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_utp_input_utp_v4_0_b.inbound_control_messages_message_type.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.inbound_control_messages_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.inbound_control_messages_message_type, range, value, display)
@@ -1288,6 +1375,9 @@ nasdaq_utp_input_utp_v4_0_b.inbound_quote_messages_message_type = {}
 -- Size: Inbound Quote Messages Message Type
 nasdaq_utp_input_utp_v4_0_b.inbound_quote_messages_message_type.size = 1
 
+-- Parse: Inbound Quote Messages Message Type
+nasdaq_utp_input_utp_v4_0_b.inbound_quote_messages_message_type.parse = TvbRange.string
+
 -- Display: Inbound Quote Messages Message Type
 nasdaq_utp_input_utp_v4_0_b.inbound_quote_messages_message_type.display = function(value)
   return "Inbound Quote Messages Message Type: "..value
@@ -1297,7 +1387,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.inbound_quote_messages_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.inbound_quote_messages_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_utp_input_utp_v4_0_b.inbound_quote_messages_message_type.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.inbound_quote_messages_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.inbound_quote_messages_message_type, range, value, display)
@@ -1311,6 +1401,9 @@ nasdaq_utp_input_utp_v4_0_b.inbound_trade_messages_message_type = {}
 -- Size: Inbound Trade Messages Message Type
 nasdaq_utp_input_utp_v4_0_b.inbound_trade_messages_message_type.size = 1
 
+-- Parse: Inbound Trade Messages Message Type
+nasdaq_utp_input_utp_v4_0_b.inbound_trade_messages_message_type.parse = TvbRange.string
+
 -- Display: Inbound Trade Messages Message Type
 nasdaq_utp_input_utp_v4_0_b.inbound_trade_messages_message_type.display = function(value)
   return "Inbound Trade Messages Message Type: "..value
@@ -1320,7 +1413,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.inbound_trade_messages_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.inbound_trade_messages_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_utp_input_utp_v4_0_b.inbound_trade_messages_message_type.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.inbound_trade_messages_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.inbound_trade_messages_message_type, range, value, display)
@@ -1357,6 +1450,9 @@ nasdaq_utp_input_utp_v4_0_b.message_category = {}
 -- Size: Message Category
 nasdaq_utp_input_utp_v4_0_b.message_category.size = 1
 
+-- Parse: Message Category
+nasdaq_utp_input_utp_v4_0_b.message_category.parse = TvbRange.string
+
 -- Display: Message Category
 nasdaq_utp_input_utp_v4_0_b.message_category.display = function(value)
   return "Message Category: "..value
@@ -1366,7 +1462,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.message_category.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.message_category.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_utp_input_utp_v4_0_b.message_category.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.message_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.message_category, range, value, display)
@@ -1403,6 +1499,9 @@ nasdaq_utp_input_utp_v4_0_b.new_price = {}
 -- Size: New Price
 nasdaq_utp_input_utp_v4_0_b.new_price.size = 8
 
+-- Parse: New Price
+nasdaq_utp_input_utp_v4_0_b.new_price.parse = TvbRange.uint64
+
 -- Display: New Price
 nasdaq_utp_input_utp_v4_0_b.new_price.display = function(value)
   return "New Price: "..value
@@ -1417,7 +1516,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.new_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.new_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_utp_input_utp_v4_0_b.new_price.parse(range)
   local value = nasdaq_utp_input_utp_v4_0_b.new_price.translate(raw)
   local display = nasdaq_utp_input_utp_v4_0_b.new_price.display(value, buffer, offset, packet, parent)
 
@@ -1432,6 +1531,9 @@ nasdaq_utp_input_utp_v4_0_b.new_ssday = {}
 -- Size: New Ssday
 nasdaq_utp_input_utp_v4_0_b.new_ssday.size = 2
 
+-- Parse: New Ssday
+nasdaq_utp_input_utp_v4_0_b.new_ssday.parse = TvbRange.uint
+
 -- Display: New Ssday
 nasdaq_utp_input_utp_v4_0_b.new_ssday.display = function(value)
   return "New Ssday: "..value
@@ -1441,7 +1543,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.new_ssday.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.new_ssday.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_utp_input_utp_v4_0_b.new_ssday.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.new_ssday.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.new_ssday, range, value, display)
@@ -1478,6 +1580,9 @@ nasdaq_utp_input_utp_v4_0_b.new_tt_exempt = {}
 -- Size: New Tt Exempt
 nasdaq_utp_input_utp_v4_0_b.new_tt_exempt.size = 1
 
+-- Parse: New Tt Exempt
+nasdaq_utp_input_utp_v4_0_b.new_tt_exempt.parse = TvbRange.string
+
 -- Display: New Tt Exempt
 nasdaq_utp_input_utp_v4_0_b.new_tt_exempt.display = function(value)
   return "New Tt Exempt: "..value
@@ -1487,7 +1592,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.new_tt_exempt.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.new_tt_exempt.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_utp_input_utp_v4_0_b.new_tt_exempt.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.new_tt_exempt.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.new_tt_exempt, range, value, display)
@@ -1501,6 +1606,9 @@ nasdaq_utp_input_utp_v4_0_b.new_volume = {}
 -- Size: New Volume
 nasdaq_utp_input_utp_v4_0_b.new_volume.size = 4
 
+-- Parse: New Volume
+nasdaq_utp_input_utp_v4_0_b.new_volume.parse = TvbRange.uint
+
 -- Display: New Volume
 nasdaq_utp_input_utp_v4_0_b.new_volume.display = function(value)
   return "New Volume: "..value
@@ -1510,7 +1618,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.new_volume.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.new_volume.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_utp_input_utp_v4_0_b.new_volume.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.new_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.new_volume, range, value, display)
@@ -1523,6 +1631,9 @@ nasdaq_utp_input_utp_v4_0_b.new_volume_fractional = {}
 
 -- Size: New Volume Fractional
 nasdaq_utp_input_utp_v4_0_b.new_volume_fractional.size = 8
+
+-- Parse: New Volume Fractional
+nasdaq_utp_input_utp_v4_0_b.new_volume_fractional.parse = TvbRange.uint64
 
 -- Display: New Volume Fractional
 nasdaq_utp_input_utp_v4_0_b.new_volume_fractional.display = function(value)
@@ -1538,7 +1649,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.new_volume_fractional.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.new_volume_fractional.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_utp_input_utp_v4_0_b.new_volume_fractional.parse(range)
   local value = nasdaq_utp_input_utp_v4_0_b.new_volume_fractional.translate(raw)
   local display = nasdaq_utp_input_utp_v4_0_b.new_volume_fractional.display(value, buffer, offset, packet, parent)
 
@@ -1553,6 +1664,9 @@ nasdaq_utp_input_utp_v4_0_b.next_action_sequence = {}
 -- Size: Next Action Sequence
 nasdaq_utp_input_utp_v4_0_b.next_action_sequence.size = 4
 
+-- Parse: Next Action Sequence
+nasdaq_utp_input_utp_v4_0_b.next_action_sequence.parse = TvbRange.uint
+
 -- Display: Next Action Sequence
 nasdaq_utp_input_utp_v4_0_b.next_action_sequence.display = function(value)
   return "Next Action Sequence: "..value
@@ -1562,7 +1676,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.next_action_sequence.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.next_action_sequence.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_utp_input_utp_v4_0_b.next_action_sequence.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.next_action_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.next_action_sequence, range, value, display)
@@ -1576,6 +1690,9 @@ nasdaq_utp_input_utp_v4_0_b.next_trade_id = {}
 -- Size: Next Trade Id
 nasdaq_utp_input_utp_v4_0_b.next_trade_id.size = 4
 
+-- Parse: Next Trade Id
+nasdaq_utp_input_utp_v4_0_b.next_trade_id.parse = TvbRange.uint
+
 -- Display: Next Trade Id
 nasdaq_utp_input_utp_v4_0_b.next_trade_id.display = function(value)
   return "Next Trade Id: "..value
@@ -1585,7 +1702,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.next_trade_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.next_trade_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_utp_input_utp_v4_0_b.next_trade_id.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.next_trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.next_trade_id, range, value, display)
@@ -1599,6 +1716,9 @@ nasdaq_utp_input_utp_v4_0_b.ol_ask_level_count = {}
 -- Size: Ol Ask Level Count
 nasdaq_utp_input_utp_v4_0_b.ol_ask_level_count.size = 2
 
+-- Parse: Ol Ask Level Count
+nasdaq_utp_input_utp_v4_0_b.ol_ask_level_count.parse = TvbRange.uint
+
 -- Display: Ol Ask Level Count
 nasdaq_utp_input_utp_v4_0_b.ol_ask_level_count.display = function(value)
   return "Ol Ask Level Count: "..value
@@ -1608,7 +1728,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.ol_ask_level_count.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.ol_ask_level_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_utp_input_utp_v4_0_b.ol_ask_level_count.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.ol_ask_level_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.ol_ask_level_count, range, value, display)
@@ -1621,6 +1741,9 @@ nasdaq_utp_input_utp_v4_0_b.ol_attachmen_type = {}
 
 -- Size: Ol Attachmen Type
 nasdaq_utp_input_utp_v4_0_b.ol_attachmen_type.size = 1
+
+-- Parse: Ol Attachmen Type
+nasdaq_utp_input_utp_v4_0_b.ol_attachmen_type.parse = TvbRange.string
 
 -- Display: Ol Attachmen Type
 nasdaq_utp_input_utp_v4_0_b.ol_attachmen_type.labels = {
@@ -1637,7 +1760,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.ol_attachmen_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.ol_attachmen_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_utp_input_utp_v4_0_b.ol_attachmen_type.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.ol_attachmen_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.ol_attachmen_type, range, value, display)
@@ -1651,6 +1774,9 @@ nasdaq_utp_input_utp_v4_0_b.ol_attachment_count = {}
 -- Size: Ol Attachment Count
 nasdaq_utp_input_utp_v4_0_b.ol_attachment_count.size = 2
 
+-- Parse: Ol Attachment Count
+nasdaq_utp_input_utp_v4_0_b.ol_attachment_count.parse = TvbRange.uint
+
 -- Display: Ol Attachment Count
 nasdaq_utp_input_utp_v4_0_b.ol_attachment_count.display = function(value)
   return "Ol Attachment Count: "..value
@@ -1660,7 +1786,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.ol_attachment_count.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.ol_attachment_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_utp_input_utp_v4_0_b.ol_attachment_count.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.ol_attachment_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.ol_attachment_count, range, value, display)
@@ -1674,6 +1800,9 @@ nasdaq_utp_input_utp_v4_0_b.ol_bid_level_count = {}
 -- Size: Ol Bid Level Count
 nasdaq_utp_input_utp_v4_0_b.ol_bid_level_count.size = 2
 
+-- Parse: Ol Bid Level Count
+nasdaq_utp_input_utp_v4_0_b.ol_bid_level_count.parse = TvbRange.uint
+
 -- Display: Ol Bid Level Count
 nasdaq_utp_input_utp_v4_0_b.ol_bid_level_count.display = function(value)
   return "Ol Bid Level Count: "..value
@@ -1683,7 +1812,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.ol_bid_level_count.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.ol_bid_level_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_utp_input_utp_v4_0_b.ol_bid_level_count.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.ol_bid_level_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.ol_bid_level_count, range, value, display)
@@ -1696,6 +1825,9 @@ nasdaq_utp_input_utp_v4_0_b.ol_price_long = {}
 
 -- Size: Ol Price Long
 nasdaq_utp_input_utp_v4_0_b.ol_price_long.size = 8
+
+-- Parse: Ol Price Long
+nasdaq_utp_input_utp_v4_0_b.ol_price_long.parse = TvbRange.uint64
 
 -- Display: Ol Price Long
 nasdaq_utp_input_utp_v4_0_b.ol_price_long.display = function(value)
@@ -1711,7 +1843,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.ol_price_long.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.ol_price_long.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_utp_input_utp_v4_0_b.ol_price_long.parse(range)
   local value = nasdaq_utp_input_utp_v4_0_b.ol_price_long.translate(raw)
   local display = nasdaq_utp_input_utp_v4_0_b.ol_price_long.display(value, buffer, offset, packet, parent)
 
@@ -1725,6 +1857,9 @@ nasdaq_utp_input_utp_v4_0_b.ol_price_short = {}
 
 -- Size: Ol Price Short
 nasdaq_utp_input_utp_v4_0_b.ol_price_short.size = 2
+
+-- Parse: Ol Price Short
+nasdaq_utp_input_utp_v4_0_b.ol_price_short.parse = TvbRange.uint
 
 -- Display: Ol Price Short
 nasdaq_utp_input_utp_v4_0_b.ol_price_short.display = function(value)
@@ -1740,7 +1875,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.ol_price_short.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.ol_price_short.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_utp_input_utp_v4_0_b.ol_price_short.parse(range)
   local value = nasdaq_utp_input_utp_v4_0_b.ol_price_short.translate(raw)
   local display = nasdaq_utp_input_utp_v4_0_b.ol_price_short.display(value, buffer, offset, packet, parent)
 
@@ -1754,6 +1889,9 @@ nasdaq_utp_input_utp_v4_0_b.ol_side = {}
 
 -- Size: Ol Side
 nasdaq_utp_input_utp_v4_0_b.ol_side.size = 1
+
+-- Parse: Ol Side
+nasdaq_utp_input_utp_v4_0_b.ol_side.parse = TvbRange.string
 
 -- Display: Ol Side
 nasdaq_utp_input_utp_v4_0_b.ol_side.labels = {
@@ -1769,7 +1907,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.ol_side.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.ol_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_utp_input_utp_v4_0_b.ol_side.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.ol_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.ol_side, range, value, display)
@@ -1783,6 +1921,9 @@ nasdaq_utp_input_utp_v4_0_b.ol_size = {}
 -- Size: Ol Size
 nasdaq_utp_input_utp_v4_0_b.ol_size.size = 2
 
+-- Parse: Ol Size
+nasdaq_utp_input_utp_v4_0_b.ol_size.parse = TvbRange.uint
+
 -- Display: Ol Size
 nasdaq_utp_input_utp_v4_0_b.ol_size.display = function(value)
   return "Ol Size: "..value
@@ -1792,7 +1933,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.ol_size.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.ol_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_utp_input_utp_v4_0_b.ol_size.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.ol_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.ol_size, range, value, display)
@@ -1857,6 +1998,9 @@ nasdaq_utp_input_utp_v4_0_b.orig_price = {}
 -- Size: Orig Price
 nasdaq_utp_input_utp_v4_0_b.orig_price.size = 8
 
+-- Parse: Orig Price
+nasdaq_utp_input_utp_v4_0_b.orig_price.parse = TvbRange.uint64
+
 -- Display: Orig Price
 nasdaq_utp_input_utp_v4_0_b.orig_price.display = function(value)
   return "Orig Price: "..value
@@ -1871,7 +2015,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.orig_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.orig_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_utp_input_utp_v4_0_b.orig_price.parse(range)
   local value = nasdaq_utp_input_utp_v4_0_b.orig_price.translate(raw)
   local display = nasdaq_utp_input_utp_v4_0_b.orig_price.display(value, buffer, offset, packet, parent)
 
@@ -1886,6 +2030,9 @@ nasdaq_utp_input_utp_v4_0_b.orig_side = {}
 -- Size: Orig Side
 nasdaq_utp_input_utp_v4_0_b.orig_side.size = 1
 
+-- Parse: Orig Side
+nasdaq_utp_input_utp_v4_0_b.orig_side.parse = TvbRange.string
+
 -- Display: Orig Side
 nasdaq_utp_input_utp_v4_0_b.orig_side.display = function(value)
   return "Orig Side: "..value
@@ -1895,7 +2042,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.orig_side.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.orig_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_utp_input_utp_v4_0_b.orig_side.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.orig_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.orig_side, range, value, display)
@@ -1909,6 +2056,9 @@ nasdaq_utp_input_utp_v4_0_b.orig_ssday = {}
 -- Size: Orig Ssday
 nasdaq_utp_input_utp_v4_0_b.orig_ssday.size = 2
 
+-- Parse: Orig Ssday
+nasdaq_utp_input_utp_v4_0_b.orig_ssday.parse = TvbRange.uint
+
 -- Display: Orig Ssday
 nasdaq_utp_input_utp_v4_0_b.orig_ssday.display = function(value)
   return "Orig Ssday: "..value
@@ -1918,7 +2068,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.orig_ssday.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.orig_ssday.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_utp_input_utp_v4_0_b.orig_ssday.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.orig_ssday.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.orig_ssday, range, value, display)
@@ -1932,6 +2082,9 @@ nasdaq_utp_input_utp_v4_0_b.orig_trade_id = {}
 -- Size: Orig Trade Id
 nasdaq_utp_input_utp_v4_0_b.orig_trade_id.size = 4
 
+-- Parse: Orig Trade Id
+nasdaq_utp_input_utp_v4_0_b.orig_trade_id.parse = TvbRange.uint
+
 -- Display: Orig Trade Id
 nasdaq_utp_input_utp_v4_0_b.orig_trade_id.display = function(value)
   return "Orig Trade Id: "..value
@@ -1941,7 +2094,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.orig_trade_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.orig_trade_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_utp_input_utp_v4_0_b.orig_trade_id.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.orig_trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.orig_trade_id, range, value, display)
@@ -1978,6 +2131,9 @@ nasdaq_utp_input_utp_v4_0_b.orig_tt_exempt = {}
 -- Size: Orig Tt Exempt
 nasdaq_utp_input_utp_v4_0_b.orig_tt_exempt.size = 1
 
+-- Parse: Orig Tt Exempt
+nasdaq_utp_input_utp_v4_0_b.orig_tt_exempt.parse = TvbRange.string
+
 -- Display: Orig Tt Exempt
 nasdaq_utp_input_utp_v4_0_b.orig_tt_exempt.display = function(value)
   return "Orig Tt Exempt: "..value
@@ -1987,7 +2143,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.orig_tt_exempt.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.orig_tt_exempt.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_utp_input_utp_v4_0_b.orig_tt_exempt.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.orig_tt_exempt.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.orig_tt_exempt, range, value, display)
@@ -2001,6 +2157,9 @@ nasdaq_utp_input_utp_v4_0_b.orig_volume = {}
 -- Size: Orig Volume
 nasdaq_utp_input_utp_v4_0_b.orig_volume.size = 4
 
+-- Parse: Orig Volume
+nasdaq_utp_input_utp_v4_0_b.orig_volume.parse = TvbRange.uint
+
 -- Display: Orig Volume
 nasdaq_utp_input_utp_v4_0_b.orig_volume.display = function(value)
   return "Orig Volume: "..value
@@ -2010,7 +2169,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.orig_volume.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.orig_volume.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_utp_input_utp_v4_0_b.orig_volume.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.orig_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.orig_volume, range, value, display)
@@ -2023,6 +2182,9 @@ nasdaq_utp_input_utp_v4_0_b.orig_volume_fractional = {}
 
 -- Size: Orig Volume Fractional
 nasdaq_utp_input_utp_v4_0_b.orig_volume_fractional.size = 8
+
+-- Parse: Orig Volume Fractional
+nasdaq_utp_input_utp_v4_0_b.orig_volume_fractional.parse = TvbRange.uint64
 
 -- Display: Orig Volume Fractional
 nasdaq_utp_input_utp_v4_0_b.orig_volume_fractional.display = function(value)
@@ -2038,7 +2200,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.orig_volume_fractional.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.orig_volume_fractional.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_utp_input_utp_v4_0_b.orig_volume_fractional.parse(range)
   local value = nasdaq_utp_input_utp_v4_0_b.orig_volume_fractional.translate(raw)
   local display = nasdaq_utp_input_utp_v4_0_b.orig_volume_fractional.display(value, buffer, offset, packet, parent)
 
@@ -2053,6 +2215,9 @@ nasdaq_utp_input_utp_v4_0_b.packet_length = {}
 -- Size: Packet Length
 nasdaq_utp_input_utp_v4_0_b.packet_length.size = 2
 
+-- Parse: Packet Length
+nasdaq_utp_input_utp_v4_0_b.packet_length.parse = TvbRange.uint
+
 -- Display: Packet Length
 nasdaq_utp_input_utp_v4_0_b.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -2062,7 +2227,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.packet_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_utp_input_utp_v4_0_b.packet_length.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.packet_length, range, value, display)
@@ -2076,6 +2241,9 @@ nasdaq_utp_input_utp_v4_0_b.part_token = {}
 -- Size: Part Token
 nasdaq_utp_input_utp_v4_0_b.part_token.size = 8
 
+-- Parse: Part Token
+nasdaq_utp_input_utp_v4_0_b.part_token.parse = TvbRange.uint64
+
 -- Display: Part Token
 nasdaq_utp_input_utp_v4_0_b.part_token.display = function(value)
   return "Part Token: "..value
@@ -2085,7 +2253,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.part_token.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.part_token.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_utp_input_utp_v4_0_b.part_token.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.part_token.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.part_token, range, value, display)
@@ -2122,6 +2290,9 @@ nasdaq_utp_input_utp_v4_0_b.price = {}
 -- Size: Price
 nasdaq_utp_input_utp_v4_0_b.price.size = 8
 
+-- Parse: Price
+nasdaq_utp_input_utp_v4_0_b.price.parse = TvbRange.uint64
+
 -- Display: Price
 nasdaq_utp_input_utp_v4_0_b.price.display = function(value)
   return "Price: "..value
@@ -2136,7 +2307,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_utp_input_utp_v4_0_b.price.parse(range)
   local value = nasdaq_utp_input_utp_v4_0_b.price.translate(raw)
   local display = nasdaq_utp_input_utp_v4_0_b.price.display(value, buffer, offset, packet, parent)
 
@@ -2210,6 +2381,9 @@ nasdaq_utp_input_utp_v4_0_b.reject_code = {}
 -- Size: Reject Code
 nasdaq_utp_input_utp_v4_0_b.reject_code.size = 2
 
+-- Parse: Reject Code
+nasdaq_utp_input_utp_v4_0_b.reject_code.parse = TvbRange.uint
+
 -- Display: Reject Code
 nasdaq_utp_input_utp_v4_0_b.reject_code.labels = {
   [1] = "Reject Code: Invalid Message Type (1)",
@@ -2259,7 +2433,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.reject_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.reject_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_utp_input_utp_v4_0_b.reject_code.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.reject_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.reject_code, range, value, display)
@@ -2273,6 +2447,9 @@ nasdaq_utp_input_utp_v4_0_b.reject_reason_code = {}
 -- Size: Reject Reason Code
 nasdaq_utp_input_utp_v4_0_b.reject_reason_code.size = 1
 
+-- Parse: Reject Reason Code
+nasdaq_utp_input_utp_v4_0_b.reject_reason_code.parse = TvbRange.string
+
 -- Display: Reject Reason Code
 nasdaq_utp_input_utp_v4_0_b.reject_reason_code.display = function(value)
   return "Reject Reason Code: "..value
@@ -2282,7 +2459,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.reject_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.reject_reason_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_utp_input_utp_v4_0_b.reject_reason_code.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.reject_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.reject_reason_code, range, value, display)
@@ -2357,6 +2534,9 @@ nasdaq_utp_input_utp_v4_0_b.return_administrative_messages_message_type = {}
 -- Size: Return Administrative Messages Message Type
 nasdaq_utp_input_utp_v4_0_b.return_administrative_messages_message_type.size = 1
 
+-- Parse: Return Administrative Messages Message Type
+nasdaq_utp_input_utp_v4_0_b.return_administrative_messages_message_type.parse = TvbRange.string
+
 -- Display: Return Administrative Messages Message Type
 nasdaq_utp_input_utp_v4_0_b.return_administrative_messages_message_type.display = function(value)
   return "Return Administrative Messages Message Type: "..value
@@ -2366,7 +2546,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.return_administrative_messages_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.return_administrative_messages_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_utp_input_utp_v4_0_b.return_administrative_messages_message_type.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.return_administrative_messages_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.return_administrative_messages_message_type, range, value, display)
@@ -2380,6 +2560,9 @@ nasdaq_utp_input_utp_v4_0_b.return_control_messages_message_type = {}
 -- Size: Return Control Messages Message Type
 nasdaq_utp_input_utp_v4_0_b.return_control_messages_message_type.size = 1
 
+-- Parse: Return Control Messages Message Type
+nasdaq_utp_input_utp_v4_0_b.return_control_messages_message_type.parse = TvbRange.string
+
 -- Display: Return Control Messages Message Type
 nasdaq_utp_input_utp_v4_0_b.return_control_messages_message_type.display = function(value)
   return "Return Control Messages Message Type: "..value
@@ -2389,7 +2572,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.return_control_messages_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.return_control_messages_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_utp_input_utp_v4_0_b.return_control_messages_message_type.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.return_control_messages_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.return_control_messages_message_type, range, value, display)
@@ -2402,6 +2585,9 @@ nasdaq_utp_input_utp_v4_0_b.reversal = {}
 
 -- Size: Reversal
 nasdaq_utp_input_utp_v4_0_b.reversal.size = 1
+
+-- Parse: Reversal
+nasdaq_utp_input_utp_v4_0_b.reversal.parse = TvbRange.string
 
 -- Display: Reversal
 nasdaq_utp_input_utp_v4_0_b.reversal.labels = {
@@ -2417,7 +2603,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.reversal.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.reversal.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_utp_input_utp_v4_0_b.reversal.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.reversal.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.reversal, range, value, display)
@@ -2430,6 +2616,9 @@ nasdaq_utp_input_utp_v4_0_b.rii = {}
 
 -- Size: Rii
 nasdaq_utp_input_utp_v4_0_b.rii.size = 1
+
+-- Parse: Rii
+nasdaq_utp_input_utp_v4_0_b.rii.parse = TvbRange.string
 
 -- Display: Rii
 nasdaq_utp_input_utp_v4_0_b.rii.display = function(value)
@@ -2453,7 +2642,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.rii.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.rii.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_utp_input_utp_v4_0_b.rii.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.rii.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.rii, range, value, display)
@@ -2466,6 +2655,9 @@ nasdaq_utp_input_utp_v4_0_b.server_packet_type = {}
 
 -- Size: Server Packet Type
 nasdaq_utp_input_utp_v4_0_b.server_packet_type.size = 1
+
+-- Parse: Server Packet Type
+nasdaq_utp_input_utp_v4_0_b.server_packet_type.parse = TvbRange.string
 
 -- Display: Server Packet Type
 nasdaq_utp_input_utp_v4_0_b.server_packet_type.labels = {
@@ -2485,7 +2677,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.server_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.server_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_utp_input_utp_v4_0_b.server_packet_type.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.server_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.server_packet_type, range, value, display)
@@ -2498,6 +2690,9 @@ nasdaq_utp_input_utp_v4_0_b.side = {}
 
 -- Size: Side
 nasdaq_utp_input_utp_v4_0_b.side.size = 1
+
+-- Parse: Side
+nasdaq_utp_input_utp_v4_0_b.side.parse = TvbRange.string
 
 -- Display: Side
 nasdaq_utp_input_utp_v4_0_b.side.labels = {
@@ -2515,7 +2710,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.side.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_utp_input_utp_v4_0_b.side.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.side, range, value, display)
@@ -2528,6 +2723,9 @@ nasdaq_utp_input_utp_v4_0_b.sip_state = {}
 
 -- Size: Sip State
 nasdaq_utp_input_utp_v4_0_b.sip_state.size = 1
+
+-- Parse: Sip State
+nasdaq_utp_input_utp_v4_0_b.sip_state.parse = TvbRange.string
 
 -- Display: Sip State
 nasdaq_utp_input_utp_v4_0_b.sip_state.labels = {
@@ -2544,7 +2742,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.sip_state.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.sip_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_utp_input_utp_v4_0_b.sip_state.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.sip_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.sip_state, range, value, display)
@@ -2558,11 +2756,14 @@ nasdaq_utp_input_utp_v4_0_b.sip_time = {}
 -- Size: Sip Time
 nasdaq_utp_input_utp_v4_0_b.sip_time.size = 8
 
+-- Parse: Sip Time
+nasdaq_utp_input_utp_v4_0_b.sip_time.parse = TvbRange.uint64
+
 -- Dissect: Sip Time
 nasdaq_utp_input_utp_v4_0_b.sip_time.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.sip_time.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_utp_input_utp_v4_0_b.sip_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nasdaq_utp_input_utp_v4_0_b.fields.sip_time
@@ -2581,6 +2782,9 @@ nasdaq_utp_input_utp_v4_0_b.ssday = {}
 -- Size: Ssday
 nasdaq_utp_input_utp_v4_0_b.ssday.size = 2
 
+-- Parse: Ssday
+nasdaq_utp_input_utp_v4_0_b.ssday.parse = TvbRange.uint
+
 -- Display: Ssday
 nasdaq_utp_input_utp_v4_0_b.ssday.display = function(value)
   return "Ssday: "..value
@@ -2590,7 +2794,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.ssday.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.ssday.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_utp_input_utp_v4_0_b.ssday.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.ssday.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.ssday, range, value, display)
@@ -2650,6 +2854,9 @@ nasdaq_utp_input_utp_v4_0_b.symbol_state = {}
 -- Size: Symbol State
 nasdaq_utp_input_utp_v4_0_b.symbol_state.size = 1
 
+-- Parse: Symbol State
+nasdaq_utp_input_utp_v4_0_b.symbol_state.parse = TvbRange.string
+
 -- Display: Symbol State
 nasdaq_utp_input_utp_v4_0_b.symbol_state.labels = {
   ["H"] = "Symbol State: Trading Halt (H)",
@@ -2666,7 +2873,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.symbol_state.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.symbol_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_utp_input_utp_v4_0_b.symbol_state.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.symbol_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.symbol_state, range, value, display)
@@ -2679,6 +2886,9 @@ nasdaq_utp_input_utp_v4_0_b.syntax_violation = {}
 
 -- Size: Syntax Violation
 nasdaq_utp_input_utp_v4_0_b.syntax_violation.size = 1
+
+-- Parse: Syntax Violation
+nasdaq_utp_input_utp_v4_0_b.syntax_violation.parse = TvbRange.string
 
 -- Display: Syntax Violation
 nasdaq_utp_input_utp_v4_0_b.syntax_violation.labels = {
@@ -2694,7 +2904,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.syntax_violation.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.syntax_violation.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_utp_input_utp_v4_0_b.syntax_violation.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.syntax_violation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.syntax_violation, range, value, display)
@@ -2708,6 +2918,9 @@ nasdaq_utp_input_utp_v4_0_b.text = {}
 -- Size: Text
 nasdaq_utp_input_utp_v4_0_b.text.size = 0
 
+-- Parse: Text
+nasdaq_utp_input_utp_v4_0_b.text.parse = TvbRange.string
+
 -- Display: Text
 nasdaq_utp_input_utp_v4_0_b.text.display = function(value)
   return "Text: "..value
@@ -2717,7 +2930,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.text.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.text.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_utp_input_utp_v4_0_b.text.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.text.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.text, range, value, display)
@@ -2731,6 +2944,9 @@ nasdaq_utp_input_utp_v4_0_b.text_len = {}
 -- Size: Text Len
 nasdaq_utp_input_utp_v4_0_b.text_len.size = 2
 
+-- Parse: Text Len
+nasdaq_utp_input_utp_v4_0_b.text_len.parse = TvbRange.uint
+
 -- Display: Text Len
 nasdaq_utp_input_utp_v4_0_b.text_len.display = function(value)
   return "Text Len: "..value
@@ -2740,7 +2956,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.text_len.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.text_len.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_utp_input_utp_v4_0_b.text_len.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.text_len.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.text_len, range, value, display)
@@ -2754,11 +2970,14 @@ nasdaq_utp_input_utp_v4_0_b.timestamp_1 = {}
 -- Size: Timestamp 1
 nasdaq_utp_input_utp_v4_0_b.timestamp_1.size = 8
 
+-- Parse: Timestamp 1
+nasdaq_utp_input_utp_v4_0_b.timestamp_1.parse = TvbRange.uint64
+
 -- Dissect: Timestamp 1
 nasdaq_utp_input_utp_v4_0_b.timestamp_1.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.timestamp_1.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_utp_input_utp_v4_0_b.timestamp_1.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nasdaq_utp_input_utp_v4_0_b.fields.timestamp_1
@@ -2777,11 +2996,14 @@ nasdaq_utp_input_utp_v4_0_b.timestamp_2 = {}
 -- Size: Timestamp 2
 nasdaq_utp_input_utp_v4_0_b.timestamp_2.size = 8
 
+-- Parse: Timestamp 2
+nasdaq_utp_input_utp_v4_0_b.timestamp_2.parse = TvbRange.uint64
+
 -- Dissect: Timestamp 2
 nasdaq_utp_input_utp_v4_0_b.timestamp_2.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.timestamp_2.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_utp_input_utp_v4_0_b.timestamp_2.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nasdaq_utp_input_utp_v4_0_b.fields.timestamp_2
@@ -2800,6 +3022,9 @@ nasdaq_utp_input_utp_v4_0_b.trade_id = {}
 -- Size: Trade Id
 nasdaq_utp_input_utp_v4_0_b.trade_id.size = 4
 
+-- Parse: Trade Id
+nasdaq_utp_input_utp_v4_0_b.trade_id.parse = TvbRange.uint
+
 -- Display: Trade Id
 nasdaq_utp_input_utp_v4_0_b.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -2809,7 +3034,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.trade_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_utp_input_utp_v4_0_b.trade_id.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.trade_id, range, value, display)
@@ -2823,11 +3048,14 @@ nasdaq_utp_input_utp_v4_0_b.trade_time = {}
 -- Size: Trade Time
 nasdaq_utp_input_utp_v4_0_b.trade_time.size = 8
 
+-- Parse: Trade Time
+nasdaq_utp_input_utp_v4_0_b.trade_time.parse = TvbRange.uint64
+
 -- Dissect: Trade Time
 nasdaq_utp_input_utp_v4_0_b.trade_time.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.trade_time.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_utp_input_utp_v4_0_b.trade_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nasdaq_utp_input_utp_v4_0_b.fields.trade_time
@@ -2869,6 +3097,9 @@ nasdaq_utp_input_utp_v4_0_b.tt_exempt = {}
 -- Size: Tt Exempt
 nasdaq_utp_input_utp_v4_0_b.tt_exempt.size = 1
 
+-- Parse: Tt Exempt
+nasdaq_utp_input_utp_v4_0_b.tt_exempt.parse = TvbRange.string
+
 -- Display: Tt Exempt
 nasdaq_utp_input_utp_v4_0_b.tt_exempt.display = function(value)
   if value == "X" then
@@ -2885,7 +3116,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.tt_exempt.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.tt_exempt.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_utp_input_utp_v4_0_b.tt_exempt.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.tt_exempt.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.tt_exempt, range, value, display)
@@ -2922,6 +3153,9 @@ nasdaq_utp_input_utp_v4_0_b.version = {}
 -- Size: Version
 nasdaq_utp_input_utp_v4_0_b.version.size = 1
 
+-- Parse: Version
+nasdaq_utp_input_utp_v4_0_b.version.parse = TvbRange.string
+
 -- Display: Version
 nasdaq_utp_input_utp_v4_0_b.version.display = function(value)
   return "Version: "..value
@@ -2931,7 +3165,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.version.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.version.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_utp_input_utp_v4_0_b.version.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.version, range, value, display)
@@ -2945,6 +3179,9 @@ nasdaq_utp_input_utp_v4_0_b.volume = {}
 -- Size: Volume
 nasdaq_utp_input_utp_v4_0_b.volume.size = 4
 
+-- Parse: Volume
+nasdaq_utp_input_utp_v4_0_b.volume.parse = TvbRange.uint
+
 -- Display: Volume
 nasdaq_utp_input_utp_v4_0_b.volume.display = function(value)
   return "Volume: "..value
@@ -2954,7 +3191,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.volume.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.volume.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_utp_input_utp_v4_0_b.volume.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.volume, range, value, display)
@@ -2967,6 +3204,9 @@ nasdaq_utp_input_utp_v4_0_b.volume_fractional = {}
 
 -- Size: Volume Fractional
 nasdaq_utp_input_utp_v4_0_b.volume_fractional.size = 8
+
+-- Parse: Volume Fractional
+nasdaq_utp_input_utp_v4_0_b.volume_fractional.parse = TvbRange.uint64
 
 -- Display: Volume Fractional
 nasdaq_utp_input_utp_v4_0_b.volume_fractional.display = function(value)
@@ -2982,7 +3222,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.volume_fractional.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.volume_fractional.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_utp_input_utp_v4_0_b.volume_fractional.parse(range)
   local value = nasdaq_utp_input_utp_v4_0_b.volume_fractional.translate(raw)
   local display = nasdaq_utp_input_utp_v4_0_b.volume_fractional.display(value, buffer, offset, packet, parent)
 
@@ -2997,6 +3237,9 @@ nasdaq_utp_input_utp_v4_0_b.warning_code = {}
 -- Size: Warning Code
 nasdaq_utp_input_utp_v4_0_b.warning_code.size = 2
 
+-- Parse: Warning Code
+nasdaq_utp_input_utp_v4_0_b.warning_code.parse = TvbRange.uint
+
 -- Display: Warning Code
 nasdaq_utp_input_utp_v4_0_b.warning_code.display = function(value)
   return "Warning Code: "..value
@@ -3006,7 +3249,7 @@ end
 nasdaq_utp_input_utp_v4_0_b.warning_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_utp_input_utp_v4_0_b.warning_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_utp_input_utp_v4_0_b.warning_code.parse(range)
   local display = nasdaq_utp_input_utp_v4_0_b.warning_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_utp_input_utp_v4_0_b.fields.warning_code, range, value, display)

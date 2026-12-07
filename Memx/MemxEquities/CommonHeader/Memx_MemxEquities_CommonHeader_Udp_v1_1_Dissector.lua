@@ -40,8 +40,8 @@ omi_memx_memxequities_commonheader_udp_v1_1.fields.message_index = ProtoField.ne
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_memx_memxequities_commonheader_udp_v1_1.experts.undecoded = ProtoExpert.new("omi.memx.memxequities.commonheader.udp.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_memx_memxequities_commonheader_udp_v1_1.experts.trailing_bytes = ProtoExpert.new("omi.memx.memxequities.commonheader.udp.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_memx_memxequities_commonheader_udp_v1_1.experts.undecoded = ProtoExpert.new("memx.memxequities.commonheader.udp.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_memx_memxequities_commonheader_udp_v1_1.experts.trailing_bytes = ProtoExpert.new("memx.memxequities.commonheader.udp.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -98,6 +98,9 @@ memx_memxequities_commonheader_udp_v1_1.header_length = {}
 -- Size: Header Length
 memx_memxequities_commonheader_udp_v1_1.header_length.size = 1
 
+-- Parse: Header Length
+memx_memxequities_commonheader_udp_v1_1.header_length.parse = TvbRange.uint
+
 -- Display: Header Length
 memx_memxequities_commonheader_udp_v1_1.header_length.display = function(value)
   return "Header Length: "..value
@@ -107,7 +110,7 @@ end
 memx_memxequities_commonheader_udp_v1_1.header_length.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxequities_commonheader_udp_v1_1.header_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxequities_commonheader_udp_v1_1.header_length.parse(range)
   local display = memx_memxequities_commonheader_udp_v1_1.header_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxequities_commonheader_udp_v1_1.fields.header_length, range, value, display)
@@ -121,6 +124,9 @@ memx_memxequities_commonheader_udp_v1_1.message_count = {}
 -- Size: Message Count
 memx_memxequities_commonheader_udp_v1_1.message_count.size = 2
 
+-- Parse: Message Count
+memx_memxequities_commonheader_udp_v1_1.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 memx_memxequities_commonheader_udp_v1_1.message_count.display = function(value)
   return "Message Count: "..value
@@ -130,7 +136,7 @@ end
 memx_memxequities_commonheader_udp_v1_1.message_count.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxequities_commonheader_udp_v1_1.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxequities_commonheader_udp_v1_1.message_count.parse(range)
   local display = memx_memxequities_commonheader_udp_v1_1.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxequities_commonheader_udp_v1_1.fields.message_count, range, value, display)
@@ -144,6 +150,9 @@ memx_memxequities_commonheader_udp_v1_1.message_length = {}
 -- Size: Message Length
 memx_memxequities_commonheader_udp_v1_1.message_length.size = 2
 
+-- Parse: Message Length
+memx_memxequities_commonheader_udp_v1_1.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 memx_memxequities_commonheader_udp_v1_1.message_length.display = function(value)
   return "Message Length: "..value
@@ -153,7 +162,7 @@ end
 memx_memxequities_commonheader_udp_v1_1.message_length.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxequities_commonheader_udp_v1_1.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxequities_commonheader_udp_v1_1.message_length.parse(range)
   local display = memx_memxequities_commonheader_udp_v1_1.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxequities_commonheader_udp_v1_1.fields.message_length, range, value, display)
@@ -166,6 +175,9 @@ memx_memxequities_commonheader_udp_v1_1.message_type = {}
 
 -- Size: Message Type
 memx_memxequities_commonheader_udp_v1_1.message_type.size = 1
+
+-- Parse: Message Type
+memx_memxequities_commonheader_udp_v1_1.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 memx_memxequities_commonheader_udp_v1_1.message_type.labels = {
@@ -182,7 +194,7 @@ end
 memx_memxequities_commonheader_udp_v1_1.message_type.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxequities_commonheader_udp_v1_1.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxequities_commonheader_udp_v1_1.message_type.parse(range)
   local display = memx_memxequities_commonheader_udp_v1_1.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxequities_commonheader_udp_v1_1.fields.message_type, range, value, display)
@@ -215,6 +227,9 @@ memx_memxequities_commonheader_udp_v1_1.sequence_number = {}
 -- Size: Sequence Number
 memx_memxequities_commonheader_udp_v1_1.sequence_number.size = 8
 
+-- Parse: Sequence Number
+memx_memxequities_commonheader_udp_v1_1.sequence_number.parse = TvbRange.uint64
+
 -- Display: Sequence Number
 memx_memxequities_commonheader_udp_v1_1.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -224,7 +239,7 @@ end
 memx_memxequities_commonheader_udp_v1_1.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxequities_commonheader_udp_v1_1.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = memx_memxequities_commonheader_udp_v1_1.sequence_number.parse(range)
   local display = memx_memxequities_commonheader_udp_v1_1.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxequities_commonheader_udp_v1_1.fields.sequence_number, range, value, display)
@@ -238,6 +253,9 @@ memx_memxequities_commonheader_udp_v1_1.session_id = {}
 -- Size: Session Id
 memx_memxequities_commonheader_udp_v1_1.session_id.size = 8
 
+-- Parse: Session Id
+memx_memxequities_commonheader_udp_v1_1.session_id.parse = TvbRange.uint64
+
 -- Display: Session Id
 memx_memxequities_commonheader_udp_v1_1.session_id.display = function(value)
   return "Session Id: "..value
@@ -247,7 +265,7 @@ end
 memx_memxequities_commonheader_udp_v1_1.session_id.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxequities_commonheader_udp_v1_1.session_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = memx_memxequities_commonheader_udp_v1_1.session_id.parse(range)
   local display = memx_memxequities_commonheader_udp_v1_1.session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxequities_commonheader_udp_v1_1.fields.session_id, range, value, display)

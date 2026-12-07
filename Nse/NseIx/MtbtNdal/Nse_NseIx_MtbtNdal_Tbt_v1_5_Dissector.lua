@@ -92,9 +92,9 @@ omi_nse_nseix_mtbtndal_tbt_v1_5.fields.trade_message = ProtoField.new("Trade Mes
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nse_nseix_mtbtndal_tbt_v1_5.experts.undecoded = ProtoExpert.new("omi.nse.nseix.mtbtndal.tbt.v1.5.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nse_nseix_mtbtndal_tbt_v1_5.experts.trailing_bytes = ProtoExpert.new("omi.nse.nseix.mtbtndal.tbt.v1.5.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_nse_nseix_mtbtndal_tbt_v1_5.experts.message_type_unknown = ProtoExpert.new("omi.nse.nseix.mtbtndal.tbt.v1.5.messagetypeunknown", "Message Type names nothing Payload dissects", expert.group.UNDECODED, expert.severity.WARN)
+omi_nse_nseix_mtbtndal_tbt_v1_5.experts.undecoded = ProtoExpert.new("nse.nseix.mtbtndal.tbt.v1.5.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nse_nseix_mtbtndal_tbt_v1_5.experts.trailing_bytes = ProtoExpert.new("nse.nseix.mtbtndal.tbt.v1.5.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nse_nseix_mtbtndal_tbt_v1_5.experts.message_type_unknown = ProtoExpert.new("nse.nseix.mtbtndal.tbt.v1.5.messagetypeunknown", "Message Type names nothing Payload dissects", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nse NseIx MtbtNdal Tbt 1.5 Formatting
@@ -226,6 +226,9 @@ nse_nseix_mtbtndal_tbt_v1_5.buy_order_id = {}
 -- Size: Buy Order Id
 nse_nseix_mtbtndal_tbt_v1_5.buy_order_id.size = 8
 
+-- Parse: Buy Order Id
+nse_nseix_mtbtndal_tbt_v1_5.buy_order_id.parse = TvbRange.le_float
+
 -- Display: Buy Order Id
 nse_nseix_mtbtndal_tbt_v1_5.buy_order_id.display = function(value)
   return "Buy Order Id: "..string.format("%.0f", value)
@@ -235,7 +238,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.buy_order_id.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.buy_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.buy_order_id.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.buy_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.buy_order_id, range, value, display)
@@ -249,6 +252,9 @@ nse_nseix_mtbtndal_tbt_v1_5.change_in_open_interest = {}
 -- Size: Change In Open Interest
 nse_nseix_mtbtndal_tbt_v1_5.change_in_open_interest.size = 4
 
+-- Parse: Change In Open Interest
+nse_nseix_mtbtndal_tbt_v1_5.change_in_open_interest.parse = TvbRange.le_int
+
 -- Display: Change In Open Interest
 nse_nseix_mtbtndal_tbt_v1_5.change_in_open_interest.display = function(value)
   return "Change In Open Interest: "..value
@@ -258,7 +264,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.change_in_open_interest.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.change_in_open_interest.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.change_in_open_interest.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.change_in_open_interest.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.change_in_open_interest, range, value, display)
@@ -272,6 +278,9 @@ nse_nseix_mtbtndal_tbt_v1_5.closing_price = {}
 -- Size: Closing Price
 nse_nseix_mtbtndal_tbt_v1_5.closing_price.size = 8
 
+-- Parse: Closing Price
+nse_nseix_mtbtndal_tbt_v1_5.closing_price.parse = TvbRange.le_float
+
 -- Display: Closing Price
 nse_nseix_mtbtndal_tbt_v1_5.closing_price.display = function(value)
   return "Closing Price: "..value
@@ -281,7 +290,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.closing_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.closing_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.closing_price.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.closing_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.closing_price, range, value, display)
@@ -295,6 +304,9 @@ nse_nseix_mtbtndal_tbt_v1_5.contract_stream_id = {}
 -- Size: Contract Stream Id
 nse_nseix_mtbtndal_tbt_v1_5.contract_stream_id.size = 2
 
+-- Parse: Contract Stream Id
+nse_nseix_mtbtndal_tbt_v1_5.contract_stream_id.parse = TvbRange.le_int
+
 -- Display: Contract Stream Id
 nse_nseix_mtbtndal_tbt_v1_5.contract_stream_id.display = function(value)
   return "Stream Id: "..value
@@ -304,7 +316,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.contract_stream_id.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.contract_stream_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.contract_stream_id.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.contract_stream_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.contract_stream_id, range, value, display)
@@ -317,6 +329,9 @@ nse_nseix_mtbtndal_tbt_v1_5.daily_contract_indicator = {}
 
 -- Size: Daily Contract Indicator
 nse_nseix_mtbtndal_tbt_v1_5.daily_contract_indicator.size = 1
+
+-- Parse: Daily Contract Indicator
+nse_nseix_mtbtndal_tbt_v1_5.daily_contract_indicator.parse = TvbRange.string
 
 -- Display: Daily Contract Indicator
 nse_nseix_mtbtndal_tbt_v1_5.daily_contract_indicator.labels = {
@@ -332,7 +347,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.daily_contract_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.daily_contract_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.daily_contract_indicator.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.daily_contract_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.daily_contract_indicator, range, value, display)
@@ -345,6 +360,9 @@ nse_nseix_mtbtndal_tbt_v1_5.day_high_price_diff_range = {}
 
 -- Size: Day High Price Diff Range
 nse_nseix_mtbtndal_tbt_v1_5.day_high_price_diff_range.size = 4
+
+-- Parse: Day High Price Diff Range
+nse_nseix_mtbtndal_tbt_v1_5.day_high_price_diff_range.parse = TvbRange.le_int
 
 -- Display: Day High Price Diff Range
 nse_nseix_mtbtndal_tbt_v1_5.day_high_price_diff_range.display = function(value)
@@ -360,7 +378,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.day_high_price_diff_range.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.day_high_price_diff_range.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = nse_nseix_mtbtndal_tbt_v1_5.day_high_price_diff_range.parse(range)
   local value = nse_nseix_mtbtndal_tbt_v1_5.day_high_price_diff_range.translate(raw)
   local display = nse_nseix_mtbtndal_tbt_v1_5.day_high_price_diff_range.display(value, buffer, offset, packet, parent)
 
@@ -374,6 +392,9 @@ nse_nseix_mtbtndal_tbt_v1_5.day_low_price_diff_range = {}
 
 -- Size: Day Low Price Diff Range
 nse_nseix_mtbtndal_tbt_v1_5.day_low_price_diff_range.size = 4
+
+-- Parse: Day Low Price Diff Range
+nse_nseix_mtbtndal_tbt_v1_5.day_low_price_diff_range.parse = TvbRange.le_int
 
 -- Display: Day Low Price Diff Range
 nse_nseix_mtbtndal_tbt_v1_5.day_low_price_diff_range.display = function(value)
@@ -389,7 +410,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.day_low_price_diff_range.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.day_low_price_diff_range.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = nse_nseix_mtbtndal_tbt_v1_5.day_low_price_diff_range.parse(range)
   local value = nse_nseix_mtbtndal_tbt_v1_5.day_low_price_diff_range.translate(raw)
   local display = nse_nseix_mtbtndal_tbt_v1_5.day_low_price_diff_range.display(value, buffer, offset, packet, parent)
 
@@ -404,11 +425,14 @@ nse_nseix_mtbtndal_tbt_v1_5.expiry_date = {}
 -- Size: Expiry Date
 nse_nseix_mtbtndal_tbt_v1_5.expiry_date.size = 4
 
+-- Parse: Expiry Date
+nse_nseix_mtbtndal_tbt_v1_5.expiry_date.parse = TvbRange.le_int
+
 -- Dissect: Expiry Date
 nse_nseix_mtbtndal_tbt_v1_5.expiry_date.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.expiry_date.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.expiry_date.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nseix_mtbtndal_tbt_v1_5.fields.expiry_date
@@ -436,6 +460,9 @@ nse_nseix_mtbtndal_tbt_v1_5.high_price_range = {}
 -- Size: High Price Range
 nse_nseix_mtbtndal_tbt_v1_5.high_price_range.size = 4
 
+-- Parse: High Price Range
+nse_nseix_mtbtndal_tbt_v1_5.high_price_range.parse = TvbRange.le_int
+
 -- Display: High Price Range
 nse_nseix_mtbtndal_tbt_v1_5.high_price_range.display = function(value)
   return "High Price Range: "..value
@@ -445,7 +472,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.high_price_range.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.high_price_range.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.high_price_range.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.high_price_range.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.high_price_range, range, value, display)
@@ -458,6 +485,9 @@ nse_nseix_mtbtndal_tbt_v1_5.identifier = {}
 
 -- Size: Identifier
 nse_nseix_mtbtndal_tbt_v1_5.identifier.size = 1
+
+-- Parse: Identifier
+nse_nseix_mtbtndal_tbt_v1_5.identifier.parse = TvbRange.string
 
 -- Display: Identifier
 nse_nseix_mtbtndal_tbt_v1_5.identifier.labels = {
@@ -473,7 +503,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.identifier.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.identifier.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.identifier.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.identifier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.identifier, range, value, display)
@@ -486,6 +516,9 @@ nse_nseix_mtbtndal_tbt_v1_5.indicative_price = {}
 
 -- Size: Indicative Price
 nse_nseix_mtbtndal_tbt_v1_5.indicative_price.size = 4
+
+-- Parse: Indicative Price
+nse_nseix_mtbtndal_tbt_v1_5.indicative_price.parse = TvbRange.le_int
 
 -- Display: Indicative Price
 nse_nseix_mtbtndal_tbt_v1_5.indicative_price.display = function(value)
@@ -501,7 +534,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.indicative_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.indicative_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = nse_nseix_mtbtndal_tbt_v1_5.indicative_price.parse(range)
   local value = nse_nseix_mtbtndal_tbt_v1_5.indicative_price.translate(raw)
   local display = nse_nseix_mtbtndal_tbt_v1_5.indicative_price.display(value, buffer, offset, packet, parent)
 
@@ -516,6 +549,9 @@ nse_nseix_mtbtndal_tbt_v1_5.indicative_quantity = {}
 -- Size: Indicative Quantity
 nse_nseix_mtbtndal_tbt_v1_5.indicative_quantity.size = 4
 
+-- Parse: Indicative Quantity
+nse_nseix_mtbtndal_tbt_v1_5.indicative_quantity.parse = TvbRange.le_int
+
 -- Display: Indicative Quantity
 nse_nseix_mtbtndal_tbt_v1_5.indicative_quantity.display = function(value)
   return "Indicative Quantity: "..value
@@ -525,7 +561,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.indicative_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.indicative_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.indicative_quantity.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.indicative_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.indicative_quantity, range, value, display)
@@ -539,6 +575,9 @@ nse_nseix_mtbtndal_tbt_v1_5.instrument = {}
 -- Size: Instrument
 nse_nseix_mtbtndal_tbt_v1_5.instrument.size = 6
 
+-- Parse: Instrument
+nse_nseix_mtbtndal_tbt_v1_5.instrument.parse = TvbRange.string
+
 -- Display: Instrument
 nse_nseix_mtbtndal_tbt_v1_5.instrument.display = function(value)
   return "Instrument: "..value
@@ -548,7 +587,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.instrument.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.instrument.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.instrument.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.instrument.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.instrument, range, value, display)
@@ -562,6 +601,9 @@ nse_nseix_mtbtndal_tbt_v1_5.last_sequence_no = {}
 -- Size: Last Sequence No
 nse_nseix_mtbtndal_tbt_v1_5.last_sequence_no.size = 4
 
+-- Parse: Last Sequence No
+nse_nseix_mtbtndal_tbt_v1_5.last_sequence_no.parse = TvbRange.le_int
+
 -- Display: Last Sequence No
 nse_nseix_mtbtndal_tbt_v1_5.last_sequence_no.display = function(value)
   return "Last Sequence No: "..value
@@ -571,7 +613,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.last_sequence_no.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.last_sequence_no.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.last_sequence_no.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.last_sequence_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.last_sequence_no, range, value, display)
@@ -585,6 +627,9 @@ nse_nseix_mtbtndal_tbt_v1_5.last_traded_price = {}
 -- Size: Last Traded Price
 nse_nseix_mtbtndal_tbt_v1_5.last_traded_price.size = 8
 
+-- Parse: Last Traded Price
+nse_nseix_mtbtndal_tbt_v1_5.last_traded_price.parse = TvbRange.le_float
+
 -- Display: Last Traded Price
 nse_nseix_mtbtndal_tbt_v1_5.last_traded_price.display = function(value)
   return "Last Traded Price: "..value
@@ -594,7 +639,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.last_traded_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.last_traded_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.last_traded_price.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.last_traded_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.last_traded_price, range, value, display)
@@ -608,6 +653,9 @@ nse_nseix_mtbtndal_tbt_v1_5.low_price_range = {}
 -- Size: Low Price Range
 nse_nseix_mtbtndal_tbt_v1_5.low_price_range.size = 4
 
+-- Parse: Low Price Range
+nse_nseix_mtbtndal_tbt_v1_5.low_price_range.parse = TvbRange.le_int
+
 -- Display: Low Price Range
 nse_nseix_mtbtndal_tbt_v1_5.low_price_range.display = function(value)
   return "Low Price Range: "..value
@@ -617,7 +665,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.low_price_range.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.low_price_range.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.low_price_range.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.low_price_range.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.low_price_range, range, value, display)
@@ -631,6 +679,9 @@ nse_nseix_mtbtndal_tbt_v1_5.message_length = {}
 -- Size: Message Length
 nse_nseix_mtbtndal_tbt_v1_5.message_length.size = 2
 
+-- Parse: Message Length
+nse_nseix_mtbtndal_tbt_v1_5.message_length.parse = TvbRange.le_int
+
 -- Display: Message Length
 nse_nseix_mtbtndal_tbt_v1_5.message_length.display = function(value)
   return "Message Length: "..value
@@ -640,7 +691,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.message_length.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.message_length.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.message_length, range, value, display)
@@ -653,6 +704,9 @@ nse_nseix_mtbtndal_tbt_v1_5.message_type = {}
 
 -- Size: Message Type
 nse_nseix_mtbtndal_tbt_v1_5.message_type.size = 1
+
+-- Parse: Message Type
+nse_nseix_mtbtndal_tbt_v1_5.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 nse_nseix_mtbtndal_tbt_v1_5.message_type.labels = {
@@ -681,7 +735,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.message_type.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.message_type, range, value, display)
@@ -695,6 +749,9 @@ nse_nseix_mtbtndal_tbt_v1_5.open_interest = {}
 -- Size: Open Interest
 nse_nseix_mtbtndal_tbt_v1_5.open_interest.size = 4
 
+-- Parse: Open Interest
+nse_nseix_mtbtndal_tbt_v1_5.open_interest.parse = TvbRange.le_int
+
 -- Display: Open Interest
 nse_nseix_mtbtndal_tbt_v1_5.open_interest.display = function(value)
   return "Open Interest: "..value
@@ -704,7 +761,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.open_interest.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.open_interest.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.open_interest.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.open_interest.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.open_interest, range, value, display)
@@ -718,6 +775,9 @@ nse_nseix_mtbtndal_tbt_v1_5.opening_price = {}
 -- Size: Opening Price
 nse_nseix_mtbtndal_tbt_v1_5.opening_price.size = 8
 
+-- Parse: Opening Price
+nse_nseix_mtbtndal_tbt_v1_5.opening_price.parse = TvbRange.le_float
+
 -- Display: Opening Price
 nse_nseix_mtbtndal_tbt_v1_5.opening_price.display = function(value)
   return "Opening Price: "..value
@@ -727,7 +787,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.opening_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.opening_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.opening_price.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.opening_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.opening_price, range, value, display)
@@ -740,6 +800,9 @@ nse_nseix_mtbtndal_tbt_v1_5.operating_range_high_price_diff_range = {}
 
 -- Size: Operating Range High Price Diff Range
 nse_nseix_mtbtndal_tbt_v1_5.operating_range_high_price_diff_range.size = 4
+
+-- Parse: Operating Range High Price Diff Range
+nse_nseix_mtbtndal_tbt_v1_5.operating_range_high_price_diff_range.parse = TvbRange.le_int
 
 -- Display: Operating Range High Price Diff Range
 nse_nseix_mtbtndal_tbt_v1_5.operating_range_high_price_diff_range.display = function(value)
@@ -755,7 +818,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.operating_range_high_price_diff_range.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.operating_range_high_price_diff_range.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = nse_nseix_mtbtndal_tbt_v1_5.operating_range_high_price_diff_range.parse(range)
   local value = nse_nseix_mtbtndal_tbt_v1_5.operating_range_high_price_diff_range.translate(raw)
   local display = nse_nseix_mtbtndal_tbt_v1_5.operating_range_high_price_diff_range.display(value, buffer, offset, packet, parent)
 
@@ -769,6 +832,9 @@ nse_nseix_mtbtndal_tbt_v1_5.operating_range_low_price_diff_range = {}
 
 -- Size: Operating Range Low Price Diff Range
 nse_nseix_mtbtndal_tbt_v1_5.operating_range_low_price_diff_range.size = 4
+
+-- Parse: Operating Range Low Price Diff Range
+nse_nseix_mtbtndal_tbt_v1_5.operating_range_low_price_diff_range.parse = TvbRange.le_int
 
 -- Display: Operating Range Low Price Diff Range
 nse_nseix_mtbtndal_tbt_v1_5.operating_range_low_price_diff_range.display = function(value)
@@ -784,7 +850,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.operating_range_low_price_diff_range.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.operating_range_low_price_diff_range.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = nse_nseix_mtbtndal_tbt_v1_5.operating_range_low_price_diff_range.parse(range)
   local value = nse_nseix_mtbtndal_tbt_v1_5.operating_range_low_price_diff_range.translate(raw)
   local display = nse_nseix_mtbtndal_tbt_v1_5.operating_range_low_price_diff_range.display(value, buffer, offset, packet, parent)
 
@@ -799,6 +865,9 @@ nse_nseix_mtbtndal_tbt_v1_5.option_type = {}
 -- Size: Option Type
 nse_nseix_mtbtndal_tbt_v1_5.option_type.size = 2
 
+-- Parse: Option Type
+nse_nseix_mtbtndal_tbt_v1_5.option_type.parse = TvbRange.string
+
 -- Display: Option Type
 nse_nseix_mtbtndal_tbt_v1_5.option_type.display = function(value)
   return "Option Type: "..value
@@ -808,7 +877,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.option_type.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.option_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.option_type.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.option_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.option_type, range, value, display)
@@ -822,6 +891,9 @@ nse_nseix_mtbtndal_tbt_v1_5.order_id = {}
 -- Size: Order Id
 nse_nseix_mtbtndal_tbt_v1_5.order_id.size = 8
 
+-- Parse: Order Id
+nse_nseix_mtbtndal_tbt_v1_5.order_id.parse = TvbRange.le_float
+
 -- Display: Order Id
 nse_nseix_mtbtndal_tbt_v1_5.order_id.display = function(value)
   return "Order Id: "..string.format("%.0f", value)
@@ -831,7 +903,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.order_id.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.order_id.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.order_id, range, value, display)
@@ -844,6 +916,9 @@ nse_nseix_mtbtndal_tbt_v1_5.order_type = {}
 
 -- Size: Order Type
 nse_nseix_mtbtndal_tbt_v1_5.order_type.size = 1
+
+-- Parse: Order Type
+nse_nseix_mtbtndal_tbt_v1_5.order_type.parse = TvbRange.string
 
 -- Display: Order Type
 nse_nseix_mtbtndal_tbt_v1_5.order_type.labels = {
@@ -859,7 +934,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.order_type.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.order_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.order_type.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.order_type, range, value, display)
@@ -873,6 +948,9 @@ nse_nseix_mtbtndal_tbt_v1_5.previous_close_price = {}
 -- Size: Previous Close Price
 nse_nseix_mtbtndal_tbt_v1_5.previous_close_price.size = 8
 
+-- Parse: Previous Close Price
+nse_nseix_mtbtndal_tbt_v1_5.previous_close_price.parse = TvbRange.le_float
+
 -- Display: Previous Close Price
 nse_nseix_mtbtndal_tbt_v1_5.previous_close_price.display = function(value)
   return "Previous Close Price: "..value
@@ -882,7 +960,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.previous_close_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.previous_close_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.previous_close_price.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.previous_close_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.previous_close_price, range, value, display)
@@ -895,6 +973,9 @@ nse_nseix_mtbtndal_tbt_v1_5.price = {}
 
 -- Size: Price
 nse_nseix_mtbtndal_tbt_v1_5.price.size = 4
+
+-- Parse: Price
+nse_nseix_mtbtndal_tbt_v1_5.price.parse = TvbRange.le_int
 
 -- Display: Price
 nse_nseix_mtbtndal_tbt_v1_5.price.display = function(value)
@@ -910,7 +991,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = nse_nseix_mtbtndal_tbt_v1_5.price.parse(range)
   local value = nse_nseix_mtbtndal_tbt_v1_5.price.translate(raw)
   local display = nse_nseix_mtbtndal_tbt_v1_5.price.display(value, buffer, offset, packet, parent)
 
@@ -925,6 +1006,9 @@ nse_nseix_mtbtndal_tbt_v1_5.quantity = {}
 -- Size: Quantity
 nse_nseix_mtbtndal_tbt_v1_5.quantity.size = 4
 
+-- Parse: Quantity
+nse_nseix_mtbtndal_tbt_v1_5.quantity.parse = TvbRange.le_int
+
 -- Display: Quantity
 nse_nseix_mtbtndal_tbt_v1_5.quantity.display = function(value)
   return "Quantity: "..value
@@ -934,7 +1018,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.quantity.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.quantity.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.quantity.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.quantity, range, value, display)
@@ -948,6 +1032,9 @@ nse_nseix_mtbtndal_tbt_v1_5.sell_order_id = {}
 -- Size: Sell Order Id
 nse_nseix_mtbtndal_tbt_v1_5.sell_order_id.size = 8
 
+-- Parse: Sell Order Id
+nse_nseix_mtbtndal_tbt_v1_5.sell_order_id.parse = TvbRange.le_float
+
 -- Display: Sell Order Id
 nse_nseix_mtbtndal_tbt_v1_5.sell_order_id.display = function(value)
   return "Sell Order Id: "..string.format("%.0f", value)
@@ -957,7 +1044,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.sell_order_id.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.sell_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.sell_order_id.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.sell_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.sell_order_id, range, value, display)
@@ -971,6 +1058,9 @@ nse_nseix_mtbtndal_tbt_v1_5.sequence_number = {}
 -- Size: Sequence Number
 nse_nseix_mtbtndal_tbt_v1_5.sequence_number.size = 4
 
+-- Parse: Sequence Number
+nse_nseix_mtbtndal_tbt_v1_5.sequence_number.parse = TvbRange.le_uint
+
 -- Display: Sequence Number
 nse_nseix_mtbtndal_tbt_v1_5.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -980,7 +1070,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.sequence_number.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.sequence_number, range, value, display)
@@ -993,6 +1083,9 @@ nse_nseix_mtbtndal_tbt_v1_5.session_indicator = {}
 
 -- Size: Session Indicator
 nse_nseix_mtbtndal_tbt_v1_5.session_indicator.size = 2
+
+-- Parse: Session Indicator
+nse_nseix_mtbtndal_tbt_v1_5.session_indicator.parse = TvbRange.le_int
 
 -- Display: Session Indicator
 nse_nseix_mtbtndal_tbt_v1_5.session_indicator.labels = {
@@ -1008,7 +1101,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.session_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.session_indicator.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.session_indicator.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.session_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.session_indicator, range, value, display)
@@ -1022,6 +1115,9 @@ nse_nseix_mtbtndal_tbt_v1_5.settlement_price = {}
 -- Size: Settlement Price
 nse_nseix_mtbtndal_tbt_v1_5.settlement_price.size = 8
 
+-- Parse: Settlement Price
+nse_nseix_mtbtndal_tbt_v1_5.settlement_price.parse = TvbRange.le_float
+
 -- Display: Settlement Price
 nse_nseix_mtbtndal_tbt_v1_5.settlement_price.display = function(value)
   return "Settlement Price: "..value
@@ -1031,7 +1127,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.settlement_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.settlement_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.settlement_price.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.settlement_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.settlement_price, range, value, display)
@@ -1045,6 +1141,9 @@ nse_nseix_mtbtndal_tbt_v1_5.statistics_open_interest = {}
 -- Size: Statistics Open Interest
 nse_nseix_mtbtndal_tbt_v1_5.statistics_open_interest.size = 4
 
+-- Parse: Statistics Open Interest
+nse_nseix_mtbtndal_tbt_v1_5.statistics_open_interest.parse = TvbRange.le_int
+
 -- Display: Statistics Open Interest
 nse_nseix_mtbtndal_tbt_v1_5.statistics_open_interest.display = function(value)
   return "Open Interest: "..value
@@ -1054,7 +1153,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.statistics_open_interest.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.statistics_open_interest.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.statistics_open_interest.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.statistics_open_interest.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.statistics_open_interest, range, value, display)
@@ -1067,6 +1166,9 @@ nse_nseix_mtbtndal_tbt_v1_5.status = {}
 
 -- Size: Status
 nse_nseix_mtbtndal_tbt_v1_5.status.size = 2
+
+-- Parse: Status
+nse_nseix_mtbtndal_tbt_v1_5.status.parse = TvbRange.le_int
 
 -- Display: Status
 nse_nseix_mtbtndal_tbt_v1_5.status.labels = {
@@ -1086,7 +1188,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.status.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.status.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.status.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.status, range, value, display)
@@ -1100,6 +1202,9 @@ nse_nseix_mtbtndal_tbt_v1_5.stream_id = {}
 -- Size: Stream Id
 nse_nseix_mtbtndal_tbt_v1_5.stream_id.size = 2
 
+-- Parse: Stream Id
+nse_nseix_mtbtndal_tbt_v1_5.stream_id.parse = TvbRange.le_int
+
 -- Display: Stream Id
 nse_nseix_mtbtndal_tbt_v1_5.stream_id.display = function(value)
   return "Stream Id: "..value
@@ -1109,7 +1214,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.stream_id.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.stream_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.stream_id.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.stream_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.stream_id, range, value, display)
@@ -1122,6 +1227,9 @@ nse_nseix_mtbtndal_tbt_v1_5.strike_price = {}
 
 -- Size: Strike Price
 nse_nseix_mtbtndal_tbt_v1_5.strike_price.size = 4
+
+-- Parse: Strike Price
+nse_nseix_mtbtndal_tbt_v1_5.strike_price.parse = TvbRange.le_int
 
 -- Display: Strike Price
 nse_nseix_mtbtndal_tbt_v1_5.strike_price.display = function(raw, value)
@@ -1147,7 +1255,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = nse_nseix_mtbtndal_tbt_v1_5.strike_price.parse(range)
   local value = nse_nseix_mtbtndal_tbt_v1_5.strike_price.translate(raw)
   local display = nse_nseix_mtbtndal_tbt_v1_5.strike_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -1162,6 +1270,9 @@ nse_nseix_mtbtndal_tbt_v1_5.symbol = {}
 -- Size: Symbol
 nse_nseix_mtbtndal_tbt_v1_5.symbol.size = 10
 
+-- Parse: Symbol
+nse_nseix_mtbtndal_tbt_v1_5.symbol.parse = TvbRange.string
+
 -- Display: Symbol
 nse_nseix_mtbtndal_tbt_v1_5.symbol.display = function(value)
   return "Symbol: "..value
@@ -1171,7 +1282,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.symbol.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.symbol.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.symbol.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.symbol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.symbol, range, value, display)
@@ -1185,11 +1296,14 @@ nse_nseix_mtbtndal_tbt_v1_5.timestamp = {}
 -- Size: Timestamp
 nse_nseix_mtbtndal_tbt_v1_5.timestamp.size = 8
 
+-- Parse: Timestamp
+nse_nseix_mtbtndal_tbt_v1_5.timestamp.parse = TvbRange.le_int64
+
 -- Dissect: Timestamp
 nse_nseix_mtbtndal_tbt_v1_5.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nseix_mtbtndal_tbt_v1_5.fields.timestamp
@@ -1218,6 +1332,9 @@ nse_nseix_mtbtndal_tbt_v1_5.token = {}
 -- Size: Token
 nse_nseix_mtbtndal_tbt_v1_5.token.size = 4
 
+-- Parse: Token
+nse_nseix_mtbtndal_tbt_v1_5.token.parse = TvbRange.le_int
+
 -- Display: Token
 nse_nseix_mtbtndal_tbt_v1_5.token.display = function(value)
   return "Token: "..value
@@ -1227,7 +1344,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.token.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.token.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.token.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.token.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.token, range, value, display)
@@ -1241,6 +1358,9 @@ nse_nseix_mtbtndal_tbt_v1_5.token_1 = {}
 -- Size: Token 1
 nse_nseix_mtbtndal_tbt_v1_5.token_1.size = 4
 
+-- Parse: Token 1
+nse_nseix_mtbtndal_tbt_v1_5.token_1.parse = TvbRange.le_int
+
 -- Display: Token 1
 nse_nseix_mtbtndal_tbt_v1_5.token_1.display = function(value)
   return "Token 1: "..value
@@ -1250,7 +1370,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.token_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.token_1.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.token_1.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.token_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.token_1, range, value, display)
@@ -1264,6 +1384,9 @@ nse_nseix_mtbtndal_tbt_v1_5.token_2 = {}
 -- Size: Token 2
 nse_nseix_mtbtndal_tbt_v1_5.token_2.size = 4
 
+-- Parse: Token 2
+nse_nseix_mtbtndal_tbt_v1_5.token_2.parse = TvbRange.le_int
+
 -- Display: Token 2
 nse_nseix_mtbtndal_tbt_v1_5.token_2.display = function(value)
   return "Token 2: "..value
@@ -1273,7 +1396,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.token_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.token_2.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.token_2.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.token_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.token_2, range, value, display)
@@ -1287,6 +1410,9 @@ nse_nseix_mtbtndal_tbt_v1_5.token_number = {}
 -- Size: Token Number
 nse_nseix_mtbtndal_tbt_v1_5.token_number.size = 4
 
+-- Parse: Token Number
+nse_nseix_mtbtndal_tbt_v1_5.token_number.parse = TvbRange.le_int
+
 -- Display: Token Number
 nse_nseix_mtbtndal_tbt_v1_5.token_number.display = function(value)
   return "Token Number: "..value
@@ -1296,7 +1422,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.token_number.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.token_number.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.token_number.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.token_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.token_number, range, value, display)
@@ -1310,6 +1436,9 @@ nse_nseix_mtbtndal_tbt_v1_5.total_traded_quantity = {}
 -- Size: Total Traded Quantity
 nse_nseix_mtbtndal_tbt_v1_5.total_traded_quantity.size = 4
 
+-- Parse: Total Traded Quantity
+nse_nseix_mtbtndal_tbt_v1_5.total_traded_quantity.parse = TvbRange.le_int
+
 -- Display: Total Traded Quantity
 nse_nseix_mtbtndal_tbt_v1_5.total_traded_quantity.display = function(value)
   return "Total Traded Quantity: "..value
@@ -1319,7 +1448,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.total_traded_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.total_traded_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.total_traded_quantity.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.total_traded_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.total_traded_quantity, range, value, display)
@@ -1333,6 +1462,9 @@ nse_nseix_mtbtndal_tbt_v1_5.total_traded_value = {}
 -- Size: Total Traded Value
 nse_nseix_mtbtndal_tbt_v1_5.total_traded_value.size = 8
 
+-- Parse: Total Traded Value
+nse_nseix_mtbtndal_tbt_v1_5.total_traded_value.parse = TvbRange.le_float
+
 -- Display: Total Traded Value
 nse_nseix_mtbtndal_tbt_v1_5.total_traded_value.display = function(value)
   return "Total Traded Value: "..string.format("%.0f", value)
@@ -1342,7 +1474,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.total_traded_value.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.total_traded_value.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.total_traded_value.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.total_traded_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.total_traded_value, range, value, display)
@@ -1356,6 +1488,9 @@ nse_nseix_mtbtndal_tbt_v1_5.trade_high_price = {}
 -- Size: Trade High Price
 nse_nseix_mtbtndal_tbt_v1_5.trade_high_price.size = 8
 
+-- Parse: Trade High Price
+nse_nseix_mtbtndal_tbt_v1_5.trade_high_price.parse = TvbRange.le_float
+
 -- Display: Trade High Price
 nse_nseix_mtbtndal_tbt_v1_5.trade_high_price.display = function(value)
   return "Trade High Price: "..value
@@ -1365,7 +1500,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.trade_high_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.trade_high_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.trade_high_price.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.trade_high_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.trade_high_price, range, value, display)
@@ -1379,6 +1514,9 @@ nse_nseix_mtbtndal_tbt_v1_5.trade_low_price = {}
 -- Size: Trade Low Price
 nse_nseix_mtbtndal_tbt_v1_5.trade_low_price.size = 8
 
+-- Parse: Trade Low Price
+nse_nseix_mtbtndal_tbt_v1_5.trade_low_price.parse = TvbRange.le_float
+
 -- Display: Trade Low Price
 nse_nseix_mtbtndal_tbt_v1_5.trade_low_price.display = function(value)
   return "Trade Low Price: "..value
@@ -1388,7 +1526,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.trade_low_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.trade_low_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.trade_low_price.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.trade_low_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.trade_low_price, range, value, display)
@@ -1401,6 +1539,9 @@ nse_nseix_mtbtndal_tbt_v1_5.trade_price = {}
 
 -- Size: Trade Price
 nse_nseix_mtbtndal_tbt_v1_5.trade_price.size = 4
+
+-- Parse: Trade Price
+nse_nseix_mtbtndal_tbt_v1_5.trade_price.parse = TvbRange.le_int
 
 -- Display: Trade Price
 nse_nseix_mtbtndal_tbt_v1_5.trade_price.display = function(value)
@@ -1416,7 +1557,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.trade_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.trade_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = nse_nseix_mtbtndal_tbt_v1_5.trade_price.parse(range)
   local value = nse_nseix_mtbtndal_tbt_v1_5.trade_price.translate(raw)
   local display = nse_nseix_mtbtndal_tbt_v1_5.trade_price.display(value, buffer, offset, packet, parent)
 
@@ -1431,6 +1572,9 @@ nse_nseix_mtbtndal_tbt_v1_5.trade_quantity = {}
 -- Size: Trade Quantity
 nse_nseix_mtbtndal_tbt_v1_5.trade_quantity.size = 4
 
+-- Parse: Trade Quantity
+nse_nseix_mtbtndal_tbt_v1_5.trade_quantity.parse = TvbRange.le_int
+
 -- Display: Trade Quantity
 nse_nseix_mtbtndal_tbt_v1_5.trade_quantity.display = function(value)
   return "Trade Quantity: "..value
@@ -1440,7 +1584,7 @@ end
 nse_nseix_mtbtndal_tbt_v1_5.trade_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nse_nseix_mtbtndal_tbt_v1_5.trade_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nse_nseix_mtbtndal_tbt_v1_5.trade_quantity.parse(range)
   local display = nse_nseix_mtbtndal_tbt_v1_5.trade_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nseix_mtbtndal_tbt_v1_5.fields.trade_quantity, range, value, display)

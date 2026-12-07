@@ -29,9 +29,9 @@ omi_aquis_aquisequities_tcpheader_amd_v1_0.fields.packet = ProtoField.new("Packe
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_aquis_aquisequities_tcpheader_amd_v1_0.experts.undecoded = ProtoExpert.new("omi.aquis.aquisequities.tcpheader.amd.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_aquis_aquisequities_tcpheader_amd_v1_0.experts.trailing_bytes = ProtoExpert.new("omi.aquis.aquisequities.tcpheader.amd.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_aquis_aquisequities_tcpheader_amd_v1_0.experts.msg_length_too_small = ProtoExpert.new("omi.aquis.aquisequities.tcpheader.amd.v1.0.msglengthtoosmall", "Msg Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_aquis_aquisequities_tcpheader_amd_v1_0.experts.undecoded = ProtoExpert.new("aquis.aquisequities.tcpheader.amd.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_aquis_aquisequities_tcpheader_amd_v1_0.experts.trailing_bytes = ProtoExpert.new("aquis.aquisequities.tcpheader.amd.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_aquis_aquisequities_tcpheader_amd_v1_0.experts.msg_length_too_small = ProtoExpert.new("aquis.aquisequities.tcpheader.amd.v1.0.msglengthtoosmall", "Msg Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -83,6 +83,9 @@ aquis_aquisequities_tcpheader_amd_v1_0.msg_length = {}
 -- Size: Msg Length
 aquis_aquisequities_tcpheader_amd_v1_0.msg_length.size = 1
 
+-- Parse: Msg Length
+aquis_aquisequities_tcpheader_amd_v1_0.msg_length.parse = TvbRange.uint
+
 -- Display: Msg Length
 aquis_aquisequities_tcpheader_amd_v1_0.msg_length.display = function(value)
   return "Msg Length: "..value
@@ -92,7 +95,7 @@ end
 aquis_aquisequities_tcpheader_amd_v1_0.msg_length.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tcpheader_amd_v1_0.msg_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aquis_aquisequities_tcpheader_amd_v1_0.msg_length.parse(range)
   local display = aquis_aquisequities_tcpheader_amd_v1_0.msg_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tcpheader_amd_v1_0.fields.msg_length, range, value, display)
@@ -106,6 +109,9 @@ aquis_aquisequities_tcpheader_amd_v1_0.msg_type = {}
 -- Size: Msg Type
 aquis_aquisequities_tcpheader_amd_v1_0.msg_type.size = 1
 
+-- Parse: Msg Type
+aquis_aquisequities_tcpheader_amd_v1_0.msg_type.parse = TvbRange.uint
+
 -- Display: Msg Type
 aquis_aquisequities_tcpheader_amd_v1_0.msg_type.display = function(value)
   return "Msg Type: "..value
@@ -115,7 +121,7 @@ end
 aquis_aquisequities_tcpheader_amd_v1_0.msg_type.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tcpheader_amd_v1_0.msg_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aquis_aquisequities_tcpheader_amd_v1_0.msg_type.parse(range)
   local display = aquis_aquisequities_tcpheader_amd_v1_0.msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tcpheader_amd_v1_0.fields.msg_type, range, value, display)
@@ -129,6 +135,9 @@ aquis_aquisequities_tcpheader_amd_v1_0.payload = {}
 -- Size: Payload
 aquis_aquisequities_tcpheader_amd_v1_0.payload.size = 0
 
+-- Parse: Payload
+aquis_aquisequities_tcpheader_amd_v1_0.payload.parse = TvbRange.bytes
+
 -- Display: Payload
 aquis_aquisequities_tcpheader_amd_v1_0.payload.display = function(value)
   return "Payload: "..value
@@ -138,7 +147,7 @@ end
 aquis_aquisequities_tcpheader_amd_v1_0.payload.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tcpheader_amd_v1_0.payload.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = aquis_aquisequities_tcpheader_amd_v1_0.payload.parse(range):tohex(false, " ")
   local display = aquis_aquisequities_tcpheader_amd_v1_0.payload.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tcpheader_amd_v1_0.fields.payload, range, range:raw(), display)
@@ -152,6 +161,9 @@ aquis_aquisequities_tcpheader_amd_v1_0.seq_no = {}
 -- Size: Seq No
 aquis_aquisequities_tcpheader_amd_v1_0.seq_no.size = 4
 
+-- Parse: Seq No
+aquis_aquisequities_tcpheader_amd_v1_0.seq_no.parse = TvbRange.le_uint
+
 -- Display: Seq No
 aquis_aquisequities_tcpheader_amd_v1_0.seq_no.display = function(value)
   return "Seq No: "..value
@@ -161,7 +173,7 @@ end
 aquis_aquisequities_tcpheader_amd_v1_0.seq_no.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tcpheader_amd_v1_0.seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tcpheader_amd_v1_0.seq_no.parse(range)
   local display = aquis_aquisequities_tcpheader_amd_v1_0.seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tcpheader_amd_v1_0.fields.seq_no, range, value, display)

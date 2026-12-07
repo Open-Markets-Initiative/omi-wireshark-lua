@@ -185,10 +185,10 @@ omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.sequenced_data_packet_sequence_nu
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nasdaq_nsmequities_orders_ouch_v5_0.experts.not_a_number = ProtoExpert.new("omi.nasdaq.nsmequities.orders.ouch.v5.0.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded = ProtoExpert.new("omi.nasdaq.nsmequities.orders.ouch.v5.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes = ProtoExpert.new("omi.nasdaq.nsmequities.orders.ouch.v5.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_nasdaq_nsmequities_orders_ouch_v5_0.experts.packet_length_too_small = ProtoExpert.new("omi.nasdaq.nsmequities.orders.ouch.v5.0.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_nsmequities_orders_ouch_v5_0.experts.not_a_number = ProtoExpert.new("nasdaq.nsmequities.orders.ouch.v5.0.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nasdaq_nsmequities_orders_ouch_v5_0.experts.undecoded = ProtoExpert.new("nasdaq.nsmequities.orders.ouch.v5.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_nsmequities_orders_ouch_v5_0.experts.trailing_bytes = ProtoExpert.new("nasdaq.nsmequities.orders.ouch.v5.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nasdaq_nsmequities_orders_ouch_v5_0.experts.packet_length_too_small = ProtoExpert.new("nasdaq.nsmequities.orders.ouch.v5.0.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Nasdaq NsmEquities Orders Ouch 5.0 Formatting
@@ -424,6 +424,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.account_query_optional_field = {}
 -- Size: Account Query Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.account_query_optional_field.size = 1
 
+-- Parse: Account Query Optional Field
+nasdaq_nsmequities_orders_ouch_v5_0.account_query_optional_field.parse = TvbRange.uint
+
 -- Display: Account Query Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.account_query_optional_field.labels = {
   [28] = "Account Query Optional Field: UserRefIdx (28)",
@@ -437,7 +440,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.account_query_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.account_query_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.account_query_optional_field.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.account_query_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.account_query_optional_field, range, value, display)
@@ -450,6 +453,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.account_query_response_optional_field = {}
 
 -- Size: Account Query Response Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.account_query_response_optional_field.size = 1
+
+-- Parse: Account Query Response Optional Field
+nasdaq_nsmequities_orders_ouch_v5_0.account_query_response_optional_field.parse = TvbRange.uint
 
 -- Display: Account Query Response Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.account_query_response_optional_field.labels = {
@@ -464,7 +470,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.account_query_response_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.account_query_response_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.account_query_response_optional_field.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.account_query_response_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.account_query_response_optional_field, range, value, display)
@@ -477,6 +483,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.aiq_canceled_optional_field = {}
 
 -- Size: Aiq Canceled Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.aiq_canceled_optional_field.size = 1
+
+-- Parse: Aiq Canceled Optional Field
+nasdaq_nsmequities_orders_ouch_v5_0.aiq_canceled_optional_field.parse = TvbRange.uint
 
 -- Display: Aiq Canceled Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.aiq_canceled_optional_field.labels = {
@@ -491,7 +500,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.aiq_canceled_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.aiq_canceled_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.aiq_canceled_optional_field.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.aiq_canceled_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.aiq_canceled_optional_field, range, value, display)
@@ -505,6 +514,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.aiq_group_id = {}
 -- Size: Aiq Group Id
 nasdaq_nsmequities_orders_ouch_v5_0.aiq_group_id.size = 2
 
+-- Parse: Aiq Group Id
+nasdaq_nsmequities_orders_ouch_v5_0.aiq_group_id.parse = TvbRange.string
+
 -- Display: Aiq Group Id
 nasdaq_nsmequities_orders_ouch_v5_0.aiq_group_id.display = function(value)
   return "Aiq Group Id: "..value
@@ -514,7 +526,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.aiq_group_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.aiq_group_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.aiq_group_id.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.aiq_group_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.aiq_group_id, range, value, display)
@@ -527,6 +539,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.aiq_strategy = {}
 
 -- Size: Aiq Strategy
 nasdaq_nsmequities_orders_ouch_v5_0.aiq_strategy.size = 1
+
+-- Parse: Aiq Strategy
+nasdaq_nsmequities_orders_ouch_v5_0.aiq_strategy.parse = TvbRange.string
 
 -- Display: Aiq Strategy
 nasdaq_nsmequities_orders_ouch_v5_0.aiq_strategy.labels = {
@@ -562,7 +577,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.aiq_strategy.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.aiq_strategy.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.aiq_strategy.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.aiq_strategy.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.aiq_strategy, range, value, display)
@@ -576,6 +591,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.appendage_length = {}
 -- Size: Appendage Length
 nasdaq_nsmequities_orders_ouch_v5_0.appendage_length.size = 2
 
+-- Parse: Appendage Length
+nasdaq_nsmequities_orders_ouch_v5_0.appendage_length.parse = TvbRange.uint
+
 -- Display: Appendage Length
 nasdaq_nsmequities_orders_ouch_v5_0.appendage_length.display = function(value)
   return "Appendage Length: "..value
@@ -585,7 +603,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.appendage_length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.appendage_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.appendage_length.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.appendage_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.appendage_length, range, value, display)
@@ -598,6 +616,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.bbo_weight_indicator = {}
 
 -- Size: Bbo Weight Indicator
 nasdaq_nsmequities_orders_ouch_v5_0.bbo_weight_indicator.size = 1
+
+-- Parse: Bbo Weight Indicator
+nasdaq_nsmequities_orders_ouch_v5_0.bbo_weight_indicator.parse = TvbRange.string
 
 -- Display: Bbo Weight Indicator
 nasdaq_nsmequities_orders_ouch_v5_0.bbo_weight_indicator.display = function(value)
@@ -630,7 +651,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.bbo_weight_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.bbo_weight_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.bbo_weight_indicator.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.bbo_weight_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.bbo_weight_indicator, range, value, display)
@@ -643,6 +664,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.broken_trade_optional_field = {}
 
 -- Size: Broken Trade Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.broken_trade_optional_field.size = 1
+
+-- Parse: Broken Trade Optional Field
+nasdaq_nsmequities_orders_ouch_v5_0.broken_trade_optional_field.parse = TvbRange.uint
 
 -- Display: Broken Trade Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.broken_trade_optional_field.labels = {
@@ -657,7 +681,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.broken_trade_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.broken_trade_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.broken_trade_optional_field.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.broken_trade_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.broken_trade_optional_field, range, value, display)
@@ -670,6 +694,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.broken_trade_reason = {}
 
 -- Size: Broken Trade Reason
 nasdaq_nsmequities_orders_ouch_v5_0.broken_trade_reason.size = 1
+
+-- Parse: Broken Trade Reason
+nasdaq_nsmequities_orders_ouch_v5_0.broken_trade_reason.parse = TvbRange.string
 
 -- Display: Broken Trade Reason
 nasdaq_nsmequities_orders_ouch_v5_0.broken_trade_reason.labels = {
@@ -687,7 +714,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.broken_trade_reason.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.broken_trade_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.broken_trade_reason.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.broken_trade_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.broken_trade_reason, range, value, display)
@@ -700,6 +727,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.cancel_order_optional_field = {}
 
 -- Size: Cancel Order Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.cancel_order_optional_field.size = 1
+
+-- Parse: Cancel Order Optional Field
+nasdaq_nsmequities_orders_ouch_v5_0.cancel_order_optional_field.parse = TvbRange.uint
 
 -- Display: Cancel Order Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.cancel_order_optional_field.labels = {
@@ -714,7 +744,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.cancel_order_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.cancel_order_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.cancel_order_optional_field.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.cancel_order_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.cancel_order_optional_field, range, value, display)
@@ -727,6 +757,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.cancel_order_reason = {}
 
 -- Size: Cancel Order Reason
 nasdaq_nsmequities_orders_ouch_v5_0.cancel_order_reason.size = 1
+
+-- Parse: Cancel Order Reason
+nasdaq_nsmequities_orders_ouch_v5_0.cancel_order_reason.parse = TvbRange.string
 
 -- Display: Cancel Order Reason
 nasdaq_nsmequities_orders_ouch_v5_0.cancel_order_reason.labels = {
@@ -754,7 +787,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.cancel_order_reason.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.cancel_order_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.cancel_order_reason.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.cancel_order_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.cancel_order_reason, range, value, display)
@@ -767,6 +800,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.cancel_pending_optional_field = {}
 
 -- Size: Cancel Pending Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.cancel_pending_optional_field.size = 1
+
+-- Parse: Cancel Pending Optional Field
+nasdaq_nsmequities_orders_ouch_v5_0.cancel_pending_optional_field.parse = TvbRange.uint
 
 -- Display: Cancel Pending Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.cancel_pending_optional_field.labels = {
@@ -781,7 +817,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.cancel_pending_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.cancel_pending_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.cancel_pending_optional_field.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.cancel_pending_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.cancel_pending_optional_field, range, value, display)
@@ -794,6 +830,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.cancel_reject_optional_field = {}
 
 -- Size: Cancel Reject Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.cancel_reject_optional_field.size = 1
+
+-- Parse: Cancel Reject Optional Field
+nasdaq_nsmequities_orders_ouch_v5_0.cancel_reject_optional_field.parse = TvbRange.uint
 
 -- Display: Cancel Reject Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.cancel_reject_optional_field.labels = {
@@ -808,7 +847,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.cancel_reject_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.cancel_reject_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.cancel_reject_optional_field.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.cancel_reject_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.cancel_reject_optional_field, range, value, display)
@@ -821,6 +860,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.canceled_message_optional_field = {}
 
 -- Size: Canceled Message Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.canceled_message_optional_field.size = 1
+
+-- Parse: Canceled Message Optional Field
+nasdaq_nsmequities_orders_ouch_v5_0.canceled_message_optional_field.parse = TvbRange.uint
 
 -- Display: Canceled Message Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.canceled_message_optional_field.labels = {
@@ -835,7 +877,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.canceled_message_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.canceled_message_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.canceled_message_optional_field.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.canceled_message_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.canceled_message_optional_field, range, value, display)
@@ -848,6 +890,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.capacity = {}
 
 -- Size: Capacity
 nasdaq_nsmequities_orders_ouch_v5_0.capacity.size = 1
+
+-- Parse: Capacity
+nasdaq_nsmequities_orders_ouch_v5_0.capacity.parse = TvbRange.string
 
 -- Display: Capacity
 nasdaq_nsmequities_orders_ouch_v5_0.capacity.labels = {
@@ -865,7 +910,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.capacity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.capacity.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.capacity.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.capacity, range, value, display)
@@ -878,6 +923,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.client_packet_type = {}
 
 -- Size: Client Packet Type
 nasdaq_nsmequities_orders_ouch_v5_0.client_packet_type.size = 1
+
+-- Parse: Client Packet Type
+nasdaq_nsmequities_orders_ouch_v5_0.client_packet_type.parse = TvbRange.string
 
 -- Display: Client Packet Type
 nasdaq_nsmequities_orders_ouch_v5_0.client_packet_type.labels = {
@@ -896,7 +944,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.client_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.client_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.client_packet_type.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.client_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.client_packet_type, range, value, display)
@@ -933,6 +981,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.cross_type = {}
 -- Size: Cross Type
 nasdaq_nsmequities_orders_ouch_v5_0.cross_type.size = 1
 
+-- Parse: Cross Type
+nasdaq_nsmequities_orders_ouch_v5_0.cross_type.parse = TvbRange.string
+
 -- Display: Cross Type
 nasdaq_nsmequities_orders_ouch_v5_0.cross_type.labels = {
   ["N"] = "Cross Type: Continuous Market (N)",
@@ -953,7 +1004,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.cross_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.cross_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.cross_type.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.cross_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.cross_type, range, value, display)
@@ -966,6 +1017,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.customer_type = {}
 
 -- Size: Customer Type
 nasdaq_nsmequities_orders_ouch_v5_0.customer_type.size = 1
+
+-- Parse: Customer Type
+nasdaq_nsmequities_orders_ouch_v5_0.customer_type.parse = TvbRange.string
 
 -- Display: Customer Type
 nasdaq_nsmequities_orders_ouch_v5_0.customer_type.labels = {
@@ -981,7 +1035,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.customer_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.customer_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.customer_type.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.customer_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.customer_type, range, value, display)
@@ -1014,6 +1068,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.decrement_shares = {}
 -- Size: Decrement Shares
 nasdaq_nsmequities_orders_ouch_v5_0.decrement_shares.size = 4
 
+-- Parse: Decrement Shares
+nasdaq_nsmequities_orders_ouch_v5_0.decrement_shares.parse = TvbRange.uint
+
 -- Display: Decrement Shares
 nasdaq_nsmequities_orders_ouch_v5_0.decrement_shares.display = function(value)
   return "Decrement Shares: "..value
@@ -1023,7 +1080,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.decrement_shares.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.decrement_shares.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.decrement_shares.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.decrement_shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.decrement_shares, range, value, display)
@@ -1036,6 +1093,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_request_optional_field =
 
 -- Size: Disable Order Entry Request Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_request_optional_field.size = 1
+
+-- Parse: Disable Order Entry Request Optional Field
+nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_request_optional_field.parse = TvbRange.uint
 
 -- Display: Disable Order Entry Request Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_request_optional_field.labels = {
@@ -1050,7 +1110,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_request_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_request_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_request_optional_field.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_request_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.disable_order_entry_request_optional_field, range, value, display)
@@ -1063,6 +1123,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_response_optional_field 
 
 -- Size: Disable Order Entry Response Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_response_optional_field.size = 1
+
+-- Parse: Disable Order Entry Response Optional Field
+nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_response_optional_field.parse = TvbRange.uint
 
 -- Display: Disable Order Entry Response Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_response_optional_field.labels = {
@@ -1077,7 +1140,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_response_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_response_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_response_optional_field.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.disable_order_entry_response_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.disable_order_entry_response_optional_field, range, value, display)
@@ -1090,6 +1153,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.discretion_peg_offset = {}
 
 -- Size: Discretion Peg Offset
 nasdaq_nsmequities_orders_ouch_v5_0.discretion_peg_offset.size = 4
+
+-- Parse: Discretion Peg Offset
+nasdaq_nsmequities_orders_ouch_v5_0.discretion_peg_offset.parse = TvbRange.int
 
 -- Display: Discretion Peg Offset
 nasdaq_nsmequities_orders_ouch_v5_0.discretion_peg_offset.display = function(value)
@@ -1105,7 +1171,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.discretion_peg_offset.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.discretion_peg_offset.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nasdaq_nsmequities_orders_ouch_v5_0.discretion_peg_offset.parse(range)
   local value = nasdaq_nsmequities_orders_ouch_v5_0.discretion_peg_offset.translate(raw)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.discretion_peg_offset.display(value, buffer, offset, packet, parent)
 
@@ -1119,6 +1185,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.discretion_price = {}
 
 -- Size: Discretion Price
 nasdaq_nsmequities_orders_ouch_v5_0.discretion_price.size = 8
+
+-- Parse: Discretion Price
+nasdaq_nsmequities_orders_ouch_v5_0.discretion_price.parse = TvbRange.uint64
 
 -- Display: Discretion Price
 nasdaq_nsmequities_orders_ouch_v5_0.discretion_price.display = function(value)
@@ -1134,7 +1203,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.discretion_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.discretion_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_nsmequities_orders_ouch_v5_0.discretion_price.parse(range)
   local value = nasdaq_nsmequities_orders_ouch_v5_0.discretion_price.translate(raw)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.discretion_price.display(value, buffer, offset, packet, parent)
 
@@ -1148,6 +1217,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.discretion_price_type = {}
 
 -- Size: Discretion Price Type
 nasdaq_nsmequities_orders_ouch_v5_0.discretion_price_type.size = 1
+
+-- Parse: Discretion Price Type
+nasdaq_nsmequities_orders_ouch_v5_0.discretion_price_type.parse = TvbRange.string
 
 -- Display: Discretion Price Type
 nasdaq_nsmequities_orders_ouch_v5_0.discretion_price_type.labels = {
@@ -1165,7 +1237,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.discretion_price_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.discretion_price_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.discretion_price_type.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.discretion_price_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.discretion_price_type, range, value, display)
@@ -1178,6 +1250,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.display = {}
 
 -- Size: Display
 nasdaq_nsmequities_orders_ouch_v5_0.display.size = 1
+
+-- Parse: Display
+nasdaq_nsmequities_orders_ouch_v5_0.display.parse = TvbRange.string
 
 -- Display: Display
 nasdaq_nsmequities_orders_ouch_v5_0.display.labels = {
@@ -1195,7 +1270,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.display.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.display.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.display.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.display.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.display, range, value, display)
@@ -1208,6 +1283,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.display_price = {}
 
 -- Size: Display Price
 nasdaq_nsmequities_orders_ouch_v5_0.display_price.size = 8
+
+-- Parse: Display Price
+nasdaq_nsmequities_orders_ouch_v5_0.display_price.parse = TvbRange.uint64
 
 -- Display: Display Price
 nasdaq_nsmequities_orders_ouch_v5_0.display_price.display = function(value)
@@ -1223,7 +1301,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.display_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.display_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_nsmequities_orders_ouch_v5_0.display_price.parse(range)
   local value = nasdaq_nsmequities_orders_ouch_v5_0.display_price.translate(raw)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.display_price.display(value, buffer, offset, packet, parent)
 
@@ -1238,6 +1316,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.display_quantity = {}
 -- Size: Display Quantity
 nasdaq_nsmequities_orders_ouch_v5_0.display_quantity.size = 4
 
+-- Parse: Display Quantity
+nasdaq_nsmequities_orders_ouch_v5_0.display_quantity.parse = TvbRange.uint
+
 -- Display: Display Quantity
 nasdaq_nsmequities_orders_ouch_v5_0.display_quantity.display = function(value)
   return "Display Quantity: "..value
@@ -1247,7 +1328,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.display_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.display_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.display_quantity.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.display_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.display_quantity, range, value, display)
@@ -1260,6 +1341,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_request_optional_field = 
 
 -- Size: Enable Order Entry Request Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_request_optional_field.size = 1
+
+-- Parse: Enable Order Entry Request Optional Field
+nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_request_optional_field.parse = TvbRange.uint
 
 -- Display: Enable Order Entry Request Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_request_optional_field.labels = {
@@ -1274,7 +1358,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_request_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_request_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_request_optional_field.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_request_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.enable_order_entry_request_optional_field, range, value, display)
@@ -1287,6 +1371,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_response_optional_field =
 
 -- Size: Enable Order Entry Response Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_response_optional_field.size = 1
+
+-- Parse: Enable Order Entry Response Optional Field
+nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_response_optional_field.parse = TvbRange.uint
 
 -- Display: Enable Order Entry Response Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_response_optional_field.labels = {
@@ -1301,7 +1388,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_response_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_response_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_response_optional_field.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.enable_order_entry_response_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.enable_order_entry_response_optional_field, range, value, display)
@@ -1314,6 +1401,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.enter_order_optional_field = {}
 
 -- Size: Enter Order Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.enter_order_optional_field.size = 1
+
+-- Parse: Enter Order Optional Field
+nasdaq_nsmequities_orders_ouch_v5_0.enter_order_optional_field.parse = TvbRange.uint
 
 -- Display: Enter Order Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.enter_order_optional_field.labels = {
@@ -1347,7 +1437,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.enter_order_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.enter_order_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.enter_order_optional_field.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.enter_order_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.enter_order_optional_field, range, value, display)
@@ -1360,6 +1450,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.event_code = {}
 
 -- Size: Event Code
 nasdaq_nsmequities_orders_ouch_v5_0.event_code.size = 1
+
+-- Parse: Event Code
+nasdaq_nsmequities_orders_ouch_v5_0.event_code.parse = TvbRange.string
 
 -- Display: Event Code
 nasdaq_nsmequities_orders_ouch_v5_0.event_code.labels = {
@@ -1375,7 +1468,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.event_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.event_code.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.event_code, range, value, display)
@@ -1388,6 +1481,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.execution_price = {}
 
 -- Size: Execution Price
 nasdaq_nsmequities_orders_ouch_v5_0.execution_price.size = 8
+
+-- Parse: Execution Price
+nasdaq_nsmequities_orders_ouch_v5_0.execution_price.parse = TvbRange.uint64
 
 -- Display: Execution Price
 nasdaq_nsmequities_orders_ouch_v5_0.execution_price.display = function(value)
@@ -1403,7 +1499,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.execution_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.execution_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_nsmequities_orders_ouch_v5_0.execution_price.parse(range)
   local value = nasdaq_nsmequities_orders_ouch_v5_0.execution_price.translate(raw)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.execution_price.display(value, buffer, offset, packet, parent)
 
@@ -1418,6 +1514,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.expire_time = {}
 -- Size: Expire Time
 nasdaq_nsmequities_orders_ouch_v5_0.expire_time.size = 4
 
+-- Parse: Expire Time
+nasdaq_nsmequities_orders_ouch_v5_0.expire_time.parse = TvbRange.uint
+
 -- Display: Expire Time
 nasdaq_nsmequities_orders_ouch_v5_0.expire_time.display = function(value)
   return "Expire Time: "..value
@@ -1427,7 +1526,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.expire_time.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.expire_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.expire_time.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.expire_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.expire_time, range, value, display)
@@ -1474,6 +1573,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.group_id = {}
 -- Size: Group Id
 nasdaq_nsmequities_orders_ouch_v5_0.group_id.size = 2
 
+-- Parse: Group Id
+nasdaq_nsmequities_orders_ouch_v5_0.group_id.parse = TvbRange.uint
+
 -- Display: Group Id
 nasdaq_nsmequities_orders_ouch_v5_0.group_id.display = function(value)
   return "Group Id: "..value
@@ -1483,7 +1585,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.group_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.group_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.group_id.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.group_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.group_id, range, value, display)
@@ -1542,6 +1644,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.inter_market_sweep_eligibility = {}
 -- Size: Inter Market Sweep Eligibility
 nasdaq_nsmequities_orders_ouch_v5_0.inter_market_sweep_eligibility.size = 1
 
+-- Parse: Inter Market Sweep Eligibility
+nasdaq_nsmequities_orders_ouch_v5_0.inter_market_sweep_eligibility.parse = TvbRange.string
+
 -- Display: Inter Market Sweep Eligibility
 nasdaq_nsmequities_orders_ouch_v5_0.inter_market_sweep_eligibility.labels = {
   ["Y"] = "Inter Market Sweep Eligibility: Eligible (Y)",
@@ -1556,7 +1661,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.inter_market_sweep_eligibility.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.inter_market_sweep_eligibility.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.inter_market_sweep_eligibility.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.inter_market_sweep_eligibility.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.inter_market_sweep_eligibility, range, value, display)
@@ -1569,6 +1674,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.liquidity_flag = {}
 
 -- Size: Liquidity Flag
 nasdaq_nsmequities_orders_ouch_v5_0.liquidity_flag.size = 1
+
+-- Parse: Liquidity Flag
+nasdaq_nsmequities_orders_ouch_v5_0.liquidity_flag.parse = TvbRange.string
 
 -- Display: Liquidity Flag
 nasdaq_nsmequities_orders_ouch_v5_0.liquidity_flag.labels = {
@@ -1611,7 +1719,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.liquidity_flag.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.liquidity_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.liquidity_flag.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.liquidity_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.liquidity_flag, range, value, display)
@@ -1648,6 +1756,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_request_optional_field = {}
 -- Size: Mass Cancel Request Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_request_optional_field.size = 1
 
+-- Parse: Mass Cancel Request Optional Field
+nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_request_optional_field.parse = TvbRange.uint
+
 -- Display: Mass Cancel Request Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_request_optional_field.labels = {
   [27] = "Mass Cancel Request Optional Field: Side (27)",
@@ -1663,7 +1774,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_request_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_request_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_request_optional_field.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_request_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.mass_cancel_request_optional_field, range, value, display)
@@ -1676,6 +1787,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_response_optional_field = {}
 
 -- Size: Mass Cancel Response Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_response_optional_field.size = 1
+
+-- Parse: Mass Cancel Response Optional Field
+nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_response_optional_field.parse = TvbRange.uint
 
 -- Display: Mass Cancel Response Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_response_optional_field.labels = {
@@ -1692,7 +1806,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_response_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_response_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_response_optional_field.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.mass_cancel_response_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.mass_cancel_response_optional_field, range, value, display)
@@ -1706,6 +1820,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.match_number = {}
 -- Size: Match Number
 nasdaq_nsmequities_orders_ouch_v5_0.match_number.size = 8
 
+-- Parse: Match Number
+nasdaq_nsmequities_orders_ouch_v5_0.match_number.parse = TvbRange.uint64
+
 -- Display: Match Number
 nasdaq_nsmequities_orders_ouch_v5_0.match_number.display = function(value)
   return "Match Number: "..value
@@ -1715,7 +1832,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.match_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.match_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.match_number.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.match_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.match_number, range, value, display)
@@ -1729,6 +1846,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.max_floor = {}
 -- Size: Max Floor
 nasdaq_nsmequities_orders_ouch_v5_0.max_floor.size = 4
 
+-- Parse: Max Floor
+nasdaq_nsmequities_orders_ouch_v5_0.max_floor.parse = TvbRange.uint
+
 -- Display: Max Floor
 nasdaq_nsmequities_orders_ouch_v5_0.max_floor.display = function(value)
   return "Max Floor: "..value
@@ -1738,7 +1858,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.max_floor.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.max_floor.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.max_floor.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.max_floor.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.max_floor, range, value, display)
@@ -1752,6 +1872,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.min_qty = {}
 -- Size: Min Qty
 nasdaq_nsmequities_orders_ouch_v5_0.min_qty.size = 4
 
+-- Parse: Min Qty
+nasdaq_nsmequities_orders_ouch_v5_0.min_qty.parse = TvbRange.uint
+
 -- Display: Min Qty
 nasdaq_nsmequities_orders_ouch_v5_0.min_qty.display = function(value)
   return "Min Qty: "..value
@@ -1761,7 +1884,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.min_qty.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.min_qty.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.min_qty.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.min_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.min_qty, range, value, display)
@@ -1774,6 +1897,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.modify_order_optional_field = {}
 
 -- Size: Modify Order Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.modify_order_optional_field.size = 1
+
+-- Parse: Modify Order Optional Field
+nasdaq_nsmequities_orders_ouch_v5_0.modify_order_optional_field.parse = TvbRange.uint
 
 -- Display: Modify Order Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.modify_order_optional_field.labels = {
@@ -1790,7 +1916,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.modify_order_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.modify_order_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.modify_order_optional_field.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.modify_order_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.modify_order_optional_field, range, value, display)
@@ -1804,6 +1930,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.next_user_ref_num = {}
 -- Size: Next User Ref Num
 nasdaq_nsmequities_orders_ouch_v5_0.next_user_ref_num.size = 4
 
+-- Parse: Next User Ref Num
+nasdaq_nsmequities_orders_ouch_v5_0.next_user_ref_num.parse = TvbRange.uint
+
 -- Display: Next User Ref Num
 nasdaq_nsmequities_orders_ouch_v5_0.next_user_ref_num.display = function(value)
   return "Next User Ref Num: "..value
@@ -1813,7 +1942,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.next_user_ref_num.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.next_user_ref_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.next_user_ref_num.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.next_user_ref_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.next_user_ref_num, range, value, display)
@@ -1827,6 +1956,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.optional_field_length = {}
 -- Size: Optional Field Length
 nasdaq_nsmequities_orders_ouch_v5_0.optional_field_length.size = 1
 
+-- Parse: Optional Field Length
+nasdaq_nsmequities_orders_ouch_v5_0.optional_field_length.parse = TvbRange.uint
+
 -- Display: Optional Field Length
 nasdaq_nsmequities_orders_ouch_v5_0.optional_field_length.display = function(value)
   return "Optional Field Length: "..value
@@ -1836,7 +1968,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.optional_field_length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.optional_field_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.optional_field_length.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.optional_field_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.optional_field_length, range, value, display)
@@ -1849,6 +1981,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_accepted_optional_field = {}
 
 -- Size: Order Accepted Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.order_accepted_optional_field.size = 1
+
+-- Parse: Order Accepted Optional Field
+nasdaq_nsmequities_orders_ouch_v5_0.order_accepted_optional_field.parse = TvbRange.uint
 
 -- Display: Order Accepted Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.order_accepted_optional_field.labels = {
@@ -1883,7 +2018,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.order_accepted_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.order_accepted_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.order_accepted_optional_field.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.order_accepted_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.order_accepted_optional_field, range, value, display)
@@ -1897,6 +2032,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_cancel_reason = {}
 -- Size: Order Cancel Reason
 nasdaq_nsmequities_orders_ouch_v5_0.order_cancel_reason.size = 1
 
+-- Parse: Order Cancel Reason
+nasdaq_nsmequities_orders_ouch_v5_0.order_cancel_reason.parse = TvbRange.string
+
 -- Display: Order Cancel Reason
 nasdaq_nsmequities_orders_ouch_v5_0.order_cancel_reason.display = function(value)
   return "Order Cancel Reason: "..value
@@ -1906,7 +2044,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.order_cancel_reason.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.order_cancel_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.order_cancel_reason.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.order_cancel_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.order_cancel_reason, range, value, display)
@@ -1919,6 +2057,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_executed_optional_field = {}
 
 -- Size: Order Executed Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.order_executed_optional_field.size = 1
+
+-- Parse: Order Executed Optional Field
+nasdaq_nsmequities_orders_ouch_v5_0.order_executed_optional_field.parse = TvbRange.uint
 
 -- Display: Order Executed Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.order_executed_optional_field.labels = {
@@ -1933,7 +2074,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.order_executed_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.order_executed_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.order_executed_optional_field.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.order_executed_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.order_executed_optional_field, range, value, display)
@@ -1946,6 +2087,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_modified_optional_field = {}
 
 -- Size: Order Modified Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.order_modified_optional_field.size = 1
+
+-- Parse: Order Modified Optional Field
+nasdaq_nsmequities_orders_ouch_v5_0.order_modified_optional_field.parse = TvbRange.uint
 
 -- Display: Order Modified Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.order_modified_optional_field.labels = {
@@ -1962,7 +2106,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.order_modified_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.order_modified_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.order_modified_optional_field.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.order_modified_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.order_modified_optional_field, range, value, display)
@@ -1975,6 +2119,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_priority_update_optional_field = {}
 
 -- Size: Order Priority Update Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.order_priority_update_optional_field.size = 1
+
+-- Parse: Order Priority Update Optional Field
+nasdaq_nsmequities_orders_ouch_v5_0.order_priority_update_optional_field.parse = TvbRange.uint
 
 -- Display: Order Priority Update Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.order_priority_update_optional_field.labels = {
@@ -1989,7 +2136,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.order_priority_update_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.order_priority_update_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.order_priority_update_optional_field.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.order_priority_update_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.order_priority_update_optional_field, range, value, display)
@@ -2003,6 +2150,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_reference_number = {}
 -- Size: Order Reference Number
 nasdaq_nsmequities_orders_ouch_v5_0.order_reference_number.size = 8
 
+-- Parse: Order Reference Number
+nasdaq_nsmequities_orders_ouch_v5_0.order_reference_number.parse = TvbRange.uint64
+
 -- Display: Order Reference Number
 nasdaq_nsmequities_orders_ouch_v5_0.order_reference_number.display = function(value)
   return "Order Reference Number: "..value
@@ -2012,7 +2162,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.order_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.order_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.order_reference_number.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.order_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.order_reference_number, range, value, display)
@@ -2025,6 +2175,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_restated_optional_field = {}
 
 -- Size: Order Restated Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.order_restated_optional_field.size = 1
+
+-- Parse: Order Restated Optional Field
+nasdaq_nsmequities_orders_ouch_v5_0.order_restated_optional_field.parse = TvbRange.uint
 
 -- Display: Order Restated Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.order_restated_optional_field.labels = {
@@ -2042,7 +2195,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.order_restated_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.order_restated_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.order_restated_optional_field.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.order_restated_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.order_restated_optional_field, range, value, display)
@@ -2055,6 +2208,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_restated_reason = {}
 
 -- Size: Order Restated Reason
 nasdaq_nsmequities_orders_ouch_v5_0.order_restated_reason.size = 1
+
+-- Parse: Order Restated Reason
+nasdaq_nsmequities_orders_ouch_v5_0.order_restated_reason.parse = TvbRange.string
 
 -- Display: Order Restated Reason
 nasdaq_nsmequities_orders_ouch_v5_0.order_restated_reason.labels = {
@@ -2070,7 +2226,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.order_restated_reason.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.order_restated_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.order_restated_reason.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.order_restated_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.order_restated_reason, range, value, display)
@@ -2083,6 +2239,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.order_state = {}
 
 -- Size: Order State
 nasdaq_nsmequities_orders_ouch_v5_0.order_state.size = 1
+
+-- Parse: Order State
+nasdaq_nsmequities_orders_ouch_v5_0.order_state.parse = TvbRange.string
 
 -- Display: Order State
 nasdaq_nsmequities_orders_ouch_v5_0.order_state.labels = {
@@ -2098,7 +2257,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.order_state.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.order_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.order_state.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.order_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.order_state, range, value, display)
@@ -2112,6 +2271,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.orig_user_ref_num = {}
 -- Size: Orig User Ref Num
 nasdaq_nsmequities_orders_ouch_v5_0.orig_user_ref_num.size = 4
 
+-- Parse: Orig User Ref Num
+nasdaq_nsmequities_orders_ouch_v5_0.orig_user_ref_num.parse = TvbRange.uint
+
 -- Display: Orig User Ref Num
 nasdaq_nsmequities_orders_ouch_v5_0.orig_user_ref_num.display = function(value)
   return "Orig User Ref Num: "..value
@@ -2121,7 +2283,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.orig_user_ref_num.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.orig_user_ref_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.orig_user_ref_num.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.orig_user_ref_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.orig_user_ref_num, range, value, display)
@@ -2135,6 +2297,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.packet_length = {}
 -- Size: Packet Length
 nasdaq_nsmequities_orders_ouch_v5_0.packet_length.size = 2
 
+-- Parse: Packet Length
+nasdaq_nsmequities_orders_ouch_v5_0.packet_length.parse = TvbRange.uint
+
 -- Display: Packet Length
 nasdaq_nsmequities_orders_ouch_v5_0.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -2144,7 +2309,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.packet_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.packet_length.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.packet_length, range, value, display)
@@ -2181,6 +2346,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.peg_offset = {}
 -- Size: Peg Offset
 nasdaq_nsmequities_orders_ouch_v5_0.peg_offset.size = 4
 
+-- Parse: Peg Offset
+nasdaq_nsmequities_orders_ouch_v5_0.peg_offset.parse = TvbRange.int
+
 -- Display: Peg Offset
 nasdaq_nsmequities_orders_ouch_v5_0.peg_offset.display = function(value)
   return "Peg Offset: "..value
@@ -2195,7 +2363,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.peg_offset.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.peg_offset.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nasdaq_nsmequities_orders_ouch_v5_0.peg_offset.parse(range)
   local value = nasdaq_nsmequities_orders_ouch_v5_0.peg_offset.translate(raw)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.peg_offset.display(value, buffer, offset, packet, parent)
 
@@ -2209,6 +2377,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.post_only = {}
 
 -- Size: Post Only
 nasdaq_nsmequities_orders_ouch_v5_0.post_only.size = 1
+
+-- Parse: Post Only
+nasdaq_nsmequities_orders_ouch_v5_0.post_only.parse = TvbRange.string
 
 -- Display: Post Only
 nasdaq_nsmequities_orders_ouch_v5_0.post_only.labels = {
@@ -2224,7 +2395,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.post_only.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.post_only.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.post_only.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.post_only.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.post_only, range, value, display)
@@ -2237,6 +2408,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.price = {}
 
 -- Size: Price
 nasdaq_nsmequities_orders_ouch_v5_0.price.size = 8
+
+-- Parse: Price
+nasdaq_nsmequities_orders_ouch_v5_0.price.parse = TvbRange.uint64
 
 -- Display: Price
 nasdaq_nsmequities_orders_ouch_v5_0.price.display = function(value)
@@ -2252,7 +2426,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_nsmequities_orders_ouch_v5_0.price.parse(range)
   local value = nasdaq_nsmequities_orders_ouch_v5_0.price.translate(raw)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.price.display(value, buffer, offset, packet, parent)
 
@@ -2266,6 +2440,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.price_type = {}
 
 -- Size: Price Type
 nasdaq_nsmequities_orders_ouch_v5_0.price_type.size = 1
+
+-- Parse: Price Type
+nasdaq_nsmequities_orders_ouch_v5_0.price_type.parse = TvbRange.string
 
 -- Display: Price Type
 nasdaq_nsmequities_orders_ouch_v5_0.price_type.labels = {
@@ -2285,7 +2462,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.price_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.price_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.price_type.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.price_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.price_type, range, value, display)
@@ -2299,6 +2476,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.quantity = {}
 -- Size: Quantity
 nasdaq_nsmequities_orders_ouch_v5_0.quantity.size = 4
 
+-- Parse: Quantity
+nasdaq_nsmequities_orders_ouch_v5_0.quantity.parse = TvbRange.uint
+
 -- Display: Quantity
 nasdaq_nsmequities_orders_ouch_v5_0.quantity.display = function(value)
   return "Quantity: "..value
@@ -2308,7 +2488,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.quantity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.quantity.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.quantity, range, value, display)
@@ -2322,6 +2502,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.quantity_prevented_from_trading = {}
 -- Size: Quantity Prevented From Trading
 nasdaq_nsmequities_orders_ouch_v5_0.quantity_prevented_from_trading.size = 4
 
+-- Parse: Quantity Prevented From Trading
+nasdaq_nsmequities_orders_ouch_v5_0.quantity_prevented_from_trading.parse = TvbRange.uint
+
 -- Display: Quantity Prevented From Trading
 nasdaq_nsmequities_orders_ouch_v5_0.quantity_prevented_from_trading.display = function(value)
   return "Quantity Prevented From Trading: "..value
@@ -2331,7 +2514,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.quantity_prevented_from_trading.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.quantity_prevented_from_trading.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.quantity_prevented_from_trading.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.quantity_prevented_from_trading.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.quantity_prevented_from_trading, range, value, display)
@@ -2345,6 +2528,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.random_reserves = {}
 -- Size: Random Reserves
 nasdaq_nsmequities_orders_ouch_v5_0.random_reserves.size = 4
 
+-- Parse: Random Reserves
+nasdaq_nsmequities_orders_ouch_v5_0.random_reserves.parse = TvbRange.uint
+
 -- Display: Random Reserves
 nasdaq_nsmequities_orders_ouch_v5_0.random_reserves.display = function(value)
   return "Random Reserves: "..value
@@ -2354,7 +2540,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.random_reserves.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.random_reserves.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.random_reserves.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.random_reserves.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.random_reserves, range, value, display)
@@ -2367,6 +2553,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.reject_reason_code = {}
 
 -- Size: Reject Reason Code
 nasdaq_nsmequities_orders_ouch_v5_0.reject_reason_code.size = 1
+
+-- Parse: Reject Reason Code
+nasdaq_nsmequities_orders_ouch_v5_0.reject_reason_code.parse = TvbRange.string
 
 -- Display: Reject Reason Code
 nasdaq_nsmequities_orders_ouch_v5_0.reject_reason_code.labels = {
@@ -2382,7 +2571,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.reject_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.reject_reason_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.reject_reason_code.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.reject_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.reject_reason_code, range, value, display)
@@ -2395,6 +2584,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.rejected_order_optional_field = {}
 
 -- Size: Rejected Order Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.rejected_order_optional_field.size = 1
+
+-- Parse: Rejected Order Optional Field
+nasdaq_nsmequities_orders_ouch_v5_0.rejected_order_optional_field.parse = TvbRange.uint
 
 -- Display: Rejected Order Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.rejected_order_optional_field.labels = {
@@ -2409,7 +2601,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.rejected_order_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.rejected_order_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.rejected_order_optional_field.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.rejected_order_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.rejected_order_optional_field, range, value, display)
@@ -2422,6 +2614,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.rejected_order_reason = {}
 
 -- Size: Rejected Order Reason
 nasdaq_nsmequities_orders_ouch_v5_0.rejected_order_reason.size = 2
+
+-- Parse: Rejected Order Reason
+nasdaq_nsmequities_orders_ouch_v5_0.rejected_order_reason.parse = TvbRange.uint
 
 -- Display: Rejected Order Reason
 nasdaq_nsmequities_orders_ouch_v5_0.rejected_order_reason.display = function(value)
@@ -2589,7 +2784,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.rejected_order_reason.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.rejected_order_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.rejected_order_reason.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.rejected_order_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.rejected_order_reason, range, value, display)
@@ -2602,6 +2797,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.replace_order_optional_field = {}
 
 -- Size: Replace Order Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.replace_order_optional_field.size = 1
+
+-- Parse: Replace Order Optional Field
+nasdaq_nsmequities_orders_ouch_v5_0.replace_order_optional_field.parse = TvbRange.uint
 
 -- Display: Replace Order Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.replace_order_optional_field.labels = {
@@ -2633,7 +2831,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.replace_order_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.replace_order_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.replace_order_optional_field.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.replace_order_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.replace_order_optional_field, range, value, display)
@@ -2646,6 +2844,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.replaced_message_optional_field = {}
 
 -- Size: Replaced Message Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.replaced_message_optional_field.size = 1
+
+-- Parse: Replaced Message Optional Field
+nasdaq_nsmequities_orders_ouch_v5_0.replaced_message_optional_field.parse = TvbRange.uint
 
 -- Display: Replaced Message Optional Field
 nasdaq_nsmequities_orders_ouch_v5_0.replaced_message_optional_field.labels = {
@@ -2671,7 +2872,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.replaced_message_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.replaced_message_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.replaced_message_optional_field.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.replaced_message_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.replaced_message_optional_field, range, value, display)
@@ -2769,6 +2970,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.secondary_ord_ref_num = {}
 -- Size: Secondary Ord Ref Num
 nasdaq_nsmequities_orders_ouch_v5_0.secondary_ord_ref_num.size = 8
 
+-- Parse: Secondary Ord Ref Num
+nasdaq_nsmequities_orders_ouch_v5_0.secondary_ord_ref_num.parse = TvbRange.uint64
+
 -- Display: Secondary Ord Ref Num
 nasdaq_nsmequities_orders_ouch_v5_0.secondary_ord_ref_num.display = function(value)
   return "Secondary Ord Ref Num: "..value
@@ -2778,7 +2982,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.secondary_ord_ref_num.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.secondary_ord_ref_num.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.secondary_ord_ref_num.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.secondary_ord_ref_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.secondary_ord_ref_num, range, value, display)
@@ -2791,6 +2995,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
 nasdaq_nsmequities_orders_ouch_v5_0.sequenced_message_type.size = 1
+
+-- Parse: Sequenced Message Type
+nasdaq_nsmequities_orders_ouch_v5_0.sequenced_message_type.parse = TvbRange.string
 
 -- Display: Sequenced Message Type
 nasdaq_nsmequities_orders_ouch_v5_0.sequenced_message_type.labels = {
@@ -2821,7 +3028,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.sequenced_message_type.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.sequenced_message_type, range, value, display)
@@ -2834,6 +3041,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.server_packet_type = {}
 
 -- Size: Server Packet Type
 nasdaq_nsmequities_orders_ouch_v5_0.server_packet_type.size = 1
+
+-- Parse: Server Packet Type
+nasdaq_nsmequities_orders_ouch_v5_0.server_packet_type.parse = TvbRange.string
 
 -- Display: Server Packet Type
 nasdaq_nsmequities_orders_ouch_v5_0.server_packet_type.labels = {
@@ -2853,7 +3063,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.server_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.server_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.server_packet_type.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.server_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.server_packet_type, range, value, display)
@@ -2866,6 +3076,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.shares_located = {}
 
 -- Size: Shares Located
 nasdaq_nsmequities_orders_ouch_v5_0.shares_located.size = 1
+
+-- Parse: Shares Located
+nasdaq_nsmequities_orders_ouch_v5_0.shares_located.parse = TvbRange.string
 
 -- Display: Shares Located
 nasdaq_nsmequities_orders_ouch_v5_0.shares_located.labels = {
@@ -2881,7 +3094,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.shares_located.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.shares_located.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.shares_located.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.shares_located.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.shares_located, range, value, display)
@@ -2894,6 +3107,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.side = {}
 
 -- Size: Side
 nasdaq_nsmequities_orders_ouch_v5_0.side.size = 1
+
+-- Parse: Side
+nasdaq_nsmequities_orders_ouch_v5_0.side.parse = TvbRange.string
 
 -- Display: Side
 nasdaq_nsmequities_orders_ouch_v5_0.side.labels = {
@@ -2911,7 +3127,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.side.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.side.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.side, range, value, display)
@@ -2958,6 +3174,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.time_in_force = {}
 -- Size: Time In Force
 nasdaq_nsmequities_orders_ouch_v5_0.time_in_force.size = 1
 
+-- Parse: Time In Force
+nasdaq_nsmequities_orders_ouch_v5_0.time_in_force.parse = TvbRange.string
+
 -- Display: Time In Force
 nasdaq_nsmequities_orders_ouch_v5_0.time_in_force.labels = {
   ["0"] = "Time In Force: Day (0)",
@@ -2975,7 +3194,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.time_in_force.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.time_in_force.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.time_in_force.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.time_in_force.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.time_in_force, range, value, display)
@@ -2988,6 +3207,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.timestamp = {}
 
 -- Size: Timestamp
 nasdaq_nsmequities_orders_ouch_v5_0.timestamp.size = 8
+
+-- Parse: Timestamp
+nasdaq_nsmequities_orders_ouch_v5_0.timestamp.parse = TvbRange.uint64
 
 -- Display: Timestamp
 nasdaq_nsmequities_orders_ouch_v5_0.timestamp.display = function(value, buffer, offset, packet, parent)
@@ -3029,7 +3251,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.timestamp.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.timestamp.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.timestamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.timestamp, range, value, display)
@@ -3042,6 +3264,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.trade_now = {}
 
 -- Size: Trade Now
 nasdaq_nsmequities_orders_ouch_v5_0.trade_now.size = 1
+
+-- Parse: Trade Now
+nasdaq_nsmequities_orders_ouch_v5_0.trade_now.parse = TvbRange.string
 
 -- Display: Trade Now
 nasdaq_nsmequities_orders_ouch_v5_0.trade_now.labels = {
@@ -3057,7 +3282,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.trade_now.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.trade_now.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.trade_now.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.trade_now.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.trade_now, range, value, display)
@@ -3070,6 +3295,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
 nasdaq_nsmequities_orders_ouch_v5_0.unsequenced_message_type.size = 1
+
+-- Parse: Unsequenced Message Type
+nasdaq_nsmequities_orders_ouch_v5_0.unsequenced_message_type.parse = TvbRange.string
 
 -- Display: Unsequenced Message Type
 nasdaq_nsmequities_orders_ouch_v5_0.unsequenced_message_type.labels = {
@@ -3091,7 +3319,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.unsequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.unsequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.unsequenced_message_type.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.unsequenced_message_type, range, value, display)
@@ -3105,6 +3333,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.user_ref_idx = {}
 -- Size: User Ref Idx
 nasdaq_nsmequities_orders_ouch_v5_0.user_ref_idx.size = 1
 
+-- Parse: User Ref Idx
+nasdaq_nsmequities_orders_ouch_v5_0.user_ref_idx.parse = TvbRange.uint
+
 -- Display: User Ref Idx
 nasdaq_nsmequities_orders_ouch_v5_0.user_ref_idx.display = function(value)
   return "User Ref Idx: "..value
@@ -3114,7 +3345,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.user_ref_idx.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.user_ref_idx.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.user_ref_idx.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.user_ref_idx.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.user_ref_idx, range, value, display)
@@ -3128,6 +3359,9 @@ nasdaq_nsmequities_orders_ouch_v5_0.user_ref_num = {}
 -- Size: User Ref Num
 nasdaq_nsmequities_orders_ouch_v5_0.user_ref_num.size = 4
 
+-- Parse: User Ref Num
+nasdaq_nsmequities_orders_ouch_v5_0.user_ref_num.parse = TvbRange.uint
+
 -- Display: User Ref Num
 nasdaq_nsmequities_orders_ouch_v5_0.user_ref_num.display = function(value)
   return "User Ref Num: "..value
@@ -3137,7 +3371,7 @@ end
 nasdaq_nsmequities_orders_ouch_v5_0.user_ref_num.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_orders_ouch_v5_0.user_ref_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_orders_ouch_v5_0.user_ref_num.parse(range)
   local display = nasdaq_nsmequities_orders_ouch_v5_0.user_ref_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_orders_ouch_v5_0.fields.user_ref_num, range, value, display)

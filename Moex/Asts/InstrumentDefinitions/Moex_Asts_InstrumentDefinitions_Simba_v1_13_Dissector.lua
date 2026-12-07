@@ -150,6 +150,9 @@ moex_asts_instrumentdefinitions_simba_v1_13.base_swap_px = {}
 -- Size: Base Swap Px
 moex_asts_instrumentdefinitions_simba_v1_13.base_swap_px.size = 8
 
+-- Parse: Base Swap Px
+moex_asts_instrumentdefinitions_simba_v1_13.base_swap_px.parse = TvbRange.le_int64
+
 -- Display: Base Swap Px
 moex_asts_instrumentdefinitions_simba_v1_13.base_swap_px.display = function(raw, value)
   -- Check null sentinel value
@@ -174,7 +177,7 @@ end
 moex_asts_instrumentdefinitions_simba_v1_13.base_swap_px.dissect = function(buffer, offset, packet, parent)
   local length = moex_asts_instrumentdefinitions_simba_v1_13.base_swap_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = moex_asts_instrumentdefinitions_simba_v1_13.base_swap_px.parse(range)
   local value = moex_asts_instrumentdefinitions_simba_v1_13.base_swap_px.translate(raw)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.base_swap_px.display(raw, value, buffer, offset, packet, parent)
 
@@ -189,6 +192,9 @@ moex_asts_instrumentdefinitions_simba_v1_13.block_length = {}
 -- Size: Block Length
 moex_asts_instrumentdefinitions_simba_v1_13.block_length.size = 2
 
+-- Parse: Block Length
+moex_asts_instrumentdefinitions_simba_v1_13.block_length.parse = TvbRange.le_uint
+
 -- Display: Block Length
 moex_asts_instrumentdefinitions_simba_v1_13.block_length.display = function(value)
   return "Block Length: "..value
@@ -198,7 +204,7 @@ end
 moex_asts_instrumentdefinitions_simba_v1_13.block_length.dissect = function(buffer, offset, packet, parent)
   local length = moex_asts_instrumentdefinitions_simba_v1_13.block_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_asts_instrumentdefinitions_simba_v1_13.block_length.parse(range)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.block_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.block_length, range, value, display)
@@ -278,6 +284,9 @@ moex_asts_instrumentdefinitions_simba_v1_13.day = {}
 -- Size: Day
 moex_asts_instrumentdefinitions_simba_v1_13.day.size = 1
 
+-- Parse: Day
+moex_asts_instrumentdefinitions_simba_v1_13.day.parse = TvbRange.uint
+
 -- Display: Day
 moex_asts_instrumentdefinitions_simba_v1_13.day.display = function(value)
   -- Check if field has value
@@ -292,7 +301,7 @@ end
 moex_asts_instrumentdefinitions_simba_v1_13.day.dissect = function(buffer, offset, packet, parent)
   local length = moex_asts_instrumentdefinitions_simba_v1_13.day.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = moex_asts_instrumentdefinitions_simba_v1_13.day.parse(range)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.day.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.day, range, value, display)
@@ -325,6 +334,9 @@ moex_asts_instrumentdefinitions_simba_v1_13.encoded_security_desc_length = {}
 -- Size: Encoded Security Desc Length
 moex_asts_instrumentdefinitions_simba_v1_13.encoded_security_desc_length.size = 2
 
+-- Parse: Encoded Security Desc Length
+moex_asts_instrumentdefinitions_simba_v1_13.encoded_security_desc_length.parse = TvbRange.le_uint
+
 -- Display: Encoded Security Desc Length
 moex_asts_instrumentdefinitions_simba_v1_13.encoded_security_desc_length.display = function(value)
   return "Encoded Security Desc Length: "..value
@@ -334,7 +346,7 @@ end
 moex_asts_instrumentdefinitions_simba_v1_13.encoded_security_desc_length.dissect = function(buffer, offset, packet, parent)
   local length = moex_asts_instrumentdefinitions_simba_v1_13.encoded_security_desc_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_asts_instrumentdefinitions_simba_v1_13.encoded_security_desc_length.parse(range)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.encoded_security_desc_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.encoded_security_desc_length, range, value, display)
@@ -367,6 +379,9 @@ moex_asts_instrumentdefinitions_simba_v1_13.encoded_short_security_desc_length =
 -- Size: Encoded Short Security Desc Length
 moex_asts_instrumentdefinitions_simba_v1_13.encoded_short_security_desc_length.size = 2
 
+-- Parse: Encoded Short Security Desc Length
+moex_asts_instrumentdefinitions_simba_v1_13.encoded_short_security_desc_length.parse = TvbRange.le_uint
+
 -- Display: Encoded Short Security Desc Length
 moex_asts_instrumentdefinitions_simba_v1_13.encoded_short_security_desc_length.display = function(value)
   return "Encoded Short Security Desc Length: "..value
@@ -376,7 +391,7 @@ end
 moex_asts_instrumentdefinitions_simba_v1_13.encoded_short_security_desc_length.dissect = function(buffer, offset, packet, parent)
   local length = moex_asts_instrumentdefinitions_simba_v1_13.encoded_short_security_desc_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_asts_instrumentdefinitions_simba_v1_13.encoded_short_security_desc_length.parse(range)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.encoded_short_security_desc_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.encoded_short_security_desc_length, range, value, display)
@@ -389,6 +404,9 @@ moex_asts_instrumentdefinitions_simba_v1_13.face_value = {}
 
 -- Size: Face Value
 moex_asts_instrumentdefinitions_simba_v1_13.face_value.size = 8
+
+-- Parse: Face Value
+moex_asts_instrumentdefinitions_simba_v1_13.face_value.parse = TvbRange.le_int64
 
 -- Display: Face Value
 moex_asts_instrumentdefinitions_simba_v1_13.face_value.display = function(raw, value)
@@ -414,7 +432,7 @@ end
 moex_asts_instrumentdefinitions_simba_v1_13.face_value.dissect = function(buffer, offset, packet, parent)
   local length = moex_asts_instrumentdefinitions_simba_v1_13.face_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = moex_asts_instrumentdefinitions_simba_v1_13.face_value.parse(range)
   local value = moex_asts_instrumentdefinitions_simba_v1_13.face_value.translate(raw)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.face_value.display(raw, value, buffer, offset, packet, parent)
 
@@ -428,6 +446,9 @@ moex_asts_instrumentdefinitions_simba_v1_13.high_limit_px = {}
 
 -- Size: High Limit Px
 moex_asts_instrumentdefinitions_simba_v1_13.high_limit_px.size = 8
+
+-- Parse: High Limit Px
+moex_asts_instrumentdefinitions_simba_v1_13.high_limit_px.parse = TvbRange.le_int64
 
 -- Display: High Limit Px
 moex_asts_instrumentdefinitions_simba_v1_13.high_limit_px.display = function(raw, value)
@@ -453,7 +474,7 @@ end
 moex_asts_instrumentdefinitions_simba_v1_13.high_limit_px.dissect = function(buffer, offset, packet, parent)
   local length = moex_asts_instrumentdefinitions_simba_v1_13.high_limit_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = moex_asts_instrumentdefinitions_simba_v1_13.high_limit_px.parse(range)
   local value = moex_asts_instrumentdefinitions_simba_v1_13.high_limit_px.translate(raw)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.high_limit_px.display(raw, value, buffer, offset, packet, parent)
 
@@ -468,6 +489,9 @@ moex_asts_instrumentdefinitions_simba_v1_13.lot_divider = {}
 -- Size: Lot Divider
 moex_asts_instrumentdefinitions_simba_v1_13.lot_divider.size = 2
 
+-- Parse: Lot Divider
+moex_asts_instrumentdefinitions_simba_v1_13.lot_divider.parse = TvbRange.le_uint
+
 -- Display: Lot Divider
 moex_asts_instrumentdefinitions_simba_v1_13.lot_divider.display = function(value)
   return "Lot Divider: "..value
@@ -477,7 +501,7 @@ end
 moex_asts_instrumentdefinitions_simba_v1_13.lot_divider.dissect = function(buffer, offset, packet, parent)
   local length = moex_asts_instrumentdefinitions_simba_v1_13.lot_divider.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_asts_instrumentdefinitions_simba_v1_13.lot_divider.parse(range)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.lot_divider.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.lot_divider, range, value, display)
@@ -490,6 +514,9 @@ moex_asts_instrumentdefinitions_simba_v1_13.low_limit_px = {}
 
 -- Size: Low Limit Px
 moex_asts_instrumentdefinitions_simba_v1_13.low_limit_px.size = 8
+
+-- Parse: Low Limit Px
+moex_asts_instrumentdefinitions_simba_v1_13.low_limit_px.parse = TvbRange.le_int64
 
 -- Display: Low Limit Px
 moex_asts_instrumentdefinitions_simba_v1_13.low_limit_px.display = function(raw, value)
@@ -515,7 +542,7 @@ end
 moex_asts_instrumentdefinitions_simba_v1_13.low_limit_px.dissect = function(buffer, offset, packet, parent)
   local length = moex_asts_instrumentdefinitions_simba_v1_13.low_limit_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = moex_asts_instrumentdefinitions_simba_v1_13.low_limit_px.parse(range)
   local value = moex_asts_instrumentdefinitions_simba_v1_13.low_limit_px.translate(raw)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.low_limit_px.display(raw, value, buffer, offset, packet, parent)
 
@@ -566,6 +593,9 @@ moex_asts_instrumentdefinitions_simba_v1_13.min_price_increment = {}
 -- Size: Min Price Increment
 moex_asts_instrumentdefinitions_simba_v1_13.min_price_increment.size = 8
 
+-- Parse: Min Price Increment
+moex_asts_instrumentdefinitions_simba_v1_13.min_price_increment.parse = TvbRange.le_int64
+
 -- Display: Min Price Increment
 moex_asts_instrumentdefinitions_simba_v1_13.min_price_increment.display = function(raw, value)
   -- Check null sentinel value
@@ -590,7 +620,7 @@ end
 moex_asts_instrumentdefinitions_simba_v1_13.min_price_increment.dissect = function(buffer, offset, packet, parent)
   local length = moex_asts_instrumentdefinitions_simba_v1_13.min_price_increment.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = moex_asts_instrumentdefinitions_simba_v1_13.min_price_increment.parse(range)
   local value = moex_asts_instrumentdefinitions_simba_v1_13.min_price_increment.translate(raw)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.min_price_increment.display(raw, value, buffer, offset, packet, parent)
 
@@ -604,6 +634,9 @@ moex_asts_instrumentdefinitions_simba_v1_13.month = {}
 
 -- Size: Month
 moex_asts_instrumentdefinitions_simba_v1_13.month.size = 1
+
+-- Parse: Month
+moex_asts_instrumentdefinitions_simba_v1_13.month.parse = TvbRange.uint
 
 -- Display: Month
 moex_asts_instrumentdefinitions_simba_v1_13.month.display = function(value)
@@ -619,7 +652,7 @@ end
 moex_asts_instrumentdefinitions_simba_v1_13.month.dissect = function(buffer, offset, packet, parent)
   local length = moex_asts_instrumentdefinitions_simba_v1_13.month.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = moex_asts_instrumentdefinitions_simba_v1_13.month.parse(range)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.month.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.month, range, value, display)
@@ -633,6 +666,9 @@ moex_asts_instrumentdefinitions_simba_v1_13.msg_seq_num = {}
 -- Size: Msg Seq Num
 moex_asts_instrumentdefinitions_simba_v1_13.msg_seq_num.size = 4
 
+-- Parse: Msg Seq Num
+moex_asts_instrumentdefinitions_simba_v1_13.msg_seq_num.parse = TvbRange.le_uint
+
 -- Display: Msg Seq Num
 moex_asts_instrumentdefinitions_simba_v1_13.msg_seq_num.display = function(value)
   return "Msg Seq Num: "..value
@@ -642,7 +678,7 @@ end
 moex_asts_instrumentdefinitions_simba_v1_13.msg_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = moex_asts_instrumentdefinitions_simba_v1_13.msg_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_asts_instrumentdefinitions_simba_v1_13.msg_seq_num.parse(range)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.msg_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.msg_seq_num, range, value, display)
@@ -656,6 +692,9 @@ moex_asts_instrumentdefinitions_simba_v1_13.msg_size = {}
 -- Size: Msg Size
 moex_asts_instrumentdefinitions_simba_v1_13.msg_size.size = 2
 
+-- Parse: Msg Size
+moex_asts_instrumentdefinitions_simba_v1_13.msg_size.parse = TvbRange.le_uint
+
 -- Display: Msg Size
 moex_asts_instrumentdefinitions_simba_v1_13.msg_size.display = function(value)
   return "Msg Size: "..value
@@ -665,7 +704,7 @@ end
 moex_asts_instrumentdefinitions_simba_v1_13.msg_size.dissect = function(buffer, offset, packet, parent)
   local length = moex_asts_instrumentdefinitions_simba_v1_13.msg_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_asts_instrumentdefinitions_simba_v1_13.msg_size.parse(range)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.msg_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.msg_size, range, value, display)
@@ -679,6 +718,9 @@ moex_asts_instrumentdefinitions_simba_v1_13.price_precision = {}
 -- Size: Price Precision
 moex_asts_instrumentdefinitions_simba_v1_13.price_precision.size = 1
 
+-- Parse: Price Precision
+moex_asts_instrumentdefinitions_simba_v1_13.price_precision.parse = TvbRange.uint
+
 -- Display: Price Precision
 moex_asts_instrumentdefinitions_simba_v1_13.price_precision.display = function(value)
   return "Price Precision: "..value
@@ -688,7 +730,7 @@ end
 moex_asts_instrumentdefinitions_simba_v1_13.price_precision.dissect = function(buffer, offset, packet, parent)
   local length = moex_asts_instrumentdefinitions_simba_v1_13.price_precision.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = moex_asts_instrumentdefinitions_simba_v1_13.price_precision.parse(range)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.price_precision.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.price_precision, range, value, display)
@@ -702,6 +744,9 @@ moex_asts_instrumentdefinitions_simba_v1_13.round_lot = {}
 -- Size: Round Lot
 moex_asts_instrumentdefinitions_simba_v1_13.round_lot.size = 4
 
+-- Parse: Round Lot
+moex_asts_instrumentdefinitions_simba_v1_13.round_lot.parse = TvbRange.le_uint
+
 -- Display: Round Lot
 moex_asts_instrumentdefinitions_simba_v1_13.round_lot.display = function(value)
   return "Round Lot: "..value
@@ -711,7 +756,7 @@ end
 moex_asts_instrumentdefinitions_simba_v1_13.round_lot.dissect = function(buffer, offset, packet, parent)
   local length = moex_asts_instrumentdefinitions_simba_v1_13.round_lot.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_asts_instrumentdefinitions_simba_v1_13.round_lot.parse(range)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.round_lot.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.round_lot, range, value, display)
@@ -724,6 +769,9 @@ moex_asts_instrumentdefinitions_simba_v1_13.schema_id = {}
 
 -- Size: Schema Id
 moex_asts_instrumentdefinitions_simba_v1_13.schema_id.size = 2
+
+-- Parse: Schema Id
+moex_asts_instrumentdefinitions_simba_v1_13.schema_id.parse = TvbRange.le_uint
 
 -- Display: Schema Id
 moex_asts_instrumentdefinitions_simba_v1_13.schema_id.display = function(value)
@@ -738,7 +786,7 @@ end
 moex_asts_instrumentdefinitions_simba_v1_13.schema_id.dissect = function(buffer, offset, packet, parent)
   local length = moex_asts_instrumentdefinitions_simba_v1_13.schema_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_asts_instrumentdefinitions_simba_v1_13.schema_id.parse(range)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.schema_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.schema_id, range, value, display)
@@ -807,6 +855,9 @@ moex_asts_instrumentdefinitions_simba_v1_13.security_desc_length = {}
 -- Size: Security Desc Length
 moex_asts_instrumentdefinitions_simba_v1_13.security_desc_length.size = 2
 
+-- Parse: Security Desc Length
+moex_asts_instrumentdefinitions_simba_v1_13.security_desc_length.parse = TvbRange.le_uint
+
 -- Display: Security Desc Length
 moex_asts_instrumentdefinitions_simba_v1_13.security_desc_length.display = function(value)
   return "Security Desc Length: "..value
@@ -816,7 +867,7 @@ end
 moex_asts_instrumentdefinitions_simba_v1_13.security_desc_length.dissect = function(buffer, offset, packet, parent)
   local length = moex_asts_instrumentdefinitions_simba_v1_13.security_desc_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_asts_instrumentdefinitions_simba_v1_13.security_desc_length.parse(range)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.security_desc_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.security_desc_length, range, value, display)
@@ -863,11 +914,14 @@ moex_asts_instrumentdefinitions_simba_v1_13.sending_time = {}
 -- Size: Sending Time
 moex_asts_instrumentdefinitions_simba_v1_13.sending_time.size = 8
 
+-- Parse: Sending Time
+moex_asts_instrumentdefinitions_simba_v1_13.sending_time.parse = TvbRange.le_uint64
+
 -- Dissect: Sending Time
 moex_asts_instrumentdefinitions_simba_v1_13.sending_time.dissect = function(buffer, offset, packet, parent)
   local length = moex_asts_instrumentdefinitions_simba_v1_13.sending_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = moex_asts_instrumentdefinitions_simba_v1_13.sending_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.sending_time
@@ -992,6 +1046,9 @@ moex_asts_instrumentdefinitions_simba_v1_13.template_id = {}
 -- Size: Template Id
 moex_asts_instrumentdefinitions_simba_v1_13.template_id.size = 2
 
+-- Parse: Template Id
+moex_asts_instrumentdefinitions_simba_v1_13.template_id.parse = TvbRange.le_uint
+
 -- Display: Template Id
 moex_asts_instrumentdefinitions_simba_v1_13.template_id.labels = {
   [1] = "Template Id: Heartbeat Message (1)",
@@ -1019,7 +1076,7 @@ end
 moex_asts_instrumentdefinitions_simba_v1_13.template_id.dissect = function(buffer, offset, packet, parent)
   local length = moex_asts_instrumentdefinitions_simba_v1_13.template_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_asts_instrumentdefinitions_simba_v1_13.template_id.parse(range)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.template_id, range, value, display)
@@ -1033,6 +1090,9 @@ moex_asts_instrumentdefinitions_simba_v1_13.tot_num_reports = {}
 -- Size: Tot Num Reports
 moex_asts_instrumentdefinitions_simba_v1_13.tot_num_reports.size = 4
 
+-- Parse: Tot Num Reports
+moex_asts_instrumentdefinitions_simba_v1_13.tot_num_reports.parse = TvbRange.le_uint
+
 -- Display: Tot Num Reports
 moex_asts_instrumentdefinitions_simba_v1_13.tot_num_reports.display = function(value)
   return "Tot Num Reports: "..value
@@ -1042,7 +1102,7 @@ end
 moex_asts_instrumentdefinitions_simba_v1_13.tot_num_reports.dissect = function(buffer, offset, packet, parent)
   local length = moex_asts_instrumentdefinitions_simba_v1_13.tot_num_reports.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_asts_instrumentdefinitions_simba_v1_13.tot_num_reports.parse(range)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.tot_num_reports.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.tot_num_reports, range, value, display)
@@ -1220,6 +1280,9 @@ moex_asts_instrumentdefinitions_simba_v1_13.version = {}
 -- Size: Version
 moex_asts_instrumentdefinitions_simba_v1_13.version.size = 2
 
+-- Parse: Version
+moex_asts_instrumentdefinitions_simba_v1_13.version.parse = TvbRange.le_uint
+
 -- Display: Version
 moex_asts_instrumentdefinitions_simba_v1_13.version.display = function(value)
   if value == 1 then
@@ -1233,7 +1296,7 @@ end
 moex_asts_instrumentdefinitions_simba_v1_13.version.dissect = function(buffer, offset, packet, parent)
   local length = moex_asts_instrumentdefinitions_simba_v1_13.version.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_asts_instrumentdefinitions_simba_v1_13.version.parse(range)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.version, range, value, display)
@@ -1246,6 +1309,9 @@ moex_asts_instrumentdefinitions_simba_v1_13.year = {}
 
 -- Size: Year
 moex_asts_instrumentdefinitions_simba_v1_13.year.size = 2
+
+-- Parse: Year
+moex_asts_instrumentdefinitions_simba_v1_13.year.parse = TvbRange.le_uint
 
 -- Display: Year
 moex_asts_instrumentdefinitions_simba_v1_13.year.display = function(value)
@@ -1261,7 +1327,7 @@ end
 moex_asts_instrumentdefinitions_simba_v1_13.year.dissect = function(buffer, offset, packet, parent)
   local length = moex_asts_instrumentdefinitions_simba_v1_13.year.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_asts_instrumentdefinitions_simba_v1_13.year.parse(range)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.year.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.year, range, value, display)
@@ -1893,6 +1959,9 @@ moex_asts_instrumentdefinitions_simba_v1_13.msg_flags = {}
 -- Size: Msg Flags
 moex_asts_instrumentdefinitions_simba_v1_13.msg_flags.size = 2
 
+-- Parse: Msg Flags
+moex_asts_instrumentdefinitions_simba_v1_13.msg_flags.parse = TvbRange.le_uint
+
 -- Display: Msg Flags
 moex_asts_instrumentdefinitions_simba_v1_13.msg_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -1940,7 +2009,7 @@ end
 moex_asts_instrumentdefinitions_simba_v1_13.msg_flags.dissect = function(buffer, offset, packet, parent)
   local size = moex_asts_instrumentdefinitions_simba_v1_13.msg_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = moex_asts_instrumentdefinitions_simba_v1_13.msg_flags.parse(range)
   local display = moex_asts_instrumentdefinitions_simba_v1_13.msg_flags.display(range, value, packet, parent)
   local element = parent:add_le(omi_moex_asts_instrumentdefinitions_simba_v1_13.fields.msg_flags, range, display)
 

@@ -150,9 +150,9 @@ omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.session_message = Pro
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.experts.undecoded = ProtoExpert.new("omi.coinbase.coinbasederivatives.ordersapi.sbe.v1.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.experts.trailing_bytes = ProtoExpert.new("omi.coinbase.coinbasederivatives.ordersapi.sbe.v1.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.experts.message_length_too_small = ProtoExpert.new("omi.coinbase.coinbasederivatives.ordersapi.sbe.v1.3.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.experts.undecoded = ProtoExpert.new("coinbase.coinbasederivatives.ordersapi.sbe.v1.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.experts.trailing_bytes = ProtoExpert.new("coinbase.coinbasederivatives.ordersapi.sbe.v1.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.experts.message_length_too_small = ProtoExpert.new("coinbase.coinbasederivatives.ordersapi.sbe.v1.3.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Coinbase CoinbaseDerivatives OrdersApi Sbe 1.3 Formatting
@@ -272,6 +272,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.available_qty = {}
 -- Size: Available Qty
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.available_qty.size = 4
 
+-- Parse: Available Qty
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.available_qty.parse = TvbRange.le_int
+
 -- Display: Available Qty
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.available_qty.display = function(value)
   return "Available Qty: "..value
@@ -281,7 +284,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.available_qty.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.available_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.available_qty.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.available_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.available_qty, range, value, display)
@@ -295,6 +298,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.begin_exec_id = {}
 -- Size: Begin Exec Id
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.begin_exec_id.size = 8
 
+-- Parse: Begin Exec Id
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.begin_exec_id.parse = TvbRange.le_int64
+
 -- Display: Begin Exec Id
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.begin_exec_id.display = function(value)
   return "Begin Exec Id: "..value
@@ -304,7 +310,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.begin_exec_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.begin_exec_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.begin_exec_id.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.begin_exec_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.begin_exec_id, range, value, display)
@@ -318,6 +324,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.block_length = {}
 -- Size: Block Length
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.block_length.size = 2
 
+-- Parse: Block Length
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.block_length.parse = TvbRange.le_uint
+
 -- Display: Block Length
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.block_length.display = function(value)
   return "Block Length: "..value
@@ -327,7 +336,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.block_length.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.block_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.block_length.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.block_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.block_length, range, value, display)
@@ -380,6 +389,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.cancel_order_reject_reason = {}
 -- Size: Cancel Order Reject Reason
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.cancel_order_reject_reason.size = 1
 
+-- Parse: Cancel Order Reject Reason
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.cancel_order_reject_reason.parse = TvbRange.uint
+
 -- Display: Cancel Order Reject Reason
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.cancel_order_reject_reason.labels = {
   [1] = "Cancel Order Reject Reason: Error (1)",
@@ -395,7 +407,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.cancel_order_reject_reason.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.cancel_order_reject_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.cancel_order_reject_reason.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.cancel_order_reject_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.cancel_order_reject_reason, range, value, display)
@@ -408,6 +420,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.cancel_reason = {}
 
 -- Size: Cancel Reason
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.cancel_reason.size = 1
+
+-- Parse: Cancel Reason
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.cancel_reason.parse = TvbRange.uint
 
 -- Display: Cancel Reason
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.cancel_reason.labels = {
@@ -430,7 +445,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.cancel_reason.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.cancel_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.cancel_reason.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.cancel_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.cancel_reason, range, value, display)
@@ -444,6 +459,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.canceled_count = {}
 -- Size: Canceled Count
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.canceled_count.size = 4
 
+-- Parse: Canceled Count
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.canceled_count.parse = TvbRange.le_int
+
 -- Display: Canceled Count
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.canceled_count.display = function(value)
   return "Canceled Count: "..value
@@ -453,7 +471,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.canceled_count.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.canceled_count.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.canceled_count.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.canceled_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.canceled_count, range, value, display)
@@ -467,6 +485,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.client_order_id = {}
 -- Size: Client Order Id
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.client_order_id.size = 8
 
+-- Parse: Client Order Id
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.client_order_id.parse = TvbRange.le_int64
+
 -- Display: Client Order Id
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.client_order_id.display = function(value)
   return "Client Order Id: "..value
@@ -476,7 +497,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.client_order_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.client_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.client_order_id.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.client_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.client_order_id, range, value, display)
@@ -490,6 +511,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.correlation_id = {}
 -- Size: Correlation Id
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.correlation_id.size = 8
 
+-- Parse: Correlation Id
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.correlation_id.parse = TvbRange.le_int64
+
 -- Display: Correlation Id
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.correlation_id.display = function(value)
   return "Correlation Id: "..value
@@ -499,7 +523,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.correlation_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.correlation_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.correlation_id.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.correlation_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.correlation_id, range, value, display)
@@ -512,6 +536,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.current_session_only = {}
 
 -- Size: Current Session Only
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.current_session_only.size = 1
+
+-- Parse: Current Session Only
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.current_session_only.parse = TvbRange.int
 
 -- Display: Current Session Only
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.current_session_only.labels = {
@@ -527,7 +554,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.current_session_only.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.current_session_only.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.current_session_only.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.current_session_only.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.current_session_only, range, value, display)
@@ -541,6 +568,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.data_length = {}
 -- Size: Data Length
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.data_length.size = 1
 
+-- Parse: Data Length
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.data_length.parse = TvbRange.uint
+
 -- Display: Data Length
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.data_length.display = function(value)
   return "Data Length: "..value
@@ -550,7 +580,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.data_length.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.data_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.data_length.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.data_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.data_length, range, value, display)
@@ -583,6 +613,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.end_exec_id = {}
 -- Size: End Exec Id
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.end_exec_id.size = 8
 
+-- Parse: End Exec Id
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.end_exec_id.parse = TvbRange.le_int64
+
 -- Display: End Exec Id
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.end_exec_id.display = function(value)
   return "End Exec Id: "..value
@@ -592,7 +625,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.end_exec_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.end_exec_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.end_exec_id.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.end_exec_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.end_exec_id, range, value, display)
@@ -684,6 +717,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.exec_id = {}
 -- Size: Exec Id
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.exec_id.size = 8
 
+-- Parse: Exec Id
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.exec_id.parse = TvbRange.le_int64
+
 -- Display: Exec Id
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.exec_id.display = function(value)
   return "Exec Id: "..value
@@ -693,7 +729,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.exec_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.exec_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.exec_id.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.exec_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.exec_id, range, value, display)
@@ -706,6 +742,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fill_price = {}
 
 -- Size: Fill Price
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fill_price.size = 8
+
+-- Parse: Fill Price
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fill_price.parse = TvbRange.le_int64
 
 -- Display: Fill Price
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fill_price.display = function(value)
@@ -721,7 +760,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fill_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fill_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fill_price.parse(range)
   local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fill_price.translate(raw)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fill_price.display(value, buffer, offset, packet, parent)
 
@@ -736,6 +775,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fill_qty = {}
 -- Size: Fill Qty
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fill_qty.size = 4
 
+-- Parse: Fill Qty
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fill_qty.parse = TvbRange.le_int
+
 -- Display: Fill Qty
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fill_qty.display = function(value)
   return "Fill Qty: "..value
@@ -745,7 +787,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fill_qty.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fill_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fill_qty.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fill_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.fill_qty, range, value, display)
@@ -758,6 +800,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.filled_vwap = {}
 
 -- Size: Filled Vwap
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.filled_vwap.size = 8
+
+-- Parse: Filled Vwap
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.filled_vwap.parse = TvbRange.le_int64
 
 -- Display: Filled Vwap
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.filled_vwap.display = function(value)
@@ -773,7 +818,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.filled_vwap.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.filled_vwap.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.filled_vwap.parse(range)
   local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.filled_vwap.translate(raw)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.filled_vwap.display(value, buffer, offset, packet, parent)
 
@@ -788,6 +833,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.from_sequence_number = {}
 -- Size: From Sequence Number
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.from_sequence_number.size = 4
 
+-- Parse: From Sequence Number
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.from_sequence_number.parse = TvbRange.le_uint
+
 -- Display: From Sequence Number
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.from_sequence_number.display = function(value)
   return "From Sequence Number: "..value
@@ -797,7 +845,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.from_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.from_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.from_sequence_number.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.from_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.from_sequence_number, range, value, display)
@@ -811,6 +859,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.gap_fill_padding = {}
 -- Size: Gap Fill Padding
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.gap_fill_padding.size = 4
 
+-- Parse: Gap Fill Padding
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.gap_fill_padding.parse = TvbRange.le_uint
+
 -- Display: Gap Fill Padding
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.gap_fill_padding.display = function(value)
   return "Gap Fill Padding: "..value
@@ -820,7 +871,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.gap_fill_padding.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.gap_fill_padding.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.gap_fill_padding.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.gap_fill_padding.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.gap_fill_padding, range, value, display)
@@ -834,6 +885,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.heartbeat_interval_seconds = {}
 -- Size: Heartbeat Interval Seconds
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.heartbeat_interval_seconds.size = 4
 
+-- Parse: Heartbeat Interval Seconds
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.heartbeat_interval_seconds.parse = TvbRange.le_int
+
 -- Display: Heartbeat Interval Seconds
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.heartbeat_interval_seconds.display = function(value)
   return "Heartbeat Interval Seconds: "..value
@@ -843,7 +897,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.heartbeat_interval_seconds.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.heartbeat_interval_seconds.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.heartbeat_interval_seconds.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.heartbeat_interval_seconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.heartbeat_interval_seconds, range, value, display)
@@ -857,6 +911,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.instrument_id = {}
 -- Size: Instrument Id
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.instrument_id.size = 4
 
+-- Parse: Instrument Id
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.instrument_id.parse = TvbRange.le_int
+
 -- Display: Instrument Id
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.instrument_id.display = function(value)
   return "Instrument Id: "..value
@@ -866,7 +923,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.instrument_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.instrument_id.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.instrument_id, range, value, display)
@@ -879,6 +936,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.instrument_status = {}
 
 -- Size: Instrument Status
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.instrument_status.size = 1
+
+-- Parse: Instrument Status
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.instrument_status.parse = TvbRange.uint
 
 -- Display: Instrument Status
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.instrument_status.labels = {
@@ -898,7 +958,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.instrument_status.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.instrument_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.instrument_status.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.instrument_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.instrument_status, range, value, display)
@@ -911,6 +971,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.is_aggressor = {}
 
 -- Size: Is Aggressor
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.is_aggressor.size = 1
+
+-- Parse: Is Aggressor
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.is_aggressor.parse = TvbRange.int
 
 -- Display: Is Aggressor
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.is_aggressor.labels = {
@@ -926,7 +989,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.is_aggressor.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.is_aggressor.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.is_aggressor.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.is_aggressor.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.is_aggressor, range, value, display)
@@ -939,6 +1002,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.is_last_message = {}
 
 -- Size: Is Last Message
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.is_last_message.size = 1
+
+-- Parse: Is Last Message
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.is_last_message.parse = TvbRange.int
 
 -- Display: Is Last Message
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.is_last_message.labels = {
@@ -954,7 +1020,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.is_last_message.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.is_last_message.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.is_last_message.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.is_last_message.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.is_last_message, range, value, display)
@@ -968,6 +1034,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.last_exec_id = {}
 -- Size: Last Exec Id
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.last_exec_id.size = 8
 
+-- Parse: Last Exec Id
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.last_exec_id.parse = TvbRange.le_int64
+
 -- Display: Last Exec Id
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.last_exec_id.display = function(value)
   return "Last Exec Id: "..value
@@ -977,7 +1046,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.last_exec_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.last_exec_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.last_exec_id.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.last_exec_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.last_exec_id, range, value, display)
@@ -990,6 +1059,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.last_processed_fill_id = {}
 
 -- Size: Last Processed Fill Id
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.last_processed_fill_id.size = 8
+
+-- Parse: Last Processed Fill Id
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.last_processed_fill_id.parse = TvbRange.le_int64
 
 -- Display: Last Processed Fill Id
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.last_processed_fill_id.display = function(value)
@@ -1005,7 +1077,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.last_processed_fill_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.last_processed_fill_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.last_processed_fill_id.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.last_processed_fill_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.last_processed_fill_id, range, value, display)
@@ -1019,6 +1091,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.last_processed_seq_no = {}
 -- Size: Last Processed Seq No
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.last_processed_seq_no.size = 4
 
+-- Parse: Last Processed Seq No
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.last_processed_seq_no.parse = TvbRange.le_uint
+
 -- Display: Last Processed Seq No
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.last_processed_seq_no.display = function(value)
   return "Last Processed Seq No: "..value
@@ -1028,7 +1103,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.last_processed_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.last_processed_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.last_processed_seq_no.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.last_processed_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.last_processed_seq_no, range, value, display)
@@ -1041,6 +1116,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.leg_1_fill_price = {}
 
 -- Size: Leg 1 Fill Price
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.leg_1_fill_price.size = 8
+
+-- Parse: Leg 1 Fill Price
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.leg_1_fill_price.parse = TvbRange.le_int64
 
 -- Display: Leg 1 Fill Price
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.leg_1_fill_price.display = function(value)
@@ -1056,7 +1134,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.leg_1_fill_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.leg_1_fill_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.leg_1_fill_price.parse(range)
   local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.leg_1_fill_price.translate(raw)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.leg_1_fill_price.display(value, buffer, offset, packet, parent)
 
@@ -1070,6 +1148,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.leg_2_fill_price = {}
 
 -- Size: Leg 2 Fill Price
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.leg_2_fill_price.size = 8
+
+-- Parse: Leg 2 Fill Price
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.leg_2_fill_price.parse = TvbRange.le_int64
 
 -- Display: Leg 2 Fill Price
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.leg_2_fill_price.display = function(value)
@@ -1085,7 +1166,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.leg_2_fill_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.leg_2_fill_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.leg_2_fill_price.parse(range)
   local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.leg_2_fill_price.translate(raw)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.leg_2_fill_price.display(value, buffer, offset, packet, parent)
 
@@ -1099,6 +1180,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.limit_price = {}
 
 -- Size: Limit Price
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.limit_price.size = 8
+
+-- Parse: Limit Price
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.limit_price.parse = TvbRange.le_int64
 
 -- Display: Limit Price
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.limit_price.display = function(value)
@@ -1114,7 +1198,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.limit_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.limit_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.limit_price.parse(range)
   local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.limit_price.translate(raw)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.limit_price.display(value, buffer, offset, packet, parent)
 
@@ -1168,6 +1252,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.match_id = {}
 -- Size: Match Id
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.match_id.size = 8
 
+-- Parse: Match Id
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.match_id.parse = TvbRange.le_int64
+
 -- Display: Match Id
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.match_id.display = function(value)
   return "Match Id: "..value
@@ -1177,7 +1264,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.match_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.match_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.match_id.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.match_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.match_id, range, value, display)
@@ -1191,6 +1278,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.message_length = {}
 -- Size: Message Length
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.message_length.size = 2
 
+-- Parse: Message Length
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.message_length.parse = TvbRange.le_uint
+
 -- Display: Message Length
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.message_length.display = function(value)
   return "Message Length: "..value
@@ -1200,7 +1290,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.message_length.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.message_length.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.message_length, range, value, display)
@@ -1213,6 +1303,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_limit_price = {}
 
 -- Size: New Limit Price
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_limit_price.size = 8
+
+-- Parse: New Limit Price
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_limit_price.parse = TvbRange.le_int64
 
 -- Display: New Limit Price
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_limit_price.display = function(raw, value)
@@ -1238,7 +1331,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_limit_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_limit_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_limit_price.parse(range)
   local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_limit_price.translate(raw)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_limit_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -1252,6 +1345,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_quantity = {}
 
 -- Size: New Quantity
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_quantity.size = 4
+
+-- Parse: New Quantity
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_quantity.parse = TvbRange.le_int
 
 -- Display: New Quantity
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_quantity.display = function(value)
@@ -1267,7 +1363,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_quantity.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_quantity.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.new_quantity, range, value, display)
@@ -1281,6 +1377,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_sequence_number = {}
 -- Size: New Sequence Number
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_sequence_number.size = 4
 
+-- Parse: New Sequence Number
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_sequence_number.parse = TvbRange.le_uint
+
 -- Display: New Sequence Number
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_sequence_number.display = function(value)
   return "New Sequence Number: "..value
@@ -1290,7 +1389,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_sequence_number.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.new_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.new_sequence_number, range, value, display)
@@ -1304,6 +1403,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.num_users_affected = {}
 -- Size: Num Users Affected
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.num_users_affected.size = 4
 
+-- Parse: Num Users Affected
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.num_users_affected.parse = TvbRange.le_int
+
 -- Display: Num Users Affected
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.num_users_affected.display = function(value)
   return "Num Users Affected: "..value
@@ -1313,7 +1415,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.num_users_affected.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.num_users_affected.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.num_users_affected.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.num_users_affected.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.num_users_affected, range, value, display)
@@ -1326,6 +1428,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.only_current_session = {}
 
 -- Size: Only Current Session
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.only_current_session.size = 1
+
+-- Parse: Only Current Session
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.only_current_session.parse = TvbRange.int
 
 -- Display: Only Current Session
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.only_current_session.labels = {
@@ -1341,7 +1446,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.only_current_session.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.only_current_session.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.only_current_session.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.only_current_session.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.only_current_session, range, value, display)
@@ -1355,6 +1460,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.order_id = {}
 -- Size: Order Id
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.order_id.size = 8
 
+-- Parse: Order Id
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.order_id.parse = TvbRange.le_int64
+
 -- Display: Order Id
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.order_id.display = function(value)
   return "Order Id: "..value
@@ -1364,7 +1472,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.order_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.order_id.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.order_id, range, value, display)
@@ -1377,6 +1485,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.order_id_optional = {}
 
 -- Size: Order Id Optional
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.order_id_optional.size = 8
+
+-- Parse: Order Id Optional
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.order_id_optional.parse = TvbRange.le_int64
 
 -- Display: Order Id Optional
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.order_id_optional.display = function(value)
@@ -1392,7 +1503,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.order_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.order_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.order_id_optional.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.order_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.order_id_optional, range, value, display)
@@ -1445,6 +1556,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.order_reject_reason = {}
 -- Size: Order Reject Reason
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.order_reject_reason.size = 1
 
+-- Parse: Order Reject Reason
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.order_reject_reason.parse = TvbRange.uint
+
 -- Display: Order Reject Reason
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.order_reject_reason.labels = {
   [1] = "Order Reject Reason: Error (1)",
@@ -1462,7 +1576,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.order_reject_reason.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.order_reject_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.order_reject_reason.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.order_reject_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.order_reject_reason, range, value, display)
@@ -1534,6 +1648,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.protocol_id = {}
 -- Size: Protocol Id
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.protocol_id.size = 1
 
+-- Parse: Protocol Id
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.protocol_id.parse = TvbRange.uint
+
 -- Display: Protocol Id
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.protocol_id.display = function(value)
   if value == 241 then
@@ -1547,7 +1664,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.protocol_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.protocol_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.protocol_id.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.protocol_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.protocol_id, range, value, display)
@@ -1561,6 +1678,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.quantity = {}
 -- Size: Quantity
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.quantity.size = 4
 
+-- Parse: Quantity
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.quantity.parse = TvbRange.le_int
+
 -- Display: Quantity
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.quantity.display = function(value)
   return "Quantity: "..value
@@ -1570,7 +1690,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.quantity.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.quantity.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.quantity.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.quantity, range, value, display)
@@ -1584,11 +1704,14 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.receive_time = {}
 -- Size: Receive Time
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.receive_time.size = 8
 
+-- Parse: Receive Time
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.receive_time.parse = TvbRange.le_int64
+
 -- Dissect: Receive Time
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.receive_time.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.receive_time.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.receive_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.receive_time
@@ -1607,11 +1730,14 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.request_time = {}
 -- Size: Request Time
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.request_time.size = 8
 
+-- Parse: Request Time
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.request_time.parse = TvbRange.le_int64
+
 -- Dissect: Request Time
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.request_time.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.request_time.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.request_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.request_time
@@ -1630,6 +1756,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.request_trading_lock = {}
 -- Size: Request Trading Lock
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.request_trading_lock.size = 1
 
+-- Parse: Request Trading Lock
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.request_trading_lock.parse = TvbRange.int
+
 -- Display: Request Trading Lock
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.request_trading_lock.labels = {
   [0] = "Request Trading Lock: False (0)",
@@ -1644,7 +1773,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.request_trading_lock.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.request_trading_lock.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.request_trading_lock.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.request_trading_lock.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.request_trading_lock, range, value, display)
@@ -1657,6 +1786,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.resend_reject_reason = {}
 
 -- Size: Resend Reject Reason
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.resend_reject_reason.size = 1
+
+-- Parse: Resend Reject Reason
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.resend_reject_reason.parse = TvbRange.int
 
 -- Display: Resend Reject Reason
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.resend_reject_reason.labels = {
@@ -1675,7 +1807,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.resend_reject_reason.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.resend_reject_reason.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.resend_reject_reason.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.resend_reject_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.resend_reject_reason, range, value, display)
@@ -1689,6 +1821,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.resent_event_count = {}
 -- Size: Resent Event Count
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.resent_event_count.size = 4
 
+-- Parse: Resent Event Count
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.resent_event_count.parse = TvbRange.le_int
+
 -- Display: Resent Event Count
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.resent_event_count.display = function(value)
   return "Resent Event Count: "..value
@@ -1698,7 +1833,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.resent_event_count.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.resent_event_count.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.resent_event_count.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.resent_event_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.resent_event_count, range, value, display)
@@ -1712,6 +1847,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.reserved = {}
 -- Size: Reserved
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.reserved.size = 4
 
+-- Parse: Reserved
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.reserved.parse = TvbRange.le_uint
+
 -- Display: Reserved
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.reserved.display = function(value)
   return "Reserved: "..value
@@ -1721,7 +1859,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.reserved.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.reserved.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.reserved.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.reserved.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.reserved, range, value, display)
@@ -1735,6 +1873,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.reserved_byte = {}
 -- Size: Reserved Byte
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.reserved_byte.size = 1
 
+-- Parse: Reserved Byte
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.reserved_byte.parse = TvbRange.int
+
 -- Display: Reserved Byte
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.reserved_byte.display = function(value)
   return "Reserved Byte: "..value
@@ -1744,7 +1885,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.reserved_byte.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.reserved_byte.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.reserved_byte.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.reserved_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.reserved_byte, range, value, display)
@@ -1757,6 +1898,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.reset_seq_num = {}
 
 -- Size: Reset Seq Num
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.reset_seq_num.size = 1
+
+-- Parse: Reset Seq Num
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.reset_seq_num.parse = TvbRange.int
 
 -- Display: Reset Seq Num
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.reset_seq_num.labels = {
@@ -1772,7 +1916,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.reset_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.reset_seq_num.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.reset_seq_num.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.reset_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.reset_seq_num, range, value, display)
@@ -1785,6 +1929,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.schema_id = {}
 
 -- Size: Schema Id
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.schema_id.size = 2
+
+-- Parse: Schema Id
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.schema_id.parse = TvbRange.le_uint
 
 -- Display: Schema Id
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.schema_id.labels = {
@@ -1800,7 +1947,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.schema_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.schema_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.schema_id.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.schema_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.schema_id, range, value, display)
@@ -1813,6 +1960,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.security_type = {}
 
 -- Size: Security Type
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.security_type.size = 1
+
+-- Parse: Security Type
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.security_type.parse = TvbRange.uint
 
 -- Display: Security Type
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.security_type.labels = {
@@ -1828,7 +1978,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.security_type.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.security_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.security_type.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.security_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.security_type, range, value, display)
@@ -1842,11 +1992,14 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.send_time_epoch_nanos = {}
 -- Size: Send Time Epoch Nanos
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.send_time_epoch_nanos.size = 8
 
+-- Parse: Send Time Epoch Nanos
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.send_time_epoch_nanos.parse = TvbRange.le_int64
+
 -- Dissect: Send Time Epoch Nanos
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.send_time_epoch_nanos.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.send_time_epoch_nanos.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.send_time_epoch_nanos.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.send_time_epoch_nanos
@@ -1865,6 +2018,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.sequence_number = {}
 -- Size: Sequence Number
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.sequence_number.size = 4
 
+-- Parse: Sequence Number
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.sequence_number.parse = TvbRange.le_uint
+
 -- Display: Sequence Number
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1874,7 +2030,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.sequence_number.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.sequence_number, range, value, display)
@@ -1888,11 +2044,14 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.server_time = {}
 -- Size: Server Time
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.server_time.size = 8
 
+-- Parse: Server Time
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.server_time.parse = TvbRange.le_int64
+
 -- Dissect: Server Time
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.server_time.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.server_time.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.server_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.server_time
@@ -1911,6 +2070,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.side = {}
 -- Size: Side
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.side.size = 1
 
+-- Parse: Side
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.side.parse = TvbRange.int
+
 -- Display: Side
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.side.labels = {
   [1] = "Side: Buy (1)",
@@ -1925,7 +2087,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.side.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.side.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.side.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.side, range, value, display)
@@ -1978,6 +2140,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.template_id = {}
 -- Size: Template Id
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.template_id.size = 2
 
+-- Parse: Template Id
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.template_id.parse = TvbRange.le_uint
+
 -- Display: Template Id
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.template_id.labels = {
   [100] = "Template Id: Session Logon Message (100)",
@@ -2027,7 +2192,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.template_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.template_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.template_id.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.template_id, range, value, display)
@@ -2041,11 +2206,14 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.timestamp = {}
 -- Size: Timestamp
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.timestamp.size = 8
 
+-- Parse: Timestamp
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.timestamp.parse = TvbRange.le_int64
+
 -- Dissect: Timestamp
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.timestamp
@@ -2064,6 +2232,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.to_sequence_number = {}
 -- Size: To Sequence Number
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.to_sequence_number.size = 4
 
+-- Parse: To Sequence Number
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.to_sequence_number.parse = TvbRange.le_uint
+
 -- Display: To Sequence Number
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.to_sequence_number.display = function(value)
   return "To Sequence Number: "..value
@@ -2073,7 +2244,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.to_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.to_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.to_sequence_number.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.to_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.to_sequence_number, range, value, display)
@@ -2087,6 +2258,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.total_filled = {}
 -- Size: Total Filled
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.total_filled.size = 4
 
+-- Parse: Total Filled
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.total_filled.parse = TvbRange.le_int
+
 -- Display: Total Filled
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.total_filled.display = function(value)
   return "Total Filled: "..value
@@ -2096,7 +2270,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.total_filled.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.total_filled.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.total_filled.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.total_filled.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.total_filled, range, value, display)
@@ -2149,6 +2323,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.trading_instrument_status = {}
 -- Size: Trading Instrument Status
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.trading_instrument_status.size = 1
 
+-- Parse: Trading Instrument Status
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.trading_instrument_status.parse = TvbRange.int
+
 -- Display: Trading Instrument Status
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.trading_instrument_status.labels = {
   [0] = "Trading Instrument Status: Ok (0)",
@@ -2164,7 +2341,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.trading_instrument_status.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.trading_instrument_status.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.trading_instrument_status.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.trading_instrument_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.trading_instrument_status, range, value, display)
@@ -2177,6 +2354,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.trading_lock_applied = {}
 
 -- Size: Trading Lock Applied
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.trading_lock_applied.size = 1
+
+-- Parse: Trading Lock Applied
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.trading_lock_applied.parse = TvbRange.int
 
 -- Display: Trading Lock Applied
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.trading_lock_applied.labels = {
@@ -2192,7 +2372,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.trading_lock_applied.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.trading_lock_applied.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.trading_lock_applied.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.trading_lock_applied.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.trading_lock_applied, range, value, display)
@@ -2245,6 +2425,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.version = {}
 -- Size: Version
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.version.size = 2
 
+-- Parse: Version
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.version.parse = TvbRange.le_uint
+
 -- Display: Version
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.version.display = function(value)
   if value == 0 then
@@ -2261,7 +2444,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.version.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.version.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.version.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.version, range, value, display)
@@ -4502,6 +4685,9 @@ coinbase_coinbasederivatives_ordersapi_sbe_v1_3.session_flags = {}
 -- Size: Session Flags
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.session_flags.size = 1
 
+-- Parse: Session Flags
+coinbase_coinbasederivatives_ordersapi_sbe_v1_3.session_flags.parse = TvbRange.le_uint
+
 -- Display: Session Flags
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.session_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -4528,7 +4714,7 @@ end
 coinbase_coinbasederivatives_ordersapi_sbe_v1_3.session_flags.dissect = function(buffer, offset, packet, parent)
   local size = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.session_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.session_flags.parse(range)
   local display = coinbase_coinbasederivatives_ordersapi_sbe_v1_3.session_flags.display(range, value, packet, parent)
   local element = parent:add(omi_coinbase_coinbasederivatives_ordersapi_sbe_v1_3.fields.session_flags, range, display)
 

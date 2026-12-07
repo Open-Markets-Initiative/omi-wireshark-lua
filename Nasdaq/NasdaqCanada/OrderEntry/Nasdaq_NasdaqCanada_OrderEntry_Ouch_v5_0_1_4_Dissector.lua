@@ -173,10 +173,10 @@ omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.sequenced_data_packet_se
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.not_a_number = ProtoExpert.new("omi.nasdaq.nasdaqcanada.orderentry.ouch.v5.0.1.4.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.undecoded = ProtoExpert.new("omi.nasdaq.nasdaqcanada.orderentry.ouch.v5.0.1.4.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.trailing_bytes = ProtoExpert.new("omi.nasdaq.nasdaqcanada.orderentry.ouch.v5.0.1.4.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.packet_length_too_small = ProtoExpert.new("omi.nasdaq.nasdaqcanada.orderentry.ouch.v5.0.1.4.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.not_a_number = ProtoExpert.new("nasdaq.nasdaqcanada.orderentry.ouch.v5.0.1.4.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.undecoded = ProtoExpert.new("nasdaq.nasdaqcanada.orderentry.ouch.v5.0.1.4.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.trailing_bytes = ProtoExpert.new("nasdaq.nasdaqcanada.orderentry.ouch.v5.0.1.4.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.experts.packet_length_too_small = ProtoExpert.new("nasdaq.nasdaqcanada.orderentry.ouch.v5.0.1.4.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Nasdaq NasdaqCanada OrderEntry Ouch 5.0.1.4 Formatting
@@ -435,6 +435,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_request_optional_fiel
 -- Size: Account Query Request Optional Field
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_request_optional_field.size = 1
 
+-- Parse: Account Query Request Optional Field
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_request_optional_field.parse = TvbRange.uint
+
 -- Display: Account Query Request Optional Field
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_request_optional_field.labels = {
   [37] = "Account Query Request Optional Field: UserRefIdx (37)",
@@ -448,7 +451,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_request_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_request_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_request_optional_field.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_request_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.account_query_request_optional_field, range, value, display)
@@ -461,6 +464,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_response_optional_fie
 
 -- Size: Account Query Response Optional Field
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_response_optional_field.size = 1
+
+-- Parse: Account Query Response Optional Field
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_response_optional_field.parse = TvbRange.uint
 
 -- Display: Account Query Response Optional Field
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_response_optional_field.labels = {
@@ -475,7 +481,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_response_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_response_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_response_optional_field.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.account_query_response_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.account_query_response_optional_field, range, value, display)
@@ -512,6 +518,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.allow_conditional = {}
 -- Size: Allow Conditional
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.allow_conditional.size = 1
 
+-- Parse: Allow Conditional
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.allow_conditional.parse = TvbRange.string
+
 -- Display: Allow Conditional
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.allow_conditional.labels = {
   ["N"] = "Allow Conditional: No (N)",
@@ -526,7 +535,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.allow_conditional.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.allow_conditional.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.allow_conditional.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.allow_conditional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.allow_conditional, range, value, display)
@@ -539,6 +548,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.anonymous = {}
 
 -- Size: Anonymous
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.anonymous.size = 1
+
+-- Parse: Anonymous
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.anonymous.parse = TvbRange.string
 
 -- Display: Anonymous
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.anonymous.labels = {
@@ -554,7 +566,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.anonymous.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.anonymous.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.anonymous.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.anonymous.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.anonymous, range, value, display)
@@ -568,6 +580,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.appendage_length = {}
 -- Size: Appendage Length
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.appendage_length.size = 2
 
+-- Parse: Appendage Length
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.appendage_length.parse = TvbRange.uint
+
 -- Display: Appendage Length
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.appendage_length.display = function(value)
   return "Appendage Length: "..value
@@ -577,7 +592,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.appendage_length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.appendage_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.appendage_length.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.appendage_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.appendage_length, range, value, display)
@@ -590,6 +605,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.basket_trade = {}
 
 -- Size: Basket Trade
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.basket_trade.size = 1
+
+-- Parse: Basket Trade
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.basket_trade.parse = TvbRange.string
 
 -- Display: Basket Trade
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.basket_trade.labels = {
@@ -605,7 +623,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.basket_trade.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.basket_trade.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.basket_trade.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.basket_trade.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.basket_trade, range, value, display)
@@ -642,6 +660,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.broker_pref = {}
 -- Size: Broker Pref
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.broker_pref.size = 1
 
+-- Parse: Broker Pref
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.broker_pref.parse = TvbRange.string
+
 -- Display: Broker Pref
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.broker_pref.labels = {
   ["N"] = "Broker Pref: No (N)",
@@ -656,7 +677,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.broker_pref.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.broker_pref.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.broker_pref.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.broker_pref.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.broker_pref, range, value, display)
@@ -669,6 +690,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.bypass = {}
 
 -- Size: Bypass
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.bypass.size = 1
+
+-- Parse: Bypass
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.bypass.parse = TvbRange.string
 
 -- Display: Bypass
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.bypass.labels = {
@@ -684,7 +708,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.bypass.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.bypass.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.bypass.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.bypass.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.bypass, range, value, display)
@@ -697,6 +721,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_order_request_optional_field
 
 -- Size: Cancel Order Request Optional Field
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_order_request_optional_field.size = 1
+
+-- Parse: Cancel Order Request Optional Field
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_order_request_optional_field.parse = TvbRange.uint
 
 -- Display: Cancel Order Request Optional Field
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_order_request_optional_field.labels = {
@@ -711,7 +738,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_order_request_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_order_request_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_order_request_optional_field.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_order_request_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.cancel_order_request_optional_field, range, value, display)
@@ -791,6 +818,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reject_optional_field = {}
 -- Size: Cancel Reject Optional Field
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reject_optional_field.size = 1
 
+-- Parse: Cancel Reject Optional Field
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reject_optional_field.parse = TvbRange.uint
+
 -- Display: Cancel Reject Optional Field
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reject_optional_field.labels = {
   [37] = "Cancel Reject Optional Field: UserRefIdx (37)",
@@ -804,7 +834,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reject_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reject_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reject_optional_field.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cancel_reject_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.cancel_reject_optional_field, range, value, display)
@@ -817,6 +847,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_packet_type = {}
 
 -- Size: Client Packet Type
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_packet_type.size = 1
+
+-- Parse: Client Packet Type
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_packet_type.parse = TvbRange.string
 
 -- Display: Client Packet Type
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_packet_type.labels = {
@@ -835,7 +868,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_packet_type.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.client_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.client_packet_type, range, value, display)
@@ -848,6 +881,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.conditional_order = {}
 
 -- Size: Conditional Order
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.conditional_order.size = 1
+
+-- Parse: Conditional Order
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.conditional_order.parse = TvbRange.string
 
 -- Display: Conditional Order
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.conditional_order.labels = {
@@ -863,7 +899,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.conditional_order.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.conditional_order.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.conditional_order.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.conditional_order.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.conditional_order, range, value, display)
@@ -877,6 +913,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.contra_broker = {}
 -- Size: Contra Broker
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.contra_broker.size = 4
 
+-- Parse: Contra Broker
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.contra_broker.parse = TvbRange.uint
+
 -- Display: Contra Broker
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.contra_broker.display = function(value)
   return "Contra Broker: "..value
@@ -886,7 +925,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.contra_broker.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.contra_broker.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.contra_broker.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.contra_broker.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.contra_broker, range, value, display)
@@ -899,6 +938,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.corrected_trade_optional_field = {}
 
 -- Size: Corrected Trade Optional Field
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.corrected_trade_optional_field.size = 1
+
+-- Parse: Corrected Trade Optional Field
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.corrected_trade_optional_field.parse = TvbRange.uint
 
 -- Display: Corrected Trade Optional Field
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.corrected_trade_optional_field.labels = {
@@ -913,7 +955,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.corrected_trade_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.corrected_trade_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.corrected_trade_optional_field.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.corrected_trade_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.corrected_trade_optional_field, range, value, display)
@@ -927,6 +969,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cum_rate = {}
 -- Size: Cum Rate
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cum_rate.size = 2
 
+-- Parse: Cum Rate
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cum_rate.parse = TvbRange.uint
+
 -- Display: Cum Rate
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cum_rate.display = function(value)
   return "Cum Rate: "..value
@@ -936,7 +981,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cum_rate.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cum_rate.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cum_rate.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cum_rate.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.cum_rate, range, value, display)
@@ -996,6 +1041,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cxd_connect = {}
 -- Size: Cxd Connect
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cxd_connect.size = 1
 
+-- Parse: Cxd Connect
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cxd_connect.parse = TvbRange.string
+
 -- Display: Cxd Connect
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cxd_connect.labels = {
   ["N"] = "Cxd Connect: No (N)",
@@ -1010,7 +1058,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cxd_connect.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cxd_connect.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cxd_connect.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.cxd_connect.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.cxd_connect, range, value, display)
@@ -1043,6 +1091,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.decrement_shares = {}
 -- Size: Decrement Shares
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.decrement_shares.size = 4
 
+-- Parse: Decrement Shares
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.decrement_shares.parse = TvbRange.uint
+
 -- Display: Decrement Shares
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.decrement_shares.display = function(value)
   return "Decrement Shares: "..value
@@ -1052,7 +1103,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.decrement_shares.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.decrement_shares.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.decrement_shares.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.decrement_shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.decrement_shares, range, value, display)
@@ -1066,6 +1117,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.display_range = {}
 -- Size: Display Range
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.display_range.size = 4
 
+-- Parse: Display Range
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.display_range.parse = TvbRange.uint
+
 -- Display: Display Range
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.display_range.display = function(value)
   return "Display Range: "..value
@@ -1075,7 +1129,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.display_range.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.display_range.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.display_range.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.display_range.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.display_range, range, value, display)
@@ -1088,6 +1142,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.enter_order_optional_field = {}
 
 -- Size: Enter Order Optional Field
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.enter_order_optional_field.size = 1
+
+-- Parse: Enter Order Optional Field
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.enter_order_optional_field.parse = TvbRange.uint
 
 -- Display: Enter Order Optional Field
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.enter_order_optional_field.labels = {
@@ -1138,7 +1195,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.enter_order_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.enter_order_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.enter_order_optional_field.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.enter_order_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.enter_order_optional_field, range, value, display)
@@ -1151,6 +1208,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.event_code = {}
 
 -- Size: Event Code
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.event_code.size = 1
+
+-- Parse: Event Code
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.event_code.parse = TvbRange.string
 
 -- Display: Event Code
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.event_code.labels = {
@@ -1166,7 +1226,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.event_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.event_code.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.event_code, range, value, display)
@@ -1179,6 +1239,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.ex_destination = {}
 
 -- Size: Ex Destination
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.ex_destination.size = 1
+
+-- Parse: Ex Destination
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.ex_destination.parse = TvbRange.string
 
 -- Display: Ex Destination
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.ex_destination.labels = {
@@ -1196,7 +1259,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.ex_destination.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.ex_destination.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.ex_destination.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.ex_destination.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.ex_destination, range, value, display)
@@ -1209,6 +1272,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.exec_broker = {}
 
 -- Size: Exec Broker
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.exec_broker.size = 1
+
+-- Parse: Exec Broker
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.exec_broker.parse = TvbRange.string
 
 -- Display: Exec Broker
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.exec_broker.display = function(value)
@@ -1268,7 +1334,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.exec_broker.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.exec_broker.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.exec_broker.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.exec_broker.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.exec_broker, range, value, display)
@@ -1281,6 +1347,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.execute_match = {}
 
 -- Size: Execute Match
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.execute_match.size = 1
+
+-- Parse: Execute Match
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.execute_match.parse = TvbRange.string
 
 -- Display: Execute Match
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.execute_match.labels = {
@@ -1296,7 +1365,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.execute_match.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.execute_match.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.execute_match.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.execute_match.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.execute_match, range, value, display)
@@ -1310,6 +1379,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.expire_time = {}
 -- Size: Expire Time
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.expire_time.size = 4
 
+-- Parse: Expire Time
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.expire_time.parse = TvbRange.uint
+
 -- Display: Expire Time
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.expire_time.display = function(value)
   return "Expire Time: "..value
@@ -1319,7 +1391,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.expire_time.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.expire_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.expire_time.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.expire_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.expire_time, range, value, display)
@@ -1333,6 +1405,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.firm_up_id = {}
 -- Size: Firm Up Id
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.firm_up_id.size = 8
 
+-- Parse: Firm Up Id
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.firm_up_id.parse = TvbRange.uint64
+
 -- Display: Firm Up Id
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.firm_up_id.display = function(value)
   return "Firm Up Id: "..value
@@ -1342,7 +1417,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.firm_up_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.firm_up_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.firm_up_id.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.firm_up_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.firm_up_id, range, value, display)
@@ -1355,6 +1430,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.gef_eligible = {}
 
 -- Size: Gef Eligible
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.gef_eligible.size = 1
+
+-- Parse: Gef Eligible
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.gef_eligible.parse = TvbRange.string
 
 -- Display: Gef Eligible
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.gef_eligible.labels = {
@@ -1370,7 +1448,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.gef_eligible.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.gef_eligible.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.gef_eligible.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.gef_eligible.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.gef_eligible, range, value, display)
@@ -1383,6 +1461,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.handl_inst = {}
 
 -- Size: Handl Inst
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.handl_inst.size = 1
+
+-- Parse: Handl Inst
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.handl_inst.parse = TvbRange.string
 
 -- Display: Handl Inst
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.handl_inst.labels = {
@@ -1399,7 +1480,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.handl_inst.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.handl_inst.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.handl_inst.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.handl_inst.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.handl_inst, range, value, display)
@@ -1436,6 +1517,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.liquidity_flag = {}
 -- Size: Liquidity Flag
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.liquidity_flag.size = 1
 
+-- Parse: Liquidity Flag
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.liquidity_flag.parse = TvbRange.string
+
 -- Display: Liquidity Flag
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.liquidity_flag.labels = {
   ["A"] = "Liquidity Flag: Order Added Liquidity (A)",
@@ -1464,7 +1548,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.liquidity_flag.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.liquidity_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.liquidity_flag.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.liquidity_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.liquidity_flag, range, value, display)
@@ -1478,6 +1562,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.match_number = {}
 -- Size: Match Number
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.match_number.size = 8
 
+-- Parse: Match Number
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.match_number.parse = TvbRange.uint64
+
 -- Display: Match Number
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.match_number.display = function(value)
   return "Match Number: "..value
@@ -1487,7 +1574,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.match_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.match_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.match_number.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.match_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.match_number, range, value, display)
@@ -1501,6 +1588,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.max_floor = {}
 -- Size: Max Floor
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.max_floor.size = 4
 
+-- Parse: Max Floor
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.max_floor.parse = TvbRange.uint
+
 -- Display: Max Floor
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.max_floor.display = function(value)
   return "Max Floor: "..value
@@ -1510,7 +1600,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.max_floor.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.max_floor.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.max_floor.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.max_floor.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.max_floor, range, value, display)
@@ -1524,6 +1614,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.max_rate = {}
 -- Size: Max Rate
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.max_rate.size = 2
 
+-- Parse: Max Rate
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.max_rate.parse = TvbRange.uint
+
 -- Display: Max Rate
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.max_rate.display = function(value)
   return "Max Rate: "..value
@@ -1533,7 +1626,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.max_rate.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.max_rate.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.max_rate.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.max_rate.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.max_rate, range, value, display)
@@ -1547,6 +1640,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_qty = {}
 -- Size: Min Qty
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_qty.size = 4
 
+-- Parse: Min Qty
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_qty.parse = TvbRange.uint
+
 -- Display: Min Qty
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_qty.display = function(value)
   return "Min Qty: "..value
@@ -1556,7 +1652,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_qty.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_qty.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_qty.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.min_qty, range, value, display)
@@ -1569,6 +1665,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_qty_type = {}
 
 -- Size: Min Qty Type
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_qty_type.size = 1
+
+-- Parse: Min Qty Type
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_qty_type.parse = TvbRange.string
 
 -- Display: Min Qty Type
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_qty_type.labels = {
@@ -1586,7 +1685,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_qty_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_qty_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_qty_type.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_qty_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.min_qty_type, range, value, display)
@@ -1600,6 +1699,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_rate = {}
 -- Size: Min Rate
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_rate.size = 2
 
+-- Parse: Min Rate
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_rate.parse = TvbRange.uint
+
 -- Display: Min Rate
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_rate.display = function(value)
   return "Min Rate: "..value
@@ -1609,7 +1711,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_rate.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_rate.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_rate.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.min_rate.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.min_rate, range, value, display)
@@ -1622,6 +1724,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.nbbo_setter = {}
 
 -- Size: Nbbo Setter
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.nbbo_setter.size = 1
+
+-- Parse: Nbbo Setter
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.nbbo_setter.parse = TvbRange.string
 
 -- Display: Nbbo Setter
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.nbbo_setter.labels = {
@@ -1636,7 +1741,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.nbbo_setter.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.nbbo_setter.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.nbbo_setter.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.nbbo_setter.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.nbbo_setter, range, value, display)
@@ -1650,6 +1755,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.next_user_ref_num = {}
 -- Size: Next User Ref Num
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.next_user_ref_num.size = 4
 
+-- Parse: Next User Ref Num
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.next_user_ref_num.parse = TvbRange.uint
+
 -- Display: Next User Ref Num
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.next_user_ref_num.display = function(value)
   return "Next User Ref Num: "..value
@@ -1659,7 +1767,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.next_user_ref_num.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.next_user_ref_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.next_user_ref_num.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.next_user_ref_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.next_user_ref_num, range, value, display)
@@ -1672,6 +1780,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.no_trade_feat = {}
 
 -- Size: No Trade Feat
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.no_trade_feat.size = 1
+
+-- Parse: No Trade Feat
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.no_trade_feat.parse = TvbRange.string
 
 -- Display: No Trade Feat
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.no_trade_feat.labels = {
@@ -1689,7 +1800,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.no_trade_feat.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.no_trade_feat.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.no_trade_feat.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.no_trade_feat.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.no_trade_feat, range, value, display)
@@ -1726,6 +1837,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.optional_field_length = {}
 -- Size: Optional Field Length
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.optional_field_length.size = 1
 
+-- Parse: Optional Field Length
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.optional_field_length.parse = TvbRange.uint
+
 -- Display: Optional Field Length
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.optional_field_length.display = function(value)
   return "Optional Field Length: "..value
@@ -1735,7 +1849,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.optional_field_length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.optional_field_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.optional_field_length.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.optional_field_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.optional_field_length, range, value, display)
@@ -1748,6 +1862,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_accepted_optional_field = {}
 
 -- Size: Order Accepted Optional Field
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_accepted_optional_field.size = 1
+
+-- Parse: Order Accepted Optional Field
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_accepted_optional_field.parse = TvbRange.uint
 
 -- Display: Order Accepted Optional Field
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_accepted_optional_field.labels = {
@@ -1800,7 +1917,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_accepted_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_accepted_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_accepted_optional_field.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_accepted_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_accepted_optional_field, range, value, display)
@@ -1813,6 +1930,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_canceled_optional_field = {}
 
 -- Size: Order Canceled Optional Field
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_canceled_optional_field.size = 1
+
+-- Parse: Order Canceled Optional Field
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_canceled_optional_field.parse = TvbRange.uint
 
 -- Display: Order Canceled Optional Field
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_canceled_optional_field.labels = {
@@ -1827,7 +1947,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_canceled_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_canceled_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_canceled_optional_field.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_canceled_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_canceled_optional_field, range, value, display)
@@ -1840,6 +1960,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_executed_optional_field = {}
 
 -- Size: Order Executed Optional Field
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_executed_optional_field.size = 1
+
+-- Parse: Order Executed Optional Field
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_executed_optional_field.parse = TvbRange.uint
 
 -- Display: Order Executed Optional Field
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_executed_optional_field.labels = {
@@ -1860,7 +1983,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_executed_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_executed_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_executed_optional_field.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_executed_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_executed_optional_field, range, value, display)
@@ -1873,6 +1996,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_origination = {}
 
 -- Size: Order Origination
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_origination.size = 1
+
+-- Parse: Order Origination
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_origination.parse = TvbRange.string
 
 -- Display: Order Origination
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_origination.labels = {
@@ -1889,7 +2015,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_origination.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_origination.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_origination.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_origination.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_origination, range, value, display)
@@ -1903,6 +2029,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_qty = {}
 -- Size: Order Qty
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_qty.size = 4
 
+-- Parse: Order Qty
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_qty.parse = TvbRange.uint
+
 -- Display: Order Qty
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_qty.display = function(value)
   return "Order Qty: "..value
@@ -1912,7 +2041,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_qty.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_qty.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_qty.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_qty, range, value, display)
@@ -1926,6 +2055,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_reference_number = {}
 -- Size: Order Reference Number
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_reference_number.size = 8
 
+-- Parse: Order Reference Number
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_reference_number.parse = TvbRange.uint64
+
 -- Display: Order Reference Number
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_reference_number.display = function(value)
   return "Order Reference Number: "..value
@@ -1935,7 +2067,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_reference_number.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_reference_number, range, value, display)
@@ -1948,6 +2080,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_replaced_optional_field = {}
 
 -- Size: Order Replaced Optional Field
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_replaced_optional_field.size = 1
+
+-- Parse: Order Replaced Optional Field
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_replaced_optional_field.parse = TvbRange.uint
 
 -- Display: Order Replaced Optional Field
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_replaced_optional_field.labels = {
@@ -1986,7 +2121,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_replaced_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_replaced_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_replaced_optional_field.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_replaced_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_replaced_optional_field, range, value, display)
@@ -1999,6 +2134,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_restated_optional_field = {}
 
 -- Size: Order Restated Optional Field
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_restated_optional_field.size = 1
+
+-- Parse: Order Restated Optional Field
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_restated_optional_field.parse = TvbRange.uint
 
 -- Display: Order Restated Optional Field
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_restated_optional_field.labels = {
@@ -2014,7 +2152,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_restated_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_restated_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_restated_optional_field.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_restated_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_restated_optional_field, range, value, display)
@@ -2027,6 +2165,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_state = {}
 
 -- Size: Order State
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_state.size = 1
+
+-- Parse: Order State
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_state.parse = TvbRange.string
 
 -- Display: Order State
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_state.labels = {
@@ -2042,7 +2183,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_state.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_state.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.order_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.order_state, range, value, display)
@@ -2056,6 +2197,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.orig_user_ref_num = {}
 -- Size: Orig User Ref Num
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.orig_user_ref_num.size = 4
 
+-- Parse: Orig User Ref Num
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.orig_user_ref_num.parse = TvbRange.uint
+
 -- Display: Orig User Ref Num
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.orig_user_ref_num.display = function(value)
   return "Orig User Ref Num: "..value
@@ -2065,7 +2209,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.orig_user_ref_num.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.orig_user_ref_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.orig_user_ref_num.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.orig_user_ref_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.orig_user_ref_num, range, value, display)
@@ -2079,6 +2223,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.packet_length = {}
 -- Size: Packet Length
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.packet_length.size = 2
 
+-- Parse: Packet Length
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.packet_length.parse = TvbRange.uint
+
 -- Display: Packet Length
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -2088,7 +2235,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.packet_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.packet_length.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.packet_length, range, value, display)
@@ -2125,6 +2272,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.peg_offset = {}
 -- Size: Peg Offset
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.peg_offset.size = 8
 
+-- Parse: Peg Offset
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.peg_offset.parse = TvbRange.int64
+
 -- Display: Peg Offset
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.peg_offset.display = function(value)
   return "Peg Offset: "..value
@@ -2139,7 +2289,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.peg_offset.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.peg_offset.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.peg_offset.parse(range)
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.peg_offset.translate(raw)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.peg_offset.display(value, buffer, offset, packet, parent)
 
@@ -2153,6 +2303,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.peg_type = {}
 
 -- Size: Peg Type
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.peg_type.size = 1
+
+-- Parse: Peg Type
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.peg_type.parse = TvbRange.string
 
 -- Display: Peg Type
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.peg_type.labels = {
@@ -2172,7 +2325,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.peg_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.peg_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.peg_type.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.peg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.peg_type, range, value, display)
@@ -2209,6 +2362,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.price = {}
 -- Size: Price
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.price.size = 8
 
+-- Parse: Price
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.price.parse = TvbRange.uint64
+
 -- Display: Price
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.price.display = function(value)
   return "Price: "..value
@@ -2223,7 +2379,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.price.parse(range)
   local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.price.translate(raw)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.price.display(value, buffer, offset, packet, parent)
 
@@ -2237,6 +2393,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.principal_trade = {}
 
 -- Size: Principal Trade
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.principal_trade.size = 1
+
+-- Parse: Principal Trade
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.principal_trade.parse = TvbRange.string
 
 -- Display: Principal Trade
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.principal_trade.labels = {
@@ -2252,7 +2411,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.principal_trade.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.principal_trade.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.principal_trade.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.principal_trade.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.principal_trade, range, value, display)
@@ -2265,6 +2424,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.program_trade = {}
 
 -- Size: Program Trade
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.program_trade.size = 1
+
+-- Parse: Program Trade
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.program_trade.parse = TvbRange.string
 
 -- Display: Program Trade
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.program_trade.labels = {
@@ -2280,7 +2442,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.program_trade.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.program_trade.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.program_trade.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.program_trade.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.program_trade, range, value, display)
@@ -2293,6 +2455,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.pure_stream_connect = {}
 
 -- Size: Pure Stream Connect
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.pure_stream_connect.size = 1
+
+-- Parse: Pure Stream Connect
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.pure_stream_connect.parse = TvbRange.string
 
 -- Display: Pure Stream Connect
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.pure_stream_connect.labels = {
@@ -2308,7 +2473,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.pure_stream_connect.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.pure_stream_connect.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.pure_stream_connect.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.pure_stream_connect.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.pure_stream_connect, range, value, display)
@@ -2322,6 +2487,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.quantity = {}
 -- Size: Quantity
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.quantity.size = 4
 
+-- Parse: Quantity
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.quantity.parse = TvbRange.uint
+
 -- Display: Quantity
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.quantity.display = function(value)
   return "Quantity: "..value
@@ -2331,7 +2499,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.quantity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.quantity.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.quantity, range, value, display)
@@ -2345,6 +2513,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.quantity_prevented_from_trading = {
 -- Size: Quantity Prevented From Trading
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.quantity_prevented_from_trading.size = 4
 
+-- Parse: Quantity Prevented From Trading
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.quantity_prevented_from_trading.parse = TvbRange.uint
+
 -- Display: Quantity Prevented From Trading
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.quantity_prevented_from_trading.display = function(value)
   return "Quantity Prevented From Trading: "..value
@@ -2354,7 +2525,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.quantity_prevented_from_trading.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.quantity_prevented_from_trading.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.quantity_prevented_from_trading.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.quantity_prevented_from_trading.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.quantity_prevented_from_trading, range, value, display)
@@ -2531,6 +2702,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.reject_reason_code = {}
 -- Size: Reject Reason Code
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.reject_reason_code.size = 1
 
+-- Parse: Reject Reason Code
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.reject_reason_code.parse = TvbRange.string
+
 -- Display: Reject Reason Code
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.reject_reason_code.labels = {
   ["A"] = "Reject Reason Code: Not Authorized (A)",
@@ -2545,7 +2719,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.reject_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.reject_reason_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.reject_reason_code.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.reject_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.reject_reason_code, range, value, display)
@@ -2558,6 +2732,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.rejected_order_optional_field = {}
 
 -- Size: Rejected Order Optional Field
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.rejected_order_optional_field.size = 1
+
+-- Parse: Rejected Order Optional Field
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.rejected_order_optional_field.parse = TvbRange.uint
 
 -- Display: Rejected Order Optional Field
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.rejected_order_optional_field.labels = {
@@ -2572,7 +2749,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.rejected_order_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.rejected_order_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.rejected_order_optional_field.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.rejected_order_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.rejected_order_optional_field, range, value, display)
@@ -2585,6 +2762,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.replace_order_request_optional_fiel
 
 -- Size: Replace Order Request Optional Field
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.replace_order_request_optional_field.size = 1
+
+-- Parse: Replace Order Request Optional Field
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.replace_order_request_optional_field.parse = TvbRange.uint
 
 -- Display: Replace Order Request Optional Field
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.replace_order_request_optional_field.labels = {
@@ -2621,7 +2801,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.replace_order_request_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.replace_order_request_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.replace_order_request_optional_field.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.replace_order_request_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.replace_order_request_optional_field, range, value, display)
@@ -2634,6 +2814,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.reprice_reason = {}
 
 -- Size: Reprice Reason
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.reprice_reason.size = 1
+
+-- Parse: Reprice Reason
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.reprice_reason.parse = TvbRange.uint
 
 -- Display: Reprice Reason
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.reprice_reason.labels = {
@@ -2651,7 +2834,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.reprice_reason.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.reprice_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.reprice_reason.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.reprice_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.reprice_reason, range, value, display)
@@ -2726,6 +2909,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.restate_reason = {}
 -- Size: Restate Reason
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.restate_reason.size = 1
 
+-- Parse: Restate Reason
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.restate_reason.parse = TvbRange.string
+
 -- Display: Restate Reason
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.restate_reason.labels = {
   ["O"] = "Restate Reason: Stream On (O)",
@@ -2741,7 +2927,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.restate_reason.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.restate_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.restate_reason.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.restate_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.restate_reason, range, value, display)
@@ -2754,6 +2940,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.routing_arrangement_indicator = {}
 
 -- Size: Routing Arrangement Indicator
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.routing_arrangement_indicator.size = 1
+
+-- Parse: Routing Arrangement Indicator
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.routing_arrangement_indicator.parse = TvbRange.string
 
 -- Display: Routing Arrangement Indicator
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.routing_arrangement_indicator.labels = {
@@ -2769,7 +2958,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.routing_arrangement_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.routing_arrangement_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.routing_arrangement_indicator.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.routing_arrangement_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.routing_arrangement_indicator, range, value, display)
@@ -2806,6 +2995,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.secondary_order_id = {}
 -- Size: Secondary Order Id
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.secondary_order_id.size = 8
 
+-- Parse: Secondary Order Id
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.secondary_order_id.parse = TvbRange.uint64
+
 -- Display: Secondary Order Id
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.secondary_order_id.display = function(value)
   return "Secondary Order Id: "..value
@@ -2815,7 +3007,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.secondary_order_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.secondary_order_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.secondary_order_id.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.secondary_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.secondary_order_id, range, value, display)
@@ -2828,6 +3020,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.sequenced_message_type.size = 1
+
+-- Parse: Sequenced Message Type
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.sequenced_message_type.parse = TvbRange.string
 
 -- Display: Sequenced Message Type
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.sequenced_message_type.labels = {
@@ -2852,7 +3047,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.sequenced_message_type.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.sequenced_message_type, range, value, display)
@@ -2865,6 +3060,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_packet_type = {}
 
 -- Size: Server Packet Type
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_packet_type.size = 1
+
+-- Parse: Server Packet Type
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_packet_type.parse = TvbRange.string
 
 -- Display: Server Packet Type
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_packet_type.labels = {
@@ -2884,7 +3082,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_packet_type.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.server_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.server_packet_type, range, value, display)
@@ -2897,6 +3095,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.short_marking_exempt = {}
 
 -- Size: Short Marking Exempt
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.short_marking_exempt.size = 1
+
+-- Parse: Short Marking Exempt
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.short_marking_exempt.parse = TvbRange.string
 
 -- Display: Short Marking Exempt
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.short_marking_exempt.labels = {
@@ -2911,7 +3112,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.short_marking_exempt.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.short_marking_exempt.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.short_marking_exempt.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.short_marking_exempt.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.short_marking_exempt, range, value, display)
@@ -2924,6 +3125,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.side = {}
 
 -- Size: Side
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.side.size = 1
+
+-- Parse: Side
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.side.parse = TvbRange.string
 
 -- Display: Side
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.side.labels = {
@@ -2940,7 +3144,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.side.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.side.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.side, range, value, display)
@@ -2953,6 +3157,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stp_canceled_optional_field = {}
 
 -- Size: Stp Canceled Optional Field
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stp_canceled_optional_field.size = 1
+
+-- Parse: Stp Canceled Optional Field
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stp_canceled_optional_field.parse = TvbRange.uint
 
 -- Display: Stp Canceled Optional Field
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stp_canceled_optional_field.labels = {
@@ -2967,7 +3174,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stp_canceled_optional_field.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stp_canceled_optional_field.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stp_canceled_optional_field.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.stp_canceled_optional_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.stp_canceled_optional_field, range, value, display)
@@ -3004,6 +3211,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.target_strategy = {}
 -- Size: Target Strategy
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.target_strategy.size = 2
 
+-- Parse: Target Strategy
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.target_strategy.parse = TvbRange.uint
+
 -- Display: Target Strategy
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.target_strategy.labels = {
   [1000] = "Target Strategy: Liquidity Rate 515% (1000)",
@@ -3020,7 +3230,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.target_strategy.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.target_strategy.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.target_strategy.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.target_strategy.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.target_strategy, range, value, display)
@@ -3033,6 +3243,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.time_in_force = {}
 
 -- Size: Time In Force
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.time_in_force.size = 1
+
+-- Parse: Time In Force
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.time_in_force.parse = TvbRange.string
 
 -- Display: Time In Force
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.time_in_force.labels = {
@@ -3051,7 +3264,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.time_in_force.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.time_in_force.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.time_in_force.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.time_in_force.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.time_in_force, range, value, display)
@@ -3064,6 +3277,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.timestamp = {}
 
 -- Size: Timestamp
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.timestamp.size = 8
+
+-- Parse: Timestamp
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.timestamp.parse = TvbRange.uint64
 
 -- Display: Timestamp
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.timestamp.display = function(value, buffer, offset, packet, parent)
@@ -3105,7 +3321,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.timestamp.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.timestamp.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.timestamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.timestamp, range, value, display)
@@ -3118,6 +3334,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.tsxncib = {}
 
 -- Size: Tsxncib
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.tsxncib.size = 1
+
+-- Parse: Tsxncib
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.tsxncib.parse = TvbRange.string
 
 -- Display: Tsxncib
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.tsxncib.labels = {
@@ -3133,7 +3352,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.tsxncib.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.tsxncib.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.tsxncib.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.tsxncib.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.tsxncib, range, value, display)
@@ -3232,6 +3451,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.unsequenced_message_type = {}
 -- Size: Unsequenced Message Type
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.unsequenced_message_type.size = 1
 
+-- Parse: Unsequenced Message Type
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.unsequenced_message_type.parse = TvbRange.string
+
 -- Display: Unsequenced Message Type
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.unsequenced_message_type.labels = {
   ["O"] = "Unsequenced Message Type: Enter Order Message (O)",
@@ -3248,7 +3470,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.unsequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.unsequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.unsequenced_message_type.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.unsequenced_message_type, range, value, display)
@@ -3262,6 +3484,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.user_ref_idx = {}
 -- Size: User Ref Idx
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.user_ref_idx.size = 1
 
+-- Parse: User Ref Idx
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.user_ref_idx.parse = TvbRange.uint
+
 -- Display: User Ref Idx
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.user_ref_idx.display = function(value)
   return "User Ref Idx: "..value
@@ -3271,7 +3496,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.user_ref_idx.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.user_ref_idx.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.user_ref_idx.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.user_ref_idx.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.user_ref_idx, range, value, display)
@@ -3285,6 +3510,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.user_ref_num = {}
 -- Size: User Ref Num
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.user_ref_num.size = 4
 
+-- Parse: User Ref Num
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.user_ref_num.parse = TvbRange.uint
+
 -- Display: User Ref Num
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.user_ref_num.display = function(value)
   return "User Ref Num: "..value
@@ -3294,7 +3522,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.user_ref_num.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.user_ref_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.user_ref_num.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.user_ref_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.user_ref_num, range, value, display)
@@ -3331,6 +3559,9 @@ nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.wash_trade = {}
 -- Size: Wash Trade
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.wash_trade.size = 1
 
+-- Parse: Wash Trade
+nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.wash_trade.parse = TvbRange.string
+
 -- Display: Wash Trade
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.wash_trade.labels = {
   ["N"] = "Wash Trade: No (N)",
@@ -3345,7 +3576,7 @@ end
 nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.wash_trade.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.wash_trade.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.wash_trade.parse(range)
   local display = nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.wash_trade.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_orderentry_ouch_v5_0_1_4.fields.wash_trade, range, value, display)

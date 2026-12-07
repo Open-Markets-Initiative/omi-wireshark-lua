@@ -67,10 +67,10 @@ omi_gpw_wse_orderbook_xdp_v6_8.fields.message_index = ProtoField.new("Message In
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_gpw_wse_orderbook_xdp_v6_8.experts.undecoded = ProtoExpert.new("omi.gpw.wse.orderbook.xdp.v6.8.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_gpw_wse_orderbook_xdp_v6_8.experts.trailing_bytes = ProtoExpert.new("omi.gpw.wse.orderbook.xdp.v6.8.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_gpw_wse_orderbook_xdp_v6_8.experts.message_size_too_small = ProtoExpert.new("omi.gpw.wse.orderbook.xdp.v6.8.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
-omi_gpw_wse_orderbook_xdp_v6_8.experts.uncounted = ProtoExpert.new("omi.gpw.wse.orderbook.xdp.v6.8.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
+omi_gpw_wse_orderbook_xdp_v6_8.experts.undecoded = ProtoExpert.new("gpw.wse.orderbook.xdp.v6.8.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_gpw_wse_orderbook_xdp_v6_8.experts.trailing_bytes = ProtoExpert.new("gpw.wse.orderbook.xdp.v6.8.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_gpw_wse_orderbook_xdp_v6_8.experts.message_size_too_small = ProtoExpert.new("gpw.wse.orderbook.xdp.v6.8.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_gpw_wse_orderbook_xdp_v6_8.experts.uncounted = ProtoExpert.new("gpw.wse.orderbook.xdp.v6.8.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Gpw Wse OrderBook Xdp 6.8 Formatting
@@ -179,6 +179,9 @@ gpw_wse_orderbook_xdp_v6_8.action_type = {}
 -- Size: Action Type
 gpw_wse_orderbook_xdp_v6_8.action_type.size = 1
 
+-- Parse: Action Type
+gpw_wse_orderbook_xdp_v6_8.action_type.parse = TvbRange.string
+
 -- Display: Action Type
 gpw_wse_orderbook_xdp_v6_8.action_type.labels = {
   ["A"] = "Action Type: New Order (A)",
@@ -196,7 +199,7 @@ end
 gpw_wse_orderbook_xdp_v6_8.action_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderbook_xdp_v6_8.action_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_orderbook_xdp_v6_8.action_type.parse(range)
   local display = gpw_wse_orderbook_xdp_v6_8.action_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderbook_xdp_v6_8.fields.action_type, range, value, display)
@@ -210,6 +213,9 @@ gpw_wse_orderbook_xdp_v6_8.aggregated_volume = {}
 -- Size: Aggregated Volume
 gpw_wse_orderbook_xdp_v6_8.aggregated_volume.size = 4
 
+-- Parse: Aggregated Volume
+gpw_wse_orderbook_xdp_v6_8.aggregated_volume.parse = TvbRange.uint
+
 -- Display: Aggregated Volume
 gpw_wse_orderbook_xdp_v6_8.aggregated_volume.display = function(value)
   return "Aggregated Volume: "..value
@@ -219,7 +225,7 @@ end
 gpw_wse_orderbook_xdp_v6_8.aggregated_volume.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderbook_xdp_v6_8.aggregated_volume.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderbook_xdp_v6_8.aggregated_volume.parse(range)
   local display = gpw_wse_orderbook_xdp_v6_8.aggregated_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderbook_xdp_v6_8.fields.aggregated_volume, range, value, display)
@@ -260,6 +266,9 @@ gpw_wse_orderbook_xdp_v6_8.delivery_flag = {}
 -- Size: Delivery Flag
 gpw_wse_orderbook_xdp_v6_8.delivery_flag.size = 1
 
+-- Parse: Delivery Flag
+gpw_wse_orderbook_xdp_v6_8.delivery_flag.parse = TvbRange.uint
+
 -- Display: Delivery Flag
 gpw_wse_orderbook_xdp_v6_8.delivery_flag.labels = {
   [0] = "Delivery Flag: Real Time Message Uncompressed (0)",
@@ -277,7 +286,7 @@ end
 gpw_wse_orderbook_xdp_v6_8.delivery_flag.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderbook_xdp_v6_8.delivery_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderbook_xdp_v6_8.delivery_flag.parse(range)
   local display = gpw_wse_orderbook_xdp_v6_8.delivery_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderbook_xdp_v6_8.fields.delivery_flag, range, value, display)
@@ -291,6 +300,9 @@ gpw_wse_orderbook_xdp_v6_8.instance_num = {}
 -- Size: Instance Num
 gpw_wse_orderbook_xdp_v6_8.instance_num.size = 1
 
+-- Parse: Instance Num
+gpw_wse_orderbook_xdp_v6_8.instance_num.parse = TvbRange.uint
+
 -- Display: Instance Num
 gpw_wse_orderbook_xdp_v6_8.instance_num.display = function(value)
   return "Instance Num: "..value
@@ -300,7 +312,7 @@ end
 gpw_wse_orderbook_xdp_v6_8.instance_num.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderbook_xdp_v6_8.instance_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderbook_xdp_v6_8.instance_num.parse(range)
   local display = gpw_wse_orderbook_xdp_v6_8.instance_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderbook_xdp_v6_8.fields.instance_num, range, value, display)
@@ -314,6 +326,9 @@ gpw_wse_orderbook_xdp_v6_8.link_id = {}
 -- Size: Link Id
 gpw_wse_orderbook_xdp_v6_8.link_id.size = 4
 
+-- Parse: Link Id
+gpw_wse_orderbook_xdp_v6_8.link_id.parse = TvbRange.uint
+
 -- Display: Link Id
 gpw_wse_orderbook_xdp_v6_8.link_id.display = function(value)
   return "Link Id: "..value
@@ -323,7 +338,7 @@ end
 gpw_wse_orderbook_xdp_v6_8.link_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderbook_xdp_v6_8.link_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderbook_xdp_v6_8.link_id.parse(range)
   local display = gpw_wse_orderbook_xdp_v6_8.link_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderbook_xdp_v6_8.fields.link_id, range, value, display)
@@ -337,6 +352,9 @@ gpw_wse_orderbook_xdp_v6_8.message_size = {}
 -- Size: Message Size
 gpw_wse_orderbook_xdp_v6_8.message_size.size = 2
 
+-- Parse: Message Size
+gpw_wse_orderbook_xdp_v6_8.message_size.parse = TvbRange.uint
+
 -- Display: Message Size
 gpw_wse_orderbook_xdp_v6_8.message_size.display = function(value)
   return "Message Size: "..value
@@ -346,7 +364,7 @@ end
 gpw_wse_orderbook_xdp_v6_8.message_size.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderbook_xdp_v6_8.message_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderbook_xdp_v6_8.message_size.parse(range)
   local display = gpw_wse_orderbook_xdp_v6_8.message_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderbook_xdp_v6_8.fields.message_size, range, value, display)
@@ -359,6 +377,9 @@ gpw_wse_orderbook_xdp_v6_8.message_type = {}
 
 -- Size: Message Type
 gpw_wse_orderbook_xdp_v6_8.message_type.size = 2
+
+-- Parse: Message Type
+gpw_wse_orderbook_xdp_v6_8.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 gpw_wse_orderbook_xdp_v6_8.message_type.labels = {
@@ -374,7 +395,7 @@ end
 gpw_wse_orderbook_xdp_v6_8.message_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderbook_xdp_v6_8.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderbook_xdp_v6_8.message_type.parse(range)
   local display = gpw_wse_orderbook_xdp_v6_8.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderbook_xdp_v6_8.fields.message_type, range, value, display)
@@ -388,6 +409,9 @@ gpw_wse_orderbook_xdp_v6_8.number_msg_entries = {}
 -- Size: Number Msg Entries
 gpw_wse_orderbook_xdp_v6_8.number_msg_entries.size = 1
 
+-- Parse: Number Msg Entries
+gpw_wse_orderbook_xdp_v6_8.number_msg_entries.parse = TvbRange.uint
+
 -- Display: Number Msg Entries
 gpw_wse_orderbook_xdp_v6_8.number_msg_entries.display = function(value)
   return "Number Msg Entries: "..value
@@ -397,7 +421,7 @@ end
 gpw_wse_orderbook_xdp_v6_8.number_msg_entries.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderbook_xdp_v6_8.number_msg_entries.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderbook_xdp_v6_8.number_msg_entries.parse(range)
   local display = gpw_wse_orderbook_xdp_v6_8.number_msg_entries.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderbook_xdp_v6_8.fields.number_msg_entries, range, value, display)
@@ -411,6 +435,9 @@ gpw_wse_orderbook_xdp_v6_8.number_orders = {}
 -- Size: Number Orders
 gpw_wse_orderbook_xdp_v6_8.number_orders.size = 2
 
+-- Parse: Number Orders
+gpw_wse_orderbook_xdp_v6_8.number_orders.parse = TvbRange.uint
+
 -- Display: Number Orders
 gpw_wse_orderbook_xdp_v6_8.number_orders.display = function(value)
   return "Number Orders: "..value
@@ -420,7 +447,7 @@ end
 gpw_wse_orderbook_xdp_v6_8.number_orders.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderbook_xdp_v6_8.number_orders.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderbook_xdp_v6_8.number_orders.parse(range)
   local display = gpw_wse_orderbook_xdp_v6_8.number_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderbook_xdp_v6_8.fields.number_orders, range, value, display)
@@ -434,6 +461,9 @@ gpw_wse_orderbook_xdp_v6_8.order_date = {}
 -- Size: Order Date
 gpw_wse_orderbook_xdp_v6_8.order_date.size = 4
 
+-- Parse: Order Date
+gpw_wse_orderbook_xdp_v6_8.order_date.parse = TvbRange.uint
+
 -- Display: Order Date
 gpw_wse_orderbook_xdp_v6_8.order_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -446,7 +476,7 @@ end
 gpw_wse_orderbook_xdp_v6_8.order_date.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderbook_xdp_v6_8.order_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderbook_xdp_v6_8.order_date.parse(range)
   local display = gpw_wse_orderbook_xdp_v6_8.order_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderbook_xdp_v6_8.fields.order_date, range, value, display)
@@ -460,6 +490,9 @@ gpw_wse_orderbook_xdp_v6_8.order_id = {}
 -- Size: Order Id
 gpw_wse_orderbook_xdp_v6_8.order_id.size = 4
 
+-- Parse: Order Id
+gpw_wse_orderbook_xdp_v6_8.order_id.parse = TvbRange.uint
+
 -- Display: Order Id
 gpw_wse_orderbook_xdp_v6_8.order_id.display = function(value)
   return "Order Id: "..value
@@ -469,7 +502,7 @@ end
 gpw_wse_orderbook_xdp_v6_8.order_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderbook_xdp_v6_8.order_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderbook_xdp_v6_8.order_id.parse(range)
   local display = gpw_wse_orderbook_xdp_v6_8.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderbook_xdp_v6_8.fields.order_id, range, value, display)
@@ -483,6 +516,9 @@ gpw_wse_orderbook_xdp_v6_8.order_origin = {}
 -- Size: Order Origin
 gpw_wse_orderbook_xdp_v6_8.order_origin.size = 1
 
+-- Parse: Order Origin
+gpw_wse_orderbook_xdp_v6_8.order_origin.parse = TvbRange.string
+
 -- Display: Order Origin
 gpw_wse_orderbook_xdp_v6_8.order_origin.display = function(value)
   return "Order Origin: "..value
@@ -492,7 +528,7 @@ end
 gpw_wse_orderbook_xdp_v6_8.order_origin.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderbook_xdp_v6_8.order_origin.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_orderbook_xdp_v6_8.order_origin.parse(range)
   local display = gpw_wse_orderbook_xdp_v6_8.order_origin.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderbook_xdp_v6_8.fields.order_origin, range, value, display)
@@ -506,6 +542,9 @@ gpw_wse_orderbook_xdp_v6_8.order_priority_date = {}
 -- Size: Order Priority Date
 gpw_wse_orderbook_xdp_v6_8.order_priority_date.size = 4
 
+-- Parse: Order Priority Date
+gpw_wse_orderbook_xdp_v6_8.order_priority_date.parse = TvbRange.uint
+
 -- Display: Order Priority Date
 gpw_wse_orderbook_xdp_v6_8.order_priority_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -518,7 +557,7 @@ end
 gpw_wse_orderbook_xdp_v6_8.order_priority_date.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderbook_xdp_v6_8.order_priority_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderbook_xdp_v6_8.order_priority_date.parse(range)
   local display = gpw_wse_orderbook_xdp_v6_8.order_priority_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderbook_xdp_v6_8.fields.order_priority_date, range, value, display)
@@ -532,6 +571,9 @@ gpw_wse_orderbook_xdp_v6_8.order_priority_micro_secs = {}
 -- Size: Order Priority Micro Secs
 gpw_wse_orderbook_xdp_v6_8.order_priority_micro_secs.size = 2
 
+-- Parse: Order Priority Micro Secs
+gpw_wse_orderbook_xdp_v6_8.order_priority_micro_secs.parse = TvbRange.uint
+
 -- Display: Order Priority Micro Secs
 gpw_wse_orderbook_xdp_v6_8.order_priority_micro_secs.display = function(value)
   return "Order Priority Micro Secs: "..value
@@ -541,7 +583,7 @@ end
 gpw_wse_orderbook_xdp_v6_8.order_priority_micro_secs.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderbook_xdp_v6_8.order_priority_micro_secs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderbook_xdp_v6_8.order_priority_micro_secs.parse(range)
   local display = gpw_wse_orderbook_xdp_v6_8.order_priority_micro_secs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderbook_xdp_v6_8.fields.order_priority_micro_secs, range, value, display)
@@ -554,6 +596,9 @@ gpw_wse_orderbook_xdp_v6_8.order_priority_time = {}
 
 -- Size: Order Priority Time
 gpw_wse_orderbook_xdp_v6_8.order_priority_time.size = 4
+
+-- Parse: Order Priority Time
+gpw_wse_orderbook_xdp_v6_8.order_priority_time.parse = TvbRange.uint
 
 -- Display: Order Priority Time
 gpw_wse_orderbook_xdp_v6_8.order_priority_time.display = function(value)
@@ -569,7 +614,7 @@ end
 gpw_wse_orderbook_xdp_v6_8.order_priority_time.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderbook_xdp_v6_8.order_priority_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderbook_xdp_v6_8.order_priority_time.parse(range)
   local display = gpw_wse_orderbook_xdp_v6_8.order_priority_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderbook_xdp_v6_8.fields.order_priority_time, range, value, display)
@@ -635,6 +680,9 @@ gpw_wse_orderbook_xdp_v6_8.packet_length = {}
 -- Size: Packet Length
 gpw_wse_orderbook_xdp_v6_8.packet_length.size = 2
 
+-- Parse: Packet Length
+gpw_wse_orderbook_xdp_v6_8.packet_length.parse = TvbRange.uint
+
 -- Display: Packet Length
 gpw_wse_orderbook_xdp_v6_8.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -644,7 +692,7 @@ end
 gpw_wse_orderbook_xdp_v6_8.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderbook_xdp_v6_8.packet_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderbook_xdp_v6_8.packet_length.parse(range)
   local display = gpw_wse_orderbook_xdp_v6_8.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderbook_xdp_v6_8.fields.packet_length, range, value, display)
@@ -658,6 +706,9 @@ gpw_wse_orderbook_xdp_v6_8.packet_sequence_number = {}
 -- Size: Packet Sequence Number
 gpw_wse_orderbook_xdp_v6_8.packet_sequence_number.size = 4
 
+-- Parse: Packet Sequence Number
+gpw_wse_orderbook_xdp_v6_8.packet_sequence_number.parse = TvbRange.uint
+
 -- Display: Packet Sequence Number
 gpw_wse_orderbook_xdp_v6_8.packet_sequence_number.display = function(value)
   return "Packet Sequence Number: "..value
@@ -667,7 +718,7 @@ end
 gpw_wse_orderbook_xdp_v6_8.packet_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderbook_xdp_v6_8.packet_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderbook_xdp_v6_8.packet_sequence_number.parse(range)
   local display = gpw_wse_orderbook_xdp_v6_8.packet_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderbook_xdp_v6_8.fields.packet_sequence_number, range, value, display)
@@ -680,6 +731,9 @@ gpw_wse_orderbook_xdp_v6_8.packet_type = {}
 
 -- Size: Packet Type
 gpw_wse_orderbook_xdp_v6_8.packet_type.size = 2
+
+-- Parse: Packet Type
+gpw_wse_orderbook_xdp_v6_8.packet_type.parse = TvbRange.uint
 
 -- Display: Packet Type
 gpw_wse_orderbook_xdp_v6_8.packet_type.labels = {
@@ -694,7 +748,7 @@ end
 gpw_wse_orderbook_xdp_v6_8.packet_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderbook_xdp_v6_8.packet_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderbook_xdp_v6_8.packet_type.parse(range)
   local display = gpw_wse_orderbook_xdp_v6_8.packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderbook_xdp_v6_8.fields.packet_type, range, value, display)
@@ -708,6 +762,9 @@ gpw_wse_orderbook_xdp_v6_8.price = {}
 -- Size: Price
 gpw_wse_orderbook_xdp_v6_8.price.size = 4
 
+-- Parse: Price
+gpw_wse_orderbook_xdp_v6_8.price.parse = TvbRange.uint
+
 -- Display: Price
 gpw_wse_orderbook_xdp_v6_8.price.display = function(value)
   return "Price: "..value
@@ -717,7 +774,7 @@ end
 gpw_wse_orderbook_xdp_v6_8.price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderbook_xdp_v6_8.price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderbook_xdp_v6_8.price.parse(range)
   local display = gpw_wse_orderbook_xdp_v6_8.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderbook_xdp_v6_8.fields.price, range, value, display)
@@ -731,6 +788,9 @@ gpw_wse_orderbook_xdp_v6_8.price_scale_code = {}
 -- Size: Price Scale Code
 gpw_wse_orderbook_xdp_v6_8.price_scale_code.size = 1
 
+-- Parse: Price Scale Code
+gpw_wse_orderbook_xdp_v6_8.price_scale_code.parse = TvbRange.uint
+
 -- Display: Price Scale Code
 gpw_wse_orderbook_xdp_v6_8.price_scale_code.display = function(value)
   return "Price Scale Code: "..value
@@ -740,7 +800,7 @@ end
 gpw_wse_orderbook_xdp_v6_8.price_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderbook_xdp_v6_8.price_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderbook_xdp_v6_8.price_scale_code.parse(range)
   local display = gpw_wse_orderbook_xdp_v6_8.price_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderbook_xdp_v6_8.fields.price_scale_code, range, value, display)
@@ -754,6 +814,9 @@ gpw_wse_orderbook_xdp_v6_8.reserved_1 = {}
 -- Size: Reserved 1
 gpw_wse_orderbook_xdp_v6_8.reserved_1.size = 1
 
+-- Parse: Reserved 1
+gpw_wse_orderbook_xdp_v6_8.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 gpw_wse_orderbook_xdp_v6_8.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -763,7 +826,7 @@ end
 gpw_wse_orderbook_xdp_v6_8.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderbook_xdp_v6_8.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = gpw_wse_orderbook_xdp_v6_8.reserved_1.parse(range):tohex(false, " ")
   local display = gpw_wse_orderbook_xdp_v6_8.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderbook_xdp_v6_8.fields.reserved_1, range, range:raw(), display)
@@ -776,6 +839,9 @@ gpw_wse_orderbook_xdp_v6_8.retransmission_indicator = {}
 
 -- Size: Retransmission Indicator
 gpw_wse_orderbook_xdp_v6_8.retransmission_indicator.size = 1
+
+-- Parse: Retransmission Indicator
+gpw_wse_orderbook_xdp_v6_8.retransmission_indicator.parse = TvbRange.string
 
 -- Display: Retransmission Indicator
 gpw_wse_orderbook_xdp_v6_8.retransmission_indicator.labels = {
@@ -791,7 +857,7 @@ end
 gpw_wse_orderbook_xdp_v6_8.retransmission_indicator.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderbook_xdp_v6_8.retransmission_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_orderbook_xdp_v6_8.retransmission_indicator.parse(range)
   local display = gpw_wse_orderbook_xdp_v6_8.retransmission_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderbook_xdp_v6_8.fields.retransmission_indicator, range, value, display)
@@ -805,6 +871,9 @@ gpw_wse_orderbook_xdp_v6_8.send_time = {}
 -- Size: Send Time
 gpw_wse_orderbook_xdp_v6_8.send_time.size = 4
 
+-- Parse: Send Time
+gpw_wse_orderbook_xdp_v6_8.send_time.parse = TvbRange.uint
+
 -- Display: Send Time
 gpw_wse_orderbook_xdp_v6_8.send_time.display = function(value)
   return "Send Time: "..value
@@ -814,7 +883,7 @@ end
 gpw_wse_orderbook_xdp_v6_8.send_time.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderbook_xdp_v6_8.send_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderbook_xdp_v6_8.send_time.parse(range)
   local display = gpw_wse_orderbook_xdp_v6_8.send_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderbook_xdp_v6_8.fields.send_time, range, value, display)
@@ -828,6 +897,9 @@ gpw_wse_orderbook_xdp_v6_8.service_id = {}
 -- Size: Service Id
 gpw_wse_orderbook_xdp_v6_8.service_id.size = 2
 
+-- Parse: Service Id
+gpw_wse_orderbook_xdp_v6_8.service_id.parse = TvbRange.uint
+
 -- Display: Service Id
 gpw_wse_orderbook_xdp_v6_8.service_id.display = function(value)
   return "Service Id: "..value
@@ -837,7 +909,7 @@ end
 gpw_wse_orderbook_xdp_v6_8.service_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderbook_xdp_v6_8.service_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderbook_xdp_v6_8.service_id.parse(range)
   local display = gpw_wse_orderbook_xdp_v6_8.service_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderbook_xdp_v6_8.fields.service_id, range, value, display)
@@ -893,6 +965,9 @@ gpw_wse_orderbook_xdp_v6_8.source_seq_num = {}
 -- Size: Source Seq Num
 gpw_wse_orderbook_xdp_v6_8.source_seq_num.size = 4
 
+-- Parse: Source Seq Num
+gpw_wse_orderbook_xdp_v6_8.source_seq_num.parse = TvbRange.uint
+
 -- Display: Source Seq Num
 gpw_wse_orderbook_xdp_v6_8.source_seq_num.display = function(value)
   return "Source Seq Num: "..value
@@ -902,7 +977,7 @@ end
 gpw_wse_orderbook_xdp_v6_8.source_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderbook_xdp_v6_8.source_seq_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderbook_xdp_v6_8.source_seq_num.parse(range)
   local display = gpw_wse_orderbook_xdp_v6_8.source_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderbook_xdp_v6_8.fields.source_seq_num, range, value, display)
@@ -915,6 +990,9 @@ gpw_wse_orderbook_xdp_v6_8.source_time = {}
 
 -- Size: Source Time
 gpw_wse_orderbook_xdp_v6_8.source_time.size = 4
+
+-- Parse: Source Time
+gpw_wse_orderbook_xdp_v6_8.source_time.parse = TvbRange.uint
 
 -- Display: Source Time
 gpw_wse_orderbook_xdp_v6_8.source_time.display = function(value, buffer, offset, packet, parent)
@@ -949,7 +1027,7 @@ end
 gpw_wse_orderbook_xdp_v6_8.source_time.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderbook_xdp_v6_8.source_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderbook_xdp_v6_8.source_time.parse(range)
   local display = gpw_wse_orderbook_xdp_v6_8.source_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderbook_xdp_v6_8.fields.source_time, range, value, display)
@@ -963,6 +1041,9 @@ gpw_wse_orderbook_xdp_v6_8.source_time_micro_secs = {}
 -- Size: Source Time Micro Secs
 gpw_wse_orderbook_xdp_v6_8.source_time_micro_secs.size = 2
 
+-- Parse: Source Time Micro Secs
+gpw_wse_orderbook_xdp_v6_8.source_time_micro_secs.parse = TvbRange.uint
+
 -- Display: Source Time Micro Secs
 gpw_wse_orderbook_xdp_v6_8.source_time_micro_secs.display = function(value)
   return "Source Time Micro Secs: "..value
@@ -972,7 +1053,7 @@ end
 gpw_wse_orderbook_xdp_v6_8.source_time_micro_secs.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderbook_xdp_v6_8.source_time_micro_secs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderbook_xdp_v6_8.source_time_micro_secs.parse(range)
   local display = gpw_wse_orderbook_xdp_v6_8.source_time_micro_secs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderbook_xdp_v6_8.fields.source_time_micro_secs, range, value, display)
@@ -986,6 +1067,9 @@ gpw_wse_orderbook_xdp_v6_8.symbol_index = {}
 -- Size: Symbol Index
 gpw_wse_orderbook_xdp_v6_8.symbol_index.size = 4
 
+-- Parse: Symbol Index
+gpw_wse_orderbook_xdp_v6_8.symbol_index.parse = TvbRange.uint
+
 -- Display: Symbol Index
 gpw_wse_orderbook_xdp_v6_8.symbol_index.display = function(value)
   return "Symbol Index: "..value
@@ -995,7 +1079,7 @@ end
 gpw_wse_orderbook_xdp_v6_8.symbol_index.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderbook_xdp_v6_8.symbol_index.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderbook_xdp_v6_8.symbol_index.parse(range)
   local display = gpw_wse_orderbook_xdp_v6_8.symbol_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderbook_xdp_v6_8.fields.symbol_index, range, value, display)
@@ -1008,6 +1092,9 @@ gpw_wse_orderbook_xdp_v6_8.system_id = {}
 
 -- Size: System Id
 gpw_wse_orderbook_xdp_v6_8.system_id.size = 4
+
+-- Parse: System Id
+gpw_wse_orderbook_xdp_v6_8.system_id.parse = TvbRange.uint
 
 -- Display: System Id
 gpw_wse_orderbook_xdp_v6_8.system_id.labels = {
@@ -1024,7 +1111,7 @@ end
 gpw_wse_orderbook_xdp_v6_8.system_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderbook_xdp_v6_8.system_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderbook_xdp_v6_8.system_id.parse(range)
   local display = gpw_wse_orderbook_xdp_v6_8.system_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderbook_xdp_v6_8.fields.system_id, range, value, display)
@@ -1038,6 +1125,9 @@ gpw_wse_orderbook_xdp_v6_8.volume = {}
 -- Size: Volume
 gpw_wse_orderbook_xdp_v6_8.volume.size = 4
 
+-- Parse: Volume
+gpw_wse_orderbook_xdp_v6_8.volume.parse = TvbRange.uint
+
 -- Display: Volume
 gpw_wse_orderbook_xdp_v6_8.volume.display = function(value)
   return "Volume: "..value
@@ -1047,7 +1137,7 @@ end
 gpw_wse_orderbook_xdp_v6_8.volume.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderbook_xdp_v6_8.volume.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderbook_xdp_v6_8.volume.parse(range)
   local display = gpw_wse_orderbook_xdp_v6_8.volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderbook_xdp_v6_8.fields.volume, range, value, display)

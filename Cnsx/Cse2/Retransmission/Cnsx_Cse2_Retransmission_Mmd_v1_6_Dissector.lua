@@ -119,9 +119,9 @@ omi_cnsx_cse2_retransmission_mmd_v1_6.fields.timestamp = ProtoField.new("Timesta
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_cnsx_cse2_retransmission_mmd_v1_6.experts.undecoded = ProtoExpert.new("omi.cnsx.cse2.retransmission.mmd.v1.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cnsx_cse2_retransmission_mmd_v1_6.experts.trailing_bytes = ProtoExpert.new("omi.cnsx.cse2.retransmission.mmd.v1.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_cnsx_cse2_retransmission_mmd_v1_6.experts.block_length_too_small = ProtoExpert.new("omi.cnsx.cse2.retransmission.mmd.v1.6.blocklengthtoosmall", "Block Length too small to reach the end of its Block Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cnsx_cse2_retransmission_mmd_v1_6.experts.undecoded = ProtoExpert.new("cnsx.cse2.retransmission.mmd.v1.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cnsx_cse2_retransmission_mmd_v1_6.experts.trailing_bytes = ProtoExpert.new("cnsx.cse2.retransmission.mmd.v1.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_cnsx_cse2_retransmission_mmd_v1_6.experts.block_length_too_small = ProtoExpert.new("cnsx.cse2.retransmission.mmd.v1.6.blocklengthtoosmall", "Block Length too small to reach the end of its Block Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Cnsx Cse2 Retransmission Mmd 1.6 Formatting
@@ -245,6 +245,9 @@ cnsx_cse2_retransmission_mmd_v1_6.anonymous_setting = {}
 -- Size: Anonymous Setting
 cnsx_cse2_retransmission_mmd_v1_6.anonymous_setting.size = 1
 
+-- Parse: Anonymous Setting
+cnsx_cse2_retransmission_mmd_v1_6.anonymous_setting.parse = TvbRange.string
+
 -- Display: Anonymous Setting
 cnsx_cse2_retransmission_mmd_v1_6.anonymous_setting.labels = {
   ["Y"] = "Anonymous Setting: Anonymous Enabled (Y)",
@@ -259,7 +262,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.anonymous_setting.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.anonymous_setting.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.anonymous_setting.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.anonymous_setting.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.anonymous_setting, range, value, display)
@@ -272,6 +275,9 @@ cnsx_cse2_retransmission_mmd_v1_6.best_bid = {}
 
 -- Size: Best Bid
 cnsx_cse2_retransmission_mmd_v1_6.best_bid.size = 4
+
+-- Parse: Best Bid
+cnsx_cse2_retransmission_mmd_v1_6.best_bid.parse = TvbRange.uint
 
 -- Display: Best Bid
 cnsx_cse2_retransmission_mmd_v1_6.best_bid.display = function(value)
@@ -287,7 +293,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.best_bid.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.best_bid.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = cnsx_cse2_retransmission_mmd_v1_6.best_bid.parse(range)
   local value = cnsx_cse2_retransmission_mmd_v1_6.best_bid.translate(raw)
   local display = cnsx_cse2_retransmission_mmd_v1_6.best_bid.display(value, buffer, offset, packet, parent)
 
@@ -302,6 +308,9 @@ cnsx_cse2_retransmission_mmd_v1_6.best_bid_size = {}
 -- Size: Best Bid Size
 cnsx_cse2_retransmission_mmd_v1_6.best_bid_size.size = 4
 
+-- Parse: Best Bid Size
+cnsx_cse2_retransmission_mmd_v1_6.best_bid_size.parse = TvbRange.uint
+
 -- Display: Best Bid Size
 cnsx_cse2_retransmission_mmd_v1_6.best_bid_size.display = function(value)
   return "Best Bid Size: "..value
@@ -311,7 +320,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.best_bid_size.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.best_bid_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.best_bid_size.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.best_bid_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.best_bid_size, range, value, display)
@@ -324,6 +333,9 @@ cnsx_cse2_retransmission_mmd_v1_6.best_offer = {}
 
 -- Size: Best Offer
 cnsx_cse2_retransmission_mmd_v1_6.best_offer.size = 4
+
+-- Parse: Best Offer
+cnsx_cse2_retransmission_mmd_v1_6.best_offer.parse = TvbRange.uint
 
 -- Display: Best Offer
 cnsx_cse2_retransmission_mmd_v1_6.best_offer.display = function(value)
@@ -339,7 +351,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.best_offer.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.best_offer.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = cnsx_cse2_retransmission_mmd_v1_6.best_offer.parse(range)
   local value = cnsx_cse2_retransmission_mmd_v1_6.best_offer.translate(raw)
   local display = cnsx_cse2_retransmission_mmd_v1_6.best_offer.display(value, buffer, offset, packet, parent)
 
@@ -354,6 +366,9 @@ cnsx_cse2_retransmission_mmd_v1_6.best_offer_size = {}
 -- Size: Best Offer Size
 cnsx_cse2_retransmission_mmd_v1_6.best_offer_size.size = 4
 
+-- Parse: Best Offer Size
+cnsx_cse2_retransmission_mmd_v1_6.best_offer_size.parse = TvbRange.uint
+
 -- Display: Best Offer Size
 cnsx_cse2_retransmission_mmd_v1_6.best_offer_size.display = function(value)
   return "Best Offer Size: "..value
@@ -363,7 +378,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.best_offer_size.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.best_offer_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.best_offer_size.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.best_offer_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.best_offer_size, range, value, display)
@@ -377,6 +392,9 @@ cnsx_cse2_retransmission_mmd_v1_6.block_length = {}
 -- Size: Block Length
 cnsx_cse2_retransmission_mmd_v1_6.block_length.size = 2
 
+-- Parse: Block Length
+cnsx_cse2_retransmission_mmd_v1_6.block_length.parse = TvbRange.uint
+
 -- Display: Block Length
 cnsx_cse2_retransmission_mmd_v1_6.block_length.display = function(value)
   return "Block Length: "..value
@@ -386,7 +404,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.block_length.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.block_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.block_length.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.block_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.block_length, range, value, display)
@@ -400,6 +418,9 @@ cnsx_cse2_retransmission_mmd_v1_6.block_number_of_messages = {}
 -- Size: Block Number Of Messages
 cnsx_cse2_retransmission_mmd_v1_6.block_number_of_messages.size = 1
 
+-- Parse: Block Number Of Messages
+cnsx_cse2_retransmission_mmd_v1_6.block_number_of_messages.parse = TvbRange.uint
+
 -- Display: Block Number Of Messages
 cnsx_cse2_retransmission_mmd_v1_6.block_number_of_messages.display = function(value)
   return "Block Number Of Messages: "..value
@@ -409,7 +430,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.block_number_of_messages.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.block_number_of_messages.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.block_number_of_messages.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.block_number_of_messages.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.block_number_of_messages, range, value, display)
@@ -423,6 +444,9 @@ cnsx_cse2_retransmission_mmd_v1_6.block_start_sequence = {}
 -- Size: Block Start Sequence
 cnsx_cse2_retransmission_mmd_v1_6.block_start_sequence.size = 4
 
+-- Parse: Block Start Sequence
+cnsx_cse2_retransmission_mmd_v1_6.block_start_sequence.parse = TvbRange.uint
+
 -- Display: Block Start Sequence
 cnsx_cse2_retransmission_mmd_v1_6.block_start_sequence.display = function(value)
   return "Block Start Sequence: "..value
@@ -432,7 +456,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.block_start_sequence.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.block_start_sequence.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.block_start_sequence.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.block_start_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.block_start_sequence, range, value, display)
@@ -445,6 +469,9 @@ cnsx_cse2_retransmission_mmd_v1_6.ccp_session_trade = {}
 
 -- Size: Ccp Session Trade
 cnsx_cse2_retransmission_mmd_v1_6.ccp_session_trade.size = 1
+
+-- Parse: Ccp Session Trade
+cnsx_cse2_retransmission_mmd_v1_6.ccp_session_trade.parse = TvbRange.string
 
 -- Display: Ccp Session Trade
 cnsx_cse2_retransmission_mmd_v1_6.ccp_session_trade.labels = {
@@ -460,7 +487,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.ccp_session_trade.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.ccp_session_trade.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.ccp_session_trade.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.ccp_session_trade.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.ccp_session_trade, range, value, display)
@@ -474,6 +501,9 @@ cnsx_cse2_retransmission_mmd_v1_6.client_identifier = {}
 -- Size: Client Identifier
 cnsx_cse2_retransmission_mmd_v1_6.client_identifier.size = 4
 
+-- Parse: Client Identifier
+cnsx_cse2_retransmission_mmd_v1_6.client_identifier.parse = TvbRange.uint
+
 -- Display: Client Identifier
 cnsx_cse2_retransmission_mmd_v1_6.client_identifier.display = function(value)
   return "Client Identifier: "..value
@@ -483,7 +513,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.client_identifier.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.client_identifier.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.client_identifier.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.client_identifier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.client_identifier, range, value, display)
@@ -519,6 +549,9 @@ cnsx_cse2_retransmission_mmd_v1_6.cross_type = {}
 
 -- Size: Cross Type
 cnsx_cse2_retransmission_mmd_v1_6.cross_type.size = 1
+
+-- Parse: Cross Type
+cnsx_cse2_retransmission_mmd_v1_6.cross_type.parse = TvbRange.string
 
 -- Display: Cross Type
 cnsx_cse2_retransmission_mmd_v1_6.cross_type.display = function(value)
@@ -557,7 +590,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.cross_type.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.cross_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.cross_type.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.cross_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.cross_type, range, value, display)
@@ -617,6 +650,9 @@ cnsx_cse2_retransmission_mmd_v1_6.event_code = {}
 -- Size: Event Code
 cnsx_cse2_retransmission_mmd_v1_6.event_code.size = 1
 
+-- Parse: Event Code
+cnsx_cse2_retransmission_mmd_v1_6.event_code.parse = TvbRange.string
+
 -- Display: Event Code
 cnsx_cse2_retransmission_mmd_v1_6.event_code.labels = {
   ["O"] = "Event Code: Start Of Messages The First Message Is Sent (O)",
@@ -637,7 +673,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.event_code.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.event_code.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.event_code, range, value, display)
@@ -651,11 +687,14 @@ cnsx_cse2_retransmission_mmd_v1_6.exchange_timestamp = {}
 -- Size: Exchange Timestamp
 cnsx_cse2_retransmission_mmd_v1_6.exchange_timestamp.size = 8
 
+-- Parse: Exchange Timestamp
+cnsx_cse2_retransmission_mmd_v1_6.exchange_timestamp.parse = TvbRange.uint64
+
 -- Dissect: Exchange Timestamp
 cnsx_cse2_retransmission_mmd_v1_6.exchange_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.exchange_timestamp.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.exchange_timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cnsx_cse2_retransmission_mmd_v1_6.fields.exchange_timestamp
@@ -674,6 +713,9 @@ cnsx_cse2_retransmission_mmd_v1_6.executed_quantity = {}
 -- Size: Executed Quantity
 cnsx_cse2_retransmission_mmd_v1_6.executed_quantity.size = 4
 
+-- Parse: Executed Quantity
+cnsx_cse2_retransmission_mmd_v1_6.executed_quantity.parse = TvbRange.uint
+
 -- Display: Executed Quantity
 cnsx_cse2_retransmission_mmd_v1_6.executed_quantity.display = function(value)
   return "Executed Quantity: "..value
@@ -683,7 +725,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.executed_quantity.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.executed_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.executed_quantity.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.executed_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.executed_quantity, range, value, display)
@@ -696,6 +738,9 @@ cnsx_cse2_retransmission_mmd_v1_6.execution_price = {}
 
 -- Size: Execution Price
 cnsx_cse2_retransmission_mmd_v1_6.execution_price.size = 4
+
+-- Parse: Execution Price
+cnsx_cse2_retransmission_mmd_v1_6.execution_price.parse = TvbRange.uint
 
 -- Display: Execution Price
 cnsx_cse2_retransmission_mmd_v1_6.execution_price.display = function(value)
@@ -711,7 +756,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.execution_price.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.execution_price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = cnsx_cse2_retransmission_mmd_v1_6.execution_price.parse(range)
   local value = cnsx_cse2_retransmission_mmd_v1_6.execution_price.translate(raw)
   local display = cnsx_cse2_retransmission_mmd_v1_6.execution_price.display(value, buffer, offset, packet, parent)
 
@@ -725,6 +770,9 @@ cnsx_cse2_retransmission_mmd_v1_6.expiry = {}
 
 -- Size: Expiry
 cnsx_cse2_retransmission_mmd_v1_6.expiry.size = 8
+
+-- Parse: Expiry
+cnsx_cse2_retransmission_mmd_v1_6.expiry.parse = TvbRange.uint64
 
 -- Display: Expiry
 cnsx_cse2_retransmission_mmd_v1_6.expiry.display = function(value)
@@ -744,7 +792,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.expiry.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.expiry.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.expiry.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.expiry.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.expiry, range, value, display)
@@ -804,6 +852,9 @@ cnsx_cse2_retransmission_mmd_v1_6.gmf_setting = {}
 -- Size: Gmf Setting
 cnsx_cse2_retransmission_mmd_v1_6.gmf_setting.size = 1
 
+-- Parse: Gmf Setting
+cnsx_cse2_retransmission_mmd_v1_6.gmf_setting.parse = TvbRange.string
+
 -- Display: Gmf Setting
 cnsx_cse2_retransmission_mmd_v1_6.gmf_setting.labels = {
   ["Y"] = "Gmf Setting: Gmf Enabled (Y)",
@@ -818,7 +869,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.gmf_setting.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.gmf_setting.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.gmf_setting.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.gmf_setting.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.gmf_setting, range, value, display)
@@ -832,6 +883,9 @@ cnsx_cse2_retransmission_mmd_v1_6.gmf_volume = {}
 -- Size: Gmf Volume
 cnsx_cse2_retransmission_mmd_v1_6.gmf_volume.size = 8
 
+-- Parse: Gmf Volume
+cnsx_cse2_retransmission_mmd_v1_6.gmf_volume.parse = TvbRange.uint64
+
 -- Display: Gmf Volume
 cnsx_cse2_retransmission_mmd_v1_6.gmf_volume.display = function(value)
   return "Gmf Volume: "..value
@@ -841,7 +895,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.gmf_volume.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.gmf_volume.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.gmf_volume.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.gmf_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.gmf_volume, range, value, display)
@@ -855,6 +909,9 @@ cnsx_cse2_retransmission_mmd_v1_6.group = {}
 -- Size: Group
 cnsx_cse2_retransmission_mmd_v1_6.group.size = 8
 
+-- Parse: Group
+cnsx_cse2_retransmission_mmd_v1_6.group.parse = TvbRange.uint64
+
 -- Display: Group
 cnsx_cse2_retransmission_mmd_v1_6.group.display = function(value)
   return "Group: "..value
@@ -864,7 +921,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.group.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.group.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.group.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.group, range, value, display)
@@ -877,6 +934,9 @@ cnsx_cse2_retransmission_mmd_v1_6.listing = {}
 
 -- Size: Listing
 cnsx_cse2_retransmission_mmd_v1_6.listing.size = 8
+
+-- Parse: Listing
+cnsx_cse2_retransmission_mmd_v1_6.listing.parse = TvbRange.uint64
 
 -- Display: Listing
 cnsx_cse2_retransmission_mmd_v1_6.listing.display = function(value)
@@ -896,7 +956,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.listing.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.listing.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.listing.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.listing.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.listing, range, value, display)
@@ -909,6 +969,9 @@ cnsx_cse2_retransmission_mmd_v1_6.listing_market = {}
 
 -- Size: Listing Market
 cnsx_cse2_retransmission_mmd_v1_6.listing_market.size = 1
+
+-- Parse: Listing Market
+cnsx_cse2_retransmission_mmd_v1_6.listing_market.parse = TvbRange.string
 
 -- Display: Listing Market
 cnsx_cse2_retransmission_mmd_v1_6.listing_market.labels = {
@@ -927,7 +990,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.listing_market.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.listing_market.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.listing_market.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.listing_market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.listing_market, range, value, display)
@@ -940,6 +1003,9 @@ cnsx_cse2_retransmission_mmd_v1_6.listing_tier = {}
 
 -- Size: Listing Tier
 cnsx_cse2_retransmission_mmd_v1_6.listing_tier.size = 1
+
+-- Parse: Listing Tier
+cnsx_cse2_retransmission_mmd_v1_6.listing_tier.parse = TvbRange.uint
 
 -- Display: Listing Tier
 cnsx_cse2_retransmission_mmd_v1_6.listing_tier.labels = {
@@ -956,7 +1022,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.listing_tier.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.listing_tier.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.listing_tier.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.listing_tier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.listing_tier, range, value, display)
@@ -969,6 +1035,9 @@ cnsx_cse2_retransmission_mmd_v1_6.login_status = {}
 
 -- Size: Login Status
 cnsx_cse2_retransmission_mmd_v1_6.login_status.size = 1
+
+-- Parse: Login Status
+cnsx_cse2_retransmission_mmd_v1_6.login_status.parse = TvbRange.string
 
 -- Display: Login Status
 cnsx_cse2_retransmission_mmd_v1_6.login_status.labels = {
@@ -983,7 +1052,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.login_status.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.login_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.login_status.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.login_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.login_status, range, value, display)
@@ -997,6 +1066,9 @@ cnsx_cse2_retransmission_mmd_v1_6.lot_size = {}
 -- Size: Lot Size
 cnsx_cse2_retransmission_mmd_v1_6.lot_size.size = 4
 
+-- Parse: Lot Size
+cnsx_cse2_retransmission_mmd_v1_6.lot_size.parse = TvbRange.uint
+
 -- Display: Lot Size
 cnsx_cse2_retransmission_mmd_v1_6.lot_size.display = function(value)
   return "Lot Size: "..value
@@ -1006,7 +1078,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.lot_size.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.lot_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.lot_size.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.lot_size, range, value, display)
@@ -1112,6 +1184,9 @@ cnsx_cse2_retransmission_mmd_v1_6.message_type = {}
 -- Size: Message Type
 cnsx_cse2_retransmission_mmd_v1_6.message_type.size = 1
 
+-- Parse: Message Type
+cnsx_cse2_retransmission_mmd_v1_6.message_type.parse = TvbRange.string
+
 -- Display: Message Type
 cnsx_cse2_retransmission_mmd_v1_6.message_type.labels = {
   ["T"] = "Message Type: Time Message (T)",
@@ -1146,7 +1221,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.message_type.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.message_type.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.message_type, range, value, display)
@@ -1160,6 +1235,9 @@ cnsx_cse2_retransmission_mmd_v1_6.millisecond = {}
 -- Size: Millisecond
 cnsx_cse2_retransmission_mmd_v1_6.millisecond.size = 2
 
+-- Parse: Millisecond
+cnsx_cse2_retransmission_mmd_v1_6.millisecond.parse = TvbRange.uint
+
 -- Display: Millisecond
 cnsx_cse2_retransmission_mmd_v1_6.millisecond.display = function(value)
   return "Millisecond: "..value
@@ -1169,7 +1247,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.millisecond.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.millisecond.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.millisecond.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.millisecond.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.millisecond, range, value, display)
@@ -1182,6 +1260,9 @@ cnsx_cse2_retransmission_mmd_v1_6.moc_eligible = {}
 
 -- Size: Moc Eligible
 cnsx_cse2_retransmission_mmd_v1_6.moc_eligible.size = 1
+
+-- Parse: Moc Eligible
+cnsx_cse2_retransmission_mmd_v1_6.moc_eligible.parse = TvbRange.string
 
 -- Display: Moc Eligible
 cnsx_cse2_retransmission_mmd_v1_6.moc_eligible.labels = {
@@ -1196,7 +1277,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.moc_eligible.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.moc_eligible.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.moc_eligible.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.moc_eligible.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.moc_eligible, range, value, display)
@@ -1209,6 +1290,9 @@ cnsx_cse2_retransmission_mmd_v1_6.moc_trade_marker = {}
 
 -- Size: Moc Trade Marker
 cnsx_cse2_retransmission_mmd_v1_6.moc_trade_marker.size = 1
+
+-- Parse: Moc Trade Marker
+cnsx_cse2_retransmission_mmd_v1_6.moc_trade_marker.parse = TvbRange.string
 
 -- Display: Moc Trade Marker
 cnsx_cse2_retransmission_mmd_v1_6.moc_trade_marker.labels = {
@@ -1224,7 +1308,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.moc_trade_marker.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.moc_trade_marker.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.moc_trade_marker.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.moc_trade_marker.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.moc_trade_marker, range, value, display)
@@ -1238,6 +1322,9 @@ cnsx_cse2_retransmission_mmd_v1_6.number_of_messages = {}
 -- Size: Number Of Messages
 cnsx_cse2_retransmission_mmd_v1_6.number_of_messages.size = 4
 
+-- Parse: Number Of Messages
+cnsx_cse2_retransmission_mmd_v1_6.number_of_messages.parse = TvbRange.uint
+
 -- Display: Number Of Messages
 cnsx_cse2_retransmission_mmd_v1_6.number_of_messages.display = function(value)
   return "Number Of Messages: "..value
@@ -1247,7 +1334,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.number_of_messages.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.number_of_messages.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.number_of_messages.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.number_of_messages.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.number_of_messages, range, value, display)
@@ -1260,6 +1347,9 @@ cnsx_cse2_retransmission_mmd_v1_6.odd_lot_flag = {}
 
 -- Size: Odd Lot Flag
 cnsx_cse2_retransmission_mmd_v1_6.odd_lot_flag.size = 1
+
+-- Parse: Odd Lot Flag
+cnsx_cse2_retransmission_mmd_v1_6.odd_lot_flag.parse = TvbRange.string
 
 -- Display: Odd Lot Flag
 cnsx_cse2_retransmission_mmd_v1_6.odd_lot_flag.labels = {
@@ -1275,7 +1365,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.odd_lot_flag.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.odd_lot_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.odd_lot_flag.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.odd_lot_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.odd_lot_flag, range, value, display)
@@ -1288,6 +1378,9 @@ cnsx_cse2_retransmission_mmd_v1_6.opening_trade = {}
 
 -- Size: Opening Trade
 cnsx_cse2_retransmission_mmd_v1_6.opening_trade.size = 1
+
+-- Parse: Opening Trade
+cnsx_cse2_retransmission_mmd_v1_6.opening_trade.parse = TvbRange.string
 
 -- Display: Opening Trade
 cnsx_cse2_retransmission_mmd_v1_6.opening_trade.labels = {
@@ -1303,7 +1396,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.opening_trade.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.opening_trade.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.opening_trade.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.opening_trade.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.opening_trade, range, value, display)
@@ -1340,6 +1433,9 @@ cnsx_cse2_retransmission_mmd_v1_6.order_verb = {}
 -- Size: Order Verb
 cnsx_cse2_retransmission_mmd_v1_6.order_verb.size = 1
 
+-- Parse: Order Verb
+cnsx_cse2_retransmission_mmd_v1_6.order_verb.parse = TvbRange.string
+
 -- Display: Order Verb
 cnsx_cse2_retransmission_mmd_v1_6.order_verb.labels = {
   ["B"] = "Order Verb: Buy (B)",
@@ -1354,7 +1450,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.order_verb.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.order_verb.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.order_verb.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.order_verb.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.order_verb, range, value, display)
@@ -1391,6 +1487,9 @@ cnsx_cse2_retransmission_mmd_v1_6.previous_closing_price = {}
 -- Size: Previous Closing Price
 cnsx_cse2_retransmission_mmd_v1_6.previous_closing_price.size = 4
 
+-- Parse: Previous Closing Price
+cnsx_cse2_retransmission_mmd_v1_6.previous_closing_price.parse = TvbRange.uint
+
 -- Display: Previous Closing Price
 cnsx_cse2_retransmission_mmd_v1_6.previous_closing_price.display = function(value)
   return "Previous Closing Price: "..value
@@ -1405,7 +1504,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.previous_closing_price.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.previous_closing_price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = cnsx_cse2_retransmission_mmd_v1_6.previous_closing_price.parse(range)
   local value = cnsx_cse2_retransmission_mmd_v1_6.previous_closing_price.translate(raw)
   local display = cnsx_cse2_retransmission_mmd_v1_6.previous_closing_price.display(value, buffer, offset, packet, parent)
 
@@ -1419,6 +1518,9 @@ cnsx_cse2_retransmission_mmd_v1_6.price = {}
 
 -- Size: Price
 cnsx_cse2_retransmission_mmd_v1_6.price.size = 4
+
+-- Parse: Price
+cnsx_cse2_retransmission_mmd_v1_6.price.parse = TvbRange.uint
 
 -- Display: Price
 cnsx_cse2_retransmission_mmd_v1_6.price.display = function(value)
@@ -1434,7 +1536,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.price.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = cnsx_cse2_retransmission_mmd_v1_6.price.parse(range)
   local value = cnsx_cse2_retransmission_mmd_v1_6.price.translate(raw)
   local display = cnsx_cse2_retransmission_mmd_v1_6.price.display(value, buffer, offset, packet, parent)
 
@@ -1449,11 +1551,14 @@ cnsx_cse2_retransmission_mmd_v1_6.priority_timestamp = {}
 -- Size: Priority Timestamp
 cnsx_cse2_retransmission_mmd_v1_6.priority_timestamp.size = 8
 
+-- Parse: Priority Timestamp
+cnsx_cse2_retransmission_mmd_v1_6.priority_timestamp.parse = TvbRange.uint64
+
 -- Dissect: Priority Timestamp
 cnsx_cse2_retransmission_mmd_v1_6.priority_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.priority_timestamp.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.priority_timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cnsx_cse2_retransmission_mmd_v1_6.fields.priority_timestamp
@@ -1472,6 +1577,9 @@ cnsx_cse2_retransmission_mmd_v1_6.quantity = {}
 -- Size: Quantity
 cnsx_cse2_retransmission_mmd_v1_6.quantity.size = 4
 
+-- Parse: Quantity
+cnsx_cse2_retransmission_mmd_v1_6.quantity.parse = TvbRange.uint
+
 -- Display: Quantity
 cnsx_cse2_retransmission_mmd_v1_6.quantity.display = function(value)
   return "Quantity: "..value
@@ -1481,7 +1589,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.quantity.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.quantity.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.quantity, range, value, display)
@@ -1494,6 +1602,9 @@ cnsx_cse2_retransmission_mmd_v1_6.reason = {}
 
 -- Size: Reason
 cnsx_cse2_retransmission_mmd_v1_6.reason.size = 1
+
+-- Parse: Reason
+cnsx_cse2_retransmission_mmd_v1_6.reason.parse = TvbRange.string
 
 -- Display: Reason
 cnsx_cse2_retransmission_mmd_v1_6.reason.labels = {
@@ -1509,7 +1620,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.reason.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.reason.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.reason, range, value, display)
@@ -1522,6 +1633,9 @@ cnsx_cse2_retransmission_mmd_v1_6.retransmission_status = {}
 
 -- Size: Retransmission Status
 cnsx_cse2_retransmission_mmd_v1_6.retransmission_status.size = 1
+
+-- Parse: Retransmission Status
+cnsx_cse2_retransmission_mmd_v1_6.retransmission_status.parse = TvbRange.string
 
 -- Display: Retransmission Status
 cnsx_cse2_retransmission_mmd_v1_6.retransmission_status.labels = {
@@ -1537,7 +1651,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.retransmission_status.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.retransmission_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.retransmission_status.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.retransmission_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.retransmission_status, range, value, display)
@@ -1574,6 +1688,9 @@ cnsx_cse2_retransmission_mmd_v1_6.second = {}
 -- Size: Second
 cnsx_cse2_retransmission_mmd_v1_6.second.size = 4
 
+-- Parse: Second
+cnsx_cse2_retransmission_mmd_v1_6.second.parse = TvbRange.uint
+
 -- Store: Second
 cnsx_cse2_retransmission_mmd_v1_6.second.current = nil
 
@@ -1593,7 +1710,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.second.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.second.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.second.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.second.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.second, range, value, display)
@@ -1606,6 +1723,9 @@ cnsx_cse2_retransmission_mmd_v1_6.sets_the_last_price = {}
 
 -- Size: Sets The Last Price
 cnsx_cse2_retransmission_mmd_v1_6.sets_the_last_price.size = 1
+
+-- Parse: Sets The Last Price
+cnsx_cse2_retransmission_mmd_v1_6.sets_the_last_price.parse = TvbRange.string
 
 -- Display: Sets The Last Price
 cnsx_cse2_retransmission_mmd_v1_6.sets_the_last_price.labels = {
@@ -1621,7 +1741,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.sets_the_last_price.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.sets_the_last_price.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.sets_the_last_price.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.sets_the_last_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.sets_the_last_price, range, value, display)
@@ -1658,6 +1778,9 @@ cnsx_cse2_retransmission_mmd_v1_6.spin_status = {}
 -- Size: Spin Status
 cnsx_cse2_retransmission_mmd_v1_6.spin_status.size = 1
 
+-- Parse: Spin Status
+cnsx_cse2_retransmission_mmd_v1_6.spin_status.parse = TvbRange.string
+
 -- Display: Spin Status
 cnsx_cse2_retransmission_mmd_v1_6.spin_status.labels = {
   ["S"] = "Spin Status: Spin Acknowledged (S)",
@@ -1672,7 +1795,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.spin_status.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.spin_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.spin_status.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.spin_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.spin_status, range, value, display)
@@ -1686,6 +1809,9 @@ cnsx_cse2_retransmission_mmd_v1_6.start_sequence = {}
 -- Size: Start Sequence
 cnsx_cse2_retransmission_mmd_v1_6.start_sequence.size = 4
 
+-- Parse: Start Sequence
+cnsx_cse2_retransmission_mmd_v1_6.start_sequence.parse = TvbRange.uint
+
 -- Display: Start Sequence
 cnsx_cse2_retransmission_mmd_v1_6.start_sequence.display = function(value)
   return "Start Sequence: "..value
@@ -1695,7 +1821,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.start_sequence.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.start_sequence.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.start_sequence.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.start_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.start_sequence, range, value, display)
@@ -1708,6 +1834,9 @@ cnsx_cse2_retransmission_mmd_v1_6.stock_group = {}
 
 -- Size: Stock Group
 cnsx_cse2_retransmission_mmd_v1_6.stock_group.size = 8
+
+-- Parse: Stock Group
+cnsx_cse2_retransmission_mmd_v1_6.stock_group.parse = TvbRange.uint64
 
 -- Display: Stock Group
 cnsx_cse2_retransmission_mmd_v1_6.stock_group.labels = {
@@ -1723,7 +1852,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.stock_group.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.stock_group.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.stock_group.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.stock_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.stock_group, range, value, display)
@@ -1737,6 +1866,9 @@ cnsx_cse2_retransmission_mmd_v1_6.sub_length = {}
 -- Size: Sub Length
 cnsx_cse2_retransmission_mmd_v1_6.sub_length.size = 1
 
+-- Parse: Sub Length
+cnsx_cse2_retransmission_mmd_v1_6.sub_length.parse = TvbRange.uint
+
 -- Display: Sub Length
 cnsx_cse2_retransmission_mmd_v1_6.sub_length.display = function(value)
   return "Sub Length: "..value
@@ -1746,7 +1878,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.sub_length.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.sub_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.sub_length.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.sub_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.sub_length, range, value, display)
@@ -1783,6 +1915,9 @@ cnsx_cse2_retransmission_mmd_v1_6.time_offset = {}
 -- Size: Time Offset
 cnsx_cse2_retransmission_mmd_v1_6.time_offset.size = 4
 
+-- Parse: Time Offset
+cnsx_cse2_retransmission_mmd_v1_6.time_offset.parse = TvbRange.uint
+
 -- Display: Time Offset
 cnsx_cse2_retransmission_mmd_v1_6.time_offset.display = function(value)
   return "Time Offset: "..value
@@ -1792,7 +1927,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.time_offset.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.time_offset.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.time_offset.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.time_offset.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.time_offset, range, value, display)
@@ -1805,6 +1940,9 @@ cnsx_cse2_retransmission_mmd_v1_6.trade_attribute = {}
 
 -- Size: Trade Attribute
 cnsx_cse2_retransmission_mmd_v1_6.trade_attribute.size = 1
+
+-- Parse: Trade Attribute
+cnsx_cse2_retransmission_mmd_v1_6.trade_attribute.parse = TvbRange.string
 
 -- Display: Trade Attribute
 cnsx_cse2_retransmission_mmd_v1_6.trade_attribute.display = function(value)
@@ -1822,7 +1960,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.trade_attribute.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.trade_attribute.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.trade_attribute.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.trade_attribute.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.trade_attribute, range, value, display)
@@ -1835,6 +1973,9 @@ cnsx_cse2_retransmission_mmd_v1_6.trading_state = {}
 
 -- Size: Trading State
 cnsx_cse2_retransmission_mmd_v1_6.trading_state.size = 1
+
+-- Parse: Trading State
+cnsx_cse2_retransmission_mmd_v1_6.trading_state.parse = TvbRange.string
 
 -- Display: Trading State
 cnsx_cse2_retransmission_mmd_v1_6.trading_state.labels = {
@@ -1851,7 +1992,7 @@ end
 cnsx_cse2_retransmission_mmd_v1_6.trading_state.dissect = function(buffer, offset, packet, parent)
   local length = cnsx_cse2_retransmission_mmd_v1_6.trading_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cnsx_cse2_retransmission_mmd_v1_6.trading_state.parse(range)
   local display = cnsx_cse2_retransmission_mmd_v1_6.trading_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cnsx_cse2_retransmission_mmd_v1_6.fields.trading_state, range, value, display)

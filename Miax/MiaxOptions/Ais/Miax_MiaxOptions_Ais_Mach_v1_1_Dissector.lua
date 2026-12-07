@@ -118,10 +118,10 @@ omi_miax_miaxoptions_ais_mach_v1_1.fields.timestamp = ProtoField.new("Timestamp"
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_miax_miaxoptions_ais_mach_v1_1.experts.undecoded = ProtoExpert.new("omi.miax.miaxoptions.ais.mach.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_miax_miaxoptions_ais_mach_v1_1.experts.trailing_bytes = ProtoExpert.new("omi.miax.miaxoptions.ais.mach.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_miax_miaxoptions_ais_mach_v1_1.experts.packet_length_too_small = ProtoExpert.new("omi.miax.miaxoptions.ais.mach.v1.1.packetlengthtoosmall", "Packet Length too small to reach the end of its Mach Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
-omi_miax_miaxoptions_ais_mach_v1_1.experts.sesm_packet_length_too_small = ProtoExpert.new("omi.miax.miaxoptions.ais.mach.v1.1.sesmpacketlengthtoosmall", "Sesm Packet Length too small to reach the end of its Sesm Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_miaxoptions_ais_mach_v1_1.experts.undecoded = ProtoExpert.new("miax.miaxoptions.ais.mach.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_miaxoptions_ais_mach_v1_1.experts.trailing_bytes = ProtoExpert.new("miax.miaxoptions.ais.mach.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_miax_miaxoptions_ais_mach_v1_1.experts.packet_length_too_small = ProtoExpert.new("miax.miaxoptions.ais.mach.v1.1.packetlengthtoosmall", "Packet Length too small to reach the end of its Mach Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_miaxoptions_ais_mach_v1_1.experts.sesm_packet_length_too_small = ProtoExpert.new("miax.miaxoptions.ais.mach.v1.1.sesmpacketlengthtoosmall", "Sesm Packet Length too small to reach the end of its Sesm Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Miax MiaxOptions Ais Mach 1.1 Formatting
@@ -244,6 +244,9 @@ miax_miaxoptions_ais_mach_v1_1.active_on_miax = {}
 -- Size: Active On Miax
 miax_miaxoptions_ais_mach_v1_1.active_on_miax.size = 1
 
+-- Parse: Active On Miax
+miax_miaxoptions_ais_mach_v1_1.active_on_miax.parse = TvbRange.string
+
 -- Display: Active On Miax
 miax_miaxoptions_ais_mach_v1_1.active_on_miax.labels = {
   ["A"] = "Active On Miax: Active (A)",
@@ -258,7 +261,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.active_on_miax.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.active_on_miax.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_ais_mach_v1_1.active_on_miax.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.active_on_miax.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.active_on_miax, range, value, display)
@@ -351,6 +354,9 @@ miax_miaxoptions_ais_mach_v1_1.call_or_put = {}
 -- Size: Call Or Put
 miax_miaxoptions_ais_mach_v1_1.call_or_put.size = 1
 
+-- Parse: Call Or Put
+miax_miaxoptions_ais_mach_v1_1.call_or_put.parse = TvbRange.string
+
 -- Display: Call Or Put
 miax_miaxoptions_ais_mach_v1_1.call_or_put.labels = {
   ["C"] = "Call Or Put: Call (C)",
@@ -365,7 +371,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.call_or_put.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.call_or_put.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_ais_mach_v1_1.call_or_put.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.call_or_put.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.call_or_put, range, value, display)
@@ -425,6 +431,9 @@ miax_miaxoptions_ais_mach_v1_1.end_sequence_number = {}
 -- Size: End Sequence Number
 miax_miaxoptions_ais_mach_v1_1.end_sequence_number.size = 8
 
+-- Parse: End Sequence Number
+miax_miaxoptions_ais_mach_v1_1.end_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: End Sequence Number
 miax_miaxoptions_ais_mach_v1_1.end_sequence_number.display = function(value)
   return "End Sequence Number: "..value
@@ -434,7 +443,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.end_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.end_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_miaxoptions_ais_mach_v1_1.end_sequence_number.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.end_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.end_sequence_number, range, value, display)
@@ -448,6 +457,9 @@ miax_miaxoptions_ais_mach_v1_1.event_id = {}
 -- Size: Event Id
 miax_miaxoptions_ais_mach_v1_1.event_id.size = 4
 
+-- Parse: Event Id
+miax_miaxoptions_ais_mach_v1_1.event_id.parse = TvbRange.le_uint
+
 -- Display: Event Id
 miax_miaxoptions_ais_mach_v1_1.event_id.display = function(value)
   return "Event Id: "..value
@@ -457,7 +469,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.event_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.event_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_miaxoptions_ais_mach_v1_1.event_id.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.event_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.event_id, range, value, display)
@@ -470,6 +482,9 @@ miax_miaxoptions_ais_mach_v1_1.event_reason = {}
 
 -- Size: Event Reason
 miax_miaxoptions_ais_mach_v1_1.event_reason.size = 1
+
+-- Parse: Event Reason
+miax_miaxoptions_ais_mach_v1_1.event_reason.parse = TvbRange.string
 
 -- Display: Event Reason
 miax_miaxoptions_ais_mach_v1_1.event_reason.labels = {
@@ -485,7 +500,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.event_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.event_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_ais_mach_v1_1.event_reason.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.event_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.event_reason, range, value, display)
@@ -498,6 +513,9 @@ miax_miaxoptions_ais_mach_v1_1.event_type = {}
 
 -- Size: Event Type
 miax_miaxoptions_ais_mach_v1_1.event_type.size = 1
+
+-- Parse: Event Type
+miax_miaxoptions_ais_mach_v1_1.event_type.parse = TvbRange.string
 
 -- Display: Event Type
 miax_miaxoptions_ais_mach_v1_1.event_type.labels = {
@@ -515,7 +533,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.event_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.event_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_ais_mach_v1_1.event_type.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.event_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.event_type, range, value, display)
@@ -529,6 +547,9 @@ miax_miaxoptions_ais_mach_v1_1.expected_event_time_nano_seconds_part = {}
 -- Size: Expected Event Time Nano Seconds Part
 miax_miaxoptions_ais_mach_v1_1.expected_event_time_nano_seconds_part.size = 4
 
+-- Parse: Expected Event Time Nano Seconds Part
+miax_miaxoptions_ais_mach_v1_1.expected_event_time_nano_seconds_part.parse = TvbRange.le_uint
+
 -- Display: Expected Event Time Nano Seconds Part
 miax_miaxoptions_ais_mach_v1_1.expected_event_time_nano_seconds_part.display = function(value)
   return "Expected Event Time Nano Seconds Part: "..value
@@ -538,7 +559,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.expected_event_time_nano_seconds_part.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.expected_event_time_nano_seconds_part.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_miaxoptions_ais_mach_v1_1.expected_event_time_nano_seconds_part.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.expected_event_time_nano_seconds_part.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.expected_event_time_nano_seconds_part, range, value, display)
@@ -552,11 +573,14 @@ miax_miaxoptions_ais_mach_v1_1.expected_event_time_seconds_part = {}
 -- Size: Expected Event Time Seconds Part
 miax_miaxoptions_ais_mach_v1_1.expected_event_time_seconds_part.size = 4
 
+-- Parse: Expected Event Time Seconds Part
+miax_miaxoptions_ais_mach_v1_1.expected_event_time_seconds_part.parse = TvbRange.le_uint
+
 -- Dissect: Expected Event Time Seconds Part
 miax_miaxoptions_ais_mach_v1_1.expected_event_time_seconds_part.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.expected_event_time_seconds_part.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_miaxoptions_ais_mach_v1_1.expected_event_time_seconds_part.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_miax_miaxoptions_ais_mach_v1_1.fields.expected_event_time_seconds_part
@@ -609,6 +633,9 @@ miax_miaxoptions_ais_mach_v1_1.highest_sequence_number = {}
 -- Size: Highest Sequence Number
 miax_miaxoptions_ais_mach_v1_1.highest_sequence_number.size = 8
 
+-- Parse: Highest Sequence Number
+miax_miaxoptions_ais_mach_v1_1.highest_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Highest Sequence Number
 miax_miaxoptions_ais_mach_v1_1.highest_sequence_number.display = function(value)
   return "Highest Sequence Number: "..value
@@ -618,7 +645,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.highest_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.highest_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_miaxoptions_ais_mach_v1_1.highest_sequence_number.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.highest_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.highest_sequence_number, range, value, display)
@@ -631,6 +658,9 @@ miax_miaxoptions_ais_mach_v1_1.imbalance_side = {}
 
 -- Size: Imbalance Side
 miax_miaxoptions_ais_mach_v1_1.imbalance_side.size = 1
+
+-- Parse: Imbalance Side
+miax_miaxoptions_ais_mach_v1_1.imbalance_side.parse = TvbRange.string
 
 -- Display: Imbalance Side
 miax_miaxoptions_ais_mach_v1_1.imbalance_side.labels = {
@@ -646,7 +676,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.imbalance_side.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.imbalance_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_ais_mach_v1_1.imbalance_side.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.imbalance_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.imbalance_side, range, value, display)
@@ -659,6 +689,9 @@ miax_miaxoptions_ais_mach_v1_1.liquidity_acceptance_increment_indicator = {}
 
 -- Size: Liquidity Acceptance Increment Indicator
 miax_miaxoptions_ais_mach_v1_1.liquidity_acceptance_increment_indicator.size = 1
+
+-- Parse: Liquidity Acceptance Increment Indicator
+miax_miaxoptions_ais_mach_v1_1.liquidity_acceptance_increment_indicator.parse = TvbRange.string
 
 -- Display: Liquidity Acceptance Increment Indicator
 miax_miaxoptions_ais_mach_v1_1.liquidity_acceptance_increment_indicator.labels = {
@@ -675,7 +708,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.liquidity_acceptance_increment_indicator.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.liquidity_acceptance_increment_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_ais_mach_v1_1.liquidity_acceptance_increment_indicator.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.liquidity_acceptance_increment_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.liquidity_acceptance_increment_indicator, range, value, display)
@@ -688,6 +721,9 @@ miax_miaxoptions_ais_mach_v1_1.login_status = {}
 
 -- Size: Login Status
 miax_miaxoptions_ais_mach_v1_1.login_status.size = 1
+
+-- Parse: Login Status
+miax_miaxoptions_ais_mach_v1_1.login_status.parse = TvbRange.string
 
 -- Display: Login Status
 miax_miaxoptions_ais_mach_v1_1.login_status.display = function(value)
@@ -723,7 +759,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.login_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.login_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_ais_mach_v1_1.login_status.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.login_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.login_status, range, value, display)
@@ -736,6 +772,9 @@ miax_miaxoptions_ais_mach_v1_1.logout_reason = {}
 
 -- Size: Logout Reason
 miax_miaxoptions_ais_mach_v1_1.logout_reason.size = 1
+
+-- Parse: Logout Reason
+miax_miaxoptions_ais_mach_v1_1.logout_reason.parse = TvbRange.string
 
 -- Display: Logout Reason
 miax_miaxoptions_ais_mach_v1_1.logout_reason.display = function(value)
@@ -759,7 +798,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.logout_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.logout_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_ais_mach_v1_1.logout_reason.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.logout_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.logout_reason, range, value, display)
@@ -792,6 +831,9 @@ miax_miaxoptions_ais_mach_v1_1.long_term_option = {}
 -- Size: Long Term Option
 miax_miaxoptions_ais_mach_v1_1.long_term_option.size = 1
 
+-- Parse: Long Term Option
+miax_miaxoptions_ais_mach_v1_1.long_term_option.parse = TvbRange.string
+
 -- Display: Long Term Option
 miax_miaxoptions_ais_mach_v1_1.long_term_option.labels = {
   ["Y"] = "Long Term Option: Yes (Y)",
@@ -806,7 +848,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.long_term_option.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.long_term_option.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_ais_mach_v1_1.long_term_option.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.long_term_option.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.long_term_option, range, value, display)
@@ -820,6 +862,9 @@ miax_miaxoptions_ais_mach_v1_1.matching_engine_id = {}
 -- Size: Matching Engine Id
 miax_miaxoptions_ais_mach_v1_1.matching_engine_id.size = 1
 
+-- Parse: Matching Engine Id
+miax_miaxoptions_ais_mach_v1_1.matching_engine_id.parse = TvbRange.uint
+
 -- Display: Matching Engine Id
 miax_miaxoptions_ais_mach_v1_1.matching_engine_id.display = function(value)
   return "Matching Engine Id: "..value
@@ -829,7 +874,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.matching_engine_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.matching_engine_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_miaxoptions_ais_mach_v1_1.matching_engine_id.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.matching_engine_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.matching_engine_id, range, value, display)
@@ -842,6 +887,9 @@ miax_miaxoptions_ais_mach_v1_1.message_type = {}
 
 -- Size: Message Type
 miax_miaxoptions_ais_mach_v1_1.message_type.size = 1
+
+-- Parse: Message Type
+miax_miaxoptions_ais_mach_v1_1.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 miax_miaxoptions_ais_mach_v1_1.message_type.labels = {
@@ -860,7 +908,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_ais_mach_v1_1.message_type.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.message_type, range, value, display)
@@ -873,6 +921,9 @@ miax_miaxoptions_ais_mach_v1_1.miax_bbo_posting_increment_indicator = {}
 
 -- Size: Miax Bbo Posting Increment Indicator
 miax_miaxoptions_ais_mach_v1_1.miax_bbo_posting_increment_indicator.size = 1
+
+-- Parse: Miax Bbo Posting Increment Indicator
+miax_miaxoptions_ais_mach_v1_1.miax_bbo_posting_increment_indicator.parse = TvbRange.string
 
 -- Display: Miax Bbo Posting Increment Indicator
 miax_miaxoptions_ais_mach_v1_1.miax_bbo_posting_increment_indicator.labels = {
@@ -889,7 +940,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.miax_bbo_posting_increment_indicator.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.miax_bbo_posting_increment_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_ais_mach_v1_1.miax_bbo_posting_increment_indicator.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.miax_bbo_posting_increment_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.miax_bbo_posting_increment_indicator, range, value, display)
@@ -903,6 +954,9 @@ miax_miaxoptions_ais_mach_v1_1.nanoseconds = {}
 -- Size: Nanoseconds
 miax_miaxoptions_ais_mach_v1_1.nanoseconds.size = 4
 
+-- Parse: Nanoseconds
+miax_miaxoptions_ais_mach_v1_1.nanoseconds.parse = TvbRange.le_uint
+
 -- Display: Nanoseconds
 miax_miaxoptions_ais_mach_v1_1.nanoseconds.display = function(value)
   return "Nanoseconds: "..value
@@ -912,7 +966,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_miaxoptions_ais_mach_v1_1.nanoseconds.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.nanoseconds, range, value, display)
@@ -926,6 +980,9 @@ miax_miaxoptions_ais_mach_v1_1.number_of_matching_engines = {}
 -- Size: Number Of Matching Engines
 miax_miaxoptions_ais_mach_v1_1.number_of_matching_engines.size = 1
 
+-- Parse: Number Of Matching Engines
+miax_miaxoptions_ais_mach_v1_1.number_of_matching_engines.parse = TvbRange.uint
+
 -- Display: Number Of Matching Engines
 miax_miaxoptions_ais_mach_v1_1.number_of_matching_engines.display = function(value)
   return "Number Of Matching Engines: "..value
@@ -935,7 +992,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.number_of_matching_engines.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.number_of_matching_engines.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_miaxoptions_ais_mach_v1_1.number_of_matching_engines.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.number_of_matching_engines.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.number_of_matching_engines, range, value, display)
@@ -972,6 +1029,9 @@ miax_miaxoptions_ais_mach_v1_1.opening_underlying_market_code = {}
 -- Size: Opening Underlying Market Code
 miax_miaxoptions_ais_mach_v1_1.opening_underlying_market_code.size = 1
 
+-- Parse: Opening Underlying Market Code
+miax_miaxoptions_ais_mach_v1_1.opening_underlying_market_code.parse = TvbRange.string
+
 -- Display: Opening Underlying Market Code
 miax_miaxoptions_ais_mach_v1_1.opening_underlying_market_code.labels = {
   ["A"] = "Opening Underlying Market Code: Nyse Amex (A)",
@@ -1000,7 +1060,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.opening_underlying_market_code.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.opening_underlying_market_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_ais_mach_v1_1.opening_underlying_market_code.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.opening_underlying_market_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.opening_underlying_market_code, range, value, display)
@@ -1014,6 +1074,9 @@ miax_miaxoptions_ais_mach_v1_1.packet_length = {}
 -- Size: Packet Length
 miax_miaxoptions_ais_mach_v1_1.packet_length.size = 2
 
+-- Parse: Packet Length
+miax_miaxoptions_ais_mach_v1_1.packet_length.parse = TvbRange.le_uint
+
 -- Display: Packet Length
 miax_miaxoptions_ais_mach_v1_1.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -1023,7 +1086,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.packet_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_miaxoptions_ais_mach_v1_1.packet_length.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.packet_length, range, value, display)
@@ -1036,6 +1099,9 @@ miax_miaxoptions_ais_mach_v1_1.packet_type = {}
 
 -- Size: Packet Type
 miax_miaxoptions_ais_mach_v1_1.packet_type.size = 1
+
+-- Parse: Packet Type
+miax_miaxoptions_ais_mach_v1_1.packet_type.parse = TvbRange.uint
 
 -- Display: Packet Type
 miax_miaxoptions_ais_mach_v1_1.packet_type.labels = {
@@ -1053,7 +1119,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.packet_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.packet_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_miaxoptions_ais_mach_v1_1.packet_type.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.packet_type, range, value, display)
@@ -1066,6 +1132,9 @@ miax_miaxoptions_ais_mach_v1_1.price = {}
 
 -- Size: Price
 miax_miaxoptions_ais_mach_v1_1.price.size = 4
+
+-- Parse: Price
+miax_miaxoptions_ais_mach_v1_1.price.parse = TvbRange.le_uint
 
 -- Display: Price
 miax_miaxoptions_ais_mach_v1_1.price.display = function(value)
@@ -1081,7 +1150,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.price.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = miax_miaxoptions_ais_mach_v1_1.price.parse(range)
   local value = miax_miaxoptions_ais_mach_v1_1.price.translate(raw)
   local display = miax_miaxoptions_ais_mach_v1_1.price.display(value, buffer, offset, packet, parent)
 
@@ -1095,6 +1164,9 @@ miax_miaxoptions_ais_mach_v1_1.priority_quote_width = {}
 
 -- Size: Priority Quote Width
 miax_miaxoptions_ais_mach_v1_1.priority_quote_width.size = 4
+
+-- Parse: Priority Quote Width
+miax_miaxoptions_ais_mach_v1_1.priority_quote_width.parse = TvbRange.le_uint
 
 -- Display: Priority Quote Width
 miax_miaxoptions_ais_mach_v1_1.priority_quote_width.display = function(value)
@@ -1110,7 +1182,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.priority_quote_width.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.priority_quote_width.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = miax_miaxoptions_ais_mach_v1_1.priority_quote_width.parse(range)
   local value = miax_miaxoptions_ais_mach_v1_1.priority_quote_width.translate(raw)
   local display = miax_miaxoptions_ais_mach_v1_1.priority_quote_width.display(value, buffer, offset, packet, parent)
 
@@ -1125,6 +1197,9 @@ miax_miaxoptions_ais_mach_v1_1.product_id = {}
 -- Size: Product Id
 miax_miaxoptions_ais_mach_v1_1.product_id.size = 4
 
+-- Parse: Product Id
+miax_miaxoptions_ais_mach_v1_1.product_id.parse = TvbRange.le_uint
+
 -- Display: Product Id
 miax_miaxoptions_ais_mach_v1_1.product_id.display = function(value)
   return "Product Id: "..value
@@ -1134,7 +1209,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.product_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.product_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_miaxoptions_ais_mach_v1_1.product_id.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.product_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.product_id, range, value, display)
@@ -1148,6 +1223,9 @@ miax_miaxoptions_ais_mach_v1_1.quantity_1 = {}
 -- Size: Quantity 1
 miax_miaxoptions_ais_mach_v1_1.quantity_1.size = 4
 
+-- Parse: Quantity 1
+miax_miaxoptions_ais_mach_v1_1.quantity_1.parse = TvbRange.le_uint
+
 -- Display: Quantity 1
 miax_miaxoptions_ais_mach_v1_1.quantity_1.display = function(value)
   return "Quantity 1: "..value
@@ -1157,7 +1235,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.quantity_1.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.quantity_1.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_miaxoptions_ais_mach_v1_1.quantity_1.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.quantity_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.quantity_1, range, value, display)
@@ -1171,6 +1249,9 @@ miax_miaxoptions_ais_mach_v1_1.quantity_2 = {}
 -- Size: Quantity 2
 miax_miaxoptions_ais_mach_v1_1.quantity_2.size = 4
 
+-- Parse: Quantity 2
+miax_miaxoptions_ais_mach_v1_1.quantity_2.parse = TvbRange.le_uint
+
 -- Display: Quantity 2
 miax_miaxoptions_ais_mach_v1_1.quantity_2.display = function(value)
   return "Quantity 2: "..value
@@ -1180,7 +1261,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.quantity_2.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.quantity_2.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_miaxoptions_ais_mach_v1_1.quantity_2.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.quantity_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.quantity_2, range, value, display)
@@ -1194,6 +1275,9 @@ miax_miaxoptions_ais_mach_v1_1.quantity_3 = {}
 -- Size: Quantity 3
 miax_miaxoptions_ais_mach_v1_1.quantity_3.size = 4
 
+-- Parse: Quantity 3
+miax_miaxoptions_ais_mach_v1_1.quantity_3.parse = TvbRange.le_uint
+
 -- Display: Quantity 3
 miax_miaxoptions_ais_mach_v1_1.quantity_3.display = function(value)
   return "Quantity 3: "..value
@@ -1203,7 +1287,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.quantity_3.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.quantity_3.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_miaxoptions_ais_mach_v1_1.quantity_3.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.quantity_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.quantity_3, range, value, display)
@@ -1217,6 +1301,9 @@ miax_miaxoptions_ais_mach_v1_1.quantity_4 = {}
 -- Size: Quantity 4
 miax_miaxoptions_ais_mach_v1_1.quantity_4.size = 4
 
+-- Parse: Quantity 4
+miax_miaxoptions_ais_mach_v1_1.quantity_4.parse = TvbRange.le_uint
+
 -- Display: Quantity 4
 miax_miaxoptions_ais_mach_v1_1.quantity_4.display = function(value)
   return "Quantity 4: "..value
@@ -1226,7 +1313,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.quantity_4.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.quantity_4.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_miaxoptions_ais_mach_v1_1.quantity_4.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.quantity_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.quantity_4, range, value, display)
@@ -1239,6 +1326,9 @@ miax_miaxoptions_ais_mach_v1_1.refresh_message_type = {}
 
 -- Size: Refresh Message Type
 miax_miaxoptions_ais_mach_v1_1.refresh_message_type.size = 1
+
+-- Parse: Refresh Message Type
+miax_miaxoptions_ais_mach_v1_1.refresh_message_type.parse = TvbRange.string
 
 -- Display: Refresh Message Type
 miax_miaxoptions_ais_mach_v1_1.refresh_message_type.labels = {
@@ -1255,7 +1345,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.refresh_message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.refresh_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_ais_mach_v1_1.refresh_message_type.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.refresh_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.refresh_message_type, range, value, display)
@@ -1269,6 +1359,9 @@ miax_miaxoptions_ais_mach_v1_1.requested_sequence_number = {}
 -- Size: Requested Sequence Number
 miax_miaxoptions_ais_mach_v1_1.requested_sequence_number.size = 8
 
+-- Parse: Requested Sequence Number
+miax_miaxoptions_ais_mach_v1_1.requested_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Requested Sequence Number
 miax_miaxoptions_ais_mach_v1_1.requested_sequence_number.display = function(value)
   return "Requested Sequence Number: "..value
@@ -1278,7 +1371,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.requested_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.requested_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_miaxoptions_ais_mach_v1_1.requested_sequence_number.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.requested_sequence_number, range, value, display)
@@ -1292,6 +1385,9 @@ miax_miaxoptions_ais_mach_v1_1.requested_trading_session_id = {}
 -- Size: Requested Trading Session Id
 miax_miaxoptions_ais_mach_v1_1.requested_trading_session_id.size = 1
 
+-- Parse: Requested Trading Session Id
+miax_miaxoptions_ais_mach_v1_1.requested_trading_session_id.parse = TvbRange.uint
+
 -- Display: Requested Trading Session Id
 miax_miaxoptions_ais_mach_v1_1.requested_trading_session_id.display = function(value)
   return "Requested Trading Session Id: "..value
@@ -1301,7 +1397,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.requested_trading_session_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.requested_trading_session_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_miaxoptions_ais_mach_v1_1.requested_trading_session_id.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.requested_trading_session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.requested_trading_session_id, range, value, display)
@@ -1315,6 +1411,9 @@ miax_miaxoptions_ais_mach_v1_1.reserved_8 = {}
 -- Size: Reserved 8
 miax_miaxoptions_ais_mach_v1_1.reserved_8.size = 8
 
+-- Parse: Reserved 8
+miax_miaxoptions_ais_mach_v1_1.reserved_8.parse = TvbRange.bytes
+
 -- Display: Reserved 8
 miax_miaxoptions_ais_mach_v1_1.reserved_8.display = function(value)
   return "Reserved 8: "..value
@@ -1324,7 +1423,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_miaxoptions_ais_mach_v1_1.reserved_8.parse(range):tohex(false, " ")
   local display = miax_miaxoptions_ais_mach_v1_1.reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.reserved_8, range, range:raw(), display)
@@ -1337,6 +1436,9 @@ miax_miaxoptions_ais_mach_v1_1.restricted_option = {}
 
 -- Size: Restricted Option
 miax_miaxoptions_ais_mach_v1_1.restricted_option.size = 1
+
+-- Parse: Restricted Option
+miax_miaxoptions_ais_mach_v1_1.restricted_option.parse = TvbRange.string
 
 -- Display: Restricted Option
 miax_miaxoptions_ais_mach_v1_1.restricted_option.labels = {
@@ -1352,7 +1454,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.restricted_option.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.restricted_option.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_ais_mach_v1_1.restricted_option.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.restricted_option.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.restricted_option, range, value, display)
@@ -1365,6 +1467,9 @@ miax_miaxoptions_ais_mach_v1_1.seconds = {}
 
 -- Size: Seconds
 miax_miaxoptions_ais_mach_v1_1.seconds.size = 4
+
+-- Parse: Seconds
+miax_miaxoptions_ais_mach_v1_1.seconds.parse = TvbRange.le_uint
 
 -- Store: Seconds
 miax_miaxoptions_ais_mach_v1_1.seconds.current = nil
@@ -1382,7 +1487,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.seconds.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.seconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_miaxoptions_ais_mach_v1_1.seconds.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_miax_miaxoptions_ais_mach_v1_1.fields.seconds
@@ -1424,6 +1529,9 @@ miax_miaxoptions_ais_mach_v1_1.sequence_number = {}
 -- Size: Sequence Number
 miax_miaxoptions_ais_mach_v1_1.sequence_number.size = 8
 
+-- Parse: Sequence Number
+miax_miaxoptions_ais_mach_v1_1.sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Sequence Number
 miax_miaxoptions_ais_mach_v1_1.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1433,7 +1541,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_miaxoptions_ais_mach_v1_1.sequence_number.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.sequence_number, range, value, display)
@@ -1447,6 +1555,9 @@ miax_miaxoptions_ais_mach_v1_1.sequenced_message_type = {}
 -- Size: Sequenced Message Type
 miax_miaxoptions_ais_mach_v1_1.sequenced_message_type.size = 1
 
+-- Parse: Sequenced Message Type
+miax_miaxoptions_ais_mach_v1_1.sequenced_message_type.parse = TvbRange.string
+
 -- Display: Sequenced Message Type
 miax_miaxoptions_ais_mach_v1_1.sequenced_message_type.display = function(value)
   return "Sequenced Message Type: "..value
@@ -1456,7 +1567,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_ais_mach_v1_1.sequenced_message_type.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.sequenced_message_type, range, value, display)
@@ -1470,6 +1581,9 @@ miax_miaxoptions_ais_mach_v1_1.sesm_packet_length = {}
 -- Size: Sesm Packet Length
 miax_miaxoptions_ais_mach_v1_1.sesm_packet_length.size = 2
 
+-- Parse: Sesm Packet Length
+miax_miaxoptions_ais_mach_v1_1.sesm_packet_length.parse = TvbRange.le_uint
+
 -- Display: Sesm Packet Length
 miax_miaxoptions_ais_mach_v1_1.sesm_packet_length.display = function(value)
   return "Sesm Packet Length: "..value
@@ -1479,7 +1593,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.sesm_packet_length.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.sesm_packet_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_miaxoptions_ais_mach_v1_1.sesm_packet_length.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.sesm_packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.sesm_packet_length, range, value, display)
@@ -1492,6 +1606,9 @@ miax_miaxoptions_ais_mach_v1_1.sesm_packet_type = {}
 
 -- Size: Sesm Packet Type
 miax_miaxoptions_ais_mach_v1_1.sesm_packet_type.size = 1
+
+-- Parse: Sesm Packet Type
+miax_miaxoptions_ais_mach_v1_1.sesm_packet_type.parse = TvbRange.string
 
 -- Display: Sesm Packet Type
 miax_miaxoptions_ais_mach_v1_1.sesm_packet_type.labels = {
@@ -1517,7 +1634,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.sesm_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.sesm_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_ais_mach_v1_1.sesm_packet_type.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.sesm_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.sesm_packet_type, range, value, display)
@@ -1554,6 +1671,9 @@ miax_miaxoptions_ais_mach_v1_1.session_id = {}
 -- Size: Session Id
 miax_miaxoptions_ais_mach_v1_1.session_id.size = 4
 
+-- Parse: Session Id
+miax_miaxoptions_ais_mach_v1_1.session_id.parse = TvbRange.le_uint
+
 -- Display: Session Id
 miax_miaxoptions_ais_mach_v1_1.session_id.display = function(value)
   return "Session Id: "..value
@@ -1563,7 +1683,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.session_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.session_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_miaxoptions_ais_mach_v1_1.session_id.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.session_id, range, value, display)
@@ -1577,6 +1697,9 @@ miax_miaxoptions_ais_mach_v1_1.session_number = {}
 -- Size: Session Number
 miax_miaxoptions_ais_mach_v1_1.session_number.size = 1
 
+-- Parse: Session Number
+miax_miaxoptions_ais_mach_v1_1.session_number.parse = TvbRange.uint
+
 -- Display: Session Number
 miax_miaxoptions_ais_mach_v1_1.session_number.display = function(value)
   return "Session Number: "..value
@@ -1586,7 +1709,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.session_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.session_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_miaxoptions_ais_mach_v1_1.session_number.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.session_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.session_number, range, value, display)
@@ -1600,6 +1723,9 @@ miax_miaxoptions_ais_mach_v1_1.start_sequence_number = {}
 -- Size: Start Sequence Number
 miax_miaxoptions_ais_mach_v1_1.start_sequence_number.size = 8
 
+-- Parse: Start Sequence Number
+miax_miaxoptions_ais_mach_v1_1.start_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Start Sequence Number
 miax_miaxoptions_ais_mach_v1_1.start_sequence_number.display = function(value)
   return "Start Sequence Number: "..value
@@ -1609,7 +1735,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.start_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.start_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_miaxoptions_ais_mach_v1_1.start_sequence_number.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.start_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.start_sequence_number, range, value, display)
@@ -1622,6 +1748,9 @@ miax_miaxoptions_ais_mach_v1_1.strike_price = {}
 
 -- Size: Strike Price
 miax_miaxoptions_ais_mach_v1_1.strike_price.size = 4
+
+-- Parse: Strike Price
+miax_miaxoptions_ais_mach_v1_1.strike_price.parse = TvbRange.le_uint
 
 -- Display: Strike Price
 miax_miaxoptions_ais_mach_v1_1.strike_price.display = function(value)
@@ -1637,7 +1766,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = miax_miaxoptions_ais_mach_v1_1.strike_price.parse(range)
   local value = miax_miaxoptions_ais_mach_v1_1.strike_price.translate(raw)
   local display = miax_miaxoptions_ais_mach_v1_1.strike_price.display(value, buffer, offset, packet, parent)
 
@@ -1651,6 +1780,9 @@ miax_miaxoptions_ais_mach_v1_1.system_status = {}
 
 -- Size: System Status
 miax_miaxoptions_ais_mach_v1_1.system_status.size = 1
+
+-- Parse: System Status
+miax_miaxoptions_ais_mach_v1_1.system_status.parse = TvbRange.string
 
 -- Display: System Status
 miax_miaxoptions_ais_mach_v1_1.system_status.labels = {
@@ -1668,7 +1800,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.system_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.system_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_ais_mach_v1_1.system_status.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.system_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.system_status, range, value, display)
@@ -1701,6 +1833,9 @@ miax_miaxoptions_ais_mach_v1_1.trading_session_id = {}
 -- Size: Trading Session Id
 miax_miaxoptions_ais_mach_v1_1.trading_session_id.size = 1
 
+-- Parse: Trading Session Id
+miax_miaxoptions_ais_mach_v1_1.trading_session_id.parse = TvbRange.uint
+
 -- Display: Trading Session Id
 miax_miaxoptions_ais_mach_v1_1.trading_session_id.display = function(value)
   return "Trading Session Id: "..value
@@ -1710,7 +1845,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.trading_session_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.trading_session_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_miaxoptions_ais_mach_v1_1.trading_session_id.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.trading_session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.trading_session_id, range, value, display)
@@ -1723,6 +1858,9 @@ miax_miaxoptions_ais_mach_v1_1.trading_status = {}
 
 -- Size: Trading Status
 miax_miaxoptions_ais_mach_v1_1.trading_status.size = 1
+
+-- Parse: Trading Status
+miax_miaxoptions_ais_mach_v1_1.trading_status.parse = TvbRange.string
 
 -- Display: Trading Status
 miax_miaxoptions_ais_mach_v1_1.trading_status.labels = {
@@ -1739,7 +1877,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.trading_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.trading_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_ais_mach_v1_1.trading_status.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.trading_status, range, value, display)
@@ -1776,6 +1914,9 @@ miax_miaxoptions_ais_mach_v1_1.unsequenced_message_type = {}
 -- Size: Unsequenced Message Type
 miax_miaxoptions_ais_mach_v1_1.unsequenced_message_type.size = 1
 
+-- Parse: Unsequenced Message Type
+miax_miaxoptions_ais_mach_v1_1.unsequenced_message_type.parse = TvbRange.string
+
 -- Display: Unsequenced Message Type
 miax_miaxoptions_ais_mach_v1_1.unsequenced_message_type.labels = {
   ["R"] = "Unsequenced Message Type: Refresh Request Message (R)",
@@ -1791,7 +1932,7 @@ end
 miax_miaxoptions_ais_mach_v1_1.unsequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_ais_mach_v1_1.unsequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_ais_mach_v1_1.unsequenced_message_type.parse(range)
   local display = miax_miaxoptions_ais_mach_v1_1.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_ais_mach_v1_1.fields.unsequenced_message_type, range, value, display)

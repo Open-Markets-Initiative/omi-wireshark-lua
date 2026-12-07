@@ -126,6 +126,9 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.average = {}
 -- Size: Average
 cboe_cboeeurope_latencyfeed_pitch_v1_4.average.size = 8
 
+-- Parse: Average
+cboe_cboeeurope_latencyfeed_pitch_v1_4.average.parse = TvbRange.le_float
+
 -- Display: Average
 cboe_cboeeurope_latencyfeed_pitch_v1_4.average.display = function(value)
   return "Average: "..value
@@ -135,7 +138,7 @@ end
 cboe_cboeeurope_latencyfeed_pitch_v1_4.average.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cboeeurope_latencyfeed_pitch_v1_4.average.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.average.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.average.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.average, range, value, display)
@@ -148,6 +151,9 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.begin_time = {}
 
 -- Size: Begin Time
 cboe_cboeeurope_latencyfeed_pitch_v1_4.begin_time.size = 4
+
+-- Parse: Begin Time
+cboe_cboeeurope_latencyfeed_pitch_v1_4.begin_time.parse = TvbRange.le_uint
 
 -- Display: Begin Time
 cboe_cboeeurope_latencyfeed_pitch_v1_4.begin_time.display = function(value, buffer, offset, packet, parent)
@@ -189,7 +195,7 @@ end
 cboe_cboeeurope_latencyfeed_pitch_v1_4.begin_time.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cboeeurope_latencyfeed_pitch_v1_4.begin_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.begin_time.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.begin_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.begin_time, range, value, display)
@@ -203,6 +209,9 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.count = {}
 -- Size: Count
 cboe_cboeeurope_latencyfeed_pitch_v1_4.count.size = 4
 
+-- Parse: Count
+cboe_cboeeurope_latencyfeed_pitch_v1_4.count.parse = TvbRange.le_uint
+
 -- Display: Count
 cboe_cboeeurope_latencyfeed_pitch_v1_4.count.display = function(value)
   return "Count: "..value
@@ -212,7 +221,7 @@ end
 cboe_cboeeurope_latencyfeed_pitch_v1_4.count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cboeeurope_latencyfeed_pitch_v1_4.count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.count.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.count, range, value, display)
@@ -225,6 +234,9 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.end_time = {}
 
 -- Size: End Time
 cboe_cboeeurope_latencyfeed_pitch_v1_4.end_time.size = 4
+
+-- Parse: End Time
+cboe_cboeeurope_latencyfeed_pitch_v1_4.end_time.parse = TvbRange.le_uint
 
 -- Display: End Time
 cboe_cboeeurope_latencyfeed_pitch_v1_4.end_time.display = function(value, buffer, offset, packet, parent)
@@ -266,7 +278,7 @@ end
 cboe_cboeeurope_latencyfeed_pitch_v1_4.end_time.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cboeeurope_latencyfeed_pitch_v1_4.end_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.end_time.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.end_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.end_time, range, value, display)
@@ -280,6 +292,9 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.length = {}
 -- Size: Length
 cboe_cboeeurope_latencyfeed_pitch_v1_4.length.size = 2
 
+-- Parse: Length
+cboe_cboeeurope_latencyfeed_pitch_v1_4.length.parse = TvbRange.le_uint
+
 -- Display: Length
 cboe_cboeeurope_latencyfeed_pitch_v1_4.length.display = function(value)
   return "Length: "..value
@@ -289,7 +304,7 @@ end
 cboe_cboeeurope_latencyfeed_pitch_v1_4.length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cboeeurope_latencyfeed_pitch_v1_4.length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.length.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.length, range, value, display)
@@ -303,6 +318,9 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.matching_unit = {}
 -- Size: Matching Unit
 cboe_cboeeurope_latencyfeed_pitch_v1_4.matching_unit.size = 1
 
+-- Parse: Matching Unit
+cboe_cboeeurope_latencyfeed_pitch_v1_4.matching_unit.parse = TvbRange.uint
+
 -- Display: Matching Unit
 cboe_cboeeurope_latencyfeed_pitch_v1_4.matching_unit.display = function(value)
   return "Matching Unit: "..value
@@ -312,7 +330,7 @@ end
 cboe_cboeeurope_latencyfeed_pitch_v1_4.matching_unit.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cboeeurope_latencyfeed_pitch_v1_4.matching_unit.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.matching_unit.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.matching_unit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.matching_unit, range, value, display)
@@ -326,6 +344,9 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.maximum = {}
 -- Size: Maximum
 cboe_cboeeurope_latencyfeed_pitch_v1_4.maximum.size = 8
 
+-- Parse: Maximum
+cboe_cboeeurope_latencyfeed_pitch_v1_4.maximum.parse = TvbRange.le_float
+
 -- Display: Maximum
 cboe_cboeeurope_latencyfeed_pitch_v1_4.maximum.display = function(value)
   return "Maximum: "..value
@@ -335,7 +356,7 @@ end
 cboe_cboeeurope_latencyfeed_pitch_v1_4.maximum.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cboeeurope_latencyfeed_pitch_v1_4.maximum.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.maximum.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.maximum.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.maximum, range, value, display)
@@ -348,6 +369,9 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.measurement_type = {}
 
 -- Size: Measurement Type
 cboe_cboeeurope_latencyfeed_pitch_v1_4.measurement_type.size = 1
+
+-- Parse: Measurement Type
+cboe_cboeeurope_latencyfeed_pitch_v1_4.measurement_type.parse = TvbRange.uint
 
 -- Display: Measurement Type
 cboe_cboeeurope_latencyfeed_pitch_v1_4.measurement_type.labels = {
@@ -362,7 +386,7 @@ end
 cboe_cboeeurope_latencyfeed_pitch_v1_4.measurement_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cboeeurope_latencyfeed_pitch_v1_4.measurement_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.measurement_type.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.measurement_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.measurement_type, range, value, display)
@@ -376,6 +400,9 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.message_count = {}
 -- Size: Message Count
 cboe_cboeeurope_latencyfeed_pitch_v1_4.message_count.size = 1
 
+-- Parse: Message Count
+cboe_cboeeurope_latencyfeed_pitch_v1_4.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 cboe_cboeeurope_latencyfeed_pitch_v1_4.message_count.display = function(value)
   return "Message Count: "..value
@@ -385,7 +412,7 @@ end
 cboe_cboeeurope_latencyfeed_pitch_v1_4.message_count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cboeeurope_latencyfeed_pitch_v1_4.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.message_count.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.message_count, range, value, display)
@@ -399,6 +426,9 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.message_length = {}
 -- Size: Message Length
 cboe_cboeeurope_latencyfeed_pitch_v1_4.message_length.size = 1
 
+-- Parse: Message Length
+cboe_cboeeurope_latencyfeed_pitch_v1_4.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 cboe_cboeeurope_latencyfeed_pitch_v1_4.message_length.display = function(value)
   return "Message Length: "..value
@@ -408,7 +438,7 @@ end
 cboe_cboeeurope_latencyfeed_pitch_v1_4.message_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cboeeurope_latencyfeed_pitch_v1_4.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.message_length.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.message_length, range, value, display)
@@ -421,6 +451,9 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.message_type = {}
 
 -- Size: Message Type
 cboe_cboeeurope_latencyfeed_pitch_v1_4.message_type.size = 1
+
+-- Parse: Message Type
+cboe_cboeeurope_latencyfeed_pitch_v1_4.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 cboe_cboeeurope_latencyfeed_pitch_v1_4.message_type.display = function(value)
@@ -435,7 +468,7 @@ end
 cboe_cboeeurope_latencyfeed_pitch_v1_4.message_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cboeeurope_latencyfeed_pitch_v1_4.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.message_type.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.message_type, range, value, display)
@@ -449,6 +482,9 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.minimum = {}
 -- Size: Minimum
 cboe_cboeeurope_latencyfeed_pitch_v1_4.minimum.size = 8
 
+-- Parse: Minimum
+cboe_cboeeurope_latencyfeed_pitch_v1_4.minimum.parse = TvbRange.le_float
+
 -- Display: Minimum
 cboe_cboeeurope_latencyfeed_pitch_v1_4.minimum.display = function(value)
   return "Minimum: "..value
@@ -458,7 +494,7 @@ end
 cboe_cboeeurope_latencyfeed_pitch_v1_4.minimum.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cboeeurope_latencyfeed_pitch_v1_4.minimum.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.minimum.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.minimum.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.minimum, range, value, display)
@@ -472,6 +508,9 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.mode = {}
 -- Size: Mode
 cboe_cboeeurope_latencyfeed_pitch_v1_4.mode.size = 8
 
+-- Parse: Mode
+cboe_cboeeurope_latencyfeed_pitch_v1_4.mode.parse = TvbRange.le_float
+
 -- Display: Mode
 cboe_cboeeurope_latencyfeed_pitch_v1_4.mode.display = function(value)
   return "Mode: "..value
@@ -481,7 +520,7 @@ end
 cboe_cboeeurope_latencyfeed_pitch_v1_4.mode.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cboeeurope_latencyfeed_pitch_v1_4.mode.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.mode.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.mode.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.mode, range, value, display)
@@ -495,6 +534,9 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_25 = {}
 -- Size: Percentile 25
 cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_25.size = 8
 
+-- Parse: Percentile 25
+cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_25.parse = TvbRange.le_float
+
 -- Display: Percentile 25
 cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_25.display = function(value)
   return "25%: "..value
@@ -504,7 +546,7 @@ end
 cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_25.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_25.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_25.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_25.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.percentile_25, range, value, display)
@@ -518,6 +560,9 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_50 = {}
 -- Size: Percentile 50
 cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_50.size = 8
 
+-- Parse: Percentile 50
+cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_50.parse = TvbRange.le_float
+
 -- Display: Percentile 50
 cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_50.display = function(value)
   return "50% (Median): "..value
@@ -527,7 +572,7 @@ end
 cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_50.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_50.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_50.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_50.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.percentile_50, range, value, display)
@@ -541,6 +586,9 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_75 = {}
 -- Size: Percentile 75
 cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_75.size = 8
 
+-- Parse: Percentile 75
+cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_75.parse = TvbRange.le_float
+
 -- Display: Percentile 75
 cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_75.display = function(value)
   return "75%: "..value
@@ -550,7 +598,7 @@ end
 cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_75.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_75.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_75.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_75.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.percentile_75, range, value, display)
@@ -564,6 +612,9 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_90 = {}
 -- Size: Percentile 90
 cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_90.size = 8
 
+-- Parse: Percentile 90
+cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_90.parse = TvbRange.le_float
+
 -- Display: Percentile 90
 cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_90.display = function(value)
   return "90%: "..value
@@ -573,7 +624,7 @@ end
 cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_90.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_90.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_90.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_90.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.percentile_90, range, value, display)
@@ -587,6 +638,9 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_95 = {}
 -- Size: Percentile 95
 cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_95.size = 8
 
+-- Parse: Percentile 95
+cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_95.parse = TvbRange.le_float
+
 -- Display: Percentile 95
 cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_95.display = function(value)
   return "95%: "..value
@@ -596,7 +650,7 @@ end
 cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_95.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_95.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_95.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_95.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.percentile_95, range, value, display)
@@ -610,6 +664,9 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_99 = {}
 -- Size: Percentile 99
 cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_99.size = 8
 
+-- Parse: Percentile 99
+cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_99.parse = TvbRange.le_float
+
 -- Display: Percentile 99
 cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_99.display = function(value)
   return "99%: "..value
@@ -619,7 +676,7 @@ end
 cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_99.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_99.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_99.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_99.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.percentile_99, range, value, display)
@@ -633,6 +690,9 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_99_point_9 = {}
 -- Size: Percentile 99 Point 9
 cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_99_point_9.size = 8
 
+-- Parse: Percentile 99 Point 9
+cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_99_point_9.parse = TvbRange.le_float
+
 -- Display: Percentile 99 Point 9
 cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_99_point_9.display = function(value)
   return "99.9%: "..value
@@ -642,7 +702,7 @@ end
 cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_99_point_9.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_99_point_9.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_99_point_9.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.percentile_99_point_9.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.percentile_99_point_9, range, value, display)
@@ -656,6 +716,9 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.sequence = {}
 -- Size: Sequence
 cboe_cboeeurope_latencyfeed_pitch_v1_4.sequence.size = 4
 
+-- Parse: Sequence
+cboe_cboeeurope_latencyfeed_pitch_v1_4.sequence.parse = TvbRange.le_uint
+
 -- Display: Sequence
 cboe_cboeeurope_latencyfeed_pitch_v1_4.sequence.display = function(value)
   return "Sequence: "..value
@@ -665,7 +728,7 @@ end
 cboe_cboeeurope_latencyfeed_pitch_v1_4.sequence.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cboeeurope_latencyfeed_pitch_v1_4.sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.sequence.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.sequence, range, value, display)
@@ -679,6 +742,9 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.standard_deviation = {}
 -- Size: Standard Deviation
 cboe_cboeeurope_latencyfeed_pitch_v1_4.standard_deviation.size = 8
 
+-- Parse: Standard Deviation
+cboe_cboeeurope_latencyfeed_pitch_v1_4.standard_deviation.parse = TvbRange.le_float
+
 -- Display: Standard Deviation
 cboe_cboeeurope_latencyfeed_pitch_v1_4.standard_deviation.display = function(value)
   return "Standard Deviation: "..value
@@ -688,7 +754,7 @@ end
 cboe_cboeeurope_latencyfeed_pitch_v1_4.standard_deviation.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cboeeurope_latencyfeed_pitch_v1_4.standard_deviation.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.standard_deviation.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.standard_deviation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.standard_deviation, range, value, display)
@@ -702,6 +768,9 @@ cboe_cboeeurope_latencyfeed_pitch_v1_4.unit = {}
 -- Size: Unit
 cboe_cboeeurope_latencyfeed_pitch_v1_4.unit.size = 1
 
+-- Parse: Unit
+cboe_cboeeurope_latencyfeed_pitch_v1_4.unit.parse = TvbRange.uint
+
 -- Display: Unit
 cboe_cboeeurope_latencyfeed_pitch_v1_4.unit.display = function(value)
   return "Unit: "..value
@@ -711,7 +780,7 @@ end
 cboe_cboeeurope_latencyfeed_pitch_v1_4.unit.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cboeeurope_latencyfeed_pitch_v1_4.unit.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_cboeeurope_latencyfeed_pitch_v1_4.unit.parse(range)
   local display = cboe_cboeeurope_latencyfeed_pitch_v1_4.unit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cboeeurope_latencyfeed_pitch_v1_4.fields.unit, range, value, display)

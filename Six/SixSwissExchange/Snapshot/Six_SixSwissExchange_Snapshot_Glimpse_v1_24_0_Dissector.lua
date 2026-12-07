@@ -106,10 +106,10 @@ omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.scaled_theoretical_open
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.experts.not_a_number = ProtoExpert.new("omi.six.sixswissexchange.snapshot.glimpse.v1.24.0.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.experts.undecoded = ProtoExpert.new("omi.six.sixswissexchange.snapshot.glimpse.v1.24.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.experts.trailing_bytes = ProtoExpert.new("omi.six.sixswissexchange.snapshot.glimpse.v1.24.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.experts.packet_length_too_small = ProtoExpert.new("omi.six.sixswissexchange.snapshot.glimpse.v1.24.0.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.experts.not_a_number = ProtoExpert.new("six.sixswissexchange.snapshot.glimpse.v1.24.0.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.experts.undecoded = ProtoExpert.new("six.sixswissexchange.snapshot.glimpse.v1.24.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.experts.trailing_bytes = ProtoExpert.new("six.sixswissexchange.snapshot.glimpse.v1.24.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.experts.packet_length_too_small = ProtoExpert.new("six.sixswissexchange.snapshot.glimpse.v1.24.0.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Six SixSwissExchange Snapshot Glimpse 1.24.0 Formatting
@@ -356,6 +356,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.best_bid = {}
 -- Size: Best Bid
 six_sixswissexchange_snapshot_glimpse_v1_24_0.best_bid.size = 4
 
+-- Parse: Best Bid
+six_sixswissexchange_snapshot_glimpse_v1_24_0.best_bid.parse = TvbRange.uint
+
 -- Display: Best Bid
 six_sixswissexchange_snapshot_glimpse_v1_24_0.best_bid.display = function(value)
   -- Check if field has value
@@ -370,7 +373,7 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.best_bid.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.best_bid.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.best_bid.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.best_bid.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.best_bid, range, value, display)
@@ -383,6 +386,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.best_offer = {}
 
 -- Size: Best Offer
 six_sixswissexchange_snapshot_glimpse_v1_24_0.best_offer.size = 4
+
+-- Parse: Best Offer
+six_sixswissexchange_snapshot_glimpse_v1_24_0.best_offer.parse = TvbRange.uint
 
 -- Display: Best Offer
 six_sixswissexchange_snapshot_glimpse_v1_24_0.best_offer.display = function(value)
@@ -398,7 +404,7 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.best_offer.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.best_offer.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.best_offer.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.best_offer.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.best_offer, range, value, display)
@@ -411,6 +417,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.book_condition = {}
 
 -- Size: Book Condition
 six_sixswissexchange_snapshot_glimpse_v1_24_0.book_condition.size = 1
+
+-- Parse: Book Condition
+six_sixswissexchange_snapshot_glimpse_v1_24_0.book_condition.parse = TvbRange.string
 
 -- Display: Book Condition
 six_sixswissexchange_snapshot_glimpse_v1_24_0.book_condition.labels = {
@@ -435,7 +444,7 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.book_condition.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.book_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.book_condition.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.book_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.book_condition, range, value, display)
@@ -448,6 +457,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.client_packet_type = {}
 
 -- Size: Client Packet Type
 six_sixswissexchange_snapshot_glimpse_v1_24_0.client_packet_type.size = 1
+
+-- Parse: Client Packet Type
+six_sixswissexchange_snapshot_glimpse_v1_24_0.client_packet_type.parse = TvbRange.string
 
 -- Display: Client Packet Type
 six_sixswissexchange_snapshot_glimpse_v1_24_0.client_packet_type.labels = {
@@ -466,7 +478,7 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.client_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.client_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.client_packet_type.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.client_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.client_packet_type, range, value, display)
@@ -479,6 +491,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.cross_type = {}
 
 -- Size: Cross Type
 six_sixswissexchange_snapshot_glimpse_v1_24_0.cross_type.size = 1
+
+-- Parse: Cross Type
+six_sixswissexchange_snapshot_glimpse_v1_24_0.cross_type.parse = TvbRange.string
 
 -- Display: Cross Type
 six_sixswissexchange_snapshot_glimpse_v1_24_0.cross_type.labels = {
@@ -495,7 +510,7 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.cross_type.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.cross_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.cross_type.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.cross_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.cross_type, range, value, display)
@@ -551,6 +566,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.delisting_date = {}
 -- Size: Delisting Date
 six_sixswissexchange_snapshot_glimpse_v1_24_0.delisting_date.size = 4
 
+-- Parse: Delisting Date
+six_sixswissexchange_snapshot_glimpse_v1_24_0.delisting_date.parse = TvbRange.uint
+
 -- Display: Delisting Date
 six_sixswissexchange_snapshot_glimpse_v1_24_0.delisting_date.display = function(value)
   -- Check if field has value
@@ -568,7 +586,7 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.delisting_date.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.delisting_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.delisting_date.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.delisting_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.delisting_date, range, value, display)
@@ -581,6 +599,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.delisting_time = {}
 
 -- Size: Delisting Time
 six_sixswissexchange_snapshot_glimpse_v1_24_0.delisting_time.size = 4
+
+-- Parse: Delisting Time
+six_sixswissexchange_snapshot_glimpse_v1_24_0.delisting_time.parse = TvbRange.uint
 
 -- Display: Delisting Time
 six_sixswissexchange_snapshot_glimpse_v1_24_0.delisting_time.display = function(value)
@@ -595,7 +616,7 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.delisting_time.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.delisting_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.delisting_time.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.delisting_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.delisting_time, range, value, display)
@@ -608,6 +629,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.event_code = {}
 
 -- Size: Event Code
 six_sixswissexchange_snapshot_glimpse_v1_24_0.event_code.size = 1
+
+-- Parse: Event Code
+six_sixswissexchange_snapshot_glimpse_v1_24_0.event_code.parse = TvbRange.string
 
 -- Display: Event Code
 six_sixswissexchange_snapshot_glimpse_v1_24_0.event_code.display = function(value)
@@ -661,7 +685,7 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.event_code.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.event_code.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.event_code, range, value, display)
@@ -721,6 +745,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.minimum_quantity = {}
 -- Size: Minimum Quantity
 six_sixswissexchange_snapshot_glimpse_v1_24_0.minimum_quantity.size = 4
 
+-- Parse: Minimum Quantity
+six_sixswissexchange_snapshot_glimpse_v1_24_0.minimum_quantity.parse = TvbRange.uint
+
 -- Display: Minimum Quantity
 six_sixswissexchange_snapshot_glimpse_v1_24_0.minimum_quantity.display = function(value)
   return "Minimum Quantity: "..value
@@ -730,7 +757,7 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.minimum_quantity.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.minimum_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.minimum_quantity.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.minimum_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.minimum_quantity, range, value, display)
@@ -744,6 +771,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.order_number = {}
 -- Size: Order Number
 six_sixswissexchange_snapshot_glimpse_v1_24_0.order_number.size = 8
 
+-- Parse: Order Number
+six_sixswissexchange_snapshot_glimpse_v1_24_0.order_number.parse = TvbRange.uint64
+
 -- Display: Order Number
 six_sixswissexchange_snapshot_glimpse_v1_24_0.order_number.display = function(value)
   return "Order Number: "..value
@@ -753,7 +783,7 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.order_number.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.order_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.order_number.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.order_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.order_number, range, value, display)
@@ -766,6 +796,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.order_price = {}
 
 -- Size: Order Price
 six_sixswissexchange_snapshot_glimpse_v1_24_0.order_price.size = 4
+
+-- Parse: Order Price
+six_sixswissexchange_snapshot_glimpse_v1_24_0.order_price.parse = TvbRange.uint
 
 -- Display: Order Price
 six_sixswissexchange_snapshot_glimpse_v1_24_0.order_price.display = function(value)
@@ -781,7 +814,7 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.order_price.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.order_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.order_price.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.order_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.order_price, range, value, display)
@@ -795,6 +828,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.order_quantity = {}
 -- Size: Order Quantity
 six_sixswissexchange_snapshot_glimpse_v1_24_0.order_quantity.size = 4
 
+-- Parse: Order Quantity
+six_sixswissexchange_snapshot_glimpse_v1_24_0.order_quantity.parse = TvbRange.uint
+
 -- Display: Order Quantity
 six_sixswissexchange_snapshot_glimpse_v1_24_0.order_quantity.display = function(value)
   return "Order Quantity: "..value
@@ -804,7 +840,7 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.order_quantity.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.order_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.order_quantity.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.order_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.order_quantity, range, value, display)
@@ -817,6 +853,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.order_verb = {}
 
 -- Size: Order Verb
 six_sixswissexchange_snapshot_glimpse_v1_24_0.order_verb.size = 1
+
+-- Parse: Order Verb
+six_sixswissexchange_snapshot_glimpse_v1_24_0.order_verb.parse = TvbRange.string
 
 -- Display: Order Verb
 six_sixswissexchange_snapshot_glimpse_v1_24_0.order_verb.display = function(value)
@@ -837,7 +876,7 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.order_verb.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.order_verb.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.order_verb.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.order_verb.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.order_verb, range, value, display)
@@ -851,11 +890,14 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.orderbook = {}
 -- Size: Orderbook
 six_sixswissexchange_snapshot_glimpse_v1_24_0.orderbook.size = 4
 
+-- Parse: Orderbook
+six_sixswissexchange_snapshot_glimpse_v1_24_0.orderbook.parse = TvbRange.uint
+
 -- Lookup: Orderbook
 six_sixswissexchange_snapshot_glimpse_v1_24_0.orderbook.lookup = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.orderbook.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.orderbook.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.orderbook.display(value, buffer, offset, packet, parent)
 
   if not show.records then
@@ -904,7 +946,7 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.orderbook.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.orderbook.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.orderbook.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.orderbook.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.orderbook, range, value, display)
@@ -918,6 +960,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.packet_length = {}
 -- Size: Packet Length
 six_sixswissexchange_snapshot_glimpse_v1_24_0.packet_length.size = 2
 
+-- Parse: Packet Length
+six_sixswissexchange_snapshot_glimpse_v1_24_0.packet_length.parse = TvbRange.uint
+
 -- Display: Packet Length
 six_sixswissexchange_snapshot_glimpse_v1_24_0.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -927,7 +972,7 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.packet_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.packet_length.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.packet_length, range, value, display)
@@ -964,6 +1009,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.price_decimals = {}
 -- Size: Price Decimals
 six_sixswissexchange_snapshot_glimpse_v1_24_0.price_decimals.size = 4
 
+-- Parse: Price Decimals
+six_sixswissexchange_snapshot_glimpse_v1_24_0.price_decimals.parse = TvbRange.uint
+
 -- Display: Price Decimals
 six_sixswissexchange_snapshot_glimpse_v1_24_0.price_decimals.display = function(value)
   return "Price Decimals: "..value
@@ -973,7 +1021,7 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.price_decimals.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.price_decimals.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.price_decimals.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.price_decimals.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.price_decimals, range, value, display)
@@ -987,6 +1035,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.price_start = {}
 -- Size: Price Start
 six_sixswissexchange_snapshot_glimpse_v1_24_0.price_start.size = 4
 
+-- Parse: Price Start
+six_sixswissexchange_snapshot_glimpse_v1_24_0.price_start.parse = TvbRange.uint
+
 -- Display: Price Start
 six_sixswissexchange_snapshot_glimpse_v1_24_0.price_start.display = function(value)
   return "Price Start: "..value
@@ -996,7 +1047,7 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.price_start.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.price_start.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.price_start.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.price_start.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.price_start, range, value, display)
@@ -1010,6 +1061,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_size = {}
 -- Size: Price Tick Size
 six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_size.size = 4
 
+-- Parse: Price Tick Size
+six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_size.parse = TvbRange.uint
+
 -- Display: Price Tick Size
 six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_size.display = function(value)
   return "Price Tick Size: "..value
@@ -1019,7 +1073,7 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_size.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_size.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.price_tick_size, range, value, display)
@@ -1033,6 +1087,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_table_id = {}
 -- Size: Price Tick Table Id
 six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_table_id.size = 4
 
+-- Parse: Price Tick Table Id
+six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_table_id.parse = TvbRange.uint
+
 -- Display: Price Tick Table Id
 six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_table_id.display = function(value)
   return "Price Tick Table Id: "..value
@@ -1042,7 +1099,7 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_table_id.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_table_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_table_id.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.price_tick_table_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.price_tick_table_id, range, value, display)
@@ -1055,6 +1112,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.price_type = {}
 
 -- Size: Price Type
 six_sixswissexchange_snapshot_glimpse_v1_24_0.price_type.size = 1
+
+-- Parse: Price Type
+six_sixswissexchange_snapshot_glimpse_v1_24_0.price_type.parse = TvbRange.string
 
 -- Display: Price Type
 six_sixswissexchange_snapshot_glimpse_v1_24_0.price_type.labels = {
@@ -1070,7 +1130,7 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.price_type.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.price_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.price_type.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.price_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.price_type, range, value, display)
@@ -1083,6 +1143,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.qod_price_decimals = {}
 
 -- Size: Qod Price Decimals
 six_sixswissexchange_snapshot_glimpse_v1_24_0.qod_price_decimals.size = 4
+
+-- Parse: Qod Price Decimals
+six_sixswissexchange_snapshot_glimpse_v1_24_0.qod_price_decimals.parse = TvbRange.uint
 
 -- Display: Qod Price Decimals
 six_sixswissexchange_snapshot_glimpse_v1_24_0.qod_price_decimals.display = function(value)
@@ -1098,7 +1161,7 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.qod_price_decimals.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.qod_price_decimals.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.qod_price_decimals.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.qod_price_decimals.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.qod_price_decimals, range, value, display)
@@ -1112,6 +1175,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_start = {}
 -- Size: Quantity Start
 six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_start.size = 4
 
+-- Parse: Quantity Start
+six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_start.parse = TvbRange.uint
+
 -- Display: Quantity Start
 six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_start.display = function(value)
   return "Quantity Start: "..value
@@ -1121,7 +1187,7 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_start.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_start.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_start.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_start.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.quantity_start, range, value, display)
@@ -1135,6 +1201,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_size = {}
 -- Size: Quantity Tick Size
 six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_size.size = 4
 
+-- Parse: Quantity Tick Size
+six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_size.parse = TvbRange.uint
+
 -- Display: Quantity Tick Size
 six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_size.display = function(value)
   return "Quantity Tick Size: "..value
@@ -1144,7 +1213,7 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_size.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_size.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.quantity_tick_size, range, value, display)
@@ -1158,6 +1227,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_table_id = {}
 -- Size: Quantity Tick Table Id
 six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_table_id.size = 4
 
+-- Parse: Quantity Tick Table Id
+six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_table_id.parse = TvbRange.uint
+
 -- Display: Quantity Tick Table Id
 six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_table_id.display = function(value)
   return "Quantity Tick Table Id: "..value
@@ -1167,7 +1239,7 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_table_id.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_table_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_table_id.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.quantity_tick_table_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.quantity_tick_table_id, range, value, display)
@@ -1204,6 +1276,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.reject_reason_code = {}
 -- Size: Reject Reason Code
 six_sixswissexchange_snapshot_glimpse_v1_24_0.reject_reason_code.size = 1
 
+-- Parse: Reject Reason Code
+six_sixswissexchange_snapshot_glimpse_v1_24_0.reject_reason_code.parse = TvbRange.string
+
 -- Display: Reject Reason Code
 six_sixswissexchange_snapshot_glimpse_v1_24_0.reject_reason_code.labels = {
   ["A"] = "Reject Reason Code: Not Authorized (A)",
@@ -1218,7 +1293,7 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.reject_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.reject_reason_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.reject_reason_code.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.reject_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.reject_reason_code, range, value, display)
@@ -1293,6 +1368,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.second = {}
 -- Size: Second
 six_sixswissexchange_snapshot_glimpse_v1_24_0.second.size = 4
 
+-- Parse: Second
+six_sixswissexchange_snapshot_glimpse_v1_24_0.second.parse = TvbRange.uint
+
 -- Store: Second
 six_sixswissexchange_snapshot_glimpse_v1_24_0.second.current = nil
 
@@ -1312,7 +1390,7 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.second.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.second.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.second.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.second.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.second, range, value, display)
@@ -1349,6 +1427,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.sequence_number = {}
 -- Size: Sequence Number
 six_sixswissexchange_snapshot_glimpse_v1_24_0.sequence_number.size = 8
 
+-- Parse: Sequence Number
+six_sixswissexchange_snapshot_glimpse_v1_24_0.sequence_number.parse = TvbRange.uint64
+
 -- Display: Sequence Number
 six_sixswissexchange_snapshot_glimpse_v1_24_0.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1358,7 +1439,7 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.sequence_number.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.sequence_number, range, value, display)
@@ -1371,6 +1452,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
 six_sixswissexchange_snapshot_glimpse_v1_24_0.sequenced_message_type.size = 1
+
+-- Parse: Sequenced Message Type
+six_sixswissexchange_snapshot_glimpse_v1_24_0.sequenced_message_type.parse = TvbRange.string
 
 -- Display: Sequenced Message Type
 six_sixswissexchange_snapshot_glimpse_v1_24_0.sequenced_message_type.labels = {
@@ -1393,7 +1477,7 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.sequenced_message_type.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.sequenced_message_type, range, value, display)
@@ -1406,6 +1490,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.server_packet_type = {}
 
 -- Size: Server Packet Type
 six_sixswissexchange_snapshot_glimpse_v1_24_0.server_packet_type.size = 1
+
+-- Parse: Server Packet Type
+six_sixswissexchange_snapshot_glimpse_v1_24_0.server_packet_type.parse = TvbRange.string
 
 -- Display: Server Packet Type
 six_sixswissexchange_snapshot_glimpse_v1_24_0.server_packet_type.labels = {
@@ -1425,7 +1512,7 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.server_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.server_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.server_packet_type.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.server_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.server_packet_type, range, value, display)
@@ -1438,6 +1525,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.theoretical_opening_price = {}
 
 -- Size: Theoretical Opening Price
 six_sixswissexchange_snapshot_glimpse_v1_24_0.theoretical_opening_price.size = 4
+
+-- Parse: Theoretical Opening Price
+six_sixswissexchange_snapshot_glimpse_v1_24_0.theoretical_opening_price.parse = TvbRange.uint
 
 -- Display: Theoretical Opening Price
 six_sixswissexchange_snapshot_glimpse_v1_24_0.theoretical_opening_price.display = function(value)
@@ -1453,7 +1543,7 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.theoretical_opening_price.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.theoretical_opening_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.theoretical_opening_price.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.theoretical_opening_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.theoretical_opening_price, range, value, display)
@@ -1467,6 +1557,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.theoretical_opening_quantity = {}
 -- Size: Theoretical Opening Quantity
 six_sixswissexchange_snapshot_glimpse_v1_24_0.theoretical_opening_quantity.size = 8
 
+-- Parse: Theoretical Opening Quantity
+six_sixswissexchange_snapshot_glimpse_v1_24_0.theoretical_opening_quantity.parse = TvbRange.uint64
+
 -- Display: Theoretical Opening Quantity
 six_sixswissexchange_snapshot_glimpse_v1_24_0.theoretical_opening_quantity.display = function(value)
   return "Theoretical Opening Quantity: "..value
@@ -1476,7 +1569,7 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.theoretical_opening_quantity.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.theoretical_opening_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.theoretical_opening_quantity.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.theoretical_opening_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.theoretical_opening_quantity, range, value, display)
@@ -1490,6 +1583,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.timestamp = {}
 -- Size: Timestamp
 six_sixswissexchange_snapshot_glimpse_v1_24_0.timestamp.size = 4
 
+-- Parse: Timestamp
+six_sixswissexchange_snapshot_glimpse_v1_24_0.timestamp.parse = TvbRange.uint
+
 -- Display: Timestamp
 six_sixswissexchange_snapshot_glimpse_v1_24_0.timestamp.display = function(value)
   return "Timestamp: "..value
@@ -1499,7 +1595,7 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.timestamp.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.timestamp.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.timestamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.timestamp, range, value, display)
@@ -1512,6 +1608,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.trading_state = {}
 
 -- Size: Trading State
 six_sixswissexchange_snapshot_glimpse_v1_24_0.trading_state.size = 1
+
+-- Parse: Trading State
+six_sixswissexchange_snapshot_glimpse_v1_24_0.trading_state.parse = TvbRange.string
 
 -- Display: Trading State
 six_sixswissexchange_snapshot_glimpse_v1_24_0.trading_state.labels = {
@@ -1535,7 +1634,7 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.trading_state.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.trading_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.trading_state.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.trading_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.trading_state, range, value, display)
@@ -1568,6 +1667,9 @@ six_sixswissexchange_snapshot_glimpse_v1_24_0.unsequenced_message_type = {}
 -- Size: Unsequenced Message Type
 six_sixswissexchange_snapshot_glimpse_v1_24_0.unsequenced_message_type.size = 1
 
+-- Parse: Unsequenced Message Type
+six_sixswissexchange_snapshot_glimpse_v1_24_0.unsequenced_message_type.parse = TvbRange.string
+
 -- Display: Unsequenced Message Type
 six_sixswissexchange_snapshot_glimpse_v1_24_0.unsequenced_message_type.display = function(value)
   return "Unsequenced Message Type: "..value
@@ -1577,7 +1679,7 @@ end
 six_sixswissexchange_snapshot_glimpse_v1_24_0.unsequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_snapshot_glimpse_v1_24_0.unsequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = six_sixswissexchange_snapshot_glimpse_v1_24_0.unsequenced_message_type.parse(range)
   local display = six_sixswissexchange_snapshot_glimpse_v1_24_0.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_snapshot_glimpse_v1_24_0.fields.unsequenced_message_type, range, value, display)

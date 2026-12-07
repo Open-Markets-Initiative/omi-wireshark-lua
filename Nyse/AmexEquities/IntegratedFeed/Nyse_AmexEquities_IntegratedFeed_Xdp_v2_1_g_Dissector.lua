@@ -152,10 +152,10 @@ omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.prev_close_price_calculat
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.experts.undecoded = ProtoExpert.new("omi.nyse.amexequities.integratedfeed.xdp.v2.1.g.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.experts.trailing_bytes = ProtoExpert.new("omi.nyse.amexequities.integratedfeed.xdp.v2.1.g.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.experts.message_size_too_small = ProtoExpert.new("omi.nyse.amexequities.integratedfeed.xdp.v2.1.g.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.experts.uncounted = ProtoExpert.new("omi.nyse.amexequities.integratedfeed.xdp.v2.1.g.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.experts.undecoded = ProtoExpert.new("nyse.amexequities.integratedfeed.xdp.v2.1.g.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.experts.trailing_bytes = ProtoExpert.new("nyse.amexequities.integratedfeed.xdp.v2.1.g.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.experts.message_size_too_small = ProtoExpert.new("nyse.amexequities.integratedfeed.xdp.v2.1.g.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.experts.uncounted = ProtoExpert.new("nyse.amexequities.integratedfeed.xdp.v2.1.g.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nyse AmexEquities IntegratedFeed Xdp 2.1.g Formatting
@@ -290,6 +290,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.auction_status = {}
 -- Size: Auction Status
 nyse_amexequities_integratedfeed_xdp_v2_1_g.auction_status.size = 1
 
+-- Parse: Auction Status
+nyse_amexequities_integratedfeed_xdp_v2_1_g.auction_status.parse = TvbRange.uint
+
 -- Display: Auction Status
 nyse_amexequities_integratedfeed_xdp_v2_1_g.auction_status.labels = {
   [0] = "Auction Status: Will Run Open Close (0)",
@@ -306,7 +309,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.auction_status.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.auction_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.auction_status.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.auction_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.auction_status, range, value, display)
@@ -320,6 +323,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.auction_time = {}
 -- Size: Auction Time
 nyse_amexequities_integratedfeed_xdp_v2_1_g.auction_time.size = 2
 
+-- Parse: Auction Time
+nyse_amexequities_integratedfeed_xdp_v2_1_g.auction_time.parse = TvbRange.le_uint
+
 -- Display: Auction Time
 nyse_amexequities_integratedfeed_xdp_v2_1_g.auction_time.display = function(value)
   local hour = math.floor(value / 100)
@@ -332,7 +338,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.auction_time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.auction_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.auction_time.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.auction_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.auction_time, range, value, display)
@@ -398,6 +404,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.begin_seq_num = {}
 -- Size: Begin Seq Num
 nyse_amexequities_integratedfeed_xdp_v2_1_g.begin_seq_num.size = 4
 
+-- Parse: Begin Seq Num
+nyse_amexequities_integratedfeed_xdp_v2_1_g.begin_seq_num.parse = TvbRange.le_uint
+
 -- Display: Begin Seq Num
 nyse_amexequities_integratedfeed_xdp_v2_1_g.begin_seq_num.display = function(value)
   return "Begin Seq Num: "..value
@@ -407,7 +416,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.begin_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.begin_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.begin_seq_num.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.begin_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.begin_seq_num, range, value, display)
@@ -421,6 +430,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.channel_id = {}
 -- Size: Channel Id
 nyse_amexequities_integratedfeed_xdp_v2_1_g.channel_id.size = 1
 
+-- Parse: Channel Id
+nyse_amexequities_integratedfeed_xdp_v2_1_g.channel_id.parse = TvbRange.uint
+
 -- Display: Channel Id
 nyse_amexequities_integratedfeed_xdp_v2_1_g.channel_id.display = function(value)
   return "Channel Id: "..value
@@ -430,7 +442,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.channel_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.channel_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.channel_id.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.channel_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.channel_id, range, value, display)
@@ -444,6 +456,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.close = {}
 -- Size: Close
 nyse_amexequities_integratedfeed_xdp_v2_1_g.close.size = 4
 
+-- Parse: Close
+nyse_amexequities_integratedfeed_xdp_v2_1_g.close.parse = TvbRange.le_uint
+
 -- Display: Close
 nyse_amexequities_integratedfeed_xdp_v2_1_g.close.display = function(value)
   return "Close: "..value
@@ -453,7 +468,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.close.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.close.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.close.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.close.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.close, range, value, display)
@@ -467,6 +482,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.closing_only_clearing_price = {}
 -- Size: Closing Only Clearing Price
 nyse_amexequities_integratedfeed_xdp_v2_1_g.closing_only_clearing_price.size = 4
 
+-- Parse: Closing Only Clearing Price
+nyse_amexequities_integratedfeed_xdp_v2_1_g.closing_only_clearing_price.parse = TvbRange.le_uint
+
 -- Display: Closing Only Clearing Price
 nyse_amexequities_integratedfeed_xdp_v2_1_g.closing_only_clearing_price.display = function(value)
   return "Closing Only Clearing Price: "..value
@@ -476,7 +494,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.closing_only_clearing_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.closing_only_clearing_price.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.closing_only_clearing_price.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.closing_only_clearing_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.closing_only_clearing_price, range, value, display)
@@ -490,6 +508,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.continuous_book_clearing_price = {}
 -- Size: Continuous Book Clearing Price
 nyse_amexequities_integratedfeed_xdp_v2_1_g.continuous_book_clearing_price.size = 4
 
+-- Parse: Continuous Book Clearing Price
+nyse_amexequities_integratedfeed_xdp_v2_1_g.continuous_book_clearing_price.parse = TvbRange.le_uint
+
 -- Display: Continuous Book Clearing Price
 nyse_amexequities_integratedfeed_xdp_v2_1_g.continuous_book_clearing_price.display = function(value)
   return "Continuous Book Clearing Price: "..value
@@ -499,7 +520,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.continuous_book_clearing_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.continuous_book_clearing_price.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.continuous_book_clearing_price.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.continuous_book_clearing_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.continuous_book_clearing_price, range, value, display)
@@ -513,6 +534,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.cross_id = {}
 -- Size: Cross Id
 nyse_amexequities_integratedfeed_xdp_v2_1_g.cross_id.size = 4
 
+-- Parse: Cross Id
+nyse_amexequities_integratedfeed_xdp_v2_1_g.cross_id.parse = TvbRange.le_uint
+
 -- Display: Cross Id
 nyse_amexequities_integratedfeed_xdp_v2_1_g.cross_id.display = function(value)
   return "Cross Id: "..value
@@ -522,7 +546,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.cross_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.cross_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.cross_id.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.cross_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.cross_id, range, value, display)
@@ -585,6 +609,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.current_refresh_pkt = {}
 -- Size: Current Refresh Pkt
 nyse_amexequities_integratedfeed_xdp_v2_1_g.current_refresh_pkt.size = 2
 
+-- Parse: Current Refresh Pkt
+nyse_amexequities_integratedfeed_xdp_v2_1_g.current_refresh_pkt.parse = TvbRange.le_uint
+
 -- Display: Current Refresh Pkt
 nyse_amexequities_integratedfeed_xdp_v2_1_g.current_refresh_pkt.display = function(value)
   return "Current Refresh Pkt: "..value
@@ -594,7 +621,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.current_refresh_pkt.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.current_refresh_pkt.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.current_refresh_pkt.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.current_refresh_pkt.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.current_refresh_pkt, range, value, display)
@@ -608,6 +635,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.db_exec_id = {}
 -- Size: Db Exec Id
 nyse_amexequities_integratedfeed_xdp_v2_1_g.db_exec_id.size = 4
 
+-- Parse: Db Exec Id
+nyse_amexequities_integratedfeed_xdp_v2_1_g.db_exec_id.parse = TvbRange.le_uint
+
 -- Display: Db Exec Id
 nyse_amexequities_integratedfeed_xdp_v2_1_g.db_exec_id.display = function(value)
   return "Db Exec Id: "..value
@@ -617,7 +647,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.db_exec_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.db_exec_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.db_exec_id.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.db_exec_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.db_exec_id, range, value, display)
@@ -630,6 +660,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.delivery_flag = {}
 
 -- Size: Delivery Flag
 nyse_amexequities_integratedfeed_xdp_v2_1_g.delivery_flag.size = 1
+
+-- Parse: Delivery Flag
+nyse_amexequities_integratedfeed_xdp_v2_1_g.delivery_flag.parse = TvbRange.uint
 
 -- Display: Delivery Flag
 nyse_amexequities_integratedfeed_xdp_v2_1_g.delivery_flag.labels = {
@@ -654,7 +687,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.delivery_flag.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.delivery_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.delivery_flag.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.delivery_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.delivery_flag, range, value, display)
@@ -668,6 +701,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.end_seq_num = {}
 -- Size: End Seq Num
 nyse_amexequities_integratedfeed_xdp_v2_1_g.end_seq_num.size = 4
 
+-- Parse: End Seq Num
+nyse_amexequities_integratedfeed_xdp_v2_1_g.end_seq_num.parse = TvbRange.le_uint
+
 -- Display: End Seq Num
 nyse_amexequities_integratedfeed_xdp_v2_1_g.end_seq_num.display = function(value)
   return "End Seq Num: "..value
@@ -677,7 +713,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.end_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.end_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.end_seq_num.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.end_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.end_seq_num, range, value, display)
@@ -788,6 +824,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.freeze_status = {}
 -- Size: Freeze Status
 nyse_amexequities_integratedfeed_xdp_v2_1_g.freeze_status.size = 1
 
+-- Parse: Freeze Status
+nyse_amexequities_integratedfeed_xdp_v2_1_g.freeze_status.parse = TvbRange.uint
+
 -- Display: Freeze Status
 nyse_amexequities_integratedfeed_xdp_v2_1_g.freeze_status.labels = {
   [0] = "Freeze Status: No Imbalance Freeze (0)",
@@ -802,7 +841,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.freeze_status.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.freeze_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.freeze_status.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.freeze_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.freeze_status, range, value, display)
@@ -889,6 +928,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.high_price = {}
 -- Size: High Price
 nyse_amexequities_integratedfeed_xdp_v2_1_g.high_price.size = 4
 
+-- Parse: High Price
+nyse_amexequities_integratedfeed_xdp_v2_1_g.high_price.parse = TvbRange.le_uint
+
 -- Display: High Price
 nyse_amexequities_integratedfeed_xdp_v2_1_g.high_price.display = function(value)
   return "High Price: "..value
@@ -898,7 +940,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.high_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.high_price.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.high_price.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.high_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.high_price, range, value, display)
@@ -912,6 +954,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.id = {}
 -- Size: Id
 nyse_amexequities_integratedfeed_xdp_v2_1_g.id.size = 4
 
+-- Parse: Id
+nyse_amexequities_integratedfeed_xdp_v2_1_g.id.parse = TvbRange.le_uint
+
 -- Display: Id
 nyse_amexequities_integratedfeed_xdp_v2_1_g.id.display = function(value)
   return "Id: "..value
@@ -921,7 +966,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.id.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.id, range, value, display)
@@ -981,6 +1026,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.indicative_match_price = {}
 -- Size: Indicative Match Price
 nyse_amexequities_integratedfeed_xdp_v2_1_g.indicative_match_price.size = 4
 
+-- Parse: Indicative Match Price
+nyse_amexequities_integratedfeed_xdp_v2_1_g.indicative_match_price.parse = TvbRange.le_uint
+
 -- Display: Indicative Match Price
 nyse_amexequities_integratedfeed_xdp_v2_1_g.indicative_match_price.display = function(value)
   return "Indicative Match Price: "..value
@@ -990,7 +1038,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.indicative_match_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.indicative_match_price.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.indicative_match_price.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.indicative_match_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.indicative_match_price, range, value, display)
@@ -1004,6 +1052,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.last_seq_num = {}
 -- Size: Last Seq Num
 nyse_amexequities_integratedfeed_xdp_v2_1_g.last_seq_num.size = 4
 
+-- Parse: Last Seq Num
+nyse_amexequities_integratedfeed_xdp_v2_1_g.last_seq_num.parse = TvbRange.le_uint
+
 -- Display: Last Seq Num
 nyse_amexequities_integratedfeed_xdp_v2_1_g.last_seq_num.display = function(value)
   return "Last Seq Num: "..value
@@ -1013,7 +1064,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.last_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.last_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.last_seq_num.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.last_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.last_seq_num, range, value, display)
@@ -1027,6 +1078,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.last_symbol_seq_num = {}
 -- Size: Last Symbol Seq Num
 nyse_amexequities_integratedfeed_xdp_v2_1_g.last_symbol_seq_num.size = 4
 
+-- Parse: Last Symbol Seq Num
+nyse_amexequities_integratedfeed_xdp_v2_1_g.last_symbol_seq_num.parse = TvbRange.le_uint
+
 -- Display: Last Symbol Seq Num
 nyse_amexequities_integratedfeed_xdp_v2_1_g.last_symbol_seq_num.display = function(value)
   return "Last Symbol Seq Num: "..value
@@ -1036,7 +1090,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.last_symbol_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.last_symbol_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.last_symbol_seq_num.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.last_symbol_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.last_symbol_seq_num, range, value, display)
@@ -1050,6 +1104,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.lot_size = {}
 -- Size: Lot Size
 nyse_amexequities_integratedfeed_xdp_v2_1_g.lot_size.size = 2
 
+-- Parse: Lot Size
+nyse_amexequities_integratedfeed_xdp_v2_1_g.lot_size.parse = TvbRange.le_uint
+
 -- Display: Lot Size
 nyse_amexequities_integratedfeed_xdp_v2_1_g.lot_size.display = function(value)
   return "Lot Size: "..value
@@ -1059,7 +1116,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.lot_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.lot_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.lot_size.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.lot_size, range, value, display)
@@ -1073,6 +1130,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.low_price = {}
 -- Size: Low Price
 nyse_amexequities_integratedfeed_xdp_v2_1_g.low_price.size = 4
 
+-- Parse: Low Price
+nyse_amexequities_integratedfeed_xdp_v2_1_g.low_price.parse = TvbRange.le_uint
+
 -- Display: Low Price
 nyse_amexequities_integratedfeed_xdp_v2_1_g.low_price.display = function(value)
   return "Low Price: "..value
@@ -1082,7 +1142,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.low_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.low_price.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.low_price.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.low_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.low_price, range, value, display)
@@ -1096,6 +1156,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.lower_collar = {}
 -- Size: Lower Collar
 nyse_amexequities_integratedfeed_xdp_v2_1_g.lower_collar.size = 4
 
+-- Parse: Lower Collar
+nyse_amexequities_integratedfeed_xdp_v2_1_g.lower_collar.parse = TvbRange.le_uint
+
 -- Display: Lower Collar
 nyse_amexequities_integratedfeed_xdp_v2_1_g.lower_collar.display = function(value)
   return "Lower Collar: "..value
@@ -1105,7 +1168,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.lower_collar.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.lower_collar.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.lower_collar.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.lower_collar.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.lower_collar, range, value, display)
@@ -1118,6 +1181,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.market_id = {}
 
 -- Size: Market Id
 nyse_amexequities_integratedfeed_xdp_v2_1_g.market_id.size = 2
+
+-- Parse: Market Id
+nyse_amexequities_integratedfeed_xdp_v2_1_g.market_id.parse = TvbRange.le_uint
 
 -- Display: Market Id
 nyse_amexequities_integratedfeed_xdp_v2_1_g.market_id.labels = {
@@ -1139,7 +1205,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.market_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.market_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.market_id.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.market_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.market_id, range, value, display)
@@ -1153,6 +1219,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.market_imbalance_qty = {}
 -- Size: Market Imbalance Qty
 nyse_amexequities_integratedfeed_xdp_v2_1_g.market_imbalance_qty.size = 4
 
+-- Parse: Market Imbalance Qty
+nyse_amexequities_integratedfeed_xdp_v2_1_g.market_imbalance_qty.parse = TvbRange.le_uint
+
 -- Display: Market Imbalance Qty
 nyse_amexequities_integratedfeed_xdp_v2_1_g.market_imbalance_qty.display = function(value)
   return "Market Imbalance Qty: "..value
@@ -1162,7 +1231,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.market_imbalance_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.market_imbalance_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.market_imbalance_qty.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.market_imbalance_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.market_imbalance_qty, range, value, display)
@@ -1228,6 +1297,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.message_count = {}
 -- Size: Message Count
 nyse_amexequities_integratedfeed_xdp_v2_1_g.message_count.size = 1
 
+-- Parse: Message Count
+nyse_amexequities_integratedfeed_xdp_v2_1_g.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 nyse_amexequities_integratedfeed_xdp_v2_1_g.message_count.display = function(value)
   return "Message Count: "..value
@@ -1237,7 +1309,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.message_count.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.message_count.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.message_count, range, value, display)
@@ -1251,6 +1323,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.message_size = {}
 -- Size: Message Size
 nyse_amexequities_integratedfeed_xdp_v2_1_g.message_size.size = 2
 
+-- Parse: Message Size
+nyse_amexequities_integratedfeed_xdp_v2_1_g.message_size.parse = TvbRange.le_uint
+
 -- Display: Message Size
 nyse_amexequities_integratedfeed_xdp_v2_1_g.message_size.display = function(value)
   return "Message Size: "..value
@@ -1260,7 +1335,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.message_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.message_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.message_size.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.message_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.message_size, range, value, display)
@@ -1273,6 +1348,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.message_type = {}
 
 -- Size: Message Type
 nyse_amexequities_integratedfeed_xdp_v2_1_g.message_type.size = 2
+
+-- Parse: Message Type
+nyse_amexequities_integratedfeed_xdp_v2_1_g.message_type.parse = TvbRange.le_uint
 
 -- Display: Message Type
 nyse_amexequities_integratedfeed_xdp_v2_1_g.message_type.labels = {
@@ -1311,7 +1389,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.message_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.message_type.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.message_type, range, value, display)
@@ -1325,6 +1403,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.mpv = {}
 -- Size: Mpv
 nyse_amexequities_integratedfeed_xdp_v2_1_g.mpv.size = 2
 
+-- Parse: Mpv
+nyse_amexequities_integratedfeed_xdp_v2_1_g.mpv.parse = TvbRange.le_uint
+
 -- Display: Mpv
 nyse_amexequities_integratedfeed_xdp_v2_1_g.mpv.display = function(value)
   return "Mpv: "..value
@@ -1334,7 +1415,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.mpv.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.mpv.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.mpv.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.mpv.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.mpv, range, value, display)
@@ -1348,6 +1429,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.nanoseconds = {}
 -- Size: Nanoseconds
 nyse_amexequities_integratedfeed_xdp_v2_1_g.nanoseconds.size = 4
 
+-- Parse: Nanoseconds
+nyse_amexequities_integratedfeed_xdp_v2_1_g.nanoseconds.parse = TvbRange.le_uint
+
 -- Display: Nanoseconds
 nyse_amexequities_integratedfeed_xdp_v2_1_g.nanoseconds.display = function(value)
   return "Nanoseconds: "..value
@@ -1357,7 +1441,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.nanoseconds.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.nanoseconds, range, value, display)
@@ -1371,6 +1455,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.new_order_id = {}
 -- Size: New Order Id
 nyse_amexequities_integratedfeed_xdp_v2_1_g.new_order_id.size = 8
 
+-- Parse: New Order Id
+nyse_amexequities_integratedfeed_xdp_v2_1_g.new_order_id.parse = TvbRange.le_uint64
+
 -- Display: New Order Id
 nyse_amexequities_integratedfeed_xdp_v2_1_g.new_order_id.display = function(value)
   return "New Order Id: "..value
@@ -1380,7 +1467,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.new_order_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.new_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.new_order_id.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.new_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.new_order_id, range, value, display)
@@ -1394,6 +1481,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.new_price_parity_splits = {}
 -- Size: New Price Parity Splits
 nyse_amexequities_integratedfeed_xdp_v2_1_g.new_price_parity_splits.size = 1
 
+-- Parse: New Price Parity Splits
+nyse_amexequities_integratedfeed_xdp_v2_1_g.new_price_parity_splits.parse = TvbRange.uint
+
 -- Display: New Price Parity Splits
 nyse_amexequities_integratedfeed_xdp_v2_1_g.new_price_parity_splits.display = function(value)
   return "New Price Parity Splits: "..value
@@ -1403,7 +1493,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.new_price_parity_splits.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.new_price_parity_splits.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.new_price_parity_splits.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.new_price_parity_splits.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.new_price_parity_splits, range, value, display)
@@ -1417,6 +1507,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.next_source_seq_num = {}
 -- Size: Next Source Seq Num
 nyse_amexequities_integratedfeed_xdp_v2_1_g.next_source_seq_num.size = 4
 
+-- Parse: Next Source Seq Num
+nyse_amexequities_integratedfeed_xdp_v2_1_g.next_source_seq_num.parse = TvbRange.le_uint
+
 -- Display: Next Source Seq Num
 nyse_amexequities_integratedfeed_xdp_v2_1_g.next_source_seq_num.display = function(value)
   return "Next Source Seq Num: "..value
@@ -1426,7 +1519,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.next_source_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.next_source_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.next_source_seq_num.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.next_source_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.next_source_seq_num, range, value, display)
@@ -1440,6 +1533,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.num_extensions = {}
 -- Size: Num Extensions
 nyse_amexequities_integratedfeed_xdp_v2_1_g.num_extensions.size = 1
 
+-- Parse: Num Extensions
+nyse_amexequities_integratedfeed_xdp_v2_1_g.num_extensions.parse = TvbRange.uint
+
 -- Display: Num Extensions
 nyse_amexequities_integratedfeed_xdp_v2_1_g.num_extensions.display = function(value)
   return "Num Extensions: "..value
@@ -1449,7 +1545,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.num_extensions.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.num_extensions.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.num_extensions.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.num_extensions.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.num_extensions, range, value, display)
@@ -1463,6 +1559,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.num_parity_splits = {}
 -- Size: Num Parity Splits
 nyse_amexequities_integratedfeed_xdp_v2_1_g.num_parity_splits.size = 1
 
+-- Parse: Num Parity Splits
+nyse_amexequities_integratedfeed_xdp_v2_1_g.num_parity_splits.parse = TvbRange.uint
+
 -- Display: Num Parity Splits
 nyse_amexequities_integratedfeed_xdp_v2_1_g.num_parity_splits.display = function(value)
   return "Num Parity Splits: "..value
@@ -1472,7 +1571,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.num_parity_splits.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.num_parity_splits.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.num_parity_splits.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.num_parity_splits.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.num_parity_splits, range, value, display)
@@ -1486,6 +1585,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.open = {}
 -- Size: Open
 nyse_amexequities_integratedfeed_xdp_v2_1_g.open.size = 4
 
+-- Parse: Open
+nyse_amexequities_integratedfeed_xdp_v2_1_g.open.parse = TvbRange.le_uint
+
 -- Display: Open
 nyse_amexequities_integratedfeed_xdp_v2_1_g.open.display = function(value)
   return "Open: "..value
@@ -1495,7 +1597,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.open.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.open.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.open.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.open.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.open, range, value, display)
@@ -1509,6 +1611,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.order_id = {}
 -- Size: Order Id
 nyse_amexequities_integratedfeed_xdp_v2_1_g.order_id.size = 8
 
+-- Parse: Order Id
+nyse_amexequities_integratedfeed_xdp_v2_1_g.order_id.parse = TvbRange.le_uint64
+
 -- Display: Order Id
 nyse_amexequities_integratedfeed_xdp_v2_1_g.order_id.display = function(value)
   return "Order Id: "..value
@@ -1518,7 +1623,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.order_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.order_id.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.order_id, range, value, display)
@@ -1532,6 +1637,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.packet_size = {}
 -- Size: Packet Size
 nyse_amexequities_integratedfeed_xdp_v2_1_g.packet_size.size = 2
 
+-- Parse: Packet Size
+nyse_amexequities_integratedfeed_xdp_v2_1_g.packet_size.parse = TvbRange.le_uint
+
 -- Display: Packet Size
 nyse_amexequities_integratedfeed_xdp_v2_1_g.packet_size.display = function(value)
   return "Packet Size: "..value
@@ -1541,7 +1649,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.packet_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.packet_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.packet_size.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.packet_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.packet_size, range, value, display)
@@ -1555,6 +1663,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.paired_qty = {}
 -- Size: Paired Qty
 nyse_amexequities_integratedfeed_xdp_v2_1_g.paired_qty.size = 4
 
+-- Parse: Paired Qty
+nyse_amexequities_integratedfeed_xdp_v2_1_g.paired_qty.parse = TvbRange.le_uint
+
 -- Display: Paired Qty
 nyse_amexequities_integratedfeed_xdp_v2_1_g.paired_qty.display = function(value)
   return "Paired Qty: "..value
@@ -1564,7 +1675,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.paired_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.paired_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.paired_qty.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.paired_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.paired_qty, range, value, display)
@@ -1577,6 +1688,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.position_change = {}
 
 -- Size: Position Change
 nyse_amexequities_integratedfeed_xdp_v2_1_g.position_change.size = 1
+
+-- Parse: Position Change
+nyse_amexequities_integratedfeed_xdp_v2_1_g.position_change.parse = TvbRange.uint
 
 -- Display: Position Change
 nyse_amexequities_integratedfeed_xdp_v2_1_g.position_change.labels = {
@@ -1592,7 +1706,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.position_change.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.position_change.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.position_change.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.position_change.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.position_change, range, value, display)
@@ -1606,6 +1720,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.prev_close_price = {}
 -- Size: Prev Close Price
 nyse_amexequities_integratedfeed_xdp_v2_1_g.prev_close_price.size = 4
 
+-- Parse: Prev Close Price
+nyse_amexequities_integratedfeed_xdp_v2_1_g.prev_close_price.parse = TvbRange.le_uint
+
 -- Display: Prev Close Price
 nyse_amexequities_integratedfeed_xdp_v2_1_g.prev_close_price.display = function(value)
   return "Prev Close Price: "..value
@@ -1615,7 +1732,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.prev_close_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.prev_close_price.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.prev_close_price.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.prev_close_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.prev_close_price, range, value, display)
@@ -1629,6 +1746,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.prev_close_volume = {}
 -- Size: Prev Close Volume
 nyse_amexequities_integratedfeed_xdp_v2_1_g.prev_close_volume.size = 4
 
+-- Parse: Prev Close Volume
+nyse_amexequities_integratedfeed_xdp_v2_1_g.prev_close_volume.parse = TvbRange.le_uint
+
 -- Display: Prev Close Volume
 nyse_amexequities_integratedfeed_xdp_v2_1_g.prev_close_volume.display = function(value)
   return "Prev Close Volume: "..value
@@ -1638,7 +1758,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.prev_close_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.prev_close_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.prev_close_volume.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.prev_close_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.prev_close_volume, range, value, display)
@@ -1652,6 +1772,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.prev_price_parity_splits = {}
 -- Size: Prev Price Parity Splits
 nyse_amexequities_integratedfeed_xdp_v2_1_g.prev_price_parity_splits.size = 1
 
+-- Parse: Prev Price Parity Splits
+nyse_amexequities_integratedfeed_xdp_v2_1_g.prev_price_parity_splits.parse = TvbRange.uint
+
 -- Display: Prev Price Parity Splits
 nyse_amexequities_integratedfeed_xdp_v2_1_g.prev_price_parity_splits.display = function(value)
   return "Prev Price Parity Splits: "..value
@@ -1661,7 +1784,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.prev_price_parity_splits.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.prev_price_parity_splits.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.prev_price_parity_splits.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.prev_price_parity_splits.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.prev_price_parity_splits, range, value, display)
@@ -1675,6 +1798,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.price = {}
 -- Size: Price
 nyse_amexequities_integratedfeed_xdp_v2_1_g.price.size = 4
 
+-- Parse: Price
+nyse_amexequities_integratedfeed_xdp_v2_1_g.price.parse = TvbRange.le_uint
+
 -- Display: Price
 nyse_amexequities_integratedfeed_xdp_v2_1_g.price.display = function(value)
   return "Price: "..value
@@ -1684,7 +1810,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.price.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.price.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.price, range, value, display)
@@ -1698,6 +1824,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.price_1 = {}
 -- Size: Price 1
 nyse_amexequities_integratedfeed_xdp_v2_1_g.price_1.size = 4
 
+-- Parse: Price 1
+nyse_amexequities_integratedfeed_xdp_v2_1_g.price_1.parse = TvbRange.le_uint
+
 -- Display: Price 1
 nyse_amexequities_integratedfeed_xdp_v2_1_g.price_1.display = function(value)
   return "Price 1: "..value
@@ -1707,7 +1836,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.price_1.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.price_1.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.price_1.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.price_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.price_1, range, value, display)
@@ -1721,6 +1850,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.price_2 = {}
 -- Size: Price 2
 nyse_amexequities_integratedfeed_xdp_v2_1_g.price_2.size = 4
 
+-- Parse: Price 2
+nyse_amexequities_integratedfeed_xdp_v2_1_g.price_2.parse = TvbRange.le_uint
+
 -- Display: Price 2
 nyse_amexequities_integratedfeed_xdp_v2_1_g.price_2.display = function(value)
   return "Price 2: "..value
@@ -1730,7 +1862,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.price_2.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.price_2.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.price_2.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.price_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.price_2, range, value, display)
@@ -1743,6 +1875,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.price_resolution = {}
 
 -- Size: Price Resolution
 nyse_amexequities_integratedfeed_xdp_v2_1_g.price_resolution.size = 1
+
+-- Parse: Price Resolution
+nyse_amexequities_integratedfeed_xdp_v2_1_g.price_resolution.parse = TvbRange.uint
 
 -- Display: Price Resolution
 nyse_amexequities_integratedfeed_xdp_v2_1_g.price_resolution.labels = {
@@ -1759,7 +1894,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.price_resolution.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.price_resolution.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.price_resolution.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.price_resolution.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.price_resolution, range, value, display)
@@ -1772,6 +1907,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.price_scale_code = {}
 
 -- Size: Price Scale Code
 nyse_amexequities_integratedfeed_xdp_v2_1_g.price_scale_code.size = 1
+
+-- Parse: Price Scale Code
+nyse_amexequities_integratedfeed_xdp_v2_1_g.price_scale_code.parse = TvbRange.uint
 
 -- Store: Price Scale Code
 nyse_amexequities_integratedfeed_xdp_v2_1_g.price_scale_code.current = nil
@@ -1792,7 +1930,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.price_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.price_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.price_scale_code.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.price_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.price_scale_code, range, value, display)
@@ -1805,6 +1943,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.printable_flag = {}
 
 -- Size: Printable Flag
 nyse_amexequities_integratedfeed_xdp_v2_1_g.printable_flag.size = 1
+
+-- Parse: Printable Flag
+nyse_amexequities_integratedfeed_xdp_v2_1_g.printable_flag.parse = TvbRange.uint
 
 -- Display: Printable Flag
 nyse_amexequities_integratedfeed_xdp_v2_1_g.printable_flag.labels = {
@@ -1820,7 +1961,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.printable_flag.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.printable_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.printable_flag.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.printable_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.printable_flag, range, value, display)
@@ -1834,6 +1975,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.product_id = {}
 -- Size: Product Id
 nyse_amexequities_integratedfeed_xdp_v2_1_g.product_id.size = 1
 
+-- Parse: Product Id
+nyse_amexequities_integratedfeed_xdp_v2_1_g.product_id.parse = TvbRange.uint
+
 -- Display: Product Id
 nyse_amexequities_integratedfeed_xdp_v2_1_g.product_id.display = function(value)
   return "Product Id: "..value
@@ -1843,7 +1987,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.product_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.product_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.product_id.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.product_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.product_id, range, value, display)
@@ -1857,6 +2001,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.reference_price = {}
 -- Size: Reference Price
 nyse_amexequities_integratedfeed_xdp_v2_1_g.reference_price.size = 4
 
+-- Parse: Reference Price
+nyse_amexequities_integratedfeed_xdp_v2_1_g.reference_price.parse = TvbRange.le_uint
+
 -- Display: Reference Price
 nyse_amexequities_integratedfeed_xdp_v2_1_g.reference_price.display = function(value)
   return "Reference Price: "..value
@@ -1866,7 +2013,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.reference_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.reference_price.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.reference_price.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.reference_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.reference_price, range, value, display)
@@ -1880,6 +2027,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.request_seq_num = {}
 -- Size: Request Seq Num
 nyse_amexequities_integratedfeed_xdp_v2_1_g.request_seq_num.size = 4
 
+-- Parse: Request Seq Num
+nyse_amexequities_integratedfeed_xdp_v2_1_g.request_seq_num.parse = TvbRange.le_uint
+
 -- Display: Request Seq Num
 nyse_amexequities_integratedfeed_xdp_v2_1_g.request_seq_num.display = function(value)
   return "Request Seq Num: "..value
@@ -1889,7 +2039,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.request_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.request_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.request_seq_num.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.request_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.request_seq_num, range, value, display)
@@ -1903,6 +2053,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.reserved_1 = {}
 -- Size: Reserved 1
 nyse_amexequities_integratedfeed_xdp_v2_1_g.reserved_1.size = 1
 
+-- Parse: Reserved 1
+nyse_amexequities_integratedfeed_xdp_v2_1_g.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 nyse_amexequities_integratedfeed_xdp_v2_1_g.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -1912,7 +2065,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.reserved_1.parse(range):tohex(false, " ")
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.reserved_1, range, range:raw(), display)
@@ -1926,6 +2079,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.reserved_2 = {}
 -- Size: Reserved 2
 nyse_amexequities_integratedfeed_xdp_v2_1_g.reserved_2.size = 2
 
+-- Parse: Reserved 2
+nyse_amexequities_integratedfeed_xdp_v2_1_g.reserved_2.parse = TvbRange.bytes
+
 -- Display: Reserved 2
 nyse_amexequities_integratedfeed_xdp_v2_1_g.reserved_2.display = function(value)
   return "Reserved 2: "..value
@@ -1935,7 +2091,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.reserved_2.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.reserved_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.reserved_2.parse(range):tohex(false, " ")
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.reserved_2, range, range:raw(), display)
@@ -1949,6 +2105,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.reserved_4 = {}
 -- Size: Reserved 4
 nyse_amexequities_integratedfeed_xdp_v2_1_g.reserved_4.size = 4
 
+-- Parse: Reserved 4
+nyse_amexequities_integratedfeed_xdp_v2_1_g.reserved_4.parse = TvbRange.bytes
+
 -- Display: Reserved 4
 nyse_amexequities_integratedfeed_xdp_v2_1_g.reserved_4.display = function(value)
   return "Reserved 4: "..value
@@ -1958,7 +2117,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.reserved_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.reserved_4.parse(range):tohex(false, " ")
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.reserved_4, range, range:raw(), display)
@@ -1971,6 +2130,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.retransmit_method = {}
 
 -- Size: Retransmit Method
 nyse_amexequities_integratedfeed_xdp_v2_1_g.retransmit_method.size = 1
+
+-- Parse: Retransmit Method
+nyse_amexequities_integratedfeed_xdp_v2_1_g.retransmit_method.parse = TvbRange.uint
 
 -- Display: Retransmit Method
 nyse_amexequities_integratedfeed_xdp_v2_1_g.retransmit_method.labels = {
@@ -1985,7 +2147,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.retransmit_method.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.retransmit_method.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.retransmit_method.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.retransmit_method.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.retransmit_method, range, value, display)
@@ -2091,11 +2253,14 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.seconds = {}
 -- Size: Seconds
 nyse_amexequities_integratedfeed_xdp_v2_1_g.seconds.size = 4
 
+-- Parse: Seconds
+nyse_amexequities_integratedfeed_xdp_v2_1_g.seconds.parse = TvbRange.le_uint
+
 -- Dissect: Seconds
 nyse_amexequities_integratedfeed_xdp_v2_1_g.seconds.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.seconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.seconds.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.seconds
@@ -2284,6 +2449,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.sequence_number = {}
 -- Size: Sequence Number
 nyse_amexequities_integratedfeed_xdp_v2_1_g.sequence_number.size = 4
 
+-- Parse: Sequence Number
+nyse_amexequities_integratedfeed_xdp_v2_1_g.sequence_number.parse = TvbRange.le_uint
+
 -- Display: Sequence Number
 nyse_amexequities_integratedfeed_xdp_v2_1_g.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -2293,7 +2461,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.sequence_number.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.sequence_number, range, value, display)
@@ -2430,6 +2598,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.source_time = {}
 -- Size: Source Time
 nyse_amexequities_integratedfeed_xdp_v2_1_g.source_time.size = 4
 
+-- Parse: Source Time
+nyse_amexequities_integratedfeed_xdp_v2_1_g.source_time.parse = TvbRange.le_uint
+
 -- Store: Source Time
 nyse_amexequities_integratedfeed_xdp_v2_1_g.source_time.current = nil
 
@@ -2446,7 +2617,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.source_time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.source_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.source_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.source_time
@@ -2465,6 +2636,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.source_time_ns = {}
 -- Size: Source Time Ns
 nyse_amexequities_integratedfeed_xdp_v2_1_g.source_time_ns.size = 4
 
+-- Parse: Source Time Ns
+nyse_amexequities_integratedfeed_xdp_v2_1_g.source_time_ns.parse = TvbRange.le_uint
+
 -- Display: Source Time Ns
 nyse_amexequities_integratedfeed_xdp_v2_1_g.source_time_ns.display = function(value)
   return "Source Time Ns: "..value
@@ -2474,7 +2648,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.source_time_ns.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.source_time_ns.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.source_time_ns.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.source_time_ns.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.source_time_ns, range, value, display)
@@ -2488,6 +2662,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.ssr_filing_price = {}
 -- Size: Ssr Filing Price
 nyse_amexequities_integratedfeed_xdp_v2_1_g.ssr_filing_price.size = 4
 
+-- Parse: Ssr Filing Price
+nyse_amexequities_integratedfeed_xdp_v2_1_g.ssr_filing_price.parse = TvbRange.le_uint
+
 -- Display: Ssr Filing Price
 nyse_amexequities_integratedfeed_xdp_v2_1_g.ssr_filing_price.display = function(value)
   return "Ssr Filing Price: "..value
@@ -2497,7 +2674,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.ssr_filing_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.ssr_filing_price.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.ssr_filing_price.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.ssr_filing_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.ssr_filing_price, range, value, display)
@@ -2648,6 +2825,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.ssr_triggering_volume = {}
 -- Size: Ssr Triggering Volume
 nyse_amexequities_integratedfeed_xdp_v2_1_g.ssr_triggering_volume.size = 4
 
+-- Parse: Ssr Triggering Volume
+nyse_amexequities_integratedfeed_xdp_v2_1_g.ssr_triggering_volume.parse = TvbRange.le_uint
+
 -- Display: Ssr Triggering Volume
 nyse_amexequities_integratedfeed_xdp_v2_1_g.ssr_triggering_volume.display = function(value)
   return "Ssr Triggering Volume: "..value
@@ -2657,7 +2837,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.ssr_triggering_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.ssr_triggering_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.ssr_triggering_volume.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.ssr_triggering_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.ssr_triggering_volume, range, value, display)
@@ -2777,6 +2957,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.symbol_index = {}
 -- Size: Symbol Index
 nyse_amexequities_integratedfeed_xdp_v2_1_g.symbol_index.size = 4
 
+-- Parse: Symbol Index
+nyse_amexequities_integratedfeed_xdp_v2_1_g.symbol_index.parse = TvbRange.le_uint
+
 -- Display: Symbol Index
 nyse_amexequities_integratedfeed_xdp_v2_1_g.symbol_index.display = function(value)
   return "Symbol Index: "..value
@@ -2786,7 +2969,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.symbol_index.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.symbol_index.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.symbol_index.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.symbol_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.symbol_index, range, value, display)
@@ -2800,6 +2983,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.symbol_seq_num = {}
 -- Size: Symbol Seq Num
 nyse_amexequities_integratedfeed_xdp_v2_1_g.symbol_seq_num.size = 4
 
+-- Parse: Symbol Seq Num
+nyse_amexequities_integratedfeed_xdp_v2_1_g.symbol_seq_num.parse = TvbRange.le_uint
+
 -- Display: Symbol Seq Num
 nyse_amexequities_integratedfeed_xdp_v2_1_g.symbol_seq_num.display = function(value)
   return "Symbol Seq Num: "..value
@@ -2809,7 +2995,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.symbol_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.symbol_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.symbol_seq_num.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.symbol_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.symbol_seq_num, range, value, display)
@@ -2823,6 +3009,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.system_id = {}
 -- Size: System Id
 nyse_amexequities_integratedfeed_xdp_v2_1_g.system_id.size = 1
 
+-- Parse: System Id
+nyse_amexequities_integratedfeed_xdp_v2_1_g.system_id.parse = TvbRange.uint
+
 -- Display: System Id
 nyse_amexequities_integratedfeed_xdp_v2_1_g.system_id.display = function(value)
   return "System Id: "..value
@@ -2832,7 +3021,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.system_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.system_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.system_id.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.system_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.system_id, range, value, display)
@@ -2845,6 +3034,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.time = {}
 
 -- Size: Time
 nyse_amexequities_integratedfeed_xdp_v2_1_g.time.size = 4
+
+-- Parse: Time
+nyse_amexequities_integratedfeed_xdp_v2_1_g.time.parse = TvbRange.le_uint
 
 -- Display: Time
 nyse_amexequities_integratedfeed_xdp_v2_1_g.time.display = function(value)
@@ -2865,7 +3057,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.time.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.time, range, value, display)
@@ -2879,6 +3071,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.total_imbalance_qty = {}
 -- Size: Total Imbalance Qty
 nyse_amexequities_integratedfeed_xdp_v2_1_g.total_imbalance_qty.size = 4
 
+-- Parse: Total Imbalance Qty
+nyse_amexequities_integratedfeed_xdp_v2_1_g.total_imbalance_qty.parse = TvbRange.le_uint
+
 -- Display: Total Imbalance Qty
 nyse_amexequities_integratedfeed_xdp_v2_1_g.total_imbalance_qty.display = function(value)
   return "Total Imbalance Qty: "..value
@@ -2888,7 +3083,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.total_imbalance_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.total_imbalance_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.total_imbalance_qty.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.total_imbalance_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.total_imbalance_qty, range, value, display)
@@ -2902,6 +3097,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.total_refresh_pkts = {}
 -- Size: Total Refresh Pkts
 nyse_amexequities_integratedfeed_xdp_v2_1_g.total_refresh_pkts.size = 2
 
+-- Parse: Total Refresh Pkts
+nyse_amexequities_integratedfeed_xdp_v2_1_g.total_refresh_pkts.parse = TvbRange.le_uint
+
 -- Display: Total Refresh Pkts
 nyse_amexequities_integratedfeed_xdp_v2_1_g.total_refresh_pkts.display = function(value)
   return "Total Refresh Pkts: "..value
@@ -2911,7 +3109,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.total_refresh_pkts.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.total_refresh_pkts.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.total_refresh_pkts.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.total_refresh_pkts.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.total_refresh_pkts, range, value, display)
@@ -2925,6 +3123,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.total_volume = {}
 -- Size: Total Volume
 nyse_amexequities_integratedfeed_xdp_v2_1_g.total_volume.size = 4
 
+-- Parse: Total Volume
+nyse_amexequities_integratedfeed_xdp_v2_1_g.total_volume.parse = TvbRange.le_uint
+
 -- Display: Total Volume
 nyse_amexequities_integratedfeed_xdp_v2_1_g.total_volume.display = function(value)
   return "Total Volume: "..value
@@ -2934,7 +3135,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.total_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.total_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.total_volume.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.total_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.total_volume, range, value, display)
@@ -2948,6 +3149,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.trade_id = {}
 -- Size: Trade Id
 nyse_amexequities_integratedfeed_xdp_v2_1_g.trade_id.size = 4
 
+-- Parse: Trade Id
+nyse_amexequities_integratedfeed_xdp_v2_1_g.trade_id.parse = TvbRange.le_uint
+
 -- Display: Trade Id
 nyse_amexequities_integratedfeed_xdp_v2_1_g.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -2957,7 +3161,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.trade_id.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.trade_id, range, value, display)
@@ -2971,6 +3175,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.unit_of_trade = {}
 -- Size: Unit Of Trade
 nyse_amexequities_integratedfeed_xdp_v2_1_g.unit_of_trade.size = 2
 
+-- Parse: Unit Of Trade
+nyse_amexequities_integratedfeed_xdp_v2_1_g.unit_of_trade.parse = TvbRange.le_uint
+
 -- Display: Unit Of Trade
 nyse_amexequities_integratedfeed_xdp_v2_1_g.unit_of_trade.display = function(value)
   return "Unit Of Trade: "..value
@@ -2980,7 +3187,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.unit_of_trade.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.unit_of_trade.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.unit_of_trade.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.unit_of_trade.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.unit_of_trade, range, value, display)
@@ -2994,6 +3201,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.upper_collar = {}
 -- Size: Upper Collar
 nyse_amexequities_integratedfeed_xdp_v2_1_g.upper_collar.size = 4
 
+-- Parse: Upper Collar
+nyse_amexequities_integratedfeed_xdp_v2_1_g.upper_collar.parse = TvbRange.le_uint
+
 -- Display: Upper Collar
 nyse_amexequities_integratedfeed_xdp_v2_1_g.upper_collar.display = function(value)
   return "Upper Collar: "..value
@@ -3003,7 +3213,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.upper_collar.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.upper_collar.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.upper_collar.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.upper_collar.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.upper_collar, range, value, display)
@@ -3017,6 +3227,9 @@ nyse_amexequities_integratedfeed_xdp_v2_1_g.volume = {}
 -- Size: Volume
 nyse_amexequities_integratedfeed_xdp_v2_1_g.volume.size = 4
 
+-- Parse: Volume
+nyse_amexequities_integratedfeed_xdp_v2_1_g.volume.parse = TvbRange.le_uint
+
 -- Display: Volume
 nyse_amexequities_integratedfeed_xdp_v2_1_g.volume.display = function(value)
   return "Volume: "..value
@@ -3026,7 +3239,7 @@ end
 nyse_amexequities_integratedfeed_xdp_v2_1_g.volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_integratedfeed_xdp_v2_1_g.volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexequities_integratedfeed_xdp_v2_1_g.volume.parse(range)
   local display = nyse_amexequities_integratedfeed_xdp_v2_1_g.volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_integratedfeed_xdp_v2_1_g.fields.volume, range, value, display)

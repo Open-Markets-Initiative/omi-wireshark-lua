@@ -70,6 +70,9 @@ jpx_osederivatives_rewind_itch_v2_2.requested_message_count = {}
 -- Size: Requested Message Count
 jpx_osederivatives_rewind_itch_v2_2.requested_message_count.size = 2
 
+-- Parse: Requested Message Count
+jpx_osederivatives_rewind_itch_v2_2.requested_message_count.parse = TvbRange.uint
+
 -- Display: Requested Message Count
 jpx_osederivatives_rewind_itch_v2_2.requested_message_count.display = function(value)
   return "Requested Message Count: "..value
@@ -79,7 +82,7 @@ end
 jpx_osederivatives_rewind_itch_v2_2.requested_message_count.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_rewind_itch_v2_2.requested_message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_osederivatives_rewind_itch_v2_2.requested_message_count.parse(range)
   local display = jpx_osederivatives_rewind_itch_v2_2.requested_message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_rewind_itch_v2_2.fields.requested_message_count, range, value, display)
@@ -93,6 +96,9 @@ jpx_osederivatives_rewind_itch_v2_2.sequence_number = {}
 -- Size: Sequence Number
 jpx_osederivatives_rewind_itch_v2_2.sequence_number.size = 8
 
+-- Parse: Sequence Number
+jpx_osederivatives_rewind_itch_v2_2.sequence_number.parse = TvbRange.uint64
+
 -- Display: Sequence Number
 jpx_osederivatives_rewind_itch_v2_2.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -102,7 +108,7 @@ end
 jpx_osederivatives_rewind_itch_v2_2.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_rewind_itch_v2_2.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = jpx_osederivatives_rewind_itch_v2_2.sequence_number.parse(range)
   local display = jpx_osederivatives_rewind_itch_v2_2.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_rewind_itch_v2_2.fields.sequence_number, range, value, display)

@@ -152,9 +152,9 @@ omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.trade_message = Proto
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.experts.undecoded = ProtoExpert.new("omi.miax.sapphireoptions.clearingtradedrop.ctd.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.experts.trailing_bytes = ProtoExpert.new("omi.miax.sapphireoptions.clearingtradedrop.ctd.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.experts.sesm_packet_length_too_small = ProtoExpert.new("omi.miax.sapphireoptions.clearingtradedrop.ctd.v1.0.sesmpacketlengthtoosmall", "Sesm Packet Length too small to reach the end of its Sesm Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.experts.undecoded = ProtoExpert.new("miax.sapphireoptions.clearingtradedrop.ctd.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.experts.trailing_bytes = ProtoExpert.new("miax.sapphireoptions.clearingtradedrop.ctd.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.experts.sesm_packet_length_too_small = ProtoExpert.new("miax.sapphireoptions.clearingtradedrop.ctd.v1.0.sesmpacketlengthtoosmall", "Sesm Packet Length too small to reach the end of its Sesm Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Miax SapphireOptions ClearingTradeDrop Ctd 1.0 Formatting
@@ -333,6 +333,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.bulk_liquidity_index = {}
 -- Size: Bulk Liquidity Index
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.bulk_liquidity_index.size = 1
 
+-- Parse: Bulk Liquidity Index
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.bulk_liquidity_index.parse = TvbRange.uint
+
 -- Display: Bulk Liquidity Index
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.bulk_liquidity_index.display = function(value)
   return "Bulk Liquidity Index: "..value
@@ -342,7 +345,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.bulk_liquidity_index.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.bulk_liquidity_index.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.bulk_liquidity_index.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.bulk_liquidity_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.bulk_liquidity_index, range, value, display)
@@ -355,6 +358,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.call_or_put = {}
 
 -- Size: Call Or Put
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.call_or_put.size = 1
+
+-- Parse: Call Or Put
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.call_or_put.parse = TvbRange.string
 
 -- Display: Call Or Put
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.call_or_put.display = function(value)
@@ -375,7 +381,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.call_or_put.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.call_or_put.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.call_or_put.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.call_or_put.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.call_or_put, range, value, display)
@@ -388,6 +394,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.class_fee_type = {}
 
 -- Size: Class Fee Type
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.class_fee_type.size = 1
+
+-- Parse: Class Fee Type
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.class_fee_type.parse = TvbRange.string
 
 -- Display: Class Fee Type
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.class_fee_type.labels = {
@@ -402,7 +411,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.class_fee_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.class_fee_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.class_fee_type.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.class_fee_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.class_fee_type, range, value, display)
@@ -439,6 +448,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.clearing_number = {}
 -- Size: Clearing Number
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.clearing_number.size = 4
 
+-- Parse: Clearing Number
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.clearing_number.parse = TvbRange.le_uint
+
 -- Display: Clearing Number
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.clearing_number.display = function(value)
   return "Clearing Number: "..value
@@ -448,7 +460,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.clearing_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.clearing_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.clearing_number.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.clearing_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.clearing_number, range, value, display)
@@ -462,6 +474,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.client_message_id = {}
 -- Size: Client Message Id
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.client_message_id.size = 4
 
+-- Parse: Client Message Id
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.client_message_id.parse = TvbRange.le_uint
+
 -- Display: Client Message Id
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.client_message_id.display = function(value)
   return "Client Message Id: "..value
@@ -471,7 +486,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.client_message_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.client_message_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.client_message_id.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.client_message_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.client_message_id, range, value, display)
@@ -485,6 +500,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.client_order_id = {}
 -- Size: Client Order Id
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.client_order_id.size = 4
 
+-- Parse: Client Order Id
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.client_order_id.parse = TvbRange.le_uint
+
 -- Display: Client Order Id
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.client_order_id.display = function(value)
   return "Client Order Id: "..value
@@ -494,7 +512,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.client_order_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.client_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.client_order_id.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.client_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.client_order_id, range, value, display)
@@ -508,6 +526,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.cmta = {}
 -- Size: Cmta
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.cmta.size = 4
 
+-- Parse: Cmta
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.cmta.parse = TvbRange.le_uint
+
 -- Display: Cmta
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.cmta.display = function(value)
   return "Cmta: "..value
@@ -517,7 +538,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.cmta.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.cmta.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.cmta.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.cmta.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.cmta, range, value, display)
@@ -554,6 +575,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.configured_counting_time_period 
 -- Size: Configured Counting Time Period
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.configured_counting_time_period.size = 4
 
+-- Parse: Configured Counting Time Period
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.configured_counting_time_period.parse = TvbRange.le_uint
+
 -- Display: Configured Counting Time Period
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.configured_counting_time_period.display = function(value)
   return "Configured Counting Time Period: "..value
@@ -563,7 +587,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.configured_counting_time_period.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.configured_counting_time_period.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.configured_counting_time_period.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.configured_counting_time_period.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.configured_counting_time_period, range, value, display)
@@ -577,6 +601,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.configured_max_quantity = {}
 -- Size: Configured Max Quantity
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.configured_max_quantity.size = 4
 
+-- Parse: Configured Max Quantity
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.configured_max_quantity.parse = TvbRange.le_uint
+
 -- Display: Configured Max Quantity
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.configured_max_quantity.display = function(value)
   return "Configured Max Quantity: "..value
@@ -586,7 +613,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.configured_max_quantity.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.configured_max_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.configured_max_quantity.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.configured_max_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.configured_max_quantity, range, value, display)
@@ -600,6 +627,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_clearing_number = {}
 -- Size: Contra Clearing Number
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_clearing_number.size = 4
 
+-- Parse: Contra Clearing Number
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_clearing_number.parse = TvbRange.le_uint
+
 -- Display: Contra Clearing Number
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_clearing_number.display = function(value)
   return "Contra Clearing Number: "..value
@@ -609,7 +639,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_clearing_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_clearing_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_clearing_number.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_clearing_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.contra_clearing_number, range, value, display)
@@ -623,6 +653,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_cmta = {}
 -- Size: Contra Cmta
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_cmta.size = 4
 
+-- Parse: Contra Cmta
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_cmta.parse = TvbRange.le_uint
+
 -- Display: Contra Cmta
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_cmta.display = function(value)
   return "Contra Cmta: "..value
@@ -632,7 +665,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_cmta.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_cmta.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_cmta.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_cmta.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.contra_cmta, range, value, display)
@@ -645,6 +678,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_fix_liquidity_role = {}
 
 -- Size: Contra Fix Liquidity Role
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_fix_liquidity_role.size = 1
+
+-- Parse: Contra Fix Liquidity Role
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_fix_liquidity_role.parse = TvbRange.string
 
 -- Display: Contra Fix Liquidity Role
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_fix_liquidity_role.display = function(value)
@@ -686,7 +722,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_fix_liquidity_role.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_fix_liquidity_role.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_fix_liquidity_role.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_fix_liquidity_role.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.contra_fix_liquidity_role, range, value, display)
@@ -699,6 +735,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_liquidity_type = {}
 
 -- Size: Contra Liquidity Type
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_liquidity_type.size = 1
+
+-- Parse: Contra Liquidity Type
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_liquidity_type.parse = TvbRange.string
 
 -- Display: Contra Liquidity Type
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_liquidity_type.display = function(value)
@@ -728,7 +767,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_liquidity_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_liquidity_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_liquidity_type.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_liquidity_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.contra_liquidity_type, range, value, display)
@@ -741,6 +780,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_member_type = {}
 
 -- Size: Contra Member Type
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_member_type.size = 1
+
+-- Parse: Contra Member Type
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_member_type.parse = TvbRange.string
 
 -- Display: Contra Member Type
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_member_type.display = function(value)
@@ -764,7 +806,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_member_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_member_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_member_type.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_member_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.contra_member_type, range, value, display)
@@ -777,6 +819,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_order_capacity = {}
 
 -- Size: Contra Order Capacity
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_order_capacity.size = 1
+
+-- Parse: Contra Order Capacity
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_order_capacity.parse = TvbRange.string
 
 -- Display: Contra Order Capacity
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_order_capacity.display = function(value)
@@ -800,7 +845,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_order_capacity.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_order_capacity.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_order_capacity.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_order_capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.contra_order_capacity, range, value, display)
@@ -813,6 +858,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_origin = {}
 
 -- Size: Contra Origin
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_origin.size = 1
+
+-- Parse: Contra Origin
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_origin.parse = TvbRange.string
 
 -- Display: Contra Origin
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_origin.labels = {
@@ -832,7 +880,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_origin.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_origin.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_origin.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_origin.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.contra_origin, range, value, display)
@@ -845,6 +893,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_time_in_force = {}
 
 -- Size: Contra Time In Force
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_time_in_force.size = 1
+
+-- Parse: Contra Time In Force
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_time_in_force.parse = TvbRange.string
 
 -- Display: Contra Time In Force
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_time_in_force.labels = {
@@ -861,7 +912,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_time_in_force.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_time_in_force.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_time_in_force.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.contra_time_in_force.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.contra_time_in_force, range, value, display)
@@ -875,6 +926,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.correction_number = {}
 -- Size: Correction Number
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.correction_number.size = 1
 
+-- Parse: Correction Number
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.correction_number.parse = TvbRange.uint
+
 -- Display: Correction Number
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.correction_number.display = function(value)
   return "Correction Number: "..value
@@ -884,7 +938,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.correction_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.correction_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.correction_number.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.correction_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.correction_number, range, value, display)
@@ -897,6 +951,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.correction_type = {}
 
 -- Size: Correction Type
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.correction_type.size = 1
+
+-- Parse: Correction Type
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.correction_type.parse = TvbRange.string
 
 -- Display: Correction Type
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.correction_type.labels = {
@@ -915,7 +972,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.correction_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.correction_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.correction_type.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.correction_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.correction_type, range, value, display)
@@ -952,6 +1009,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.current_quantity = {}
 -- Size: Current Quantity
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.current_quantity.size = 4
 
+-- Parse: Current Quantity
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.current_quantity.parse = TvbRange.le_uint
+
 -- Display: Current Quantity
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.current_quantity.display = function(value)
   return "Current Quantity: "..value
@@ -961,7 +1021,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.current_quantity.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.current_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.current_quantity.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.current_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.current_quantity, range, value, display)
@@ -975,6 +1035,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.end_sequence_number = {}
 -- Size: End Sequence Number
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.end_sequence_number.size = 8
 
+-- Parse: End Sequence Number
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.end_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: End Sequence Number
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.end_sequence_number.display = function(value)
   return "End Sequence Number: "..value
@@ -984,7 +1047,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.end_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.end_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.end_sequence_number.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.end_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.end_sequence_number, range, value, display)
@@ -998,6 +1061,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.event_id = {}
 -- Size: Event Id
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.event_id.size = 4
 
+-- Parse: Event Id
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.event_id.parse = TvbRange.le_uint
+
 -- Display: Event Id
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.event_id.display = function(value)
   return "Event Id: "..value
@@ -1007,7 +1073,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.event_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.event_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.event_id.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.event_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.event_id, range, value, display)
@@ -1020,6 +1086,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.event_type = {}
 
 -- Size: Event Type
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.event_type.size = 1
+
+-- Parse: Event Type
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.event_type.parse = TvbRange.string
 
 -- Display: Event Type
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.event_type.labels = {
@@ -1042,7 +1111,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.event_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.event_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.event_type.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.event_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.event_type, range, value, display)
@@ -1078,6 +1147,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.execution_exchange = {}
 
 -- Size: Execution Exchange
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.execution_exchange.size = 1
+
+-- Parse: Execution Exchange
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.execution_exchange.parse = TvbRange.string
 
 -- Display: Execution Exchange
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.execution_exchange.display = function(value)
@@ -1146,7 +1218,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.execution_exchange.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.execution_exchange.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.execution_exchange.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.execution_exchange.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.execution_exchange, range, value, display)
@@ -1160,6 +1232,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.execution_id = {}
 -- Size: Execution Id
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.execution_id.size = 8
 
+-- Parse: Execution Id
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.execution_id.parse = TvbRange.le_uint64
+
 -- Display: Execution Id
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.execution_id.display = function(value)
   return "Execution Id: "..value
@@ -1169,7 +1244,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.execution_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.execution_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.execution_id.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.execution_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.execution_id, range, value, display)
@@ -1182,6 +1257,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.expiration_date = {}
 
 -- Size: Expiration Date
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.expiration_date.size = 4
+
+-- Parse: Expiration Date
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.expiration_date.parse = TvbRange.le_uint
 
 -- Display: Expiration Date
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.expiration_date.display = function(value)
@@ -1200,7 +1278,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.expiration_date.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.expiration_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.expiration_date.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.expiration_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.expiration_date, range, value, display)
@@ -1213,6 +1291,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fix_liquidity_role = {}
 
 -- Size: Fix Liquidity Role
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fix_liquidity_role.size = 1
+
+-- Parse: Fix Liquidity Role
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fix_liquidity_role.parse = TvbRange.string
 
 -- Display: Fix Liquidity Role
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fix_liquidity_role.display = function(value)
@@ -1254,7 +1335,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fix_liquidity_role.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fix_liquidity_role.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fix_liquidity_role.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fix_liquidity_role.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.fix_liquidity_role, range, value, display)
@@ -1301,6 +1382,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.free_trading_condition = {}
 -- Size: Free Trading Condition
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.free_trading_condition.size = 1
 
+-- Parse: Free Trading Condition
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.free_trading_condition.parse = TvbRange.string
+
 -- Display: Free Trading Condition
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.free_trading_condition.display = function(value)
   if value == "1" then
@@ -1323,7 +1407,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.free_trading_condition.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.free_trading_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.free_trading_condition.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.free_trading_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.free_trading_condition, range, value, display)
@@ -1336,6 +1420,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.goodbye_reason = {}
 
 -- Size: Goodbye Reason
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.goodbye_reason.size = 1
+
+-- Parse: Goodbye Reason
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.goodbye_reason.parse = TvbRange.string
 
 -- Display: Goodbye Reason
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.goodbye_reason.labels = {
@@ -1352,7 +1439,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.goodbye_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.goodbye_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.goodbye_reason.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.goodbye_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.goodbye_reason, range, value, display)
@@ -1366,6 +1453,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.highest_sequence_number = {}
 -- Size: Highest Sequence Number
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.highest_sequence_number.size = 8
 
+-- Parse: Highest Sequence Number
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.highest_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Highest Sequence Number
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.highest_sequence_number.display = function(value)
   return "Highest Sequence Number: "..value
@@ -1375,7 +1465,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.highest_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.highest_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.highest_sequence_number.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.highest_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.highest_sequence_number, range, value, display)
@@ -1412,6 +1502,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.liquidity_indicator = {}
 -- Size: Liquidity Indicator
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.liquidity_indicator.size = 1
 
+-- Parse: Liquidity Indicator
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.liquidity_indicator.parse = TvbRange.string
+
 -- Display: Liquidity Indicator
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.liquidity_indicator.display = function(value)
   if value == "M" then
@@ -1431,7 +1524,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.liquidity_indicator.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.liquidity_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.liquidity_indicator.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.liquidity_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.liquidity_indicator, range, value, display)
@@ -1444,6 +1537,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.liquidity_type = {}
 
 -- Size: Liquidity Type
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.liquidity_type.size = 1
+
+-- Parse: Liquidity Type
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.liquidity_type.parse = TvbRange.string
 
 -- Display: Liquidity Type
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.liquidity_type.display = function(value)
@@ -1473,7 +1569,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.liquidity_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.liquidity_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.liquidity_type.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.liquidity_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.liquidity_type, range, value, display)
@@ -1486,6 +1582,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.login_status = {}
 
 -- Size: Login Status
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.login_status.size = 1
+
+-- Parse: Login Status
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.login_status.parse = TvbRange.string
 
 -- Display: Login Status
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.login_status.display = function(value)
@@ -1518,7 +1617,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.login_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.login_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.login_status.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.login_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.login_status, range, value, display)
@@ -1531,6 +1630,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.logout_reason = {}
 
 -- Size: Logout Reason
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.logout_reason.size = 1
+
+-- Parse: Logout Reason
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.logout_reason.parse = TvbRange.string
 
 -- Display: Logout Reason
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.logout_reason.display = function(value)
@@ -1554,7 +1656,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.logout_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.logout_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.logout_reason.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.logout_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.logout_reason, range, value, display)
@@ -1587,6 +1689,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.market_state = {}
 -- Size: Market State
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.market_state.size = 1
 
+-- Parse: Market State
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.market_state.parse = TvbRange.string
+
 -- Display: Market State
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.market_state.display = function(value)
   if value == "T" then
@@ -1609,7 +1714,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.market_state.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.market_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.market_state.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.market_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.market_state, range, value, display)
@@ -1623,6 +1728,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.max_peak_quantity = {}
 -- Size: Max Peak Quantity
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.max_peak_quantity.size = 4
 
+-- Parse: Max Peak Quantity
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.max_peak_quantity.parse = TvbRange.le_uint
+
 -- Display: Max Peak Quantity
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.max_peak_quantity.display = function(value)
   return "Max Peak Quantity: "..value
@@ -1632,7 +1740,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.max_peak_quantity.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.max_peak_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.max_peak_quantity.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.max_peak_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.max_peak_quantity, range, value, display)
@@ -1645,6 +1753,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.member_type = {}
 
 -- Size: Member Type
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.member_type.size = 1
+
+-- Parse: Member Type
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.member_type.parse = TvbRange.string
 
 -- Display: Member Type
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.member_type.display = function(value)
@@ -1668,7 +1779,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.member_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.member_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.member_type.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.member_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.member_type, range, value, display)
@@ -1705,6 +1816,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.metric_type = {}
 -- Size: Metric Type
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.metric_type.size = 1
 
+-- Parse: Metric Type
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.metric_type.parse = TvbRange.string
+
 -- Display: Metric Type
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.metric_type.labels = {
   ["C"] = "Metric Type: Rate Of Executed Order Contracts (C)",
@@ -1720,7 +1834,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.metric_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.metric_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.metric_type.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.metric_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.metric_type, range, value, display)
@@ -1803,6 +1917,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.notification_time = {}
 -- Size: Notification Time
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.notification_time.size = 8
 
+-- Parse: Notification Time
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.notification_time.parse = TvbRange.le_uint64
+
 -- Display: Notification Time
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.notification_time.display = function(value, buffer, offset, packet, parent)
   -- Raw display mode
@@ -1843,7 +1960,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.notification_time.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.notification_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.notification_time.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.notification_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.notification_time, range, value, display)
@@ -1856,6 +1973,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.open_close_indicator = {}
 
 -- Size: Open Close Indicator
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.open_close_indicator.size = 1
+
+-- Parse: Open Close Indicator
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.open_close_indicator.parse = TvbRange.string
 
 -- Display: Open Close Indicator
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.open_close_indicator.display = function(value)
@@ -1876,7 +1996,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.open_close_indicator.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.open_close_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.open_close_indicator.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.open_close_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.open_close_indicator, range, value, display)
@@ -1889,6 +2009,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.order_capacity = {}
 
 -- Size: Order Capacity
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.order_capacity.size = 1
+
+-- Parse: Order Capacity
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.order_capacity.parse = TvbRange.string
 
 -- Display: Order Capacity
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.order_capacity.display = function(value)
@@ -1912,7 +2035,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.order_capacity.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.order_capacity.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.order_capacity.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.order_capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.order_capacity, range, value, display)
@@ -1925,6 +2048,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.order_date = {}
 
 -- Size: Order Date
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.order_date.size = 4
+
+-- Parse: Order Date
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.order_date.parse = TvbRange.le_uint
 
 -- Display: Order Date
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.order_date.display = function(value)
@@ -1943,7 +2069,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.order_date.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.order_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.order_date.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.order_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.order_date, range, value, display)
@@ -1956,6 +2082,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.origin = {}
 
 -- Size: Origin
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.origin.size = 1
+
+-- Parse: Origin
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.origin.parse = TvbRange.string
 
 -- Display: Origin
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.origin.labels = {
@@ -1975,7 +2104,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.origin.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.origin.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.origin.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.origin.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.origin, range, value, display)
@@ -1989,6 +2118,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.percentage_level = {}
 -- Size: Percentage Level
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.percentage_level.size = 1
 
+-- Parse: Percentage Level
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.percentage_level.parse = TvbRange.uint
+
 -- Display: Percentage Level
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.percentage_level.display = function(value)
   return "Percentage Level: "..value
@@ -1998,7 +2130,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.percentage_level.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.percentage_level.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.percentage_level.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.percentage_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.percentage_level, range, value, display)
@@ -2011,6 +2143,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.price = {}
 
 -- Size: Price
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.price.size = 4
+
+-- Parse: Price
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.price.parse = TvbRange.le_uint
 
 -- Display: Price
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.price.display = function(value)
@@ -2026,7 +2161,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.price.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.price.parse(range)
   local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.price.translate(raw)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.price.display(value, buffer, offset, packet, parent)
 
@@ -2040,6 +2175,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.processing_time = {}
 
 -- Size: Processing Time
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.processing_time.size = 8
+
+-- Parse: Processing Time
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.processing_time.parse = TvbRange.le_uint64
 
 -- Display: Processing Time
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.processing_time.display = function(value, buffer, offset, packet, parent)
@@ -2081,7 +2219,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.processing_time.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.processing_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.processing_time.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.processing_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.processing_time, range, value, display)
@@ -2095,6 +2233,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.product_id = {}
 -- Size: Product Id
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.product_id.size = 4
 
+-- Parse: Product Id
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.product_id.parse = TvbRange.le_uint
+
 -- Display: Product Id
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.product_id.display = function(value)
   return "Product Id: "..value
@@ -2104,7 +2245,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.product_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.product_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.product_id.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.product_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.product_id, range, value, display)
@@ -2117,6 +2258,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.protection_type = {}
 
 -- Size: Protection Type
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.protection_type.size = 1
+
+-- Parse: Protection Type
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.protection_type.parse = TvbRange.string
 
 -- Display: Protection Type
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.protection_type.labels = {
@@ -2134,7 +2278,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.protection_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.protection_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.protection_type.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.protection_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.protection_type, range, value, display)
@@ -2148,6 +2292,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reference_correction_number = {}
 -- Size: Reference Correction Number
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reference_correction_number.size = 1
 
+-- Parse: Reference Correction Number
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reference_correction_number.parse = TvbRange.uint
+
 -- Display: Reference Correction Number
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reference_correction_number.display = function(value)
   return "Reference Correction Number: "..value
@@ -2157,7 +2304,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reference_correction_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reference_correction_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reference_correction_number.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reference_correction_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.reference_correction_number, range, value, display)
@@ -2171,6 +2318,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reference_trade_id = {}
 -- Size: Reference Trade Id
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reference_trade_id.size = 4
 
+-- Parse: Reference Trade Id
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reference_trade_id.parse = TvbRange.le_uint
+
 -- Display: Reference Trade Id
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reference_trade_id.display = function(value)
   return "Reference Trade Id: "..value
@@ -2180,7 +2330,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reference_trade_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reference_trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reference_trade_id.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reference_trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.reference_trade_id, range, value, display)
@@ -2193,6 +2343,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reference_trade_time = {}
 
 -- Size: Reference Trade Time
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reference_trade_time.size = 8
+
+-- Parse: Reference Trade Time
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reference_trade_time.parse = TvbRange.le_uint64
 
 -- Display: Reference Trade Time
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reference_trade_time.display = function(value, buffer, offset, packet, parent)
@@ -2234,7 +2387,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reference_trade_time.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reference_trade_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reference_trade_time.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reference_trade_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.reference_trade_time, range, value, display)
@@ -2248,6 +2401,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.requested_sequence_number = {}
 -- Size: Requested Sequence Number
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.requested_sequence_number.size = 8
 
+-- Parse: Requested Sequence Number
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.requested_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Requested Sequence Number
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.requested_sequence_number.display = function(value)
   return "Requested Sequence Number: "..value
@@ -2257,7 +2413,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.requested_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.requested_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.requested_sequence_number.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.requested_sequence_number, range, value, display)
@@ -2271,6 +2427,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.requested_session = {}
 -- Size: Requested Session
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.requested_session.size = 1
 
+-- Parse: Requested Session
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.requested_session.parse = TvbRange.uint
+
 -- Display: Requested Session
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.requested_session.display = function(value)
   return "Requested Session: "..value
@@ -2280,7 +2439,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.requested_session.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.requested_session.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.requested_session.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.requested_session.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.requested_session, range, value, display)
@@ -2294,6 +2453,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_11 = {}
 -- Size: Reserved 11
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_11.size = 11
 
+-- Parse: Reserved 11
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_11.parse = TvbRange.bytes
+
 -- Display: Reserved 11
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_11.display = function(value)
   return "Reserved 11: "..value
@@ -2303,7 +2465,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_11.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_11.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_11.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_11.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.reserved_11, range, range:raw(), display)
@@ -2317,6 +2479,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_14 = {}
 -- Size: Reserved 14
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_14.size = 14
 
+-- Parse: Reserved 14
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_14.parse = TvbRange.bytes
+
 -- Display: Reserved 14
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_14.display = function(value)
   return "Reserved 14: "..value
@@ -2326,7 +2491,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_14.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_14.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_14.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_14.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.reserved_14, range, range:raw(), display)
@@ -2340,6 +2505,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_16 = {}
 -- Size: Reserved 16
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_16.size = 16
 
+-- Parse: Reserved 16
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_16.parse = TvbRange.bytes
+
 -- Display: Reserved 16
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_16.display = function(value)
   return "Reserved 16: "..value
@@ -2349,7 +2517,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_16.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_16.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_16.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_16.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.reserved_16, range, range:raw(), display)
@@ -2363,6 +2531,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_32 = {}
 -- Size: Reserved 32
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_32.size = 32
 
+-- Parse: Reserved 32
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_32.parse = TvbRange.bytes
+
 -- Display: Reserved 32
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_32.display = function(value)
   return "Reserved 32: "..value
@@ -2372,7 +2543,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_32.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_32.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_32.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_32.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.reserved_32, range, range:raw(), display)
@@ -2386,6 +2557,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_8 = {}
 -- Size: Reserved 8
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_8.size = 8
 
+-- Parse: Reserved 8
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_8.parse = TvbRange.bytes
+
 -- Display: Reserved 8
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_8.display = function(value)
   return "Reserved 8: "..value
@@ -2395,7 +2569,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_8.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.reserved_8, range, range:raw(), display)
@@ -2432,6 +2606,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.routed_order_quantity = {}
 -- Size: Routed Order Quantity
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.routed_order_quantity.size = 4
 
+-- Parse: Routed Order Quantity
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.routed_order_quantity.parse = TvbRange.le_uint
+
 -- Display: Routed Order Quantity
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.routed_order_quantity.display = function(value)
   return "Routed Order Quantity: "..value
@@ -2441,7 +2618,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.routed_order_quantity.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.routed_order_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.routed_order_quantity.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.routed_order_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.routed_order_quantity, range, value, display)
@@ -2454,6 +2631,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sapphire_bbo_posting_increment_i
 
 -- Size: Sapphire Bbo Posting Increment Indicator
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sapphire_bbo_posting_increment_indicator.size = 1
+
+-- Parse: Sapphire Bbo Posting Increment Indicator
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sapphire_bbo_posting_increment_indicator.parse = TvbRange.string
 
 -- Display: Sapphire Bbo Posting Increment Indicator
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sapphire_bbo_posting_increment_indicator.labels = {
@@ -2471,7 +2651,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sapphire_bbo_posting_increment_indicator.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sapphire_bbo_posting_increment_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sapphire_bbo_posting_increment_indicator.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sapphire_bbo_posting_increment_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.sapphire_bbo_posting_increment_indicator, range, value, display)
@@ -2485,6 +2665,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.second_reserved_14 = {}
 -- Size: Second Reserved 14
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.second_reserved_14.size = 14
 
+-- Parse: Second Reserved 14
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.second_reserved_14.parse = TvbRange.bytes
+
 -- Display: Second Reserved 14
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.second_reserved_14.display = function(value)
   return "Second Reserved 14: "..value
@@ -2494,7 +2677,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.second_reserved_14.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.second_reserved_14.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.second_reserved_14.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.second_reserved_14.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.second_reserved_14, range, range:raw(), display)
@@ -2508,6 +2691,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.second_reserved_16 = {}
 -- Size: Second Reserved 16
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.second_reserved_16.size = 16
 
+-- Parse: Second Reserved 16
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.second_reserved_16.parse = TvbRange.bytes
+
 -- Display: Second Reserved 16
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.second_reserved_16.display = function(value)
   return "Second Reserved 16: "..value
@@ -2517,7 +2703,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.second_reserved_16.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.second_reserved_16.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.second_reserved_16.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.second_reserved_16.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.second_reserved_16, range, range:raw(), display)
@@ -2531,6 +2717,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.second_reserved_8 = {}
 -- Size: Second Reserved 8
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.second_reserved_8.size = 8
 
+-- Parse: Second Reserved 8
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.second_reserved_8.parse = TvbRange.bytes
+
 -- Display: Second Reserved 8
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.second_reserved_8.display = function(value)
   return "Second Reserved 8: "..value
@@ -2540,7 +2729,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.second_reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.second_reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.second_reserved_8.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.second_reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.second_reserved_8, range, range:raw(), display)
@@ -2587,6 +2776,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sequence_number = {}
 -- Size: Sequence Number
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sequence_number.size = 8
 
+-- Parse: Sequence Number
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Sequence Number
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -2596,7 +2788,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sequence_number.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.sequence_number, range, value, display)
@@ -2609,6 +2801,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sequenced_message_type.size = 1
+
+-- Parse: Sequenced Message Type
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sequenced_message_type.parse = TvbRange.string
 
 -- Display: Sequenced Message Type
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sequenced_message_type.labels = {
@@ -2625,7 +2820,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sequenced_message_type.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.sequenced_message_type, range, value, display)
@@ -2639,6 +2834,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sesm_packet_length = {}
 -- Size: Sesm Packet Length
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sesm_packet_length.size = 2
 
+-- Parse: Sesm Packet Length
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sesm_packet_length.parse = TvbRange.le_uint
+
 -- Display: Sesm Packet Length
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sesm_packet_length.display = function(value)
   return "Sesm Packet Length: "..value
@@ -2648,7 +2846,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sesm_packet_length.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sesm_packet_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sesm_packet_length.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sesm_packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.sesm_packet_length, range, value, display)
@@ -2661,6 +2859,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sesm_packet_type = {}
 
 -- Size: Sesm Packet Type
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sesm_packet_type.size = 1
+
+-- Parse: Sesm Packet Type
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sesm_packet_type.parse = TvbRange.string
 
 -- Display: Sesm Packet Type
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sesm_packet_type.labels = {
@@ -2686,7 +2887,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sesm_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sesm_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sesm_packet_type.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.sesm_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.sesm_packet_type, range, value, display)
@@ -2723,6 +2924,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.session_id = {}
 -- Size: Session Id
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.session_id.size = 1
 
+-- Parse: Session Id
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.session_id.parse = TvbRange.uint
+
 -- Display: Session Id
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.session_id.display = function(value)
   return "Session Id: "..value
@@ -2732,7 +2936,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.session_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.session_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.session_id.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.session_id, range, value, display)
@@ -2745,6 +2949,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.side = {}
 
 -- Size: Side
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.side.size = 1
+
+-- Parse: Side
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.side.parse = TvbRange.string
 
 -- Display: Side
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.side.labels = {
@@ -2760,7 +2967,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.side.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.side.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.side, range, value, display)
@@ -2774,6 +2981,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.size = {}
 -- Size: Size
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.size.size = 4
 
+-- Parse: Size
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.size.parse = TvbRange.le_uint
+
 -- Display: Size
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.size.display = function(value)
   return "Size: "..value
@@ -2783,7 +2993,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.size.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.size.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.size, range, value, display)
@@ -2797,6 +3007,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.start_sequence_number = {}
 -- Size: Start Sequence Number
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.start_sequence_number.size = 8
 
+-- Parse: Start Sequence Number
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.start_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Start Sequence Number
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.start_sequence_number.display = function(value)
   return "Start Sequence Number: "..value
@@ -2806,7 +3019,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.start_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.start_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.start_sequence_number.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.start_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.start_sequence_number, range, value, display)
@@ -2819,6 +3032,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.stock_execution_destination = {}
 
 -- Size: Stock Execution Destination
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.stock_execution_destination.size = 1
+
+-- Parse: Stock Execution Destination
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.stock_execution_destination.parse = TvbRange.string
 
 -- Display: Stock Execution Destination
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.stock_execution_destination.display = function(value)
@@ -2836,7 +3052,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.stock_execution_destination.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.stock_execution_destination.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.stock_execution_destination.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.stock_execution_destination.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.stock_execution_destination, range, value, display)
@@ -2849,6 +3065,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.stock_short_sell_indicator = {}
 
 -- Size: Stock Short Sell Indicator
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.stock_short_sell_indicator.size = 1
+
+-- Parse: Stock Short Sell Indicator
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.stock_short_sell_indicator.parse = TvbRange.string
 
 -- Display: Stock Short Sell Indicator
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.stock_short_sell_indicator.display = function(value)
@@ -2872,7 +3091,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.stock_short_sell_indicator.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.stock_short_sell_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.stock_short_sell_indicator.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.stock_short_sell_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.stock_short_sell_indicator, range, value, display)
@@ -2886,6 +3105,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.strategy_id = {}
 -- Size: Strategy Id
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.strategy_id.size = 4
 
+-- Parse: Strategy Id
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.strategy_id.parse = TvbRange.le_uint
+
 -- Display: Strategy Id
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.strategy_id.display = function(value)
   return "Strategy Id: "..value
@@ -2895,7 +3117,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.strategy_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.strategy_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.strategy_id.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.strategy_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.strategy_id, range, value, display)
@@ -2908,6 +3130,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.strike_price = {}
 
 -- Size: Strike Price
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.strike_price.size = 4
+
+-- Parse: Strike Price
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.strike_price.parse = TvbRange.le_uint
 
 -- Display: Strike Price
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.strike_price.display = function(value)
@@ -2923,7 +3148,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.strike_price.parse(range)
   local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.strike_price.translate(raw)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.strike_price.display(value, buffer, offset, packet, parent)
 
@@ -2961,6 +3186,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.system_status = {}
 -- Size: System Status
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.system_status.size = 1
 
+-- Parse: System Status
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.system_status.parse = TvbRange.string
+
 -- Display: System Status
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.system_status.labels = {
   ["C"] = "System Status: End Of Application Messages (C)",
@@ -2976,7 +3204,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.system_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.system_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.system_status.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.system_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.system_status, range, value, display)
@@ -3009,6 +3237,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.time_in_force = {}
 -- Size: Time In Force
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.time_in_force.size = 1
 
+-- Parse: Time In Force
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.time_in_force.parse = TvbRange.string
+
 -- Display: Time In Force
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.time_in_force.labels = {
   ["0"] = "Time In Force: Day (0)",
@@ -3024,7 +3255,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.time_in_force.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.time_in_force.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.time_in_force.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.time_in_force.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.time_in_force, range, value, display)
@@ -3037,6 +3268,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_action = {}
 
 -- Size: Trade Action
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_action.size = 1
+
+-- Parse: Trade Action
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_action.parse = TvbRange.string
 
 -- Display: Trade Action
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_action.labels = {
@@ -3053,7 +3287,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_action.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_action.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.trade_action, range, value, display)
@@ -3066,6 +3300,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_as_of_date = {}
 
 -- Size: Trade As Of Date
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_as_of_date.size = 4
+
+-- Parse: Trade As Of Date
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_as_of_date.parse = TvbRange.le_uint
 
 -- Display: Trade As Of Date
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_as_of_date.display = function(value)
@@ -3084,7 +3321,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_as_of_date.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_as_of_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_as_of_date.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_as_of_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.trade_as_of_date, range, value, display)
@@ -3097,6 +3334,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_condition = {}
 
 -- Size: Trade Condition
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_condition.size = 1
+
+-- Parse: Trade Condition
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_condition.parse = TvbRange.string
 
 -- Display: Trade Condition
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_condition.display = function(value)
@@ -3234,7 +3474,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_condition.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_condition.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.trade_condition, range, value, display)
@@ -3248,6 +3488,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_id = {}
 -- Size: Trade Id
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_id.size = 4
 
+-- Parse: Trade Id
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_id.parse = TvbRange.le_uint
+
 -- Display: Trade Id
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -3257,7 +3500,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_id.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.trade_id, range, value, display)
@@ -3270,6 +3513,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_time = {}
 
 -- Size: Trade Time
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_time.size = 8
+
+-- Parse: Trade Time
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_time.parse = TvbRange.le_uint64
 
 -- Display: Trade Time
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_time.display = function(value, buffer, offset, packet, parent)
@@ -3311,7 +3557,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_time.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_time.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.trade_time, range, value, display)
@@ -3324,6 +3570,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_type = {}
 
 -- Size: Trade Type
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_type.size = 1
+
+-- Parse: Trade Type
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_type.parse = TvbRange.string
 
 -- Display: Trade Type
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_type.labels = {
@@ -3339,7 +3588,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_type.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trade_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.trade_type, range, value, display)
@@ -3353,6 +3602,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trading_session_id = {}
 -- Size: Trading Session Id
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trading_session_id.size = 4
 
+-- Parse: Trading Session Id
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trading_session_id.parse = TvbRange.le_uint
+
 -- Display: Trading Session Id
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trading_session_id.display = function(value)
   return "Session Id: "..value
@@ -3362,7 +3614,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trading_session_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trading_session_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trading_session_id.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.trading_session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.trading_session_id, range, value, display)
@@ -3376,6 +3628,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.transaction_id = {}
 -- Size: Transaction Id
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.transaction_id.size = 4
 
+-- Parse: Transaction Id
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.transaction_id.parse = TvbRange.le_uint
+
 -- Display: Transaction Id
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.transaction_id.display = function(value)
   return "Transaction Id: "..value
@@ -3385,7 +3640,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.transaction_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.transaction_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.transaction_id.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.transaction_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.transaction_id, range, value, display)
@@ -3422,6 +3677,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.underlying_type = {}
 -- Size: Underlying Type
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.underlying_type.size = 1
 
+-- Parse: Underlying Type
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.underlying_type.parse = TvbRange.string
+
 -- Display: Underlying Type
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.underlying_type.labels = {
   ["F"] = "Underlying Type: Etf (F)",
@@ -3437,7 +3695,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.underlying_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.underlying_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.underlying_type.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.underlying_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.underlying_type, range, value, display)
@@ -3450,6 +3708,9 @@ miax_sapphireoptions_clearingtradedrop_ctd_v1_0.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.unsequenced_message_type.size = 1
+
+-- Parse: Unsequenced Message Type
+miax_sapphireoptions_clearingtradedrop_ctd_v1_0.unsequenced_message_type.parse = TvbRange.string
 
 -- Display: Unsequenced Message Type
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.unsequenced_message_type.labels = {
@@ -3464,7 +3725,7 @@ end
 miax_sapphireoptions_clearingtradedrop_ctd_v1_0.unsequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.unsequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.unsequenced_message_type.parse(range)
   local display = miax_sapphireoptions_clearingtradedrop_ctd_v1_0.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_clearingtradedrop_ctd_v1_0.fields.unsequenced_message_type, range, value, display)

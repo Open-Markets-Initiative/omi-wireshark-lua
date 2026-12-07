@@ -272,7 +272,7 @@ omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.unit_sequence_index = Pr
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.experts.message_length_too_small = ProtoExpert.new("omi.cboe.c1options.binaryorderentry.boe3.v1.0.10.messagelengthtoosmall", "Message Length too small to reach the end of its Firm Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.experts.message_length_too_small = ProtoExpert.new("cboe.c1options.binaryorderentry.boe3.v1.0.10.messagelengthtoosmall", "Message Length too small to reach the end of its Firm Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Cboe C1Options BinaryOrderEntry Boe3 1.0.10 Formatting
@@ -445,6 +445,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.alloc_cnt = {}
 -- Size: Alloc Cnt
 cboe_c1options_binaryorderentry_boe3_v1_0_10.alloc_cnt.size = 1
 
+-- Parse: Alloc Cnt
+cboe_c1options_binaryorderentry_boe3_v1_0_10.alloc_cnt.parse = TvbRange.uint
+
 -- Display: Alloc Cnt
 cboe_c1options_binaryorderentry_boe3_v1_0_10.alloc_cnt.display = function(value)
   return "Alloc Cnt: "..value
@@ -454,7 +457,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.alloc_cnt.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.alloc_cnt.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.alloc_cnt.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.alloc_cnt.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.alloc_cnt, range, value, display)
@@ -468,6 +471,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.alloc_leg_cnt = {}
 -- Size: Alloc Leg Cnt
 cboe_c1options_binaryorderentry_boe3_v1_0_10.alloc_leg_cnt.size = 1
 
+-- Parse: Alloc Leg Cnt
+cboe_c1options_binaryorderentry_boe3_v1_0_10.alloc_leg_cnt.parse = TvbRange.uint
+
 -- Display: Alloc Leg Cnt
 cboe_c1options_binaryorderentry_boe3_v1_0_10.alloc_leg_cnt.display = function(value)
   return "Alloc Leg Cnt: "..value
@@ -477,7 +483,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.alloc_leg_cnt.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.alloc_leg_cnt.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.alloc_leg_cnt.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.alloc_leg_cnt.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.alloc_leg_cnt, range, value, display)
@@ -491,6 +497,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.alloc_qty = {}
 -- Size: Alloc Qty
 cboe_c1options_binaryorderentry_boe3_v1_0_10.alloc_qty.size = 4
 
+-- Parse: Alloc Qty
+cboe_c1options_binaryorderentry_boe3_v1_0_10.alloc_qty.parse = TvbRange.le_uint
+
 -- Display: Alloc Qty
 cboe_c1options_binaryorderentry_boe3_v1_0_10.alloc_qty.display = function(value)
   return "Alloc Qty: "..value
@@ -500,7 +509,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.alloc_qty.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.alloc_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.alloc_qty.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.alloc_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.alloc_qty, range, value, display)
@@ -568,6 +577,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.auction_id = {}
 -- Size: Auction Id
 cboe_c1options_binaryorderentry_boe3_v1_0_10.auction_id.size = 8
 
+-- Parse: Auction Id
+cboe_c1options_binaryorderentry_boe3_v1_0_10.auction_id.parse = TvbRange.le_uint64
+
 -- Display: Auction Id
 cboe_c1options_binaryorderentry_boe3_v1_0_10.auction_id.display = function(value)
   return "Auction Id: "..value
@@ -577,7 +589,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.auction_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.auction_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.auction_id.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.auction_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.auction_id, range, value, display)
@@ -642,6 +654,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.auto_match_price = {}
 -- Size: Auto Match Price
 cboe_c1options_binaryorderentry_boe3_v1_0_10.auto_match_price.size = 8
 
+-- Parse: Auto Match Price
+cboe_c1options_binaryorderentry_boe3_v1_0_10.auto_match_price.parse = TvbRange.le_int64
+
 -- Display: Auto Match Price
 cboe_c1options_binaryorderentry_boe3_v1_0_10.auto_match_price.display = function(value)
   return "Auto Match Price: "..value
@@ -656,7 +671,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.auto_match_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.auto_match_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cboe_c1options_binaryorderentry_boe3_v1_0_10.auto_match_price.parse(range)
   local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.auto_match_price.translate(raw)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.auto_match_price.display(value, buffer, offset, packet, parent)
 
@@ -896,6 +911,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.cancelled_order_count = {}
 -- Size: Cancelled Order Count
 cboe_c1options_binaryorderentry_boe3_v1_0_10.cancelled_order_count.size = 4
 
+-- Parse: Cancelled Order Count
+cboe_c1options_binaryorderentry_boe3_v1_0_10.cancelled_order_count.parse = TvbRange.le_uint
+
 -- Display: Cancelled Order Count
 cboe_c1options_binaryorderentry_boe3_v1_0_10.cancelled_order_count.display = function(value)
   return "Cancelled Order Count: "..value
@@ -905,7 +923,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.cancelled_order_count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.cancelled_order_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.cancelled_order_count.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.cancelled_order_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.cancelled_order_count, range, value, display)
@@ -1290,6 +1308,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.client_sequence = {}
 -- Size: Client Sequence
 cboe_c1options_binaryorderentry_boe3_v1_0_10.client_sequence.size = 4
 
+-- Parse: Client Sequence
+cboe_c1options_binaryorderentry_boe3_v1_0_10.client_sequence.parse = TvbRange.le_uint
+
 -- Display: Client Sequence
 cboe_c1options_binaryorderentry_boe3_v1_0_10.client_sequence.display = function(value)
   return "Client Sequence: "..value
@@ -1299,7 +1320,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.client_sequence.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.client_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.client_sequence.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.client_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.client_sequence, range, value, display)
@@ -1313,6 +1334,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.cmta_number = {}
 -- Size: Cmta Number
 cboe_c1options_binaryorderentry_boe3_v1_0_10.cmta_number.size = 4
 
+-- Parse: Cmta Number
+cboe_c1options_binaryorderentry_boe3_v1_0_10.cmta_number.parse = TvbRange.le_uint
+
 -- Display: Cmta Number
 cboe_c1options_binaryorderentry_boe3_v1_0_10.cmta_number.display = function(value)
   return "Cmta Number: "..value
@@ -1322,7 +1346,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.cmta_number.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.cmta_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.cmta_number.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.cmta_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.cmta_number, range, value, display)
@@ -1561,6 +1585,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.corrected_price = {}
 -- Size: Corrected Price
 cboe_c1options_binaryorderentry_boe3_v1_0_10.corrected_price.size = 8
 
+-- Parse: Corrected Price
+cboe_c1options_binaryorderentry_boe3_v1_0_10.corrected_price.parse = TvbRange.le_int64
+
 -- Display: Corrected Price
 cboe_c1options_binaryorderentry_boe3_v1_0_10.corrected_price.display = function(value)
   return "Corrected Price: "..value
@@ -1575,7 +1602,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.corrected_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.corrected_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cboe_c1options_binaryorderentry_boe3_v1_0_10.corrected_price.parse(range)
   local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.corrected_price.translate(raw)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.corrected_price.display(value, buffer, offset, packet, parent)
 
@@ -1590,6 +1617,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.corrected_size = {}
 -- Size: Corrected Size
 cboe_c1options_binaryorderentry_boe3_v1_0_10.corrected_size.size = 4
 
+-- Parse: Corrected Size
+cboe_c1options_binaryorderentry_boe3_v1_0_10.corrected_size.parse = TvbRange.le_uint
+
 -- Display: Corrected Size
 cboe_c1options_binaryorderentry_boe3_v1_0_10.corrected_size.display = function(value)
   return "Corrected Size: "..value
@@ -1599,7 +1629,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.corrected_size.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.corrected_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.corrected_size.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.corrected_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.corrected_size, range, value, display)
@@ -1851,6 +1881,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.cum_qty = {}
 -- Size: Cum Qty
 cboe_c1options_binaryorderentry_boe3_v1_0_10.cum_qty.size = 4
 
+-- Parse: Cum Qty
+cboe_c1options_binaryorderentry_boe3_v1_0_10.cum_qty.parse = TvbRange.le_uint
+
 -- Display: Cum Qty
 cboe_c1options_binaryorderentry_boe3_v1_0_10.cum_qty.display = function(value)
   return "Cum Qty: "..value
@@ -1860,7 +1893,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.cum_qty.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.cum_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.cum_qty.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.cum_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.cum_qty, range, value, display)
@@ -1874,6 +1907,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.custom_group_id = {}
 -- Size: Custom Group Id
 cboe_c1options_binaryorderentry_boe3_v1_0_10.custom_group_id.size = 2
 
+-- Parse: Custom Group Id
+cboe_c1options_binaryorderentry_boe3_v1_0_10.custom_group_id.parse = TvbRange.le_uint
+
 -- Display: Custom Group Id
 cboe_c1options_binaryorderentry_boe3_v1_0_10.custom_group_id.display = function(value)
   return "Custom Group Id: "..value
@@ -1883,7 +1919,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.custom_group_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.custom_group_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.custom_group_id.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.custom_group_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.custom_group_id, range, value, display)
@@ -1897,6 +1933,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.custom_group_id_cnt = {}
 -- Size: Custom Group Id Cnt
 cboe_c1options_binaryorderentry_boe3_v1_0_10.custom_group_id_cnt.size = 1
 
+-- Parse: Custom Group Id Cnt
+cboe_c1options_binaryorderentry_boe3_v1_0_10.custom_group_id_cnt.parse = TvbRange.uint
+
 -- Display: Custom Group Id Cnt
 cboe_c1options_binaryorderentry_boe3_v1_0_10.custom_group_id_cnt.display = function(value)
   return "Custom Group Id Cnt: "..value
@@ -1906,7 +1945,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.custom_group_id_cnt.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.custom_group_id_cnt.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.custom_group_id_cnt.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.custom_group_id_cnt.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.custom_group_id_cnt, range, value, display)
@@ -1974,6 +2013,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.display_price = {}
 -- Size: Display Price
 cboe_c1options_binaryorderentry_boe3_v1_0_10.display_price.size = 8
 
+-- Parse: Display Price
+cboe_c1options_binaryorderentry_boe3_v1_0_10.display_price.parse = TvbRange.le_int64
+
 -- Display: Display Price
 cboe_c1options_binaryorderentry_boe3_v1_0_10.display_price.display = function(value)
   return "Display Price: "..value
@@ -1988,7 +2030,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.display_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.display_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cboe_c1options_binaryorderentry_boe3_v1_0_10.display_price.parse(range)
   local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.display_price.translate(raw)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.display_price.display(value, buffer, offset, packet, parent)
 
@@ -2003,6 +2045,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.display_range = {}
 -- Size: Display Range
 cboe_c1options_binaryorderentry_boe3_v1_0_10.display_range.size = 4
 
+-- Parse: Display Range
+cboe_c1options_binaryorderentry_boe3_v1_0_10.display_range.parse = TvbRange.le_uint
+
 -- Display: Display Range
 cboe_c1options_binaryorderentry_boe3_v1_0_10.display_range.display = function(value)
   return "Display Range: "..value
@@ -2012,7 +2057,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.display_range.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.display_range.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.display_range.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.display_range.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.display_range, range, value, display)
@@ -2025,6 +2070,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.drill_thru_protection = {}
 
 -- Size: Drill Thru Protection
 cboe_c1options_binaryorderentry_boe3_v1_0_10.drill_thru_protection.size = 8
+
+-- Parse: Drill Thru Protection
+cboe_c1options_binaryorderentry_boe3_v1_0_10.drill_thru_protection.parse = TvbRange.le_int64
 
 -- Display: Drill Thru Protection
 cboe_c1options_binaryorderentry_boe3_v1_0_10.drill_thru_protection.display = function(value)
@@ -2040,7 +2088,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.drill_thru_protection.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.drill_thru_protection.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cboe_c1options_binaryorderentry_boe3_v1_0_10.drill_thru_protection.parse(range)
   local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.drill_thru_protection.translate(raw)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.drill_thru_protection.display(value, buffer, offset, packet, parent)
 
@@ -2292,6 +2340,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.equity_trade_price = {}
 -- Size: Equity Trade Price
 cboe_c1options_binaryorderentry_boe3_v1_0_10.equity_trade_price.size = 8
 
+-- Parse: Equity Trade Price
+cboe_c1options_binaryorderentry_boe3_v1_0_10.equity_trade_price.parse = TvbRange.le_int64
+
 -- Display: Equity Trade Price
 cboe_c1options_binaryorderentry_boe3_v1_0_10.equity_trade_price.display = function(value)
   return "Equity Trade Price: "..value
@@ -2306,7 +2357,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.equity_trade_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.equity_trade_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cboe_c1options_binaryorderentry_boe3_v1_0_10.equity_trade_price.parse(range)
   local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.equity_trade_price.translate(raw)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.equity_trade_price.display(value, buffer, offset, packet, parent)
 
@@ -2321,6 +2372,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.equity_trade_size = {}
 -- Size: Equity Trade Size
 cboe_c1options_binaryorderentry_boe3_v1_0_10.equity_trade_size.size = 4
 
+-- Parse: Equity Trade Size
+cboe_c1options_binaryorderentry_boe3_v1_0_10.equity_trade_size.parse = TvbRange.le_uint
+
 -- Display: Equity Trade Size
 cboe_c1options_binaryorderentry_boe3_v1_0_10.equity_trade_size.display = function(value)
   return "Equity Trade Size: "..value
@@ -2330,7 +2384,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.equity_trade_size.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.equity_trade_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.equity_trade_size.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.equity_trade_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.equity_trade_size, range, value, display)
@@ -2425,11 +2479,14 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.equity_transact_time = {}
 -- Size: Equity Transact Time
 cboe_c1options_binaryorderentry_boe3_v1_0_10.equity_transact_time.size = 8
 
+-- Parse: Equity Transact Time
+cboe_c1options_binaryorderentry_boe3_v1_0_10.equity_transact_time.parse = TvbRange.le_uint64
+
 -- Dissect: Equity Transact Time
 cboe_c1options_binaryorderentry_boe3_v1_0_10.equity_transact_time.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.equity_transact_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.equity_transact_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.equity_transact_time
@@ -2544,6 +2601,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.exchange_message_type = {}
 -- Size: Exchange Message Type
 cboe_c1options_binaryorderentry_boe3_v1_0_10.exchange_message_type.size = 2
 
+-- Parse: Exchange Message Type
+cboe_c1options_binaryorderentry_boe3_v1_0_10.exchange_message_type.parse = TvbRange.le_uint
+
 -- Display: Exchange Message Type
 cboe_c1options_binaryorderentry_boe3_v1_0_10.exchange_message_type.display = function(value)
   if value == 501 then
@@ -2647,7 +2707,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.exchange_message_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.exchange_message_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.exchange_message_type.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.exchange_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.exchange_message_type, range, value, display)
@@ -2661,6 +2721,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.exec_id = {}
 -- Size: Exec Id
 cboe_c1options_binaryorderentry_boe3_v1_0_10.exec_id.size = 8
 
+-- Parse: Exec Id
+cboe_c1options_binaryorderentry_boe3_v1_0_10.exec_id.parse = TvbRange.le_uint64
+
 -- Display: Exec Id
 cboe_c1options_binaryorderentry_boe3_v1_0_10.exec_id.display = function(value)
   return "Exec Id: "..value
@@ -2670,7 +2733,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.exec_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.exec_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.exec_id.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.exec_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.exec_id, range, value, display)
@@ -2738,6 +2801,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.exec_ref_id = {}
 -- Size: Exec Ref Id
 cboe_c1options_binaryorderentry_boe3_v1_0_10.exec_ref_id.size = 8
 
+-- Parse: Exec Ref Id
+cboe_c1options_binaryorderentry_boe3_v1_0_10.exec_ref_id.parse = TvbRange.le_uint64
+
 -- Display: Exec Ref Id
 cboe_c1options_binaryorderentry_boe3_v1_0_10.exec_ref_id.display = function(value)
   return "Exec Ref Id: "..value
@@ -2747,7 +2813,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.exec_ref_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.exec_ref_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.exec_ref_id.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.exec_ref_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.exec_ref_id, range, value, display)
@@ -2761,11 +2827,14 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.expire_time = {}
 -- Size: Expire Time
 cboe_c1options_binaryorderentry_boe3_v1_0_10.expire_time.size = 8
 
+-- Parse: Expire Time
+cboe_c1options_binaryorderentry_boe3_v1_0_10.expire_time.parse = TvbRange.le_uint64
+
 -- Dissect: Expire Time
 cboe_c1options_binaryorderentry_boe3_v1_0_10.expire_time.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.expire_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.expire_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.expire_time
@@ -2828,6 +2897,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.firm_message_type = {}
 -- Size: Firm Message Type
 cboe_c1options_binaryorderentry_boe3_v1_0_10.firm_message_type.size = 2
 
+-- Parse: Firm Message Type
+cboe_c1options_binaryorderentry_boe3_v1_0_10.firm_message_type.parse = TvbRange.le_uint
+
 -- Display: Firm Message Type
 cboe_c1options_binaryorderentry_boe3_v1_0_10.firm_message_type.display = function(value)
   if value == 1 then
@@ -2889,7 +2961,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.firm_message_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.firm_message_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.firm_message_type.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.firm_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.firm_message_type, range, value, display)
@@ -3001,11 +3073,14 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.floor_trade_time = {}
 -- Size: Floor Trade Time
 cboe_c1options_binaryorderentry_boe3_v1_0_10.floor_trade_time.size = 8
 
+-- Parse: Floor Trade Time
+cboe_c1options_binaryorderentry_boe3_v1_0_10.floor_trade_time.parse = TvbRange.le_uint64
+
 -- Dissect: Floor Trade Time
 cboe_c1options_binaryorderentry_boe3_v1_0_10.floor_trade_time.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.floor_trade_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.floor_trade_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.floor_trade_time
@@ -3245,6 +3320,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.in_flight = {}
 -- Size: In Flight
 cboe_c1options_binaryorderentry_boe3_v1_0_10.in_flight.size = 2
 
+-- Parse: In Flight
+cboe_c1options_binaryorderentry_boe3_v1_0_10.in_flight.parse = TvbRange.le_uint
+
 -- Display: In Flight
 cboe_c1options_binaryorderentry_boe3_v1_0_10.in_flight.display = function(value)
   return "In Flight: "..value
@@ -3254,7 +3332,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.in_flight.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.in_flight.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.in_flight.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.in_flight.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.in_flight, range, value, display)
@@ -3401,6 +3479,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.last_px = {}
 -- Size: Last Px
 cboe_c1options_binaryorderentry_boe3_v1_0_10.last_px.size = 8
 
+-- Parse: Last Px
+cboe_c1options_binaryorderentry_boe3_v1_0_10.last_px.parse = TvbRange.le_int64
+
 -- Display: Last Px
 cboe_c1options_binaryorderentry_boe3_v1_0_10.last_px.display = function(value)
   return "Last Px: "..value
@@ -3415,7 +3496,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.last_px.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.last_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cboe_c1options_binaryorderentry_boe3_v1_0_10.last_px.parse(range)
   local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.last_px.translate(raw)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.last_px.display(value, buffer, offset, packet, parent)
 
@@ -3430,6 +3511,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.last_shares = {}
 -- Size: Last Shares
 cboe_c1options_binaryorderentry_boe3_v1_0_10.last_shares.size = 4
 
+-- Parse: Last Shares
+cboe_c1options_binaryorderentry_boe3_v1_0_10.last_shares.parse = TvbRange.le_uint
+
 -- Display: Last Shares
 cboe_c1options_binaryorderentry_boe3_v1_0_10.last_shares.display = function(value)
   return "Last Shares: "..value
@@ -3439,7 +3523,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.last_shares.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.last_shares.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.last_shares.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.last_shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.last_shares, range, value, display)
@@ -3453,6 +3537,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.leaves_qty = {}
 -- Size: Leaves Qty
 cboe_c1options_binaryorderentry_boe3_v1_0_10.leaves_qty.size = 4
 
+-- Parse: Leaves Qty
+cboe_c1options_binaryorderentry_boe3_v1_0_10.leaves_qty.parse = TvbRange.le_uint
+
 -- Display: Leaves Qty
 cboe_c1options_binaryorderentry_boe3_v1_0_10.leaves_qty.display = function(value)
   return "Leaves Qty: "..value
@@ -3462,7 +3549,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.leaves_qty.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.leaves_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.leaves_qty.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.leaves_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.leaves_qty, range, value, display)
@@ -3476,6 +3563,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.leg_cnt = {}
 -- Size: Leg Cnt
 cboe_c1options_binaryorderentry_boe3_v1_0_10.leg_cnt.size = 1
 
+-- Parse: Leg Cnt
+cboe_c1options_binaryorderentry_boe3_v1_0_10.leg_cnt.parse = TvbRange.uint
+
 -- Display: Leg Cnt
 cboe_c1options_binaryorderentry_boe3_v1_0_10.leg_cnt.display = function(value)
   return "Leg Cnt: "..value
@@ -3485,7 +3575,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.leg_cnt.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.leg_cnt.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.leg_cnt.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.leg_cnt.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.leg_cnt, range, value, display)
@@ -3591,6 +3681,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.login_response_status = {}
 -- Size: Login Response Status
 cboe_c1options_binaryorderentry_boe3_v1_0_10.login_response_status.size = 1
 
+-- Parse: Login Response Status
+cboe_c1options_binaryorderentry_boe3_v1_0_10.login_response_status.parse = TvbRange.string
+
 -- Display: Login Response Status
 cboe_c1options_binaryorderentry_boe3_v1_0_10.login_response_status.labels = {
   ["A"] = "Login Response Status: Accepted (A)",
@@ -3613,7 +3706,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.login_response_status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.login_response_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.login_response_status.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.login_response_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.login_response_status, range, value, display)
@@ -3671,6 +3764,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.logout_reason = {}
 -- Size: Logout Reason
 cboe_c1options_binaryorderentry_boe3_v1_0_10.logout_reason.size = 1
 
+-- Parse: Logout Reason
+cboe_c1options_binaryorderentry_boe3_v1_0_10.logout_reason.parse = TvbRange.string
+
 -- Display: Logout Reason
 cboe_c1options_binaryorderentry_boe3_v1_0_10.logout_reason.labels = {
   ["U"] = "Logout Reason: User Requested (U)",
@@ -3687,7 +3783,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.logout_reason.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.logout_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.logout_reason.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.logout_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.logout_reason, range, value, display)
@@ -3923,6 +4019,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.matching_unit = {}
 -- Size: Matching Unit
 cboe_c1options_binaryorderentry_boe3_v1_0_10.matching_unit.size = 1
 
+-- Parse: Matching Unit
+cboe_c1options_binaryorderentry_boe3_v1_0_10.matching_unit.parse = TvbRange.uint
+
 -- Display: Matching Unit
 cboe_c1options_binaryorderentry_boe3_v1_0_10.matching_unit.display = function(value)
   return "Matching Unit: "..value
@@ -3932,7 +4031,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.matching_unit.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.matching_unit.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.matching_unit.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.matching_unit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.matching_unit, range, value, display)
@@ -3946,6 +4045,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.maturity_date = {}
 -- Size: Maturity Date
 cboe_c1options_binaryorderentry_boe3_v1_0_10.maturity_date.size = 4
 
+-- Parse: Maturity Date
+cboe_c1options_binaryorderentry_boe3_v1_0_10.maturity_date.parse = TvbRange.le_uint
+
 -- Display: Maturity Date
 cboe_c1options_binaryorderentry_boe3_v1_0_10.maturity_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -3958,7 +4060,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.maturity_date.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.maturity_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.maturity_date.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.maturity_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.maturity_date, range, value, display)
@@ -3972,6 +4074,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.max_floor = {}
 -- Size: Max Floor
 cboe_c1options_binaryorderentry_boe3_v1_0_10.max_floor.size = 4
 
+-- Parse: Max Floor
+cboe_c1options_binaryorderentry_boe3_v1_0_10.max_floor.parse = TvbRange.le_uint
+
 -- Display: Max Floor
 cboe_c1options_binaryorderentry_boe3_v1_0_10.max_floor.display = function(value)
   return "Max Floor: "..value
@@ -3981,7 +4086,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.max_floor.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.max_floor.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.max_floor.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.max_floor.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.max_floor, range, value, display)
@@ -3995,6 +4100,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.message_length = {}
 -- Size: Message Length
 cboe_c1options_binaryorderentry_boe3_v1_0_10.message_length.size = 2
 
+-- Parse: Message Length
+cboe_c1options_binaryorderentry_boe3_v1_0_10.message_length.parse = TvbRange.le_uint
+
 -- Display: Message Length
 cboe_c1options_binaryorderentry_boe3_v1_0_10.message_length.display = function(value)
   return "Message Length: "..value
@@ -4004,7 +4112,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.message_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.message_length.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.message_length, range, value, display)
@@ -4018,6 +4126,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.min_qty = {}
 -- Size: Min Qty
 cboe_c1options_binaryorderentry_boe3_v1_0_10.min_qty.size = 4
 
+-- Parse: Min Qty
+cboe_c1options_binaryorderentry_boe3_v1_0_10.min_qty.parse = TvbRange.le_uint
+
 -- Display: Min Qty
 cboe_c1options_binaryorderentry_boe3_v1_0_10.min_qty.display = function(value)
   return "Min Qty: "..value
@@ -4027,7 +4138,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.min_qty.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.min_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.min_qty.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.min_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.min_qty, range, value, display)
@@ -4177,6 +4288,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.no_of_securities = {}
 -- Size: No Of Securities
 cboe_c1options_binaryorderentry_boe3_v1_0_10.no_of_securities.size = 4
 
+-- Parse: No Of Securities
+cboe_c1options_binaryorderentry_boe3_v1_0_10.no_of_securities.parse = TvbRange.le_uint
+
 -- Display: No Of Securities
 cboe_c1options_binaryorderentry_boe3_v1_0_10.no_of_securities.display = function(value)
   return "No Of Securities: "..value
@@ -4186,7 +4300,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.no_of_securities.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.no_of_securities.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.no_of_securities.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.no_of_securities.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.no_of_securities, range, value, display)
@@ -4200,6 +4314,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.number_of_units = {}
 -- Size: Number Of Units
 cboe_c1options_binaryorderentry_boe3_v1_0_10.number_of_units.size = 1
 
+-- Parse: Number Of Units
+cboe_c1options_binaryorderentry_boe3_v1_0_10.number_of_units.parse = TvbRange.uint
+
 -- Display: Number Of Units
 cboe_c1options_binaryorderentry_boe3_v1_0_10.number_of_units.display = function(value)
   return "Number Of Units: "..value
@@ -4209,7 +4326,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.number_of_units.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.number_of_units.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.number_of_units.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.number_of_units.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.number_of_units, range, value, display)
@@ -4328,6 +4445,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.order_id = {}
 -- Size: Order Id
 cboe_c1options_binaryorderentry_boe3_v1_0_10.order_id.size = 8
 
+-- Parse: Order Id
+cboe_c1options_binaryorderentry_boe3_v1_0_10.order_id.parse = TvbRange.le_uint64
+
 -- Display: Order Id
 cboe_c1options_binaryorderentry_boe3_v1_0_10.order_id.display = function(value)
   return "Order Id: "..value
@@ -4337,7 +4457,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.order_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.order_id.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.order_id, range, value, display)
@@ -4395,6 +4515,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.order_qty = {}
 -- Size: Order Qty
 cboe_c1options_binaryorderentry_boe3_v1_0_10.order_qty.size = 4
 
+-- Parse: Order Qty
+cboe_c1options_binaryorderentry_boe3_v1_0_10.order_qty.parse = TvbRange.le_uint
+
 -- Display: Order Qty
 cboe_c1options_binaryorderentry_boe3_v1_0_10.order_qty.display = function(value)
   return "Order Qty: "..value
@@ -4404,7 +4527,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.order_qty.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.order_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.order_qty.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.order_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.order_qty, range, value, display)
@@ -4418,6 +4541,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.order_qty_short = {}
 -- Size: Order Qty Short
 cboe_c1options_binaryorderentry_boe3_v1_0_10.order_qty_short.size = 2
 
+-- Parse: Order Qty Short
+cboe_c1options_binaryorderentry_boe3_v1_0_10.order_qty_short.parse = TvbRange.le_uint
+
 -- Display: Order Qty Short
 cboe_c1options_binaryorderentry_boe3_v1_0_10.order_qty_short.display = function(value)
   return "Order Qty Short: "..value
@@ -4427,7 +4553,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.order_qty_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.order_qty_short.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.order_qty_short.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.order_qty_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.order_qty_short, range, value, display)
@@ -4643,11 +4769,14 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.orig_time = {}
 -- Size: Orig Time
 cboe_c1options_binaryorderentry_boe3_v1_0_10.orig_time.size = 8
 
+-- Parse: Orig Time
+cboe_c1options_binaryorderentry_boe3_v1_0_10.orig_time.parse = TvbRange.le_uint64
+
 -- Dissect: Orig Time
 cboe_c1options_binaryorderentry_boe3_v1_0_10.orig_time.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.orig_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.orig_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.orig_time
@@ -4767,6 +4896,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.price = {}
 -- Size: Price
 cboe_c1options_binaryorderentry_boe3_v1_0_10.price.size = 8
 
+-- Parse: Price
+cboe_c1options_binaryorderentry_boe3_v1_0_10.price.parse = TvbRange.le_int64
+
 -- Display: Price
 cboe_c1options_binaryorderentry_boe3_v1_0_10.price.display = function(value)
   return "Price: "..value
@@ -4781,7 +4913,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cboe_c1options_binaryorderentry_boe3_v1_0_10.price.parse(range)
   local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.price.translate(raw)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.price.display(value, buffer, offset, packet, parent)
 
@@ -4795,6 +4927,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.price_short = {}
 
 -- Size: Price Short
 cboe_c1options_binaryorderentry_boe3_v1_0_10.price_short.size = 4
+
+-- Parse: Price Short
+cboe_c1options_binaryorderentry_boe3_v1_0_10.price_short.parse = TvbRange.le_int
 
 -- Display: Price Short
 cboe_c1options_binaryorderentry_boe3_v1_0_10.price_short.display = function(value)
@@ -4810,7 +4945,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.price_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.price_short.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = cboe_c1options_binaryorderentry_boe3_v1_0_10.price_short.parse(range)
   local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.price_short.translate(raw)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.price_short.display(value, buffer, offset, packet, parent)
 
@@ -4965,6 +5100,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.quote_cnt = {}
 -- Size: Quote Cnt
 cboe_c1options_binaryorderentry_boe3_v1_0_10.quote_cnt.size = 1
 
+-- Parse: Quote Cnt
+cboe_c1options_binaryorderentry_boe3_v1_0_10.quote_cnt.parse = TvbRange.uint
+
 -- Display: Quote Cnt
 cboe_c1options_binaryorderentry_boe3_v1_0_10.quote_cnt.display = function(value)
   return "Quote Cnt: "..value
@@ -4974,7 +5112,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.quote_cnt.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.quote_cnt.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.quote_cnt.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.quote_cnt.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.quote_cnt, range, value, display)
@@ -5263,6 +5401,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.ratio_qty = {}
 -- Size: Ratio Qty
 cboe_c1options_binaryorderentry_boe3_v1_0_10.ratio_qty.size = 4
 
+-- Parse: Ratio Qty
+cboe_c1options_binaryorderentry_boe3_v1_0_10.ratio_qty.parse = TvbRange.le_uint
+
 -- Display: Ratio Qty
 cboe_c1options_binaryorderentry_boe3_v1_0_10.ratio_qty.display = function(value)
   return "Ratio Qty: "..value
@@ -5272,7 +5413,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.ratio_qty.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.ratio_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.ratio_qty.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.ratio_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.ratio_qty, range, value, display)
@@ -5285,6 +5426,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.replay_instruction = {}
 
 -- Size: Replay Instruction
 cboe_c1options_binaryorderentry_boe3_v1_0_10.replay_instruction.size = 1
+
+-- Parse: Replay Instruction
+cboe_c1options_binaryorderentry_boe3_v1_0_10.replay_instruction.parse = TvbRange.string
 
 -- Display: Replay Instruction
 cboe_c1options_binaryorderentry_boe3_v1_0_10.replay_instruction.labels = {
@@ -5302,7 +5446,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.replay_instruction.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.replay_instruction.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.replay_instruction.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.replay_instruction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.replay_instruction, range, value, display)
@@ -5316,11 +5460,14 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.request_received_time = {}
 -- Size: Request Received Time
 cboe_c1options_binaryorderentry_boe3_v1_0_10.request_received_time.size = 8
 
+-- Parse: Request Received Time
+cboe_c1options_binaryorderentry_boe3_v1_0_10.request_received_time.parse = TvbRange.le_uint64
+
 -- Dissect: Request Received Time
 cboe_c1options_binaryorderentry_boe3_v1_0_10.request_received_time.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.request_received_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.request_received_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.request_received_time
@@ -5339,6 +5486,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.reserved = {}
 -- Size: Reserved
 cboe_c1options_binaryorderentry_boe3_v1_0_10.reserved.size = 41
 
+-- Parse: Reserved
+cboe_c1options_binaryorderentry_boe3_v1_0_10.reserved.parse = TvbRange.bytes
+
 -- Display: Reserved
 cboe_c1options_binaryorderentry_boe3_v1_0_10.reserved.display = function(value)
   return "Reserved: "..value
@@ -5348,7 +5498,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.reserved.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.reserved.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.reserved.parse(range):tohex(false, " ")
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.reserved.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.reserved, range, range:raw(), display)
@@ -5362,6 +5512,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.reserved_field = {}
 -- Size: Reserved Field
 cboe_c1options_binaryorderentry_boe3_v1_0_10.reserved_field.size = 1
 
+-- Parse: Reserved Field
+cboe_c1options_binaryorderentry_boe3_v1_0_10.reserved_field.parse = TvbRange.bytes
+
 -- Display: Reserved Field
 cboe_c1options_binaryorderentry_boe3_v1_0_10.reserved_field.display = function(value)
   return "Reserved Field: "..value
@@ -5371,7 +5524,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.reserved_field.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.reserved_field.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.reserved_field.parse(range):tohex(false, " ")
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.reserved_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.reserved_field, range, range:raw(), display)
@@ -5819,6 +5972,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.scratch_pad = {}
 -- Size: Scratch Pad
 cboe_c1options_binaryorderentry_boe3_v1_0_10.scratch_pad.size = 2
 
+-- Parse: Scratch Pad
+cboe_c1options_binaryorderentry_boe3_v1_0_10.scratch_pad.parse = TvbRange.le_uint
+
 -- Display: Scratch Pad
 cboe_c1options_binaryorderentry_boe3_v1_0_10.scratch_pad.display = function(value)
   return "Scratch Pad: "..value
@@ -5828,7 +5984,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.scratch_pad.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.scratch_pad.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.scratch_pad.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.scratch_pad.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.scratch_pad, range, value, display)
@@ -5842,6 +5998,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.secondary_exec_id = {}
 -- Size: Secondary Exec Id
 cboe_c1options_binaryorderentry_boe3_v1_0_10.secondary_exec_id.size = 8
 
+-- Parse: Secondary Exec Id
+cboe_c1options_binaryorderentry_boe3_v1_0_10.secondary_exec_id.parse = TvbRange.le_uint64
+
 -- Display: Secondary Exec Id
 cboe_c1options_binaryorderentry_boe3_v1_0_10.secondary_exec_id.display = function(value)
   return "Secondary Exec Id: "..value
@@ -5851,7 +6010,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.secondary_exec_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.secondary_exec_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.secondary_exec_id.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.secondary_exec_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.secondary_exec_id, range, value, display)
@@ -5865,6 +6024,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.secondary_order_id = {}
 -- Size: Secondary Order Id
 cboe_c1options_binaryorderentry_boe3_v1_0_10.secondary_order_id.size = 8
 
+-- Parse: Secondary Order Id
+cboe_c1options_binaryorderentry_boe3_v1_0_10.secondary_order_id.parse = TvbRange.le_uint64
+
 -- Display: Secondary Order Id
 cboe_c1options_binaryorderentry_boe3_v1_0_10.secondary_order_id.display = function(value)
   return "Secondary Order Id: "..value
@@ -5874,7 +6036,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.secondary_order_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.secondary_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.secondary_order_id.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.secondary_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.secondary_order_id, range, value, display)
@@ -5888,11 +6050,14 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.send_time = {}
 -- Size: Send Time
 cboe_c1options_binaryorderentry_boe3_v1_0_10.send_time.size = 8
 
+-- Parse: Send Time
+cboe_c1options_binaryorderentry_boe3_v1_0_10.send_time.parse = TvbRange.le_uint64
+
 -- Dissect: Send Time
 cboe_c1options_binaryorderentry_boe3_v1_0_10.send_time.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.send_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.send_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.send_time
@@ -5959,6 +6124,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.sequence_number = {}
 -- Size: Sequence Number
 cboe_c1options_binaryorderentry_boe3_v1_0_10.sequence_number.size = 4
 
+-- Parse: Sequence Number
+cboe_c1options_binaryorderentry_boe3_v1_0_10.sequence_number.parse = TvbRange.le_uint
+
 -- Display: Sequence Number
 cboe_c1options_binaryorderentry_boe3_v1_0_10.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -5968,7 +6136,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.sequence_number.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.sequence_number, range, value, display)
@@ -6223,6 +6391,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.source_matching_unit = {}
 -- Size: Source Matching Unit
 cboe_c1options_binaryorderentry_boe3_v1_0_10.source_matching_unit.size = 1
 
+-- Parse: Source Matching Unit
+cboe_c1options_binaryorderentry_boe3_v1_0_10.source_matching_unit.parse = TvbRange.uint
+
 -- Display: Source Matching Unit
 cboe_c1options_binaryorderentry_boe3_v1_0_10.source_matching_unit.display = function(value)
   return "Source Matching Unit: "..value
@@ -6232,7 +6403,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.source_matching_unit.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.source_matching_unit.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.source_matching_unit.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.source_matching_unit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.source_matching_unit, range, value, display)
@@ -6246,6 +6417,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.start_of_message = {}
 -- Size: Start Of Message
 cboe_c1options_binaryorderentry_boe3_v1_0_10.start_of_message.size = 2
 
+-- Parse: Start Of Message
+cboe_c1options_binaryorderentry_boe3_v1_0_10.start_of_message.parse = TvbRange.le_uint
+
 -- Display: Start Of Message
 cboe_c1options_binaryorderentry_boe3_v1_0_10.start_of_message.display = function(value)
   return "Start Of Message: "..value
@@ -6255,7 +6429,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.start_of_message.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.start_of_message.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.start_of_message.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.start_of_message.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.start_of_message, range, value, display)
@@ -6268,6 +6442,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.stop_px = {}
 
 -- Size: Stop Px
 cboe_c1options_binaryorderentry_boe3_v1_0_10.stop_px.size = 8
+
+-- Parse: Stop Px
+cboe_c1options_binaryorderentry_boe3_v1_0_10.stop_px.parse = TvbRange.le_int64
 
 -- Display: Stop Px
 cboe_c1options_binaryorderentry_boe3_v1_0_10.stop_px.display = function(value)
@@ -6283,7 +6460,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.stop_px.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.stop_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cboe_c1options_binaryorderentry_boe3_v1_0_10.stop_px.parse(range)
   local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.stop_px.translate(raw)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.stop_px.display(value, buffer, offset, packet, parent)
 
@@ -6355,6 +6532,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.strike_price = {}
 -- Size: Strike Price
 cboe_c1options_binaryorderentry_boe3_v1_0_10.strike_price.size = 8
 
+-- Parse: Strike Price
+cboe_c1options_binaryorderentry_boe3_v1_0_10.strike_price.parse = TvbRange.le_int64
+
 -- Display: Strike Price
 cboe_c1options_binaryorderentry_boe3_v1_0_10.strike_price.display = function(value)
   return "Strike Price: "..value
@@ -6369,7 +6549,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cboe_c1options_binaryorderentry_boe3_v1_0_10.strike_price.parse(range)
   local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.strike_price.translate(raw)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.strike_price.display(value, buffer, offset, packet, parent)
 
@@ -6497,6 +6677,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.target_matching_unit = {}
 -- Size: Target Matching Unit
 cboe_c1options_binaryorderentry_boe3_v1_0_10.target_matching_unit.size = 1
 
+-- Parse: Target Matching Unit
+cboe_c1options_binaryorderentry_boe3_v1_0_10.target_matching_unit.parse = TvbRange.uint
+
 -- Display: Target Matching Unit
 cboe_c1options_binaryorderentry_boe3_v1_0_10.target_matching_unit.display = function(value)
   return "Target Matching Unit: "..value
@@ -6506,7 +6689,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.target_matching_unit.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.target_matching_unit.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.target_matching_unit.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.target_matching_unit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.target_matching_unit, range, value, display)
@@ -6719,6 +6902,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.trade_date = {}
 -- Size: Trade Date
 cboe_c1options_binaryorderentry_boe3_v1_0_10.trade_date.size = 4
 
+-- Parse: Trade Date
+cboe_c1options_binaryorderentry_boe3_v1_0_10.trade_date.parse = TvbRange.le_uint
+
 -- Display: Trade Date
 cboe_c1options_binaryorderentry_boe3_v1_0_10.trade_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -6731,7 +6917,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.trade_date.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.trade_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.trade_date.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.trade_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.trade_date, range, value, display)
@@ -6846,11 +7032,14 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.transaction_time = {}
 -- Size: Transaction Time
 cboe_c1options_binaryorderentry_boe3_v1_0_10.transaction_time.size = 8
 
+-- Parse: Transaction Time
+cboe_c1options_binaryorderentry_boe3_v1_0_10.transaction_time.parse = TvbRange.le_uint64
+
 -- Dissect: Transaction Time
 cboe_c1options_binaryorderentry_boe3_v1_0_10.transaction_time.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.transaction_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.transaction_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.transaction_time
@@ -6910,6 +7099,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.unit_number = {}
 -- Size: Unit Number
 cboe_c1options_binaryorderentry_boe3_v1_0_10.unit_number.size = 1
 
+-- Parse: Unit Number
+cboe_c1options_binaryorderentry_boe3_v1_0_10.unit_number.parse = TvbRange.uint
+
 -- Display: Unit Number
 cboe_c1options_binaryorderentry_boe3_v1_0_10.unit_number.display = function(value)
   return "Unit Number: "..value
@@ -6919,7 +7111,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.unit_number.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.unit_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.unit_number.parse(range)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.unit_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_binaryorderentry_boe3_v1_0_10.fields.unit_number, range, value, display)
@@ -6932,6 +7124,9 @@ cboe_c1options_binaryorderentry_boe3_v1_0_10.working_price = {}
 
 -- Size: Working Price
 cboe_c1options_binaryorderentry_boe3_v1_0_10.working_price.size = 8
+
+-- Parse: Working Price
+cboe_c1options_binaryorderentry_boe3_v1_0_10.working_price.parse = TvbRange.le_int64
 
 -- Display: Working Price
 cboe_c1options_binaryorderentry_boe3_v1_0_10.working_price.display = function(value)
@@ -6947,7 +7142,7 @@ end
 cboe_c1options_binaryorderentry_boe3_v1_0_10.working_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_binaryorderentry_boe3_v1_0_10.working_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cboe_c1options_binaryorderentry_boe3_v1_0_10.working_price.parse(range)
   local value = cboe_c1options_binaryorderentry_boe3_v1_0_10.working_price.translate(raw)
   local display = cboe_c1options_binaryorderentry_boe3_v1_0_10.working_price.display(value, buffer, offset, packet, parent)
 

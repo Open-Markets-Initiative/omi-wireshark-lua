@@ -45,7 +45,7 @@ omi_nse_nsecd_snapshot_tbt_v6_8.fields.message_index = ProtoField.new("Message I
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nse_nsecd_snapshot_tbt_v6_8.experts.size_too_small = ProtoExpert.new("omi.nse.nsecd.snapshot.tbt.v6.8.sizetoosmall", "Size too small to reach the end of its Snapshot Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nse_nsecd_snapshot_tbt_v6_8.experts.size_too_small = ProtoExpert.new("nse.nsecd.snapshot.tbt.v6.8.sizetoosmall", "Size too small to reach the end of its Snapshot Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Nse NseCd Snapshot Tbt 6.8 Formatting
@@ -129,6 +129,9 @@ nse_nsecd_snapshot_tbt_v6_8.last_sequence_number = {}
 -- Size: Last Sequence Number
 nse_nsecd_snapshot_tbt_v6_8.last_sequence_number.size = 4
 
+-- Parse: Last Sequence Number
+nse_nsecd_snapshot_tbt_v6_8.last_sequence_number.parse = TvbRange.le_uint
+
 -- Display: Last Sequence Number
 nse_nsecd_snapshot_tbt_v6_8.last_sequence_number.display = function(value)
   return "Last Sequence Number: "..value
@@ -138,7 +141,7 @@ end
 nse_nsecd_snapshot_tbt_v6_8.last_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_snapshot_tbt_v6_8.last_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nse_nsecd_snapshot_tbt_v6_8.last_sequence_number.parse(range)
   local display = nse_nsecd_snapshot_tbt_v6_8.last_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_snapshot_tbt_v6_8.fields.last_sequence_number, range, value, display)
@@ -151,6 +154,9 @@ nse_nsecd_snapshot_tbt_v6_8.message_type = {}
 
 -- Size: Message Type
 nse_nsecd_snapshot_tbt_v6_8.message_type.size = 1
+
+-- Parse: Message Type
+nse_nsecd_snapshot_tbt_v6_8.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 nse_nsecd_snapshot_tbt_v6_8.message_type.labels = {
@@ -166,7 +172,7 @@ end
 nse_nsecd_snapshot_tbt_v6_8.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_snapshot_tbt_v6_8.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecd_snapshot_tbt_v6_8.message_type.parse(range)
   local display = nse_nsecd_snapshot_tbt_v6_8.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_snapshot_tbt_v6_8.fields.message_type, range, value, display)
@@ -180,6 +186,9 @@ nse_nsecd_snapshot_tbt_v6_8.number_of_records = {}
 -- Size: Number Of Records
 nse_nsecd_snapshot_tbt_v6_8.number_of_records.size = 4
 
+-- Parse: Number Of Records
+nse_nsecd_snapshot_tbt_v6_8.number_of_records.parse = TvbRange.le_int
+
 -- Display: Number Of Records
 nse_nsecd_snapshot_tbt_v6_8.number_of_records.display = function(value)
   return "Number Of Records: "..value
@@ -189,7 +198,7 @@ end
 nse_nsecd_snapshot_tbt_v6_8.number_of_records.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_snapshot_tbt_v6_8.number_of_records.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nse_nsecd_snapshot_tbt_v6_8.number_of_records.parse(range)
   local display = nse_nsecd_snapshot_tbt_v6_8.number_of_records.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_snapshot_tbt_v6_8.fields.number_of_records, range, value, display)
@@ -203,6 +212,9 @@ nse_nsecd_snapshot_tbt_v6_8.order_id = {}
 -- Size: Order Id
 nse_nsecd_snapshot_tbt_v6_8.order_id.size = 8
 
+-- Parse: Order Id
+nse_nsecd_snapshot_tbt_v6_8.order_id.parse = TvbRange.le_float
+
 -- Display: Order Id
 nse_nsecd_snapshot_tbt_v6_8.order_id.display = function(value)
   return "Order Id: "..string.format("%.0f", value)
@@ -212,7 +224,7 @@ end
 nse_nsecd_snapshot_tbt_v6_8.order_id.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_snapshot_tbt_v6_8.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nse_nsecd_snapshot_tbt_v6_8.order_id.parse(range)
   local display = nse_nsecd_snapshot_tbt_v6_8.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_snapshot_tbt_v6_8.fields.order_id, range, value, display)
@@ -225,6 +237,9 @@ nse_nsecd_snapshot_tbt_v6_8.order_type = {}
 
 -- Size: Order Type
 nse_nsecd_snapshot_tbt_v6_8.order_type.size = 1
+
+-- Parse: Order Type
+nse_nsecd_snapshot_tbt_v6_8.order_type.parse = TvbRange.string
 
 -- Display: Order Type
 nse_nsecd_snapshot_tbt_v6_8.order_type.labels = {
@@ -240,7 +255,7 @@ end
 nse_nsecd_snapshot_tbt_v6_8.order_type.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_snapshot_tbt_v6_8.order_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecd_snapshot_tbt_v6_8.order_type.parse(range)
   local display = nse_nsecd_snapshot_tbt_v6_8.order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_snapshot_tbt_v6_8.fields.order_type, range, value, display)
@@ -253,6 +268,9 @@ nse_nsecd_snapshot_tbt_v6_8.price = {}
 
 -- Size: Price
 nse_nsecd_snapshot_tbt_v6_8.price.size = 4
+
+-- Parse: Price
+nse_nsecd_snapshot_tbt_v6_8.price.parse = TvbRange.le_int
 
 -- Display: Price
 nse_nsecd_snapshot_tbt_v6_8.price.display = function(value)
@@ -268,7 +286,7 @@ end
 nse_nsecd_snapshot_tbt_v6_8.price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_snapshot_tbt_v6_8.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = nse_nsecd_snapshot_tbt_v6_8.price.parse(range)
   local value = nse_nsecd_snapshot_tbt_v6_8.price.translate(raw)
   local display = nse_nsecd_snapshot_tbt_v6_8.price.display(value, buffer, offset, packet, parent)
 
@@ -283,6 +301,9 @@ nse_nsecd_snapshot_tbt_v6_8.quantity = {}
 -- Size: Quantity
 nse_nsecd_snapshot_tbt_v6_8.quantity.size = 4
 
+-- Parse: Quantity
+nse_nsecd_snapshot_tbt_v6_8.quantity.parse = TvbRange.le_int
+
 -- Display: Quantity
 nse_nsecd_snapshot_tbt_v6_8.quantity.display = function(value)
   return "Quantity: "..value
@@ -292,7 +313,7 @@ end
 nse_nsecd_snapshot_tbt_v6_8.quantity.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_snapshot_tbt_v6_8.quantity.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nse_nsecd_snapshot_tbt_v6_8.quantity.parse(range)
   local display = nse_nsecd_snapshot_tbt_v6_8.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_snapshot_tbt_v6_8.fields.quantity, range, value, display)
@@ -306,6 +327,9 @@ nse_nsecd_snapshot_tbt_v6_8.size = {}
 -- Size: Size
 nse_nsecd_snapshot_tbt_v6_8.size.size = 4
 
+-- Parse: Size
+nse_nsecd_snapshot_tbt_v6_8.size.parse = TvbRange.le_int
+
 -- Display: Size
 nse_nsecd_snapshot_tbt_v6_8.size.display = function(value)
   return "Size: "..value
@@ -315,7 +339,7 @@ end
 nse_nsecd_snapshot_tbt_v6_8.size.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_snapshot_tbt_v6_8.size.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nse_nsecd_snapshot_tbt_v6_8.size.parse(range)
   local display = nse_nsecd_snapshot_tbt_v6_8.size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_snapshot_tbt_v6_8.fields.size, range, value, display)
@@ -329,6 +353,9 @@ nse_nsecd_snapshot_tbt_v6_8.stream_id = {}
 -- Size: Stream Id
 nse_nsecd_snapshot_tbt_v6_8.stream_id.size = 2
 
+-- Parse: Stream Id
+nse_nsecd_snapshot_tbt_v6_8.stream_id.parse = TvbRange.le_int
+
 -- Display: Stream Id
 nse_nsecd_snapshot_tbt_v6_8.stream_id.display = function(value)
   return "Stream Id: "..value
@@ -338,7 +365,7 @@ end
 nse_nsecd_snapshot_tbt_v6_8.stream_id.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_snapshot_tbt_v6_8.stream_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nse_nsecd_snapshot_tbt_v6_8.stream_id.parse(range)
   local display = nse_nsecd_snapshot_tbt_v6_8.stream_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_snapshot_tbt_v6_8.fields.stream_id, range, value, display)
@@ -352,11 +379,14 @@ nse_nsecd_snapshot_tbt_v6_8.timestamp = {}
 -- Size: Timestamp
 nse_nsecd_snapshot_tbt_v6_8.timestamp.size = 8
 
+-- Parse: Timestamp
+nse_nsecd_snapshot_tbt_v6_8.timestamp.parse = TvbRange.le_int64
+
 -- Dissect: Timestamp
 nse_nsecd_snapshot_tbt_v6_8.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_snapshot_tbt_v6_8.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nse_nsecd_snapshot_tbt_v6_8.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsecd_snapshot_tbt_v6_8.fields.timestamp
@@ -385,6 +415,9 @@ nse_nsecd_snapshot_tbt_v6_8.token = {}
 -- Size: Token
 nse_nsecd_snapshot_tbt_v6_8.token.size = 4
 
+-- Parse: Token
+nse_nsecd_snapshot_tbt_v6_8.token.parse = TvbRange.le_int
+
 -- Display: Token
 nse_nsecd_snapshot_tbt_v6_8.token.display = function(value)
   return "Token: "..value
@@ -394,7 +427,7 @@ end
 nse_nsecd_snapshot_tbt_v6_8.token.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_snapshot_tbt_v6_8.token.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nse_nsecd_snapshot_tbt_v6_8.token.parse(range)
   local display = nse_nsecd_snapshot_tbt_v6_8.token.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_snapshot_tbt_v6_8.fields.token, range, value, display)
@@ -407,6 +440,9 @@ nse_nsecd_snapshot_tbt_v6_8.trans_code = {}
 
 -- Size: Trans Code
 nse_nsecd_snapshot_tbt_v6_8.trans_code.size = 2
+
+-- Parse: Trans Code
+nse_nsecd_snapshot_tbt_v6_8.trans_code.parse = TvbRange.le_int
 
 -- Display: Trans Code
 nse_nsecd_snapshot_tbt_v6_8.trans_code.display = function(value)
@@ -421,7 +457,7 @@ end
 nse_nsecd_snapshot_tbt_v6_8.trans_code.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_snapshot_tbt_v6_8.trans_code.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nse_nsecd_snapshot_tbt_v6_8.trans_code.parse(range)
   local display = nse_nsecd_snapshot_tbt_v6_8.trans_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_snapshot_tbt_v6_8.fields.trans_code, range, value, display)

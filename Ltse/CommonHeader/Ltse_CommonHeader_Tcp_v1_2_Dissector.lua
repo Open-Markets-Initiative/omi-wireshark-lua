@@ -63,8 +63,8 @@ omi_ltse_commonheader_tcp_v1_2.fields.unsequenced_message = ProtoField.new("Unse
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_ltse_commonheader_tcp_v1_2.experts.undecoded = ProtoExpert.new("omi.ltse.commonheader.tcp.v1.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_ltse_commonheader_tcp_v1_2.experts.trailing_bytes = ProtoExpert.new("omi.ltse.commonheader.tcp.v1.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_ltse_commonheader_tcp_v1_2.experts.undecoded = ProtoExpert.new("ltse.commonheader.tcp.v1.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_ltse_commonheader_tcp_v1_2.experts.trailing_bytes = ProtoExpert.new("ltse.commonheader.tcp.v1.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -121,6 +121,9 @@ ltse_commonheader_tcp_v1_2.block_length = {}
 -- Size: Block Length
 ltse_commonheader_tcp_v1_2.block_length.size = 2
 
+-- Parse: Block Length
+ltse_commonheader_tcp_v1_2.block_length.parse = TvbRange.uint
+
 -- Display: Block Length
 ltse_commonheader_tcp_v1_2.block_length.display = function(value)
   return "Block Length: "..value
@@ -130,7 +133,7 @@ end
 ltse_commonheader_tcp_v1_2.block_length.dissect = function(buffer, offset, packet, parent)
   local length = ltse_commonheader_tcp_v1_2.block_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ltse_commonheader_tcp_v1_2.block_length.parse(range)
   local display = ltse_commonheader_tcp_v1_2.block_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ltse_commonheader_tcp_v1_2.fields.block_length, range, value, display)
@@ -144,6 +147,9 @@ ltse_commonheader_tcp_v1_2.count = {}
 -- Size: Count
 ltse_commonheader_tcp_v1_2.count.size = 4
 
+-- Parse: Count
+ltse_commonheader_tcp_v1_2.count.parse = TvbRange.uint
+
 -- Display: Count
 ltse_commonheader_tcp_v1_2.count.display = function(value)
   return "Count: "..value
@@ -153,7 +159,7 @@ end
 ltse_commonheader_tcp_v1_2.count.dissect = function(buffer, offset, packet, parent)
   local length = ltse_commonheader_tcp_v1_2.count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ltse_commonheader_tcp_v1_2.count.parse(range)
   local display = ltse_commonheader_tcp_v1_2.count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ltse_commonheader_tcp_v1_2.fields.count, range, value, display)
@@ -166,6 +172,9 @@ ltse_commonheader_tcp_v1_2.login_reject_code = {}
 
 -- Size: Login Reject Code
 ltse_commonheader_tcp_v1_2.login_reject_code.size = 1
+
+-- Parse: Login Reject Code
+ltse_commonheader_tcp_v1_2.login_reject_code.parse = TvbRange.string
 
 -- Display: Login Reject Code
 ltse_commonheader_tcp_v1_2.login_reject_code.labels = {
@@ -183,7 +192,7 @@ end
 ltse_commonheader_tcp_v1_2.login_reject_code.dissect = function(buffer, offset, packet, parent)
   local length = ltse_commonheader_tcp_v1_2.login_reject_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = ltse_commonheader_tcp_v1_2.login_reject_code.parse(range)
   local display = ltse_commonheader_tcp_v1_2.login_reject_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ltse_commonheader_tcp_v1_2.fields.login_reject_code, range, value, display)
@@ -197,6 +206,9 @@ ltse_commonheader_tcp_v1_2.max_sequence_number = {}
 -- Size: Max Sequence Number
 ltse_commonheader_tcp_v1_2.max_sequence_number.size = 8
 
+-- Parse: Max Sequence Number
+ltse_commonheader_tcp_v1_2.max_sequence_number.parse = TvbRange.uint64
+
 -- Display: Max Sequence Number
 ltse_commonheader_tcp_v1_2.max_sequence_number.display = function(value)
   return "Max Sequence Number: "..value
@@ -206,7 +218,7 @@ end
 ltse_commonheader_tcp_v1_2.max_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = ltse_commonheader_tcp_v1_2.max_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = ltse_commonheader_tcp_v1_2.max_sequence_number.parse(range)
   local display = ltse_commonheader_tcp_v1_2.max_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ltse_commonheader_tcp_v1_2.fields.max_sequence_number, range, value, display)
@@ -220,6 +232,9 @@ ltse_commonheader_tcp_v1_2.message_count = {}
 -- Size: Message Count
 ltse_commonheader_tcp_v1_2.message_count.size = 8
 
+-- Parse: Message Count
+ltse_commonheader_tcp_v1_2.message_count.parse = TvbRange.uint64
+
 -- Display: Message Count
 ltse_commonheader_tcp_v1_2.message_count.display = function(value)
   return "Message Count: "..value
@@ -229,7 +244,7 @@ end
 ltse_commonheader_tcp_v1_2.message_count.dissect = function(buffer, offset, packet, parent)
   local length = ltse_commonheader_tcp_v1_2.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = ltse_commonheader_tcp_v1_2.message_count.parse(range)
   local display = ltse_commonheader_tcp_v1_2.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ltse_commonheader_tcp_v1_2.fields.message_count, range, value, display)
@@ -243,6 +258,9 @@ ltse_commonheader_tcp_v1_2.message_length = {}
 -- Size: Message Length
 ltse_commonheader_tcp_v1_2.message_length.size = 2
 
+-- Parse: Message Length
+ltse_commonheader_tcp_v1_2.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 ltse_commonheader_tcp_v1_2.message_length.display = function(value)
   return "Message Length: "..value
@@ -252,7 +270,7 @@ end
 ltse_commonheader_tcp_v1_2.message_length.dissect = function(buffer, offset, packet, parent)
   local length = ltse_commonheader_tcp_v1_2.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ltse_commonheader_tcp_v1_2.message_length.parse(range)
   local display = ltse_commonheader_tcp_v1_2.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ltse_commonheader_tcp_v1_2.fields.message_length, range, value, display)
@@ -265,6 +283,9 @@ ltse_commonheader_tcp_v1_2.message_type = {}
 
 -- Size: Message Type
 ltse_commonheader_tcp_v1_2.message_type.size = 1
+
+-- Parse: Message Type
+ltse_commonheader_tcp_v1_2.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 ltse_commonheader_tcp_v1_2.message_type.labels = {
@@ -294,7 +315,7 @@ end
 ltse_commonheader_tcp_v1_2.message_type.dissect = function(buffer, offset, packet, parent)
   local length = ltse_commonheader_tcp_v1_2.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ltse_commonheader_tcp_v1_2.message_type.parse(range)
   local display = ltse_commonheader_tcp_v1_2.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ltse_commonheader_tcp_v1_2.fields.message_type, range, value, display)
@@ -308,6 +329,9 @@ ltse_commonheader_tcp_v1_2.next_sequence_number = {}
 -- Size: Next Sequence Number
 ltse_commonheader_tcp_v1_2.next_sequence_number.size = 8
 
+-- Parse: Next Sequence Number
+ltse_commonheader_tcp_v1_2.next_sequence_number.parse = TvbRange.uint64
+
 -- Display: Next Sequence Number
 ltse_commonheader_tcp_v1_2.next_sequence_number.display = function(value)
   return "Next Sequence Number: "..value
@@ -317,7 +341,7 @@ end
 ltse_commonheader_tcp_v1_2.next_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = ltse_commonheader_tcp_v1_2.next_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = ltse_commonheader_tcp_v1_2.next_sequence_number.parse(range)
   local display = ltse_commonheader_tcp_v1_2.next_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ltse_commonheader_tcp_v1_2.fields.next_sequence_number, range, value, display)
@@ -350,6 +374,9 @@ ltse_commonheader_tcp_v1_2.pending_message_count = {}
 -- Size: Pending Message Count
 ltse_commonheader_tcp_v1_2.pending_message_count.size = 4
 
+-- Parse: Pending Message Count
+ltse_commonheader_tcp_v1_2.pending_message_count.parse = TvbRange.uint
+
 -- Display: Pending Message Count
 ltse_commonheader_tcp_v1_2.pending_message_count.display = function(value)
   return "Pending Message Count: "..value
@@ -359,7 +386,7 @@ end
 ltse_commonheader_tcp_v1_2.pending_message_count.dissect = function(buffer, offset, packet, parent)
   local length = ltse_commonheader_tcp_v1_2.pending_message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ltse_commonheader_tcp_v1_2.pending_message_count.parse(range)
   local display = ltse_commonheader_tcp_v1_2.pending_message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ltse_commonheader_tcp_v1_2.fields.pending_message_count, range, value, display)
@@ -372,6 +399,9 @@ ltse_commonheader_tcp_v1_2.replay_reject_code = {}
 
 -- Size: Replay Reject Code
 ltse_commonheader_tcp_v1_2.replay_reject_code.size = 1
+
+-- Parse: Replay Reject Code
+ltse_commonheader_tcp_v1_2.replay_reject_code.parse = TvbRange.string
 
 -- Display: Replay Reject Code
 ltse_commonheader_tcp_v1_2.replay_reject_code.labels = {
@@ -389,7 +419,7 @@ end
 ltse_commonheader_tcp_v1_2.replay_reject_code.dissect = function(buffer, offset, packet, parent)
   local length = ltse_commonheader_tcp_v1_2.replay_reject_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = ltse_commonheader_tcp_v1_2.replay_reject_code.parse(range)
   local display = ltse_commonheader_tcp_v1_2.replay_reject_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ltse_commonheader_tcp_v1_2.fields.replay_reject_code, range, value, display)
@@ -403,6 +433,9 @@ ltse_commonheader_tcp_v1_2.schema_id = {}
 -- Size: Schema Id
 ltse_commonheader_tcp_v1_2.schema_id.size = 1
 
+-- Parse: Schema Id
+ltse_commonheader_tcp_v1_2.schema_id.parse = TvbRange.uint
+
 -- Display: Schema Id
 ltse_commonheader_tcp_v1_2.schema_id.display = function(value)
   return "Schema Id: "..value
@@ -412,7 +445,7 @@ end
 ltse_commonheader_tcp_v1_2.schema_id.dissect = function(buffer, offset, packet, parent)
   local length = ltse_commonheader_tcp_v1_2.schema_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ltse_commonheader_tcp_v1_2.schema_id.parse(range)
   local display = ltse_commonheader_tcp_v1_2.schema_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ltse_commonheader_tcp_v1_2.fields.schema_id, range, value, display)
@@ -426,6 +459,9 @@ ltse_commonheader_tcp_v1_2.session_id = {}
 -- Size: Session Id
 ltse_commonheader_tcp_v1_2.session_id.size = 8
 
+-- Parse: Session Id
+ltse_commonheader_tcp_v1_2.session_id.parse = TvbRange.uint64
+
 -- Display: Session Id
 ltse_commonheader_tcp_v1_2.session_id.display = function(value)
   return "Session Id: "..value
@@ -435,7 +471,7 @@ end
 ltse_commonheader_tcp_v1_2.session_id.dissect = function(buffer, offset, packet, parent)
   local length = ltse_commonheader_tcp_v1_2.session_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = ltse_commonheader_tcp_v1_2.session_id.parse(range)
   local display = ltse_commonheader_tcp_v1_2.session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ltse_commonheader_tcp_v1_2.fields.session_id, range, value, display)
@@ -448,6 +484,9 @@ ltse_commonheader_tcp_v1_2.stream_reject_code = {}
 
 -- Size: Stream Reject Code
 ltse_commonheader_tcp_v1_2.stream_reject_code.size = 1
+
+-- Parse: Stream Reject Code
+ltse_commonheader_tcp_v1_2.stream_reject_code.parse = TvbRange.string
 
 -- Display: Stream Reject Code
 ltse_commonheader_tcp_v1_2.stream_reject_code.labels = {
@@ -464,7 +503,7 @@ end
 ltse_commonheader_tcp_v1_2.stream_reject_code.dissect = function(buffer, offset, packet, parent)
   local length = ltse_commonheader_tcp_v1_2.stream_reject_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = ltse_commonheader_tcp_v1_2.stream_reject_code.parse(range)
   local display = ltse_commonheader_tcp_v1_2.stream_reject_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ltse_commonheader_tcp_v1_2.fields.stream_reject_code, range, value, display)
@@ -477,6 +516,9 @@ ltse_commonheader_tcp_v1_2.supported_request_mode = {}
 
 -- Size: Supported Request Mode
 ltse_commonheader_tcp_v1_2.supported_request_mode.size = 1
+
+-- Parse: Supported Request Mode
+ltse_commonheader_tcp_v1_2.supported_request_mode.parse = TvbRange.string
 
 -- Display: Supported Request Mode
 ltse_commonheader_tcp_v1_2.supported_request_mode.labels = {
@@ -493,7 +535,7 @@ end
 ltse_commonheader_tcp_v1_2.supported_request_mode.dissect = function(buffer, offset, packet, parent)
   local length = ltse_commonheader_tcp_v1_2.supported_request_mode.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = ltse_commonheader_tcp_v1_2.supported_request_mode.parse(range)
   local display = ltse_commonheader_tcp_v1_2.supported_request_mode.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ltse_commonheader_tcp_v1_2.fields.supported_request_mode, range, value, display)
@@ -507,6 +549,9 @@ ltse_commonheader_tcp_v1_2.template_id = {}
 -- Size: Template Id
 ltse_commonheader_tcp_v1_2.template_id.size = 1
 
+-- Parse: Template Id
+ltse_commonheader_tcp_v1_2.template_id.parse = TvbRange.uint
+
 -- Display: Template Id
 ltse_commonheader_tcp_v1_2.template_id.display = function(value)
   return "Template Id: "..value
@@ -516,7 +561,7 @@ end
 ltse_commonheader_tcp_v1_2.template_id.dissect = function(buffer, offset, packet, parent)
   local length = ltse_commonheader_tcp_v1_2.template_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ltse_commonheader_tcp_v1_2.template_id.parse(range)
   local display = ltse_commonheader_tcp_v1_2.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ltse_commonheader_tcp_v1_2.fields.template_id, range, value, display)
@@ -530,6 +575,9 @@ ltse_commonheader_tcp_v1_2.token = {}
 -- Size: Token
 ltse_commonheader_tcp_v1_2.token.size = 1
 
+-- Parse: Token
+ltse_commonheader_tcp_v1_2.token.parse = TvbRange.string
+
 -- Display: Token
 ltse_commonheader_tcp_v1_2.token.display = function(value)
   return "Token: "..value
@@ -539,7 +587,7 @@ end
 ltse_commonheader_tcp_v1_2.token.dissect = function(buffer, offset, packet, parent)
   local length = ltse_commonheader_tcp_v1_2.token.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = ltse_commonheader_tcp_v1_2.token.parse(range)
   local display = ltse_commonheader_tcp_v1_2.token.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ltse_commonheader_tcp_v1_2.fields.token, range, value, display)
@@ -553,6 +601,9 @@ ltse_commonheader_tcp_v1_2.token_type = {}
 -- Size: Token Type
 ltse_commonheader_tcp_v1_2.token_type.size = 1
 
+-- Parse: Token Type
+ltse_commonheader_tcp_v1_2.token_type.parse = TvbRange.string
+
 -- Display: Token Type
 ltse_commonheader_tcp_v1_2.token_type.display = function(value)
   return "Token Type: "..value
@@ -562,7 +613,7 @@ end
 ltse_commonheader_tcp_v1_2.token_type.dissect = function(buffer, offset, packet, parent)
   local length = ltse_commonheader_tcp_v1_2.token_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = ltse_commonheader_tcp_v1_2.token_type.parse(range)
   local display = ltse_commonheader_tcp_v1_2.token_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ltse_commonheader_tcp_v1_2.fields.token_type, range, value, display)
@@ -576,6 +627,9 @@ ltse_commonheader_tcp_v1_2.total_sequence_count = {}
 -- Size: Total Sequence Count
 ltse_commonheader_tcp_v1_2.total_sequence_count.size = 8
 
+-- Parse: Total Sequence Count
+ltse_commonheader_tcp_v1_2.total_sequence_count.parse = TvbRange.uint64
+
 -- Display: Total Sequence Count
 ltse_commonheader_tcp_v1_2.total_sequence_count.display = function(value)
   return "Total Sequence Count: "..value
@@ -585,7 +639,7 @@ end
 ltse_commonheader_tcp_v1_2.total_sequence_count.dissect = function(buffer, offset, packet, parent)
   local length = ltse_commonheader_tcp_v1_2.total_sequence_count.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = ltse_commonheader_tcp_v1_2.total_sequence_count.parse(range)
   local display = ltse_commonheader_tcp_v1_2.total_sequence_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ltse_commonheader_tcp_v1_2.fields.total_sequence_count, range, value, display)
@@ -599,6 +653,9 @@ ltse_commonheader_tcp_v1_2.version = {}
 -- Size: Version
 ltse_commonheader_tcp_v1_2.version.size = 2
 
+-- Parse: Version
+ltse_commonheader_tcp_v1_2.version.parse = TvbRange.uint
+
 -- Display: Version
 ltse_commonheader_tcp_v1_2.version.display = function(value)
   return "Version: "..value
@@ -608,7 +665,7 @@ end
 ltse_commonheader_tcp_v1_2.version.dissect = function(buffer, offset, packet, parent)
   local length = ltse_commonheader_tcp_v1_2.version.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ltse_commonheader_tcp_v1_2.version.parse(range)
   local display = ltse_commonheader_tcp_v1_2.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ltse_commonheader_tcp_v1_2.fields.version, range, value, display)

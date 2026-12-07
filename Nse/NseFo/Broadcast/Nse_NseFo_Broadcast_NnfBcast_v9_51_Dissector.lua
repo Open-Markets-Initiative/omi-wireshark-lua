@@ -764,6 +764,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.asset_token = {}
 -- Size: Asset Token
 nse_nsefo_broadcast_nnfbcast_v9_51.asset_token.size = 4
 
+-- Parse: Asset Token
+nse_nsefo_broadcast_nnfbcast_v9_51.asset_token.parse = TvbRange.int
+
 -- Display: Asset Token
 nse_nsefo_broadcast_nnfbcast_v9_51.asset_token.display = function(value)
   return "Asset Token: "..value
@@ -773,7 +776,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.asset_token.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.asset_token.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.asset_token.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.asset_token.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.asset_token, range, value, display)
@@ -787,6 +790,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.auction_number = {}
 -- Size: Auction Number
 nse_nsefo_broadcast_nnfbcast_v9_51.auction_number.size = 2
 
+-- Parse: Auction Number
+nse_nsefo_broadcast_nnfbcast_v9_51.auction_number.parse = TvbRange.int
+
 -- Display: Auction Number
 nse_nsefo_broadcast_nnfbcast_v9_51.auction_number.display = function(value)
   return "Auction Number: "..value
@@ -796,7 +802,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.auction_number.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.auction_number.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.auction_number.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.auction_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.auction_number, range, value, display)
@@ -809,6 +815,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.auction_price = {}
 
 -- Size: Auction Price
 nse_nsefo_broadcast_nnfbcast_v9_51.auction_price.size = 4
+
+-- Parse: Auction Price
+nse_nsefo_broadcast_nnfbcast_v9_51.auction_price.parse = TvbRange.int
 
 -- Display: Auction Price
 nse_nsefo_broadcast_nnfbcast_v9_51.auction_price.display = function(value)
@@ -824,7 +833,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.auction_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.auction_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsefo_broadcast_nnfbcast_v9_51.auction_price.parse(range)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.auction_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.auction_price.display(value, buffer, offset, packet, parent)
 
@@ -839,6 +848,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.auction_quantity = {}
 -- Size: Auction Quantity
 nse_nsefo_broadcast_nnfbcast_v9_51.auction_quantity.size = 4
 
+-- Parse: Auction Quantity
+nse_nsefo_broadcast_nnfbcast_v9_51.auction_quantity.parse = TvbRange.int
+
 -- Display: Auction Quantity
 nse_nsefo_broadcast_nnfbcast_v9_51.auction_quantity.display = function(value)
   return "Auction Quantity: "..value
@@ -848,7 +860,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.auction_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.auction_quantity.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.auction_quantity.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.auction_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.auction_quantity, range, value, display)
@@ -861,6 +873,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.auction_status = {}
 
 -- Size: Auction Status
 nse_nsefo_broadcast_nnfbcast_v9_51.auction_status.size = 2
+
+-- Parse: Auction Status
+nse_nsefo_broadcast_nnfbcast_v9_51.auction_status.parse = TvbRange.int
 
 -- Display: Auction Status
 nse_nsefo_broadcast_nnfbcast_v9_51.auction_status.labels = {
@@ -879,7 +894,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.auction_status.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.auction_status.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.auction_status.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.auction_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.auction_status, range, value, display)
@@ -892,6 +907,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.average_trade_price = {}
 
 -- Size: Average Trade Price
 nse_nsefo_broadcast_nnfbcast_v9_51.average_trade_price.size = 4
+
+-- Parse: Average Trade Price
+nse_nsefo_broadcast_nnfbcast_v9_51.average_trade_price.parse = TvbRange.int
 
 -- Display: Average Trade Price
 nse_nsefo_broadcast_nnfbcast_v9_51.average_trade_price.display = function(value)
@@ -907,7 +925,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.average_trade_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.average_trade_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsefo_broadcast_nnfbcast_v9_51.average_trade_price.parse(range)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.average_trade_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.average_trade_price.display(value, buffer, offset, packet, parent)
 
@@ -921,6 +939,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.base_price = {}
 
 -- Size: Base Price
 nse_nsefo_broadcast_nnfbcast_v9_51.base_price.size = 4
+
+-- Parse: Base Price
+nse_nsefo_broadcast_nnfbcast_v9_51.base_price.parse = TvbRange.int
 
 -- Display: Base Price
 nse_nsefo_broadcast_nnfbcast_v9_51.base_price.display = function(value)
@@ -936,7 +957,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.base_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.base_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsefo_broadcast_nnfbcast_v9_51.base_price.parse(range)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.base_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.base_price.display(value, buffer, offset, packet, parent)
 
@@ -951,6 +972,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.bb_buy_sell_flag = {}
 -- Size: Bb Buy Sell Flag
 nse_nsefo_broadcast_nnfbcast_v9_51.bb_buy_sell_flag.size = 2
 
+-- Parse: Bb Buy Sell Flag
+nse_nsefo_broadcast_nnfbcast_v9_51.bb_buy_sell_flag.parse = TvbRange.int
+
 -- Display: Bb Buy Sell Flag
 nse_nsefo_broadcast_nnfbcast_v9_51.bb_buy_sell_flag.display = function(value)
   return "Bb Buy Sell Flag: "..value
@@ -960,7 +984,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.bb_buy_sell_flag.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.bb_buy_sell_flag.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.bb_buy_sell_flag.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.bb_buy_sell_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.bb_buy_sell_flag, range, value, display)
@@ -974,6 +998,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.bb_total_buy_flag = {}
 -- Size: Bb Total Buy Flag
 nse_nsefo_broadcast_nnfbcast_v9_51.bb_total_buy_flag.size = 2
 
+-- Parse: Bb Total Buy Flag
+nse_nsefo_broadcast_nnfbcast_v9_51.bb_total_buy_flag.parse = TvbRange.int
+
 -- Display: Bb Total Buy Flag
 nse_nsefo_broadcast_nnfbcast_v9_51.bb_total_buy_flag.display = function(value)
   return "Bb Total Buy Flag: "..value
@@ -983,7 +1010,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.bb_total_buy_flag.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.bb_total_buy_flag.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.bb_total_buy_flag.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.bb_total_buy_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.bb_total_buy_flag, range, value, display)
@@ -997,6 +1024,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.bb_total_sell_flag = {}
 -- Size: Bb Total Sell Flag
 nse_nsefo_broadcast_nnfbcast_v9_51.bb_total_sell_flag.size = 2
 
+-- Parse: Bb Total Sell Flag
+nse_nsefo_broadcast_nnfbcast_v9_51.bb_total_sell_flag.parse = TvbRange.int
+
 -- Display: Bb Total Sell Flag
 nse_nsefo_broadcast_nnfbcast_v9_51.bb_total_sell_flag.display = function(value)
   return "Bb Total Sell Flag: "..value
@@ -1006,7 +1036,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.bb_total_sell_flag.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.bb_total_sell_flag.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.bb_total_sell_flag.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.bb_total_sell_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.bb_total_sell_flag, range, value, display)
@@ -1020,6 +1050,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.bc_seq_no = {}
 -- Size: Bc Seq No
 nse_nsefo_broadcast_nnfbcast_v9_51.bc_seq_no.size = 4
 
+-- Parse: Bc Seq No
+nse_nsefo_broadcast_nnfbcast_v9_51.bc_seq_no.parse = TvbRange.int
+
 -- Display: Bc Seq No
 nse_nsefo_broadcast_nnfbcast_v9_51.bc_seq_no.display = function(value)
   return "Bc Seq No: "..value
@@ -1029,7 +1062,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.bc_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.bc_seq_no.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.bc_seq_no.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.bc_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.bc_seq_no, range, value, display)
@@ -1043,6 +1076,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.bcast_market_type = {}
 -- Size: Bcast Market Type
 nse_nsefo_broadcast_nnfbcast_v9_51.bcast_market_type.size = 1
 
+-- Parse: Bcast Market Type
+nse_nsefo_broadcast_nnfbcast_v9_51.bcast_market_type.parse = TvbRange.string
+
 -- Display: Bcast Market Type
 nse_nsefo_broadcast_nnfbcast_v9_51.bcast_market_type.display = function(value)
   return "Bcast Market Type: "..value
@@ -1052,7 +1088,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.bcast_market_type.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.bcast_market_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.bcast_market_type.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.bcast_market_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.bcast_market_type, range, value, display)
@@ -1066,6 +1102,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.bcast_reserved = {}
 -- Size: Bcast Reserved
 nse_nsefo_broadcast_nnfbcast_v9_51.bcast_reserved.size = 7
 
+-- Parse: Bcast Reserved
+nse_nsefo_broadcast_nnfbcast_v9_51.bcast_reserved.parse = TvbRange.bytes
+
 -- Display: Bcast Reserved
 nse_nsefo_broadcast_nnfbcast_v9_51.bcast_reserved.display = function(value)
   return "Bcast Reserved: "..value
@@ -1075,7 +1114,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.bcast_reserved.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.bcast_reserved.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.bcast_reserved.parse(range):tohex(false, " ")
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.bcast_reserved.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.bcast_reserved, range, range:raw(), display)
@@ -1089,6 +1128,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.board_lot_quantity = {}
 -- Size: Board Lot Quantity
 nse_nsefo_broadcast_nnfbcast_v9_51.board_lot_quantity.size = 4
 
+-- Parse: Board Lot Quantity
+nse_nsefo_broadcast_nnfbcast_v9_51.board_lot_quantity.parse = TvbRange.int
+
 -- Display: Board Lot Quantity
 nse_nsefo_broadcast_nnfbcast_v9_51.board_lot_quantity.display = function(value)
   return "Board Lot Quantity: "..value
@@ -1098,7 +1140,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.board_lot_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.board_lot_quantity.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.board_lot_quantity.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.board_lot_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.board_lot_quantity, range, value, display)
@@ -1112,11 +1154,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.book_closure_end_date = {}
 -- Size: Book Closure End Date
 nse_nsefo_broadcast_nnfbcast_v9_51.book_closure_end_date.size = 4
 
+-- Parse: Book Closure End Date
+nse_nsefo_broadcast_nnfbcast_v9_51.book_closure_end_date.parse = TvbRange.int
+
 -- Dissect: Book Closure End Date
 nse_nsefo_broadcast_nnfbcast_v9_51.book_closure_end_date.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.book_closure_end_date.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.book_closure_end_date.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.book_closure_end_date
@@ -1144,11 +1189,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.book_closure_start_date = {}
 -- Size: Book Closure Start Date
 nse_nsefo_broadcast_nnfbcast_v9_51.book_closure_start_date.size = 4
 
+-- Parse: Book Closure Start Date
+nse_nsefo_broadcast_nnfbcast_v9_51.book_closure_start_date.parse = TvbRange.int
+
 -- Dissect: Book Closure Start Date
 nse_nsefo_broadcast_nnfbcast_v9_51.book_closure_start_date.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.book_closure_start_date.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.book_closure_start_date.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.book_closure_start_date
@@ -1176,6 +1224,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.book_type = {}
 -- Size: Book Type
 nse_nsefo_broadcast_nnfbcast_v9_51.book_type.size = 2
 
+-- Parse: Book Type
+nse_nsefo_broadcast_nnfbcast_v9_51.book_type.parse = TvbRange.int
+
 -- Display: Book Type
 nse_nsefo_broadcast_nnfbcast_v9_51.book_type.labels = {
   [1] = "Book Type: Regular Lot Order (1)",
@@ -1195,7 +1246,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.book_type.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.book_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.book_type.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.book_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.book_type, range, value, display)
@@ -1209,6 +1260,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.branch_number = {}
 -- Size: Branch Number
 nse_nsefo_broadcast_nnfbcast_v9_51.branch_number.size = 2
 
+-- Parse: Branch Number
+nse_nsefo_broadcast_nnfbcast_v9_51.branch_number.parse = TvbRange.int
+
 -- Display: Branch Number
 nse_nsefo_broadcast_nnfbcast_v9_51.branch_number.display = function(value)
   return "Branch Number: "..value
@@ -1218,7 +1272,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.branch_number.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.branch_number.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.branch_number.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.branch_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.branch_number, range, value, display)
@@ -1255,6 +1309,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.broadcast_message_length = {}
 -- Size: Broadcast Message Length
 nse_nsefo_broadcast_nnfbcast_v9_51.broadcast_message_length.size = 2
 
+-- Parse: Broadcast Message Length
+nse_nsefo_broadcast_nnfbcast_v9_51.broadcast_message_length.parse = TvbRange.int
+
 -- Display: Broadcast Message Length
 nse_nsefo_broadcast_nnfbcast_v9_51.broadcast_message_length.display = function(value)
   return "Broadcast Message Length: "..value
@@ -1264,7 +1321,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.broadcast_message_length.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.broadcast_message_length.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.broadcast_message_length.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.broadcast_message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.broadcast_message_length, range, value, display)
@@ -1334,6 +1391,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.buy_price = {}
 -- Size: Buy Price
 nse_nsefo_broadcast_nnfbcast_v9_51.buy_price.size = 4
 
+-- Parse: Buy Price
+nse_nsefo_broadcast_nnfbcast_v9_51.buy_price.parse = TvbRange.int
+
 -- Display: Buy Price
 nse_nsefo_broadcast_nnfbcast_v9_51.buy_price.display = function(value)
   return "Buy Price: "..value
@@ -1348,7 +1408,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.buy_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.buy_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsefo_broadcast_nnfbcast_v9_51.buy_price.parse(range)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.buy_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.buy_price.display(value, buffer, offset, packet, parent)
 
@@ -1363,6 +1423,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.buy_volume_long = {}
 -- Size: Buy Volume Long
 nse_nsefo_broadcast_nnfbcast_v9_51.buy_volume_long.size = 8
 
+-- Parse: Buy Volume Long
+nse_nsefo_broadcast_nnfbcast_v9_51.buy_volume_long.parse = TvbRange.int64
+
 -- Display: Buy Volume Long
 nse_nsefo_broadcast_nnfbcast_v9_51.buy_volume_long.display = function(value)
   return "Buy Volume Long: "..value
@@ -1372,7 +1435,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.buy_volume_long.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.buy_volume_long.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.buy_volume_long.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.buy_volume_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.buy_volume_long, range, value, display)
@@ -1386,6 +1449,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.buy_volume_short = {}
 -- Size: Buy Volume Short
 nse_nsefo_broadcast_nnfbcast_v9_51.buy_volume_short.size = 4
 
+-- Parse: Buy Volume Short
+nse_nsefo_broadcast_nnfbcast_v9_51.buy_volume_short.parse = TvbRange.int
+
 -- Display: Buy Volume Short
 nse_nsefo_broadcast_nnfbcast_v9_51.buy_volume_short.display = function(value)
   return "Buy Volume Short: "..value
@@ -1395,7 +1461,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.buy_volume_short.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.buy_volume_short.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.buy_volume_short.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.buy_volume_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.buy_volume_short, range, value, display)
@@ -1409,6 +1475,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.ca_level = {}
 -- Size: Ca Level
 nse_nsefo_broadcast_nnfbcast_v9_51.ca_level.size = 2
 
+-- Parse: Ca Level
+nse_nsefo_broadcast_nnfbcast_v9_51.ca_level.parse = TvbRange.int
+
 -- Display: Ca Level
 nse_nsefo_broadcast_nnfbcast_v9_51.ca_level.display = function(value)
   return "Ca Level: "..value
@@ -1418,7 +1487,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.ca_level.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.ca_level.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.ca_level.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.ca_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.ca_level, range, value, display)
@@ -1432,6 +1501,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.closing_index = {}
 -- Size: Closing Index
 nse_nsefo_broadcast_nnfbcast_v9_51.closing_index.size = 4
 
+-- Parse: Closing Index
+nse_nsefo_broadcast_nnfbcast_v9_51.closing_index.parse = TvbRange.int
+
 -- Display: Closing Index
 nse_nsefo_broadcast_nnfbcast_v9_51.closing_index.display = function(value)
   return "Closing Index: "..value
@@ -1441,7 +1513,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.closing_index.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.closing_index.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.closing_index.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.closing_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.closing_index, range, value, display)
@@ -1454,6 +1526,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.closing_price = {}
 
 -- Size: Closing Price
 nse_nsefo_broadcast_nnfbcast_v9_51.closing_price.size = 4
+
+-- Parse: Closing Price
+nse_nsefo_broadcast_nnfbcast_v9_51.closing_price.parse = TvbRange.int
 
 -- Display: Closing Price
 nse_nsefo_broadcast_nnfbcast_v9_51.closing_price.display = function(value)
@@ -1469,7 +1544,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.closing_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.closing_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsefo_broadcast_nnfbcast_v9_51.closing_price.parse(range)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.closing_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.closing_price.display(value, buffer, offset, packet, parent)
 
@@ -1484,6 +1559,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.competitor_period = {}
 -- Size: Competitor Period
 nse_nsefo_broadcast_nnfbcast_v9_51.competitor_period.size = 2
 
+-- Parse: Competitor Period
+nse_nsefo_broadcast_nnfbcast_v9_51.competitor_period.parse = TvbRange.int
+
 -- Display: Competitor Period
 nse_nsefo_broadcast_nnfbcast_v9_51.competitor_period.display = function(value)
   return "Competitor Period: "..value
@@ -1493,7 +1571,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.competitor_period.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.competitor_period.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.competitor_period.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.competitor_period.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.competitor_period, range, value, display)
@@ -1507,6 +1585,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.compression_length = {}
 -- Size: Compression Length
 nse_nsefo_broadcast_nnfbcast_v9_51.compression_length.size = 2
 
+-- Parse: Compression Length
+nse_nsefo_broadcast_nnfbcast_v9_51.compression_length.parse = TvbRange.int
+
 -- Display: Compression Length
 nse_nsefo_broadcast_nnfbcast_v9_51.compression_length.display = function(value)
   return "Compression Length: "..value
@@ -1516,7 +1597,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.compression_length.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.compression_length.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.compression_length.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.compression_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.compression_length, range, value, display)
@@ -1576,6 +1657,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.current_oi_long = {}
 -- Size: Current Oi Long
 nse_nsefo_broadcast_nnfbcast_v9_51.current_oi_long.size = 8
 
+-- Parse: Current Oi Long
+nse_nsefo_broadcast_nnfbcast_v9_51.current_oi_long.parse = TvbRange.int64
+
 -- Display: Current Oi Long
 nse_nsefo_broadcast_nnfbcast_v9_51.current_oi_long.display = function(value)
   return "Current Oi Long: "..value
@@ -1585,7 +1669,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.current_oi_long.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.current_oi_long.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.current_oi_long.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.current_oi_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.current_oi_long, range, value, display)
@@ -1599,6 +1683,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.current_oi_short = {}
 -- Size: Current Oi Short
 nse_nsefo_broadcast_nnfbcast_v9_51.current_oi_short.size = 4
 
+-- Parse: Current Oi Short
+nse_nsefo_broadcast_nnfbcast_v9_51.current_oi_short.parse = TvbRange.uint
+
 -- Display: Current Oi Short
 nse_nsefo_broadcast_nnfbcast_v9_51.current_oi_short.display = function(value)
   return "Current Oi Short: "..value
@@ -1608,7 +1695,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.current_oi_short.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.current_oi_short.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.current_oi_short.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.current_oi_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.current_oi_short, range, value, display)
@@ -1622,6 +1709,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.day_hi_oi_long = {}
 -- Size: Day Hi Oi Long
 nse_nsefo_broadcast_nnfbcast_v9_51.day_hi_oi_long.size = 8
 
+-- Parse: Day Hi Oi Long
+nse_nsefo_broadcast_nnfbcast_v9_51.day_hi_oi_long.parse = TvbRange.int64
+
 -- Display: Day Hi Oi Long
 nse_nsefo_broadcast_nnfbcast_v9_51.day_hi_oi_long.display = function(value)
   return "Day Hi Oi Long: "..value
@@ -1631,7 +1721,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.day_hi_oi_long.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.day_hi_oi_long.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.day_hi_oi_long.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.day_hi_oi_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.day_hi_oi_long, range, value, display)
@@ -1645,6 +1735,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.day_hi_oi_short = {}
 -- Size: Day Hi Oi Short
 nse_nsefo_broadcast_nnfbcast_v9_51.day_hi_oi_short.size = 4
 
+-- Parse: Day Hi Oi Short
+nse_nsefo_broadcast_nnfbcast_v9_51.day_hi_oi_short.parse = TvbRange.uint
+
 -- Display: Day Hi Oi Short
 nse_nsefo_broadcast_nnfbcast_v9_51.day_hi_oi_short.display = function(value)
   return "Day Hi Oi Short: "..value
@@ -1654,7 +1747,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.day_hi_oi_short.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.day_hi_oi_short.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.day_hi_oi_short.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.day_hi_oi_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.day_hi_oi_short, range, value, display)
@@ -1668,6 +1761,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.day_high_price_diff_range = {}
 -- Size: Day High Price Diff Range
 nse_nsefo_broadcast_nnfbcast_v9_51.day_high_price_diff_range.size = 4
 
+-- Parse: Day High Price Diff Range
+nse_nsefo_broadcast_nnfbcast_v9_51.day_high_price_diff_range.parse = TvbRange.int
+
 -- Display: Day High Price Diff Range
 nse_nsefo_broadcast_nnfbcast_v9_51.day_high_price_diff_range.display = function(value)
   return "Day High Price Diff Range: "..value
@@ -1677,7 +1773,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.day_high_price_diff_range.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.day_high_price_diff_range.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.day_high_price_diff_range.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.day_high_price_diff_range.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.day_high_price_diff_range, range, value, display)
@@ -1690,6 +1786,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.day_high_price_difference = {}
 
 -- Size: Day High Price Difference
 nse_nsefo_broadcast_nnfbcast_v9_51.day_high_price_difference.size = 4
+
+-- Parse: Day High Price Difference
+nse_nsefo_broadcast_nnfbcast_v9_51.day_high_price_difference.parse = TvbRange.int
 
 -- Display: Day High Price Difference
 nse_nsefo_broadcast_nnfbcast_v9_51.day_high_price_difference.display = function(value)
@@ -1705,7 +1804,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.day_high_price_difference.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.day_high_price_difference.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsefo_broadcast_nnfbcast_v9_51.day_high_price_difference.parse(range)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.day_high_price_difference.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.day_high_price_difference.display(value, buffer, offset, packet, parent)
 
@@ -1720,6 +1819,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.day_lo_oi_long = {}
 -- Size: Day Lo Oi Long
 nse_nsefo_broadcast_nnfbcast_v9_51.day_lo_oi_long.size = 8
 
+-- Parse: Day Lo Oi Long
+nse_nsefo_broadcast_nnfbcast_v9_51.day_lo_oi_long.parse = TvbRange.int64
+
 -- Display: Day Lo Oi Long
 nse_nsefo_broadcast_nnfbcast_v9_51.day_lo_oi_long.display = function(value)
   return "Day Lo Oi Long: "..value
@@ -1729,7 +1831,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.day_lo_oi_long.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.day_lo_oi_long.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.day_lo_oi_long.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.day_lo_oi_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.day_lo_oi_long, range, value, display)
@@ -1743,6 +1845,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.day_lo_oi_short = {}
 -- Size: Day Lo Oi Short
 nse_nsefo_broadcast_nnfbcast_v9_51.day_lo_oi_short.size = 4
 
+-- Parse: Day Lo Oi Short
+nse_nsefo_broadcast_nnfbcast_v9_51.day_lo_oi_short.parse = TvbRange.uint
+
 -- Display: Day Lo Oi Short
 nse_nsefo_broadcast_nnfbcast_v9_51.day_lo_oi_short.display = function(value)
   return "Day Lo Oi Short: "..value
@@ -1752,7 +1857,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.day_lo_oi_short.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.day_lo_oi_short.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.day_lo_oi_short.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.day_lo_oi_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.day_lo_oi_short, range, value, display)
@@ -1766,6 +1871,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.day_low_price_diff_range = {}
 -- Size: Day Low Price Diff Range
 nse_nsefo_broadcast_nnfbcast_v9_51.day_low_price_diff_range.size = 4
 
+-- Parse: Day Low Price Diff Range
+nse_nsefo_broadcast_nnfbcast_v9_51.day_low_price_diff_range.parse = TvbRange.int
+
 -- Display: Day Low Price Diff Range
 nse_nsefo_broadcast_nnfbcast_v9_51.day_low_price_diff_range.display = function(value)
   return "Day Low Price Diff Range: "..value
@@ -1775,7 +1883,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.day_low_price_diff_range.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.day_low_price_diff_range.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.day_low_price_diff_range.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.day_low_price_diff_range.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.day_low_price_diff_range, range, value, display)
@@ -1788,6 +1896,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.day_low_price_difference = {}
 
 -- Size: Day Low Price Difference
 nse_nsefo_broadcast_nnfbcast_v9_51.day_low_price_difference.size = 4
+
+-- Parse: Day Low Price Difference
+nse_nsefo_broadcast_nnfbcast_v9_51.day_low_price_difference.parse = TvbRange.int
 
 -- Display: Day Low Price Difference
 nse_nsefo_broadcast_nnfbcast_v9_51.day_low_price_difference.display = function(value)
@@ -1803,7 +1914,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.day_low_price_difference.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.day_low_price_difference.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsefo_broadcast_nnfbcast_v9_51.day_low_price_difference.parse(range)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.day_low_price_difference.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.day_low_price_difference.display(value, buffer, offset, packet, parent)
 
@@ -1818,6 +1929,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_auction = {}
 -- Size: Default Settlement Period Auction
 nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_auction.size = 2
 
+-- Parse: Default Settlement Period Auction
+nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_auction.parse = TvbRange.int
+
 -- Display: Default Settlement Period Auction
 nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_auction.display = function(value)
   return "Default Settlement Period Auction: "..value
@@ -1827,7 +1941,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_auction.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_auction.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_auction.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_auction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.default_settlement_period_auction, range, value, display)
@@ -1841,6 +1955,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_normal = {}
 -- Size: Default Settlement Period Normal
 nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_normal.size = 2
 
+-- Parse: Default Settlement Period Normal
+nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_normal.parse = TvbRange.int
+
 -- Display: Default Settlement Period Normal
 nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_normal.display = function(value)
   return "Default Settlement Period Normal: "..value
@@ -1850,7 +1967,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_normal.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_normal.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_normal.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_normal.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.default_settlement_period_normal, range, value, display)
@@ -1864,6 +1981,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_spot = {}
 -- Size: Default Settlement Period Spot
 nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_spot.size = 2
 
+-- Parse: Default Settlement Period Spot
+nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_spot.parse = TvbRange.int
+
 -- Display: Default Settlement Period Spot
 nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_spot.display = function(value)
   return "Default Settlement Period Spot: "..value
@@ -1873,7 +1993,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_spot.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_spot.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_spot.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.default_settlement_period_spot.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.default_settlement_period_spot, range, value, display)
@@ -1928,6 +2048,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.disclosed_quantity_percent_allowed = {}
 -- Size: Disclosed Quantity Percent Allowed
 nse_nsefo_broadcast_nnfbcast_v9_51.disclosed_quantity_percent_allowed.size = 2
 
+-- Parse: Disclosed Quantity Percent Allowed
+nse_nsefo_broadcast_nnfbcast_v9_51.disclosed_quantity_percent_allowed.parse = TvbRange.int
+
 -- Display: Disclosed Quantity Percent Allowed
 nse_nsefo_broadcast_nnfbcast_v9_51.disclosed_quantity_percent_allowed.display = function(value)
   return "Disclosed Quantity Percent Allowed: "..value
@@ -1937,7 +2060,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.disclosed_quantity_percent_allowed.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.disclosed_quantity_percent_allowed.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.disclosed_quantity_percent_allowed.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.disclosed_quantity_percent_allowed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.disclosed_quantity_percent_allowed, range, value, display)
@@ -1951,6 +2074,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.error_code = {}
 -- Size: Error Code
 nse_nsefo_broadcast_nnfbcast_v9_51.error_code.size = 2
 
+-- Parse: Error Code
+nse_nsefo_broadcast_nnfbcast_v9_51.error_code.parse = TvbRange.int
+
 -- Display: Error Code
 nse_nsefo_broadcast_nnfbcast_v9_51.error_code.display = function(value)
   return "Error Code: "..value
@@ -1960,7 +2086,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.error_code.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.error_code.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.error_code.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.error_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.error_code, range, value, display)
@@ -1973,6 +2099,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_auction = {}
 
 -- Size: Ex Market Status Auction
 nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_auction.size = 2
+
+-- Parse: Ex Market Status Auction
+nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_auction.parse = TvbRange.int
 
 -- Display: Ex Market Status Auction
 nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_auction.labels = {
@@ -1991,7 +2120,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_auction.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_auction.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_auction.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_auction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.ex_market_status_auction, range, value, display)
@@ -2004,6 +2133,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_normal = {}
 
 -- Size: Ex Market Status Normal
 nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_normal.size = 2
+
+-- Parse: Ex Market Status Normal
+nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_normal.parse = TvbRange.int
 
 -- Display: Ex Market Status Normal
 nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_normal.labels = {
@@ -2022,7 +2154,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_normal.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_normal.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_normal.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_normal.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.ex_market_status_normal, range, value, display)
@@ -2035,6 +2167,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_oddlot = {}
 
 -- Size: Ex Market Status Oddlot
 nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_oddlot.size = 2
+
+-- Parse: Ex Market Status Oddlot
+nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_oddlot.parse = TvbRange.int
 
 -- Display: Ex Market Status Oddlot
 nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_oddlot.labels = {
@@ -2053,7 +2188,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_oddlot.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_oddlot.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_oddlot.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_oddlot.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.ex_market_status_oddlot, range, value, display)
@@ -2066,6 +2201,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_spot = {}
 
 -- Size: Ex Market Status Spot
 nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_spot.size = 2
+
+-- Parse: Ex Market Status Spot
+nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_spot.parse = TvbRange.int
 
 -- Display: Ex Market Status Spot
 nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_spot.labels = {
@@ -2084,7 +2222,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_spot.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_spot.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_spot.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.ex_market_status_spot.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.ex_market_status_spot, range, value, display)
@@ -2098,11 +2236,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.exercise_end_date = {}
 -- Size: Exercise End Date
 nse_nsefo_broadcast_nnfbcast_v9_51.exercise_end_date.size = 4
 
+-- Parse: Exercise End Date
+nse_nsefo_broadcast_nnfbcast_v9_51.exercise_end_date.parse = TvbRange.int
+
 -- Dissect: Exercise End Date
 nse_nsefo_broadcast_nnfbcast_v9_51.exercise_end_date.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.exercise_end_date.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.exercise_end_date.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.exercise_end_date
@@ -2121,11 +2262,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.exercise_start_date = {}
 -- Size: Exercise Start Date
 nse_nsefo_broadcast_nnfbcast_v9_51.exercise_start_date.size = 4
 
+-- Parse: Exercise Start Date
+nse_nsefo_broadcast_nnfbcast_v9_51.exercise_start_date.parse = TvbRange.int
+
 -- Dissect: Exercise Start Date
 nse_nsefo_broadcast_nnfbcast_v9_51.exercise_start_date.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.exercise_start_date.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.exercise_start_date.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.exercise_start_date
@@ -2144,11 +2288,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.expiry_date = {}
 -- Size: Expiry Date
 nse_nsefo_broadcast_nnfbcast_v9_51.expiry_date.size = 4
 
+-- Parse: Expiry Date
+nse_nsefo_broadcast_nnfbcast_v9_51.expiry_date.parse = TvbRange.int
+
 -- Dissect: Expiry Date
 nse_nsefo_broadcast_nnfbcast_v9_51.expiry_date.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.expiry_date.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.expiry_date.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.expiry_date
@@ -2176,11 +2323,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.expulsion_date = {}
 -- Size: Expulsion Date
 nse_nsefo_broadcast_nnfbcast_v9_51.expulsion_date.size = 4
 
+-- Parse: Expulsion Date
+nse_nsefo_broadcast_nnfbcast_v9_51.expulsion_date.parse = TvbRange.int
+
 -- Dissect: Expulsion Date
 nse_nsefo_broadcast_nnfbcast_v9_51.expulsion_date.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.expulsion_date.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.expulsion_date.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.expulsion_date
@@ -2208,6 +2358,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.extrinsic_value = {}
 -- Size: Extrinsic Value
 nse_nsefo_broadcast_nnfbcast_v9_51.extrinsic_value.size = 4
 
+-- Parse: Extrinsic Value
+nse_nsefo_broadcast_nnfbcast_v9_51.extrinsic_value.parse = TvbRange.int
+
 -- Display: Extrinsic Value
 nse_nsefo_broadcast_nnfbcast_v9_51.extrinsic_value.display = function(value)
   return "Extrinsic Value: "..value
@@ -2217,7 +2370,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.extrinsic_value.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.extrinsic_value.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.extrinsic_value.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.extrinsic_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.extrinsic_value, range, value, display)
@@ -2230,6 +2383,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.fill_price = {}
 
 -- Size: Fill Price
 nse_nsefo_broadcast_nnfbcast_v9_51.fill_price.size = 4
+
+-- Parse: Fill Price
+nse_nsefo_broadcast_nnfbcast_v9_51.fill_price.parse = TvbRange.int
 
 -- Display: Fill Price
 nse_nsefo_broadcast_nnfbcast_v9_51.fill_price.display = function(value)
@@ -2245,7 +2401,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.fill_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.fill_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsefo_broadcast_nnfbcast_v9_51.fill_price.parse(range)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.fill_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.fill_price.display(value, buffer, offset, packet, parent)
 
@@ -2260,6 +2416,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.fill_volume = {}
 -- Size: Fill Volume
 nse_nsefo_broadcast_nnfbcast_v9_51.fill_volume.size = 4
 
+-- Parse: Fill Volume
+nse_nsefo_broadcast_nnfbcast_v9_51.fill_volume.parse = TvbRange.int
+
 -- Display: Fill Volume
 nse_nsefo_broadcast_nnfbcast_v9_51.fill_volume.display = function(value)
   return "Fill Volume: "..value
@@ -2269,7 +2428,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.fill_volume.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.fill_volume.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.fill_volume.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.fill_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.fill_volume, range, value, display)
@@ -2283,6 +2442,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.filler = {}
 -- Size: Filler
 nse_nsefo_broadcast_nnfbcast_v9_51.filler.size = 1
 
+-- Parse: Filler
+nse_nsefo_broadcast_nnfbcast_v9_51.filler.parse = TvbRange.bytes
+
 -- Display: Filler
 nse_nsefo_broadcast_nnfbcast_v9_51.filler.display = function(value)
   return "Filler: "..value
@@ -2292,7 +2454,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.filler.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.filler.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.filler.parse(range):tohex(false, " ")
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.filler.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.filler, range, range:raw(), display)
@@ -2306,6 +2468,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.filler_2 = {}
 -- Size: Filler 2
 nse_nsefo_broadcast_nnfbcast_v9_51.filler_2.size = 8
 
+-- Parse: Filler 2
+nse_nsefo_broadcast_nnfbcast_v9_51.filler_2.parse = TvbRange.bytes
+
 -- Display: Filler 2
 nse_nsefo_broadcast_nnfbcast_v9_51.filler_2.display = function(value)
   return "Filler 2: "..value
@@ -2315,7 +2480,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.filler_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.filler_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.filler_2.parse(range):tohex(false, " ")
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.filler_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.filler_2, range, range:raw(), display)
@@ -2329,6 +2494,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.final = {}
 -- Size: Final
 nse_nsefo_broadcast_nnfbcast_v9_51.final.size = 1
 
+-- Parse: Final
+nse_nsefo_broadcast_nnfbcast_v9_51.final.parse = TvbRange.string
+
 -- Display: Final
 nse_nsefo_broadcast_nnfbcast_v9_51.final.display = function(value)
   return "Final: "..value
@@ -2338,7 +2506,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.final.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.final.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.final.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.final.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.final, range, value, display)
@@ -2352,6 +2520,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.freeze_quantity = {}
 -- Size: Freeze Quantity
 nse_nsefo_broadcast_nnfbcast_v9_51.freeze_quantity.size = 4
 
+-- Parse: Freeze Quantity
+nse_nsefo_broadcast_nnfbcast_v9_51.freeze_quantity.parse = TvbRange.int
+
 -- Display: Freeze Quantity
 nse_nsefo_broadcast_nnfbcast_v9_51.freeze_quantity.display = function(value)
   return "Freeze Quantity: "..value
@@ -2361,7 +2532,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.freeze_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.freeze_quantity.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.freeze_quantity.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.freeze_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.freeze_quantity, range, value, display)
@@ -2374,6 +2545,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.high_exec_band = {}
 
 -- Size: High Exec Band
 nse_nsefo_broadcast_nnfbcast_v9_51.high_exec_band.size = 4
+
+-- Parse: High Exec Band
+nse_nsefo_broadcast_nnfbcast_v9_51.high_exec_band.parse = TvbRange.int
 
 -- Display: High Exec Band
 nse_nsefo_broadcast_nnfbcast_v9_51.high_exec_band.display = function(value)
@@ -2389,7 +2563,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.high_exec_band.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.high_exec_band.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsefo_broadcast_nnfbcast_v9_51.high_exec_band.parse(range)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.high_exec_band.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.high_exec_band.display(value, buffer, offset, packet, parent)
 
@@ -2404,6 +2578,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.high_index_value = {}
 -- Size: High Index Value
 nse_nsefo_broadcast_nnfbcast_v9_51.high_index_value.size = 4
 
+-- Parse: High Index Value
+nse_nsefo_broadcast_nnfbcast_v9_51.high_index_value.parse = TvbRange.int
+
 -- Display: High Index Value
 nse_nsefo_broadcast_nnfbcast_v9_51.high_index_value.display = function(value)
   return "High Index Value: "..value
@@ -2413,7 +2590,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.high_index_value.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.high_index_value.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.high_index_value.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.high_index_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.high_index_value, range, value, display)
@@ -2426,6 +2603,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.high_price = {}
 
 -- Size: High Price
 nse_nsefo_broadcast_nnfbcast_v9_51.high_price.size = 4
+
+-- Parse: High Price
+nse_nsefo_broadcast_nnfbcast_v9_51.high_price.parse = TvbRange.int
 
 -- Display: High Price
 nse_nsefo_broadcast_nnfbcast_v9_51.high_price.display = function(value)
@@ -2441,7 +2621,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.high_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.high_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsefo_broadcast_nnfbcast_v9_51.high_price.parse(range)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.high_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.high_price.display(value, buffer, offset, packet, parent)
 
@@ -2455,6 +2635,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.high_price_range = {}
 
 -- Size: High Price Range
 nse_nsefo_broadcast_nnfbcast_v9_51.high_price_range.size = 4
+
+-- Parse: High Price Range
+nse_nsefo_broadcast_nnfbcast_v9_51.high_price_range.parse = TvbRange.int
 
 -- Display: High Price Range
 nse_nsefo_broadcast_nnfbcast_v9_51.high_price_range.display = function(value)
@@ -2470,7 +2653,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.high_price_range.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.high_price_range.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsefo_broadcast_nnfbcast_v9_51.high_price_range.parse(range)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.high_price_range.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.high_price_range.display(value, buffer, offset, packet, parent)
 
@@ -2485,6 +2668,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.imbalance_qty_at_iop = {}
 -- Size: Imbalance Qty At Iop
 nse_nsefo_broadcast_nnfbcast_v9_51.imbalance_qty_at_iop.size = 8
 
+-- Parse: Imbalance Qty At Iop
+nse_nsefo_broadcast_nnfbcast_v9_51.imbalance_qty_at_iop.parse = TvbRange.int64
+
 -- Display: Imbalance Qty At Iop
 nse_nsefo_broadcast_nnfbcast_v9_51.imbalance_qty_at_iop.display = function(value)
   return "Imbalance Qty At Iop: "..value
@@ -2494,7 +2680,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.imbalance_qty_at_iop.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.imbalance_qty_at_iop.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.imbalance_qty_at_iop.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.imbalance_qty_at_iop.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.imbalance_qty_at_iop, range, value, display)
@@ -2531,6 +2717,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.index_value = {}
 -- Size: Index Value
 nse_nsefo_broadcast_nnfbcast_v9_51.index_value.size = 4
 
+-- Parse: Index Value
+nse_nsefo_broadcast_nnfbcast_v9_51.index_value.parse = TvbRange.int
+
 -- Display: Index Value
 nse_nsefo_broadcast_nnfbcast_v9_51.index_value.display = function(value)
   return "Index Value: "..value
@@ -2540,7 +2729,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.index_value.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.index_value.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.index_value.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.index_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.index_value, range, value, display)
@@ -2577,6 +2766,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.initiator_price = {}
 -- Size: Initiator Price
 nse_nsefo_broadcast_nnfbcast_v9_51.initiator_price.size = 4
 
+-- Parse: Initiator Price
+nse_nsefo_broadcast_nnfbcast_v9_51.initiator_price.parse = TvbRange.int
+
 -- Display: Initiator Price
 nse_nsefo_broadcast_nnfbcast_v9_51.initiator_price.display = function(value)
   return "Initiator Price: "..value
@@ -2591,7 +2783,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.initiator_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.initiator_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsefo_broadcast_nnfbcast_v9_51.initiator_price.parse(range)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.initiator_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.initiator_price.display(value, buffer, offset, packet, parent)
 
@@ -2606,6 +2798,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.initiator_quantity = {}
 -- Size: Initiator Quantity
 nse_nsefo_broadcast_nnfbcast_v9_51.initiator_quantity.size = 4
 
+-- Parse: Initiator Quantity
+nse_nsefo_broadcast_nnfbcast_v9_51.initiator_quantity.parse = TvbRange.int
+
 -- Display: Initiator Quantity
 nse_nsefo_broadcast_nnfbcast_v9_51.initiator_quantity.display = function(value)
   return "Initiator Quantity: "..value
@@ -2615,7 +2810,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.initiator_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.initiator_quantity.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.initiator_quantity.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.initiator_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.initiator_quantity, range, value, display)
@@ -2629,6 +2824,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.initiator_type = {}
 -- Size: Initiator Type
 nse_nsefo_broadcast_nnfbcast_v9_51.initiator_type.size = 2
 
+-- Parse: Initiator Type
+nse_nsefo_broadcast_nnfbcast_v9_51.initiator_type.parse = TvbRange.int
+
 -- Display: Initiator Type
 nse_nsefo_broadcast_nnfbcast_v9_51.initiator_type.display = function(value)
   return "Initiator Type: "..value
@@ -2638,7 +2836,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.initiator_type.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.initiator_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.initiator_type.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.initiator_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.initiator_type, range, value, display)
@@ -2675,6 +2873,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.instrument_id = {}
 -- Size: Instrument Id
 nse_nsefo_broadcast_nnfbcast_v9_51.instrument_id.size = 2
 
+-- Parse: Instrument Id
+nse_nsefo_broadcast_nnfbcast_v9_51.instrument_id.parse = TvbRange.int
+
 -- Display: Instrument Id
 nse_nsefo_broadcast_nnfbcast_v9_51.instrument_id.display = function(value)
   return "Instrument Id: "..value
@@ -2684,7 +2885,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.instrument_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.instrument_id.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.instrument_id, range, value, display)
@@ -2721,11 +2922,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.instrument_update_time = {}
 -- Size: Instrument Update Time
 nse_nsefo_broadcast_nnfbcast_v9_51.instrument_update_time.size = 4
 
+-- Parse: Instrument Update Time
+nse_nsefo_broadcast_nnfbcast_v9_51.instrument_update_time.parse = TvbRange.int
+
 -- Dissect: Instrument Update Time
 nse_nsefo_broadcast_nnfbcast_v9_51.instrument_update_time.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.instrument_update_time.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.instrument_update_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.instrument_update_time
@@ -2753,11 +2957,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.interest_payment_date = {}
 -- Size: Interest Payment Date
 nse_nsefo_broadcast_nnfbcast_v9_51.interest_payment_date.size = 4
 
+-- Parse: Interest Payment Date
+nse_nsefo_broadcast_nnfbcast_v9_51.interest_payment_date.parse = TvbRange.int
+
 -- Dissect: Interest Payment Date
 nse_nsefo_broadcast_nnfbcast_v9_51.interest_payment_date.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.interest_payment_date.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.interest_payment_date.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.interest_payment_date
@@ -2785,6 +2992,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.intrinsic_value = {}
 -- Size: Intrinsic Value
 nse_nsefo_broadcast_nnfbcast_v9_51.intrinsic_value.size = 4
 
+-- Parse: Intrinsic Value
+nse_nsefo_broadcast_nnfbcast_v9_51.intrinsic_value.parse = TvbRange.int
+
 -- Display: Intrinsic Value
 nse_nsefo_broadcast_nnfbcast_v9_51.intrinsic_value.display = function(value)
   return "Intrinsic Value: "..value
@@ -2794,7 +3004,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.intrinsic_value.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.intrinsic_value.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.intrinsic_value.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.intrinsic_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.intrinsic_value, range, value, display)
@@ -2808,11 +3018,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.issue_maturity_date = {}
 -- Size: Issue Maturity Date
 nse_nsefo_broadcast_nnfbcast_v9_51.issue_maturity_date.size = 4
 
+-- Parse: Issue Maturity Date
+nse_nsefo_broadcast_nnfbcast_v9_51.issue_maturity_date.parse = TvbRange.int
+
 -- Dissect: Issue Maturity Date
 nse_nsefo_broadcast_nnfbcast_v9_51.issue_maturity_date.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.issue_maturity_date.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.issue_maturity_date.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.issue_maturity_date
@@ -2840,6 +3053,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.issue_rate = {}
 -- Size: Issue Rate
 nse_nsefo_broadcast_nnfbcast_v9_51.issue_rate.size = 2
 
+-- Parse: Issue Rate
+nse_nsefo_broadcast_nnfbcast_v9_51.issue_rate.parse = TvbRange.int
+
 -- Display: Issue Rate
 nse_nsefo_broadcast_nnfbcast_v9_51.issue_rate.display = function(value)
   return "Issue Rate: "..value
@@ -2849,7 +3065,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.issue_rate.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.issue_rate.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.issue_rate.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.issue_rate.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.issue_rate, range, value, display)
@@ -2863,11 +3079,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.issue_start_date = {}
 -- Size: Issue Start Date
 nse_nsefo_broadcast_nnfbcast_v9_51.issue_start_date.size = 4
 
+-- Parse: Issue Start Date
+nse_nsefo_broadcast_nnfbcast_v9_51.issue_start_date.parse = TvbRange.int
+
 -- Dissect: Issue Start Date
 nse_nsefo_broadcast_nnfbcast_v9_51.issue_start_date.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.issue_start_date.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.issue_start_date.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.issue_start_date
@@ -2895,6 +3114,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.issued_capital = {}
 -- Size: Issued Capital
 nse_nsefo_broadcast_nnfbcast_v9_51.issued_capital.size = 8
 
+-- Parse: Issued Capital
+nse_nsefo_broadcast_nnfbcast_v9_51.issued_capital.parse = TvbRange.float
+
 -- Display: Issued Capital
 nse_nsefo_broadcast_nnfbcast_v9_51.issued_capital.display = function(value)
   return "Issued Capital: "..string.format("%.0f", value)
@@ -2904,7 +3126,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.issued_capital.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.issued_capital.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.issued_capital.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.issued_capital.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.issued_capital, range, value, display)
@@ -2918,11 +3140,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.last_active_time = {}
 -- Size: Last Active Time
 nse_nsefo_broadcast_nnfbcast_v9_51.last_active_time.size = 4
 
+-- Parse: Last Active Time
+nse_nsefo_broadcast_nnfbcast_v9_51.last_active_time.parse = TvbRange.int
+
 -- Dissect: Last Active Time
 nse_nsefo_broadcast_nnfbcast_v9_51.last_active_time.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.last_active_time.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.last_active_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.last_active_time
@@ -2950,6 +3175,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.last_trade_price = {}
 -- Size: Last Trade Price
 nse_nsefo_broadcast_nnfbcast_v9_51.last_trade_price.size = 4
 
+-- Parse: Last Trade Price
+nse_nsefo_broadcast_nnfbcast_v9_51.last_trade_price.parse = TvbRange.int
+
 -- Display: Last Trade Price
 nse_nsefo_broadcast_nnfbcast_v9_51.last_trade_price.display = function(value)
   return "Last Trade Price: "..value
@@ -2964,7 +3192,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.last_trade_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.last_trade_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsefo_broadcast_nnfbcast_v9_51.last_trade_price.parse(range)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.last_trade_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.last_trade_price.display(value, buffer, offset, packet, parent)
 
@@ -2979,6 +3207,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.last_trade_quantity = {}
 -- Size: Last Trade Quantity
 nse_nsefo_broadcast_nnfbcast_v9_51.last_trade_quantity.size = 4
 
+-- Parse: Last Trade Quantity
+nse_nsefo_broadcast_nnfbcast_v9_51.last_trade_quantity.parse = TvbRange.int
+
 -- Display: Last Trade Quantity
 nse_nsefo_broadcast_nnfbcast_v9_51.last_trade_quantity.display = function(value)
   return "Last Trade Quantity: "..value
@@ -2988,7 +3219,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.last_trade_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.last_trade_quantity.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.last_trade_quantity.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.last_trade_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.last_trade_quantity, range, value, display)
@@ -3002,11 +3233,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.last_trade_time = {}
 -- Size: Last Trade Time
 nse_nsefo_broadcast_nnfbcast_v9_51.last_trade_time.size = 4
 
+-- Parse: Last Trade Time
+nse_nsefo_broadcast_nnfbcast_v9_51.last_trade_time.parse = TvbRange.int
+
 -- Dissect: Last Trade Time
 nse_nsefo_broadcast_nnfbcast_v9_51.last_trade_time.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.last_trade_time.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.last_trade_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.last_trade_time
@@ -3034,6 +3268,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.last_traded_price = {}
 -- Size: Last Traded Price
 nse_nsefo_broadcast_nnfbcast_v9_51.last_traded_price.size = 4
 
+-- Parse: Last Traded Price
+nse_nsefo_broadcast_nnfbcast_v9_51.last_traded_price.parse = TvbRange.int
+
 -- Display: Last Traded Price
 nse_nsefo_broadcast_nnfbcast_v9_51.last_traded_price.display = function(value)
   return "Last Traded Price: "..value
@@ -3048,7 +3285,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.last_traded_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.last_traded_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsefo_broadcast_nnfbcast_v9_51.last_traded_price.parse(range)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.last_traded_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.last_traded_price.display(value, buffer, offset, packet, parent)
 
@@ -3062,6 +3299,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.last_traded_price_difference = {}
 
 -- Size: Last Traded Price Difference
 nse_nsefo_broadcast_nnfbcast_v9_51.last_traded_price_difference.size = 4
+
+-- Parse: Last Traded Price Difference
+nse_nsefo_broadcast_nnfbcast_v9_51.last_traded_price_difference.parse = TvbRange.int
 
 -- Display: Last Traded Price Difference
 nse_nsefo_broadcast_nnfbcast_v9_51.last_traded_price_difference.display = function(value)
@@ -3077,7 +3317,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.last_traded_price_difference.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.last_traded_price_difference.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsefo_broadcast_nnfbcast_v9_51.last_traded_price_difference.parse(range)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.last_traded_price_difference.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.last_traded_price_difference.display(value, buffer, offset, packet, parent)
 
@@ -3092,11 +3332,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.last_update_time = {}
 -- Size: Last Update Time
 nse_nsefo_broadcast_nnfbcast_v9_51.last_update_time.size = 4
 
+-- Parse: Last Update Time
+nse_nsefo_broadcast_nnfbcast_v9_51.last_update_time.parse = TvbRange.int
+
 -- Dissect: Last Update Time
 nse_nsefo_broadcast_nnfbcast_v9_51.last_update_time.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.last_update_time.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.last_update_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.last_update_time
@@ -3124,11 +3367,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.listing_date = {}
 -- Size: Listing Date
 nse_nsefo_broadcast_nnfbcast_v9_51.listing_date.size = 4
 
+-- Parse: Listing Date
+nse_nsefo_broadcast_nnfbcast_v9_51.listing_date.parse = TvbRange.int
+
 -- Dissect: Listing Date
 nse_nsefo_broadcast_nnfbcast_v9_51.listing_date.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.listing_date.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.listing_date.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.listing_date
@@ -3156,11 +3402,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.local_update_date_time = {}
 -- Size: Local Update Date Time
 nse_nsefo_broadcast_nnfbcast_v9_51.local_update_date_time.size = 4
 
+-- Parse: Local Update Date Time
+nse_nsefo_broadcast_nnfbcast_v9_51.local_update_date_time.parse = TvbRange.int
+
 -- Dissect: Local Update Date Time
 nse_nsefo_broadcast_nnfbcast_v9_51.local_update_date_time.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.local_update_date_time.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.local_update_date_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.local_update_date_time
@@ -3188,11 +3437,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.log_time = {}
 -- Size: Log Time
 nse_nsefo_broadcast_nnfbcast_v9_51.log_time.size = 4
 
+-- Parse: Log Time
+nse_nsefo_broadcast_nnfbcast_v9_51.log_time.parse = TvbRange.int
+
 -- Dissect: Log Time
 nse_nsefo_broadcast_nnfbcast_v9_51.log_time.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.log_time.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.log_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.log_time
@@ -3220,6 +3472,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.low_exec_band = {}
 -- Size: Low Exec Band
 nse_nsefo_broadcast_nnfbcast_v9_51.low_exec_band.size = 4
 
+-- Parse: Low Exec Band
+nse_nsefo_broadcast_nnfbcast_v9_51.low_exec_band.parse = TvbRange.int
+
 -- Display: Low Exec Band
 nse_nsefo_broadcast_nnfbcast_v9_51.low_exec_band.display = function(value)
   return "Low Exec Band: "..value
@@ -3234,7 +3489,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.low_exec_band.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.low_exec_band.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsefo_broadcast_nnfbcast_v9_51.low_exec_band.parse(range)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.low_exec_band.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.low_exec_band.display(value, buffer, offset, packet, parent)
 
@@ -3249,6 +3504,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.low_index_value = {}
 -- Size: Low Index Value
 nse_nsefo_broadcast_nnfbcast_v9_51.low_index_value.size = 4
 
+-- Parse: Low Index Value
+nse_nsefo_broadcast_nnfbcast_v9_51.low_index_value.parse = TvbRange.int
+
 -- Display: Low Index Value
 nse_nsefo_broadcast_nnfbcast_v9_51.low_index_value.display = function(value)
   return "Low Index Value: "..value
@@ -3258,7 +3516,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.low_index_value.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.low_index_value.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.low_index_value.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.low_index_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.low_index_value, range, value, display)
@@ -3271,6 +3529,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.low_price = {}
 
 -- Size: Low Price
 nse_nsefo_broadcast_nnfbcast_v9_51.low_price.size = 4
+
+-- Parse: Low Price
+nse_nsefo_broadcast_nnfbcast_v9_51.low_price.parse = TvbRange.int
 
 -- Display: Low Price
 nse_nsefo_broadcast_nnfbcast_v9_51.low_price.display = function(value)
@@ -3286,7 +3547,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.low_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.low_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsefo_broadcast_nnfbcast_v9_51.low_price.parse(range)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.low_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.low_price.display(value, buffer, offset, packet, parent)
 
@@ -3300,6 +3561,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.low_price_range = {}
 
 -- Size: Low Price Range
 nse_nsefo_broadcast_nnfbcast_v9_51.low_price_range.size = 4
+
+-- Parse: Low Price Range
+nse_nsefo_broadcast_nnfbcast_v9_51.low_price_range.parse = TvbRange.int
 
 -- Display: Low Price Range
 nse_nsefo_broadcast_nnfbcast_v9_51.low_price_range.display = function(value)
@@ -3315,7 +3579,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.low_price_range.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.low_price_range.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsefo_broadcast_nnfbcast_v9_51.low_price_range.parse(range)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.low_price_range.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.low_price_range.display(value, buffer, offset, packet, parent)
 
@@ -3330,6 +3594,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.margin_percentage = {}
 -- Size: Margin Percentage
 nse_nsefo_broadcast_nnfbcast_v9_51.margin_percentage.size = 4
 
+-- Parse: Margin Percentage
+nse_nsefo_broadcast_nnfbcast_v9_51.margin_percentage.parse = TvbRange.int
+
 -- Display: Margin Percentage
 nse_nsefo_broadcast_nnfbcast_v9_51.margin_percentage.display = function(value)
   return "Margin Percentage: "..value
@@ -3339,7 +3606,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.margin_percentage.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.margin_percentage.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.margin_percentage.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.margin_percentage.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.margin_percentage, range, value, display)
@@ -3353,6 +3620,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.market_capitalisation = {}
 -- Size: Market Capitalisation
 nse_nsefo_broadcast_nnfbcast_v9_51.market_capitalisation.size = 8
 
+-- Parse: Market Capitalisation
+nse_nsefo_broadcast_nnfbcast_v9_51.market_capitalisation.parse = TvbRange.float
+
 -- Display: Market Capitalisation
 nse_nsefo_broadcast_nnfbcast_v9_51.market_capitalisation.display = function(value)
   return "Market Capitalisation: "..string.format("%.0f", value)
@@ -3362,7 +3632,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.market_capitalisation.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.market_capitalisation.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.market_capitalisation.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.market_capitalisation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.market_capitalisation, range, value, display)
@@ -3376,6 +3646,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.market_index = {}
 -- Size: Market Index
 nse_nsefo_broadcast_nnfbcast_v9_51.market_index.size = 4
 
+-- Parse: Market Index
+nse_nsefo_broadcast_nnfbcast_v9_51.market_index.parse = TvbRange.int
+
 -- Display: Market Index
 nse_nsefo_broadcast_nnfbcast_v9_51.market_index.display = function(value)
   return "Market Index: "..value
@@ -3385,7 +3658,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.market_index.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.market_index.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.market_index.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.market_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.market_index, range, value, display)
@@ -3398,6 +3671,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.market_status_auction = {}
 
 -- Size: Market Status Auction
 nse_nsefo_broadcast_nnfbcast_v9_51.market_status_auction.size = 2
+
+-- Parse: Market Status Auction
+nse_nsefo_broadcast_nnfbcast_v9_51.market_status_auction.parse = TvbRange.int
 
 -- Display: Market Status Auction
 nse_nsefo_broadcast_nnfbcast_v9_51.market_status_auction.labels = {
@@ -3416,7 +3692,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.market_status_auction.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.market_status_auction.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.market_status_auction.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.market_status_auction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.market_status_auction, range, value, display)
@@ -3429,6 +3705,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.market_status_normal = {}
 
 -- Size: Market Status Normal
 nse_nsefo_broadcast_nnfbcast_v9_51.market_status_normal.size = 2
+
+-- Parse: Market Status Normal
+nse_nsefo_broadcast_nnfbcast_v9_51.market_status_normal.parse = TvbRange.int
 
 -- Display: Market Status Normal
 nse_nsefo_broadcast_nnfbcast_v9_51.market_status_normal.labels = {
@@ -3447,7 +3726,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.market_status_normal.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.market_status_normal.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.market_status_normal.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.market_status_normal.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.market_status_normal, range, value, display)
@@ -3460,6 +3739,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.market_status_oddlot = {}
 
 -- Size: Market Status Oddlot
 nse_nsefo_broadcast_nnfbcast_v9_51.market_status_oddlot.size = 2
+
+-- Parse: Market Status Oddlot
+nse_nsefo_broadcast_nnfbcast_v9_51.market_status_oddlot.parse = TvbRange.int
 
 -- Display: Market Status Oddlot
 nse_nsefo_broadcast_nnfbcast_v9_51.market_status_oddlot.labels = {
@@ -3478,7 +3760,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.market_status_oddlot.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.market_status_oddlot.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.market_status_oddlot.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.market_status_oddlot.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.market_status_oddlot, range, value, display)
@@ -3491,6 +3773,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.market_status_spot = {}
 
 -- Size: Market Status Spot
 nse_nsefo_broadcast_nnfbcast_v9_51.market_status_spot.size = 2
+
+-- Parse: Market Status Spot
+nse_nsefo_broadcast_nnfbcast_v9_51.market_status_spot.parse = TvbRange.int
 
 -- Display: Market Status Spot
 nse_nsefo_broadcast_nnfbcast_v9_51.market_status_spot.labels = {
@@ -3509,7 +3794,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.market_status_spot.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.market_status_spot.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.market_status_spot.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.market_status_spot.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.market_status_spot, range, value, display)
@@ -3522,6 +3807,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.market_type = {}
 
 -- Size: Market Type
 nse_nsefo_broadcast_nnfbcast_v9_51.market_type.size = 2
+
+-- Parse: Market Type
+nse_nsefo_broadcast_nnfbcast_v9_51.market_type.parse = TvbRange.int
 
 -- Display: Market Type
 nse_nsefo_broadcast_nnfbcast_v9_51.market_type.labels = {
@@ -3539,7 +3827,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.market_type.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.market_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.market_type.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.market_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.market_type, range, value, display)
@@ -3553,6 +3841,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.maximum_gtc_days = {}
 -- Size: Maximum Gtc Days
 nse_nsefo_broadcast_nnfbcast_v9_51.maximum_gtc_days.size = 2
 
+-- Parse: Maximum Gtc Days
+nse_nsefo_broadcast_nnfbcast_v9_51.maximum_gtc_days.parse = TvbRange.int
+
 -- Display: Maximum Gtc Days
 nse_nsefo_broadcast_nnfbcast_v9_51.maximum_gtc_days.display = function(value)
   return "Maximum Gtc Days: "..value
@@ -3562,7 +3853,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.maximum_gtc_days.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.maximum_gtc_days.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.maximum_gtc_days.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.maximum_gtc_days.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.maximum_gtc_days, range, value, display)
@@ -3576,6 +3867,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.mbp_buy = {}
 -- Size: Mbp Buy
 nse_nsefo_broadcast_nnfbcast_v9_51.mbp_buy.size = 2
 
+-- Parse: Mbp Buy
+nse_nsefo_broadcast_nnfbcast_v9_51.mbp_buy.parse = TvbRange.int
+
 -- Display: Mbp Buy
 nse_nsefo_broadcast_nnfbcast_v9_51.mbp_buy.display = function(value)
   return "Mbp Buy: "..value
@@ -3585,7 +3879,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.mbp_buy.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.mbp_buy.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.mbp_buy.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.mbp_buy.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.mbp_buy, range, value, display)
@@ -3599,6 +3893,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.mbp_sell = {}
 -- Size: Mbp Sell
 nse_nsefo_broadcast_nnfbcast_v9_51.mbp_sell.size = 2
 
+-- Parse: Mbp Sell
+nse_nsefo_broadcast_nnfbcast_v9_51.mbp_sell.parse = TvbRange.int
+
 -- Display: Mbp Sell
 nse_nsefo_broadcast_nnfbcast_v9_51.mbp_sell.display = function(value)
   return "Mbp Sell: "..value
@@ -3608,7 +3905,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.mbp_sell.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.mbp_sell.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.mbp_sell.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.mbp_sell.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.mbp_sell, range, value, display)
@@ -3622,6 +3919,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.message_length = {}
 -- Size: Message Length
 nse_nsefo_broadcast_nnfbcast_v9_51.message_length.size = 2
 
+-- Parse: Message Length
+nse_nsefo_broadcast_nnfbcast_v9_51.message_length.parse = TvbRange.int
+
 -- Display: Message Length
 nse_nsefo_broadcast_nnfbcast_v9_51.message_length.display = function(value)
   return "Message Length: "..value
@@ -3631,7 +3931,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.message_length.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.message_length.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.message_length.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.message_length, range, value, display)
@@ -3645,6 +3945,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.min_fill_qty = {}
 -- Size: Min Fill Qty
 nse_nsefo_broadcast_nnfbcast_v9_51.min_fill_qty.size = 4
 
+-- Parse: Min Fill Qty
+nse_nsefo_broadcast_nnfbcast_v9_51.min_fill_qty.parse = TvbRange.int
+
 -- Display: Min Fill Qty
 nse_nsefo_broadcast_nnfbcast_v9_51.min_fill_qty.display = function(value)
   return "Min Fill Qty: "..value
@@ -3654,7 +3957,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.min_fill_qty.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.min_fill_qty.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.min_fill_qty.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.min_fill_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.min_fill_qty, range, value, display)
@@ -3668,6 +3971,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.minimum_lot_quantity = {}
 -- Size: Minimum Lot Quantity
 nse_nsefo_broadcast_nnfbcast_v9_51.minimum_lot_quantity.size = 4
 
+-- Parse: Minimum Lot Quantity
+nse_nsefo_broadcast_nnfbcast_v9_51.minimum_lot_quantity.parse = TvbRange.int
+
 -- Display: Minimum Lot Quantity
 nse_nsefo_broadcast_nnfbcast_v9_51.minimum_lot_quantity.display = function(value)
   return "Minimum Lot Quantity: "..value
@@ -3677,7 +3983,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.minimum_lot_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.minimum_lot_quantity.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.minimum_lot_quantity.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.minimum_lot_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.minimum_lot_quantity, range, value, display)
@@ -3691,6 +3997,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.msg_count = {}
 -- Size: Msg Count
 nse_nsefo_broadcast_nnfbcast_v9_51.msg_count.size = 4
 
+-- Parse: Msg Count
+nse_nsefo_broadcast_nnfbcast_v9_51.msg_count.parse = TvbRange.int
+
 -- Display: Msg Count
 nse_nsefo_broadcast_nnfbcast_v9_51.msg_count.display = function(value)
   return "Msg Count: "..value
@@ -3700,7 +4009,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.msg_count.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.msg_count.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.msg_count.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.msg_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.msg_count, range, value, display)
@@ -3737,6 +4046,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.net_change_indicator = {}
 -- Size: Net Change Indicator
 nse_nsefo_broadcast_nnfbcast_v9_51.net_change_indicator.size = 1
 
+-- Parse: Net Change Indicator
+nse_nsefo_broadcast_nnfbcast_v9_51.net_change_indicator.parse = TvbRange.string
+
 -- Display: Net Change Indicator
 nse_nsefo_broadcast_nnfbcast_v9_51.net_change_indicator.display = function(value)
   if value == "+" then
@@ -3756,7 +4068,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.net_change_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.net_change_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.net_change_indicator.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.net_change_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.net_change_indicator, range, value, display)
@@ -3793,6 +4105,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.net_price_change_from_closing_price = {}
 -- Size: Net Price Change From Closing Price
 nse_nsefo_broadcast_nnfbcast_v9_51.net_price_change_from_closing_price.size = 4
 
+-- Parse: Net Price Change From Closing Price
+nse_nsefo_broadcast_nnfbcast_v9_51.net_price_change_from_closing_price.parse = TvbRange.int
+
 -- Display: Net Price Change From Closing Price
 nse_nsefo_broadcast_nnfbcast_v9_51.net_price_change_from_closing_price.display = function(value)
   return "Net Price Change From Closing Price: "..value
@@ -3807,7 +4122,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.net_price_change_from_closing_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.net_price_change_from_closing_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsefo_broadcast_nnfbcast_v9_51.net_price_change_from_closing_price.parse(range)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.net_price_change_from_closing_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.net_price_change_from_closing_price.display(value, buffer, offset, packet, parent)
 
@@ -3822,11 +4137,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.no_delivery_end_date = {}
 -- Size: No Delivery End Date
 nse_nsefo_broadcast_nnfbcast_v9_51.no_delivery_end_date.size = 4
 
+-- Parse: No Delivery End Date
+nse_nsefo_broadcast_nnfbcast_v9_51.no_delivery_end_date.parse = TvbRange.int
+
 -- Dissect: No Delivery End Date
 nse_nsefo_broadcast_nnfbcast_v9_51.no_delivery_end_date.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.no_delivery_end_date.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.no_delivery_end_date.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.no_delivery_end_date
@@ -3854,11 +4172,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.no_delivery_start_date = {}
 -- Size: No Delivery Start Date
 nse_nsefo_broadcast_nnfbcast_v9_51.no_delivery_start_date.size = 4
 
+-- Parse: No Delivery Start Date
+nse_nsefo_broadcast_nnfbcast_v9_51.no_delivery_start_date.parse = TvbRange.int
+
 -- Dissect: No Delivery Start Date
 nse_nsefo_broadcast_nnfbcast_v9_51.no_delivery_start_date.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.no_delivery_start_date.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.no_delivery_start_date.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.no_delivery_start_date
@@ -3886,6 +4207,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.no_of_downmoves = {}
 -- Size: No Of Downmoves
 nse_nsefo_broadcast_nnfbcast_v9_51.no_of_downmoves.size = 4
 
+-- Parse: No Of Downmoves
+nse_nsefo_broadcast_nnfbcast_v9_51.no_of_downmoves.parse = TvbRange.int
+
 -- Display: No Of Downmoves
 nse_nsefo_broadcast_nnfbcast_v9_51.no_of_downmoves.display = function(value)
   return "No Of Downmoves: "..value
@@ -3895,7 +4219,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.no_of_downmoves.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.no_of_downmoves.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.no_of_downmoves.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.no_of_downmoves.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.no_of_downmoves, range, value, display)
@@ -3909,6 +4233,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.no_of_orders = {}
 -- Size: No Of Orders
 nse_nsefo_broadcast_nnfbcast_v9_51.no_of_orders.size = 2
 
+-- Parse: No Of Orders
+nse_nsefo_broadcast_nnfbcast_v9_51.no_of_orders.parse = TvbRange.int
+
 -- Display: No Of Orders
 nse_nsefo_broadcast_nnfbcast_v9_51.no_of_orders.display = function(value)
   return "No Of Orders: "..value
@@ -3918,7 +4245,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.no_of_orders.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.no_of_orders.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.no_of_orders.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.no_of_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.no_of_orders, range, value, display)
@@ -3932,6 +4259,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.no_of_records = {}
 -- Size: No Of Records
 nse_nsefo_broadcast_nnfbcast_v9_51.no_of_records.size = 2
 
+-- Parse: No Of Records
+nse_nsefo_broadcast_nnfbcast_v9_51.no_of_records.parse = TvbRange.int
+
 -- Display: No Of Records
 nse_nsefo_broadcast_nnfbcast_v9_51.no_of_records.display = function(value)
   return "No Of Records: "..value
@@ -3941,7 +4271,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.no_of_records.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.no_of_records.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.no_of_records.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.no_of_records.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.no_of_records, range, value, display)
@@ -3955,6 +4285,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.no_of_recs = {}
 -- Size: No Of Recs
 nse_nsefo_broadcast_nnfbcast_v9_51.no_of_recs.size = 2
 
+-- Parse: No Of Recs
+nse_nsefo_broadcast_nnfbcast_v9_51.no_of_recs.parse = TvbRange.int
+
 -- Display: No Of Recs
 nse_nsefo_broadcast_nnfbcast_v9_51.no_of_recs.display = function(value)
   return "No Of Recs: "..value
@@ -3964,7 +4297,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.no_of_recs.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.no_of_recs.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.no_of_recs.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.no_of_recs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.no_of_recs, range, value, display)
@@ -3978,6 +4311,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.no_of_upmoves = {}
 -- Size: No Of Upmoves
 nse_nsefo_broadcast_nnfbcast_v9_51.no_of_upmoves.size = 4
 
+-- Parse: No Of Upmoves
+nse_nsefo_broadcast_nnfbcast_v9_51.no_of_upmoves.parse = TvbRange.int
+
 -- Display: No Of Upmoves
 nse_nsefo_broadcast_nnfbcast_v9_51.no_of_upmoves.display = function(value)
   return "No Of Upmoves: "..value
@@ -3987,7 +4323,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.no_of_upmoves.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.no_of_upmoves.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.no_of_upmoves.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.no_of_upmoves.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.no_of_upmoves, range, value, display)
@@ -4001,6 +4337,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.no_orders = {}
 -- Size: No Orders
 nse_nsefo_broadcast_nnfbcast_v9_51.no_orders.size = 2
 
+-- Parse: No Orders
+nse_nsefo_broadcast_nnfbcast_v9_51.no_orders.parse = TvbRange.int
+
 -- Display: No Orders
 nse_nsefo_broadcast_nnfbcast_v9_51.no_orders.display = function(value)
   return "No Orders: "..value
@@ -4010,7 +4349,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.no_orders.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.no_orders.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.no_orders.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.no_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.no_orders, range, value, display)
@@ -4024,6 +4363,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.number_of_orders = {}
 -- Size: Number Of Orders
 nse_nsefo_broadcast_nnfbcast_v9_51.number_of_orders.size = 2
 
+-- Parse: Number Of Orders
+nse_nsefo_broadcast_nnfbcast_v9_51.number_of_orders.parse = TvbRange.int
+
 -- Display: Number Of Orders
 nse_nsefo_broadcast_nnfbcast_v9_51.number_of_orders.display = function(value)
   return "Number Of Orders: "..value
@@ -4033,7 +4375,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.number_of_orders.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.number_of_orders.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.number_of_orders.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.number_of_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.number_of_orders, range, value, display)
@@ -4047,6 +4389,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.number_of_packets = {}
 -- Size: Number Of Packets
 nse_nsefo_broadcast_nnfbcast_v9_51.number_of_packets.size = 2
 
+-- Parse: Number Of Packets
+nse_nsefo_broadcast_nnfbcast_v9_51.number_of_packets.parse = TvbRange.int
+
 -- Display: Number Of Packets
 nse_nsefo_broadcast_nnfbcast_v9_51.number_of_packets.display = function(value)
   return "Number Of Packets: "..value
@@ -4056,7 +4401,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.number_of_packets.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.number_of_packets.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.number_of_packets.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.number_of_packets.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.number_of_packets, range, value, display)
@@ -4070,6 +4415,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.number_of_records = {}
 -- Size: Number Of Records
 nse_nsefo_broadcast_nnfbcast_v9_51.number_of_records.size = 2
 
+-- Parse: Number Of Records
+nse_nsefo_broadcast_nnfbcast_v9_51.number_of_records.parse = TvbRange.int
+
 -- Display: Number Of Records
 nse_nsefo_broadcast_nnfbcast_v9_51.number_of_records.display = function(value)
   return "Number Of Records: "..value
@@ -4079,7 +4427,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.number_of_records.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.number_of_records.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.number_of_records.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.number_of_records.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.number_of_records, range, value, display)
@@ -4093,6 +4441,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.old_token = {}
 -- Size: Old Token
 nse_nsefo_broadcast_nnfbcast_v9_51.old_token.size = 4
 
+-- Parse: Old Token
+nse_nsefo_broadcast_nnfbcast_v9_51.old_token.parse = TvbRange.int
+
 -- Display: Old Token
 nse_nsefo_broadcast_nnfbcast_v9_51.old_token.display = function(value)
   return "Old Token: "..value
@@ -4102,7 +4453,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.old_token.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.old_token.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.old_token.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.old_token.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.old_token, range, value, display)
@@ -4116,6 +4467,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.op_high_price_diff_range = {}
 -- Size: Op High Price Diff Range
 nse_nsefo_broadcast_nnfbcast_v9_51.op_high_price_diff_range.size = 4
 
+-- Parse: Op High Price Diff Range
+nse_nsefo_broadcast_nnfbcast_v9_51.op_high_price_diff_range.parse = TvbRange.int
+
 -- Display: Op High Price Diff Range
 nse_nsefo_broadcast_nnfbcast_v9_51.op_high_price_diff_range.display = function(value)
   return "Op High Price Diff Range: "..value
@@ -4125,7 +4479,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.op_high_price_diff_range.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.op_high_price_diff_range.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.op_high_price_diff_range.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.op_high_price_diff_range.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.op_high_price_diff_range, range, value, display)
@@ -4139,6 +4493,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.op_low_price_diff_range = {}
 -- Size: Op Low Price Diff Range
 nse_nsefo_broadcast_nnfbcast_v9_51.op_low_price_diff_range.size = 4
 
+-- Parse: Op Low Price Diff Range
+nse_nsefo_broadcast_nnfbcast_v9_51.op_low_price_diff_range.parse = TvbRange.int
+
 -- Display: Op Low Price Diff Range
 nse_nsefo_broadcast_nnfbcast_v9_51.op_low_price_diff_range.display = function(value)
   return "Op Low Price Diff Range: "..value
@@ -4148,7 +4505,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.op_low_price_diff_range.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.op_low_price_diff_range.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.op_low_price_diff_range.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.op_low_price_diff_range.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.op_low_price_diff_range, range, value, display)
@@ -4162,6 +4519,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.open_interest_long = {}
 -- Size: Open Interest Long
 nse_nsefo_broadcast_nnfbcast_v9_51.open_interest_long.size = 8
 
+-- Parse: Open Interest Long
+nse_nsefo_broadcast_nnfbcast_v9_51.open_interest_long.parse = TvbRange.int64
+
 -- Display: Open Interest Long
 nse_nsefo_broadcast_nnfbcast_v9_51.open_interest_long.display = function(value)
   return "Open Interest Long: "..value
@@ -4171,7 +4531,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.open_interest_long.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.open_interest_long.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.open_interest_long.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.open_interest_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.open_interest_long, range, value, display)
@@ -4185,6 +4545,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.open_interest_short = {}
 -- Size: Open Interest Short
 nse_nsefo_broadcast_nnfbcast_v9_51.open_interest_short.size = 4
 
+-- Parse: Open Interest Short
+nse_nsefo_broadcast_nnfbcast_v9_51.open_interest_short.parse = TvbRange.uint
+
 -- Display: Open Interest Short
 nse_nsefo_broadcast_nnfbcast_v9_51.open_interest_short.display = function(value)
   return "Open Interest Short: "..value
@@ -4194,7 +4557,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.open_interest_short.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.open_interest_short.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.open_interest_short.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.open_interest_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.open_interest_short, range, value, display)
@@ -4207,6 +4570,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.open_price = {}
 
 -- Size: Open Price
 nse_nsefo_broadcast_nnfbcast_v9_51.open_price.size = 4
+
+-- Parse: Open Price
+nse_nsefo_broadcast_nnfbcast_v9_51.open_price.parse = TvbRange.int
 
 -- Display: Open Price
 nse_nsefo_broadcast_nnfbcast_v9_51.open_price.display = function(value)
@@ -4222,7 +4588,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.open_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.open_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsefo_broadcast_nnfbcast_v9_51.open_price.parse(range)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.open_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.open_price.display(value, buffer, offset, packet, parent)
 
@@ -4236,6 +4602,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.open_price_difference = {}
 
 -- Size: Open Price Difference
 nse_nsefo_broadcast_nnfbcast_v9_51.open_price_difference.size = 4
+
+-- Parse: Open Price Difference
+nse_nsefo_broadcast_nnfbcast_v9_51.open_price_difference.parse = TvbRange.int
 
 -- Display: Open Price Difference
 nse_nsefo_broadcast_nnfbcast_v9_51.open_price_difference.display = function(value)
@@ -4251,7 +4620,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.open_price_difference.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.open_price_difference.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsefo_broadcast_nnfbcast_v9_51.open_price_difference.parse(range)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.open_price_difference.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.open_price_difference.display(value, buffer, offset, packet, parent)
 
@@ -4266,6 +4635,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.opening_index = {}
 -- Size: Opening Index
 nse_nsefo_broadcast_nnfbcast_v9_51.opening_index.size = 4
 
+-- Parse: Opening Index
+nse_nsefo_broadcast_nnfbcast_v9_51.opening_index.parse = TvbRange.int
+
 -- Display: Opening Index
 nse_nsefo_broadcast_nnfbcast_v9_51.opening_index.display = function(value)
   return "Opening Index: "..value
@@ -4275,7 +4647,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.opening_index.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.opening_index.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.opening_index.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.opening_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.opening_index, range, value, display)
@@ -4288,6 +4660,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.opening_price = {}
 
 -- Size: Opening Price
 nse_nsefo_broadcast_nnfbcast_v9_51.opening_price.size = 4
+
+-- Parse: Opening Price
+nse_nsefo_broadcast_nnfbcast_v9_51.opening_price.parse = TvbRange.int
 
 -- Display: Opening Price
 nse_nsefo_broadcast_nnfbcast_v9_51.opening_price.display = function(value)
@@ -4303,7 +4678,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.opening_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.opening_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsefo_broadcast_nnfbcast_v9_51.opening_price.parse(range)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.opening_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.opening_price.display(value, buffer, offset, packet, parent)
 
@@ -4393,6 +4768,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.participant_status = {}
 -- Size: Participant Status
 nse_nsefo_broadcast_nnfbcast_v9_51.participant_status.size = 1
 
+-- Parse: Participant Status
+nse_nsefo_broadcast_nnfbcast_v9_51.participant_status.parse = TvbRange.string
+
 -- Display: Participant Status
 nse_nsefo_broadcast_nnfbcast_v9_51.participant_status.labels = {
   ["S"] = "Participant Status: Suspended (S)",
@@ -4407,7 +4785,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.participant_status.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.participant_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.participant_status.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.participant_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.participant_status, range, value, display)
@@ -4421,11 +4799,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.participant_update_date_time = {}
 -- Size: Participant Update Date Time
 nse_nsefo_broadcast_nnfbcast_v9_51.participant_update_date_time.size = 4
 
+-- Parse: Participant Update Date Time
+nse_nsefo_broadcast_nnfbcast_v9_51.participant_update_date_time.parse = TvbRange.int
+
 -- Dissect: Participant Update Date Time
 nse_nsefo_broadcast_nnfbcast_v9_51.participant_update_date_time.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.participant_update_date_time.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.participant_update_date_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.participant_update_date_time
@@ -4453,6 +4834,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.percent_change = {}
 -- Size: Percent Change
 nse_nsefo_broadcast_nnfbcast_v9_51.percent_change.size = 4
 
+-- Parse: Percent Change
+nse_nsefo_broadcast_nnfbcast_v9_51.percent_change.parse = TvbRange.int
+
 -- Display: Percent Change
 nse_nsefo_broadcast_nnfbcast_v9_51.percent_change.display = function(value)
   return "Percent Change: "..value
@@ -4462,7 +4846,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.percent_change.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.percent_change.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.percent_change.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.percent_change.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.percent_change, range, value, display)
@@ -4475,6 +4859,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.permitted_to_trade = {}
 
 -- Size: Permitted To Trade
 nse_nsefo_broadcast_nnfbcast_v9_51.permitted_to_trade.size = 2
+
+-- Parse: Permitted To Trade
+nse_nsefo_broadcast_nnfbcast_v9_51.permitted_to_trade.parse = TvbRange.int
 
 -- Display: Permitted To Trade
 nse_nsefo_broadcast_nnfbcast_v9_51.permitted_to_trade.labels = {
@@ -4491,7 +4878,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.permitted_to_trade.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.permitted_to_trade.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.permitted_to_trade.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.permitted_to_trade.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.permitted_to_trade, range, value, display)
@@ -4504,6 +4891,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_auction = {}
 
 -- Size: Pl Market Status Auction
 nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_auction.size = 2
+
+-- Parse: Pl Market Status Auction
+nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_auction.parse = TvbRange.int
 
 -- Display: Pl Market Status Auction
 nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_auction.labels = {
@@ -4522,7 +4912,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_auction.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_auction.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_auction.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_auction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.pl_market_status_auction, range, value, display)
@@ -4535,6 +4925,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_normal = {}
 
 -- Size: Pl Market Status Normal
 nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_normal.size = 2
+
+-- Parse: Pl Market Status Normal
+nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_normal.parse = TvbRange.int
 
 -- Display: Pl Market Status Normal
 nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_normal.labels = {
@@ -4553,7 +4946,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_normal.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_normal.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_normal.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_normal.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.pl_market_status_normal, range, value, display)
@@ -4566,6 +4959,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_oddlot = {}
 
 -- Size: Pl Market Status Oddlot
 nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_oddlot.size = 2
+
+-- Parse: Pl Market Status Oddlot
+nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_oddlot.parse = TvbRange.int
 
 -- Display: Pl Market Status Oddlot
 nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_oddlot.labels = {
@@ -4584,7 +4980,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_oddlot.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_oddlot.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_oddlot.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_oddlot.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.pl_market_status_oddlot, range, value, display)
@@ -4597,6 +4993,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_spot = {}
 
 -- Size: Pl Market Status Spot
 nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_spot.size = 2
+
+-- Parse: Pl Market Status Spot
+nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_spot.parse = TvbRange.int
 
 -- Display: Pl Market Status Spot
 nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_spot.labels = {
@@ -4615,7 +5014,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_spot.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_spot.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_spot.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.pl_market_status_spot.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.pl_market_status_spot, range, value, display)
@@ -4628,6 +5027,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.price = {}
 
 -- Size: Price
 nse_nsefo_broadcast_nnfbcast_v9_51.price.size = 4
+
+-- Parse: Price
+nse_nsefo_broadcast_nnfbcast_v9_51.price.parse = TvbRange.int
 
 -- Display: Price
 nse_nsefo_broadcast_nnfbcast_v9_51.price.display = function(value)
@@ -4643,7 +5045,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsefo_broadcast_nnfbcast_v9_51.price.parse(range)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.price.display(value, buffer, offset, packet, parent)
 
@@ -4658,6 +5060,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.qty = {}
 -- Size: Qty
 nse_nsefo_broadcast_nnfbcast_v9_51.qty.size = 4
 
+-- Parse: Qty
+nse_nsefo_broadcast_nnfbcast_v9_51.qty.parse = TvbRange.int
+
 -- Display: Qty
 nse_nsefo_broadcast_nnfbcast_v9_51.qty.display = function(value)
   return "Qty: "..value
@@ -4667,7 +5072,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.qty.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.qty.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.qty.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.qty, range, value, display)
@@ -4681,6 +5086,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.quantity_long = {}
 -- Size: Quantity Long
 nse_nsefo_broadcast_nnfbcast_v9_51.quantity_long.size = 8
 
+-- Parse: Quantity Long
+nse_nsefo_broadcast_nnfbcast_v9_51.quantity_long.parse = TvbRange.int64
+
 -- Display: Quantity Long
 nse_nsefo_broadcast_nnfbcast_v9_51.quantity_long.display = function(value)
   return "Quantity Long: "..value
@@ -4690,7 +5098,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.quantity_long.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.quantity_long.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.quantity_long.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.quantity_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.quantity_long, range, value, display)
@@ -4704,6 +5112,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.quantity_short = {}
 -- Size: Quantity Short
 nse_nsefo_broadcast_nnfbcast_v9_51.quantity_short.size = 4
 
+-- Parse: Quantity Short
+nse_nsefo_broadcast_nnfbcast_v9_51.quantity_short.parse = TvbRange.int
+
 -- Display: Quantity Short
 nse_nsefo_broadcast_nnfbcast_v9_51.quantity_short.display = function(value)
   return "Quantity Short: "..value
@@ -4713,7 +5124,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.quantity_short.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.quantity_short.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.quantity_short.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.quantity_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.quantity_short, range, value, display)
@@ -4727,11 +5138,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.re_admission_date = {}
 -- Size: Re Admission Date
 nse_nsefo_broadcast_nnfbcast_v9_51.re_admission_date.size = 4
 
+-- Parse: Re Admission Date
+nse_nsefo_broadcast_nnfbcast_v9_51.re_admission_date.parse = TvbRange.int
+
 -- Dissect: Re Admission Date
 nse_nsefo_broadcast_nnfbcast_v9_51.re_admission_date.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.re_admission_date.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.re_admission_date.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.re_admission_date
@@ -4759,11 +5173,14 @@ nse_nsefo_broadcast_nnfbcast_v9_51.record_date = {}
 -- Size: Record Date
 nse_nsefo_broadcast_nnfbcast_v9_51.record_date.size = 4
 
+-- Parse: Record Date
+nse_nsefo_broadcast_nnfbcast_v9_51.record_date.parse = TvbRange.int
+
 -- Dissect: Record Date
 nse_nsefo_broadcast_nnfbcast_v9_51.record_date.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.record_date.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.record_date.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.record_date
@@ -4791,6 +5208,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.reference_price = {}
 -- Size: Reference Price
 nse_nsefo_broadcast_nnfbcast_v9_51.reference_price.size = 4
 
+-- Parse: Reference Price
+nse_nsefo_broadcast_nnfbcast_v9_51.reference_price.parse = TvbRange.int
+
 -- Display: Reference Price
 nse_nsefo_broadcast_nnfbcast_v9_51.reference_price.display = function(value)
   return "Reference Price: "..value
@@ -4805,7 +5225,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.reference_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.reference_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsefo_broadcast_nnfbcast_v9_51.reference_price.parse(range)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.reference_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.reference_price.display(value, buffer, offset, packet, parent)
 
@@ -4843,6 +5263,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.reserved_0 = {}
 -- Size: Reserved 0
 nse_nsefo_broadcast_nnfbcast_v9_51.reserved_0.size = 2
 
+-- Parse: Reserved 0
+nse_nsefo_broadcast_nnfbcast_v9_51.reserved_0.parse = TvbRange.bytes
+
 -- Display: Reserved 0
 nse_nsefo_broadcast_nnfbcast_v9_51.reserved_0.display = function(value)
   return "Reserved 0: "..value
@@ -4852,7 +5275,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.reserved_0.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_0.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_0.parse(range):tohex(false, " ")
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_0.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_0, range, range:raw(), display)
@@ -4866,6 +5289,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.reserved_1 = {}
 -- Size: Reserved 1
 nse_nsefo_broadcast_nnfbcast_v9_51.reserved_1.size = 1
 
+-- Parse: Reserved 1
+nse_nsefo_broadcast_nnfbcast_v9_51.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 nse_nsefo_broadcast_nnfbcast_v9_51.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -4875,7 +5301,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_1.parse(range):tohex(false, " ")
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_1, range, range:raw(), display)
@@ -4889,6 +5315,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.reserved_14 = {}
 -- Size: Reserved 14
 nse_nsefo_broadcast_nnfbcast_v9_51.reserved_14.size = 14
 
+-- Parse: Reserved 14
+nse_nsefo_broadcast_nnfbcast_v9_51.reserved_14.parse = TvbRange.bytes
+
 -- Display: Reserved 14
 nse_nsefo_broadcast_nnfbcast_v9_51.reserved_14.display = function(value)
   return "Reserved 14: "..value
@@ -4898,7 +5327,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.reserved_14.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_14.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_14.parse(range):tohex(false, " ")
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_14.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_14, range, range:raw(), display)
@@ -4912,6 +5341,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.reserved_18 = {}
 -- Size: Reserved 18
 nse_nsefo_broadcast_nnfbcast_v9_51.reserved_18.size = 1
 
+-- Parse: Reserved 18
+nse_nsefo_broadcast_nnfbcast_v9_51.reserved_18.parse = TvbRange.bytes
+
 -- Display: Reserved 18
 nse_nsefo_broadcast_nnfbcast_v9_51.reserved_18.display = function(value)
   return "Reserved 18: "..value
@@ -4921,7 +5353,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.reserved_18.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_18.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_18.parse(range):tohex(false, " ")
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_18.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_18, range, range:raw(), display)
@@ -4935,6 +5367,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.reserved_19 = {}
 -- Size: Reserved 19
 nse_nsefo_broadcast_nnfbcast_v9_51.reserved_19.size = 3
 
+-- Parse: Reserved 19
+nse_nsefo_broadcast_nnfbcast_v9_51.reserved_19.parse = TvbRange.bytes
+
 -- Display: Reserved 19
 nse_nsefo_broadcast_nnfbcast_v9_51.reserved_19.display = function(value)
   return "Reserved 19: "..value
@@ -4944,7 +5379,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.reserved_19.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_19.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_19.parse(range):tohex(false, " ")
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_19.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_19, range, range:raw(), display)
@@ -4958,6 +5393,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.reserved_2 = {}
 -- Size: Reserved 2
 nse_nsefo_broadcast_nnfbcast_v9_51.reserved_2.size = 2
 
+-- Parse: Reserved 2
+nse_nsefo_broadcast_nnfbcast_v9_51.reserved_2.parse = TvbRange.bytes
+
 -- Display: Reserved 2
 nse_nsefo_broadcast_nnfbcast_v9_51.reserved_2.display = function(value)
   return "Reserved 2: "..value
@@ -4967,7 +5405,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.reserved_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_2.parse(range):tohex(false, " ")
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_2, range, range:raw(), display)
@@ -4981,6 +5419,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.reserved_26 = {}
 -- Size: Reserved 26
 nse_nsefo_broadcast_nnfbcast_v9_51.reserved_26.size = 26
 
+-- Parse: Reserved 26
+nse_nsefo_broadcast_nnfbcast_v9_51.reserved_26.parse = TvbRange.bytes
+
 -- Display: Reserved 26
 nse_nsefo_broadcast_nnfbcast_v9_51.reserved_26.display = function(value)
   return "Reserved 26: "..value
@@ -4990,7 +5431,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.reserved_26.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_26.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_26.parse(range):tohex(false, " ")
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.reserved_26.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.reserved_26, range, range:raw(), display)
@@ -5004,6 +5445,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.risk_free_interest_rate = {}
 -- Size: Risk Free Interest Rate
 nse_nsefo_broadcast_nnfbcast_v9_51.risk_free_interest_rate.size = 4
 
+-- Parse: Risk Free Interest Rate
+nse_nsefo_broadcast_nnfbcast_v9_51.risk_free_interest_rate.parse = TvbRange.int
+
 -- Display: Risk Free Interest Rate
 nse_nsefo_broadcast_nnfbcast_v9_51.risk_free_interest_rate.display = function(value)
   return "Risk Free Interest Rate: "..value
@@ -5013,7 +5457,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.risk_free_interest_rate.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.risk_free_interest_rate.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.risk_free_interest_rate.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.risk_free_interest_rate.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.risk_free_interest_rate, range, value, display)
@@ -5027,6 +5471,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.second_reserved_1 = {}
 -- Size: Second Reserved 1
 nse_nsefo_broadcast_nnfbcast_v9_51.second_reserved_1.size = 1
 
+-- Parse: Second Reserved 1
+nse_nsefo_broadcast_nnfbcast_v9_51.second_reserved_1.parse = TvbRange.bytes
+
 -- Display: Second Reserved 1
 nse_nsefo_broadcast_nnfbcast_v9_51.second_reserved_1.display = function(value)
   return "Second Reserved 1: "..value
@@ -5036,7 +5483,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.second_reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.second_reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.second_reserved_1.parse(range):tohex(false, " ")
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.second_reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.second_reserved_1, range, range:raw(), display)
@@ -5049,6 +5496,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.sell_price = {}
 
 -- Size: Sell Price
 nse_nsefo_broadcast_nnfbcast_v9_51.sell_price.size = 4
+
+-- Parse: Sell Price
+nse_nsefo_broadcast_nnfbcast_v9_51.sell_price.parse = TvbRange.int
 
 -- Display: Sell Price
 nse_nsefo_broadcast_nnfbcast_v9_51.sell_price.display = function(value)
@@ -5064,7 +5514,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.sell_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.sell_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsefo_broadcast_nnfbcast_v9_51.sell_price.parse(range)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.sell_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.sell_price.display(value, buffer, offset, packet, parent)
 
@@ -5079,6 +5529,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.sell_volume_long = {}
 -- Size: Sell Volume Long
 nse_nsefo_broadcast_nnfbcast_v9_51.sell_volume_long.size = 8
 
+-- Parse: Sell Volume Long
+nse_nsefo_broadcast_nnfbcast_v9_51.sell_volume_long.parse = TvbRange.int64
+
 -- Display: Sell Volume Long
 nse_nsefo_broadcast_nnfbcast_v9_51.sell_volume_long.display = function(value)
   return "Sell Volume Long: "..value
@@ -5088,7 +5541,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.sell_volume_long.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.sell_volume_long.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.sell_volume_long.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.sell_volume_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.sell_volume_long, range, value, display)
@@ -5102,6 +5555,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.sell_volume_short = {}
 -- Size: Sell Volume Short
 nse_nsefo_broadcast_nnfbcast_v9_51.sell_volume_short.size = 4
 
+-- Parse: Sell Volume Short
+nse_nsefo_broadcast_nnfbcast_v9_51.sell_volume_short.parse = TvbRange.int
+
 -- Display: Sell Volume Short
 nse_nsefo_broadcast_nnfbcast_v9_51.sell_volume_short.display = function(value)
   return "Sell Volume Short: "..value
@@ -5111,7 +5567,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.sell_volume_short.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.sell_volume_short.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.sell_volume_short.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.sell_volume_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.sell_volume_short, range, value, display)
@@ -5148,6 +5604,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.snap_quote_time = {}
 -- Size: Snap Quote Time
 nse_nsefo_broadcast_nnfbcast_v9_51.snap_quote_time.size = 2
 
+-- Parse: Snap Quote Time
+nse_nsefo_broadcast_nnfbcast_v9_51.snap_quote_time.parse = TvbRange.int
+
 -- Display: Snap Quote Time
 nse_nsefo_broadcast_nnfbcast_v9_51.snap_quote_time.display = function(value)
   return "Snap Quote Time: "..value
@@ -5157,7 +5616,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.snap_quote_time.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.snap_quote_time.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.snap_quote_time.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.snap_quote_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.snap_quote_time, range, value, display)
@@ -5171,6 +5630,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.solicitor_period = {}
 -- Size: Solicitor Period
 nse_nsefo_broadcast_nnfbcast_v9_51.solicitor_period.size = 2
 
+-- Parse: Solicitor Period
+nse_nsefo_broadcast_nnfbcast_v9_51.solicitor_period.parse = TvbRange.int
+
 -- Display: Solicitor Period
 nse_nsefo_broadcast_nnfbcast_v9_51.solicitor_period.display = function(value)
   return "Solicitor Period: "..value
@@ -5180,7 +5642,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.solicitor_period.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.solicitor_period.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.solicitor_period.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.solicitor_period.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.solicitor_period, range, value, display)
@@ -5193,6 +5655,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.status = {}
 
 -- Size: Status
 nse_nsefo_broadcast_nnfbcast_v9_51.status.size = 2
+
+-- Parse: Status
+nse_nsefo_broadcast_nnfbcast_v9_51.status.parse = TvbRange.int
 
 -- Display: Status
 nse_nsefo_broadcast_nnfbcast_v9_51.status.labels = {
@@ -5212,7 +5677,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.status.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.status.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.status.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.status, range, value, display)
@@ -5225,6 +5690,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.strike_price = {}
 
 -- Size: Strike Price
 nse_nsefo_broadcast_nnfbcast_v9_51.strike_price.size = 4
+
+-- Parse: Strike Price
+nse_nsefo_broadcast_nnfbcast_v9_51.strike_price.parse = TvbRange.int
 
 -- Display: Strike Price
 nse_nsefo_broadcast_nnfbcast_v9_51.strike_price.display = function(value)
@@ -5240,7 +5708,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsefo_broadcast_nnfbcast_v9_51.strike_price.parse(range)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.strike_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.strike_price.display(value, buffer, offset, packet, parent)
 
@@ -5278,6 +5746,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.tick_size = {}
 -- Size: Tick Size
 nse_nsefo_broadcast_nnfbcast_v9_51.tick_size.size = 4
 
+-- Parse: Tick Size
+nse_nsefo_broadcast_nnfbcast_v9_51.tick_size.parse = TvbRange.int
+
 -- Display: Tick Size
 nse_nsefo_broadcast_nnfbcast_v9_51.tick_size.display = function(value)
   return "Tick Size: "..value
@@ -5287,7 +5758,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.tick_size.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.tick_size.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.tick_size.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.tick_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.tick_size, range, value, display)
@@ -5324,6 +5795,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.token = {}
 -- Size: Token
 nse_nsefo_broadcast_nnfbcast_v9_51.token.size = 4
 
+-- Parse: Token
+nse_nsefo_broadcast_nnfbcast_v9_51.token.parse = TvbRange.int
+
 -- Display: Token
 nse_nsefo_broadcast_nnfbcast_v9_51.token.display = function(value)
   return "Token: "..value
@@ -5333,7 +5807,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.token.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.token.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.token.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.token.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.token, range, value, display)
@@ -5347,6 +5821,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.token_1 = {}
 -- Size: Token 1
 nse_nsefo_broadcast_nnfbcast_v9_51.token_1.size = 4
 
+-- Parse: Token 1
+nse_nsefo_broadcast_nnfbcast_v9_51.token_1.parse = TvbRange.int
+
 -- Display: Token 1
 nse_nsefo_broadcast_nnfbcast_v9_51.token_1.display = function(value)
   return "Token 1: "..value
@@ -5356,7 +5833,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.token_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.token_1.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.token_1.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.token_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.token_1, range, value, display)
@@ -5370,6 +5847,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.token_2 = {}
 -- Size: Token 2
 nse_nsefo_broadcast_nnfbcast_v9_51.token_2.size = 4
 
+-- Parse: Token 2
+nse_nsefo_broadcast_nnfbcast_v9_51.token_2.parse = TvbRange.int
+
 -- Display: Token 2
 nse_nsefo_broadcast_nnfbcast_v9_51.token_2.display = function(value)
   return "Token 2: "..value
@@ -5379,7 +5859,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.token_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.token_2.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.token_2.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.token_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.token_2, range, value, display)
@@ -5393,6 +5873,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.token_no = {}
 -- Size: Token No
 nse_nsefo_broadcast_nnfbcast_v9_51.token_no.size = 4
 
+-- Parse: Token No
+nse_nsefo_broadcast_nnfbcast_v9_51.token_no.parse = TvbRange.int
+
 -- Display: Token No
 nse_nsefo_broadcast_nnfbcast_v9_51.token_no.display = function(value)
   return "Token No: "..value
@@ -5402,7 +5885,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.token_no.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.token_no.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.token_no.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.token_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.token_no, range, value, display)
@@ -5416,6 +5899,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.token_number = {}
 -- Size: Token Number
 nse_nsefo_broadcast_nnfbcast_v9_51.token_number.size = 4
 
+-- Parse: Token Number
+nse_nsefo_broadcast_nnfbcast_v9_51.token_number.parse = TvbRange.int
+
 -- Display: Token Number
 nse_nsefo_broadcast_nnfbcast_v9_51.token_number.display = function(value)
   return "Token Number: "..value
@@ -5425,7 +5911,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.token_number.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.token_number.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.token_number.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.token_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.token_number, range, value, display)
@@ -5439,6 +5925,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.total_buy_quantity_double = {}
 -- Size: Total Buy Quantity Double
 nse_nsefo_broadcast_nnfbcast_v9_51.total_buy_quantity_double.size = 8
 
+-- Parse: Total Buy Quantity Double
+nse_nsefo_broadcast_nnfbcast_v9_51.total_buy_quantity_double.parse = TvbRange.float
+
 -- Display: Total Buy Quantity Double
 nse_nsefo_broadcast_nnfbcast_v9_51.total_buy_quantity_double.display = function(value)
   return "Total Buy Quantity Double: "..string.format("%.0f", value)
@@ -5448,7 +5937,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.total_buy_quantity_double.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.total_buy_quantity_double.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.total_buy_quantity_double.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.total_buy_quantity_double.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.total_buy_quantity_double, range, value, display)
@@ -5462,6 +5951,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.total_buy_quantity_long = {}
 -- Size: Total Buy Quantity Long
 nse_nsefo_broadcast_nnfbcast_v9_51.total_buy_quantity_long.size = 8
 
+-- Parse: Total Buy Quantity Long
+nse_nsefo_broadcast_nnfbcast_v9_51.total_buy_quantity_long.parse = TvbRange.int64
+
 -- Display: Total Buy Quantity Long
 nse_nsefo_broadcast_nnfbcast_v9_51.total_buy_quantity_long.display = function(value)
   return "Total Buy Quantity Long: "..value
@@ -5471,7 +5963,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.total_buy_quantity_long.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.total_buy_quantity_long.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.total_buy_quantity_long.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.total_buy_quantity_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.total_buy_quantity_long, range, value, display)
@@ -5485,6 +5977,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.total_order_volume_buy = {}
 -- Size: Total Order Volume Buy
 nse_nsefo_broadcast_nnfbcast_v9_51.total_order_volume_buy.size = 8
 
+-- Parse: Total Order Volume Buy
+nse_nsefo_broadcast_nnfbcast_v9_51.total_order_volume_buy.parse = TvbRange.float
+
 -- Display: Total Order Volume Buy
 nse_nsefo_broadcast_nnfbcast_v9_51.total_order_volume_buy.display = function(value)
   return "Total Order Volume Buy: "..string.format("%.0f", value)
@@ -5494,7 +5989,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.total_order_volume_buy.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.total_order_volume_buy.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.total_order_volume_buy.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.total_order_volume_buy.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.total_order_volume_buy, range, value, display)
@@ -5508,6 +6003,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.total_order_volume_sell = {}
 -- Size: Total Order Volume Sell
 nse_nsefo_broadcast_nnfbcast_v9_51.total_order_volume_sell.size = 8
 
+-- Parse: Total Order Volume Sell
+nse_nsefo_broadcast_nnfbcast_v9_51.total_order_volume_sell.parse = TvbRange.float
+
 -- Display: Total Order Volume Sell
 nse_nsefo_broadcast_nnfbcast_v9_51.total_order_volume_sell.display = function(value)
   return "Total Order Volume Sell: "..string.format("%.0f", value)
@@ -5517,7 +6015,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.total_order_volume_sell.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.total_order_volume_sell.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.total_order_volume_sell.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.total_order_volume_sell.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.total_order_volume_sell, range, value, display)
@@ -5531,6 +6029,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.total_sell_quantity_double = {}
 -- Size: Total Sell Quantity Double
 nse_nsefo_broadcast_nnfbcast_v9_51.total_sell_quantity_double.size = 8
 
+-- Parse: Total Sell Quantity Double
+nse_nsefo_broadcast_nnfbcast_v9_51.total_sell_quantity_double.parse = TvbRange.float
+
 -- Display: Total Sell Quantity Double
 nse_nsefo_broadcast_nnfbcast_v9_51.total_sell_quantity_double.display = function(value)
   return "Total Sell Quantity Double: "..string.format("%.0f", value)
@@ -5540,7 +6041,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.total_sell_quantity_double.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.total_sell_quantity_double.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.total_sell_quantity_double.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.total_sell_quantity_double.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.total_sell_quantity_double, range, value, display)
@@ -5554,6 +6055,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.total_sell_quantity_long = {}
 -- Size: Total Sell Quantity Long
 nse_nsefo_broadcast_nnfbcast_v9_51.total_sell_quantity_long.size = 8
 
+-- Parse: Total Sell Quantity Long
+nse_nsefo_broadcast_nnfbcast_v9_51.total_sell_quantity_long.parse = TvbRange.int64
+
 -- Display: Total Sell Quantity Long
 nse_nsefo_broadcast_nnfbcast_v9_51.total_sell_quantity_long.display = function(value)
   return "Total Sell Quantity Long: "..value
@@ -5563,7 +6067,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.total_sell_quantity_long.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.total_sell_quantity_long.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.total_sell_quantity_long.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.total_sell_quantity_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.total_sell_quantity_long, range, value, display)
@@ -5577,6 +6081,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.total_traded_value = {}
 -- Size: Total Traded Value
 nse_nsefo_broadcast_nnfbcast_v9_51.total_traded_value.size = 8
 
+-- Parse: Total Traded Value
+nse_nsefo_broadcast_nnfbcast_v9_51.total_traded_value.parse = TvbRange.float
+
 -- Display: Total Traded Value
 nse_nsefo_broadcast_nnfbcast_v9_51.total_traded_value.display = function(value)
   return "Total Traded Value: "..string.format("%.0f", value)
@@ -5586,7 +6093,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.total_traded_value.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.total_traded_value.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.total_traded_value.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.total_traded_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.total_traded_value, range, value, display)
@@ -5600,6 +6107,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.trade_number = {}
 -- Size: Trade Number
 nse_nsefo_broadcast_nnfbcast_v9_51.trade_number.size = 4
 
+-- Parse: Trade Number
+nse_nsefo_broadcast_nnfbcast_v9_51.trade_number.parse = TvbRange.int
+
 -- Display: Trade Number
 nse_nsefo_broadcast_nnfbcast_v9_51.trade_number.display = function(value)
   return "Trade Number: "..value
@@ -5609,7 +6119,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.trade_number.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.trade_number.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.trade_number.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.trade_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.trade_number, range, value, display)
@@ -5622,6 +6132,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.trade_price = {}
 
 -- Size: Trade Price
 nse_nsefo_broadcast_nnfbcast_v9_51.trade_price.size = 4
+
+-- Parse: Trade Price
+nse_nsefo_broadcast_nnfbcast_v9_51.trade_price.parse = TvbRange.int
 
 -- Display: Trade Price
 nse_nsefo_broadcast_nnfbcast_v9_51.trade_price.display = function(value)
@@ -5637,7 +6150,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.trade_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.trade_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsefo_broadcast_nnfbcast_v9_51.trade_price.parse(range)
   local value = nse_nsefo_broadcast_nnfbcast_v9_51.trade_price.translate(raw)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.trade_price.display(value, buffer, offset, packet, parent)
 
@@ -5652,6 +6165,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.trade_volume = {}
 -- Size: Trade Volume
 nse_nsefo_broadcast_nnfbcast_v9_51.trade_volume.size = 4
 
+-- Parse: Trade Volume
+nse_nsefo_broadcast_nnfbcast_v9_51.trade_volume.parse = TvbRange.int
+
 -- Display: Trade Volume
 nse_nsefo_broadcast_nnfbcast_v9_51.trade_volume.display = function(value)
   return "Trade Volume: "..value
@@ -5661,7 +6177,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.trade_volume.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.trade_volume.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.trade_volume.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.trade_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.trade_volume, range, value, display)
@@ -5675,6 +6191,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.traded_volume_long = {}
 -- Size: Traded Volume Long
 nse_nsefo_broadcast_nnfbcast_v9_51.traded_volume_long.size = 8
 
+-- Parse: Traded Volume Long
+nse_nsefo_broadcast_nnfbcast_v9_51.traded_volume_long.parse = TvbRange.int64
+
 -- Display: Traded Volume Long
 nse_nsefo_broadcast_nnfbcast_v9_51.traded_volume_long.display = function(value)
   return "Traded Volume Long: "..value
@@ -5684,7 +6203,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.traded_volume_long.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.traded_volume_long.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.traded_volume_long.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.traded_volume_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.traded_volume_long, range, value, display)
@@ -5698,6 +6217,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.traded_volume_short = {}
 -- Size: Traded Volume Short
 nse_nsefo_broadcast_nnfbcast_v9_51.traded_volume_short.size = 4
 
+-- Parse: Traded Volume Short
+nse_nsefo_broadcast_nnfbcast_v9_51.traded_volume_short.parse = TvbRange.uint
+
 -- Display: Traded Volume Short
 nse_nsefo_broadcast_nnfbcast_v9_51.traded_volume_short.display = function(value)
   return "Traded Volume Short: "..value
@@ -5707,7 +6229,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.traded_volume_short.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.traded_volume_short.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.traded_volume_short.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.traded_volume_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.traded_volume_short, range, value, display)
@@ -5721,6 +6243,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.trader_id = {}
 -- Size: Trader Id
 nse_nsefo_broadcast_nnfbcast_v9_51.trader_id.size = 4
 
+-- Parse: Trader Id
+nse_nsefo_broadcast_nnfbcast_v9_51.trader_id.parse = TvbRange.int
+
 -- Display: Trader Id
 nse_nsefo_broadcast_nnfbcast_v9_51.trader_id.display = function(value)
   return "Trader Id: "..value
@@ -5730,7 +6255,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.trader_id.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.trader_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.trader_id.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.trader_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.trader_id, range, value, display)
@@ -5743,6 +6268,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.trading_status = {}
 
 -- Size: Trading Status
 nse_nsefo_broadcast_nnfbcast_v9_51.trading_status.size = 2
+
+-- Parse: Trading Status
+nse_nsefo_broadcast_nnfbcast_v9_51.trading_status.parse = TvbRange.int
 
 -- Display: Trading Status
 nse_nsefo_broadcast_nnfbcast_v9_51.trading_status.labels = {
@@ -5761,7 +6289,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.trading_status.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.trading_status.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.trading_status.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.trading_status, range, value, display)
@@ -5774,6 +6302,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.transaction_code = {}
 
 -- Size: Transaction Code
 nse_nsefo_broadcast_nnfbcast_v9_51.transaction_code.size = 2
+
+-- Parse: Transaction Code
+nse_nsefo_broadcast_nnfbcast_v9_51.transaction_code.parse = TvbRange.int
 
 -- Display: Transaction Code
 nse_nsefo_broadcast_nnfbcast_v9_51.transaction_code.labels = {
@@ -5822,7 +6353,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.transaction_code.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.transaction_code.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.transaction_code.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.transaction_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.transaction_code, range, value, display)
@@ -5836,6 +6367,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.update_portfolio = {}
 -- Size: Update Portfolio
 nse_nsefo_broadcast_nnfbcast_v9_51.update_portfolio.size = 1
 
+-- Parse: Update Portfolio
+nse_nsefo_broadcast_nnfbcast_v9_51.update_portfolio.parse = TvbRange.string
+
 -- Display: Update Portfolio
 nse_nsefo_broadcast_nnfbcast_v9_51.update_portfolio.display = function(value)
   return "Update Portfolio: "..value
@@ -5845,7 +6379,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.update_portfolio.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.update_portfolio.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.update_portfolio.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.update_portfolio.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.update_portfolio, range, value, display)
@@ -5859,6 +6393,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.vol_trd_today_excd_indc = {}
 -- Size: Vol Trd Today Excd Indc
 nse_nsefo_broadcast_nnfbcast_v9_51.vol_trd_today_excd_indc.size = 1
 
+-- Parse: Vol Trd Today Excd Indc
+nse_nsefo_broadcast_nnfbcast_v9_51.vol_trd_today_excd_indc.parse = TvbRange.string
+
 -- Display: Vol Trd Today Excd Indc
 nse_nsefo_broadcast_nnfbcast_v9_51.vol_trd_today_excd_indc.display = function(value)
   return "Vol Trd Today Excd Indc: "..value
@@ -5868,7 +6405,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.vol_trd_today_excd_indc.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.vol_trd_today_excd_indc.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.vol_trd_today_excd_indc.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.vol_trd_today_excd_indc.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.vol_trd_today_excd_indc, range, value, display)
@@ -5882,6 +6419,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.volume_freeze_percent = {}
 -- Size: Volume Freeze Percent
 nse_nsefo_broadcast_nnfbcast_v9_51.volume_freeze_percent.size = 2
 
+-- Parse: Volume Freeze Percent
+nse_nsefo_broadcast_nnfbcast_v9_51.volume_freeze_percent.parse = TvbRange.int
+
 -- Display: Volume Freeze Percent
 nse_nsefo_broadcast_nnfbcast_v9_51.volume_freeze_percent.display = function(value)
   return "Volume Freeze Percent: "..value
@@ -5891,7 +6431,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.volume_freeze_percent.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.volume_freeze_percent.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.volume_freeze_percent.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.volume_freeze_percent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.volume_freeze_percent, range, value, display)
@@ -5905,6 +6445,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.volume_long = {}
 -- Size: Volume Long
 nse_nsefo_broadcast_nnfbcast_v9_51.volume_long.size = 8
 
+-- Parse: Volume Long
+nse_nsefo_broadcast_nnfbcast_v9_51.volume_long.parse = TvbRange.int64
+
 -- Display: Volume Long
 nse_nsefo_broadcast_nnfbcast_v9_51.volume_long.display = function(value)
   return "Volume Long: "..value
@@ -5914,7 +6457,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.volume_long.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.volume_long.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.volume_long.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.volume_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.volume_long, range, value, display)
@@ -5928,6 +6471,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.volume_short = {}
 -- Size: Volume Short
 nse_nsefo_broadcast_nnfbcast_v9_51.volume_short.size = 4
 
+-- Parse: Volume Short
+nse_nsefo_broadcast_nnfbcast_v9_51.volume_short.parse = TvbRange.int
+
 -- Display: Volume Short
 nse_nsefo_broadcast_nnfbcast_v9_51.volume_short.display = function(value)
   return "Volume Short: "..value
@@ -5937,7 +6483,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.volume_short.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.volume_short.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.volume_short.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.volume_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.volume_short, range, value, display)
@@ -5951,6 +6497,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.volume_traded_today_long = {}
 -- Size: Volume Traded Today Long
 nse_nsefo_broadcast_nnfbcast_v9_51.volume_traded_today_long.size = 8
 
+-- Parse: Volume Traded Today Long
+nse_nsefo_broadcast_nnfbcast_v9_51.volume_traded_today_long.parse = TvbRange.int64
+
 -- Display: Volume Traded Today Long
 nse_nsefo_broadcast_nnfbcast_v9_51.volume_traded_today_long.display = function(value)
   return "Volume Traded Today Long: "..value
@@ -5960,7 +6509,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.volume_traded_today_long.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.volume_traded_today_long.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.volume_traded_today_long.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.volume_traded_today_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.volume_traded_today_long, range, value, display)
@@ -5974,6 +6523,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.volume_traded_today_short = {}
 -- Size: Volume Traded Today Short
 nse_nsefo_broadcast_nnfbcast_v9_51.volume_traded_today_short.size = 4
 
+-- Parse: Volume Traded Today Short
+nse_nsefo_broadcast_nnfbcast_v9_51.volume_traded_today_short.parse = TvbRange.uint
+
 -- Display: Volume Traded Today Short
 nse_nsefo_broadcast_nnfbcast_v9_51.volume_traded_today_short.display = function(value)
   return "Volume Traded Today Short: "..value
@@ -5983,7 +6535,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.volume_traded_today_short.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.volume_traded_today_short.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.volume_traded_today_short.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.volume_traded_today_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.volume_traded_today_short, range, value, display)
@@ -5997,6 +6549,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.warning_percent = {}
 -- Size: Warning Percent
 nse_nsefo_broadcast_nnfbcast_v9_51.warning_percent.size = 2
 
+-- Parse: Warning Percent
+nse_nsefo_broadcast_nnfbcast_v9_51.warning_percent.parse = TvbRange.int
+
 -- Display: Warning Percent
 nse_nsefo_broadcast_nnfbcast_v9_51.warning_percent.display = function(value)
   return "Warning Percent: "..value
@@ -6006,7 +6561,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.warning_percent.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.warning_percent.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.warning_percent.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.warning_percent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.warning_percent, range, value, display)
@@ -6020,6 +6575,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.warning_quantity = {}
 -- Size: Warning Quantity
 nse_nsefo_broadcast_nnfbcast_v9_51.warning_quantity.size = 4
 
+-- Parse: Warning Quantity
+nse_nsefo_broadcast_nnfbcast_v9_51.warning_quantity.parse = TvbRange.int
+
 -- Display: Warning Quantity
 nse_nsefo_broadcast_nnfbcast_v9_51.warning_quantity.display = function(value)
   return "Warning Quantity: "..value
@@ -6029,7 +6587,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.warning_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.warning_quantity.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.warning_quantity.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.warning_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.warning_quantity, range, value, display)
@@ -6042,6 +6600,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.warning_type = {}
 
 -- Size: Warning Type
 nse_nsefo_broadcast_nnfbcast_v9_51.warning_type.size = 2
+
+-- Parse: Warning Type
+nse_nsefo_broadcast_nnfbcast_v9_51.warning_type.parse = TvbRange.int
 
 -- Display: Warning Type
 nse_nsefo_broadcast_nnfbcast_v9_51.warning_type.labels = {
@@ -6057,7 +6618,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.warning_type.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.warning_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.warning_type.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.warning_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.warning_type, range, value, display)
@@ -6071,6 +6632,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.yearly_high = {}
 -- Size: Yearly High
 nse_nsefo_broadcast_nnfbcast_v9_51.yearly_high.size = 4
 
+-- Parse: Yearly High
+nse_nsefo_broadcast_nnfbcast_v9_51.yearly_high.parse = TvbRange.int
+
 -- Display: Yearly High
 nse_nsefo_broadcast_nnfbcast_v9_51.yearly_high.display = function(value)
   return "Yearly High: "..value
@@ -6080,7 +6644,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.yearly_high.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.yearly_high.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.yearly_high.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.yearly_high.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.yearly_high, range, value, display)
@@ -6094,6 +6658,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.yearly_low = {}
 -- Size: Yearly Low
 nse_nsefo_broadcast_nnfbcast_v9_51.yearly_low.size = 4
 
+-- Parse: Yearly Low
+nse_nsefo_broadcast_nnfbcast_v9_51.yearly_low.parse = TvbRange.int
+
 -- Display: Yearly Low
 nse_nsefo_broadcast_nnfbcast_v9_51.yearly_low.display = function(value)
   return "Yearly Low: "..value
@@ -6103,7 +6670,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.yearly_low.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_broadcast_nnfbcast_v9_51.yearly_low.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.yearly_low.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.yearly_low.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.yearly_low, range, value, display)
@@ -6121,6 +6688,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_stock_eligible_indicators = {}
 
 -- Size: St Stock Eligible Indicators
 nse_nsefo_broadcast_nnfbcast_v9_51.st_stock_eligible_indicators.size = 2
+
+-- Parse: St Stock Eligible Indicators
+nse_nsefo_broadcast_nnfbcast_v9_51.st_stock_eligible_indicators.parse = TvbRange.uint
 
 -- Display: St Stock Eligible Indicators
 nse_nsefo_broadcast_nnfbcast_v9_51.st_stock_eligible_indicators.display = function(range, value, packet, parent)
@@ -6162,7 +6732,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.st_stock_eligible_indicators.dissect = function(buffer, offset, packet, parent)
   local size = nse_nsefo_broadcast_nnfbcast_v9_51.st_stock_eligible_indicators.size
   local range = buffer(offset, size)
-  local value = range:uint()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.st_stock_eligible_indicators.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.st_stock_eligible_indicators.display(range, value, packet, parent)
   local element = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_stock_eligible_indicators, range, display)
 
@@ -6463,6 +7033,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_spd_eligibility = {}
 -- Size: St Spd Eligibility
 nse_nsefo_broadcast_nnfbcast_v9_51.st_spd_eligibility.size = 1
 
+-- Parse: St Spd Eligibility
+nse_nsefo_broadcast_nnfbcast_v9_51.st_spd_eligibility.parse = TvbRange.le_uint
+
 -- Display: St Spd Eligibility
 nse_nsefo_broadcast_nnfbcast_v9_51.st_spd_eligibility.display = function(range, value, packet, parent)
   local flags = {}
@@ -6489,7 +7062,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.st_spd_eligibility.dissect = function(buffer, offset, packet, parent)
   local size = nse_nsefo_broadcast_nnfbcast_v9_51.st_spd_eligibility.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.st_spd_eligibility.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.st_spd_eligibility.display(range, value, packet, parent)
   local element = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_spd_eligibility, range, display)
 
@@ -6747,6 +7320,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_bcast_destination = {}
 -- Size: St Bcast Destination
 nse_nsefo_broadcast_nnfbcast_v9_51.st_bcast_destination.size = 2
 
+-- Parse: St Bcast Destination
+nse_nsefo_broadcast_nnfbcast_v9_51.st_bcast_destination.parse = TvbRange.uint
+
 -- Display: St Bcast Destination
 nse_nsefo_broadcast_nnfbcast_v9_51.st_bcast_destination.display = function(range, value, packet, parent)
   local flags = {}
@@ -6794,7 +7370,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.st_bcast_destination.dissect = function(buffer, offset, packet, parent)
   local size = nse_nsefo_broadcast_nnfbcast_v9_51.st_bcast_destination.size
   local range = buffer(offset, size)
-  local value = range:uint()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.st_bcast_destination.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.st_bcast_destination.display(range, value, packet, parent)
   local element = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_bcast_destination, range, display)
 
@@ -8243,6 +8819,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_indicator = {}
 -- Size: St Indicator
 nse_nsefo_broadcast_nnfbcast_v9_51.st_indicator.size = 2
 
+-- Parse: St Indicator
+nse_nsefo_broadcast_nnfbcast_v9_51.st_indicator.parse = TvbRange.uint
+
 -- Display: St Indicator
 nse_nsefo_broadcast_nnfbcast_v9_51.st_indicator.display = function(range, value, packet, parent)
   local flags = {}
@@ -8290,7 +8869,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.st_indicator.dissect = function(buffer, offset, packet, parent)
   local size = nse_nsefo_broadcast_nnfbcast_v9_51.st_indicator.size
   local range = buffer(offset, size)
-  local value = range:uint()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.st_indicator.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.st_indicator.display(range, value, packet, parent)
   local element = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_indicator, range, display)
 
@@ -9445,6 +10024,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_mbo_mbp_terms = {}
 -- Size: St Mbo Mbp Terms
 nse_nsefo_broadcast_nnfbcast_v9_51.st_mbo_mbp_terms.size = 2
 
+-- Parse: St Mbo Mbp Terms
+nse_nsefo_broadcast_nnfbcast_v9_51.st_mbo_mbp_terms.parse = TvbRange.uint
+
 -- Display: St Mbo Mbp Terms
 nse_nsefo_broadcast_nnfbcast_v9_51.st_mbo_mbp_terms.display = function(range, value, packet, parent)
   local flags = {}
@@ -9478,7 +10060,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.st_mbo_mbp_terms.dissect = function(buffer, offset, packet, parent)
   local size = nse_nsefo_broadcast_nnfbcast_v9_51.st_mbo_mbp_terms.size
   local range = buffer(offset, size)
-  local value = range:uint()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.st_mbo_mbp_terms.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.st_mbo_mbp_terms.display(range, value, packet, parent)
   local element = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_mbo_mbp_terms, range, display)
 
@@ -9997,6 +10579,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_purpose = {}
 -- Size: St Purpose
 nse_nsefo_broadcast_nnfbcast_v9_51.st_purpose.size = 2
 
+-- Parse: St Purpose
+nse_nsefo_broadcast_nnfbcast_v9_51.st_purpose.parse = TvbRange.uint
+
 -- Display: St Purpose
 nse_nsefo_broadcast_nnfbcast_v9_51.st_purpose.display = function(range, value, packet, parent)
   local flags = {}
@@ -10103,7 +10688,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.st_purpose.dissect = function(buffer, offset, packet, parent)
   local size = nse_nsefo_broadcast_nnfbcast_v9_51.st_purpose.size
   local range = buffer(offset, size)
-  local value = range:uint()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.st_purpose.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.st_purpose.display(range, value, packet, parent)
   local element = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_purpose, range, display)
 
@@ -10119,6 +10704,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.st_eligibility_indicators = {}
 
 -- Size: St Eligibility Indicators
 nse_nsefo_broadcast_nnfbcast_v9_51.st_eligibility_indicators.size = 2
+
+-- Parse: St Eligibility Indicators
+nse_nsefo_broadcast_nnfbcast_v9_51.st_eligibility_indicators.parse = TvbRange.uint
 
 -- Display: St Eligibility Indicators
 nse_nsefo_broadcast_nnfbcast_v9_51.st_eligibility_indicators.display = function(range, value, packet, parent)
@@ -10160,7 +10748,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.st_eligibility_indicators.dissect = function(buffer, offset, packet, parent)
   local size = nse_nsefo_broadcast_nnfbcast_v9_51.st_eligibility_indicators.size
   local range = buffer(offset, size)
-  local value = range:uint()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.st_eligibility_indicators.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.st_eligibility_indicators.display(range, value, packet, parent)
   local element = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.st_eligibility_indicators, range, display)
 
@@ -10176,6 +10764,9 @@ nse_nsefo_broadcast_nnfbcast_v9_51.security_eligibility_flags = {}
 
 -- Size: Security Eligibility Flags
 nse_nsefo_broadcast_nnfbcast_v9_51.security_eligibility_flags.size = 1
+
+-- Parse: Security Eligibility Flags
+nse_nsefo_broadcast_nnfbcast_v9_51.security_eligibility_flags.parse = TvbRange.le_uint
 
 -- Display: Security Eligibility Flags
 nse_nsefo_broadcast_nnfbcast_v9_51.security_eligibility_flags.display = function(range, value, packet, parent)
@@ -10203,7 +10794,7 @@ end
 nse_nsefo_broadcast_nnfbcast_v9_51.security_eligibility_flags.dissect = function(buffer, offset, packet, parent)
   local size = nse_nsefo_broadcast_nnfbcast_v9_51.security_eligibility_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = nse_nsefo_broadcast_nnfbcast_v9_51.security_eligibility_flags.parse(range)
   local display = nse_nsefo_broadcast_nnfbcast_v9_51.security_eligibility_flags.display(range, value, packet, parent)
   local element = parent:add(omi_nse_nsefo_broadcast_nnfbcast_v9_51.fields.security_eligibility_flags, range, display)
 

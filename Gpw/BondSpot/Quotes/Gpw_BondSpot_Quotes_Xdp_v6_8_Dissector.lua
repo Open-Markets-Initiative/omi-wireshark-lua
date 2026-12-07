@@ -60,10 +60,10 @@ omi_gpw_bondspot_quotes_xdp_v6_8.fields.message_index = ProtoField.new("Message 
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_gpw_bondspot_quotes_xdp_v6_8.experts.undecoded = ProtoExpert.new("omi.gpw.bondspot.quotes.xdp.v6.8.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_gpw_bondspot_quotes_xdp_v6_8.experts.trailing_bytes = ProtoExpert.new("omi.gpw.bondspot.quotes.xdp.v6.8.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_gpw_bondspot_quotes_xdp_v6_8.experts.message_size_too_small = ProtoExpert.new("omi.gpw.bondspot.quotes.xdp.v6.8.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
-omi_gpw_bondspot_quotes_xdp_v6_8.experts.uncounted = ProtoExpert.new("omi.gpw.bondspot.quotes.xdp.v6.8.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
+omi_gpw_bondspot_quotes_xdp_v6_8.experts.undecoded = ProtoExpert.new("gpw.bondspot.quotes.xdp.v6.8.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_gpw_bondspot_quotes_xdp_v6_8.experts.trailing_bytes = ProtoExpert.new("gpw.bondspot.quotes.xdp.v6.8.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_gpw_bondspot_quotes_xdp_v6_8.experts.message_size_too_small = ProtoExpert.new("gpw.bondspot.quotes.xdp.v6.8.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_gpw_bondspot_quotes_xdp_v6_8.experts.uncounted = ProtoExpert.new("gpw.bondspot.quotes.xdp.v6.8.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Gpw BondSpot Quotes Xdp 6.8 Formatting
@@ -161,6 +161,9 @@ gpw_bondspot_quotes_xdp_v6_8.ask_price = {}
 -- Size: Ask Price
 gpw_bondspot_quotes_xdp_v6_8.ask_price.size = 4
 
+-- Parse: Ask Price
+gpw_bondspot_quotes_xdp_v6_8.ask_price.parse = TvbRange.uint
+
 -- Display: Ask Price
 gpw_bondspot_quotes_xdp_v6_8.ask_price.display = function(value)
   return "Ask Price: "..value
@@ -170,7 +173,7 @@ end
 gpw_bondspot_quotes_xdp_v6_8.ask_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_quotes_xdp_v6_8.ask_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_quotes_xdp_v6_8.ask_price.parse(range)
   local display = gpw_bondspot_quotes_xdp_v6_8.ask_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_quotes_xdp_v6_8.fields.ask_price, range, value, display)
@@ -184,6 +187,9 @@ gpw_bondspot_quotes_xdp_v6_8.ask_size = {}
 -- Size: Ask Size
 gpw_bondspot_quotes_xdp_v6_8.ask_size.size = 4
 
+-- Parse: Ask Size
+gpw_bondspot_quotes_xdp_v6_8.ask_size.parse = TvbRange.uint
+
 -- Display: Ask Size
 gpw_bondspot_quotes_xdp_v6_8.ask_size.display = function(value)
   return "Ask Size: "..value
@@ -193,7 +199,7 @@ end
 gpw_bondspot_quotes_xdp_v6_8.ask_size.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_quotes_xdp_v6_8.ask_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_quotes_xdp_v6_8.ask_size.parse(range)
   local display = gpw_bondspot_quotes_xdp_v6_8.ask_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_quotes_xdp_v6_8.fields.ask_size, range, value, display)
@@ -207,6 +213,9 @@ gpw_bondspot_quotes_xdp_v6_8.bid_price = {}
 -- Size: Bid Price
 gpw_bondspot_quotes_xdp_v6_8.bid_price.size = 4
 
+-- Parse: Bid Price
+gpw_bondspot_quotes_xdp_v6_8.bid_price.parse = TvbRange.uint
+
 -- Display: Bid Price
 gpw_bondspot_quotes_xdp_v6_8.bid_price.display = function(value)
   return "Bid Price: "..value
@@ -216,7 +225,7 @@ end
 gpw_bondspot_quotes_xdp_v6_8.bid_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_quotes_xdp_v6_8.bid_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_quotes_xdp_v6_8.bid_price.parse(range)
   local display = gpw_bondspot_quotes_xdp_v6_8.bid_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_quotes_xdp_v6_8.fields.bid_price, range, value, display)
@@ -230,6 +239,9 @@ gpw_bondspot_quotes_xdp_v6_8.bid_size = {}
 -- Size: Bid Size
 gpw_bondspot_quotes_xdp_v6_8.bid_size.size = 4
 
+-- Parse: Bid Size
+gpw_bondspot_quotes_xdp_v6_8.bid_size.parse = TvbRange.uint
+
 -- Display: Bid Size
 gpw_bondspot_quotes_xdp_v6_8.bid_size.display = function(value)
   return "Bid Size: "..value
@@ -239,7 +251,7 @@ end
 gpw_bondspot_quotes_xdp_v6_8.bid_size.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_quotes_xdp_v6_8.bid_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_quotes_xdp_v6_8.bid_size.parse(range)
   local display = gpw_bondspot_quotes_xdp_v6_8.bid_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_quotes_xdp_v6_8.fields.bid_size, range, value, display)
@@ -252,6 +264,9 @@ gpw_bondspot_quotes_xdp_v6_8.delivery_flag = {}
 
 -- Size: Delivery Flag
 gpw_bondspot_quotes_xdp_v6_8.delivery_flag.size = 1
+
+-- Parse: Delivery Flag
+gpw_bondspot_quotes_xdp_v6_8.delivery_flag.parse = TvbRange.uint
 
 -- Display: Delivery Flag
 gpw_bondspot_quotes_xdp_v6_8.delivery_flag.labels = {
@@ -270,7 +285,7 @@ end
 gpw_bondspot_quotes_xdp_v6_8.delivery_flag.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_quotes_xdp_v6_8.delivery_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_quotes_xdp_v6_8.delivery_flag.parse(range)
   local display = gpw_bondspot_quotes_xdp_v6_8.delivery_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_quotes_xdp_v6_8.fields.delivery_flag, range, value, display)
@@ -284,6 +299,9 @@ gpw_bondspot_quotes_xdp_v6_8.message_size = {}
 -- Size: Message Size
 gpw_bondspot_quotes_xdp_v6_8.message_size.size = 2
 
+-- Parse: Message Size
+gpw_bondspot_quotes_xdp_v6_8.message_size.parse = TvbRange.uint
+
 -- Display: Message Size
 gpw_bondspot_quotes_xdp_v6_8.message_size.display = function(value)
   return "Message Size: "..value
@@ -293,7 +311,7 @@ end
 gpw_bondspot_quotes_xdp_v6_8.message_size.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_quotes_xdp_v6_8.message_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_quotes_xdp_v6_8.message_size.parse(range)
   local display = gpw_bondspot_quotes_xdp_v6_8.message_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_quotes_xdp_v6_8.fields.message_size, range, value, display)
@@ -306,6 +324,9 @@ gpw_bondspot_quotes_xdp_v6_8.message_type = {}
 
 -- Size: Message Type
 gpw_bondspot_quotes_xdp_v6_8.message_type.size = 2
+
+-- Parse: Message Type
+gpw_bondspot_quotes_xdp_v6_8.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 gpw_bondspot_quotes_xdp_v6_8.message_type.labels = {
@@ -320,7 +341,7 @@ end
 gpw_bondspot_quotes_xdp_v6_8.message_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_quotes_xdp_v6_8.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_quotes_xdp_v6_8.message_type.parse(range)
   local display = gpw_bondspot_quotes_xdp_v6_8.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_quotes_xdp_v6_8.fields.message_type, range, value, display)
@@ -334,6 +355,9 @@ gpw_bondspot_quotes_xdp_v6_8.number_ask_orders = {}
 -- Size: Number Ask Orders
 gpw_bondspot_quotes_xdp_v6_8.number_ask_orders.size = 2
 
+-- Parse: Number Ask Orders
+gpw_bondspot_quotes_xdp_v6_8.number_ask_orders.parse = TvbRange.uint
+
 -- Display: Number Ask Orders
 gpw_bondspot_quotes_xdp_v6_8.number_ask_orders.display = function(value)
   return "Number Ask Orders: "..value
@@ -343,7 +367,7 @@ end
 gpw_bondspot_quotes_xdp_v6_8.number_ask_orders.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_quotes_xdp_v6_8.number_ask_orders.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_quotes_xdp_v6_8.number_ask_orders.parse(range)
   local display = gpw_bondspot_quotes_xdp_v6_8.number_ask_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_quotes_xdp_v6_8.fields.number_ask_orders, range, value, display)
@@ -357,6 +381,9 @@ gpw_bondspot_quotes_xdp_v6_8.number_bid_orders = {}
 -- Size: Number Bid Orders
 gpw_bondspot_quotes_xdp_v6_8.number_bid_orders.size = 2
 
+-- Parse: Number Bid Orders
+gpw_bondspot_quotes_xdp_v6_8.number_bid_orders.parse = TvbRange.uint
+
 -- Display: Number Bid Orders
 gpw_bondspot_quotes_xdp_v6_8.number_bid_orders.display = function(value)
   return "Number Bid Orders: "..value
@@ -366,7 +393,7 @@ end
 gpw_bondspot_quotes_xdp_v6_8.number_bid_orders.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_quotes_xdp_v6_8.number_bid_orders.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_quotes_xdp_v6_8.number_bid_orders.parse(range)
   local display = gpw_bondspot_quotes_xdp_v6_8.number_bid_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_quotes_xdp_v6_8.fields.number_bid_orders, range, value, display)
@@ -380,6 +407,9 @@ gpw_bondspot_quotes_xdp_v6_8.number_msg_entries = {}
 -- Size: Number Msg Entries
 gpw_bondspot_quotes_xdp_v6_8.number_msg_entries.size = 1
 
+-- Parse: Number Msg Entries
+gpw_bondspot_quotes_xdp_v6_8.number_msg_entries.parse = TvbRange.uint
+
 -- Display: Number Msg Entries
 gpw_bondspot_quotes_xdp_v6_8.number_msg_entries.display = function(value)
   return "Number Msg Entries: "..value
@@ -389,7 +419,7 @@ end
 gpw_bondspot_quotes_xdp_v6_8.number_msg_entries.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_quotes_xdp_v6_8.number_msg_entries.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_quotes_xdp_v6_8.number_msg_entries.parse(range)
   local display = gpw_bondspot_quotes_xdp_v6_8.number_msg_entries.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_quotes_xdp_v6_8.fields.number_msg_entries, range, value, display)
@@ -403,6 +433,9 @@ gpw_bondspot_quotes_xdp_v6_8.packet_length = {}
 -- Size: Packet Length
 gpw_bondspot_quotes_xdp_v6_8.packet_length.size = 2
 
+-- Parse: Packet Length
+gpw_bondspot_quotes_xdp_v6_8.packet_length.parse = TvbRange.uint
+
 -- Display: Packet Length
 gpw_bondspot_quotes_xdp_v6_8.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -412,7 +445,7 @@ end
 gpw_bondspot_quotes_xdp_v6_8.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_quotes_xdp_v6_8.packet_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_quotes_xdp_v6_8.packet_length.parse(range)
   local display = gpw_bondspot_quotes_xdp_v6_8.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_quotes_xdp_v6_8.fields.packet_length, range, value, display)
@@ -426,6 +459,9 @@ gpw_bondspot_quotes_xdp_v6_8.packet_sequence_number = {}
 -- Size: Packet Sequence Number
 gpw_bondspot_quotes_xdp_v6_8.packet_sequence_number.size = 4
 
+-- Parse: Packet Sequence Number
+gpw_bondspot_quotes_xdp_v6_8.packet_sequence_number.parse = TvbRange.uint
+
 -- Display: Packet Sequence Number
 gpw_bondspot_quotes_xdp_v6_8.packet_sequence_number.display = function(value)
   return "Packet Sequence Number: "..value
@@ -435,7 +471,7 @@ end
 gpw_bondspot_quotes_xdp_v6_8.packet_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_quotes_xdp_v6_8.packet_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_quotes_xdp_v6_8.packet_sequence_number.parse(range)
   local display = gpw_bondspot_quotes_xdp_v6_8.packet_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_quotes_xdp_v6_8.fields.packet_sequence_number, range, value, display)
@@ -448,6 +484,9 @@ gpw_bondspot_quotes_xdp_v6_8.packet_type = {}
 
 -- Size: Packet Type
 gpw_bondspot_quotes_xdp_v6_8.packet_type.size = 2
+
+-- Parse: Packet Type
+gpw_bondspot_quotes_xdp_v6_8.packet_type.parse = TvbRange.uint
 
 -- Display: Packet Type
 gpw_bondspot_quotes_xdp_v6_8.packet_type.labels = {
@@ -462,7 +501,7 @@ end
 gpw_bondspot_quotes_xdp_v6_8.packet_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_quotes_xdp_v6_8.packet_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_quotes_xdp_v6_8.packet_type.parse(range)
   local display = gpw_bondspot_quotes_xdp_v6_8.packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_quotes_xdp_v6_8.fields.packet_type, range, value, display)
@@ -476,6 +515,9 @@ gpw_bondspot_quotes_xdp_v6_8.price_scale_code = {}
 -- Size: Price Scale Code
 gpw_bondspot_quotes_xdp_v6_8.price_scale_code.size = 1
 
+-- Parse: Price Scale Code
+gpw_bondspot_quotes_xdp_v6_8.price_scale_code.parse = TvbRange.uint
+
 -- Display: Price Scale Code
 gpw_bondspot_quotes_xdp_v6_8.price_scale_code.display = function(value)
   return "Price Scale Code: "..value
@@ -485,7 +527,7 @@ end
 gpw_bondspot_quotes_xdp_v6_8.price_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_quotes_xdp_v6_8.price_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_quotes_xdp_v6_8.price_scale_code.parse(range)
   local display = gpw_bondspot_quotes_xdp_v6_8.price_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_quotes_xdp_v6_8.fields.price_scale_code, range, value, display)
@@ -551,6 +593,9 @@ gpw_bondspot_quotes_xdp_v6_8.quote_link_id = {}
 -- Size: Quote Link Id
 gpw_bondspot_quotes_xdp_v6_8.quote_link_id.size = 4
 
+-- Parse: Quote Link Id
+gpw_bondspot_quotes_xdp_v6_8.quote_link_id.parse = TvbRange.uint
+
 -- Display: Quote Link Id
 gpw_bondspot_quotes_xdp_v6_8.quote_link_id.display = function(value)
   return "Quote Link Id: "..value
@@ -560,7 +605,7 @@ end
 gpw_bondspot_quotes_xdp_v6_8.quote_link_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_quotes_xdp_v6_8.quote_link_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_quotes_xdp_v6_8.quote_link_id.parse(range)
   local display = gpw_bondspot_quotes_xdp_v6_8.quote_link_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_quotes_xdp_v6_8.fields.quote_link_id, range, value, display)
@@ -574,6 +619,9 @@ gpw_bondspot_quotes_xdp_v6_8.quote_number = {}
 -- Size: Quote Number
 gpw_bondspot_quotes_xdp_v6_8.quote_number.size = 1
 
+-- Parse: Quote Number
+gpw_bondspot_quotes_xdp_v6_8.quote_number.parse = TvbRange.uint
+
 -- Display: Quote Number
 gpw_bondspot_quotes_xdp_v6_8.quote_number.display = function(value)
   return "Quote Number: "..value
@@ -583,7 +631,7 @@ end
 gpw_bondspot_quotes_xdp_v6_8.quote_number.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_quotes_xdp_v6_8.quote_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_quotes_xdp_v6_8.quote_number.parse(range)
   local display = gpw_bondspot_quotes_xdp_v6_8.quote_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_quotes_xdp_v6_8.fields.quote_number, range, value, display)
@@ -597,6 +645,9 @@ gpw_bondspot_quotes_xdp_v6_8.reserved_1 = {}
 -- Size: Reserved 1
 gpw_bondspot_quotes_xdp_v6_8.reserved_1.size = 1
 
+-- Parse: Reserved 1
+gpw_bondspot_quotes_xdp_v6_8.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 gpw_bondspot_quotes_xdp_v6_8.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -606,7 +657,7 @@ end
 gpw_bondspot_quotes_xdp_v6_8.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_quotes_xdp_v6_8.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = gpw_bondspot_quotes_xdp_v6_8.reserved_1.parse(range):tohex(false, " ")
   local display = gpw_bondspot_quotes_xdp_v6_8.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_quotes_xdp_v6_8.fields.reserved_1, range, range:raw(), display)
@@ -620,6 +671,9 @@ gpw_bondspot_quotes_xdp_v6_8.send_time = {}
 -- Size: Send Time
 gpw_bondspot_quotes_xdp_v6_8.send_time.size = 4
 
+-- Parse: Send Time
+gpw_bondspot_quotes_xdp_v6_8.send_time.parse = TvbRange.uint
+
 -- Display: Send Time
 gpw_bondspot_quotes_xdp_v6_8.send_time.display = function(value)
   return "Send Time: "..value
@@ -629,7 +683,7 @@ end
 gpw_bondspot_quotes_xdp_v6_8.send_time.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_quotes_xdp_v6_8.send_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_quotes_xdp_v6_8.send_time.parse(range)
   local display = gpw_bondspot_quotes_xdp_v6_8.send_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_quotes_xdp_v6_8.fields.send_time, range, value, display)
@@ -643,6 +697,9 @@ gpw_bondspot_quotes_xdp_v6_8.service_id = {}
 -- Size: Service Id
 gpw_bondspot_quotes_xdp_v6_8.service_id.size = 2
 
+-- Parse: Service Id
+gpw_bondspot_quotes_xdp_v6_8.service_id.parse = TvbRange.uint
+
 -- Display: Service Id
 gpw_bondspot_quotes_xdp_v6_8.service_id.display = function(value)
   return "Service Id: "..value
@@ -652,7 +709,7 @@ end
 gpw_bondspot_quotes_xdp_v6_8.service_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_quotes_xdp_v6_8.service_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_quotes_xdp_v6_8.service_id.parse(range)
   local display = gpw_bondspot_quotes_xdp_v6_8.service_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_quotes_xdp_v6_8.fields.service_id, range, value, display)
@@ -666,6 +723,9 @@ gpw_bondspot_quotes_xdp_v6_8.source_seq_num = {}
 -- Size: Source Seq Num
 gpw_bondspot_quotes_xdp_v6_8.source_seq_num.size = 4
 
+-- Parse: Source Seq Num
+gpw_bondspot_quotes_xdp_v6_8.source_seq_num.parse = TvbRange.uint
+
 -- Display: Source Seq Num
 gpw_bondspot_quotes_xdp_v6_8.source_seq_num.display = function(value)
   return "Source Seq Num: "..value
@@ -675,7 +735,7 @@ end
 gpw_bondspot_quotes_xdp_v6_8.source_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_quotes_xdp_v6_8.source_seq_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_quotes_xdp_v6_8.source_seq_num.parse(range)
   local display = gpw_bondspot_quotes_xdp_v6_8.source_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_quotes_xdp_v6_8.fields.source_seq_num, range, value, display)
@@ -688,6 +748,9 @@ gpw_bondspot_quotes_xdp_v6_8.source_time = {}
 
 -- Size: Source Time
 gpw_bondspot_quotes_xdp_v6_8.source_time.size = 4
+
+-- Parse: Source Time
+gpw_bondspot_quotes_xdp_v6_8.source_time.parse = TvbRange.uint
 
 -- Display: Source Time
 gpw_bondspot_quotes_xdp_v6_8.source_time.display = function(value, buffer, offset, packet, parent)
@@ -722,7 +785,7 @@ end
 gpw_bondspot_quotes_xdp_v6_8.source_time.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_quotes_xdp_v6_8.source_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_quotes_xdp_v6_8.source_time.parse(range)
   local display = gpw_bondspot_quotes_xdp_v6_8.source_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_quotes_xdp_v6_8.fields.source_time, range, value, display)
@@ -736,6 +799,9 @@ gpw_bondspot_quotes_xdp_v6_8.source_time_micro_secs = {}
 -- Size: Source Time Micro Secs
 gpw_bondspot_quotes_xdp_v6_8.source_time_micro_secs.size = 2
 
+-- Parse: Source Time Micro Secs
+gpw_bondspot_quotes_xdp_v6_8.source_time_micro_secs.parse = TvbRange.uint
+
 -- Display: Source Time Micro Secs
 gpw_bondspot_quotes_xdp_v6_8.source_time_micro_secs.display = function(value)
   return "Source Time Micro Secs: "..value
@@ -745,7 +811,7 @@ end
 gpw_bondspot_quotes_xdp_v6_8.source_time_micro_secs.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_quotes_xdp_v6_8.source_time_micro_secs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_quotes_xdp_v6_8.source_time_micro_secs.parse(range)
   local display = gpw_bondspot_quotes_xdp_v6_8.source_time_micro_secs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_quotes_xdp_v6_8.fields.source_time_micro_secs, range, value, display)
@@ -759,6 +825,9 @@ gpw_bondspot_quotes_xdp_v6_8.symbol_index = {}
 -- Size: Symbol Index
 gpw_bondspot_quotes_xdp_v6_8.symbol_index.size = 4
 
+-- Parse: Symbol Index
+gpw_bondspot_quotes_xdp_v6_8.symbol_index.parse = TvbRange.uint
+
 -- Display: Symbol Index
 gpw_bondspot_quotes_xdp_v6_8.symbol_index.display = function(value)
   return "Symbol Index: "..value
@@ -768,7 +837,7 @@ end
 gpw_bondspot_quotes_xdp_v6_8.symbol_index.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_quotes_xdp_v6_8.symbol_index.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_quotes_xdp_v6_8.symbol_index.parse(range)
   local display = gpw_bondspot_quotes_xdp_v6_8.symbol_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_quotes_xdp_v6_8.fields.symbol_index, range, value, display)
@@ -781,6 +850,9 @@ gpw_bondspot_quotes_xdp_v6_8.system_id = {}
 
 -- Size: System Id
 gpw_bondspot_quotes_xdp_v6_8.system_id.size = 4
+
+-- Parse: System Id
+gpw_bondspot_quotes_xdp_v6_8.system_id.parse = TvbRange.uint
 
 -- Display: System Id
 gpw_bondspot_quotes_xdp_v6_8.system_id.labels = {
@@ -797,7 +869,7 @@ end
 gpw_bondspot_quotes_xdp_v6_8.system_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_quotes_xdp_v6_8.system_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_quotes_xdp_v6_8.system_id.parse(range)
   local display = gpw_bondspot_quotes_xdp_v6_8.system_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_quotes_xdp_v6_8.fields.system_id, range, value, display)
@@ -810,6 +882,9 @@ gpw_bondspot_quotes_xdp_v6_8.type_of_ask_price = {}
 
 -- Size: Type Of Ask Price
 gpw_bondspot_quotes_xdp_v6_8.type_of_ask_price.size = 1
+
+-- Parse: Type Of Ask Price
+gpw_bondspot_quotes_xdp_v6_8.type_of_ask_price.parse = TvbRange.uint
 
 -- Display: Type Of Ask Price
 gpw_bondspot_quotes_xdp_v6_8.type_of_ask_price.labels = {
@@ -825,7 +900,7 @@ end
 gpw_bondspot_quotes_xdp_v6_8.type_of_ask_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_quotes_xdp_v6_8.type_of_ask_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_quotes_xdp_v6_8.type_of_ask_price.parse(range)
   local display = gpw_bondspot_quotes_xdp_v6_8.type_of_ask_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_quotes_xdp_v6_8.fields.type_of_ask_price, range, value, display)
@@ -838,6 +913,9 @@ gpw_bondspot_quotes_xdp_v6_8.type_of_bid_price = {}
 
 -- Size: Type Of Bid Price
 gpw_bondspot_quotes_xdp_v6_8.type_of_bid_price.size = 1
+
+-- Parse: Type Of Bid Price
+gpw_bondspot_quotes_xdp_v6_8.type_of_bid_price.parse = TvbRange.uint
 
 -- Display: Type Of Bid Price
 gpw_bondspot_quotes_xdp_v6_8.type_of_bid_price.labels = {
@@ -853,7 +931,7 @@ end
 gpw_bondspot_quotes_xdp_v6_8.type_of_bid_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_quotes_xdp_v6_8.type_of_bid_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_quotes_xdp_v6_8.type_of_bid_price.parse(range)
   local display = gpw_bondspot_quotes_xdp_v6_8.type_of_bid_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_quotes_xdp_v6_8.fields.type_of_bid_price, range, value, display)

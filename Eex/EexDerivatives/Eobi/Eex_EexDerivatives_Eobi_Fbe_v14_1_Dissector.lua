@@ -195,9 +195,9 @@ omi_eex_eexderivatives_eobi_fbe_v14_1.fields.sec_mass_stat_grp_comp_index = Prot
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_eex_eexderivatives_eobi_fbe_v14_1.experts.undecoded = ProtoExpert.new("omi.eex.eexderivatives.eobi.fbe.v14.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_eex_eexderivatives_eobi_fbe_v14_1.experts.trailing_bytes = ProtoExpert.new("omi.eex.eexderivatives.eobi.fbe.v14.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_eex_eexderivatives_eobi_fbe_v14_1.experts.body_len_too_small = ProtoExpert.new("omi.eex.eexderivatives.eobi.fbe.v14.1.bodylentoosmall", "Body Len too small to reach the end of its Message Header Comp", expert.group.MALFORMED, expert.severity.ERROR)
+omi_eex_eexderivatives_eobi_fbe_v14_1.experts.undecoded = ProtoExpert.new("eex.eexderivatives.eobi.fbe.v14.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_eex_eexderivatives_eobi_fbe_v14_1.experts.trailing_bytes = ProtoExpert.new("eex.eexderivatives.eobi.fbe.v14.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_eex_eexderivatives_eobi_fbe_v14_1.experts.body_len_too_small = ProtoExpert.new("eex.eexderivatives.eobi.fbe.v14.1.bodylentoosmall", "Body Len too small to reach the end of its Message Header Comp", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Eex EexDerivatives Eobi Fbe 14.1 Formatting
@@ -299,6 +299,9 @@ eex_eexderivatives_eobi_fbe_v14_1.aggressor_side = {}
 -- Size: Aggressor Side
 eex_eexderivatives_eobi_fbe_v14_1.aggressor_side.size = 1
 
+-- Parse: Aggressor Side
+eex_eexderivatives_eobi_fbe_v14_1.aggressor_side.parse = TvbRange.uint
+
 -- Display: Aggressor Side
 eex_eexderivatives_eobi_fbe_v14_1.aggressor_side.display = function(value)
   if value == 1 then
@@ -318,7 +321,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.aggressor_side.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.aggressor_side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.aggressor_side.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.aggressor_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.aggressor_side, range, value, display)
@@ -332,11 +335,14 @@ eex_eexderivatives_eobi_fbe_v14_1.aggressor_time = {}
 -- Size: Aggressor Time
 eex_eexderivatives_eobi_fbe_v14_1.aggressor_time.size = 8
 
+-- Parse: Aggressor Time
+eex_eexderivatives_eobi_fbe_v14_1.aggressor_time.parse = TvbRange.le_uint64
+
 -- Dissect: Aggressor Time
 eex_eexderivatives_eobi_fbe_v14_1.aggressor_time.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.aggressor_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.aggressor_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_eex_eexderivatives_eobi_fbe_v14_1.fields.aggressor_time
@@ -362,6 +368,9 @@ eex_eexderivatives_eobi_fbe_v14_1.algorithmic_trade_indicator = {}
 -- Size: Algorithmic Trade Indicator
 eex_eexderivatives_eobi_fbe_v14_1.algorithmic_trade_indicator.size = 1
 
+-- Parse: Algorithmic Trade Indicator
+eex_eexderivatives_eobi_fbe_v14_1.algorithmic_trade_indicator.parse = TvbRange.uint
+
 -- Display: Algorithmic Trade Indicator
 eex_eexderivatives_eobi_fbe_v14_1.algorithmic_trade_indicator.display = function(value)
   if value == 1 then
@@ -378,7 +387,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.algorithmic_trade_indicator.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.algorithmic_trade_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.algorithmic_trade_indicator.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.algorithmic_trade_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.algorithmic_trade_indicator, range, value, display)
@@ -391,6 +400,9 @@ eex_eexderivatives_eobi_fbe_v14_1.appl_seq_num = {}
 
 -- Size: Appl Seq Num
 eex_eexderivatives_eobi_fbe_v14_1.appl_seq_num.size = 4
+
+-- Parse: Appl Seq Num
+eex_eexderivatives_eobi_fbe_v14_1.appl_seq_num.parse = TvbRange.le_uint
 
 -- Display: Appl Seq Num
 eex_eexderivatives_eobi_fbe_v14_1.appl_seq_num.display = function(value)
@@ -406,7 +418,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.appl_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.appl_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.appl_seq_num.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.appl_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.appl_seq_num, range, value, display)
@@ -419,6 +431,9 @@ eex_eexderivatives_eobi_fbe_v14_1.appl_seq_reset_indicator = {}
 
 -- Size: Appl Seq Reset Indicator
 eex_eexderivatives_eobi_fbe_v14_1.appl_seq_reset_indicator.size = 1
+
+-- Parse: Appl Seq Reset Indicator
+eex_eexderivatives_eobi_fbe_v14_1.appl_seq_reset_indicator.parse = TvbRange.uint
 
 -- Display: Appl Seq Reset Indicator
 eex_eexderivatives_eobi_fbe_v14_1.appl_seq_reset_indicator.display = function(value)
@@ -439,7 +454,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.appl_seq_reset_indicator.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.appl_seq_reset_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.appl_seq_reset_indicator.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.appl_seq_reset_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.appl_seq_reset_indicator, range, value, display)
@@ -452,6 +467,9 @@ eex_eexderivatives_eobi_fbe_v14_1.bid_ord_type = {}
 
 -- Size: Bid Ord Type
 eex_eexderivatives_eobi_fbe_v14_1.bid_ord_type.size = 1
+
+-- Parse: Bid Ord Type
+eex_eexderivatives_eobi_fbe_v14_1.bid_ord_type.parse = TvbRange.uint
 
 -- Display: Bid Ord Type
 eex_eexderivatives_eobi_fbe_v14_1.bid_ord_type.display = function(value)
@@ -469,7 +487,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.bid_ord_type.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.bid_ord_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.bid_ord_type.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.bid_ord_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.bid_ord_type, range, value, display)
@@ -482,6 +500,9 @@ eex_eexderivatives_eobi_fbe_v14_1.bid_px = {}
 
 -- Size: Bid Px
 eex_eexderivatives_eobi_fbe_v14_1.bid_px.size = 8
+
+-- Parse: Bid Px
+eex_eexderivatives_eobi_fbe_v14_1.bid_px.parse = TvbRange.le_int64
 
 -- Display: Bid Px
 eex_eexderivatives_eobi_fbe_v14_1.bid_px.display = function(raw, value)
@@ -507,7 +528,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.bid_px.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.bid_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = eex_eexderivatives_eobi_fbe_v14_1.bid_px.parse(range)
   local value = eex_eexderivatives_eobi_fbe_v14_1.bid_px.translate(raw)
   local display = eex_eexderivatives_eobi_fbe_v14_1.bid_px.display(raw, value, buffer, offset, packet, parent)
 
@@ -521,6 +542,9 @@ eex_eexderivatives_eobi_fbe_v14_1.bid_size = {}
 
 -- Size: Bid Size
 eex_eexderivatives_eobi_fbe_v14_1.bid_size.size = 8
+
+-- Parse: Bid Size
+eex_eexderivatives_eobi_fbe_v14_1.bid_size.parse = TvbRange.le_int64
 
 -- Display: Bid Size
 eex_eexderivatives_eobi_fbe_v14_1.bid_size.display = function(raw, value)
@@ -546,7 +570,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.bid_size.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.bid_size.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = eex_eexderivatives_eobi_fbe_v14_1.bid_size.parse(range)
   local value = eex_eexderivatives_eobi_fbe_v14_1.bid_size.translate(raw)
   local display = eex_eexderivatives_eobi_fbe_v14_1.bid_size.display(raw, value, buffer, offset, packet, parent)
 
@@ -560,6 +584,9 @@ eex_eexderivatives_eobi_fbe_v14_1.body_len = {}
 
 -- Size: Body Len
 eex_eexderivatives_eobi_fbe_v14_1.body_len.size = 2
+
+-- Parse: Body Len
+eex_eexderivatives_eobi_fbe_v14_1.body_len.parse = TvbRange.le_uint
 
 -- Display: Body Len
 eex_eexderivatives_eobi_fbe_v14_1.body_len.display = function(value)
@@ -575,7 +602,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.body_len.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.body_len.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.body_len.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.body_len.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.body_len, range, value, display)
@@ -588,6 +615,9 @@ eex_eexderivatives_eobi_fbe_v14_1.completion_indicator = {}
 
 -- Size: Completion Indicator
 eex_eexderivatives_eobi_fbe_v14_1.completion_indicator.size = 1
+
+-- Parse: Completion Indicator
+eex_eexderivatives_eobi_fbe_v14_1.completion_indicator.parse = TvbRange.uint
 
 -- Display: Completion Indicator
 eex_eexderivatives_eobi_fbe_v14_1.completion_indicator.display = function(value)
@@ -608,7 +638,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.completion_indicator.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.completion_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.completion_indicator.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.completion_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.completion_indicator, range, value, display)
@@ -621,6 +651,9 @@ eex_eexderivatives_eobi_fbe_v14_1.contract_date = {}
 
 -- Size: Contract Date
 eex_eexderivatives_eobi_fbe_v14_1.contract_date.size = 4
+
+-- Parse: Contract Date
+eex_eexderivatives_eobi_fbe_v14_1.contract_date.parse = TvbRange.le_uint
 
 -- Display: Contract Date
 eex_eexderivatives_eobi_fbe_v14_1.contract_date.display = function(value)
@@ -639,7 +672,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.contract_date.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.contract_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.contract_date.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.contract_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.contract_date, range, value, display)
@@ -652,6 +685,9 @@ eex_eexderivatives_eobi_fbe_v14_1.cross_request_type = {}
 
 -- Size: Cross Request Type
 eex_eexderivatives_eobi_fbe_v14_1.cross_request_type.size = 1
+
+-- Parse: Cross Request Type
+eex_eexderivatives_eobi_fbe_v14_1.cross_request_type.parse = TvbRange.uint
 
 -- Display: Cross Request Type
 eex_eexderivatives_eobi_fbe_v14_1.cross_request_type.display = function(value)
@@ -672,7 +708,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.cross_request_type.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.cross_request_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.cross_request_type.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.cross_request_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.cross_request_type, range, value, display)
@@ -685,6 +721,9 @@ eex_eexderivatives_eobi_fbe_v14_1.display_qty = {}
 
 -- Size: Display Qty
 eex_eexderivatives_eobi_fbe_v14_1.display_qty.size = 8
+
+-- Parse: Display Qty
+eex_eexderivatives_eobi_fbe_v14_1.display_qty.parse = TvbRange.le_int64
 
 -- Display: Display Qty
 eex_eexderivatives_eobi_fbe_v14_1.display_qty.display = function(raw, value)
@@ -710,7 +749,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.display_qty.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.display_qty.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = eex_eexderivatives_eobi_fbe_v14_1.display_qty.parse(range)
   local value = eex_eexderivatives_eobi_fbe_v14_1.display_qty.translate(raw)
   local display = eex_eexderivatives_eobi_fbe_v14_1.display_qty.display(raw, value, buffer, offset, packet, parent)
 
@@ -724,6 +763,9 @@ eex_eexderivatives_eobi_fbe_v14_1.dscp = {}
 
 -- Size: DSCP
 eex_eexderivatives_eobi_fbe_v14_1.dscp.size = 1
+
+-- Parse: DSCP
+eex_eexderivatives_eobi_fbe_v14_1.dscp.parse = TvbRange.uint
 
 -- Display: DSCP
 eex_eexderivatives_eobi_fbe_v14_1.dscp.display = function(value)
@@ -739,7 +781,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.dscp.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.dscp.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.dscp.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.dscp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.dscp, range, value, display)
@@ -753,11 +795,14 @@ eex_eexderivatives_eobi_fbe_v14_1.exec_id = {}
 -- Size: Exec Id
 eex_eexderivatives_eobi_fbe_v14_1.exec_id.size = 8
 
+-- Parse: Exec Id
+eex_eexderivatives_eobi_fbe_v14_1.exec_id.parse = TvbRange.le_uint64
+
 -- Dissect: Exec Id
 eex_eexderivatives_eobi_fbe_v14_1.exec_id.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.exec_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.exec_id.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_eex_eexderivatives_eobi_fbe_v14_1.fields.exec_id
@@ -783,6 +828,9 @@ eex_eexderivatives_eobi_fbe_v14_1.exercise_style = {}
 -- Size: Exercise Style
 eex_eexderivatives_eobi_fbe_v14_1.exercise_style.size = 1
 
+-- Parse: Exercise Style
+eex_eexderivatives_eobi_fbe_v14_1.exercise_style.parse = TvbRange.uint
+
 -- Display: Exercise Style
 eex_eexderivatives_eobi_fbe_v14_1.exercise_style.display = function(value)
   if value == 0 then
@@ -802,7 +850,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.exercise_style.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.exercise_style.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.exercise_style.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.exercise_style.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.exercise_style, range, value, display)
@@ -815,6 +863,9 @@ eex_eexderivatives_eobi_fbe_v14_1.fast_market_indicator = {}
 
 -- Size: Fast Market Indicator
 eex_eexderivatives_eobi_fbe_v14_1.fast_market_indicator.size = 1
+
+-- Parse: Fast Market Indicator
+eex_eexderivatives_eobi_fbe_v14_1.fast_market_indicator.parse = TvbRange.uint
 
 -- Display: Fast Market Indicator
 eex_eexderivatives_eobi_fbe_v14_1.fast_market_indicator.display = function(value)
@@ -835,7 +886,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.fast_market_indicator.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.fast_market_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.fast_market_indicator.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.fast_market_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.fast_market_indicator, range, value, display)
@@ -848,6 +899,9 @@ eex_eexderivatives_eobi_fbe_v14_1.hhi_indicator = {}
 
 -- Size: Hhi Indicator
 eex_eexderivatives_eobi_fbe_v14_1.hhi_indicator.size = 1
+
+-- Parse: Hhi Indicator
+eex_eexderivatives_eobi_fbe_v14_1.hhi_indicator.parse = TvbRange.int
 
 -- Display: Hhi Indicator
 eex_eexderivatives_eobi_fbe_v14_1.hhi_indicator.display = function(value)
@@ -865,7 +919,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.hhi_indicator.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.hhi_indicator.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.hhi_indicator.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.hhi_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.hhi_indicator, range, value, display)
@@ -878,6 +932,9 @@ eex_eexderivatives_eobi_fbe_v14_1.high_px = {}
 
 -- Size: High Px
 eex_eexderivatives_eobi_fbe_v14_1.high_px.size = 8
+
+-- Parse: High Px
+eex_eexderivatives_eobi_fbe_v14_1.high_px.parse = TvbRange.le_int64
 
 -- Display: High Px
 eex_eexderivatives_eobi_fbe_v14_1.high_px.display = function(raw, value)
@@ -903,7 +960,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.high_px.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.high_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = eex_eexderivatives_eobi_fbe_v14_1.high_px.parse(range)
   local value = eex_eexderivatives_eobi_fbe_v14_1.high_px.translate(raw)
   local display = eex_eexderivatives_eobi_fbe_v14_1.high_px.display(raw, value, buffer, offset, packet, parent)
 
@@ -917,6 +974,9 @@ eex_eexderivatives_eobi_fbe_v14_1.imbalance_qty = {}
 
 -- Size: Imbalance Qty
 eex_eexderivatives_eobi_fbe_v14_1.imbalance_qty.size = 8
+
+-- Parse: Imbalance Qty
+eex_eexderivatives_eobi_fbe_v14_1.imbalance_qty.parse = TvbRange.le_int64
 
 -- Display: Imbalance Qty
 eex_eexderivatives_eobi_fbe_v14_1.imbalance_qty.display = function(raw, value)
@@ -942,7 +1002,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.imbalance_qty.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.imbalance_qty.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = eex_eexderivatives_eobi_fbe_v14_1.imbalance_qty.parse(range)
   local value = eex_eexderivatives_eobi_fbe_v14_1.imbalance_qty.translate(raw)
   local display = eex_eexderivatives_eobi_fbe_v14_1.imbalance_qty.display(raw, value, buffer, offset, packet, parent)
 
@@ -956,6 +1016,9 @@ eex_eexderivatives_eobi_fbe_v14_1.implied_market_indicator = {}
 
 -- Size: Implied Market Indicator
 eex_eexderivatives_eobi_fbe_v14_1.implied_market_indicator.size = 1
+
+-- Parse: Implied Market Indicator
+eex_eexderivatives_eobi_fbe_v14_1.implied_market_indicator.parse = TvbRange.uint
 
 -- Display: Implied Market Indicator
 eex_eexderivatives_eobi_fbe_v14_1.implied_market_indicator.display = function(value)
@@ -976,7 +1039,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.implied_market_indicator.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.implied_market_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.implied_market_indicator.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.implied_market_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.implied_market_indicator, range, value, display)
@@ -989,6 +1052,9 @@ eex_eexderivatives_eobi_fbe_v14_1.input_source = {}
 
 -- Size: Input Source
 eex_eexderivatives_eobi_fbe_v14_1.input_source.size = 1
+
+-- Parse: Input Source
+eex_eexderivatives_eobi_fbe_v14_1.input_source.parse = TvbRange.uint
 
 -- Display: Input Source
 eex_eexderivatives_eobi_fbe_v14_1.input_source.display = function(value)
@@ -1006,7 +1072,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.input_source.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.input_source.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.input_source.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.input_source.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.input_source, range, value, display)
@@ -1019,6 +1085,9 @@ eex_eexderivatives_eobi_fbe_v14_1.instrument_scope_product_complex = {}
 
 -- Size: Instrument Scope Product Complex
 eex_eexderivatives_eobi_fbe_v14_1.instrument_scope_product_complex.size = 1
+
+-- Parse: Instrument Scope Product Complex
+eex_eexderivatives_eobi_fbe_v14_1.instrument_scope_product_complex.parse = TvbRange.uint
 
 -- Display: Instrument Scope Product Complex
 eex_eexderivatives_eobi_fbe_v14_1.instrument_scope_product_complex.display = function(value)
@@ -1075,7 +1144,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.instrument_scope_product_complex.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.instrument_scope_product_complex.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.instrument_scope_product_complex.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.instrument_scope_product_complex.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.instrument_scope_product_complex, range, value, display)
@@ -1088,6 +1157,9 @@ eex_eexderivatives_eobi_fbe_v14_1.last_fragment = {}
 
 -- Size: Last Fragment
 eex_eexderivatives_eobi_fbe_v14_1.last_fragment.size = 1
+
+-- Parse: Last Fragment
+eex_eexderivatives_eobi_fbe_v14_1.last_fragment.parse = TvbRange.uint
 
 -- Display: Last Fragment
 eex_eexderivatives_eobi_fbe_v14_1.last_fragment.display = function(value)
@@ -1108,7 +1180,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.last_fragment.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.last_fragment.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.last_fragment.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.last_fragment.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.last_fragment, range, value, display)
@@ -1121,6 +1193,9 @@ eex_eexderivatives_eobi_fbe_v14_1.last_msg_seq_num_processed = {}
 
 -- Size: Last Msg Seq Num Processed
 eex_eexderivatives_eobi_fbe_v14_1.last_msg_seq_num_processed.size = 4
+
+-- Parse: Last Msg Seq Num Processed
+eex_eexderivatives_eobi_fbe_v14_1.last_msg_seq_num_processed.parse = TvbRange.le_uint
 
 -- Display: Last Msg Seq Num Processed
 eex_eexderivatives_eobi_fbe_v14_1.last_msg_seq_num_processed.display = function(value)
@@ -1136,7 +1211,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.last_msg_seq_num_processed.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.last_msg_seq_num_processed.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.last_msg_seq_num_processed.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.last_msg_seq_num_processed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.last_msg_seq_num_processed, range, value, display)
@@ -1149,6 +1224,9 @@ eex_eexderivatives_eobi_fbe_v14_1.last_px = {}
 
 -- Size: Last Px
 eex_eexderivatives_eobi_fbe_v14_1.last_px.size = 8
+
+-- Parse: Last Px
+eex_eexderivatives_eobi_fbe_v14_1.last_px.parse = TvbRange.le_int64
 
 -- Display: Last Px
 eex_eexderivatives_eobi_fbe_v14_1.last_px.display = function(raw, value)
@@ -1174,7 +1252,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.last_px.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.last_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = eex_eexderivatives_eobi_fbe_v14_1.last_px.parse(range)
   local value = eex_eexderivatives_eobi_fbe_v14_1.last_px.translate(raw)
   local display = eex_eexderivatives_eobi_fbe_v14_1.last_px.display(raw, value, buffer, offset, packet, parent)
 
@@ -1188,6 +1266,9 @@ eex_eexderivatives_eobi_fbe_v14_1.last_qty = {}
 
 -- Size: Last Qty
 eex_eexderivatives_eobi_fbe_v14_1.last_qty.size = 8
+
+-- Parse: Last Qty
+eex_eexderivatives_eobi_fbe_v14_1.last_qty.parse = TvbRange.le_int64
 
 -- Display: Last Qty
 eex_eexderivatives_eobi_fbe_v14_1.last_qty.display = function(raw, value)
@@ -1213,7 +1294,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.last_qty.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.last_qty.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = eex_eexderivatives_eobi_fbe_v14_1.last_qty.parse(range)
   local value = eex_eexderivatives_eobi_fbe_v14_1.last_qty.translate(raw)
   local display = eex_eexderivatives_eobi_fbe_v14_1.last_qty.display(raw, value, buffer, offset, packet, parent)
 
@@ -1228,11 +1309,14 @@ eex_eexderivatives_eobi_fbe_v14_1.last_update_time = {}
 -- Size: Last Update Time
 eex_eexderivatives_eobi_fbe_v14_1.last_update_time.size = 8
 
+-- Parse: Last Update Time
+eex_eexderivatives_eobi_fbe_v14_1.last_update_time.parse = TvbRange.le_uint64
+
 -- Dissect: Last Update Time
 eex_eexderivatives_eobi_fbe_v14_1.last_update_time.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.last_update_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.last_update_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_eex_eexderivatives_eobi_fbe_v14_1.fields.last_update_time
@@ -1258,6 +1342,9 @@ eex_eexderivatives_eobi_fbe_v14_1.leg_price = {}
 -- Size: Leg Price
 eex_eexderivatives_eobi_fbe_v14_1.leg_price.size = 8
 
+-- Parse: Leg Price
+eex_eexderivatives_eobi_fbe_v14_1.leg_price.parse = TvbRange.le_int64
+
 -- Display: Leg Price
 eex_eexderivatives_eobi_fbe_v14_1.leg_price.display = function(raw, value)
   -- Check null sentinel value
@@ -1282,7 +1369,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.leg_price.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.leg_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = eex_eexderivatives_eobi_fbe_v14_1.leg_price.parse(range)
   local value = eex_eexderivatives_eobi_fbe_v14_1.leg_price.translate(raw)
   local display = eex_eexderivatives_eobi_fbe_v14_1.leg_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -1296,6 +1383,9 @@ eex_eexderivatives_eobi_fbe_v14_1.leg_ratio_multiplier = {}
 
 -- Size: Leg Ratio Multiplier
 eex_eexderivatives_eobi_fbe_v14_1.leg_ratio_multiplier.size = 4
+
+-- Parse: Leg Ratio Multiplier
+eex_eexderivatives_eobi_fbe_v14_1.leg_ratio_multiplier.parse = TvbRange.le_uint
 
 -- Display: Leg Ratio Multiplier
 eex_eexderivatives_eobi_fbe_v14_1.leg_ratio_multiplier.display = function(value)
@@ -1311,7 +1401,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.leg_ratio_multiplier.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.leg_ratio_multiplier.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.leg_ratio_multiplier.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.leg_ratio_multiplier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.leg_ratio_multiplier, range, value, display)
@@ -1324,6 +1414,9 @@ eex_eexderivatives_eobi_fbe_v14_1.leg_ratio_qty = {}
 
 -- Size: Leg Ratio Qty
 eex_eexderivatives_eobi_fbe_v14_1.leg_ratio_qty.size = 4
+
+-- Parse: Leg Ratio Qty
+eex_eexderivatives_eobi_fbe_v14_1.leg_ratio_qty.parse = TvbRange.le_int
 
 -- Display: Leg Ratio Qty
 eex_eexderivatives_eobi_fbe_v14_1.leg_ratio_qty.display = function(value)
@@ -1339,7 +1432,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.leg_ratio_qty.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.leg_ratio_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.leg_ratio_qty.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.leg_ratio_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.leg_ratio_qty, range, value, display)
@@ -1352,6 +1445,9 @@ eex_eexderivatives_eobi_fbe_v14_1.leg_security_id = {}
 
 -- Size: Leg Security Id
 eex_eexderivatives_eobi_fbe_v14_1.leg_security_id.size = 8
+
+-- Parse: Leg Security Id
+eex_eexderivatives_eobi_fbe_v14_1.leg_security_id.parse = TvbRange.le_int64
 
 -- Display: Leg Security Id
 eex_eexderivatives_eobi_fbe_v14_1.leg_security_id.display = function(value)
@@ -1367,7 +1463,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.leg_security_id.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.leg_security_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.leg_security_id.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.leg_security_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.leg_security_id, range, value, display)
@@ -1380,6 +1476,9 @@ eex_eexderivatives_eobi_fbe_v14_1.leg_security_type = {}
 
 -- Size: Leg Security Type
 eex_eexderivatives_eobi_fbe_v14_1.leg_security_type.size = 1
+
+-- Parse: Leg Security Type
+eex_eexderivatives_eobi_fbe_v14_1.leg_security_type.parse = TvbRange.uint
 
 -- Display: Leg Security Type
 eex_eexderivatives_eobi_fbe_v14_1.leg_security_type.display = function(value)
@@ -1400,7 +1499,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.leg_security_type.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.leg_security_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.leg_security_type.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.leg_security_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.leg_security_type, range, value, display)
@@ -1413,6 +1512,9 @@ eex_eexderivatives_eobi_fbe_v14_1.leg_side = {}
 
 -- Size: Leg Side
 eex_eexderivatives_eobi_fbe_v14_1.leg_side.size = 1
+
+-- Parse: Leg Side
+eex_eexderivatives_eobi_fbe_v14_1.leg_side.parse = TvbRange.uint
 
 -- Display: Leg Side
 eex_eexderivatives_eobi_fbe_v14_1.leg_side.display = function(value)
@@ -1433,7 +1535,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.leg_side.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.leg_side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.leg_side.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.leg_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.leg_side, range, value, display)
@@ -1446,6 +1548,9 @@ eex_eexderivatives_eobi_fbe_v14_1.leg_symbol = {}
 
 -- Size: Leg Symbol
 eex_eexderivatives_eobi_fbe_v14_1.leg_symbol.size = 4
+
+-- Parse: Leg Symbol
+eex_eexderivatives_eobi_fbe_v14_1.leg_symbol.parse = TvbRange.le_int
 
 -- Display: Leg Symbol
 eex_eexderivatives_eobi_fbe_v14_1.leg_symbol.display = function(value)
@@ -1461,7 +1566,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.leg_symbol.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.leg_symbol.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.leg_symbol.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.leg_symbol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.leg_symbol, range, value, display)
@@ -1474,6 +1579,9 @@ eex_eexderivatives_eobi_fbe_v14_1.low_px = {}
 
 -- Size: Low Px
 eex_eexderivatives_eobi_fbe_v14_1.low_px.size = 8
+
+-- Parse: Low Px
+eex_eexderivatives_eobi_fbe_v14_1.low_px.parse = TvbRange.le_int64
 
 -- Display: Low Px
 eex_eexderivatives_eobi_fbe_v14_1.low_px.display = function(raw, value)
@@ -1499,7 +1607,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.low_px.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.low_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = eex_eexderivatives_eobi_fbe_v14_1.low_px.parse(range)
   local value = eex_eexderivatives_eobi_fbe_v14_1.low_px.translate(raw)
   local display = eex_eexderivatives_eobi_fbe_v14_1.low_px.display(raw, value, buffer, offset, packet, parent)
 
@@ -1513,6 +1621,9 @@ eex_eexderivatives_eobi_fbe_v14_1.market_condition = {}
 
 -- Size: Market Condition
 eex_eexderivatives_eobi_fbe_v14_1.market_condition.size = 1
+
+-- Parse: Market Condition
+eex_eexderivatives_eobi_fbe_v14_1.market_condition.parse = TvbRange.uint
 
 -- Display: Market Condition
 eex_eexderivatives_eobi_fbe_v14_1.market_condition.display = function(value)
@@ -1533,7 +1644,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.market_condition.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.market_condition.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.market_condition.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.market_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.market_condition, range, value, display)
@@ -1546,6 +1657,9 @@ eex_eexderivatives_eobi_fbe_v14_1.market_segment_id = {}
 
 -- Size: Market Segment Id
 eex_eexderivatives_eobi_fbe_v14_1.market_segment_id.size = 4
+
+-- Parse: Market Segment Id
+eex_eexderivatives_eobi_fbe_v14_1.market_segment_id.parse = TvbRange.le_int
 
 -- Display: Market Segment Id
 eex_eexderivatives_eobi_fbe_v14_1.market_segment_id.display = function(value)
@@ -1561,7 +1675,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.market_segment_id.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.market_segment_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.market_segment_id.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.market_segment_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.market_segment_id, range, value, display)
@@ -1574,6 +1688,9 @@ eex_eexderivatives_eobi_fbe_v14_1.mass_market_condition = {}
 
 -- Size: Mass Market Condition
 eex_eexderivatives_eobi_fbe_v14_1.mass_market_condition.size = 1
+
+-- Parse: Mass Market Condition
+eex_eexderivatives_eobi_fbe_v14_1.mass_market_condition.parse = TvbRange.uint
 
 -- Display: Mass Market Condition
 eex_eexderivatives_eobi_fbe_v14_1.mass_market_condition.display = function(value)
@@ -1594,7 +1711,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.mass_market_condition.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.mass_market_condition.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.mass_market_condition.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.mass_market_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.mass_market_condition, range, value, display)
@@ -1607,6 +1724,9 @@ eex_eexderivatives_eobi_fbe_v14_1.mass_sold_out_indicator = {}
 
 -- Size: Mass Sold Out Indicator
 eex_eexderivatives_eobi_fbe_v14_1.mass_sold_out_indicator.size = 1
+
+-- Parse: Mass Sold Out Indicator
+eex_eexderivatives_eobi_fbe_v14_1.mass_sold_out_indicator.parse = TvbRange.uint
 
 -- Display: Mass Sold Out Indicator
 eex_eexderivatives_eobi_fbe_v14_1.mass_sold_out_indicator.display = function(value)
@@ -1624,7 +1744,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.mass_sold_out_indicator.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.mass_sold_out_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.mass_sold_out_indicator.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.mass_sold_out_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.mass_sold_out_indicator, range, value, display)
@@ -1637,6 +1757,9 @@ eex_eexderivatives_eobi_fbe_v14_1.match_sub_type = {}
 
 -- Size: Match Sub Type
 eex_eexderivatives_eobi_fbe_v14_1.match_sub_type.size = 1
+
+-- Parse: Match Sub Type
+eex_eexderivatives_eobi_fbe_v14_1.match_sub_type.parse = TvbRange.uint
 
 -- Display: Match Sub Type
 eex_eexderivatives_eobi_fbe_v14_1.match_sub_type.display = function(value)
@@ -1669,7 +1792,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.match_sub_type.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.match_sub_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.match_sub_type.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.match_sub_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.match_sub_type, range, value, display)
@@ -1682,6 +1805,9 @@ eex_eexderivatives_eobi_fbe_v14_1.match_type = {}
 
 -- Size: Match Type
 eex_eexderivatives_eobi_fbe_v14_1.match_type.size = 1
+
+-- Parse: Match Type
+eex_eexderivatives_eobi_fbe_v14_1.match_type.parse = TvbRange.uint
 
 -- Display: Match Type
 eex_eexderivatives_eobi_fbe_v14_1.match_type.display = function(value)
@@ -1711,7 +1837,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.match_type.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.match_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.match_type.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.match_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.match_type, range, value, display)
@@ -1724,6 +1850,9 @@ eex_eexderivatives_eobi_fbe_v14_1.maturity_date = {}
 
 -- Size: Maturity Date
 eex_eexderivatives_eobi_fbe_v14_1.maturity_date.size = 4
+
+-- Parse: Maturity Date
+eex_eexderivatives_eobi_fbe_v14_1.maturity_date.parse = TvbRange.le_uint
 
 -- Display: Maturity Date
 eex_eexderivatives_eobi_fbe_v14_1.maturity_date.display = function(value)
@@ -1742,7 +1871,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.maturity_date.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.maturity_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.maturity_date.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.maturity_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.maturity_date, range, value, display)
@@ -1755,6 +1884,9 @@ eex_eexderivatives_eobi_fbe_v14_1.md_entry_px = {}
 
 -- Size: Md Entry Px
 eex_eexderivatives_eobi_fbe_v14_1.md_entry_px.size = 8
+
+-- Parse: Md Entry Px
+eex_eexderivatives_eobi_fbe_v14_1.md_entry_px.parse = TvbRange.le_int64
 
 -- Display: Md Entry Px
 eex_eexderivatives_eobi_fbe_v14_1.md_entry_px.display = function(raw, value)
@@ -1780,7 +1912,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.md_entry_px.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.md_entry_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = eex_eexderivatives_eobi_fbe_v14_1.md_entry_px.parse(range)
   local value = eex_eexderivatives_eobi_fbe_v14_1.md_entry_px.translate(raw)
   local display = eex_eexderivatives_eobi_fbe_v14_1.md_entry_px.display(raw, value, buffer, offset, packet, parent)
 
@@ -1794,6 +1926,9 @@ eex_eexderivatives_eobi_fbe_v14_1.md_entry_size = {}
 
 -- Size: Md Entry Size
 eex_eexderivatives_eobi_fbe_v14_1.md_entry_size.size = 8
+
+-- Parse: Md Entry Size
+eex_eexderivatives_eobi_fbe_v14_1.md_entry_size.parse = TvbRange.le_int64
 
 -- Display: Md Entry Size
 eex_eexderivatives_eobi_fbe_v14_1.md_entry_size.display = function(raw, value)
@@ -1819,7 +1954,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.md_entry_size.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.md_entry_size.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = eex_eexderivatives_eobi_fbe_v14_1.md_entry_size.parse(range)
   local value = eex_eexderivatives_eobi_fbe_v14_1.md_entry_size.translate(raw)
   local display = eex_eexderivatives_eobi_fbe_v14_1.md_entry_size.display(raw, value, buffer, offset, packet, parent)
 
@@ -1833,6 +1968,9 @@ eex_eexderivatives_eobi_fbe_v14_1.md_entry_type = {}
 
 -- Size: Md Entry Type
 eex_eexderivatives_eobi_fbe_v14_1.md_entry_type.size = 1
+
+-- Parse: Md Entry Type
+eex_eexderivatives_eobi_fbe_v14_1.md_entry_type.parse = TvbRange.uint
 
 -- Display: Md Entry Type
 eex_eexderivatives_eobi_fbe_v14_1.md_entry_type.display = function(value)
@@ -1886,7 +2024,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.md_entry_type.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.md_entry_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.md_entry_type.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.md_entry_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.md_entry_type, range, value, display)
@@ -1899,6 +2037,9 @@ eex_eexderivatives_eobi_fbe_v14_1.md_origin_type = {}
 
 -- Size: Md Origin Type
 eex_eexderivatives_eobi_fbe_v14_1.md_origin_type.size = 1
+
+-- Parse: Md Origin Type
+eex_eexderivatives_eobi_fbe_v14_1.md_origin_type.parse = TvbRange.uint
 
 -- Display: Md Origin Type
 eex_eexderivatives_eobi_fbe_v14_1.md_origin_type.display = function(value)
@@ -1919,7 +2060,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.md_origin_type.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.md_origin_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.md_origin_type.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.md_origin_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.md_origin_type, range, value, display)
@@ -1932,6 +2073,9 @@ eex_eexderivatives_eobi_fbe_v14_1.msg_seq_num = {}
 
 -- Size: Msg Seq Num
 eex_eexderivatives_eobi_fbe_v14_1.msg_seq_num.size = 4
+
+-- Parse: Msg Seq Num
+eex_eexderivatives_eobi_fbe_v14_1.msg_seq_num.parse = TvbRange.le_uint
 
 -- Display: Msg Seq Num
 eex_eexderivatives_eobi_fbe_v14_1.msg_seq_num.display = function(value)
@@ -1947,7 +2091,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.msg_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.msg_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.msg_seq_num.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.msg_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.msg_seq_num, range, value, display)
@@ -1960,6 +2104,9 @@ eex_eexderivatives_eobi_fbe_v14_1.multi_leg_price_model = {}
 
 -- Size: Multi Leg Price Model
 eex_eexderivatives_eobi_fbe_v14_1.multi_leg_price_model.size = 1
+
+-- Parse: Multi Leg Price Model
+eex_eexderivatives_eobi_fbe_v14_1.multi_leg_price_model.parse = TvbRange.uint
 
 -- Display: Multi Leg Price Model
 eex_eexderivatives_eobi_fbe_v14_1.multi_leg_price_model.display = function(value)
@@ -1980,7 +2127,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.multi_leg_price_model.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.multi_leg_price_model.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.multi_leg_price_model.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.multi_leg_price_model.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.multi_leg_price_model, range, value, display)
@@ -1993,6 +2140,9 @@ eex_eexderivatives_eobi_fbe_v14_1.multi_leg_reporting_type = {}
 
 -- Size: Multi Leg Reporting Type
 eex_eexderivatives_eobi_fbe_v14_1.multi_leg_reporting_type.size = 1
+
+-- Parse: Multi Leg Reporting Type
+eex_eexderivatives_eobi_fbe_v14_1.multi_leg_reporting_type.parse = TvbRange.uint
 
 -- Display: Multi Leg Reporting Type
 eex_eexderivatives_eobi_fbe_v14_1.multi_leg_reporting_type.display = function(value)
@@ -2016,7 +2166,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.multi_leg_reporting_type.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.multi_leg_reporting_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.multi_leg_reporting_type.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.multi_leg_reporting_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.multi_leg_reporting_type, range, value, display)
@@ -2029,6 +2179,9 @@ eex_eexderivatives_eobi_fbe_v14_1.no_legs = {}
 
 -- Size: No Legs
 eex_eexderivatives_eobi_fbe_v14_1.no_legs.size = 1
+
+-- Parse: No Legs
+eex_eexderivatives_eobi_fbe_v14_1.no_legs.parse = TvbRange.uint
 
 -- Display: No Legs
 eex_eexderivatives_eobi_fbe_v14_1.no_legs.display = function(value)
@@ -2044,7 +2197,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.no_legs.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.no_legs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.no_legs.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.no_legs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.no_legs, range, value, display)
@@ -2057,6 +2210,9 @@ eex_eexderivatives_eobi_fbe_v14_1.no_md_entries = {}
 
 -- Size: No Md Entries
 eex_eexderivatives_eobi_fbe_v14_1.no_md_entries.size = 1
+
+-- Parse: No Md Entries
+eex_eexderivatives_eobi_fbe_v14_1.no_md_entries.parse = TvbRange.uint
 
 -- Display: No Md Entries
 eex_eexderivatives_eobi_fbe_v14_1.no_md_entries.display = function(value)
@@ -2072,7 +2228,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.no_md_entries.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.no_md_entries.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.no_md_entries.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.no_md_entries.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.no_md_entries, range, value, display)
@@ -2085,6 +2241,9 @@ eex_eexderivatives_eobi_fbe_v14_1.no_related_sym = {}
 
 -- Size: No Related Sym
 eex_eexderivatives_eobi_fbe_v14_1.no_related_sym.size = 1
+
+-- Parse: No Related Sym
+eex_eexderivatives_eobi_fbe_v14_1.no_related_sym.parse = TvbRange.uint
 
 -- Display: No Related Sym
 eex_eexderivatives_eobi_fbe_v14_1.no_related_sym.display = function(value)
@@ -2100,7 +2259,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.no_related_sym.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.no_related_sym.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.no_related_sym.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.no_related_sym.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.no_related_sym, range, value, display)
@@ -2113,6 +2272,9 @@ eex_eexderivatives_eobi_fbe_v14_1.non_disclosed_trade_volume = {}
 
 -- Size: Non Disclosed Trade Volume
 eex_eexderivatives_eobi_fbe_v14_1.non_disclosed_trade_volume.size = 8
+
+-- Parse: Non Disclosed Trade Volume
+eex_eexderivatives_eobi_fbe_v14_1.non_disclosed_trade_volume.parse = TvbRange.le_int64
 
 -- Display: Non Disclosed Trade Volume
 eex_eexderivatives_eobi_fbe_v14_1.non_disclosed_trade_volume.display = function(raw, value)
@@ -2138,7 +2300,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.non_disclosed_trade_volume.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.non_disclosed_trade_volume.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = eex_eexderivatives_eobi_fbe_v14_1.non_disclosed_trade_volume.parse(range)
   local value = eex_eexderivatives_eobi_fbe_v14_1.non_disclosed_trade_volume.translate(raw)
   local display = eex_eexderivatives_eobi_fbe_v14_1.non_disclosed_trade_volume.display(raw, value, buffer, offset, packet, parent)
 
@@ -2152,6 +2314,9 @@ eex_eexderivatives_eobi_fbe_v14_1.number_of_buy_orders = {}
 
 -- Size: Number Of Buy Orders
 eex_eexderivatives_eobi_fbe_v14_1.number_of_buy_orders.size = 2
+
+-- Parse: Number Of Buy Orders
+eex_eexderivatives_eobi_fbe_v14_1.number_of_buy_orders.parse = TvbRange.le_uint
 
 -- Display: Number Of Buy Orders
 eex_eexderivatives_eobi_fbe_v14_1.number_of_buy_orders.display = function(value)
@@ -2167,7 +2332,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.number_of_buy_orders.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.number_of_buy_orders.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.number_of_buy_orders.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.number_of_buy_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.number_of_buy_orders, range, value, display)
@@ -2180,6 +2345,9 @@ eex_eexderivatives_eobi_fbe_v14_1.number_of_buy_sides = {}
 
 -- Size: Number Of Buy Sides
 eex_eexderivatives_eobi_fbe_v14_1.number_of_buy_sides.size = 2
+
+-- Parse: Number Of Buy Sides
+eex_eexderivatives_eobi_fbe_v14_1.number_of_buy_sides.parse = TvbRange.le_uint
 
 -- Display: Number Of Buy Sides
 eex_eexderivatives_eobi_fbe_v14_1.number_of_buy_sides.display = function(value)
@@ -2195,7 +2363,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.number_of_buy_sides.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.number_of_buy_sides.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.number_of_buy_sides.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.number_of_buy_sides.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.number_of_buy_sides, range, value, display)
@@ -2208,6 +2376,9 @@ eex_eexderivatives_eobi_fbe_v14_1.number_of_sell_orders = {}
 
 -- Size: Number Of Sell Orders
 eex_eexderivatives_eobi_fbe_v14_1.number_of_sell_orders.size = 2
+
+-- Parse: Number Of Sell Orders
+eex_eexderivatives_eobi_fbe_v14_1.number_of_sell_orders.parse = TvbRange.le_uint
 
 -- Display: Number Of Sell Orders
 eex_eexderivatives_eobi_fbe_v14_1.number_of_sell_orders.display = function(value)
@@ -2223,7 +2394,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.number_of_sell_orders.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.number_of_sell_orders.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.number_of_sell_orders.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.number_of_sell_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.number_of_sell_orders, range, value, display)
@@ -2236,6 +2407,9 @@ eex_eexderivatives_eobi_fbe_v14_1.number_of_sell_sides = {}
 
 -- Size: Number Of Sell Sides
 eex_eexderivatives_eobi_fbe_v14_1.number_of_sell_sides.size = 2
+
+-- Parse: Number Of Sell Sides
+eex_eexderivatives_eobi_fbe_v14_1.number_of_sell_sides.parse = TvbRange.le_uint
 
 -- Display: Number Of Sell Sides
 eex_eexderivatives_eobi_fbe_v14_1.number_of_sell_sides.display = function(value)
@@ -2251,7 +2425,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.number_of_sell_sides.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.number_of_sell_sides.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.number_of_sell_sides.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.number_of_sell_sides.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.number_of_sell_sides, range, value, display)
@@ -2264,6 +2438,9 @@ eex_eexderivatives_eobi_fbe_v14_1.offer_ord_type = {}
 
 -- Size: Offer Ord Type
 eex_eexderivatives_eobi_fbe_v14_1.offer_ord_type.size = 1
+
+-- Parse: Offer Ord Type
+eex_eexderivatives_eobi_fbe_v14_1.offer_ord_type.parse = TvbRange.uint
 
 -- Display: Offer Ord Type
 eex_eexderivatives_eobi_fbe_v14_1.offer_ord_type.display = function(value)
@@ -2281,7 +2458,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.offer_ord_type.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.offer_ord_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.offer_ord_type.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.offer_ord_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.offer_ord_type, range, value, display)
@@ -2294,6 +2471,9 @@ eex_eexderivatives_eobi_fbe_v14_1.offer_px = {}
 
 -- Size: Offer Px
 eex_eexderivatives_eobi_fbe_v14_1.offer_px.size = 8
+
+-- Parse: Offer Px
+eex_eexderivatives_eobi_fbe_v14_1.offer_px.parse = TvbRange.le_int64
 
 -- Display: Offer Px
 eex_eexderivatives_eobi_fbe_v14_1.offer_px.display = function(raw, value)
@@ -2319,7 +2499,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.offer_px.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.offer_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = eex_eexderivatives_eobi_fbe_v14_1.offer_px.parse(range)
   local value = eex_eexderivatives_eobi_fbe_v14_1.offer_px.translate(raw)
   local display = eex_eexderivatives_eobi_fbe_v14_1.offer_px.display(raw, value, buffer, offset, packet, parent)
 
@@ -2333,6 +2513,9 @@ eex_eexderivatives_eobi_fbe_v14_1.offer_size = {}
 
 -- Size: Offer Size
 eex_eexderivatives_eobi_fbe_v14_1.offer_size.size = 8
+
+-- Parse: Offer Size
+eex_eexderivatives_eobi_fbe_v14_1.offer_size.parse = TvbRange.le_int64
 
 -- Display: Offer Size
 eex_eexderivatives_eobi_fbe_v14_1.offer_size.display = function(raw, value)
@@ -2358,7 +2541,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.offer_size.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.offer_size.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = eex_eexderivatives_eobi_fbe_v14_1.offer_size.parse(range)
   local value = eex_eexderivatives_eobi_fbe_v14_1.offer_size.translate(raw)
   local display = eex_eexderivatives_eobi_fbe_v14_1.offer_size.display(raw, value, buffer, offset, packet, parent)
 
@@ -2372,6 +2555,9 @@ eex_eexderivatives_eobi_fbe_v14_1.opt_attribute = {}
 
 -- Size: Opt Attribute
 eex_eexderivatives_eobi_fbe_v14_1.opt_attribute.size = 4
+
+-- Parse: Opt Attribute
+eex_eexderivatives_eobi_fbe_v14_1.opt_attribute.parse = TvbRange.le_uint
 
 -- Display: Opt Attribute
 eex_eexderivatives_eobi_fbe_v14_1.opt_attribute.display = function(value)
@@ -2387,7 +2573,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.opt_attribute.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.opt_attribute.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.opt_attribute.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.opt_attribute.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.opt_attribute, range, value, display)
@@ -2400,6 +2586,9 @@ eex_eexderivatives_eobi_fbe_v14_1.ord_type = {}
 
 -- Size: Ord Type
 eex_eexderivatives_eobi_fbe_v14_1.ord_type.size = 1
+
+-- Parse: Ord Type
+eex_eexderivatives_eobi_fbe_v14_1.ord_type.parse = TvbRange.uint
 
 -- Display: Ord Type
 eex_eexderivatives_eobi_fbe_v14_1.ord_type.display = function(value)
@@ -2417,7 +2606,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.ord_type.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.ord_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.ord_type.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.ord_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.ord_type, range, value, display)
@@ -2431,6 +2620,9 @@ eex_eexderivatives_eobi_fbe_v14_1.pad1 = {}
 -- Size: Pad1
 eex_eexderivatives_eobi_fbe_v14_1.pad1.size = 1
 
+-- Parse: Pad1
+eex_eexderivatives_eobi_fbe_v14_1.pad1.parse = TvbRange.bytes
+
 -- Display: Pad1
 eex_eexderivatives_eobi_fbe_v14_1.pad1.display = function(value)
   return "Pad1: "..value
@@ -2440,7 +2632,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.pad1.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.pad1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = eex_eexderivatives_eobi_fbe_v14_1.pad1.parse(range):tohex(false, " ")
   local display = eex_eexderivatives_eobi_fbe_v14_1.pad1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.pad1, range, range:raw(), display)
@@ -2454,6 +2646,9 @@ eex_eexderivatives_eobi_fbe_v14_1.pad2 = {}
 -- Size: Pad2
 eex_eexderivatives_eobi_fbe_v14_1.pad2.size = 2
 
+-- Parse: Pad2
+eex_eexderivatives_eobi_fbe_v14_1.pad2.parse = TvbRange.bytes
+
 -- Display: Pad2
 eex_eexderivatives_eobi_fbe_v14_1.pad2.display = function(value)
   return "Pad2: "..value
@@ -2463,7 +2658,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.pad2.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.pad2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = eex_eexderivatives_eobi_fbe_v14_1.pad2.parse(range):tohex(false, " ")
   local display = eex_eexderivatives_eobi_fbe_v14_1.pad2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.pad2, range, range:raw(), display)
@@ -2477,6 +2672,9 @@ eex_eexderivatives_eobi_fbe_v14_1.pad3 = {}
 -- Size: Pad3
 eex_eexderivatives_eobi_fbe_v14_1.pad3.size = 3
 
+-- Parse: Pad3
+eex_eexderivatives_eobi_fbe_v14_1.pad3.parse = TvbRange.bytes
+
 -- Display: Pad3
 eex_eexderivatives_eobi_fbe_v14_1.pad3.display = function(value)
   return "Pad3: "..value
@@ -2486,7 +2684,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.pad3.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.pad3.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = eex_eexderivatives_eobi_fbe_v14_1.pad3.parse(range):tohex(false, " ")
   local display = eex_eexderivatives_eobi_fbe_v14_1.pad3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.pad3, range, range:raw(), display)
@@ -2500,6 +2698,9 @@ eex_eexderivatives_eobi_fbe_v14_1.pad4 = {}
 -- Size: Pad4
 eex_eexderivatives_eobi_fbe_v14_1.pad4.size = 4
 
+-- Parse: Pad4
+eex_eexderivatives_eobi_fbe_v14_1.pad4.parse = TvbRange.bytes
+
 -- Display: Pad4
 eex_eexderivatives_eobi_fbe_v14_1.pad4.display = function(value)
   return "Pad4: "..value
@@ -2509,7 +2710,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.pad4.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.pad4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = eex_eexderivatives_eobi_fbe_v14_1.pad4.parse(range):tohex(false, " ")
   local display = eex_eexderivatives_eobi_fbe_v14_1.pad4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.pad4, range, range:raw(), display)
@@ -2523,6 +2724,9 @@ eex_eexderivatives_eobi_fbe_v14_1.pad5 = {}
 -- Size: Pad5
 eex_eexderivatives_eobi_fbe_v14_1.pad5.size = 5
 
+-- Parse: Pad5
+eex_eexderivatives_eobi_fbe_v14_1.pad5.parse = TvbRange.bytes
+
 -- Display: Pad5
 eex_eexderivatives_eobi_fbe_v14_1.pad5.display = function(value)
   return "Pad5: "..value
@@ -2532,7 +2736,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.pad5.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.pad5.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = eex_eexderivatives_eobi_fbe_v14_1.pad5.parse(range):tohex(false, " ")
   local display = eex_eexderivatives_eobi_fbe_v14_1.pad5.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.pad5, range, range:raw(), display)
@@ -2546,6 +2750,9 @@ eex_eexderivatives_eobi_fbe_v14_1.pad6 = {}
 -- Size: Pad6
 eex_eexderivatives_eobi_fbe_v14_1.pad6.size = 6
 
+-- Parse: Pad6
+eex_eexderivatives_eobi_fbe_v14_1.pad6.parse = TvbRange.bytes
+
 -- Display: Pad6
 eex_eexderivatives_eobi_fbe_v14_1.pad6.display = function(value)
   return "Pad6: "..value
@@ -2555,7 +2762,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.pad6.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.pad6.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = eex_eexderivatives_eobi_fbe_v14_1.pad6.parse(range):tohex(false, " ")
   local display = eex_eexderivatives_eobi_fbe_v14_1.pad6.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.pad6, range, range:raw(), display)
@@ -2569,6 +2776,9 @@ eex_eexderivatives_eobi_fbe_v14_1.pad7 = {}
 -- Size: Pad7
 eex_eexderivatives_eobi_fbe_v14_1.pad7.size = 7
 
+-- Parse: Pad7
+eex_eexderivatives_eobi_fbe_v14_1.pad7.parse = TvbRange.bytes
+
 -- Display: Pad7
 eex_eexderivatives_eobi_fbe_v14_1.pad7.display = function(value)
   return "Pad7: "..value
@@ -2578,7 +2788,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.pad7.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.pad7.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = eex_eexderivatives_eobi_fbe_v14_1.pad7.parse(range):tohex(false, " ")
   local display = eex_eexderivatives_eobi_fbe_v14_1.pad7.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.pad7, range, range:raw(), display)
@@ -2591,6 +2801,9 @@ eex_eexderivatives_eobi_fbe_v14_1.partition_id = {}
 
 -- Size: Partition Id
 eex_eexderivatives_eobi_fbe_v14_1.partition_id.size = 1
+
+-- Parse: Partition Id
+eex_eexderivatives_eobi_fbe_v14_1.partition_id.parse = TvbRange.uint
 
 -- Display: Partition Id
 eex_eexderivatives_eobi_fbe_v14_1.partition_id.display = function(value)
@@ -2606,7 +2819,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.partition_id.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.partition_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.partition_id.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.partition_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.partition_id, range, value, display)
@@ -2619,6 +2832,9 @@ eex_eexderivatives_eobi_fbe_v14_1.potential_security_trading_event = {}
 
 -- Size: Potential Security Trading Event
 eex_eexderivatives_eobi_fbe_v14_1.potential_security_trading_event.size = 1
+
+-- Parse: Potential Security Trading Event
+eex_eexderivatives_eobi_fbe_v14_1.potential_security_trading_event.parse = TvbRange.uint
 
 -- Display: Potential Security Trading Event
 eex_eexderivatives_eobi_fbe_v14_1.potential_security_trading_event.display = function(value)
@@ -2639,7 +2855,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.potential_security_trading_event.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.potential_security_trading_event.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.potential_security_trading_event.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.potential_security_trading_event.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.potential_security_trading_event, range, value, display)
@@ -2652,6 +2868,9 @@ eex_eexderivatives_eobi_fbe_v14_1.prev_display_qty = {}
 
 -- Size: Prev Display Qty
 eex_eexderivatives_eobi_fbe_v14_1.prev_display_qty.size = 8
+
+-- Parse: Prev Display Qty
+eex_eexderivatives_eobi_fbe_v14_1.prev_display_qty.parse = TvbRange.le_int64
 
 -- Display: Prev Display Qty
 eex_eexderivatives_eobi_fbe_v14_1.prev_display_qty.display = function(raw, value)
@@ -2677,7 +2896,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.prev_display_qty.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.prev_display_qty.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = eex_eexderivatives_eobi_fbe_v14_1.prev_display_qty.parse(range)
   local value = eex_eexderivatives_eobi_fbe_v14_1.prev_display_qty.translate(raw)
   local display = eex_eexderivatives_eobi_fbe_v14_1.prev_display_qty.display(raw, value, buffer, offset, packet, parent)
 
@@ -2691,6 +2910,9 @@ eex_eexderivatives_eobi_fbe_v14_1.prev_price = {}
 
 -- Size: Prev Price
 eex_eexderivatives_eobi_fbe_v14_1.prev_price.size = 8
+
+-- Parse: Prev Price
+eex_eexderivatives_eobi_fbe_v14_1.prev_price.parse = TvbRange.le_int64
 
 -- Display: Prev Price
 eex_eexderivatives_eobi_fbe_v14_1.prev_price.display = function(raw, value)
@@ -2716,7 +2938,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.prev_price.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.prev_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = eex_eexderivatives_eobi_fbe_v14_1.prev_price.parse(range)
   local value = eex_eexderivatives_eobi_fbe_v14_1.prev_price.translate(raw)
   local display = eex_eexderivatives_eobi_fbe_v14_1.prev_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -2730,6 +2952,9 @@ eex_eexderivatives_eobi_fbe_v14_1.prev_price_hhi_indicator = {}
 
 -- Size: Prev Price Hhi Indicator
 eex_eexderivatives_eobi_fbe_v14_1.prev_price_hhi_indicator.size = 1
+
+-- Parse: Prev Price Hhi Indicator
+eex_eexderivatives_eobi_fbe_v14_1.prev_price_hhi_indicator.parse = TvbRange.int
 
 -- Display: Prev Price Hhi Indicator
 eex_eexderivatives_eobi_fbe_v14_1.prev_price_hhi_indicator.display = function(value)
@@ -2747,7 +2972,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.prev_price_hhi_indicator.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.prev_price_hhi_indicator.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.prev_price_hhi_indicator.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.prev_price_hhi_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.prev_price_hhi_indicator, range, value, display)
@@ -2760,6 +2985,9 @@ eex_eexderivatives_eobi_fbe_v14_1.price = {}
 
 -- Size: Price
 eex_eexderivatives_eobi_fbe_v14_1.price.size = 8
+
+-- Parse: Price
+eex_eexderivatives_eobi_fbe_v14_1.price.parse = TvbRange.le_int64
 
 -- Display: Price
 eex_eexderivatives_eobi_fbe_v14_1.price.display = function(raw, value)
@@ -2785,7 +3013,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.price.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = eex_eexderivatives_eobi_fbe_v14_1.price.parse(range)
   local value = eex_eexderivatives_eobi_fbe_v14_1.price.translate(raw)
   local display = eex_eexderivatives_eobi_fbe_v14_1.price.display(raw, value, buffer, offset, packet, parent)
 
@@ -2799,6 +3027,9 @@ eex_eexderivatives_eobi_fbe_v14_1.product_complex = {}
 
 -- Size: Product Complex
 eex_eexderivatives_eobi_fbe_v14_1.product_complex.size = 1
+
+-- Parse: Product Complex
+eex_eexderivatives_eobi_fbe_v14_1.product_complex.parse = TvbRange.uint
 
 -- Display: Product Complex
 eex_eexderivatives_eobi_fbe_v14_1.product_complex.display = function(value)
@@ -2855,7 +3086,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.product_complex.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.product_complex.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.product_complex.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.product_complex.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.product_complex, range, value, display)
@@ -2868,6 +3099,9 @@ eex_eexderivatives_eobi_fbe_v14_1.put_or_call = {}
 
 -- Size: Put Or Call
 eex_eexderivatives_eobi_fbe_v14_1.put_or_call.size = 1
+
+-- Parse: Put Or Call
+eex_eexderivatives_eobi_fbe_v14_1.put_or_call.parse = TvbRange.uint
 
 -- Display: Put Or Call
 eex_eexderivatives_eobi_fbe_v14_1.put_or_call.display = function(value)
@@ -2888,7 +3122,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.put_or_call.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.put_or_call.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.put_or_call.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.put_or_call.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.put_or_call, range, value, display)
@@ -2901,6 +3135,9 @@ eex_eexderivatives_eobi_fbe_v14_1.quantity_scaling_factor = {}
 
 -- Size: Quantity Scaling Factor
 eex_eexderivatives_eobi_fbe_v14_1.quantity_scaling_factor.size = 2
+
+-- Parse: Quantity Scaling Factor
+eex_eexderivatives_eobi_fbe_v14_1.quantity_scaling_factor.parse = TvbRange.le_uint
 
 -- Display: Quantity Scaling Factor
 eex_eexderivatives_eobi_fbe_v14_1.quantity_scaling_factor.display = function(value)
@@ -2916,7 +3153,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.quantity_scaling_factor.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.quantity_scaling_factor.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.quantity_scaling_factor.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.quantity_scaling_factor.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.quantity_scaling_factor, range, value, display)
@@ -2929,6 +3166,9 @@ eex_eexderivatives_eobi_fbe_v14_1.related_price = {}
 
 -- Size: Related Price
 eex_eexderivatives_eobi_fbe_v14_1.related_price.size = 8
+
+-- Parse: Related Price
+eex_eexderivatives_eobi_fbe_v14_1.related_price.parse = TvbRange.le_int64
 
 -- Display: Related Price
 eex_eexderivatives_eobi_fbe_v14_1.related_price.display = function(raw, value)
@@ -2954,7 +3194,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.related_price.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.related_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = eex_eexderivatives_eobi_fbe_v14_1.related_price.parse(range)
   local value = eex_eexderivatives_eobi_fbe_v14_1.related_price.translate(raw)
   local display = eex_eexderivatives_eobi_fbe_v14_1.related_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -2968,6 +3208,9 @@ eex_eexderivatives_eobi_fbe_v14_1.related_price_type = {}
 
 -- Size: Related Price Type
 eex_eexderivatives_eobi_fbe_v14_1.related_price_type.size = 1
+
+-- Parse: Related Price Type
+eex_eexderivatives_eobi_fbe_v14_1.related_price_type.parse = TvbRange.uint
 
 -- Display: Related Price Type
 eex_eexderivatives_eobi_fbe_v14_1.related_price_type.display = function(value)
@@ -2988,7 +3231,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.related_price_type.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.related_price_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.related_price_type.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.related_price_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.related_price_type, range, value, display)
@@ -3001,6 +3244,9 @@ eex_eexderivatives_eobi_fbe_v14_1.related_security_id = {}
 
 -- Size: Related Security Id
 eex_eexderivatives_eobi_fbe_v14_1.related_security_id.size = 8
+
+-- Parse: Related Security Id
+eex_eexderivatives_eobi_fbe_v14_1.related_security_id.parse = TvbRange.le_int64
 
 -- Display: Related Security Id
 eex_eexderivatives_eobi_fbe_v14_1.related_security_id.display = function(value)
@@ -3016,7 +3262,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.related_security_id.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.related_security_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.related_security_id.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.related_security_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.related_security_id, range, value, display)
@@ -3030,11 +3276,14 @@ eex_eexderivatives_eobi_fbe_v14_1.request_time = {}
 -- Size: Request Time
 eex_eexderivatives_eobi_fbe_v14_1.request_time.size = 8
 
+-- Parse: Request Time
+eex_eexderivatives_eobi_fbe_v14_1.request_time.parse = TvbRange.le_uint64
+
 -- Dissect: Request Time
 eex_eexderivatives_eobi_fbe_v14_1.request_time.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.request_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.request_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_eex_eexderivatives_eobi_fbe_v14_1.fields.request_time
@@ -3060,6 +3309,9 @@ eex_eexderivatives_eobi_fbe_v14_1.resting_cxl_qty = {}
 -- Size: Resting Cxl Qty
 eex_eexderivatives_eobi_fbe_v14_1.resting_cxl_qty.size = 8
 
+-- Parse: Resting Cxl Qty
+eex_eexderivatives_eobi_fbe_v14_1.resting_cxl_qty.parse = TvbRange.le_int64
+
 -- Display: Resting Cxl Qty
 eex_eexderivatives_eobi_fbe_v14_1.resting_cxl_qty.display = function(raw, value)
   -- Check null sentinel value
@@ -3084,7 +3336,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.resting_cxl_qty.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.resting_cxl_qty.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = eex_eexderivatives_eobi_fbe_v14_1.resting_cxl_qty.parse(range)
   local value = eex_eexderivatives_eobi_fbe_v14_1.resting_cxl_qty.translate(raw)
   local display = eex_eexderivatives_eobi_fbe_v14_1.resting_cxl_qty.display(raw, value, buffer, offset, packet, parent)
 
@@ -3098,6 +3350,9 @@ eex_eexderivatives_eobi_fbe_v14_1.resting_hidden_qty = {}
 
 -- Size: Resting Hidden Qty
 eex_eexderivatives_eobi_fbe_v14_1.resting_hidden_qty.size = 8
+
+-- Parse: Resting Hidden Qty
+eex_eexderivatives_eobi_fbe_v14_1.resting_hidden_qty.parse = TvbRange.le_int64
 
 -- Display: Resting Hidden Qty
 eex_eexderivatives_eobi_fbe_v14_1.resting_hidden_qty.display = function(raw, value)
@@ -3123,7 +3378,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.resting_hidden_qty.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.resting_hidden_qty.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = eex_eexderivatives_eobi_fbe_v14_1.resting_hidden_qty.parse(range)
   local value = eex_eexderivatives_eobi_fbe_v14_1.resting_hidden_qty.translate(raw)
   local display = eex_eexderivatives_eobi_fbe_v14_1.resting_hidden_qty.display(raw, value, buffer, offset, packet, parent)
 
@@ -3171,6 +3426,9 @@ eex_eexderivatives_eobi_fbe_v14_1.security_id = {}
 -- Size: Security Id
 eex_eexderivatives_eobi_fbe_v14_1.security_id.size = 8
 
+-- Parse: Security Id
+eex_eexderivatives_eobi_fbe_v14_1.security_id.parse = TvbRange.le_int64
+
 -- Display: Security Id
 eex_eexderivatives_eobi_fbe_v14_1.security_id.display = function(value)
   -- Check if field has value
@@ -3185,7 +3443,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.security_id.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.security_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.security_id.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.security_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.security_id, range, value, display)
@@ -3198,6 +3456,9 @@ eex_eexderivatives_eobi_fbe_v14_1.security_mass_status = {}
 
 -- Size: Security Mass Status
 eex_eexderivatives_eobi_fbe_v14_1.security_mass_status.size = 1
+
+-- Parse: Security Mass Status
+eex_eexderivatives_eobi_fbe_v14_1.security_mass_status.parse = TvbRange.uint
 
 -- Display: Security Mass Status
 eex_eexderivatives_eobi_fbe_v14_1.security_mass_status.display = function(value)
@@ -3236,7 +3497,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.security_mass_status.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.security_mass_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.security_mass_status.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.security_mass_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.security_mass_status, range, value, display)
@@ -3249,6 +3510,9 @@ eex_eexderivatives_eobi_fbe_v14_1.security_mass_trading_event = {}
 
 -- Size: Security Mass Trading Event
 eex_eexderivatives_eobi_fbe_v14_1.security_mass_trading_event.size = 1
+
+-- Parse: Security Mass Trading Event
+eex_eexderivatives_eobi_fbe_v14_1.security_mass_trading_event.parse = TvbRange.uint
 
 -- Display: Security Mass Trading Event
 eex_eexderivatives_eobi_fbe_v14_1.security_mass_trading_event.display = function(value)
@@ -3269,7 +3533,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.security_mass_trading_event.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.security_mass_trading_event.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.security_mass_trading_event.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.security_mass_trading_event.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.security_mass_trading_event, range, value, display)
@@ -3282,6 +3546,9 @@ eex_eexderivatives_eobi_fbe_v14_1.security_mass_trading_status = {}
 
 -- Size: Security Mass Trading Status
 eex_eexderivatives_eobi_fbe_v14_1.security_mass_trading_status.size = 1
+
+-- Parse: Security Mass Trading Status
+eex_eexderivatives_eobi_fbe_v14_1.security_mass_trading_status.parse = TvbRange.uint
 
 -- Display: Security Mass Trading Status
 eex_eexderivatives_eobi_fbe_v14_1.security_mass_trading_status.display = function(value)
@@ -3371,7 +3638,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.security_mass_trading_status.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.security_mass_trading_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.security_mass_trading_status.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.security_mass_trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.security_mass_trading_status, range, value, display)
@@ -3384,6 +3651,9 @@ eex_eexderivatives_eobi_fbe_v14_1.security_reference_data_supplement = {}
 
 -- Size: Security Reference Data Supplement
 eex_eexderivatives_eobi_fbe_v14_1.security_reference_data_supplement.size = 4
+
+-- Parse: Security Reference Data Supplement
+eex_eexderivatives_eobi_fbe_v14_1.security_reference_data_supplement.parse = TvbRange.le_uint
 
 -- Display: Security Reference Data Supplement
 eex_eexderivatives_eobi_fbe_v14_1.security_reference_data_supplement.display = function(value)
@@ -3402,7 +3672,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.security_reference_data_supplement.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.security_reference_data_supplement.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.security_reference_data_supplement.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.security_reference_data_supplement.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.security_reference_data_supplement, range, value, display)
@@ -3415,6 +3685,9 @@ eex_eexderivatives_eobi_fbe_v14_1.security_status = {}
 
 -- Size: Security Status
 eex_eexderivatives_eobi_fbe_v14_1.security_status.size = 1
+
+-- Parse: Security Status
+eex_eexderivatives_eobi_fbe_v14_1.security_status.parse = TvbRange.uint
 
 -- Display: Security Status
 eex_eexderivatives_eobi_fbe_v14_1.security_status.display = function(value)
@@ -3453,7 +3726,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.security_status.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.security_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.security_status.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.security_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.security_status, range, value, display)
@@ -3466,6 +3739,9 @@ eex_eexderivatives_eobi_fbe_v14_1.security_sub_type = {}
 
 -- Size: Security Sub Type
 eex_eexderivatives_eobi_fbe_v14_1.security_sub_type.size = 4
+
+-- Parse: Security Sub Type
+eex_eexderivatives_eobi_fbe_v14_1.security_sub_type.parse = TvbRange.le_int
 
 -- Display: Security Sub Type
 eex_eexderivatives_eobi_fbe_v14_1.security_sub_type.display = function(value)
@@ -3481,7 +3757,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.security_sub_type.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.security_sub_type.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.security_sub_type.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.security_sub_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.security_sub_type, range, value, display)
@@ -3494,6 +3770,9 @@ eex_eexderivatives_eobi_fbe_v14_1.security_trading_event = {}
 
 -- Size: Security Trading Event
 eex_eexderivatives_eobi_fbe_v14_1.security_trading_event.size = 1
+
+-- Parse: Security Trading Event
+eex_eexderivatives_eobi_fbe_v14_1.security_trading_event.parse = TvbRange.uint
 
 -- Display: Security Trading Event
 eex_eexderivatives_eobi_fbe_v14_1.security_trading_event.display = function(value)
@@ -3514,7 +3793,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.security_trading_event.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.security_trading_event.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.security_trading_event.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.security_trading_event.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.security_trading_event, range, value, display)
@@ -3527,6 +3806,9 @@ eex_eexderivatives_eobi_fbe_v14_1.security_trading_status = {}
 
 -- Size: Security Trading Status
 eex_eexderivatives_eobi_fbe_v14_1.security_trading_status.size = 1
+
+-- Parse: Security Trading Status
+eex_eexderivatives_eobi_fbe_v14_1.security_trading_status.parse = TvbRange.uint
 
 -- Display: Security Trading Status
 eex_eexderivatives_eobi_fbe_v14_1.security_trading_status.display = function(value)
@@ -3616,7 +3898,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.security_trading_status.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.security_trading_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.security_trading_status.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.security_trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.security_trading_status, range, value, display)
@@ -3629,6 +3911,9 @@ eex_eexderivatives_eobi_fbe_v14_1.security_type = {}
 
 -- Size: Security Type
 eex_eexderivatives_eobi_fbe_v14_1.security_type.size = 1
+
+-- Parse: Security Type
+eex_eexderivatives_eobi_fbe_v14_1.security_type.parse = TvbRange.uint
 
 -- Display: Security Type
 eex_eexderivatives_eobi_fbe_v14_1.security_type.display = function(value)
@@ -3652,7 +3937,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.security_type.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.security_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.security_type.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.security_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.security_type, range, value, display)
@@ -3665,6 +3950,9 @@ eex_eexderivatives_eobi_fbe_v14_1.settl_method = {}
 
 -- Size: Settl Method
 eex_eexderivatives_eobi_fbe_v14_1.settl_method.size = 1
+
+-- Parse: Settl Method
+eex_eexderivatives_eobi_fbe_v14_1.settl_method.parse = TvbRange.uint
 
 -- Display: Settl Method
 eex_eexderivatives_eobi_fbe_v14_1.settl_method.display = function(value)
@@ -3685,7 +3973,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.settl_method.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.settl_method.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.settl_method.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.settl_method.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.settl_method, range, value, display)
@@ -3698,6 +3986,9 @@ eex_eexderivatives_eobi_fbe_v14_1.side = {}
 
 -- Size: Side
 eex_eexderivatives_eobi_fbe_v14_1.side.size = 1
+
+-- Parse: Side
+eex_eexderivatives_eobi_fbe_v14_1.side.parse = TvbRange.uint
 
 -- Display: Side
 eex_eexderivatives_eobi_fbe_v14_1.side.display = function(value)
@@ -3718,7 +4009,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.side.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.side.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.side, range, value, display)
@@ -3731,6 +4022,9 @@ eex_eexderivatives_eobi_fbe_v14_1.sold_out_indicator = {}
 
 -- Size: Sold Out Indicator
 eex_eexderivatives_eobi_fbe_v14_1.sold_out_indicator.size = 1
+
+-- Parse: Sold Out Indicator
+eex_eexderivatives_eobi_fbe_v14_1.sold_out_indicator.parse = TvbRange.uint
 
 -- Display: Sold Out Indicator
 eex_eexderivatives_eobi_fbe_v14_1.sold_out_indicator.display = function(value)
@@ -3748,7 +4042,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.sold_out_indicator.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.sold_out_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.sold_out_indicator.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.sold_out_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.sold_out_indicator, range, value, display)
@@ -3761,6 +4055,9 @@ eex_eexderivatives_eobi_fbe_v14_1.strike_price = {}
 
 -- Size: Strike Price
 eex_eexderivatives_eobi_fbe_v14_1.strike_price.size = 8
+
+-- Parse: Strike Price
+eex_eexderivatives_eobi_fbe_v14_1.strike_price.parse = TvbRange.le_int64
 
 -- Display: Strike Price
 eex_eexderivatives_eobi_fbe_v14_1.strike_price.display = function(raw, value)
@@ -3786,7 +4083,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = eex_eexderivatives_eobi_fbe_v14_1.strike_price.parse(range)
   local value = eex_eexderivatives_eobi_fbe_v14_1.strike_price.translate(raw)
   local display = eex_eexderivatives_eobi_fbe_v14_1.strike_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -3800,6 +4097,9 @@ eex_eexderivatives_eobi_fbe_v14_1.template_id = {}
 
 -- Size: Template Id
 eex_eexderivatives_eobi_fbe_v14_1.template_id.size = 2
+
+-- Parse: Template Id
+eex_eexderivatives_eobi_fbe_v14_1.template_id.parse = TvbRange.le_uint
 
 -- Display: Template Id
 eex_eexderivatives_eobi_fbe_v14_1.template_id.display = function(value)
@@ -3895,7 +4195,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.template_id.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.template_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.template_id.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.template_id, range, value, display)
@@ -3908,6 +4208,9 @@ eex_eexderivatives_eobi_fbe_v14_1.tes_security_mass_status = {}
 
 -- Size: Tes Security Mass Status
 eex_eexderivatives_eobi_fbe_v14_1.tes_security_mass_status.size = 1
+
+-- Parse: Tes Security Mass Status
+eex_eexderivatives_eobi_fbe_v14_1.tes_security_mass_status.parse = TvbRange.uint
 
 -- Display: Tes Security Mass Status
 eex_eexderivatives_eobi_fbe_v14_1.tes_security_mass_status.display = function(value)
@@ -3934,7 +4237,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.tes_security_mass_status.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.tes_security_mass_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.tes_security_mass_status.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.tes_security_mass_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.tes_security_mass_status, range, value, display)
@@ -3947,6 +4250,9 @@ eex_eexderivatives_eobi_fbe_v14_1.tes_security_status = {}
 
 -- Size: Tes Security Status
 eex_eexderivatives_eobi_fbe_v14_1.tes_security_status.size = 1
+
+-- Parse: Tes Security Status
+eex_eexderivatives_eobi_fbe_v14_1.tes_security_status.parse = TvbRange.uint
 
 -- Display: Tes Security Status
 eex_eexderivatives_eobi_fbe_v14_1.tes_security_status.display = function(value)
@@ -3973,7 +4279,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.tes_security_status.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.tes_security_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.tes_security_status.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.tes_security_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.tes_security_status, range, value, display)
@@ -3986,6 +4292,9 @@ eex_eexderivatives_eobi_fbe_v14_1.tes_trad_ses_status = {}
 
 -- Size: Tes Trad Ses Status
 eex_eexderivatives_eobi_fbe_v14_1.tes_trad_ses_status.size = 1
+
+-- Parse: Tes Trad Ses Status
+eex_eexderivatives_eobi_fbe_v14_1.tes_trad_ses_status.parse = TvbRange.uint
 
 -- Display: Tes Trad Ses Status
 eex_eexderivatives_eobi_fbe_v14_1.tes_trad_ses_status.display = function(value)
@@ -4012,7 +4321,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.tes_trad_ses_status.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.tes_trad_ses_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.tes_trad_ses_status.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.tes_trad_ses_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.tes_trad_ses_status, range, value, display)
@@ -4025,6 +4334,9 @@ eex_eexderivatives_eobi_fbe_v14_1.tot_no_orders = {}
 
 -- Size: Tot No Orders
 eex_eexderivatives_eobi_fbe_v14_1.tot_no_orders.size = 2
+
+-- Parse: Tot No Orders
+eex_eexderivatives_eobi_fbe_v14_1.tot_no_orders.parse = TvbRange.le_uint
 
 -- Display: Tot No Orders
 eex_eexderivatives_eobi_fbe_v14_1.tot_no_orders.display = function(value)
@@ -4040,7 +4352,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.tot_no_orders.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.tot_no_orders.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.tot_no_orders.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.tot_no_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.tot_no_orders, range, value, display)
@@ -4053,6 +4365,9 @@ eex_eexderivatives_eobi_fbe_v14_1.trad_ses_status = {}
 
 -- Size: Trad Ses Status
 eex_eexderivatives_eobi_fbe_v14_1.trad_ses_status.size = 1
+
+-- Parse: Trad Ses Status
+eex_eexderivatives_eobi_fbe_v14_1.trad_ses_status.parse = TvbRange.uint
 
 -- Display: Trad Ses Status
 eex_eexderivatives_eobi_fbe_v14_1.trad_ses_status.display = function(value)
@@ -4076,7 +4391,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.trad_ses_status.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.trad_ses_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.trad_ses_status.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.trad_ses_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.trad_ses_status, range, value, display)
@@ -4089,6 +4404,9 @@ eex_eexderivatives_eobi_fbe_v14_1.trade_condition = {}
 
 -- Size: Trade Condition
 eex_eexderivatives_eobi_fbe_v14_1.trade_condition.size = 2
+
+-- Parse: Trade Condition
+eex_eexderivatives_eobi_fbe_v14_1.trade_condition.parse = TvbRange.le_uint
 
 -- Display: Trade Condition
 eex_eexderivatives_eobi_fbe_v14_1.trade_condition.display = function(value)
@@ -4127,7 +4445,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.trade_condition.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.trade_condition.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.trade_condition.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.trade_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.trade_condition, range, value, display)
@@ -4140,6 +4458,9 @@ eex_eexderivatives_eobi_fbe_v14_1.trading_hhi_indicator = {}
 
 -- Size: Trading Hhi Indicator
 eex_eexderivatives_eobi_fbe_v14_1.trading_hhi_indicator.size = 1
+
+-- Parse: Trading Hhi Indicator
+eex_eexderivatives_eobi_fbe_v14_1.trading_hhi_indicator.parse = TvbRange.uint
 
 -- Display: Trading Hhi Indicator
 eex_eexderivatives_eobi_fbe_v14_1.trading_hhi_indicator.display = function(value)
@@ -4155,7 +4476,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.trading_hhi_indicator.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.trading_hhi_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.trading_hhi_indicator.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.trading_hhi_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.trading_hhi_indicator, range, value, display)
@@ -4168,6 +4489,9 @@ eex_eexderivatives_eobi_fbe_v14_1.trading_session_id = {}
 
 -- Size: Trading Session Id
 eex_eexderivatives_eobi_fbe_v14_1.trading_session_id.size = 1
+
+-- Parse: Trading Session Id
+eex_eexderivatives_eobi_fbe_v14_1.trading_session_id.parse = TvbRange.uint
 
 -- Display: Trading Session Id
 eex_eexderivatives_eobi_fbe_v14_1.trading_session_id.display = function(value)
@@ -4197,7 +4521,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.trading_session_id.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.trading_session_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.trading_session_id.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.trading_session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.trading_session_id, range, value, display)
@@ -4210,6 +4534,9 @@ eex_eexderivatives_eobi_fbe_v14_1.trading_session_sub_id = {}
 
 -- Size: Trading Session Sub Id
 eex_eexderivatives_eobi_fbe_v14_1.trading_session_sub_id.size = 1
+
+-- Parse: Trading Session Sub Id
+eex_eexderivatives_eobi_fbe_v14_1.trading_session_sub_id.parse = TvbRange.uint
 
 -- Display: Trading Session Sub Id
 eex_eexderivatives_eobi_fbe_v14_1.trading_session_sub_id.display = function(value)
@@ -4242,7 +4569,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.trading_session_sub_id.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.trading_session_sub_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.trading_session_sub_id.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.trading_session_sub_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.trading_session_sub_id, range, value, display)
@@ -4255,6 +4582,9 @@ eex_eexderivatives_eobi_fbe_v14_1.trading_style = {}
 
 -- Size: Trading Style
 eex_eexderivatives_eobi_fbe_v14_1.trading_style.size = 1
+
+-- Parse: Trading Style
+eex_eexderivatives_eobi_fbe_v14_1.trading_style.parse = TvbRange.uint
 
 -- Display: Trading Style
 eex_eexderivatives_eobi_fbe_v14_1.trading_style.display = function(value)
@@ -4281,7 +4611,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.trading_style.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.trading_style.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.trading_style.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.trading_style.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.trading_style, range, value, display)
@@ -4295,11 +4625,14 @@ eex_eexderivatives_eobi_fbe_v14_1.trans_bkd_time = {}
 -- Size: Trans Bkd Time
 eex_eexderivatives_eobi_fbe_v14_1.trans_bkd_time.size = 8
 
+-- Parse: Trans Bkd Time
+eex_eexderivatives_eobi_fbe_v14_1.trans_bkd_time.parse = TvbRange.le_uint64
+
 -- Dissect: Trans Bkd Time
 eex_eexderivatives_eobi_fbe_v14_1.trans_bkd_time.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.trans_bkd_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.trans_bkd_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_eex_eexderivatives_eobi_fbe_v14_1.fields.trans_bkd_time
@@ -4325,11 +4658,14 @@ eex_eexderivatives_eobi_fbe_v14_1.transact_time = {}
 -- Size: Transact Time
 eex_eexderivatives_eobi_fbe_v14_1.transact_time.size = 8
 
+-- Parse: Transact Time
+eex_eexderivatives_eobi_fbe_v14_1.transact_time.parse = TvbRange.le_uint64
+
 -- Dissect: Transact Time
 eex_eexderivatives_eobi_fbe_v14_1.transact_time.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.transact_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.transact_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_eex_eexderivatives_eobi_fbe_v14_1.fields.transact_time
@@ -4355,6 +4691,9 @@ eex_eexderivatives_eobi_fbe_v14_1.trd_match_id = {}
 -- Size: Trd Match Id
 eex_eexderivatives_eobi_fbe_v14_1.trd_match_id.size = 4
 
+-- Parse: Trd Match Id
+eex_eexderivatives_eobi_fbe_v14_1.trd_match_id.parse = TvbRange.le_uint
+
 -- Display: Trd Match Id
 eex_eexderivatives_eobi_fbe_v14_1.trd_match_id.display = function(value)
   -- Check if field has value
@@ -4369,7 +4708,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.trd_match_id.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.trd_match_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.trd_match_id.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.trd_match_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.trd_match_id, range, value, display)
@@ -4383,11 +4722,14 @@ eex_eexderivatives_eobi_fbe_v14_1.trd_reg_ts_execution_time = {}
 -- Size: Trd Reg Ts Execution Time
 eex_eexderivatives_eobi_fbe_v14_1.trd_reg_ts_execution_time.size = 8
 
+-- Parse: Trd Reg Ts Execution Time
+eex_eexderivatives_eobi_fbe_v14_1.trd_reg_ts_execution_time.parse = TvbRange.le_uint64
+
 -- Dissect: Trd Reg Ts Execution Time
 eex_eexderivatives_eobi_fbe_v14_1.trd_reg_ts_execution_time.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.trd_reg_ts_execution_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.trd_reg_ts_execution_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_eex_eexderivatives_eobi_fbe_v14_1.fields.trd_reg_ts_execution_time
@@ -4413,11 +4755,14 @@ eex_eexderivatives_eobi_fbe_v14_1.trd_reg_ts_prev_time_priority = {}
 -- Size: Trd Reg Ts Prev Time Priority
 eex_eexderivatives_eobi_fbe_v14_1.trd_reg_ts_prev_time_priority.size = 8
 
+-- Parse: Trd Reg Ts Prev Time Priority
+eex_eexderivatives_eobi_fbe_v14_1.trd_reg_ts_prev_time_priority.parse = TvbRange.le_uint64
+
 -- Dissect: Trd Reg Ts Prev Time Priority
 eex_eexderivatives_eobi_fbe_v14_1.trd_reg_ts_prev_time_priority.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.trd_reg_ts_prev_time_priority.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.trd_reg_ts_prev_time_priority.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_eex_eexderivatives_eobi_fbe_v14_1.fields.trd_reg_ts_prev_time_priority
@@ -4443,11 +4788,14 @@ eex_eexderivatives_eobi_fbe_v14_1.trd_reg_ts_time_priority = {}
 -- Size: Trd Reg Ts Time Priority
 eex_eexderivatives_eobi_fbe_v14_1.trd_reg_ts_time_priority.size = 8
 
+-- Parse: Trd Reg Ts Time Priority
+eex_eexderivatives_eobi_fbe_v14_1.trd_reg_ts_time_priority.parse = TvbRange.le_uint64
+
 -- Dissect: Trd Reg Ts Time Priority
 eex_eexderivatives_eobi_fbe_v14_1.trd_reg_ts_time_priority.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.trd_reg_ts_time_priority.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.trd_reg_ts_time_priority.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_eex_eexderivatives_eobi_fbe_v14_1.fields.trd_reg_ts_time_priority
@@ -4472,6 +4820,9 @@ eex_eexderivatives_eobi_fbe_v14_1.trd_type = {}
 
 -- Size: Trd Type
 eex_eexderivatives_eobi_fbe_v14_1.trd_type.size = 2
+
+-- Parse: Trd Type
+eex_eexderivatives_eobi_fbe_v14_1.trd_type.parse = TvbRange.le_uint
 
 -- Display: Trd Type
 eex_eexderivatives_eobi_fbe_v14_1.trd_type.display = function(value)
@@ -4519,7 +4870,7 @@ end
 eex_eexderivatives_eobi_fbe_v14_1.trd_type.dissect = function(buffer, offset, packet, parent)
   local length = eex_eexderivatives_eobi_fbe_v14_1.trd_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = eex_eexderivatives_eobi_fbe_v14_1.trd_type.parse(range)
   local display = eex_eexderivatives_eobi_fbe_v14_1.trd_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eex_eexderivatives_eobi_fbe_v14_1.fields.trd_type, range, value, display)

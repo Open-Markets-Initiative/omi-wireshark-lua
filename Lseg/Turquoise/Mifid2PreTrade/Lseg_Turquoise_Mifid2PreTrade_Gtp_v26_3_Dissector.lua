@@ -116,11 +116,11 @@ omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.message_sequence_number = Pro
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.experts.not_a_number = ProtoExpert.new("omi.lseg.turquoise.mifid2pretrade.gtp.v26.3.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.experts.undecoded = ProtoExpert.new("omi.lseg.turquoise.mifid2pretrade.gtp.v26.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.experts.trailing_bytes = ProtoExpert.new("omi.lseg.turquoise.mifid2pretrade.gtp.v26.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.experts.message_length_too_small = ProtoExpert.new("omi.lseg.turquoise.mifid2pretrade.gtp.v26.3.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
-omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.experts.uncounted = ProtoExpert.new("omi.lseg.turquoise.mifid2pretrade.gtp.v26.3.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
+omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.experts.not_a_number = ProtoExpert.new("lseg.turquoise.mifid2pretrade.gtp.v26.3.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.experts.undecoded = ProtoExpert.new("lseg.turquoise.mifid2pretrade.gtp.v26.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.experts.trailing_bytes = ProtoExpert.new("lseg.turquoise.mifid2pretrade.gtp.v26.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.experts.message_length_too_small = ProtoExpert.new("lseg.turquoise.mifid2pretrade.gtp.v26.3.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.experts.uncounted = ProtoExpert.new("lseg.turquoise.mifid2pretrade.gtp.v26.3.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Lseg Turquoise Mifid2PreTrade Gtp 26.3 Formatting
@@ -364,6 +364,9 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.clearing_type = {}
 -- Size: Clearing Type
 lseg_turquoise_mifid2pretrade_gtp_v26_3.clearing_type.size = 1
 
+-- Parse: Clearing Type
+lseg_turquoise_mifid2pretrade_gtp_v26_3.clearing_type.parse = TvbRange.uint
+
 -- Display: Clearing Type
 lseg_turquoise_mifid2pretrade_gtp_v26_3.clearing_type.labels = {
   [0] = "Clearing Type: Not Cleared (0)",
@@ -378,7 +381,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.clearing_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.clearing_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.clearing_type.parse(range)
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.clearing_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.clearing_type, range, value, display)
@@ -601,6 +604,9 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.exchange_market_size = {}
 -- Size: Exchange Market Size
 lseg_turquoise_mifid2pretrade_gtp_v26_3.exchange_market_size.size = 8
 
+-- Parse: Exchange Market Size
+lseg_turquoise_mifid2pretrade_gtp_v26_3.exchange_market_size.parse = TvbRange.le_uint64
+
 -- Display: Exchange Market Size
 lseg_turquoise_mifid2pretrade_gtp_v26_3.exchange_market_size.display = function(value)
   return "Exchange Market Size: "..value
@@ -610,7 +616,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.exchange_market_size.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.exchange_market_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.exchange_market_size.parse(range)
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.exchange_market_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.exchange_market_size, range, value, display)
@@ -661,6 +667,9 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.fifth_reserved_8 = {}
 -- Size: Fifth Reserved 8
 lseg_turquoise_mifid2pretrade_gtp_v26_3.fifth_reserved_8.size = 8
 
+-- Parse: Fifth Reserved 8
+lseg_turquoise_mifid2pretrade_gtp_v26_3.fifth_reserved_8.parse = TvbRange.bytes
+
 -- Display: Fifth Reserved 8
 lseg_turquoise_mifid2pretrade_gtp_v26_3.fifth_reserved_8.display = function(value)
   return "Fifth Reserved 8: "..value
@@ -670,7 +679,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.fifth_reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.fifth_reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.fifth_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.fifth_reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.fifth_reserved_8, range, range:raw(), display)
@@ -684,6 +693,9 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.first_reserved_1 = {}
 -- Size: First Reserved 1
 lseg_turquoise_mifid2pretrade_gtp_v26_3.first_reserved_1.size = 1
 
+-- Parse: First Reserved 1
+lseg_turquoise_mifid2pretrade_gtp_v26_3.first_reserved_1.parse = TvbRange.bytes
+
 -- Display: First Reserved 1
 lseg_turquoise_mifid2pretrade_gtp_v26_3.first_reserved_1.display = function(value)
   return "First Reserved 1: "..value
@@ -693,7 +705,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.first_reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.first_reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.first_reserved_1.parse(range):tohex(false, " ")
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.first_reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.first_reserved_1, range, range:raw(), display)
@@ -707,6 +719,9 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.fourth_reserved_1 = {}
 -- Size: Fourth Reserved 1
 lseg_turquoise_mifid2pretrade_gtp_v26_3.fourth_reserved_1.size = 1
 
+-- Parse: Fourth Reserved 1
+lseg_turquoise_mifid2pretrade_gtp_v26_3.fourth_reserved_1.parse = TvbRange.bytes
+
 -- Display: Fourth Reserved 1
 lseg_turquoise_mifid2pretrade_gtp_v26_3.fourth_reserved_1.display = function(value)
   return "Fourth Reserved 1: "..value
@@ -716,7 +731,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.fourth_reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.fourth_reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.fourth_reserved_1.parse(range):tohex(false, " ")
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.fourth_reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.fourth_reserved_1, range, range:raw(), display)
@@ -730,6 +745,9 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.fourth_reserved_8 = {}
 -- Size: Fourth Reserved 8
 lseg_turquoise_mifid2pretrade_gtp_v26_3.fourth_reserved_8.size = 8
 
+-- Parse: Fourth Reserved 8
+lseg_turquoise_mifid2pretrade_gtp_v26_3.fourth_reserved_8.parse = TvbRange.bytes
+
 -- Display: Fourth Reserved 8
 lseg_turquoise_mifid2pretrade_gtp_v26_3.fourth_reserved_8.display = function(value)
   return "Fourth Reserved 8: "..value
@@ -739,7 +757,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.fourth_reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.fourth_reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.fourth_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.fourth_reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.fourth_reserved_8, range, range:raw(), display)
@@ -753,6 +771,9 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.instrument = {}
 -- Size: Instrument
 lseg_turquoise_mifid2pretrade_gtp_v26_3.instrument.size = 8
 
+-- Parse: Instrument
+lseg_turquoise_mifid2pretrade_gtp_v26_3.instrument.parse = TvbRange.le_uint64
+
 -- Display: Instrument
 lseg_turquoise_mifid2pretrade_gtp_v26_3.instrument.display = function(value)
   return "Instrument: "..value
@@ -762,7 +783,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.instrument.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.instrument.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.instrument.parse(range)
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.instrument.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.instrument, range, value, display)
@@ -908,6 +929,9 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.length = {}
 -- Size: Length
 lseg_turquoise_mifid2pretrade_gtp_v26_3.length.size = 2
 
+-- Parse: Length
+lseg_turquoise_mifid2pretrade_gtp_v26_3.length.parse = TvbRange.le_uint
+
 -- Display: Length
 lseg_turquoise_mifid2pretrade_gtp_v26_3.length.display = function(value)
   return "Length: "..value
@@ -917,7 +941,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.length.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.length.parse(range)
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.length, range, value, display)
@@ -931,6 +955,9 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.level_identifier = {}
 -- Size: Level Identifier
 lseg_turquoise_mifid2pretrade_gtp_v26_3.level_identifier.size = 1
 
+-- Parse: Level Identifier
+lseg_turquoise_mifid2pretrade_gtp_v26_3.level_identifier.parse = TvbRange.uint
+
 -- Display: Level Identifier
 lseg_turquoise_mifid2pretrade_gtp_v26_3.level_identifier.display = function(value)
   return "Level Identifier: "..value
@@ -940,7 +967,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.level_identifier.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.level_identifier.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.level_identifier.parse(range)
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.level_identifier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.level_identifier, range, value, display)
@@ -1028,6 +1055,9 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.market_data_group = {}
 -- Size: Market Data Group
 lseg_turquoise_mifid2pretrade_gtp_v26_3.market_data_group.size = 1
 
+-- Parse: Market Data Group
+lseg_turquoise_mifid2pretrade_gtp_v26_3.market_data_group.parse = TvbRange.string
+
 -- Display: Market Data Group
 lseg_turquoise_mifid2pretrade_gtp_v26_3.market_data_group.display = function(value)
   return "Market Data Group: "..value
@@ -1037,7 +1067,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.market_data_group.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.market_data_group.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.market_data_group.parse(range)
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.market_data_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.market_data_group, range, value, display)
@@ -1051,6 +1081,9 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.message_count = {}
 -- Size: Message Count
 lseg_turquoise_mifid2pretrade_gtp_v26_3.message_count.size = 1
 
+-- Parse: Message Count
+lseg_turquoise_mifid2pretrade_gtp_v26_3.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 lseg_turquoise_mifid2pretrade_gtp_v26_3.message_count.display = function(value)
   return "Message Count: "..value
@@ -1060,7 +1093,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.message_count.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.message_count.parse(range)
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.message_count, range, value, display)
@@ -1074,6 +1107,9 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.message_length = {}
 -- Size: Message Length
 lseg_turquoise_mifid2pretrade_gtp_v26_3.message_length.size = 2
 
+-- Parse: Message Length
+lseg_turquoise_mifid2pretrade_gtp_v26_3.message_length.parse = TvbRange.le_uint
+
 -- Display: Message Length
 lseg_turquoise_mifid2pretrade_gtp_v26_3.message_length.display = function(value)
   return "Message Length: "..value
@@ -1083,7 +1119,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.message_length.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.message_length.parse(range)
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.message_length, range, value, display)
@@ -1096,6 +1132,9 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.message_type = {}
 
 -- Size: Message Type
 lseg_turquoise_mifid2pretrade_gtp_v26_3.message_type.size = 1
+
+-- Parse: Message Type
+lseg_turquoise_mifid2pretrade_gtp_v26_3.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 lseg_turquoise_mifid2pretrade_gtp_v26_3.message_type.display = function(value)
@@ -1125,7 +1164,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.message_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.message_type.parse(range)
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.message_type, range, value, display)
@@ -1138,6 +1177,9 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.minimum_lot_minimum_execution_size = {}
 
 -- Size: Minimum Lot Minimum Execution Size
 lseg_turquoise_mifid2pretrade_gtp_v26_3.minimum_lot_minimum_execution_size.size = 8
+
+-- Parse: Minimum Lot Minimum Execution Size
+lseg_turquoise_mifid2pretrade_gtp_v26_3.minimum_lot_minimum_execution_size.parse = TvbRange.le_uint64
 
 -- Display: Minimum Lot Minimum Execution Size
 lseg_turquoise_mifid2pretrade_gtp_v26_3.minimum_lot_minimum_execution_size.display = function(value)
@@ -1153,7 +1195,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.minimum_lot_minimum_execution_size.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.minimum_lot_minimum_execution_size.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = lseg_turquoise_mifid2pretrade_gtp_v26_3.minimum_lot_minimum_execution_size.parse(range)
   local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.minimum_lot_minimum_execution_size.translate(raw)
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.minimum_lot_minimum_execution_size.display(value, buffer, offset, packet, parent)
 
@@ -1167,6 +1209,9 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.minimum_peak_size_multiplier = {}
 
 -- Size: Minimum Peak Size Multiplier
 lseg_turquoise_mifid2pretrade_gtp_v26_3.minimum_peak_size_multiplier.size = 8
+
+-- Parse: Minimum Peak Size Multiplier
+lseg_turquoise_mifid2pretrade_gtp_v26_3.minimum_peak_size_multiplier.parse = TvbRange.le_uint64
 
 -- Display: Minimum Peak Size Multiplier
 lseg_turquoise_mifid2pretrade_gtp_v26_3.minimum_peak_size_multiplier.display = function(value)
@@ -1182,7 +1227,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.minimum_peak_size_multiplier.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.minimum_peak_size_multiplier.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = lseg_turquoise_mifid2pretrade_gtp_v26_3.minimum_peak_size_multiplier.parse(range)
   local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.minimum_peak_size_multiplier.translate(raw)
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.minimum_peak_size_multiplier.display(value, buffer, offset, packet, parent)
 
@@ -1274,6 +1319,9 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.order_book_type = {}
 -- Size: Order Book Type
 lseg_turquoise_mifid2pretrade_gtp_v26_3.order_book_type.size = 1
 
+-- Parse: Order Book Type
+lseg_turquoise_mifid2pretrade_gtp_v26_3.order_book_type.parse = TvbRange.uint
+
 -- Display: Order Book Type
 lseg_turquoise_mifid2pretrade_gtp_v26_3.order_book_type.labels = {
   [3] = "Order Book Type: Electronic (3)",
@@ -1287,7 +1335,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.order_book_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.order_book_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.order_book_type.parse(range)
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.order_book_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.order_book_type, range, value, display)
@@ -1564,6 +1612,9 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_1 = {}
 -- Size: Reserved 1
 lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_1.size = 1
 
+-- Parse: Reserved 1
+lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -1573,7 +1624,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_1.parse(range):tohex(false, " ")
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.reserved_1, range, range:raw(), display)
@@ -1587,6 +1638,9 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_12 = {}
 -- Size: Reserved 12
 lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_12.size = 12
 
+-- Parse: Reserved 12
+lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_12.parse = TvbRange.bytes
+
 -- Display: Reserved 12
 lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_12.display = function(value)
   return "Reserved 12: "..value
@@ -1596,7 +1650,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_12.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_12.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_12.parse(range):tohex(false, " ")
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_12.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.reserved_12, range, range:raw(), display)
@@ -1610,6 +1664,9 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_2 = {}
 -- Size: Reserved 2
 lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_2.size = 2
 
+-- Parse: Reserved 2
+lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_2.parse = TvbRange.bytes
+
 -- Display: Reserved 2
 lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_2.display = function(value)
   return "Reserved 2: "..value
@@ -1619,7 +1676,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_2.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_2.parse(range):tohex(false, " ")
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.reserved_2, range, range:raw(), display)
@@ -1633,6 +1690,9 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_4 = {}
 -- Size: Reserved 4
 lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_4.size = 4
 
+-- Parse: Reserved 4
+lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_4.parse = TvbRange.bytes
+
 -- Display: Reserved 4
 lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_4.display = function(value)
   return "Reserved 4: "..value
@@ -1642,7 +1702,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_4.parse(range):tohex(false, " ")
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.reserved_4, range, range:raw(), display)
@@ -1656,6 +1716,9 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_8 = {}
 -- Size: Reserved 8
 lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_8.size = 8
 
+-- Parse: Reserved 8
+lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_8.parse = TvbRange.bytes
+
 -- Display: Reserved 8
 lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_8.display = function(value)
   return "Reserved 8: "..value
@@ -1665,7 +1728,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_8.parse(range):tohex(false, " ")
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.reserved_8, range, range:raw(), display)
@@ -1679,6 +1742,9 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.second_reserved_1 = {}
 -- Size: Second Reserved 1
 lseg_turquoise_mifid2pretrade_gtp_v26_3.second_reserved_1.size = 1
 
+-- Parse: Second Reserved 1
+lseg_turquoise_mifid2pretrade_gtp_v26_3.second_reserved_1.parse = TvbRange.bytes
+
 -- Display: Second Reserved 1
 lseg_turquoise_mifid2pretrade_gtp_v26_3.second_reserved_1.display = function(value)
   return "Second Reserved 1: "..value
@@ -1688,7 +1754,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.second_reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.second_reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.second_reserved_1.parse(range):tohex(false, " ")
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.second_reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.second_reserved_1, range, range:raw(), display)
@@ -1702,6 +1768,9 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.second_reserved_8 = {}
 -- Size: Second Reserved 8
 lseg_turquoise_mifid2pretrade_gtp_v26_3.second_reserved_8.size = 8
 
+-- Parse: Second Reserved 8
+lseg_turquoise_mifid2pretrade_gtp_v26_3.second_reserved_8.parse = TvbRange.bytes
+
 -- Display: Second Reserved 8
 lseg_turquoise_mifid2pretrade_gtp_v26_3.second_reserved_8.display = function(value)
   return "Second Reserved 8: "..value
@@ -1711,7 +1780,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.second_reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.second_reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.second_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.second_reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.second_reserved_8, range, range:raw(), display)
@@ -1787,6 +1856,9 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.security_type = {}
 -- Size: Security Type
 lseg_turquoise_mifid2pretrade_gtp_v26_3.security_type.size = 1
 
+-- Parse: Security Type
+lseg_turquoise_mifid2pretrade_gtp_v26_3.security_type.parse = TvbRange.uint
+
 -- Display: Security Type
 lseg_turquoise_mifid2pretrade_gtp_v26_3.security_type.display = function(value)
   return "Security Type: "..value
@@ -1796,7 +1868,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.security_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.security_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.security_type.parse(range)
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.security_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.security_type, range, value, display)
@@ -1876,6 +1948,9 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.sequence_number = {}
 -- Size: Sequence Number
 lseg_turquoise_mifid2pretrade_gtp_v26_3.sequence_number.size = 4
 
+-- Parse: Sequence Number
+lseg_turquoise_mifid2pretrade_gtp_v26_3.sequence_number.parse = TvbRange.le_uint
+
 -- Display: Sequence Number
 lseg_turquoise_mifid2pretrade_gtp_v26_3.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1885,7 +1960,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.sequence_number.parse(range)
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.sequence_number, range, value, display)
@@ -1898,6 +1973,9 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.session_change_reason = {}
 
 -- Size: Session Change Reason
 lseg_turquoise_mifid2pretrade_gtp_v26_3.session_change_reason.size = 1
+
+-- Parse: Session Change Reason
+lseg_turquoise_mifid2pretrade_gtp_v26_3.session_change_reason.parse = TvbRange.uint
 
 -- Display: Session Change Reason
 lseg_turquoise_mifid2pretrade_gtp_v26_3.session_change_reason.labels = {
@@ -1918,7 +1996,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.session_change_reason.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.session_change_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.session_change_reason.parse(range)
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.session_change_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.session_change_reason, range, value, display)
@@ -1932,6 +2010,9 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.seventh_reserved_8 = {}
 -- Size: Seventh Reserved 8
 lseg_turquoise_mifid2pretrade_gtp_v26_3.seventh_reserved_8.size = 8
 
+-- Parse: Seventh Reserved 8
+lseg_turquoise_mifid2pretrade_gtp_v26_3.seventh_reserved_8.parse = TvbRange.bytes
+
 -- Display: Seventh Reserved 8
 lseg_turquoise_mifid2pretrade_gtp_v26_3.seventh_reserved_8.display = function(value)
   return "Seventh Reserved 8: "..value
@@ -1941,7 +2022,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.seventh_reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.seventh_reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.seventh_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.seventh_reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.seventh_reserved_8, range, range:raw(), display)
@@ -1955,6 +2036,9 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.sixth_reserved_8 = {}
 -- Size: Sixth Reserved 8
 lseg_turquoise_mifid2pretrade_gtp_v26_3.sixth_reserved_8.size = 8
 
+-- Parse: Sixth Reserved 8
+lseg_turquoise_mifid2pretrade_gtp_v26_3.sixth_reserved_8.parse = TvbRange.bytes
+
 -- Display: Sixth Reserved 8
 lseg_turquoise_mifid2pretrade_gtp_v26_3.sixth_reserved_8.display = function(value)
   return "Sixth Reserved 8: "..value
@@ -1964,7 +2048,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.sixth_reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.sixth_reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.sixth_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.sixth_reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.sixth_reserved_8, range, range:raw(), display)
@@ -1977,6 +2061,9 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.source_venue = {}
 
 -- Size: Source Venue
 lseg_turquoise_mifid2pretrade_gtp_v26_3.source_venue.size = 2
+
+-- Parse: Source Venue
+lseg_turquoise_mifid2pretrade_gtp_v26_3.source_venue.parse = TvbRange.le_uint
 
 -- Display: Source Venue
 lseg_turquoise_mifid2pretrade_gtp_v26_3.source_venue.labels = {
@@ -1996,7 +2083,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.source_venue.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.source_venue.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.source_venue.parse(range)
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.source_venue.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.source_venue, range, value, display)
@@ -2101,6 +2188,9 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.third_reserved_1 = {}
 -- Size: Third Reserved 1
 lseg_turquoise_mifid2pretrade_gtp_v26_3.third_reserved_1.size = 1
 
+-- Parse: Third Reserved 1
+lseg_turquoise_mifid2pretrade_gtp_v26_3.third_reserved_1.parse = TvbRange.bytes
+
 -- Display: Third Reserved 1
 lseg_turquoise_mifid2pretrade_gtp_v26_3.third_reserved_1.display = function(value)
   return "Third Reserved 1: "..value
@@ -2110,7 +2200,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.third_reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.third_reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.third_reserved_1.parse(range):tohex(false, " ")
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.third_reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.third_reserved_1, range, range:raw(), display)
@@ -2124,6 +2214,9 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.third_reserved_8 = {}
 -- Size: Third Reserved 8
 lseg_turquoise_mifid2pretrade_gtp_v26_3.third_reserved_8.size = 8
 
+-- Parse: Third Reserved 8
+lseg_turquoise_mifid2pretrade_gtp_v26_3.third_reserved_8.parse = TvbRange.bytes
+
 -- Display: Third Reserved 8
 lseg_turquoise_mifid2pretrade_gtp_v26_3.third_reserved_8.display = function(value)
   return "Third Reserved 8: "..value
@@ -2133,7 +2226,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.third_reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.third_reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.third_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.third_reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.third_reserved_8, range, range:raw(), display)
@@ -2180,11 +2273,14 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.timestamp = {}
 -- Size: Timestamp
 lseg_turquoise_mifid2pretrade_gtp_v26_3.timestamp.size = 8
 
+-- Parse: Timestamp
+lseg_turquoise_mifid2pretrade_gtp_v26_3.timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Timestamp
 lseg_turquoise_mifid2pretrade_gtp_v26_3.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_mifid2pretrade_gtp_v26_3.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.timestamp
@@ -2456,6 +2552,9 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.order_book_update = {}
 -- Size: Order Book Update
 lseg_turquoise_mifid2pretrade_gtp_v26_3.order_book_update.size = 1
 
+-- Parse: Order Book Update
+lseg_turquoise_mifid2pretrade_gtp_v26_3.order_book_update.parse = TvbRange.le_uint
+
 -- Display: Order Book Update
 lseg_turquoise_mifid2pretrade_gtp_v26_3.order_book_update.display = function(range, value, packet, parent)
   local flags = {}
@@ -2482,7 +2581,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.order_book_update.dissect = function(buffer, offset, packet, parent)
   local size = lseg_turquoise_mifid2pretrade_gtp_v26_3.order_book_update.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.order_book_update.parse(range)
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.order_book_update.display(range, value, packet, parent)
   local element = parent:add(omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.order_book_update, range, display)
 
@@ -2719,6 +2818,9 @@ lseg_turquoise_mifid2pretrade_gtp_v26_3.allowed_book_types = {}
 -- Size: Allowed Book Types
 lseg_turquoise_mifid2pretrade_gtp_v26_3.allowed_book_types.size = 1
 
+-- Parse: Allowed Book Types
+lseg_turquoise_mifid2pretrade_gtp_v26_3.allowed_book_types.parse = TvbRange.le_uint
+
 -- Display: Allowed Book Types
 lseg_turquoise_mifid2pretrade_gtp_v26_3.allowed_book_types.display = function(range, value, packet, parent)
   local flags = {}
@@ -2748,7 +2850,7 @@ end
 lseg_turquoise_mifid2pretrade_gtp_v26_3.allowed_book_types.dissect = function(buffer, offset, packet, parent)
   local size = lseg_turquoise_mifid2pretrade_gtp_v26_3.allowed_book_types.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = lseg_turquoise_mifid2pretrade_gtp_v26_3.allowed_book_types.parse(range)
   local display = lseg_turquoise_mifid2pretrade_gtp_v26_3.allowed_book_types.display(range, value, packet, parent)
   local element = parent:add(omi_lseg_turquoise_mifid2pretrade_gtp_v26_3.fields.allowed_book_types, range, display)
 

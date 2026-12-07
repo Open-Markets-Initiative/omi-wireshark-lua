@@ -66,10 +66,10 @@ omi_bmv_bmvmarketdata_product32_intra_v1_1.fields.message_block_index = ProtoFie
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_bmv_bmvmarketdata_product32_intra_v1_1.experts.undecoded = ProtoExpert.new("omi.bmv.bmvmarketdata.product32.intra.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_bmv_bmvmarketdata_product32_intra_v1_1.experts.trailing_bytes = ProtoExpert.new("omi.bmv.bmvmarketdata.product32.intra.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_bmv_bmvmarketdata_product32_intra_v1_1.experts.message_length_too_small = ProtoExpert.new("omi.bmv.bmvmarketdata.product32.intra.v1.1.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
-omi_bmv_bmvmarketdata_product32_intra_v1_1.experts.uncounted = ProtoExpert.new("omi.bmv.bmvmarketdata.product32.intra.v1.1.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
+omi_bmv_bmvmarketdata_product32_intra_v1_1.experts.undecoded = ProtoExpert.new("bmv.bmvmarketdata.product32.intra.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_bmv_bmvmarketdata_product32_intra_v1_1.experts.trailing_bytes = ProtoExpert.new("bmv.bmvmarketdata.product32.intra.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_bmv_bmvmarketdata_product32_intra_v1_1.experts.message_length_too_small = ProtoExpert.new("bmv.bmvmarketdata.product32.intra.v1.1.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_bmv_bmvmarketdata_product32_intra_v1_1.experts.uncounted = ProtoExpert.new("bmv.bmvmarketdata.product32.intra.v1.1.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Bmv BmvMarketData Product32 Intra 1.1 Formatting
@@ -164,11 +164,14 @@ bmv_bmvmarketdata_product32_intra_v1_1.datetime = {}
 -- Size: Datetime
 bmv_bmvmarketdata_product32_intra_v1_1.datetime.size = 8
 
+-- Parse: Datetime
+bmv_bmvmarketdata_product32_intra_v1_1.datetime.parse = TvbRange.int64
+
 -- Dissect: Datetime
 bmv_bmvmarketdata_product32_intra_v1_1.datetime.dissect = function(buffer, offset, packet, parent)
   local length = bmv_bmvmarketdata_product32_intra_v1_1.datetime.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = bmv_bmvmarketdata_product32_intra_v1_1.datetime.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_bmv_bmvmarketdata_product32_intra_v1_1.fields.datetime
@@ -187,6 +190,9 @@ bmv_bmvmarketdata_product32_intra_v1_1.es_basis_points = {}
 -- Size: Es Basis Points
 bmv_bmvmarketdata_product32_intra_v1_1.es_basis_points.size = 4
 
+-- Parse: Es Basis Points
+bmv_bmvmarketdata_product32_intra_v1_1.es_basis_points.parse = TvbRange.int
+
 -- Display: Es Basis Points
 bmv_bmvmarketdata_product32_intra_v1_1.es_basis_points.display = function(value)
   return "Es Basis Points: "..value
@@ -201,7 +207,7 @@ end
 bmv_bmvmarketdata_product32_intra_v1_1.es_basis_points.dissect = function(buffer, offset, packet, parent)
   local length = bmv_bmvmarketdata_product32_intra_v1_1.es_basis_points.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = bmv_bmvmarketdata_product32_intra_v1_1.es_basis_points.parse(range)
   local value = bmv_bmvmarketdata_product32_intra_v1_1.es_basis_points.translate(raw)
   local display = bmv_bmvmarketdata_product32_intra_v1_1.es_basis_points.display(value, buffer, offset, packet, parent)
 
@@ -215,6 +221,9 @@ bmv_bmvmarketdata_product32_intra_v1_1.es_basis_points_ask = {}
 
 -- Size: Es Basis Points Ask
 bmv_bmvmarketdata_product32_intra_v1_1.es_basis_points_ask.size = 4
+
+-- Parse: Es Basis Points Ask
+bmv_bmvmarketdata_product32_intra_v1_1.es_basis_points_ask.parse = TvbRange.int
 
 -- Display: Es Basis Points Ask
 bmv_bmvmarketdata_product32_intra_v1_1.es_basis_points_ask.display = function(value)
@@ -230,7 +239,7 @@ end
 bmv_bmvmarketdata_product32_intra_v1_1.es_basis_points_ask.dissect = function(buffer, offset, packet, parent)
   local length = bmv_bmvmarketdata_product32_intra_v1_1.es_basis_points_ask.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = bmv_bmvmarketdata_product32_intra_v1_1.es_basis_points_ask.parse(range)
   local value = bmv_bmvmarketdata_product32_intra_v1_1.es_basis_points_ask.translate(raw)
   local display = bmv_bmvmarketdata_product32_intra_v1_1.es_basis_points_ask.display(value, buffer, offset, packet, parent)
 
@@ -244,6 +253,9 @@ bmv_bmvmarketdata_product32_intra_v1_1.es_basis_points_bid = {}
 
 -- Size: Es Basis Points Bid
 bmv_bmvmarketdata_product32_intra_v1_1.es_basis_points_bid.size = 4
+
+-- Parse: Es Basis Points Bid
+bmv_bmvmarketdata_product32_intra_v1_1.es_basis_points_bid.parse = TvbRange.int
 
 -- Display: Es Basis Points Bid
 bmv_bmvmarketdata_product32_intra_v1_1.es_basis_points_bid.display = function(value)
@@ -259,7 +271,7 @@ end
 bmv_bmvmarketdata_product32_intra_v1_1.es_basis_points_bid.dissect = function(buffer, offset, packet, parent)
   local length = bmv_bmvmarketdata_product32_intra_v1_1.es_basis_points_bid.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = bmv_bmvmarketdata_product32_intra_v1_1.es_basis_points_bid.parse(range)
   local value = bmv_bmvmarketdata_product32_intra_v1_1.es_basis_points_bid.translate(raw)
   local display = bmv_bmvmarketdata_product32_intra_v1_1.es_basis_points_bid.display(value, buffer, offset, packet, parent)
 
@@ -273,6 +285,9 @@ bmv_bmvmarketdata_product32_intra_v1_1.es_mxn = {}
 
 -- Size: Es Mxn
 bmv_bmvmarketdata_product32_intra_v1_1.es_mxn.size = 4
+
+-- Parse: Es Mxn
+bmv_bmvmarketdata_product32_intra_v1_1.es_mxn.parse = TvbRange.int
 
 -- Display: Es Mxn
 bmv_bmvmarketdata_product32_intra_v1_1.es_mxn.display = function(value)
@@ -288,7 +303,7 @@ end
 bmv_bmvmarketdata_product32_intra_v1_1.es_mxn.dissect = function(buffer, offset, packet, parent)
   local length = bmv_bmvmarketdata_product32_intra_v1_1.es_mxn.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = bmv_bmvmarketdata_product32_intra_v1_1.es_mxn.parse(range)
   local value = bmv_bmvmarketdata_product32_intra_v1_1.es_mxn.translate(raw)
   local display = bmv_bmvmarketdata_product32_intra_v1_1.es_mxn.display(value, buffer, offset, packet, parent)
 
@@ -302,6 +317,9 @@ bmv_bmvmarketdata_product32_intra_v1_1.es_mxn_ask = {}
 
 -- Size: Es Mxn Ask
 bmv_bmvmarketdata_product32_intra_v1_1.es_mxn_ask.size = 4
+
+-- Parse: Es Mxn Ask
+bmv_bmvmarketdata_product32_intra_v1_1.es_mxn_ask.parse = TvbRange.int
 
 -- Display: Es Mxn Ask
 bmv_bmvmarketdata_product32_intra_v1_1.es_mxn_ask.display = function(value)
@@ -317,7 +335,7 @@ end
 bmv_bmvmarketdata_product32_intra_v1_1.es_mxn_ask.dissect = function(buffer, offset, packet, parent)
   local length = bmv_bmvmarketdata_product32_intra_v1_1.es_mxn_ask.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = bmv_bmvmarketdata_product32_intra_v1_1.es_mxn_ask.parse(range)
   local value = bmv_bmvmarketdata_product32_intra_v1_1.es_mxn_ask.translate(raw)
   local display = bmv_bmvmarketdata_product32_intra_v1_1.es_mxn_ask.display(value, buffer, offset, packet, parent)
 
@@ -331,6 +349,9 @@ bmv_bmvmarketdata_product32_intra_v1_1.es_mxn_bid = {}
 
 -- Size: Es Mxn Bid
 bmv_bmvmarketdata_product32_intra_v1_1.es_mxn_bid.size = 4
+
+-- Parse: Es Mxn Bid
+bmv_bmvmarketdata_product32_intra_v1_1.es_mxn_bid.parse = TvbRange.int
 
 -- Display: Es Mxn Bid
 bmv_bmvmarketdata_product32_intra_v1_1.es_mxn_bid.display = function(value)
@@ -346,7 +367,7 @@ end
 bmv_bmvmarketdata_product32_intra_v1_1.es_mxn_bid.dissect = function(buffer, offset, packet, parent)
   local length = bmv_bmvmarketdata_product32_intra_v1_1.es_mxn_bid.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = bmv_bmvmarketdata_product32_intra_v1_1.es_mxn_bid.parse(range)
   local value = bmv_bmvmarketdata_product32_intra_v1_1.es_mxn_bid.translate(raw)
   local display = bmv_bmvmarketdata_product32_intra_v1_1.es_mxn_bid.display(value, buffer, offset, packet, parent)
 
@@ -384,6 +405,9 @@ bmv_bmvmarketdata_product32_intra_v1_1.instrument_number = {}
 -- Size: Instrument Number
 bmv_bmvmarketdata_product32_intra_v1_1.instrument_number.size = 4
 
+-- Parse: Instrument Number
+bmv_bmvmarketdata_product32_intra_v1_1.instrument_number.parse = TvbRange.int
+
 -- Display: Instrument Number
 bmv_bmvmarketdata_product32_intra_v1_1.instrument_number.display = function(value)
   return "Instrument Number: "..value
@@ -393,7 +417,7 @@ end
 bmv_bmvmarketdata_product32_intra_v1_1.instrument_number.dissect = function(buffer, offset, packet, parent)
   local length = bmv_bmvmarketdata_product32_intra_v1_1.instrument_number.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = bmv_bmvmarketdata_product32_intra_v1_1.instrument_number.parse(range)
   local display = bmv_bmvmarketdata_product32_intra_v1_1.instrument_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bmv_bmvmarketdata_product32_intra_v1_1.fields.instrument_number, range, value, display)
@@ -407,6 +431,9 @@ bmv_bmvmarketdata_product32_intra_v1_1.instruments = {}
 -- Size: Instruments
 bmv_bmvmarketdata_product32_intra_v1_1.instruments.size = 2
 
+-- Parse: Instruments
+bmv_bmvmarketdata_product32_intra_v1_1.instruments.parse = TvbRange.int
+
 -- Display: Instruments
 bmv_bmvmarketdata_product32_intra_v1_1.instruments.display = function(value)
   return "Instruments: "..value
@@ -416,7 +443,7 @@ end
 bmv_bmvmarketdata_product32_intra_v1_1.instruments.dissect = function(buffer, offset, packet, parent)
   local length = bmv_bmvmarketdata_product32_intra_v1_1.instruments.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = bmv_bmvmarketdata_product32_intra_v1_1.instruments.parse(range)
   local display = bmv_bmvmarketdata_product32_intra_v1_1.instruments.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bmv_bmvmarketdata_product32_intra_v1_1.fields.instruments, range, value, display)
@@ -430,6 +457,9 @@ bmv_bmvmarketdata_product32_intra_v1_1.length = {}
 -- Size: Length
 bmv_bmvmarketdata_product32_intra_v1_1.length.size = 2
 
+-- Parse: Length
+bmv_bmvmarketdata_product32_intra_v1_1.length.parse = TvbRange.int
+
 -- Display: Length
 bmv_bmvmarketdata_product32_intra_v1_1.length.display = function(value)
   return "Length: "..value
@@ -439,7 +469,7 @@ end
 bmv_bmvmarketdata_product32_intra_v1_1.length.dissect = function(buffer, offset, packet, parent)
   local length = bmv_bmvmarketdata_product32_intra_v1_1.length.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = bmv_bmvmarketdata_product32_intra_v1_1.length.parse(range)
   local display = bmv_bmvmarketdata_product32_intra_v1_1.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bmv_bmvmarketdata_product32_intra_v1_1.fields.length, range, value, display)
@@ -452,6 +482,9 @@ bmv_bmvmarketdata_product32_intra_v1_1.market = {}
 
 -- Size: Market
 bmv_bmvmarketdata_product32_intra_v1_1.market.size = 1
+
+-- Parse: Market
+bmv_bmvmarketdata_product32_intra_v1_1.market.parse = TvbRange.string
 
 -- Display: Market
 bmv_bmvmarketdata_product32_intra_v1_1.market.labels = {
@@ -469,7 +502,7 @@ end
 bmv_bmvmarketdata_product32_intra_v1_1.market.dissect = function(buffer, offset, packet, parent)
   local length = bmv_bmvmarketdata_product32_intra_v1_1.market.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = bmv_bmvmarketdata_product32_intra_v1_1.market.parse(range, ENC_ISO_8859_1)
   local display = bmv_bmvmarketdata_product32_intra_v1_1.market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bmv_bmvmarketdata_product32_intra_v1_1.fields.market, range, value, display)
@@ -482,6 +515,9 @@ bmv_bmvmarketdata_product32_intra_v1_1.market_data_group = {}
 
 -- Size: Market Data Group
 bmv_bmvmarketdata_product32_intra_v1_1.market_data_group.size = 1
+
+-- Parse: Market Data Group
+bmv_bmvmarketdata_product32_intra_v1_1.market_data_group.parse = TvbRange.int
 
 -- Display: Market Data Group
 bmv_bmvmarketdata_product32_intra_v1_1.market_data_group.labels = {
@@ -531,7 +567,7 @@ end
 bmv_bmvmarketdata_product32_intra_v1_1.market_data_group.dissect = function(buffer, offset, packet, parent)
   local length = bmv_bmvmarketdata_product32_intra_v1_1.market_data_group.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = bmv_bmvmarketdata_product32_intra_v1_1.market_data_group.parse(range)
   local display = bmv_bmvmarketdata_product32_intra_v1_1.market_data_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bmv_bmvmarketdata_product32_intra_v1_1.fields.market_data_group, range, value, display)
@@ -545,6 +581,9 @@ bmv_bmvmarketdata_product32_intra_v1_1.message_length = {}
 -- Size: Message Length
 bmv_bmvmarketdata_product32_intra_v1_1.message_length.size = 2
 
+-- Parse: Message Length
+bmv_bmvmarketdata_product32_intra_v1_1.message_length.parse = TvbRange.int
+
 -- Display: Message Length
 bmv_bmvmarketdata_product32_intra_v1_1.message_length.display = function(value)
   return "Message Length: "..value
@@ -554,7 +593,7 @@ end
 bmv_bmvmarketdata_product32_intra_v1_1.message_length.dissect = function(buffer, offset, packet, parent)
   local length = bmv_bmvmarketdata_product32_intra_v1_1.message_length.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = bmv_bmvmarketdata_product32_intra_v1_1.message_length.parse(range)
   local display = bmv_bmvmarketdata_product32_intra_v1_1.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bmv_bmvmarketdata_product32_intra_v1_1.fields.message_length, range, value, display)
@@ -567,6 +606,9 @@ bmv_bmvmarketdata_product32_intra_v1_1.message_type = {}
 
 -- Size: Message Type
 bmv_bmvmarketdata_product32_intra_v1_1.message_type.size = 1
+
+-- Parse: Message Type
+bmv_bmvmarketdata_product32_intra_v1_1.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 bmv_bmvmarketdata_product32_intra_v1_1.message_type.display = function(value)
@@ -590,7 +632,7 @@ end
 bmv_bmvmarketdata_product32_intra_v1_1.message_type.dissect = function(buffer, offset, packet, parent)
   local length = bmv_bmvmarketdata_product32_intra_v1_1.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bmv_bmvmarketdata_product32_intra_v1_1.message_type.parse(range)
   local display = bmv_bmvmarketdata_product32_intra_v1_1.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bmv_bmvmarketdata_product32_intra_v1_1.fields.message_type, range, value, display)
@@ -603,6 +645,9 @@ bmv_bmvmarketdata_product32_intra_v1_1.origin = {}
 
 -- Size: Origin
 bmv_bmvmarketdata_product32_intra_v1_1.origin.size = 1
+
+-- Parse: Origin
+bmv_bmvmarketdata_product32_intra_v1_1.origin.parse = TvbRange.string
 
 -- Display: Origin
 bmv_bmvmarketdata_product32_intra_v1_1.origin.labels = {
@@ -619,7 +664,7 @@ end
 bmv_bmvmarketdata_product32_intra_v1_1.origin.dissect = function(buffer, offset, packet, parent)
   local length = bmv_bmvmarketdata_product32_intra_v1_1.origin.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = bmv_bmvmarketdata_product32_intra_v1_1.origin.parse(range, ENC_ISO_8859_1)
   local display = bmv_bmvmarketdata_product32_intra_v1_1.origin.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bmv_bmvmarketdata_product32_intra_v1_1.fields.origin, range, value, display)
@@ -633,6 +678,9 @@ bmv_bmvmarketdata_product32_intra_v1_1.sector = {}
 -- Size: Sector
 bmv_bmvmarketdata_product32_intra_v1_1.sector.size = 1
 
+-- Parse: Sector
+bmv_bmvmarketdata_product32_intra_v1_1.sector.parse = TvbRange.int
+
 -- Display: Sector
 bmv_bmvmarketdata_product32_intra_v1_1.sector.display = function(value)
   return "Sector: "..value
@@ -642,7 +690,7 @@ end
 bmv_bmvmarketdata_product32_intra_v1_1.sector.dissect = function(buffer, offset, packet, parent)
   local length = bmv_bmvmarketdata_product32_intra_v1_1.sector.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = bmv_bmvmarketdata_product32_intra_v1_1.sector.parse(range)
   local display = bmv_bmvmarketdata_product32_intra_v1_1.sector.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bmv_bmvmarketdata_product32_intra_v1_1.fields.sector, range, value, display)
@@ -656,6 +704,9 @@ bmv_bmvmarketdata_product32_intra_v1_1.sequence_number = {}
 -- Size: Sequence Number
 bmv_bmvmarketdata_product32_intra_v1_1.sequence_number.size = 4
 
+-- Parse: Sequence Number
+bmv_bmvmarketdata_product32_intra_v1_1.sequence_number.parse = TvbRange.int
+
 -- Display: Sequence Number
 bmv_bmvmarketdata_product32_intra_v1_1.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -665,7 +716,7 @@ end
 bmv_bmvmarketdata_product32_intra_v1_1.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = bmv_bmvmarketdata_product32_intra_v1_1.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = bmv_bmvmarketdata_product32_intra_v1_1.sequence_number.parse(range)
   local display = bmv_bmvmarketdata_product32_intra_v1_1.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bmv_bmvmarketdata_product32_intra_v1_1.fields.sequence_number, range, value, display)
@@ -679,6 +730,9 @@ bmv_bmvmarketdata_product32_intra_v1_1.session = {}
 -- Size: Session
 bmv_bmvmarketdata_product32_intra_v1_1.session.size = 1
 
+-- Parse: Session
+bmv_bmvmarketdata_product32_intra_v1_1.session.parse = TvbRange.int
+
 -- Display: Session
 bmv_bmvmarketdata_product32_intra_v1_1.session.display = function(value)
   return "Session: "..value
@@ -688,7 +742,7 @@ end
 bmv_bmvmarketdata_product32_intra_v1_1.session.dissect = function(buffer, offset, packet, parent)
   local length = bmv_bmvmarketdata_product32_intra_v1_1.session.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = bmv_bmvmarketdata_product32_intra_v1_1.session.parse(range)
   local display = bmv_bmvmarketdata_product32_intra_v1_1.session.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bmv_bmvmarketdata_product32_intra_v1_1.fields.session, range, value, display)
@@ -701,6 +755,9 @@ bmv_bmvmarketdata_product32_intra_v1_1.t_best_ask = {}
 
 -- Size: T Best Ask
 bmv_bmvmarketdata_product32_intra_v1_1.t_best_ask.size = 4
+
+-- Parse: T Best Ask
+bmv_bmvmarketdata_product32_intra_v1_1.t_best_ask.parse = TvbRange.int
 
 -- Display: T Best Ask
 bmv_bmvmarketdata_product32_intra_v1_1.t_best_ask.display = function(value)
@@ -716,7 +773,7 @@ end
 bmv_bmvmarketdata_product32_intra_v1_1.t_best_ask.dissect = function(buffer, offset, packet, parent)
   local length = bmv_bmvmarketdata_product32_intra_v1_1.t_best_ask.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = bmv_bmvmarketdata_product32_intra_v1_1.t_best_ask.parse(range)
   local value = bmv_bmvmarketdata_product32_intra_v1_1.t_best_ask.translate(raw)
   local display = bmv_bmvmarketdata_product32_intra_v1_1.t_best_ask.display(value, buffer, offset, packet, parent)
 
@@ -730,6 +787,9 @@ bmv_bmvmarketdata_product32_intra_v1_1.t_best_bid = {}
 
 -- Size: T Best Bid
 bmv_bmvmarketdata_product32_intra_v1_1.t_best_bid.size = 4
+
+-- Parse: T Best Bid
+bmv_bmvmarketdata_product32_intra_v1_1.t_best_bid.parse = TvbRange.int
 
 -- Display: T Best Bid
 bmv_bmvmarketdata_product32_intra_v1_1.t_best_bid.display = function(value)
@@ -745,7 +805,7 @@ end
 bmv_bmvmarketdata_product32_intra_v1_1.t_best_bid.dissect = function(buffer, offset, packet, parent)
   local length = bmv_bmvmarketdata_product32_intra_v1_1.t_best_bid.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = bmv_bmvmarketdata_product32_intra_v1_1.t_best_bid.parse(range)
   local value = bmv_bmvmarketdata_product32_intra_v1_1.t_best_bid.translate(raw)
   local display = bmv_bmvmarketdata_product32_intra_v1_1.t_best_bid.display(value, buffer, offset, packet, parent)
 
@@ -759,6 +819,9 @@ bmv_bmvmarketdata_product32_intra_v1_1.t_tie_best_ask = {}
 
 -- Size: T Tie Best Ask
 bmv_bmvmarketdata_product32_intra_v1_1.t_tie_best_ask.size = 4
+
+-- Parse: T Tie Best Ask
+bmv_bmvmarketdata_product32_intra_v1_1.t_tie_best_ask.parse = TvbRange.int
 
 -- Display: T Tie Best Ask
 bmv_bmvmarketdata_product32_intra_v1_1.t_tie_best_ask.display = function(value)
@@ -774,7 +837,7 @@ end
 bmv_bmvmarketdata_product32_intra_v1_1.t_tie_best_ask.dissect = function(buffer, offset, packet, parent)
   local length = bmv_bmvmarketdata_product32_intra_v1_1.t_tie_best_ask.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = bmv_bmvmarketdata_product32_intra_v1_1.t_tie_best_ask.parse(range)
   local value = bmv_bmvmarketdata_product32_intra_v1_1.t_tie_best_ask.translate(raw)
   local display = bmv_bmvmarketdata_product32_intra_v1_1.t_tie_best_ask.display(value, buffer, offset, packet, parent)
 
@@ -788,6 +851,9 @@ bmv_bmvmarketdata_product32_intra_v1_1.t_tie_best_bid = {}
 
 -- Size: T Tie Best Bid
 bmv_bmvmarketdata_product32_intra_v1_1.t_tie_best_bid.size = 4
+
+-- Parse: T Tie Best Bid
+bmv_bmvmarketdata_product32_intra_v1_1.t_tie_best_bid.parse = TvbRange.int
 
 -- Display: T Tie Best Bid
 bmv_bmvmarketdata_product32_intra_v1_1.t_tie_best_bid.display = function(value)
@@ -803,7 +869,7 @@ end
 bmv_bmvmarketdata_product32_intra_v1_1.t_tie_best_bid.dissect = function(buffer, offset, packet, parent)
   local length = bmv_bmvmarketdata_product32_intra_v1_1.t_tie_best_bid.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = bmv_bmvmarketdata_product32_intra_v1_1.t_tie_best_bid.parse(range)
   local value = bmv_bmvmarketdata_product32_intra_v1_1.t_tie_best_bid.translate(raw)
   local display = bmv_bmvmarketdata_product32_intra_v1_1.t_tie_best_bid.display(value, buffer, offset, packet, parent)
 
@@ -817,6 +883,9 @@ bmv_bmvmarketdata_product32_intra_v1_1.t_without_best_ask = {}
 
 -- Size: T Without Best Ask
 bmv_bmvmarketdata_product32_intra_v1_1.t_without_best_ask.size = 4
+
+-- Parse: T Without Best Ask
+bmv_bmvmarketdata_product32_intra_v1_1.t_without_best_ask.parse = TvbRange.int
 
 -- Display: T Without Best Ask
 bmv_bmvmarketdata_product32_intra_v1_1.t_without_best_ask.display = function(value)
@@ -832,7 +901,7 @@ end
 bmv_bmvmarketdata_product32_intra_v1_1.t_without_best_ask.dissect = function(buffer, offset, packet, parent)
   local length = bmv_bmvmarketdata_product32_intra_v1_1.t_without_best_ask.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = bmv_bmvmarketdata_product32_intra_v1_1.t_without_best_ask.parse(range)
   local value = bmv_bmvmarketdata_product32_intra_v1_1.t_without_best_ask.translate(raw)
   local display = bmv_bmvmarketdata_product32_intra_v1_1.t_without_best_ask.display(value, buffer, offset, packet, parent)
 
@@ -846,6 +915,9 @@ bmv_bmvmarketdata_product32_intra_v1_1.t_without_best_bid = {}
 
 -- Size: T Without Best Bid
 bmv_bmvmarketdata_product32_intra_v1_1.t_without_best_bid.size = 4
+
+-- Parse: T Without Best Bid
+bmv_bmvmarketdata_product32_intra_v1_1.t_without_best_bid.parse = TvbRange.int
 
 -- Display: T Without Best Bid
 bmv_bmvmarketdata_product32_intra_v1_1.t_without_best_bid.display = function(value)
@@ -861,7 +933,7 @@ end
 bmv_bmvmarketdata_product32_intra_v1_1.t_without_best_bid.dissect = function(buffer, offset, packet, parent)
   local length = bmv_bmvmarketdata_product32_intra_v1_1.t_without_best_bid.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = bmv_bmvmarketdata_product32_intra_v1_1.t_without_best_bid.parse(range)
   local value = bmv_bmvmarketdata_product32_intra_v1_1.t_without_best_bid.translate(raw)
   local display = bmv_bmvmarketdata_product32_intra_v1_1.t_without_best_bid.display(value, buffer, offset, packet, parent)
 
@@ -875,6 +947,9 @@ bmv_bmvmarketdata_product32_intra_v1_1.time = {}
 
 -- Size: Time
 bmv_bmvmarketdata_product32_intra_v1_1.time.size = 4
+
+-- Parse: Time
+bmv_bmvmarketdata_product32_intra_v1_1.time.parse = TvbRange.int
 
 -- Display: Time
 bmv_bmvmarketdata_product32_intra_v1_1.time.display = function(value)
@@ -890,7 +965,7 @@ end
 bmv_bmvmarketdata_product32_intra_v1_1.time.dissect = function(buffer, offset, packet, parent)
   local length = bmv_bmvmarketdata_product32_intra_v1_1.time.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = bmv_bmvmarketdata_product32_intra_v1_1.time.parse(range)
   local value = bmv_bmvmarketdata_product32_intra_v1_1.time.translate(raw)
   local display = bmv_bmvmarketdata_product32_intra_v1_1.time.display(value, buffer, offset, packet, parent)
 
@@ -904,6 +979,9 @@ bmv_bmvmarketdata_product32_intra_v1_1.time_best_spread = {}
 
 -- Size: Time Best Spread
 bmv_bmvmarketdata_product32_intra_v1_1.time_best_spread.size = 4
+
+-- Parse: Time Best Spread
+bmv_bmvmarketdata_product32_intra_v1_1.time_best_spread.parse = TvbRange.int
 
 -- Display: Time Best Spread
 bmv_bmvmarketdata_product32_intra_v1_1.time_best_spread.display = function(value)
@@ -919,7 +997,7 @@ end
 bmv_bmvmarketdata_product32_intra_v1_1.time_best_spread.dissect = function(buffer, offset, packet, parent)
   local length = bmv_bmvmarketdata_product32_intra_v1_1.time_best_spread.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = bmv_bmvmarketdata_product32_intra_v1_1.time_best_spread.parse(range)
   local value = bmv_bmvmarketdata_product32_intra_v1_1.time_best_spread.translate(raw)
   local display = bmv_bmvmarketdata_product32_intra_v1_1.time_best_spread.display(value, buffer, offset, packet, parent)
 
@@ -933,6 +1011,9 @@ bmv_bmvmarketdata_product32_intra_v1_1.time_tie_best_spread = {}
 
 -- Size: Time Tie Best Spread
 bmv_bmvmarketdata_product32_intra_v1_1.time_tie_best_spread.size = 4
+
+-- Parse: Time Tie Best Spread
+bmv_bmvmarketdata_product32_intra_v1_1.time_tie_best_spread.parse = TvbRange.int
 
 -- Display: Time Tie Best Spread
 bmv_bmvmarketdata_product32_intra_v1_1.time_tie_best_spread.display = function(value)
@@ -948,7 +1029,7 @@ end
 bmv_bmvmarketdata_product32_intra_v1_1.time_tie_best_spread.dissect = function(buffer, offset, packet, parent)
   local length = bmv_bmvmarketdata_product32_intra_v1_1.time_tie_best_spread.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = bmv_bmvmarketdata_product32_intra_v1_1.time_tie_best_spread.parse(range)
   local value = bmv_bmvmarketdata_product32_intra_v1_1.time_tie_best_spread.translate(raw)
   local display = bmv_bmvmarketdata_product32_intra_v1_1.time_tie_best_spread.display(value, buffer, offset, packet, parent)
 
@@ -962,6 +1043,9 @@ bmv_bmvmarketdata_product32_intra_v1_1.time_without_best_spread = {}
 
 -- Size: Time Without Best Spread
 bmv_bmvmarketdata_product32_intra_v1_1.time_without_best_spread.size = 4
+
+-- Parse: Time Without Best Spread
+bmv_bmvmarketdata_product32_intra_v1_1.time_without_best_spread.parse = TvbRange.int
 
 -- Display: Time Without Best Spread
 bmv_bmvmarketdata_product32_intra_v1_1.time_without_best_spread.display = function(value)
@@ -977,7 +1061,7 @@ end
 bmv_bmvmarketdata_product32_intra_v1_1.time_without_best_spread.dissect = function(buffer, offset, packet, parent)
   local length = bmv_bmvmarketdata_product32_intra_v1_1.time_without_best_spread.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = bmv_bmvmarketdata_product32_intra_v1_1.time_without_best_spread.parse(range)
   local value = bmv_bmvmarketdata_product32_intra_v1_1.time_without_best_spread.translate(raw)
   local display = bmv_bmvmarketdata_product32_intra_v1_1.time_without_best_spread.display(value, buffer, offset, packet, parent)
 
@@ -992,6 +1076,9 @@ bmv_bmvmarketdata_product32_intra_v1_1.total_messages = {}
 -- Size: Total Messages
 bmv_bmvmarketdata_product32_intra_v1_1.total_messages.size = 1
 
+-- Parse: Total Messages
+bmv_bmvmarketdata_product32_intra_v1_1.total_messages.parse = TvbRange.int
+
 -- Display: Total Messages
 bmv_bmvmarketdata_product32_intra_v1_1.total_messages.display = function(value)
   return "Total Messages: "..value
@@ -1001,7 +1088,7 @@ end
 bmv_bmvmarketdata_product32_intra_v1_1.total_messages.dissect = function(buffer, offset, packet, parent)
   local length = bmv_bmvmarketdata_product32_intra_v1_1.total_messages.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = bmv_bmvmarketdata_product32_intra_v1_1.total_messages.parse(range)
   local display = bmv_bmvmarketdata_product32_intra_v1_1.total_messages.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bmv_bmvmarketdata_product32_intra_v1_1.fields.total_messages, range, value, display)

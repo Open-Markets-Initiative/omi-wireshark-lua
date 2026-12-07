@@ -193,9 +193,9 @@ omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.requested_matching_engine
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_miax_pearlequities_expressorders_meo_v2_7_a.experts.undecoded = ProtoExpert.new("omi.miax.pearlequities.expressorders.meo.v2.7.a.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_miax_pearlequities_expressorders_meo_v2_7_a.experts.trailing_bytes = ProtoExpert.new("omi.miax.pearlequities.expressorders.meo.v2.7.a.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_miax_pearlequities_expressorders_meo_v2_7_a.experts.esesm_packet_length_too_small = ProtoExpert.new("omi.miax.pearlequities.expressorders.meo.v2.7.a.esesmpacketlengthtoosmall", "Esesm Packet Length too small to reach the end of its Esesm Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_pearlequities_expressorders_meo_v2_7_a.experts.undecoded = ProtoExpert.new("miax.pearlequities.expressorders.meo.v2.7.a.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_pearlequities_expressorders_meo_v2_7_a.experts.trailing_bytes = ProtoExpert.new("miax.pearlequities.expressorders.meo.v2.7.a.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_miax_pearlequities_expressorders_meo_v2_7_a.experts.esesm_packet_length_too_small = ProtoExpert.new("miax.pearlequities.expressorders.meo.v2.7.a.esesmpacketlengthtoosmall", "Esesm Packet Length too small to reach the end of its Esesm Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Miax PearlEquities ExpressOrders Meo 2.7.a Formatting
@@ -341,6 +341,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.action = {}
 -- Size: Action
 miax_pearlequities_expressorders_meo_v2_7_a.action.size = 1
 
+-- Parse: Action
+miax_pearlequities_expressorders_meo_v2_7_a.action.parse = TvbRange.string
+
 -- Display: Action
 miax_pearlequities_expressorders_meo_v2_7_a.action.labels = {
   ["B"] = "Action: Block Only (B)",
@@ -357,7 +360,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.action.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.action.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.action, range, value, display)
@@ -394,6 +397,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.asp_eligible_orders_cancelled = {}
 -- Size: Asp Eligible Orders Cancelled
 miax_pearlequities_expressorders_meo_v2_7_a.asp_eligible_orders_cancelled.size = 1
 
+-- Parse: Asp Eligible Orders Cancelled
+miax_pearlequities_expressorders_meo_v2_7_a.asp_eligible_orders_cancelled.parse = TvbRange.string
+
 -- Display: Asp Eligible Orders Cancelled
 miax_pearlequities_expressorders_meo_v2_7_a.asp_eligible_orders_cancelled.display = function(value)
   return "Asp Eligible Orders Cancelled: "..value
@@ -403,7 +409,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.asp_eligible_orders_cancelled.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.asp_eligible_orders_cancelled.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.asp_eligible_orders_cancelled.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.asp_eligible_orders_cancelled.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.asp_eligible_orders_cancelled, range, value, display)
@@ -416,6 +422,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.cancel_by_exchange_order_id_status =
 
 -- Size: Cancel By Exchange Order Id Status
 miax_pearlequities_expressorders_meo_v2_7_a.cancel_by_exchange_order_id_status.size = 1
+
+-- Parse: Cancel By Exchange Order Id Status
+miax_pearlequities_expressorders_meo_v2_7_a.cancel_by_exchange_order_id_status.parse = TvbRange.string
 
 -- Display: Cancel By Exchange Order Id Status
 miax_pearlequities_expressorders_meo_v2_7_a.cancel_by_exchange_order_id_status.display = function(value)
@@ -481,7 +490,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.cancel_by_exchange_order_id_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.cancel_by_exchange_order_id_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.cancel_by_exchange_order_id_status.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.cancel_by_exchange_order_id_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.cancel_by_exchange_order_id_status, range, value, display)
@@ -494,6 +503,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.cancel_reason = {}
 
 -- Size: Cancel Reason
 miax_pearlequities_expressorders_meo_v2_7_a.cancel_reason.size = 1
+
+-- Parse: Cancel Reason
+miax_pearlequities_expressorders_meo_v2_7_a.cancel_reason.parse = TvbRange.string
 
 -- Display: Cancel Reason
 miax_pearlequities_expressorders_meo_v2_7_a.cancel_reason.labels = {
@@ -547,7 +559,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.cancel_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.cancel_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.cancel_reason.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.cancel_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.cancel_reason, range, value, display)
@@ -560,6 +572,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.cancel_status = {}
 
 -- Size: Cancel Status
 miax_pearlequities_expressorders_meo_v2_7_a.cancel_status.size = 1
+
+-- Parse: Cancel Status
+miax_pearlequities_expressorders_meo_v2_7_a.cancel_status.parse = TvbRange.string
 
 -- Display: Cancel Status
 miax_pearlequities_expressorders_meo_v2_7_a.cancel_status.display = function(value)
@@ -622,7 +637,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.cancel_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.cancel_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.cancel_status.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.cancel_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.cancel_status, range, value, display)
@@ -635,6 +650,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.capacity = {}
 
 -- Size: Capacity
 miax_pearlequities_expressorders_meo_v2_7_a.capacity.size = 1
+
+-- Parse: Capacity
+miax_pearlequities_expressorders_meo_v2_7_a.capacity.parse = TvbRange.string
 
 -- Display: Capacity
 miax_pearlequities_expressorders_meo_v2_7_a.capacity.labels = {
@@ -651,7 +669,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.capacity.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.capacity.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.capacity.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.capacity, range, value, display)
@@ -789,6 +807,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.correction_number = {}
 -- Size: Correction Number
 miax_pearlequities_expressorders_meo_v2_7_a.correction_number.size = 1
 
+-- Parse: Correction Number
+miax_pearlequities_expressorders_meo_v2_7_a.correction_number.parse = TvbRange.uint
+
 -- Display: Correction Number
 miax_pearlequities_expressorders_meo_v2_7_a.correction_number.display = function(value)
   return "Correction Number: "..value
@@ -798,7 +819,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.correction_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.correction_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.correction_number.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.correction_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.correction_number, range, value, display)
@@ -812,6 +833,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.display_qty = {}
 -- Size: Display Qty
 miax_pearlequities_expressorders_meo_v2_7_a.display_qty.size = 4
 
+-- Parse: Display Qty
+miax_pearlequities_expressorders_meo_v2_7_a.display_qty.parse = TvbRange.le_uint
+
 -- Display: Display Qty
 miax_pearlequities_expressorders_meo_v2_7_a.display_qty.display = function(value)
   return "Display Qty: "..value
@@ -821,7 +845,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.display_qty.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.display_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.display_qty.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.display_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.display_qty, range, value, display)
@@ -835,6 +859,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.display_range_qty = {}
 -- Size: Display Range Qty
 miax_pearlequities_expressorders_meo_v2_7_a.display_range_qty.size = 4
 
+-- Parse: Display Range Qty
+miax_pearlequities_expressorders_meo_v2_7_a.display_range_qty.parse = TvbRange.le_uint
+
 -- Display: Display Range Qty
 miax_pearlequities_expressorders_meo_v2_7_a.display_range_qty.display = function(value)
   return "Display Range Qty: "..value
@@ -844,7 +871,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.display_range_qty.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.display_range_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.display_range_qty.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.display_range_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.display_range_qty, range, value, display)
@@ -858,6 +885,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.end_sequence_number = {}
 -- Size: End Sequence Number
 miax_pearlequities_expressorders_meo_v2_7_a.end_sequence_number.size = 8
 
+-- Parse: End Sequence Number
+miax_pearlequities_expressorders_meo_v2_7_a.end_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: End Sequence Number
 miax_pearlequities_expressorders_meo_v2_7_a.end_sequence_number.display = function(value)
   return "End Sequence Number: "..value
@@ -867,7 +897,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.end_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.end_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.end_sequence_number.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.end_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.end_sequence_number, range, value, display)
@@ -881,6 +911,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.esesm_packet_length = {}
 -- Size: Esesm Packet Length
 miax_pearlequities_expressorders_meo_v2_7_a.esesm_packet_length.size = 2
 
+-- Parse: Esesm Packet Length
+miax_pearlequities_expressorders_meo_v2_7_a.esesm_packet_length.parse = TvbRange.le_uint
+
 -- Display: Esesm Packet Length
 miax_pearlequities_expressorders_meo_v2_7_a.esesm_packet_length.display = function(value)
   return "Esesm Packet Length: "..value
@@ -890,7 +923,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.esesm_packet_length.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.esesm_packet_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.esesm_packet_length.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.esesm_packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.esesm_packet_length, range, value, display)
@@ -903,6 +936,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.esesm_packet_type = {}
 
 -- Size: Esesm Packet Type
 miax_pearlequities_expressorders_meo_v2_7_a.esesm_packet_type.size = 1
+
+-- Parse: Esesm Packet Type
+miax_pearlequities_expressorders_meo_v2_7_a.esesm_packet_type.parse = TvbRange.string
 
 -- Display: Esesm Packet Type
 miax_pearlequities_expressorders_meo_v2_7_a.esesm_packet_type.labels = {
@@ -928,7 +964,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.esesm_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.esesm_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.esesm_packet_type.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.esesm_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.esesm_packet_type, range, value, display)
@@ -965,6 +1001,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.executing_trading_center = {}
 -- Size: Executing Trading Center
 miax_pearlequities_expressorders_meo_v2_7_a.executing_trading_center.size = 1
 
+-- Parse: Executing Trading Center
+miax_pearlequities_expressorders_meo_v2_7_a.executing_trading_center.parse = TvbRange.string
+
 -- Display: Executing Trading Center
 miax_pearlequities_expressorders_meo_v2_7_a.executing_trading_center.labels = {
   ["A"] = "Executing Trading Center: Nyse American (A)",
@@ -995,7 +1034,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.executing_trading_center.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.executing_trading_center.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.executing_trading_center.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.executing_trading_center.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.executing_trading_center, range, value, display)
@@ -1048,6 +1087,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.execution_id = {}
 -- Size: Execution Id
 miax_pearlequities_expressorders_meo_v2_7_a.execution_id.size = 8
 
+-- Parse: Execution Id
+miax_pearlequities_expressorders_meo_v2_7_a.execution_id.parse = TvbRange.le_uint64
+
 -- Display: Execution Id
 miax_pearlequities_expressorders_meo_v2_7_a.execution_id.display = function(value)
   return "Execution Id: "..value
@@ -1057,7 +1099,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.execution_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.execution_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.execution_id.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.execution_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.execution_id, range, value, display)
@@ -1070,6 +1112,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.goodbye_reason = {}
 
 -- Size: Goodbye Reason
 miax_pearlequities_expressorders_meo_v2_7_a.goodbye_reason.size = 1
+
+-- Parse: Goodbye Reason
+miax_pearlequities_expressorders_meo_v2_7_a.goodbye_reason.parse = TvbRange.string
 
 -- Display: Goodbye Reason
 miax_pearlequities_expressorders_meo_v2_7_a.goodbye_reason.labels = {
@@ -1086,7 +1131,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.goodbye_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.goodbye_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.goodbye_reason.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.goodbye_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.goodbye_reason, range, value, display)
@@ -1100,6 +1145,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.highest_sequence_number = {}
 -- Size: Highest Sequence Number
 miax_pearlequities_expressorders_meo_v2_7_a.highest_sequence_number.size = 8
 
+-- Parse: Highest Sequence Number
+miax_pearlequities_expressorders_meo_v2_7_a.highest_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Highest Sequence Number
 miax_pearlequities_expressorders_meo_v2_7_a.highest_sequence_number.display = function(value)
   return "Highest Sequence Number: "..value
@@ -1109,7 +1157,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.highest_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.highest_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.highest_sequence_number.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.highest_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.highest_sequence_number, range, value, display)
@@ -1122,6 +1170,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.last_price = {}
 
 -- Size: Last Price
 miax_pearlequities_expressorders_meo_v2_7_a.last_price.size = 8
+
+-- Parse: Last Price
+miax_pearlequities_expressorders_meo_v2_7_a.last_price.parse = TvbRange.le_uint64
 
 -- Display: Last Price
 miax_pearlequities_expressorders_meo_v2_7_a.last_price.display = function(value)
@@ -1137,7 +1188,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.last_price.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.last_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = miax_pearlequities_expressorders_meo_v2_7_a.last_price.parse(range)
   local value = miax_pearlequities_expressorders_meo_v2_7_a.last_price.translate(raw)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.last_price.display(value, buffer, offset, packet, parent)
 
@@ -1152,6 +1203,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.last_size = {}
 -- Size: Last Size
 miax_pearlequities_expressorders_meo_v2_7_a.last_size.size = 4
 
+-- Parse: Last Size
+miax_pearlequities_expressorders_meo_v2_7_a.last_size.parse = TvbRange.le_uint
+
 -- Display: Last Size
 miax_pearlequities_expressorders_meo_v2_7_a.last_size.display = function(value)
   return "Last Size: "..value
@@ -1161,7 +1215,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.last_size.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.last_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.last_size.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.last_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.last_size, range, value, display)
@@ -1175,6 +1229,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.leaves_qty = {}
 -- Size: Leaves Qty
 miax_pearlequities_expressorders_meo_v2_7_a.leaves_qty.size = 4
 
+-- Parse: Leaves Qty
+miax_pearlequities_expressorders_meo_v2_7_a.leaves_qty.parse = TvbRange.le_uint
+
 -- Display: Leaves Qty
 miax_pearlequities_expressorders_meo_v2_7_a.leaves_qty.display = function(value)
   return "Leaves Qty: "..value
@@ -1184,7 +1241,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.leaves_qty.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.leaves_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.leaves_qty.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.leaves_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.leaves_qty, range, value, display)
@@ -1276,6 +1333,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.login_status = {}
 -- Size: Login Status
 miax_pearlequities_expressorders_meo_v2_7_a.login_status.size = 1
 
+-- Parse: Login Status
+miax_pearlequities_expressorders_meo_v2_7_a.login_status.parse = TvbRange.string
+
 -- Display: Login Status
 miax_pearlequities_expressorders_meo_v2_7_a.login_status.display = function(value)
   if value == " " then
@@ -1313,7 +1373,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.login_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.login_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.login_status.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.login_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.login_status, range, value, display)
@@ -1326,6 +1386,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.logout_reason = {}
 
 -- Size: Logout Reason
 miax_pearlequities_expressorders_meo_v2_7_a.logout_reason.size = 1
+
+-- Parse: Logout Reason
+miax_pearlequities_expressorders_meo_v2_7_a.logout_reason.parse = TvbRange.string
 
 -- Display: Logout Reason
 miax_pearlequities_expressorders_meo_v2_7_a.logout_reason.display = function(value)
@@ -1349,7 +1412,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.logout_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.logout_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.logout_reason.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.logout_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.logout_reason, range, value, display)
@@ -1382,6 +1445,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.lot_size = {}
 -- Size: Lot Size
 miax_pearlequities_expressorders_meo_v2_7_a.lot_size.size = 4
 
+-- Parse: Lot Size
+miax_pearlequities_expressorders_meo_v2_7_a.lot_size.parse = TvbRange.le_uint
+
 -- Display: Lot Size
 miax_pearlequities_expressorders_meo_v2_7_a.lot_size.display = function(value)
   return "Lot Size: "..value
@@ -1391,7 +1457,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.lot_size.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.lot_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.lot_size.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.lot_size, range, value, display)
@@ -1405,6 +1471,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.matching_engine_id = {}
 -- Size: Matching Engine Id
 miax_pearlequities_expressorders_meo_v2_7_a.matching_engine_id.size = 1
 
+-- Parse: Matching Engine Id
+miax_pearlequities_expressorders_meo_v2_7_a.matching_engine_id.parse = TvbRange.uint
+
 -- Display: Matching Engine Id
 miax_pearlequities_expressorders_meo_v2_7_a.matching_engine_id.display = function(value)
   return "Matching Engine Id: "..value
@@ -1414,7 +1483,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.matching_engine_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.matching_engine_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.matching_engine_id.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.matching_engine_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.matching_engine_id, range, value, display)
@@ -1427,6 +1496,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.matching_engine_status = {}
 
 -- Size: Matching Engine Status
 miax_pearlequities_expressorders_meo_v2_7_a.matching_engine_status.size = 1
+
+-- Parse: Matching Engine Status
+miax_pearlequities_expressorders_meo_v2_7_a.matching_engine_status.parse = TvbRange.string
 
 -- Display: Matching Engine Status
 miax_pearlequities_expressorders_meo_v2_7_a.matching_engine_status.display = function(value)
@@ -1474,7 +1546,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.matching_engine_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.matching_engine_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.matching_engine_status.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.matching_engine_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.matching_engine_status, range, value, display)
@@ -1488,11 +1560,14 @@ miax_pearlequities_expressorders_meo_v2_7_a.matching_engine_time = {}
 -- Size: Matching Engine Time
 miax_pearlequities_expressorders_meo_v2_7_a.matching_engine_time.size = 8
 
+-- Parse: Matching Engine Time
+miax_pearlequities_expressorders_meo_v2_7_a.matching_engine_time.parse = TvbRange.le_uint64
+
 -- Dissect: Matching Engine Time
 miax_pearlequities_expressorders_meo_v2_7_a.matching_engine_time.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.matching_engine_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.matching_engine_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.matching_engine_time
@@ -1511,6 +1586,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.max_floor_qty = {}
 -- Size: Max Floor Qty
 miax_pearlequities_expressorders_meo_v2_7_a.max_floor_qty.size = 4
 
+-- Parse: Max Floor Qty
+miax_pearlequities_expressorders_meo_v2_7_a.max_floor_qty.parse = TvbRange.le_uint
+
 -- Display: Max Floor Qty
 miax_pearlequities_expressorders_meo_v2_7_a.max_floor_qty.display = function(value)
   return "Max Floor Qty: "..value
@@ -1520,7 +1598,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.max_floor_qty.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.max_floor_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.max_floor_qty.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.max_floor_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.max_floor_qty, range, value, display)
@@ -1557,6 +1635,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.min_qty = {}
 -- Size: Min Qty
 miax_pearlequities_expressorders_meo_v2_7_a.min_qty.size = 4
 
+-- Parse: Min Qty
+miax_pearlequities_expressorders_meo_v2_7_a.min_qty.parse = TvbRange.le_uint
+
 -- Display: Min Qty
 miax_pearlequities_expressorders_meo_v2_7_a.min_qty.display = function(value)
   return "Min Qty: "..value
@@ -1566,7 +1647,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.min_qty.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.min_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.min_qty.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.min_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.min_qty, range, value, display)
@@ -1579,6 +1660,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.modify_status = {}
 
 -- Size: Modify Status
 miax_pearlequities_expressorders_meo_v2_7_a.modify_status.size = 1
+
+-- Parse: Modify Status
+miax_pearlequities_expressorders_meo_v2_7_a.modify_status.parse = TvbRange.string
 
 -- Display: Modify Status
 miax_pearlequities_expressorders_meo_v2_7_a.modify_status.display = function(value)
@@ -1728,7 +1812,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.modify_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.modify_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.modify_status.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.modify_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.modify_status, range, value, display)
@@ -1765,6 +1849,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.nbbo_indicator = {}
 -- Size: Nbbo Indicator
 miax_pearlequities_expressorders_meo_v2_7_a.nbbo_indicator.size = 1
 
+-- Parse: Nbbo Indicator
+miax_pearlequities_expressorders_meo_v2_7_a.nbbo_indicator.parse = TvbRange.string
+
 -- Display: Nbbo Indicator
 miax_pearlequities_expressorders_meo_v2_7_a.nbbo_indicator.labels = {
   ["Y"] = "Nbbo Indicator: Nbbo Setter (Y)",
@@ -1782,7 +1869,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.nbbo_indicator.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.nbbo_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.nbbo_indicator.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.nbbo_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.nbbo_indicator, range, value, display)
@@ -1796,11 +1883,14 @@ miax_pearlequities_expressorders_meo_v2_7_a.notification_time = {}
 -- Size: Notification Time
 miax_pearlequities_expressorders_meo_v2_7_a.notification_time.size = 8
 
+-- Parse: Notification Time
+miax_pearlequities_expressorders_meo_v2_7_a.notification_time.parse = TvbRange.le_uint64
+
 -- Dissect: Notification Time
 miax_pearlequities_expressorders_meo_v2_7_a.notification_time.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.notification_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.notification_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.notification_time
@@ -1819,6 +1909,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.number_of_matching_engines = {}
 -- Size: Number Of Matching Engines
 miax_pearlequities_expressorders_meo_v2_7_a.number_of_matching_engines.size = 1
 
+-- Parse: Number Of Matching Engines
+miax_pearlequities_expressorders_meo_v2_7_a.number_of_matching_engines.parse = TvbRange.uint
+
 -- Display: Number Of Matching Engines
 miax_pearlequities_expressorders_meo_v2_7_a.number_of_matching_engines.display = function(value)
   return "Number Of Matching Engines: "..value
@@ -1828,7 +1921,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.number_of_matching_engines.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.number_of_matching_engines.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.number_of_matching_engines.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.number_of_matching_engines.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.number_of_matching_engines, range, value, display)
@@ -1842,6 +1935,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.number_of_orders_cancelled = {}
 -- Size: Number Of Orders Cancelled
 miax_pearlequities_expressorders_meo_v2_7_a.number_of_orders_cancelled.size = 1
 
+-- Parse: Number Of Orders Cancelled
+miax_pearlequities_expressorders_meo_v2_7_a.number_of_orders_cancelled.parse = TvbRange.uint
+
 -- Display: Number Of Orders Cancelled
 miax_pearlequities_expressorders_meo_v2_7_a.number_of_orders_cancelled.display = function(value)
   return "Number Of Orders Cancelled: "..value
@@ -1851,7 +1947,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.number_of_orders_cancelled.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.number_of_orders_cancelled.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.number_of_orders_cancelled.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.number_of_orders_cancelled.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.number_of_orders_cancelled, range, value, display)
@@ -1888,11 +1984,14 @@ miax_pearlequities_expressorders_meo_v2_7_a.order_expiry_time = {}
 -- Size: Order Expiry Time
 miax_pearlequities_expressorders_meo_v2_7_a.order_expiry_time.size = 8
 
+-- Parse: Order Expiry Time
+miax_pearlequities_expressorders_meo_v2_7_a.order_expiry_time.parse = TvbRange.le_uint64
+
 -- Dissect: Order Expiry Time
 miax_pearlequities_expressorders_meo_v2_7_a.order_expiry_time.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.order_expiry_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.order_expiry_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.order_expiry_time
@@ -1918,6 +2017,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.order_id = {}
 -- Size: Order Id
 miax_pearlequities_expressorders_meo_v2_7_a.order_id.size = 8
 
+-- Parse: Order Id
+miax_pearlequities_expressorders_meo_v2_7_a.order_id.parse = TvbRange.le_uint64
+
 -- Display: Order Id
 miax_pearlequities_expressorders_meo_v2_7_a.order_id.display = function(value)
   return "Order Id: "..value
@@ -1927,7 +2029,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.order_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.order_id.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.order_id, range, value, display)
@@ -1940,6 +2042,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.order_status = {}
 
 -- Size: Order Status
 miax_pearlequities_expressorders_meo_v2_7_a.order_status.size = 1
+
+-- Parse: Order Status
+miax_pearlequities_expressorders_meo_v2_7_a.order_status.parse = TvbRange.string
 
 -- Display: Order Status
 miax_pearlequities_expressorders_meo_v2_7_a.order_status.display = function(value)
@@ -2155,7 +2260,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.order_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.order_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.order_status.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.order_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.order_status, range, value, display)
@@ -2168,6 +2273,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.order_type = {}
 
 -- Size: Order Type
 miax_pearlequities_expressorders_meo_v2_7_a.order_type.size = 1
+
+-- Parse: Order Type
+miax_pearlequities_expressorders_meo_v2_7_a.order_type.parse = TvbRange.string
 
 -- Display: Order Type
 miax_pearlequities_expressorders_meo_v2_7_a.order_type.labels = {
@@ -2187,7 +2295,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.order_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.order_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.order_type.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.order_type, range, value, display)
@@ -2240,6 +2348,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.original_order_capacity = {}
 -- Size: Original Order Capacity
 miax_pearlequities_expressorders_meo_v2_7_a.original_order_capacity.size = 1
 
+-- Parse: Original Order Capacity
+miax_pearlequities_expressorders_meo_v2_7_a.original_order_capacity.parse = TvbRange.string
+
 -- Display: Original Order Capacity
 miax_pearlequities_expressorders_meo_v2_7_a.original_order_capacity.labels = {
   ["A"] = "Original Order Capacity: Agency (A)",
@@ -2255,7 +2366,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.original_order_capacity.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.original_order_capacity.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.original_order_capacity.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.original_order_capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.original_order_capacity, range, value, display)
@@ -2268,6 +2379,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.peg_offset = {}
 
 -- Size: Peg Offset
 miax_pearlequities_expressorders_meo_v2_7_a.peg_offset.size = 8
+
+-- Parse: Peg Offset
+miax_pearlequities_expressorders_meo_v2_7_a.peg_offset.parse = TvbRange.le_int64
 
 -- Display: Peg Offset
 miax_pearlequities_expressorders_meo_v2_7_a.peg_offset.display = function(value)
@@ -2283,7 +2397,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.peg_offset.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.peg_offset.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = miax_pearlequities_expressorders_meo_v2_7_a.peg_offset.parse(range)
   local value = miax_pearlequities_expressorders_meo_v2_7_a.peg_offset.translate(raw)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.peg_offset.display(value, buffer, offset, packet, parent)
 
@@ -2297,6 +2411,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.pending_cancel_status = {}
 
 -- Size: Pending Cancel Status
 miax_pearlequities_expressorders_meo_v2_7_a.pending_cancel_status.size = 1
+
+-- Parse: Pending Cancel Status
+miax_pearlequities_expressorders_meo_v2_7_a.pending_cancel_status.parse = TvbRange.string
 
 -- Display: Pending Cancel Status
 miax_pearlequities_expressorders_meo_v2_7_a.pending_cancel_status.display = function(value)
@@ -2317,7 +2434,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.pending_cancel_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.pending_cancel_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.pending_cancel_status.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.pending_cancel_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.pending_cancel_status, range, value, display)
@@ -2330,6 +2447,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.pending_modify_status = {}
 
 -- Size: Pending Modify Status
 miax_pearlequities_expressorders_meo_v2_7_a.pending_modify_status.size = 1
+
+-- Parse: Pending Modify Status
+miax_pearlequities_expressorders_meo_v2_7_a.pending_modify_status.parse = TvbRange.string
 
 -- Display: Pending Modify Status
 miax_pearlequities_expressorders_meo_v2_7_a.pending_modify_status.display = function(value)
@@ -2350,7 +2470,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.pending_modify_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.pending_modify_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.pending_modify_status.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.pending_modify_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.pending_modify_status, range, value, display)
@@ -2363,6 +2483,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.pending_reject_reason = {}
 
 -- Size: Pending Reject Reason
 miax_pearlequities_expressorders_meo_v2_7_a.pending_reject_reason.size = 1
+
+-- Parse: Pending Reject Reason
+miax_pearlequities_expressorders_meo_v2_7_a.pending_reject_reason.parse = TvbRange.string
 
 -- Display: Pending Reject Reason
 miax_pearlequities_expressorders_meo_v2_7_a.pending_reject_reason.display = function(value)
@@ -2380,7 +2503,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.pending_reject_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.pending_reject_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.pending_reject_reason.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.pending_reject_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.pending_reject_reason, range, value, display)
@@ -2393,6 +2516,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.price = {}
 
 -- Size: Price
 miax_pearlequities_expressorders_meo_v2_7_a.price.size = 8
+
+-- Parse: Price
+miax_pearlequities_expressorders_meo_v2_7_a.price.parse = TvbRange.le_uint64
 
 -- Display: Price
 miax_pearlequities_expressorders_meo_v2_7_a.price.display = function(value)
@@ -2408,7 +2534,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.price.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = miax_pearlequities_expressorders_meo_v2_7_a.price.parse(range)
   local value = miax_pearlequities_expressorders_meo_v2_7_a.price.translate(raw)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.price.display(value, buffer, offset, packet, parent)
 
@@ -2422,6 +2548,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.price_sliding_and_reprice_frequency 
 
 -- Size: Price Sliding And Reprice Frequency
 miax_pearlequities_expressorders_meo_v2_7_a.price_sliding_and_reprice_frequency.size = 1
+
+-- Parse: Price Sliding And Reprice Frequency
+miax_pearlequities_expressorders_meo_v2_7_a.price_sliding_and_reprice_frequency.parse = TvbRange.string
 
 -- Display: Price Sliding And Reprice Frequency
 miax_pearlequities_expressorders_meo_v2_7_a.price_sliding_and_reprice_frequency.labels = {
@@ -2440,7 +2569,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.price_sliding_and_reprice_frequency.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.price_sliding_and_reprice_frequency.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.price_sliding_and_reprice_frequency.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.price_sliding_and_reprice_frequency.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.price_sliding_and_reprice_frequency, range, value, display)
@@ -2453,6 +2582,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.primary_market_code = {}
 
 -- Size: Primary Market Code
 miax_pearlequities_expressorders_meo_v2_7_a.primary_market_code.size = 1
+
+-- Parse: Primary Market Code
+miax_pearlequities_expressorders_meo_v2_7_a.primary_market_code.parse = TvbRange.string
 
 -- Display: Primary Market Code
 miax_pearlequities_expressorders_meo_v2_7_a.primary_market_code.labels = {
@@ -2484,7 +2616,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.primary_market_code.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.primary_market_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.primary_market_code.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.primary_market_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.primary_market_code, range, value, display)
@@ -2539,6 +2671,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.purge_status = {}
 -- Size: Purge Status
 miax_pearlequities_expressorders_meo_v2_7_a.purge_status.size = 1
 
+-- Parse: Purge Status
+miax_pearlequities_expressorders_meo_v2_7_a.purge_status.parse = TvbRange.string
+
 -- Display: Purge Status
 miax_pearlequities_expressorders_meo_v2_7_a.purge_status.display = function(value)
   if value == " " then
@@ -2582,7 +2717,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.purge_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.purge_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.purge_status.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.purge_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.purge_status, range, value, display)
@@ -2596,6 +2731,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.requested_sequence_number = {}
 -- Size: Requested Sequence Number
 miax_pearlequities_expressorders_meo_v2_7_a.requested_sequence_number.size = 8
 
+-- Parse: Requested Sequence Number
+miax_pearlequities_expressorders_meo_v2_7_a.requested_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Requested Sequence Number
 miax_pearlequities_expressorders_meo_v2_7_a.requested_sequence_number.display = function(value)
   return "Requested Sequence Number: "..value
@@ -2605,7 +2743,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.requested_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.requested_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.requested_sequence_number.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.requested_sequence_number, range, value, display)
@@ -2619,6 +2757,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.requested_trading_session_id = {}
 -- Size: Requested Trading Session Id
 miax_pearlequities_expressorders_meo_v2_7_a.requested_trading_session_id.size = 1
 
+-- Parse: Requested Trading Session Id
+miax_pearlequities_expressorders_meo_v2_7_a.requested_trading_session_id.parse = TvbRange.uint
+
 -- Display: Requested Trading Session Id
 miax_pearlequities_expressorders_meo_v2_7_a.requested_trading_session_id.display = function(value)
   return "Requested Trading Session Id: "..value
@@ -2628,7 +2769,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.requested_trading_session_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.requested_trading_session_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.requested_trading_session_id.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.requested_trading_session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.requested_trading_session_id, range, value, display)
@@ -2642,6 +2783,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.reserved_1 = {}
 -- Size: Reserved 1
 miax_pearlequities_expressorders_meo_v2_7_a.reserved_1.size = 1
 
+-- Parse: Reserved 1
+miax_pearlequities_expressorders_meo_v2_7_a.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 miax_pearlequities_expressorders_meo_v2_7_a.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -2651,7 +2795,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.reserved_1.parse(range):tohex(false, " ")
   local display = miax_pearlequities_expressorders_meo_v2_7_a.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.reserved_1, range, range:raw(), display)
@@ -2665,6 +2809,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.reserved_10 = {}
 -- Size: Reserved 10
 miax_pearlequities_expressorders_meo_v2_7_a.reserved_10.size = 10
 
+-- Parse: Reserved 10
+miax_pearlequities_expressorders_meo_v2_7_a.reserved_10.parse = TvbRange.bytes
+
 -- Display: Reserved 10
 miax_pearlequities_expressorders_meo_v2_7_a.reserved_10.display = function(value)
   return "Reserved 10: "..value
@@ -2674,7 +2821,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.reserved_10.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.reserved_10.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.reserved_10.parse(range):tohex(false, " ")
   local display = miax_pearlequities_expressorders_meo_v2_7_a.reserved_10.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.reserved_10, range, range:raw(), display)
@@ -2688,6 +2835,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.reserved_11 = {}
 -- Size: Reserved 11
 miax_pearlequities_expressorders_meo_v2_7_a.reserved_11.size = 11
 
+-- Parse: Reserved 11
+miax_pearlequities_expressorders_meo_v2_7_a.reserved_11.parse = TvbRange.bytes
+
 -- Display: Reserved 11
 miax_pearlequities_expressorders_meo_v2_7_a.reserved_11.display = function(value)
   return "Reserved 11: "..value
@@ -2697,7 +2847,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.reserved_11.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.reserved_11.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.reserved_11.parse(range):tohex(false, " ")
   local display = miax_pearlequities_expressorders_meo_v2_7_a.reserved_11.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.reserved_11, range, range:raw(), display)
@@ -2711,6 +2861,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.reserved_12 = {}
 -- Size: Reserved 12
 miax_pearlequities_expressorders_meo_v2_7_a.reserved_12.size = 12
 
+-- Parse: Reserved 12
+miax_pearlequities_expressorders_meo_v2_7_a.reserved_12.parse = TvbRange.bytes
+
 -- Display: Reserved 12
 miax_pearlequities_expressorders_meo_v2_7_a.reserved_12.display = function(value)
   return "Reserved 12: "..value
@@ -2720,7 +2873,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.reserved_12.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.reserved_12.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.reserved_12.parse(range):tohex(false, " ")
   local display = miax_pearlequities_expressorders_meo_v2_7_a.reserved_12.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.reserved_12, range, range:raw(), display)
@@ -2734,6 +2887,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.reserved_17 = {}
 -- Size: Reserved 17
 miax_pearlequities_expressorders_meo_v2_7_a.reserved_17.size = 17
 
+-- Parse: Reserved 17
+miax_pearlequities_expressorders_meo_v2_7_a.reserved_17.parse = TvbRange.bytes
+
 -- Display: Reserved 17
 miax_pearlequities_expressorders_meo_v2_7_a.reserved_17.display = function(value)
   return "Reserved 17: "..value
@@ -2743,7 +2899,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.reserved_17.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.reserved_17.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.reserved_17.parse(range):tohex(false, " ")
   local display = miax_pearlequities_expressorders_meo_v2_7_a.reserved_17.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.reserved_17, range, range:raw(), display)
@@ -2757,6 +2913,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.reserved_19 = {}
 -- Size: Reserved 19
 miax_pearlequities_expressorders_meo_v2_7_a.reserved_19.size = 19
 
+-- Parse: Reserved 19
+miax_pearlequities_expressorders_meo_v2_7_a.reserved_19.parse = TvbRange.bytes
+
 -- Display: Reserved 19
 miax_pearlequities_expressorders_meo_v2_7_a.reserved_19.display = function(value)
   return "Reserved 19: "..value
@@ -2766,7 +2925,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.reserved_19.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.reserved_19.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.reserved_19.parse(range):tohex(false, " ")
   local display = miax_pearlequities_expressorders_meo_v2_7_a.reserved_19.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.reserved_19, range, range:raw(), display)
@@ -2780,6 +2939,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.reserved_8 = {}
 -- Size: Reserved 8
 miax_pearlequities_expressorders_meo_v2_7_a.reserved_8.size = 8
 
+-- Parse: Reserved 8
+miax_pearlequities_expressorders_meo_v2_7_a.reserved_8.parse = TvbRange.bytes
+
 -- Display: Reserved 8
 miax_pearlequities_expressorders_meo_v2_7_a.reserved_8.display = function(value)
   return "Reserved 8: "..value
@@ -2789,7 +2951,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.reserved_8.parse(range):tohex(false, " ")
   local display = miax_pearlequities_expressorders_meo_v2_7_a.reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.reserved_8, range, range:raw(), display)
@@ -2803,6 +2965,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.reserved_9 = {}
 -- Size: Reserved 9
 miax_pearlequities_expressorders_meo_v2_7_a.reserved_9.size = 9
 
+-- Parse: Reserved 9
+miax_pearlequities_expressorders_meo_v2_7_a.reserved_9.parse = TvbRange.bytes
+
 -- Display: Reserved 9
 miax_pearlequities_expressorders_meo_v2_7_a.reserved_9.display = function(value)
   return "Reserved 9: "..value
@@ -2812,7 +2977,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.reserved_9.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.reserved_9.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.reserved_9.parse(range):tohex(false, " ")
   local display = miax_pearlequities_expressorders_meo_v2_7_a.reserved_9.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.reserved_9, range, range:raw(), display)
@@ -2825,6 +2990,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.scope = {}
 
 -- Size: Scope
 miax_pearlequities_expressorders_meo_v2_7_a.scope.size = 1
+
+-- Parse: Scope
+miax_pearlequities_expressorders_meo_v2_7_a.scope.parse = TvbRange.string
 
 -- Display: Scope
 miax_pearlequities_expressorders_meo_v2_7_a.scope.labels = {
@@ -2839,7 +3007,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.scope.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.scope.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.scope.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.scope.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.scope, range, value, display)
@@ -2853,6 +3021,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.second_reserved_1 = {}
 -- Size: Second Reserved 1
 miax_pearlequities_expressorders_meo_v2_7_a.second_reserved_1.size = 1
 
+-- Parse: Second Reserved 1
+miax_pearlequities_expressorders_meo_v2_7_a.second_reserved_1.parse = TvbRange.bytes
+
 -- Display: Second Reserved 1
 miax_pearlequities_expressorders_meo_v2_7_a.second_reserved_1.display = function(value)
   return "Second Reserved 1: "..value
@@ -2862,7 +3033,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.second_reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.second_reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.second_reserved_1.parse(range):tohex(false, " ")
   local display = miax_pearlequities_expressorders_meo_v2_7_a.second_reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.second_reserved_1, range, range:raw(), display)
@@ -2876,6 +3047,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.secondary_order_id = {}
 -- Size: Secondary Order Id
 miax_pearlequities_expressorders_meo_v2_7_a.secondary_order_id.size = 8
 
+-- Parse: Secondary Order Id
+miax_pearlequities_expressorders_meo_v2_7_a.secondary_order_id.parse = TvbRange.le_uint64
+
 -- Display: Secondary Order Id
 miax_pearlequities_expressorders_meo_v2_7_a.secondary_order_id.display = function(value)
   return "Secondary Order Id: "..value
@@ -2885,7 +3059,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.secondary_order_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.secondary_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.secondary_order_id.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.secondary_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.secondary_order_id, range, value, display)
@@ -2940,6 +3114,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.sequence_number = {}
 -- Size: Sequence Number
 miax_pearlequities_expressorders_meo_v2_7_a.sequence_number.size = 8
 
+-- Parse: Sequence Number
+miax_pearlequities_expressorders_meo_v2_7_a.sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Sequence Number
 miax_pearlequities_expressorders_meo_v2_7_a.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -2949,7 +3126,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.sequence_number.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.sequence_number, range, value, display)
@@ -2962,6 +3139,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
 miax_pearlequities_expressorders_meo_v2_7_a.sequenced_message_type.size = 2
+
+-- Parse: Sequenced Message Type
+miax_pearlequities_expressorders_meo_v2_7_a.sequenced_message_type.parse = TvbRange.string
 
 -- Display: Sequenced Message Type
 miax_pearlequities_expressorders_meo_v2_7_a.sequenced_message_type.labels = {
@@ -2987,7 +3167,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.sequenced_message_type.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.sequenced_message_type, range, value, display)
@@ -3001,6 +3181,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.session_id = {}
 -- Size: Session Id
 miax_pearlequities_expressorders_meo_v2_7_a.session_id.size = 1
 
+-- Parse: Session Id
+miax_pearlequities_expressorders_meo_v2_7_a.session_id.parse = TvbRange.uint
+
 -- Display: Session Id
 miax_pearlequities_expressorders_meo_v2_7_a.session_id.display = function(value)
   return "Session Id: "..value
@@ -3010,7 +3193,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.session_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.session_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.session_id.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.session_id, range, value, display)
@@ -3024,6 +3207,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.size = {}
 -- Size: Size
 miax_pearlequities_expressorders_meo_v2_7_a.size.size = 4
 
+-- Parse: Size
+miax_pearlequities_expressorders_meo_v2_7_a.size.parse = TvbRange.le_uint
+
 -- Display: Size
 miax_pearlequities_expressorders_meo_v2_7_a.size.display = function(value)
   return "Size: "..value
@@ -3033,7 +3219,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.size.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.size.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.size, range, value, display)
@@ -3047,6 +3233,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.start_sequence_number = {}
 -- Size: Start Sequence Number
 miax_pearlequities_expressorders_meo_v2_7_a.start_sequence_number.size = 8
 
+-- Parse: Start Sequence Number
+miax_pearlequities_expressorders_meo_v2_7_a.start_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Start Sequence Number
 miax_pearlequities_expressorders_meo_v2_7_a.start_sequence_number.display = function(value)
   return "Start Sequence Number: "..value
@@ -3056,7 +3245,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.start_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.start_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.start_sequence_number.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.start_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.start_sequence_number, range, value, display)
@@ -3070,6 +3259,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.symbol_id = {}
 -- Size: Symbol Id
 miax_pearlequities_expressorders_meo_v2_7_a.symbol_id.size = 4
 
+-- Parse: Symbol Id
+miax_pearlequities_expressorders_meo_v2_7_a.symbol_id.parse = TvbRange.le_uint
+
 -- Display: Symbol Id
 miax_pearlequities_expressorders_meo_v2_7_a.symbol_id.display = function(value)
   return "Symbol Id: "..value
@@ -3079,7 +3271,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.symbol_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.symbol_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.symbol_id.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.symbol_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.symbol_id, range, value, display)
@@ -3093,6 +3285,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.symbold_id = {}
 -- Size: Symbold Id
 miax_pearlequities_expressorders_meo_v2_7_a.symbold_id.size = 4
 
+-- Parse: Symbold Id
+miax_pearlequities_expressorders_meo_v2_7_a.symbold_id.parse = TvbRange.le_uint
+
 -- Display: Symbold Id
 miax_pearlequities_expressorders_meo_v2_7_a.symbold_id.display = function(value)
   return "Symbold Id: "..value
@@ -3102,7 +3297,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.symbold_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.symbold_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.symbold_id.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.symbold_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.symbold_id, range, value, display)
@@ -3115,6 +3310,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.system_status = {}
 
 -- Size: System Status
 miax_pearlequities_expressorders_meo_v2_7_a.system_status.size = 1
+
+-- Parse: System Status
+miax_pearlequities_expressorders_meo_v2_7_a.system_status.parse = TvbRange.string
 
 -- Display: System Status
 miax_pearlequities_expressorders_meo_v2_7_a.system_status.labels = {
@@ -3132,7 +3330,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.system_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.system_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.system_status.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.system_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.system_status, range, value, display)
@@ -3145,6 +3343,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.test_security_indicator = {}
 
 -- Size: Test Security Indicator
 miax_pearlequities_expressorders_meo_v2_7_a.test_security_indicator.size = 1
+
+-- Parse: Test Security Indicator
+miax_pearlequities_expressorders_meo_v2_7_a.test_security_indicator.parse = TvbRange.string
 
 -- Display: Test Security Indicator
 miax_pearlequities_expressorders_meo_v2_7_a.test_security_indicator.labels = {
@@ -3160,7 +3361,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.test_security_indicator.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.test_security_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.test_security_indicator.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.test_security_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.test_security_indicator, range, value, display)
@@ -3216,6 +3417,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.time_in_force = {}
 -- Size: Time In Force
 miax_pearlequities_expressorders_meo_v2_7_a.time_in_force.size = 1
 
+-- Parse: Time In Force
+miax_pearlequities_expressorders_meo_v2_7_a.time_in_force.parse = TvbRange.string
+
 -- Display: Time In Force
 miax_pearlequities_expressorders_meo_v2_7_a.time_in_force.labels = {
   ["R"] = "Time In Force: Regular Hours Only (R)",
@@ -3234,7 +3438,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.time_in_force.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.time_in_force.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.time_in_force.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.time_in_force.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.time_in_force, range, value, display)
@@ -3248,6 +3452,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.trade_id = {}
 -- Size: Trade Id
 miax_pearlequities_expressorders_meo_v2_7_a.trade_id.size = 8
 
+-- Parse: Trade Id
+miax_pearlequities_expressorders_meo_v2_7_a.trade_id.parse = TvbRange.le_uint64
+
 -- Display: Trade Id
 miax_pearlequities_expressorders_meo_v2_7_a.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -3257,7 +3464,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.trade_id.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.trade_id, range, value, display)
@@ -3270,6 +3477,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.trade_status = {}
 
 -- Size: Trade Status
 miax_pearlequities_expressorders_meo_v2_7_a.trade_status.size = 1
+
+-- Parse: Trade Status
+miax_pearlequities_expressorders_meo_v2_7_a.trade_status.parse = TvbRange.string
 
 -- Display: Trade Status
 miax_pearlequities_expressorders_meo_v2_7_a.trade_status.labels = {
@@ -3286,7 +3496,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.trade_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.trade_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.trade_status.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.trade_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.trade_status, range, value, display)
@@ -3299,6 +3509,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.trading_collar_dollar_value = {}
 
 -- Size: Trading Collar Dollar Value
 miax_pearlequities_expressorders_meo_v2_7_a.trading_collar_dollar_value.size = 8
+
+-- Parse: Trading Collar Dollar Value
+miax_pearlequities_expressorders_meo_v2_7_a.trading_collar_dollar_value.parse = TvbRange.le_int64
 
 -- Display: Trading Collar Dollar Value
 miax_pearlequities_expressorders_meo_v2_7_a.trading_collar_dollar_value.display = function(value)
@@ -3314,7 +3527,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.trading_collar_dollar_value.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.trading_collar_dollar_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = miax_pearlequities_expressorders_meo_v2_7_a.trading_collar_dollar_value.parse(range)
   local value = miax_pearlequities_expressorders_meo_v2_7_a.trading_collar_dollar_value.translate(raw)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.trading_collar_dollar_value.display(value, buffer, offset, packet, parent)
 
@@ -3329,6 +3542,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.trading_session_id = {}
 -- Size: Trading Session Id
 miax_pearlequities_expressorders_meo_v2_7_a.trading_session_id.size = 1
 
+-- Parse: Trading Session Id
+miax_pearlequities_expressorders_meo_v2_7_a.trading_session_id.parse = TvbRange.uint
+
 -- Display: Trading Session Id
 miax_pearlequities_expressorders_meo_v2_7_a.trading_session_id.display = function(value)
   return "Trading Session Id: "..value
@@ -3338,7 +3554,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.trading_session_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.trading_session_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.trading_session_id.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.trading_session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.trading_session_id, range, value, display)
@@ -3351,6 +3567,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
 miax_pearlequities_expressorders_meo_v2_7_a.unsequenced_message_type.size = 2
+
+-- Parse: Unsequenced Message Type
+miax_pearlequities_expressorders_meo_v2_7_a.unsequenced_message_type.parse = TvbRange.string
 
 -- Display: Unsequenced Message Type
 miax_pearlequities_expressorders_meo_v2_7_a.unsequenced_message_type.labels = {
@@ -3378,7 +3597,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.unsequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.unsequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.unsequenced_message_type.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.unsequenced_message_type, range, value, display)
@@ -3415,6 +3634,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.working_price = {}
 -- Size: Working Price
 miax_pearlequities_expressorders_meo_v2_7_a.working_price.size = 8
 
+-- Parse: Working Price
+miax_pearlequities_expressorders_meo_v2_7_a.working_price.parse = TvbRange.le_uint64
+
 -- Display: Working Price
 miax_pearlequities_expressorders_meo_v2_7_a.working_price.display = function(value)
   return "Working Price: "..value
@@ -3429,7 +3651,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.working_price.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_expressorders_meo_v2_7_a.working_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = miax_pearlequities_expressorders_meo_v2_7_a.working_price.parse(range)
   local value = miax_pearlequities_expressorders_meo_v2_7_a.working_price.translate(raw)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.working_price.display(value, buffer, offset, packet, parent)
 
@@ -4012,6 +4234,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.additional_liquidity_indicator = {}
 -- Size: Additional Liquidity Indicator
 miax_pearlequities_expressorders_meo_v2_7_a.additional_liquidity_indicator.size = 1
 
+-- Parse: Additional Liquidity Indicator
+miax_pearlequities_expressorders_meo_v2_7_a.additional_liquidity_indicator.parse = TvbRange.le_uint
+
 -- Display: Additional Liquidity Indicator
 miax_pearlequities_expressorders_meo_v2_7_a.additional_liquidity_indicator.display = function(range, value, packet, parent)
   local flags = {}
@@ -4036,7 +4261,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.additional_liquidity_indicator.dissect = function(buffer, offset, packet, parent)
   local size = miax_pearlequities_expressorders_meo_v2_7_a.additional_liquidity_indicator.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.additional_liquidity_indicator.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.additional_liquidity_indicator.display(range, value, packet, parent)
   local element = parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.additional_liquidity_indicator, range, display)
 
@@ -4052,6 +4277,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.order_execution_instructions = {}
 
 -- Size: Order Execution Instructions
 miax_pearlequities_expressorders_meo_v2_7_a.order_execution_instructions.size = 2
+
+-- Parse: Order Execution Instructions
+miax_pearlequities_expressorders_meo_v2_7_a.order_execution_instructions.parse = TvbRange.le_uint
 
 -- Display: Order Execution Instructions
 miax_pearlequities_expressorders_meo_v2_7_a.order_execution_instructions.display = function(range, value, packet, parent)
@@ -4079,7 +4307,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.order_execution_instructions.dissect = function(buffer, offset, packet, parent)
   local size = miax_pearlequities_expressorders_meo_v2_7_a.order_execution_instructions.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.order_execution_instructions.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.order_execution_instructions.display(range, value, packet, parent)
   local element = parent:add_le(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.order_execution_instructions, range, display)
 
@@ -4356,6 +4584,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.purge_instructions = {}
 -- Size: Purge Instructions
 miax_pearlequities_expressorders_meo_v2_7_a.purge_instructions.size = 1
 
+-- Parse: Purge Instructions
+miax_pearlequities_expressorders_meo_v2_7_a.purge_instructions.parse = TvbRange.le_uint
+
 -- Display: Purge Instructions
 miax_pearlequities_expressorders_meo_v2_7_a.purge_instructions.display = function(range, value, packet, parent)
   local flags = {}
@@ -4382,7 +4613,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.purge_instructions.dissect = function(buffer, offset, packet, parent)
   local size = miax_pearlequities_expressorders_meo_v2_7_a.purge_instructions.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.purge_instructions.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.purge_instructions.display(range, value, packet, parent)
   local element = parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.purge_instructions, range, display)
 
@@ -5031,6 +5262,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.modify_order_instructions = {}
 -- Size: Modify Order Instructions
 miax_pearlequities_expressorders_meo_v2_7_a.modify_order_instructions.size = 1
 
+-- Parse: Modify Order Instructions
+miax_pearlequities_expressorders_meo_v2_7_a.modify_order_instructions.parse = TvbRange.le_uint
+
 -- Display: Modify Order Instructions
 miax_pearlequities_expressorders_meo_v2_7_a.modify_order_instructions.display = function(range, value, packet, parent)
   local flags = {}
@@ -5060,7 +5294,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.modify_order_instructions.dissect = function(buffer, offset, packet, parent)
   local size = miax_pearlequities_expressorders_meo_v2_7_a.modify_order_instructions.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.modify_order_instructions.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.modify_order_instructions.display(range, value, packet, parent)
   local element = parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.modify_order_instructions, range, display)
 
@@ -5253,6 +5487,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.routing = {}
 -- Size: Routing
 miax_pearlequities_expressorders_meo_v2_7_a.routing.size = 1
 
+-- Parse: Routing
+miax_pearlequities_expressorders_meo_v2_7_a.routing.parse = TvbRange.le_uint
+
 -- Display: Routing
 miax_pearlequities_expressorders_meo_v2_7_a.routing.display = function(range, value, packet, parent)
   local flags = {}
@@ -5279,7 +5516,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.routing.dissect = function(buffer, offset, packet, parent)
   local size = miax_pearlequities_expressorders_meo_v2_7_a.routing.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.routing.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.routing.display(range, value, packet, parent)
   local element = parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.routing, range, display)
 
@@ -5295,6 +5532,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.self_trade_protection = {}
 
 -- Size: Self Trade Protection
 miax_pearlequities_expressorders_meo_v2_7_a.self_trade_protection.size = 1
+
+-- Parse: Self Trade Protection
+miax_pearlequities_expressorders_meo_v2_7_a.self_trade_protection.parse = TvbRange.le_uint
 
 -- Display: Self Trade Protection
 miax_pearlequities_expressorders_meo_v2_7_a.self_trade_protection.display = function(range, value, packet, parent)
@@ -5325,7 +5565,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.self_trade_protection.dissect = function(buffer, offset, packet, parent)
   local size = miax_pearlequities_expressorders_meo_v2_7_a.self_trade_protection.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.self_trade_protection.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.self_trade_protection.display(range, value, packet, parent)
   local element = parent:add(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.self_trade_protection, range, display)
 
@@ -5341,6 +5581,9 @@ miax_pearlequities_expressorders_meo_v2_7_a.new_order_instructions = {}
 
 -- Size: New Order Instructions
 miax_pearlequities_expressorders_meo_v2_7_a.new_order_instructions.size = 2
+
+-- Parse: New Order Instructions
+miax_pearlequities_expressorders_meo_v2_7_a.new_order_instructions.parse = TvbRange.le_uint
 
 -- Display: New Order Instructions
 miax_pearlequities_expressorders_meo_v2_7_a.new_order_instructions.display = function(range, value, packet, parent)
@@ -5426,7 +5669,7 @@ end
 miax_pearlequities_expressorders_meo_v2_7_a.new_order_instructions.dissect = function(buffer, offset, packet, parent)
   local size = miax_pearlequities_expressorders_meo_v2_7_a.new_order_instructions.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = miax_pearlequities_expressorders_meo_v2_7_a.new_order_instructions.parse(range)
   local display = miax_pearlequities_expressorders_meo_v2_7_a.new_order_instructions.display(range, value, packet, parent)
   local element = parent:add_le(omi_miax_pearlequities_expressorders_meo_v2_7_a.fields.new_order_instructions, range, display)
 

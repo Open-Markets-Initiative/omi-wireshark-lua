@@ -169,7 +169,7 @@ omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.partitions_index = Pro
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.experts.checksum_incorrect = ProtoExpert.new("omi.neeq.neeqsecurities.orderentry.bjsebinary.v1.1.checksumincorrect", "Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
+omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.experts.checksum_incorrect = ProtoExpert.new("neeq.neeqsecurities.orderentry.bjsebinary.v1.1.checksumincorrect", "Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Neeq NeeqSecurities OrderEntry BjseBinary 1.1 Formatting
@@ -339,6 +339,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.body_length = {}
 -- Size: Body Length
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.body_length.size = 4
 
+-- Parse: Body Length
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.body_length.parse = TvbRange.uint
+
 -- Display: Body Length
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.body_length.display = function(value)
   return "Body Length: "..value
@@ -348,7 +351,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.body_length.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.body_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.body_length.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.body_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.body_length, range, value, display)
@@ -384,6 +387,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.business_reject_reason = {}
 
 -- Size: Business Reject Reason
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.business_reject_reason.size = 2
+
+-- Parse: Business Reject Reason
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.business_reject_reason.parse = TvbRange.uint
 
 -- Display: Business Reject Reason
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.business_reject_reason.labels = {
@@ -525,7 +531,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.business_reject_reason.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.business_reject_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.business_reject_reason.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.business_reject_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.business_reject_reason, range, value, display)
@@ -585,6 +591,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cash_margin = {}
 -- Size: Cash Margin
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cash_margin.size = 1
 
+-- Parse: Cash Margin
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cash_margin.parse = TvbRange.string
+
 -- Display: Cash Margin
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cash_margin.labels = {
   ["1"] = "Cash Margin: Cash (1)",
@@ -600,7 +609,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cash_margin.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cash_margin.size
   local range = buffer(offset, length)
-  local value = range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cash_margin.parse(range, neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cash_margin.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.cash_margin, range, value, display)
@@ -614,6 +623,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.checksum = {}
 -- Size: Checksum
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.checksum.size = 4
 
+-- Parse: Checksum
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.checksum.parse = TvbRange.uint
+
 -- Display: Checksum
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.checksum.display = function(value)
   return "Checksum: "..value
@@ -623,7 +635,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.checksum.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.checksum.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.checksum.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.checksum.display(value, buffer, offset, packet, parent)
 
   local item = parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.checksum, range, value, display)
@@ -654,6 +666,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cl_ord_id = {}
 -- Size: Cl Ord Id
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cl_ord_id.size = 10
 
+-- Parse: Cl Ord Id
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cl_ord_id.parse = TvbRange.string
+
 -- Display: Cl Ord Id
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cl_ord_id.display = function(value)
   return "Cl Ord Id: "..value
@@ -663,7 +678,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cl_ord_id.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cl_ord_id.size
   local range = buffer(offset, length)
-  local value = range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cl_ord_id.parse(range, neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cl_ord_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.cl_ord_id, range, value, display)
@@ -700,6 +715,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.confirm_id = {}
 -- Size: Confirm Id
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.confirm_id.size = 4
 
+-- Parse: Confirm Id
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.confirm_id.parse = TvbRange.uint
+
 -- Display: Confirm Id
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.confirm_id.display = function(value)
   return "Confirm Id: "..value
@@ -709,7 +727,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.confirm_id.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.confirm_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.confirm_id.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.confirm_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.confirm_id, range, value, display)
@@ -838,6 +856,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cum_qty = {}
 -- Size: Cum Qty
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cum_qty.size = 8
 
+-- Parse: Cum Qty
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cum_qty.parse = TvbRange.int64
+
 -- Display: Cum Qty
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cum_qty.display = function(value)
   return "Cum Qty: "..value
@@ -852,7 +873,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cum_qty.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cum_qty.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cum_qty.parse(range)
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cum_qty.translate(raw)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cum_qty.display(value, buffer, offset, packet, parent)
 
@@ -866,6 +887,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cxl_rej_reason = {}
 
 -- Size: Cxl Rej Reason
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cxl_rej_reason.size = 2
+
+-- Parse: Cxl Rej Reason
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cxl_rej_reason.parse = TvbRange.uint
 
 -- Display: Cxl Rej Reason
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cxl_rej_reason.labels = {
@@ -1007,7 +1031,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cxl_rej_reason.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cxl_rej_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cxl_rej_reason.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.cxl_rej_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.cxl_rej_reason, range, value, display)
@@ -1067,6 +1091,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.exec_type = {}
 -- Size: Exec Type
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.exec_type.size = 1
 
+-- Parse: Exec Type
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.exec_type.parse = TvbRange.string
+
 -- Display: Exec Type
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.exec_type.labels = {
   ["0"] = "Exec Type: New (0)",
@@ -1083,7 +1110,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.exec_type.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.exec_type.size
   local range = buffer(offset, length)
-  local value = range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.exec_type.parse(range, neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.exec_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.exec_type, range, value, display)
@@ -1097,6 +1124,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.expiration_days = {}
 -- Size: Expiration Days
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.expiration_days.size = 2
 
+-- Parse: Expiration Days
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.expiration_days.parse = TvbRange.uint
+
 -- Display: Expiration Days
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.expiration_days.display = function(value)
   return "Expiration Days: "..value
@@ -1106,7 +1136,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.expiration_days.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.expiration_days.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.expiration_days.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.expiration_days.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.expiration_days, range, value, display)
@@ -1119,6 +1149,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.expiration_type = {}
 
 -- Size: Expiration Type
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.expiration_type.size = 1
+
+-- Parse: Expiration Type
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.expiration_type.parse = TvbRange.uint
 
 -- Display: Expiration Type
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.expiration_type.labels = {
@@ -1133,7 +1166,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.expiration_type.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.expiration_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.expiration_type.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.expiration_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.expiration_type, range, value, display)
@@ -1147,6 +1180,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.heart_bt_int = {}
 -- Size: Heart Bt Int
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.heart_bt_int.size = 4
 
+-- Parse: Heart Bt Int
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.heart_bt_int.parse = TvbRange.int
+
 -- Display: Heart Bt Int
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.heart_bt_int.display = function(value)
   return "Heart Bt Int: "..value
@@ -1156,7 +1192,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.heart_bt_int.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.heart_bt_int.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.heart_bt_int.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.heart_bt_int.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.heart_bt_int, range, value, display)
@@ -1169,6 +1205,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.last_px = {}
 
 -- Size: Last Px
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.last_px.size = 8
+
+-- Parse: Last Px
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.last_px.parse = TvbRange.int64
 
 -- Display: Last Px
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.last_px.display = function(value)
@@ -1184,7 +1223,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.last_px.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.last_px.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.last_px.parse(range)
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.last_px.translate(raw)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.last_px.display(value, buffer, offset, packet, parent)
 
@@ -1198,6 +1237,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.last_qty = {}
 
 -- Size: Last Qty
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.last_qty.size = 8
+
+-- Parse: Last Qty
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.last_qty.parse = TvbRange.int64
 
 -- Display: Last Qty
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.last_qty.display = function(value)
@@ -1213,7 +1255,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.last_qty.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.last_qty.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.last_qty.parse(range)
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.last_qty.translate(raw)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.last_qty.display(value, buffer, offset, packet, parent)
 
@@ -1227,6 +1269,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.leaves_qty = {}
 
 -- Size: Leaves Qty
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.leaves_qty.size = 8
+
+-- Parse: Leaves Qty
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.leaves_qty.parse = TvbRange.int64
 
 -- Display: Leaves Qty
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.leaves_qty.display = function(value)
@@ -1242,7 +1287,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.leaves_qty.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.leaves_qty.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.leaves_qty.parse(range)
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.leaves_qty.translate(raw)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.leaves_qty.display(value, buffer, offset, packet, parent)
 
@@ -1303,6 +1348,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.maturity_date = {}
 -- Size: Maturity Date
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.maturity_date.size = 4
 
+-- Parse: Maturity Date
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.maturity_date.parse = TvbRange.uint
+
 -- Display: Maturity Date
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.maturity_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -1315,7 +1363,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.maturity_date.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.maturity_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.maturity_date.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.maturity_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.maturity_date, range, value, display)
@@ -1329,6 +1377,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.max_price_levels = {}
 -- Size: Max Price Levels
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.max_price_levels.size = 2
 
+-- Parse: Max Price Levels
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.max_price_levels.parse = TvbRange.uint
+
 -- Display: Max Price Levels
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.max_price_levels.display = function(value)
   return "Max Price Levels: "..value
@@ -1338,7 +1389,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.max_price_levels.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.max_price_levels.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.max_price_levels.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.max_price_levels.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.max_price_levels, range, value, display)
@@ -1398,6 +1449,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.min_qty = {}
 -- Size: Min Qty
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.min_qty.size = 8
 
+-- Parse: Min Qty
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.min_qty.parse = TvbRange.int64
+
 -- Display: Min Qty
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.min_qty.display = function(value)
   return "Min Qty: "..value
@@ -1412,7 +1466,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.min_qty.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.min_qty.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.min_qty.parse(range)
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.min_qty.translate(raw)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.min_qty.display(value, buffer, offset, packet, parent)
 
@@ -1426,6 +1480,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.msg_type = {}
 
 -- Size: Msg Type
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.msg_type.size = 4
+
+-- Parse: Msg Type
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.msg_type.parse = TvbRange.uint
 
 -- Display: Msg Type
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.msg_type.labels = {
@@ -1484,7 +1541,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.msg_type.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.msg_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.msg_type.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.msg_type, range, value, display)
@@ -1498,6 +1555,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.no_partitions = {}
 -- Size: No Partitions
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.no_partitions.size = 4
 
+-- Parse: No Partitions
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.no_partitions.parse = TvbRange.uint
+
 -- Display: No Partitions
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.no_partitions.display = function(value)
   return "No Partitions: "..value
@@ -1507,7 +1567,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.no_partitions.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.no_partitions.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.no_partitions.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.no_partitions.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.no_partitions, range, value, display)
@@ -1520,6 +1580,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_rej_reason = {}
 
 -- Size: Ord Rej Reason
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_rej_reason.size = 2
+
+-- Parse: Ord Rej Reason
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_rej_reason.parse = TvbRange.uint
 
 -- Display: Ord Rej Reason
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_rej_reason.labels = {
@@ -1661,7 +1724,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_rej_reason.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_rej_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_rej_reason.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_rej_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.ord_rej_reason, range, value, display)
@@ -1674,6 +1737,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_status = {}
 
 -- Size: Ord Status
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_status.size = 1
+
+-- Parse: Ord Status
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_status.parse = TvbRange.string
 
 -- Display: Ord Status
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_status.labels = {
@@ -1692,7 +1758,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_status.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_status.size
   local range = buffer(offset, length)
-  local value = range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_status.parse(range, neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.ord_status, range, value, display)
@@ -1705,6 +1771,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_type = {}
 
 -- Size: Ord Type
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_type.size = 1
+
+-- Parse: Ord Type
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_type.parse = TvbRange.string
 
 -- Display: Ord Type
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_type.labels = {
@@ -1721,7 +1790,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_type.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_type.size
   local range = buffer(offset, length)
-  local value = range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_type.parse(range, neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ord_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.ord_type, range, value, display)
@@ -1758,6 +1827,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.order_qty = {}
 -- Size: Order Qty
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.order_qty.size = 8
 
+-- Parse: Order Qty
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.order_qty.parse = TvbRange.int64
+
 -- Display: Order Qty
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.order_qty.display = function(value)
   return "Order Qty: "..value
@@ -1772,7 +1844,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.order_qty.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.order_qty.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.order_qty.parse(range)
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.order_qty.translate(raw)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.order_qty.display(value, buffer, offset, packet, parent)
 
@@ -1810,6 +1882,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.orig_cl_ord_id = {}
 -- Size: Orig Cl Ord Id
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.orig_cl_ord_id.size = 10
 
+-- Parse: Orig Cl Ord Id
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.orig_cl_ord_id.parse = TvbRange.string
+
 -- Display: Orig Cl Ord Id
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.orig_cl_ord_id.display = function(value)
   return "Orig Cl Ord Id: "..value
@@ -1819,7 +1894,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.orig_cl_ord_id.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.orig_cl_ord_id.size
   local range = buffer(offset, length)
-  local value = range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.orig_cl_ord_id.parse(range, neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.orig_cl_ord_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.orig_cl_ord_id, range, value, display)
@@ -1832,6 +1907,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.owner_type = {}
 
 -- Size: Owner Type
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.owner_type.size = 2
+
+-- Parse: Owner Type
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.owner_type.parse = TvbRange.uint
 
 -- Display: Owner Type
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.owner_type.labels = {
@@ -1852,7 +1930,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.owner_type.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.owner_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.owner_type.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.owner_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.owner_type, range, value, display)
@@ -1866,6 +1944,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.partition_no = {}
 -- Size: Partition No
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.partition_no.size = 4
 
+-- Parse: Partition No
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.partition_no.parse = TvbRange.int
+
 -- Display: Partition No
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.partition_no.display = function(value)
   return "Partition No: "..value
@@ -1875,7 +1956,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.partition_no.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.partition_no.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.partition_no.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.partition_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.partition_no, range, value, display)
@@ -1935,6 +2016,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_id = {}
 -- Size: Platform Id
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_id.size = 2
 
+-- Parse: Platform Id
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_id.parse = TvbRange.uint
+
 -- Display: Platform Id
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_id.labels = {
   [2] = "Platform Id: Fixed Income Platform (2)",
@@ -1948,7 +2032,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_id.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_id.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.platform_id, range, value, display)
@@ -1961,6 +2045,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_state = {}
 
 -- Size: Platform State
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_state.size = 2
+
+-- Parse: Platform State
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_state.parse = TvbRange.uint
 
 -- Display: Platform State
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_state.labels = {
@@ -1978,7 +2065,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_state.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_state.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_state.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.platform_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.platform_state, range, value, display)
@@ -1991,6 +2078,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.price = {}
 
 -- Size: Price
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.price.size = 8
+
+-- Parse: Price
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.price.parse = TvbRange.int64
 
 -- Display: Price
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.price.display = function(value)
@@ -2006,7 +2096,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.price.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.price.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.price.parse(range)
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.price.translate(raw)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.price.display(value, buffer, offset, packet, parent)
 
@@ -2021,6 +2111,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ref_msg_type = {}
 -- Size: Ref Msg Type
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ref_msg_type.size = 4
 
+-- Parse: Ref Msg Type
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ref_msg_type.parse = TvbRange.uint
+
 -- Display: Ref Msg Type
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ref_msg_type.display = function(value)
   return "Ref Msg Type: "..value
@@ -2030,7 +2123,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ref_msg_type.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ref_msg_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ref_msg_type.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ref_msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.ref_msg_type, range, value, display)
@@ -2044,6 +2137,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ref_seq_num = {}
 -- Size: Ref Seq Num
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ref_seq_num.size = 8
 
+-- Parse: Ref Seq Num
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ref_seq_num.parse = TvbRange.int64
+
 -- Display: Ref Seq Num
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ref_seq_num.display = function(value)
   return "Ref Seq Num: "..value
@@ -2053,7 +2149,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ref_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ref_seq_num.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ref_seq_num.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.ref_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.ref_seq_num, range, value, display)
@@ -2090,6 +2186,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.report_index = {}
 -- Size: Report Index
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.report_index.size = 8
 
+-- Parse: Report Index
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.report_index.parse = TvbRange.int64
+
 -- Display: Report Index
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.report_index.display = function(value)
   return "Report Index: "..value
@@ -2099,7 +2198,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.report_index.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.report_index.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.report_index.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.report_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.report_index, range, value, display)
@@ -2209,6 +2308,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.session_status = {}
 -- Size: Session Status
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.session_status.size = 4
 
+-- Parse: Session Status
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.session_status.parse = TvbRange.int
+
 -- Display: Session Status
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.session_status.labels = {
   [0] = "Session Status: Session Active (0)",
@@ -2234,7 +2336,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.session_status.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.session_status.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.session_status.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.session_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.session_status, range, value, display)
@@ -2247,6 +2349,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.settl_period = {}
 
 -- Size: Settl Period
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.settl_period.size = 1
+
+-- Parse: Settl Period
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.settl_period.parse = TvbRange.string
 
 -- Display: Settl Period
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.settl_period.labels = {
@@ -2264,7 +2369,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.settl_period.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.settl_period.size
   local range = buffer(offset, length)
-  local value = range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.settl_period.parse(range, neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.settl_period.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.settl_period, range, value, display)
@@ -2277,6 +2382,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.settl_type = {}
 
 -- Size: Settl Type
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.settl_type.size = 1
+
+-- Parse: Settl Type
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.settl_type.parse = TvbRange.string
 
 -- Display: Settl Type
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.settl_type.labels = {
@@ -2292,7 +2400,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.settl_type.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.settl_type.size
   local range = buffer(offset, length)
-  local value = range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.settl_type.parse(range, neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.settl_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.settl_type, range, value, display)
@@ -2336,6 +2444,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.side = {}
 -- Size: Side
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.side.size = 1
 
+-- Parse: Side
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.side.parse = TvbRange.string
+
 -- Display: Side
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.side.labels = {
   ["1"] = "Side: Buy (1)",
@@ -2354,7 +2465,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.side.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.side.size
   local range = buffer(offset, length)
-  local value = range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.side.parse(range, neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.side, range, value, display)
@@ -2367,6 +2478,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.stop_px = {}
 
 -- Size: Stop Px
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.stop_px.size = 8
+
+-- Parse: Stop Px
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.stop_px.parse = TvbRange.int64
 
 -- Display: Stop Px
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.stop_px.display = function(value)
@@ -2382,7 +2496,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.stop_px.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.stop_px.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.stop_px.parse(range)
   local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.stop_px.translate(raw)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.stop_px.display(value, buffer, offset, packet, parent)
 
@@ -2466,6 +2580,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.time_in_force = {}
 -- Size: Time In Force
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.time_in_force.size = 1
 
+-- Parse: Time In Force
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.time_in_force.parse = TvbRange.string
+
 -- Display: Time In Force
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.time_in_force.labels = {
   ["0"] = "Time In Force: Day (0)",
@@ -2480,7 +2597,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.time_in_force.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.time_in_force.size
   local range = buffer(offset, length)
-  local value = range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.time_in_force.parse(range, neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.time_in_force.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.time_in_force, range, value, display)
@@ -2494,11 +2611,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_end_time = {}
 -- Size: Trad Ses End Time
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_end_time.size = 8
 
+-- Parse: Trad Ses End Time
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_end_time.parse = TvbRange.int64
+
 -- Dissect: Trad Ses End Time
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_end_time.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_end_time.size
   local range = buffer(offset, length)
-  local packed = range:int64()
+  local packed = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_end_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trad_ses_end_time_utc
@@ -2540,11 +2660,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_start_time = {}
 -- Size: Trad Ses Start Time
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_start_time.size = 8
 
+-- Parse: Trad Ses Start Time
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_start_time.parse = TvbRange.int64
+
 -- Dissect: Trad Ses Start Time
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_start_time.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_start_time.size
   local range = buffer(offset, length)
-  local packed = range:int64()
+  local packed = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_start_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trad_ses_start_time_utc
@@ -2586,6 +2709,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_status = {}
 -- Size: Trad Ses Status
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_status.size = 2
 
+-- Parse: Trad Ses Status
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_status.parse = TvbRange.uint
+
 -- Display: Trad Ses Status
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_status.display = function(value)
   return "Trad Ses Status: "..value
@@ -2595,7 +2721,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_status.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_status.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trad_ses_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trad_ses_status, range, value, display)
@@ -2608,6 +2734,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_handling_instr = {}
 
 -- Size: Trade Handling Instr
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_handling_instr.size = 1
+
+-- Parse: Trade Handling Instr
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_handling_instr.parse = TvbRange.string
 
 -- Display: Trade Handling Instr
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_handling_instr.labels = {
@@ -2626,7 +2755,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_handling_instr.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_handling_instr.size
   local range = buffer(offset, length)
-  local value = range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_handling_instr.parse(range, neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_handling_instr.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trade_handling_instr, range, value, display)
@@ -2663,6 +2792,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_id = {}
 -- Size: Trade Report Id
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_id.size = 10
 
+-- Parse: Trade Report Id
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_id.parse = TvbRange.string
+
 -- Display: Trade Report Id
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_id.display = function(value)
   return "Trade Report Id: "..value
@@ -2672,7 +2804,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_id.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_id.size
   local range = buffer(offset, length)
-  local value = range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_id.parse(range, neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trade_report_id, range, value, display)
@@ -2686,6 +2818,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_ref_id = {}
 -- Size: Trade Report Ref Id
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_ref_id.size = 10
 
+-- Parse: Trade Report Ref Id
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_ref_id.parse = TvbRange.string
+
 -- Display: Trade Report Ref Id
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_ref_id.display = function(value)
   return "Trade Report Ref Id: "..value
@@ -2695,7 +2830,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_ref_id.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_ref_id.size
   local range = buffer(offset, length)
-  local value = range:string(neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_ref_id.parse(range, neeq_neeqsecurities_orderentry_bjsebinary_v1_1.text_encoding)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_ref_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trade_report_ref_id, range, value, display)
@@ -2708,6 +2843,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_reject_reason = {}
 
 -- Size: Trade Report Reject Reason
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_reject_reason.size = 2
+
+-- Parse: Trade Report Reject Reason
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_reject_reason.parse = TvbRange.uint
 
 -- Display: Trade Report Reject Reason
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_reject_reason.labels = {
@@ -2849,7 +2987,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_reject_reason.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_reject_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_reject_reason.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_reject_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trade_report_reject_reason, range, value, display)
@@ -2862,6 +3000,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_trans_type = {}
 
 -- Size: Trade Report Trans Type
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_trans_type.size = 1
+
+-- Parse: Trade Report Trans Type
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_trans_type.parse = TvbRange.uint
 
 -- Display: Trade Report Trans Type
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_trans_type.labels = {
@@ -2878,7 +3019,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_trans_type.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_trans_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_trans_type.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_trans_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trade_report_trans_type, range, value, display)
@@ -2891,6 +3032,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_type = {}
 
 -- Size: Trade Report Type
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_type.size = 1
+
+-- Parse: Trade Report Type
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_type.parse = TvbRange.uint
 
 -- Display: Trade Report Type
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_type.labels = {
@@ -2908,7 +3052,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_type.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_type.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trade_report_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trade_report_type, range, value, display)
@@ -3004,11 +3148,14 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.transact_time = {}
 -- Size: Transact Time
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.transact_time.size = 8
 
+-- Parse: Transact Time
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.transact_time.parse = TvbRange.int64
+
 -- Dissect: Transact Time
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.transact_time.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.transact_time.size
   local range = buffer(offset, length)
-  local packed = range:int64()
+  local packed = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.transact_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.transact_time_utc
@@ -3050,6 +3197,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_ack_status = {}
 -- Size: Trd Ack Status
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_ack_status.size = 1
 
+-- Parse: Trd Ack Status
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_ack_status.parse = TvbRange.uint
+
 -- Display: Trd Ack Status
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_ack_status.labels = {
   [0] = "Trd Ack Status: Accepted (0)",
@@ -3064,7 +3214,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_ack_status.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_ack_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_ack_status.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_ack_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trd_ack_status, range, value, display)
@@ -3077,6 +3227,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_rpt_status = {}
 
 -- Size: Trd Rpt Status
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_rpt_status.size = 1
+
+-- Parse: Trd Rpt Status
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_rpt_status.parse = TvbRange.uint
 
 -- Display: Trd Rpt Status
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_rpt_status.labels = {
@@ -3095,7 +3248,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_rpt_status.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_rpt_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_rpt_status.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_rpt_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trd_rpt_status, range, value, display)
@@ -3108,6 +3261,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_sub_type = {}
 
 -- Size: Trd Sub Type
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_sub_type.size = 2
+
+-- Parse: Trd Sub Type
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_sub_type.parse = TvbRange.uint
 
 -- Display: Trd Sub Type
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_sub_type.labels = {
@@ -3125,7 +3281,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_sub_type.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_sub_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_sub_type.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_sub_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trd_sub_type, range, value, display)
@@ -3139,6 +3295,9 @@ neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_type = {}
 -- Size: Trd Type
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_type.size = 2
 
+-- Parse: Trd Type
+neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_type.parse = TvbRange.uint
+
 -- Display: Trd Type
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_type.display = function(value)
   return "Trd Type: "..value
@@ -3148,7 +3307,7 @@ end
 neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_type.dissect = function(buffer, offset, packet, parent)
   local length = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_type.parse(range)
   local display = neeq_neeqsecurities_orderentry_bjsebinary_v1_1.trd_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_neeq_neeqsecurities_orderentry_bjsebinary_v1_1.fields.trd_type, range, value, display)

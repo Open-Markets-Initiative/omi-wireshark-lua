@@ -107,9 +107,9 @@ omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.timestamp = ProtoField.new(
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_miax_pearloptions_topofmarket_mach_v1_0_b.experts.undecoded = ProtoExpert.new("omi.miax.pearloptions.topofmarket.mach.v1.0.b.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_miax_pearloptions_topofmarket_mach_v1_0_b.experts.trailing_bytes = ProtoExpert.new("omi.miax.pearloptions.topofmarket.mach.v1.0.b.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_miax_pearloptions_topofmarket_mach_v1_0_b.experts.packet_length_too_small = ProtoExpert.new("omi.miax.pearloptions.topofmarket.mach.v1.0.b.packetlengthtoosmall", "Packet Length too small to reach the end of its Mach Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_pearloptions_topofmarket_mach_v1_0_b.experts.undecoded = ProtoExpert.new("miax.pearloptions.topofmarket.mach.v1.0.b.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_pearloptions_topofmarket_mach_v1_0_b.experts.trailing_bytes = ProtoExpert.new("miax.pearloptions.topofmarket.mach.v1.0.b.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_miax_pearloptions_topofmarket_mach_v1_0_b.experts.packet_length_too_small = ProtoExpert.new("miax.pearloptions.topofmarket.mach.v1.0.b.packetlengthtoosmall", "Packet Length too small to reach the end of its Mach Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Miax PearlOptions TopOfMarket Mach 1.0.b Formatting
@@ -232,6 +232,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.active_on_pearl = {}
 -- Size: Active On Pearl
 miax_pearloptions_topofmarket_mach_v1_0_b.active_on_pearl.size = 1
 
+-- Parse: Active On Pearl
+miax_pearloptions_topofmarket_mach_v1_0_b.active_on_pearl.parse = TvbRange.string
+
 -- Display: Active On Pearl
 miax_pearloptions_topofmarket_mach_v1_0_b.active_on_pearl.labels = {
   ["A"] = "Active On Pearl: Active Tradable (A)",
@@ -246,7 +249,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.active_on_pearl.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.active_on_pearl.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.active_on_pearl.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.active_on_pearl.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.active_on_pearl, range, value, display)
@@ -259,6 +262,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.bid_condition = {}
 
 -- Size: Bid Condition
 miax_pearloptions_topofmarket_mach_v1_0_b.bid_condition.size = 1
+
+-- Parse: Bid Condition
+miax_pearloptions_topofmarket_mach_v1_0_b.bid_condition.parse = TvbRange.string
 
 -- Display: Bid Condition
 miax_pearloptions_topofmarket_mach_v1_0_b.bid_condition.labels = {
@@ -277,7 +283,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.bid_condition.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.bid_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.bid_condition.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.bid_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.bid_condition, range, value, display)
@@ -290,6 +296,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.bid_price = {}
 
 -- Size: Bid Price
 miax_pearloptions_topofmarket_mach_v1_0_b.bid_price.size = 2
+
+-- Parse: Bid Price
+miax_pearloptions_topofmarket_mach_v1_0_b.bid_price.parse = TvbRange.le_uint
 
 -- Display: Bid Price
 miax_pearloptions_topofmarket_mach_v1_0_b.bid_price.display = function(value)
@@ -305,7 +314,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.bid_price.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.bid_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = miax_pearloptions_topofmarket_mach_v1_0_b.bid_price.parse(range)
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.bid_price.translate(raw)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.bid_price.display(value, buffer, offset, packet, parent)
 
@@ -320,6 +329,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.bid_priority_customer_size = {}
 -- Size: Bid Priority Customer Size
 miax_pearloptions_topofmarket_mach_v1_0_b.bid_priority_customer_size.size = 2
 
+-- Parse: Bid Priority Customer Size
+miax_pearloptions_topofmarket_mach_v1_0_b.bid_priority_customer_size.parse = TvbRange.le_uint
+
 -- Display: Bid Priority Customer Size
 miax_pearloptions_topofmarket_mach_v1_0_b.bid_priority_customer_size.display = function(value)
   return "Bid Priority Customer Size: "..value
@@ -329,7 +341,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.bid_priority_customer_size.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.bid_priority_customer_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.bid_priority_customer_size.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.bid_priority_customer_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.bid_priority_customer_size, range, value, display)
@@ -343,6 +355,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.bid_size = {}
 -- Size: Bid Size
 miax_pearloptions_topofmarket_mach_v1_0_b.bid_size.size = 2
 
+-- Parse: Bid Size
+miax_pearloptions_topofmarket_mach_v1_0_b.bid_size.parse = TvbRange.le_uint
+
 -- Display: Bid Size
 miax_pearloptions_topofmarket_mach_v1_0_b.bid_size.display = function(value)
   return "Bid Size: "..value
@@ -352,7 +367,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.bid_size.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.bid_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.bid_size.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.bid_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.bid_size, range, value, display)
@@ -365,6 +380,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.call_or_put = {}
 
 -- Size: Call Or Put
 miax_pearloptions_topofmarket_mach_v1_0_b.call_or_put.size = 1
+
+-- Parse: Call Or Put
+miax_pearloptions_topofmarket_mach_v1_0_b.call_or_put.parse = TvbRange.string
 
 -- Display: Call Or Put
 miax_pearloptions_topofmarket_mach_v1_0_b.call_or_put.labels = {
@@ -380,7 +398,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.call_or_put.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.call_or_put.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.call_or_put.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.call_or_put.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.call_or_put, range, value, display)
@@ -417,6 +435,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.correction_number = {}
 -- Size: Correction Number
 miax_pearloptions_topofmarket_mach_v1_0_b.correction_number.size = 1
 
+-- Parse: Correction Number
+miax_pearloptions_topofmarket_mach_v1_0_b.correction_number.parse = TvbRange.uint
+
 -- Display: Correction Number
 miax_pearloptions_topofmarket_mach_v1_0_b.correction_number.display = function(value)
   return "Correction Number: "..value
@@ -426,7 +447,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.correction_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.correction_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.correction_number.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.correction_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.correction_number, range, value, display)
@@ -439,6 +460,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.event_reason = {}
 
 -- Size: Event Reason
 miax_pearloptions_topofmarket_mach_v1_0_b.event_reason.size = 1
+
+-- Parse: Event Reason
+miax_pearloptions_topofmarket_mach_v1_0_b.event_reason.parse = TvbRange.string
 
 -- Display: Event Reason
 miax_pearloptions_topofmarket_mach_v1_0_b.event_reason.labels = {
@@ -454,7 +478,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.event_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.event_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.event_reason.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.event_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.event_reason, range, value, display)
@@ -468,6 +492,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.expected_event_time_nano_seconds_part 
 -- Size: Expected Event Time Nano Seconds Part
 miax_pearloptions_topofmarket_mach_v1_0_b.expected_event_time_nano_seconds_part.size = 4
 
+-- Parse: Expected Event Time Nano Seconds Part
+miax_pearloptions_topofmarket_mach_v1_0_b.expected_event_time_nano_seconds_part.parse = TvbRange.le_uint
+
 -- Display: Expected Event Time Nano Seconds Part
 miax_pearloptions_topofmarket_mach_v1_0_b.expected_event_time_nano_seconds_part.display = function(value)
   return "Expected Event Time Nano Seconds Part: "..value
@@ -477,7 +504,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.expected_event_time_nano_seconds_part.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.expected_event_time_nano_seconds_part.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.expected_event_time_nano_seconds_part.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.expected_event_time_nano_seconds_part.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.expected_event_time_nano_seconds_part, range, value, display)
@@ -491,11 +518,14 @@ miax_pearloptions_topofmarket_mach_v1_0_b.expected_event_time_seconds_part = {}
 -- Size: Expected Event Time Seconds Part
 miax_pearloptions_topofmarket_mach_v1_0_b.expected_event_time_seconds_part.size = 4
 
+-- Parse: Expected Event Time Seconds Part
+miax_pearloptions_topofmarket_mach_v1_0_b.expected_event_time_seconds_part.parse = TvbRange.le_uint
+
 -- Dissect: Expected Event Time Seconds Part
 miax_pearloptions_topofmarket_mach_v1_0_b.expected_event_time_seconds_part.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.expected_event_time_seconds_part.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.expected_event_time_seconds_part.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.expected_event_time_seconds_part
@@ -548,6 +578,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.liquidity_acceptance_increment_indicat
 -- Size: Liquidity Acceptance Increment Indicator
 miax_pearloptions_topofmarket_mach_v1_0_b.liquidity_acceptance_increment_indicator.size = 1
 
+-- Parse: Liquidity Acceptance Increment Indicator
+miax_pearloptions_topofmarket_mach_v1_0_b.liquidity_acceptance_increment_indicator.parse = TvbRange.string
+
 -- Display: Liquidity Acceptance Increment Indicator
 miax_pearloptions_topofmarket_mach_v1_0_b.liquidity_acceptance_increment_indicator.labels = {
   ["P"] = "Liquidity Acceptance Increment Indicator: Penny (P)",
@@ -563,7 +596,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.liquidity_acceptance_increment_indicator.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.liquidity_acceptance_increment_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.liquidity_acceptance_increment_indicator.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.liquidity_acceptance_increment_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.liquidity_acceptance_increment_indicator, range, value, display)
@@ -576,6 +609,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.long_term_option = {}
 
 -- Size: Long Term Option
 miax_pearloptions_topofmarket_mach_v1_0_b.long_term_option.size = 1
+
+-- Parse: Long Term Option
+miax_pearloptions_topofmarket_mach_v1_0_b.long_term_option.parse = TvbRange.string
 
 -- Display: Long Term Option
 miax_pearloptions_topofmarket_mach_v1_0_b.long_term_option.labels = {
@@ -591,7 +627,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.long_term_option.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.long_term_option.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.long_term_option.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.long_term_option.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.long_term_option, range, value, display)
@@ -604,6 +640,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.message_type = {}
 
 -- Size: Message Type
 miax_pearloptions_topofmarket_mach_v1_0_b.message_type.size = 1
+
+-- Parse: Message Type
+miax_pearloptions_topofmarket_mach_v1_0_b.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 miax_pearloptions_topofmarket_mach_v1_0_b.message_type.labels = {
@@ -629,7 +668,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.message_type.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.message_type, range, value, display)
@@ -643,6 +682,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.nanoseconds = {}
 -- Size: Nanoseconds
 miax_pearloptions_topofmarket_mach_v1_0_b.nanoseconds.size = 4
 
+-- Parse: Nanoseconds
+miax_pearloptions_topofmarket_mach_v1_0_b.nanoseconds.parse = TvbRange.le_uint
+
 -- Display: Nanoseconds
 miax_pearloptions_topofmarket_mach_v1_0_b.nanoseconds.display = function(value)
   return "Nanoseconds: "..value
@@ -652,7 +694,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.nanoseconds.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.nanoseconds, range, value, display)
@@ -665,6 +707,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.offer_condition = {}
 
 -- Size: Offer Condition
 miax_pearloptions_topofmarket_mach_v1_0_b.offer_condition.size = 1
+
+-- Parse: Offer Condition
+miax_pearloptions_topofmarket_mach_v1_0_b.offer_condition.parse = TvbRange.string
 
 -- Display: Offer Condition
 miax_pearloptions_topofmarket_mach_v1_0_b.offer_condition.labels = {
@@ -683,7 +728,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.offer_condition.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.offer_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.offer_condition.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.offer_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.offer_condition, range, value, display)
@@ -696,6 +741,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.offer_price = {}
 
 -- Size: Offer Price
 miax_pearloptions_topofmarket_mach_v1_0_b.offer_price.size = 2
+
+-- Parse: Offer Price
+miax_pearloptions_topofmarket_mach_v1_0_b.offer_price.parse = TvbRange.le_uint
 
 -- Display: Offer Price
 miax_pearloptions_topofmarket_mach_v1_0_b.offer_price.display = function(value)
@@ -711,7 +759,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.offer_price.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.offer_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = miax_pearloptions_topofmarket_mach_v1_0_b.offer_price.parse(range)
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.offer_price.translate(raw)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.offer_price.display(value, buffer, offset, packet, parent)
 
@@ -726,6 +774,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.offer_priority_customer_size = {}
 -- Size: Offer Priority Customer Size
 miax_pearloptions_topofmarket_mach_v1_0_b.offer_priority_customer_size.size = 2
 
+-- Parse: Offer Priority Customer Size
+miax_pearloptions_topofmarket_mach_v1_0_b.offer_priority_customer_size.parse = TvbRange.le_uint
+
 -- Display: Offer Priority Customer Size
 miax_pearloptions_topofmarket_mach_v1_0_b.offer_priority_customer_size.display = function(value)
   return "Offer Priority Customer Size: "..value
@@ -735,7 +786,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.offer_priority_customer_size.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.offer_priority_customer_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.offer_priority_customer_size.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.offer_priority_customer_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.offer_priority_customer_size, range, value, display)
@@ -749,6 +800,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.offer_size = {}
 -- Size: Offer Size
 miax_pearloptions_topofmarket_mach_v1_0_b.offer_size.size = 2
 
+-- Parse: Offer Size
+miax_pearloptions_topofmarket_mach_v1_0_b.offer_size.parse = TvbRange.le_uint
+
 -- Display: Offer Size
 miax_pearloptions_topofmarket_mach_v1_0_b.offer_size.display = function(value)
   return "Offer Size: "..value
@@ -758,7 +812,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.offer_size.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.offer_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.offer_size.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.offer_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.offer_size, range, value, display)
@@ -795,6 +849,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.opening_underlying_market_code = {}
 -- Size: Opening Underlying Market Code
 miax_pearloptions_topofmarket_mach_v1_0_b.opening_underlying_market_code.size = 1
 
+-- Parse: Opening Underlying Market Code
+miax_pearloptions_topofmarket_mach_v1_0_b.opening_underlying_market_code.parse = TvbRange.string
+
 -- Display: Opening Underlying Market Code
 miax_pearloptions_topofmarket_mach_v1_0_b.opening_underlying_market_code.labels = {
   ["A"] = "Opening Underlying Market Code: Nyse Amex (A)",
@@ -824,7 +881,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.opening_underlying_market_code.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.opening_underlying_market_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.opening_underlying_market_code.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.opening_underlying_market_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.opening_underlying_market_code, range, value, display)
@@ -838,6 +895,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.packet_length = {}
 -- Size: Packet Length
 miax_pearloptions_topofmarket_mach_v1_0_b.packet_length.size = 2
 
+-- Parse: Packet Length
+miax_pearloptions_topofmarket_mach_v1_0_b.packet_length.parse = TvbRange.le_uint
+
 -- Display: Packet Length
 miax_pearloptions_topofmarket_mach_v1_0_b.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -847,7 +907,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.packet_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.packet_length.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.packet_length, range, value, display)
@@ -860,6 +920,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.packet_type = {}
 
 -- Size: Packet Type
 miax_pearloptions_topofmarket_mach_v1_0_b.packet_type.size = 1
+
+-- Parse: Packet Type
+miax_pearloptions_topofmarket_mach_v1_0_b.packet_type.parse = TvbRange.uint
 
 -- Display: Packet Type
 miax_pearloptions_topofmarket_mach_v1_0_b.packet_type.labels = {
@@ -877,7 +940,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.packet_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.packet_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.packet_type.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.packet_type, range, value, display)
@@ -890,6 +953,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_condition = {}
 
 -- Size: Pbbo Condition
 miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_condition.size = 1
+
+-- Parse: Pbbo Condition
+miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_condition.parse = TvbRange.string
 
 -- Display: Pbbo Condition
 miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_condition.labels = {
@@ -908,7 +974,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_condition.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_condition.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.pbbo_condition, range, value, display)
@@ -921,6 +987,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_price = {}
 
 -- Size: Pbbo Price
 miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_price.size = 2
+
+-- Parse: Pbbo Price
+miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_price.parse = TvbRange.le_uint
 
 -- Display: Pbbo Price
 miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_price.display = function(value)
@@ -936,7 +1005,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_price.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_price.parse(range)
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_price.translate(raw)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_price.display(value, buffer, offset, packet, parent)
 
@@ -951,6 +1020,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_priority_customer_size = {}
 -- Size: Pbbo Priority Customer Size
 miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_priority_customer_size.size = 2
 
+-- Parse: Pbbo Priority Customer Size
+miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_priority_customer_size.parse = TvbRange.le_uint
+
 -- Display: Pbbo Priority Customer Size
 miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_priority_customer_size.display = function(value)
   return "Pbbo Priority Customer Size: "..value
@@ -960,7 +1032,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_priority_customer_size.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_priority_customer_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_priority_customer_size.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_priority_customer_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.pbbo_priority_customer_size, range, value, display)
@@ -974,6 +1046,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_size = {}
 -- Size: Pbbo Size
 miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_size.size = 2
 
+-- Parse: Pbbo Size
+miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_size.parse = TvbRange.le_uint
+
 -- Display: Pbbo Size
 miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_size.display = function(value)
   return "Pbbo Size: "..value
@@ -983,7 +1058,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_size.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_size.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.pbbo_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.pbbo_size, range, value, display)
@@ -996,6 +1071,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.pearl_bbo_posting_increment_indicator 
 
 -- Size: Pearl Bbo Posting Increment Indicator
 miax_pearloptions_topofmarket_mach_v1_0_b.pearl_bbo_posting_increment_indicator.size = 1
+
+-- Parse: Pearl Bbo Posting Increment Indicator
+miax_pearloptions_topofmarket_mach_v1_0_b.pearl_bbo_posting_increment_indicator.parse = TvbRange.string
 
 -- Display: Pearl Bbo Posting Increment Indicator
 miax_pearloptions_topofmarket_mach_v1_0_b.pearl_bbo_posting_increment_indicator.labels = {
@@ -1012,7 +1090,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.pearl_bbo_posting_increment_indicator.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.pearl_bbo_posting_increment_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.pearl_bbo_posting_increment_indicator.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.pearl_bbo_posting_increment_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.pearl_bbo_posting_increment_indicator, range, value, display)
@@ -1026,6 +1104,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.product_id = {}
 -- Size: Product Id
 miax_pearloptions_topofmarket_mach_v1_0_b.product_id.size = 4
 
+-- Parse: Product Id
+miax_pearloptions_topofmarket_mach_v1_0_b.product_id.parse = TvbRange.le_uint
+
 -- Display: Product Id
 miax_pearloptions_topofmarket_mach_v1_0_b.product_id.display = function(value)
   return "Product Id: "..value
@@ -1035,7 +1116,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.product_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.product_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.product_id.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.product_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.product_id, range, value, display)
@@ -1049,6 +1130,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.reference_correction_number = {}
 -- Size: Reference Correction Number
 miax_pearloptions_topofmarket_mach_v1_0_b.reference_correction_number.size = 1
 
+-- Parse: Reference Correction Number
+miax_pearloptions_topofmarket_mach_v1_0_b.reference_correction_number.parse = TvbRange.uint
+
 -- Display: Reference Correction Number
 miax_pearloptions_topofmarket_mach_v1_0_b.reference_correction_number.display = function(value)
   return "Reference Correction Number: "..value
@@ -1058,7 +1142,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.reference_correction_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.reference_correction_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.reference_correction_number.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.reference_correction_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.reference_correction_number, range, value, display)
@@ -1072,6 +1156,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.reference_trade_id = {}
 -- Size: Reference Trade Id
 miax_pearloptions_topofmarket_mach_v1_0_b.reference_trade_id.size = 4
 
+-- Parse: Reference Trade Id
+miax_pearloptions_topofmarket_mach_v1_0_b.reference_trade_id.parse = TvbRange.le_uint
+
 -- Display: Reference Trade Id
 miax_pearloptions_topofmarket_mach_v1_0_b.reference_trade_id.display = function(value)
   return "Reference Trade Id: "..value
@@ -1081,7 +1168,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.reference_trade_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.reference_trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.reference_trade_id.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.reference_trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.reference_trade_id, range, value, display)
@@ -1095,6 +1182,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.reserved_12 = {}
 -- Size: Reserved 12
 miax_pearloptions_topofmarket_mach_v1_0_b.reserved_12.size = 12
 
+-- Parse: Reserved 12
+miax_pearloptions_topofmarket_mach_v1_0_b.reserved_12.parse = TvbRange.bytes
+
 -- Display: Reserved 12
 miax_pearloptions_topofmarket_mach_v1_0_b.reserved_12.display = function(value)
   return "Reserved 12: "..value
@@ -1104,7 +1194,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.reserved_12.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.reserved_12.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.reserved_12.parse(range):tohex(false, " ")
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.reserved_12.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.reserved_12, range, range:raw(), display)
@@ -1117,6 +1207,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.restricted_option = {}
 
 -- Size: Restricted Option
 miax_pearloptions_topofmarket_mach_v1_0_b.restricted_option.size = 1
+
+-- Parse: Restricted Option
+miax_pearloptions_topofmarket_mach_v1_0_b.restricted_option.parse = TvbRange.string
 
 -- Display: Restricted Option
 miax_pearloptions_topofmarket_mach_v1_0_b.restricted_option.labels = {
@@ -1132,7 +1225,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.restricted_option.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.restricted_option.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.restricted_option.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.restricted_option.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.restricted_option, range, value, display)
@@ -1145,6 +1238,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.seconds = {}
 
 -- Size: Seconds
 miax_pearloptions_topofmarket_mach_v1_0_b.seconds.size = 4
+
+-- Parse: Seconds
+miax_pearloptions_topofmarket_mach_v1_0_b.seconds.parse = TvbRange.le_uint
 
 -- Store: Seconds
 miax_pearloptions_topofmarket_mach_v1_0_b.seconds.current = nil
@@ -1162,7 +1258,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.seconds.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.seconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.seconds.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.seconds
@@ -1204,6 +1300,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.sequence_number = {}
 -- Size: Sequence Number
 miax_pearloptions_topofmarket_mach_v1_0_b.sequence_number.size = 8
 
+-- Parse: Sequence Number
+miax_pearloptions_topofmarket_mach_v1_0_b.sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Sequence Number
 miax_pearloptions_topofmarket_mach_v1_0_b.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1213,7 +1312,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.sequence_number.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.sequence_number, range, value, display)
@@ -1227,6 +1326,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.session_id = {}
 -- Size: Session Id
 miax_pearloptions_topofmarket_mach_v1_0_b.session_id.size = 4
 
+-- Parse: Session Id
+miax_pearloptions_topofmarket_mach_v1_0_b.session_id.parse = TvbRange.le_uint
+
 -- Display: Session Id
 miax_pearloptions_topofmarket_mach_v1_0_b.session_id.display = function(value)
   return "Session Id: "..value
@@ -1236,7 +1338,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.session_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.session_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.session_id.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.session_id, range, value, display)
@@ -1250,6 +1352,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.session_number = {}
 -- Size: Session Number
 miax_pearloptions_topofmarket_mach_v1_0_b.session_number.size = 1
 
+-- Parse: Session Number
+miax_pearloptions_topofmarket_mach_v1_0_b.session_number.parse = TvbRange.uint
+
 -- Display: Session Number
 miax_pearloptions_topofmarket_mach_v1_0_b.session_number.display = function(value)
   return "Session Number: "..value
@@ -1259,7 +1364,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.session_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.session_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.session_number.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.session_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.session_number, range, value, display)
@@ -1272,6 +1377,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.strike_price = {}
 
 -- Size: Strike Price
 miax_pearloptions_topofmarket_mach_v1_0_b.strike_price.size = 4
+
+-- Parse: Strike Price
+miax_pearloptions_topofmarket_mach_v1_0_b.strike_price.parse = TvbRange.le_uint
 
 -- Display: Strike Price
 miax_pearloptions_topofmarket_mach_v1_0_b.strike_price.display = function(value)
@@ -1287,7 +1395,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = miax_pearloptions_topofmarket_mach_v1_0_b.strike_price.parse(range)
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.strike_price.translate(raw)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.strike_price.display(value, buffer, offset, packet, parent)
 
@@ -1301,6 +1409,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.system_status = {}
 
 -- Size: System Status
 miax_pearloptions_topofmarket_mach_v1_0_b.system_status.size = 1
+
+-- Parse: System Status
+miax_pearloptions_topofmarket_mach_v1_0_b.system_status.parse = TvbRange.string
 
 -- Display: System Status
 miax_pearloptions_topofmarket_mach_v1_0_b.system_status.labels = {
@@ -1318,7 +1429,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.system_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.system_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.system_status.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.system_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.system_status, range, value, display)
@@ -1354,6 +1465,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.trade_condition = {}
 
 -- Size: Trade Condition
 miax_pearloptions_topofmarket_mach_v1_0_b.trade_condition.size = 1
+
+-- Parse: Trade Condition
+miax_pearloptions_topofmarket_mach_v1_0_b.trade_condition.parse = TvbRange.string
 
 -- Display: Trade Condition
 miax_pearloptions_topofmarket_mach_v1_0_b.trade_condition.display = function(value)
@@ -1431,7 +1545,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.trade_condition.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.trade_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.trade_condition.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.trade_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.trade_condition, range, value, display)
@@ -1445,6 +1559,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.trade_id = {}
 -- Size: Trade Id
 miax_pearloptions_topofmarket_mach_v1_0_b.trade_id.size = 4
 
+-- Parse: Trade Id
+miax_pearloptions_topofmarket_mach_v1_0_b.trade_id.parse = TvbRange.le_uint
+
 -- Display: Trade Id
 miax_pearloptions_topofmarket_mach_v1_0_b.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -1454,7 +1571,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.trade_id.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.trade_id, range, value, display)
@@ -1467,6 +1584,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.trade_price = {}
 
 -- Size: Trade Price
 miax_pearloptions_topofmarket_mach_v1_0_b.trade_price.size = 4
+
+-- Parse: Trade Price
+miax_pearloptions_topofmarket_mach_v1_0_b.trade_price.parse = TvbRange.le_uint
 
 -- Display: Trade Price
 miax_pearloptions_topofmarket_mach_v1_0_b.trade_price.display = function(value)
@@ -1482,7 +1602,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.trade_price.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.trade_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = miax_pearloptions_topofmarket_mach_v1_0_b.trade_price.parse(range)
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.trade_price.translate(raw)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.trade_price.display(value, buffer, offset, packet, parent)
 
@@ -1497,6 +1617,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.trade_size = {}
 -- Size: Trade Size
 miax_pearloptions_topofmarket_mach_v1_0_b.trade_size.size = 4
 
+-- Parse: Trade Size
+miax_pearloptions_topofmarket_mach_v1_0_b.trade_size.parse = TvbRange.le_uint
+
 -- Display: Trade Size
 miax_pearloptions_topofmarket_mach_v1_0_b.trade_size.display = function(value)
   return "Trade Size: "..value
@@ -1506,7 +1629,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.trade_size.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.trade_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.trade_size.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.trade_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.trade_size, range, value, display)
@@ -1520,6 +1643,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.trading_status = {}
 -- Size: Trading Status
 miax_pearloptions_topofmarket_mach_v1_0_b.trading_status.size = 1
 
+-- Parse: Trading Status
+miax_pearloptions_topofmarket_mach_v1_0_b.trading_status.parse = TvbRange.string
+
 -- Display: Trading Status
 miax_pearloptions_topofmarket_mach_v1_0_b.trading_status.display = function(value)
   return "Trading Status: "..value
@@ -1529,7 +1655,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.trading_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.trading_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.trading_status.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.trading_status, range, value, display)
@@ -1566,6 +1692,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_price = {}
 -- Size: Wide Bid Price
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_price.size = 4
 
+-- Parse: Wide Bid Price
+miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_price.parse = TvbRange.le_uint
+
 -- Display: Wide Bid Price
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_price.display = function(value)
   return "Wide Bid Price: "..value
@@ -1580,7 +1709,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_price.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_price.parse(range)
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_price.translate(raw)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_price.display(value, buffer, offset, packet, parent)
 
@@ -1595,6 +1724,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_priority_customer_size = {}
 -- Size: Wide Bid Priority Customer Size
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_priority_customer_size.size = 4
 
+-- Parse: Wide Bid Priority Customer Size
+miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_priority_customer_size.parse = TvbRange.le_uint
+
 -- Display: Wide Bid Priority Customer Size
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_priority_customer_size.display = function(value)
   return "Wide Bid Priority Customer Size: "..value
@@ -1604,7 +1736,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_priority_customer_size.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_priority_customer_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_priority_customer_size.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_priority_customer_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.wide_bid_priority_customer_size, range, value, display)
@@ -1618,6 +1750,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_size = {}
 -- Size: Wide Bid Size
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_size.size = 4
 
+-- Parse: Wide Bid Size
+miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_size.parse = TvbRange.le_uint
+
 -- Display: Wide Bid Size
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_size.display = function(value)
   return "Wide Bid Size: "..value
@@ -1627,7 +1762,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_size.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_size.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.wide_bid_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.wide_bid_size, range, value, display)
@@ -1640,6 +1775,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_price = {}
 
 -- Size: Wide Offer Price
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_price.size = 4
+
+-- Parse: Wide Offer Price
+miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_price.parse = TvbRange.le_uint
 
 -- Display: Wide Offer Price
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_price.display = function(value)
@@ -1655,7 +1793,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_price.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_price.parse(range)
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_price.translate(raw)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_price.display(value, buffer, offset, packet, parent)
 
@@ -1670,6 +1808,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_priority_customer_size = {}
 -- Size: Wide Offer Priority Customer Size
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_priority_customer_size.size = 4
 
+-- Parse: Wide Offer Priority Customer Size
+miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_priority_customer_size.parse = TvbRange.le_uint
+
 -- Display: Wide Offer Priority Customer Size
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_priority_customer_size.display = function(value)
   return "Wide Offer Priority Customer Size: "..value
@@ -1679,7 +1820,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_priority_customer_size.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_priority_customer_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_priority_customer_size.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_priority_customer_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.wide_offer_priority_customer_size, range, value, display)
@@ -1693,6 +1834,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_size = {}
 -- Size: Wide Offer Size
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_size.size = 4
 
+-- Parse: Wide Offer Size
+miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_size.parse = TvbRange.le_uint
+
 -- Display: Wide Offer Size
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_size.display = function(value)
   return "Wide Offer Size: "..value
@@ -1702,7 +1846,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_size.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_size.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.wide_offer_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.wide_offer_size, range, value, display)
@@ -1715,6 +1859,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_price = {}
 
 -- Size: Wide Pbbo Price
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_price.size = 4
+
+-- Parse: Wide Pbbo Price
+miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_price.parse = TvbRange.le_uint
 
 -- Display: Wide Pbbo Price
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_price.display = function(value)
@@ -1730,7 +1877,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_price.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_price.parse(range)
   local value = miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_price.translate(raw)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_price.display(value, buffer, offset, packet, parent)
 
@@ -1745,6 +1892,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_priority_customer_size = {}
 -- Size: Wide Pbbo Priority Customer Size
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_priority_customer_size.size = 4
 
+-- Parse: Wide Pbbo Priority Customer Size
+miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_priority_customer_size.parse = TvbRange.le_uint
+
 -- Display: Wide Pbbo Priority Customer Size
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_priority_customer_size.display = function(value)
   return "Wide Pbbo Priority Customer Size: "..value
@@ -1754,7 +1904,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_priority_customer_size.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_priority_customer_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_priority_customer_size.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_priority_customer_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.wide_pbbo_priority_customer_size, range, value, display)
@@ -1768,6 +1918,9 @@ miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_size = {}
 -- Size: Wide Pbbo Size
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_size.size = 4
 
+-- Parse: Wide Pbbo Size
+miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_size.parse = TvbRange.le_uint
+
 -- Display: Wide Pbbo Size
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_size.display = function(value)
   return "Wide Pbbo Size: "..value
@@ -1777,7 +1930,7 @@ end
 miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_size.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_size.parse(range)
   local display = miax_pearloptions_topofmarket_mach_v1_0_b.wide_pbbo_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_topofmarket_mach_v1_0_b.fields.wide_pbbo_size, range, value, display)

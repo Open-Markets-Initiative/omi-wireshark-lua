@@ -531,9 +531,9 @@ omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.timetables_group_index = P
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_euronext_optiq_marketdatagateway_sbe_v5_56.experts.undecoded = ProtoExpert.new("omi.euronext.optiq.marketdatagateway.sbe.v5.56.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_euronext_optiq_marketdatagateway_sbe_v5_56.experts.trailing_bytes = ProtoExpert.new("omi.euronext.optiq.marketdatagateway.sbe.v5.56.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_euronext_optiq_marketdatagateway_sbe_v5_56.experts.frame_too_small = ProtoExpert.new("omi.euronext.optiq.marketdatagateway.sbe.v5.56.frametoosmall", "Frame too small to cover itself", expert.group.MALFORMED, expert.severity.ERROR)
+omi_euronext_optiq_marketdatagateway_sbe_v5_56.experts.undecoded = ProtoExpert.new("euronext.optiq.marketdatagateway.sbe.v5.56.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_euronext_optiq_marketdatagateway_sbe_v5_56.experts.trailing_bytes = ProtoExpert.new("euronext.optiq.marketdatagateway.sbe.v5.56.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_euronext_optiq_marketdatagateway_sbe_v5_56.experts.frame_too_small = ProtoExpert.new("euronext.optiq.marketdatagateway.sbe.v5.56.frametoosmall", "Frame too small to cover itself", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Euronext Optiq MarketDataGateway Sbe 5.56 Formatting
@@ -687,6 +687,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.account_type = {}
 -- Size: Account Type
 euronext_optiq_marketdatagateway_sbe_v5_56.account_type.size = 1
 
+-- Parse: Account Type
+euronext_optiq_marketdatagateway_sbe_v5_56.account_type.parse = TvbRange.uint
+
 -- Display: Account Type
 euronext_optiq_marketdatagateway_sbe_v5_56.account_type.labels = {
   [1] = "Account Type: Client (1)",
@@ -708,7 +711,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.account_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.account_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.account_type.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.account_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.account_type, range, value, display)
@@ -721,6 +724,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.action_type = {}
 
 -- Size: Action Type
 euronext_optiq_marketdatagateway_sbe_v5_56.action_type.size = 1
+
+-- Parse: Action Type
+euronext_optiq_marketdatagateway_sbe_v5_56.action_type.parse = TvbRange.uint
 
 -- Display: Action Type
 euronext_optiq_marketdatagateway_sbe_v5_56.action_type.labels = {
@@ -742,7 +748,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.action_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.action_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.action_type.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.action_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.action_type, range, value, display)
@@ -755,6 +761,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.amount_decimals = {}
 
 -- Size: Amount Decimals
 euronext_optiq_marketdatagateway_sbe_v5_56.amount_decimals.size = 1
+
+-- Parse: Amount Decimals
+euronext_optiq_marketdatagateway_sbe_v5_56.amount_decimals.parse = TvbRange.uint
 
 -- Display: Amount Decimals
 euronext_optiq_marketdatagateway_sbe_v5_56.amount_decimals.display = function(value)
@@ -770,7 +779,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.amount_decimals.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.amount_decimals.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.amount_decimals.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.amount_decimals.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.amount_decimals, range, value, display)
@@ -783,6 +792,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.anonymous = {}
 
 -- Size: Anonymous
 euronext_optiq_marketdatagateway_sbe_v5_56.anonymous.size = 1
+
+-- Parse: Anonymous
+euronext_optiq_marketdatagateway_sbe_v5_56.anonymous.parse = TvbRange.uint
 
 -- Display: Anonymous
 euronext_optiq_marketdatagateway_sbe_v5_56.anonymous.display = function(value)
@@ -803,7 +815,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.anonymous.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.anonymous.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.anonymous.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.anonymous.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.anonymous, range, value, display)
@@ -861,11 +873,14 @@ euronext_optiq_marketdatagateway_sbe_v5_56.bid_offer_date_time = {}
 -- Size: Bid Offer Date Time
 euronext_optiq_marketdatagateway_sbe_v5_56.bid_offer_date_time.size = 8
 
+-- Parse: Bid Offer Date Time
+euronext_optiq_marketdatagateway_sbe_v5_56.bid_offer_date_time.parse = TvbRange.le_uint64
+
 -- Dissect: Bid Offer Date Time
 euronext_optiq_marketdatagateway_sbe_v5_56.bid_offer_date_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.bid_offer_date_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.bid_offer_date_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.bid_offer_date_time
@@ -891,6 +906,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.bid_price = {}
 -- Size: Bid Price
 euronext_optiq_marketdatagateway_sbe_v5_56.bid_price.size = 8
 
+-- Parse: Bid Price
+euronext_optiq_marketdatagateway_sbe_v5_56.bid_price.parse = TvbRange.le_int64
+
 -- Display: Bid Price
 euronext_optiq_marketdatagateway_sbe_v5_56.bid_price.display = function(value)
   -- Check if field has value
@@ -905,7 +923,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.bid_price.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.bid_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.bid_price.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.bid_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.bid_price, range, value, display)
@@ -919,6 +937,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.block_length = {}
 -- Size: Block Length
 euronext_optiq_marketdatagateway_sbe_v5_56.block_length.size = 2
 
+-- Parse: Block Length
+euronext_optiq_marketdatagateway_sbe_v5_56.block_length.parse = TvbRange.le_uint
+
 -- Display: Block Length
 euronext_optiq_marketdatagateway_sbe_v5_56.block_length.display = function(value)
   return "Block Length: "..value
@@ -928,7 +949,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.block_length.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.block_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.block_length.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.block_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.block_length, range, value, display)
@@ -942,6 +963,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.block_length_short = {}
 -- Size: Block Length Short
 euronext_optiq_marketdatagateway_sbe_v5_56.block_length_short.size = 1
 
+-- Parse: Block Length Short
+euronext_optiq_marketdatagateway_sbe_v5_56.block_length_short.parse = TvbRange.uint
+
 -- Display: Block Length Short
 euronext_optiq_marketdatagateway_sbe_v5_56.block_length_short.display = function(value)
   return "Block Length Short: "..value
@@ -951,7 +975,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.block_length_short.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.block_length_short.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.block_length_short.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.block_length_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.block_length_short, range, value, display)
@@ -1019,6 +1043,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.book_state = {}
 -- Size: Book State
 euronext_optiq_marketdatagateway_sbe_v5_56.book_state.size = 1
 
+-- Parse: Book State
+euronext_optiq_marketdatagateway_sbe_v5_56.book_state.parse = TvbRange.uint
+
 -- Display: Book State
 euronext_optiq_marketdatagateway_sbe_v5_56.book_state.display = function(value)
   if value == 1 then
@@ -1059,7 +1086,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.book_state.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.book_state.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.book_state.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.book_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.book_state, range, value, display)
@@ -1156,6 +1183,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.change_type = {}
 -- Size: Change Type
 euronext_optiq_marketdatagateway_sbe_v5_56.change_type.size = 1
 
+-- Parse: Change Type
+euronext_optiq_marketdatagateway_sbe_v5_56.change_type.parse = TvbRange.uint
+
 -- Display: Change Type
 euronext_optiq_marketdatagateway_sbe_v5_56.change_type.labels = {
   [0] = "Change Type: Status Changes (0)",
@@ -1171,7 +1201,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.change_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.change_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.change_type.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.change_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.change_type, range, value, display)
@@ -1185,6 +1215,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.channel_id = {}
 -- Size: Channel Id
 euronext_optiq_marketdatagateway_sbe_v5_56.channel_id.size = 2
 
+-- Parse: Channel Id
+euronext_optiq_marketdatagateway_sbe_v5_56.channel_id.parse = TvbRange.le_uint
+
 -- Display: Channel Id
 euronext_optiq_marketdatagateway_sbe_v5_56.channel_id.display = function(value)
   return "Channel Id: "..value
@@ -1194,7 +1227,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.channel_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.channel_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.channel_id.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.channel_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.channel_id, range, value, display)
@@ -1207,6 +1240,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.closing_price = {}
 
 -- Size: Closing Price
 euronext_optiq_marketdatagateway_sbe_v5_56.closing_price.size = 8
+
+-- Parse: Closing Price
+euronext_optiq_marketdatagateway_sbe_v5_56.closing_price.parse = TvbRange.le_int64
 
 -- Display: Closing Price
 euronext_optiq_marketdatagateway_sbe_v5_56.closing_price.display = function(value)
@@ -1222,7 +1258,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.closing_price.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.closing_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.closing_price.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.closing_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.closing_price, range, value, display)
@@ -1236,6 +1272,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.closing_reference_level = {}
 -- Size: Closing Reference Level
 euronext_optiq_marketdatagateway_sbe_v5_56.closing_reference_level.size = 8
 
+-- Parse: Closing Reference Level
+euronext_optiq_marketdatagateway_sbe_v5_56.closing_reference_level.parse = TvbRange.le_int64
+
 -- Display: Closing Reference Level
 euronext_optiq_marketdatagateway_sbe_v5_56.closing_reference_level.display = function(value)
   return "Closing Reference Level: "..value
@@ -1245,7 +1284,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.closing_reference_level.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.closing_reference_level.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.closing_reference_level.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.closing_reference_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.closing_reference_level, range, value, display)
@@ -1259,11 +1298,14 @@ euronext_optiq_marketdatagateway_sbe_v5_56.closing_reference_time = {}
 -- Size: Closing Reference Time
 euronext_optiq_marketdatagateway_sbe_v5_56.closing_reference_time.size = 8
 
+-- Parse: Closing Reference Time
+euronext_optiq_marketdatagateway_sbe_v5_56.closing_reference_time.parse = TvbRange.le_uint64
+
 -- Dissect: Closing Reference Time
 euronext_optiq_marketdatagateway_sbe_v5_56.closing_reference_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.closing_reference_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.closing_reference_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.closing_reference_time
@@ -1282,6 +1324,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.collar_expansion_factor = {}
 -- Size: Collar Expansion Factor
 euronext_optiq_marketdatagateway_sbe_v5_56.collar_expansion_factor.size = 1
 
+-- Parse: Collar Expansion Factor
+euronext_optiq_marketdatagateway_sbe_v5_56.collar_expansion_factor.parse = TvbRange.uint
+
 -- Display: Collar Expansion Factor
 euronext_optiq_marketdatagateway_sbe_v5_56.collar_expansion_factor.display = function(value)
   -- Check if field has value
@@ -1296,7 +1341,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.collar_expansion_factor.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.collar_expansion_factor.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.collar_expansion_factor.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.collar_expansion_factor.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.collar_expansion_factor, range, value, display)
@@ -1309,6 +1354,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.collar_max_unhalt_nb = {}
 
 -- Size: Collar Max Unhalt Nb
 euronext_optiq_marketdatagateway_sbe_v5_56.collar_max_unhalt_nb.size = 1
+
+-- Parse: Collar Max Unhalt Nb
+euronext_optiq_marketdatagateway_sbe_v5_56.collar_max_unhalt_nb.parse = TvbRange.uint
 
 -- Display: Collar Max Unhalt Nb
 euronext_optiq_marketdatagateway_sbe_v5_56.collar_max_unhalt_nb.display = function(value)
@@ -1324,7 +1372,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.collar_max_unhalt_nb.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.collar_max_unhalt_nb.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.collar_max_unhalt_nb.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.collar_max_unhalt_nb.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.collar_max_unhalt_nb, range, value, display)
@@ -1337,6 +1385,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.collar_unhalt_delay = {}
 
 -- Size: Collar Unhalt Delay
 euronext_optiq_marketdatagateway_sbe_v5_56.collar_unhalt_delay.size = 4
+
+-- Parse: Collar Unhalt Delay
+euronext_optiq_marketdatagateway_sbe_v5_56.collar_unhalt_delay.parse = TvbRange.le_uint
 
 -- Display: Collar Unhalt Delay
 euronext_optiq_marketdatagateway_sbe_v5_56.collar_unhalt_delay.display = function(value)
@@ -1352,7 +1403,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.collar_unhalt_delay.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.collar_unhalt_delay.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.collar_unhalt_delay.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.collar_unhalt_delay.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.collar_unhalt_delay, range, value, display)
@@ -1365,6 +1416,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.confirmed_reference_level = {}
 
 -- Size: Confirmed Reference Level
 euronext_optiq_marketdatagateway_sbe_v5_56.confirmed_reference_level.size = 8
+
+-- Parse: Confirmed Reference Level
+euronext_optiq_marketdatagateway_sbe_v5_56.confirmed_reference_level.parse = TvbRange.le_int64
 
 -- Display: Confirmed Reference Level
 euronext_optiq_marketdatagateway_sbe_v5_56.confirmed_reference_level.display = function(value)
@@ -1380,7 +1434,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.confirmed_reference_level.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.confirmed_reference_level.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.confirmed_reference_level.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.confirmed_reference_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.confirmed_reference_level, range, value, display)
@@ -1394,11 +1448,14 @@ euronext_optiq_marketdatagateway_sbe_v5_56.confirmed_reference_time = {}
 -- Size: Confirmed Reference Time
 euronext_optiq_marketdatagateway_sbe_v5_56.confirmed_reference_time.size = 8
 
+-- Parse: Confirmed Reference Time
+euronext_optiq_marketdatagateway_sbe_v5_56.confirmed_reference_time.parse = TvbRange.le_uint64
+
 -- Dissect: Confirmed Reference Time
 euronext_optiq_marketdatagateway_sbe_v5_56.confirmed_reference_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.confirmed_reference_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.confirmed_reference_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.confirmed_reference_time
@@ -1424,6 +1481,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.contract_event_date = {}
 -- Size: Contract Event Date
 euronext_optiq_marketdatagateway_sbe_v5_56.contract_event_date.size = 2
 
+-- Parse: Contract Event Date
+euronext_optiq_marketdatagateway_sbe_v5_56.contract_event_date.parse = TvbRange.le_uint
+
 -- Display: Contract Event Date
 euronext_optiq_marketdatagateway_sbe_v5_56.contract_event_date.display = function(value)
   -- Check if field has value
@@ -1438,7 +1498,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.contract_event_date.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.contract_event_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.contract_event_date.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.contract_event_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.contract_event_date, range, value, display)
@@ -1491,6 +1551,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.contract_symbol_index = {}
 -- Size: Contract Symbol Index
 euronext_optiq_marketdatagateway_sbe_v5_56.contract_symbol_index.size = 4
 
+-- Parse: Contract Symbol Index
+euronext_optiq_marketdatagateway_sbe_v5_56.contract_symbol_index.parse = TvbRange.le_uint
+
 -- Display: Contract Symbol Index
 euronext_optiq_marketdatagateway_sbe_v5_56.contract_symbol_index.display = function(value)
   return "Contract Symbol Index: "..value
@@ -1500,7 +1563,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.contract_symbol_index.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.contract_symbol_index.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.contract_symbol_index.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.contract_symbol_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.contract_symbol_index, range, value, display)
@@ -1513,6 +1576,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.contract_trading_type = {}
 
 -- Size: Contract Trading Type
 euronext_optiq_marketdatagateway_sbe_v5_56.contract_trading_type.size = 1
+
+-- Parse: Contract Trading Type
+euronext_optiq_marketdatagateway_sbe_v5_56.contract_trading_type.parse = TvbRange.uint
 
 -- Display: Contract Trading Type
 euronext_optiq_marketdatagateway_sbe_v5_56.contract_trading_type.labels = {
@@ -1531,7 +1597,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.contract_trading_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.contract_trading_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.contract_trading_type.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.contract_trading_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.contract_trading_type, range, value, display)
@@ -1682,6 +1748,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.coupon = {}
 -- Size: Coupon
 euronext_optiq_marketdatagateway_sbe_v5_56.coupon.size = 8
 
+-- Parse: Coupon
+euronext_optiq_marketdatagateway_sbe_v5_56.coupon.parse = TvbRange.le_int64
+
 -- Display: Coupon
 euronext_optiq_marketdatagateway_sbe_v5_56.coupon.display = function(value)
   -- Check if field has value
@@ -1696,7 +1765,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.coupon.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.coupon.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.coupon.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.coupon.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.coupon, range, value, display)
@@ -1749,6 +1818,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.currency_coefficient = {}
 -- Size: Currency Coefficient
 euronext_optiq_marketdatagateway_sbe_v5_56.currency_coefficient.size = 4
 
+-- Parse: Currency Coefficient
+euronext_optiq_marketdatagateway_sbe_v5_56.currency_coefficient.parse = TvbRange.le_uint
+
 -- Display: Currency Coefficient
 euronext_optiq_marketdatagateway_sbe_v5_56.currency_coefficient.display = function(value)
   -- Check if field has value
@@ -1763,7 +1835,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.currency_coefficient.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.currency_coefficient.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.currency_coefficient.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.currency_coefficient.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.currency_coefficient, range, value, display)
@@ -1821,6 +1893,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.dark_eligibility = {}
 -- Size: Dark Eligibility
 euronext_optiq_marketdatagateway_sbe_v5_56.dark_eligibility.size = 1
 
+-- Parse: Dark Eligibility
+euronext_optiq_marketdatagateway_sbe_v5_56.dark_eligibility.parse = TvbRange.uint
+
 -- Display: Dark Eligibility
 euronext_optiq_marketdatagateway_sbe_v5_56.dark_eligibility.display = function(value)
   -- Check if field has value
@@ -1835,7 +1910,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.dark_eligibility.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.dark_eligibility.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.dark_eligibility.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.dark_eligibility.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.dark_eligibility, range, value, display)
@@ -1848,6 +1923,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.dark_lis_threshold = {}
 
 -- Size: Dark Lis Threshold
 euronext_optiq_marketdatagateway_sbe_v5_56.dark_lis_threshold.size = 8
+
+-- Parse: Dark Lis Threshold
+euronext_optiq_marketdatagateway_sbe_v5_56.dark_lis_threshold.parse = TvbRange.le_uint64
 
 -- Display: Dark Lis Threshold
 euronext_optiq_marketdatagateway_sbe_v5_56.dark_lis_threshold.display = function(value)
@@ -1863,7 +1941,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.dark_lis_threshold.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.dark_lis_threshold.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.dark_lis_threshold.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.dark_lis_threshold.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.dark_lis_threshold, range, value, display)
@@ -1876,6 +1954,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.dark_min_quantity = {}
 
 -- Size: Dark Min Quantity
 euronext_optiq_marketdatagateway_sbe_v5_56.dark_min_quantity.size = 4
+
+-- Parse: Dark Min Quantity
+euronext_optiq_marketdatagateway_sbe_v5_56.dark_min_quantity.parse = TvbRange.le_uint
 
 -- Display: Dark Min Quantity
 euronext_optiq_marketdatagateway_sbe_v5_56.dark_min_quantity.display = function(value)
@@ -1891,7 +1972,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.dark_min_quantity.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.dark_min_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.dark_min_quantity.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.dark_min_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.dark_min_quantity, range, value, display)
@@ -1904,6 +1985,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.date_of_initial_listing = {}
 
 -- Size: Date Of Initial Listing
 euronext_optiq_marketdatagateway_sbe_v5_56.date_of_initial_listing.size = 2
+
+-- Parse: Date Of Initial Listing
+euronext_optiq_marketdatagateway_sbe_v5_56.date_of_initial_listing.parse = TvbRange.le_uint
 
 -- Display: Date Of Initial Listing
 euronext_optiq_marketdatagateway_sbe_v5_56.date_of_initial_listing.display = function(value)
@@ -1919,7 +2003,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.date_of_initial_listing.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.date_of_initial_listing.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.date_of_initial_listing.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.date_of_initial_listing.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.date_of_initial_listing, range, value, display)
@@ -1932,6 +2016,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.date_of_last_trade = {}
 
 -- Size: Date Of Last Trade
 euronext_optiq_marketdatagateway_sbe_v5_56.date_of_last_trade.size = 2
+
+-- Parse: Date Of Last Trade
+euronext_optiq_marketdatagateway_sbe_v5_56.date_of_last_trade.parse = TvbRange.le_uint
 
 -- Display: Date Of Last Trade
 euronext_optiq_marketdatagateway_sbe_v5_56.date_of_last_trade.display = function(value)
@@ -1947,7 +2034,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.date_of_last_trade.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.date_of_last_trade.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.date_of_last_trade.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.date_of_last_trade.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.date_of_last_trade, range, value, display)
@@ -1960,6 +2047,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.days_to_expiry = {}
 
 -- Size: Days To Expiry
 euronext_optiq_marketdatagateway_sbe_v5_56.days_to_expiry.size = 2
+
+-- Parse: Days To Expiry
+euronext_optiq_marketdatagateway_sbe_v5_56.days_to_expiry.parse = TvbRange.le_uint
 
 -- Display: Days To Expiry
 euronext_optiq_marketdatagateway_sbe_v5_56.days_to_expiry.display = function(value)
@@ -1975,7 +2065,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.days_to_expiry.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.days_to_expiry.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.days_to_expiry.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.days_to_expiry.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.days_to_expiry, range, value, display)
@@ -2116,6 +2206,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.derivatives_instrument_type = {}
 -- Size: Derivatives Instrument Type
 euronext_optiq_marketdatagateway_sbe_v5_56.derivatives_instrument_type.size = 1
 
+-- Parse: Derivatives Instrument Type
+euronext_optiq_marketdatagateway_sbe_v5_56.derivatives_instrument_type.parse = TvbRange.uint
+
 -- Display: Derivatives Instrument Type
 euronext_optiq_marketdatagateway_sbe_v5_56.derivatives_instrument_type.display = function(value)
   if value == 0 then
@@ -2144,7 +2237,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.derivatives_instrument_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.derivatives_instrument_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.derivatives_instrument_type.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.derivatives_instrument_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.derivatives_instrument_type, range, value, display)
@@ -2157,6 +2250,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.derivatives_market_model = {}
 
 -- Size: Derivatives Market Model
 euronext_optiq_marketdatagateway_sbe_v5_56.derivatives_market_model.size = 1
+
+-- Parse: Derivatives Market Model
+euronext_optiq_marketdatagateway_sbe_v5_56.derivatives_market_model.parse = TvbRange.uint
 
 -- Display: Derivatives Market Model
 euronext_optiq_marketdatagateway_sbe_v5_56.derivatives_market_model.display = function(value)
@@ -2180,7 +2276,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.derivatives_market_model.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.derivatives_market_model.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.derivatives_market_model.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.derivatives_market_model.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.derivatives_market_model, range, value, display)
@@ -2238,6 +2334,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.dividend_payment_date = {}
 -- Size: Dividend Payment Date
 euronext_optiq_marketdatagateway_sbe_v5_56.dividend_payment_date.size = 2
 
+-- Parse: Dividend Payment Date
+euronext_optiq_marketdatagateway_sbe_v5_56.dividend_payment_date.parse = TvbRange.le_uint
+
 -- Display: Dividend Payment Date
 euronext_optiq_marketdatagateway_sbe_v5_56.dividend_payment_date.display = function(value)
   -- Check if field has value
@@ -2252,7 +2351,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.dividend_payment_date.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.dividend_payment_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.dividend_payment_date.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.dividend_payment_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.dividend_payment_date, range, value, display)
@@ -2265,6 +2364,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.dividend_rate = {}
 
 -- Size: Dividend Rate
 euronext_optiq_marketdatagateway_sbe_v5_56.dividend_rate.size = 8
+
+-- Parse: Dividend Rate
+euronext_optiq_marketdatagateway_sbe_v5_56.dividend_rate.parse = TvbRange.le_uint64
 
 -- Display: Dividend Rate
 euronext_optiq_marketdatagateway_sbe_v5_56.dividend_rate.display = function(value)
@@ -2280,7 +2382,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.dividend_rate.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.dividend_rate.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.dividend_rate.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.dividend_rate.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.dividend_rate, range, value, display)
@@ -2293,6 +2395,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.dividend_record_date = {}
 
 -- Size: Dividend Record Date
 euronext_optiq_marketdatagateway_sbe_v5_56.dividend_record_date.size = 2
+
+-- Parse: Dividend Record Date
+euronext_optiq_marketdatagateway_sbe_v5_56.dividend_record_date.parse = TvbRange.le_uint
 
 -- Display: Dividend Record Date
 euronext_optiq_marketdatagateway_sbe_v5_56.dividend_record_date.display = function(value)
@@ -2308,7 +2413,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.dividend_record_date.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.dividend_record_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.dividend_record_date.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.dividend_record_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.dividend_record_date, range, value, display)
@@ -2321,6 +2426,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.dynamic_collar_logic = {}
 
 -- Size: Dynamic Collar Logic
 euronext_optiq_marketdatagateway_sbe_v5_56.dynamic_collar_logic.size = 1
+
+-- Parse: Dynamic Collar Logic
+euronext_optiq_marketdatagateway_sbe_v5_56.dynamic_collar_logic.parse = TvbRange.uint
 
 -- Display: Dynamic Collar Logic
 euronext_optiq_marketdatagateway_sbe_v5_56.dynamic_collar_logic.display = function(value)
@@ -2344,7 +2452,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.dynamic_collar_logic.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.dynamic_collar_logic.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.dynamic_collar_logic.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.dynamic_collar_logic.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.dynamic_collar_logic, range, value, display)
@@ -2357,6 +2465,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.edsp_tick_size = {}
 
 -- Size: Edsp Tick Size
 euronext_optiq_marketdatagateway_sbe_v5_56.edsp_tick_size.size = 8
+
+-- Parse: Edsp Tick Size
+euronext_optiq_marketdatagateway_sbe_v5_56.edsp_tick_size.parse = TvbRange.le_uint64
 
 -- Display: Edsp Tick Size
 euronext_optiq_marketdatagateway_sbe_v5_56.edsp_tick_size.display = function(value)
@@ -2372,7 +2483,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.edsp_tick_size.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.edsp_tick_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.edsp_tick_size.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.edsp_tick_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.edsp_tick_size, range, value, display)
@@ -2385,6 +2496,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.effective_date_indicator = {}
 
 -- Size: Effective Date Indicator
 euronext_optiq_marketdatagateway_sbe_v5_56.effective_date_indicator.size = 1
+
+-- Parse: Effective Date Indicator
+euronext_optiq_marketdatagateway_sbe_v5_56.effective_date_indicator.parse = TvbRange.uint
 
 -- Display: Effective Date Indicator
 euronext_optiq_marketdatagateway_sbe_v5_56.effective_date_indicator.display = function(value)
@@ -2405,7 +2519,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.effective_date_indicator.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.effective_date_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.effective_date_indicator.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.effective_date_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.effective_date_indicator, range, value, display)
@@ -2683,6 +2797,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.efficient_mmt_market_mechanism = {}
 -- Size: Efficient Mmt Market Mechanism
 euronext_optiq_marketdatagateway_sbe_v5_56.efficient_mmt_market_mechanism.size = 1
 
+-- Parse: Efficient Mmt Market Mechanism
+euronext_optiq_marketdatagateway_sbe_v5_56.efficient_mmt_market_mechanism.parse = TvbRange.uint
+
 -- Display: Efficient Mmt Market Mechanism
 euronext_optiq_marketdatagateway_sbe_v5_56.efficient_mmt_market_mechanism.display = function(value)
   if value == 1 then
@@ -2717,7 +2834,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.efficient_mmt_market_mechanism.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.efficient_mmt_market_mechanism.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.efficient_mmt_market_mechanism.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.efficient_mmt_market_mechanism.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.efficient_mmt_market_mechanism, range, value, display)
@@ -3247,6 +3364,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.emm = {}
 -- Size: Emm
 euronext_optiq_marketdatagateway_sbe_v5_56.emm.size = 1
 
+-- Parse: Emm
+euronext_optiq_marketdatagateway_sbe_v5_56.emm.parse = TvbRange.uint
+
 -- Display: Emm
 euronext_optiq_marketdatagateway_sbe_v5_56.emm.labels = {
   [1] = "Emm: Cashand Derivative Central Order Book (1)",
@@ -3269,7 +3389,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.emm.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.emm.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.emm.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.emm.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.emm, range, value, display)
@@ -3282,6 +3402,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.emm_optional = {}
 
 -- Size: Emm Optional
 euronext_optiq_marketdatagateway_sbe_v5_56.emm_optional.size = 1
+
+-- Parse: Emm Optional
+euronext_optiq_marketdatagateway_sbe_v5_56.emm_optional.parse = TvbRange.uint
 
 -- Display: Emm Optional
 euronext_optiq_marketdatagateway_sbe_v5_56.emm_optional.display = function(value)
@@ -3326,7 +3449,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.emm_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.emm_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.emm_optional.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.emm_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.emm_optional, range, value, display)
@@ -3339,6 +3462,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.end_time_vwap = {}
 
 -- Size: End Time Vwap
 euronext_optiq_marketdatagateway_sbe_v5_56.end_time_vwap.size = 4
+
+-- Parse: End Time Vwap
+euronext_optiq_marketdatagateway_sbe_v5_56.end_time_vwap.parse = TvbRange.le_uint
 
 -- Display: End Time Vwap
 euronext_optiq_marketdatagateway_sbe_v5_56.end_time_vwap.display = function(value)
@@ -3354,7 +3480,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.end_time_vwap.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.end_time_vwap.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.end_time_vwap.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.end_time_vwap.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.end_time_vwap, range, value, display)
@@ -3367,6 +3493,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.evaluated_price = {}
 
 -- Size: Evaluated Price
 euronext_optiq_marketdatagateway_sbe_v5_56.evaluated_price.size = 8
+
+-- Parse: Evaluated Price
+euronext_optiq_marketdatagateway_sbe_v5_56.evaluated_price.parse = TvbRange.le_int64
 
 -- Display: Evaluated Price
 euronext_optiq_marketdatagateway_sbe_v5_56.evaluated_price.display = function(value)
@@ -3382,7 +3511,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.evaluated_price.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.evaluated_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.evaluated_price.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.evaluated_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.evaluated_price, range, value, display)
@@ -3396,11 +3525,14 @@ euronext_optiq_marketdatagateway_sbe_v5_56.event_time = {}
 -- Size: Event Time
 euronext_optiq_marketdatagateway_sbe_v5_56.event_time.size = 8
 
+-- Parse: Event Time
+euronext_optiq_marketdatagateway_sbe_v5_56.event_time.parse = TvbRange.le_uint64
+
 -- Dissect: Event Time
 euronext_optiq_marketdatagateway_sbe_v5_56.event_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.event_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.event_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.event_time
@@ -3419,6 +3551,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.event_time_optional = {}
 -- Size: Event Time Optional
 euronext_optiq_marketdatagateway_sbe_v5_56.event_time_optional.size = 8
 
+-- Parse: Event Time Optional
+euronext_optiq_marketdatagateway_sbe_v5_56.event_time_optional.parse = TvbRange.le_uint64
+
 -- Display: Event Time Optional
 euronext_optiq_marketdatagateway_sbe_v5_56.event_time_optional.display = function(value)
   -- Check if field has value
@@ -3433,7 +3568,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.event_time_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.event_time_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.event_time_optional.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.event_time_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.event_time_optional, range, value, display)
@@ -3446,6 +3581,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.ex_dividend_date = {}
 
 -- Size: Ex Dividend Date
 euronext_optiq_marketdatagateway_sbe_v5_56.ex_dividend_date.size = 2
+
+-- Parse: Ex Dividend Date
+euronext_optiq_marketdatagateway_sbe_v5_56.ex_dividend_date.parse = TvbRange.le_uint
 
 -- Display: Ex Dividend Date
 euronext_optiq_marketdatagateway_sbe_v5_56.ex_dividend_date.display = function(value)
@@ -3461,7 +3599,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.ex_dividend_date.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.ex_dividend_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.ex_dividend_date.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.ex_dividend_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.ex_dividend_date, range, value, display)
@@ -3578,6 +3716,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.exer_style = {}
 -- Size: Exer Style
 euronext_optiq_marketdatagateway_sbe_v5_56.exer_style.size = 1
 
+-- Parse: Exer Style
+euronext_optiq_marketdatagateway_sbe_v5_56.exer_style.parse = TvbRange.uint
+
 -- Display: Exer Style
 euronext_optiq_marketdatagateway_sbe_v5_56.exer_style.display = function(value)
   if value == 0 then
@@ -3609,7 +3750,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.exer_style.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.exer_style.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.exer_style.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.exer_style.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.exer_style, range, value, display)
@@ -3622,6 +3763,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.expiration_date = {}
 
 -- Size: Expiration Date
 euronext_optiq_marketdatagateway_sbe_v5_56.expiration_date.size = 2
+
+-- Parse: Expiration Date
+euronext_optiq_marketdatagateway_sbe_v5_56.expiration_date.parse = TvbRange.le_uint
 
 -- Display: Expiration Date
 euronext_optiq_marketdatagateway_sbe_v5_56.expiration_date.display = function(value)
@@ -3637,7 +3781,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.expiration_date.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.expiration_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.expiration_date.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.expiration_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.expiration_date, range, value, display)
@@ -3650,6 +3794,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.expiry_cycle_type = {}
 
 -- Size: Expiry Cycle Type
 euronext_optiq_marketdatagateway_sbe_v5_56.expiry_cycle_type.size = 1
+
+-- Parse: Expiry Cycle Type
+euronext_optiq_marketdatagateway_sbe_v5_56.expiry_cycle_type.parse = TvbRange.uint
 
 -- Display: Expiry Cycle Type
 euronext_optiq_marketdatagateway_sbe_v5_56.expiry_cycle_type.display = function(value)
@@ -3682,7 +3829,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.expiry_cycle_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.expiry_cycle_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.expiry_cycle_type.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.expiry_cycle_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.expiry_cycle_type, range, value, display)
@@ -3783,6 +3930,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.first_settlement_date = {}
 -- Size: First Settlement Date
 euronext_optiq_marketdatagateway_sbe_v5_56.first_settlement_date.size = 2
 
+-- Parse: First Settlement Date
+euronext_optiq_marketdatagateway_sbe_v5_56.first_settlement_date.parse = TvbRange.le_uint
+
 -- Display: First Settlement Date
 euronext_optiq_marketdatagateway_sbe_v5_56.first_settlement_date.display = function(value)
   -- Check if field has value
@@ -3797,7 +3947,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.first_settlement_date.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.first_settlement_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.first_settlement_date.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.first_settlement_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.first_settlement_date, range, value, display)
@@ -3811,6 +3961,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.frame = {}
 -- Size: Frame
 euronext_optiq_marketdatagateway_sbe_v5_56.frame.size = 2
 
+-- Parse: Frame
+euronext_optiq_marketdatagateway_sbe_v5_56.frame.parse = TvbRange.le_uint
+
 -- Display: Frame
 euronext_optiq_marketdatagateway_sbe_v5_56.frame.display = function(value)
   return "Frame: "..value
@@ -3820,7 +3973,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.frame.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.frame.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.frame.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.frame.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.frame, range, value, display)
@@ -3878,6 +4031,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.gross_dividend_in_euros = {}
 -- Size: Gross Dividend In Euros
 euronext_optiq_marketdatagateway_sbe_v5_56.gross_dividend_in_euros.size = 8
 
+-- Parse: Gross Dividend In Euros
+euronext_optiq_marketdatagateway_sbe_v5_56.gross_dividend_in_euros.parse = TvbRange.le_int64
+
 -- Display: Gross Dividend In Euros
 euronext_optiq_marketdatagateway_sbe_v5_56.gross_dividend_in_euros.display = function(value)
   -- Check if field has value
@@ -3892,7 +4048,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.gross_dividend_in_euros.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.gross_dividend_in_euros.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.gross_dividend_in_euros.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.gross_dividend_in_euros.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.gross_dividend_in_euros, range, value, display)
@@ -3905,6 +4061,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.gross_dividend_payable_per_unit = {}
 
 -- Size: Gross Dividend Payable Per Unit
 euronext_optiq_marketdatagateway_sbe_v5_56.gross_dividend_payable_per_unit.size = 8
+
+-- Parse: Gross Dividend Payable Per Unit
+euronext_optiq_marketdatagateway_sbe_v5_56.gross_dividend_payable_per_unit.parse = TvbRange.le_int64
 
 -- Display: Gross Dividend Payable Per Unit
 euronext_optiq_marketdatagateway_sbe_v5_56.gross_dividend_payable_per_unit.display = function(value)
@@ -3920,7 +4079,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.gross_dividend_payable_per_unit.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.gross_dividend_payable_per_unit.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.gross_dividend_payable_per_unit.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.gross_dividend_payable_per_unit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.gross_dividend_payable_per_unit, range, value, display)
@@ -3985,6 +4144,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.guarantee_indicator = {}
 -- Size: Guarantee Indicator
 euronext_optiq_marketdatagateway_sbe_v5_56.guarantee_indicator.size = 1
 
+-- Parse: Guarantee Indicator
+euronext_optiq_marketdatagateway_sbe_v5_56.guarantee_indicator.parse = TvbRange.uint
+
 -- Display: Guarantee Indicator
 euronext_optiq_marketdatagateway_sbe_v5_56.guarantee_indicator.display = function(value)
   if value == 0 then
@@ -4010,7 +4172,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.guarantee_indicator.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.guarantee_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.guarantee_indicator.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.guarantee_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.guarantee_indicator, range, value, display)
@@ -4024,6 +4186,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.high_level = {}
 -- Size: High Level
 euronext_optiq_marketdatagateway_sbe_v5_56.high_level.size = 8
 
+-- Parse: High Level
+euronext_optiq_marketdatagateway_sbe_v5_56.high_level.parse = TvbRange.le_int64
+
 -- Display: High Level
 euronext_optiq_marketdatagateway_sbe_v5_56.high_level.display = function(value)
   return "High Level: "..value
@@ -4033,7 +4198,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.high_level.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.high_level.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.high_level.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.high_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.high_level, range, value, display)
@@ -4047,11 +4212,14 @@ euronext_optiq_marketdatagateway_sbe_v5_56.high_time = {}
 -- Size: High Time
 euronext_optiq_marketdatagateway_sbe_v5_56.high_time.size = 8
 
+-- Parse: High Time
+euronext_optiq_marketdatagateway_sbe_v5_56.high_time.parse = TvbRange.le_uint64
+
 -- Dissect: High Time
 euronext_optiq_marketdatagateway_sbe_v5_56.high_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.high_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.high_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.high_time
@@ -4158,6 +4326,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.imbalance_qty = {}
 -- Size: Imbalance Qty
 euronext_optiq_marketdatagateway_sbe_v5_56.imbalance_qty.size = 8
 
+-- Parse: Imbalance Qty
+euronext_optiq_marketdatagateway_sbe_v5_56.imbalance_qty.parse = TvbRange.le_uint64
+
 -- Display: Imbalance Qty
 euronext_optiq_marketdatagateway_sbe_v5_56.imbalance_qty.display = function(value)
   -- Check if field has value
@@ -4172,7 +4343,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.imbalance_qty.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.imbalance_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.imbalance_qty.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.imbalance_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.imbalance_qty, range, value, display)
@@ -4185,6 +4356,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.imbalance_qty_side = {}
 
 -- Size: Imbalance Qty Side
 euronext_optiq_marketdatagateway_sbe_v5_56.imbalance_qty_side.size = 1
+
+-- Parse: Imbalance Qty Side
+euronext_optiq_marketdatagateway_sbe_v5_56.imbalance_qty_side.parse = TvbRange.uint
 
 -- Display: Imbalance Qty Side
 euronext_optiq_marketdatagateway_sbe_v5_56.imbalance_qty_side.display = function(value)
@@ -4208,7 +4382,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.imbalance_qty_side.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.imbalance_qty_side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.imbalance_qty_side.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.imbalance_qty_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.imbalance_qty_side, range, value, display)
@@ -4222,6 +4396,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.index_level = {}
 -- Size: Index Level
 euronext_optiq_marketdatagateway_sbe_v5_56.index_level.size = 8
 
+-- Parse: Index Level
+euronext_optiq_marketdatagateway_sbe_v5_56.index_level.parse = TvbRange.le_int64
+
 -- Display: Index Level
 euronext_optiq_marketdatagateway_sbe_v5_56.index_level.display = function(value)
   return "Index Level: "..value
@@ -4231,7 +4408,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.index_level.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.index_level.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.index_level.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.index_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.index_level, range, value, display)
@@ -4244,6 +4421,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.index_level_type = {}
 
 -- Size: Index Level Type
 euronext_optiq_marketdatagateway_sbe_v5_56.index_level_type.size = 1
+
+-- Parse: Index Level Type
+euronext_optiq_marketdatagateway_sbe_v5_56.index_level_type.parse = TvbRange.uint
 
 -- Display: Index Level Type
 euronext_optiq_marketdatagateway_sbe_v5_56.index_level_type.labels = {
@@ -4265,7 +4445,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.index_level_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.index_level_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.index_level_type.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.index_level_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.index_level_type, range, value, display)
@@ -4278,6 +4458,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.index_price_code = {}
 
 -- Size: Index Price Code
 euronext_optiq_marketdatagateway_sbe_v5_56.index_price_code.size = 1
+
+-- Parse: Index Price Code
+euronext_optiq_marketdatagateway_sbe_v5_56.index_price_code.parse = TvbRange.uint
 
 -- Display: Index Price Code
 euronext_optiq_marketdatagateway_sbe_v5_56.index_price_code.labels = {
@@ -4298,7 +4481,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.index_price_code.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.index_price_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.index_price_code.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.index_price_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.index_price_code, range, value, display)
@@ -4311,6 +4494,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.inst_unit_exp = {}
 
 -- Size: Inst Unit Exp
 euronext_optiq_marketdatagateway_sbe_v5_56.inst_unit_exp.size = 1
+
+-- Parse: Inst Unit Exp
+euronext_optiq_marketdatagateway_sbe_v5_56.inst_unit_exp.parse = TvbRange.uint
 
 -- Display: Inst Unit Exp
 euronext_optiq_marketdatagateway_sbe_v5_56.inst_unit_exp.display = function(value)
@@ -4352,7 +4538,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.inst_unit_exp.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.inst_unit_exp.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.inst_unit_exp.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.inst_unit_exp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.inst_unit_exp, range, value, display)
@@ -4365,6 +4551,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.instrument_category = {}
 
 -- Size: Instrument Category
 euronext_optiq_marketdatagateway_sbe_v5_56.instrument_category.size = 1
+
+-- Parse: Instrument Category
+euronext_optiq_marketdatagateway_sbe_v5_56.instrument_category.parse = TvbRange.uint
 
 -- Display: Instrument Category
 euronext_optiq_marketdatagateway_sbe_v5_56.instrument_category.labels = {
@@ -4390,7 +4579,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.instrument_category.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.instrument_category.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.instrument_category.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.instrument_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.instrument_category, range, value, display)
@@ -4404,6 +4593,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.instrument_event_date = {}
 -- Size: Instrument Event Date
 euronext_optiq_marketdatagateway_sbe_v5_56.instrument_event_date.size = 2
 
+-- Parse: Instrument Event Date
+euronext_optiq_marketdatagateway_sbe_v5_56.instrument_event_date.parse = TvbRange.le_uint
+
 -- Display: Instrument Event Date
 euronext_optiq_marketdatagateway_sbe_v5_56.instrument_event_date.display = function(value)
   return string.format("Instrument Event Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -4413,7 +4605,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.instrument_event_date.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.instrument_event_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.instrument_event_date.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.instrument_event_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.instrument_event_date, range, value, display)
@@ -4505,6 +4697,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.instrument_state = {}
 -- Size: Instrument State
 euronext_optiq_marketdatagateway_sbe_v5_56.instrument_state.size = 1
 
+-- Parse: Instrument State
+euronext_optiq_marketdatagateway_sbe_v5_56.instrument_state.parse = TvbRange.uint
+
 -- Display: Instrument State
 euronext_optiq_marketdatagateway_sbe_v5_56.instrument_state.display = function(value)
   if value == 1 then
@@ -4584,7 +4779,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.instrument_state.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.instrument_state.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.instrument_state.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.instrument_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.instrument_state, range, value, display)
@@ -4642,6 +4837,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.interest_payment_date = {}
 -- Size: Interest Payment Date
 euronext_optiq_marketdatagateway_sbe_v5_56.interest_payment_date.size = 2
 
+-- Parse: Interest Payment Date
+euronext_optiq_marketdatagateway_sbe_v5_56.interest_payment_date.parse = TvbRange.le_uint
+
 -- Display: Interest Payment Date
 euronext_optiq_marketdatagateway_sbe_v5_56.interest_payment_date.display = function(value)
   -- Check if field has value
@@ -4656,7 +4854,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.interest_payment_date.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.interest_payment_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.interest_payment_date.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.interest_payment_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.interest_payment_date, range, value, display)
@@ -4753,6 +4951,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.issue_date = {}
 -- Size: Issue Date
 euronext_optiq_marketdatagateway_sbe_v5_56.issue_date.size = 2
 
+-- Parse: Issue Date
+euronext_optiq_marketdatagateway_sbe_v5_56.issue_date.parse = TvbRange.le_uint
+
 -- Display: Issue Date
 euronext_optiq_marketdatagateway_sbe_v5_56.issue_date.display = function(value)
   -- Check if field has value
@@ -4767,7 +4968,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.issue_date.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.issue_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.issue_date.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.issue_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.issue_date, range, value, display)
@@ -4780,6 +4981,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.issue_price = {}
 
 -- Size: Issue Price
 euronext_optiq_marketdatagateway_sbe_v5_56.issue_price.size = 8
+
+-- Parse: Issue Price
+euronext_optiq_marketdatagateway_sbe_v5_56.issue_price.parse = TvbRange.le_int64
 
 -- Display: Issue Price
 euronext_optiq_marketdatagateway_sbe_v5_56.issue_price.display = function(value)
@@ -4795,7 +4999,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.issue_price.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.issue_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.issue_price.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.issue_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.issue_price, range, value, display)
@@ -4808,6 +5012,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.issue_price_decimals = {}
 
 -- Size: Issue Price Decimals
 euronext_optiq_marketdatagateway_sbe_v5_56.issue_price_decimals.size = 1
+
+-- Parse: Issue Price Decimals
+euronext_optiq_marketdatagateway_sbe_v5_56.issue_price_decimals.parse = TvbRange.uint
 
 -- Display: Issue Price Decimals
 euronext_optiq_marketdatagateway_sbe_v5_56.issue_price_decimals.display = function(value)
@@ -4823,7 +5030,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.issue_price_decimals.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.issue_price_decimals.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.issue_price_decimals.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.issue_price_decimals.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.issue_price_decimals, range, value, display)
@@ -4881,6 +5088,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.last_adjusted_closing_price = {}
 -- Size: Last Adjusted Closing Price
 euronext_optiq_marketdatagateway_sbe_v5_56.last_adjusted_closing_price.size = 8
 
+-- Parse: Last Adjusted Closing Price
+euronext_optiq_marketdatagateway_sbe_v5_56.last_adjusted_closing_price.parse = TvbRange.le_int64
+
 -- Display: Last Adjusted Closing Price
 euronext_optiq_marketdatagateway_sbe_v5_56.last_adjusted_closing_price.display = function(value)
   -- Check if field has value
@@ -4895,7 +5105,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.last_adjusted_closing_price.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.last_adjusted_closing_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.last_adjusted_closing_price.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.last_adjusted_closing_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.last_adjusted_closing_price, range, value, display)
@@ -4908,6 +5118,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.last_md_seq_num = {}
 
 -- Size: Last Md Seq Num
 euronext_optiq_marketdatagateway_sbe_v5_56.last_md_seq_num.size = 8
+
+-- Parse: Last Md Seq Num
+euronext_optiq_marketdatagateway_sbe_v5_56.last_md_seq_num.parse = TvbRange.le_uint64
 
 -- Display: Last Md Seq Num
 euronext_optiq_marketdatagateway_sbe_v5_56.last_md_seq_num.display = function(value)
@@ -4923,7 +5136,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.last_md_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.last_md_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.last_md_seq_num.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.last_md_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.last_md_seq_num, range, value, display)
@@ -4936,6 +5149,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.last_nav_price = {}
 
 -- Size: Last Nav Price
 euronext_optiq_marketdatagateway_sbe_v5_56.last_nav_price.size = 8
+
+-- Parse: Last Nav Price
+euronext_optiq_marketdatagateway_sbe_v5_56.last_nav_price.parse = TvbRange.le_int64
 
 -- Display: Last Nav Price
 euronext_optiq_marketdatagateway_sbe_v5_56.last_nav_price.display = function(value)
@@ -4951,7 +5167,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.last_nav_price.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.last_nav_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.last_nav_price.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.last_nav_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.last_nav_price, range, value, display)
@@ -4964,6 +5180,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.last_trading_date = {}
 
 -- Size: Last Trading Date
 euronext_optiq_marketdatagateway_sbe_v5_56.last_trading_date.size = 2
+
+-- Parse: Last Trading Date
+euronext_optiq_marketdatagateway_sbe_v5_56.last_trading_date.parse = TvbRange.le_uint
 
 -- Display: Last Trading Date
 euronext_optiq_marketdatagateway_sbe_v5_56.last_trading_date.display = function(value)
@@ -4979,7 +5198,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.last_trading_date.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.last_trading_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.last_trading_date.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.last_trading_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.last_trading_date, range, value, display)
@@ -5036,6 +5255,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.leg_last_px = {}
 -- Size: Leg Last Px
 euronext_optiq_marketdatagateway_sbe_v5_56.leg_last_px.size = 8
 
+-- Parse: Leg Last Px
+euronext_optiq_marketdatagateway_sbe_v5_56.leg_last_px.parse = TvbRange.le_int64
+
 -- Display: Leg Last Px
 euronext_optiq_marketdatagateway_sbe_v5_56.leg_last_px.display = function(value)
   -- Check if field has value
@@ -5050,7 +5272,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.leg_last_px.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.leg_last_px.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.leg_last_px.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.leg_last_px.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.leg_last_px, range, value, display)
@@ -5063,6 +5285,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.leg_last_qty = {}
 
 -- Size: Leg Last Qty
 euronext_optiq_marketdatagateway_sbe_v5_56.leg_last_qty.size = 8
+
+-- Parse: Leg Last Qty
+euronext_optiq_marketdatagateway_sbe_v5_56.leg_last_qty.parse = TvbRange.le_uint64
 
 -- Display: Leg Last Qty
 euronext_optiq_marketdatagateway_sbe_v5_56.leg_last_qty.display = function(value)
@@ -5078,7 +5303,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.leg_last_qty.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.leg_last_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.leg_last_qty.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.leg_last_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.leg_last_qty, range, value, display)
@@ -5091,6 +5316,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.leg_price = {}
 
 -- Size: Leg Price
 euronext_optiq_marketdatagateway_sbe_v5_56.leg_price.size = 8
+
+-- Parse: Leg Price
+euronext_optiq_marketdatagateway_sbe_v5_56.leg_price.parse = TvbRange.le_int64
 
 -- Display: Leg Price
 euronext_optiq_marketdatagateway_sbe_v5_56.leg_price.display = function(value)
@@ -5106,7 +5334,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.leg_price.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.leg_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.leg_price.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.leg_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.leg_price, range, value, display)
@@ -5120,6 +5348,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.leg_ratio = {}
 -- Size: Leg Ratio
 euronext_optiq_marketdatagateway_sbe_v5_56.leg_ratio.size = 4
 
+-- Parse: Leg Ratio
+euronext_optiq_marketdatagateway_sbe_v5_56.leg_ratio.parse = TvbRange.le_uint
+
 -- Display: Leg Ratio
 euronext_optiq_marketdatagateway_sbe_v5_56.leg_ratio.display = function(value)
   return "Leg Ratio: "..value
@@ -5129,7 +5360,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.leg_ratio.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.leg_ratio.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.leg_ratio.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.leg_ratio.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.leg_ratio, range, value, display)
@@ -5143,6 +5374,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.leg_symbol_index = {}
 -- Size: Leg Symbol Index
 euronext_optiq_marketdatagateway_sbe_v5_56.leg_symbol_index.size = 4
 
+-- Parse: Leg Symbol Index
+euronext_optiq_marketdatagateway_sbe_v5_56.leg_symbol_index.parse = TvbRange.le_uint
+
 -- Display: Leg Symbol Index
 euronext_optiq_marketdatagateway_sbe_v5_56.leg_symbol_index.display = function(value)
   return "Leg Symbol Index: "..value
@@ -5152,7 +5386,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.leg_symbol_index.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.leg_symbol_index.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.leg_symbol_index.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.leg_symbol_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.leg_symbol_index, range, value, display)
@@ -5205,6 +5439,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.liquid_instrument_indicator = {}
 -- Size: Liquid Instrument Indicator
 euronext_optiq_marketdatagateway_sbe_v5_56.liquid_instrument_indicator.size = 1
 
+-- Parse: Liquid Instrument Indicator
+euronext_optiq_marketdatagateway_sbe_v5_56.liquid_instrument_indicator.parse = TvbRange.uint
+
 -- Display: Liquid Instrument Indicator
 euronext_optiq_marketdatagateway_sbe_v5_56.liquid_instrument_indicator.display = function(value)
   -- Check if field has value
@@ -5219,7 +5456,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.liquid_instrument_indicator.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.liquid_instrument_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.liquid_instrument_indicator.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.liquid_instrument_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.liquid_instrument_indicator, range, value, display)
@@ -5232,6 +5469,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.liquidation_level = {}
 
 -- Size: Liquidation Level
 euronext_optiq_marketdatagateway_sbe_v5_56.liquidation_level.size = 8
+
+-- Parse: Liquidation Level
+euronext_optiq_marketdatagateway_sbe_v5_56.liquidation_level.parse = TvbRange.le_int64
 
 -- Display: Liquidation Level
 euronext_optiq_marketdatagateway_sbe_v5_56.liquidation_level.display = function(value)
@@ -5247,7 +5487,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.liquidation_level.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.liquidation_level.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.liquidation_level.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.liquidation_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.liquidation_level, range, value, display)
@@ -5261,11 +5501,14 @@ euronext_optiq_marketdatagateway_sbe_v5_56.liquidation_time = {}
 -- Size: Liquidation Time
 euronext_optiq_marketdatagateway_sbe_v5_56.liquidation_time.size = 8
 
+-- Parse: Liquidation Time
+euronext_optiq_marketdatagateway_sbe_v5_56.liquidation_time.parse = TvbRange.le_uint64
+
 -- Dissect: Liquidation Time
 euronext_optiq_marketdatagateway_sbe_v5_56.liquidation_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.liquidation_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.liquidation_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.liquidation_time
@@ -5467,6 +5710,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.lot_multiplier = {}
 -- Size: Lot Multiplier
 euronext_optiq_marketdatagateway_sbe_v5_56.lot_multiplier.size = 8
 
+-- Parse: Lot Multiplier
+euronext_optiq_marketdatagateway_sbe_v5_56.lot_multiplier.parse = TvbRange.le_uint64
+
 -- Display: Lot Multiplier
 euronext_optiq_marketdatagateway_sbe_v5_56.lot_multiplier.display = function(value)
   -- Check if field has value
@@ -5481,7 +5727,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.lot_multiplier.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.lot_multiplier.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.lot_multiplier.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.lot_multiplier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.lot_multiplier, range, value, display)
@@ -5495,6 +5741,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.lot_size = {}
 -- Size: Lot Size
 euronext_optiq_marketdatagateway_sbe_v5_56.lot_size.size = 8
 
+-- Parse: Lot Size
+euronext_optiq_marketdatagateway_sbe_v5_56.lot_size.parse = TvbRange.le_uint64
+
 -- Display: Lot Size
 euronext_optiq_marketdatagateway_sbe_v5_56.lot_size.display = function(value)
   return "Lot Size: "..value
@@ -5504,7 +5753,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.lot_size.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.lot_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.lot_size.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.lot_size, range, value, display)
@@ -5517,6 +5766,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.lot_size_optional = {}
 
 -- Size: Lot Size Optional
 euronext_optiq_marketdatagateway_sbe_v5_56.lot_size_optional.size = 8
+
+-- Parse: Lot Size Optional
+euronext_optiq_marketdatagateway_sbe_v5_56.lot_size_optional.parse = TvbRange.le_uint64
 
 -- Display: Lot Size Optional
 euronext_optiq_marketdatagateway_sbe_v5_56.lot_size_optional.display = function(value)
@@ -5532,7 +5784,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.lot_size_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.lot_size_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.lot_size_optional.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.lot_size_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.lot_size_optional, range, value, display)
@@ -5546,6 +5798,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.low_level = {}
 -- Size: Low Level
 euronext_optiq_marketdatagateway_sbe_v5_56.low_level.size = 8
 
+-- Parse: Low Level
+euronext_optiq_marketdatagateway_sbe_v5_56.low_level.parse = TvbRange.le_int64
+
 -- Display: Low Level
 euronext_optiq_marketdatagateway_sbe_v5_56.low_level.display = function(value)
   return "Low Level: "..value
@@ -5555,7 +5810,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.low_level.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.low_level.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.low_level.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.low_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.low_level, range, value, display)
@@ -5569,11 +5824,14 @@ euronext_optiq_marketdatagateway_sbe_v5_56.low_time = {}
 -- Size: Low Time
 euronext_optiq_marketdatagateway_sbe_v5_56.low_time.size = 8
 
+-- Parse: Low Time
+euronext_optiq_marketdatagateway_sbe_v5_56.low_time.parse = TvbRange.le_uint64
+
 -- Dissect: Low Time
 euronext_optiq_marketdatagateway_sbe_v5_56.low_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.low_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.low_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.low_time
@@ -5636,6 +5894,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.market_model = {}
 -- Size: Market Model
 euronext_optiq_marketdatagateway_sbe_v5_56.market_model.size = 1
 
+-- Parse: Market Model
+euronext_optiq_marketdatagateway_sbe_v5_56.market_model.parse = TvbRange.uint
+
 -- Display: Market Model
 euronext_optiq_marketdatagateway_sbe_v5_56.market_model.display = function(value)
   if value == 1 then
@@ -5667,7 +5928,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.market_model.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.market_model.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.market_model.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.market_model.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.market_model, range, value, display)
@@ -5811,6 +6072,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.max_order_amount_call = {}
 -- Size: Max Order Amount Call
 euronext_optiq_marketdatagateway_sbe_v5_56.max_order_amount_call.size = 8
 
+-- Parse: Max Order Amount Call
+euronext_optiq_marketdatagateway_sbe_v5_56.max_order_amount_call.parse = TvbRange.le_uint64
+
 -- Display: Max Order Amount Call
 euronext_optiq_marketdatagateway_sbe_v5_56.max_order_amount_call.display = function(value)
   -- Check if field has value
@@ -5825,7 +6089,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.max_order_amount_call.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.max_order_amount_call.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.max_order_amount_call.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.max_order_amount_call.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.max_order_amount_call, range, value, display)
@@ -5838,6 +6102,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.max_order_amount_continuous = {}
 
 -- Size: Max Order Amount Continuous
 euronext_optiq_marketdatagateway_sbe_v5_56.max_order_amount_continuous.size = 8
+
+-- Parse: Max Order Amount Continuous
+euronext_optiq_marketdatagateway_sbe_v5_56.max_order_amount_continuous.parse = TvbRange.le_uint64
 
 -- Display: Max Order Amount Continuous
 euronext_optiq_marketdatagateway_sbe_v5_56.max_order_amount_continuous.display = function(value)
@@ -5853,7 +6120,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.max_order_amount_continuous.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.max_order_amount_continuous.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.max_order_amount_continuous.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.max_order_amount_continuous.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.max_order_amount_continuous, range, value, display)
@@ -5866,6 +6133,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.max_order_quantity_call = {}
 
 -- Size: Max Order Quantity Call
 euronext_optiq_marketdatagateway_sbe_v5_56.max_order_quantity_call.size = 8
+
+-- Parse: Max Order Quantity Call
+euronext_optiq_marketdatagateway_sbe_v5_56.max_order_quantity_call.parse = TvbRange.le_uint64
 
 -- Display: Max Order Quantity Call
 euronext_optiq_marketdatagateway_sbe_v5_56.max_order_quantity_call.display = function(value)
@@ -5881,7 +6151,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.max_order_quantity_call.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.max_order_quantity_call.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.max_order_quantity_call.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.max_order_quantity_call.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.max_order_quantity_call, range, value, display)
@@ -5894,6 +6164,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.max_order_quantity_continuous = {}
 
 -- Size: Max Order Quantity Continuous
 euronext_optiq_marketdatagateway_sbe_v5_56.max_order_quantity_continuous.size = 8
+
+-- Parse: Max Order Quantity Continuous
+euronext_optiq_marketdatagateway_sbe_v5_56.max_order_quantity_continuous.parse = TvbRange.le_uint64
 
 -- Display: Max Order Quantity Continuous
 euronext_optiq_marketdatagateway_sbe_v5_56.max_order_quantity_continuous.display = function(value)
@@ -5909,7 +6182,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.max_order_quantity_continuous.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.max_order_quantity_continuous.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.max_order_quantity_continuous.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.max_order_quantity_continuous.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.max_order_quantity_continuous, range, value, display)
@@ -5922,6 +6195,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.maximum_decimals_in_quantity = {}
 
 -- Size: Maximum Decimals In Quantity
 euronext_optiq_marketdatagateway_sbe_v5_56.maximum_decimals_in_quantity.size = 1
+
+-- Parse: Maximum Decimals In Quantity
+euronext_optiq_marketdatagateway_sbe_v5_56.maximum_decimals_in_quantity.parse = TvbRange.uint
 
 -- Display: Maximum Decimals In Quantity
 euronext_optiq_marketdatagateway_sbe_v5_56.maximum_decimals_in_quantity.display = function(value)
@@ -5937,7 +6213,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.maximum_decimals_in_quantity.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.maximum_decimals_in_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.maximum_decimals_in_quantity.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.maximum_decimals_in_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.maximum_decimals_in_quantity, range, value, display)
@@ -5951,6 +6227,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.md_seq_num = {}
 -- Size: Md Seq Num
 euronext_optiq_marketdatagateway_sbe_v5_56.md_seq_num.size = 8
 
+-- Parse: Md Seq Num
+euronext_optiq_marketdatagateway_sbe_v5_56.md_seq_num.parse = TvbRange.le_uint64
+
 -- Display: Md Seq Num
 euronext_optiq_marketdatagateway_sbe_v5_56.md_seq_num.display = function(value)
   return "Md Seq Num: "..value
@@ -5960,7 +6239,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.md_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.md_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.md_seq_num.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.md_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.md_seq_num, range, value, display)
@@ -5973,6 +6252,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.md_seq_num_optional = {}
 
 -- Size: Md Seq Num Optional
 euronext_optiq_marketdatagateway_sbe_v5_56.md_seq_num_optional.size = 8
+
+-- Parse: Md Seq Num Optional
+euronext_optiq_marketdatagateway_sbe_v5_56.md_seq_num_optional.parse = TvbRange.le_uint64
 
 -- Display: Md Seq Num Optional
 euronext_optiq_marketdatagateway_sbe_v5_56.md_seq_num_optional.display = function(value)
@@ -5988,7 +6270,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.md_seq_num_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.md_seq_num_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.md_seq_num_optional.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.md_seq_num_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.md_seq_num_optional, range, value, display)
@@ -6001,6 +6283,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.message_price_notation = {}
 
 -- Size: Message Price Notation
 euronext_optiq_marketdatagateway_sbe_v5_56.message_price_notation.size = 1
+
+-- Parse: Message Price Notation
+euronext_optiq_marketdatagateway_sbe_v5_56.message_price_notation.parse = TvbRange.uint
 
 -- Display: Message Price Notation
 euronext_optiq_marketdatagateway_sbe_v5_56.message_price_notation.display = function(value)
@@ -6024,7 +6309,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.message_price_notation.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.message_price_notation.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.message_price_notation.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.message_price_notation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.message_price_notation, range, value, display)
@@ -6839,6 +7124,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.mifidii_liquid_flag = {}
 -- Size: Mifidii Liquid Flag
 euronext_optiq_marketdatagateway_sbe_v5_56.mifidii_liquid_flag.size = 1
 
+-- Parse: Mifidii Liquid Flag
+euronext_optiq_marketdatagateway_sbe_v5_56.mifidii_liquid_flag.parse = TvbRange.uint
+
 -- Display: Mifidii Liquid Flag
 euronext_optiq_marketdatagateway_sbe_v5_56.mifidii_liquid_flag.display = function(value)
   return "Mifidii Liquid Flag: "..value
@@ -6848,7 +7136,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.mifidii_liquid_flag.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.mifidii_liquid_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.mifidii_liquid_flag.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.mifidii_liquid_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.mifidii_liquid_flag, range, value, display)
@@ -6861,6 +7149,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.minimum_amount = {}
 
 -- Size: Minimum Amount
 euronext_optiq_marketdatagateway_sbe_v5_56.minimum_amount.size = 8
+
+-- Parse: Minimum Amount
+euronext_optiq_marketdatagateway_sbe_v5_56.minimum_amount.parse = TvbRange.le_int64
 
 -- Display: Minimum Amount
 euronext_optiq_marketdatagateway_sbe_v5_56.minimum_amount.display = function(value)
@@ -6876,7 +7167,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.minimum_amount.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.minimum_amount.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.minimum_amount.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.minimum_amount.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.minimum_amount, range, value, display)
@@ -7198,6 +7489,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.mmt_market_mechanism = {}
 -- Size: Mmt Market Mechanism
 euronext_optiq_marketdatagateway_sbe_v5_56.mmt_market_mechanism.size = 1
 
+-- Parse: Mmt Market Mechanism
+euronext_optiq_marketdatagateway_sbe_v5_56.mmt_market_mechanism.parse = TvbRange.uint
+
 -- Display: Mmt Market Mechanism
 euronext_optiq_marketdatagateway_sbe_v5_56.mmt_market_mechanism.display = function(value)
   if value == 1 then
@@ -7235,7 +7529,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.mmt_market_mechanism.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.mmt_market_mechanism.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.mmt_market_mechanism.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.mmt_market_mechanism.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.mmt_market_mechanism, range, value, display)
@@ -7951,6 +8245,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.nav_bid_price = {}
 -- Size: Nav Bid Price
 euronext_optiq_marketdatagateway_sbe_v5_56.nav_bid_price.size = 8
 
+-- Parse: Nav Bid Price
+euronext_optiq_marketdatagateway_sbe_v5_56.nav_bid_price.parse = TvbRange.le_int64
+
 -- Display: Nav Bid Price
 euronext_optiq_marketdatagateway_sbe_v5_56.nav_bid_price.display = function(value)
   -- Check if field has value
@@ -7965,7 +8262,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.nav_bid_price.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.nav_bid_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.nav_bid_price.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.nav_bid_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.nav_bid_price, range, value, display)
@@ -7978,6 +8275,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.nav_offer_price = {}
 
 -- Size: Nav Offer Price
 euronext_optiq_marketdatagateway_sbe_v5_56.nav_offer_price.size = 8
+
+-- Parse: Nav Offer Price
+euronext_optiq_marketdatagateway_sbe_v5_56.nav_offer_price.parse = TvbRange.le_int64
 
 -- Display: Nav Offer Price
 euronext_optiq_marketdatagateway_sbe_v5_56.nav_offer_price.display = function(value)
@@ -7993,7 +8293,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.nav_offer_price.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.nav_offer_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.nav_offer_price.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.nav_offer_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.nav_offer_price, range, value, display)
@@ -8006,6 +8306,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.nav_price = {}
 
 -- Size: Nav Price
 euronext_optiq_marketdatagateway_sbe_v5_56.nav_price.size = 8
+
+-- Parse: Nav Price
+euronext_optiq_marketdatagateway_sbe_v5_56.nav_price.parse = TvbRange.le_int64
 
 -- Display: Nav Price
 euronext_optiq_marketdatagateway_sbe_v5_56.nav_price.display = function(value)
@@ -8021,7 +8324,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.nav_price.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.nav_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.nav_price.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.nav_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.nav_price, range, value, display)
@@ -8123,6 +8426,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.notional_amount_traded = {}
 -- Size: Notional Amount Traded
 euronext_optiq_marketdatagateway_sbe_v5_56.notional_amount_traded.size = 8
 
+-- Parse: Notional Amount Traded
+euronext_optiq_marketdatagateway_sbe_v5_56.notional_amount_traded.parse = TvbRange.le_int64
+
 -- Display: Notional Amount Traded
 euronext_optiq_marketdatagateway_sbe_v5_56.notional_amount_traded.display = function(value)
   -- Check if field has value
@@ -8137,7 +8443,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.notional_amount_traded.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.notional_amount_traded.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.notional_amount_traded.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.notional_amount_traded.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.notional_amount_traded, range, value, display)
@@ -8195,6 +8501,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.num_in_group = {}
 -- Size: Num In Group
 euronext_optiq_marketdatagateway_sbe_v5_56.num_in_group.size = 1
 
+-- Parse: Num In Group
+euronext_optiq_marketdatagateway_sbe_v5_56.num_in_group.parse = TvbRange.uint
+
 -- Display: Num In Group
 euronext_optiq_marketdatagateway_sbe_v5_56.num_in_group.display = function(value)
   return "Num In Group: "..value
@@ -8204,7 +8513,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.num_in_group.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.num_in_group.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.num_in_group.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.num_in_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.num_in_group, range, value, display)
@@ -8217,6 +8526,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.num_traded_instruments = {}
 
 -- Size: Num Traded Instruments
 euronext_optiq_marketdatagateway_sbe_v5_56.num_traded_instruments.size = 2
+
+-- Parse: Num Traded Instruments
+euronext_optiq_marketdatagateway_sbe_v5_56.num_traded_instruments.parse = TvbRange.le_uint
 
 -- Display: Num Traded Instruments
 euronext_optiq_marketdatagateway_sbe_v5_56.num_traded_instruments.display = function(value)
@@ -8232,7 +8544,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.num_traded_instruments.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.num_traded_instruments.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.num_traded_instruments.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.num_traded_instruments.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.num_traded_instruments, range, value, display)
@@ -8245,6 +8557,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.number_instrument_circulating = {}
 
 -- Size: Number Instrument Circulating
 euronext_optiq_marketdatagateway_sbe_v5_56.number_instrument_circulating.size = 8
+
+-- Parse: Number Instrument Circulating
+euronext_optiq_marketdatagateway_sbe_v5_56.number_instrument_circulating.parse = TvbRange.le_uint64
 
 -- Display: Number Instrument Circulating
 euronext_optiq_marketdatagateway_sbe_v5_56.number_instrument_circulating.display = function(value)
@@ -8260,7 +8575,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.number_instrument_circulating.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.number_instrument_circulating.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.number_instrument_circulating.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.number_instrument_circulating.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.number_instrument_circulating, range, value, display)
@@ -8273,6 +8588,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.number_of_orders = {}
 
 -- Size: Number Of Orders
 euronext_optiq_marketdatagateway_sbe_v5_56.number_of_orders.size = 2
+
+-- Parse: Number Of Orders
+euronext_optiq_marketdatagateway_sbe_v5_56.number_of_orders.parse = TvbRange.le_uint
 
 -- Display: Number Of Orders
 euronext_optiq_marketdatagateway_sbe_v5_56.number_of_orders.display = function(value)
@@ -8288,7 +8606,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.number_of_orders.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.number_of_orders.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.number_of_orders.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.number_of_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.number_of_orders, range, value, display)
@@ -8301,6 +8619,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.offer_price = {}
 
 -- Size: Offer Price
 euronext_optiq_marketdatagateway_sbe_v5_56.offer_price.size = 8
+
+-- Parse: Offer Price
+euronext_optiq_marketdatagateway_sbe_v5_56.offer_price.parse = TvbRange.le_int64
 
 -- Display: Offer Price
 euronext_optiq_marketdatagateway_sbe_v5_56.offer_price.display = function(value)
@@ -8316,7 +8637,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.offer_price.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.offer_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.offer_price.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.offer_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.offer_price, range, value, display)
@@ -8381,6 +8702,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.opening_level = {}
 -- Size: Opening Level
 euronext_optiq_marketdatagateway_sbe_v5_56.opening_level.size = 8
 
+-- Parse: Opening Level
+euronext_optiq_marketdatagateway_sbe_v5_56.opening_level.parse = TvbRange.le_int64
+
 -- Display: Opening Level
 euronext_optiq_marketdatagateway_sbe_v5_56.opening_level.display = function(value)
   return "Opening Level: "..value
@@ -8390,7 +8714,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.opening_level.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.opening_level.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.opening_level.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.opening_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.opening_level, range, value, display)
@@ -8404,11 +8728,14 @@ euronext_optiq_marketdatagateway_sbe_v5_56.opening_time = {}
 -- Size: Opening Time
 euronext_optiq_marketdatagateway_sbe_v5_56.opening_time.size = 8
 
+-- Parse: Opening Time
+euronext_optiq_marketdatagateway_sbe_v5_56.opening_time.parse = TvbRange.le_uint64
+
 -- Dissect: Opening Time
 euronext_optiq_marketdatagateway_sbe_v5_56.opening_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.opening_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.opening_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.opening_time
@@ -8426,6 +8753,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.option_type = {}
 
 -- Size: Option Type
 euronext_optiq_marketdatagateway_sbe_v5_56.option_type.size = 1
+
+-- Parse: Option Type
+euronext_optiq_marketdatagateway_sbe_v5_56.option_type.parse = TvbRange.uint
 
 -- Display: Option Type
 euronext_optiq_marketdatagateway_sbe_v5_56.option_type.display = function(value)
@@ -8449,7 +8779,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.option_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.option_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.option_type.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.option_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.option_type, range, value, display)
@@ -8462,6 +8792,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.optiq_segment = {}
 
 -- Size: Optiq Segment
 euronext_optiq_marketdatagateway_sbe_v5_56.optiq_segment.size = 1
+
+-- Parse: Optiq Segment
+euronext_optiq_marketdatagateway_sbe_v5_56.optiq_segment.parse = TvbRange.uint
 
 -- Display: Optiq Segment
 euronext_optiq_marketdatagateway_sbe_v5_56.optiq_segment.labels = {
@@ -8491,7 +8824,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.optiq_segment.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.optiq_segment.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.optiq_segment.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.optiq_segment.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.optiq_segment, range, value, display)
@@ -8504,6 +8837,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.order_entry_qualifier = {}
 
 -- Size: Order Entry Qualifier
 euronext_optiq_marketdatagateway_sbe_v5_56.order_entry_qualifier.size = 1
+
+-- Parse: Order Entry Qualifier
+euronext_optiq_marketdatagateway_sbe_v5_56.order_entry_qualifier.parse = TvbRange.uint
 
 -- Display: Order Entry Qualifier
 euronext_optiq_marketdatagateway_sbe_v5_56.order_entry_qualifier.display = function(value)
@@ -8530,7 +8866,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.order_entry_qualifier.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.order_entry_qualifier.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.order_entry_qualifier.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.order_entry_qualifier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.order_entry_qualifier, range, value, display)
@@ -8543,6 +8879,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.order_priority = {}
 
 -- Size: Order Priority
 euronext_optiq_marketdatagateway_sbe_v5_56.order_priority.size = 8
+
+-- Parse: Order Priority
+euronext_optiq_marketdatagateway_sbe_v5_56.order_priority.parse = TvbRange.le_uint64
 
 -- Display: Order Priority
 euronext_optiq_marketdatagateway_sbe_v5_56.order_priority.display = function(value)
@@ -8558,7 +8897,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.order_priority.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.order_priority.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.order_priority.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.order_priority.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.order_priority, range, value, display)
@@ -8571,6 +8910,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.order_px = {}
 
 -- Size: Order Px
 euronext_optiq_marketdatagateway_sbe_v5_56.order_px.size = 8
+
+-- Parse: Order Px
+euronext_optiq_marketdatagateway_sbe_v5_56.order_px.parse = TvbRange.le_int64
 
 -- Display: Order Px
 euronext_optiq_marketdatagateway_sbe_v5_56.order_px.display = function(value)
@@ -8586,7 +8928,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.order_px.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.order_px.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.order_px.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.order_px.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.order_px, range, value, display)
@@ -8599,6 +8941,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.order_quantity = {}
 
 -- Size: Order Quantity
 euronext_optiq_marketdatagateway_sbe_v5_56.order_quantity.size = 8
+
+-- Parse: Order Quantity
+euronext_optiq_marketdatagateway_sbe_v5_56.order_quantity.parse = TvbRange.le_uint64
 
 -- Display: Order Quantity
 euronext_optiq_marketdatagateway_sbe_v5_56.order_quantity.display = function(value)
@@ -8614,7 +8959,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.order_quantity.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.order_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.order_quantity.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.order_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.order_quantity, range, value, display)
@@ -8627,6 +8972,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.order_side = {}
 
 -- Size: Order Side
 euronext_optiq_marketdatagateway_sbe_v5_56.order_side.size = 1
+
+-- Parse: Order Side
+euronext_optiq_marketdatagateway_sbe_v5_56.order_side.parse = TvbRange.uint
 
 -- Display: Order Side
 euronext_optiq_marketdatagateway_sbe_v5_56.order_side.display = function(value)
@@ -8650,7 +8998,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.order_side.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.order_side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.order_side.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.order_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.order_side, range, value, display)
@@ -8663,6 +9011,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.order_type = {}
 
 -- Size: Order Type
 euronext_optiq_marketdatagateway_sbe_v5_56.order_type.size = 1
+
+-- Parse: Order Type
+euronext_optiq_marketdatagateway_sbe_v5_56.order_type.parse = TvbRange.uint
 
 -- Display: Order Type
 euronext_optiq_marketdatagateway_sbe_v5_56.order_type.display = function(value)
@@ -8707,7 +9058,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.order_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.order_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.order_type.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.order_type, range, value, display)
@@ -8721,11 +9072,14 @@ euronext_optiq_marketdatagateway_sbe_v5_56.original_report_timestamp = {}
 -- Size: Original Report Timestamp
 euronext_optiq_marketdatagateway_sbe_v5_56.original_report_timestamp.size = 8
 
+-- Parse: Original Report Timestamp
+euronext_optiq_marketdatagateway_sbe_v5_56.original_report_timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Original Report Timestamp
 euronext_optiq_marketdatagateway_sbe_v5_56.original_report_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.original_report_timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.original_report_timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.original_report_timestamp
@@ -8751,6 +9105,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.packet_sequence_number = {}
 -- Size: Packet Sequence Number
 euronext_optiq_marketdatagateway_sbe_v5_56.packet_sequence_number.size = 4
 
+-- Parse: Packet Sequence Number
+euronext_optiq_marketdatagateway_sbe_v5_56.packet_sequence_number.parse = TvbRange.le_uint
+
 -- Display: Packet Sequence Number
 euronext_optiq_marketdatagateway_sbe_v5_56.packet_sequence_number.display = function(value)
   return "Packet Sequence Number: "..value
@@ -8760,7 +9117,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.packet_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.packet_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.packet_sequence_number.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.packet_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.packet_sequence_number, range, value, display)
@@ -8774,11 +9131,14 @@ euronext_optiq_marketdatagateway_sbe_v5_56.packet_time = {}
 -- Size: Packet Time
 euronext_optiq_marketdatagateway_sbe_v5_56.packet_time.size = 8
 
+-- Parse: Packet Time
+euronext_optiq_marketdatagateway_sbe_v5_56.packet_time.parse = TvbRange.le_uint64
+
 -- Dissect: Packet Time
 euronext_optiq_marketdatagateway_sbe_v5_56.packet_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.packet_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.packet_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.packet_time
@@ -8797,6 +9157,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.par_value = {}
 -- Size: Par Value
 euronext_optiq_marketdatagateway_sbe_v5_56.par_value.size = 8
 
+-- Parse: Par Value
+euronext_optiq_marketdatagateway_sbe_v5_56.par_value.parse = TvbRange.le_uint64
+
 -- Display: Par Value
 euronext_optiq_marketdatagateway_sbe_v5_56.par_value.display = function(value)
   -- Check if field has value
@@ -8811,7 +9174,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.par_value.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.par_value.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.par_value.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.par_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.par_value, range, value, display)
@@ -8825,6 +9188,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.partition_id = {}
 -- Size: Partition Id
 euronext_optiq_marketdatagateway_sbe_v5_56.partition_id.size = 2
 
+-- Parse: Partition Id
+euronext_optiq_marketdatagateway_sbe_v5_56.partition_id.parse = TvbRange.le_uint
+
 -- Display: Partition Id
 euronext_optiq_marketdatagateway_sbe_v5_56.partition_id.display = function(value)
   return "Partition Id: "..value
@@ -8834,7 +9200,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.partition_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.partition_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.partition_id.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.partition_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.partition_id, range, value, display)
@@ -8847,6 +9213,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.pattern_id = {}
 
 -- Size: Pattern Id
 euronext_optiq_marketdatagateway_sbe_v5_56.pattern_id.size = 2
+
+-- Parse: Pattern Id
+euronext_optiq_marketdatagateway_sbe_v5_56.pattern_id.parse = TvbRange.le_uint
 
 -- Display: Pattern Id
 euronext_optiq_marketdatagateway_sbe_v5_56.pattern_id.display = function(value)
@@ -8862,7 +9231,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.pattern_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.pattern_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.pattern_id.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.pattern_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.pattern_id, range, value, display)
@@ -8875,6 +9244,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.payment_frequency = {}
 
 -- Size: Payment Frequency
 euronext_optiq_marketdatagateway_sbe_v5_56.payment_frequency.size = 1
+
+-- Parse: Payment Frequency
+euronext_optiq_marketdatagateway_sbe_v5_56.payment_frequency.parse = TvbRange.uint
 
 -- Display: Payment Frequency
 euronext_optiq_marketdatagateway_sbe_v5_56.payment_frequency.display = function(value)
@@ -8934,7 +9306,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.payment_frequency.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.payment_frequency.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.payment_frequency.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.payment_frequency.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.payment_frequency, range, value, display)
@@ -8947,6 +9319,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.pctg_of_capitalization = {}
 
 -- Size: Pctg Of Capitalization
 euronext_optiq_marketdatagateway_sbe_v5_56.pctg_of_capitalization.size = 8
+
+-- Parse: Pctg Of Capitalization
+euronext_optiq_marketdatagateway_sbe_v5_56.pctg_of_capitalization.parse = TvbRange.le_uint64
 
 -- Display: Pctg Of Capitalization
 euronext_optiq_marketdatagateway_sbe_v5_56.pctg_of_capitalization.display = function(value)
@@ -8962,7 +9337,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.pctg_of_capitalization.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.pctg_of_capitalization.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.pctg_of_capitalization.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.pctg_of_capitalization.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.pctg_of_capitalization, range, value, display)
@@ -8975,6 +9350,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.peg_offset = {}
 
 -- Size: Peg Offset
 euronext_optiq_marketdatagateway_sbe_v5_56.peg_offset.size = 1
+
+-- Parse: Peg Offset
+euronext_optiq_marketdatagateway_sbe_v5_56.peg_offset.parse = TvbRange.int
 
 -- Display: Peg Offset
 euronext_optiq_marketdatagateway_sbe_v5_56.peg_offset.display = function(value)
@@ -8990,7 +9368,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.peg_offset.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.peg_offset.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.peg_offset.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.peg_offset.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.peg_offset, range, value, display)
@@ -9003,6 +9381,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.phase_id = {}
 
 -- Size: Phase Id
 euronext_optiq_marketdatagateway_sbe_v5_56.phase_id.size = 1
+
+-- Parse: Phase Id
+euronext_optiq_marketdatagateway_sbe_v5_56.phase_id.parse = TvbRange.uint
 
 -- Display: Phase Id
 euronext_optiq_marketdatagateway_sbe_v5_56.phase_id.labels = {
@@ -9022,7 +9403,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.phase_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.phase_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.phase_id.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.phase_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.phase_id, range, value, display)
@@ -9035,6 +9416,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.phase_time = {}
 
 -- Size: Phase Time
 euronext_optiq_marketdatagateway_sbe_v5_56.phase_time.size = 8
+
+-- Parse: Phase Time
+euronext_optiq_marketdatagateway_sbe_v5_56.phase_time.parse = TvbRange.le_uint64
 
 -- Display: Phase Time
 euronext_optiq_marketdatagateway_sbe_v5_56.phase_time.display = function(value)
@@ -9055,7 +9439,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.phase_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.phase_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.phase_time.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.phase_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.phase_time, range, value, display)
@@ -9068,6 +9452,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.pool_factor = {}
 
 -- Size: Pool Factor
 euronext_optiq_marketdatagateway_sbe_v5_56.pool_factor.size = 4
+
+-- Parse: Pool Factor
+euronext_optiq_marketdatagateway_sbe_v5_56.pool_factor.parse = TvbRange.le_uint
 
 -- Display: Pool Factor
 euronext_optiq_marketdatagateway_sbe_v5_56.pool_factor.display = function(value)
@@ -9083,7 +9470,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.pool_factor.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.pool_factor.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.pool_factor.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.pool_factor.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.pool_factor, range, value, display)
@@ -9141,6 +9528,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.prct_varfrom_prev_close = {}
 -- Size: Prct Varfrom Prev Close
 euronext_optiq_marketdatagateway_sbe_v5_56.prct_varfrom_prev_close.size = 8
 
+-- Parse: Prct Varfrom Prev Close
+euronext_optiq_marketdatagateway_sbe_v5_56.prct_varfrom_prev_close.parse = TvbRange.le_int64
+
 -- Display: Prct Varfrom Prev Close
 euronext_optiq_marketdatagateway_sbe_v5_56.prct_varfrom_prev_close.display = function(value)
   return "Prct Varfrom Prev Close: "..value
@@ -9150,7 +9540,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.prct_varfrom_prev_close.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.prct_varfrom_prev_close.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.prct_varfrom_prev_close.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.prct_varfrom_prev_close.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.prct_varfrom_prev_close, range, value, display)
@@ -9163,6 +9553,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.previous_priority = {}
 
 -- Size: Previous Priority
 euronext_optiq_marketdatagateway_sbe_v5_56.previous_priority.size = 8
+
+-- Parse: Previous Priority
+euronext_optiq_marketdatagateway_sbe_v5_56.previous_priority.parse = TvbRange.le_uint64
 
 -- Display: Previous Priority
 euronext_optiq_marketdatagateway_sbe_v5_56.previous_priority.display = function(value)
@@ -9178,7 +9571,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.previous_priority.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.previous_priority.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.previous_priority.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.previous_priority.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.previous_priority, range, value, display)
@@ -9191,6 +9584,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.price = {}
 
 -- Size: Price
 euronext_optiq_marketdatagateway_sbe_v5_56.price.size = 8
+
+-- Parse: Price
+euronext_optiq_marketdatagateway_sbe_v5_56.price.parse = TvbRange.le_int64
 
 -- Display: Price
 euronext_optiq_marketdatagateway_sbe_v5_56.price.display = function(value)
@@ -9206,7 +9602,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.price.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.price.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.price, range, value, display)
@@ -9220,6 +9616,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.price_decimals = {}
 -- Size: Price Decimals
 euronext_optiq_marketdatagateway_sbe_v5_56.price_decimals.size = 1
 
+-- Parse: Price Decimals
+euronext_optiq_marketdatagateway_sbe_v5_56.price_decimals.parse = TvbRange.uint
+
 -- Display: Price Decimals
 euronext_optiq_marketdatagateway_sbe_v5_56.price_decimals.display = function(value)
   return "Price Decimals: "..value
@@ -9229,7 +9628,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.price_decimals.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.price_decimals.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.price_decimals.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.price_decimals.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.price_decimals, range, value, display)
@@ -9242,6 +9641,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.price_decimals_optional = {}
 
 -- Size: Price Decimals Optional
 euronext_optiq_marketdatagateway_sbe_v5_56.price_decimals_optional.size = 1
+
+-- Parse: Price Decimals Optional
+euronext_optiq_marketdatagateway_sbe_v5_56.price_decimals_optional.parse = TvbRange.uint
 
 -- Display: Price Decimals Optional
 euronext_optiq_marketdatagateway_sbe_v5_56.price_decimals_optional.display = function(value)
@@ -9257,7 +9659,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.price_decimals_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.price_decimals_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.price_decimals_optional.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.price_decimals_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.price_decimals_optional, range, value, display)
@@ -9270,6 +9672,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.price_index_level_decimals = {}
 
 -- Size: Price Index Level Decimals
 euronext_optiq_marketdatagateway_sbe_v5_56.price_index_level_decimals.size = 1
+
+-- Parse: Price Index Level Decimals
+euronext_optiq_marketdatagateway_sbe_v5_56.price_index_level_decimals.parse = TvbRange.uint
 
 -- Display: Price Index Level Decimals
 euronext_optiq_marketdatagateway_sbe_v5_56.price_index_level_decimals.display = function(value)
@@ -9285,7 +9690,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.price_index_level_decimals.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.price_index_level_decimals.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.price_index_level_decimals.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.price_index_level_decimals.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.price_index_level_decimals, range, value, display)
@@ -9298,6 +9703,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.price_limits = {}
 
 -- Size: Price Limits
 euronext_optiq_marketdatagateway_sbe_v5_56.price_limits.size = 1
+
+-- Parse: Price Limits
+euronext_optiq_marketdatagateway_sbe_v5_56.price_limits.parse = TvbRange.uint
 
 -- Display: Price Limits
 euronext_optiq_marketdatagateway_sbe_v5_56.price_limits.display = function(value)
@@ -9324,7 +9732,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.price_limits.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.price_limits.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.price_limits.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.price_limits.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.price_limits, range, value, display)
@@ -9337,6 +9745,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.price_multiplier = {}
 
 -- Size: Price Multiplier
 euronext_optiq_marketdatagateway_sbe_v5_56.price_multiplier.size = 4
+
+-- Parse: Price Multiplier
+euronext_optiq_marketdatagateway_sbe_v5_56.price_multiplier.parse = TvbRange.le_uint
 
 -- Display: Price Multiplier
 euronext_optiq_marketdatagateway_sbe_v5_56.price_multiplier.display = function(value)
@@ -9352,7 +9763,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.price_multiplier.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.price_multiplier.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.price_multiplier.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.price_multiplier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.price_multiplier, range, value, display)
@@ -9365,6 +9776,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.price_multiplier_decimals = {}
 
 -- Size: Price Multiplier Decimals
 euronext_optiq_marketdatagateway_sbe_v5_56.price_multiplier_decimals.size = 1
+
+-- Parse: Price Multiplier Decimals
+euronext_optiq_marketdatagateway_sbe_v5_56.price_multiplier_decimals.parse = TvbRange.uint
 
 -- Display: Price Multiplier Decimals
 euronext_optiq_marketdatagateway_sbe_v5_56.price_multiplier_decimals.display = function(value)
@@ -9380,7 +9794,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.price_multiplier_decimals.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.price_multiplier_decimals.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.price_multiplier_decimals.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.price_multiplier_decimals.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.price_multiplier_decimals, range, value, display)
@@ -9393,6 +9807,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.price_qualifier = {}
 
 -- Size: Price Qualifier
 euronext_optiq_marketdatagateway_sbe_v5_56.price_qualifier.size = 1
+
+-- Parse: Price Qualifier
+euronext_optiq_marketdatagateway_sbe_v5_56.price_qualifier.parse = TvbRange.uint
 
 -- Display: Price Qualifier
 euronext_optiq_marketdatagateway_sbe_v5_56.price_qualifier.display = function(value)
@@ -9434,7 +9851,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.price_qualifier.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.price_qualifier.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.price_qualifier.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.price_qualifier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.price_qualifier, range, value, display)
@@ -9447,6 +9864,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.price_type = {}
 
 -- Size: Price Type
 euronext_optiq_marketdatagateway_sbe_v5_56.price_type.size = 1
+
+-- Parse: Price Type
+euronext_optiq_marketdatagateway_sbe_v5_56.price_type.parse = TvbRange.uint
 
 -- Display: Price Type
 euronext_optiq_marketdatagateway_sbe_v5_56.price_type.labels = {
@@ -9483,7 +9903,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.price_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.price_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.price_type.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.price_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.price_type, range, value, display)
@@ -9496,6 +9916,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.pricing_algorithm = {}
 
 -- Size: Pricing Algorithm
 euronext_optiq_marketdatagateway_sbe_v5_56.pricing_algorithm.size = 1
+
+-- Parse: Pricing Algorithm
+euronext_optiq_marketdatagateway_sbe_v5_56.pricing_algorithm.parse = TvbRange.uint
 
 -- Display: Pricing Algorithm
 euronext_optiq_marketdatagateway_sbe_v5_56.pricing_algorithm.labels = {
@@ -9513,7 +9936,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.pricing_algorithm.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.pricing_algorithm.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.pricing_algorithm.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.pricing_algorithm.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.pricing_algorithm, range, value, display)
@@ -9610,6 +10033,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.quantity = {}
 -- Size: Quantity
 euronext_optiq_marketdatagateway_sbe_v5_56.quantity.size = 8
 
+-- Parse: Quantity
+euronext_optiq_marketdatagateway_sbe_v5_56.quantity.parse = TvbRange.le_uint64
+
 -- Display: Quantity
 euronext_optiq_marketdatagateway_sbe_v5_56.quantity.display = function(value)
   return "Quantity: "..value
@@ -9619,7 +10045,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.quantity.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.quantity.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.quantity, range, value, display)
@@ -9632,6 +10058,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.quantity_decimals = {}
 
 -- Size: Quantity Decimals
 euronext_optiq_marketdatagateway_sbe_v5_56.quantity_decimals.size = 1
+
+-- Parse: Quantity Decimals
+euronext_optiq_marketdatagateway_sbe_v5_56.quantity_decimals.parse = TvbRange.uint
 
 -- Display: Quantity Decimals
 euronext_optiq_marketdatagateway_sbe_v5_56.quantity_decimals.display = function(value)
@@ -9647,7 +10076,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.quantity_decimals.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.quantity_decimals.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.quantity_decimals.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.quantity_decimals.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.quantity_decimals, range, value, display)
@@ -9705,6 +10134,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.quantity_optional = {}
 -- Size: Quantity Optional
 euronext_optiq_marketdatagateway_sbe_v5_56.quantity_optional.size = 8
 
+-- Parse: Quantity Optional
+euronext_optiq_marketdatagateway_sbe_v5_56.quantity_optional.parse = TvbRange.le_uint64
+
 -- Display: Quantity Optional
 euronext_optiq_marketdatagateway_sbe_v5_56.quantity_optional.display = function(value)
   -- Check if field has value
@@ -9719,7 +10151,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.quantity_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.quantity_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.quantity_optional.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.quantity_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.quantity_optional, range, value, display)
@@ -9732,6 +10164,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.quote_spread_multiplier = {}
 
 -- Size: Quote Spread Multiplier
 euronext_optiq_marketdatagateway_sbe_v5_56.quote_spread_multiplier.size = 1
+
+-- Parse: Quote Spread Multiplier
+euronext_optiq_marketdatagateway_sbe_v5_56.quote_spread_multiplier.parse = TvbRange.uint
 
 -- Display: Quote Spread Multiplier
 euronext_optiq_marketdatagateway_sbe_v5_56.quote_spread_multiplier.display = function(value)
@@ -9755,7 +10190,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.quote_spread_multiplier.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.quote_spread_multiplier.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.quote_spread_multiplier.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.quote_spread_multiplier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.quote_spread_multiplier, range, value, display)
@@ -9768,6 +10203,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.quote_update_type = {}
 
 -- Size: Quote Update Type
 euronext_optiq_marketdatagateway_sbe_v5_56.quote_update_type.size = 1
+
+-- Parse: Quote Update Type
+euronext_optiq_marketdatagateway_sbe_v5_56.quote_update_type.parse = TvbRange.uint
 
 -- Display: Quote Update Type
 euronext_optiq_marketdatagateway_sbe_v5_56.quote_update_type.labels = {
@@ -9785,7 +10223,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.quote_update_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.quote_update_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.quote_update_type.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.quote_update_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.quote_update_type, range, value, display)
@@ -9799,6 +10237,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.ratio_decimals = {}
 -- Size: Ratio Decimals
 euronext_optiq_marketdatagateway_sbe_v5_56.ratio_decimals.size = 1
 
+-- Parse: Ratio Decimals
+euronext_optiq_marketdatagateway_sbe_v5_56.ratio_decimals.parse = TvbRange.uint
+
 -- Display: Ratio Decimals
 euronext_optiq_marketdatagateway_sbe_v5_56.ratio_decimals.display = function(value)
   return "Ratio Decimals: "..value
@@ -9808,7 +10249,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.ratio_decimals.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.ratio_decimals.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.ratio_decimals.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.ratio_decimals.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.ratio_decimals, range, value, display)
@@ -9821,6 +10262,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.ratio_decimals_optional = {}
 
 -- Size: Ratio Decimals Optional
 euronext_optiq_marketdatagateway_sbe_v5_56.ratio_decimals_optional.size = 1
+
+-- Parse: Ratio Decimals Optional
+euronext_optiq_marketdatagateway_sbe_v5_56.ratio_decimals_optional.parse = TvbRange.uint
 
 -- Display: Ratio Decimals Optional
 euronext_optiq_marketdatagateway_sbe_v5_56.ratio_decimals_optional.display = function(value)
@@ -9836,7 +10280,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.ratio_decimals_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.ratio_decimals_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.ratio_decimals_optional.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.ratio_decimals_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.ratio_decimals_optional, range, value, display)
@@ -9849,6 +10293,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.ratio_multiplier_decimals = {}
 
 -- Size: Ratio Multiplier Decimals
 euronext_optiq_marketdatagateway_sbe_v5_56.ratio_multiplier_decimals.size = 1
+
+-- Parse: Ratio Multiplier Decimals
+euronext_optiq_marketdatagateway_sbe_v5_56.ratio_multiplier_decimals.parse = TvbRange.uint
 
 -- Display: Ratio Multiplier Decimals
 euronext_optiq_marketdatagateway_sbe_v5_56.ratio_multiplier_decimals.display = function(value)
@@ -9864,7 +10311,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.ratio_multiplier_decimals.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.ratio_multiplier_decimals.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.ratio_multiplier_decimals.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.ratio_multiplier_decimals.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.ratio_multiplier_decimals, range, value, display)
@@ -9878,6 +10325,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.rebroadcast_indicator = {}
 -- Size: Rebroadcast Indicator
 euronext_optiq_marketdatagateway_sbe_v5_56.rebroadcast_indicator.size = 1
 
+-- Parse: Rebroadcast Indicator
+euronext_optiq_marketdatagateway_sbe_v5_56.rebroadcast_indicator.parse = TvbRange.uint
+
 -- Display: Rebroadcast Indicator
 euronext_optiq_marketdatagateway_sbe_v5_56.rebroadcast_indicator.display = function(value)
   return "Rebroadcast Indicator: "..value
@@ -9887,7 +10337,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.rebroadcast_indicator.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.rebroadcast_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.rebroadcast_indicator.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.rebroadcast_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.rebroadcast_indicator, range, value, display)
@@ -9900,6 +10350,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.reference_price_origin_in_continuous 
 
 -- Size: Reference Price Origin In Continuous
 euronext_optiq_marketdatagateway_sbe_v5_56.reference_price_origin_in_continuous.size = 1
+
+-- Parse: Reference Price Origin In Continuous
+euronext_optiq_marketdatagateway_sbe_v5_56.reference_price_origin_in_continuous.parse = TvbRange.uint
 
 -- Display: Reference Price Origin In Continuous
 euronext_optiq_marketdatagateway_sbe_v5_56.reference_price_origin_in_continuous.display = function(value)
@@ -9935,7 +10388,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.reference_price_origin_in_continuous.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.reference_price_origin_in_continuous.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.reference_price_origin_in_continuous.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.reference_price_origin_in_continuous.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.reference_price_origin_in_continuous, range, value, display)
@@ -9948,6 +10401,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.reference_price_origin_in_opening_cal
 
 -- Size: Reference Price Origin In Opening Call
 euronext_optiq_marketdatagateway_sbe_v5_56.reference_price_origin_in_opening_call.size = 1
+
+-- Parse: Reference Price Origin In Opening Call
+euronext_optiq_marketdatagateway_sbe_v5_56.reference_price_origin_in_opening_call.parse = TvbRange.uint
 
 -- Display: Reference Price Origin In Opening Call
 euronext_optiq_marketdatagateway_sbe_v5_56.reference_price_origin_in_opening_call.display = function(value)
@@ -9983,7 +10439,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.reference_price_origin_in_opening_call.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.reference_price_origin_in_opening_call.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.reference_price_origin_in_opening_call.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.reference_price_origin_in_opening_call.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.reference_price_origin_in_opening_call, range, value, display)
@@ -9996,6 +10452,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.reference_price_origin_in_trading_int
 
 -- Size: Reference Price Origin In Trading Interruption
 euronext_optiq_marketdatagateway_sbe_v5_56.reference_price_origin_in_trading_interruption.size = 1
+
+-- Parse: Reference Price Origin In Trading Interruption
+euronext_optiq_marketdatagateway_sbe_v5_56.reference_price_origin_in_trading_interruption.parse = TvbRange.uint
 
 -- Display: Reference Price Origin In Trading Interruption
 euronext_optiq_marketdatagateway_sbe_v5_56.reference_price_origin_in_trading_interruption.display = function(value)
@@ -10031,7 +10490,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.reference_price_origin_in_trading_interruption.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.reference_price_origin_in_trading_interruption.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.reference_price_origin_in_trading_interruption.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.reference_price_origin_in_trading_interruption.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.reference_price_origin_in_trading_interruption, range, value, display)
@@ -10044,6 +10503,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.reference_spread_table_id = {}
 
 -- Size: Reference Spread Table Id
 euronext_optiq_marketdatagateway_sbe_v5_56.reference_spread_table_id.size = 2
+
+-- Parse: Reference Spread Table Id
+euronext_optiq_marketdatagateway_sbe_v5_56.reference_spread_table_id.parse = TvbRange.le_uint
 
 -- Display: Reference Spread Table Id
 euronext_optiq_marketdatagateway_sbe_v5_56.reference_spread_table_id.display = function(value)
@@ -10059,7 +10521,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.reference_spread_table_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.reference_spread_table_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.reference_spread_table_id.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.reference_spread_table_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.reference_spread_table_id, range, value, display)
@@ -10072,6 +10534,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.repo_indicator = {}
 
 -- Size: Repo Indicator
 euronext_optiq_marketdatagateway_sbe_v5_56.repo_indicator.size = 1
+
+-- Parse: Repo Indicator
+euronext_optiq_marketdatagateway_sbe_v5_56.repo_indicator.parse = TvbRange.uint
 
 -- Display: Repo Indicator
 euronext_optiq_marketdatagateway_sbe_v5_56.repo_indicator.display = function(value)
@@ -10107,7 +10572,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.repo_indicator.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.repo_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.repo_indicator.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.repo_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.repo_indicator, range, value, display)
@@ -10120,6 +10585,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.repo_settlement_date = {}
 
 -- Size: Repo Settlement Date
 euronext_optiq_marketdatagateway_sbe_v5_56.repo_settlement_date.size = 2
+
+-- Parse: Repo Settlement Date
+euronext_optiq_marketdatagateway_sbe_v5_56.repo_settlement_date.parse = TvbRange.le_uint
 
 -- Display: Repo Settlement Date
 euronext_optiq_marketdatagateway_sbe_v5_56.repo_settlement_date.display = function(value)
@@ -10135,7 +10603,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.repo_settlement_date.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.repo_settlement_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.repo_settlement_date.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.repo_settlement_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.repo_settlement_date, range, value, display)
@@ -10149,11 +10617,14 @@ euronext_optiq_marketdatagateway_sbe_v5_56.retransmission_end_time = {}
 -- Size: Retransmission End Time
 euronext_optiq_marketdatagateway_sbe_v5_56.retransmission_end_time.size = 8
 
+-- Parse: Retransmission End Time
+euronext_optiq_marketdatagateway_sbe_v5_56.retransmission_end_time.parse = TvbRange.le_uint64
+
 -- Dissect: Retransmission End Time
 euronext_optiq_marketdatagateway_sbe_v5_56.retransmission_end_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.retransmission_end_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.retransmission_end_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.retransmission_end_time
@@ -10179,11 +10650,14 @@ euronext_optiq_marketdatagateway_sbe_v5_56.retransmission_start_time = {}
 -- Size: Retransmission Start Time
 euronext_optiq_marketdatagateway_sbe_v5_56.retransmission_start_time.size = 8
 
+-- Parse: Retransmission Start Time
+euronext_optiq_marketdatagateway_sbe_v5_56.retransmission_start_time.parse = TvbRange.le_uint64
+
 -- Dissect: Retransmission Start Time
 euronext_optiq_marketdatagateway_sbe_v5_56.retransmission_start_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.retransmission_start_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.retransmission_start_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.retransmission_start_time
@@ -10208,6 +10682,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.scheduled_event = {}
 
 -- Size: Scheduled Event
 euronext_optiq_marketdatagateway_sbe_v5_56.scheduled_event.size = 1
+
+-- Parse: Scheduled Event
+euronext_optiq_marketdatagateway_sbe_v5_56.scheduled_event.parse = TvbRange.uint
 
 -- Display: Scheduled Event
 euronext_optiq_marketdatagateway_sbe_v5_56.scheduled_event.display = function(value)
@@ -10282,7 +10759,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.scheduled_event.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.scheduled_event.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.scheduled_event.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.scheduled_event.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.scheduled_event, range, value, display)
@@ -10296,11 +10773,14 @@ euronext_optiq_marketdatagateway_sbe_v5_56.scheduled_event_time = {}
 -- Size: Scheduled Event Time
 euronext_optiq_marketdatagateway_sbe_v5_56.scheduled_event_time.size = 8
 
+-- Parse: Scheduled Event Time
+euronext_optiq_marketdatagateway_sbe_v5_56.scheduled_event_time.parse = TvbRange.le_uint64
+
 -- Dissect: Scheduled Event Time
 euronext_optiq_marketdatagateway_sbe_v5_56.scheduled_event_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.scheduled_event_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.scheduled_event_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.scheduled_event_time
@@ -10326,6 +10806,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.schema_id = {}
 -- Size: Schema Id
 euronext_optiq_marketdatagateway_sbe_v5_56.schema_id.size = 2
 
+-- Parse: Schema Id
+euronext_optiq_marketdatagateway_sbe_v5_56.schema_id.parse = TvbRange.le_uint
+
 -- Display: Schema Id
 euronext_optiq_marketdatagateway_sbe_v5_56.schema_id.display = function(value)
   if value == 0 then
@@ -10339,7 +10822,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.schema_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.schema_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.schema_id.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.schema_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.schema_id, range, value, display)
@@ -10507,6 +10990,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.session = {}
 -- Size: Session
 euronext_optiq_marketdatagateway_sbe_v5_56.session.size = 1
 
+-- Parse: Session
+euronext_optiq_marketdatagateway_sbe_v5_56.session.parse = TvbRange.uint
+
 -- Display: Session
 euronext_optiq_marketdatagateway_sbe_v5_56.session.labels = {
   [0] = "Session: Session 0 (0)",
@@ -10529,7 +11015,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.session.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.session.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.session.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.session.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.session, range, value, display)
@@ -10543,6 +11029,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.session_trading_day = {}
 -- Size: Session Trading Day
 euronext_optiq_marketdatagateway_sbe_v5_56.session_trading_day.size = 2
 
+-- Parse: Session Trading Day
+euronext_optiq_marketdatagateway_sbe_v5_56.session_trading_day.parse = TvbRange.le_uint
+
 -- Display: Session Trading Day
 euronext_optiq_marketdatagateway_sbe_v5_56.session_trading_day.display = function(value)
   return string.format("Session Trading Day: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -10552,7 +11041,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.session_trading_day.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.session_trading_day.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.session_trading_day.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.session_trading_day.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.session_trading_day, range, value, display)
@@ -10565,6 +11054,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.settlement_date = {}
 
 -- Size: Settlement Date
 euronext_optiq_marketdatagateway_sbe_v5_56.settlement_date.size = 2
+
+-- Parse: Settlement Date
+euronext_optiq_marketdatagateway_sbe_v5_56.settlement_date.parse = TvbRange.le_uint
 
 -- Display: Settlement Date
 euronext_optiq_marketdatagateway_sbe_v5_56.settlement_date.display = function(value)
@@ -10580,7 +11072,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.settlement_date.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.settlement_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.settlement_date.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.settlement_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.settlement_date, range, value, display)
@@ -10679,6 +11171,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.settlement_tick_size = {}
 -- Size: Settlement Tick Size
 euronext_optiq_marketdatagateway_sbe_v5_56.settlement_tick_size.size = 8
 
+-- Parse: Settlement Tick Size
+euronext_optiq_marketdatagateway_sbe_v5_56.settlement_tick_size.parse = TvbRange.le_uint64
+
 -- Display: Settlement Tick Size
 euronext_optiq_marketdatagateway_sbe_v5_56.settlement_tick_size.display = function(value)
   -- Check if field has value
@@ -10693,7 +11188,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.settlement_tick_size.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.settlement_tick_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.settlement_tick_size.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.settlement_tick_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.settlement_tick_size, range, value, display)
@@ -10706,6 +11201,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.share_amount_in_issue = {}
 
 -- Size: Share Amount In Issue
 euronext_optiq_marketdatagateway_sbe_v5_56.share_amount_in_issue.size = 8
+
+-- Parse: Share Amount In Issue
+euronext_optiq_marketdatagateway_sbe_v5_56.share_amount_in_issue.parse = TvbRange.le_int64
 
 -- Display: Share Amount In Issue
 euronext_optiq_marketdatagateway_sbe_v5_56.share_amount_in_issue.display = function(value)
@@ -10721,7 +11219,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.share_amount_in_issue.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.share_amount_in_issue.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.share_amount_in_issue.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.share_amount_in_issue.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.share_amount_in_issue, range, value, display)
@@ -10735,11 +11233,14 @@ euronext_optiq_marketdatagateway_sbe_v5_56.snapshot_time = {}
 -- Size: Snapshot Time
 euronext_optiq_marketdatagateway_sbe_v5_56.snapshot_time.size = 8
 
+-- Parse: Snapshot Time
+euronext_optiq_marketdatagateway_sbe_v5_56.snapshot_time.parse = TvbRange.le_uint64
+
 -- Dissect: Snapshot Time
 euronext_optiq_marketdatagateway_sbe_v5_56.snapshot_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.snapshot_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.snapshot_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.snapshot_time
@@ -10758,6 +11259,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.start_time_vwap = {}
 -- Size: Start Time Vwap
 euronext_optiq_marketdatagateway_sbe_v5_56.start_time_vwap.size = 4
 
+-- Parse: Start Time Vwap
+euronext_optiq_marketdatagateway_sbe_v5_56.start_time_vwap.parse = TvbRange.le_uint
+
 -- Display: Start Time Vwap
 euronext_optiq_marketdatagateway_sbe_v5_56.start_time_vwap.display = function(value)
   -- Check if field has value
@@ -10772,7 +11276,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.start_time_vwap.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.start_time_vwap.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.start_time_vwap.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.start_time_vwap.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.start_time_vwap, range, value, display)
@@ -10785,6 +11289,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.stats_update_type = {}
 
 -- Size: Stats Update Type
 euronext_optiq_marketdatagateway_sbe_v5_56.stats_update_type.size = 1
+
+-- Parse: Stats Update Type
+euronext_optiq_marketdatagateway_sbe_v5_56.stats_update_type.parse = TvbRange.uint
 
 -- Display: Stats Update Type
 euronext_optiq_marketdatagateway_sbe_v5_56.stats_update_type.labels = {
@@ -10813,7 +11320,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.stats_update_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.stats_update_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.stats_update_type.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.stats_update_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.stats_update_type, range, value, display)
@@ -10826,6 +11333,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.stats_update_value = {}
 
 -- Size: Stats Update Value
 euronext_optiq_marketdatagateway_sbe_v5_56.stats_update_value.size = 8
+
+-- Parse: Stats Update Value
+euronext_optiq_marketdatagateway_sbe_v5_56.stats_update_value.parse = TvbRange.le_int64
 
 -- Display: Stats Update Value
 euronext_optiq_marketdatagateway_sbe_v5_56.stats_update_value.display = function(value)
@@ -10841,7 +11351,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.stats_update_value.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.stats_update_value.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.stats_update_value.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.stats_update_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.stats_update_value, range, value, display)
@@ -10854,6 +11364,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.status_reason = {}
 
 -- Size: Status Reason
 euronext_optiq_marketdatagateway_sbe_v5_56.status_reason.size = 1
+
+-- Parse: Status Reason
+euronext_optiq_marketdatagateway_sbe_v5_56.status_reason.parse = TvbRange.uint
 
 -- Display: Status Reason
 euronext_optiq_marketdatagateway_sbe_v5_56.status_reason.display = function(value)
@@ -10913,7 +11426,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.status_reason.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.status_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.status_reason.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.status_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.status_reason, range, value, display)
@@ -11167,6 +11680,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.strike_currency_indicator = {}
 -- Size: Strike Currency Indicator
 euronext_optiq_marketdatagateway_sbe_v5_56.strike_currency_indicator.size = 1
 
+-- Parse: Strike Currency Indicator
+euronext_optiq_marketdatagateway_sbe_v5_56.strike_currency_indicator.parse = TvbRange.uint
+
 -- Display: Strike Currency Indicator
 euronext_optiq_marketdatagateway_sbe_v5_56.strike_currency_indicator.display = function(value)
   if value == 0 then
@@ -11186,7 +11702,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.strike_currency_indicator.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.strike_currency_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.strike_currency_indicator.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.strike_currency_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.strike_currency_indicator, range, value, display)
@@ -11199,6 +11715,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.strike_price = {}
 
 -- Size: Strike Price
 euronext_optiq_marketdatagateway_sbe_v5_56.strike_price.size = 8
+
+-- Parse: Strike Price
+euronext_optiq_marketdatagateway_sbe_v5_56.strike_price.parse = TvbRange.le_int64
 
 -- Display: Strike Price
 euronext_optiq_marketdatagateway_sbe_v5_56.strike_price.display = function(value)
@@ -11214,7 +11733,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.strike_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.strike_price.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.strike_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.strike_price, range, value, display)
@@ -11227,6 +11746,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.strike_price_decimals = {}
 
 -- Size: Strike Price Decimals
 euronext_optiq_marketdatagateway_sbe_v5_56.strike_price_decimals.size = 1
+
+-- Parse: Strike Price Decimals
+euronext_optiq_marketdatagateway_sbe_v5_56.strike_price_decimals.parse = TvbRange.uint
 
 -- Display: Strike Price Decimals
 euronext_optiq_marketdatagateway_sbe_v5_56.strike_price_decimals.display = function(value)
@@ -11242,7 +11764,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.strike_price_decimals.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.strike_price_decimals.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.strike_price_decimals.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.strike_price_decimals.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.strike_price_decimals, range, value, display)
@@ -11255,6 +11777,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.strike_price_decimals_ratio = {}
 
 -- Size: Strike Price Decimals Ratio
 euronext_optiq_marketdatagateway_sbe_v5_56.strike_price_decimals_ratio.size = 1
+
+-- Parse: Strike Price Decimals Ratio
+euronext_optiq_marketdatagateway_sbe_v5_56.strike_price_decimals_ratio.parse = TvbRange.uint
 
 -- Display: Strike Price Decimals Ratio
 euronext_optiq_marketdatagateway_sbe_v5_56.strike_price_decimals_ratio.display = function(value)
@@ -11270,7 +11795,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.strike_price_decimals_ratio.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.strike_price_decimals_ratio.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.strike_price_decimals_ratio.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.strike_price_decimals_ratio.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.strike_price_decimals_ratio, range, value, display)
@@ -11284,6 +11809,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.symbol_index = {}
 -- Size: Symbol Index
 euronext_optiq_marketdatagateway_sbe_v5_56.symbol_index.size = 4
 
+-- Parse: Symbol Index
+euronext_optiq_marketdatagateway_sbe_v5_56.symbol_index.parse = TvbRange.le_uint
+
 -- Display: Symbol Index
 euronext_optiq_marketdatagateway_sbe_v5_56.symbol_index.display = function(value)
   return "Symbol Index: "..value
@@ -11293,7 +11821,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.symbol_index.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.symbol_index.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.symbol_index.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.symbol_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.symbol_index, range, value, display)
@@ -11306,6 +11834,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.symbol_index_optional = {}
 
 -- Size: Symbol Index Optional
 euronext_optiq_marketdatagateway_sbe_v5_56.symbol_index_optional.size = 4
+
+-- Parse: Symbol Index Optional
+euronext_optiq_marketdatagateway_sbe_v5_56.symbol_index_optional.parse = TvbRange.le_uint
 
 -- Display: Symbol Index Optional
 euronext_optiq_marketdatagateway_sbe_v5_56.symbol_index_optional.display = function(value)
@@ -11321,7 +11852,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.symbol_index_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.symbol_index_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.symbol_index_optional.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.symbol_index_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.symbol_index_optional, range, value, display)
@@ -11334,6 +11865,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.tax_code = {}
 
 -- Size: Tax Code
 euronext_optiq_marketdatagateway_sbe_v5_56.tax_code.size = 1
+
+-- Parse: Tax Code
+euronext_optiq_marketdatagateway_sbe_v5_56.tax_code.parse = TvbRange.uint
 
 -- Display: Tax Code
 euronext_optiq_marketdatagateway_sbe_v5_56.tax_code.display = function(value)
@@ -11357,7 +11891,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.tax_code.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.tax_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.tax_code.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.tax_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.tax_code, range, value, display)
@@ -11419,6 +11953,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.technical_notification_type = {}
 -- Size: Technical Notification Type
 euronext_optiq_marketdatagateway_sbe_v5_56.technical_notification_type.size = 1
 
+-- Parse: Technical Notification Type
+euronext_optiq_marketdatagateway_sbe_v5_56.technical_notification_type.parse = TvbRange.uint
+
 -- Display: Technical Notification Type
 euronext_optiq_marketdatagateway_sbe_v5_56.technical_notification_type.labels = {
   [1] = "Technical Notification Type: Instrument Book Retransmission End (1)",
@@ -11434,7 +11971,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.technical_notification_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.technical_notification_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.technical_notification_type.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.technical_notification_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.technical_notification_type, range, value, display)
@@ -11447,6 +11984,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.template_id = {}
 
 -- Size: Template Id
 euronext_optiq_marketdatagateway_sbe_v5_56.template_id.size = 2
+
+-- Parse: Template Id
+euronext_optiq_marketdatagateway_sbe_v5_56.template_id.parse = TvbRange.le_uint
 
 -- Display: Template Id
 euronext_optiq_marketdatagateway_sbe_v5_56.template_id.labels = {
@@ -11488,7 +12028,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.template_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.template_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.template_id.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.template_id, range, value, display)
@@ -11501,6 +12041,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.threshold_lis_post_trade_120mn = {}
 
 -- Size: Threshold Lis Post Trade 120mn
 euronext_optiq_marketdatagateway_sbe_v5_56.threshold_lis_post_trade_120mn.size = 8
+
+-- Parse: Threshold Lis Post Trade 120mn
+euronext_optiq_marketdatagateway_sbe_v5_56.threshold_lis_post_trade_120mn.parse = TvbRange.le_uint64
 
 -- Display: Threshold Lis Post Trade 120mn
 euronext_optiq_marketdatagateway_sbe_v5_56.threshold_lis_post_trade_120mn.display = function(value)
@@ -11516,7 +12059,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.threshold_lis_post_trade_120mn.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.threshold_lis_post_trade_120mn.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.threshold_lis_post_trade_120mn.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.threshold_lis_post_trade_120mn.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.threshold_lis_post_trade_120mn, range, value, display)
@@ -11529,6 +12072,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.threshold_lis_post_trade_60mn = {}
 
 -- Size: Threshold Lis Post Trade 60mn
 euronext_optiq_marketdatagateway_sbe_v5_56.threshold_lis_post_trade_60mn.size = 8
+
+-- Parse: Threshold Lis Post Trade 60mn
+euronext_optiq_marketdatagateway_sbe_v5_56.threshold_lis_post_trade_60mn.parse = TvbRange.le_uint64
 
 -- Display: Threshold Lis Post Trade 60mn
 euronext_optiq_marketdatagateway_sbe_v5_56.threshold_lis_post_trade_60mn.display = function(value)
@@ -11544,7 +12090,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.threshold_lis_post_trade_60mn.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.threshold_lis_post_trade_60mn.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.threshold_lis_post_trade_60mn.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.threshold_lis_post_trade_60mn.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.threshold_lis_post_trade_60mn, range, value, display)
@@ -11557,6 +12103,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.threshold_lis_post_trade_eod = {}
 
 -- Size: Threshold Lis Post Trade Eod
 euronext_optiq_marketdatagateway_sbe_v5_56.threshold_lis_post_trade_eod.size = 8
+
+-- Parse: Threshold Lis Post Trade Eod
+euronext_optiq_marketdatagateway_sbe_v5_56.threshold_lis_post_trade_eod.parse = TvbRange.le_uint64
 
 -- Display: Threshold Lis Post Trade Eod
 euronext_optiq_marketdatagateway_sbe_v5_56.threshold_lis_post_trade_eod.display = function(value)
@@ -11572,7 +12121,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.threshold_lis_post_trade_eod.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.threshold_lis_post_trade_eod.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.threshold_lis_post_trade_eod.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.threshold_lis_post_trade_eod.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.threshold_lis_post_trade_eod, range, value, display)
@@ -11585,6 +12134,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.tick_size_index_id = {}
 
 -- Size: Tick Size Index Id
 euronext_optiq_marketdatagateway_sbe_v5_56.tick_size_index_id.size = 2
+
+-- Parse: Tick Size Index Id
+euronext_optiq_marketdatagateway_sbe_v5_56.tick_size_index_id.parse = TvbRange.le_uint
 
 -- Display: Tick Size Index Id
 euronext_optiq_marketdatagateway_sbe_v5_56.tick_size_index_id.display = function(value)
@@ -11600,7 +12152,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.tick_size_index_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.tick_size_index_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.tick_size_index_id.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.tick_size_index_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.tick_size_index_id, range, value, display)
@@ -11657,6 +12209,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.trade_type = {}
 
 -- Size: Trade Type
 euronext_optiq_marketdatagateway_sbe_v5_56.trade_type.size = 1
+
+-- Parse: Trade Type
+euronext_optiq_marketdatagateway_sbe_v5_56.trade_type.parse = TvbRange.uint
 
 -- Display: Trade Type
 euronext_optiq_marketdatagateway_sbe_v5_56.trade_type.labels = {
@@ -11720,7 +12275,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.trade_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.trade_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.trade_type.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.trade_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.trade_type, range, value, display)
@@ -11817,6 +12372,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.trading_currency_indicator = {}
 -- Size: Trading Currency Indicator
 euronext_optiq_marketdatagateway_sbe_v5_56.trading_currency_indicator.size = 1
 
+-- Parse: Trading Currency Indicator
+euronext_optiq_marketdatagateway_sbe_v5_56.trading_currency_indicator.parse = TvbRange.uint
+
 -- Display: Trading Currency Indicator
 euronext_optiq_marketdatagateway_sbe_v5_56.trading_currency_indicator.display = function(value)
   if value == 0 then
@@ -11836,7 +12394,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.trading_currency_indicator.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.trading_currency_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.trading_currency_indicator.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.trading_currency_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.trading_currency_indicator, range, value, display)
@@ -11933,6 +12491,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.trading_period = {}
 -- Size: Trading Period
 euronext_optiq_marketdatagateway_sbe_v5_56.trading_period.size = 1
 
+-- Parse: Trading Period
+euronext_optiq_marketdatagateway_sbe_v5_56.trading_period.parse = TvbRange.uint
+
 -- Display: Trading Period
 euronext_optiq_marketdatagateway_sbe_v5_56.trading_period.labels = {
   [1] = "Trading Period: Opening (1)",
@@ -11948,7 +12509,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.trading_period.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.trading_period.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.trading_period.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.trading_period.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.trading_period, range, value, display)
@@ -11961,6 +12522,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.trading_period_optional = {}
 
 -- Size: Trading Period Optional
 euronext_optiq_marketdatagateway_sbe_v5_56.trading_period_optional.size = 1
+
+-- Parse: Trading Period Optional
+euronext_optiq_marketdatagateway_sbe_v5_56.trading_period_optional.parse = TvbRange.uint
 
 -- Display: Trading Period Optional
 euronext_optiq_marketdatagateway_sbe_v5_56.trading_period_optional.display = function(value)
@@ -11984,7 +12548,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.trading_period_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.trading_period_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.trading_period_optional.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.trading_period_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.trading_period_optional, range, value, display)
@@ -11997,6 +12561,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.trading_policy = {}
 
 -- Size: Trading Policy
 euronext_optiq_marketdatagateway_sbe_v5_56.trading_policy.size = 1
+
+-- Parse: Trading Policy
+euronext_optiq_marketdatagateway_sbe_v5_56.trading_policy.parse = TvbRange.uint
 
 -- Display: Trading Policy
 euronext_optiq_marketdatagateway_sbe_v5_56.trading_policy.display = function(value)
@@ -12017,7 +12584,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.trading_policy.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.trading_policy.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.trading_policy.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.trading_policy.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.trading_policy, range, value, display)
@@ -12030,6 +12597,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.trading_side = {}
 
 -- Size: Trading Side
 euronext_optiq_marketdatagateway_sbe_v5_56.trading_side.size = 1
+
+-- Parse: Trading Side
+euronext_optiq_marketdatagateway_sbe_v5_56.trading_side.parse = TvbRange.uint
 
 -- Display: Trading Side
 euronext_optiq_marketdatagateway_sbe_v5_56.trading_side.display = function(value)
@@ -12056,7 +12626,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.trading_side.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.trading_side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.trading_side.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.trading_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.trading_side, range, value, display)
@@ -12069,6 +12639,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.trading_unit = {}
 
 -- Size: Trading Unit
 euronext_optiq_marketdatagateway_sbe_v5_56.trading_unit.size = 8
+
+-- Parse: Trading Unit
+euronext_optiq_marketdatagateway_sbe_v5_56.trading_unit.parse = TvbRange.le_uint64
 
 -- Display: Trading Unit
 euronext_optiq_marketdatagateway_sbe_v5_56.trading_unit.display = function(value)
@@ -12084,7 +12657,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.trading_unit.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.trading_unit.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.trading_unit.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.trading_unit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.trading_unit, range, value, display)
@@ -12097,6 +12670,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.transaction_type = {}
 
 -- Size: Transaction Type
 euronext_optiq_marketdatagateway_sbe_v5_56.transaction_type.size = 1
+
+-- Parse: Transaction Type
+euronext_optiq_marketdatagateway_sbe_v5_56.transaction_type.parse = TvbRange.uint
 
 -- Display: Transaction Type
 euronext_optiq_marketdatagateway_sbe_v5_56.transaction_type.display = function(value)
@@ -12135,7 +12711,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.transaction_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.transaction_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.transaction_type.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.transaction_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.transaction_type, range, value, display)
@@ -12148,6 +12724,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.transparency_indicator = {}
 
 -- Size: Transparency Indicator
 euronext_optiq_marketdatagateway_sbe_v5_56.transparency_indicator.size = 1
+
+-- Parse: Transparency Indicator
+euronext_optiq_marketdatagateway_sbe_v5_56.transparency_indicator.parse = TvbRange.uint
 
 -- Display: Transparency Indicator
 euronext_optiq_marketdatagateway_sbe_v5_56.transparency_indicator.display = function(value)
@@ -12171,7 +12750,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.transparency_indicator.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.transparency_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.transparency_indicator.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.transparency_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.transparency_indicator, range, value, display)
@@ -12366,6 +12945,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.underlying_expiry = {}
 -- Size: Underlying Expiry
 euronext_optiq_marketdatagateway_sbe_v5_56.underlying_expiry.size = 4
 
+-- Parse: Underlying Expiry
+euronext_optiq_marketdatagateway_sbe_v5_56.underlying_expiry.parse = TvbRange.le_uint
+
 -- Display: Underlying Expiry
 euronext_optiq_marketdatagateway_sbe_v5_56.underlying_expiry.display = function(value)
   -- Check if field has value
@@ -12380,7 +12962,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.underlying_expiry.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.underlying_expiry.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.underlying_expiry.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.underlying_expiry.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.underlying_expiry, range, value, display)
@@ -12570,6 +13152,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.underlying_subtype = {}
 -- Size: Underlying Subtype
 euronext_optiq_marketdatagateway_sbe_v5_56.underlying_subtype.size = 1
 
+-- Parse: Underlying Subtype
+euronext_optiq_marketdatagateway_sbe_v5_56.underlying_subtype.parse = TvbRange.uint
+
 -- Display: Underlying Subtype
 euronext_optiq_marketdatagateway_sbe_v5_56.underlying_subtype.display = function(value)
   if value == 0 then
@@ -12664,7 +13249,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.underlying_subtype.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.underlying_subtype.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.underlying_subtype.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.underlying_subtype.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.underlying_subtype, range, value, display)
@@ -12677,6 +13262,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.underlying_symbol_index = {}
 
 -- Size: Underlying Symbol Index
 euronext_optiq_marketdatagateway_sbe_v5_56.underlying_symbol_index.size = 4
+
+-- Parse: Underlying Symbol Index
+euronext_optiq_marketdatagateway_sbe_v5_56.underlying_symbol_index.parse = TvbRange.le_uint
 
 -- Display: Underlying Symbol Index
 euronext_optiq_marketdatagateway_sbe_v5_56.underlying_symbol_index.display = function(value)
@@ -12692,7 +13280,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.underlying_symbol_index.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.underlying_symbol_index.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.underlying_symbol_index.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.underlying_symbol_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.underlying_symbol_index, range, value, display)
@@ -12812,6 +13400,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.update_type = {}
 -- Size: Update Type
 euronext_optiq_marketdatagateway_sbe_v5_56.update_type.size = 1
 
+-- Parse: Update Type
+euronext_optiq_marketdatagateway_sbe_v5_56.update_type.parse = TvbRange.uint
+
 -- Display: Update Type
 euronext_optiq_marketdatagateway_sbe_v5_56.update_type.labels = {
   [1] = "Update Type: Best Bid (1)",
@@ -12920,7 +13511,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.update_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.update_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.update_type.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.update_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.update_type, range, value, display)
@@ -13017,6 +13608,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.version = {}
 -- Size: Version
 euronext_optiq_marketdatagateway_sbe_v5_56.version.size = 2
 
+-- Parse: Version
+euronext_optiq_marketdatagateway_sbe_v5_56.version.parse = TvbRange.le_uint
+
 -- Display: Version
 euronext_optiq_marketdatagateway_sbe_v5_56.version.display = function(value)
   if value == 356 then
@@ -13030,7 +13624,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.version.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatagateway_sbe_v5_56.version.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.version.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.version, range, value, display)
@@ -14823,6 +15417,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.strategy_authorized = {}
 -- Size: Strategy Authorized
 euronext_optiq_marketdatagateway_sbe_v5_56.strategy_authorized.size = 8
 
+-- Parse: Strategy Authorized
+euronext_optiq_marketdatagateway_sbe_v5_56.strategy_authorized.parse = TvbRange.le_uint64
+
 -- Display: Strategy Authorized
 euronext_optiq_marketdatagateway_sbe_v5_56.strategy_authorized.display = function(range, value, packet, parent)
   local flags = {}
@@ -15213,7 +15810,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.strategy_authorized.dissect = function(buffer, offset, packet, parent)
   local size = euronext_optiq_marketdatagateway_sbe_v5_56.strategy_authorized.size
   local range = buffer(offset, size)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.strategy_authorized.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.strategy_authorized.display(range, value, packet, parent)
   local element = parent:add_le(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.strategy_authorized, range, display)
 
@@ -15361,6 +15958,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.mm_protections = {}
 -- Size: Mm Protections
 euronext_optiq_marketdatagateway_sbe_v5_56.mm_protections.size = 1
 
+-- Parse: Mm Protections
+euronext_optiq_marketdatagateway_sbe_v5_56.mm_protections.parse = TvbRange.le_uint
+
 -- Display: Mm Protections
 euronext_optiq_marketdatagateway_sbe_v5_56.mm_protections.display = function(range, value, packet, parent)
   local flags = {}
@@ -15394,7 +15994,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.mm_protections.dissect = function(buffer, offset, packet, parent)
   local size = euronext_optiq_marketdatagateway_sbe_v5_56.mm_protections.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.mm_protections.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.mm_protections.display(range, value, packet, parent)
   local element = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.mm_protections, range, display)
 
@@ -15410,6 +16010,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.order_type_rules = {}
 
 -- Size: Order Type Rules
 euronext_optiq_marketdatagateway_sbe_v5_56.order_type_rules.size = 2
+
+-- Parse: Order Type Rules
+euronext_optiq_marketdatagateway_sbe_v5_56.order_type_rules.parse = TvbRange.le_uint
 
 -- Display: Order Type Rules
 euronext_optiq_marketdatagateway_sbe_v5_56.order_type_rules.display = function(range, value, packet, parent)
@@ -15472,7 +16075,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.order_type_rules.dissect = function(buffer, offset, packet, parent)
   local size = euronext_optiq_marketdatagateway_sbe_v5_56.order_type_rules.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.order_type_rules.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.order_type_rules.display(range, value, packet, parent)
   local element = parent:add_le(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.order_type_rules, range, display)
 
@@ -16831,6 +17434,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.phase_qualifier = {}
 -- Size: Phase Qualifier
 euronext_optiq_marketdatagateway_sbe_v5_56.phase_qualifier.size = 2
 
+-- Parse: Phase Qualifier
+euronext_optiq_marketdatagateway_sbe_v5_56.phase_qualifier.parse = TvbRange.le_uint
+
 -- Display: Phase Qualifier
 euronext_optiq_marketdatagateway_sbe_v5_56.phase_qualifier.display = function(range, value, packet, parent)
   local flags = {}
@@ -16923,7 +17529,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.phase_qualifier.dissect = function(buffer, offset, packet, parent)
   local size = euronext_optiq_marketdatagateway_sbe_v5_56.phase_qualifier.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.phase_qualifier.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.phase_qualifier.display(range, value, packet, parent)
   local element = parent:add_le(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.phase_qualifier, range, display)
 
@@ -17417,6 +18023,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.trade_qualifier = {}
 -- Size: Trade Qualifier
 euronext_optiq_marketdatagateway_sbe_v5_56.trade_qualifier.size = 1
 
+-- Parse: Trade Qualifier
+euronext_optiq_marketdatagateway_sbe_v5_56.trade_qualifier.parse = TvbRange.le_uint
+
 -- Display: Trade Qualifier
 euronext_optiq_marketdatagateway_sbe_v5_56.trade_qualifier.display = function(range, value, packet, parent)
   local flags = {}
@@ -17489,7 +18098,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.trade_qualifier.dissect = function(buffer, offset, packet, parent)
   local size = euronext_optiq_marketdatagateway_sbe_v5_56.trade_qualifier.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.trade_qualifier.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.trade_qualifier.display(range, value, packet, parent)
   local element = parent:add(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.trade_qualifier, range, display)
 
@@ -18787,6 +19396,9 @@ euronext_optiq_marketdatagateway_sbe_v5_56.packet_flags = {}
 -- Size: Packet Flags
 euronext_optiq_marketdatagateway_sbe_v5_56.packet_flags.size = 2
 
+-- Parse: Packet Flags
+euronext_optiq_marketdatagateway_sbe_v5_56.packet_flags.parse = TvbRange.le_uint
+
 -- Display: Packet Flags
 euronext_optiq_marketdatagateway_sbe_v5_56.packet_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -18840,7 +19452,7 @@ end
 euronext_optiq_marketdatagateway_sbe_v5_56.packet_flags.dissect = function(buffer, offset, packet, parent)
   local size = euronext_optiq_marketdatagateway_sbe_v5_56.packet_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatagateway_sbe_v5_56.packet_flags.parse(range)
   local display = euronext_optiq_marketdatagateway_sbe_v5_56.packet_flags.display(range, value, packet, parent)
   local element = parent:add_le(omi_euronext_optiq_marketdatagateway_sbe_v5_56.fields.packet_flags, range, display)
 

@@ -116,7 +116,7 @@ omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.multicast_group_numb
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_jpx_tseequities_issuebasicinformation_flex_v19_5.experts.not_a_number = ProtoExpert.new("omi.jpx.tseequities.issuebasicinformation.flex.v19.5.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_jpx_tseequities_issuebasicinformation_flex_v19_5.experts.not_a_number = ProtoExpert.new("jpx.tseequities.issuebasicinformation.flex.v19.5.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -239,6 +239,9 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.all_orders_prohibition = {}
 -- Size: All Orders Prohibition
 jpx_tseequities_issuebasicinformation_flex_v19_5.all_orders_prohibition.size = 1
 
+-- Parse: All Orders Prohibition
+jpx_tseequities_issuebasicinformation_flex_v19_5.all_orders_prohibition.parse = TvbRange.string
+
 -- Display: All Orders Prohibition
 jpx_tseequities_issuebasicinformation_flex_v19_5.all_orders_prohibition.display = function(value)
   if value == "1" then
@@ -255,7 +258,7 @@ end
 jpx_tseequities_issuebasicinformation_flex_v19_5.all_orders_prohibition.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.all_orders_prohibition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_issuebasicinformation_flex_v19_5.all_orders_prohibition.parse(range)
   local display = jpx_tseequities_issuebasicinformation_flex_v19_5.all_orders_prohibition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.all_orders_prohibition, range, value, display)
@@ -296,6 +299,9 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_1 = {}
 -- Size: Arbitrary 1
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_1.size = 1
 
+-- Parse: Arbitrary 1
+jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_1.parse = TvbRange.string
+
 -- Display: Arbitrary 1
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_1.display = function(value)
   if value == "1" then
@@ -312,7 +318,7 @@ end
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_1.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_1.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_1.parse(range)
   local display = jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.arbitrary_1, range, value, display)
@@ -325,6 +331,9 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_11 = {}
 
 -- Size: Arbitrary 11
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_11.size = 1
+
+-- Parse: Arbitrary 11
+jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_11.parse = TvbRange.string
 
 -- Display: Arbitrary 11
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_11.display = function(value)
@@ -342,7 +351,7 @@ end
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_11.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_11.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_11.parse(range)
   local display = jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_11.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.arbitrary_11, range, value, display)
@@ -379,6 +388,9 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_16 = {}
 -- Size: Arbitrary 16
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_16.size = 1
 
+-- Parse: Arbitrary 16
+jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_16.parse = TvbRange.string
+
 -- Display: Arbitrary 16
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_16.display = function(value)
   if value == "1" then
@@ -395,7 +407,7 @@ end
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_16.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_16.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_16.parse(range)
   local display = jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_16.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.arbitrary_16, range, value, display)
@@ -432,6 +444,9 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_2 = {}
 -- Size: Arbitrary 2
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_2.size = 1
 
+-- Parse: Arbitrary 2
+jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_2.parse = TvbRange.string
+
 -- Display: Arbitrary 2
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_2.display = function(value)
   if value == "1" then
@@ -448,7 +463,7 @@ end
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_2.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_2.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_2.parse(range)
   local display = jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.arbitrary_2, range, value, display)
@@ -462,6 +477,9 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_20 = {}
 -- Size: Arbitrary 20
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_20.size = 1
 
+-- Parse: Arbitrary 20
+jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_20.parse = TvbRange.string
+
 -- Display: Arbitrary 20
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_20.display = function(value)
   return "Arbitrary 20: "..value
@@ -471,7 +489,7 @@ end
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_20.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_20.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_20.parse(range)
   local display = jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_20.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.arbitrary_20, range, value, display)
@@ -484,6 +502,9 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_3 = {}
 
 -- Size: Arbitrary 3
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_3.size = 1
+
+-- Parse: Arbitrary 3
+jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_3.parse = TvbRange.string
 
 -- Display: Arbitrary 3
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_3.display = function(value)
@@ -501,7 +522,7 @@ end
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_3.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_3.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_3.parse(range)
   local display = jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.arbitrary_3, range, value, display)
@@ -514,6 +535,9 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_4 = {}
 
 -- Size: Arbitrary 4
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_4.size = 1
+
+-- Parse: Arbitrary 4
+jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_4.parse = TvbRange.string
 
 -- Display: Arbitrary 4
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_4.display = function(value)
@@ -531,7 +555,7 @@ end
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_4.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_4.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_4.parse(range)
   local display = jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.arbitrary_4, range, value, display)
@@ -544,6 +568,9 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_5 = {}
 
 -- Size: Arbitrary 5
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_5.size = 1
+
+-- Parse: Arbitrary 5
+jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_5.parse = TvbRange.string
 
 -- Display: Arbitrary 5
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_5.display = function(value)
@@ -561,7 +588,7 @@ end
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_5.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_5.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_5.parse(range)
   local display = jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_5.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.arbitrary_5, range, value, display)
@@ -574,6 +601,9 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_6 = {}
 
 -- Size: Arbitrary 6
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_6.size = 1
+
+-- Parse: Arbitrary 6
+jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_6.parse = TvbRange.string
 
 -- Display: Arbitrary 6
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_6.display = function(value)
@@ -591,7 +621,7 @@ end
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_6.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_6.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_6.parse(range)
   local display = jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_6.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.arbitrary_6, range, value, display)
@@ -604,6 +634,9 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_7 = {}
 
 -- Size: Arbitrary 7
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_7.size = 1
+
+-- Parse: Arbitrary 7
+jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_7.parse = TvbRange.string
 
 -- Display: Arbitrary 7
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_7.display = function(value)
@@ -621,7 +654,7 @@ end
 jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_7.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_7.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_7.parse(range)
   local display = jpx_tseequities_issuebasicinformation_flex_v19_5.arbitrary_7.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.arbitrary_7, range, value, display)
@@ -658,6 +691,9 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.base_price_price_of_the_middle_
 -- Size: Base Price Price Of The Middle Of The Book
 jpx_tseequities_issuebasicinformation_flex_v19_5.base_price_price_of_the_middle_of_the_book.size = 1
 
+-- Parse: Base Price Price Of The Middle Of The Book
+jpx_tseequities_issuebasicinformation_flex_v19_5.base_price_price_of_the_middle_of_the_book.parse = TvbRange.string
+
 -- Display: Base Price Price Of The Middle Of The Book
 jpx_tseequities_issuebasicinformation_flex_v19_5.base_price_price_of_the_middle_of_the_book.labels = {
   ["1"] = "Base Price Price Of The Middle Of The Book: Base Price (1)",
@@ -672,7 +708,7 @@ end
 jpx_tseequities_issuebasicinformation_flex_v19_5.base_price_price_of_the_middle_of_the_book.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.base_price_price_of_the_middle_of_the_book.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_issuebasicinformation_flex_v19_5.base_price_price_of_the_middle_of_the_book.parse(range)
   local display = jpx_tseequities_issuebasicinformation_flex_v19_5.base_price_price_of_the_middle_of_the_book.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.base_price_price_of_the_middle_of_the_book, range, value, display)
@@ -759,6 +795,9 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.cb_reserved_code = {}
 -- Size: CB Reserved Code
 jpx_tseequities_issuebasicinformation_flex_v19_5.cb_reserved_code.size = 1
 
+-- Parse: CB Reserved Code
+jpx_tseequities_issuebasicinformation_flex_v19_5.cb_reserved_code.parse = TvbRange.string
+
 -- Display: CB Reserved Code
 jpx_tseequities_issuebasicinformation_flex_v19_5.cb_reserved_code.display = function(value)
   if value == "4" then
@@ -781,7 +820,7 @@ end
 jpx_tseequities_issuebasicinformation_flex_v19_5.cb_reserved_code.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.cb_reserved_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_issuebasicinformation_flex_v19_5.cb_reserved_code.parse(range)
   local display = jpx_tseequities_issuebasicinformation_flex_v19_5.cb_reserved_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.cb_reserved_code, range, value, display)
@@ -890,6 +929,9 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.exchange_code = {}
 -- Size: Exchange Code
 jpx_tseequities_issuebasicinformation_flex_v19_5.exchange_code.size = 1
 
+-- Parse: Exchange Code
+jpx_tseequities_issuebasicinformation_flex_v19_5.exchange_code.parse = TvbRange.string
+
 -- Display: Exchange Code
 jpx_tseequities_issuebasicinformation_flex_v19_5.exchange_code.display = function(value)
   if value == "1" then
@@ -918,7 +960,7 @@ end
 jpx_tseequities_issuebasicinformation_flex_v19_5.exchange_code.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.exchange_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_issuebasicinformation_flex_v19_5.exchange_code.parse(range)
   local display = jpx_tseequities_issuebasicinformation_flex_v19_5.exchange_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.exchange_code, range, value, display)
@@ -1019,6 +1061,9 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.isin_flag = {}
 -- Size: Isin Flag
 jpx_tseequities_issuebasicinformation_flex_v19_5.isin_flag.size = 1
 
+-- Parse: Isin Flag
+jpx_tseequities_issuebasicinformation_flex_v19_5.isin_flag.parse = TvbRange.string
+
 -- Display: Isin Flag
 jpx_tseequities_issuebasicinformation_flex_v19_5.isin_flag.display = function(value)
   if value == "1" then
@@ -1035,7 +1080,7 @@ end
 jpx_tseequities_issuebasicinformation_flex_v19_5.isin_flag.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.isin_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_issuebasicinformation_flex_v19_5.isin_flag.parse(range)
   local display = jpx_tseequities_issuebasicinformation_flex_v19_5.isin_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.isin_flag, range, value, display)
@@ -1225,6 +1270,9 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.loan_margin_flag = {}
 -- Size: Loan Margin Flag
 jpx_tseequities_issuebasicinformation_flex_v19_5.loan_margin_flag.size = 1
 
+-- Parse: Loan Margin Flag
+jpx_tseequities_issuebasicinformation_flex_v19_5.loan_margin_flag.parse = TvbRange.string
+
 -- Display: Loan Margin Flag
 jpx_tseequities_issuebasicinformation_flex_v19_5.loan_margin_flag.labels = {
   ["1"] = "Loan Margin Flag: Loan Issue (1)",
@@ -1240,7 +1288,7 @@ end
 jpx_tseequities_issuebasicinformation_flex_v19_5.loan_margin_flag.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.loan_margin_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_issuebasicinformation_flex_v19_5.loan_margin_flag.parse(range)
   local display = jpx_tseequities_issuebasicinformation_flex_v19_5.loan_margin_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.loan_margin_flag, range, value, display)
@@ -1253,6 +1301,9 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.market_limit_orders = {}
 
 -- Size: Market Limit Orders
 jpx_tseequities_issuebasicinformation_flex_v19_5.market_limit_orders.size = 1
+
+-- Parse: Market Limit Orders
+jpx_tseequities_issuebasicinformation_flex_v19_5.market_limit_orders.parse = TvbRange.string
 
 -- Display: Market Limit Orders
 jpx_tseequities_issuebasicinformation_flex_v19_5.market_limit_orders.display = function(value)
@@ -1273,7 +1324,7 @@ end
 jpx_tseequities_issuebasicinformation_flex_v19_5.market_limit_orders.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.market_limit_orders.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_issuebasicinformation_flex_v19_5.market_limit_orders.parse(range)
   local display = jpx_tseequities_issuebasicinformation_flex_v19_5.market_limit_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.market_limit_orders, range, value, display)
@@ -1325,6 +1376,9 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.message_type_large_classificati
 -- Size: Message Type Large Classification
 jpx_tseequities_issuebasicinformation_flex_v19_5.message_type_large_classification.size = 1
 
+-- Parse: Message Type Large Classification
+jpx_tseequities_issuebasicinformation_flex_v19_5.message_type_large_classification.parse = TvbRange.string
+
 -- Display: Message Type Large Classification
 jpx_tseequities_issuebasicinformation_flex_v19_5.message_type_large_classification.labels = {
   ["1"] = "Message Type Large Classification: Issue Realtime Message (1)",
@@ -1342,7 +1396,7 @@ end
 jpx_tseequities_issuebasicinformation_flex_v19_5.message_type_large_classification.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.message_type_large_classification.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_issuebasicinformation_flex_v19_5.message_type_large_classification.parse(range)
   local display = jpx_tseequities_issuebasicinformation_flex_v19_5.message_type_large_classification.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.message_type_large_classification, range, value, display)
@@ -1394,6 +1448,9 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.new_listing_flag = {}
 -- Size: New Listing Flag
 jpx_tseequities_issuebasicinformation_flex_v19_5.new_listing_flag.size = 1
 
+-- Parse: New Listing Flag
+jpx_tseequities_issuebasicinformation_flex_v19_5.new_listing_flag.parse = TvbRange.string
+
 -- Display: New Listing Flag
 jpx_tseequities_issuebasicinformation_flex_v19_5.new_listing_flag.display = function(value)
   if value == "1" then
@@ -1410,7 +1467,7 @@ end
 jpx_tseequities_issuebasicinformation_flex_v19_5.new_listing_flag.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.new_listing_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_issuebasicinformation_flex_v19_5.new_listing_flag.parse(range)
   local display = jpx_tseequities_issuebasicinformation_flex_v19_5.new_listing_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.new_listing_flag, range, value, display)
@@ -1538,6 +1595,9 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.proprietary_brokerage = {}
 -- Size: Proprietary Brokerage
 jpx_tseequities_issuebasicinformation_flex_v19_5.proprietary_brokerage.size = 1
 
+-- Parse: Proprietary Brokerage
+jpx_tseequities_issuebasicinformation_flex_v19_5.proprietary_brokerage.parse = TvbRange.string
+
 -- Display: Proprietary Brokerage
 jpx_tseequities_issuebasicinformation_flex_v19_5.proprietary_brokerage.display = function(value)
   if value == "1" then
@@ -1557,7 +1617,7 @@ end
 jpx_tseequities_issuebasicinformation_flex_v19_5.proprietary_brokerage.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.proprietary_brokerage.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_issuebasicinformation_flex_v19_5.proprietary_brokerage.parse(range)
   local display = jpx_tseequities_issuebasicinformation_flex_v19_5.proprietary_brokerage.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.proprietary_brokerage, range, value, display)
@@ -1571,6 +1631,9 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.reserved_1 = {}
 -- Size: Reserved 1
 jpx_tseequities_issuebasicinformation_flex_v19_5.reserved_1.size = 1
 
+-- Parse: Reserved 1
+jpx_tseequities_issuebasicinformation_flex_v19_5.reserved_1.parse = TvbRange.string
+
 -- Display: Reserved 1
 jpx_tseequities_issuebasicinformation_flex_v19_5.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -1580,7 +1643,7 @@ end
 jpx_tseequities_issuebasicinformation_flex_v19_5.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_issuebasicinformation_flex_v19_5.reserved_1.parse(range)
   local display = jpx_tseequities_issuebasicinformation_flex_v19_5.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.reserved_1, range, value, display)
@@ -1686,6 +1749,9 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.securities_to_be_delisted_under
 -- Size: Securities To Be Delisted Under Supervision Classification
 jpx_tseequities_issuebasicinformation_flex_v19_5.securities_to_be_delisted_under_supervision_classification.size = 1
 
+-- Parse: Securities To Be Delisted Under Supervision Classification
+jpx_tseequities_issuebasicinformation_flex_v19_5.securities_to_be_delisted_under_supervision_classification.parse = TvbRange.string
+
 -- Display: Securities To Be Delisted Under Supervision Classification
 jpx_tseequities_issuebasicinformation_flex_v19_5.securities_to_be_delisted_under_supervision_classification.labels = {
   ["1"] = "Securities To Be Delisted Under Supervision Classification: Under Supervision Presently Under Examination (1)",
@@ -1708,7 +1774,7 @@ end
 jpx_tseequities_issuebasicinformation_flex_v19_5.securities_to_be_delisted_under_supervision_classification.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.securities_to_be_delisted_under_supervision_classification.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_issuebasicinformation_flex_v19_5.securities_to_be_delisted_under_supervision_classification.parse(range)
   local display = jpx_tseequities_issuebasicinformation_flex_v19_5.securities_to_be_delisted_under_supervision_classification.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.securities_to_be_delisted_under_supervision_classification, range, value, display)
@@ -1819,6 +1885,9 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.separation_between_service_head
 -- Size: Separation Between Service Header And Data Section
 jpx_tseequities_issuebasicinformation_flex_v19_5.separation_between_service_header_and_data_section.size = 1
 
+-- Parse: Separation Between Service Header And Data Section
+jpx_tseequities_issuebasicinformation_flex_v19_5.separation_between_service_header_and_data_section.parse = TvbRange.uint
+
 -- Display: Separation Between Service Header And Data Section
 jpx_tseequities_issuebasicinformation_flex_v19_5.separation_between_service_header_and_data_section.display = function(value)
   return "Separation Between Service Header And Data Section: "..value
@@ -1828,7 +1897,7 @@ end
 jpx_tseequities_issuebasicinformation_flex_v19_5.separation_between_service_header_and_data_section.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.separation_between_service_header_and_data_section.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_tseequities_issuebasicinformation_flex_v19_5.separation_between_service_header_and_data_section.parse(range)
   local display = jpx_tseequities_issuebasicinformation_flex_v19_5.separation_between_service_header_and_data_section.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.separation_between_service_header_and_data_section, range, value, display)
@@ -1841,6 +1910,9 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.separation_of_tag = {}
 
 -- Size: Separation Of Tag
 jpx_tseequities_issuebasicinformation_flex_v19_5.separation_of_tag.size = 1
+
+-- Parse: Separation Of Tag
+jpx_tseequities_issuebasicinformation_flex_v19_5.separation_of_tag.parse = TvbRange.uint
 
 -- Display: Separation Of Tag
 jpx_tseequities_issuebasicinformation_flex_v19_5.separation_of_tag.labels = {
@@ -1856,7 +1928,7 @@ end
 jpx_tseequities_issuebasicinformation_flex_v19_5.separation_of_tag.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.separation_of_tag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_tseequities_issuebasicinformation_flex_v19_5.separation_of_tag.parse(range)
   local display = jpx_tseequities_issuebasicinformation_flex_v19_5.separation_of_tag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.separation_of_tag, range, value, display)
@@ -1967,6 +2039,9 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.short_selling_price_restriction
 -- Size: Short Selling Price Restriction Applied Flag At The Regular Distribution
 jpx_tseequities_issuebasicinformation_flex_v19_5.short_selling_price_restriction_applied_flag_at_the_regular_distribution.size = 1
 
+-- Parse: Short Selling Price Restriction Applied Flag At The Regular Distribution
+jpx_tseequities_issuebasicinformation_flex_v19_5.short_selling_price_restriction_applied_flag_at_the_regular_distribution.parse = TvbRange.string
+
 -- Display: Short Selling Price Restriction Applied Flag At The Regular Distribution
 jpx_tseequities_issuebasicinformation_flex_v19_5.short_selling_price_restriction_applied_flag_at_the_regular_distribution.display = function(value)
   if value == "1" then
@@ -1983,7 +2058,7 @@ end
 jpx_tseequities_issuebasicinformation_flex_v19_5.short_selling_price_restriction_applied_flag_at_the_regular_distribution.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.short_selling_price_restriction_applied_flag_at_the_regular_distribution.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_issuebasicinformation_flex_v19_5.short_selling_price_restriction_applied_flag_at_the_regular_distribution.parse(range)
   local display = jpx_tseequities_issuebasicinformation_flex_v19_5.short_selling_price_restriction_applied_flag_at_the_regular_distribution.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.short_selling_price_restriction_applied_flag_at_the_regular_distribution, range, value, display)
@@ -1996,6 +2071,9 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.side = {}
 
 -- Size: Side
 jpx_tseequities_issuebasicinformation_flex_v19_5.side.size = 1
+
+-- Parse: Side
+jpx_tseequities_issuebasicinformation_flex_v19_5.side.parse = TvbRange.string
 
 -- Display: Side
 jpx_tseequities_issuebasicinformation_flex_v19_5.side.display = function(value)
@@ -2019,7 +2097,7 @@ end
 jpx_tseequities_issuebasicinformation_flex_v19_5.side.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_issuebasicinformation_flex_v19_5.side.parse(range)
   local display = jpx_tseequities_issuebasicinformation_flex_v19_5.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.side, range, value, display)
@@ -2032,6 +2110,9 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.sign = {}
 
 -- Size: Sign
 jpx_tseequities_issuebasicinformation_flex_v19_5.sign.size = 1
+
+-- Parse: Sign
+jpx_tseequities_issuebasicinformation_flex_v19_5.sign.parse = TvbRange.string
 
 -- Display: Sign
 jpx_tseequities_issuebasicinformation_flex_v19_5.sign.display = function(value)
@@ -2049,7 +2130,7 @@ end
 jpx_tseequities_issuebasicinformation_flex_v19_5.sign.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.sign.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_issuebasicinformation_flex_v19_5.sign.parse(range)
   local display = jpx_tseequities_issuebasicinformation_flex_v19_5.sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.sign, range, value, display)
@@ -2062,6 +2143,9 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.start_end_flag = {}
 
 -- Size: Start End Flag
 jpx_tseequities_issuebasicinformation_flex_v19_5.start_end_flag.size = 1
+
+-- Parse: Start End Flag
+jpx_tseequities_issuebasicinformation_flex_v19_5.start_end_flag.parse = TvbRange.string
 
 -- Display: Start End Flag
 jpx_tseequities_issuebasicinformation_flex_v19_5.start_end_flag.display = function(value)
@@ -2082,7 +2166,7 @@ end
 jpx_tseequities_issuebasicinformation_flex_v19_5.start_end_flag.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.start_end_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_issuebasicinformation_flex_v19_5.start_end_flag.parse(range)
   local display = jpx_tseequities_issuebasicinformation_flex_v19_5.start_end_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.start_end_flag, range, value, display)
@@ -2096,6 +2180,9 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.start_of_message = {}
 -- Size: Start Of Message
 jpx_tseequities_issuebasicinformation_flex_v19_5.start_of_message.size = 1
 
+-- Parse: Start Of Message
+jpx_tseequities_issuebasicinformation_flex_v19_5.start_of_message.parse = TvbRange.uint
+
 -- Display: Start Of Message
 jpx_tseequities_issuebasicinformation_flex_v19_5.start_of_message.display = function(value)
   return "Start Of Message: "..value
@@ -2105,7 +2192,7 @@ end
 jpx_tseequities_issuebasicinformation_flex_v19_5.start_of_message.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.start_of_message.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_tseequities_issuebasicinformation_flex_v19_5.start_of_message.parse(range)
   local display = jpx_tseequities_issuebasicinformation_flex_v19_5.start_of_message.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.start_of_message, range, value, display)
@@ -2169,6 +2256,9 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.stock_reserved_code = {}
 -- Size: Stock Reserved Code
 jpx_tseequities_issuebasicinformation_flex_v19_5.stock_reserved_code.size = 1
 
+-- Parse: Stock Reserved Code
+jpx_tseequities_issuebasicinformation_flex_v19_5.stock_reserved_code.parse = TvbRange.string
+
 -- Display: Stock Reserved Code
 jpx_tseequities_issuebasicinformation_flex_v19_5.stock_reserved_code.display = function(value)
   return "Stock Reserved Code: "..value
@@ -2178,7 +2268,7 @@ end
 jpx_tseequities_issuebasicinformation_flex_v19_5.stock_reserved_code.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.stock_reserved_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_issuebasicinformation_flex_v19_5.stock_reserved_code.parse(range)
   local display = jpx_tseequities_issuebasicinformation_flex_v19_5.stock_reserved_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.stock_reserved_code, range, value, display)
@@ -2245,6 +2335,9 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.test_mode_flag = {}
 -- Size: Test Mode Flag
 jpx_tseequities_issuebasicinformation_flex_v19_5.test_mode_flag.size = 1
 
+-- Parse: Test Mode Flag
+jpx_tseequities_issuebasicinformation_flex_v19_5.test_mode_flag.parse = TvbRange.string
+
 -- Display: Test Mode Flag
 jpx_tseequities_issuebasicinformation_flex_v19_5.test_mode_flag.labels = {
   ["1"] = "Test Mode Flag: Real Operation (1)",
@@ -2259,7 +2352,7 @@ end
 jpx_tseequities_issuebasicinformation_flex_v19_5.test_mode_flag.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.test_mode_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_issuebasicinformation_flex_v19_5.test_mode_flag.parse(range)
   local display = jpx_tseequities_issuebasicinformation_flex_v19_5.test_mode_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.test_mode_flag, range, value, display)
@@ -2335,6 +2428,9 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.unit_flag = {}
 -- Size: Unit Flag
 jpx_tseequities_issuebasicinformation_flex_v19_5.unit_flag.size = 1
 
+-- Parse: Unit Flag
+jpx_tseequities_issuebasicinformation_flex_v19_5.unit_flag.parse = TvbRange.string
+
 -- Display: Unit Flag
 jpx_tseequities_issuebasicinformation_flex_v19_5.unit_flag.display = function(value)
   if value == "0" then
@@ -2363,7 +2459,7 @@ end
 jpx_tseequities_issuebasicinformation_flex_v19_5.unit_flag.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.unit_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_issuebasicinformation_flex_v19_5.unit_flag.parse(range)
   local display = jpx_tseequities_issuebasicinformation_flex_v19_5.unit_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.unit_flag, range, value, display)
@@ -2400,6 +2496,9 @@ jpx_tseequities_issuebasicinformation_flex_v19_5.when_issued_transaction_flag = 
 -- Size: When Issued Transaction Flag
 jpx_tseequities_issuebasicinformation_flex_v19_5.when_issued_transaction_flag.size = 1
 
+-- Parse: When Issued Transaction Flag
+jpx_tseequities_issuebasicinformation_flex_v19_5.when_issued_transaction_flag.parse = TvbRange.string
+
 -- Display: When Issued Transaction Flag
 jpx_tseequities_issuebasicinformation_flex_v19_5.when_issued_transaction_flag.display = function(value)
   if value == "1" then
@@ -2416,7 +2515,7 @@ end
 jpx_tseequities_issuebasicinformation_flex_v19_5.when_issued_transaction_flag.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_issuebasicinformation_flex_v19_5.when_issued_transaction_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_issuebasicinformation_flex_v19_5.when_issued_transaction_flag.parse(range)
   local display = jpx_tseequities_issuebasicinformation_flex_v19_5.when_issued_transaction_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_issuebasicinformation_flex_v19_5.fields.when_issued_transaction_flag, range, value, display)

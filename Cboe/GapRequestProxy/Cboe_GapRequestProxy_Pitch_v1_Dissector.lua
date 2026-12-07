@@ -50,7 +50,7 @@ omi_cboe_gaprequestproxy_pitch_v1.fields.message_index = ProtoField.new("Message
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_cboe_gaprequestproxy_pitch_v1.experts.length_too_small = ProtoExpert.new("omi.cboe.gaprequestproxy.pitch.v1.lengthtoosmall", "Length too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cboe_gaprequestproxy_pitch_v1.experts.length_too_small = ProtoExpert.new("cboe.gaprequestproxy.pitch.v1.lengthtoosmall", "Length too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -115,6 +115,9 @@ cboe_gaprequestproxy_pitch_v1.count = {}
 -- Size: Count
 cboe_gaprequestproxy_pitch_v1.count.size = 2
 
+-- Parse: Count
+cboe_gaprequestproxy_pitch_v1.count.parse = TvbRange.le_uint
+
 -- Display: Count
 cboe_gaprequestproxy_pitch_v1.count.display = function(value)
   return "Count: "..value
@@ -124,7 +127,7 @@ end
 cboe_gaprequestproxy_pitch_v1.count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_gaprequestproxy_pitch_v1.count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_gaprequestproxy_pitch_v1.count.parse(range)
   local display = cboe_gaprequestproxy_pitch_v1.count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_gaprequestproxy_pitch_v1.fields.count, range, value, display)
@@ -161,6 +164,9 @@ cboe_gaprequestproxy_pitch_v1.gap_response_status = {}
 -- Size: Gap Response Status
 cboe_gaprequestproxy_pitch_v1.gap_response_status.size = 1
 
+-- Parse: Gap Response Status
+cboe_gaprequestproxy_pitch_v1.gap_response_status.parse = TvbRange.string
+
 -- Display: Gap Response Status
 cboe_gaprequestproxy_pitch_v1.gap_response_status.labels = {
   ["A"] = "Gap Response Status: Accepted (A)",
@@ -181,7 +187,7 @@ end
 cboe_gaprequestproxy_pitch_v1.gap_response_status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_gaprequestproxy_pitch_v1.gap_response_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_gaprequestproxy_pitch_v1.gap_response_status.parse(range)
   local display = cboe_gaprequestproxy_pitch_v1.gap_response_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_gaprequestproxy_pitch_v1.fields.gap_response_status, range, value, display)
@@ -195,6 +201,9 @@ cboe_gaprequestproxy_pitch_v1.gap_sequence = {}
 -- Size: Gap Sequence
 cboe_gaprequestproxy_pitch_v1.gap_sequence.size = 4
 
+-- Parse: Gap Sequence
+cboe_gaprequestproxy_pitch_v1.gap_sequence.parse = TvbRange.le_uint
+
 -- Display: Gap Sequence
 cboe_gaprequestproxy_pitch_v1.gap_sequence.display = function(value)
   return "Gap Sequence: "..value
@@ -204,7 +213,7 @@ end
 cboe_gaprequestproxy_pitch_v1.gap_sequence.dissect = function(buffer, offset, packet, parent)
   local length = cboe_gaprequestproxy_pitch_v1.gap_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_gaprequestproxy_pitch_v1.gap_sequence.parse(range)
   local display = cboe_gaprequestproxy_pitch_v1.gap_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_gaprequestproxy_pitch_v1.fields.gap_sequence, range, value, display)
@@ -218,6 +227,9 @@ cboe_gaprequestproxy_pitch_v1.gap_unit = {}
 -- Size: Gap Unit
 cboe_gaprequestproxy_pitch_v1.gap_unit.size = 1
 
+-- Parse: Gap Unit
+cboe_gaprequestproxy_pitch_v1.gap_unit.parse = TvbRange.uint
+
 -- Display: Gap Unit
 cboe_gaprequestproxy_pitch_v1.gap_unit.display = function(value)
   return "Gap Unit: "..value
@@ -227,7 +239,7 @@ end
 cboe_gaprequestproxy_pitch_v1.gap_unit.dissect = function(buffer, offset, packet, parent)
   local length = cboe_gaprequestproxy_pitch_v1.gap_unit.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_gaprequestproxy_pitch_v1.gap_unit.parse(range)
   local display = cboe_gaprequestproxy_pitch_v1.gap_unit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_gaprequestproxy_pitch_v1.fields.gap_unit, range, value, display)
@@ -241,6 +253,9 @@ cboe_gaprequestproxy_pitch_v1.length = {}
 -- Size: Length
 cboe_gaprequestproxy_pitch_v1.length.size = 2
 
+-- Parse: Length
+cboe_gaprequestproxy_pitch_v1.length.parse = TvbRange.le_uint
+
 -- Display: Length
 cboe_gaprequestproxy_pitch_v1.length.display = function(value)
   return "Length: "..value
@@ -250,7 +265,7 @@ end
 cboe_gaprequestproxy_pitch_v1.length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_gaprequestproxy_pitch_v1.length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_gaprequestproxy_pitch_v1.length.parse(range)
   local display = cboe_gaprequestproxy_pitch_v1.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_gaprequestproxy_pitch_v1.fields.length, range, value, display)
@@ -263,6 +278,9 @@ cboe_gaprequestproxy_pitch_v1.login_response_status = {}
 
 -- Size: Login Response Status
 cboe_gaprequestproxy_pitch_v1.login_response_status.size = 1
+
+-- Parse: Login Response Status
+cboe_gaprequestproxy_pitch_v1.login_response_status.parse = TvbRange.string
 
 -- Display: Login Response Status
 cboe_gaprequestproxy_pitch_v1.login_response_status.labels = {
@@ -280,7 +298,7 @@ end
 cboe_gaprequestproxy_pitch_v1.login_response_status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_gaprequestproxy_pitch_v1.login_response_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_gaprequestproxy_pitch_v1.login_response_status.parse(range)
   local display = cboe_gaprequestproxy_pitch_v1.login_response_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_gaprequestproxy_pitch_v1.fields.login_response_status, range, value, display)
@@ -294,6 +312,9 @@ cboe_gaprequestproxy_pitch_v1.message_count = {}
 -- Size: Message Count
 cboe_gaprequestproxy_pitch_v1.message_count.size = 1
 
+-- Parse: Message Count
+cboe_gaprequestproxy_pitch_v1.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 cboe_gaprequestproxy_pitch_v1.message_count.display = function(value)
   return "Message Count: "..value
@@ -303,7 +324,7 @@ end
 cboe_gaprequestproxy_pitch_v1.message_count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_gaprequestproxy_pitch_v1.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_gaprequestproxy_pitch_v1.message_count.parse(range)
   local display = cboe_gaprequestproxy_pitch_v1.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_gaprequestproxy_pitch_v1.fields.message_count, range, value, display)
@@ -317,6 +338,9 @@ cboe_gaprequestproxy_pitch_v1.message_length = {}
 -- Size: Message Length
 cboe_gaprequestproxy_pitch_v1.message_length.size = 1
 
+-- Parse: Message Length
+cboe_gaprequestproxy_pitch_v1.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 cboe_gaprequestproxy_pitch_v1.message_length.display = function(value)
   return "Message Length: "..value
@@ -326,7 +350,7 @@ end
 cboe_gaprequestproxy_pitch_v1.message_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_gaprequestproxy_pitch_v1.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_gaprequestproxy_pitch_v1.message_length.parse(range)
   local display = cboe_gaprequestproxy_pitch_v1.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_gaprequestproxy_pitch_v1.fields.message_length, range, value, display)
@@ -339,6 +363,9 @@ cboe_gaprequestproxy_pitch_v1.message_type = {}
 
 -- Size: Message Type
 cboe_gaprequestproxy_pitch_v1.message_type.size = 1
+
+-- Parse: Message Type
+cboe_gaprequestproxy_pitch_v1.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 cboe_gaprequestproxy_pitch_v1.message_type.display = function(value)
@@ -362,7 +389,7 @@ end
 cboe_gaprequestproxy_pitch_v1.message_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_gaprequestproxy_pitch_v1.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_gaprequestproxy_pitch_v1.message_type.parse(range)
   local display = cboe_gaprequestproxy_pitch_v1.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_gaprequestproxy_pitch_v1.fields.message_type, range, value, display)
@@ -399,6 +426,9 @@ cboe_gaprequestproxy_pitch_v1.sequence = {}
 -- Size: Sequence
 cboe_gaprequestproxy_pitch_v1.sequence.size = 4
 
+-- Parse: Sequence
+cboe_gaprequestproxy_pitch_v1.sequence.parse = TvbRange.le_uint
+
 -- Display: Sequence
 cboe_gaprequestproxy_pitch_v1.sequence.display = function(value)
   return "Sequence: "..value
@@ -408,7 +438,7 @@ end
 cboe_gaprequestproxy_pitch_v1.sequence.dissect = function(buffer, offset, packet, parent)
   local length = cboe_gaprequestproxy_pitch_v1.sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_gaprequestproxy_pitch_v1.sequence.parse(range)
   local display = cboe_gaprequestproxy_pitch_v1.sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_gaprequestproxy_pitch_v1.fields.sequence, range, value, display)
@@ -445,6 +475,9 @@ cboe_gaprequestproxy_pitch_v1.unit = {}
 -- Size: Unit
 cboe_gaprequestproxy_pitch_v1.unit.size = 1
 
+-- Parse: Unit
+cboe_gaprequestproxy_pitch_v1.unit.parse = TvbRange.uint
+
 -- Display: Unit
 cboe_gaprequestproxy_pitch_v1.unit.display = function(value)
   return "Unit: "..value
@@ -454,7 +487,7 @@ end
 cboe_gaprequestproxy_pitch_v1.unit.dissect = function(buffer, offset, packet, parent)
   local length = cboe_gaprequestproxy_pitch_v1.unit.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_gaprequestproxy_pitch_v1.unit.parse(range)
   local display = cboe_gaprequestproxy_pitch_v1.unit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_gaprequestproxy_pitch_v1.fields.unit, range, value, display)

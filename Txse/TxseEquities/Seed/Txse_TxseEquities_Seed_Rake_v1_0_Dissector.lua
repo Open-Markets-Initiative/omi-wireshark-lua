@@ -388,9 +388,9 @@ omi_txse_txseequities_seed_rake_v1_0.fields.trading_session_status_message = Pro
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_txse_txseequities_seed_rake_v1_0.experts.undecoded = ProtoExpert.new("omi.txse.txseequities.seed.rake.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_txse_txseequities_seed_rake_v1_0.experts.trailing_bytes = ProtoExpert.new("omi.txse.txseequities.seed.rake.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_txse_txseequities_seed_rake_v1_0.experts.message_length_too_small = ProtoExpert.new("omi.txse.txseequities.seed.rake.v1.0.messagelengthtoosmall", "Message Length too small to reach the end of its Rake Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_txse_txseequities_seed_rake_v1_0.experts.undecoded = ProtoExpert.new("txse.txseequities.seed.rake.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_txse_txseequities_seed_rake_v1_0.experts.trailing_bytes = ProtoExpert.new("txse.txseequities.seed.rake.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_txse_txseequities_seed_rake_v1_0.experts.message_length_too_small = ProtoExpert.new("txse.txseequities.seed.rake.v1.0.messagelengthtoosmall", "Message Length too small to reach the end of its Rake Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Txse TxseEquities Seed Rake 1.0 Formatting
@@ -487,6 +487,9 @@ txse_txseequities_seed_rake_v1_0.cancel_reason = {}
 -- Size: Cancel Reason
 txse_txseequities_seed_rake_v1_0.cancel_reason.size = 1
 
+-- Parse: Cancel Reason
+txse_txseequities_seed_rake_v1_0.cancel_reason.parse = TvbRange.int
+
 -- Display: Cancel Reason
 txse_txseequities_seed_rake_v1_0.cancel_reason.labels = {
   [1] = "Cancel Reason: Requested By User (1)",
@@ -517,7 +520,7 @@ end
 txse_txseequities_seed_rake_v1_0.cancel_reason.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.cancel_reason.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.cancel_reason.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.cancel_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.cancel_reason, range, value, display)
@@ -530,6 +533,9 @@ txse_txseequities_seed_rake_v1_0.cancel_rejected_reason = {}
 
 -- Size: Cancel Rejected Reason
 txse_txseequities_seed_rake_v1_0.cancel_rejected_reason.size = 1
+
+-- Parse: Cancel Rejected Reason
+txse_txseequities_seed_rake_v1_0.cancel_rejected_reason.parse = TvbRange.int
 
 -- Display: Cancel Rejected Reason
 txse_txseequities_seed_rake_v1_0.cancel_rejected_reason.labels = {
@@ -582,7 +588,7 @@ end
 txse_txseequities_seed_rake_v1_0.cancel_rejected_reason.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.cancel_rejected_reason.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.cancel_rejected_reason.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.cancel_rejected_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.cancel_rejected_reason, range, value, display)
@@ -596,6 +602,9 @@ txse_txseequities_seed_rake_v1_0.canceled_count = {}
 -- Size: Canceled Count
 txse_txseequities_seed_rake_v1_0.canceled_count.size = 4
 
+-- Parse: Canceled Count
+txse_txseequities_seed_rake_v1_0.canceled_count.parse = TvbRange.le_int
+
 -- Display: Canceled Count
 txse_txseequities_seed_rake_v1_0.canceled_count.display = function(value)
   return "Canceled Count: "..value
@@ -605,7 +614,7 @@ end
 txse_txseequities_seed_rake_v1_0.canceled_count.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.canceled_count.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_seed_rake_v1_0.canceled_count.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.canceled_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.canceled_count, range, value, display)
@@ -619,6 +628,9 @@ txse_txseequities_seed_rake_v1_0.canceled_qty = {}
 -- Size: Canceled Qty
 txse_txseequities_seed_rake_v1_0.canceled_qty.size = 4
 
+-- Parse: Canceled Qty
+txse_txseequities_seed_rake_v1_0.canceled_qty.parse = TvbRange.le_int
+
 -- Display: Canceled Qty
 txse_txseequities_seed_rake_v1_0.canceled_qty.display = function(value)
   return "Canceled Qty: "..value
@@ -628,7 +640,7 @@ end
 txse_txseequities_seed_rake_v1_0.canceled_qty.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.canceled_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_seed_rake_v1_0.canceled_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.canceled_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.canceled_qty, range, value, display)
@@ -642,6 +654,9 @@ txse_txseequities_seed_rake_v1_0.cl_ord_id = {}
 -- Size: Cl Ord Id
 txse_txseequities_seed_rake_v1_0.cl_ord_id.size = 8
 
+-- Parse: Cl Ord Id
+txse_txseequities_seed_rake_v1_0.cl_ord_id.parse = TvbRange.le_int64
+
 -- Display: Cl Ord Id
 txse_txseequities_seed_rake_v1_0.cl_ord_id.display = function(value)
   return "Cl Ord Id: "..value
@@ -651,7 +666,7 @@ end
 txse_txseequities_seed_rake_v1_0.cl_ord_id.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.cl_ord_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_seed_rake_v1_0.cl_ord_id.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.cl_ord_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.cl_ord_id, range, value, display)
@@ -665,6 +680,9 @@ txse_txseequities_seed_rake_v1_0.display_qty = {}
 -- Size: Display Qty
 txse_txseequities_seed_rake_v1_0.display_qty.size = 4
 
+-- Parse: Display Qty
+txse_txseequities_seed_rake_v1_0.display_qty.parse = TvbRange.le_int
+
 -- Display: Display Qty
 txse_txseequities_seed_rake_v1_0.display_qty.display = function(value)
   return "Display Qty: "..value
@@ -674,7 +692,7 @@ end
 txse_txseequities_seed_rake_v1_0.display_qty.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.display_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_seed_rake_v1_0.display_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.display_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.display_qty, range, value, display)
@@ -688,6 +706,9 @@ txse_txseequities_seed_rake_v1_0.exec_id = {}
 -- Size: Exec Id
 txse_txseequities_seed_rake_v1_0.exec_id.size = 8
 
+-- Parse: Exec Id
+txse_txseequities_seed_rake_v1_0.exec_id.parse = TvbRange.le_int64
+
 -- Display: Exec Id
 txse_txseequities_seed_rake_v1_0.exec_id.display = function(value)
   return "Exec Id: "..value
@@ -697,7 +718,7 @@ end
 txse_txseequities_seed_rake_v1_0.exec_id.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.exec_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_seed_rake_v1_0.exec_id.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.exec_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.exec_id, range, value, display)
@@ -710,6 +731,9 @@ txse_txseequities_seed_rake_v1_0.exec_price = {}
 
 -- Size: Exec Price
 txse_txseequities_seed_rake_v1_0.exec_price.size = 8
+
+-- Parse: Exec Price
+txse_txseequities_seed_rake_v1_0.exec_price.parse = TvbRange.le_int64
 
 -- Display: Exec Price
 txse_txseequities_seed_rake_v1_0.exec_price.display = function(value)
@@ -725,7 +749,7 @@ end
 txse_txseequities_seed_rake_v1_0.exec_price.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.exec_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = txse_txseequities_seed_rake_v1_0.exec_price.parse(range)
   local value = txse_txseequities_seed_rake_v1_0.exec_price.translate(raw)
   local display = txse_txseequities_seed_rake_v1_0.exec_price.display(value, buffer, offset, packet, parent)
 
@@ -740,6 +764,9 @@ txse_txseequities_seed_rake_v1_0.exec_qty = {}
 -- Size: Exec Qty
 txse_txseequities_seed_rake_v1_0.exec_qty.size = 4
 
+-- Parse: Exec Qty
+txse_txseequities_seed_rake_v1_0.exec_qty.parse = TvbRange.le_int
+
 -- Display: Exec Qty
 txse_txseequities_seed_rake_v1_0.exec_qty.display = function(value)
   return "Exec Qty: "..value
@@ -749,7 +776,7 @@ end
 txse_txseequities_seed_rake_v1_0.exec_qty.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.exec_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_seed_rake_v1_0.exec_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.exec_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.exec_qty, range, value, display)
@@ -763,6 +790,9 @@ txse_txseequities_seed_rake_v1_0.highest_known_sequence_number = {}
 -- Size: Highest Known Sequence Number
 txse_txseequities_seed_rake_v1_0.highest_known_sequence_number.size = 8
 
+-- Parse: Highest Known Sequence Number
+txse_txseequities_seed_rake_v1_0.highest_known_sequence_number.parse = TvbRange.le_int64
+
 -- Display: Highest Known Sequence Number
 txse_txseequities_seed_rake_v1_0.highest_known_sequence_number.display = function(value)
   return "Highest Known Sequence Number: "..value
@@ -772,7 +802,7 @@ end
 txse_txseequities_seed_rake_v1_0.highest_known_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.highest_known_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_seed_rake_v1_0.highest_known_sequence_number.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.highest_known_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.highest_known_sequence_number, range, value, display)
@@ -786,6 +816,9 @@ txse_txseequities_seed_rake_v1_0.instance = {}
 -- Size: Instance
 txse_txseequities_seed_rake_v1_0.instance.size = 4
 
+-- Parse: Instance
+txse_txseequities_seed_rake_v1_0.instance.parse = TvbRange.le_int
+
 -- Display: Instance
 txse_txseequities_seed_rake_v1_0.instance.display = function(value)
   return "Instance: "..value
@@ -795,7 +828,7 @@ end
 txse_txseequities_seed_rake_v1_0.instance.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.instance.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_seed_rake_v1_0.instance.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.instance.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.instance, range, value, display)
@@ -809,6 +842,9 @@ txse_txseequities_seed_rake_v1_0.leaves_qty = {}
 -- Size: Leaves Qty
 txse_txseequities_seed_rake_v1_0.leaves_qty.size = 4
 
+-- Parse: Leaves Qty
+txse_txseequities_seed_rake_v1_0.leaves_qty.parse = TvbRange.le_int
+
 -- Display: Leaves Qty
 txse_txseequities_seed_rake_v1_0.leaves_qty.display = function(value)
   return "Leaves Qty: "..value
@@ -818,7 +854,7 @@ end
 txse_txseequities_seed_rake_v1_0.leaves_qty.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.leaves_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_seed_rake_v1_0.leaves_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.leaves_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.leaves_qty, range, value, display)
@@ -831,6 +867,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_display_price = {}
 
 -- Size: Limit Order Accepted Display Price
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_display_price.size = 8
+
+-- Parse: Limit Order Accepted Display Price
+txse_txseequities_seed_rake_v1_0.limit_order_accepted_display_price.parse = TvbRange.le_int64
 
 -- Display: Limit Order Accepted Display Price
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_display_price.display = function(value)
@@ -846,7 +885,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_display_price.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.limit_order_accepted_display_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = txse_txseequities_seed_rake_v1_0.limit_order_accepted_display_price.parse(range)
   local value = txse_txseequities_seed_rake_v1_0.limit_order_accepted_display_price.translate(raw)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_accepted_display_price.display(value, buffer, offset, packet, parent)
 
@@ -861,11 +900,14 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_expire_time = {}
 -- Size: Limit Order Accepted Expire Time
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_expire_time.size = 8
 
+-- Parse: Limit Order Accepted Expire Time
+txse_txseequities_seed_rake_v1_0.limit_order_accepted_expire_time.parse = TvbRange.le_int64
+
 -- Dissect: Limit Order Accepted Expire Time
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_expire_time.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.limit_order_accepted_expire_time.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_accepted_expire_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_expire_time
@@ -907,6 +949,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_floor_qty = {}
 -- Size: Limit Order Accepted Max Floor Qty
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_floor_qty.size = 4
 
+-- Parse: Limit Order Accepted Max Floor Qty
+txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_floor_qty.parse = TvbRange.le_int
+
 -- Display: Limit Order Accepted Max Floor Qty
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_floor_qty.display = function(value)
   return "Limit Order Accepted Max Floor Qty: "..value
@@ -916,7 +961,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_floor_qty.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_floor_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_floor_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_floor_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_max_floor_qty, range, value, display)
@@ -930,6 +975,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_replenish_qty_range = 
 -- Size: Limit Order Accepted Max Replenish Qty Range
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_replenish_qty_range.size = 4
 
+-- Parse: Limit Order Accepted Max Replenish Qty Range
+txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_replenish_qty_range.parse = TvbRange.le_int
+
 -- Display: Limit Order Accepted Max Replenish Qty Range
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_replenish_qty_range.display = function(value)
   return "Limit Order Accepted Max Replenish Qty Range: "..value
@@ -939,7 +987,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_replenish_qty_range.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_replenish_qty_range.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_replenish_qty_range.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_replenish_qty_range.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_max_replenish_qty_range, range, value, display)
@@ -953,6 +1001,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_replenish_time_range =
 -- Size: Limit Order Accepted Max Replenish Time Range
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_replenish_time_range.size = 8
 
+-- Parse: Limit Order Accepted Max Replenish Time Range
+txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_replenish_time_range.parse = TvbRange.le_int64
+
 -- Display: Limit Order Accepted Max Replenish Time Range
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_replenish_time_range.display = function(value)
   return "Limit Order Accepted Max Replenish Time Range: "..value
@@ -962,7 +1013,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_replenish_time_range.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_replenish_time_range.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_replenish_time_range.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_accepted_max_replenish_time_range.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_max_replenish_time_range, range, value, display)
@@ -999,6 +1050,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_min_qty = {}
 -- Size: Limit Order Accepted Min Qty
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_min_qty.size = 4
 
+-- Parse: Limit Order Accepted Min Qty
+txse_txseequities_seed_rake_v1_0.limit_order_accepted_min_qty.parse = TvbRange.le_int
+
 -- Display: Limit Order Accepted Min Qty
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_min_qty.display = function(value)
   return "Limit Order Accepted Min Qty: "..value
@@ -1008,7 +1062,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_min_qty.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.limit_order_accepted_min_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_accepted_min_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_accepted_min_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_min_qty, range, value, display)
@@ -1045,6 +1099,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_price_slide_instruction = 
 -- Size: Limit Order Accepted Price Slide Instruction
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_price_slide_instruction.size = 1
 
+-- Parse: Limit Order Accepted Price Slide Instruction
+txse_txseequities_seed_rake_v1_0.limit_order_accepted_price_slide_instruction.parse = TvbRange.int
+
 -- Display: Limit Order Accepted Price Slide Instruction
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_price_slide_instruction.labels = {
   [0] = "Limit Order Accepted Price Slide Instruction: No Price Slide (0)",
@@ -1061,7 +1118,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_price_slide_instruction.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.limit_order_accepted_price_slide_instruction.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_accepted_price_slide_instruction.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_accepted_price_slide_instruction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_price_slide_instruction, range, value, display)
@@ -1074,6 +1131,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_rank_price = {}
 
 -- Size: Limit Order Accepted Rank Price
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_rank_price.size = 8
+
+-- Parse: Limit Order Accepted Rank Price
+txse_txseequities_seed_rake_v1_0.limit_order_accepted_rank_price.parse = TvbRange.le_int64
 
 -- Display: Limit Order Accepted Rank Price
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_rank_price.display = function(value)
@@ -1089,7 +1149,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_rank_price.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.limit_order_accepted_rank_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = txse_txseequities_seed_rake_v1_0.limit_order_accepted_rank_price.parse(range)
   local value = txse_txseequities_seed_rake_v1_0.limit_order_accepted_rank_price.translate(raw)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_accepted_rank_price.display(value, buffer, offset, packet, parent)
 
@@ -1104,6 +1164,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_reference_price_target = {
 -- Size: Limit Order Accepted Reference Price Target
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_reference_price_target.size = 2
 
+-- Parse: Limit Order Accepted Reference Price Target
+txse_txseequities_seed_rake_v1_0.limit_order_accepted_reference_price_target.parse = TvbRange.le_int
+
 -- Display: Limit Order Accepted Reference Price Target
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_reference_price_target.display = function(value)
   return "Limit Order Accepted Reference Price Target: "..value
@@ -1113,7 +1176,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_reference_price_target.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.limit_order_accepted_reference_price_target.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_accepted_reference_price_target.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_accepted_reference_price_target.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_reference_price_target, range, value, display)
@@ -1126,6 +1189,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_self_match_instruction = {
 
 -- Size: Limit Order Accepted Self Match Instruction
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_self_match_instruction.size = 1
+
+-- Parse: Limit Order Accepted Self Match Instruction
+txse_txseequities_seed_rake_v1_0.limit_order_accepted_self_match_instruction.parse = TvbRange.int
 
 -- Display: Limit Order Accepted Self Match Instruction
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_self_match_instruction.labels = {
@@ -1145,7 +1211,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_self_match_instruction.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.limit_order_accepted_self_match_instruction.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_accepted_self_match_instruction.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_accepted_self_match_instruction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_self_match_instruction, range, value, display)
@@ -1159,6 +1225,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_self_match_scope = {}
 -- Size: Limit Order Accepted Self Match Scope
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_self_match_scope.size = 1
 
+-- Parse: Limit Order Accepted Self Match Scope
+txse_txseequities_seed_rake_v1_0.limit_order_accepted_self_match_scope.parse = TvbRange.int
+
 -- Display: Limit Order Accepted Self Match Scope
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_self_match_scope.display = function(value)
   return "Limit Order Accepted Self Match Scope: "..value
@@ -1168,7 +1237,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_self_match_scope.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.limit_order_accepted_self_match_scope.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_accepted_self_match_scope.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_accepted_self_match_scope.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_self_match_scope, range, value, display)
@@ -1182,6 +1251,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_user_data = {}
 -- Size: Limit Order Accepted User Data
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_user_data.size = 8
 
+-- Parse: Limit Order Accepted User Data
+txse_txseequities_seed_rake_v1_0.limit_order_accepted_user_data.parse = TvbRange.le_int64
+
 -- Display: Limit Order Accepted User Data
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_user_data.display = function(value)
   return "Limit Order Accepted User Data: "..value
@@ -1191,7 +1263,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_user_data.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.limit_order_accepted_user_data.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_accepted_user_data.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_accepted_user_data.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_user_data, range, value, display)
@@ -1205,11 +1277,14 @@ txse_txseequities_seed_rake_v1_0.limit_order_expire_time = {}
 -- Size: Limit Order Expire Time
 txse_txseequities_seed_rake_v1_0.limit_order_expire_time.size = 8
 
+-- Parse: Limit Order Expire Time
+txse_txseequities_seed_rake_v1_0.limit_order_expire_time.parse = TvbRange.le_int64
+
 -- Dissect: Limit Order Expire Time
 txse_txseequities_seed_rake_v1_0.limit_order_expire_time.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.limit_order_expire_time.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_expire_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_expire_time
@@ -1251,6 +1326,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_max_floor_qty = {}
 -- Size: Limit Order Max Floor Qty
 txse_txseequities_seed_rake_v1_0.limit_order_max_floor_qty.size = 4
 
+-- Parse: Limit Order Max Floor Qty
+txse_txseequities_seed_rake_v1_0.limit_order_max_floor_qty.parse = TvbRange.le_int
+
 -- Display: Limit Order Max Floor Qty
 txse_txseequities_seed_rake_v1_0.limit_order_max_floor_qty.display = function(value)
   return "Limit Order Max Floor Qty: "..value
@@ -1260,7 +1338,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_max_floor_qty.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.limit_order_max_floor_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_max_floor_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_max_floor_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_max_floor_qty, range, value, display)
@@ -1274,6 +1352,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_max_replenish_qty_range = {}
 -- Size: Limit Order Max Replenish Qty Range
 txse_txseequities_seed_rake_v1_0.limit_order_max_replenish_qty_range.size = 4
 
+-- Parse: Limit Order Max Replenish Qty Range
+txse_txseequities_seed_rake_v1_0.limit_order_max_replenish_qty_range.parse = TvbRange.le_int
+
 -- Display: Limit Order Max Replenish Qty Range
 txse_txseequities_seed_rake_v1_0.limit_order_max_replenish_qty_range.display = function(value)
   return "Limit Order Max Replenish Qty Range: "..value
@@ -1283,7 +1364,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_max_replenish_qty_range.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.limit_order_max_replenish_qty_range.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_max_replenish_qty_range.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_max_replenish_qty_range.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_max_replenish_qty_range, range, value, display)
@@ -1297,6 +1378,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_max_replenish_time_range = {}
 -- Size: Limit Order Max Replenish Time Range
 txse_txseequities_seed_rake_v1_0.limit_order_max_replenish_time_range.size = 8
 
+-- Parse: Limit Order Max Replenish Time Range
+txse_txseequities_seed_rake_v1_0.limit_order_max_replenish_time_range.parse = TvbRange.le_int64
+
 -- Display: Limit Order Max Replenish Time Range
 txse_txseequities_seed_rake_v1_0.limit_order_max_replenish_time_range.display = function(value)
   return "Limit Order Max Replenish Time Range: "..value
@@ -1306,7 +1390,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_max_replenish_time_range.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.limit_order_max_replenish_time_range.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_max_replenish_time_range.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_max_replenish_time_range.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_max_replenish_time_range, range, value, display)
@@ -1343,6 +1427,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_min_qty = {}
 -- Size: Limit Order Min Qty
 txse_txseequities_seed_rake_v1_0.limit_order_min_qty.size = 4
 
+-- Parse: Limit Order Min Qty
+txse_txseequities_seed_rake_v1_0.limit_order_min_qty.parse = TvbRange.le_int
+
 -- Display: Limit Order Min Qty
 txse_txseequities_seed_rake_v1_0.limit_order_min_qty.display = function(value)
   return "Limit Order Min Qty: "..value
@@ -1352,7 +1439,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_min_qty.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.limit_order_min_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_min_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_min_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_min_qty, range, value, display)
@@ -1389,6 +1476,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_price_slide_instruction = {}
 -- Size: Limit Order Price Slide Instruction
 txse_txseequities_seed_rake_v1_0.limit_order_price_slide_instruction.size = 1
 
+-- Parse: Limit Order Price Slide Instruction
+txse_txseequities_seed_rake_v1_0.limit_order_price_slide_instruction.parse = TvbRange.int
+
 -- Display: Limit Order Price Slide Instruction
 txse_txseequities_seed_rake_v1_0.limit_order_price_slide_instruction.labels = {
   [0] = "Limit Order Price Slide Instruction: No Price Slide (0)",
@@ -1405,7 +1495,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_price_slide_instruction.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.limit_order_price_slide_instruction.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_price_slide_instruction.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_price_slide_instruction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_price_slide_instruction, range, value, display)
@@ -1419,6 +1509,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_reference_price_target = {}
 -- Size: Limit Order Reference Price Target
 txse_txseequities_seed_rake_v1_0.limit_order_reference_price_target.size = 2
 
+-- Parse: Limit Order Reference Price Target
+txse_txseequities_seed_rake_v1_0.limit_order_reference_price_target.parse = TvbRange.le_int
+
 -- Display: Limit Order Reference Price Target
 txse_txseequities_seed_rake_v1_0.limit_order_reference_price_target.display = function(value)
   return "Limit Order Reference Price Target: "..value
@@ -1428,7 +1521,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_reference_price_target.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.limit_order_reference_price_target.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_reference_price_target.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_reference_price_target.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_reference_price_target, range, value, display)
@@ -1442,11 +1535,14 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_expire_time = {}
 -- Size: Limit Order Rejected Expire Time
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_expire_time.size = 8
 
+-- Parse: Limit Order Rejected Expire Time
+txse_txseequities_seed_rake_v1_0.limit_order_rejected_expire_time.parse = TvbRange.le_int64
+
 -- Dissect: Limit Order Rejected Expire Time
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_expire_time.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.limit_order_rejected_expire_time.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_rejected_expire_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_expire_time
@@ -1488,6 +1584,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_floor_qty = {}
 -- Size: Limit Order Rejected Max Floor Qty
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_floor_qty.size = 4
 
+-- Parse: Limit Order Rejected Max Floor Qty
+txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_floor_qty.parse = TvbRange.le_int
+
 -- Display: Limit Order Rejected Max Floor Qty
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_floor_qty.display = function(value)
   return "Limit Order Rejected Max Floor Qty: "..value
@@ -1497,7 +1596,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_floor_qty.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_floor_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_floor_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_floor_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_max_floor_qty, range, value, display)
@@ -1511,6 +1610,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_replenish_qty_range = 
 -- Size: Limit Order Rejected Max Replenish Qty Range
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_replenish_qty_range.size = 4
 
+-- Parse: Limit Order Rejected Max Replenish Qty Range
+txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_replenish_qty_range.parse = TvbRange.le_int
+
 -- Display: Limit Order Rejected Max Replenish Qty Range
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_replenish_qty_range.display = function(value)
   return "Limit Order Rejected Max Replenish Qty Range: "..value
@@ -1520,7 +1622,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_replenish_qty_range.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_replenish_qty_range.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_replenish_qty_range.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_replenish_qty_range.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_max_replenish_qty_range, range, value, display)
@@ -1534,6 +1636,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_replenish_time_range =
 -- Size: Limit Order Rejected Max Replenish Time Range
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_replenish_time_range.size = 8
 
+-- Parse: Limit Order Rejected Max Replenish Time Range
+txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_replenish_time_range.parse = TvbRange.le_int64
+
 -- Display: Limit Order Rejected Max Replenish Time Range
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_replenish_time_range.display = function(value)
   return "Limit Order Rejected Max Replenish Time Range: "..value
@@ -1543,7 +1648,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_replenish_time_range.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_replenish_time_range.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_replenish_time_range.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_rejected_max_replenish_time_range.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_max_replenish_time_range, range, value, display)
@@ -1580,6 +1685,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_min_qty = {}
 -- Size: Limit Order Rejected Min Qty
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_min_qty.size = 4
 
+-- Parse: Limit Order Rejected Min Qty
+txse_txseequities_seed_rake_v1_0.limit_order_rejected_min_qty.parse = TvbRange.le_int
+
 -- Display: Limit Order Rejected Min Qty
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_min_qty.display = function(value)
   return "Limit Order Rejected Min Qty: "..value
@@ -1589,7 +1697,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_min_qty.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.limit_order_rejected_min_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_rejected_min_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_rejected_min_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_min_qty, range, value, display)
@@ -1626,6 +1734,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_price_slide_instruction = 
 -- Size: Limit Order Rejected Price Slide Instruction
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_price_slide_instruction.size = 1
 
+-- Parse: Limit Order Rejected Price Slide Instruction
+txse_txseequities_seed_rake_v1_0.limit_order_rejected_price_slide_instruction.parse = TvbRange.int
+
 -- Display: Limit Order Rejected Price Slide Instruction
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_price_slide_instruction.labels = {
   [0] = "Limit Order Rejected Price Slide Instruction: No Price Slide (0)",
@@ -1642,7 +1753,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_price_slide_instruction.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.limit_order_rejected_price_slide_instruction.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_rejected_price_slide_instruction.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_rejected_price_slide_instruction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_price_slide_instruction, range, value, display)
@@ -1655,6 +1766,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_reason = {}
 
 -- Size: Limit Order Rejected Reason
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_reason.size = 1
+
+-- Parse: Limit Order Rejected Reason
+txse_txseequities_seed_rake_v1_0.limit_order_rejected_reason.parse = TvbRange.int
 
 -- Display: Limit Order Rejected Reason
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_reason.labels = {
@@ -1707,7 +1821,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_reason.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.limit_order_rejected_reason.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_rejected_reason.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_rejected_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_reason, range, value, display)
@@ -1721,6 +1835,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_reference_price_target = {
 -- Size: Limit Order Rejected Reference Price Target
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_reference_price_target.size = 2
 
+-- Parse: Limit Order Rejected Reference Price Target
+txse_txseequities_seed_rake_v1_0.limit_order_rejected_reference_price_target.parse = TvbRange.le_int
+
 -- Display: Limit Order Rejected Reference Price Target
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_reference_price_target.display = function(value)
   return "Limit Order Rejected Reference Price Target: "..value
@@ -1730,7 +1847,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_reference_price_target.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.limit_order_rejected_reference_price_target.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_rejected_reference_price_target.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_rejected_reference_price_target.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_reference_price_target, range, value, display)
@@ -1743,6 +1860,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_self_match_instruction = {
 
 -- Size: Limit Order Rejected Self Match Instruction
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_self_match_instruction.size = 1
+
+-- Parse: Limit Order Rejected Self Match Instruction
+txse_txseequities_seed_rake_v1_0.limit_order_rejected_self_match_instruction.parse = TvbRange.int
 
 -- Display: Limit Order Rejected Self Match Instruction
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_self_match_instruction.labels = {
@@ -1762,7 +1882,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_self_match_instruction.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.limit_order_rejected_self_match_instruction.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_rejected_self_match_instruction.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_rejected_self_match_instruction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_self_match_instruction, range, value, display)
@@ -1776,6 +1896,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_self_match_scope = {}
 -- Size: Limit Order Rejected Self Match Scope
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_self_match_scope.size = 1
 
+-- Parse: Limit Order Rejected Self Match Scope
+txse_txseequities_seed_rake_v1_0.limit_order_rejected_self_match_scope.parse = TvbRange.int
+
 -- Display: Limit Order Rejected Self Match Scope
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_self_match_scope.display = function(value)
   return "Limit Order Rejected Self Match Scope: "..value
@@ -1785,7 +1908,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_self_match_scope.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.limit_order_rejected_self_match_scope.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_rejected_self_match_scope.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_rejected_self_match_scope.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_self_match_scope, range, value, display)
@@ -1799,6 +1922,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_user_data = {}
 -- Size: Limit Order Rejected User Data
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_user_data.size = 8
 
+-- Parse: Limit Order Rejected User Data
+txse_txseequities_seed_rake_v1_0.limit_order_rejected_user_data.parse = TvbRange.le_int64
+
 -- Display: Limit Order Rejected User Data
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_user_data.display = function(value)
   return "Limit Order Rejected User Data: "..value
@@ -1808,7 +1934,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_user_data.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.limit_order_rejected_user_data.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_rejected_user_data.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_rejected_user_data.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_user_data, range, value, display)
@@ -1821,6 +1947,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_self_match_instruction = {}
 
 -- Size: Limit Order Self Match Instruction
 txse_txseequities_seed_rake_v1_0.limit_order_self_match_instruction.size = 1
+
+-- Parse: Limit Order Self Match Instruction
+txse_txseequities_seed_rake_v1_0.limit_order_self_match_instruction.parse = TvbRange.int
 
 -- Display: Limit Order Self Match Instruction
 txse_txseequities_seed_rake_v1_0.limit_order_self_match_instruction.labels = {
@@ -1840,7 +1969,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_self_match_instruction.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.limit_order_self_match_instruction.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_self_match_instruction.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_self_match_instruction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_self_match_instruction, range, value, display)
@@ -1854,6 +1983,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_self_match_scope = {}
 -- Size: Limit Order Self Match Scope
 txse_txseequities_seed_rake_v1_0.limit_order_self_match_scope.size = 1
 
+-- Parse: Limit Order Self Match Scope
+txse_txseequities_seed_rake_v1_0.limit_order_self_match_scope.parse = TvbRange.int
+
 -- Display: Limit Order Self Match Scope
 txse_txseequities_seed_rake_v1_0.limit_order_self_match_scope.display = function(value)
   return "Limit Order Self Match Scope: "..value
@@ -1863,7 +1995,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_self_match_scope.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.limit_order_self_match_scope.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_self_match_scope.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_self_match_scope.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_self_match_scope, range, value, display)
@@ -1877,6 +2009,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_user_data = {}
 -- Size: Limit Order User Data
 txse_txseequities_seed_rake_v1_0.limit_order_user_data.size = 8
 
+-- Parse: Limit Order User Data
+txse_txseequities_seed_rake_v1_0.limit_order_user_data.parse = TvbRange.le_int64
+
 -- Display: Limit Order User Data
 txse_txseequities_seed_rake_v1_0.limit_order_user_data.display = function(value)
   return "Limit Order User Data: "..value
@@ -1886,7 +2021,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_user_data.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.limit_order_user_data.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_user_data.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_user_data.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_user_data, range, value, display)
@@ -1899,6 +2034,9 @@ txse_txseequities_seed_rake_v1_0.liquidity_indicator = {}
 
 -- Size: Liquidity Indicator
 txse_txseequities_seed_rake_v1_0.liquidity_indicator.size = 1
+
+-- Parse: Liquidity Indicator
+txse_txseequities_seed_rake_v1_0.liquidity_indicator.parse = TvbRange.int
 
 -- Display: Liquidity Indicator
 txse_txseequities_seed_rake_v1_0.liquidity_indicator.labels = {
@@ -1917,7 +2055,7 @@ end
 txse_txseequities_seed_rake_v1_0.liquidity_indicator.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.liquidity_indicator.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.liquidity_indicator.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.liquidity_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.liquidity_indicator, range, value, display)
@@ -1930,6 +2068,9 @@ txse_txseequities_seed_rake_v1_0.listing_market = {}
 
 -- Size: Listing Market
 txse_txseequities_seed_rake_v1_0.listing_market.size = 1
+
+-- Parse: Listing Market
+txse_txseequities_seed_rake_v1_0.listing_market.parse = TvbRange.int
 
 -- Display: Listing Market
 txse_txseequities_seed_rake_v1_0.listing_market.labels = {
@@ -1945,7 +2086,7 @@ end
 txse_txseequities_seed_rake_v1_0.listing_market.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.listing_market.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.listing_market.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.listing_market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.listing_market, range, value, display)
@@ -1958,6 +2099,9 @@ txse_txseequities_seed_rake_v1_0.logon_response_code = {}
 
 -- Size: Logon Response Code
 txse_txseequities_seed_rake_v1_0.logon_response_code.size = 1
+
+-- Parse: Logon Response Code
+txse_txseequities_seed_rake_v1_0.logon_response_code.parse = TvbRange.int
 
 -- Display: Logon Response Code
 txse_txseequities_seed_rake_v1_0.logon_response_code.labels = {
@@ -1977,7 +2121,7 @@ end
 txse_txseequities_seed_rake_v1_0.logon_response_code.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.logon_response_code.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.logon_response_code.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.logon_response_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.logon_response_code, range, value, display)
@@ -1991,6 +2135,9 @@ txse_txseequities_seed_rake_v1_0.lot_size = {}
 -- Size: Lot Size
 txse_txseequities_seed_rake_v1_0.lot_size.size = 4
 
+-- Parse: Lot Size
+txse_txseequities_seed_rake_v1_0.lot_size.parse = TvbRange.le_int
+
 -- Display: Lot Size
 txse_txseequities_seed_rake_v1_0.lot_size.display = function(value)
   return "Lot Size: "..value
@@ -2000,7 +2147,7 @@ end
 txse_txseequities_seed_rake_v1_0.lot_size.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.lot_size.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_seed_rake_v1_0.lot_size.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.lot_size, range, value, display)
@@ -2013,6 +2160,9 @@ txse_txseequities_seed_rake_v1_0.market_hours_state = {}
 
 -- Size: Market Hours State
 txse_txseequities_seed_rake_v1_0.market_hours_state.size = 1
+
+-- Parse: Market Hours State
+txse_txseequities_seed_rake_v1_0.market_hours_state.parse = TvbRange.int
 
 -- Display: Market Hours State
 txse_txseequities_seed_rake_v1_0.market_hours_state.labels = {
@@ -2031,7 +2181,7 @@ end
 txse_txseequities_seed_rake_v1_0.market_hours_state.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.market_hours_state.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.market_hours_state.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.market_hours_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.market_hours_state, range, value, display)
@@ -2114,6 +2264,9 @@ txse_txseequities_seed_rake_v1_0.market_order_accepted_self_match_instruction = 
 -- Size: Market Order Accepted Self Match Instruction
 txse_txseequities_seed_rake_v1_0.market_order_accepted_self_match_instruction.size = 1
 
+-- Parse: Market Order Accepted Self Match Instruction
+txse_txseequities_seed_rake_v1_0.market_order_accepted_self_match_instruction.parse = TvbRange.int
+
 -- Display: Market Order Accepted Self Match Instruction
 txse_txseequities_seed_rake_v1_0.market_order_accepted_self_match_instruction.labels = {
   [0] = "Market Order Accepted Self Match Instruction: No Self Match Prevention (0)",
@@ -2132,7 +2285,7 @@ end
 txse_txseequities_seed_rake_v1_0.market_order_accepted_self_match_instruction.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.market_order_accepted_self_match_instruction.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.market_order_accepted_self_match_instruction.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.market_order_accepted_self_match_instruction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_accepted_self_match_instruction, range, value, display)
@@ -2146,6 +2299,9 @@ txse_txseequities_seed_rake_v1_0.market_order_accepted_self_match_scope = {}
 -- Size: Market Order Accepted Self Match Scope
 txse_txseequities_seed_rake_v1_0.market_order_accepted_self_match_scope.size = 1
 
+-- Parse: Market Order Accepted Self Match Scope
+txse_txseequities_seed_rake_v1_0.market_order_accepted_self_match_scope.parse = TvbRange.int
+
 -- Display: Market Order Accepted Self Match Scope
 txse_txseequities_seed_rake_v1_0.market_order_accepted_self_match_scope.display = function(value)
   return "Market Order Accepted Self Match Scope: "..value
@@ -2155,7 +2311,7 @@ end
 txse_txseequities_seed_rake_v1_0.market_order_accepted_self_match_scope.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.market_order_accepted_self_match_scope.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.market_order_accepted_self_match_scope.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.market_order_accepted_self_match_scope.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_accepted_self_match_scope, range, value, display)
@@ -2169,6 +2325,9 @@ txse_txseequities_seed_rake_v1_0.market_order_accepted_user_data = {}
 -- Size: Market Order Accepted User Data
 txse_txseequities_seed_rake_v1_0.market_order_accepted_user_data.size = 8
 
+-- Parse: Market Order Accepted User Data
+txse_txseequities_seed_rake_v1_0.market_order_accepted_user_data.parse = TvbRange.le_int64
+
 -- Display: Market Order Accepted User Data
 txse_txseequities_seed_rake_v1_0.market_order_accepted_user_data.display = function(value)
   return "Market Order Accepted User Data: "..value
@@ -2178,7 +2337,7 @@ end
 txse_txseequities_seed_rake_v1_0.market_order_accepted_user_data.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.market_order_accepted_user_data.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_seed_rake_v1_0.market_order_accepted_user_data.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.market_order_accepted_user_data.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_accepted_user_data, range, value, display)
@@ -2330,6 +2489,9 @@ txse_txseequities_seed_rake_v1_0.market_order_rejected_reason = {}
 -- Size: Market Order Rejected Reason
 txse_txseequities_seed_rake_v1_0.market_order_rejected_reason.size = 1
 
+-- Parse: Market Order Rejected Reason
+txse_txseequities_seed_rake_v1_0.market_order_rejected_reason.parse = TvbRange.int
+
 -- Display: Market Order Rejected Reason
 txse_txseequities_seed_rake_v1_0.market_order_rejected_reason.labels = {
   [1] = "Market Order Rejected Reason: Invalid Client Order Id (1)",
@@ -2381,7 +2543,7 @@ end
 txse_txseequities_seed_rake_v1_0.market_order_rejected_reason.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.market_order_rejected_reason.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.market_order_rejected_reason.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.market_order_rejected_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_rejected_reason, range, value, display)
@@ -2394,6 +2556,9 @@ txse_txseequities_seed_rake_v1_0.market_order_rejected_self_match_instruction = 
 
 -- Size: Market Order Rejected Self Match Instruction
 txse_txseequities_seed_rake_v1_0.market_order_rejected_self_match_instruction.size = 1
+
+-- Parse: Market Order Rejected Self Match Instruction
+txse_txseequities_seed_rake_v1_0.market_order_rejected_self_match_instruction.parse = TvbRange.int
 
 -- Display: Market Order Rejected Self Match Instruction
 txse_txseequities_seed_rake_v1_0.market_order_rejected_self_match_instruction.labels = {
@@ -2413,7 +2578,7 @@ end
 txse_txseequities_seed_rake_v1_0.market_order_rejected_self_match_instruction.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.market_order_rejected_self_match_instruction.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.market_order_rejected_self_match_instruction.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.market_order_rejected_self_match_instruction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_rejected_self_match_instruction, range, value, display)
@@ -2427,6 +2592,9 @@ txse_txseequities_seed_rake_v1_0.market_order_rejected_self_match_scope = {}
 -- Size: Market Order Rejected Self Match Scope
 txse_txseequities_seed_rake_v1_0.market_order_rejected_self_match_scope.size = 1
 
+-- Parse: Market Order Rejected Self Match Scope
+txse_txseequities_seed_rake_v1_0.market_order_rejected_self_match_scope.parse = TvbRange.int
+
 -- Display: Market Order Rejected Self Match Scope
 txse_txseequities_seed_rake_v1_0.market_order_rejected_self_match_scope.display = function(value)
   return "Market Order Rejected Self Match Scope: "..value
@@ -2436,7 +2604,7 @@ end
 txse_txseequities_seed_rake_v1_0.market_order_rejected_self_match_scope.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.market_order_rejected_self_match_scope.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.market_order_rejected_self_match_scope.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.market_order_rejected_self_match_scope.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_rejected_self_match_scope, range, value, display)
@@ -2450,6 +2618,9 @@ txse_txseequities_seed_rake_v1_0.market_order_rejected_user_data = {}
 -- Size: Market Order Rejected User Data
 txse_txseequities_seed_rake_v1_0.market_order_rejected_user_data.size = 8
 
+-- Parse: Market Order Rejected User Data
+txse_txseequities_seed_rake_v1_0.market_order_rejected_user_data.parse = TvbRange.le_int64
+
 -- Display: Market Order Rejected User Data
 txse_txseequities_seed_rake_v1_0.market_order_rejected_user_data.display = function(value)
   return "Market Order Rejected User Data: "..value
@@ -2459,7 +2630,7 @@ end
 txse_txseequities_seed_rake_v1_0.market_order_rejected_user_data.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.market_order_rejected_user_data.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_seed_rake_v1_0.market_order_rejected_user_data.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.market_order_rejected_user_data.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_rejected_user_data, range, value, display)
@@ -2472,6 +2643,9 @@ txse_txseequities_seed_rake_v1_0.market_order_self_match_instruction = {}
 
 -- Size: Market Order Self Match Instruction
 txse_txseequities_seed_rake_v1_0.market_order_self_match_instruction.size = 1
+
+-- Parse: Market Order Self Match Instruction
+txse_txseequities_seed_rake_v1_0.market_order_self_match_instruction.parse = TvbRange.int
 
 -- Display: Market Order Self Match Instruction
 txse_txseequities_seed_rake_v1_0.market_order_self_match_instruction.labels = {
@@ -2491,7 +2665,7 @@ end
 txse_txseequities_seed_rake_v1_0.market_order_self_match_instruction.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.market_order_self_match_instruction.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.market_order_self_match_instruction.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.market_order_self_match_instruction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_self_match_instruction, range, value, display)
@@ -2505,6 +2679,9 @@ txse_txseequities_seed_rake_v1_0.market_order_self_match_scope = {}
 -- Size: Market Order Self Match Scope
 txse_txseequities_seed_rake_v1_0.market_order_self_match_scope.size = 1
 
+-- Parse: Market Order Self Match Scope
+txse_txseequities_seed_rake_v1_0.market_order_self_match_scope.parse = TvbRange.int
+
 -- Display: Market Order Self Match Scope
 txse_txseequities_seed_rake_v1_0.market_order_self_match_scope.display = function(value)
   return "Market Order Self Match Scope: "..value
@@ -2514,7 +2691,7 @@ end
 txse_txseequities_seed_rake_v1_0.market_order_self_match_scope.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.market_order_self_match_scope.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.market_order_self_match_scope.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.market_order_self_match_scope.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_self_match_scope, range, value, display)
@@ -2528,6 +2705,9 @@ txse_txseequities_seed_rake_v1_0.market_order_user_data = {}
 -- Size: Market Order User Data
 txse_txseequities_seed_rake_v1_0.market_order_user_data.size = 8
 
+-- Parse: Market Order User Data
+txse_txseequities_seed_rake_v1_0.market_order_user_data.parse = TvbRange.le_int64
+
 -- Display: Market Order User Data
 txse_txseequities_seed_rake_v1_0.market_order_user_data.display = function(value)
   return "Market Order User Data: "..value
@@ -2537,7 +2717,7 @@ end
 txse_txseequities_seed_rake_v1_0.market_order_user_data.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.market_order_user_data.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_seed_rake_v1_0.market_order_user_data.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.market_order_user_data.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_user_data, range, value, display)
@@ -2551,6 +2731,9 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_cl_ord_id = {}
 -- Size: Mass Cancel Accepted Cl Ord Id
 txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_cl_ord_id.size = 8
 
+-- Parse: Mass Cancel Accepted Cl Ord Id
+txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_cl_ord_id.parse = TvbRange.le_int64
+
 -- Display: Mass Cancel Accepted Cl Ord Id
 txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_cl_ord_id.display = function(value)
   return "Mass Cancel Accepted Cl Ord Id: "..value
@@ -2560,7 +2743,7 @@ end
 txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_cl_ord_id.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_cl_ord_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_cl_ord_id.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_cl_ord_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_accepted_cl_ord_id, range, value, display)
@@ -2620,6 +2803,9 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_scope = {}
 -- Size: Mass Cancel Accepted Scope
 txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_scope.size = 1
 
+-- Parse: Mass Cancel Accepted Scope
+txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_scope.parse = TvbRange.int
+
 -- Display: Mass Cancel Accepted Scope
 txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_scope.labels = {
   [0] = "Mass Cancel Accepted Scope: By Member Owned Sender Comps (0)",
@@ -2634,7 +2820,7 @@ end
 txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_scope.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_scope.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_scope.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_scope.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_accepted_scope, range, value, display)
@@ -2671,6 +2857,9 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_cl_ord_id = {}
 -- Size: Mass Cancel Cl Ord Id
 txse_txseequities_seed_rake_v1_0.mass_cancel_cl_ord_id.size = 8
 
+-- Parse: Mass Cancel Cl Ord Id
+txse_txseequities_seed_rake_v1_0.mass_cancel_cl_ord_id.parse = TvbRange.le_int64
+
 -- Display: Mass Cancel Cl Ord Id
 txse_txseequities_seed_rake_v1_0.mass_cancel_cl_ord_id.display = function(value)
   return "Mass Cancel Cl Ord Id: "..value
@@ -2680,7 +2869,7 @@ end
 txse_txseequities_seed_rake_v1_0.mass_cancel_cl_ord_id.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.mass_cancel_cl_ord_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_seed_rake_v1_0.mass_cancel_cl_ord_id.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_cl_ord_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_cl_ord_id, range, value, display)
@@ -2694,6 +2883,9 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_id = {}
 -- Size: Mass Cancel Id
 txse_txseequities_seed_rake_v1_0.mass_cancel_id.size = 8
 
+-- Parse: Mass Cancel Id
+txse_txseequities_seed_rake_v1_0.mass_cancel_id.parse = TvbRange.le_int64
+
 -- Display: Mass Cancel Id
 txse_txseequities_seed_rake_v1_0.mass_cancel_id.display = function(value)
   return "Mass Cancel Id: "..value
@@ -2703,7 +2895,7 @@ end
 txse_txseequities_seed_rake_v1_0.mass_cancel_id.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.mass_cancel_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_seed_rake_v1_0.mass_cancel_id.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_id, range, value, display)
@@ -2763,6 +2955,9 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_cl_ord_id = {}
 -- Size: Mass Cancel Rejected Cl Ord Id
 txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_cl_ord_id.size = 8
 
+-- Parse: Mass Cancel Rejected Cl Ord Id
+txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_cl_ord_id.parse = TvbRange.le_int64
+
 -- Display: Mass Cancel Rejected Cl Ord Id
 txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_cl_ord_id.display = function(value)
   return "Mass Cancel Rejected Cl Ord Id: "..value
@@ -2772,7 +2967,7 @@ end
 txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_cl_ord_id.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_cl_ord_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_cl_ord_id.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_cl_ord_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_rejected_cl_ord_id, range, value, display)
@@ -2832,6 +3027,9 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_reason = {}
 -- Size: Mass Cancel Rejected Reason
 txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_reason.size = 1
 
+-- Parse: Mass Cancel Rejected Reason
+txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_reason.parse = TvbRange.int
+
 -- Display: Mass Cancel Rejected Reason
 txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_reason.labels = {
   [1] = "Mass Cancel Rejected Reason: Invalid Client Order Id (1)",
@@ -2883,7 +3081,7 @@ end
 txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_reason.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_reason.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_reason.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_rejected_reason, range, value, display)
@@ -2896,6 +3094,9 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_scope = {}
 
 -- Size: Mass Cancel Rejected Scope
 txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_scope.size = 1
+
+-- Parse: Mass Cancel Rejected Scope
+txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_scope.parse = TvbRange.int
 
 -- Display: Mass Cancel Rejected Scope
 txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_scope.labels = {
@@ -2911,7 +3112,7 @@ end
 txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_scope.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_scope.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_scope.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_scope.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_rejected_scope, range, value, display)
@@ -2948,6 +3149,9 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_request_id = {}
 -- Size: Mass Cancel Request Id
 txse_txseequities_seed_rake_v1_0.mass_cancel_request_id.size = 8
 
+-- Parse: Mass Cancel Request Id
+txse_txseequities_seed_rake_v1_0.mass_cancel_request_id.parse = TvbRange.le_int64
+
 -- Display: Mass Cancel Request Id
 txse_txseequities_seed_rake_v1_0.mass_cancel_request_id.display = function(value)
   return "Mass Cancel Request Id: "..value
@@ -2957,7 +3161,7 @@ end
 txse_txseequities_seed_rake_v1_0.mass_cancel_request_id.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.mass_cancel_request_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_seed_rake_v1_0.mass_cancel_request_id.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_request_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_request_id, range, value, display)
@@ -2970,6 +3174,9 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_scope = {}
 
 -- Size: Mass Cancel Scope
 txse_txseequities_seed_rake_v1_0.mass_cancel_scope.size = 1
+
+-- Parse: Mass Cancel Scope
+txse_txseequities_seed_rake_v1_0.mass_cancel_scope.parse = TvbRange.int
 
 -- Display: Mass Cancel Scope
 txse_txseequities_seed_rake_v1_0.mass_cancel_scope.labels = {
@@ -2985,7 +3192,7 @@ end
 txse_txseequities_seed_rake_v1_0.mass_cancel_scope.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.mass_cancel_scope.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.mass_cancel_scope.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_scope.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_scope, range, value, display)
@@ -3022,6 +3229,9 @@ txse_txseequities_seed_rake_v1_0.matching_engine_id = {}
 -- Size: Matching Engine Id
 txse_txseequities_seed_rake_v1_0.matching_engine_id.size = 1
 
+-- Parse: Matching Engine Id
+txse_txseequities_seed_rake_v1_0.matching_engine_id.parse = TvbRange.int
+
 -- Display: Matching Engine Id
 txse_txseequities_seed_rake_v1_0.matching_engine_id.display = function(value)
   return "Matching Engine Id: "..value
@@ -3031,7 +3241,7 @@ end
 txse_txseequities_seed_rake_v1_0.matching_engine_id.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.matching_engine_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.matching_engine_id.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.matching_engine_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.matching_engine_id, range, value, display)
@@ -3045,6 +3255,9 @@ txse_txseequities_seed_rake_v1_0.message_length = {}
 -- Size: Message Length
 txse_txseequities_seed_rake_v1_0.message_length.size = 2
 
+-- Parse: Message Length
+txse_txseequities_seed_rake_v1_0.message_length.parse = TvbRange.le_int
+
 -- Display: Message Length
 txse_txseequities_seed_rake_v1_0.message_length.display = function(value)
   return "Message Length: "..value
@@ -3054,7 +3267,7 @@ end
 txse_txseequities_seed_rake_v1_0.message_length.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_seed_rake_v1_0.message_length.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.message_length, range, value, display)
@@ -3067,6 +3280,9 @@ txse_txseequities_seed_rake_v1_0.message_type = {}
 
 -- Size: Message Type
 txse_txseequities_seed_rake_v1_0.message_type.size = 1
+
+-- Parse: Message Type
+txse_txseequities_seed_rake_v1_0.message_type.parse = TvbRange.int
 
 -- Display: Message Type
 txse_txseequities_seed_rake_v1_0.message_type.labels = {
@@ -3105,7 +3321,7 @@ end
 txse_txseequities_seed_rake_v1_0.message_type.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.message_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.message_type.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.message_type, range, value, display)
@@ -3142,6 +3358,9 @@ txse_txseequities_seed_rake_v1_0.modify_order_order_qty = {}
 -- Size: Modify Order Order Qty
 txse_txseequities_seed_rake_v1_0.modify_order_order_qty.size = 4
 
+-- Parse: Modify Order Order Qty
+txse_txseequities_seed_rake_v1_0.modify_order_order_qty.parse = TvbRange.le_int
+
 -- Display: Modify Order Order Qty
 txse_txseequities_seed_rake_v1_0.modify_order_order_qty.display = function(value)
   return "Modify Order Order Qty: "..value
@@ -3151,7 +3370,7 @@ end
 txse_txseequities_seed_rake_v1_0.modify_order_order_qty.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.modify_order_order_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_seed_rake_v1_0.modify_order_order_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.modify_order_order_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.modify_order_order_qty, range, value, display)
@@ -3188,6 +3407,9 @@ txse_txseequities_seed_rake_v1_0.modify_rejected_order_qty = {}
 -- Size: Modify Rejected Order Qty
 txse_txseequities_seed_rake_v1_0.modify_rejected_order_qty.size = 4
 
+-- Parse: Modify Rejected Order Qty
+txse_txseequities_seed_rake_v1_0.modify_rejected_order_qty.parse = TvbRange.le_int
+
 -- Display: Modify Rejected Order Qty
 txse_txseequities_seed_rake_v1_0.modify_rejected_order_qty.display = function(value)
   return "Modify Rejected Order Qty: "..value
@@ -3197,7 +3419,7 @@ end
 txse_txseequities_seed_rake_v1_0.modify_rejected_order_qty.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.modify_rejected_order_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_seed_rake_v1_0.modify_rejected_order_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.modify_rejected_order_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.modify_rejected_order_qty, range, value, display)
@@ -3210,6 +3432,9 @@ txse_txseequities_seed_rake_v1_0.modify_rejected_reason = {}
 
 -- Size: Modify Rejected Reason
 txse_txseequities_seed_rake_v1_0.modify_rejected_reason.size = 1
+
+-- Parse: Modify Rejected Reason
+txse_txseequities_seed_rake_v1_0.modify_rejected_reason.parse = TvbRange.int
 
 -- Display: Modify Rejected Reason
 txse_txseequities_seed_rake_v1_0.modify_rejected_reason.labels = {
@@ -3262,7 +3487,7 @@ end
 txse_txseequities_seed_rake_v1_0.modify_rejected_reason.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.modify_rejected_reason.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.modify_rejected_reason.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.modify_rejected_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.modify_rejected_reason, range, value, display)
@@ -3276,6 +3501,9 @@ txse_txseequities_seed_rake_v1_0.next_sequence_number = {}
 -- Size: Next Sequence Number
 txse_txseequities_seed_rake_v1_0.next_sequence_number.size = 8
 
+-- Parse: Next Sequence Number
+txse_txseequities_seed_rake_v1_0.next_sequence_number.parse = TvbRange.le_int64
+
 -- Display: Next Sequence Number
 txse_txseequities_seed_rake_v1_0.next_sequence_number.display = function(value)
   return "Next Sequence Number: "..value
@@ -3285,7 +3513,7 @@ end
 txse_txseequities_seed_rake_v1_0.next_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.next_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_seed_rake_v1_0.next_sequence_number.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.next_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.next_sequence_number, range, value, display)
@@ -3299,6 +3527,9 @@ txse_txseequities_seed_rake_v1_0.number_stream_ids = {}
 -- Size: Number Stream Ids
 txse_txseequities_seed_rake_v1_0.number_stream_ids.size = 1
 
+-- Parse: Number Stream Ids
+txse_txseequities_seed_rake_v1_0.number_stream_ids.parse = TvbRange.int
+
 -- Display: Number Stream Ids
 txse_txseequities_seed_rake_v1_0.number_stream_ids.display = function(value)
   return "Number Stream Ids: "..value
@@ -3308,7 +3539,7 @@ end
 txse_txseequities_seed_rake_v1_0.number_stream_ids.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.number_stream_ids.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.number_stream_ids.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.number_stream_ids.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.number_stream_ids, range, value, display)
@@ -3322,6 +3553,9 @@ txse_txseequities_seed_rake_v1_0.order_id = {}
 -- Size: Order Id
 txse_txseequities_seed_rake_v1_0.order_id.size = 8
 
+-- Parse: Order Id
+txse_txseequities_seed_rake_v1_0.order_id.parse = TvbRange.le_int64
+
 -- Display: Order Id
 txse_txseequities_seed_rake_v1_0.order_id.display = function(value)
   return "Order Id: "..value
@@ -3331,7 +3565,7 @@ end
 txse_txseequities_seed_rake_v1_0.order_id.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_seed_rake_v1_0.order_id.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_id, range, value, display)
@@ -3368,6 +3602,9 @@ txse_txseequities_seed_rake_v1_0.order_modified_order_qty = {}
 -- Size: Order Modified Order Qty
 txse_txseequities_seed_rake_v1_0.order_modified_order_qty.size = 4
 
+-- Parse: Order Modified Order Qty
+txse_txseequities_seed_rake_v1_0.order_modified_order_qty.parse = TvbRange.le_int
+
 -- Display: Order Modified Order Qty
 txse_txseequities_seed_rake_v1_0.order_modified_order_qty.display = function(value)
   return "Order Modified Order Qty: "..value
@@ -3377,7 +3614,7 @@ end
 txse_txseequities_seed_rake_v1_0.order_modified_order_qty.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.order_modified_order_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_seed_rake_v1_0.order_modified_order_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.order_modified_order_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_modified_order_qty, range, value, display)
@@ -3391,6 +3628,9 @@ txse_txseequities_seed_rake_v1_0.order_qty = {}
 -- Size: Order Qty
 txse_txseequities_seed_rake_v1_0.order_qty.size = 4
 
+-- Parse: Order Qty
+txse_txseequities_seed_rake_v1_0.order_qty.parse = TvbRange.le_int
+
 -- Display: Order Qty
 txse_txseequities_seed_rake_v1_0.order_qty.display = function(value)
   return "Order Qty: "..value
@@ -3400,7 +3640,7 @@ end
 txse_txseequities_seed_rake_v1_0.order_qty.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.order_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_seed_rake_v1_0.order_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.order_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_qty, range, value, display)
@@ -3413,6 +3653,9 @@ txse_txseequities_seed_rake_v1_0.order_replaced_display_price = {}
 
 -- Size: Order Replaced Display Price
 txse_txseequities_seed_rake_v1_0.order_replaced_display_price.size = 8
+
+-- Parse: Order Replaced Display Price
+txse_txseequities_seed_rake_v1_0.order_replaced_display_price.parse = TvbRange.le_int64
 
 -- Display: Order Replaced Display Price
 txse_txseequities_seed_rake_v1_0.order_replaced_display_price.display = function(value)
@@ -3428,7 +3671,7 @@ end
 txse_txseequities_seed_rake_v1_0.order_replaced_display_price.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.order_replaced_display_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = txse_txseequities_seed_rake_v1_0.order_replaced_display_price.parse(range)
   local value = txse_txseequities_seed_rake_v1_0.order_replaced_display_price.translate(raw)
   local display = txse_txseequities_seed_rake_v1_0.order_replaced_display_price.display(value, buffer, offset, packet, parent)
 
@@ -3466,6 +3709,9 @@ txse_txseequities_seed_rake_v1_0.order_replaced_max_floor_qty = {}
 -- Size: Order Replaced Max Floor Qty
 txse_txseequities_seed_rake_v1_0.order_replaced_max_floor_qty.size = 4
 
+-- Parse: Order Replaced Max Floor Qty
+txse_txseequities_seed_rake_v1_0.order_replaced_max_floor_qty.parse = TvbRange.le_int
+
 -- Display: Order Replaced Max Floor Qty
 txse_txseequities_seed_rake_v1_0.order_replaced_max_floor_qty.display = function(value)
   return "Order Replaced Max Floor Qty: "..value
@@ -3475,7 +3721,7 @@ end
 txse_txseequities_seed_rake_v1_0.order_replaced_max_floor_qty.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.order_replaced_max_floor_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_seed_rake_v1_0.order_replaced_max_floor_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.order_replaced_max_floor_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_replaced_max_floor_qty, range, value, display)
@@ -3489,6 +3735,9 @@ txse_txseequities_seed_rake_v1_0.order_replaced_order_qty = {}
 -- Size: Order Replaced Order Qty
 txse_txseequities_seed_rake_v1_0.order_replaced_order_qty.size = 4
 
+-- Parse: Order Replaced Order Qty
+txse_txseequities_seed_rake_v1_0.order_replaced_order_qty.parse = TvbRange.le_int
+
 -- Display: Order Replaced Order Qty
 txse_txseequities_seed_rake_v1_0.order_replaced_order_qty.display = function(value)
   return "Order Replaced Order Qty: "..value
@@ -3498,7 +3747,7 @@ end
 txse_txseequities_seed_rake_v1_0.order_replaced_order_qty.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.order_replaced_order_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_seed_rake_v1_0.order_replaced_order_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.order_replaced_order_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_replaced_order_qty, range, value, display)
@@ -3511,6 +3760,9 @@ txse_txseequities_seed_rake_v1_0.order_replaced_price = {}
 
 -- Size: Order Replaced Price
 txse_txseequities_seed_rake_v1_0.order_replaced_price.size = 8
+
+-- Parse: Order Replaced Price
+txse_txseequities_seed_rake_v1_0.order_replaced_price.parse = TvbRange.le_int64
 
 -- Display: Order Replaced Price
 txse_txseequities_seed_rake_v1_0.order_replaced_price.display = function(value)
@@ -3526,7 +3778,7 @@ end
 txse_txseequities_seed_rake_v1_0.order_replaced_price.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.order_replaced_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = txse_txseequities_seed_rake_v1_0.order_replaced_price.parse(range)
   local value = txse_txseequities_seed_rake_v1_0.order_replaced_price.translate(raw)
   local display = txse_txseequities_seed_rake_v1_0.order_replaced_price.display(value, buffer, offset, packet, parent)
 
@@ -3540,6 +3792,9 @@ txse_txseequities_seed_rake_v1_0.order_replaced_price_slide_instruction = {}
 
 -- Size: Order Replaced Price Slide Instruction
 txse_txseequities_seed_rake_v1_0.order_replaced_price_slide_instruction.size = 1
+
+-- Parse: Order Replaced Price Slide Instruction
+txse_txseequities_seed_rake_v1_0.order_replaced_price_slide_instruction.parse = TvbRange.int
 
 -- Display: Order Replaced Price Slide Instruction
 txse_txseequities_seed_rake_v1_0.order_replaced_price_slide_instruction.labels = {
@@ -3557,7 +3812,7 @@ end
 txse_txseequities_seed_rake_v1_0.order_replaced_price_slide_instruction.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.order_replaced_price_slide_instruction.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.order_replaced_price_slide_instruction.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.order_replaced_price_slide_instruction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_replaced_price_slide_instruction, range, value, display)
@@ -3570,6 +3825,9 @@ txse_txseequities_seed_rake_v1_0.order_replaced_rank_price = {}
 
 -- Size: Order Replaced Rank Price
 txse_txseequities_seed_rake_v1_0.order_replaced_rank_price.size = 8
+
+-- Parse: Order Replaced Rank Price
+txse_txseequities_seed_rake_v1_0.order_replaced_rank_price.parse = TvbRange.le_int64
 
 -- Display: Order Replaced Rank Price
 txse_txseequities_seed_rake_v1_0.order_replaced_rank_price.display = function(value)
@@ -3585,7 +3843,7 @@ end
 txse_txseequities_seed_rake_v1_0.order_replaced_rank_price.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.order_replaced_rank_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = txse_txseequities_seed_rake_v1_0.order_replaced_rank_price.parse(range)
   local value = txse_txseequities_seed_rake_v1_0.order_replaced_rank_price.translate(raw)
   local display = txse_txseequities_seed_rake_v1_0.order_replaced_rank_price.display(value, buffer, offset, packet, parent)
 
@@ -3600,6 +3858,9 @@ txse_txseequities_seed_rake_v1_0.order_replaced_reference_price_target = {}
 -- Size: Order Replaced Reference Price Target
 txse_txseequities_seed_rake_v1_0.order_replaced_reference_price_target.size = 2
 
+-- Parse: Order Replaced Reference Price Target
+txse_txseequities_seed_rake_v1_0.order_replaced_reference_price_target.parse = TvbRange.le_int
+
 -- Display: Order Replaced Reference Price Target
 txse_txseequities_seed_rake_v1_0.order_replaced_reference_price_target.display = function(value)
   return "Order Replaced Reference Price Target: "..value
@@ -3609,7 +3870,7 @@ end
 txse_txseequities_seed_rake_v1_0.order_replaced_reference_price_target.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.order_replaced_reference_price_target.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_seed_rake_v1_0.order_replaced_reference_price_target.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.order_replaced_reference_price_target.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_replaced_reference_price_target, range, value, display)
@@ -3622,6 +3883,9 @@ txse_txseequities_seed_rake_v1_0.order_replaced_self_match_instruction = {}
 
 -- Size: Order Replaced Self Match Instruction
 txse_txseequities_seed_rake_v1_0.order_replaced_self_match_instruction.size = 1
+
+-- Parse: Order Replaced Self Match Instruction
+txse_txseequities_seed_rake_v1_0.order_replaced_self_match_instruction.parse = TvbRange.int
 
 -- Display: Order Replaced Self Match Instruction
 txse_txseequities_seed_rake_v1_0.order_replaced_self_match_instruction.labels = {
@@ -3641,7 +3905,7 @@ end
 txse_txseequities_seed_rake_v1_0.order_replaced_self_match_instruction.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.order_replaced_self_match_instruction.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.order_replaced_self_match_instruction.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.order_replaced_self_match_instruction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_replaced_self_match_instruction, range, value, display)
@@ -3655,6 +3919,9 @@ txse_txseequities_seed_rake_v1_0.order_replaced_self_match_scope = {}
 -- Size: Order Replaced Self Match Scope
 txse_txseequities_seed_rake_v1_0.order_replaced_self_match_scope.size = 1
 
+-- Parse: Order Replaced Self Match Scope
+txse_txseequities_seed_rake_v1_0.order_replaced_self_match_scope.parse = TvbRange.int
+
 -- Display: Order Replaced Self Match Scope
 txse_txseequities_seed_rake_v1_0.order_replaced_self_match_scope.display = function(value)
   return "Order Replaced Self Match Scope: "..value
@@ -3664,7 +3931,7 @@ end
 txse_txseequities_seed_rake_v1_0.order_replaced_self_match_scope.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.order_replaced_self_match_scope.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.order_replaced_self_match_scope.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.order_replaced_self_match_scope.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_replaced_self_match_scope, range, value, display)
@@ -3677,6 +3944,9 @@ txse_txseequities_seed_rake_v1_0.order_restated_display_price = {}
 
 -- Size: Order Restated Display Price
 txse_txseequities_seed_rake_v1_0.order_restated_display_price.size = 8
+
+-- Parse: Order Restated Display Price
+txse_txseequities_seed_rake_v1_0.order_restated_display_price.parse = TvbRange.le_int64
 
 -- Display: Order Restated Display Price
 txse_txseequities_seed_rake_v1_0.order_restated_display_price.display = function(value)
@@ -3692,7 +3962,7 @@ end
 txse_txseequities_seed_rake_v1_0.order_restated_display_price.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.order_restated_display_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = txse_txseequities_seed_rake_v1_0.order_restated_display_price.parse(range)
   local value = txse_txseequities_seed_rake_v1_0.order_restated_display_price.translate(raw)
   local display = txse_txseequities_seed_rake_v1_0.order_restated_display_price.display(value, buffer, offset, packet, parent)
 
@@ -3706,6 +3976,9 @@ txse_txseequities_seed_rake_v1_0.order_restated_rank_price = {}
 
 -- Size: Order Restated Rank Price
 txse_txseequities_seed_rake_v1_0.order_restated_rank_price.size = 8
+
+-- Parse: Order Restated Rank Price
+txse_txseequities_seed_rake_v1_0.order_restated_rank_price.parse = TvbRange.le_int64
 
 -- Display: Order Restated Rank Price
 txse_txseequities_seed_rake_v1_0.order_restated_rank_price.display = function(value)
@@ -3721,7 +3994,7 @@ end
 txse_txseequities_seed_rake_v1_0.order_restated_rank_price.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.order_restated_rank_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = txse_txseequities_seed_rake_v1_0.order_restated_rank_price.parse(range)
   local value = txse_txseequities_seed_rake_v1_0.order_restated_rank_price.translate(raw)
   local display = txse_txseequities_seed_rake_v1_0.order_restated_rank_price.display(value, buffer, offset, packet, parent)
 
@@ -3736,6 +4009,9 @@ txse_txseequities_seed_rake_v1_0.orig_cl_ord_id = {}
 -- Size: Orig Cl Ord Id
 txse_txseequities_seed_rake_v1_0.orig_cl_ord_id.size = 8
 
+-- Parse: Orig Cl Ord Id
+txse_txseequities_seed_rake_v1_0.orig_cl_ord_id.parse = TvbRange.le_int64
+
 -- Display: Orig Cl Ord Id
 txse_txseequities_seed_rake_v1_0.orig_cl_ord_id.display = function(value)
   return "Orig Cl Ord Id: "..value
@@ -3745,7 +4021,7 @@ end
 txse_txseequities_seed_rake_v1_0.orig_cl_ord_id.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.orig_cl_ord_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_seed_rake_v1_0.orig_cl_ord_id.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.orig_cl_ord_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.orig_cl_ord_id, range, value, display)
@@ -3758,6 +4034,9 @@ txse_txseequities_seed_rake_v1_0.packet_type = {}
 
 -- Size: Packet Type
 txse_txseequities_seed_rake_v1_0.packet_type.size = 1
+
+-- Parse: Packet Type
+txse_txseequities_seed_rake_v1_0.packet_type.parse = TvbRange.int
 
 -- Display: Packet Type
 txse_txseequities_seed_rake_v1_0.packet_type.labels = {
@@ -3779,7 +4058,7 @@ end
 txse_txseequities_seed_rake_v1_0.packet_type.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.packet_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.packet_type.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.packet_type, range, value, display)
@@ -3792,6 +4071,9 @@ txse_txseequities_seed_rake_v1_0.price = {}
 
 -- Size: Price
 txse_txseequities_seed_rake_v1_0.price.size = 8
+
+-- Parse: Price
+txse_txseequities_seed_rake_v1_0.price.parse = TvbRange.le_int64
 
 -- Display: Price
 txse_txseequities_seed_rake_v1_0.price.display = function(value)
@@ -3807,7 +4089,7 @@ end
 txse_txseequities_seed_rake_v1_0.price.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = txse_txseequities_seed_rake_v1_0.price.parse(range)
   local value = txse_txseequities_seed_rake_v1_0.price.translate(raw)
   local display = txse_txseequities_seed_rake_v1_0.price.display(value, buffer, offset, packet, parent)
 
@@ -3845,6 +4127,9 @@ txse_txseequities_seed_rake_v1_0.replace_order_max_floor_qty = {}
 -- Size: Replace Order Max Floor Qty
 txse_txseequities_seed_rake_v1_0.replace_order_max_floor_qty.size = 4
 
+-- Parse: Replace Order Max Floor Qty
+txse_txseequities_seed_rake_v1_0.replace_order_max_floor_qty.parse = TvbRange.le_int
+
 -- Display: Replace Order Max Floor Qty
 txse_txseequities_seed_rake_v1_0.replace_order_max_floor_qty.display = function(value)
   return "Replace Order Max Floor Qty: "..value
@@ -3854,7 +4139,7 @@ end
 txse_txseequities_seed_rake_v1_0.replace_order_max_floor_qty.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.replace_order_max_floor_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_seed_rake_v1_0.replace_order_max_floor_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.replace_order_max_floor_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.replace_order_max_floor_qty, range, value, display)
@@ -3868,6 +4153,9 @@ txse_txseequities_seed_rake_v1_0.replace_order_order_qty = {}
 -- Size: Replace Order Order Qty
 txse_txseequities_seed_rake_v1_0.replace_order_order_qty.size = 4
 
+-- Parse: Replace Order Order Qty
+txse_txseequities_seed_rake_v1_0.replace_order_order_qty.parse = TvbRange.le_int
+
 -- Display: Replace Order Order Qty
 txse_txseequities_seed_rake_v1_0.replace_order_order_qty.display = function(value)
   return "Replace Order Order Qty: "..value
@@ -3877,7 +4165,7 @@ end
 txse_txseequities_seed_rake_v1_0.replace_order_order_qty.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.replace_order_order_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_seed_rake_v1_0.replace_order_order_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.replace_order_order_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.replace_order_order_qty, range, value, display)
@@ -3890,6 +4178,9 @@ txse_txseequities_seed_rake_v1_0.replace_order_price = {}
 
 -- Size: Replace Order Price
 txse_txseequities_seed_rake_v1_0.replace_order_price.size = 8
+
+-- Parse: Replace Order Price
+txse_txseequities_seed_rake_v1_0.replace_order_price.parse = TvbRange.le_int64
 
 -- Display: Replace Order Price
 txse_txseequities_seed_rake_v1_0.replace_order_price.display = function(value)
@@ -3905,7 +4196,7 @@ end
 txse_txseequities_seed_rake_v1_0.replace_order_price.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.replace_order_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = txse_txseequities_seed_rake_v1_0.replace_order_price.parse(range)
   local value = txse_txseequities_seed_rake_v1_0.replace_order_price.translate(raw)
   local display = txse_txseequities_seed_rake_v1_0.replace_order_price.display(value, buffer, offset, packet, parent)
 
@@ -3919,6 +4210,9 @@ txse_txseequities_seed_rake_v1_0.replace_order_price_slide_instruction = {}
 
 -- Size: Replace Order Price Slide Instruction
 txse_txseequities_seed_rake_v1_0.replace_order_price_slide_instruction.size = 1
+
+-- Parse: Replace Order Price Slide Instruction
+txse_txseequities_seed_rake_v1_0.replace_order_price_slide_instruction.parse = TvbRange.int
 
 -- Display: Replace Order Price Slide Instruction
 txse_txseequities_seed_rake_v1_0.replace_order_price_slide_instruction.labels = {
@@ -3936,7 +4230,7 @@ end
 txse_txseequities_seed_rake_v1_0.replace_order_price_slide_instruction.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.replace_order_price_slide_instruction.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.replace_order_price_slide_instruction.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.replace_order_price_slide_instruction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.replace_order_price_slide_instruction, range, value, display)
@@ -3950,6 +4244,9 @@ txse_txseequities_seed_rake_v1_0.replace_order_reference_price_target = {}
 -- Size: Replace Order Reference Price Target
 txse_txseequities_seed_rake_v1_0.replace_order_reference_price_target.size = 2
 
+-- Parse: Replace Order Reference Price Target
+txse_txseequities_seed_rake_v1_0.replace_order_reference_price_target.parse = TvbRange.le_int
+
 -- Display: Replace Order Reference Price Target
 txse_txseequities_seed_rake_v1_0.replace_order_reference_price_target.display = function(value)
   return "Replace Order Reference Price Target: "..value
@@ -3959,7 +4256,7 @@ end
 txse_txseequities_seed_rake_v1_0.replace_order_reference_price_target.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.replace_order_reference_price_target.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_seed_rake_v1_0.replace_order_reference_price_target.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.replace_order_reference_price_target.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.replace_order_reference_price_target, range, value, display)
@@ -3972,6 +4269,9 @@ txse_txseequities_seed_rake_v1_0.replace_order_self_match_instruction = {}
 
 -- Size: Replace Order Self Match Instruction
 txse_txseequities_seed_rake_v1_0.replace_order_self_match_instruction.size = 1
+
+-- Parse: Replace Order Self Match Instruction
+txse_txseequities_seed_rake_v1_0.replace_order_self_match_instruction.parse = TvbRange.int
 
 -- Display: Replace Order Self Match Instruction
 txse_txseequities_seed_rake_v1_0.replace_order_self_match_instruction.labels = {
@@ -3991,7 +4291,7 @@ end
 txse_txseequities_seed_rake_v1_0.replace_order_self_match_instruction.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.replace_order_self_match_instruction.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.replace_order_self_match_instruction.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.replace_order_self_match_instruction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.replace_order_self_match_instruction, range, value, display)
@@ -4005,6 +4305,9 @@ txse_txseequities_seed_rake_v1_0.replace_order_self_match_scope = {}
 -- Size: Replace Order Self Match Scope
 txse_txseequities_seed_rake_v1_0.replace_order_self_match_scope.size = 1
 
+-- Parse: Replace Order Self Match Scope
+txse_txseequities_seed_rake_v1_0.replace_order_self_match_scope.parse = TvbRange.int
+
 -- Display: Replace Order Self Match Scope
 txse_txseequities_seed_rake_v1_0.replace_order_self_match_scope.display = function(value)
   return "Replace Order Self Match Scope: "..value
@@ -4014,7 +4317,7 @@ end
 txse_txseequities_seed_rake_v1_0.replace_order_self_match_scope.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.replace_order_self_match_scope.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.replace_order_self_match_scope.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.replace_order_self_match_scope.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.replace_order_self_match_scope, range, value, display)
@@ -4051,6 +4354,9 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_max_floor_qty = {}
 -- Size: Replace Rejected Max Floor Qty
 txse_txseequities_seed_rake_v1_0.replace_rejected_max_floor_qty.size = 4
 
+-- Parse: Replace Rejected Max Floor Qty
+txse_txseequities_seed_rake_v1_0.replace_rejected_max_floor_qty.parse = TvbRange.le_int
+
 -- Display: Replace Rejected Max Floor Qty
 txse_txseequities_seed_rake_v1_0.replace_rejected_max_floor_qty.display = function(value)
   return "Replace Rejected Max Floor Qty: "..value
@@ -4060,7 +4366,7 @@ end
 txse_txseequities_seed_rake_v1_0.replace_rejected_max_floor_qty.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.replace_rejected_max_floor_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_seed_rake_v1_0.replace_rejected_max_floor_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.replace_rejected_max_floor_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.replace_rejected_max_floor_qty, range, value, display)
@@ -4074,6 +4380,9 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_order_qty = {}
 -- Size: Replace Rejected Order Qty
 txse_txseequities_seed_rake_v1_0.replace_rejected_order_qty.size = 4
 
+-- Parse: Replace Rejected Order Qty
+txse_txseequities_seed_rake_v1_0.replace_rejected_order_qty.parse = TvbRange.le_int
+
 -- Display: Replace Rejected Order Qty
 txse_txseequities_seed_rake_v1_0.replace_rejected_order_qty.display = function(value)
   return "Replace Rejected Order Qty: "..value
@@ -4083,7 +4392,7 @@ end
 txse_txseequities_seed_rake_v1_0.replace_rejected_order_qty.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.replace_rejected_order_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_seed_rake_v1_0.replace_rejected_order_qty.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.replace_rejected_order_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.replace_rejected_order_qty, range, value, display)
@@ -4096,6 +4405,9 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_price = {}
 
 -- Size: Replace Rejected Price
 txse_txseequities_seed_rake_v1_0.replace_rejected_price.size = 8
+
+-- Parse: Replace Rejected Price
+txse_txseequities_seed_rake_v1_0.replace_rejected_price.parse = TvbRange.le_int64
 
 -- Display: Replace Rejected Price
 txse_txseequities_seed_rake_v1_0.replace_rejected_price.display = function(value)
@@ -4111,7 +4423,7 @@ end
 txse_txseequities_seed_rake_v1_0.replace_rejected_price.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.replace_rejected_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = txse_txseequities_seed_rake_v1_0.replace_rejected_price.parse(range)
   local value = txse_txseequities_seed_rake_v1_0.replace_rejected_price.translate(raw)
   local display = txse_txseequities_seed_rake_v1_0.replace_rejected_price.display(value, buffer, offset, packet, parent)
 
@@ -4125,6 +4437,9 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_price_slide_instruction = {}
 
 -- Size: Replace Rejected Price Slide Instruction
 txse_txseequities_seed_rake_v1_0.replace_rejected_price_slide_instruction.size = 1
+
+-- Parse: Replace Rejected Price Slide Instruction
+txse_txseequities_seed_rake_v1_0.replace_rejected_price_slide_instruction.parse = TvbRange.int
 
 -- Display: Replace Rejected Price Slide Instruction
 txse_txseequities_seed_rake_v1_0.replace_rejected_price_slide_instruction.labels = {
@@ -4142,7 +4457,7 @@ end
 txse_txseequities_seed_rake_v1_0.replace_rejected_price_slide_instruction.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.replace_rejected_price_slide_instruction.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.replace_rejected_price_slide_instruction.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.replace_rejected_price_slide_instruction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.replace_rejected_price_slide_instruction, range, value, display)
@@ -4155,6 +4470,9 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_reason = {}
 
 -- Size: Replace Rejected Reason
 txse_txseequities_seed_rake_v1_0.replace_rejected_reason.size = 1
+
+-- Parse: Replace Rejected Reason
+txse_txseequities_seed_rake_v1_0.replace_rejected_reason.parse = TvbRange.int
 
 -- Display: Replace Rejected Reason
 txse_txseequities_seed_rake_v1_0.replace_rejected_reason.labels = {
@@ -4207,7 +4525,7 @@ end
 txse_txseequities_seed_rake_v1_0.replace_rejected_reason.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.replace_rejected_reason.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.replace_rejected_reason.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.replace_rejected_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.replace_rejected_reason, range, value, display)
@@ -4221,6 +4539,9 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_reference_price_target = {}
 -- Size: Replace Rejected Reference Price Target
 txse_txseequities_seed_rake_v1_0.replace_rejected_reference_price_target.size = 2
 
+-- Parse: Replace Rejected Reference Price Target
+txse_txseequities_seed_rake_v1_0.replace_rejected_reference_price_target.parse = TvbRange.le_int
+
 -- Display: Replace Rejected Reference Price Target
 txse_txseequities_seed_rake_v1_0.replace_rejected_reference_price_target.display = function(value)
   return "Replace Rejected Reference Price Target: "..value
@@ -4230,7 +4551,7 @@ end
 txse_txseequities_seed_rake_v1_0.replace_rejected_reference_price_target.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.replace_rejected_reference_price_target.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_seed_rake_v1_0.replace_rejected_reference_price_target.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.replace_rejected_reference_price_target.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.replace_rejected_reference_price_target, range, value, display)
@@ -4243,6 +4564,9 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_self_match_instruction = {}
 
 -- Size: Replace Rejected Self Match Instruction
 txse_txseequities_seed_rake_v1_0.replace_rejected_self_match_instruction.size = 1
+
+-- Parse: Replace Rejected Self Match Instruction
+txse_txseequities_seed_rake_v1_0.replace_rejected_self_match_instruction.parse = TvbRange.int
 
 -- Display: Replace Rejected Self Match Instruction
 txse_txseequities_seed_rake_v1_0.replace_rejected_self_match_instruction.labels = {
@@ -4262,7 +4586,7 @@ end
 txse_txseequities_seed_rake_v1_0.replace_rejected_self_match_instruction.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.replace_rejected_self_match_instruction.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.replace_rejected_self_match_instruction.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.replace_rejected_self_match_instruction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.replace_rejected_self_match_instruction, range, value, display)
@@ -4276,6 +4600,9 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_self_match_scope = {}
 -- Size: Replace Rejected Self Match Scope
 txse_txseequities_seed_rake_v1_0.replace_rejected_self_match_scope.size = 1
 
+-- Parse: Replace Rejected Self Match Scope
+txse_txseequities_seed_rake_v1_0.replace_rejected_self_match_scope.parse = TvbRange.int
+
 -- Display: Replace Rejected Self Match Scope
 txse_txseequities_seed_rake_v1_0.replace_rejected_self_match_scope.display = function(value)
   return "Replace Rejected Self Match Scope: "..value
@@ -4285,7 +4612,7 @@ end
 txse_txseequities_seed_rake_v1_0.replace_rejected_self_match_scope.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.replace_rejected_self_match_scope.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.replace_rejected_self_match_scope.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.replace_rejected_self_match_scope.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.replace_rejected_self_match_scope, range, value, display)
@@ -4298,6 +4625,9 @@ txse_txseequities_seed_rake_v1_0.restatement_reason = {}
 
 -- Size: Restatement Reason
 txse_txseequities_seed_rake_v1_0.restatement_reason.size = 1
+
+-- Parse: Restatement Reason
+txse_txseequities_seed_rake_v1_0.restatement_reason.parse = TvbRange.int
 
 -- Display: Restatement Reason
 txse_txseequities_seed_rake_v1_0.restatement_reason.labels = {
@@ -4314,7 +4644,7 @@ end
 txse_txseequities_seed_rake_v1_0.restatement_reason.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.restatement_reason.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.restatement_reason.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.restatement_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.restatement_reason, range, value, display)
@@ -4351,6 +4681,9 @@ txse_txseequities_seed_rake_v1_0.session = {}
 -- Size: Session
 txse_txseequities_seed_rake_v1_0.session.size = 8
 
+-- Parse: Session
+txse_txseequities_seed_rake_v1_0.session.parse = TvbRange.le_int64
+
 -- Display: Session
 txse_txseequities_seed_rake_v1_0.session.display = function(value)
   return "Session: "..value
@@ -4360,7 +4693,7 @@ end
 txse_txseequities_seed_rake_v1_0.session.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.session.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_seed_rake_v1_0.session.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.session.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.session, range, value, display)
@@ -4373,6 +4706,9 @@ txse_txseequities_seed_rake_v1_0.session_trading_state = {}
 
 -- Size: Session Trading State
 txse_txseequities_seed_rake_v1_0.session_trading_state.size = 1
+
+-- Parse: Session Trading State
+txse_txseequities_seed_rake_v1_0.session_trading_state.parse = TvbRange.int
 
 -- Display: Session Trading State
 txse_txseequities_seed_rake_v1_0.session_trading_state.labels = {
@@ -4389,7 +4725,7 @@ end
 txse_txseequities_seed_rake_v1_0.session_trading_state.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.session_trading_state.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.session_trading_state.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.session_trading_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.session_trading_state, range, value, display)
@@ -4402,6 +4738,9 @@ txse_txseequities_seed_rake_v1_0.short_sale_restriction_state = {}
 
 -- Size: Short Sale Restriction State
 txse_txseequities_seed_rake_v1_0.short_sale_restriction_state.size = 1
+
+-- Parse: Short Sale Restriction State
+txse_txseequities_seed_rake_v1_0.short_sale_restriction_state.parse = TvbRange.int
 
 -- Display: Short Sale Restriction State
 txse_txseequities_seed_rake_v1_0.short_sale_restriction_state.labels = {
@@ -4420,7 +4759,7 @@ end
 txse_txseequities_seed_rake_v1_0.short_sale_restriction_state.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.short_sale_restriction_state.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.short_sale_restriction_state.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.short_sale_restriction_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.short_sale_restriction_state, range, value, display)
@@ -4434,6 +4773,9 @@ txse_txseequities_seed_rake_v1_0.stream_id = {}
 -- Size: Stream Id
 txse_txseequities_seed_rake_v1_0.stream_id.size = 1
 
+-- Parse: Stream Id
+txse_txseequities_seed_rake_v1_0.stream_id.parse = TvbRange.int
+
 -- Display: Stream Id
 txse_txseequities_seed_rake_v1_0.stream_id.display = function(value)
   return "Stream Id: "..value
@@ -4443,7 +4785,7 @@ end
 txse_txseequities_seed_rake_v1_0.stream_id.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.stream_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.stream_id.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.stream_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.stream_id, range, value, display)
@@ -4503,6 +4845,9 @@ txse_txseequities_seed_rake_v1_0.symbol_id = {}
 -- Size: Symbol Id
 txse_txseequities_seed_rake_v1_0.symbol_id.size = 2
 
+-- Parse: Symbol Id
+txse_txseequities_seed_rake_v1_0.symbol_id.parse = TvbRange.le_int
+
 -- Display: Symbol Id
 txse_txseequities_seed_rake_v1_0.symbol_id.display = function(value)
   return "Symbol Id: "..value
@@ -4512,7 +4857,7 @@ end
 txse_txseequities_seed_rake_v1_0.symbol_id.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.symbol_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_seed_rake_v1_0.symbol_id.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.symbol_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.symbol_id, range, value, display)
@@ -4525,6 +4870,9 @@ txse_txseequities_seed_rake_v1_0.symbol_status_operational_halt_reason = {}
 
 -- Size: Symbol Status Operational Halt Reason
 txse_txseequities_seed_rake_v1_0.symbol_status_operational_halt_reason.size = 1
+
+-- Parse: Symbol Status Operational Halt Reason
+txse_txseequities_seed_rake_v1_0.symbol_status_operational_halt_reason.parse = TvbRange.int
 
 -- Display: Symbol Status Operational Halt Reason
 txse_txseequities_seed_rake_v1_0.symbol_status_operational_halt_reason.labels = {
@@ -4539,7 +4887,7 @@ end
 txse_txseequities_seed_rake_v1_0.symbol_status_operational_halt_reason.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.symbol_status_operational_halt_reason.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.symbol_status_operational_halt_reason.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.symbol_status_operational_halt_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.symbol_status_operational_halt_reason, range, value, display)
@@ -4552,6 +4900,9 @@ txse_txseequities_seed_rake_v1_0.symbol_status_regulatory_halt_reason = {}
 
 -- Size: Symbol Status Regulatory Halt Reason
 txse_txseequities_seed_rake_v1_0.symbol_status_regulatory_halt_reason.size = 1
+
+-- Parse: Symbol Status Regulatory Halt Reason
+txse_txseequities_seed_rake_v1_0.symbol_status_regulatory_halt_reason.parse = TvbRange.int
 
 -- Display: Symbol Status Regulatory Halt Reason
 txse_txseequities_seed_rake_v1_0.symbol_status_regulatory_halt_reason.labels = {
@@ -4604,7 +4955,7 @@ end
 txse_txseequities_seed_rake_v1_0.symbol_status_regulatory_halt_reason.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.symbol_status_regulatory_halt_reason.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.symbol_status_regulatory_halt_reason.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.symbol_status_regulatory_halt_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.symbol_status_regulatory_halt_reason, range, value, display)
@@ -4617,6 +4968,9 @@ txse_txseequities_seed_rake_v1_0.symbol_trading_state = {}
 
 -- Size: Symbol Trading State
 txse_txseequities_seed_rake_v1_0.symbol_trading_state.size = 1
+
+-- Parse: Symbol Trading State
+txse_txseequities_seed_rake_v1_0.symbol_trading_state.parse = TvbRange.int
 
 -- Display: Symbol Trading State
 txse_txseequities_seed_rake_v1_0.symbol_trading_state.labels = {
@@ -4633,7 +4987,7 @@ end
 txse_txseequities_seed_rake_v1_0.symbol_trading_state.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.symbol_trading_state.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.symbol_trading_state.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.symbol_trading_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.symbol_trading_state, range, value, display)
@@ -4689,6 +5043,9 @@ txse_txseequities_seed_rake_v1_0.trading_session_status_operational_halt_reason 
 -- Size: Trading Session Status Operational Halt Reason
 txse_txseequities_seed_rake_v1_0.trading_session_status_operational_halt_reason.size = 1
 
+-- Parse: Trading Session Status Operational Halt Reason
+txse_txseequities_seed_rake_v1_0.trading_session_status_operational_halt_reason.parse = TvbRange.int
+
 -- Display: Trading Session Status Operational Halt Reason
 txse_txseequities_seed_rake_v1_0.trading_session_status_operational_halt_reason.labels = {
   [0] = "Trading Session Status Operational Halt Reason: Administrative (0)",
@@ -4702,7 +5059,7 @@ end
 txse_txseequities_seed_rake_v1_0.trading_session_status_operational_halt_reason.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.trading_session_status_operational_halt_reason.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.trading_session_status_operational_halt_reason.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.trading_session_status_operational_halt_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.trading_session_status_operational_halt_reason, range, value, display)
@@ -4715,6 +5072,9 @@ txse_txseequities_seed_rake_v1_0.trading_session_status_regulatory_halt_reason =
 
 -- Size: Trading Session Status Regulatory Halt Reason
 txse_txseequities_seed_rake_v1_0.trading_session_status_regulatory_halt_reason.size = 1
+
+-- Parse: Trading Session Status Regulatory Halt Reason
+txse_txseequities_seed_rake_v1_0.trading_session_status_regulatory_halt_reason.parse = TvbRange.int
 
 -- Display: Trading Session Status Regulatory Halt Reason
 txse_txseequities_seed_rake_v1_0.trading_session_status_regulatory_halt_reason.labels = {
@@ -4767,7 +5127,7 @@ end
 txse_txseequities_seed_rake_v1_0.trading_session_status_regulatory_halt_reason.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.trading_session_status_regulatory_halt_reason.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_seed_rake_v1_0.trading_session_status_regulatory_halt_reason.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.trading_session_status_regulatory_halt_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.trading_session_status_regulatory_halt_reason, range, value, display)
@@ -4781,11 +5141,14 @@ txse_txseequities_seed_rake_v1_0.transact_time = {}
 -- Size: Transact Time
 txse_txseequities_seed_rake_v1_0.transact_time.size = 8
 
+-- Parse: Transact Time
+txse_txseequities_seed_rake_v1_0.transact_time.parse = TvbRange.le_int64
+
 -- Dissect: Transact Time
 txse_txseequities_seed_rake_v1_0.transact_time.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_seed_rake_v1_0.transact_time.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_seed_rake_v1_0.transact_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_txse_txseequities_seed_rake_v1_0.fields.transact_time
@@ -4861,6 +5224,9 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_bit_fields = {}
 -- Size: Mass Cancel Rejected Bit Fields
 txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_bit_fields.size = 1
 
+-- Parse: Mass Cancel Rejected Bit Fields
+txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_bit_fields.parse = TvbRange.le_uint
+
 -- Display: Mass Cancel Rejected Bit Fields
 txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_bit_fields.display = function(range, value, packet, parent)
   local flags = {}
@@ -4887,7 +5253,7 @@ end
 txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_bit_fields.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_bit_fields.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_bit_fields.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_bit_fields.display(range, value, packet, parent)
   local element = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_rejected_bit_fields, range, display)
 
@@ -4903,6 +5269,9 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_presence_bits = {}
 
 -- Size: Mass Cancel Rejected Presence Bits
 txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_presence_bits.size = 1
+
+-- Parse: Mass Cancel Rejected Presence Bits
+txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_presence_bits.parse = TvbRange.le_uint
 
 -- Display: Mass Cancel Rejected Presence Bits
 txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_presence_bits.display = function(range, value, packet, parent)
@@ -4951,7 +5320,7 @@ end
 txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_presence_bits.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_presence_bits.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_rejected_presence_bits.display(range, value, packet, parent)
   local element = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_rejected_presence_bits, range, display)
 
@@ -5102,6 +5471,9 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_bit_fields = {}
 -- Size: Mass Cancel Accepted Bit Fields
 txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_bit_fields.size = 1
 
+-- Parse: Mass Cancel Accepted Bit Fields
+txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_bit_fields.parse = TvbRange.le_uint
+
 -- Display: Mass Cancel Accepted Bit Fields
 txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_bit_fields.display = function(range, value, packet, parent)
   local flags = {}
@@ -5128,7 +5500,7 @@ end
 txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_bit_fields.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_bit_fields.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_bit_fields.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_bit_fields.display(range, value, packet, parent)
   local element = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_accepted_bit_fields, range, display)
 
@@ -5144,6 +5516,9 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_presence_bits = {}
 
 -- Size: Mass Cancel Accepted Presence Bits
 txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_presence_bits.size = 1
+
+-- Parse: Mass Cancel Accepted Presence Bits
+txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_presence_bits.parse = TvbRange.le_uint
 
 -- Display: Mass Cancel Accepted Presence Bits
 txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_presence_bits.display = function(range, value, packet, parent)
@@ -5192,7 +5567,7 @@ end
 txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_presence_bits.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_presence_bits.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_accepted_presence_bits.display(range, value, packet, parent)
   local element = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_accepted_presence_bits, range, display)
 
@@ -5421,6 +5796,9 @@ txse_txseequities_seed_rake_v1_0.order_restated_presence_bits = {}
 -- Size: Order Restated Presence Bits
 txse_txseequities_seed_rake_v1_0.order_restated_presence_bits.size = 1
 
+-- Parse: Order Restated Presence Bits
+txse_txseequities_seed_rake_v1_0.order_restated_presence_bits.parse = TvbRange.le_uint
+
 -- Display: Order Restated Presence Bits
 txse_txseequities_seed_rake_v1_0.order_restated_presence_bits.display = function(range, value, packet, parent)
   local flags = {}
@@ -5461,7 +5839,7 @@ end
 txse_txseequities_seed_rake_v1_0.order_restated_presence_bits.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_seed_rake_v1_0.order_restated_presence_bits.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_seed_rake_v1_0.order_restated_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.order_restated_presence_bits.display(range, value, packet, parent)
   local element = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_restated_presence_bits, range, display)
 
@@ -5665,6 +6043,9 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_bit_fields = {}
 -- Size: Replace Rejected Bit Fields
 txse_txseequities_seed_rake_v1_0.replace_rejected_bit_fields.size = 2
 
+-- Parse: Replace Rejected Bit Fields
+txse_txseequities_seed_rake_v1_0.replace_rejected_bit_fields.parse = TvbRange.le_uint
+
 -- Display: Replace Rejected Bit Fields
 txse_txseequities_seed_rake_v1_0.replace_rejected_bit_fields.display = function(range, value, packet, parent)
   local flags = {}
@@ -5715,7 +6096,7 @@ end
 txse_txseequities_seed_rake_v1_0.replace_rejected_bit_fields.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_seed_rake_v1_0.replace_rejected_bit_fields.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_seed_rake_v1_0.replace_rejected_bit_fields.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.replace_rejected_bit_fields.display(range, value, packet, parent)
   local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.replace_rejected_bit_fields, range, display)
 
@@ -5731,6 +6112,9 @@ txse_txseequities_seed_rake_v1_0.replace_rejected_presence_bits = {}
 
 -- Size: Replace Rejected Presence Bits
 txse_txseequities_seed_rake_v1_0.replace_rejected_presence_bits.size = 2
+
+-- Parse: Replace Rejected Presence Bits
+txse_txseequities_seed_rake_v1_0.replace_rejected_presence_bits.parse = TvbRange.le_uint
 
 -- Display: Replace Rejected Presence Bits
 txse_txseequities_seed_rake_v1_0.replace_rejected_presence_bits.display = function(range, value, packet, parent)
@@ -5807,7 +6191,7 @@ end
 txse_txseequities_seed_rake_v1_0.replace_rejected_presence_bits.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_seed_rake_v1_0.replace_rejected_presence_bits.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_seed_rake_v1_0.replace_rejected_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.replace_rejected_presence_bits.display(range, value, packet, parent)
   local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.replace_rejected_presence_bits, range, display)
 
@@ -6022,6 +6406,9 @@ txse_txseequities_seed_rake_v1_0.order_replaced_bit_fields = {}
 -- Size: Order Replaced Bit Fields
 txse_txseequities_seed_rake_v1_0.order_replaced_bit_fields.size = 2
 
+-- Parse: Order Replaced Bit Fields
+txse_txseequities_seed_rake_v1_0.order_replaced_bit_fields.parse = TvbRange.le_uint
+
 -- Display: Order Replaced Bit Fields
 txse_txseequities_seed_rake_v1_0.order_replaced_bit_fields.display = function(range, value, packet, parent)
   local flags = {}
@@ -6072,7 +6459,7 @@ end
 txse_txseequities_seed_rake_v1_0.order_replaced_bit_fields.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_seed_rake_v1_0.order_replaced_bit_fields.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_seed_rake_v1_0.order_replaced_bit_fields.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.order_replaced_bit_fields.display(range, value, packet, parent)
   local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.order_replaced_bit_fields, range, display)
 
@@ -6088,6 +6475,9 @@ txse_txseequities_seed_rake_v1_0.order_replaced_presence_bits = {}
 
 -- Size: Order Replaced Presence Bits
 txse_txseequities_seed_rake_v1_0.order_replaced_presence_bits.size = 2
+
+-- Parse: Order Replaced Presence Bits
+txse_txseequities_seed_rake_v1_0.order_replaced_presence_bits.parse = TvbRange.le_uint
 
 -- Display: Order Replaced Presence Bits
 txse_txseequities_seed_rake_v1_0.order_replaced_presence_bits.display = function(range, value, packet, parent)
@@ -6178,7 +6568,7 @@ end
 txse_txseequities_seed_rake_v1_0.order_replaced_presence_bits.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_seed_rake_v1_0.order_replaced_presence_bits.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_seed_rake_v1_0.order_replaced_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.order_replaced_presence_bits.display(range, value, packet, parent)
   local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.order_replaced_presence_bits, range, display)
 
@@ -6430,6 +6820,9 @@ txse_txseequities_seed_rake_v1_0.modify_rejected_bit_fields = {}
 -- Size: Modify Rejected Bit Fields
 txse_txseequities_seed_rake_v1_0.modify_rejected_bit_fields.size = 1
 
+-- Parse: Modify Rejected Bit Fields
+txse_txseequities_seed_rake_v1_0.modify_rejected_bit_fields.parse = TvbRange.le_uint
+
 -- Display: Modify Rejected Bit Fields
 txse_txseequities_seed_rake_v1_0.modify_rejected_bit_fields.display = function(range, value, packet, parent)
   local flags = {}
@@ -6459,7 +6852,7 @@ end
 txse_txseequities_seed_rake_v1_0.modify_rejected_bit_fields.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_seed_rake_v1_0.modify_rejected_bit_fields.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_seed_rake_v1_0.modify_rejected_bit_fields.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.modify_rejected_bit_fields.display(range, value, packet, parent)
   local element = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.modify_rejected_bit_fields, range, display)
 
@@ -6475,6 +6868,9 @@ txse_txseequities_seed_rake_v1_0.modify_rejected_presence_bits = {}
 
 -- Size: Modify Rejected Presence Bits
 txse_txseequities_seed_rake_v1_0.modify_rejected_presence_bits.size = 1
+
+-- Parse: Modify Rejected Presence Bits
+txse_txseequities_seed_rake_v1_0.modify_rejected_presence_bits.parse = TvbRange.le_uint
 
 -- Display: Modify Rejected Presence Bits
 txse_txseequities_seed_rake_v1_0.modify_rejected_presence_bits.display = function(range, value, packet, parent)
@@ -6516,7 +6912,7 @@ end
 txse_txseequities_seed_rake_v1_0.modify_rejected_presence_bits.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_seed_rake_v1_0.modify_rejected_presence_bits.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_seed_rake_v1_0.modify_rejected_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.modify_rejected_presence_bits.display(range, value, packet, parent)
   local element = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.modify_rejected_presence_bits, range, display)
 
@@ -6648,6 +7044,9 @@ txse_txseequities_seed_rake_v1_0.order_modified_bit_fields = {}
 -- Size: Order Modified Bit Fields
 txse_txseequities_seed_rake_v1_0.order_modified_bit_fields.size = 1
 
+-- Parse: Order Modified Bit Fields
+txse_txseequities_seed_rake_v1_0.order_modified_bit_fields.parse = TvbRange.le_uint
+
 -- Display: Order Modified Bit Fields
 txse_txseequities_seed_rake_v1_0.order_modified_bit_fields.display = function(range, value, packet, parent)
   local flags = {}
@@ -6677,7 +7076,7 @@ end
 txse_txseequities_seed_rake_v1_0.order_modified_bit_fields.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_seed_rake_v1_0.order_modified_bit_fields.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_seed_rake_v1_0.order_modified_bit_fields.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.order_modified_bit_fields.display(range, value, packet, parent)
   local element = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_modified_bit_fields, range, display)
 
@@ -6693,6 +7092,9 @@ txse_txseequities_seed_rake_v1_0.order_modified_presence_bits = {}
 
 -- Size: Order Modified Presence Bits
 txse_txseequities_seed_rake_v1_0.order_modified_presence_bits.size = 1
+
+-- Parse: Order Modified Presence Bits
+txse_txseequities_seed_rake_v1_0.order_modified_presence_bits.parse = TvbRange.le_uint
 
 -- Display: Order Modified Presence Bits
 txse_txseequities_seed_rake_v1_0.order_modified_presence_bits.display = function(range, value, packet, parent)
@@ -6734,7 +7136,7 @@ end
 txse_txseequities_seed_rake_v1_0.order_modified_presence_bits.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_seed_rake_v1_0.order_modified_presence_bits.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_seed_rake_v1_0.order_modified_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.order_modified_presence_bits.display(range, value, packet, parent)
   local element = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.order_modified_presence_bits, range, display)
 
@@ -6971,6 +7373,9 @@ txse_txseequities_seed_rake_v1_0.market_order_rejected_bit_fields = {}
 -- Size: Market Order Rejected Bit Fields
 txse_txseequities_seed_rake_v1_0.market_order_rejected_bit_fields.size = 2
 
+-- Parse: Market Order Rejected Bit Fields
+txse_txseequities_seed_rake_v1_0.market_order_rejected_bit_fields.parse = TvbRange.le_uint
+
 -- Display: Market Order Rejected Bit Fields
 txse_txseequities_seed_rake_v1_0.market_order_rejected_bit_fields.display = function(range, value, packet, parent)
   local flags = {}
@@ -7006,7 +7411,7 @@ end
 txse_txseequities_seed_rake_v1_0.market_order_rejected_bit_fields.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_seed_rake_v1_0.market_order_rejected_bit_fields.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_seed_rake_v1_0.market_order_rejected_bit_fields.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.market_order_rejected_bit_fields.display(range, value, packet, parent)
   local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_rejected_bit_fields, range, display)
 
@@ -7022,6 +7427,9 @@ txse_txseequities_seed_rake_v1_0.market_order_rejected_presence_bits = {}
 
 -- Size: Market Order Rejected Presence Bits
 txse_txseequities_seed_rake_v1_0.market_order_rejected_presence_bits.size = 2
+
+-- Parse: Market Order Rejected Presence Bits
+txse_txseequities_seed_rake_v1_0.market_order_rejected_presence_bits.parse = TvbRange.le_uint
 
 -- Display: Market Order Rejected Presence Bits
 txse_txseequities_seed_rake_v1_0.market_order_rejected_presence_bits.display = function(range, value, packet, parent)
@@ -7084,7 +7492,7 @@ end
 txse_txseequities_seed_rake_v1_0.market_order_rejected_presence_bits.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_seed_rake_v1_0.market_order_rejected_presence_bits.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_seed_rake_v1_0.market_order_rejected_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.market_order_rejected_presence_bits.display(range, value, packet, parent)
   local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_rejected_presence_bits, range, display)
 
@@ -7272,6 +7680,9 @@ txse_txseequities_seed_rake_v1_0.market_order_accepted_bit_fields = {}
 -- Size: Market Order Accepted Bit Fields
 txse_txseequities_seed_rake_v1_0.market_order_accepted_bit_fields.size = 2
 
+-- Parse: Market Order Accepted Bit Fields
+txse_txseequities_seed_rake_v1_0.market_order_accepted_bit_fields.parse = TvbRange.le_uint
+
 -- Display: Market Order Accepted Bit Fields
 txse_txseequities_seed_rake_v1_0.market_order_accepted_bit_fields.display = function(range, value, packet, parent)
   local flags = {}
@@ -7307,7 +7718,7 @@ end
 txse_txseequities_seed_rake_v1_0.market_order_accepted_bit_fields.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_seed_rake_v1_0.market_order_accepted_bit_fields.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_seed_rake_v1_0.market_order_accepted_bit_fields.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.market_order_accepted_bit_fields.display(range, value, packet, parent)
   local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_accepted_bit_fields, range, display)
 
@@ -7323,6 +7734,9 @@ txse_txseequities_seed_rake_v1_0.market_order_accepted_presence_bits = {}
 
 -- Size: Market Order Accepted Presence Bits
 txse_txseequities_seed_rake_v1_0.market_order_accepted_presence_bits.size = 2
+
+-- Parse: Market Order Accepted Presence Bits
+txse_txseequities_seed_rake_v1_0.market_order_accepted_presence_bits.parse = TvbRange.le_uint
 
 -- Display: Market Order Accepted Presence Bits
 txse_txseequities_seed_rake_v1_0.market_order_accepted_presence_bits.display = function(range, value, packet, parent)
@@ -7385,7 +7799,7 @@ end
 txse_txseequities_seed_rake_v1_0.market_order_accepted_presence_bits.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_seed_rake_v1_0.market_order_accepted_presence_bits.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_seed_rake_v1_0.market_order_accepted_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.market_order_accepted_presence_bits.display(range, value, packet, parent)
   local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_accepted_presence_bits, range, display)
 
@@ -7573,6 +7987,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_bit_fields = {}
 -- Size: Limit Order Rejected Bit Fields
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_bit_fields.size = 4
 
+-- Parse: Limit Order Rejected Bit Fields
+txse_txseequities_seed_rake_v1_0.limit_order_rejected_bit_fields.parse = TvbRange.le_uint
+
 -- Display: Limit Order Rejected Bit Fields
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_bit_fields.display = function(range, value, packet, parent)
   local flags = {}
@@ -7636,7 +8053,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_bit_fields.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_seed_rake_v1_0.limit_order_rejected_bit_fields.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_rejected_bit_fields.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_rejected_bit_fields.display(range, value, packet, parent)
   local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_bit_fields, range, display)
 
@@ -7652,6 +8069,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_rejected_presence_bits = {}
 
 -- Size: Limit Order Rejected Presence Bits
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_presence_bits.size = 4
+
+-- Parse: Limit Order Rejected Presence Bits
+txse_txseequities_seed_rake_v1_0.limit_order_rejected_presence_bits.parse = TvbRange.le_uint
 
 -- Display: Limit Order Rejected Presence Bits
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_presence_bits.display = function(range, value, packet, parent)
@@ -7763,7 +8183,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_rejected_presence_bits.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_seed_rake_v1_0.limit_order_rejected_presence_bits.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_rejected_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_rejected_presence_bits.display(range, value, packet, parent)
   local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_rejected_presence_bits, range, display)
 
@@ -8068,6 +8488,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_bit_fields = {}
 -- Size: Limit Order Accepted Bit Fields
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_bit_fields.size = 4
 
+-- Parse: Limit Order Accepted Bit Fields
+txse_txseequities_seed_rake_v1_0.limit_order_accepted_bit_fields.parse = TvbRange.le_uint
+
 -- Display: Limit Order Accepted Bit Fields
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_bit_fields.display = function(range, value, packet, parent)
   local flags = {}
@@ -8131,7 +8554,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_bit_fields.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_seed_rake_v1_0.limit_order_accepted_bit_fields.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_accepted_bit_fields.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_accepted_bit_fields.display(range, value, packet, parent)
   local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_bit_fields, range, display)
 
@@ -8147,6 +8570,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_accepted_presence_bits = {}
 
 -- Size: Limit Order Accepted Presence Bits
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_presence_bits.size = 4
+
+-- Parse: Limit Order Accepted Presence Bits
+txse_txseequities_seed_rake_v1_0.limit_order_accepted_presence_bits.parse = TvbRange.le_uint
 
 -- Display: Limit Order Accepted Presence Bits
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_presence_bits.display = function(range, value, packet, parent)
@@ -8272,7 +8698,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_accepted_presence_bits.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_seed_rake_v1_0.limit_order_accepted_presence_bits.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_accepted_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_accepted_presence_bits.display(range, value, packet, parent)
   local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_accepted_presence_bits, range, display)
 
@@ -8609,6 +9035,9 @@ txse_txseequities_seed_rake_v1_0.symbol_status_presence_bits = {}
 -- Size: Symbol Status Presence Bits
 txse_txseequities_seed_rake_v1_0.symbol_status_presence_bits.size = 1
 
+-- Parse: Symbol Status Presence Bits
+txse_txseequities_seed_rake_v1_0.symbol_status_presence_bits.parse = TvbRange.le_uint
+
 -- Display: Symbol Status Presence Bits
 txse_txseequities_seed_rake_v1_0.symbol_status_presence_bits.display = function(range, value, packet, parent)
   local flags = {}
@@ -8642,7 +9071,7 @@ end
 txse_txseequities_seed_rake_v1_0.symbol_status_presence_bits.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_seed_rake_v1_0.symbol_status_presence_bits.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_seed_rake_v1_0.symbol_status_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.symbol_status_presence_bits.display(range, value, packet, parent)
   local element = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.symbol_status_presence_bits, range, display)
 
@@ -8756,6 +9185,9 @@ txse_txseequities_seed_rake_v1_0.define_symbol_bit_fields = {}
 -- Size: Define Symbol Bit Fields
 txse_txseequities_seed_rake_v1_0.define_symbol_bit_fields.size = 1
 
+-- Parse: Define Symbol Bit Fields
+txse_txseequities_seed_rake_v1_0.define_symbol_bit_fields.parse = TvbRange.le_uint
+
 -- Display: Define Symbol Bit Fields
 txse_txseequities_seed_rake_v1_0.define_symbol_bit_fields.display = function(range, value, packet, parent)
   local flags = {}
@@ -8782,7 +9214,7 @@ end
 txse_txseequities_seed_rake_v1_0.define_symbol_bit_fields.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_seed_rake_v1_0.define_symbol_bit_fields.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_seed_rake_v1_0.define_symbol_bit_fields.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.define_symbol_bit_fields.display(range, value, packet, parent)
   local element = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.define_symbol_bit_fields, range, display)
 
@@ -8873,6 +9305,9 @@ txse_txseequities_seed_rake_v1_0.trading_session_status_presence_bits = {}
 -- Size: Trading Session Status Presence Bits
 txse_txseequities_seed_rake_v1_0.trading_session_status_presence_bits.size = 1
 
+-- Parse: Trading Session Status Presence Bits
+txse_txseequities_seed_rake_v1_0.trading_session_status_presence_bits.parse = TvbRange.le_uint
+
 -- Display: Trading Session Status Presence Bits
 txse_txseequities_seed_rake_v1_0.trading_session_status_presence_bits.display = function(range, value, packet, parent)
   local flags = {}
@@ -8906,7 +9341,7 @@ end
 txse_txseequities_seed_rake_v1_0.trading_session_status_presence_bits.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_seed_rake_v1_0.trading_session_status_presence_bits.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_seed_rake_v1_0.trading_session_status_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.trading_session_status_presence_bits.display(range, value, packet, parent)
   local element = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.trading_session_status_presence_bits, range, display)
 
@@ -9425,6 +9860,9 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_bit_fields = {}
 -- Size: Mass Cancel Bit Fields
 txse_txseequities_seed_rake_v1_0.mass_cancel_bit_fields.size = 1
 
+-- Parse: Mass Cancel Bit Fields
+txse_txseequities_seed_rake_v1_0.mass_cancel_bit_fields.parse = TvbRange.le_uint
+
 -- Display: Mass Cancel Bit Fields
 txse_txseequities_seed_rake_v1_0.mass_cancel_bit_fields.display = function(range, value, packet, parent)
   local flags = {}
@@ -9451,7 +9889,7 @@ end
 txse_txseequities_seed_rake_v1_0.mass_cancel_bit_fields.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_seed_rake_v1_0.mass_cancel_bit_fields.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_seed_rake_v1_0.mass_cancel_bit_fields.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_bit_fields.display(range, value, packet, parent)
   local element = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_bit_fields, range, display)
 
@@ -9467,6 +9905,9 @@ txse_txseequities_seed_rake_v1_0.mass_cancel_presence_bits = {}
 
 -- Size: Mass Cancel Presence Bits
 txse_txseequities_seed_rake_v1_0.mass_cancel_presence_bits.size = 1
+
+-- Parse: Mass Cancel Presence Bits
+txse_txseequities_seed_rake_v1_0.mass_cancel_presence_bits.parse = TvbRange.le_uint
 
 -- Display: Mass Cancel Presence Bits
 txse_txseequities_seed_rake_v1_0.mass_cancel_presence_bits.display = function(range, value, packet, parent)
@@ -9515,7 +9956,7 @@ end
 txse_txseequities_seed_rake_v1_0.mass_cancel_presence_bits.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_seed_rake_v1_0.mass_cancel_presence_bits.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_seed_rake_v1_0.mass_cancel_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.mass_cancel_presence_bits.display(range, value, packet, parent)
   local element = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.mass_cancel_presence_bits, range, display)
 
@@ -9656,6 +10097,9 @@ txse_txseequities_seed_rake_v1_0.replace_order_bit_fields = {}
 -- Size: Replace Order Bit Fields
 txse_txseequities_seed_rake_v1_0.replace_order_bit_fields.size = 2
 
+-- Parse: Replace Order Bit Fields
+txse_txseequities_seed_rake_v1_0.replace_order_bit_fields.parse = TvbRange.le_uint
+
 -- Display: Replace Order Bit Fields
 txse_txseequities_seed_rake_v1_0.replace_order_bit_fields.display = function(range, value, packet, parent)
   local flags = {}
@@ -9706,7 +10150,7 @@ end
 txse_txseequities_seed_rake_v1_0.replace_order_bit_fields.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_seed_rake_v1_0.replace_order_bit_fields.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_seed_rake_v1_0.replace_order_bit_fields.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.replace_order_bit_fields.display(range, value, packet, parent)
   local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.replace_order_bit_fields, range, display)
 
@@ -9722,6 +10166,9 @@ txse_txseequities_seed_rake_v1_0.replace_order_presence_bits = {}
 
 -- Size: Replace Order Presence Bits
 txse_txseequities_seed_rake_v1_0.replace_order_presence_bits.size = 2
+
+-- Parse: Replace Order Presence Bits
+txse_txseequities_seed_rake_v1_0.replace_order_presence_bits.parse = TvbRange.le_uint
 
 -- Display: Replace Order Presence Bits
 txse_txseequities_seed_rake_v1_0.replace_order_presence_bits.display = function(range, value, packet, parent)
@@ -9798,7 +10245,7 @@ end
 txse_txseequities_seed_rake_v1_0.replace_order_presence_bits.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_seed_rake_v1_0.replace_order_presence_bits.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_seed_rake_v1_0.replace_order_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.replace_order_presence_bits.display(range, value, packet, parent)
   local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.replace_order_presence_bits, range, display)
 
@@ -10003,6 +10450,9 @@ txse_txseequities_seed_rake_v1_0.modify_order_bit_fields = {}
 -- Size: Modify Order Bit Fields
 txse_txseequities_seed_rake_v1_0.modify_order_bit_fields.size = 1
 
+-- Parse: Modify Order Bit Fields
+txse_txseequities_seed_rake_v1_0.modify_order_bit_fields.parse = TvbRange.le_uint
+
 -- Display: Modify Order Bit Fields
 txse_txseequities_seed_rake_v1_0.modify_order_bit_fields.display = function(range, value, packet, parent)
   local flags = {}
@@ -10032,7 +10482,7 @@ end
 txse_txseequities_seed_rake_v1_0.modify_order_bit_fields.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_seed_rake_v1_0.modify_order_bit_fields.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_seed_rake_v1_0.modify_order_bit_fields.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.modify_order_bit_fields.display(range, value, packet, parent)
   local element = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.modify_order_bit_fields, range, display)
 
@@ -10048,6 +10498,9 @@ txse_txseequities_seed_rake_v1_0.modify_order_presence_bits = {}
 
 -- Size: Modify Order Presence Bits
 txse_txseequities_seed_rake_v1_0.modify_order_presence_bits.size = 1
+
+-- Parse: Modify Order Presence Bits
+txse_txseequities_seed_rake_v1_0.modify_order_presence_bits.parse = TvbRange.le_uint
 
 -- Display: Modify Order Presence Bits
 txse_txseequities_seed_rake_v1_0.modify_order_presence_bits.display = function(range, value, packet, parent)
@@ -10089,7 +10542,7 @@ end
 txse_txseequities_seed_rake_v1_0.modify_order_presence_bits.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_seed_rake_v1_0.modify_order_presence_bits.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_seed_rake_v1_0.modify_order_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.modify_order_presence_bits.display(range, value, packet, parent)
   local element = parent:add(omi_txse_txseequities_seed_rake_v1_0.fields.modify_order_presence_bits, range, display)
 
@@ -10251,6 +10704,9 @@ txse_txseequities_seed_rake_v1_0.market_order_bit_fields = {}
 -- Size: Market Order Bit Fields
 txse_txseequities_seed_rake_v1_0.market_order_bit_fields.size = 2
 
+-- Parse: Market Order Bit Fields
+txse_txseequities_seed_rake_v1_0.market_order_bit_fields.parse = TvbRange.le_uint
+
 -- Display: Market Order Bit Fields
 txse_txseequities_seed_rake_v1_0.market_order_bit_fields.display = function(range, value, packet, parent)
   local flags = {}
@@ -10286,7 +10742,7 @@ end
 txse_txseequities_seed_rake_v1_0.market_order_bit_fields.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_seed_rake_v1_0.market_order_bit_fields.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_seed_rake_v1_0.market_order_bit_fields.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.market_order_bit_fields.display(range, value, packet, parent)
   local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_bit_fields, range, display)
 
@@ -10302,6 +10758,9 @@ txse_txseequities_seed_rake_v1_0.market_order_presence_bits = {}
 
 -- Size: Market Order Presence Bits
 txse_txseequities_seed_rake_v1_0.market_order_presence_bits.size = 2
+
+-- Parse: Market Order Presence Bits
+txse_txseequities_seed_rake_v1_0.market_order_presence_bits.parse = TvbRange.le_uint
 
 -- Display: Market Order Presence Bits
 txse_txseequities_seed_rake_v1_0.market_order_presence_bits.display = function(range, value, packet, parent)
@@ -10364,7 +10823,7 @@ end
 txse_txseequities_seed_rake_v1_0.market_order_presence_bits.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_seed_rake_v1_0.market_order_presence_bits.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_seed_rake_v1_0.market_order_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.market_order_presence_bits.display(range, value, packet, parent)
   local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.market_order_presence_bits, range, display)
 
@@ -10542,6 +11001,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_bit_fields = {}
 -- Size: Limit Order Bit Fields
 txse_txseequities_seed_rake_v1_0.limit_order_bit_fields.size = 4
 
+-- Parse: Limit Order Bit Fields
+txse_txseequities_seed_rake_v1_0.limit_order_bit_fields.parse = TvbRange.le_uint
+
 -- Display: Limit Order Bit Fields
 txse_txseequities_seed_rake_v1_0.limit_order_bit_fields.display = function(range, value, packet, parent)
   local flags = {}
@@ -10605,7 +11067,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_bit_fields.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_seed_rake_v1_0.limit_order_bit_fields.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_bit_fields.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_bit_fields.display(range, value, packet, parent)
   local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_bit_fields, range, display)
 
@@ -10621,6 +11083,9 @@ txse_txseequities_seed_rake_v1_0.limit_order_presence_bits = {}
 
 -- Size: Limit Order Presence Bits
 txse_txseequities_seed_rake_v1_0.limit_order_presence_bits.size = 4
+
+-- Parse: Limit Order Presence Bits
+txse_txseequities_seed_rake_v1_0.limit_order_presence_bits.parse = TvbRange.le_uint
 
 -- Display: Limit Order Presence Bits
 txse_txseequities_seed_rake_v1_0.limit_order_presence_bits.display = function(range, value, packet, parent)
@@ -10732,7 +11197,7 @@ end
 txse_txseequities_seed_rake_v1_0.limit_order_presence_bits.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_seed_rake_v1_0.limit_order_presence_bits.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_seed_rake_v1_0.limit_order_presence_bits.parse(range)
   local display = txse_txseequities_seed_rake_v1_0.limit_order_presence_bits.display(range, value, packet, parent)
   local element = parent:add_le(omi_txse_txseequities_seed_rake_v1_0.fields.limit_order_presence_bits, range, display)
 

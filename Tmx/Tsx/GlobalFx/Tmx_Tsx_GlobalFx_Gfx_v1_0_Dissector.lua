@@ -128,6 +128,9 @@ tmx_tsx_globalfx_gfx_v1_0.bid_price_exponent = {}
 -- Size: Bid Price Exponent
 tmx_tsx_globalfx_gfx_v1_0.bid_price_exponent.size = 1
 
+-- Parse: Bid Price Exponent
+tmx_tsx_globalfx_gfx_v1_0.bid_price_exponent.parse = TvbRange.int
+
 -- Display: Bid Price Exponent
 tmx_tsx_globalfx_gfx_v1_0.bid_price_exponent.display = function(value)
   return "Bid Price Exponent: "..value
@@ -137,7 +140,7 @@ end
 tmx_tsx_globalfx_gfx_v1_0.bid_price_exponent.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_globalfx_gfx_v1_0.bid_price_exponent.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = tmx_tsx_globalfx_gfx_v1_0.bid_price_exponent.parse(range)
   local display = tmx_tsx_globalfx_gfx_v1_0.bid_price_exponent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.bid_price_exponent, range, value, display)
@@ -151,6 +154,9 @@ tmx_tsx_globalfx_gfx_v1_0.bid_price_mantissa = {}
 -- Size: Bid Price Mantissa
 tmx_tsx_globalfx_gfx_v1_0.bid_price_mantissa.size = 4
 
+-- Parse: Bid Price Mantissa
+tmx_tsx_globalfx_gfx_v1_0.bid_price_mantissa.parse = TvbRange.int
+
 -- Display: Bid Price Mantissa
 tmx_tsx_globalfx_gfx_v1_0.bid_price_mantissa.display = function(value)
   return "Bid Price Mantissa: "..value
@@ -160,7 +166,7 @@ end
 tmx_tsx_globalfx_gfx_v1_0.bid_price_mantissa.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_globalfx_gfx_v1_0.bid_price_mantissa.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = tmx_tsx_globalfx_gfx_v1_0.bid_price_mantissa.parse(range)
   local display = tmx_tsx_globalfx_gfx_v1_0.bid_price_mantissa.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.bid_price_mantissa, range, value, display)
@@ -274,6 +280,9 @@ tmx_tsx_globalfx_gfx_v1_0.msg_type = {}
 -- Size: Msg Type
 tmx_tsx_globalfx_gfx_v1_0.msg_type.size = 1
 
+-- Parse: Msg Type
+tmx_tsx_globalfx_gfx_v1_0.msg_type.parse = TvbRange.string
+
 -- Display: Msg Type
 tmx_tsx_globalfx_gfx_v1_0.msg_type.display = function(value)
   return "Msg Type: "..value
@@ -283,7 +292,7 @@ end
 tmx_tsx_globalfx_gfx_v1_0.msg_type.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_globalfx_gfx_v1_0.msg_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsx_globalfx_gfx_v1_0.msg_type.parse(range)
   local display = tmx_tsx_globalfx_gfx_v1_0.msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.msg_type, range, value, display)
@@ -297,6 +306,9 @@ tmx_tsx_globalfx_gfx_v1_0.number_of_tiers = {}
 -- Size: Number Of Tiers
 tmx_tsx_globalfx_gfx_v1_0.number_of_tiers.size = 1
 
+-- Parse: Number Of Tiers
+tmx_tsx_globalfx_gfx_v1_0.number_of_tiers.parse = TvbRange.uint
+
 -- Display: Number Of Tiers
 tmx_tsx_globalfx_gfx_v1_0.number_of_tiers.display = function(value)
   return "Number Of Tiers: "..value
@@ -306,7 +318,7 @@ end
 tmx_tsx_globalfx_gfx_v1_0.number_of_tiers.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_globalfx_gfx_v1_0.number_of_tiers.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tmx_tsx_globalfx_gfx_v1_0.number_of_tiers.parse(range)
   local display = tmx_tsx_globalfx_gfx_v1_0.number_of_tiers.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.number_of_tiers, range, value, display)
@@ -320,6 +332,9 @@ tmx_tsx_globalfx_gfx_v1_0.offer_price_exponent = {}
 -- Size: Offer Price Exponent
 tmx_tsx_globalfx_gfx_v1_0.offer_price_exponent.size = 1
 
+-- Parse: Offer Price Exponent
+tmx_tsx_globalfx_gfx_v1_0.offer_price_exponent.parse = TvbRange.int
+
 -- Display: Offer Price Exponent
 tmx_tsx_globalfx_gfx_v1_0.offer_price_exponent.display = function(value)
   return "Offer Price Exponent: "..value
@@ -329,7 +344,7 @@ end
 tmx_tsx_globalfx_gfx_v1_0.offer_price_exponent.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_globalfx_gfx_v1_0.offer_price_exponent.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = tmx_tsx_globalfx_gfx_v1_0.offer_price_exponent.parse(range)
   local display = tmx_tsx_globalfx_gfx_v1_0.offer_price_exponent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.offer_price_exponent, range, value, display)
@@ -343,6 +358,9 @@ tmx_tsx_globalfx_gfx_v1_0.offer_price_mantissa = {}
 -- Size: Offer Price Mantissa
 tmx_tsx_globalfx_gfx_v1_0.offer_price_mantissa.size = 4
 
+-- Parse: Offer Price Mantissa
+tmx_tsx_globalfx_gfx_v1_0.offer_price_mantissa.parse = TvbRange.int
+
 -- Display: Offer Price Mantissa
 tmx_tsx_globalfx_gfx_v1_0.offer_price_mantissa.display = function(value)
   return "Offer Price Mantissa: "..value
@@ -352,7 +370,7 @@ end
 tmx_tsx_globalfx_gfx_v1_0.offer_price_mantissa.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_globalfx_gfx_v1_0.offer_price_mantissa.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = tmx_tsx_globalfx_gfx_v1_0.offer_price_mantissa.parse(range)
   local display = tmx_tsx_globalfx_gfx_v1_0.offer_price_mantissa.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.offer_price_mantissa, range, value, display)
@@ -365,6 +383,9 @@ tmx_tsx_globalfx_gfx_v1_0.price_terms = {}
 
 -- Size: Price Terms
 tmx_tsx_globalfx_gfx_v1_0.price_terms.size = 1
+
+-- Parse: Price Terms
+tmx_tsx_globalfx_gfx_v1_0.price_terms.parse = TvbRange.string
 
 -- Display: Price Terms
 tmx_tsx_globalfx_gfx_v1_0.price_terms.labels = {
@@ -380,7 +401,7 @@ end
 tmx_tsx_globalfx_gfx_v1_0.price_terms.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_globalfx_gfx_v1_0.price_terms.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsx_globalfx_gfx_v1_0.price_terms.parse(range)
   local display = tmx_tsx_globalfx_gfx_v1_0.price_terms.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.price_terms, range, value, display)
@@ -394,6 +415,9 @@ tmx_tsx_globalfx_gfx_v1_0.sequence_number = {}
 -- Size: Sequence Number
 tmx_tsx_globalfx_gfx_v1_0.sequence_number.size = 4
 
+-- Parse: Sequence Number
+tmx_tsx_globalfx_gfx_v1_0.sequence_number.parse = TvbRange.uint
+
 -- Display: Sequence Number
 tmx_tsx_globalfx_gfx_v1_0.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -403,7 +427,7 @@ end
 tmx_tsx_globalfx_gfx_v1_0.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_globalfx_gfx_v1_0.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tmx_tsx_globalfx_gfx_v1_0.sequence_number.parse(range)
   local display = tmx_tsx_globalfx_gfx_v1_0.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.sequence_number, range, value, display)
@@ -417,6 +441,9 @@ tmx_tsx_globalfx_gfx_v1_0.stream_id = {}
 -- Size: Stream Id
 tmx_tsx_globalfx_gfx_v1_0.stream_id.size = 8
 
+-- Parse: Stream Id
+tmx_tsx_globalfx_gfx_v1_0.stream_id.parse = TvbRange.uint64
+
 -- Display: Stream Id
 tmx_tsx_globalfx_gfx_v1_0.stream_id.display = function(value)
   return "Stream Id: "..value
@@ -426,7 +453,7 @@ end
 tmx_tsx_globalfx_gfx_v1_0.stream_id.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_globalfx_gfx_v1_0.stream_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = tmx_tsx_globalfx_gfx_v1_0.stream_id.parse(range)
   local display = tmx_tsx_globalfx_gfx_v1_0.stream_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.stream_id, range, value, display)
@@ -440,6 +467,9 @@ tmx_tsx_globalfx_gfx_v1_0.tier_size = {}
 -- Size: Tier Size
 tmx_tsx_globalfx_gfx_v1_0.tier_size.size = 4
 
+-- Parse: Tier Size
+tmx_tsx_globalfx_gfx_v1_0.tier_size.parse = TvbRange.uint
+
 -- Display: Tier Size
 tmx_tsx_globalfx_gfx_v1_0.tier_size.display = function(value)
   return "Tier Size: "..value
@@ -449,7 +479,7 @@ end
 tmx_tsx_globalfx_gfx_v1_0.tier_size.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_globalfx_gfx_v1_0.tier_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tmx_tsx_globalfx_gfx_v1_0.tier_size.parse(range)
   local display = tmx_tsx_globalfx_gfx_v1_0.tier_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.tier_size, range, value, display)
@@ -462,6 +492,9 @@ tmx_tsx_globalfx_gfx_v1_0.tier_status = {}
 
 -- Size: Tier Status
 tmx_tsx_globalfx_gfx_v1_0.tier_status.size = 1
+
+-- Parse: Tier Status
+tmx_tsx_globalfx_gfx_v1_0.tier_status.parse = TvbRange.string
 
 -- Display: Tier Status
 tmx_tsx_globalfx_gfx_v1_0.tier_status.labels = {
@@ -477,7 +510,7 @@ end
 tmx_tsx_globalfx_gfx_v1_0.tier_status.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_globalfx_gfx_v1_0.tier_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsx_globalfx_gfx_v1_0.tier_status.parse(range)
   local display = tmx_tsx_globalfx_gfx_v1_0.tier_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.tier_status, range, value, display)
@@ -491,11 +524,14 @@ tmx_tsx_globalfx_gfx_v1_0.timestamp = {}
 -- Size: Timestamp
 tmx_tsx_globalfx_gfx_v1_0.timestamp.size = 8
 
+-- Parse: Timestamp
+tmx_tsx_globalfx_gfx_v1_0.timestamp.parse = TvbRange.uint64
+
 -- Dissect: Timestamp
 tmx_tsx_globalfx_gfx_v1_0.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_globalfx_gfx_v1_0.timestamp.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = tmx_tsx_globalfx_gfx_v1_0.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_tmx_tsx_globalfx_gfx_v1_0.fields.timestamp
@@ -514,6 +550,9 @@ tmx_tsx_globalfx_gfx_v1_0.unused_1 = {}
 -- Size: Unused 1
 tmx_tsx_globalfx_gfx_v1_0.unused_1.size = 1
 
+-- Parse: Unused 1
+tmx_tsx_globalfx_gfx_v1_0.unused_1.parse = TvbRange.bytes
+
 -- Display: Unused 1
 tmx_tsx_globalfx_gfx_v1_0.unused_1.display = function(value)
   return "Unused 1: "..value
@@ -523,7 +562,7 @@ end
 tmx_tsx_globalfx_gfx_v1_0.unused_1.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_globalfx_gfx_v1_0.unused_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = tmx_tsx_globalfx_gfx_v1_0.unused_1.parse(range):tohex(false, " ")
   local display = tmx_tsx_globalfx_gfx_v1_0.unused_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.unused_1, range, range:raw(), display)
@@ -537,6 +576,9 @@ tmx_tsx_globalfx_gfx_v1_0.unused_2 = {}
 -- Size: Unused 2
 tmx_tsx_globalfx_gfx_v1_0.unused_2.size = 1
 
+-- Parse: Unused 2
+tmx_tsx_globalfx_gfx_v1_0.unused_2.parse = TvbRange.bytes
+
 -- Display: Unused 2
 tmx_tsx_globalfx_gfx_v1_0.unused_2.display = function(value)
   return "Unused 2: "..value
@@ -546,7 +588,7 @@ end
 tmx_tsx_globalfx_gfx_v1_0.unused_2.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_globalfx_gfx_v1_0.unused_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = tmx_tsx_globalfx_gfx_v1_0.unused_2.parse(range):tohex(false, " ")
   local display = tmx_tsx_globalfx_gfx_v1_0.unused_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.unused_2, range, range:raw(), display)
@@ -560,6 +602,9 @@ tmx_tsx_globalfx_gfx_v1_0.valid_for_seconds = {}
 -- Size: Valid For Seconds
 tmx_tsx_globalfx_gfx_v1_0.valid_for_seconds.size = 2
 
+-- Parse: Valid For Seconds
+tmx_tsx_globalfx_gfx_v1_0.valid_for_seconds.parse = TvbRange.uint
+
 -- Display: Valid For Seconds
 tmx_tsx_globalfx_gfx_v1_0.valid_for_seconds.display = function(value)
   return "Valid For Seconds: "..value
@@ -569,7 +614,7 @@ end
 tmx_tsx_globalfx_gfx_v1_0.valid_for_seconds.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_globalfx_gfx_v1_0.valid_for_seconds.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tmx_tsx_globalfx_gfx_v1_0.valid_for_seconds.parse(range)
   local display = tmx_tsx_globalfx_gfx_v1_0.valid_for_seconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_globalfx_gfx_v1_0.fields.valid_for_seconds, range, value, display)

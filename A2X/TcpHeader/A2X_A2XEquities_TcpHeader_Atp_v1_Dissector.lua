@@ -29,9 +29,9 @@ omi_a2x_a2xequities_tcpheader_atp_v1.fields.packet = ProtoField.new("Packet", "a
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_a2x_a2xequities_tcpheader_atp_v1.experts.undecoded = ProtoExpert.new("omi.a2x.a2xequities.tcpheader.atp.v1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_a2x_a2xequities_tcpheader_atp_v1.experts.trailing_bytes = ProtoExpert.new("omi.a2x.a2xequities.tcpheader.atp.v1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_a2x_a2xequities_tcpheader_atp_v1.experts.length_too_small = ProtoExpert.new("omi.a2x.a2xequities.tcpheader.atp.v1.lengthtoosmall", "Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_a2x_a2xequities_tcpheader_atp_v1.experts.undecoded = ProtoExpert.new("a2x.a2xequities.tcpheader.atp.v1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_a2x_a2xequities_tcpheader_atp_v1.experts.trailing_bytes = ProtoExpert.new("a2x.a2xequities.tcpheader.atp.v1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_a2x_a2xequities_tcpheader_atp_v1.experts.length_too_small = ProtoExpert.new("a2x.a2xequities.tcpheader.atp.v1.lengthtoosmall", "Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -83,6 +83,9 @@ a2x_a2xequities_tcpheader_atp_v1.length = {}
 -- Size: Length
 a2x_a2xequities_tcpheader_atp_v1.length.size = 2
 
+-- Parse: Length
+a2x_a2xequities_tcpheader_atp_v1.length.parse = TvbRange.le_uint
+
 -- Display: Length
 a2x_a2xequities_tcpheader_atp_v1.length.display = function(value)
   return "Length: "..value
@@ -92,7 +95,7 @@ end
 a2x_a2xequities_tcpheader_atp_v1.length.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tcpheader_atp_v1.length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_tcpheader_atp_v1.length.parse(range)
   local display = a2x_a2xequities_tcpheader_atp_v1.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tcpheader_atp_v1.fields.length, range, value, display)
@@ -106,6 +109,9 @@ a2x_a2xequities_tcpheader_atp_v1.msg_seq_no = {}
 -- Size: Msg Seq No
 a2x_a2xequities_tcpheader_atp_v1.msg_seq_no.size = 4
 
+-- Parse: Msg Seq No
+a2x_a2xequities_tcpheader_atp_v1.msg_seq_no.parse = TvbRange.le_uint
+
 -- Display: Msg Seq No
 a2x_a2xequities_tcpheader_atp_v1.msg_seq_no.display = function(value)
   return "Msg Seq No: "..value
@@ -115,7 +121,7 @@ end
 a2x_a2xequities_tcpheader_atp_v1.msg_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tcpheader_atp_v1.msg_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_tcpheader_atp_v1.msg_seq_no.parse(range)
   local display = a2x_a2xequities_tcpheader_atp_v1.msg_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tcpheader_atp_v1.fields.msg_seq_no, range, value, display)
@@ -129,6 +135,9 @@ a2x_a2xequities_tcpheader_atp_v1.msg_type = {}
 -- Size: Msg Type
 a2x_a2xequities_tcpheader_atp_v1.msg_type.size = 1
 
+-- Parse: Msg Type
+a2x_a2xequities_tcpheader_atp_v1.msg_type.parse = TvbRange.uint
+
 -- Display: Msg Type
 a2x_a2xequities_tcpheader_atp_v1.msg_type.display = function(value)
   return "Msg Type: "..value
@@ -138,7 +147,7 @@ end
 a2x_a2xequities_tcpheader_atp_v1.msg_type.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tcpheader_atp_v1.msg_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = a2x_a2xequities_tcpheader_atp_v1.msg_type.parse(range)
   local display = a2x_a2xequities_tcpheader_atp_v1.msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tcpheader_atp_v1.fields.msg_type, range, value, display)

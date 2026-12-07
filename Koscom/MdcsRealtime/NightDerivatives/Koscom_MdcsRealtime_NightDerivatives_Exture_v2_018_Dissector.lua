@@ -293,7 +293,7 @@ omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.ten_levels_index =
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.experts.not_a_number = ProtoExpert.new("omi.koscom.mdcsrealtime.nightderivatives.exture.v2.018.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.experts.not_a_number = ProtoExpert.new("koscom.mdcsrealtime.nightderivatives.exture.v2.018.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Koscom MdcsRealtime NightDerivatives Exture 2.018 Formatting
@@ -723,6 +723,9 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.allocation_type_code = {}
 -- Size: Allocation Type Code
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.allocation_type_code.size = 1
 
+-- Parse: Allocation Type Code
+koscom_mdcsrealtime_nightderivatives_exture_v2_018.allocation_type_code.parse = TvbRange.string
+
 -- Display: Allocation Type Code
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.allocation_type_code.display = function(value)
   return "Allocation Type Code: "..value
@@ -732,7 +735,7 @@ end
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.allocation_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.allocation_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_nightderivatives_exture_v2_018.allocation_type_code.parse(range, koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.allocation_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.allocation_type_code, range, value, display)
@@ -1096,6 +1099,9 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.atm_type_code = {}
 -- Size: Atm Type Code
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.atm_type_code.size = 1
 
+-- Parse: Atm Type Code
+koscom_mdcsrealtime_nightderivatives_exture_v2_018.atm_type_code.parse = TvbRange.string
+
 -- Display: Atm Type Code
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.atm_type_code.display = function(value)
   return "Atm Type Code: "..value
@@ -1105,7 +1111,7 @@ end
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.atm_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.atm_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_nightderivatives_exture_v2_018.atm_type_code.parse(range, koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.atm_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.atm_type_code, range, value, display)
@@ -1184,6 +1190,9 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.base_price_adjustment_type_co
 -- Size: Base Price Adjustment Type Code
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.base_price_adjustment_type_code.size = 1
 
+-- Parse: Base Price Adjustment Type Code
+koscom_mdcsrealtime_nightderivatives_exture_v2_018.base_price_adjustment_type_code.parse = TvbRange.string
+
 -- Display: Base Price Adjustment Type Code
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.base_price_adjustment_type_code.display = function(value)
   return "Base Price Adjustment Type Code: "..value
@@ -1193,7 +1202,7 @@ end
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.base_price_adjustment_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.base_price_adjustment_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_nightderivatives_exture_v2_018.base_price_adjustment_type_code.parse(range, koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.base_price_adjustment_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.base_price_adjustment_type_code, range, value, display)
@@ -1207,6 +1216,9 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.base_price_for_trading_type_c
 -- Size: Base Price For Trading Type Code
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.base_price_for_trading_type_code.size = 1
 
+-- Parse: Base Price For Trading Type Code
+koscom_mdcsrealtime_nightderivatives_exture_v2_018.base_price_for_trading_type_code.parse = TvbRange.string
+
 -- Display: Base Price For Trading Type Code
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.base_price_for_trading_type_code.display = function(value)
   return "Base Price For Trading Type Code: "..value
@@ -1216,7 +1228,7 @@ end
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.base_price_for_trading_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.base_price_for_trading_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_nightderivatives_exture_v2_018.base_price_for_trading_type_code.parse(range, koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.base_price_for_trading_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.base_price_for_trading_type_code, range, value, display)
@@ -1739,6 +1751,9 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.bis_announcement_time = {}
 -- Size: Bis Announcement Time
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.bis_announcement_time.size = 6
 
+-- Parse: Bis Announcement Time
+koscom_mdcsrealtime_nightderivatives_exture_v2_018.bis_announcement_time.parse = TvbRange.string
+
 -- Display: Bis Announcement Time
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.bis_announcement_time.display = function(value)
   if #value < 6 then
@@ -1752,7 +1767,7 @@ end
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.bis_announcement_time.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.bis_announcement_time.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_nightderivatives_exture_v2_018.bis_announcement_time.parse(range, koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.bis_announcement_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.bis_announcement_time, range, value, display)
@@ -1765,6 +1780,9 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.bis_time_of_inputting_yield_r
 
 -- Size: Bis Time Of Inputting Yield Rate
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.bis_time_of_inputting_yield_rate.size = 4
+
+-- Parse: Bis Time Of Inputting Yield Rate
+koscom_mdcsrealtime_nightderivatives_exture_v2_018.bis_time_of_inputting_yield_rate.parse = TvbRange.string
 
 -- Display: Bis Time Of Inputting Yield Rate
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.bis_time_of_inputting_yield_rate.display = function(value)
@@ -1786,7 +1804,7 @@ end
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.bis_time_of_inputting_yield_rate.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.bis_time_of_inputting_yield_rate.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_nightderivatives_exture_v2_018.bis_time_of_inputting_yield_rate.parse(range, koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.bis_time_of_inputting_yield_rate.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.bis_time_of_inputting_yield_rate, range, value, display)
@@ -1845,6 +1863,9 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.block_trading_type_code = {}
 -- Size: Block Trading Type Code
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.block_trading_type_code.size = 1
 
+-- Parse: Block Trading Type Code
+koscom_mdcsrealtime_nightderivatives_exture_v2_018.block_trading_type_code.parse = TvbRange.string
+
 -- Display: Block Trading Type Code
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.block_trading_type_code.display = function(value)
   return "Block Trading Type Code: "..value
@@ -1854,7 +1875,7 @@ end
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.block_trading_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.block_trading_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_nightderivatives_exture_v2_018.block_trading_type_code.parse(range, koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.block_trading_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.block_trading_type_code, range, value, display)
@@ -2029,6 +2050,9 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.calculation_time_activities =
 -- Size: Calculation Time Activities
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.calculation_time_activities.size = 6
 
+-- Parse: Calculation Time Activities
+koscom_mdcsrealtime_nightderivatives_exture_v2_018.calculation_time_activities.parse = TvbRange.string
+
 -- Display: Calculation Time Activities
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.calculation_time_activities.display = function(value)
   if #value < 6 then
@@ -2042,7 +2066,7 @@ end
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.calculation_time_activities.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.calculation_time_activities.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_nightderivatives_exture_v2_018.calculation_time_activities.parse(range, koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.calculation_time_activities.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.calculation_time_activities, range, value, display)
@@ -2319,6 +2343,9 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.current_time_1_minute_interva
 -- Size: Current Time 1 Minute Interval
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.current_time_1_minute_interval.size = 4
 
+-- Parse: Current Time 1 Minute Interval
+koscom_mdcsrealtime_nightderivatives_exture_v2_018.current_time_1_minute_interval.parse = TvbRange.string
+
 -- Display: Current Time 1 Minute Interval
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.current_time_1_minute_interval.display = function(value)
   if #value < 4 then
@@ -2339,7 +2366,7 @@ end
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.current_time_1_minute_interval.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.current_time_1_minute_interval.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_nightderivatives_exture_v2_018.current_time_1_minute_interval.parse(range, koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.current_time_1_minute_interval.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.current_time_1_minute_interval, range, value, display)
@@ -2471,6 +2498,9 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.direction_of_price_limit_expa
 -- Size: Direction Of Price Limit Expansion Type Code
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.direction_of_price_limit_expansion_type_code.size = 1
 
+-- Parse: Direction Of Price Limit Expansion Type Code
+koscom_mdcsrealtime_nightderivatives_exture_v2_018.direction_of_price_limit_expansion_type_code.parse = TvbRange.string
+
 -- Display: Direction Of Price Limit Expansion Type Code
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.direction_of_price_limit_expansion_type_code.display = function(value)
   return "Direction Of Price Limit Expansion Type Code: "..value
@@ -2480,7 +2510,7 @@ end
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.direction_of_price_limit_expansion_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.direction_of_price_limit_expansion_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_nightderivatives_exture_v2_018.direction_of_price_limit_expansion_type_code.parse(range, koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.direction_of_price_limit_expansion_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.direction_of_price_limit_expansion_type_code, range, value, display)
@@ -2683,6 +2713,9 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.dynamic_price_limit_type_code
 -- Size: Dynamic Price Limit Type Code
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.dynamic_price_limit_type_code.size = 1
 
+-- Parse: Dynamic Price Limit Type Code
+koscom_mdcsrealtime_nightderivatives_exture_v2_018.dynamic_price_limit_type_code.parse = TvbRange.string
+
 -- Display: Dynamic Price Limit Type Code
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.dynamic_price_limit_type_code.display = function(value)
   return "Dynamic Price Limit Type Code: "..value
@@ -2692,7 +2725,7 @@ end
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.dynamic_price_limit_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.dynamic_price_limit_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_nightderivatives_exture_v2_018.dynamic_price_limit_type_code.parse(range, koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.dynamic_price_limit_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.dynamic_price_limit_type_code, range, value, display)
@@ -2706,6 +2739,9 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.efp_trading_item = {}
 -- Size: Efp Trading Item
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.efp_trading_item.size = 1
 
+-- Parse: Efp Trading Item
+koscom_mdcsrealtime_nightderivatives_exture_v2_018.efp_trading_item.parse = TvbRange.string
+
 -- Display: Efp Trading Item
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.efp_trading_item.display = function(value)
   return "Efp Trading Item: "..value
@@ -2715,7 +2751,7 @@ end
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.efp_trading_item.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.efp_trading_item.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_nightderivatives_exture_v2_018.efp_trading_item.parse(range, koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.efp_trading_item.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.efp_trading_item, range, value, display)
@@ -2812,6 +2848,9 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.end_keyword = {}
 -- Size: End Keyword
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.end_keyword.size = 1
 
+-- Parse: End Keyword
+koscom_mdcsrealtime_nightderivatives_exture_v2_018.end_keyword.parse = TvbRange.uint
+
 -- Display: End Keyword
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.end_keyword.labels = {
   [255] = "End Keyword: End Of Message (255)",
@@ -2825,7 +2864,7 @@ end
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.end_keyword.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.end_keyword.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = koscom_mdcsrealtime_nightderivatives_exture_v2_018.end_keyword.parse(range)
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.end_keyword.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.end_keyword, range, value, display)
@@ -3168,6 +3207,9 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.final_ask_bid_type_code = {}
 -- Size: Final Ask Bid Type Code
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.final_ask_bid_type_code.size = 1
 
+-- Parse: Final Ask Bid Type Code
+koscom_mdcsrealtime_nightderivatives_exture_v2_018.final_ask_bid_type_code.parse = TvbRange.string
+
 -- Display: Final Ask Bid Type Code
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.final_ask_bid_type_code.display = function(value)
   if value == " " then
@@ -3190,7 +3232,7 @@ end
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.final_ask_bid_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.final_ask_bid_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_nightderivatives_exture_v2_018.final_ask_bid_type_code.parse(range, koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.final_ask_bid_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.final_ask_bid_type_code, range, value, display)
@@ -3242,6 +3284,9 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.flex_trading_item = {}
 -- Size: Flex Trading Item
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.flex_trading_item.size = 1
 
+-- Parse: Flex Trading Item
+koscom_mdcsrealtime_nightderivatives_exture_v2_018.flex_trading_item.parse = TvbRange.string
+
 -- Display: Flex Trading Item
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.flex_trading_item.display = function(value)
   return "Flex Trading Item: "..value
@@ -3251,7 +3296,7 @@ end
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.flex_trading_item.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.flex_trading_item.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_nightderivatives_exture_v2_018.flex_trading_item.parse(range, koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.flex_trading_item.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.flex_trading_item, range, value, display)
@@ -3341,6 +3386,9 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.futures_options_type_code = {
 -- Size: Futures Options Type Code
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.futures_options_type_code.size = 1
 
+-- Parse: Futures Options Type Code
+koscom_mdcsrealtime_nightderivatives_exture_v2_018.futures_options_type_code.parse = TvbRange.string
+
 -- Display: Futures Options Type Code
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.futures_options_type_code.display = function(value)
   return "Futures Options Type Code: "..value
@@ -3350,7 +3398,7 @@ end
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.futures_options_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.futures_options_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_nightderivatives_exture_v2_018.futures_options_type_code.parse(range, koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.futures_options_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.futures_options_type_code, range, value, display)
@@ -3530,6 +3578,9 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.implied_volatility_type_code 
 -- Size: Implied Volatility Type Code
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.implied_volatility_type_code.size = 1
 
+-- Parse: Implied Volatility Type Code
+koscom_mdcsrealtime_nightderivatives_exture_v2_018.implied_volatility_type_code.parse = TvbRange.string
+
 -- Display: Implied Volatility Type Code
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.implied_volatility_type_code.display = function(value)
   return "Implied Volatility Type Code: "..value
@@ -3539,7 +3590,7 @@ end
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.implied_volatility_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.implied_volatility_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_nightderivatives_exture_v2_018.implied_volatility_type_code.parse(range, koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.implied_volatility_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.implied_volatility_type_code, range, value, display)
@@ -3874,6 +3925,9 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.last_settlement_price_type_co
 -- Size: Last Settlement Price Type Code
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.last_settlement_price_type_code.size = 1
 
+-- Parse: Last Settlement Price Type Code
+koscom_mdcsrealtime_nightderivatives_exture_v2_018.last_settlement_price_type_code.parse = TvbRange.string
+
 -- Display: Last Settlement Price Type Code
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.last_settlement_price_type_code.display = function(value)
   return "Last Settlement Price Type Code: "..value
@@ -3883,7 +3937,7 @@ end
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.last_settlement_price_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.last_settlement_price_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_nightderivatives_exture_v2_018.last_settlement_price_type_code.parse(range, koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.last_settlement_price_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.last_settlement_price_type_code, range, value, display)
@@ -3924,6 +3978,9 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.last_trading_day = {}
 -- Size: Last Trading Day
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.last_trading_day.size = 1
 
+-- Parse: Last Trading Day
+koscom_mdcsrealtime_nightderivatives_exture_v2_018.last_trading_day.parse = TvbRange.string
+
 -- Display: Last Trading Day
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.last_trading_day.display = function(value)
   return "Last Trading Day: "..value
@@ -3933,7 +3990,7 @@ end
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.last_trading_day.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.last_trading_day.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_nightderivatives_exture_v2_018.last_trading_day.parse(range, koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.last_trading_day.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.last_trading_day, range, value, display)
@@ -3985,6 +4042,9 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.limitation_of_dynamic_price =
 -- Size: Limitation Of Dynamic Price
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.limitation_of_dynamic_price.size = 1
 
+-- Parse: Limitation Of Dynamic Price
+koscom_mdcsrealtime_nightderivatives_exture_v2_018.limitation_of_dynamic_price.parse = TvbRange.string
+
 -- Display: Limitation Of Dynamic Price
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.limitation_of_dynamic_price.display = function(value)
   return "Limitation Of Dynamic Price: "..value
@@ -3994,7 +4054,7 @@ end
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.limitation_of_dynamic_price.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.limitation_of_dynamic_price.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_nightderivatives_exture_v2_018.limitation_of_dynamic_price.parse(range, koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.limitation_of_dynamic_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.limitation_of_dynamic_price, range, value, display)
@@ -4031,6 +4091,9 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.listing_type_code = {}
 -- Size: Listing Type Code
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.listing_type_code.size = 1
 
+-- Parse: Listing Type Code
+koscom_mdcsrealtime_nightderivatives_exture_v2_018.listing_type_code.parse = TvbRange.string
+
 -- Display: Listing Type Code
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.listing_type_code.display = function(value)
   return "Listing Type Code: "..value
@@ -4040,7 +4103,7 @@ end
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.listing_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.listing_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_nightderivatives_exture_v2_018.listing_type_code.parse(range, koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.listing_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.listing_type_code, range, value, display)
@@ -4334,6 +4397,9 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.market_holidays = {}
 -- Size: Market Holidays
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.market_holidays.size = 1
 
+-- Parse: Market Holidays
+koscom_mdcsrealtime_nightderivatives_exture_v2_018.market_holidays.parse = TvbRange.string
+
 -- Display: Market Holidays
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.market_holidays.display = function(value)
   return "Market Holidays: "..value
@@ -4343,7 +4409,7 @@ end
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.market_holidays.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.market_holidays.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_nightderivatives_exture_v2_018.market_holidays.parse(range, koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.market_holidays.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.market_holidays, range, value, display)
@@ -4990,6 +5056,9 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.payment_methods = {}
 -- Size: Payment Methods
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.payment_methods.size = 1
 
+-- Parse: Payment Methods
+koscom_mdcsrealtime_nightderivatives_exture_v2_018.payment_methods.parse = TvbRange.string
+
 -- Display: Payment Methods
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.payment_methods.display = function(value)
   return "Payment Methods: "..value
@@ -4999,7 +5068,7 @@ end
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.payment_methods.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.payment_methods.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_nightderivatives_exture_v2_018.payment_methods.parse(range, koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.payment_methods.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.payment_methods, range, value, display)
@@ -5573,6 +5642,9 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.price_limit_range_expansion_f
 -- Size: Price Limit Range Expansion For Base Issue Type Code
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.price_limit_range_expansion_for_base_issue_type_code.size = 1
 
+-- Parse: Price Limit Range Expansion For Base Issue Type Code
+koscom_mdcsrealtime_nightderivatives_exture_v2_018.price_limit_range_expansion_for_base_issue_type_code.parse = TvbRange.string
+
 -- Display: Price Limit Range Expansion For Base Issue Type Code
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.price_limit_range_expansion_for_base_issue_type_code.display = function(value)
   return "Price Limit Range Expansion For Base Issue Type Code: "..value
@@ -5582,7 +5654,7 @@ end
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.price_limit_range_expansion_for_base_issue_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.price_limit_range_expansion_for_base_issue_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_nightderivatives_exture_v2_018.price_limit_range_expansion_for_base_issue_type_code.parse(range, koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.price_limit_range_expansion_for_base_issue_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.price_limit_range_expansion_for_base_issue_type_code, range, value, display)
@@ -5595,6 +5667,9 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.processing_time_of_trading_sy
 
 -- Size: Processing Time Of Trading System
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.processing_time_of_trading_system.size = 12
+
+-- Parse: Processing Time Of Trading System
+koscom_mdcsrealtime_nightderivatives_exture_v2_018.processing_time_of_trading_system.parse = TvbRange.string
 
 -- Display: Processing Time Of Trading System
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.processing_time_of_trading_system.display = function(value)
@@ -5609,7 +5684,7 @@ end
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.processing_time_of_trading_system.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.processing_time_of_trading_system.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_nightderivatives_exture_v2_018.processing_time_of_trading_system.parse(range, koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.processing_time_of_trading_system.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.processing_time_of_trading_system, range, value, display)
@@ -5797,6 +5872,9 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.rights_execution_type_code = 
 -- Size: Rights Execution Type Code
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.rights_execution_type_code.size = 1
 
+-- Parse: Rights Execution Type Code
+koscom_mdcsrealtime_nightderivatives_exture_v2_018.rights_execution_type_code.parse = TvbRange.string
+
 -- Display: Rights Execution Type Code
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.rights_execution_type_code.display = function(value)
   return "Rights Execution Type Code: "..value
@@ -5806,7 +5884,7 @@ end
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.rights_execution_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.rights_execution_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_nightderivatives_exture_v2_018.rights_execution_type_code.parse(range, koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.rights_execution_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.rights_execution_type_code, range, value, display)
@@ -6500,6 +6578,9 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.spread_type_code = {}
 -- Size: Spread Type Code
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.spread_type_code.size = 1
 
+-- Parse: Spread Type Code
+koscom_mdcsrealtime_nightderivatives_exture_v2_018.spread_type_code.parse = TvbRange.string
+
 -- Display: Spread Type Code
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.spread_type_code.display = function(value)
   return "Spread Type Code: "..value
@@ -6509,7 +6590,7 @@ end
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.spread_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.spread_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_nightderivatives_exture_v2_018.spread_type_code.parse(range, koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.spread_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.spread_type_code, range, value, display)
@@ -6523,6 +6604,9 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.start_end_of_allocation = {}
 -- Size: Start End Of Allocation
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.start_end_of_allocation.size = 1
 
+-- Parse: Start End Of Allocation
+koscom_mdcsrealtime_nightderivatives_exture_v2_018.start_end_of_allocation.parse = TvbRange.string
+
 -- Display: Start End Of Allocation
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.start_end_of_allocation.display = function(value)
   return "Start End Of Allocation: "..value
@@ -6532,7 +6616,7 @@ end
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.start_end_of_allocation.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.start_end_of_allocation.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_nightderivatives_exture_v2_018.start_end_of_allocation.parse(range, koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.start_end_of_allocation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.start_end_of_allocation, range, value, display)
@@ -6630,6 +6714,9 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.suspended_stocks = {}
 -- Size: Suspended Stocks
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.suspended_stocks.size = 1
 
+-- Parse: Suspended Stocks
+koscom_mdcsrealtime_nightderivatives_exture_v2_018.suspended_stocks.parse = TvbRange.string
+
 -- Display: Suspended Stocks
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.suspended_stocks.display = function(value)
   return "Suspended Stocks: "..value
@@ -6639,7 +6726,7 @@ end
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.suspended_stocks.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.suspended_stocks.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_nightderivatives_exture_v2_018.suspended_stocks.parse(range, koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.suspended_stocks.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.suspended_stocks, range, value, display)
@@ -7669,6 +7756,9 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.trading_halt = {}
 -- Size: Trading Halt
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.trading_halt.size = 1
 
+-- Parse: Trading Halt
+koscom_mdcsrealtime_nightderivatives_exture_v2_018.trading_halt.parse = TvbRange.string
+
 -- Display: Trading Halt
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.trading_halt.display = function(value)
   return "Trading Halt: "..value
@@ -7678,7 +7768,7 @@ end
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.trading_halt.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.trading_halt.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_nightderivatives_exture_v2_018.trading_halt.parse(range, koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.trading_halt.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.trading_halt, range, value, display)
@@ -7715,6 +7805,9 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.trading_halt_type_code = {}
 -- Size: Trading Halt Type Code
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.trading_halt_type_code.size = 1
 
+-- Parse: Trading Halt Type Code
+koscom_mdcsrealtime_nightderivatives_exture_v2_018.trading_halt_type_code.parse = TvbRange.string
+
 -- Display: Trading Halt Type Code
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.trading_halt_type_code.display = function(value)
   return "Trading Halt Type Code: "..value
@@ -7724,7 +7817,7 @@ end
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.trading_halt_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.trading_halt_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_nightderivatives_exture_v2_018.trading_halt_type_code.parse(range, koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.trading_halt_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.trading_halt_type_code, range, value, display)
@@ -8017,6 +8110,9 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.type_code_of_settlement_price
 -- Size: Type Code Of Settlement Price After Exercising An Option
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.type_code_of_settlement_price_after_exercising_an_option.size = 1
 
+-- Parse: Type Code Of Settlement Price After Exercising An Option
+koscom_mdcsrealtime_nightderivatives_exture_v2_018.type_code_of_settlement_price_after_exercising_an_option.parse = TvbRange.string
+
 -- Display: Type Code Of Settlement Price After Exercising An Option
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.type_code_of_settlement_price_after_exercising_an_option.display = function(value)
   return "Type Code Of Settlement Price After Exercising An Option: "..value
@@ -8026,7 +8122,7 @@ end
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.type_code_of_settlement_price_after_exercising_an_option.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.type_code_of_settlement_price_after_exercising_an_option.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_nightderivatives_exture_v2_018.type_code_of_settlement_price_after_exercising_an_option.parse(range, koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.type_code_of_settlement_price_after_exercising_an_option.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.type_code_of_settlement_price_after_exercising_an_option, range, value, display)
@@ -8040,6 +8136,9 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.type_of_liquidity_providing_l
 -- Size: Type Of Liquidity Providing Lp
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.type_of_liquidity_providing_lp.size = 1
 
+-- Parse: Type Of Liquidity Providing Lp
+koscom_mdcsrealtime_nightderivatives_exture_v2_018.type_of_liquidity_providing_lp.parse = TvbRange.string
+
 -- Display: Type Of Liquidity Providing Lp
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.type_of_liquidity_providing_lp.display = function(value)
   return "Type Of Liquidity Providing Lp: "..value
@@ -8049,7 +8148,7 @@ end
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.type_of_liquidity_providing_lp.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.type_of_liquidity_providing_lp.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_nightderivatives_exture_v2_018.type_of_liquidity_providing_lp.parse(range, koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.type_of_liquidity_providing_lp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.type_of_liquidity_providing_lp, range, value, display)
@@ -8533,6 +8632,9 @@ koscom_mdcsrealtime_nightderivatives_exture_v2_018.yesterdays_closing_price_type
 -- Size: Yesterdays Closing Price Type Code
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.yesterdays_closing_price_type_code.size = 1
 
+-- Parse: Yesterdays Closing Price Type Code
+koscom_mdcsrealtime_nightderivatives_exture_v2_018.yesterdays_closing_price_type_code.parse = TvbRange.string
+
 -- Display: Yesterdays Closing Price Type Code
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.yesterdays_closing_price_type_code.display = function(value)
   return "Yesterdays Closing Price Type Code: "..value
@@ -8542,7 +8644,7 @@ end
 koscom_mdcsrealtime_nightderivatives_exture_v2_018.yesterdays_closing_price_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_nightderivatives_exture_v2_018.yesterdays_closing_price_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_nightderivatives_exture_v2_018.yesterdays_closing_price_type_code.parse(range, koscom_mdcsrealtime_nightderivatives_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_nightderivatives_exture_v2_018.yesterdays_closing_price_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_nightderivatives_exture_v2_018.fields.yesterdays_closing_price_type_code, range, value, display)

@@ -214,10 +214,10 @@ omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.sequenced_data_packet_sequence_nu
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.experts.not_a_number = ProtoExpert.new("omi.nasdaq.gemxoptions.otto.ouch.v3.0.0.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.experts.undecoded = ProtoExpert.new("omi.nasdaq.gemxoptions.otto.ouch.v3.0.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.experts.trailing_bytes = ProtoExpert.new("omi.nasdaq.gemxoptions.otto.ouch.v3.0.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.experts.packet_length_too_small = ProtoExpert.new("omi.nasdaq.gemxoptions.otto.ouch.v3.0.0.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.experts.not_a_number = ProtoExpert.new("nasdaq.gemxoptions.otto.ouch.v3.0.0.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.experts.undecoded = ProtoExpert.new("nasdaq.gemxoptions.otto.ouch.v3.0.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.experts.trailing_bytes = ProtoExpert.new("nasdaq.gemxoptions.otto.ouch.v3.0.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.experts.packet_length_too_small = ProtoExpert.new("nasdaq.gemxoptions.otto.ouch.v3.0.0.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Nasdaq GemxOptions Otto Ouch 3.0.0 Formatting
@@ -468,6 +468,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.alloc_qty = {}
 -- Size: Alloc Qty
 nasdaq_gemxoptions_otto_ouch_v3_0_0.alloc_qty.size = 4
 
+-- Parse: Alloc Qty
+nasdaq_gemxoptions_otto_ouch_v3_0_0.alloc_qty.parse = TvbRange.uint
+
 -- Display: Alloc Qty
 nasdaq_gemxoptions_otto_ouch_v3_0_0.alloc_qty.display = function(value)
   return "Alloc Qty: "..value
@@ -477,7 +480,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.alloc_qty.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.alloc_qty.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.alloc_qty.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.alloc_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.alloc_qty, range, value, display)
@@ -490,6 +493,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.alo_inst = {}
 
 -- Size: Alo Inst
 nasdaq_gemxoptions_otto_ouch_v3_0_0.alo_inst.size = 1
+
+-- Parse: Alo Inst
+nasdaq_gemxoptions_otto_ouch_v3_0_0.alo_inst.parse = TvbRange.string
 
 -- Display: Alo Inst
 nasdaq_gemxoptions_otto_ouch_v3_0_0.alo_inst.labels = {
@@ -505,7 +511,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.alo_inst.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.alo_inst.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.alo_inst.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.alo_inst.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.alo_inst, range, value, display)
@@ -519,6 +525,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_alloc_pct = {}
 -- Size: Auction Alloc Pct
 nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_alloc_pct.size = 1
 
+-- Parse: Auction Alloc Pct
+nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_alloc_pct.parse = TvbRange.uint
+
 -- Display: Auction Alloc Pct
 nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_alloc_pct.display = function(value)
   return "Auction Alloc Pct: "..value
@@ -528,7 +537,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_alloc_pct.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_alloc_pct.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_alloc_pct.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_alloc_pct.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.auction_alloc_pct, range, value, display)
@@ -542,6 +551,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_duration = {}
 -- Size: Auction Duration
 nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_duration.size = 4
 
+-- Parse: Auction Duration
+nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_duration.parse = TvbRange.uint
+
 -- Display: Auction Duration
 nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_duration.display = function(value)
   return "Auction Duration: "..value
@@ -551,7 +563,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_duration.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_duration.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_duration.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_duration.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.auction_duration, range, value, display)
@@ -564,6 +576,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_event = {}
 
 -- Size: Auction Event
 nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_event.size = 1
+
+-- Parse: Auction Event
+nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_event.parse = TvbRange.string
 
 -- Display: Auction Event
 nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_event.labels = {
@@ -580,7 +595,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_event.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_event.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_event.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_event.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.auction_event, range, value, display)
@@ -594,6 +609,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_id = {}
 -- Size: Auction Id
 nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_id.size = 4
 
+-- Parse: Auction Id
+nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_id.parse = TvbRange.uint
+
 -- Display: Auction Id
 nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_id.display = function(value)
   return "Auction Id: "..value
@@ -603,7 +621,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_id.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.auction_id, range, value, display)
@@ -616,6 +634,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_type = {}
 
 -- Size: Auction Type
 nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_type.size = 1
+
+-- Parse: Auction Type
+nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_type.parse = TvbRange.string
 
 -- Display: Auction Type
 nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_type.labels = {
@@ -636,7 +657,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_type.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.auction_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.auction_type, range, value, display)
@@ -649,6 +670,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.best_response_price = {}
 
 -- Size: Best Response Price
 nasdaq_gemxoptions_otto_ouch_v3_0_0.best_response_price.size = 8
+
+-- Parse: Best Response Price
+nasdaq_gemxoptions_otto_ouch_v3_0_0.best_response_price.parse = TvbRange.int64
 
 -- Display: Best Response Price
 nasdaq_gemxoptions_otto_ouch_v3_0_0.best_response_price.display = function(value)
@@ -664,7 +688,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.best_response_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.best_response_price.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = nasdaq_gemxoptions_otto_ouch_v3_0_0.best_response_price.parse(range)
   local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.best_response_price.translate(raw)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.best_response_price.display(value, buffer, offset, packet, parent)
 
@@ -679,6 +703,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.best_response_size = {}
 -- Size: Best Response Size
 nasdaq_gemxoptions_otto_ouch_v3_0_0.best_response_size.size = 4
 
+-- Parse: Best Response Size
+nasdaq_gemxoptions_otto_ouch_v3_0_0.best_response_size.parse = TvbRange.uint
+
 -- Display: Best Response Size
 nasdaq_gemxoptions_otto_ouch_v3_0_0.best_response_size.display = function(value)
   return "Best Response Size: "..value
@@ -688,7 +715,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.best_response_size.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.best_response_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.best_response_size.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.best_response_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.best_response_size, range, value, display)
@@ -701,6 +728,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.cancel_reason = {}
 
 -- Size: Cancel Reason
 nasdaq_gemxoptions_otto_ouch_v3_0_0.cancel_reason.size = 1
+
+-- Parse: Cancel Reason
+nasdaq_gemxoptions_otto_ouch_v3_0_0.cancel_reason.parse = TvbRange.string
 
 -- Display: Cancel Reason
 nasdaq_gemxoptions_otto_ouch_v3_0_0.cancel_reason.labels = {
@@ -726,7 +756,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.cancel_reason.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.cancel_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.cancel_reason.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.cancel_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.cancel_reason, range, value, display)
@@ -739,6 +769,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.capacity = {}
 
 -- Size: Capacity
 nasdaq_gemxoptions_otto_ouch_v3_0_0.capacity.size = 1
+
+-- Parse: Capacity
+nasdaq_gemxoptions_otto_ouch_v3_0_0.capacity.parse = TvbRange.string
 
 -- Display: Capacity
 nasdaq_gemxoptions_otto_ouch_v3_0_0.capacity.display = function(value)
@@ -774,7 +807,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.capacity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.capacity.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.capacity.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.capacity, range, value, display)
@@ -867,6 +900,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.client_packet_type = {}
 -- Size: Client Packet Type
 nasdaq_gemxoptions_otto_ouch_v3_0_0.client_packet_type.size = 1
 
+-- Parse: Client Packet Type
+nasdaq_gemxoptions_otto_ouch_v3_0_0.client_packet_type.parse = TvbRange.string
+
 -- Display: Client Packet Type
 nasdaq_gemxoptions_otto_ouch_v3_0_0.client_packet_type.labels = {
   ["+"] = "Packet Type: Debug Packet (+)",
@@ -884,7 +920,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.client_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.client_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.client_packet_type.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.client_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.client_packet_type, range, value, display)
@@ -897,6 +933,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.closing_only = {}
 
 -- Size: Closing Only
 nasdaq_gemxoptions_otto_ouch_v3_0_0.closing_only.size = 1
+
+-- Parse: Closing Only
+nasdaq_gemxoptions_otto_ouch_v3_0_0.closing_only.parse = TvbRange.string
 
 -- Display: Closing Only
 nasdaq_gemxoptions_otto_ouch_v3_0_0.closing_only.labels = {
@@ -912,7 +951,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.closing_only.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.closing_only.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.closing_only.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.closing_only.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.closing_only, range, value, display)
@@ -925,6 +964,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.closing_type = {}
 
 -- Size: Closing Type
 nasdaq_gemxoptions_otto_ouch_v3_0_0.closing_type.size = 1
+
+-- Parse: Closing Type
+nasdaq_gemxoptions_otto_ouch_v3_0_0.closing_type.parse = TvbRange.string
 
 -- Display: Closing Type
 nasdaq_gemxoptions_otto_ouch_v3_0_0.closing_type.labels = {
@@ -941,7 +983,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.closing_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.closing_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.closing_type.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.closing_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.closing_type, range, value, display)
@@ -955,6 +997,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.cmta = {}
 -- Size: Cmta
 nasdaq_gemxoptions_otto_ouch_v3_0_0.cmta.size = 4
 
+-- Parse: Cmta
+nasdaq_gemxoptions_otto_ouch_v3_0_0.cmta.parse = TvbRange.uint
+
 -- Display: Cmta
 nasdaq_gemxoptions_otto_ouch_v3_0_0.cmta.display = function(value)
   return "Cmta: "..value
@@ -964,7 +1009,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.cmta.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.cmta.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.cmta.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.cmta.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.cmta, range, value, display)
@@ -977,6 +1022,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_capacity = {}
 
 -- Size: Contra Capacity
 nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_capacity.size = 1
+
+-- Parse: Contra Capacity
+nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_capacity.parse = TvbRange.string
 
 -- Display: Contra Capacity
 nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_capacity.display = function(value)
@@ -1012,7 +1060,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_capacity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_capacity.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_capacity.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.contra_capacity, range, value, display)
@@ -1072,6 +1120,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_cmta = {}
 -- Size: Contra Cmta
 nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_cmta.size = 4
 
+-- Parse: Contra Cmta
+nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_cmta.parse = TvbRange.uint
+
 -- Display: Contra Cmta
 nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_cmta.display = function(value)
   return "Contra Cmta: "..value
@@ -1081,7 +1132,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_cmta.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_cmta.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_cmta.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_cmta.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.contra_cmta, range, value, display)
@@ -1118,6 +1169,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_occ_account = {}
 -- Size: Contra Occ Account
 nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_occ_account.size = 4
 
+-- Parse: Contra Occ Account
+nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_occ_account.parse = TvbRange.uint
+
 -- Display: Contra Occ Account
 nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_occ_account.display = function(value)
   return "Contra Occ Account: "..value
@@ -1127,7 +1181,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_occ_account.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_occ_account.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_occ_account.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_occ_account.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.contra_occ_account, range, value, display)
@@ -1141,6 +1195,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_order_id = {}
 -- Size: Contra Order Id
 nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_order_id.size = 8
 
+-- Parse: Contra Order Id
+nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_order_id.parse = TvbRange.uint64
+
 -- Display: Contra Order Id
 nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_order_id.display = function(value)
   return "Contra Order Id: "..value
@@ -1150,7 +1207,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_order_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_order_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_order_id.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.contra_order_id, range, value, display)
@@ -1163,6 +1220,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_order_type = {}
 
 -- Size: Contra Order Type
 nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_order_type.size = 1
+
+-- Parse: Contra Order Type
+nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_order_type.parse = TvbRange.string
 
 -- Display: Contra Order Type
 nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_order_type.labels = {
@@ -1178,7 +1238,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_order_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_order_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_order_type.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.contra_order_type, range, value, display)
@@ -1192,6 +1252,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_position_effect_mask = {}
 -- Size: Contra Position Effect Mask
 nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_position_effect_mask.size = 2
 
+-- Parse: Contra Position Effect Mask
+nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_position_effect_mask.parse = TvbRange.uint
+
 -- Display: Contra Position Effect Mask
 nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_position_effect_mask.display = function(value)
   return "Contra Position Effect Mask: "..value
@@ -1201,7 +1264,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_position_effect_mask.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_position_effect_mask.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_position_effect_mask.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_position_effect_mask.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.contra_position_effect_mask, range, value, display)
@@ -1214,6 +1277,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_price = {}
 
 -- Size: Contra Price
 nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_price.size = 8
+
+-- Parse: Contra Price
+nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_price.parse = TvbRange.int64
 
 -- Display: Contra Price
 nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_price.display = function(value)
@@ -1229,7 +1295,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_price.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_price.parse(range)
   local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_price.translate(raw)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_price.display(value, buffer, offset, packet, parent)
 
@@ -1244,6 +1310,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_quantity = {}
 -- Size: Contra Quantity
 nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_quantity.size = 4
 
+-- Parse: Contra Quantity
+nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_quantity.parse = TvbRange.uint
+
 -- Display: Contra Quantity
 nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_quantity.display = function(value)
   return "Contra Quantity: "..value
@@ -1253,7 +1322,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_quantity.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.contra_quantity, range, value, display)
@@ -1266,6 +1335,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_stock_capacity = {}
 
 -- Size: Contra Stock Capacity
 nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_stock_capacity.size = 1
+
+-- Parse: Contra Stock Capacity
+nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_stock_capacity.parse = TvbRange.string
 
 -- Display: Contra Stock Capacity
 nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_stock_capacity.display = function(value)
@@ -1289,7 +1361,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_stock_capacity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_stock_capacity.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_stock_capacity.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_stock_capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.contra_stock_capacity, range, value, display)
@@ -1326,6 +1398,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_stock_leg_short_sale = {}
 -- Size: Contra Stock Leg Short Sale
 nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_stock_leg_short_sale.size = 1
 
+-- Parse: Contra Stock Leg Short Sale
+nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_stock_leg_short_sale.parse = TvbRange.string
+
 -- Display: Contra Stock Leg Short Sale
 nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_stock_leg_short_sale.labels = {
   ["N"] = "Contra Stock Leg Short Sale: Not Applicable (N)",
@@ -1341,7 +1416,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_stock_leg_short_sale.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_stock_leg_short_sale.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_stock_leg_short_sale.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.contra_stock_leg_short_sale.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.contra_stock_leg_short_sale, range, value, display)
@@ -1355,6 +1430,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.contract_size = {}
 -- Size: Contract Size
 nasdaq_gemxoptions_otto_ouch_v3_0_0.contract_size.size = 2
 
+-- Parse: Contract Size
+nasdaq_gemxoptions_otto_ouch_v3_0_0.contract_size.parse = TvbRange.uint
+
 -- Display: Contract Size
 nasdaq_gemxoptions_otto_ouch_v3_0_0.contract_size.display = function(value)
   return "Contract Size: "..value
@@ -1364,7 +1442,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.contract_size.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.contract_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.contract_size.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.contract_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.contract_size, range, value, display)
@@ -1378,6 +1456,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.cross_id = {}
 -- Size: Cross Id
 nasdaq_gemxoptions_otto_ouch_v3_0_0.cross_id.size = 4
 
+-- Parse: Cross Id
+nasdaq_gemxoptions_otto_ouch_v3_0_0.cross_id.parse = TvbRange.uint
+
 -- Display: Cross Id
 nasdaq_gemxoptions_otto_ouch_v3_0_0.cross_id.display = function(value)
   return "Cross Id: "..value
@@ -1387,7 +1468,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.cross_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.cross_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.cross_id.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.cross_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.cross_id, range, value, display)
@@ -1400,6 +1481,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.cross_type = {}
 
 -- Size: Cross Type
 nasdaq_gemxoptions_otto_ouch_v3_0_0.cross_type.size = 1
+
+-- Parse: Cross Type
+nasdaq_gemxoptions_otto_ouch_v3_0_0.cross_type.parse = TvbRange.string
 
 -- Display: Cross Type
 nasdaq_gemxoptions_otto_ouch_v3_0_0.cross_type.labels = {
@@ -1416,7 +1500,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.cross_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.cross_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.cross_type.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.cross_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.cross_type, range, value, display)
@@ -1472,6 +1556,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.disclosure_mask = {}
 -- Size: Disclosure Mask
 nasdaq_gemxoptions_otto_ouch_v3_0_0.disclosure_mask.size = 1
 
+-- Parse: Disclosure Mask
+nasdaq_gemxoptions_otto_ouch_v3_0_0.disclosure_mask.parse = TvbRange.uint
+
 -- Display: Disclosure Mask
 nasdaq_gemxoptions_otto_ouch_v3_0_0.disclosure_mask.display = function(value)
   return "Disclosure Mask: "..value
@@ -1481,7 +1568,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.disclosure_mask.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.disclosure_mask.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.disclosure_mask.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.disclosure_mask.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.disclosure_mask, range, value, display)
@@ -1495,6 +1582,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.display_high_qty = {}
 -- Size: Display High Qty
 nasdaq_gemxoptions_otto_ouch_v3_0_0.display_high_qty.size = 2
 
+-- Parse: Display High Qty
+nasdaq_gemxoptions_otto_ouch_v3_0_0.display_high_qty.parse = TvbRange.uint
+
 -- Display: Display High Qty
 nasdaq_gemxoptions_otto_ouch_v3_0_0.display_high_qty.display = function(value)
   return "Display High Qty: "..value
@@ -1504,7 +1594,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.display_high_qty.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.display_high_qty.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.display_high_qty.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.display_high_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.display_high_qty, range, value, display)
@@ -1518,6 +1608,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.display_low_qty = {}
 -- Size: Display Low Qty
 nasdaq_gemxoptions_otto_ouch_v3_0_0.display_low_qty.size = 2
 
+-- Parse: Display Low Qty
+nasdaq_gemxoptions_otto_ouch_v3_0_0.display_low_qty.parse = TvbRange.uint
+
 -- Display: Display Low Qty
 nasdaq_gemxoptions_otto_ouch_v3_0_0.display_low_qty.display = function(value)
   return "Display Low Qty: "..value
@@ -1527,7 +1620,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.display_low_qty.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.display_low_qty.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.display_low_qty.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.display_low_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.display_low_qty, range, value, display)
@@ -1540,6 +1633,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.display_method = {}
 
 -- Size: Display Method
 nasdaq_gemxoptions_otto_ouch_v3_0_0.display_method.size = 1
+
+-- Parse: Display Method
+nasdaq_gemxoptions_otto_ouch_v3_0_0.display_method.parse = TvbRange.string
 
 -- Display: Display Method
 nasdaq_gemxoptions_otto_ouch_v3_0_0.display_method.labels = {
@@ -1556,7 +1652,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.display_method.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.display_method.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.display_method.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.display_method.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.display_method, range, value, display)
@@ -1570,6 +1666,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.display_qty = {}
 -- Size: Display Qty
 nasdaq_gemxoptions_otto_ouch_v3_0_0.display_qty.size = 2
 
+-- Parse: Display Qty
+nasdaq_gemxoptions_otto_ouch_v3_0_0.display_qty.parse = TvbRange.uint
+
 -- Display: Display Qty
 nasdaq_gemxoptions_otto_ouch_v3_0_0.display_qty.display = function(value)
   return "Display Qty: "..value
@@ -1579,7 +1678,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.display_qty.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.display_qty.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.display_qty.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.display_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.display_qty, range, value, display)
@@ -1592,6 +1691,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.display_when = {}
 
 -- Size: Display When
 nasdaq_gemxoptions_otto_ouch_v3_0_0.display_when.size = 1
+
+-- Parse: Display When
+nasdaq_gemxoptions_otto_ouch_v3_0_0.display_when.parse = TvbRange.string
 
 -- Display: Display When
 nasdaq_gemxoptions_otto_ouch_v3_0_0.display_when.labels = {
@@ -1608,7 +1710,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.display_when.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.display_when.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.display_when.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.display_when.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.display_when, range, value, display)
@@ -1622,6 +1724,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.effective_time = {}
 -- Size: Effective Time
 nasdaq_gemxoptions_otto_ouch_v3_0_0.effective_time.size = 8
 
+-- Parse: Effective Time
+nasdaq_gemxoptions_otto_ouch_v3_0_0.effective_time.parse = TvbRange.uint64
+
 -- Display: Effective Time
 nasdaq_gemxoptions_otto_ouch_v3_0_0.effective_time.display = function(value)
   return "Effective Time: "..value
@@ -1631,7 +1736,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.effective_time.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.effective_time.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.effective_time.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.effective_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.effective_time, range, value, display)
@@ -1644,6 +1749,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.event_code = {}
 
 -- Size: Event Code
 nasdaq_gemxoptions_otto_ouch_v3_0_0.event_code.size = 1
+
+-- Parse: Event Code
+nasdaq_gemxoptions_otto_ouch_v3_0_0.event_code.parse = TvbRange.string
 
 -- Display: Event Code
 nasdaq_gemxoptions_otto_ouch_v3_0_0.event_code.labels = {
@@ -1665,7 +1773,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.event_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.event_code.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.event_code, range, value, display)
@@ -1678,6 +1786,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.event_source = {}
 
 -- Size: Event Source
 nasdaq_gemxoptions_otto_ouch_v3_0_0.event_source.size = 1
+
+-- Parse: Event Source
+nasdaq_gemxoptions_otto_ouch_v3_0_0.event_source.parse = TvbRange.string
 
 -- Display: Event Source
 nasdaq_gemxoptions_otto_ouch_v3_0_0.event_source.labels = {
@@ -1697,7 +1808,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.event_source.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.event_source.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.event_source.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.event_source.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.event_source, range, value, display)
@@ -1710,6 +1821,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.exec_flag = {}
 
 -- Size: Exec Flag
 nasdaq_gemxoptions_otto_ouch_v3_0_0.exec_flag.size = 1
+
+-- Parse: Exec Flag
+nasdaq_gemxoptions_otto_ouch_v3_0_0.exec_flag.parse = TvbRange.string
 
 -- Display: Exec Flag
 nasdaq_gemxoptions_otto_ouch_v3_0_0.exec_flag.labels = {
@@ -1725,7 +1839,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.exec_flag.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.exec_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.exec_flag.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.exec_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.exec_flag, range, value, display)
@@ -1739,6 +1853,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.expir_day = {}
 -- Size: Expir Day
 nasdaq_gemxoptions_otto_ouch_v3_0_0.expir_day.size = 1
 
+-- Parse: Expir Day
+nasdaq_gemxoptions_otto_ouch_v3_0_0.expir_day.parse = TvbRange.uint
+
 -- Display: Expir Day
 nasdaq_gemxoptions_otto_ouch_v3_0_0.expir_day.display = function(value)
   return "Expir Day: "..value
@@ -1748,7 +1865,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.expir_day.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.expir_day.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.expir_day.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.expir_day.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.expir_day, range, value, display)
@@ -1762,6 +1879,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.expir_mon = {}
 -- Size: Expir Mon
 nasdaq_gemxoptions_otto_ouch_v3_0_0.expir_mon.size = 1
 
+-- Parse: Expir Mon
+nasdaq_gemxoptions_otto_ouch_v3_0_0.expir_mon.parse = TvbRange.uint
+
 -- Display: Expir Mon
 nasdaq_gemxoptions_otto_ouch_v3_0_0.expir_mon.display = function(value)
   return "Expir Mon: "..value
@@ -1771,7 +1891,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.expir_mon.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.expir_mon.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.expir_mon.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.expir_mon.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.expir_mon, range, value, display)
@@ -1785,6 +1905,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.expir_year = {}
 -- Size: Expir Year
 nasdaq_gemxoptions_otto_ouch_v3_0_0.expir_year.size = 1
 
+-- Parse: Expir Year
+nasdaq_gemxoptions_otto_ouch_v3_0_0.expir_year.parse = TvbRange.uint
+
 -- Display: Expir Year
 nasdaq_gemxoptions_otto_ouch_v3_0_0.expir_year.display = function(value)
   return "Expir Year: "..value
@@ -1794,7 +1917,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.expir_year.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.expir_year.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.expir_year.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.expir_year.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.expir_year, range, value, display)
@@ -1841,6 +1964,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.instrument_id = {}
 -- Size: Instrument Id
 nasdaq_gemxoptions_otto_ouch_v3_0_0.instrument_id.size = 4
 
+-- Parse: Instrument Id
+nasdaq_gemxoptions_otto_ouch_v3_0_0.instrument_id.parse = TvbRange.uint
+
 -- Display: Instrument Id
 nasdaq_gemxoptions_otto_ouch_v3_0_0.instrument_id.display = function(value)
   return "Instrument Id: "..value
@@ -1850,7 +1976,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.instrument_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.instrument_id.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.instrument_id, range, value, display)
@@ -1863,6 +1989,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.instrument_type = {}
 
 -- Size: Instrument Type
 nasdaq_gemxoptions_otto_ouch_v3_0_0.instrument_type.size = 1
+
+-- Parse: Instrument Type
+nasdaq_gemxoptions_otto_ouch_v3_0_0.instrument_type.parse = TvbRange.string
 
 -- Display: Instrument Type
 nasdaq_gemxoptions_otto_ouch_v3_0_0.instrument_type.labels = {
@@ -1878,7 +2007,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.instrument_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.instrument_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.instrument_type.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.instrument_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.instrument_type, range, value, display)
@@ -1891,6 +2020,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.iso = {}
 
 -- Size: Iso
 nasdaq_gemxoptions_otto_ouch_v3_0_0.iso.size = 1
+
+-- Parse: Iso
+nasdaq_gemxoptions_otto_ouch_v3_0_0.iso.parse = TvbRange.string
 
 -- Display: Iso
 nasdaq_gemxoptions_otto_ouch_v3_0_0.iso.labels = {
@@ -1906,7 +2038,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.iso.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.iso.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.iso.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.iso.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.iso, range, value, display)
@@ -1919,6 +2051,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.kill_action = {}
 
 -- Size: Kill Action
 nasdaq_gemxoptions_otto_ouch_v3_0_0.kill_action.size = 1
+
+-- Parse: Kill Action
+nasdaq_gemxoptions_otto_ouch_v3_0_0.kill_action.parse = TvbRange.string
 
 -- Display: Kill Action
 nasdaq_gemxoptions_otto_ouch_v3_0_0.kill_action.labels = {
@@ -1935,7 +2070,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.kill_action.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.kill_action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.kill_action.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.kill_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.kill_action, range, value, display)
@@ -1949,6 +2084,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.leg_id = {}
 -- Size: Leg Id
 nasdaq_gemxoptions_otto_ouch_v3_0_0.leg_id.size = 1
 
+-- Parse: Leg Id
+nasdaq_gemxoptions_otto_ouch_v3_0_0.leg_id.parse = TvbRange.uint
+
 -- Display: Leg Id
 nasdaq_gemxoptions_otto_ouch_v3_0_0.leg_id.display = function(value)
   return "Leg Id: "..value
@@ -1958,7 +2096,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.leg_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.leg_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.leg_id.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.leg_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.leg_id, range, value, display)
@@ -1972,6 +2110,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.leg_instrument_id = {}
 -- Size: Leg Instrument Id
 nasdaq_gemxoptions_otto_ouch_v3_0_0.leg_instrument_id.size = 4
 
+-- Parse: Leg Instrument Id
+nasdaq_gemxoptions_otto_ouch_v3_0_0.leg_instrument_id.parse = TvbRange.uint
+
 -- Display: Leg Instrument Id
 nasdaq_gemxoptions_otto_ouch_v3_0_0.leg_instrument_id.display = function(value)
   return "Leg Instrument Id: "..value
@@ -1981,7 +2122,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.leg_instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.leg_instrument_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.leg_instrument_id.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.leg_instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.leg_instrument_id, range, value, display)
@@ -1994,6 +2135,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.leg_prices = {}
 
 -- Size: Leg Prices
 nasdaq_gemxoptions_otto_ouch_v3_0_0.leg_prices.size = 8
+
+-- Parse: Leg Prices
+nasdaq_gemxoptions_otto_ouch_v3_0_0.leg_prices.parse = TvbRange.int64
 
 -- Display: Leg Prices
 nasdaq_gemxoptions_otto_ouch_v3_0_0.leg_prices.display = function(value)
@@ -2009,7 +2153,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.leg_prices.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.leg_prices.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = nasdaq_gemxoptions_otto_ouch_v3_0_0.leg_prices.parse(range)
   local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.leg_prices.translate(raw)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.leg_prices.display(value, buffer, offset, packet, parent)
 
@@ -2023,6 +2167,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.liquidity_ind = {}
 
 -- Size: Liquidity Ind
 nasdaq_gemxoptions_otto_ouch_v3_0_0.liquidity_ind.size = 1
+
+-- Parse: Liquidity Ind
+nasdaq_gemxoptions_otto_ouch_v3_0_0.liquidity_ind.parse = TvbRange.uint
 
 -- Display: Liquidity Ind
 nasdaq_gemxoptions_otto_ouch_v3_0_0.liquidity_ind.labels = {
@@ -2109,7 +2256,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.liquidity_ind.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.liquidity_ind.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.liquidity_ind.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.liquidity_ind.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.liquidity_ind, range, value, display)
@@ -2123,6 +2270,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.match_id = {}
 -- Size: Match Id
 nasdaq_gemxoptions_otto_ouch_v3_0_0.match_id.size = 4
 
+-- Parse: Match Id
+nasdaq_gemxoptions_otto_ouch_v3_0_0.match_id.parse = TvbRange.uint
+
 -- Display: Match Id
 nasdaq_gemxoptions_otto_ouch_v3_0_0.match_id.display = function(value)
   return "Match Id: "..value
@@ -2132,7 +2282,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.match_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.match_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.match_id.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.match_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.match_id, range, value, display)
@@ -2146,6 +2296,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.min_qty = {}
 -- Size: Min Qty
 nasdaq_gemxoptions_otto_ouch_v3_0_0.min_qty.size = 4
 
+-- Parse: Min Qty
+nasdaq_gemxoptions_otto_ouch_v3_0_0.min_qty.parse = TvbRange.uint
+
 -- Display: Min Qty
 nasdaq_gemxoptions_otto_ouch_v3_0_0.min_qty.display = function(value)
   return "Min Qty: "..value
@@ -2155,7 +2308,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.min_qty.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.min_qty.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.min_qty.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.min_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.min_qty, range, value, display)
@@ -2168,6 +2321,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.mpv = {}
 
 -- Size: Mpv
 nasdaq_gemxoptions_otto_ouch_v3_0_0.mpv.size = 1
+
+-- Parse: Mpv
+nasdaq_gemxoptions_otto_ouch_v3_0_0.mpv.parse = TvbRange.string
 
 -- Display: Mpv
 nasdaq_gemxoptions_otto_ouch_v3_0_0.mpv.labels = {
@@ -2184,7 +2340,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.mpv.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.mpv.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.mpv.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.mpv.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.mpv, range, value, display)
@@ -2198,6 +2354,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.num_canceled = {}
 -- Size: Num Canceled
 nasdaq_gemxoptions_otto_ouch_v3_0_0.num_canceled.size = 4
 
+-- Parse: Num Canceled
+nasdaq_gemxoptions_otto_ouch_v3_0_0.num_canceled.parse = TvbRange.uint
+
 -- Display: Num Canceled
 nasdaq_gemxoptions_otto_ouch_v3_0_0.num_canceled.display = function(value)
   return "Num Canceled: "..value
@@ -2207,7 +2366,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.num_canceled.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.num_canceled.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.num_canceled.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.num_canceled.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.num_canceled, range, value, display)
@@ -2221,6 +2380,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.num_pending = {}
 -- Size: Num Pending
 nasdaq_gemxoptions_otto_ouch_v3_0_0.num_pending.size = 4
 
+-- Parse: Num Pending
+nasdaq_gemxoptions_otto_ouch_v3_0_0.num_pending.parse = TvbRange.uint
+
 -- Display: Num Pending
 nasdaq_gemxoptions_otto_ouch_v3_0_0.num_pending.display = function(value)
   return "Num Pending: "..value
@@ -2230,7 +2392,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.num_pending.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.num_pending.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.num_pending.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.num_pending.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.num_pending, range, value, display)
@@ -2244,6 +2406,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.num_splits = {}
 -- Size: Num Splits
 nasdaq_gemxoptions_otto_ouch_v3_0_0.num_splits.size = 2
 
+-- Parse: Num Splits
+nasdaq_gemxoptions_otto_ouch_v3_0_0.num_splits.parse = TvbRange.uint
+
 -- Display: Num Splits
 nasdaq_gemxoptions_otto_ouch_v3_0_0.num_splits.display = function(value)
   return "Num Splits: "..value
@@ -2253,7 +2418,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.num_splits.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.num_splits.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.num_splits.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.num_splits.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.num_splits, range, value, display)
@@ -2267,6 +2432,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.number_of_flex_dac_legs = {}
 -- Size: Number Of Flex Dac Legs
 nasdaq_gemxoptions_otto_ouch_v3_0_0.number_of_flex_dac_legs.size = 1
 
+-- Parse: Number Of Flex Dac Legs
+nasdaq_gemxoptions_otto_ouch_v3_0_0.number_of_flex_dac_legs.parse = TvbRange.uint
+
 -- Display: Number Of Flex Dac Legs
 nasdaq_gemxoptions_otto_ouch_v3_0_0.number_of_flex_dac_legs.display = function(value)
   return "Number Of Flex Dac Legs: "..value
@@ -2276,7 +2444,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.number_of_flex_dac_legs.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.number_of_flex_dac_legs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.number_of_flex_dac_legs.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.number_of_flex_dac_legs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.number_of_flex_dac_legs, range, value, display)
@@ -2290,6 +2458,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.number_of_flex_legs = {}
 -- Size: Number Of Flex Legs
 nasdaq_gemxoptions_otto_ouch_v3_0_0.number_of_flex_legs.size = 1
 
+-- Parse: Number Of Flex Legs
+nasdaq_gemxoptions_otto_ouch_v3_0_0.number_of_flex_legs.parse = TvbRange.uint
+
 -- Display: Number Of Flex Legs
 nasdaq_gemxoptions_otto_ouch_v3_0_0.number_of_flex_legs.display = function(value)
   return "Number Of Flex Legs: "..value
@@ -2299,7 +2470,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.number_of_flex_legs.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.number_of_flex_legs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.number_of_flex_legs.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.number_of_flex_legs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.number_of_flex_legs, range, value, display)
@@ -2313,6 +2484,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.occ_account = {}
 -- Size: Occ Account
 nasdaq_gemxoptions_otto_ouch_v3_0_0.occ_account.size = 4
 
+-- Parse: Occ Account
+nasdaq_gemxoptions_otto_ouch_v3_0_0.occ_account.parse = TvbRange.uint
+
 -- Display: Occ Account
 nasdaq_gemxoptions_otto_ouch_v3_0_0.occ_account.display = function(value)
   return "Occ Account: "..value
@@ -2322,7 +2496,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.occ_account.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.occ_account.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.occ_account.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.occ_account.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.occ_account, range, value, display)
@@ -2335,6 +2509,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.open_close = {}
 
 -- Size: Open Close
 nasdaq_gemxoptions_otto_ouch_v3_0_0.open_close.size = 1
+
+-- Parse: Open Close
+nasdaq_gemxoptions_otto_ouch_v3_0_0.open_close.parse = TvbRange.string
 
 -- Display: Open Close
 nasdaq_gemxoptions_otto_ouch_v3_0_0.open_close.display = function(value)
@@ -2355,7 +2532,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.open_close.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.open_close.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.open_close.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.open_close.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.open_close, range, value, display)
@@ -2368,6 +2545,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.option_type = {}
 
 -- Size: Option Type
 nasdaq_gemxoptions_otto_ouch_v3_0_0.option_type.size = 1
+
+-- Parse: Option Type
+nasdaq_gemxoptions_otto_ouch_v3_0_0.option_type.parse = TvbRange.string
 
 -- Display: Option Type
 nasdaq_gemxoptions_otto_ouch_v3_0_0.option_type.labels = {
@@ -2383,7 +2563,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.option_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.option_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.option_type.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.option_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.option_type, range, value, display)
@@ -2396,6 +2576,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.ord_exec_type = {}
 
 -- Size: Ord Exec Type
 nasdaq_gemxoptions_otto_ouch_v3_0_0.ord_exec_type.size = 1
+
+-- Parse: Ord Exec Type
+nasdaq_gemxoptions_otto_ouch_v3_0_0.ord_exec_type.parse = TvbRange.string
 
 -- Display: Ord Exec Type
 nasdaq_gemxoptions_otto_ouch_v3_0_0.ord_exec_type.labels = {
@@ -2410,7 +2593,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.ord_exec_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.ord_exec_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.ord_exec_type.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.ord_exec_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.ord_exec_type, range, value, display)
@@ -2423,6 +2606,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.order_capacity = {}
 
 -- Size: Order Capacity
 nasdaq_gemxoptions_otto_ouch_v3_0_0.order_capacity.size = 1
+
+-- Parse: Order Capacity
+nasdaq_gemxoptions_otto_ouch_v3_0_0.order_capacity.parse = TvbRange.string
 
 -- Display: Order Capacity
 nasdaq_gemxoptions_otto_ouch_v3_0_0.order_capacity.display = function(value)
@@ -2458,7 +2644,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.order_capacity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.order_capacity.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.order_capacity.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.order_capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.order_capacity, range, value, display)
@@ -2472,6 +2658,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.order_id = {}
 -- Size: Order Id
 nasdaq_gemxoptions_otto_ouch_v3_0_0.order_id.size = 8
 
+-- Parse: Order Id
+nasdaq_gemxoptions_otto_ouch_v3_0_0.order_id.parse = TvbRange.uint64
+
 -- Display: Order Id
 nasdaq_gemxoptions_otto_ouch_v3_0_0.order_id.display = function(value)
   return "Order Id: "..value
@@ -2481,7 +2670,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.order_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.order_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.order_id.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.order_id, range, value, display)
@@ -2494,6 +2683,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.order_type = {}
 
 -- Size: Order Type
 nasdaq_gemxoptions_otto_ouch_v3_0_0.order_type.size = 1
+
+-- Parse: Order Type
+nasdaq_gemxoptions_otto_ouch_v3_0_0.order_type.parse = TvbRange.string
 
 -- Display: Order Type
 nasdaq_gemxoptions_otto_ouch_v3_0_0.order_type.labels = {
@@ -2510,7 +2702,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.order_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.order_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.order_type.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.order_type, range, value, display)
@@ -2547,6 +2739,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.orig_order_id = {}
 -- Size: Orig Order Id
 nasdaq_gemxoptions_otto_ouch_v3_0_0.orig_order_id.size = 8
 
+-- Parse: Orig Order Id
+nasdaq_gemxoptions_otto_ouch_v3_0_0.orig_order_id.parse = TvbRange.uint64
+
 -- Display: Orig Order Id
 nasdaq_gemxoptions_otto_ouch_v3_0_0.orig_order_id.display = function(value)
   return "Orig Order Id: "..value
@@ -2556,7 +2751,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.orig_order_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.orig_order_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.orig_order_id.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.orig_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.orig_order_id, range, value, display)
@@ -2570,6 +2765,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.packet_length = {}
 -- Size: Packet Length
 nasdaq_gemxoptions_otto_ouch_v3_0_0.packet_length.size = 2
 
+-- Parse: Packet Length
+nasdaq_gemxoptions_otto_ouch_v3_0_0.packet_length.parse = TvbRange.uint
+
 -- Display: Packet Length
 nasdaq_gemxoptions_otto_ouch_v3_0_0.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -2579,7 +2777,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.packet_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.packet_length.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.packet_length, range, value, display)
@@ -2616,6 +2814,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.pending_msg_type = {}
 -- Size: Pending Msg Type
 nasdaq_gemxoptions_otto_ouch_v3_0_0.pending_msg_type.size = 1
 
+-- Parse: Pending Msg Type
+nasdaq_gemxoptions_otto_ouch_v3_0_0.pending_msg_type.parse = TvbRange.string
+
 -- Display: Pending Msg Type
 nasdaq_gemxoptions_otto_ouch_v3_0_0.pending_msg_type.display = function(value)
   return "Pending Msg Type: "..value
@@ -2625,7 +2826,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.pending_msg_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.pending_msg_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.pending_msg_type.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.pending_msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.pending_msg_type, range, value, display)
@@ -2638,6 +2839,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.pending_reason = {}
 
 -- Size: Pending Reason
 nasdaq_gemxoptions_otto_ouch_v3_0_0.pending_reason.size = 1
+
+-- Parse: Pending Reason
+nasdaq_gemxoptions_otto_ouch_v3_0_0.pending_reason.parse = TvbRange.string
 
 -- Display: Pending Reason
 nasdaq_gemxoptions_otto_ouch_v3_0_0.pending_reason.labels = {
@@ -2652,7 +2856,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.pending_reason.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.pending_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.pending_reason.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.pending_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.pending_reason, range, value, display)
@@ -2666,6 +2870,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.position_effect_mask = {}
 -- Size: Position Effect Mask
 nasdaq_gemxoptions_otto_ouch_v3_0_0.position_effect_mask.size = 2
 
+-- Parse: Position Effect Mask
+nasdaq_gemxoptions_otto_ouch_v3_0_0.position_effect_mask.parse = TvbRange.uint
+
 -- Display: Position Effect Mask
 nasdaq_gemxoptions_otto_ouch_v3_0_0.position_effect_mask.display = function(value)
   return "Position Effect Mask: "..value
@@ -2675,7 +2882,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.position_effect_mask.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.position_effect_mask.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.position_effect_mask.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.position_effect_mask.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.position_effect_mask, range, value, display)
@@ -2722,6 +2929,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.price = {}
 -- Size: Price
 nasdaq_gemxoptions_otto_ouch_v3_0_0.price.size = 8
 
+-- Parse: Price
+nasdaq_gemxoptions_otto_ouch_v3_0_0.price.parse = TvbRange.int64
+
 -- Display: Price
 nasdaq_gemxoptions_otto_ouch_v3_0_0.price.display = function(value)
   return "Price: "..value
@@ -2736,7 +2946,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.price.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = nasdaq_gemxoptions_otto_ouch_v3_0_0.price.parse(range)
   local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.price.translate(raw)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.price.display(value, buffer, offset, packet, parent)
 
@@ -2750,6 +2960,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.price_protection = {}
 
 -- Size: Price Protection
 nasdaq_gemxoptions_otto_ouch_v3_0_0.price_protection.size = 1
+
+-- Parse: Price Protection
+nasdaq_gemxoptions_otto_ouch_v3_0_0.price_protection.parse = TvbRange.string
 
 -- Display: Price Protection
 nasdaq_gemxoptions_otto_ouch_v3_0_0.price_protection.labels = {
@@ -2765,7 +2978,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.price_protection.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.price_protection.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.price_protection.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.price_protection.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.price_protection, range, value, display)
@@ -2778,6 +2991,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_capacity = {}
 
 -- Size: Primary Capacity
 nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_capacity.size = 1
+
+-- Parse: Primary Capacity
+nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_capacity.parse = TvbRange.string
 
 -- Display: Primary Capacity
 nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_capacity.display = function(value)
@@ -2813,7 +3029,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_capacity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_capacity.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_capacity.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.primary_capacity, range, value, display)
@@ -2873,6 +3089,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_cmta = {}
 -- Size: Primary Cmta
 nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_cmta.size = 4
 
+-- Parse: Primary Cmta
+nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_cmta.parse = TvbRange.uint
+
 -- Display: Primary Cmta
 nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_cmta.display = function(value)
   return "Primary Cmta: "..value
@@ -2882,7 +3101,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_cmta.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_cmta.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_cmta.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_cmta.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.primary_cmta, range, value, display)
@@ -2919,6 +3138,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_occ_account = {}
 -- Size: Primary Occ Account
 nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_occ_account.size = 4
 
+-- Parse: Primary Occ Account
+nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_occ_account.parse = TvbRange.uint
+
 -- Display: Primary Occ Account
 nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_occ_account.display = function(value)
   return "Primary Occ Account: "..value
@@ -2928,7 +3150,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_occ_account.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_occ_account.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_occ_account.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_occ_account.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.primary_occ_account, range, value, display)
@@ -2942,6 +3164,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_order_id = {}
 -- Size: Primary Order Id
 nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_order_id.size = 8
 
+-- Parse: Primary Order Id
+nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_order_id.parse = TvbRange.uint64
+
 -- Display: Primary Order Id
 nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_order_id.display = function(value)
   return "Primary Order Id: "..value
@@ -2951,7 +3176,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_order_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_order_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_order_id.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.primary_order_id, range, value, display)
@@ -2965,6 +3190,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_position_effect_mask = {}
 -- Size: Primary Position Effect Mask
 nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_position_effect_mask.size = 2
 
+-- Parse: Primary Position Effect Mask
+nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_position_effect_mask.parse = TvbRange.uint
+
 -- Display: Primary Position Effect Mask
 nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_position_effect_mask.display = function(value)
   return "Primary Position Effect Mask: "..value
@@ -2974,7 +3202,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_position_effect_mask.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_position_effect_mask.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_position_effect_mask.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_position_effect_mask.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.primary_position_effect_mask, range, value, display)
@@ -2987,6 +3215,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_price = {}
 
 -- Size: Primary Price
 nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_price.size = 8
+
+-- Parse: Primary Price
+nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_price.parse = TvbRange.int64
 
 -- Display: Primary Price
 nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_price.display = function(value)
@@ -3002,7 +3233,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_price.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_price.parse(range)
   local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_price.translate(raw)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_price.display(value, buffer, offset, packet, parent)
 
@@ -3017,6 +3248,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_quantity = {}
 -- Size: Primary Quantity
 nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_quantity.size = 4
 
+-- Parse: Primary Quantity
+nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_quantity.parse = TvbRange.uint
+
 -- Display: Primary Quantity
 nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_quantity.display = function(value)
   return "Primary Quantity: "..value
@@ -3026,7 +3260,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_quantity.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.primary_quantity, range, value, display)
@@ -3039,6 +3273,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_stock_capacity = {}
 
 -- Size: Primary Stock Capacity
 nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_stock_capacity.size = 1
+
+-- Parse: Primary Stock Capacity
+nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_stock_capacity.parse = TvbRange.string
 
 -- Display: Primary Stock Capacity
 nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_stock_capacity.display = function(value)
@@ -3062,7 +3299,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_stock_capacity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_stock_capacity.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_stock_capacity.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_stock_capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.primary_stock_capacity, range, value, display)
@@ -3099,6 +3336,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_stock_leg_short_sale = {}
 -- Size: Primary Stock Leg Short Sale
 nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_stock_leg_short_sale.size = 1
 
+-- Parse: Primary Stock Leg Short Sale
+nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_stock_leg_short_sale.parse = TvbRange.string
+
 -- Display: Primary Stock Leg Short Sale
 nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_stock_leg_short_sale.labels = {
   ["N"] = "Primary Stock Leg Short Sale: Not Applicable (N)",
@@ -3114,7 +3354,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_stock_leg_short_sale.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_stock_leg_short_sale.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_stock_leg_short_sale.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.primary_stock_leg_short_sale.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.primary_stock_leg_short_sale, range, value, display)
@@ -3128,6 +3368,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.product_id = {}
 -- Size: Product Id
 nasdaq_gemxoptions_otto_ouch_v3_0_0.product_id.size = 2
 
+-- Parse: Product Id
+nasdaq_gemxoptions_otto_ouch_v3_0_0.product_id.parse = TvbRange.uint
+
 -- Display: Product Id
 nasdaq_gemxoptions_otto_ouch_v3_0_0.product_id.display = function(value)
   return "Product Id: "..value
@@ -3137,7 +3380,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.product_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.product_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.product_id.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.product_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.product_id, range, value, display)
@@ -3174,6 +3417,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.quantity = {}
 -- Size: Quantity
 nasdaq_gemxoptions_otto_ouch_v3_0_0.quantity.size = 4
 
+-- Parse: Quantity
+nasdaq_gemxoptions_otto_ouch_v3_0_0.quantity.parse = TvbRange.uint
+
 -- Display: Quantity
 nasdaq_gemxoptions_otto_ouch_v3_0_0.quantity.display = function(value)
   return "Quantity: "..value
@@ -3183,7 +3429,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.quantity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.quantity.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.quantity, range, value, display)
@@ -3197,6 +3443,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.quantity_short = {}
 -- Size: Quantity Short
 nasdaq_gemxoptions_otto_ouch_v3_0_0.quantity_short.size = 2
 
+-- Parse: Quantity Short
+nasdaq_gemxoptions_otto_ouch_v3_0_0.quantity_short.parse = TvbRange.uint
+
 -- Display: Quantity Short
 nasdaq_gemxoptions_otto_ouch_v3_0_0.quantity_short.display = function(value)
   return "Quantity Short: "..value
@@ -3206,7 +3455,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.quantity_short.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.quantity_short.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.quantity_short.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.quantity_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.quantity_short, range, value, display)
@@ -3220,6 +3469,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.ref_match_id = {}
 -- Size: Ref Match Id
 nasdaq_gemxoptions_otto_ouch_v3_0_0.ref_match_id.size = 4
 
+-- Parse: Ref Match Id
+nasdaq_gemxoptions_otto_ouch_v3_0_0.ref_match_id.parse = TvbRange.uint
+
 -- Display: Ref Match Id
 nasdaq_gemxoptions_otto_ouch_v3_0_0.ref_match_id.display = function(value)
   return "Ref Match Id: "..value
@@ -3229,7 +3481,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.ref_match_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.ref_match_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.ref_match_id.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.ref_match_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.ref_match_id, range, value, display)
@@ -3242,6 +3494,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.reject_code = {}
 
 -- Size: Reject Code
 nasdaq_gemxoptions_otto_ouch_v3_0_0.reject_code.size = 2
+
+-- Parse: Reject Code
+nasdaq_gemxoptions_otto_ouch_v3_0_0.reject_code.parse = TvbRange.uint
 
 -- Display: Reject Code
 nasdaq_gemxoptions_otto_ouch_v3_0_0.reject_code.labels = {
@@ -3341,7 +3596,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.reject_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.reject_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.reject_code.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.reject_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.reject_code, range, value, display)
@@ -3355,6 +3610,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.reject_msg_type = {}
 -- Size: Reject Msg Type
 nasdaq_gemxoptions_otto_ouch_v3_0_0.reject_msg_type.size = 1
 
+-- Parse: Reject Msg Type
+nasdaq_gemxoptions_otto_ouch_v3_0_0.reject_msg_type.parse = TvbRange.string
+
 -- Display: Reject Msg Type
 nasdaq_gemxoptions_otto_ouch_v3_0_0.reject_msg_type.display = function(value)
   return "Reject Msg Type: "..value
@@ -3364,7 +3622,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.reject_msg_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.reject_msg_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.reject_msg_type.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.reject_msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.reject_msg_type, range, value, display)
@@ -3377,6 +3635,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.reject_reason_code = {}
 
 -- Size: Reject Reason Code
 nasdaq_gemxoptions_otto_ouch_v3_0_0.reject_reason_code.size = 1
+
+-- Parse: Reject Reason Code
+nasdaq_gemxoptions_otto_ouch_v3_0_0.reject_reason_code.parse = TvbRange.string
 
 -- Display: Reject Reason Code
 nasdaq_gemxoptions_otto_ouch_v3_0_0.reject_reason_code.labels = {
@@ -3392,7 +3653,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.reject_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.reject_reason_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.reject_reason_code.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.reject_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.reject_reason_code, range, value, display)
@@ -3467,6 +3728,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.reserved_1 = {}
 -- Size: Reserved 1
 nasdaq_gemxoptions_otto_ouch_v3_0_0.reserved_1.size = 1
 
+-- Parse: Reserved 1
+nasdaq_gemxoptions_otto_ouch_v3_0_0.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 nasdaq_gemxoptions_otto_ouch_v3_0_0.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -3476,7 +3740,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.reserved_1.parse(range):tohex(false, " ")
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.reserved_1, range, range:raw(), display)
@@ -3490,6 +3754,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.reserved_16 = {}
 -- Size: Reserved 16
 nasdaq_gemxoptions_otto_ouch_v3_0_0.reserved_16.size = 16
 
+-- Parse: Reserved 16
+nasdaq_gemxoptions_otto_ouch_v3_0_0.reserved_16.parse = TvbRange.bytes
+
 -- Display: Reserved 16
 nasdaq_gemxoptions_otto_ouch_v3_0_0.reserved_16.display = function(value)
   return "Reserved 16: "..value
@@ -3499,7 +3766,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.reserved_16.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.reserved_16.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.reserved_16.parse(range):tohex(false, " ")
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.reserved_16.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.reserved_16, range, range:raw(), display)
@@ -3513,6 +3780,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.reserved_8 = {}
 -- Size: Reserved 8
 nasdaq_gemxoptions_otto_ouch_v3_0_0.reserved_8.size = 8
 
+-- Parse: Reserved 8
+nasdaq_gemxoptions_otto_ouch_v3_0_0.reserved_8.parse = TvbRange.bytes
+
 -- Display: Reserved 8
 nasdaq_gemxoptions_otto_ouch_v3_0_0.reserved_8.display = function(value)
   return "Reserved 8: "..value
@@ -3522,7 +3792,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.reserved_8.parse(range):tohex(false, " ")
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.reserved_8, range, range:raw(), display)
@@ -3536,6 +3806,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.reserved_9 = {}
 -- Size: Reserved 9
 nasdaq_gemxoptions_otto_ouch_v3_0_0.reserved_9.size = 9
 
+-- Parse: Reserved 9
+nasdaq_gemxoptions_otto_ouch_v3_0_0.reserved_9.parse = TvbRange.bytes
+
 -- Display: Reserved 9
 nasdaq_gemxoptions_otto_ouch_v3_0_0.reserved_9.display = function(value)
   return "Reserved 9: "..value
@@ -3545,7 +3818,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.reserved_9.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.reserved_9.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.reserved_9.parse(range):tohex(false, " ")
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.reserved_9.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.reserved_9, range, range:raw(), display)
@@ -3558,6 +3831,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.scope = {}
 
 -- Size: Scope
 nasdaq_gemxoptions_otto_ouch_v3_0_0.scope.size = 1
+
+-- Parse: Scope
+nasdaq_gemxoptions_otto_ouch_v3_0_0.scope.parse = TvbRange.string
 
 -- Display: Scope
 nasdaq_gemxoptions_otto_ouch_v3_0_0.scope.labels = {
@@ -3574,7 +3850,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.scope.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.scope.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.scope.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.scope.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.scope, range, value, display)
@@ -3611,6 +3887,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.sequenced_message_type = {}
 -- Size: Sequenced Message Type
 nasdaq_gemxoptions_otto_ouch_v3_0_0.sequenced_message_type.size = 1
 
+-- Parse: Sequenced Message Type
+nasdaq_gemxoptions_otto_ouch_v3_0_0.sequenced_message_type.parse = TvbRange.string
+
 -- Display: Sequenced Message Type
 nasdaq_gemxoptions_otto_ouch_v3_0_0.sequenced_message_type.labels = {
   ["z"] = "Sequenced Message Type: System Event Message (z)",
@@ -3640,7 +3919,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.sequenced_message_type.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.sequenced_message_type, range, value, display)
@@ -3653,6 +3932,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.server_packet_type = {}
 
 -- Size: Server Packet Type
 nasdaq_gemxoptions_otto_ouch_v3_0_0.server_packet_type.size = 1
+
+-- Parse: Server Packet Type
+nasdaq_gemxoptions_otto_ouch_v3_0_0.server_packet_type.parse = TvbRange.string
 
 -- Display: Server Packet Type
 nasdaq_gemxoptions_otto_ouch_v3_0_0.server_packet_type.labels = {
@@ -3672,7 +3954,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.server_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.server_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.server_packet_type.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.server_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.server_packet_type, range, value, display)
@@ -3685,6 +3967,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.side = {}
 
 -- Size: Side
 nasdaq_gemxoptions_otto_ouch_v3_0_0.side.size = 1
+
+-- Parse: Side
+nasdaq_gemxoptions_otto_ouch_v3_0_0.side.parse = TvbRange.string
 
 -- Display: Side
 nasdaq_gemxoptions_otto_ouch_v3_0_0.side.labels = {
@@ -3702,7 +3987,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.side.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.side.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.side, range, value, display)
@@ -3715,6 +4000,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.stock_capacity = {}
 
 -- Size: Stock Capacity
 nasdaq_gemxoptions_otto_ouch_v3_0_0.stock_capacity.size = 1
+
+-- Parse: Stock Capacity
+nasdaq_gemxoptions_otto_ouch_v3_0_0.stock_capacity.parse = TvbRange.string
 
 -- Display: Stock Capacity
 nasdaq_gemxoptions_otto_ouch_v3_0_0.stock_capacity.display = function(value)
@@ -3738,7 +4026,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.stock_capacity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.stock_capacity.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.stock_capacity.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.stock_capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.stock_capacity, range, value, display)
@@ -3775,6 +4063,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.stock_leg_short_sale = {}
 -- Size: Stock Leg Short Sale
 nasdaq_gemxoptions_otto_ouch_v3_0_0.stock_leg_short_sale.size = 1
 
+-- Parse: Stock Leg Short Sale
+nasdaq_gemxoptions_otto_ouch_v3_0_0.stock_leg_short_sale.parse = TvbRange.string
+
 -- Display: Stock Leg Short Sale
 nasdaq_gemxoptions_otto_ouch_v3_0_0.stock_leg_short_sale.labels = {
   ["N"] = "Stock Leg Short Sale: Not Applicable (N)",
@@ -3790,7 +4081,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.stock_leg_short_sale.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.stock_leg_short_sale.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.stock_leg_short_sale.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.stock_leg_short_sale.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.stock_leg_short_sale, range, value, display)
@@ -3803,6 +4094,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.stock_venue = {}
 
 -- Size: Stock Venue
 nasdaq_gemxoptions_otto_ouch_v3_0_0.stock_venue.size = 1
+
+-- Parse: Stock Venue
+nasdaq_gemxoptions_otto_ouch_v3_0_0.stock_venue.parse = TvbRange.string
 
 -- Display: Stock Venue
 nasdaq_gemxoptions_otto_ouch_v3_0_0.stock_venue.labels = {
@@ -3817,7 +4111,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.stock_venue.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.stock_venue.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.stock_venue.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.stock_venue.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.stock_venue, range, value, display)
@@ -3830,6 +4124,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.strike_price = {}
 
 -- Size: Strike Price
 nasdaq_gemxoptions_otto_ouch_v3_0_0.strike_price.size = 8
+
+-- Parse: Strike Price
+nasdaq_gemxoptions_otto_ouch_v3_0_0.strike_price.parse = TvbRange.int64
 
 -- Display: Strike Price
 nasdaq_gemxoptions_otto_ouch_v3_0_0.strike_price.display = function(value)
@@ -3845,7 +4142,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = nasdaq_gemxoptions_otto_ouch_v3_0_0.strike_price.parse(range)
   local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.strike_price.translate(raw)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.strike_price.display(value, buffer, offset, packet, parent)
 
@@ -3860,6 +4157,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.sub_version = {}
 -- Size: Sub Version
 nasdaq_gemxoptions_otto_ouch_v3_0_0.sub_version.size = 1
 
+-- Parse: Sub Version
+nasdaq_gemxoptions_otto_ouch_v3_0_0.sub_version.parse = TvbRange.uint
+
 -- Display: Sub Version
 nasdaq_gemxoptions_otto_ouch_v3_0_0.sub_version.display = function(value)
   return "Sub Version: "..value
@@ -3869,7 +4169,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.sub_version.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.sub_version.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.sub_version.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.sub_version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.sub_version, range, value, display)
@@ -3929,6 +4229,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.tif = {}
 -- Size: Tif
 nasdaq_gemxoptions_otto_ouch_v3_0_0.tif.size = 1
 
+-- Parse: Tif
+nasdaq_gemxoptions_otto_ouch_v3_0_0.tif.parse = TvbRange.string
+
 -- Display: Tif
 nasdaq_gemxoptions_otto_ouch_v3_0_0.tif.labels = {
   ["D"] = "Tif: Day (D)",
@@ -3944,7 +4247,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.tif.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.tif.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.tif.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.tif.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.tif, range, value, display)
@@ -3957,6 +4260,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.timestamp = {}
 
 -- Size: Timestamp
 nasdaq_gemxoptions_otto_ouch_v3_0_0.timestamp.size = 8
+
+-- Parse: Timestamp
+nasdaq_gemxoptions_otto_ouch_v3_0_0.timestamp.parse = TvbRange.uint64
 
 -- Display: Timestamp
 nasdaq_gemxoptions_otto_ouch_v3_0_0.timestamp.display = function(value, buffer, offset, packet, parent)
@@ -3998,7 +4304,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.timestamp.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.timestamp.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.timestamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.timestamp, range, value, display)
@@ -4011,6 +4317,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.tradable = {}
 
 -- Size: Tradable
 nasdaq_gemxoptions_otto_ouch_v3_0_0.tradable.size = 1
+
+-- Parse: Tradable
+nasdaq_gemxoptions_otto_ouch_v3_0_0.tradable.parse = TvbRange.string
 
 -- Display: Tradable
 nasdaq_gemxoptions_otto_ouch_v3_0_0.tradable.labels = {
@@ -4026,7 +4335,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.tradable.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.tradable.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.tradable.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.tradable.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.tradable, range, value, display)
@@ -4039,6 +4348,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.trading_state = {}
 
 -- Size: Trading State
 nasdaq_gemxoptions_otto_ouch_v3_0_0.trading_state.size = 1
+
+-- Parse: Trading State
+nasdaq_gemxoptions_otto_ouch_v3_0_0.trading_state.parse = TvbRange.string
 
 -- Display: Trading State
 nasdaq_gemxoptions_otto_ouch_v3_0_0.trading_state.labels = {
@@ -4054,7 +4366,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.trading_state.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.trading_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.trading_state.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.trading_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.trading_state, range, value, display)
@@ -4067,6 +4379,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.trans_type = {}
 
 -- Size: Trans Type
 nasdaq_gemxoptions_otto_ouch_v3_0_0.trans_type.size = 1
+
+-- Parse: Trans Type
+nasdaq_gemxoptions_otto_ouch_v3_0_0.trans_type.parse = TvbRange.string
 
 -- Display: Trans Type
 nasdaq_gemxoptions_otto_ouch_v3_0_0.trans_type.labels = {
@@ -4083,7 +4398,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.trans_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.trans_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.trans_type.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.trans_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.trans_type, range, value, display)
@@ -4120,6 +4435,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.unsequenced_message_type = {}
 -- Size: Unsequenced Message Type
 nasdaq_gemxoptions_otto_ouch_v3_0_0.unsequenced_message_type.size = 1
 
+-- Parse: Unsequenced Message Type
+nasdaq_gemxoptions_otto_ouch_v3_0_0.unsequenced_message_type.parse = TvbRange.string
+
 -- Display: Unsequenced Message Type
 nasdaq_gemxoptions_otto_ouch_v3_0_0.unsequenced_message_type.labels = {
   ["A"] = "Unsequenced Message Type: New Order Long Form Message (A)",
@@ -4141,7 +4459,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.unsequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.unsequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.unsequenced_message_type.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.unsequenced_message_type, range, value, display)
@@ -4178,6 +4496,9 @@ nasdaq_gemxoptions_otto_ouch_v3_0_0.version = {}
 -- Size: Version
 nasdaq_gemxoptions_otto_ouch_v3_0_0.version.size = 1
 
+-- Parse: Version
+nasdaq_gemxoptions_otto_ouch_v3_0_0.version.parse = TvbRange.uint
+
 -- Display: Version
 nasdaq_gemxoptions_otto_ouch_v3_0_0.version.display = function(value)
   return "Version: "..value
@@ -4187,7 +4508,7 @@ end
 nasdaq_gemxoptions_otto_ouch_v3_0_0.version.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_otto_ouch_v3_0_0.version.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_otto_ouch_v3_0_0.version.parse(range)
   local display = nasdaq_gemxoptions_otto_ouch_v3_0_0.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_otto_ouch_v3_0_0.fields.version, range, value, display)

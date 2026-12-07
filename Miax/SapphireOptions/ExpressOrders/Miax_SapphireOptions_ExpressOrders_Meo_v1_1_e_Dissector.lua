@@ -181,9 +181,9 @@ omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.order_response_index = 
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_miax_sapphireoptions_expressorders_meo_v1_1_e.experts.undecoded = ProtoExpert.new("omi.miax.sapphireoptions.expressorders.meo.v1.1.e.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_miax_sapphireoptions_expressorders_meo_v1_1_e.experts.trailing_bytes = ProtoExpert.new("omi.miax.sapphireoptions.expressorders.meo.v1.1.e.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_miax_sapphireoptions_expressorders_meo_v1_1_e.experts.sesm_packet_length_too_small = ProtoExpert.new("omi.miax.sapphireoptions.expressorders.meo.v1.1.e.sesmpacketlengthtoosmall", "Sesm Packet Length too small to reach the end of its Sesm Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_sapphireoptions_expressorders_meo_v1_1_e.experts.undecoded = ProtoExpert.new("miax.sapphireoptions.expressorders.meo.v1.1.e.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_sapphireoptions_expressorders_meo_v1_1_e.experts.trailing_bytes = ProtoExpert.new("miax.sapphireoptions.expressorders.meo.v1.1.e.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_miax_sapphireoptions_expressorders_meo_v1_1_e.experts.sesm_packet_length_too_small = ProtoExpert.new("miax.sapphireoptions.expressorders.meo.v1.1.e.sesmpacketlengthtoosmall", "Sesm Packet Length too small to reach the end of its Sesm Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Miax SapphireOptions ExpressOrders Meo 1.1.e Formatting
@@ -293,6 +293,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.action = {}
 -- Size: Action
 miax_sapphireoptions_expressorders_meo_v1_1_e.action.size = 1
 
+-- Parse: Action
+miax_sapphireoptions_expressorders_meo_v1_1_e.action.parse = TvbRange.string
+
 -- Display: Action
 miax_sapphireoptions_expressorders_meo_v1_1_e.action.labels = {
   ["S"] = "Action: Set (S)",
@@ -309,7 +312,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.action.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.action.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.action, range, value, display)
@@ -322,6 +325,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.active_on_sapphire = {}
 
 -- Size: Active On Sapphire
 miax_sapphireoptions_expressorders_meo_v1_1_e.active_on_sapphire.size = 1
+
+-- Parse: Active On Sapphire
+miax_sapphireoptions_expressorders_meo_v1_1_e.active_on_sapphire.parse = TvbRange.string
 
 -- Display: Active On Sapphire
 miax_sapphireoptions_expressorders_meo_v1_1_e.active_on_sapphire.labels = {
@@ -337,7 +343,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.active_on_sapphire.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.active_on_sapphire.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.active_on_sapphire.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.active_on_sapphire.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.active_on_sapphire, range, value, display)
@@ -351,6 +357,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.allowable_engagement_percentage = 
 -- Size: Allowable Engagement Percentage
 miax_sapphireoptions_expressorders_meo_v1_1_e.allowable_engagement_percentage.size = 4
 
+-- Parse: Allowable Engagement Percentage
+miax_sapphireoptions_expressorders_meo_v1_1_e.allowable_engagement_percentage.parse = TvbRange.le_uint
+
 -- Display: Allowable Engagement Percentage
 miax_sapphireoptions_expressorders_meo_v1_1_e.allowable_engagement_percentage.display = function(value)
   return "Allowable Engagement Percentage: "..value
@@ -360,7 +369,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.allowable_engagement_percentage.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.allowable_engagement_percentage.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.allowable_engagement_percentage.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.allowable_engagement_percentage.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.allowable_engagement_percentage, range, value, display)
@@ -397,6 +406,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.arm_2_counting_period = {}
 -- Size: Arm 2 Counting Period
 miax_sapphireoptions_expressorders_meo_v1_1_e.arm_2_counting_period.size = 4
 
+-- Parse: Arm 2 Counting Period
+miax_sapphireoptions_expressorders_meo_v1_1_e.arm_2_counting_period.parse = TvbRange.le_uint
+
 -- Display: Arm 2 Counting Period
 miax_sapphireoptions_expressorders_meo_v1_1_e.arm_2_counting_period.display = function(value)
   return "Arm 2 Counting Period: "..value
@@ -406,7 +418,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.arm_2_counting_period.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.arm_2_counting_period.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.arm_2_counting_period.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.arm_2_counting_period.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.arm_2_counting_period, range, value, display)
@@ -419,6 +431,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.arm_2_settings_update_status = {}
 
 -- Size: Arm 2 Settings Update Status
 miax_sapphireoptions_expressorders_meo_v1_1_e.arm_2_settings_update_status.size = 1
+
+-- Parse: Arm 2 Settings Update Status
+miax_sapphireoptions_expressorders_meo_v1_1_e.arm_2_settings_update_status.parse = TvbRange.string
 
 -- Display: Arm 2 Settings Update Status
 miax_sapphireoptions_expressorders_meo_v1_1_e.arm_2_settings_update_status.display = function(value)
@@ -457,7 +472,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.arm_2_settings_update_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.arm_2_settings_update_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.arm_2_settings_update_status.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.arm_2_settings_update_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.arm_2_settings_update_status, range, value, display)
@@ -470,6 +485,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.arm_settings_update_status = {}
 
 -- Size: Arm Settings Update Status
 miax_sapphireoptions_expressorders_meo_v1_1_e.arm_settings_update_status.size = 1
+
+-- Parse: Arm Settings Update Status
+miax_sapphireoptions_expressorders_meo_v1_1_e.arm_settings_update_status.parse = TvbRange.string
 
 -- Display: Arm Settings Update Status
 miax_sapphireoptions_expressorders_meo_v1_1_e.arm_settings_update_status.display = function(value)
@@ -508,7 +526,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.arm_settings_update_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.arm_settings_update_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.arm_settings_update_status.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.arm_settings_update_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.arm_settings_update_status, range, value, display)
@@ -522,6 +540,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.arm_threshold_count = {}
 -- Size: Arm Threshold Count
 miax_sapphireoptions_expressorders_meo_v1_1_e.arm_threshold_count.size = 4
 
+-- Parse: Arm Threshold Count
+miax_sapphireoptions_expressorders_meo_v1_1_e.arm_threshold_count.parse = TvbRange.le_uint
+
 -- Display: Arm Threshold Count
 miax_sapphireoptions_expressorders_meo_v1_1_e.arm_threshold_count.display = function(value)
   return "Arm Threshold Count: "..value
@@ -531,7 +552,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.arm_threshold_count.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.arm_threshold_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.arm_threshold_count.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.arm_threshold_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.arm_threshold_count, range, value, display)
@@ -544,6 +565,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.assignment_settings_status = {}
 
 -- Size: Assignment Settings Status
 miax_sapphireoptions_expressorders_meo_v1_1_e.assignment_settings_status.size = 1
+
+-- Parse: Assignment Settings Status
+miax_sapphireoptions_expressorders_meo_v1_1_e.assignment_settings_status.parse = TvbRange.string
 
 -- Display: Assignment Settings Status
 miax_sapphireoptions_expressorders_meo_v1_1_e.assignment_settings_status.display = function(value)
@@ -579,7 +603,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.assignment_settings_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.assignment_settings_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.assignment_settings_status.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.assignment_settings_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.assignment_settings_status, range, value, display)
@@ -593,6 +617,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.bulk_order_index = {}
 -- Size: Bulk Order Index
 miax_sapphireoptions_expressorders_meo_v1_1_e.bulk_order_index.size = 1
 
+-- Parse: Bulk Order Index
+miax_sapphireoptions_expressorders_meo_v1_1_e.bulk_order_index.parse = TvbRange.uint
+
 -- Display: Bulk Order Index
 miax_sapphireoptions_expressorders_meo_v1_1_e.bulk_order_index.display = function(value)
   return "Bulk Order Index: "..value
@@ -602,7 +629,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.bulk_order_index.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.bulk_order_index.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.bulk_order_index.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.bulk_order_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.bulk_order_index, range, value, display)
@@ -615,6 +642,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.bulk_order_status = {}
 
 -- Size: Bulk Order Status
 miax_sapphireoptions_expressorders_meo_v1_1_e.bulk_order_status.size = 1
+
+-- Parse: Bulk Order Status
+miax_sapphireoptions_expressorders_meo_v1_1_e.bulk_order_status.parse = TvbRange.string
 
 -- Display: Bulk Order Status
 miax_sapphireoptions_expressorders_meo_v1_1_e.bulk_order_status.display = function(value)
@@ -635,7 +665,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.bulk_order_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.bulk_order_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.bulk_order_status.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.bulk_order_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.bulk_order_status, range, value, display)
@@ -648,6 +678,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.call_or_put = {}
 
 -- Size: Call Or Put
 miax_sapphireoptions_expressorders_meo_v1_1_e.call_or_put.size = 1
+
+-- Parse: Call Or Put
+miax_sapphireoptions_expressorders_meo_v1_1_e.call_or_put.parse = TvbRange.string
 
 -- Display: Call Or Put
 miax_sapphireoptions_expressorders_meo_v1_1_e.call_or_put.labels = {
@@ -663,7 +696,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.call_or_put.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.call_or_put.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.call_or_put.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.call_or_put.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.call_or_put, range, value, display)
@@ -676,6 +709,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.cancel_reason = {}
 
 -- Size: Cancel Reason
 miax_sapphireoptions_expressorders_meo_v1_1_e.cancel_reason.size = 1
+
+-- Parse: Cancel Reason
+miax_sapphireoptions_expressorders_meo_v1_1_e.cancel_reason.parse = TvbRange.string
 
 -- Display: Cancel Reason
 miax_sapphireoptions_expressorders_meo_v1_1_e.cancel_reason.labels = {
@@ -701,7 +737,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.cancel_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.cancel_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.cancel_reason.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.cancel_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.cancel_reason, range, value, display)
@@ -715,6 +751,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.client_message_id = {}
 -- Size: Client Message Id
 miax_sapphireoptions_expressorders_meo_v1_1_e.client_message_id.size = 4
 
+-- Parse: Client Message Id
+miax_sapphireoptions_expressorders_meo_v1_1_e.client_message_id.parse = TvbRange.le_uint
+
 -- Display: Client Message Id
 miax_sapphireoptions_expressorders_meo_v1_1_e.client_message_id.display = function(value)
   return "Client Message Id: "..value
@@ -724,7 +763,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.client_message_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.client_message_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.client_message_id.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.client_message_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.client_message_id, range, value, display)
@@ -738,6 +777,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.client_order_id = {}
 -- Size: Client Order Id
 miax_sapphireoptions_expressorders_meo_v1_1_e.client_order_id.size = 4
 
+-- Parse: Client Order Id
+miax_sapphireoptions_expressorders_meo_v1_1_e.client_order_id.parse = TvbRange.le_uint
+
 -- Display: Client Order Id
 miax_sapphireoptions_expressorders_meo_v1_1_e.client_order_id.display = function(value)
   return "Client Order Id: "..value
@@ -747,7 +789,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.client_order_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.client_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.client_order_id.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.client_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.client_order_id, range, value, display)
@@ -761,11 +803,14 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.client_send_time = {}
 -- Size: Client Send Time
 miax_sapphireoptions_expressorders_meo_v1_1_e.client_send_time.size = 8
 
+-- Parse: Client Send Time
+miax_sapphireoptions_expressorders_meo_v1_1_e.client_send_time.parse = TvbRange.le_uint64
+
 -- Dissect: Client Send Time
 miax_sapphireoptions_expressorders_meo_v1_1_e.client_send_time.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.client_send_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.client_send_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.client_send_time
@@ -830,6 +875,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.counting_period = {}
 -- Size: Counting Period
 miax_sapphireoptions_expressorders_meo_v1_1_e.counting_period.size = 2
 
+-- Parse: Counting Period
+miax_sapphireoptions_expressorders_meo_v1_1_e.counting_period.parse = TvbRange.le_uint
+
 -- Display: Counting Period
 miax_sapphireoptions_expressorders_meo_v1_1_e.counting_period.display = function(value)
   return "Counting Period: "..value
@@ -839,7 +887,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.counting_period.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.counting_period.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.counting_period.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.counting_period.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.counting_period, range, value, display)
@@ -853,6 +901,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.end_sequence_number = {}
 -- Size: End Sequence Number
 miax_sapphireoptions_expressorders_meo_v1_1_e.end_sequence_number.size = 8
 
+-- Parse: End Sequence Number
+miax_sapphireoptions_expressorders_meo_v1_1_e.end_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: End Sequence Number
 miax_sapphireoptions_expressorders_meo_v1_1_e.end_sequence_number.display = function(value)
   return "End Sequence Number: "..value
@@ -862,7 +913,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.end_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.end_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.end_sequence_number.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.end_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.end_sequence_number, range, value, display)
@@ -876,6 +927,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.engine_sequence_number = {}
 -- Size: Engine Sequence Number
 miax_sapphireoptions_expressorders_meo_v1_1_e.engine_sequence_number.size = 8
 
+-- Parse: Engine Sequence Number
+miax_sapphireoptions_expressorders_meo_v1_1_e.engine_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Engine Sequence Number
 miax_sapphireoptions_expressorders_meo_v1_1_e.engine_sequence_number.display = function(value)
   return "Engine Sequence Number: "..value
@@ -885,7 +939,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.engine_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.engine_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.engine_sequence_number.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.engine_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.engine_sequence_number, range, value, display)
@@ -898,6 +952,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.engine_transaction_time = {}
 
 -- Size: Engine Transaction Time
 miax_sapphireoptions_expressorders_meo_v1_1_e.engine_transaction_time.size = 8
+
+-- Parse: Engine Transaction Time
+miax_sapphireoptions_expressorders_meo_v1_1_e.engine_transaction_time.parse = TvbRange.le_uint64
 
 -- Display: Engine Transaction Time
 miax_sapphireoptions_expressorders_meo_v1_1_e.engine_transaction_time.display = function(value, buffer, offset, packet, parent)
@@ -939,7 +996,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.engine_transaction_time.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.engine_transaction_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.engine_transaction_time.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.engine_transaction_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.engine_transaction_time, range, value, display)
@@ -952,6 +1009,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.event_reason = {}
 
 -- Size: Event Reason
 miax_sapphireoptions_expressorders_meo_v1_1_e.event_reason.size = 1
+
+-- Parse: Event Reason
+miax_sapphireoptions_expressorders_meo_v1_1_e.event_reason.parse = TvbRange.string
 
 -- Display: Event Reason
 miax_sapphireoptions_expressorders_meo_v1_1_e.event_reason.labels = {
@@ -967,7 +1027,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.event_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.event_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.event_reason.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.event_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.event_reason, range, value, display)
@@ -981,6 +1041,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.execution_id = {}
 -- Size: Execution Id
 miax_sapphireoptions_expressorders_meo_v1_1_e.execution_id.size = 8
 
+-- Parse: Execution Id
+miax_sapphireoptions_expressorders_meo_v1_1_e.execution_id.parse = TvbRange.le_uint64
+
 -- Display: Execution Id
 miax_sapphireoptions_expressorders_meo_v1_1_e.execution_id.display = function(value)
   return "Execution Id: "..value
@@ -990,7 +1053,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.execution_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.execution_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.execution_id.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.execution_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.execution_id, range, value, display)
@@ -1003,6 +1066,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.expected_event_time = {}
 
 -- Size: Expected Event Time
 miax_sapphireoptions_expressorders_meo_v1_1_e.expected_event_time.size = 8
+
+-- Parse: Expected Event Time
+miax_sapphireoptions_expressorders_meo_v1_1_e.expected_event_time.parse = TvbRange.le_uint64
 
 -- Display: Expected Event Time
 miax_sapphireoptions_expressorders_meo_v1_1_e.expected_event_time.display = function(value, buffer, offset, packet, parent)
@@ -1044,7 +1110,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.expected_event_time.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.expected_event_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.expected_event_time.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.expected_event_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.expected_event_time, range, value, display)
@@ -1085,6 +1151,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.goodbye_reason = {}
 -- Size: Goodbye Reason
 miax_sapphireoptions_expressorders_meo_v1_1_e.goodbye_reason.size = 1
 
+-- Parse: Goodbye Reason
+miax_sapphireoptions_expressorders_meo_v1_1_e.goodbye_reason.parse = TvbRange.string
+
 -- Display: Goodbye Reason
 miax_sapphireoptions_expressorders_meo_v1_1_e.goodbye_reason.labels = {
   ["B"] = "Goodbye Reason: Bad Sesm Packet (B)",
@@ -1100,7 +1169,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.goodbye_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.goodbye_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.goodbye_reason.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.goodbye_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.goodbye_reason, range, value, display)
@@ -1114,6 +1183,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.highest_sequence_number = {}
 -- Size: Highest Sequence Number
 miax_sapphireoptions_expressorders_meo_v1_1_e.highest_sequence_number.size = 8
 
+-- Parse: Highest Sequence Number
+miax_sapphireoptions_expressorders_meo_v1_1_e.highest_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Highest Sequence Number
 miax_sapphireoptions_expressorders_meo_v1_1_e.highest_sequence_number.display = function(value)
   return "Highest Sequence Number: "..value
@@ -1123,7 +1195,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.highest_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.highest_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.highest_sequence_number.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.highest_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.highest_sequence_number, range, value, display)
@@ -1137,6 +1209,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.invalid_order_count = {}
 -- Size: Invalid Order Count
 miax_sapphireoptions_expressorders_meo_v1_1_e.invalid_order_count.size = 1
 
+-- Parse: Invalid Order Count
+miax_sapphireoptions_expressorders_meo_v1_1_e.invalid_order_count.parse = TvbRange.uint
+
 -- Display: Invalid Order Count
 miax_sapphireoptions_expressorders_meo_v1_1_e.invalid_order_count.display = function(value)
   return "Invalid Order Count: "..value
@@ -1146,7 +1221,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.invalid_order_count.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.invalid_order_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.invalid_order_count.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.invalid_order_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.invalid_order_count, range, value, display)
@@ -1159,6 +1234,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.last_price = {}
 
 -- Size: Last Price
 miax_sapphireoptions_expressorders_meo_v1_1_e.last_price.size = 4
+
+-- Parse: Last Price
+miax_sapphireoptions_expressorders_meo_v1_1_e.last_price.parse = TvbRange.le_uint
 
 -- Display: Last Price
 miax_sapphireoptions_expressorders_meo_v1_1_e.last_price.display = function(value)
@@ -1174,7 +1252,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.last_price.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.last_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = miax_sapphireoptions_expressorders_meo_v1_1_e.last_price.parse(range)
   local value = miax_sapphireoptions_expressorders_meo_v1_1_e.last_price.translate(raw)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.last_price.display(value, buffer, offset, packet, parent)
 
@@ -1189,6 +1267,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.last_size = {}
 -- Size: Last Size
 miax_sapphireoptions_expressorders_meo_v1_1_e.last_size.size = 4
 
+-- Parse: Last Size
+miax_sapphireoptions_expressorders_meo_v1_1_e.last_size.parse = TvbRange.le_uint
+
 -- Display: Last Size
 miax_sapphireoptions_expressorders_meo_v1_1_e.last_size.display = function(value)
   return "Last Size: "..value
@@ -1198,7 +1279,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.last_size.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.last_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.last_size.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.last_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.last_size, range, value, display)
@@ -1212,6 +1293,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.leg_ratio_qty = {}
 -- Size: Leg Ratio Qty
 miax_sapphireoptions_expressorders_meo_v1_1_e.leg_ratio_qty.size = 4
 
+-- Parse: Leg Ratio Qty
+miax_sapphireoptions_expressorders_meo_v1_1_e.leg_ratio_qty.parse = TvbRange.le_uint
+
 -- Display: Leg Ratio Qty
 miax_sapphireoptions_expressorders_meo_v1_1_e.leg_ratio_qty.display = function(value)
   return "Leg Ratio Qty: "..value
@@ -1221,7 +1305,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.leg_ratio_qty.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.leg_ratio_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.leg_ratio_qty.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.leg_ratio_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.leg_ratio_qty, range, value, display)
@@ -1234,6 +1318,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.leg_side = {}
 
 -- Size: Leg Side
 miax_sapphireoptions_expressorders_meo_v1_1_e.leg_side.size = 1
+
+-- Parse: Leg Side
+miax_sapphireoptions_expressorders_meo_v1_1_e.leg_side.parse = TvbRange.string
 
 -- Display: Leg Side
 miax_sapphireoptions_expressorders_meo_v1_1_e.leg_side.labels = {
@@ -1249,7 +1336,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.leg_side.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.leg_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.leg_side.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.leg_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.leg_side, range, value, display)
@@ -1262,6 +1349,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.liquidity_indicator = {}
 
 -- Size: Liquidity Indicator
 miax_sapphireoptions_expressorders_meo_v1_1_e.liquidity_indicator.size = 1
+
+-- Parse: Liquidity Indicator
+miax_sapphireoptions_expressorders_meo_v1_1_e.liquidity_indicator.parse = TvbRange.string
 
 -- Display: Liquidity Indicator
 miax_sapphireoptions_expressorders_meo_v1_1_e.liquidity_indicator.display = function(value)
@@ -1285,7 +1375,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.liquidity_indicator.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.liquidity_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.liquidity_indicator.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.liquidity_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.liquidity_indicator, range, value, display)
@@ -1298,6 +1388,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.liquidity_type = {}
 
 -- Size: Liquidity Type
 miax_sapphireoptions_expressorders_meo_v1_1_e.liquidity_type.size = 1
+
+-- Parse: Liquidity Type
+miax_sapphireoptions_expressorders_meo_v1_1_e.liquidity_type.parse = TvbRange.string
 
 -- Display: Liquidity Type
 miax_sapphireoptions_expressorders_meo_v1_1_e.liquidity_type.labels = {
@@ -1313,7 +1406,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.liquidity_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.liquidity_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.liquidity_type.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.liquidity_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.liquidity_type, range, value, display)
@@ -1327,6 +1420,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.liquidity_unit = {}
 -- Size: Liquidity Unit
 miax_sapphireoptions_expressorders_meo_v1_1_e.liquidity_unit.size = 40
 
+-- Parse: Liquidity Unit
+miax_sapphireoptions_expressorders_meo_v1_1_e.liquidity_unit.parse = TvbRange.bytes
+
 -- Display: Liquidity Unit
 miax_sapphireoptions_expressorders_meo_v1_1_e.liquidity_unit.display = function(value)
   return "Liquidity Unit: "..value
@@ -1336,7 +1432,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.liquidity_unit.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.liquidity_unit.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.liquidity_unit.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.liquidity_unit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.liquidity_unit, range, range:raw(), display)
@@ -1350,6 +1446,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.liquidity_unit_count = {}
 -- Size: Liquidity Unit Count
 miax_sapphireoptions_expressorders_meo_v1_1_e.liquidity_unit_count.size = 1
 
+-- Parse: Liquidity Unit Count
+miax_sapphireoptions_expressorders_meo_v1_1_e.liquidity_unit_count.parse = TvbRange.uint
+
 -- Display: Liquidity Unit Count
 miax_sapphireoptions_expressorders_meo_v1_1_e.liquidity_unit_count.display = function(value)
   return "Liquidity Unit Count: "..value
@@ -1359,7 +1458,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.liquidity_unit_count.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.liquidity_unit_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.liquidity_unit_count.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.liquidity_unit_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.liquidity_unit_count, range, value, display)
@@ -1372,6 +1471,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.login_status = {}
 
 -- Size: Login Status
 miax_sapphireoptions_expressorders_meo_v1_1_e.login_status.size = 1
+
+-- Parse: Login Status
+miax_sapphireoptions_expressorders_meo_v1_1_e.login_status.parse = TvbRange.string
 
 -- Display: Login Status
 miax_sapphireoptions_expressorders_meo_v1_1_e.login_status.display = function(value)
@@ -1404,7 +1506,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.login_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.login_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.login_status.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.login_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.login_status, range, value, display)
@@ -1417,6 +1519,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.logout_reason = {}
 
 -- Size: Logout Reason
 miax_sapphireoptions_expressorders_meo_v1_1_e.logout_reason.size = 1
+
+-- Parse: Logout Reason
+miax_sapphireoptions_expressorders_meo_v1_1_e.logout_reason.parse = TvbRange.string
 
 -- Display: Logout Reason
 miax_sapphireoptions_expressorders_meo_v1_1_e.logout_reason.display = function(value)
@@ -1440,7 +1545,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.logout_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.logout_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.logout_reason.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.logout_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.logout_reason, range, value, display)
@@ -1473,6 +1578,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.long_term_option = {}
 -- Size: Long Term Option
 miax_sapphireoptions_expressorders_meo_v1_1_e.long_term_option.size = 1
 
+-- Parse: Long Term Option
+miax_sapphireoptions_expressorders_meo_v1_1_e.long_term_option.parse = TvbRange.string
+
 -- Display: Long Term Option
 miax_sapphireoptions_expressorders_meo_v1_1_e.long_term_option.labels = {
   ["Y"] = "Long Term Option: Far Month Expiration As Defined By Sapphire Rules (Y)",
@@ -1487,7 +1595,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.long_term_option.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.long_term_option.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.long_term_option.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.long_term_option.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.long_term_option, range, value, display)
@@ -1500,6 +1608,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.mass_cancel_scope = {}
 
 -- Size: Mass Cancel Scope
 miax_sapphireoptions_expressorders_meo_v1_1_e.mass_cancel_scope.size = 1
+
+-- Parse: Mass Cancel Scope
+miax_sapphireoptions_expressorders_meo_v1_1_e.mass_cancel_scope.parse = TvbRange.string
 
 -- Display: Mass Cancel Scope
 miax_sapphireoptions_expressorders_meo_v1_1_e.mass_cancel_scope.labels = {
@@ -1515,7 +1626,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.mass_cancel_scope.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.mass_cancel_scope.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.mass_cancel_scope.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.mass_cancel_scope.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.mass_cancel_scope, range, value, display)
@@ -1575,6 +1686,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.net_price = {}
 -- Size: Net Price
 miax_sapphireoptions_expressorders_meo_v1_1_e.net_price.size = 8
 
+-- Parse: Net Price
+miax_sapphireoptions_expressorders_meo_v1_1_e.net_price.parse = TvbRange.le_int64
+
 -- Display: Net Price
 miax_sapphireoptions_expressorders_meo_v1_1_e.net_price.display = function(value)
   return "Net Price: "..value
@@ -1589,7 +1703,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.net_price.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.net_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = miax_sapphireoptions_expressorders_meo_v1_1_e.net_price.parse(range)
   local value = miax_sapphireoptions_expressorders_meo_v1_1_e.net_price.translate(raw)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.net_price.display(value, buffer, offset, packet, parent)
 
@@ -1603,6 +1717,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.notification_time = {}
 
 -- Size: Notification Time
 miax_sapphireoptions_expressorders_meo_v1_1_e.notification_time.size = 8
+
+-- Parse: Notification Time
+miax_sapphireoptions_expressorders_meo_v1_1_e.notification_time.parse = TvbRange.le_uint64
 
 -- Display: Notification Time
 miax_sapphireoptions_expressorders_meo_v1_1_e.notification_time.display = function(value, buffer, offset, packet, parent)
@@ -1644,7 +1761,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.notification_time.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.notification_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.notification_time.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.notification_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.notification_time, range, value, display)
@@ -1657,6 +1774,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.notification_type = {}
 
 -- Size: Notification Type
 miax_sapphireoptions_expressorders_meo_v1_1_e.notification_type.size = 1
+
+-- Parse: Notification Type
+miax_sapphireoptions_expressorders_meo_v1_1_e.notification_type.parse = TvbRange.string
 
 -- Display: Notification Type
 miax_sapphireoptions_expressorders_meo_v1_1_e.notification_type.labels = {
@@ -1673,7 +1793,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.notification_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.notification_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.notification_type.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.notification_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.notification_type, range, value, display)
@@ -1687,6 +1807,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.number_of_legs = {}
 -- Size: Number Of Legs
 miax_sapphireoptions_expressorders_meo_v1_1_e.number_of_legs.size = 1
 
+-- Parse: Number Of Legs
+miax_sapphireoptions_expressorders_meo_v1_1_e.number_of_legs.parse = TvbRange.uint
+
 -- Display: Number Of Legs
 miax_sapphireoptions_expressorders_meo_v1_1_e.number_of_legs.display = function(value)
   return "Number Of Legs: "..value
@@ -1696,7 +1819,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.number_of_legs.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.number_of_legs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.number_of_legs.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.number_of_legs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.number_of_legs, range, value, display)
@@ -1710,6 +1833,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.open_size = {}
 -- Size: Open Size
 miax_sapphireoptions_expressorders_meo_v1_1_e.open_size.size = 4
 
+-- Parse: Open Size
+miax_sapphireoptions_expressorders_meo_v1_1_e.open_size.parse = TvbRange.le_uint
+
 -- Display: Open Size
 miax_sapphireoptions_expressorders_meo_v1_1_e.open_size.display = function(value)
   return "Open Size: "..value
@@ -1719,7 +1845,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.open_size.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.open_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.open_size.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.open_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.open_size, range, value, display)
@@ -1756,6 +1882,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.opening_underlying_market_code = {
 -- Size: Opening Underlying Market Code
 miax_sapphireoptions_expressorders_meo_v1_1_e.opening_underlying_market_code.size = 1
 
+-- Parse: Opening Underlying Market Code
+miax_sapphireoptions_expressorders_meo_v1_1_e.opening_underlying_market_code.parse = TvbRange.string
+
 -- Display: Opening Underlying Market Code
 miax_sapphireoptions_expressorders_meo_v1_1_e.opening_underlying_market_code.labels = {
   ["A"] = "Opening Underlying Market Code: Nyse Amex (A)",
@@ -1789,7 +1918,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.opening_underlying_market_code.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.opening_underlying_market_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.opening_underlying_market_code.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.opening_underlying_market_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.opening_underlying_market_code, range, value, display)
@@ -1802,6 +1931,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.order_acceptance_increment_indicat
 
 -- Size: Order Acceptance Increment Indicator
 miax_sapphireoptions_expressorders_meo_v1_1_e.order_acceptance_increment_indicator.size = 1
+
+-- Parse: Order Acceptance Increment Indicator
+miax_sapphireoptions_expressorders_meo_v1_1_e.order_acceptance_increment_indicator.parse = TvbRange.string
 
 -- Display: Order Acceptance Increment Indicator
 miax_sapphireoptions_expressorders_meo_v1_1_e.order_acceptance_increment_indicator.labels = {
@@ -1818,7 +1950,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.order_acceptance_increment_indicator.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.order_acceptance_increment_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.order_acceptance_increment_indicator.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.order_acceptance_increment_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.order_acceptance_increment_indicator, range, value, display)
@@ -1831,6 +1963,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.order_ack_time = {}
 
 -- Size: Order Ack Time
 miax_sapphireoptions_expressorders_meo_v1_1_e.order_ack_time.size = 8
+
+-- Parse: Order Ack Time
+miax_sapphireoptions_expressorders_meo_v1_1_e.order_ack_time.parse = TvbRange.le_uint64
 
 -- Display: Order Ack Time
 miax_sapphireoptions_expressorders_meo_v1_1_e.order_ack_time.display = function(value, buffer, offset, packet, parent)
@@ -1872,7 +2007,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.order_ack_time.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.order_ack_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.order_ack_time.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.order_ack_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.order_ack_time, range, value, display)
@@ -1886,6 +2021,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.order_count = {}
 -- Size: Order Count
 miax_sapphireoptions_expressorders_meo_v1_1_e.order_count.size = 1
 
+-- Parse: Order Count
+miax_sapphireoptions_expressorders_meo_v1_1_e.order_count.parse = TvbRange.uint
+
 -- Display: Order Count
 miax_sapphireoptions_expressorders_meo_v1_1_e.order_count.display = function(value)
   return "Order Count: "..value
@@ -1895,7 +2033,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.order_count.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.order_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.order_count.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.order_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.order_count, range, value, display)
@@ -1909,6 +2047,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.order_id = {}
 -- Size: Order Id
 miax_sapphireoptions_expressorders_meo_v1_1_e.order_id.size = 8
 
+-- Parse: Order Id
+miax_sapphireoptions_expressorders_meo_v1_1_e.order_id.parse = TvbRange.le_uint64
+
 -- Display: Order Id
 miax_sapphireoptions_expressorders_meo_v1_1_e.order_id.display = function(value)
   return "Order Id: "..value
@@ -1918,7 +2059,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.order_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.order_id.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.order_id, range, value, display)
@@ -1931,6 +2072,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.order_status = {}
 
 -- Size: Order Status
 miax_sapphireoptions_expressorders_meo_v1_1_e.order_status.size = 1
+
+-- Parse: Order Status
+miax_sapphireoptions_expressorders_meo_v1_1_e.order_status.parse = TvbRange.string
 
 -- Display: Order Status
 miax_sapphireoptions_expressorders_meo_v1_1_e.order_status.display = function(value)
@@ -2029,7 +2173,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.order_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.order_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.order_status.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.order_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.order_status, range, value, display)
@@ -2042,6 +2186,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.product_add_update_time = {}
 
 -- Size: Product Add Update Time
 miax_sapphireoptions_expressorders_meo_v1_1_e.product_add_update_time.size = 8
+
+-- Parse: Product Add Update Time
+miax_sapphireoptions_expressorders_meo_v1_1_e.product_add_update_time.parse = TvbRange.le_uint64
 
 -- Display: Product Add Update Time
 miax_sapphireoptions_expressorders_meo_v1_1_e.product_add_update_time.display = function(value, buffer, offset, packet, parent)
@@ -2083,7 +2230,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.product_add_update_time.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.product_add_update_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.product_add_update_time.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.product_add_update_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.product_add_update_time, range, value, display)
@@ -2097,6 +2244,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.product_id = {}
 -- Size: Product Id
 miax_sapphireoptions_expressorders_meo_v1_1_e.product_id.size = 4
 
+-- Parse: Product Id
+miax_sapphireoptions_expressorders_meo_v1_1_e.product_id.parse = TvbRange.le_uint
+
 -- Display: Product Id
 miax_sapphireoptions_expressorders_meo_v1_1_e.product_id.display = function(value)
   return "Product Id: "..value
@@ -2106,7 +2256,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.product_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.product_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.product_id.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.product_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.product_id, range, value, display)
@@ -2119,6 +2269,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.relief_multiplier = {}
 
 -- Size: Relief Multiplier
 miax_sapphireoptions_expressorders_meo_v1_1_e.relief_multiplier.size = 4
+
+-- Parse: Relief Multiplier
+miax_sapphireoptions_expressorders_meo_v1_1_e.relief_multiplier.parse = TvbRange.le_uint
 
 -- Display: Relief Multiplier
 miax_sapphireoptions_expressorders_meo_v1_1_e.relief_multiplier.display = function(value)
@@ -2134,7 +2287,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.relief_multiplier.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.relief_multiplier.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = miax_sapphireoptions_expressorders_meo_v1_1_e.relief_multiplier.parse(range)
   local value = miax_sapphireoptions_expressorders_meo_v1_1_e.relief_multiplier.translate(raw)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.relief_multiplier.display(value, buffer, offset, packet, parent)
 
@@ -2149,6 +2302,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.requested_sequence_number = {}
 -- Size: Requested Sequence Number
 miax_sapphireoptions_expressorders_meo_v1_1_e.requested_sequence_number.size = 8
 
+-- Parse: Requested Sequence Number
+miax_sapphireoptions_expressorders_meo_v1_1_e.requested_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Requested Sequence Number
 miax_sapphireoptions_expressorders_meo_v1_1_e.requested_sequence_number.display = function(value)
   return "Requested Sequence Number: "..value
@@ -2158,7 +2314,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.requested_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.requested_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.requested_sequence_number.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.requested_sequence_number, range, value, display)
@@ -2172,6 +2328,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.requested_session = {}
 -- Size: Requested Session
 miax_sapphireoptions_expressorders_meo_v1_1_e.requested_session.size = 1
 
+-- Parse: Requested Session
+miax_sapphireoptions_expressorders_meo_v1_1_e.requested_session.parse = TvbRange.uint
+
 -- Display: Requested Session
 miax_sapphireoptions_expressorders_meo_v1_1_e.requested_session.display = function(value)
   return "Requested Session: "..value
@@ -2181,7 +2340,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.requested_session.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.requested_session.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.requested_session.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.requested_session.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.requested_session, range, value, display)
@@ -2195,6 +2354,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_1 = {}
 -- Size: Reserved 1
 miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_1.size = 1
 
+-- Parse: Reserved 1
+miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -2204,7 +2366,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_1.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.reserved_1, range, range:raw(), display)
@@ -2218,6 +2380,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_10 = {}
 -- Size: Reserved 10
 miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_10.size = 10
 
+-- Parse: Reserved 10
+miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_10.parse = TvbRange.bytes
+
 -- Display: Reserved 10
 miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_10.display = function(value)
   return "Reserved 10: "..value
@@ -2227,7 +2392,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_10.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_10.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_10.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_10.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.reserved_10, range, range:raw(), display)
@@ -2241,6 +2406,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_12 = {}
 -- Size: Reserved 12
 miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_12.size = 12
 
+-- Parse: Reserved 12
+miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_12.parse = TvbRange.bytes
+
 -- Display: Reserved 12
 miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_12.display = function(value)
   return "Reserved 12: "..value
@@ -2250,7 +2418,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_12.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_12.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_12.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_12.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.reserved_12, range, range:raw(), display)
@@ -2264,6 +2432,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_15 = {}
 -- Size: Reserved 15
 miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_15.size = 15
 
+-- Parse: Reserved 15
+miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_15.parse = TvbRange.bytes
+
 -- Display: Reserved 15
 miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_15.display = function(value)
   return "Reserved 15: "..value
@@ -2273,7 +2444,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_15.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_15.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_15.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_15.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.reserved_15, range, range:raw(), display)
@@ -2287,6 +2458,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_16 = {}
 -- Size: Reserved 16
 miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_16.size = 16
 
+-- Parse: Reserved 16
+miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_16.parse = TvbRange.bytes
+
 -- Display: Reserved 16
 miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_16.display = function(value)
   return "Reserved 16: "..value
@@ -2296,7 +2470,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_16.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_16.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_16.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_16.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.reserved_16, range, range:raw(), display)
@@ -2310,6 +2484,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_4 = {}
 -- Size: Reserved 4
 miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_4.size = 4
 
+-- Parse: Reserved 4
+miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_4.parse = TvbRange.bytes
+
 -- Display: Reserved 4
 miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_4.display = function(value)
   return "Reserved 4: "..value
@@ -2319,7 +2496,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_4.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.reserved_4, range, range:raw(), display)
@@ -2333,6 +2510,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_7 = {}
 -- Size: Reserved 7
 miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_7.size = 7
 
+-- Parse: Reserved 7
+miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_7.parse = TvbRange.bytes
+
 -- Display: Reserved 7
 miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_7.display = function(value)
   return "Reserved 7: "..value
@@ -2342,7 +2522,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_7.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_7.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_7.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_7.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.reserved_7, range, range:raw(), display)
@@ -2356,6 +2536,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_8 = {}
 -- Size: Reserved 8
 miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_8.size = 8
 
+-- Parse: Reserved 8
+miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_8.parse = TvbRange.bytes
+
 -- Display: Reserved 8
 miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_8.display = function(value)
   return "Reserved 8: "..value
@@ -2365,7 +2548,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_8.parse(range):tohex(false, " ")
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.reserved_8, range, range:raw(), display)
@@ -2378,6 +2561,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.restricted_option = {}
 
 -- Size: Restricted Option
 miax_sapphireoptions_expressorders_meo_v1_1_e.restricted_option.size = 1
+
+-- Parse: Restricted Option
+miax_sapphireoptions_expressorders_meo_v1_1_e.restricted_option.parse = TvbRange.string
 
 -- Display: Restricted Option
 miax_sapphireoptions_expressorders_meo_v1_1_e.restricted_option.labels = {
@@ -2393,7 +2579,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.restricted_option.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.restricted_option.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.restricted_option.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.restricted_option.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.restricted_option, range, value, display)
@@ -2406,6 +2592,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.sapphire_bbo_posting_increment_ind
 
 -- Size: Sapphire Bbo Posting Increment Indicator
 miax_sapphireoptions_expressorders_meo_v1_1_e.sapphire_bbo_posting_increment_indicator.size = 1
+
+-- Parse: Sapphire Bbo Posting Increment Indicator
+miax_sapphireoptions_expressorders_meo_v1_1_e.sapphire_bbo_posting_increment_indicator.parse = TvbRange.string
 
 -- Display: Sapphire Bbo Posting Increment Indicator
 miax_sapphireoptions_expressorders_meo_v1_1_e.sapphire_bbo_posting_increment_indicator.labels = {
@@ -2422,7 +2611,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.sapphire_bbo_posting_increment_indicator.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.sapphire_bbo_posting_increment_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.sapphire_bbo_posting_increment_indicator.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.sapphire_bbo_posting_increment_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.sapphire_bbo_posting_increment_indicator, range, value, display)
@@ -2436,6 +2625,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.security_id = {}
 -- Size: Security Id
 miax_sapphireoptions_expressorders_meo_v1_1_e.security_id.size = 4
 
+-- Parse: Security Id
+miax_sapphireoptions_expressorders_meo_v1_1_e.security_id.parse = TvbRange.le_uint
+
 -- Display: Security Id
 miax_sapphireoptions_expressorders_meo_v1_1_e.security_id.display = function(value)
   return "Security Id: "..value
@@ -2445,7 +2637,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.security_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.security_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.security_id.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.security_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.security_id, range, value, display)
@@ -2458,6 +2650,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.security_id_scope = {}
 
 -- Size: Security Id Scope
 miax_sapphireoptions_expressorders_meo_v1_1_e.security_id_scope.size = 1
+
+-- Parse: Security Id Scope
+miax_sapphireoptions_expressorders_meo_v1_1_e.security_id_scope.parse = TvbRange.string
 
 -- Display: Security Id Scope
 miax_sapphireoptions_expressorders_meo_v1_1_e.security_id_scope.labels = {
@@ -2475,7 +2670,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.security_id_scope.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.security_id_scope.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.security_id_scope.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.security_id_scope.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.security_id_scope, range, value, display)
@@ -2512,6 +2707,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.sequence_number = {}
 -- Size: Sequence Number
 miax_sapphireoptions_expressorders_meo_v1_1_e.sequence_number.size = 8
 
+-- Parse: Sequence Number
+miax_sapphireoptions_expressorders_meo_v1_1_e.sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Sequence Number
 miax_sapphireoptions_expressorders_meo_v1_1_e.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -2521,7 +2719,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.sequence_number.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.sequence_number, range, value, display)
@@ -2534,6 +2732,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
 miax_sapphireoptions_expressorders_meo_v1_1_e.sequenced_message_type.size = 2
+
+-- Parse: Sequenced Message Type
+miax_sapphireoptions_expressorders_meo_v1_1_e.sequenced_message_type.parse = TvbRange.string
 
 -- Display: Sequenced Message Type
 miax_sapphireoptions_expressorders_meo_v1_1_e.sequenced_message_type.labels = {
@@ -2561,7 +2762,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.sequenced_message_type.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.sequenced_message_type, range, value, display)
@@ -2575,6 +2776,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.sesm_packet_length = {}
 -- Size: Sesm Packet Length
 miax_sapphireoptions_expressorders_meo_v1_1_e.sesm_packet_length.size = 2
 
+-- Parse: Sesm Packet Length
+miax_sapphireoptions_expressorders_meo_v1_1_e.sesm_packet_length.parse = TvbRange.le_uint
+
 -- Display: Sesm Packet Length
 miax_sapphireoptions_expressorders_meo_v1_1_e.sesm_packet_length.display = function(value)
   return "Sesm Packet Length: "..value
@@ -2584,7 +2788,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.sesm_packet_length.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.sesm_packet_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.sesm_packet_length.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.sesm_packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.sesm_packet_length, range, value, display)
@@ -2597,6 +2801,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.sesm_packet_type = {}
 
 -- Size: Sesm Packet Type
 miax_sapphireoptions_expressorders_meo_v1_1_e.sesm_packet_type.size = 1
+
+-- Parse: Sesm Packet Type
+miax_sapphireoptions_expressorders_meo_v1_1_e.sesm_packet_type.parse = TvbRange.string
 
 -- Display: Sesm Packet Type
 miax_sapphireoptions_expressorders_meo_v1_1_e.sesm_packet_type.labels = {
@@ -2622,7 +2829,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.sesm_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.sesm_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.sesm_packet_type.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.sesm_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.sesm_packet_type, range, value, display)
@@ -2659,6 +2866,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.session_id = {}
 -- Size: Session Id
 miax_sapphireoptions_expressorders_meo_v1_1_e.session_id.size = 1
 
+-- Parse: Session Id
+miax_sapphireoptions_expressorders_meo_v1_1_e.session_id.parse = TvbRange.uint
+
 -- Display: Session Id
 miax_sapphireoptions_expressorders_meo_v1_1_e.session_id.display = function(value)
   return "Session Id: "..value
@@ -2668,7 +2878,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.session_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.session_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.session_id.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.session_id, range, value, display)
@@ -2681,6 +2891,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.side = {}
 
 -- Size: Side
 miax_sapphireoptions_expressorders_meo_v1_1_e.side.size = 1
+
+-- Parse: Side
+miax_sapphireoptions_expressorders_meo_v1_1_e.side.parse = TvbRange.string
 
 -- Display: Side
 miax_sapphireoptions_expressorders_meo_v1_1_e.side.labels = {
@@ -2697,7 +2910,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.side.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.side.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.side, range, value, display)
@@ -2711,6 +2924,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.size = {}
 -- Size: Size
 miax_sapphireoptions_expressorders_meo_v1_1_e.size.size = 4
 
+-- Parse: Size
+miax_sapphireoptions_expressorders_meo_v1_1_e.size.parse = TvbRange.le_uint
+
 -- Display: Size
 miax_sapphireoptions_expressorders_meo_v1_1_e.size.display = function(value)
   return "Size: "..value
@@ -2720,7 +2936,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.size.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.size.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.size, range, value, display)
@@ -2733,6 +2949,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.source = {}
 
 -- Size: Source
 miax_sapphireoptions_expressorders_meo_v1_1_e.source.size = 1
+
+-- Parse: Source
+miax_sapphireoptions_expressorders_meo_v1_1_e.source.parse = TvbRange.string
 
 -- Display: Source
 miax_sapphireoptions_expressorders_meo_v1_1_e.source.labels = {
@@ -2748,7 +2967,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.source.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.source.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.source.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.source.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.source, range, value, display)
@@ -2762,6 +2981,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.start_sequence_number = {}
 -- Size: Start Sequence Number
 miax_sapphireoptions_expressorders_meo_v1_1_e.start_sequence_number.size = 8
 
+-- Parse: Start Sequence Number
+miax_sapphireoptions_expressorders_meo_v1_1_e.start_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Start Sequence Number
 miax_sapphireoptions_expressorders_meo_v1_1_e.start_sequence_number.display = function(value)
   return "Start Sequence Number: "..value
@@ -2771,7 +2993,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.start_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.start_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.start_sequence_number.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.start_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.start_sequence_number, range, value, display)
@@ -2784,6 +3006,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.status = {}
 
 -- Size: Status
 miax_sapphireoptions_expressorders_meo_v1_1_e.status.size = 1
+
+-- Parse: Status
+miax_sapphireoptions_expressorders_meo_v1_1_e.status.parse = TvbRange.string
 
 -- Display: Status
 miax_sapphireoptions_expressorders_meo_v1_1_e.status.display = function(value)
@@ -2867,7 +3092,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.status.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.status.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.status, range, value, display)
@@ -2880,6 +3105,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.stock_sell_short_indicator = {}
 
 -- Size: Stock Sell Short Indicator
 miax_sapphireoptions_expressorders_meo_v1_1_e.stock_sell_short_indicator.size = 1
+
+-- Parse: Stock Sell Short Indicator
+miax_sapphireoptions_expressorders_meo_v1_1_e.stock_sell_short_indicator.parse = TvbRange.string
 
 -- Display: Stock Sell Short Indicator
 miax_sapphireoptions_expressorders_meo_v1_1_e.stock_sell_short_indicator.display = function(value)
@@ -2903,7 +3131,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.stock_sell_short_indicator.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.stock_sell_short_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.stock_sell_short_indicator.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.stock_sell_short_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.stock_sell_short_indicator, range, value, display)
@@ -2917,6 +3145,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.strategy_id = {}
 -- Size: Strategy Id
 miax_sapphireoptions_expressorders_meo_v1_1_e.strategy_id.size = 4
 
+-- Parse: Strategy Id
+miax_sapphireoptions_expressorders_meo_v1_1_e.strategy_id.parse = TvbRange.le_uint
+
 -- Display: Strategy Id
 miax_sapphireoptions_expressorders_meo_v1_1_e.strategy_id.display = function(value)
   return "Strategy Id: "..value
@@ -2926,7 +3157,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.strategy_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.strategy_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.strategy_id.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.strategy_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.strategy_id, range, value, display)
@@ -2939,6 +3170,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.strike_price = {}
 
 -- Size: Strike Price
 miax_sapphireoptions_expressorders_meo_v1_1_e.strike_price.size = 4
+
+-- Parse: Strike Price
+miax_sapphireoptions_expressorders_meo_v1_1_e.strike_price.parse = TvbRange.le_uint
 
 -- Display: Strike Price
 miax_sapphireoptions_expressorders_meo_v1_1_e.strike_price.display = function(value)
@@ -2954,7 +3188,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = miax_sapphireoptions_expressorders_meo_v1_1_e.strike_price.parse(range)
   local value = miax_sapphireoptions_expressorders_meo_v1_1_e.strike_price.translate(raw)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.strike_price.display(value, buffer, offset, packet, parent)
 
@@ -2968,6 +3202,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.system_status = {}
 
 -- Size: System Status
 miax_sapphireoptions_expressorders_meo_v1_1_e.system_status.size = 1
+
+-- Parse: System Status
+miax_sapphireoptions_expressorders_meo_v1_1_e.system_status.parse = TvbRange.string
 
 -- Display: System Status
 miax_sapphireoptions_expressorders_meo_v1_1_e.system_status.labels = {
@@ -2989,7 +3226,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.system_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.system_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.system_status.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.system_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.system_status, range, value, display)
@@ -3022,6 +3259,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.time_in_force = {}
 -- Size: Time In Force
 miax_sapphireoptions_expressorders_meo_v1_1_e.time_in_force.size = 1
 
+-- Parse: Time In Force
+miax_sapphireoptions_expressorders_meo_v1_1_e.time_in_force.parse = TvbRange.string
+
 -- Display: Time In Force
 miax_sapphireoptions_expressorders_meo_v1_1_e.time_in_force.labels = {
   ["I"] = "Time In Force: Ioc (I)",
@@ -3035,7 +3275,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.time_in_force.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.time_in_force.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.time_in_force.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.time_in_force.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.time_in_force, range, value, display)
@@ -3049,6 +3289,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.trade_id = {}
 -- Size: Trade Id
 miax_sapphireoptions_expressorders_meo_v1_1_e.trade_id.size = 4
 
+-- Parse: Trade Id
+miax_sapphireoptions_expressorders_meo_v1_1_e.trade_id.parse = TvbRange.le_uint
+
 -- Display: Trade Id
 miax_sapphireoptions_expressorders_meo_v1_1_e.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -3058,7 +3301,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.trade_id.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.trade_id, range, value, display)
@@ -3071,6 +3314,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.trade_status = {}
 
 -- Size: Trade Status
 miax_sapphireoptions_expressorders_meo_v1_1_e.trade_status.size = 1
+
+-- Parse: Trade Status
+miax_sapphireoptions_expressorders_meo_v1_1_e.trade_status.parse = TvbRange.string
 
 -- Display: Trade Status
 miax_sapphireoptions_expressorders_meo_v1_1_e.trade_status.labels = {
@@ -3085,7 +3331,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.trade_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.trade_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.trade_status.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.trade_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.trade_status, range, value, display)
@@ -3098,6 +3344,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.trading_status = {}
 
 -- Size: Trading Status
 miax_sapphireoptions_expressorders_meo_v1_1_e.trading_status.size = 1
+
+-- Parse: Trading Status
+miax_sapphireoptions_expressorders_meo_v1_1_e.trading_status.parse = TvbRange.string
 
 -- Display: Trading Status
 miax_sapphireoptions_expressorders_meo_v1_1_e.trading_status.labels = {
@@ -3114,7 +3363,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.trading_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.trading_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.trading_status.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.trading_status, range, value, display)
@@ -3127,6 +3376,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.trigger_reason = {}
 
 -- Size: Trigger Reason
 miax_sapphireoptions_expressorders_meo_v1_1_e.trigger_reason.size = 1
+
+-- Parse: Trigger Reason
+miax_sapphireoptions_expressorders_meo_v1_1_e.trigger_reason.parse = TvbRange.string
 
 -- Display: Trigger Reason
 miax_sapphireoptions_expressorders_meo_v1_1_e.trigger_reason.labels = {
@@ -3147,7 +3399,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.trigger_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.trigger_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.trigger_reason.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.trigger_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.trigger_reason, range, value, display)
@@ -3161,6 +3413,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.triggering_bulk_order_index = {}
 -- Size: Triggering Bulk Order Index
 miax_sapphireoptions_expressorders_meo_v1_1_e.triggering_bulk_order_index.size = 1
 
+-- Parse: Triggering Bulk Order Index
+miax_sapphireoptions_expressorders_meo_v1_1_e.triggering_bulk_order_index.parse = TvbRange.uint
+
 -- Display: Triggering Bulk Order Index
 miax_sapphireoptions_expressorders_meo_v1_1_e.triggering_bulk_order_index.display = function(value)
   return "Triggering Bulk Order Index: "..value
@@ -3170,7 +3425,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.triggering_bulk_order_index.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.triggering_bulk_order_index.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.triggering_bulk_order_index.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.triggering_bulk_order_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.triggering_bulk_order_index, range, value, display)
@@ -3184,6 +3439,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.triggering_client_message_id = {}
 -- Size: Triggering Client Message Id
 miax_sapphireoptions_expressorders_meo_v1_1_e.triggering_client_message_id.size = 4
 
+-- Parse: Triggering Client Message Id
+miax_sapphireoptions_expressorders_meo_v1_1_e.triggering_client_message_id.parse = TvbRange.le_uint
+
 -- Display: Triggering Client Message Id
 miax_sapphireoptions_expressorders_meo_v1_1_e.triggering_client_message_id.display = function(value)
   return "Triggering Client Message Id: "..value
@@ -3193,7 +3451,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.triggering_client_message_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.triggering_client_message_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.triggering_client_message_id.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.triggering_client_message_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.triggering_client_message_id, range, value, display)
@@ -3230,6 +3488,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.unsequenced_message_type = {}
 -- Size: Unsequenced Message Type
 miax_sapphireoptions_expressorders_meo_v1_1_e.unsequenced_message_type.size = 2
 
+-- Parse: Unsequenced Message Type
+miax_sapphireoptions_expressorders_meo_v1_1_e.unsequenced_message_type.parse = TvbRange.string
+
 -- Display: Unsequenced Message Type
 miax_sapphireoptions_expressorders_meo_v1_1_e.unsequenced_message_type.labels = {
   ["AS"] = "Unsequenced Message Type: Arm Settings Update Request (AS)",
@@ -3259,7 +3520,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.unsequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.unsequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.unsequenced_message_type.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.unsequenced_message_type, range, value, display)
@@ -3272,6 +3533,9 @@ miax_sapphireoptions_expressorders_meo_v1_1_e.update_reason = {}
 
 -- Size: Update Reason
 miax_sapphireoptions_expressorders_meo_v1_1_e.update_reason.size = 1
+
+-- Parse: Update Reason
+miax_sapphireoptions_expressorders_meo_v1_1_e.update_reason.parse = TvbRange.string
 
 -- Display: Update Reason
 miax_sapphireoptions_expressorders_meo_v1_1_e.update_reason.labels = {
@@ -3288,7 +3552,7 @@ end
 miax_sapphireoptions_expressorders_meo_v1_1_e.update_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_sapphireoptions_expressorders_meo_v1_1_e.update_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_sapphireoptions_expressorders_meo_v1_1_e.update_reason.parse(range)
   local display = miax_sapphireoptions_expressorders_meo_v1_1_e.update_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_sapphireoptions_expressorders_meo_v1_1_e.fields.update_reason, range, value, display)

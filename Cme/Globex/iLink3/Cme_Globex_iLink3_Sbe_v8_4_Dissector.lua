@@ -394,9 +394,9 @@ omi_cme_globex_ilink3_sbe_v8_4.fields.trd_reg_publications_group_index = ProtoFi
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_cme_globex_ilink3_sbe_v8_4.experts.undecoded = ProtoExpert.new("omi.cme.globex.ilink3.sbe.v8.4.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cme_globex_ilink3_sbe_v8_4.experts.trailing_bytes = ProtoExpert.new("omi.cme.globex.ilink3.sbe.v8.4.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_cme_globex_ilink3_sbe_v8_4.experts.message_length_too_small = ProtoExpert.new("omi.cme.globex.ilink3.sbe.v8.4.messagelengthtoosmall", "Message Length too small to reach the end of its Simple Open Framing Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cme_globex_ilink3_sbe_v8_4.experts.undecoded = ProtoExpert.new("cme.globex.ilink3.sbe.v8.4.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cme_globex_ilink3_sbe_v8_4.experts.trailing_bytes = ProtoExpert.new("cme.globex.ilink3.sbe.v8.4.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_cme_globex_ilink3_sbe_v8_4.experts.message_length_too_small = ProtoExpert.new("cme.globex.ilink3.sbe.v8.4.messagelengthtoosmall", "Message Length too small to reach the end of its Simple Open Framing Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Cme Globex iLink3 Sbe 8.4 Formatting
@@ -531,6 +531,9 @@ cme_globex_ilink3_sbe_v8_4.affected_order_id = {}
 -- Size: Affected Order Id
 cme_globex_ilink3_sbe_v8_4.affected_order_id.size = 8
 
+-- Parse: Affected Order Id
+cme_globex_ilink3_sbe_v8_4.affected_order_id.parse = TvbRange.le_uint64
+
 -- Display: Affected Order Id
 cme_globex_ilink3_sbe_v8_4.affected_order_id.display = function(value)
   return "Affected Order Id: "..value
@@ -540,7 +543,7 @@ end
 cme_globex_ilink3_sbe_v8_4.affected_order_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.affected_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.affected_order_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.affected_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.affected_order_id, range, value, display)
@@ -553,6 +556,9 @@ cme_globex_ilink3_sbe_v8_4.aggressor_indicator = {}
 
 -- Size: Aggressor Indicator
 cme_globex_ilink3_sbe_v8_4.aggressor_indicator.size = 1
+
+-- Parse: Aggressor Indicator
+cme_globex_ilink3_sbe_v8_4.aggressor_indicator.parse = TvbRange.uint
 
 -- Display: Aggressor Indicator
 cme_globex_ilink3_sbe_v8_4.aggressor_indicator.labels = {
@@ -568,7 +574,7 @@ end
 cme_globex_ilink3_sbe_v8_4.aggressor_indicator.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.aggressor_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.aggressor_indicator.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.aggressor_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.aggressor_indicator, range, value, display)
@@ -581,6 +587,9 @@ cme_globex_ilink3_sbe_v8_4.auto_quote_request = {}
 
 -- Size: Auto Quote Request
 cme_globex_ilink3_sbe_v8_4.auto_quote_request.size = 1
+
+-- Parse: Auto Quote Request
+cme_globex_ilink3_sbe_v8_4.auto_quote_request.parse = TvbRange.uint
 
 -- Display: Auto Quote Request
 cme_globex_ilink3_sbe_v8_4.auto_quote_request.labels = {
@@ -596,7 +605,7 @@ end
 cme_globex_ilink3_sbe_v8_4.auto_quote_request.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.auto_quote_request.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.auto_quote_request.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.auto_quote_request.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.auto_quote_request, range, value, display)
@@ -649,6 +658,9 @@ cme_globex_ilink3_sbe_v8_4.avg_px_indicator = {}
 -- Size: Avg Px Indicator
 cme_globex_ilink3_sbe_v8_4.avg_px_indicator.size = 1
 
+-- Parse: Avg Px Indicator
+cme_globex_ilink3_sbe_v8_4.avg_px_indicator.parse = TvbRange.uint
+
 -- Display: Avg Px Indicator
 cme_globex_ilink3_sbe_v8_4.avg_px_indicator.display = function(value)
   if value == 255 then
@@ -671,7 +683,7 @@ end
 cme_globex_ilink3_sbe_v8_4.avg_px_indicator.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.avg_px_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.avg_px_indicator.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.avg_px_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.avg_px_indicator, range, value, display)
@@ -684,6 +696,9 @@ cme_globex_ilink3_sbe_v8_4.bid_px = {}
 
 -- Size: Bid Px
 cme_globex_ilink3_sbe_v8_4.bid_px.size = 8
+
+-- Parse: Bid Px
+cme_globex_ilink3_sbe_v8_4.bid_px.parse = TvbRange.le_int64
 
 -- Display: Bid Px
 cme_globex_ilink3_sbe_v8_4.bid_px.display = function(raw, value)
@@ -709,7 +724,7 @@ end
 cme_globex_ilink3_sbe_v8_4.bid_px.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.bid_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cme_globex_ilink3_sbe_v8_4.bid_px.parse(range)
   local value = cme_globex_ilink3_sbe_v8_4.bid_px.translate(raw)
   local display = cme_globex_ilink3_sbe_v8_4.bid_px.display(raw, value, buffer, offset, packet, parent)
 
@@ -723,6 +738,9 @@ cme_globex_ilink3_sbe_v8_4.bid_size = {}
 
 -- Size: Bid Size
 cme_globex_ilink3_sbe_v8_4.bid_size.size = 4
+
+-- Parse: Bid Size
+cme_globex_ilink3_sbe_v8_4.bid_size.parse = TvbRange.le_uint
 
 -- Display: Bid Size
 cme_globex_ilink3_sbe_v8_4.bid_size.display = function(value)
@@ -738,7 +756,7 @@ end
 cme_globex_ilink3_sbe_v8_4.bid_size.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.bid_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.bid_size.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.bid_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.bid_size, range, value, display)
@@ -752,6 +770,9 @@ cme_globex_ilink3_sbe_v8_4.block_length = {}
 -- Size: Block Length
 cme_globex_ilink3_sbe_v8_4.block_length.size = 2
 
+-- Parse: Block Length
+cme_globex_ilink3_sbe_v8_4.block_length.parse = TvbRange.le_uint
+
 -- Display: Block Length
 cme_globex_ilink3_sbe_v8_4.block_length.display = function(value)
   return "Block Length: "..value
@@ -761,7 +782,7 @@ end
 cme_globex_ilink3_sbe_v8_4.block_length.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.block_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.block_length.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.block_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.block_length, range, value, display)
@@ -775,6 +796,9 @@ cme_globex_ilink3_sbe_v8_4.business_reject_reason = {}
 -- Size: Business Reject Reason
 cme_globex_ilink3_sbe_v8_4.business_reject_reason.size = 2
 
+-- Parse: Business Reject Reason
+cme_globex_ilink3_sbe_v8_4.business_reject_reason.parse = TvbRange.le_uint
+
 -- Display: Business Reject Reason
 cme_globex_ilink3_sbe_v8_4.business_reject_reason.display = function(value)
   return "Business Reject Reason: "..value
@@ -784,7 +808,7 @@ end
 cme_globex_ilink3_sbe_v8_4.business_reject_reason.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.business_reject_reason.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.business_reject_reason.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.business_reject_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.business_reject_reason, range, value, display)
@@ -797,6 +821,9 @@ cme_globex_ilink3_sbe_v8_4.business_reject_ref_id = {}
 
 -- Size: Business Reject Ref Id
 cme_globex_ilink3_sbe_v8_4.business_reject_ref_id.size = 8
+
+-- Parse: Business Reject Ref Id
+cme_globex_ilink3_sbe_v8_4.business_reject_ref_id.parse = TvbRange.le_uint64
 
 -- Display: Business Reject Ref Id
 cme_globex_ilink3_sbe_v8_4.business_reject_ref_id.display = function(value)
@@ -812,7 +839,7 @@ end
 cme_globex_ilink3_sbe_v8_4.business_reject_ref_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.business_reject_ref_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.business_reject_ref_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.business_reject_ref_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.business_reject_ref_id, range, value, display)
@@ -865,6 +892,9 @@ cme_globex_ilink3_sbe_v8_4.clearing_account_type = {}
 -- Size: Clearing Account Type
 cme_globex_ilink3_sbe_v8_4.clearing_account_type.size = 1
 
+-- Parse: Clearing Account Type
+cme_globex_ilink3_sbe_v8_4.clearing_account_type.parse = TvbRange.uint
+
 -- Display: Clearing Account Type
 cme_globex_ilink3_sbe_v8_4.clearing_account_type.display = function(value)
   if value == 255 then
@@ -884,7 +914,7 @@ end
 cme_globex_ilink3_sbe_v8_4.clearing_account_type.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.clearing_account_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.clearing_account_type.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.clearing_account_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.clearing_account_type, range, value, display)
@@ -897,6 +927,9 @@ cme_globex_ilink3_sbe_v8_4.clearing_trade_price_type = {}
 
 -- Size: Clearing Trade Price Type
 cme_globex_ilink3_sbe_v8_4.clearing_trade_price_type.size = 1
+
+-- Parse: Clearing Trade Price Type
+cme_globex_ilink3_sbe_v8_4.clearing_trade_price_type.parse = TvbRange.uint
 
 -- Display: Clearing Trade Price Type
 cme_globex_ilink3_sbe_v8_4.clearing_trade_price_type.display = function(value)
@@ -917,7 +950,7 @@ end
 cme_globex_ilink3_sbe_v8_4.clearing_trade_price_type.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.clearing_trade_price_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.clearing_trade_price_type.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.clearing_trade_price_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.clearing_trade_price_type, range, value, display)
@@ -1037,6 +1070,9 @@ cme_globex_ilink3_sbe_v8_4.credentials_length = {}
 -- Size: Credentials Length
 cme_globex_ilink3_sbe_v8_4.credentials_length.size = 2
 
+-- Parse: Credentials Length
+cme_globex_ilink3_sbe_v8_4.credentials_length.parse = TvbRange.le_uint
+
 -- Display: Credentials Length
 cme_globex_ilink3_sbe_v8_4.credentials_length.display = function(value)
   return "Credentials Length: "..value
@@ -1046,7 +1082,7 @@ end
 cme_globex_ilink3_sbe_v8_4.credentials_length.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.credentials_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.credentials_length.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.credentials_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.credentials_length, range, value, display)
@@ -1060,6 +1096,9 @@ cme_globex_ilink3_sbe_v8_4.cross_id = {}
 -- Size: Cross Id
 cme_globex_ilink3_sbe_v8_4.cross_id.size = 8
 
+-- Parse: Cross Id
+cme_globex_ilink3_sbe_v8_4.cross_id.parse = TvbRange.le_uint64
+
 -- Display: Cross Id
 cme_globex_ilink3_sbe_v8_4.cross_id.display = function(value)
   return "Cross Id: "..value
@@ -1069,7 +1108,7 @@ end
 cme_globex_ilink3_sbe_v8_4.cross_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.cross_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.cross_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.cross_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.cross_id, range, value, display)
@@ -1082,6 +1121,9 @@ cme_globex_ilink3_sbe_v8_4.cross_id_optional = {}
 
 -- Size: Cross Id Optional
 cme_globex_ilink3_sbe_v8_4.cross_id_optional.size = 8
+
+-- Parse: Cross Id Optional
+cme_globex_ilink3_sbe_v8_4.cross_id_optional.parse = TvbRange.le_uint64
 
 -- Display: Cross Id Optional
 cme_globex_ilink3_sbe_v8_4.cross_id_optional.display = function(value)
@@ -1097,7 +1139,7 @@ end
 cme_globex_ilink3_sbe_v8_4.cross_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.cross_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.cross_id_optional.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.cross_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.cross_id_optional, range, value, display)
@@ -1110,6 +1152,9 @@ cme_globex_ilink3_sbe_v8_4.cross_type = {}
 
 -- Size: Cross Type
 cme_globex_ilink3_sbe_v8_4.cross_type.size = 1
+
+-- Parse: Cross Type
+cme_globex_ilink3_sbe_v8_4.cross_type.parse = TvbRange.uint
 
 -- Display: Cross Type
 cme_globex_ilink3_sbe_v8_4.cross_type.display = function(value)
@@ -1125,7 +1170,7 @@ end
 cme_globex_ilink3_sbe_v8_4.cross_type.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.cross_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.cross_type.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.cross_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.cross_type, range, value, display)
@@ -1139,6 +1184,9 @@ cme_globex_ilink3_sbe_v8_4.cum_qty = {}
 -- Size: Cum Qty
 cme_globex_ilink3_sbe_v8_4.cum_qty.size = 4
 
+-- Parse: Cum Qty
+cme_globex_ilink3_sbe_v8_4.cum_qty.parse = TvbRange.le_uint
+
 -- Display: Cum Qty
 cme_globex_ilink3_sbe_v8_4.cum_qty.display = function(value)
   return "Cum Qty: "..value
@@ -1148,7 +1196,7 @@ end
 cme_globex_ilink3_sbe_v8_4.cum_qty.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.cum_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.cum_qty.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.cum_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.cum_qty, range, value, display)
@@ -1201,6 +1249,9 @@ cme_globex_ilink3_sbe_v8_4.cust_order_capacity = {}
 -- Size: Cust Order Capacity
 cme_globex_ilink3_sbe_v8_4.cust_order_capacity.size = 1
 
+-- Parse: Cust Order Capacity
+cme_globex_ilink3_sbe_v8_4.cust_order_capacity.parse = TvbRange.uint
+
 -- Display: Cust Order Capacity
 cme_globex_ilink3_sbe_v8_4.cust_order_capacity.display = function(value)
   if value == 255 then
@@ -1226,7 +1277,7 @@ end
 cme_globex_ilink3_sbe_v8_4.cust_order_capacity.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.cust_order_capacity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.cust_order_capacity.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.cust_order_capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.cust_order_capacity, range, value, display)
@@ -1300,6 +1351,9 @@ cme_globex_ilink3_sbe_v8_4.cxl_quantity = {}
 -- Size: Cxl Quantity
 cme_globex_ilink3_sbe_v8_4.cxl_quantity.size = 4
 
+-- Parse: Cxl Quantity
+cme_globex_ilink3_sbe_v8_4.cxl_quantity.parse = TvbRange.le_uint
+
 -- Display: Cxl Quantity
 cme_globex_ilink3_sbe_v8_4.cxl_quantity.display = function(value)
   return "Cxl Quantity: "..value
@@ -1309,7 +1363,7 @@ end
 cme_globex_ilink3_sbe_v8_4.cxl_quantity.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.cxl_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.cxl_quantity.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.cxl_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.cxl_quantity, range, value, display)
@@ -1323,6 +1377,9 @@ cme_globex_ilink3_sbe_v8_4.cxl_rej_reason = {}
 -- Size: Cxl Rej Reason
 cme_globex_ilink3_sbe_v8_4.cxl_rej_reason.size = 2
 
+-- Parse: Cxl Rej Reason
+cme_globex_ilink3_sbe_v8_4.cxl_rej_reason.parse = TvbRange.le_uint
+
 -- Display: Cxl Rej Reason
 cme_globex_ilink3_sbe_v8_4.cxl_rej_reason.display = function(value)
   return "Cxl Rej Reason: "..value
@@ -1332,7 +1389,7 @@ end
 cme_globex_ilink3_sbe_v8_4.cxl_rej_reason.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.cxl_rej_reason.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.cxl_rej_reason.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.cxl_rej_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.cxl_rej_reason, range, value, display)
@@ -1345,6 +1402,9 @@ cme_globex_ilink3_sbe_v8_4.day = {}
 
 -- Size: Day
 cme_globex_ilink3_sbe_v8_4.day.size = 1
+
+-- Parse: Day
+cme_globex_ilink3_sbe_v8_4.day.parse = TvbRange.uint
 
 -- Display: Day
 cme_globex_ilink3_sbe_v8_4.day.display = function(value)
@@ -1360,7 +1420,7 @@ end
 cme_globex_ilink3_sbe_v8_4.day.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.day.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.day.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.day.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.day, range, value, display)
@@ -1373,6 +1433,9 @@ cme_globex_ilink3_sbe_v8_4.delay_duration = {}
 
 -- Size: Delay Duration
 cme_globex_ilink3_sbe_v8_4.delay_duration.size = 2
+
+-- Parse: Delay Duration
+cme_globex_ilink3_sbe_v8_4.delay_duration.parse = TvbRange.le_uint
 
 -- Display: Delay Duration
 cme_globex_ilink3_sbe_v8_4.delay_duration.display = function(value)
@@ -1388,7 +1451,7 @@ end
 cme_globex_ilink3_sbe_v8_4.delay_duration.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.delay_duration.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.delay_duration.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.delay_duration.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.delay_duration, range, value, display)
@@ -1401,6 +1464,9 @@ cme_globex_ilink3_sbe_v8_4.delay_to_time = {}
 
 -- Size: Delay To Time
 cme_globex_ilink3_sbe_v8_4.delay_to_time.size = 8
+
+-- Parse: Delay To Time
+cme_globex_ilink3_sbe_v8_4.delay_to_time.parse = TvbRange.le_uint64
 
 -- Display: Delay To Time
 cme_globex_ilink3_sbe_v8_4.delay_to_time.display = function(value)
@@ -1416,7 +1482,7 @@ end
 cme_globex_ilink3_sbe_v8_4.delay_to_time.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.delay_to_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.delay_to_time.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.delay_to_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.delay_to_time, range, value, display)
@@ -1429,6 +1495,9 @@ cme_globex_ilink3_sbe_v8_4.display_qty = {}
 
 -- Size: Display Qty
 cme_globex_ilink3_sbe_v8_4.display_qty.size = 4
+
+-- Parse: Display Qty
+cme_globex_ilink3_sbe_v8_4.display_qty.parse = TvbRange.le_uint
 
 -- Display: Display Qty
 cme_globex_ilink3_sbe_v8_4.display_qty.display = function(value)
@@ -1444,7 +1513,7 @@ end
 cme_globex_ilink3_sbe_v8_4.display_qty.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.display_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.display_qty.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.display_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.display_qty, range, value, display)
@@ -1524,6 +1593,9 @@ cme_globex_ilink3_sbe_v8_4.encoding_type = {}
 -- Size: Encoding Type
 cme_globex_ilink3_sbe_v8_4.encoding_type.size = 2
 
+-- Parse: Encoding Type
+cme_globex_ilink3_sbe_v8_4.encoding_type.parse = TvbRange.le_uint
+
 -- Display: Encoding Type
 cme_globex_ilink3_sbe_v8_4.encoding_type.display = function(value)
   if value == 51966 then
@@ -1537,7 +1609,7 @@ end
 cme_globex_ilink3_sbe_v8_4.encoding_type.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.encoding_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.encoding_type.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.encoding_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.encoding_type, range, value, display)
@@ -1550,6 +1622,9 @@ cme_globex_ilink3_sbe_v8_4.end_date = {}
 
 -- Size: End Date
 cme_globex_ilink3_sbe_v8_4.end_date.size = 2
+
+-- Parse: End Date
+cme_globex_ilink3_sbe_v8_4.end_date.parse = TvbRange.le_uint
 
 -- Display: End Date
 cme_globex_ilink3_sbe_v8_4.end_date.display = function(value)
@@ -1565,7 +1640,7 @@ end
 cme_globex_ilink3_sbe_v8_4.end_date.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.end_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.end_date.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.end_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.end_date, range, value, display)
@@ -1579,6 +1654,9 @@ cme_globex_ilink3_sbe_v8_4.error_codes = {}
 -- Size: Error Codes
 cme_globex_ilink3_sbe_v8_4.error_codes.size = 2
 
+-- Parse: Error Codes
+cme_globex_ilink3_sbe_v8_4.error_codes.parse = TvbRange.le_uint
+
 -- Display: Error Codes
 cme_globex_ilink3_sbe_v8_4.error_codes.display = function(value)
   return "Error Codes: "..value
@@ -1588,7 +1666,7 @@ end
 cme_globex_ilink3_sbe_v8_4.error_codes.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.error_codes.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.error_codes.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.error_codes.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.error_codes, range, value, display)
@@ -1641,6 +1719,9 @@ cme_globex_ilink3_sbe_v8_4.exec_ack_status = {}
 -- Size: Exec Ack Status
 cme_globex_ilink3_sbe_v8_4.exec_ack_status.size = 1
 
+-- Parse: Exec Ack Status
+cme_globex_ilink3_sbe_v8_4.exec_ack_status.parse = TvbRange.uint
+
 -- Display: Exec Ack Status
 cme_globex_ilink3_sbe_v8_4.exec_ack_status.labels = {
   [1] = "Exec Ack Status: Accepted (1)",
@@ -1655,7 +1736,7 @@ end
 cme_globex_ilink3_sbe_v8_4.exec_ack_status.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.exec_ack_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.exec_ack_status.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.exec_ack_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.exec_ack_status, range, value, display)
@@ -1708,6 +1789,9 @@ cme_globex_ilink3_sbe_v8_4.exec_restatement_reason = {}
 -- Size: Exec Restatement Reason
 cme_globex_ilink3_sbe_v8_4.exec_restatement_reason.size = 1
 
+-- Parse: Exec Restatement Reason
+cme_globex_ilink3_sbe_v8_4.exec_restatement_reason.parse = TvbRange.uint
+
 -- Display: Exec Restatement Reason
 cme_globex_ilink3_sbe_v8_4.exec_restatement_reason.display = function(value)
   if value == 255 then
@@ -1748,7 +1832,7 @@ end
 cme_globex_ilink3_sbe_v8_4.exec_restatement_reason.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.exec_restatement_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.exec_restatement_reason.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.exec_restatement_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.exec_restatement_reason, range, value, display)
@@ -1853,6 +1937,9 @@ cme_globex_ilink3_sbe_v8_4.executor = {}
 -- Size: Executor
 cme_globex_ilink3_sbe_v8_4.executor.size = 8
 
+-- Parse: Executor
+cme_globex_ilink3_sbe_v8_4.executor.parse = TvbRange.le_uint64
+
 -- Display: Executor
 cme_globex_ilink3_sbe_v8_4.executor.display = function(value)
   -- Check if field has value
@@ -1867,7 +1954,7 @@ end
 cme_globex_ilink3_sbe_v8_4.executor.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.executor.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.executor.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.executor.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.executor, range, value, display)
@@ -1880,6 +1967,9 @@ cme_globex_ilink3_sbe_v8_4.expiration_cycle = {}
 
 -- Size: Expiration Cycle
 cme_globex_ilink3_sbe_v8_4.expiration_cycle.size = 1
+
+-- Parse: Expiration Cycle
+cme_globex_ilink3_sbe_v8_4.expiration_cycle.parse = TvbRange.uint
 
 -- Display: Expiration Cycle
 cme_globex_ilink3_sbe_v8_4.expiration_cycle.display = function(value)
@@ -1900,7 +1990,7 @@ end
 cme_globex_ilink3_sbe_v8_4.expiration_cycle.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.expiration_cycle.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.expiration_cycle.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.expiration_cycle.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.expiration_cycle, range, value, display)
@@ -1913,6 +2003,9 @@ cme_globex_ilink3_sbe_v8_4.expire_date = {}
 
 -- Size: Expire Date
 cme_globex_ilink3_sbe_v8_4.expire_date.size = 2
+
+-- Parse: Expire Date
+cme_globex_ilink3_sbe_v8_4.expire_date.parse = TvbRange.le_uint
 
 -- Display: Expire Date
 cme_globex_ilink3_sbe_v8_4.expire_date.display = function(value)
@@ -1928,7 +2021,7 @@ end
 cme_globex_ilink3_sbe_v8_4.expire_date.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.expire_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.expire_date.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.expire_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.expire_date, range, value, display)
@@ -1941,6 +2034,9 @@ cme_globex_ilink3_sbe_v8_4.exponent = {}
 
 -- Size: Exponent
 cme_globex_ilink3_sbe_v8_4.exponent.size = 1
+
+-- Parse: Exponent
+cme_globex_ilink3_sbe_v8_4.exponent.parse = TvbRange.int
 
 -- Display: Exponent
 cme_globex_ilink3_sbe_v8_4.exponent.display = function(value)
@@ -1956,7 +2052,7 @@ end
 cme_globex_ilink3_sbe_v8_4.exponent.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.exponent.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cme_globex_ilink3_sbe_v8_4.exponent.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.exponent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.exponent, range, value, display)
@@ -1969,6 +2065,9 @@ cme_globex_ilink3_sbe_v8_4.fault_tolerance_indicator = {}
 
 -- Size: Fault Tolerance Indicator
 cme_globex_ilink3_sbe_v8_4.fault_tolerance_indicator.size = 1
+
+-- Parse: Fault Tolerance Indicator
+cme_globex_ilink3_sbe_v8_4.fault_tolerance_indicator.parse = TvbRange.uint
 
 -- Display: Fault Tolerance Indicator
 cme_globex_ilink3_sbe_v8_4.fault_tolerance_indicator.display = function(value)
@@ -1989,7 +2088,7 @@ end
 cme_globex_ilink3_sbe_v8_4.fault_tolerance_indicator.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.fault_tolerance_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.fault_tolerance_indicator.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.fault_tolerance_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.fault_tolerance_indicator, range, value, display)
@@ -2042,6 +2141,9 @@ cme_globex_ilink3_sbe_v8_4.fill_px = {}
 -- Size: Fill Px
 cme_globex_ilink3_sbe_v8_4.fill_px.size = 8
 
+-- Parse: Fill Px
+cme_globex_ilink3_sbe_v8_4.fill_px.parse = TvbRange.le_int64
+
 -- Display: Fill Px
 cme_globex_ilink3_sbe_v8_4.fill_px.display = function(value)
   return "Fill Px: "..value
@@ -2056,7 +2158,7 @@ end
 cme_globex_ilink3_sbe_v8_4.fill_px.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.fill_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cme_globex_ilink3_sbe_v8_4.fill_px.parse(range)
   local value = cme_globex_ilink3_sbe_v8_4.fill_px.translate(raw)
   local display = cme_globex_ilink3_sbe_v8_4.fill_px.display(value, buffer, offset, packet, parent)
 
@@ -2071,6 +2173,9 @@ cme_globex_ilink3_sbe_v8_4.fill_qty = {}
 -- Size: Fill Qty
 cme_globex_ilink3_sbe_v8_4.fill_qty.size = 4
 
+-- Parse: Fill Qty
+cme_globex_ilink3_sbe_v8_4.fill_qty.parse = TvbRange.le_uint
+
 -- Display: Fill Qty
 cme_globex_ilink3_sbe_v8_4.fill_qty.display = function(value)
   return "Fill Qty: "..value
@@ -2080,7 +2185,7 @@ end
 cme_globex_ilink3_sbe_v8_4.fill_qty.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.fill_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.fill_qty.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.fill_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.fill_qty, range, value, display)
@@ -2094,6 +2199,9 @@ cme_globex_ilink3_sbe_v8_4.fill_yield_type = {}
 -- Size: Fill Yield Type
 cme_globex_ilink3_sbe_v8_4.fill_yield_type.size = 1
 
+-- Parse: Fill Yield Type
+cme_globex_ilink3_sbe_v8_4.fill_yield_type.parse = TvbRange.uint
+
 -- Display: Fill Yield Type
 cme_globex_ilink3_sbe_v8_4.fill_yield_type.display = function(value)
   return "Fill Yield Type: "..value
@@ -2103,7 +2211,7 @@ end
 cme_globex_ilink3_sbe_v8_4.fill_yield_type.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.fill_yield_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.fill_yield_type.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.fill_yield_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.fill_yield_type, range, value, display)
@@ -2195,6 +2303,9 @@ cme_globex_ilink3_sbe_v8_4.from_seq_no = {}
 -- Size: From Seq No
 cme_globex_ilink3_sbe_v8_4.from_seq_no.size = 4
 
+-- Parse: From Seq No
+cme_globex_ilink3_sbe_v8_4.from_seq_no.parse = TvbRange.le_uint
+
 -- Display: From Seq No
 cme_globex_ilink3_sbe_v8_4.from_seq_no.display = function(value)
   return "From Seq No: "..value
@@ -2204,7 +2315,7 @@ end
 cme_globex_ilink3_sbe_v8_4.from_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.from_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.from_seq_no.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.from_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.from_seq_no, range, value, display)
@@ -2218,6 +2329,9 @@ cme_globex_ilink3_sbe_v8_4.hmac_signature = {}
 -- Size: Hmac Signature
 cme_globex_ilink3_sbe_v8_4.hmac_signature.size = 32
 
+-- Parse: Hmac Signature
+cme_globex_ilink3_sbe_v8_4.hmac_signature.parse = TvbRange.bytes
+
 -- Display: Hmac Signature
 cme_globex_ilink3_sbe_v8_4.hmac_signature.display = function(value)
   return "Hmac Signature: "..value
@@ -2227,7 +2341,7 @@ end
 cme_globex_ilink3_sbe_v8_4.hmac_signature.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.hmac_signature.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = cme_globex_ilink3_sbe_v8_4.hmac_signature.parse(range):tohex(false, " ")
   local display = cme_globex_ilink3_sbe_v8_4.hmac_signature.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.hmac_signature, range, range:raw(), display)
@@ -2240,6 +2354,9 @@ cme_globex_ilink3_sbe_v8_4.host_cross_id = {}
 
 -- Size: Host Cross Id
 cme_globex_ilink3_sbe_v8_4.host_cross_id.size = 8
+
+-- Parse: Host Cross Id
+cme_globex_ilink3_sbe_v8_4.host_cross_id.parse = TvbRange.le_uint64
 
 -- Display: Host Cross Id
 cme_globex_ilink3_sbe_v8_4.host_cross_id.display = function(value)
@@ -2255,7 +2372,7 @@ end
 cme_globex_ilink3_sbe_v8_4.host_cross_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.host_cross_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.host_cross_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.host_cross_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.host_cross_id, range, value, display)
@@ -2268,6 +2385,9 @@ cme_globex_ilink3_sbe_v8_4.idm_short_code = {}
 
 -- Size: Idm Short Code
 cme_globex_ilink3_sbe_v8_4.idm_short_code.size = 8
+
+-- Parse: Idm Short Code
+cme_globex_ilink3_sbe_v8_4.idm_short_code.parse = TvbRange.le_uint64
 
 -- Display: Idm Short Code
 cme_globex_ilink3_sbe_v8_4.idm_short_code.display = function(value)
@@ -2283,7 +2403,7 @@ end
 cme_globex_ilink3_sbe_v8_4.idm_short_code.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.idm_short_code.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.idm_short_code.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.idm_short_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.idm_short_code, range, value, display)
@@ -2297,6 +2417,9 @@ cme_globex_ilink3_sbe_v8_4.keep_alive_interval = {}
 -- Size: Keep Alive Interval
 cme_globex_ilink3_sbe_v8_4.keep_alive_interval.size = 2
 
+-- Parse: Keep Alive Interval
+cme_globex_ilink3_sbe_v8_4.keep_alive_interval.parse = TvbRange.le_uint
+
 -- Display: Keep Alive Interval
 cme_globex_ilink3_sbe_v8_4.keep_alive_interval.display = function(value)
   return "Keep Alive Interval: "..value
@@ -2306,7 +2429,7 @@ end
 cme_globex_ilink3_sbe_v8_4.keep_alive_interval.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.keep_alive_interval.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.keep_alive_interval.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.keep_alive_interval.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.keep_alive_interval, range, value, display)
@@ -2319,6 +2442,9 @@ cme_globex_ilink3_sbe_v8_4.keep_alive_interval_lapsed = {}
 
 -- Size: Keep Alive Interval Lapsed
 cme_globex_ilink3_sbe_v8_4.keep_alive_interval_lapsed.size = 1
+
+-- Parse: Keep Alive Interval Lapsed
+cme_globex_ilink3_sbe_v8_4.keep_alive_interval_lapsed.parse = TvbRange.uint
 
 -- Display: Keep Alive Interval Lapsed
 cme_globex_ilink3_sbe_v8_4.keep_alive_interval_lapsed.labels = {
@@ -2334,7 +2460,7 @@ end
 cme_globex_ilink3_sbe_v8_4.keep_alive_interval_lapsed.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.keep_alive_interval_lapsed.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.keep_alive_interval_lapsed.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.keep_alive_interval_lapsed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.keep_alive_interval_lapsed, range, value, display)
@@ -2347,6 +2473,9 @@ cme_globex_ilink3_sbe_v8_4.last_fragment = {}
 
 -- Size: Last Fragment
 cme_globex_ilink3_sbe_v8_4.last_fragment.size = 1
+
+-- Parse: Last Fragment
+cme_globex_ilink3_sbe_v8_4.last_fragment.parse = TvbRange.uint
 
 -- Display: Last Fragment
 cme_globex_ilink3_sbe_v8_4.last_fragment.labels = {
@@ -2362,7 +2491,7 @@ end
 cme_globex_ilink3_sbe_v8_4.last_fragment.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.last_fragment.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.last_fragment.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.last_fragment.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.last_fragment, range, value, display)
@@ -2375,6 +2504,9 @@ cme_globex_ilink3_sbe_v8_4.last_px = {}
 
 -- Size: Last Px
 cme_globex_ilink3_sbe_v8_4.last_px.size = 8
+
+-- Parse: Last Px
+cme_globex_ilink3_sbe_v8_4.last_px.parse = TvbRange.le_int64
 
 -- Display: Last Px
 cme_globex_ilink3_sbe_v8_4.last_px.display = function(value)
@@ -2390,7 +2522,7 @@ end
 cme_globex_ilink3_sbe_v8_4.last_px.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.last_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cme_globex_ilink3_sbe_v8_4.last_px.parse(range)
   local value = cme_globex_ilink3_sbe_v8_4.last_px.translate(raw)
   local display = cme_globex_ilink3_sbe_v8_4.last_px.display(value, buffer, offset, packet, parent)
 
@@ -2405,6 +2537,9 @@ cme_globex_ilink3_sbe_v8_4.last_qty = {}
 -- Size: Last Qty
 cme_globex_ilink3_sbe_v8_4.last_qty.size = 4
 
+-- Parse: Last Qty
+cme_globex_ilink3_sbe_v8_4.last_qty.parse = TvbRange.le_uint
+
 -- Display: Last Qty
 cme_globex_ilink3_sbe_v8_4.last_qty.display = function(value)
   return "Last Qty: "..value
@@ -2414,7 +2549,7 @@ end
 cme_globex_ilink3_sbe_v8_4.last_qty.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.last_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.last_qty.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.last_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.last_qty, range, value, display)
@@ -2427,6 +2562,9 @@ cme_globex_ilink3_sbe_v8_4.last_rpt_requested = {}
 
 -- Size: Last Rpt Requested
 cme_globex_ilink3_sbe_v8_4.last_rpt_requested.size = 1
+
+-- Parse: Last Rpt Requested
+cme_globex_ilink3_sbe_v8_4.last_rpt_requested.parse = TvbRange.uint
 
 -- Display: Last Rpt Requested
 cme_globex_ilink3_sbe_v8_4.last_rpt_requested.display = function(value)
@@ -2447,7 +2585,7 @@ end
 cme_globex_ilink3_sbe_v8_4.last_rpt_requested.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.last_rpt_requested.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.last_rpt_requested.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.last_rpt_requested.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.last_rpt_requested, range, value, display)
@@ -2460,6 +2598,9 @@ cme_globex_ilink3_sbe_v8_4.last_uuid = {}
 
 -- Size: Last Uuid
 cme_globex_ilink3_sbe_v8_4.last_uuid.size = 8
+
+-- Parse: Last Uuid
+cme_globex_ilink3_sbe_v8_4.last_uuid.parse = TvbRange.le_uint64
 
 -- Display: Last Uuid
 cme_globex_ilink3_sbe_v8_4.last_uuid.display = function(value)
@@ -2475,7 +2616,7 @@ end
 cme_globex_ilink3_sbe_v8_4.last_uuid.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.last_uuid.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.last_uuid.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.last_uuid.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.last_uuid, range, value, display)
@@ -2489,6 +2630,9 @@ cme_globex_ilink3_sbe_v8_4.leaves_qty = {}
 -- Size: Leaves Qty
 cme_globex_ilink3_sbe_v8_4.leaves_qty.size = 4
 
+-- Parse: Leaves Qty
+cme_globex_ilink3_sbe_v8_4.leaves_qty.parse = TvbRange.le_uint
+
 -- Display: Leaves Qty
 cme_globex_ilink3_sbe_v8_4.leaves_qty.display = function(value)
   return "Leaves Qty: "..value
@@ -2498,7 +2642,7 @@ end
 cme_globex_ilink3_sbe_v8_4.leaves_qty.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.leaves_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.leaves_qty.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.leaves_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.leaves_qty, range, value, display)
@@ -2512,6 +2656,9 @@ cme_globex_ilink3_sbe_v8_4.leg_exec_id = {}
 -- Size: Leg Exec Id
 cme_globex_ilink3_sbe_v8_4.leg_exec_id.size = 8
 
+-- Parse: Leg Exec Id
+cme_globex_ilink3_sbe_v8_4.leg_exec_id.parse = TvbRange.le_uint64
+
 -- Display: Leg Exec Id
 cme_globex_ilink3_sbe_v8_4.leg_exec_id.display = function(value)
   return "Leg Exec Id: "..value
@@ -2521,7 +2668,7 @@ end
 cme_globex_ilink3_sbe_v8_4.leg_exec_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.leg_exec_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.leg_exec_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.leg_exec_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.leg_exec_id, range, value, display)
@@ -2534,6 +2681,9 @@ cme_globex_ilink3_sbe_v8_4.leg_exec_ref_id = {}
 
 -- Size: Leg Exec Ref Id
 cme_globex_ilink3_sbe_v8_4.leg_exec_ref_id.size = 8
+
+-- Parse: Leg Exec Ref Id
+cme_globex_ilink3_sbe_v8_4.leg_exec_ref_id.parse = TvbRange.le_uint64
 
 -- Display: Leg Exec Ref Id
 cme_globex_ilink3_sbe_v8_4.leg_exec_ref_id.display = function(value)
@@ -2549,7 +2699,7 @@ end
 cme_globex_ilink3_sbe_v8_4.leg_exec_ref_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.leg_exec_ref_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.leg_exec_ref_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.leg_exec_ref_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.leg_exec_ref_id, range, value, display)
@@ -2562,6 +2712,9 @@ cme_globex_ilink3_sbe_v8_4.leg_last_px = {}
 
 -- Size: Leg Last Px
 cme_globex_ilink3_sbe_v8_4.leg_last_px.size = 8
+
+-- Parse: Leg Last Px
+cme_globex_ilink3_sbe_v8_4.leg_last_px.parse = TvbRange.le_int64
 
 -- Display: Leg Last Px
 cme_globex_ilink3_sbe_v8_4.leg_last_px.display = function(value)
@@ -2577,7 +2730,7 @@ end
 cme_globex_ilink3_sbe_v8_4.leg_last_px.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.leg_last_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cme_globex_ilink3_sbe_v8_4.leg_last_px.parse(range)
   local value = cme_globex_ilink3_sbe_v8_4.leg_last_px.translate(raw)
   local display = cme_globex_ilink3_sbe_v8_4.leg_last_px.display(value, buffer, offset, packet, parent)
 
@@ -2592,6 +2745,9 @@ cme_globex_ilink3_sbe_v8_4.leg_last_qty = {}
 -- Size: Leg Last Qty
 cme_globex_ilink3_sbe_v8_4.leg_last_qty.size = 4
 
+-- Parse: Leg Last Qty
+cme_globex_ilink3_sbe_v8_4.leg_last_qty.parse = TvbRange.le_uint
+
 -- Display: Leg Last Qty
 cme_globex_ilink3_sbe_v8_4.leg_last_qty.display = function(value)
   return "Leg Last Qty: "..value
@@ -2601,7 +2757,7 @@ end
 cme_globex_ilink3_sbe_v8_4.leg_last_qty.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.leg_last_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.leg_last_qty.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.leg_last_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.leg_last_qty, range, value, display)
@@ -2614,6 +2770,9 @@ cme_globex_ilink3_sbe_v8_4.leg_price = {}
 
 -- Size: Leg Price
 cme_globex_ilink3_sbe_v8_4.leg_price.size = 8
+
+-- Parse: Leg Price
+cme_globex_ilink3_sbe_v8_4.leg_price.parse = TvbRange.le_int64
 
 -- Display: Leg Price
 cme_globex_ilink3_sbe_v8_4.leg_price.display = function(raw, value)
@@ -2639,7 +2798,7 @@ end
 cme_globex_ilink3_sbe_v8_4.leg_price.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.leg_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cme_globex_ilink3_sbe_v8_4.leg_price.parse(range)
   local value = cme_globex_ilink3_sbe_v8_4.leg_price.translate(raw)
   local display = cme_globex_ilink3_sbe_v8_4.leg_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -2653,6 +2812,9 @@ cme_globex_ilink3_sbe_v8_4.leg_ratio_qty = {}
 
 -- Size: Leg Ratio Qty
 cme_globex_ilink3_sbe_v8_4.leg_ratio_qty.size = 1
+
+-- Parse: Leg Ratio Qty
+cme_globex_ilink3_sbe_v8_4.leg_ratio_qty.parse = TvbRange.uint
 
 -- Display: Leg Ratio Qty
 cme_globex_ilink3_sbe_v8_4.leg_ratio_qty.display = function(value)
@@ -2668,7 +2830,7 @@ end
 cme_globex_ilink3_sbe_v8_4.leg_ratio_qty.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.leg_ratio_qty.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.leg_ratio_qty.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.leg_ratio_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.leg_ratio_qty, range, value, display)
@@ -2682,6 +2844,9 @@ cme_globex_ilink3_sbe_v8_4.leg_security_id = {}
 -- Size: Leg Security Id
 cme_globex_ilink3_sbe_v8_4.leg_security_id.size = 4
 
+-- Parse: Leg Security Id
+cme_globex_ilink3_sbe_v8_4.leg_security_id.parse = TvbRange.le_int
+
 -- Display: Leg Security Id
 cme_globex_ilink3_sbe_v8_4.leg_security_id.display = function(value)
   return "Leg Security Id: "..value
@@ -2691,7 +2856,7 @@ end
 cme_globex_ilink3_sbe_v8_4.leg_security_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.leg_security_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = cme_globex_ilink3_sbe_v8_4.leg_security_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.leg_security_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.leg_security_id, range, value, display)
@@ -2704,6 +2869,9 @@ cme_globex_ilink3_sbe_v8_4.leg_side = {}
 
 -- Size: Leg Side
 cme_globex_ilink3_sbe_v8_4.leg_side.size = 1
+
+-- Parse: Leg Side
+cme_globex_ilink3_sbe_v8_4.leg_side.parse = TvbRange.uint
 
 -- Display: Leg Side
 cme_globex_ilink3_sbe_v8_4.leg_side.labels = {
@@ -2719,7 +2887,7 @@ end
 cme_globex_ilink3_sbe_v8_4.leg_side.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.leg_side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.leg_side.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.leg_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.leg_side, range, value, display)
@@ -2733,6 +2901,9 @@ cme_globex_ilink3_sbe_v8_4.leg_trade_id = {}
 -- Size: Leg Trade Id
 cme_globex_ilink3_sbe_v8_4.leg_trade_id.size = 4
 
+-- Parse: Leg Trade Id
+cme_globex_ilink3_sbe_v8_4.leg_trade_id.parse = TvbRange.le_uint
+
 -- Display: Leg Trade Id
 cme_globex_ilink3_sbe_v8_4.leg_trade_id.display = function(value)
   return "Leg Trade Id: "..value
@@ -2742,7 +2913,7 @@ end
 cme_globex_ilink3_sbe_v8_4.leg_trade_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.leg_trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.leg_trade_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.leg_trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.leg_trade_id, range, value, display)
@@ -2755,6 +2926,9 @@ cme_globex_ilink3_sbe_v8_4.leg_trade_ref_id = {}
 
 -- Size: Leg Trade Ref Id
 cme_globex_ilink3_sbe_v8_4.leg_trade_ref_id.size = 4
+
+-- Parse: Leg Trade Ref Id
+cme_globex_ilink3_sbe_v8_4.leg_trade_ref_id.parse = TvbRange.le_uint
 
 -- Display: Leg Trade Ref Id
 cme_globex_ilink3_sbe_v8_4.leg_trade_ref_id.display = function(value)
@@ -2770,7 +2944,7 @@ end
 cme_globex_ilink3_sbe_v8_4.leg_trade_ref_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.leg_trade_ref_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.leg_trade_ref_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.leg_trade_ref_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.leg_trade_ref_id, range, value, display)
@@ -2783,6 +2957,9 @@ cme_globex_ilink3_sbe_v8_4.liquidity_flag = {}
 
 -- Size: Liquidity Flag
 cme_globex_ilink3_sbe_v8_4.liquidity_flag.size = 1
+
+-- Parse: Liquidity Flag
+cme_globex_ilink3_sbe_v8_4.liquidity_flag.parse = TvbRange.uint
 
 -- Display: Liquidity Flag
 cme_globex_ilink3_sbe_v8_4.liquidity_flag.display = function(value)
@@ -2803,7 +2980,7 @@ end
 cme_globex_ilink3_sbe_v8_4.liquidity_flag.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.liquidity_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.liquidity_flag.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.liquidity_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.liquidity_flag, range, value, display)
@@ -2938,6 +3115,9 @@ cme_globex_ilink3_sbe_v8_4.managed_order = {}
 -- Size: Managed Order
 cme_globex_ilink3_sbe_v8_4.managed_order.size = 1
 
+-- Parse: Managed Order
+cme_globex_ilink3_sbe_v8_4.managed_order.parse = TvbRange.uint
+
 -- Display: Managed Order
 cme_globex_ilink3_sbe_v8_4.managed_order.display = function(value)
   if value == 255 then
@@ -2957,7 +3137,7 @@ end
 cme_globex_ilink3_sbe_v8_4.managed_order.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.managed_order.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.managed_order.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.managed_order.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.managed_order, range, value, display)
@@ -2970,6 +3150,9 @@ cme_globex_ilink3_sbe_v8_4.mantissa = {}
 
 -- Size: Mantissa
 cme_globex_ilink3_sbe_v8_4.mantissa.size = 8
+
+-- Parse: Mantissa
+cme_globex_ilink3_sbe_v8_4.mantissa.parse = TvbRange.le_int64
 
 -- Display: Mantissa
 cme_globex_ilink3_sbe_v8_4.mantissa.display = function(value)
@@ -2985,7 +3168,7 @@ end
 cme_globex_ilink3_sbe_v8_4.mantissa.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.mantissa.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = cme_globex_ilink3_sbe_v8_4.mantissa.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.mantissa.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.mantissa, range, value, display)
@@ -2998,6 +3181,9 @@ cme_globex_ilink3_sbe_v8_4.mantissa_32 = {}
 
 -- Size: Mantissa 32
 cme_globex_ilink3_sbe_v8_4.mantissa_32.size = 4
+
+-- Parse: Mantissa 32
+cme_globex_ilink3_sbe_v8_4.mantissa_32.parse = TvbRange.le_int
 
 -- Display: Mantissa 32
 cme_globex_ilink3_sbe_v8_4.mantissa_32.display = function(value)
@@ -3013,7 +3199,7 @@ end
 cme_globex_ilink3_sbe_v8_4.mantissa_32.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.mantissa_32.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = cme_globex_ilink3_sbe_v8_4.mantissa_32.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.mantissa_32.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.mantissa_32, range, value, display)
@@ -3026,6 +3212,9 @@ cme_globex_ilink3_sbe_v8_4.manual_order_indicator = {}
 
 -- Size: Manual Order Indicator
 cme_globex_ilink3_sbe_v8_4.manual_order_indicator.size = 1
+
+-- Parse: Manual Order Indicator
+cme_globex_ilink3_sbe_v8_4.manual_order_indicator.parse = TvbRange.uint
 
 -- Display: Manual Order Indicator
 cme_globex_ilink3_sbe_v8_4.manual_order_indicator.labels = {
@@ -3041,7 +3230,7 @@ end
 cme_globex_ilink3_sbe_v8_4.manual_order_indicator.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.manual_order_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.manual_order_indicator.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.manual_order_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.manual_order_indicator, range, value, display)
@@ -3054,6 +3243,9 @@ cme_globex_ilink3_sbe_v8_4.manual_order_indicator_optional = {}
 
 -- Size: Manual Order Indicator Optional
 cme_globex_ilink3_sbe_v8_4.manual_order_indicator_optional.size = 1
+
+-- Parse: Manual Order Indicator Optional
+cme_globex_ilink3_sbe_v8_4.manual_order_indicator_optional.parse = TvbRange.uint
 
 -- Display: Manual Order Indicator Optional
 cme_globex_ilink3_sbe_v8_4.manual_order_indicator_optional.display = function(value)
@@ -3074,7 +3266,7 @@ end
 cme_globex_ilink3_sbe_v8_4.manual_order_indicator_optional.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.manual_order_indicator_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.manual_order_indicator_optional.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.manual_order_indicator_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.manual_order_indicator_optional, range, value, display)
@@ -3087,6 +3279,9 @@ cme_globex_ilink3_sbe_v8_4.market_segment_id = {}
 
 -- Size: Market Segment Id
 cme_globex_ilink3_sbe_v8_4.market_segment_id.size = 1
+
+-- Parse: Market Segment Id
+cme_globex_ilink3_sbe_v8_4.market_segment_id.parse = TvbRange.uint
 
 -- Display: Market Segment Id
 cme_globex_ilink3_sbe_v8_4.market_segment_id.display = function(value)
@@ -3102,7 +3297,7 @@ end
 cme_globex_ilink3_sbe_v8_4.market_segment_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.market_segment_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.market_segment_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.market_segment_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.market_segment_id, range, value, display)
@@ -3164,6 +3359,9 @@ cme_globex_ilink3_sbe_v8_4.mass_action_reject_reason = {}
 -- Size: Mass Action Reject Reason
 cme_globex_ilink3_sbe_v8_4.mass_action_reject_reason.size = 1
 
+-- Parse: Mass Action Reject Reason
+cme_globex_ilink3_sbe_v8_4.mass_action_reject_reason.parse = TvbRange.uint
+
 -- Display: Mass Action Reject Reason
 cme_globex_ilink3_sbe_v8_4.mass_action_reject_reason.display = function(value)
   -- Check if field has value
@@ -3178,7 +3376,7 @@ end
 cme_globex_ilink3_sbe_v8_4.mass_action_reject_reason.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.mass_action_reject_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.mass_action_reject_reason.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.mass_action_reject_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.mass_action_reject_reason, range, value, display)
@@ -3192,6 +3390,9 @@ cme_globex_ilink3_sbe_v8_4.mass_action_report_id = {}
 -- Size: Mass Action Report Id
 cme_globex_ilink3_sbe_v8_4.mass_action_report_id.size = 8
 
+-- Parse: Mass Action Report Id
+cme_globex_ilink3_sbe_v8_4.mass_action_report_id.parse = TvbRange.le_uint64
+
 -- Display: Mass Action Report Id
 cme_globex_ilink3_sbe_v8_4.mass_action_report_id.display = function(value)
   return "Mass Action Report Id: "..value
@@ -3201,7 +3402,7 @@ end
 cme_globex_ilink3_sbe_v8_4.mass_action_report_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.mass_action_report_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.mass_action_report_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.mass_action_report_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.mass_action_report_id, range, value, display)
@@ -3214,6 +3415,9 @@ cme_globex_ilink3_sbe_v8_4.mass_action_response = {}
 
 -- Size: Mass Action Response
 cme_globex_ilink3_sbe_v8_4.mass_action_response.size = 1
+
+-- Parse: Mass Action Response
+cme_globex_ilink3_sbe_v8_4.mass_action_response.parse = TvbRange.uint
 
 -- Display: Mass Action Response
 cme_globex_ilink3_sbe_v8_4.mass_action_response.labels = {
@@ -3229,7 +3433,7 @@ end
 cme_globex_ilink3_sbe_v8_4.mass_action_response.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.mass_action_response.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.mass_action_response.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.mass_action_response.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.mass_action_response, range, value, display)
@@ -3242,6 +3446,9 @@ cme_globex_ilink3_sbe_v8_4.mass_action_scope = {}
 
 -- Size: Mass Action Scope
 cme_globex_ilink3_sbe_v8_4.mass_action_scope.size = 1
+
+-- Parse: Mass Action Scope
+cme_globex_ilink3_sbe_v8_4.mass_action_scope.parse = TvbRange.uint
 
 -- Display: Mass Action Scope
 cme_globex_ilink3_sbe_v8_4.mass_action_scope.labels = {
@@ -3260,7 +3467,7 @@ end
 cme_globex_ilink3_sbe_v8_4.mass_action_scope.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.mass_action_scope.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.mass_action_scope.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.mass_action_scope.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.mass_action_scope, range, value, display)
@@ -3273,6 +3480,9 @@ cme_globex_ilink3_sbe_v8_4.mass_cancel_request_type = {}
 
 -- Size: Mass Cancel Request Type
 cme_globex_ilink3_sbe_v8_4.mass_cancel_request_type.size = 1
+
+-- Parse: Mass Cancel Request Type
+cme_globex_ilink3_sbe_v8_4.mass_cancel_request_type.parse = TvbRange.uint
 
 -- Display: Mass Cancel Request Type
 cme_globex_ilink3_sbe_v8_4.mass_cancel_request_type.display = function(value)
@@ -3293,7 +3503,7 @@ end
 cme_globex_ilink3_sbe_v8_4.mass_cancel_request_type.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.mass_cancel_request_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.mass_cancel_request_type.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.mass_cancel_request_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.mass_cancel_request_type, range, value, display)
@@ -3306,6 +3516,9 @@ cme_globex_ilink3_sbe_v8_4.mass_cancel_tif = {}
 
 -- Size: Mass Cancel Tif
 cme_globex_ilink3_sbe_v8_4.mass_cancel_tif.size = 1
+
+-- Parse: Mass Cancel Tif
+cme_globex_ilink3_sbe_v8_4.mass_cancel_tif.parse = TvbRange.uint
 
 -- Display: Mass Cancel Tif
 cme_globex_ilink3_sbe_v8_4.mass_cancel_tif.display = function(value)
@@ -3329,7 +3542,7 @@ end
 cme_globex_ilink3_sbe_v8_4.mass_cancel_tif.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.mass_cancel_tif.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.mass_cancel_tif.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.mass_cancel_tif.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.mass_cancel_tif, range, value, display)
@@ -3343,6 +3556,9 @@ cme_globex_ilink3_sbe_v8_4.mass_status_req_id = {}
 -- Size: Mass Status Req Id
 cme_globex_ilink3_sbe_v8_4.mass_status_req_id.size = 8
 
+-- Parse: Mass Status Req Id
+cme_globex_ilink3_sbe_v8_4.mass_status_req_id.parse = TvbRange.le_uint64
+
 -- Display: Mass Status Req Id
 cme_globex_ilink3_sbe_v8_4.mass_status_req_id.display = function(value)
   return "Mass Status Req Id: "..value
@@ -3352,7 +3568,7 @@ end
 cme_globex_ilink3_sbe_v8_4.mass_status_req_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.mass_status_req_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.mass_status_req_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.mass_status_req_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.mass_status_req_id, range, value, display)
@@ -3365,6 +3581,9 @@ cme_globex_ilink3_sbe_v8_4.mass_status_req_id_optional = {}
 
 -- Size: Mass Status Req Id Optional
 cme_globex_ilink3_sbe_v8_4.mass_status_req_id_optional.size = 8
+
+-- Parse: Mass Status Req Id Optional
+cme_globex_ilink3_sbe_v8_4.mass_status_req_id_optional.parse = TvbRange.le_uint64
 
 -- Display: Mass Status Req Id Optional
 cme_globex_ilink3_sbe_v8_4.mass_status_req_id_optional.display = function(value)
@@ -3380,7 +3599,7 @@ end
 cme_globex_ilink3_sbe_v8_4.mass_status_req_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.mass_status_req_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.mass_status_req_id_optional.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.mass_status_req_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.mass_status_req_id_optional, range, value, display)
@@ -3393,6 +3612,9 @@ cme_globex_ilink3_sbe_v8_4.mass_status_req_type = {}
 
 -- Size: Mass Status Req Type
 cme_globex_ilink3_sbe_v8_4.mass_status_req_type.size = 1
+
+-- Parse: Mass Status Req Type
+cme_globex_ilink3_sbe_v8_4.mass_status_req_type.parse = TvbRange.uint
 
 -- Display: Mass Status Req Type
 cme_globex_ilink3_sbe_v8_4.mass_status_req_type.labels = {
@@ -3409,7 +3631,7 @@ end
 cme_globex_ilink3_sbe_v8_4.mass_status_req_type.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.mass_status_req_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.mass_status_req_type.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.mass_status_req_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.mass_status_req_type, range, value, display)
@@ -3422,6 +3644,9 @@ cme_globex_ilink3_sbe_v8_4.mass_status_tif = {}
 
 -- Size: Mass Status Tif
 cme_globex_ilink3_sbe_v8_4.mass_status_tif.size = 1
+
+-- Parse: Mass Status Tif
+cme_globex_ilink3_sbe_v8_4.mass_status_tif.parse = TvbRange.uint
 
 -- Display: Mass Status Tif
 cme_globex_ilink3_sbe_v8_4.mass_status_tif.display = function(value)
@@ -3445,7 +3670,7 @@ end
 cme_globex_ilink3_sbe_v8_4.mass_status_tif.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.mass_status_tif.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.mass_status_tif.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.mass_status_tif.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.mass_status_tif, range, value, display)
@@ -3458,6 +3683,9 @@ cme_globex_ilink3_sbe_v8_4.max_no_of_substitutions = {}
 
 -- Size: Max No Of Substitutions
 cme_globex_ilink3_sbe_v8_4.max_no_of_substitutions.size = 1
+
+-- Parse: Max No Of Substitutions
+cme_globex_ilink3_sbe_v8_4.max_no_of_substitutions.parse = TvbRange.uint
 
 -- Display: Max No Of Substitutions
 cme_globex_ilink3_sbe_v8_4.max_no_of_substitutions.display = function(value)
@@ -3473,7 +3701,7 @@ end
 cme_globex_ilink3_sbe_v8_4.max_no_of_substitutions.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.max_no_of_substitutions.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.max_no_of_substitutions.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.max_no_of_substitutions.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.max_no_of_substitutions, range, value, display)
@@ -3487,6 +3715,9 @@ cme_globex_ilink3_sbe_v8_4.md_trade_entry_id = {}
 -- Size: Md Trade Entry Id
 cme_globex_ilink3_sbe_v8_4.md_trade_entry_id.size = 4
 
+-- Parse: Md Trade Entry Id
+cme_globex_ilink3_sbe_v8_4.md_trade_entry_id.parse = TvbRange.le_uint
+
 -- Display: Md Trade Entry Id
 cme_globex_ilink3_sbe_v8_4.md_trade_entry_id.display = function(value)
   return "Md Trade Entry Id: "..value
@@ -3496,7 +3727,7 @@ end
 cme_globex_ilink3_sbe_v8_4.md_trade_entry_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.md_trade_entry_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.md_trade_entry_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.md_trade_entry_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.md_trade_entry_id, range, value, display)
@@ -3549,6 +3780,9 @@ cme_globex_ilink3_sbe_v8_4.message_length = {}
 -- Size: Message Length
 cme_globex_ilink3_sbe_v8_4.message_length.size = 2
 
+-- Parse: Message Length
+cme_globex_ilink3_sbe_v8_4.message_length.parse = TvbRange.le_uint
+
 -- Display: Message Length
 cme_globex_ilink3_sbe_v8_4.message_length.display = function(value)
   return "Message Length: "..value
@@ -3558,7 +3792,7 @@ end
 cme_globex_ilink3_sbe_v8_4.message_length.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.message_length.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.message_length, range, value, display)
@@ -3571,6 +3805,9 @@ cme_globex_ilink3_sbe_v8_4.min_qty = {}
 
 -- Size: Min Qty
 cme_globex_ilink3_sbe_v8_4.min_qty.size = 4
+
+-- Parse: Min Qty
+cme_globex_ilink3_sbe_v8_4.min_qty.parse = TvbRange.le_uint
 
 -- Display: Min Qty
 cme_globex_ilink3_sbe_v8_4.min_qty.display = function(value)
@@ -3586,7 +3823,7 @@ end
 cme_globex_ilink3_sbe_v8_4.min_qty.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.min_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.min_qty.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.min_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.min_qty, range, value, display)
@@ -3599,6 +3836,9 @@ cme_globex_ilink3_sbe_v8_4.mm_protection_reset = {}
 
 -- Size: Mm Protection Reset
 cme_globex_ilink3_sbe_v8_4.mm_protection_reset.size = 1
+
+-- Parse: Mm Protection Reset
+cme_globex_ilink3_sbe_v8_4.mm_protection_reset.parse = TvbRange.uint
 
 -- Display: Mm Protection Reset
 cme_globex_ilink3_sbe_v8_4.mm_protection_reset.labels = {
@@ -3614,7 +3854,7 @@ end
 cme_globex_ilink3_sbe_v8_4.mm_protection_reset.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.mm_protection_reset.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.mm_protection_reset.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.mm_protection_reset.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.mm_protection_reset, range, value, display)
@@ -3627,6 +3867,9 @@ cme_globex_ilink3_sbe_v8_4.month = {}
 
 -- Size: Month
 cme_globex_ilink3_sbe_v8_4.month.size = 1
+
+-- Parse: Month
+cme_globex_ilink3_sbe_v8_4.month.parse = TvbRange.uint
 
 -- Display: Month
 cme_globex_ilink3_sbe_v8_4.month.display = function(value)
@@ -3642,7 +3885,7 @@ end
 cme_globex_ilink3_sbe_v8_4.month.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.month.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.month.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.month.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.month, range, value, display)
@@ -3656,6 +3899,9 @@ cme_globex_ilink3_sbe_v8_4.msg_count = {}
 -- Size: Msg Count
 cme_globex_ilink3_sbe_v8_4.msg_count.size = 4
 
+-- Parse: Msg Count
+cme_globex_ilink3_sbe_v8_4.msg_count.parse = TvbRange.le_uint
+
 -- Display: Msg Count
 cme_globex_ilink3_sbe_v8_4.msg_count.display = function(value)
   return "Msg Count: "..value
@@ -3665,7 +3911,7 @@ end
 cme_globex_ilink3_sbe_v8_4.msg_count.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.msg_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.msg_count.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.msg_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.msg_count, range, value, display)
@@ -3679,6 +3925,9 @@ cme_globex_ilink3_sbe_v8_4.msg_count_16 = {}
 -- Size: Msg Count 16
 cme_globex_ilink3_sbe_v8_4.msg_count_16.size = 2
 
+-- Parse: Msg Count 16
+cme_globex_ilink3_sbe_v8_4.msg_count_16.parse = TvbRange.le_uint
+
 -- Display: Msg Count 16
 cme_globex_ilink3_sbe_v8_4.msg_count_16.display = function(value)
   return "Msg Count 16: "..value
@@ -3688,7 +3937,7 @@ end
 cme_globex_ilink3_sbe_v8_4.msg_count_16.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.msg_count_16.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.msg_count_16.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.msg_count_16.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.msg_count_16, range, value, display)
@@ -3702,6 +3951,9 @@ cme_globex_ilink3_sbe_v8_4.next_seq_no = {}
 -- Size: Next Seq No
 cme_globex_ilink3_sbe_v8_4.next_seq_no.size = 4
 
+-- Parse: Next Seq No
+cme_globex_ilink3_sbe_v8_4.next_seq_no.parse = TvbRange.le_uint
+
 -- Display: Next Seq No
 cme_globex_ilink3_sbe_v8_4.next_seq_no.display = function(value)
   return "Next Seq No: "..value
@@ -3711,7 +3963,7 @@ end
 cme_globex_ilink3_sbe_v8_4.next_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.next_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.next_seq_no.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.next_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.next_seq_no, range, value, display)
@@ -3725,6 +3977,9 @@ cme_globex_ilink3_sbe_v8_4.no_processed_entries = {}
 -- Size: No Processed Entries
 cme_globex_ilink3_sbe_v8_4.no_processed_entries.size = 1
 
+-- Parse: No Processed Entries
+cme_globex_ilink3_sbe_v8_4.no_processed_entries.parse = TvbRange.uint
+
 -- Display: No Processed Entries
 cme_globex_ilink3_sbe_v8_4.no_processed_entries.display = function(value)
   return "No Processed Entries: "..value
@@ -3734,7 +3989,7 @@ end
 cme_globex_ilink3_sbe_v8_4.no_processed_entries.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.no_processed_entries.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.no_processed_entries.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.no_processed_entries.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.no_processed_entries, range, value, display)
@@ -3748,6 +4003,9 @@ cme_globex_ilink3_sbe_v8_4.num_in_group = {}
 -- Size: Num In Group
 cme_globex_ilink3_sbe_v8_4.num_in_group.size = 1
 
+-- Parse: Num In Group
+cme_globex_ilink3_sbe_v8_4.num_in_group.parse = TvbRange.uint
+
 -- Display: Num In Group
 cme_globex_ilink3_sbe_v8_4.num_in_group.display = function(value)
   return "Num In Group: "..value
@@ -3757,7 +4015,7 @@ end
 cme_globex_ilink3_sbe_v8_4.num_in_group.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.num_in_group.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.num_in_group.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.num_in_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.num_in_group, range, value, display)
@@ -3770,6 +4028,9 @@ cme_globex_ilink3_sbe_v8_4.offer_px = {}
 
 -- Size: Offer Px
 cme_globex_ilink3_sbe_v8_4.offer_px.size = 8
+
+-- Parse: Offer Px
+cme_globex_ilink3_sbe_v8_4.offer_px.parse = TvbRange.le_int64
 
 -- Display: Offer Px
 cme_globex_ilink3_sbe_v8_4.offer_px.display = function(raw, value)
@@ -3795,7 +4056,7 @@ end
 cme_globex_ilink3_sbe_v8_4.offer_px.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.offer_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cme_globex_ilink3_sbe_v8_4.offer_px.parse(range)
   local value = cme_globex_ilink3_sbe_v8_4.offer_px.translate(raw)
   local display = cme_globex_ilink3_sbe_v8_4.offer_px.display(raw, value, buffer, offset, packet, parent)
 
@@ -3809,6 +4070,9 @@ cme_globex_ilink3_sbe_v8_4.offer_size = {}
 
 -- Size: Offer Size
 cme_globex_ilink3_sbe_v8_4.offer_size.size = 4
+
+-- Parse: Offer Size
+cme_globex_ilink3_sbe_v8_4.offer_size.parse = TvbRange.le_uint
 
 -- Display: Offer Size
 cme_globex_ilink3_sbe_v8_4.offer_size.display = function(value)
@@ -3824,7 +4088,7 @@ end
 cme_globex_ilink3_sbe_v8_4.offer_size.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.offer_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.offer_size.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.offer_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.offer_size, range, value, display)
@@ -3837,6 +4101,9 @@ cme_globex_ilink3_sbe_v8_4.ofm_override = {}
 
 -- Size: Ofm Override
 cme_globex_ilink3_sbe_v8_4.ofm_override.size = 1
+
+-- Parse: Ofm Override
+cme_globex_ilink3_sbe_v8_4.ofm_override.parse = TvbRange.uint
 
 -- Display: Ofm Override
 cme_globex_ilink3_sbe_v8_4.ofm_override.labels = {
@@ -3852,7 +4119,7 @@ end
 cme_globex_ilink3_sbe_v8_4.ofm_override.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.ofm_override.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.ofm_override.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.ofm_override.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.ofm_override, range, value, display)
@@ -3866,6 +4133,9 @@ cme_globex_ilink3_sbe_v8_4.ord_rej_reason = {}
 -- Size: Ord Rej Reason
 cme_globex_ilink3_sbe_v8_4.ord_rej_reason.size = 2
 
+-- Parse: Ord Rej Reason
+cme_globex_ilink3_sbe_v8_4.ord_rej_reason.parse = TvbRange.le_uint
+
 -- Display: Ord Rej Reason
 cme_globex_ilink3_sbe_v8_4.ord_rej_reason.display = function(value)
   return "Ord Rej Reason: "..value
@@ -3875,7 +4145,7 @@ end
 cme_globex_ilink3_sbe_v8_4.ord_rej_reason.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.ord_rej_reason.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.ord_rej_reason.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.ord_rej_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.ord_rej_reason, range, value, display)
@@ -3950,6 +4220,9 @@ cme_globex_ilink3_sbe_v8_4.ord_status_req_id = {}
 -- Size: Ord Status Req Id
 cme_globex_ilink3_sbe_v8_4.ord_status_req_id.size = 8
 
+-- Parse: Ord Status Req Id
+cme_globex_ilink3_sbe_v8_4.ord_status_req_id.parse = TvbRange.le_uint64
+
 -- Display: Ord Status Req Id
 cme_globex_ilink3_sbe_v8_4.ord_status_req_id.display = function(value)
   return "Ord Status Req Id: "..value
@@ -3959,7 +4232,7 @@ end
 cme_globex_ilink3_sbe_v8_4.ord_status_req_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.ord_status_req_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.ord_status_req_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.ord_status_req_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.ord_status_req_id, range, value, display)
@@ -3972,6 +4245,9 @@ cme_globex_ilink3_sbe_v8_4.ord_status_req_id_optional = {}
 
 -- Size: Ord Status Req Id Optional
 cme_globex_ilink3_sbe_v8_4.ord_status_req_id_optional.size = 8
+
+-- Parse: Ord Status Req Id Optional
+cme_globex_ilink3_sbe_v8_4.ord_status_req_id_optional.parse = TvbRange.le_uint64
 
 -- Display: Ord Status Req Id Optional
 cme_globex_ilink3_sbe_v8_4.ord_status_req_id_optional.display = function(value)
@@ -3987,7 +4263,7 @@ end
 cme_globex_ilink3_sbe_v8_4.ord_status_req_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.ord_status_req_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.ord_status_req_id_optional.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.ord_status_req_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.ord_status_req_id_optional, range, value, display)
@@ -4000,6 +4276,9 @@ cme_globex_ilink3_sbe_v8_4.ord_status_req_type = {}
 
 -- Size: Ord Status Req Type
 cme_globex_ilink3_sbe_v8_4.ord_status_req_type.size = 1
+
+-- Parse: Ord Status Req Type
+cme_globex_ilink3_sbe_v8_4.ord_status_req_type.parse = TvbRange.uint
 
 -- Display: Ord Status Req Type
 cme_globex_ilink3_sbe_v8_4.ord_status_req_type.display = function(value)
@@ -4020,7 +4299,7 @@ end
 cme_globex_ilink3_sbe_v8_4.ord_status_req_type.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.ord_status_req_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.ord_status_req_type.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.ord_status_req_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.ord_status_req_type, range, value, display)
@@ -4033,6 +4312,9 @@ cme_globex_ilink3_sbe_v8_4.ord_status_trd = {}
 
 -- Size: Ord Status Trd
 cme_globex_ilink3_sbe_v8_4.ord_status_trd.size = 1
+
+-- Parse: Ord Status Trd
+cme_globex_ilink3_sbe_v8_4.ord_status_trd.parse = TvbRange.uint
 
 -- Display: Ord Status Trd
 cme_globex_ilink3_sbe_v8_4.ord_status_trd.labels = {
@@ -4048,7 +4330,7 @@ end
 cme_globex_ilink3_sbe_v8_4.ord_status_trd.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.ord_status_trd.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.ord_status_trd.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.ord_status_trd.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.ord_status_trd, range, value, display)
@@ -4206,6 +4488,9 @@ cme_globex_ilink3_sbe_v8_4.order_event_exec_id = {}
 -- Size: Order Event Exec Id
 cme_globex_ilink3_sbe_v8_4.order_event_exec_id.size = 4
 
+-- Parse: Order Event Exec Id
+cme_globex_ilink3_sbe_v8_4.order_event_exec_id.parse = TvbRange.le_uint
+
 -- Display: Order Event Exec Id
 cme_globex_ilink3_sbe_v8_4.order_event_exec_id.display = function(value)
   return "Order Event Exec Id: "..value
@@ -4215,7 +4500,7 @@ end
 cme_globex_ilink3_sbe_v8_4.order_event_exec_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.order_event_exec_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.order_event_exec_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.order_event_exec_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.order_event_exec_id, range, value, display)
@@ -4228,6 +4513,9 @@ cme_globex_ilink3_sbe_v8_4.order_event_px = {}
 
 -- Size: Order Event Px
 cme_globex_ilink3_sbe_v8_4.order_event_px.size = 8
+
+-- Parse: Order Event Px
+cme_globex_ilink3_sbe_v8_4.order_event_px.parse = TvbRange.le_int64
 
 -- Display: Order Event Px
 cme_globex_ilink3_sbe_v8_4.order_event_px.display = function(value)
@@ -4243,7 +4531,7 @@ end
 cme_globex_ilink3_sbe_v8_4.order_event_px.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.order_event_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cme_globex_ilink3_sbe_v8_4.order_event_px.parse(range)
   local value = cme_globex_ilink3_sbe_v8_4.order_event_px.translate(raw)
   local display = cme_globex_ilink3_sbe_v8_4.order_event_px.display(value, buffer, offset, packet, parent)
 
@@ -4258,6 +4546,9 @@ cme_globex_ilink3_sbe_v8_4.order_event_qty = {}
 -- Size: Order Event Qty
 cme_globex_ilink3_sbe_v8_4.order_event_qty.size = 4
 
+-- Parse: Order Event Qty
+cme_globex_ilink3_sbe_v8_4.order_event_qty.parse = TvbRange.le_uint
+
 -- Display: Order Event Qty
 cme_globex_ilink3_sbe_v8_4.order_event_qty.display = function(value)
   return "Order Event Qty: "..value
@@ -4267,7 +4558,7 @@ end
 cme_globex_ilink3_sbe_v8_4.order_event_qty.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.order_event_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.order_event_qty.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.order_event_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.order_event_qty, range, value, display)
@@ -4281,6 +4572,9 @@ cme_globex_ilink3_sbe_v8_4.order_event_reason = {}
 -- Size: Order Event Reason
 cme_globex_ilink3_sbe_v8_4.order_event_reason.size = 1
 
+-- Parse: Order Event Reason
+cme_globex_ilink3_sbe_v8_4.order_event_reason.parse = TvbRange.uint
+
 -- Display: Order Event Reason
 cme_globex_ilink3_sbe_v8_4.order_event_reason.display = function(value)
   return "Order Event Reason: "..value
@@ -4290,7 +4584,7 @@ end
 cme_globex_ilink3_sbe_v8_4.order_event_reason.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.order_event_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.order_event_reason.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.order_event_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.order_event_reason, range, value, display)
@@ -4343,6 +4637,9 @@ cme_globex_ilink3_sbe_v8_4.order_event_type = {}
 -- Size: Order Event Type
 cme_globex_ilink3_sbe_v8_4.order_event_type.size = 1
 
+-- Parse: Order Event Type
+cme_globex_ilink3_sbe_v8_4.order_event_type.parse = TvbRange.uint
+
 -- Display: Order Event Type
 cme_globex_ilink3_sbe_v8_4.order_event_type.display = function(value)
   if value == 255 then
@@ -4362,7 +4659,7 @@ end
 cme_globex_ilink3_sbe_v8_4.order_event_type.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.order_event_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.order_event_type.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.order_event_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.order_event_type, range, value, display)
@@ -4376,6 +4673,9 @@ cme_globex_ilink3_sbe_v8_4.order_id = {}
 -- Size: Order Id
 cme_globex_ilink3_sbe_v8_4.order_id.size = 8
 
+-- Parse: Order Id
+cme_globex_ilink3_sbe_v8_4.order_id.parse = TvbRange.le_uint64
+
 -- Display: Order Id
 cme_globex_ilink3_sbe_v8_4.order_id.display = function(value)
   return "Order Id: "..value
@@ -4385,7 +4685,7 @@ end
 cme_globex_ilink3_sbe_v8_4.order_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.order_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.order_id, range, value, display)
@@ -4399,6 +4699,9 @@ cme_globex_ilink3_sbe_v8_4.order_qty = {}
 -- Size: Order Qty
 cme_globex_ilink3_sbe_v8_4.order_qty.size = 4
 
+-- Parse: Order Qty
+cme_globex_ilink3_sbe_v8_4.order_qty.parse = TvbRange.le_uint
+
 -- Display: Order Qty
 cme_globex_ilink3_sbe_v8_4.order_qty.display = function(value)
   return "Order Qty: "..value
@@ -4408,7 +4711,7 @@ end
 cme_globex_ilink3_sbe_v8_4.order_qty.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.order_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.order_qty.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.order_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.order_qty, range, value, display)
@@ -4421,6 +4724,9 @@ cme_globex_ilink3_sbe_v8_4.order_qty_optional = {}
 
 -- Size: Order Qty Optional
 cme_globex_ilink3_sbe_v8_4.order_qty_optional.size = 4
+
+-- Parse: Order Qty Optional
+cme_globex_ilink3_sbe_v8_4.order_qty_optional.parse = TvbRange.le_uint
 
 -- Display: Order Qty Optional
 cme_globex_ilink3_sbe_v8_4.order_qty_optional.display = function(value)
@@ -4436,7 +4742,7 @@ end
 cme_globex_ilink3_sbe_v8_4.order_qty_optional.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.order_qty_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.order_qty_optional.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.order_qty_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.order_qty_optional, range, value, display)
@@ -4450,6 +4756,9 @@ cme_globex_ilink3_sbe_v8_4.order_request_id = {}
 -- Size: Order Request Id
 cme_globex_ilink3_sbe_v8_4.order_request_id.size = 8
 
+-- Parse: Order Request Id
+cme_globex_ilink3_sbe_v8_4.order_request_id.parse = TvbRange.le_uint64
+
 -- Display: Order Request Id
 cme_globex_ilink3_sbe_v8_4.order_request_id.display = function(value)
   return "Order Request Id: "..value
@@ -4459,7 +4768,7 @@ end
 cme_globex_ilink3_sbe_v8_4.order_request_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.order_request_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.order_request_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.order_request_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.order_request_id, range, value, display)
@@ -4472,6 +4781,9 @@ cme_globex_ilink3_sbe_v8_4.orig_secondary_execution_id = {}
 
 -- Size: Orig Secondary Execution Id
 cme_globex_ilink3_sbe_v8_4.orig_secondary_execution_id.size = 8
+
+-- Parse: Orig Secondary Execution Id
+cme_globex_ilink3_sbe_v8_4.orig_secondary_execution_id.parse = TvbRange.le_uint64
 
 -- Display: Orig Secondary Execution Id
 cme_globex_ilink3_sbe_v8_4.orig_secondary_execution_id.display = function(value)
@@ -4487,7 +4799,7 @@ end
 cme_globex_ilink3_sbe_v8_4.orig_secondary_execution_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.orig_secondary_execution_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.orig_secondary_execution_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.orig_secondary_execution_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.orig_secondary_execution_id, range, value, display)
@@ -4500,6 +4812,9 @@ cme_globex_ilink3_sbe_v8_4.orig_side_trade_id = {}
 
 -- Size: Orig Side Trade Id
 cme_globex_ilink3_sbe_v8_4.orig_side_trade_id.size = 4
+
+-- Parse: Orig Side Trade Id
+cme_globex_ilink3_sbe_v8_4.orig_side_trade_id.parse = TvbRange.le_uint
 
 -- Display: Orig Side Trade Id
 cme_globex_ilink3_sbe_v8_4.orig_side_trade_id.display = function(value)
@@ -4515,7 +4830,7 @@ end
 cme_globex_ilink3_sbe_v8_4.orig_side_trade_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.orig_side_trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.orig_side_trade_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.orig_side_trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.orig_side_trade_id, range, value, display)
@@ -4568,6 +4883,9 @@ cme_globex_ilink3_sbe_v8_4.original_order_event_exec_id = {}
 -- Size: Original Order Event Exec Id
 cme_globex_ilink3_sbe_v8_4.original_order_event_exec_id.size = 4
 
+-- Parse: Original Order Event Exec Id
+cme_globex_ilink3_sbe_v8_4.original_order_event_exec_id.parse = TvbRange.le_uint
+
 -- Display: Original Order Event Exec Id
 cme_globex_ilink3_sbe_v8_4.original_order_event_exec_id.display = function(value)
   -- Check if field has value
@@ -4582,7 +4900,7 @@ end
 cme_globex_ilink3_sbe_v8_4.original_order_event_exec_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.original_order_event_exec_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.original_order_event_exec_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.original_order_event_exec_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.original_order_event_exec_id, range, value, display)
@@ -4596,6 +4914,9 @@ cme_globex_ilink3_sbe_v8_4.ownership = {}
 -- Size: Ownership
 cme_globex_ilink3_sbe_v8_4.ownership.size = 1
 
+-- Parse: Ownership
+cme_globex_ilink3_sbe_v8_4.ownership.parse = TvbRange.uint
+
 -- Display: Ownership
 cme_globex_ilink3_sbe_v8_4.ownership.display = function(value)
   return "Ownership: "..value
@@ -4605,7 +4926,7 @@ end
 cme_globex_ilink3_sbe_v8_4.ownership.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.ownership.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.ownership.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.ownership.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.ownership, range, value, display)
@@ -4619,6 +4940,9 @@ cme_globex_ilink3_sbe_v8_4.party_detail_definition_status = {}
 -- Size: Party Detail Definition Status
 cme_globex_ilink3_sbe_v8_4.party_detail_definition_status.size = 1
 
+-- Parse: Party Detail Definition Status
+cme_globex_ilink3_sbe_v8_4.party_detail_definition_status.parse = TvbRange.uint
+
 -- Display: Party Detail Definition Status
 cme_globex_ilink3_sbe_v8_4.party_detail_definition_status.display = function(value)
   return "Party Detail Definition Status: "..value
@@ -4628,7 +4952,7 @@ end
 cme_globex_ilink3_sbe_v8_4.party_detail_definition_status.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.party_detail_definition_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.party_detail_definition_status.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.party_detail_definition_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.party_detail_definition_status, range, value, display)
@@ -4681,6 +5005,9 @@ cme_globex_ilink3_sbe_v8_4.party_detail_request_status = {}
 -- Size: Party Detail Request Status
 cme_globex_ilink3_sbe_v8_4.party_detail_request_status.size = 1
 
+-- Parse: Party Detail Request Status
+cme_globex_ilink3_sbe_v8_4.party_detail_request_status.parse = TvbRange.uint
+
 -- Display: Party Detail Request Status
 cme_globex_ilink3_sbe_v8_4.party_detail_request_status.display = function(value)
   return "Party Detail Request Status: "..value
@@ -4690,7 +5017,7 @@ end
 cme_globex_ilink3_sbe_v8_4.party_detail_request_status.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.party_detail_request_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.party_detail_request_status.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.party_detail_request_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.party_detail_request_status, range, value, display)
@@ -4703,6 +5030,9 @@ cme_globex_ilink3_sbe_v8_4.party_detail_role = {}
 
 -- Size: Party Detail Role
 cme_globex_ilink3_sbe_v8_4.party_detail_role.size = 2
+
+-- Parse: Party Detail Role
+cme_globex_ilink3_sbe_v8_4.party_detail_role.parse = TvbRange.le_uint
 
 -- Display: Party Detail Role
 cme_globex_ilink3_sbe_v8_4.party_detail_role.labels = {
@@ -4721,7 +5051,7 @@ end
 cme_globex_ilink3_sbe_v8_4.party_detail_role.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.party_detail_role.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.party_detail_role.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.party_detail_role.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.party_detail_role, range, value, display)
@@ -4735,6 +5065,9 @@ cme_globex_ilink3_sbe_v8_4.party_details_list_report_id = {}
 -- Size: Party Details List Report Id
 cme_globex_ilink3_sbe_v8_4.party_details_list_report_id.size = 8
 
+-- Parse: Party Details List Report Id
+cme_globex_ilink3_sbe_v8_4.party_details_list_report_id.parse = TvbRange.le_uint64
+
 -- Display: Party Details List Report Id
 cme_globex_ilink3_sbe_v8_4.party_details_list_report_id.display = function(value)
   return "Party Details List Report Id: "..value
@@ -4744,7 +5077,7 @@ end
 cme_globex_ilink3_sbe_v8_4.party_details_list_report_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.party_details_list_report_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.party_details_list_report_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.party_details_list_report_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.party_details_list_report_id, range, value, display)
@@ -4758,6 +5091,9 @@ cme_globex_ilink3_sbe_v8_4.party_details_list_req_id = {}
 -- Size: Party Details List Req Id
 cme_globex_ilink3_sbe_v8_4.party_details_list_req_id.size = 8
 
+-- Parse: Party Details List Req Id
+cme_globex_ilink3_sbe_v8_4.party_details_list_req_id.parse = TvbRange.le_uint64
+
 -- Display: Party Details List Req Id
 cme_globex_ilink3_sbe_v8_4.party_details_list_req_id.display = function(value)
   return "Party Details List Req Id: "..value
@@ -4767,7 +5103,7 @@ end
 cme_globex_ilink3_sbe_v8_4.party_details_list_req_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.party_details_list_req_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.party_details_list_req_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.party_details_list_req_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.party_details_list_req_id, range, value, display)
@@ -4780,6 +5116,9 @@ cme_globex_ilink3_sbe_v8_4.party_details_list_req_id_optional = {}
 
 -- Size: Party Details List Req Id Optional
 cme_globex_ilink3_sbe_v8_4.party_details_list_req_id_optional.size = 8
+
+-- Parse: Party Details List Req Id Optional
+cme_globex_ilink3_sbe_v8_4.party_details_list_req_id_optional.parse = TvbRange.le_uint64
 
 -- Display: Party Details List Req Id Optional
 cme_globex_ilink3_sbe_v8_4.party_details_list_req_id_optional.display = function(value)
@@ -4795,7 +5134,7 @@ end
 cme_globex_ilink3_sbe_v8_4.party_details_list_req_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.party_details_list_req_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.party_details_list_req_id_optional.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.party_details_list_req_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.party_details_list_req_id_optional, range, value, display)
@@ -4809,6 +5148,9 @@ cme_globex_ilink3_sbe_v8_4.party_id = {}
 -- Size: Party Id
 cme_globex_ilink3_sbe_v8_4.party_id.size = 8
 
+-- Parse: Party Id
+cme_globex_ilink3_sbe_v8_4.party_id.parse = TvbRange.le_uint64
+
 -- Display: Party Id
 cme_globex_ilink3_sbe_v8_4.party_id.display = function(value)
   return "Party Id: "..value
@@ -4818,7 +5160,7 @@ end
 cme_globex_ilink3_sbe_v8_4.party_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.party_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.party_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.party_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.party_id, range, value, display)
@@ -4868,6 +5210,9 @@ cme_globex_ilink3_sbe_v8_4.party_role = {}
 -- Size: Party Role
 cme_globex_ilink3_sbe_v8_4.party_role.size = 2
 
+-- Parse: Party Role
+cme_globex_ilink3_sbe_v8_4.party_role.parse = TvbRange.le_uint
+
 -- Display: Party Role
 cme_globex_ilink3_sbe_v8_4.party_role.display = function(value)
   return "Party Role: "..value
@@ -4877,7 +5222,7 @@ end
 cme_globex_ilink3_sbe_v8_4.party_role.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.party_role.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.party_role.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.party_role.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.party_role, range, value, display)
@@ -4890,6 +5235,9 @@ cme_globex_ilink3_sbe_v8_4.poss_retrans_flag = {}
 
 -- Size: Poss Retrans Flag
 cme_globex_ilink3_sbe_v8_4.poss_retrans_flag.size = 1
+
+-- Parse: Poss Retrans Flag
+cme_globex_ilink3_sbe_v8_4.poss_retrans_flag.parse = TvbRange.uint
 
 -- Display: Poss Retrans Flag
 cme_globex_ilink3_sbe_v8_4.poss_retrans_flag.labels = {
@@ -4905,7 +5253,7 @@ end
 cme_globex_ilink3_sbe_v8_4.poss_retrans_flag.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.poss_retrans_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.poss_retrans_flag.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.poss_retrans_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.poss_retrans_flag, range, value, display)
@@ -4919,6 +5267,9 @@ cme_globex_ilink3_sbe_v8_4.previous_seq_no = {}
 -- Size: Previous Seq No
 cme_globex_ilink3_sbe_v8_4.previous_seq_no.size = 4
 
+-- Parse: Previous Seq No
+cme_globex_ilink3_sbe_v8_4.previous_seq_no.parse = TvbRange.le_uint
+
 -- Display: Previous Seq No
 cme_globex_ilink3_sbe_v8_4.previous_seq_no.display = function(value)
   return "Previous Seq No: "..value
@@ -4928,7 +5279,7 @@ end
 cme_globex_ilink3_sbe_v8_4.previous_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.previous_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.previous_seq_no.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.previous_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.previous_seq_no, range, value, display)
@@ -4942,6 +5293,9 @@ cme_globex_ilink3_sbe_v8_4.previous_uuid = {}
 -- Size: Previous Uuid
 cme_globex_ilink3_sbe_v8_4.previous_uuid.size = 8
 
+-- Parse: Previous Uuid
+cme_globex_ilink3_sbe_v8_4.previous_uuid.parse = TvbRange.le_uint64
+
 -- Display: Previous Uuid
 cme_globex_ilink3_sbe_v8_4.previous_uuid.display = function(value)
   return "Previous Uuid: "..value
@@ -4951,7 +5305,7 @@ end
 cme_globex_ilink3_sbe_v8_4.previous_uuid.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.previous_uuid.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.previous_uuid.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.previous_uuid.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.previous_uuid, range, value, display)
@@ -4964,6 +5318,9 @@ cme_globex_ilink3_sbe_v8_4.price = {}
 
 -- Size: Price
 cme_globex_ilink3_sbe_v8_4.price.size = 8
+
+-- Parse: Price
+cme_globex_ilink3_sbe_v8_4.price.parse = TvbRange.le_int64
 
 -- Display: Price
 cme_globex_ilink3_sbe_v8_4.price.display = function(value)
@@ -4979,7 +5336,7 @@ end
 cme_globex_ilink3_sbe_v8_4.price.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cme_globex_ilink3_sbe_v8_4.price.parse(range)
   local value = cme_globex_ilink3_sbe_v8_4.price.translate(raw)
   local display = cme_globex_ilink3_sbe_v8_4.price.display(value, buffer, offset, packet, parent)
 
@@ -4993,6 +5350,9 @@ cme_globex_ilink3_sbe_v8_4.price_optional = {}
 
 -- Size: Price Optional
 cme_globex_ilink3_sbe_v8_4.price_optional.size = 8
+
+-- Parse: Price Optional
+cme_globex_ilink3_sbe_v8_4.price_optional.parse = TvbRange.le_int64
 
 -- Display: Price Optional
 cme_globex_ilink3_sbe_v8_4.price_optional.display = function(raw, value)
@@ -5018,7 +5378,7 @@ end
 cme_globex_ilink3_sbe_v8_4.price_optional.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.price_optional.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cme_globex_ilink3_sbe_v8_4.price_optional.parse(range)
   local value = cme_globex_ilink3_sbe_v8_4.price_optional.translate(raw)
   local display = cme_globex_ilink3_sbe_v8_4.price_optional.display(raw, value, buffer, offset, packet, parent)
 
@@ -5032,6 +5392,9 @@ cme_globex_ilink3_sbe_v8_4.quote_ack_status = {}
 
 -- Size: Quote Ack Status
 cme_globex_ilink3_sbe_v8_4.quote_ack_status.size = 1
+
+-- Parse: Quote Ack Status
+cme_globex_ilink3_sbe_v8_4.quote_ack_status.parse = TvbRange.uint
 
 -- Display: Quote Ack Status
 cme_globex_ilink3_sbe_v8_4.quote_ack_status.labels = {
@@ -5047,7 +5410,7 @@ end
 cme_globex_ilink3_sbe_v8_4.quote_ack_status.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.quote_ack_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.quote_ack_status.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.quote_ack_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.quote_ack_status, range, value, display)
@@ -5060,6 +5423,9 @@ cme_globex_ilink3_sbe_v8_4.quote_cancel_type = {}
 
 -- Size: Quote Cancel Type
 cme_globex_ilink3_sbe_v8_4.quote_cancel_type.size = 1
+
+-- Parse: Quote Cancel Type
+cme_globex_ilink3_sbe_v8_4.quote_cancel_type.parse = TvbRange.uint
 
 -- Display: Quote Cancel Type
 cme_globex_ilink3_sbe_v8_4.quote_cancel_type.labels = {
@@ -5077,7 +5443,7 @@ end
 cme_globex_ilink3_sbe_v8_4.quote_cancel_type.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.quote_cancel_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.quote_cancel_type.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.quote_cancel_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.quote_cancel_type, range, value, display)
@@ -5090,6 +5456,9 @@ cme_globex_ilink3_sbe_v8_4.quote_cxl_status = {}
 
 -- Size: Quote Cxl Status
 cme_globex_ilink3_sbe_v8_4.quote_cxl_status.size = 1
+
+-- Parse: Quote Cxl Status
+cme_globex_ilink3_sbe_v8_4.quote_cxl_status.parse = TvbRange.uint
 
 -- Display: Quote Cxl Status
 cme_globex_ilink3_sbe_v8_4.quote_cxl_status.labels = {
@@ -5108,7 +5477,7 @@ end
 cme_globex_ilink3_sbe_v8_4.quote_cxl_status.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.quote_cxl_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.quote_cxl_status.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.quote_cxl_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.quote_cxl_status, range, value, display)
@@ -5122,6 +5491,9 @@ cme_globex_ilink3_sbe_v8_4.quote_entry_id = {}
 -- Size: Quote Entry Id
 cme_globex_ilink3_sbe_v8_4.quote_entry_id.size = 4
 
+-- Parse: Quote Entry Id
+cme_globex_ilink3_sbe_v8_4.quote_entry_id.parse = TvbRange.le_uint
+
 -- Display: Quote Entry Id
 cme_globex_ilink3_sbe_v8_4.quote_entry_id.display = function(value)
   return "Quote Entry Id: "..value
@@ -5131,7 +5503,7 @@ end
 cme_globex_ilink3_sbe_v8_4.quote_entry_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.quote_entry_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.quote_entry_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.quote_entry_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.quote_entry_id, range, value, display)
@@ -5145,6 +5517,9 @@ cme_globex_ilink3_sbe_v8_4.quote_entry_reject_reason = {}
 -- Size: Quote Entry Reject Reason
 cme_globex_ilink3_sbe_v8_4.quote_entry_reject_reason.size = 1
 
+-- Parse: Quote Entry Reject Reason
+cme_globex_ilink3_sbe_v8_4.quote_entry_reject_reason.parse = TvbRange.uint
+
 -- Display: Quote Entry Reject Reason
 cme_globex_ilink3_sbe_v8_4.quote_entry_reject_reason.display = function(value)
   return "Quote Entry Reject Reason: "..value
@@ -5154,7 +5529,7 @@ end
 cme_globex_ilink3_sbe_v8_4.quote_entry_reject_reason.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.quote_entry_reject_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.quote_entry_reject_reason.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.quote_entry_reject_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.quote_entry_reject_reason, range, value, display)
@@ -5168,6 +5543,9 @@ cme_globex_ilink3_sbe_v8_4.quote_error_code = {}
 -- Size: Quote Error Code
 cme_globex_ilink3_sbe_v8_4.quote_error_code.size = 2
 
+-- Parse: Quote Error Code
+cme_globex_ilink3_sbe_v8_4.quote_error_code.parse = TvbRange.le_uint
+
 -- Display: Quote Error Code
 cme_globex_ilink3_sbe_v8_4.quote_error_code.display = function(value)
   return "Quote Error Code: "..value
@@ -5177,7 +5555,7 @@ end
 cme_globex_ilink3_sbe_v8_4.quote_error_code.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.quote_error_code.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.quote_error_code.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.quote_error_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.quote_error_code, range, value, display)
@@ -5191,6 +5569,9 @@ cme_globex_ilink3_sbe_v8_4.quote_id = {}
 -- Size: Quote Id
 cme_globex_ilink3_sbe_v8_4.quote_id.size = 4
 
+-- Parse: Quote Id
+cme_globex_ilink3_sbe_v8_4.quote_id.parse = TvbRange.le_uint
+
 -- Display: Quote Id
 cme_globex_ilink3_sbe_v8_4.quote_id.display = function(value)
   return "Quote Id: "..value
@@ -5200,7 +5581,7 @@ end
 cme_globex_ilink3_sbe_v8_4.quote_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.quote_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.quote_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.quote_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.quote_id, range, value, display)
@@ -5213,6 +5594,9 @@ cme_globex_ilink3_sbe_v8_4.quote_reject_reason = {}
 
 -- Size: Quote Reject Reason
 cme_globex_ilink3_sbe_v8_4.quote_reject_reason.size = 2
+
+-- Parse: Quote Reject Reason
+cme_globex_ilink3_sbe_v8_4.quote_reject_reason.parse = TvbRange.le_uint
 
 -- Display: Quote Reject Reason
 cme_globex_ilink3_sbe_v8_4.quote_reject_reason.display = function(value)
@@ -5228,7 +5612,7 @@ end
 cme_globex_ilink3_sbe_v8_4.quote_reject_reason.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.quote_reject_reason.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.quote_reject_reason.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.quote_reject_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.quote_reject_reason, range, value, display)
@@ -5242,6 +5626,9 @@ cme_globex_ilink3_sbe_v8_4.quote_req_id = {}
 -- Size: Quote Req Id
 cme_globex_ilink3_sbe_v8_4.quote_req_id.size = 8
 
+-- Parse: Quote Req Id
+cme_globex_ilink3_sbe_v8_4.quote_req_id.parse = TvbRange.le_uint64
+
 -- Display: Quote Req Id
 cme_globex_ilink3_sbe_v8_4.quote_req_id.display = function(value)
   return "Quote Req Id: "..value
@@ -5251,7 +5638,7 @@ end
 cme_globex_ilink3_sbe_v8_4.quote_req_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.quote_req_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.quote_req_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.quote_req_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.quote_req_id, range, value, display)
@@ -5264,6 +5651,9 @@ cme_globex_ilink3_sbe_v8_4.quote_req_id_optional = {}
 
 -- Size: Quote Req Id Optional
 cme_globex_ilink3_sbe_v8_4.quote_req_id_optional.size = 8
+
+-- Parse: Quote Req Id Optional
+cme_globex_ilink3_sbe_v8_4.quote_req_id_optional.parse = TvbRange.le_uint64
 
 -- Display: Quote Req Id Optional
 cme_globex_ilink3_sbe_v8_4.quote_req_id_optional.display = function(value)
@@ -5279,7 +5669,7 @@ end
 cme_globex_ilink3_sbe_v8_4.quote_req_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.quote_req_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.quote_req_id_optional.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.quote_req_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.quote_req_id_optional, range, value, display)
@@ -5293,6 +5683,9 @@ cme_globex_ilink3_sbe_v8_4.quote_set_id = {}
 -- Size: Quote Set Id
 cme_globex_ilink3_sbe_v8_4.quote_set_id.size = 2
 
+-- Parse: Quote Set Id
+cme_globex_ilink3_sbe_v8_4.quote_set_id.parse = TvbRange.le_uint
+
 -- Display: Quote Set Id
 cme_globex_ilink3_sbe_v8_4.quote_set_id.display = function(value)
   return "Quote Set Id: "..value
@@ -5302,7 +5695,7 @@ end
 cme_globex_ilink3_sbe_v8_4.quote_set_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.quote_set_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.quote_set_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.quote_set_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.quote_set_id, range, value, display)
@@ -5315,6 +5708,9 @@ cme_globex_ilink3_sbe_v8_4.quote_type = {}
 
 -- Size: Quote Type
 cme_globex_ilink3_sbe_v8_4.quote_type.size = 1
+
+-- Parse: Quote Type
+cme_globex_ilink3_sbe_v8_4.quote_type.parse = TvbRange.uint
 
 -- Display: Quote Type
 cme_globex_ilink3_sbe_v8_4.quote_type.display = function(value)
@@ -5332,7 +5728,7 @@ end
 cme_globex_ilink3_sbe_v8_4.quote_type.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.quote_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.quote_type.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.quote_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.quote_type, range, value, display)
@@ -5424,6 +5820,9 @@ cme_globex_ilink3_sbe_v8_4.ref_seq_num = {}
 -- Size: Ref Seq Num
 cme_globex_ilink3_sbe_v8_4.ref_seq_num.size = 4
 
+-- Parse: Ref Seq Num
+cme_globex_ilink3_sbe_v8_4.ref_seq_num.parse = TvbRange.le_uint
+
 -- Display: Ref Seq Num
 cme_globex_ilink3_sbe_v8_4.ref_seq_num.display = function(value)
   -- Check if field has value
@@ -5438,7 +5837,7 @@ end
 cme_globex_ilink3_sbe_v8_4.ref_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.ref_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.ref_seq_num.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.ref_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.ref_seq_num, range, value, display)
@@ -5451,6 +5850,9 @@ cme_globex_ilink3_sbe_v8_4.ref_tag_id = {}
 
 -- Size: Ref Tag Id
 cme_globex_ilink3_sbe_v8_4.ref_tag_id.size = 2
+
+-- Parse: Ref Tag Id
+cme_globex_ilink3_sbe_v8_4.ref_tag_id.parse = TvbRange.le_uint
 
 -- Display: Ref Tag Id
 cme_globex_ilink3_sbe_v8_4.ref_tag_id.display = function(value)
@@ -5466,7 +5868,7 @@ end
 cme_globex_ilink3_sbe_v8_4.ref_tag_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.ref_tag_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.ref_tag_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.ref_tag_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.ref_tag_id, range, value, display)
@@ -5479,6 +5881,9 @@ cme_globex_ilink3_sbe_v8_4.request_result = {}
 
 -- Size: Request Result
 cme_globex_ilink3_sbe_v8_4.request_result.size = 1
+
+-- Parse: Request Result
+cme_globex_ilink3_sbe_v8_4.request_result.parse = TvbRange.uint
 
 -- Display: Request Result
 cme_globex_ilink3_sbe_v8_4.request_result.labels = {
@@ -5496,7 +5901,7 @@ end
 cme_globex_ilink3_sbe_v8_4.request_result.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.request_result.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.request_result.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.request_result.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.request_result, range, value, display)
@@ -5510,6 +5915,9 @@ cme_globex_ilink3_sbe_v8_4.request_time = {}
 -- Size: Request Time
 cme_globex_ilink3_sbe_v8_4.request_time.size = 8
 
+-- Parse: Request Time
+cme_globex_ilink3_sbe_v8_4.request_time.parse = TvbRange.le_uint64
+
 -- Display: Request Time
 cme_globex_ilink3_sbe_v8_4.request_time.display = function(value)
   return "Request Time: "..value
@@ -5519,7 +5927,7 @@ end
 cme_globex_ilink3_sbe_v8_4.request_time.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.request_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.request_time.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.request_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.request_time, range, value, display)
@@ -5533,11 +5941,14 @@ cme_globex_ilink3_sbe_v8_4.request_timestamp = {}
 -- Size: Request Timestamp
 cme_globex_ilink3_sbe_v8_4.request_timestamp.size = 8
 
+-- Parse: Request Timestamp
+cme_globex_ilink3_sbe_v8_4.request_timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Request Timestamp
 cme_globex_ilink3_sbe_v8_4.request_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.request_timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.request_timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cme_globex_ilink3_sbe_v8_4.fields.request_timestamp
@@ -5667,6 +6078,9 @@ cme_globex_ilink3_sbe_v8_4.rfq_side = {}
 -- Size: Rfq Side
 cme_globex_ilink3_sbe_v8_4.rfq_side.size = 1
 
+-- Parse: Rfq Side
+cme_globex_ilink3_sbe_v8_4.rfq_side.parse = TvbRange.uint
+
 -- Display: Rfq Side
 cme_globex_ilink3_sbe_v8_4.rfq_side.display = function(value)
   if value == 255 then
@@ -5689,7 +6103,7 @@ end
 cme_globex_ilink3_sbe_v8_4.rfq_side.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.rfq_side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.rfq_side.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.rfq_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.rfq_side, range, value, display)
@@ -5702,6 +6116,9 @@ cme_globex_ilink3_sbe_v8_4.schema_id = {}
 
 -- Size: Schema Id
 cme_globex_ilink3_sbe_v8_4.schema_id.size = 2
+
+-- Parse: Schema Id
+cme_globex_ilink3_sbe_v8_4.schema_id.parse = TvbRange.le_uint
 
 -- Display: Schema Id
 cme_globex_ilink3_sbe_v8_4.schema_id.display = function(value)
@@ -5716,7 +6133,7 @@ end
 cme_globex_ilink3_sbe_v8_4.schema_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.schema_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.schema_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.schema_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.schema_id, range, value, display)
@@ -5730,6 +6147,9 @@ cme_globex_ilink3_sbe_v8_4.sec_exec_id = {}
 -- Size: Sec Exec Id
 cme_globex_ilink3_sbe_v8_4.sec_exec_id.size = 8
 
+-- Parse: Sec Exec Id
+cme_globex_ilink3_sbe_v8_4.sec_exec_id.parse = TvbRange.le_uint64
+
 -- Display: Sec Exec Id
 cme_globex_ilink3_sbe_v8_4.sec_exec_id.display = function(value)
   return "Sec Exec Id: "..value
@@ -5739,7 +6159,7 @@ end
 cme_globex_ilink3_sbe_v8_4.sec_exec_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.sec_exec_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.sec_exec_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.sec_exec_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.sec_exec_id, range, value, display)
@@ -5752,6 +6172,9 @@ cme_globex_ilink3_sbe_v8_4.secret_key_secure_id_expiration = {}
 
 -- Size: Secret Key Secure Id Expiration
 cme_globex_ilink3_sbe_v8_4.secret_key_secure_id_expiration.size = 2
+
+-- Parse: Secret Key Secure Id Expiration
+cme_globex_ilink3_sbe_v8_4.secret_key_secure_id_expiration.parse = TvbRange.le_uint
 
 -- Display: Secret Key Secure Id Expiration
 cme_globex_ilink3_sbe_v8_4.secret_key_secure_id_expiration.display = function(value)
@@ -5767,7 +6190,7 @@ end
 cme_globex_ilink3_sbe_v8_4.secret_key_secure_id_expiration.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.secret_key_secure_id_expiration.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.secret_key_secure_id_expiration.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.secret_key_secure_id_expiration.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.secret_key_secure_id_expiration, range, value, display)
@@ -5820,6 +6243,9 @@ cme_globex_ilink3_sbe_v8_4.security_id = {}
 -- Size: Security Id
 cme_globex_ilink3_sbe_v8_4.security_id.size = 4
 
+-- Parse: Security Id
+cme_globex_ilink3_sbe_v8_4.security_id.parse = TvbRange.le_int
+
 -- Display: Security Id
 cme_globex_ilink3_sbe_v8_4.security_id.display = function(value)
   return "Security Id: "..value
@@ -5829,7 +6255,7 @@ end
 cme_globex_ilink3_sbe_v8_4.security_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.security_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = cme_globex_ilink3_sbe_v8_4.security_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.security_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.security_id, range, value, display)
@@ -5842,6 +6268,9 @@ cme_globex_ilink3_sbe_v8_4.security_id_optional = {}
 
 -- Size: Security Id Optional
 cme_globex_ilink3_sbe_v8_4.security_id_optional.size = 4
+
+-- Parse: Security Id Optional
+cme_globex_ilink3_sbe_v8_4.security_id_optional.parse = TvbRange.le_int
 
 -- Display: Security Id Optional
 cme_globex_ilink3_sbe_v8_4.security_id_optional.display = function(value)
@@ -5857,7 +6286,7 @@ end
 cme_globex_ilink3_sbe_v8_4.security_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.security_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = cme_globex_ilink3_sbe_v8_4.security_id_optional.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.security_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.security_id_optional, range, value, display)
@@ -5871,6 +6300,9 @@ cme_globex_ilink3_sbe_v8_4.security_req_id = {}
 -- Size: Security Req Id
 cme_globex_ilink3_sbe_v8_4.security_req_id.size = 8
 
+-- Parse: Security Req Id
+cme_globex_ilink3_sbe_v8_4.security_req_id.parse = TvbRange.le_uint64
+
 -- Display: Security Req Id
 cme_globex_ilink3_sbe_v8_4.security_req_id.display = function(value)
   return "Security Req Id: "..value
@@ -5880,7 +6312,7 @@ end
 cme_globex_ilink3_sbe_v8_4.security_req_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.security_req_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.security_req_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.security_req_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.security_req_id, range, value, display)
@@ -5894,6 +6326,9 @@ cme_globex_ilink3_sbe_v8_4.security_response_id = {}
 -- Size: Security Response Id
 cme_globex_ilink3_sbe_v8_4.security_response_id.size = 8
 
+-- Parse: Security Response Id
+cme_globex_ilink3_sbe_v8_4.security_response_id.parse = TvbRange.le_uint64
+
 -- Display: Security Response Id
 cme_globex_ilink3_sbe_v8_4.security_response_id.display = function(value)
   return "Security Response Id: "..value
@@ -5903,7 +6338,7 @@ end
 cme_globex_ilink3_sbe_v8_4.security_response_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.security_response_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.security_response_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.security_response_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.security_response_id, range, value, display)
@@ -5916,6 +6351,9 @@ cme_globex_ilink3_sbe_v8_4.security_response_type = {}
 
 -- Size: Security Response Type
 cme_globex_ilink3_sbe_v8_4.security_response_type.size = 1
+
+-- Parse: Security Response Type
+cme_globex_ilink3_sbe_v8_4.security_response_type.parse = TvbRange.uint
 
 -- Display: Security Response Type
 cme_globex_ilink3_sbe_v8_4.security_response_type.labels = {
@@ -5932,7 +6370,7 @@ end
 cme_globex_ilink3_sbe_v8_4.security_response_type.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.security_response_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.security_response_type.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.security_response_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.security_response_type, range, value, display)
@@ -6024,6 +6462,9 @@ cme_globex_ilink3_sbe_v8_4.self_match_prevention_id = {}
 -- Size: Self Match Prevention Id
 cme_globex_ilink3_sbe_v8_4.self_match_prevention_id.size = 8
 
+-- Parse: Self Match Prevention Id
+cme_globex_ilink3_sbe_v8_4.self_match_prevention_id.parse = TvbRange.le_uint64
+
 -- Display: Self Match Prevention Id
 cme_globex_ilink3_sbe_v8_4.self_match_prevention_id.display = function(value)
   -- Check if field has value
@@ -6038,7 +6479,7 @@ end
 cme_globex_ilink3_sbe_v8_4.self_match_prevention_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.self_match_prevention_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.self_match_prevention_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.self_match_prevention_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.self_match_prevention_id, range, value, display)
@@ -6178,11 +6619,14 @@ cme_globex_ilink3_sbe_v8_4.sending_time_epoch = {}
 -- Size: Sending Time Epoch
 cme_globex_ilink3_sbe_v8_4.sending_time_epoch.size = 8
 
+-- Parse: Sending Time Epoch
+cme_globex_ilink3_sbe_v8_4.sending_time_epoch.parse = TvbRange.le_uint64
+
 -- Dissect: Sending Time Epoch
 cme_globex_ilink3_sbe_v8_4.sending_time_epoch.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.sending_time_epoch.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.sending_time_epoch.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cme_globex_ilink3_sbe_v8_4.fields.sending_time_epoch
@@ -6201,6 +6645,9 @@ cme_globex_ilink3_sbe_v8_4.seq_num = {}
 -- Size: Seq Num
 cme_globex_ilink3_sbe_v8_4.seq_num.size = 4
 
+-- Parse: Seq Num
+cme_globex_ilink3_sbe_v8_4.seq_num.parse = TvbRange.le_uint
+
 -- Display: Seq Num
 cme_globex_ilink3_sbe_v8_4.seq_num.display = function(value)
   return "Seq Num: "..value
@@ -6210,7 +6657,7 @@ end
 cme_globex_ilink3_sbe_v8_4.seq_num.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.seq_num.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.seq_num, range, value, display)
@@ -6263,6 +6710,9 @@ cme_globex_ilink3_sbe_v8_4.short_sale_type = {}
 -- Size: Short Sale Type
 cme_globex_ilink3_sbe_v8_4.short_sale_type.size = 1
 
+-- Parse: Short Sale Type
+cme_globex_ilink3_sbe_v8_4.short_sale_type.parse = TvbRange.uint
+
 -- Display: Short Sale Type
 cme_globex_ilink3_sbe_v8_4.short_sale_type.display = function(value)
   if value == 255 then
@@ -6288,7 +6738,7 @@ end
 cme_globex_ilink3_sbe_v8_4.short_sale_type.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.short_sale_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.short_sale_type.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.short_sale_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.short_sale_type, range, value, display)
@@ -6301,6 +6751,9 @@ cme_globex_ilink3_sbe_v8_4.side = {}
 
 -- Size: Side
 cme_globex_ilink3_sbe_v8_4.side.size = 1
+
+-- Parse: Side
+cme_globex_ilink3_sbe_v8_4.side.parse = TvbRange.uint
 
 -- Display: Side
 cme_globex_ilink3_sbe_v8_4.side.labels = {
@@ -6316,7 +6769,7 @@ end
 cme_globex_ilink3_sbe_v8_4.side.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.side.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.side, range, value, display)
@@ -6329,6 +6782,9 @@ cme_globex_ilink3_sbe_v8_4.side_optional = {}
 
 -- Size: Side Optional
 cme_globex_ilink3_sbe_v8_4.side_optional.size = 1
+
+-- Parse: Side Optional
+cme_globex_ilink3_sbe_v8_4.side_optional.parse = TvbRange.uint
 
 -- Display: Side Optional
 cme_globex_ilink3_sbe_v8_4.side_optional.display = function(value)
@@ -6349,7 +6805,7 @@ end
 cme_globex_ilink3_sbe_v8_4.side_optional.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.side_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.side_optional.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.side_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.side_optional, range, value, display)
@@ -6362,6 +6818,9 @@ cme_globex_ilink3_sbe_v8_4.side_time_in_force = {}
 
 -- Size: Side Time In Force
 cme_globex_ilink3_sbe_v8_4.side_time_in_force.size = 1
+
+-- Parse: Side Time In Force
+cme_globex_ilink3_sbe_v8_4.side_time_in_force.parse = TvbRange.uint
 
 -- Display: Side Time In Force
 cme_globex_ilink3_sbe_v8_4.side_time_in_force.labels = {
@@ -6377,7 +6836,7 @@ end
 cme_globex_ilink3_sbe_v8_4.side_time_in_force.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.side_time_in_force.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.side_time_in_force.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.side_time_in_force.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.side_time_in_force, range, value, display)
@@ -6391,6 +6850,9 @@ cme_globex_ilink3_sbe_v8_4.side_trade_id = {}
 -- Size: Side Trade Id
 cme_globex_ilink3_sbe_v8_4.side_trade_id.size = 4
 
+-- Parse: Side Trade Id
+cme_globex_ilink3_sbe_v8_4.side_trade_id.parse = TvbRange.le_uint
+
 -- Display: Side Trade Id
 cme_globex_ilink3_sbe_v8_4.side_trade_id.display = function(value)
   return "Side Trade Id: "..value
@@ -6400,7 +6862,7 @@ end
 cme_globex_ilink3_sbe_v8_4.side_trade_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.side_trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.side_trade_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.side_trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.side_trade_id, range, value, display)
@@ -6413,6 +6875,9 @@ cme_globex_ilink3_sbe_v8_4.source_repo_id = {}
 
 -- Size: Source Repo Id
 cme_globex_ilink3_sbe_v8_4.source_repo_id.size = 4
+
+-- Parse: Source Repo Id
+cme_globex_ilink3_sbe_v8_4.source_repo_id.parse = TvbRange.le_int
 
 -- Display: Source Repo Id
 cme_globex_ilink3_sbe_v8_4.source_repo_id.display = function(value)
@@ -6428,7 +6893,7 @@ end
 cme_globex_ilink3_sbe_v8_4.source_repo_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.source_repo_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = cme_globex_ilink3_sbe_v8_4.source_repo_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.source_repo_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.source_repo_id, range, value, display)
@@ -6441,6 +6906,9 @@ cme_globex_ilink3_sbe_v8_4.split_msg = {}
 
 -- Size: Split Msg
 cme_globex_ilink3_sbe_v8_4.split_msg.size = 1
+
+-- Parse: Split Msg
+cme_globex_ilink3_sbe_v8_4.split_msg.parse = TvbRange.uint
 
 -- Display: Split Msg
 cme_globex_ilink3_sbe_v8_4.split_msg.display = function(value)
@@ -6464,7 +6932,7 @@ end
 cme_globex_ilink3_sbe_v8_4.split_msg.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.split_msg.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.split_msg.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.split_msg.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.split_msg, range, value, display)
@@ -6477,6 +6945,9 @@ cme_globex_ilink3_sbe_v8_4.start_date = {}
 
 -- Size: Start Date
 cme_globex_ilink3_sbe_v8_4.start_date.size = 2
+
+-- Parse: Start Date
+cme_globex_ilink3_sbe_v8_4.start_date.parse = TvbRange.le_uint
 
 -- Display: Start Date
 cme_globex_ilink3_sbe_v8_4.start_date.display = function(value)
@@ -6492,7 +6963,7 @@ end
 cme_globex_ilink3_sbe_v8_4.start_date.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.start_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.start_date.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.start_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.start_date, range, value, display)
@@ -6505,6 +6976,9 @@ cme_globex_ilink3_sbe_v8_4.stop_px = {}
 
 -- Size: Stop Px
 cme_globex_ilink3_sbe_v8_4.stop_px.size = 8
+
+-- Parse: Stop Px
+cme_globex_ilink3_sbe_v8_4.stop_px.parse = TvbRange.le_int64
 
 -- Display: Stop Px
 cme_globex_ilink3_sbe_v8_4.stop_px.display = function(raw, value)
@@ -6530,7 +7004,7 @@ end
 cme_globex_ilink3_sbe_v8_4.stop_px.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.stop_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cme_globex_ilink3_sbe_v8_4.stop_px.parse(range)
   local value = cme_globex_ilink3_sbe_v8_4.stop_px.translate(raw)
   local display = cme_globex_ilink3_sbe_v8_4.stop_px.display(raw, value, buffer, offset, packet, parent)
 
@@ -6583,6 +7057,9 @@ cme_globex_ilink3_sbe_v8_4.template_id = {}
 
 -- Size: Template Id
 cme_globex_ilink3_sbe_v8_4.template_id.size = 2
+
+-- Parse: Template Id
+cme_globex_ilink3_sbe_v8_4.template_id.parse = TvbRange.le_uint
 
 -- Display: Template Id
 cme_globex_ilink3_sbe_v8_4.template_id.labels = {
@@ -6644,7 +7121,7 @@ end
 cme_globex_ilink3_sbe_v8_4.template_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.template_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.template_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.template_id, range, value, display)
@@ -6736,6 +7213,9 @@ cme_globex_ilink3_sbe_v8_4.time_in_force = {}
 -- Size: Time In Force
 cme_globex_ilink3_sbe_v8_4.time_in_force.size = 1
 
+-- Parse: Time In Force
+cme_globex_ilink3_sbe_v8_4.time_in_force.parse = TvbRange.uint
+
 -- Display: Time In Force
 cme_globex_ilink3_sbe_v8_4.time_in_force.display = function(value)
   if value == 0 then
@@ -6764,7 +7244,7 @@ end
 cme_globex_ilink3_sbe_v8_4.time_in_force.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.time_in_force.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.time_in_force.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.time_in_force.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.time_in_force, range, value, display)
@@ -6778,6 +7258,9 @@ cme_globex_ilink3_sbe_v8_4.tot_no_quote_entries = {}
 -- Size: Tot No Quote Entries
 cme_globex_ilink3_sbe_v8_4.tot_no_quote_entries.size = 1
 
+-- Parse: Tot No Quote Entries
+cme_globex_ilink3_sbe_v8_4.tot_no_quote_entries.parse = TvbRange.uint
+
 -- Display: Tot No Quote Entries
 cme_globex_ilink3_sbe_v8_4.tot_no_quote_entries.display = function(value)
   return "Tot No Quote Entries: "..value
@@ -6787,7 +7270,7 @@ end
 cme_globex_ilink3_sbe_v8_4.tot_no_quote_entries.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.tot_no_quote_entries.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.tot_no_quote_entries.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.tot_no_quote_entries.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.tot_no_quote_entries, range, value, display)
@@ -6800,6 +7283,9 @@ cme_globex_ilink3_sbe_v8_4.tot_no_quote_entries_optional = {}
 
 -- Size: Tot No Quote Entries Optional
 cme_globex_ilink3_sbe_v8_4.tot_no_quote_entries_optional.size = 1
+
+-- Parse: Tot No Quote Entries Optional
+cme_globex_ilink3_sbe_v8_4.tot_no_quote_entries_optional.parse = TvbRange.uint
 
 -- Display: Tot No Quote Entries Optional
 cme_globex_ilink3_sbe_v8_4.tot_no_quote_entries_optional.display = function(value)
@@ -6815,7 +7301,7 @@ end
 cme_globex_ilink3_sbe_v8_4.tot_no_quote_entries_optional.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.tot_no_quote_entries_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.tot_no_quote_entries_optional.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.tot_no_quote_entries_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.tot_no_quote_entries_optional, range, value, display)
@@ -6829,6 +7315,9 @@ cme_globex_ilink3_sbe_v8_4.tot_num_parties = {}
 -- Size: Tot Num Parties
 cme_globex_ilink3_sbe_v8_4.tot_num_parties.size = 2
 
+-- Parse: Tot Num Parties
+cme_globex_ilink3_sbe_v8_4.tot_num_parties.parse = TvbRange.le_uint
+
 -- Display: Tot Num Parties
 cme_globex_ilink3_sbe_v8_4.tot_num_parties.display = function(value)
   return "Tot Num Parties: "..value
@@ -6838,7 +7327,7 @@ end
 cme_globex_ilink3_sbe_v8_4.tot_num_parties.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.tot_num_parties.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.tot_num_parties.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.tot_num_parties.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.tot_num_parties, range, value, display)
@@ -6852,6 +7341,9 @@ cme_globex_ilink3_sbe_v8_4.total_affected_orders = {}
 -- Size: Total Affected Orders
 cme_globex_ilink3_sbe_v8_4.total_affected_orders.size = 1
 
+-- Parse: Total Affected Orders
+cme_globex_ilink3_sbe_v8_4.total_affected_orders.parse = TvbRange.uint
+
 -- Display: Total Affected Orders
 cme_globex_ilink3_sbe_v8_4.total_affected_orders.display = function(value)
   return "Total Affected Orders: "..value
@@ -6861,7 +7353,7 @@ end
 cme_globex_ilink3_sbe_v8_4.total_affected_orders.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.total_affected_orders.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.total_affected_orders.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.total_affected_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.total_affected_orders, range, value, display)
@@ -6875,6 +7367,9 @@ cme_globex_ilink3_sbe_v8_4.total_num_securities = {}
 -- Size: Total Num Securities
 cme_globex_ilink3_sbe_v8_4.total_num_securities.size = 1
 
+-- Parse: Total Num Securities
+cme_globex_ilink3_sbe_v8_4.total_num_securities.parse = TvbRange.uint
+
 -- Display: Total Num Securities
 cme_globex_ilink3_sbe_v8_4.total_num_securities.display = function(value)
   return "Total Num Securities: "..value
@@ -6884,7 +7379,7 @@ end
 cme_globex_ilink3_sbe_v8_4.total_num_securities.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.total_num_securities.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.total_num_securities.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.total_num_securities.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.total_num_securities, range, value, display)
@@ -6897,6 +7392,9 @@ cme_globex_ilink3_sbe_v8_4.trade_addendum = {}
 
 -- Size: Trade Addendum
 cme_globex_ilink3_sbe_v8_4.trade_addendum.size = 1
+
+-- Parse: Trade Addendum
+cme_globex_ilink3_sbe_v8_4.trade_addendum.parse = TvbRange.uint
 
 -- Display: Trade Addendum
 cme_globex_ilink3_sbe_v8_4.trade_addendum.labels = {
@@ -6914,7 +7412,7 @@ end
 cme_globex_ilink3_sbe_v8_4.trade_addendum.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.trade_addendum.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.trade_addendum.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.trade_addendum.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.trade_addendum, range, value, display)
@@ -6927,6 +7425,9 @@ cme_globex_ilink3_sbe_v8_4.trade_date = {}
 
 -- Size: Trade Date
 cme_globex_ilink3_sbe_v8_4.trade_date.size = 2
+
+-- Parse: Trade Date
+cme_globex_ilink3_sbe_v8_4.trade_date.parse = TvbRange.le_uint
 
 -- Display: Trade Date
 cme_globex_ilink3_sbe_v8_4.trade_date.display = function(value)
@@ -6942,7 +7443,7 @@ end
 cme_globex_ilink3_sbe_v8_4.trade_date.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.trade_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.trade_date.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.trade_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.trade_date, range, value, display)
@@ -6955,6 +7456,9 @@ cme_globex_ilink3_sbe_v8_4.trade_link_id = {}
 
 -- Size: Trade Link Id
 cme_globex_ilink3_sbe_v8_4.trade_link_id.size = 4
+
+-- Parse: Trade Link Id
+cme_globex_ilink3_sbe_v8_4.trade_link_id.parse = TvbRange.le_uint
 
 -- Display: Trade Link Id
 cme_globex_ilink3_sbe_v8_4.trade_link_id.display = function(value)
@@ -6970,7 +7474,7 @@ end
 cme_globex_ilink3_sbe_v8_4.trade_link_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.trade_link_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.trade_link_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.trade_link_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.trade_link_id, range, value, display)
@@ -7101,6 +7605,9 @@ cme_globex_ilink3_sbe_v8_4.trans_bkd_time = {}
 -- Size: Trans Bkd Time
 cme_globex_ilink3_sbe_v8_4.trans_bkd_time.size = 8
 
+-- Parse: Trans Bkd Time
+cme_globex_ilink3_sbe_v8_4.trans_bkd_time.parse = TvbRange.le_uint64
+
 -- Display: Trans Bkd Time
 cme_globex_ilink3_sbe_v8_4.trans_bkd_time.display = function(value)
   return "Trans Bkd Time: "..value
@@ -7110,7 +7617,7 @@ end
 cme_globex_ilink3_sbe_v8_4.trans_bkd_time.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.trans_bkd_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.trans_bkd_time.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.trans_bkd_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.trans_bkd_time, range, value, display)
@@ -7124,11 +7631,14 @@ cme_globex_ilink3_sbe_v8_4.transact_time = {}
 -- Size: Transact Time
 cme_globex_ilink3_sbe_v8_4.transact_time.size = 8
 
+-- Parse: Transact Time
+cme_globex_ilink3_sbe_v8_4.transact_time.parse = TvbRange.le_uint64
+
 -- Dissect: Transact Time
 cme_globex_ilink3_sbe_v8_4.transact_time.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.transact_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.transact_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cme_globex_ilink3_sbe_v8_4.fields.transact_time
@@ -7147,6 +7657,9 @@ cme_globex_ilink3_sbe_v8_4.trd_reg_publication_reason = {}
 -- Size: Trd Reg Publication Reason
 cme_globex_ilink3_sbe_v8_4.trd_reg_publication_reason.size = 1
 
+-- Parse: Trd Reg Publication Reason
+cme_globex_ilink3_sbe_v8_4.trd_reg_publication_reason.parse = TvbRange.uint
+
 -- Display: Trd Reg Publication Reason
 cme_globex_ilink3_sbe_v8_4.trd_reg_publication_reason.display = function(value)
   return "Trd Reg Publication Reason: "..value
@@ -7156,7 +7669,7 @@ end
 cme_globex_ilink3_sbe_v8_4.trd_reg_publication_reason.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.trd_reg_publication_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.trd_reg_publication_reason.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.trd_reg_publication_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.trd_reg_publication_reason, range, value, display)
@@ -7170,6 +7683,9 @@ cme_globex_ilink3_sbe_v8_4.trd_reg_publication_type = {}
 -- Size: Trd Reg Publication Type
 cme_globex_ilink3_sbe_v8_4.trd_reg_publication_type.size = 1
 
+-- Parse: Trd Reg Publication Type
+cme_globex_ilink3_sbe_v8_4.trd_reg_publication_type.parse = TvbRange.uint
+
 -- Display: Trd Reg Publication Type
 cme_globex_ilink3_sbe_v8_4.trd_reg_publication_type.display = function(value)
   return "Trd Reg Publication Type: "..value
@@ -7179,7 +7695,7 @@ end
 cme_globex_ilink3_sbe_v8_4.trd_reg_publication_type.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.trd_reg_publication_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.trd_reg_publication_type.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.trd_reg_publication_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.trd_reg_publication_type, range, value, display)
@@ -7192,6 +7708,9 @@ cme_globex_ilink3_sbe_v8_4.underlying_px = {}
 
 -- Size: Underlying Px
 cme_globex_ilink3_sbe_v8_4.underlying_px.size = 8
+
+-- Parse: Underlying Px
+cme_globex_ilink3_sbe_v8_4.underlying_px.parse = TvbRange.le_int64
 
 -- Display: Underlying Px
 cme_globex_ilink3_sbe_v8_4.underlying_px.display = function(raw, value)
@@ -7217,7 +7736,7 @@ end
 cme_globex_ilink3_sbe_v8_4.underlying_px.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.underlying_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cme_globex_ilink3_sbe_v8_4.underlying_px.parse(range)
   local value = cme_globex_ilink3_sbe_v8_4.underlying_px.translate(raw)
   local display = cme_globex_ilink3_sbe_v8_4.underlying_px.display(raw, value, buffer, offset, packet, parent)
 
@@ -7231,6 +7750,9 @@ cme_globex_ilink3_sbe_v8_4.underlying_security_id = {}
 
 -- Size: Underlying Security Id
 cme_globex_ilink3_sbe_v8_4.underlying_security_id.size = 4
+
+-- Parse: Underlying Security Id
+cme_globex_ilink3_sbe_v8_4.underlying_security_id.parse = TvbRange.le_int
 
 -- Display: Underlying Security Id
 cme_globex_ilink3_sbe_v8_4.underlying_security_id.display = function(value)
@@ -7246,7 +7768,7 @@ end
 cme_globex_ilink3_sbe_v8_4.underlying_security_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.underlying_security_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = cme_globex_ilink3_sbe_v8_4.underlying_security_id.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.underlying_security_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.underlying_security_id, range, value, display)
@@ -7296,6 +7818,9 @@ cme_globex_ilink3_sbe_v8_4.uuid = {}
 -- Size: Uuid
 cme_globex_ilink3_sbe_v8_4.uuid.size = 8
 
+-- Parse: Uuid
+cme_globex_ilink3_sbe_v8_4.uuid.parse = TvbRange.le_uint64
+
 -- Display: Uuid
 cme_globex_ilink3_sbe_v8_4.uuid.display = function(value)
   return "Uuid: "..value
@@ -7305,7 +7830,7 @@ end
 cme_globex_ilink3_sbe_v8_4.uuid.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.uuid.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_ilink3_sbe_v8_4.uuid.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.uuid.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.uuid, range, value, display)
@@ -7318,6 +7843,9 @@ cme_globex_ilink3_sbe_v8_4.version = {}
 
 -- Size: Version
 cme_globex_ilink3_sbe_v8_4.version.size = 2
+
+-- Parse: Version
+cme_globex_ilink3_sbe_v8_4.version.parse = TvbRange.le_uint
 
 -- Display: Version
 cme_globex_ilink3_sbe_v8_4.version.display = function(value)
@@ -7332,7 +7860,7 @@ end
 cme_globex_ilink3_sbe_v8_4.version.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.version.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.version.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.version, range, value, display)
@@ -7345,6 +7873,9 @@ cme_globex_ilink3_sbe_v8_4.week = {}
 
 -- Size: Week
 cme_globex_ilink3_sbe_v8_4.week.size = 1
+
+-- Parse: Week
+cme_globex_ilink3_sbe_v8_4.week.parse = TvbRange.uint
 
 -- Display: Week
 cme_globex_ilink3_sbe_v8_4.week.display = function(value)
@@ -7360,7 +7891,7 @@ end
 cme_globex_ilink3_sbe_v8_4.week.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.week.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_ilink3_sbe_v8_4.week.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.week.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.week, range, value, display)
@@ -7373,6 +7904,9 @@ cme_globex_ilink3_sbe_v8_4.year = {}
 
 -- Size: Year
 cme_globex_ilink3_sbe_v8_4.year.size = 2
+
+-- Parse: Year
+cme_globex_ilink3_sbe_v8_4.year.parse = TvbRange.le_uint
 
 -- Display: Year
 cme_globex_ilink3_sbe_v8_4.year.display = function(value)
@@ -7388,7 +7922,7 @@ end
 cme_globex_ilink3_sbe_v8_4.year.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_ilink3_sbe_v8_4.year.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.year.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.year.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.year, range, value, display)
@@ -8821,6 +9355,9 @@ cme_globex_ilink3_sbe_v8_4.exec_inst = {}
 -- Size: Exec Inst
 cme_globex_ilink3_sbe_v8_4.exec_inst.size = 1
 
+-- Parse: Exec Inst
+cme_globex_ilink3_sbe_v8_4.exec_inst.parse = TvbRange.le_uint
+
 -- Display: Exec Inst
 cme_globex_ilink3_sbe_v8_4.exec_inst.display = function(range, value, packet, parent)
   local flags = {}
@@ -8861,7 +9398,7 @@ end
 cme_globex_ilink3_sbe_v8_4.exec_inst.dissect = function(buffer, offset, packet, parent)
   local size = cme_globex_ilink3_sbe_v8_4.exec_inst.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cme_globex_ilink3_sbe_v8_4.exec_inst.parse(range)
   local display = cme_globex_ilink3_sbe_v8_4.exec_inst.display(range, value, packet, parent)
   local element = parent:add(omi_cme_globex_ilink3_sbe_v8_4.fields.exec_inst, range, display)
 

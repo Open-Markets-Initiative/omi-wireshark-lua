@@ -261,6 +261,9 @@ cboe_c1options_flex_pitch_v1_1_30.auction_end_offset = {}
 -- Size: Auction End Offset
 cboe_c1options_flex_pitch_v1_1_30.auction_end_offset.size = 4
 
+-- Parse: Auction End Offset
+cboe_c1options_flex_pitch_v1_1_30.auction_end_offset.parse = TvbRange.le_uint
+
 -- Display: Auction End Offset
 cboe_c1options_flex_pitch_v1_1_30.auction_end_offset.display = function(value)
   return "Auction End Offset: "..value
@@ -270,7 +273,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.auction_end_offset.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.auction_end_offset.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_flex_pitch_v1_1_30.auction_end_offset.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.auction_end_offset.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.auction_end_offset, range, value, display)
@@ -284,6 +287,9 @@ cboe_c1options_flex_pitch_v1_1_30.auction_id = {}
 -- Size: Auction Id
 cboe_c1options_flex_pitch_v1_1_30.auction_id.size = 8
 
+-- Parse: Auction Id
+cboe_c1options_flex_pitch_v1_1_30.auction_id.parse = TvbRange.le_uint64
+
 -- Display: Auction Id
 cboe_c1options_flex_pitch_v1_1_30.auction_id.display = function(value)
   return "Auction Id: "..value
@@ -293,7 +299,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.auction_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.auction_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_c1options_flex_pitch_v1_1_30.auction_id.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.auction_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.auction_id, range, value, display)
@@ -306,6 +312,9 @@ cboe_c1options_flex_pitch_v1_1_30.auction_type = {}
 
 -- Size: Auction Type
 cboe_c1options_flex_pitch_v1_1_30.auction_type.size = 1
+
+-- Parse: Auction Type
+cboe_c1options_flex_pitch_v1_1_30.auction_type.parse = TvbRange.string
 
 -- Display: Auction Type
 cboe_c1options_flex_pitch_v1_1_30.auction_type.labels = {
@@ -322,7 +331,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.auction_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.auction_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_c1options_flex_pitch_v1_1_30.auction_type.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.auction_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.auction_type, range, value, display)
@@ -335,6 +344,9 @@ cboe_c1options_flex_pitch_v1_1_30.call_put_indicator = {}
 
 -- Size: Call Put Indicator
 cboe_c1options_flex_pitch_v1_1_30.call_put_indicator.size = 1
+
+-- Parse: Call Put Indicator
+cboe_c1options_flex_pitch_v1_1_30.call_put_indicator.parse = TvbRange.string
 
 -- Display: Call Put Indicator
 cboe_c1options_flex_pitch_v1_1_30.call_put_indicator.labels = {
@@ -350,7 +362,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.call_put_indicator.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.call_put_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_c1options_flex_pitch_v1_1_30.call_put_indicator.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.call_put_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.call_put_indicator, range, value, display)
@@ -497,6 +509,9 @@ cboe_c1options_flex_pitch_v1_1_30.dac_closing_price = {}
 -- Size: Dac Closing Price
 cboe_c1options_flex_pitch_v1_1_30.dac_closing_price.size = 8
 
+-- Parse: Dac Closing Price
+cboe_c1options_flex_pitch_v1_1_30.dac_closing_price.parse = TvbRange.le_int64
+
 -- Display: Dac Closing Price
 cboe_c1options_flex_pitch_v1_1_30.dac_closing_price.display = function(value)
   return "Dac Closing Price: "..value
@@ -511,7 +526,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.dac_closing_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.dac_closing_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cboe_c1options_flex_pitch_v1_1_30.dac_closing_price.parse(range)
   local value = cboe_c1options_flex_pitch_v1_1_30.dac_closing_price.translate(raw)
   local display = cboe_c1options_flex_pitch_v1_1_30.dac_closing_price.display(value, buffer, offset, packet, parent)
 
@@ -526,6 +541,9 @@ cboe_c1options_flex_pitch_v1_1_30.dac_delta_count = {}
 -- Size: Dac Delta Count
 cboe_c1options_flex_pitch_v1_1_30.dac_delta_count.size = 1
 
+-- Parse: Dac Delta Count
+cboe_c1options_flex_pitch_v1_1_30.dac_delta_count.parse = TvbRange.uint
+
 -- Display: Dac Delta Count
 cboe_c1options_flex_pitch_v1_1_30.dac_delta_count.display = function(value)
   return "Dac Delta Count: "..value
@@ -535,7 +553,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.dac_delta_count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.dac_delta_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_flex_pitch_v1_1_30.dac_delta_count.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.dac_delta_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.dac_delta_count, range, value, display)
@@ -549,6 +567,9 @@ cboe_c1options_flex_pitch_v1_1_30.dac_delta_value = {}
 -- Size: Dac Delta Value
 cboe_c1options_flex_pitch_v1_1_30.dac_delta_value.size = 2
 
+-- Parse: Dac Delta Value
+cboe_c1options_flex_pitch_v1_1_30.dac_delta_value.parse = TvbRange.le_int
+
 -- Display: Dac Delta Value
 cboe_c1options_flex_pitch_v1_1_30.dac_delta_value.display = function(value)
   return "Dac Delta Value: "..value
@@ -558,7 +579,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.dac_delta_value.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.dac_delta_value.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = cboe_c1options_flex_pitch_v1_1_30.dac_delta_value.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.dac_delta_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.dac_delta_value, range, value, display)
@@ -571,6 +592,9 @@ cboe_c1options_flex_pitch_v1_1_30.dac_reference_price = {}
 
 -- Size: Dac Reference Price
 cboe_c1options_flex_pitch_v1_1_30.dac_reference_price.size = 8
+
+-- Parse: Dac Reference Price
+cboe_c1options_flex_pitch_v1_1_30.dac_reference_price.parse = TvbRange.le_int64
 
 -- Display: Dac Reference Price
 cboe_c1options_flex_pitch_v1_1_30.dac_reference_price.display = function(value)
@@ -586,7 +610,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.dac_reference_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.dac_reference_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cboe_c1options_flex_pitch_v1_1_30.dac_reference_price.parse(range)
   local value = cboe_c1options_flex_pitch_v1_1_30.dac_reference_price.translate(raw)
   local display = cboe_c1options_flex_pitch_v1_1_30.dac_reference_price.display(value, buffer, offset, packet, parent)
 
@@ -647,6 +671,9 @@ cboe_c1options_flex_pitch_v1_1_30.delta_value = {}
 -- Size: Delta Value
 cboe_c1options_flex_pitch_v1_1_30.delta_value.size = 2
 
+-- Parse: Delta Value
+cboe_c1options_flex_pitch_v1_1_30.delta_value.parse = TvbRange.le_int
+
 -- Display: Delta Value
 cboe_c1options_flex_pitch_v1_1_30.delta_value.display = function(value)
   return "Delta Value: "..value
@@ -656,7 +683,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.delta_value.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.delta_value.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = cboe_c1options_flex_pitch_v1_1_30.delta_value.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.delta_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.delta_value, range, value, display)
@@ -693,11 +720,14 @@ cboe_c1options_flex_pitch_v1_1_30.epoch_time = {}
 -- Size: Epoch Time
 cboe_c1options_flex_pitch_v1_1_30.epoch_time.size = 4
 
+-- Parse: Epoch Time
+cboe_c1options_flex_pitch_v1_1_30.epoch_time.parse = TvbRange.le_uint
+
 -- Dissect: Epoch Time
 cboe_c1options_flex_pitch_v1_1_30.epoch_time.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.epoch_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_flex_pitch_v1_1_30.epoch_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cboe_c1options_flex_pitch_v1_1_30.fields.epoch_time
@@ -716,6 +746,9 @@ cboe_c1options_flex_pitch_v1_1_30.execution_id = {}
 -- Size: Execution Id
 cboe_c1options_flex_pitch_v1_1_30.execution_id.size = 8
 
+-- Parse: Execution Id
+cboe_c1options_flex_pitch_v1_1_30.execution_id.parse = TvbRange.le_uint64
+
 -- Display: Execution Id
 cboe_c1options_flex_pitch_v1_1_30.execution_id.display = function(value)
   return "Execution Id: "..value
@@ -725,7 +758,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.execution_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.execution_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_c1options_flex_pitch_v1_1_30.execution_id.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.execution_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.execution_id, range, value, display)
@@ -738,6 +771,9 @@ cboe_c1options_flex_pitch_v1_1_30.exercise_style = {}
 
 -- Size: Exercise Style
 cboe_c1options_flex_pitch_v1_1_30.exercise_style.size = 1
+
+-- Parse: Exercise Style
+cboe_c1options_flex_pitch_v1_1_30.exercise_style.parse = TvbRange.string
 
 -- Display: Exercise Style
 cboe_c1options_flex_pitch_v1_1_30.exercise_style.labels = {
@@ -753,7 +789,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.exercise_style.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.exercise_style.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_c1options_flex_pitch_v1_1_30.exercise_style.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.exercise_style.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.exercise_style, range, value, display)
@@ -813,6 +849,9 @@ cboe_c1options_flex_pitch_v1_1_30.gth_trading_status = {}
 -- Size: Gth Trading Status
 cboe_c1options_flex_pitch_v1_1_30.gth_trading_status.size = 1
 
+-- Parse: Gth Trading Status
+cboe_c1options_flex_pitch_v1_1_30.gth_trading_status.parse = TvbRange.string
+
 -- Display: Gth Trading Status
 cboe_c1options_flex_pitch_v1_1_30.gth_trading_status.labels = {
   ["H"] = "Gth Trading Status: Halted (H)",
@@ -828,7 +867,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.gth_trading_status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.gth_trading_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_c1options_flex_pitch_v1_1_30.gth_trading_status.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.gth_trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.gth_trading_status, range, value, display)
@@ -842,6 +881,9 @@ cboe_c1options_flex_pitch_v1_1_30.leg_count = {}
 -- Size: Leg Count
 cboe_c1options_flex_pitch_v1_1_30.leg_count.size = 1
 
+-- Parse: Leg Count
+cboe_c1options_flex_pitch_v1_1_30.leg_count.parse = TvbRange.uint
+
 -- Display: Leg Count
 cboe_c1options_flex_pitch_v1_1_30.leg_count.display = function(value)
   return "Leg Count: "..value
@@ -851,7 +893,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.leg_count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.leg_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_flex_pitch_v1_1_30.leg_count.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.leg_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.leg_count, range, value, display)
@@ -865,6 +907,9 @@ cboe_c1options_flex_pitch_v1_1_30.leg_ratio = {}
 -- Size: Leg Ratio
 cboe_c1options_flex_pitch_v1_1_30.leg_ratio.size = 4
 
+-- Parse: Leg Ratio
+cboe_c1options_flex_pitch_v1_1_30.leg_ratio.parse = TvbRange.le_int
+
 -- Display: Leg Ratio
 cboe_c1options_flex_pitch_v1_1_30.leg_ratio.display = function(value)
   return "Leg Ratio: "..value
@@ -874,7 +919,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.leg_ratio.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.leg_ratio.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = cboe_c1options_flex_pitch_v1_1_30.leg_ratio.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.leg_ratio.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.leg_ratio, range, value, display)
@@ -887,6 +932,9 @@ cboe_c1options_flex_pitch_v1_1_30.leg_security_type = {}
 
 -- Size: Leg Security Type
 cboe_c1options_flex_pitch_v1_1_30.leg_security_type.size = 1
+
+-- Parse: Leg Security Type
+cboe_c1options_flex_pitch_v1_1_30.leg_security_type.parse = TvbRange.string
 
 -- Display: Leg Security Type
 cboe_c1options_flex_pitch_v1_1_30.leg_security_type.labels = {
@@ -903,7 +951,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.leg_security_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.leg_security_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_c1options_flex_pitch_v1_1_30.leg_security_type.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.leg_security_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.leg_security_type, range, value, display)
@@ -940,6 +988,9 @@ cboe_c1options_flex_pitch_v1_1_30.length = {}
 -- Size: Length
 cboe_c1options_flex_pitch_v1_1_30.length.size = 2
 
+-- Parse: Length
+cboe_c1options_flex_pitch_v1_1_30.length.parse = TvbRange.le_uint
+
 -- Display: Length
 cboe_c1options_flex_pitch_v1_1_30.length.display = function(value)
   return "Length: "..value
@@ -949,7 +1000,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_flex_pitch_v1_1_30.length.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.length, range, value, display)
@@ -963,6 +1014,9 @@ cboe_c1options_flex_pitch_v1_1_30.message_count = {}
 -- Size: Message Count
 cboe_c1options_flex_pitch_v1_1_30.message_count.size = 1
 
+-- Parse: Message Count
+cboe_c1options_flex_pitch_v1_1_30.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 cboe_c1options_flex_pitch_v1_1_30.message_count.display = function(value)
   return "Message Count: "..value
@@ -972,7 +1026,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.message_count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_flex_pitch_v1_1_30.message_count.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.message_count, range, value, display)
@@ -986,6 +1040,9 @@ cboe_c1options_flex_pitch_v1_1_30.message_leg_count = {}
 -- Size: Message Leg Count
 cboe_c1options_flex_pitch_v1_1_30.message_leg_count.size = 1
 
+-- Parse: Message Leg Count
+cboe_c1options_flex_pitch_v1_1_30.message_leg_count.parse = TvbRange.uint
+
 -- Display: Message Leg Count
 cboe_c1options_flex_pitch_v1_1_30.message_leg_count.display = function(value)
   return "Message Leg Count: "..value
@@ -995,7 +1052,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.message_leg_count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.message_leg_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_flex_pitch_v1_1_30.message_leg_count.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.message_leg_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.message_leg_count, range, value, display)
@@ -1009,6 +1066,9 @@ cboe_c1options_flex_pitch_v1_1_30.message_length = {}
 -- Size: Message Length
 cboe_c1options_flex_pitch_v1_1_30.message_length.size = 1
 
+-- Parse: Message Length
+cboe_c1options_flex_pitch_v1_1_30.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 cboe_c1options_flex_pitch_v1_1_30.message_length.display = function(value)
   return "Message Length: "..value
@@ -1018,7 +1078,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.message_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_flex_pitch_v1_1_30.message_length.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.message_length, range, value, display)
@@ -1032,6 +1092,9 @@ cboe_c1options_flex_pitch_v1_1_30.message_number = {}
 -- Size: Message Number
 cboe_c1options_flex_pitch_v1_1_30.message_number.size = 1
 
+-- Parse: Message Number
+cboe_c1options_flex_pitch_v1_1_30.message_number.parse = TvbRange.uint
+
 -- Display: Message Number
 cboe_c1options_flex_pitch_v1_1_30.message_number.display = function(value)
   return "Message Number: "..value
@@ -1041,7 +1104,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.message_number.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.message_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_flex_pitch_v1_1_30.message_number.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.message_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.message_number, range, value, display)
@@ -1054,6 +1117,9 @@ cboe_c1options_flex_pitch_v1_1_30.message_type = {}
 
 -- Size: Message Type
 cboe_c1options_flex_pitch_v1_1_30.message_type.size = 1
+
+-- Parse: Message Type
+cboe_c1options_flex_pitch_v1_1_30.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 cboe_c1options_flex_pitch_v1_1_30.message_type.display = function(value)
@@ -1110,7 +1176,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.message_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_flex_pitch_v1_1_30.message_type.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.message_type, range, value, display)
@@ -1123,6 +1189,9 @@ cboe_c1options_flex_pitch_v1_1_30.midnight_reference = {}
 
 -- Size: Midnight Reference
 cboe_c1options_flex_pitch_v1_1_30.midnight_reference.size = 4
+
+-- Parse: Midnight Reference
+cboe_c1options_flex_pitch_v1_1_30.midnight_reference.parse = TvbRange.le_uint
 
 -- Store: Midnight Reference
 cboe_c1options_flex_pitch_v1_1_30.midnight_reference.current = nil
@@ -1140,7 +1209,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.midnight_reference.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.midnight_reference.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_flex_pitch_v1_1_30.midnight_reference.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cboe_c1options_flex_pitch_v1_1_30.fields.midnight_reference
@@ -1213,6 +1282,9 @@ cboe_c1options_flex_pitch_v1_1_30.order_id = {}
 -- Size: Order Id
 cboe_c1options_flex_pitch_v1_1_30.order_id.size = 8
 
+-- Parse: Order Id
+cboe_c1options_flex_pitch_v1_1_30.order_id.parse = TvbRange.le_uint64
+
 -- Display: Order Id
 cboe_c1options_flex_pitch_v1_1_30.order_id.display = function(value)
   return "Order Id: "..value
@@ -1222,7 +1294,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.order_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_c1options_flex_pitch_v1_1_30.order_id.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.order_id, range, value, display)
@@ -1305,6 +1377,9 @@ cboe_c1options_flex_pitch_v1_1_30.percentage = {}
 -- Size: Percentage
 cboe_c1options_flex_pitch_v1_1_30.percentage.size = 4
 
+-- Parse: Percentage
+cboe_c1options_flex_pitch_v1_1_30.percentage.parse = TvbRange.le_uint
+
 -- Display: Percentage
 cboe_c1options_flex_pitch_v1_1_30.percentage.display = function(value)
   return "Percentage: "..value
@@ -1314,7 +1389,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.percentage.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.percentage.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_flex_pitch_v1_1_30.percentage.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.percentage.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.percentage, range, value, display)
@@ -1328,6 +1403,9 @@ cboe_c1options_flex_pitch_v1_1_30.quantity_long = {}
 -- Size: Quantity Long
 cboe_c1options_flex_pitch_v1_1_30.quantity_long.size = 4
 
+-- Parse: Quantity Long
+cboe_c1options_flex_pitch_v1_1_30.quantity_long.parse = TvbRange.le_uint
+
 -- Display: Quantity Long
 cboe_c1options_flex_pitch_v1_1_30.quantity_long.display = function(value)
   return "Quantity Long: "..value
@@ -1337,7 +1415,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.quantity_long.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.quantity_long.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_flex_pitch_v1_1_30.quantity_long.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.quantity_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.quantity_long, range, value, display)
@@ -1351,6 +1429,9 @@ cboe_c1options_flex_pitch_v1_1_30.quantity_short = {}
 -- Size: Quantity Short
 cboe_c1options_flex_pitch_v1_1_30.quantity_short.size = 2
 
+-- Parse: Quantity Short
+cboe_c1options_flex_pitch_v1_1_30.quantity_short.parse = TvbRange.le_uint
+
 -- Display: Quantity Short
 cboe_c1options_flex_pitch_v1_1_30.quantity_short.display = function(value)
   return "Quantity Short: "..value
@@ -1360,7 +1441,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.quantity_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.quantity_short.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_flex_pitch_v1_1_30.quantity_short.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.quantity_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.quantity_short, range, value, display)
@@ -1374,6 +1455,9 @@ cboe_c1options_flex_pitch_v1_1_30.reserved_1 = {}
 -- Size: Reserved 1
 cboe_c1options_flex_pitch_v1_1_30.reserved_1.size = 1
 
+-- Parse: Reserved 1
+cboe_c1options_flex_pitch_v1_1_30.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 cboe_c1options_flex_pitch_v1_1_30.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -1383,7 +1467,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = cboe_c1options_flex_pitch_v1_1_30.reserved_1.parse(range):tohex(false, " ")
   local display = cboe_c1options_flex_pitch_v1_1_30.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.reserved_1, range, range:raw(), display)
@@ -1397,6 +1481,9 @@ cboe_c1options_flex_pitch_v1_1_30.reserved_2 = {}
 -- Size: Reserved 2
 cboe_c1options_flex_pitch_v1_1_30.reserved_2.size = 2
 
+-- Parse: Reserved 2
+cboe_c1options_flex_pitch_v1_1_30.reserved_2.parse = TvbRange.bytes
+
 -- Display: Reserved 2
 cboe_c1options_flex_pitch_v1_1_30.reserved_2.display = function(value)
   return "Reserved 2: "..value
@@ -1406,7 +1493,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.reserved_2.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.reserved_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = cboe_c1options_flex_pitch_v1_1_30.reserved_2.parse(range):tohex(false, " ")
   local display = cboe_c1options_flex_pitch_v1_1_30.reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.reserved_2, range, range:raw(), display)
@@ -1420,6 +1507,9 @@ cboe_c1options_flex_pitch_v1_1_30.return_cap_percentage = {}
 -- Size: Return Cap Percentage
 cboe_c1options_flex_pitch_v1_1_30.return_cap_percentage.size = 4
 
+-- Parse: Return Cap Percentage
+cboe_c1options_flex_pitch_v1_1_30.return_cap_percentage.parse = TvbRange.le_uint
+
 -- Display: Return Cap Percentage
 cboe_c1options_flex_pitch_v1_1_30.return_cap_percentage.display = function(value)
   return "Return Cap Percentage: "..value
@@ -1429,7 +1519,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.return_cap_percentage.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.return_cap_percentage.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_flex_pitch_v1_1_30.return_cap_percentage.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.return_cap_percentage.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.return_cap_percentage, range, value, display)
@@ -1443,6 +1533,9 @@ cboe_c1options_flex_pitch_v1_1_30.second_reserved_1 = {}
 -- Size: Second Reserved 1
 cboe_c1options_flex_pitch_v1_1_30.second_reserved_1.size = 1
 
+-- Parse: Second Reserved 1
+cboe_c1options_flex_pitch_v1_1_30.second_reserved_1.parse = TvbRange.bytes
+
 -- Display: Second Reserved 1
 cboe_c1options_flex_pitch_v1_1_30.second_reserved_1.display = function(value)
   return "Second Reserved 1: "..value
@@ -1452,7 +1545,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.second_reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.second_reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = cboe_c1options_flex_pitch_v1_1_30.second_reserved_1.parse(range):tohex(false, " ")
   local display = cboe_c1options_flex_pitch_v1_1_30.second_reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.second_reserved_1, range, range:raw(), display)
@@ -1466,6 +1559,9 @@ cboe_c1options_flex_pitch_v1_1_30.sequence = {}
 -- Size: Sequence
 cboe_c1options_flex_pitch_v1_1_30.sequence.size = 4
 
+-- Parse: Sequence
+cboe_c1options_flex_pitch_v1_1_30.sequence.parse = TvbRange.le_uint
+
 -- Display: Sequence
 cboe_c1options_flex_pitch_v1_1_30.sequence.display = function(value)
   return "Sequence: "..value
@@ -1475,7 +1571,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.sequence.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_flex_pitch_v1_1_30.sequence.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.sequence, range, value, display)
@@ -1488,6 +1584,9 @@ cboe_c1options_flex_pitch_v1_1_30.settlement_type = {}
 
 -- Size: Settlement Type
 cboe_c1options_flex_pitch_v1_1_30.settlement_type.size = 1
+
+-- Parse: Settlement Type
+cboe_c1options_flex_pitch_v1_1_30.settlement_type.parse = TvbRange.string
 
 -- Display: Settlement Type
 cboe_c1options_flex_pitch_v1_1_30.settlement_type.labels = {
@@ -1505,7 +1604,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.settlement_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.settlement_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_c1options_flex_pitch_v1_1_30.settlement_type.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.settlement_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.settlement_type, range, value, display)
@@ -1518,6 +1617,9 @@ cboe_c1options_flex_pitch_v1_1_30.side = {}
 
 -- Size: Side
 cboe_c1options_flex_pitch_v1_1_30.side.size = 1
+
+-- Parse: Side
+cboe_c1options_flex_pitch_v1_1_30.side.parse = TvbRange.string
 
 -- Display: Side
 cboe_c1options_flex_pitch_v1_1_30.side.labels = {
@@ -1533,7 +1635,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.side.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_c1options_flex_pitch_v1_1_30.side.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.side, range, value, display)
@@ -1547,6 +1649,9 @@ cboe_c1options_flex_pitch_v1_1_30.side_indicator = {}
 -- Size: Side Indicator
 cboe_c1options_flex_pitch_v1_1_30.side_indicator.size = 1
 
+-- Parse: Side Indicator
+cboe_c1options_flex_pitch_v1_1_30.side_indicator.parse = TvbRange.string
+
 -- Display: Side Indicator
 cboe_c1options_flex_pitch_v1_1_30.side_indicator.display = function(value)
   return "Side Indicator: "..value
@@ -1556,7 +1661,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.side_indicator.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.side_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_c1options_flex_pitch_v1_1_30.side_indicator.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.side_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.side_indicator, range, value, display)
@@ -1569,6 +1674,9 @@ cboe_c1options_flex_pitch_v1_1_30.signed_price_long = {}
 
 -- Size: Signed Price Long
 cboe_c1options_flex_pitch_v1_1_30.signed_price_long.size = 8
+
+-- Parse: Signed Price Long
+cboe_c1options_flex_pitch_v1_1_30.signed_price_long.parse = TvbRange.le_int64
 
 -- Display: Signed Price Long
 cboe_c1options_flex_pitch_v1_1_30.signed_price_long.display = function(value)
@@ -1584,7 +1692,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.signed_price_long.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.signed_price_long.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cboe_c1options_flex_pitch_v1_1_30.signed_price_long.parse(range)
   local value = cboe_c1options_flex_pitch_v1_1_30.signed_price_long.translate(raw)
   local display = cboe_c1options_flex_pitch_v1_1_30.signed_price_long.display(value, buffer, offset, packet, parent)
 
@@ -1598,6 +1706,9 @@ cboe_c1options_flex_pitch_v1_1_30.signed_price_short = {}
 
 -- Size: Signed Price Short
 cboe_c1options_flex_pitch_v1_1_30.signed_price_short.size = 2
+
+-- Parse: Signed Price Short
+cboe_c1options_flex_pitch_v1_1_30.signed_price_short.parse = TvbRange.le_int
 
 -- Display: Signed Price Short
 cboe_c1options_flex_pitch_v1_1_30.signed_price_short.display = function(value)
@@ -1613,7 +1724,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.signed_price_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.signed_price_short.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = cboe_c1options_flex_pitch_v1_1_30.signed_price_short.parse(range)
   local value = cboe_c1options_flex_pitch_v1_1_30.signed_price_short.translate(raw)
   local display = cboe_c1options_flex_pitch_v1_1_30.signed_price_short.display(value, buffer, offset, packet, parent)
 
@@ -1651,6 +1762,9 @@ cboe_c1options_flex_pitch_v1_1_30.symbol_condition = {}
 -- Size: Symbol Condition
 cboe_c1options_flex_pitch_v1_1_30.symbol_condition.size = 1
 
+-- Parse: Symbol Condition
+cboe_c1options_flex_pitch_v1_1_30.symbol_condition.parse = TvbRange.string
+
 -- Display: Symbol Condition
 cboe_c1options_flex_pitch_v1_1_30.symbol_condition.labels = {
   ["N"] = "Symbol Condition: Normal (N)",
@@ -1665,7 +1779,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.symbol_condition.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.symbol_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_c1options_flex_pitch_v1_1_30.symbol_condition.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.symbol_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.symbol_condition, range, value, display)
@@ -1678,6 +1792,9 @@ cboe_c1options_flex_pitch_v1_1_30.time = {}
 
 -- Size: Time
 cboe_c1options_flex_pitch_v1_1_30.time.size = 4
+
+-- Parse: Time
+cboe_c1options_flex_pitch_v1_1_30.time.parse = TvbRange.le_uint
 
 -- Store: Time
 cboe_c1options_flex_pitch_v1_1_30.time.current = nil
@@ -1698,7 +1815,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.time.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_flex_pitch_v1_1_30.time.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.time, range, value, display)
@@ -1712,6 +1829,9 @@ cboe_c1options_flex_pitch_v1_1_30.time_offset = {}
 -- Size: Time Offset
 cboe_c1options_flex_pitch_v1_1_30.time_offset.size = 4
 
+-- Parse: Time Offset
+cboe_c1options_flex_pitch_v1_1_30.time_offset.parse = TvbRange.le_uint
+
 -- Display: Time Offset
 cboe_c1options_flex_pitch_v1_1_30.time_offset.display = function(value)
   return "Time Offset: "..value
@@ -1721,7 +1841,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.time_offset.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.time_offset.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_flex_pitch_v1_1_30.time_offset.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.time_offset.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.time_offset, range, value, display)
@@ -1735,6 +1855,9 @@ cboe_c1options_flex_pitch_v1_1_30.trade_condition = {}
 -- Size: Trade Condition
 cboe_c1options_flex_pitch_v1_1_30.trade_condition.size = 1
 
+-- Parse: Trade Condition
+cboe_c1options_flex_pitch_v1_1_30.trade_condition.parse = TvbRange.string
+
 -- Display: Trade Condition
 cboe_c1options_flex_pitch_v1_1_30.trade_condition.display = function(value)
   return "Trade Condition: "..value
@@ -1744,7 +1867,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.trade_condition.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.trade_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_c1options_flex_pitch_v1_1_30.trade_condition.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.trade_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.trade_condition, range, value, display)
@@ -1758,6 +1881,9 @@ cboe_c1options_flex_pitch_v1_1_30.trade_date = {}
 -- Size: Trade Date
 cboe_c1options_flex_pitch_v1_1_30.trade_date.size = 4
 
+-- Parse: Trade Date
+cboe_c1options_flex_pitch_v1_1_30.trade_date.parse = TvbRange.le_uint
+
 -- Display: Trade Date
 cboe_c1options_flex_pitch_v1_1_30.trade_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -1770,7 +1896,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.trade_date.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.trade_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_flex_pitch_v1_1_30.trade_date.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.trade_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.trade_date, range, value, display)
@@ -1783,6 +1909,9 @@ cboe_c1options_flex_pitch_v1_1_30.trading_status = {}
 
 -- Size: Trading Status
 cboe_c1options_flex_pitch_v1_1_30.trading_status.size = 1
+
+-- Parse: Trading Status
+cboe_c1options_flex_pitch_v1_1_30.trading_status.parse = TvbRange.string
 
 -- Display: Trading Status
 cboe_c1options_flex_pitch_v1_1_30.trading_status.labels = {
@@ -1800,7 +1929,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.trading_status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.trading_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_c1options_flex_pitch_v1_1_30.trading_status.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.trading_status, range, value, display)
@@ -1847,6 +1976,9 @@ cboe_c1options_flex_pitch_v1_1_30.unit = {}
 -- Size: Unit
 cboe_c1options_flex_pitch_v1_1_30.unit.size = 1
 
+-- Parse: Unit
+cboe_c1options_flex_pitch_v1_1_30.unit.parse = TvbRange.uint
+
 -- Display: Unit
 cboe_c1options_flex_pitch_v1_1_30.unit.display = function(value)
   return "Unit: "..value
@@ -1856,7 +1988,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.unit.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_pitch_v1_1_30.unit.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_flex_pitch_v1_1_30.unit.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.unit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.unit, range, value, display)
@@ -2903,6 +3035,9 @@ cboe_c1options_flex_pitch_v1_1_30.bit_fields = {}
 -- Size: Bit Fields
 cboe_c1options_flex_pitch_v1_1_30.bit_fields.size = 1
 
+-- Parse: Bit Fields
+cboe_c1options_flex_pitch_v1_1_30.bit_fields.parse = TvbRange.le_uint
+
 -- Display: Bit Fields
 cboe_c1options_flex_pitch_v1_1_30.bit_fields.display = function(range, value, packet, parent)
   local flags = {}
@@ -2929,7 +3064,7 @@ end
 cboe_c1options_flex_pitch_v1_1_30.bit_fields.dissect = function(buffer, offset, packet, parent)
   local size = cboe_c1options_flex_pitch_v1_1_30.bit_fields.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_c1options_flex_pitch_v1_1_30.bit_fields.parse(range)
   local display = cboe_c1options_flex_pitch_v1_1_30.bit_fields.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_c1options_flex_pitch_v1_1_30.fields.bit_fields, range, display)
 

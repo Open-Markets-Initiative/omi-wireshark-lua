@@ -103,7 +103,7 @@ omi_nextrade_nextrade_etp3level_nxtascii_v2_12.fields.triggering_removing_vi_mes
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nextrade_nextrade_etp3level_nxtascii_v2_12.experts.not_a_number = ProtoExpert.new("omi.nextrade.nextrade.etp3level.nxtascii.v2.12.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nextrade_nextrade_etp3level_nxtascii_v2_12.experts.not_a_number = ProtoExpert.new("nextrade.nextrade.etp3level.nxtascii.v2.12.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nextrade Nextrade Etp3Level NxtAscii 2.12 Formatting
@@ -1121,6 +1121,9 @@ nextrade_nextrade_etp3level_nxtascii_v2_12.closing_price_type_code = {}
 -- Size: Closing Price Type Code
 nextrade_nextrade_etp3level_nxtascii_v2_12.closing_price_type_code.size = 1
 
+-- Parse: Closing Price Type Code
+nextrade_nextrade_etp3level_nxtascii_v2_12.closing_price_type_code.parse = TvbRange.string
+
 -- Display: Closing Price Type Code
 nextrade_nextrade_etp3level_nxtascii_v2_12.closing_price_type_code.display = function(value)
   return "Closing Price Type Code: "..value
@@ -1130,7 +1133,7 @@ end
 nextrade_nextrade_etp3level_nxtascii_v2_12.closing_price_type_code.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etp3level_nxtascii_v2_12.closing_price_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etp3level_nxtascii_v2_12.text_encoding)
+  local value = nextrade_nextrade_etp3level_nxtascii_v2_12.closing_price_type_code.parse(range, nextrade_nextrade_etp3level_nxtascii_v2_12.text_encoding)
   local display = nextrade_nextrade_etp3level_nxtascii_v2_12.closing_price_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etp3level_nxtascii_v2_12.fields.closing_price_type_code, range, value, display)
@@ -1333,6 +1336,9 @@ nextrade_nextrade_etp3level_nxtascii_v2_12.end_keyword = {}
 -- Size: End Keyword
 nextrade_nextrade_etp3level_nxtascii_v2_12.end_keyword.size = 1
 
+-- Parse: End Keyword
+nextrade_nextrade_etp3level_nxtascii_v2_12.end_keyword.parse = TvbRange.string
+
 -- Display: End Keyword
 nextrade_nextrade_etp3level_nxtascii_v2_12.end_keyword.display = function(value)
   return "End Keyword: "..value
@@ -1342,7 +1348,7 @@ end
 nextrade_nextrade_etp3level_nxtascii_v2_12.end_keyword.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etp3level_nxtascii_v2_12.end_keyword.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etp3level_nxtascii_v2_12.text_encoding)
+  local value = nextrade_nextrade_etp3level_nxtascii_v2_12.end_keyword.parse(range, nextrade_nextrade_etp3level_nxtascii_v2_12.text_encoding)
   local display = nextrade_nextrade_etp3level_nxtascii_v2_12.end_keyword.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etp3level_nxtascii_v2_12.fields.end_keyword, range, value, display)
@@ -1432,6 +1438,9 @@ nextrade_nextrade_etp3level_nxtascii_v2_12.final_ask_bid_type_code = {}
 -- Size: Final Ask Bid Type Code
 nextrade_nextrade_etp3level_nxtascii_v2_12.final_ask_bid_type_code.size = 1
 
+-- Parse: Final Ask Bid Type Code
+nextrade_nextrade_etp3level_nxtascii_v2_12.final_ask_bid_type_code.parse = TvbRange.string
+
 -- Display: Final Ask Bid Type Code
 nextrade_nextrade_etp3level_nxtascii_v2_12.final_ask_bid_type_code.display = function(value)
   return "Final Ask Bid Type Code: "..value
@@ -1441,7 +1450,7 @@ end
 nextrade_nextrade_etp3level_nxtascii_v2_12.final_ask_bid_type_code.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etp3level_nxtascii_v2_12.final_ask_bid_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etp3level_nxtascii_v2_12.text_encoding)
+  local value = nextrade_nextrade_etp3level_nxtascii_v2_12.final_ask_bid_type_code.parse(range, nextrade_nextrade_etp3level_nxtascii_v2_12.text_encoding)
   local display = nextrade_nextrade_etp3level_nxtascii_v2_12.final_ask_bid_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etp3level_nxtascii_v2_12.fields.final_ask_bid_type_code, range, value, display)
@@ -1896,6 +1905,9 @@ nextrade_nextrade_etp3level_nxtascii_v2_12.price_change_against_previous_day = {
 -- Size: Price Change Against Previous Day
 nextrade_nextrade_etp3level_nxtascii_v2_12.price_change_against_previous_day.size = 1
 
+-- Parse: Price Change Against Previous Day
+nextrade_nextrade_etp3level_nxtascii_v2_12.price_change_against_previous_day.parse = TvbRange.string
+
 -- Display: Price Change Against Previous Day
 nextrade_nextrade_etp3level_nxtascii_v2_12.price_change_against_previous_day.display = function(value)
   return "Price Change Against Previous Day: "..value
@@ -1905,7 +1917,7 @@ end
 nextrade_nextrade_etp3level_nxtascii_v2_12.price_change_against_previous_day.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etp3level_nxtascii_v2_12.price_change_against_previous_day.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etp3level_nxtascii_v2_12.text_encoding)
+  local value = nextrade_nextrade_etp3level_nxtascii_v2_12.price_change_against_previous_day.parse(range, nextrade_nextrade_etp3level_nxtascii_v2_12.text_encoding)
   local display = nextrade_nextrade_etp3level_nxtascii_v2_12.price_change_against_previous_day.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etp3level_nxtascii_v2_12.fields.price_change_against_previous_day, range, value, display)
@@ -1918,6 +1930,9 @@ nextrade_nextrade_etp3level_nxtascii_v2_12.processing_time_of_trading_system = {
 
 -- Size: Processing Time Of Trading System
 nextrade_nextrade_etp3level_nxtascii_v2_12.processing_time_of_trading_system.size = 12
+
+-- Parse: Processing Time Of Trading System
+nextrade_nextrade_etp3level_nxtascii_v2_12.processing_time_of_trading_system.parse = TvbRange.string
 
 -- Display: Processing Time Of Trading System
 nextrade_nextrade_etp3level_nxtascii_v2_12.processing_time_of_trading_system.display = function(value)
@@ -1932,7 +1947,7 @@ end
 nextrade_nextrade_etp3level_nxtascii_v2_12.processing_time_of_trading_system.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etp3level_nxtascii_v2_12.processing_time_of_trading_system.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etp3level_nxtascii_v2_12.text_encoding)
+  local value = nextrade_nextrade_etp3level_nxtascii_v2_12.processing_time_of_trading_system.parse(range, nextrade_nextrade_etp3level_nxtascii_v2_12.text_encoding)
   local display = nextrade_nextrade_etp3level_nxtascii_v2_12.processing_time_of_trading_system.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etp3level_nxtascii_v2_12.fields.processing_time_of_trading_system, range, value, display)
@@ -2567,6 +2582,9 @@ nextrade_nextrade_etp3level_nxtascii_v2_12.vi_status_code = {}
 -- Size: Vi Status Code
 nextrade_nextrade_etp3level_nxtascii_v2_12.vi_status_code.size = 1
 
+-- Parse: Vi Status Code
+nextrade_nextrade_etp3level_nxtascii_v2_12.vi_status_code.parse = TvbRange.string
+
 -- Display: Vi Status Code
 nextrade_nextrade_etp3level_nxtascii_v2_12.vi_status_code.display = function(value)
   return "Vi Status Code: "..value
@@ -2576,7 +2594,7 @@ end
 nextrade_nextrade_etp3level_nxtascii_v2_12.vi_status_code.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etp3level_nxtascii_v2_12.vi_status_code.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etp3level_nxtascii_v2_12.text_encoding)
+  local value = nextrade_nextrade_etp3level_nxtascii_v2_12.vi_status_code.parse(range, nextrade_nextrade_etp3level_nxtascii_v2_12.text_encoding)
   local display = nextrade_nextrade_etp3level_nxtascii_v2_12.vi_status_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etp3level_nxtascii_v2_12.fields.vi_status_code, range, value, display)
@@ -2628,6 +2646,9 @@ nextrade_nextrade_etp3level_nxtascii_v2_12.vi_type_code = {}
 -- Size: Vi Type Code
 nextrade_nextrade_etp3level_nxtascii_v2_12.vi_type_code.size = 1
 
+-- Parse: Vi Type Code
+nextrade_nextrade_etp3level_nxtascii_v2_12.vi_type_code.parse = TvbRange.string
+
 -- Display: Vi Type Code
 nextrade_nextrade_etp3level_nxtascii_v2_12.vi_type_code.display = function(value)
   return "Vi Type Code: "..value
@@ -2637,7 +2658,7 @@ end
 nextrade_nextrade_etp3level_nxtascii_v2_12.vi_type_code.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etp3level_nxtascii_v2_12.vi_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etp3level_nxtascii_v2_12.text_encoding)
+  local value = nextrade_nextrade_etp3level_nxtascii_v2_12.vi_type_code.parse(range, nextrade_nextrade_etp3level_nxtascii_v2_12.text_encoding)
   local display = nextrade_nextrade_etp3level_nxtascii_v2_12.vi_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etp3level_nxtascii_v2_12.fields.vi_type_code, range, value, display)

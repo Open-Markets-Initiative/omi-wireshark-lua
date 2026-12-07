@@ -61,9 +61,9 @@ omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.symbol_index_mapping_message = ProtoF
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nyse_nysebonds_quote_pdp_v1_2_a.experts.undecoded = ProtoExpert.new("omi.nyse.nysebonds.quote.pdp.v1.2.a.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nyse_nysebonds_quote_pdp_v1_2_a.experts.trailing_bytes = ProtoExpert.new("omi.nyse.nysebonds.quote.pdp.v1.2.a.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_nyse_nysebonds_quote_pdp_v1_2_a.experts.msg_size_too_small = ProtoExpert.new("omi.nyse.nysebonds.quote.pdp.v1.2.a.msgsizetoosmall", "Msg Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nyse_nysebonds_quote_pdp_v1_2_a.experts.undecoded = ProtoExpert.new("nyse.nysebonds.quote.pdp.v1.2.a.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nyse_nysebonds_quote_pdp_v1_2_a.experts.trailing_bytes = ProtoExpert.new("nyse.nysebonds.quote.pdp.v1.2.a.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nyse_nysebonds_quote_pdp_v1_2_a.experts.msg_size_too_small = ProtoExpert.new("nyse.nysebonds.quote.pdp.v1.2.a.msgsizetoosmall", "Msg Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Nyse NyseBonds Quote Pdp 1.2.a Formatting
@@ -142,6 +142,9 @@ nyse_nysebonds_quote_pdp_v1_2_a.ask_price_numerator = {}
 -- Size: Ask Price Numerator
 nyse_nysebonds_quote_pdp_v1_2_a.ask_price_numerator.size = 4
 
+-- Parse: Ask Price Numerator
+nyse_nysebonds_quote_pdp_v1_2_a.ask_price_numerator.parse = TvbRange.uint
+
 -- Display: Ask Price Numerator
 nyse_nysebonds_quote_pdp_v1_2_a.ask_price_numerator.display = function(value)
   return "Ask Price Numerator: "..value
@@ -151,7 +154,7 @@ end
 nyse_nysebonds_quote_pdp_v1_2_a.ask_price_numerator.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_quote_pdp_v1_2_a.ask_price_numerator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_quote_pdp_v1_2_a.ask_price_numerator.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.ask_price_numerator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.ask_price_numerator, range, value, display)
@@ -165,6 +168,9 @@ nyse_nysebonds_quote_pdp_v1_2_a.ask_size = {}
 -- Size: Ask Size
 nyse_nysebonds_quote_pdp_v1_2_a.ask_size.size = 4
 
+-- Parse: Ask Size
+nyse_nysebonds_quote_pdp_v1_2_a.ask_size.parse = TvbRange.uint
+
 -- Display: Ask Size
 nyse_nysebonds_quote_pdp_v1_2_a.ask_size.display = function(value)
   return "Ask Size: "..value
@@ -174,7 +180,7 @@ end
 nyse_nysebonds_quote_pdp_v1_2_a.ask_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_quote_pdp_v1_2_a.ask_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_quote_pdp_v1_2_a.ask_size.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.ask_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.ask_size, range, value, display)
@@ -188,6 +194,9 @@ nyse_nysebonds_quote_pdp_v1_2_a.begin_seq_num = {}
 -- Size: Begin Seq Num
 nyse_nysebonds_quote_pdp_v1_2_a.begin_seq_num.size = 4
 
+-- Parse: Begin Seq Num
+nyse_nysebonds_quote_pdp_v1_2_a.begin_seq_num.parse = TvbRange.uint
+
 -- Display: Begin Seq Num
 nyse_nysebonds_quote_pdp_v1_2_a.begin_seq_num.display = function(value)
   return "Begin Seq Num: "..value
@@ -197,7 +206,7 @@ end
 nyse_nysebonds_quote_pdp_v1_2_a.begin_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_quote_pdp_v1_2_a.begin_seq_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_quote_pdp_v1_2_a.begin_seq_num.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.begin_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.begin_seq_num, range, value, display)
@@ -211,6 +220,9 @@ nyse_nysebonds_quote_pdp_v1_2_a.bid_price_numerator = {}
 -- Size: Bid Price Numerator
 nyse_nysebonds_quote_pdp_v1_2_a.bid_price_numerator.size = 4
 
+-- Parse: Bid Price Numerator
+nyse_nysebonds_quote_pdp_v1_2_a.bid_price_numerator.parse = TvbRange.uint
+
 -- Display: Bid Price Numerator
 nyse_nysebonds_quote_pdp_v1_2_a.bid_price_numerator.display = function(value)
   return "Bid Price Numerator: "..value
@@ -220,7 +232,7 @@ end
 nyse_nysebonds_quote_pdp_v1_2_a.bid_price_numerator.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_quote_pdp_v1_2_a.bid_price_numerator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_quote_pdp_v1_2_a.bid_price_numerator.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.bid_price_numerator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.bid_price_numerator, range, value, display)
@@ -234,6 +246,9 @@ nyse_nysebonds_quote_pdp_v1_2_a.bid_size = {}
 -- Size: Bid Size
 nyse_nysebonds_quote_pdp_v1_2_a.bid_size.size = 4
 
+-- Parse: Bid Size
+nyse_nysebonds_quote_pdp_v1_2_a.bid_size.parse = TvbRange.uint
+
 -- Display: Bid Size
 nyse_nysebonds_quote_pdp_v1_2_a.bid_size.display = function(value)
   return "Bid Size: "..value
@@ -243,7 +258,7 @@ end
 nyse_nysebonds_quote_pdp_v1_2_a.bid_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_quote_pdp_v1_2_a.bid_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_quote_pdp_v1_2_a.bid_size.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.bid_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.bid_size, range, value, display)
@@ -296,6 +311,9 @@ nyse_nysebonds_quote_pdp_v1_2_a.end_seq_num = {}
 -- Size: End Seq Num
 nyse_nysebonds_quote_pdp_v1_2_a.end_seq_num.size = 4
 
+-- Parse: End Seq Num
+nyse_nysebonds_quote_pdp_v1_2_a.end_seq_num.parse = TvbRange.uint
+
 -- Display: End Seq Num
 nyse_nysebonds_quote_pdp_v1_2_a.end_seq_num.display = function(value)
   return "End Seq Num: "..value
@@ -305,7 +323,7 @@ end
 nyse_nysebonds_quote_pdp_v1_2_a.end_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_quote_pdp_v1_2_a.end_seq_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_quote_pdp_v1_2_a.end_seq_num.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.end_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.end_seq_num, range, value, display)
@@ -362,6 +380,9 @@ nyse_nysebonds_quote_pdp_v1_2_a.filler = {}
 -- Size: Filler
 nyse_nysebonds_quote_pdp_v1_2_a.filler.size = 1
 
+-- Parse: Filler
+nyse_nysebonds_quote_pdp_v1_2_a.filler.parse = TvbRange.string
+
 -- Display: Filler
 nyse_nysebonds_quote_pdp_v1_2_a.filler.display = function(value)
   return "Filler: "..value
@@ -371,7 +392,7 @@ end
 nyse_nysebonds_quote_pdp_v1_2_a.filler.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_quote_pdp_v1_2_a.filler.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nyse_nysebonds_quote_pdp_v1_2_a.filler.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.filler.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.filler, range, value, display)
@@ -503,6 +524,9 @@ nyse_nysebonds_quote_pdp_v1_2_a.msg_seq_num = {}
 -- Size: Msg Seq Num
 nyse_nysebonds_quote_pdp_v1_2_a.msg_seq_num.size = 4
 
+-- Parse: Msg Seq Num
+nyse_nysebonds_quote_pdp_v1_2_a.msg_seq_num.parse = TvbRange.uint
+
 -- Display: Msg Seq Num
 nyse_nysebonds_quote_pdp_v1_2_a.msg_seq_num.display = function(value)
   return "Msg Seq Num: "..value
@@ -512,7 +536,7 @@ end
 nyse_nysebonds_quote_pdp_v1_2_a.msg_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_quote_pdp_v1_2_a.msg_seq_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_quote_pdp_v1_2_a.msg_seq_num.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.msg_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.msg_seq_num, range, value, display)
@@ -526,6 +550,9 @@ nyse_nysebonds_quote_pdp_v1_2_a.msg_size = {}
 -- Size: Msg Size
 nyse_nysebonds_quote_pdp_v1_2_a.msg_size.size = 2
 
+-- Parse: Msg Size
+nyse_nysebonds_quote_pdp_v1_2_a.msg_size.parse = TvbRange.uint
+
 -- Display: Msg Size
 nyse_nysebonds_quote_pdp_v1_2_a.msg_size.display = function(value)
   return "Msg Size: "..value
@@ -535,7 +562,7 @@ end
 nyse_nysebonds_quote_pdp_v1_2_a.msg_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_quote_pdp_v1_2_a.msg_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_quote_pdp_v1_2_a.msg_size.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.msg_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.msg_size, range, value, display)
@@ -548,6 +575,9 @@ nyse_nysebonds_quote_pdp_v1_2_a.msg_type = {}
 
 -- Size: Msg Type
 nyse_nysebonds_quote_pdp_v1_2_a.msg_type.size = 2
+
+-- Parse: Msg Type
+nyse_nysebonds_quote_pdp_v1_2_a.msg_type.parse = TvbRange.uint
 
 -- Display: Msg Type
 nyse_nysebonds_quote_pdp_v1_2_a.msg_type.labels = {
@@ -567,7 +597,7 @@ end
 nyse_nysebonds_quote_pdp_v1_2_a.msg_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_quote_pdp_v1_2_a.msg_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_quote_pdp_v1_2_a.msg_type.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.msg_type, range, value, display)
@@ -581,6 +611,9 @@ nyse_nysebonds_quote_pdp_v1_2_a.next_seq_number = {}
 -- Size: Next Seq Number
 nyse_nysebonds_quote_pdp_v1_2_a.next_seq_number.size = 4
 
+-- Parse: Next Seq Number
+nyse_nysebonds_quote_pdp_v1_2_a.next_seq_number.parse = TvbRange.uint
+
 -- Display: Next Seq Number
 nyse_nysebonds_quote_pdp_v1_2_a.next_seq_number.display = function(value)
   return "Next Seq Number: "..value
@@ -590,7 +623,7 @@ end
 nyse_nysebonds_quote_pdp_v1_2_a.next_seq_number.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_quote_pdp_v1_2_a.next_seq_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_quote_pdp_v1_2_a.next_seq_number.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.next_seq_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.next_seq_number, range, value, display)
@@ -604,6 +637,9 @@ nyse_nysebonds_quote_pdp_v1_2_a.num_body_entries = {}
 -- Size: Num Body Entries
 nyse_nysebonds_quote_pdp_v1_2_a.num_body_entries.size = 1
 
+-- Parse: Num Body Entries
+nyse_nysebonds_quote_pdp_v1_2_a.num_body_entries.parse = TvbRange.uint
+
 -- Display: Num Body Entries
 nyse_nysebonds_quote_pdp_v1_2_a.num_body_entries.display = function(value)
   return "Num Body Entries: "..value
@@ -613,7 +649,7 @@ end
 nyse_nysebonds_quote_pdp_v1_2_a.num_body_entries.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_quote_pdp_v1_2_a.num_body_entries.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_quote_pdp_v1_2_a.num_body_entries.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.num_body_entries.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.num_body_entries, range, value, display)
@@ -627,6 +663,9 @@ nyse_nysebonds_quote_pdp_v1_2_a.price_scale_code = {}
 -- Size: Price Scale Code
 nyse_nysebonds_quote_pdp_v1_2_a.price_scale_code.size = 1
 
+-- Parse: Price Scale Code
+nyse_nysebonds_quote_pdp_v1_2_a.price_scale_code.parse = TvbRange.uint
+
 -- Display: Price Scale Code
 nyse_nysebonds_quote_pdp_v1_2_a.price_scale_code.display = function(value)
   return "Price Scale Code: "..value
@@ -636,7 +675,7 @@ end
 nyse_nysebonds_quote_pdp_v1_2_a.price_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_quote_pdp_v1_2_a.price_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_quote_pdp_v1_2_a.price_scale_code.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.price_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.price_scale_code, range, value, display)
@@ -650,6 +689,9 @@ nyse_nysebonds_quote_pdp_v1_2_a.product_id = {}
 -- Size: Product Id
 nyse_nysebonds_quote_pdp_v1_2_a.product_id.size = 1
 
+-- Parse: Product Id
+nyse_nysebonds_quote_pdp_v1_2_a.product_id.parse = TvbRange.uint
+
 -- Display: Product Id
 nyse_nysebonds_quote_pdp_v1_2_a.product_id.display = function(value)
   return "Product Id: "..value
@@ -659,7 +701,7 @@ end
 nyse_nysebonds_quote_pdp_v1_2_a.product_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_quote_pdp_v1_2_a.product_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_quote_pdp_v1_2_a.product_id.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.product_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.product_id, range, value, display)
@@ -743,6 +785,9 @@ nyse_nysebonds_quote_pdp_v1_2_a.quote_link_id = {}
 -- Size: Quote Link Id
 nyse_nysebonds_quote_pdp_v1_2_a.quote_link_id.size = 4
 
+-- Parse: Quote Link Id
+nyse_nysebonds_quote_pdp_v1_2_a.quote_link_id.parse = TvbRange.uint
+
 -- Display: Quote Link Id
 nyse_nysebonds_quote_pdp_v1_2_a.quote_link_id.display = function(value)
   return "Quote Link Id: "..value
@@ -752,7 +797,7 @@ end
 nyse_nysebonds_quote_pdp_v1_2_a.quote_link_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_quote_pdp_v1_2_a.quote_link_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_quote_pdp_v1_2_a.quote_link_id.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.quote_link_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.quote_link_id, range, value, display)
@@ -766,6 +811,9 @@ nyse_nysebonds_quote_pdp_v1_2_a.retrans_flag = {}
 -- Size: Retrans Flag
 nyse_nysebonds_quote_pdp_v1_2_a.retrans_flag.size = 1
 
+-- Parse: Retrans Flag
+nyse_nysebonds_quote_pdp_v1_2_a.retrans_flag.parse = TvbRange.uint
+
 -- Display: Retrans Flag
 nyse_nysebonds_quote_pdp_v1_2_a.retrans_flag.display = function(value)
   return "Retrans Flag: "..value
@@ -775,7 +823,7 @@ end
 nyse_nysebonds_quote_pdp_v1_2_a.retrans_flag.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_quote_pdp_v1_2_a.retrans_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_quote_pdp_v1_2_a.retrans_flag.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.retrans_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.retrans_flag, range, value, display)
@@ -829,6 +877,9 @@ nyse_nysebonds_quote_pdp_v1_2_a.send_time = {}
 -- Size: Send Time
 nyse_nysebonds_quote_pdp_v1_2_a.send_time.size = 4
 
+-- Parse: Send Time
+nyse_nysebonds_quote_pdp_v1_2_a.send_time.parse = TvbRange.uint
+
 -- Display: Send Time
 nyse_nysebonds_quote_pdp_v1_2_a.send_time.display = function(value, buffer, offset, packet, parent)
   -- Raw display mode
@@ -869,7 +920,7 @@ end
 nyse_nysebonds_quote_pdp_v1_2_a.send_time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_quote_pdp_v1_2_a.send_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_quote_pdp_v1_2_a.send_time.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.send_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.send_time, range, value, display)
@@ -882,6 +933,9 @@ nyse_nysebonds_quote_pdp_v1_2_a.source_time = {}
 
 -- Size: Source Time
 nyse_nysebonds_quote_pdp_v1_2_a.source_time.size = 4
+
+-- Parse: Source Time
+nyse_nysebonds_quote_pdp_v1_2_a.source_time.parse = TvbRange.uint
 
 -- Display: Source Time
 nyse_nysebonds_quote_pdp_v1_2_a.source_time.display = function(value, buffer, offset, packet, parent)
@@ -916,7 +970,7 @@ end
 nyse_nysebonds_quote_pdp_v1_2_a.source_time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_quote_pdp_v1_2_a.source_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_quote_pdp_v1_2_a.source_time.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.source_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.source_time, range, value, display)
@@ -969,6 +1023,9 @@ nyse_nysebonds_quote_pdp_v1_2_a.symbol_index = {}
 -- Size: Symbol Index
 nyse_nysebonds_quote_pdp_v1_2_a.symbol_index.size = 4
 
+-- Parse: Symbol Index
+nyse_nysebonds_quote_pdp_v1_2_a.symbol_index.parse = TvbRange.uint
+
 -- Display: Symbol Index
 nyse_nysebonds_quote_pdp_v1_2_a.symbol_index.display = function(value)
   return "Symbol Index: "..value
@@ -978,7 +1035,7 @@ end
 nyse_nysebonds_quote_pdp_v1_2_a.symbol_index.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_quote_pdp_v1_2_a.symbol_index.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_quote_pdp_v1_2_a.symbol_index.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.symbol_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.symbol_index, range, value, display)
@@ -991,6 +1048,9 @@ nyse_nysebonds_quote_pdp_v1_2_a.trading_action = {}
 
 -- Size: Trading Action
 nyse_nysebonds_quote_pdp_v1_2_a.trading_action.size = 1
+
+-- Parse: Trading Action
+nyse_nysebonds_quote_pdp_v1_2_a.trading_action.parse = TvbRange.uint
 
 -- Display: Trading Action
 nyse_nysebonds_quote_pdp_v1_2_a.trading_action.labels = {
@@ -1015,7 +1075,7 @@ end
 nyse_nysebonds_quote_pdp_v1_2_a.trading_action.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_quote_pdp_v1_2_a.trading_action.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_quote_pdp_v1_2_a.trading_action.parse(range)
   local display = nyse_nysebonds_quote_pdp_v1_2_a.trading_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_quote_pdp_v1_2_a.fields.trading_action, range, value, display)

@@ -81,8 +81,8 @@ omi_nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.fields.message_sequence_numb
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.experts.message_after_end_of_session = ProtoExpert.new("omi.nasdaq.nsmequities.lastsale.asciiitch.v1.0.2010.messageafterendofsession", "Message after the end of session, which must be the last block of its packet", expert.group.SEQUENCE, expert.severity.WARN)
-omi_nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.experts.not_a_number = ProtoExpert.new("omi.nasdaq.nsmequities.lastsale.asciiitch.v1.0.2010.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.experts.message_after_end_of_session = ProtoExpert.new("nasdaq.nsmequities.lastsale.asciiitch.v1.0.2010.messageafterendofsession", "Message after the end of session, which must be the last block of its packet", expert.group.SEQUENCE, expert.severity.WARN)
+omi_nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.experts.not_a_number = ProtoExpert.new("nasdaq.nsmequities.lastsale.asciiitch.v1.0.2010.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nasdaq NsmEquities LastSale AsciiItch 1.0.2010 Formatting
@@ -237,6 +237,9 @@ nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.corrected_extended_hours_or_sold
 -- Size: Corrected Extended Hours Or Sold Code
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.corrected_extended_hours_or_sold_code.size = 1
 
+-- Parse: Corrected Extended Hours Or Sold Code
+nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.corrected_extended_hours_or_sold_code.parse = TvbRange.string
+
 -- Display: Corrected Extended Hours Or Sold Code
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.corrected_extended_hours_or_sold_code.display = function(value)
   if value == "T" then
@@ -262,7 +265,7 @@ end
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.corrected_extended_hours_or_sold_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.corrected_extended_hours_or_sold_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.corrected_extended_hours_or_sold_code.parse(range)
   local display = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.corrected_extended_hours_or_sold_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.fields.corrected_extended_hours_or_sold_code, range, value, display)
@@ -275,6 +278,9 @@ nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.corrected_settlement_type = {}
 
 -- Size: Corrected Settlement Type
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.corrected_settlement_type.size = 1
+
+-- Parse: Corrected Settlement Type
+nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.corrected_settlement_type.parse = TvbRange.string
 
 -- Display: Corrected Settlement Type
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.corrected_settlement_type.labels = {
@@ -292,7 +298,7 @@ end
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.corrected_settlement_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.corrected_settlement_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.corrected_settlement_type.parse(range)
   local display = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.corrected_settlement_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.fields.corrected_settlement_type, range, value, display)
@@ -305,6 +311,9 @@ nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.corrected_special_sale_condition
 
 -- Size: Corrected Special Sale Condition
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.corrected_special_sale_condition.size = 1
+
+-- Parse: Corrected Special Sale Condition
+nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.corrected_special_sale_condition.parse = TvbRange.string
 
 -- Display: Corrected Special Sale Condition
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.corrected_special_sale_condition.display = function(value)
@@ -352,7 +361,7 @@ end
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.corrected_special_sale_condition.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.corrected_special_sale_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.corrected_special_sale_condition.parse(range)
   local display = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.corrected_special_sale_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.fields.corrected_special_sale_condition, range, value, display)
@@ -472,6 +481,9 @@ nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.corrected_trade_through_exemptio
 -- Size: Corrected Trade Through Exemption
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.corrected_trade_through_exemption.size = 1
 
+-- Parse: Corrected Trade Through Exemption
+nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.corrected_trade_through_exemption.parse = TvbRange.string
+
 -- Display: Corrected Trade Through Exemption
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.corrected_trade_through_exemption.display = function(value)
   if value == "F" then
@@ -500,7 +512,7 @@ end
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.corrected_trade_through_exemption.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.corrected_trade_through_exemption.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.corrected_trade_through_exemption.parse(range)
   local display = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.corrected_trade_through_exemption.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.fields.corrected_trade_through_exemption, range, value, display)
@@ -513,6 +525,9 @@ nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.current_trading_state = {}
 
 -- Size: Current Trading State
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.current_trading_state.size = 1
+
+-- Parse: Current Trading State
+nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.current_trading_state.parse = TvbRange.string
 
 -- Display: Current Trading State
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.current_trading_state.labels = {
@@ -531,7 +546,7 @@ end
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.current_trading_state.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.current_trading_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.current_trading_state.parse(range)
   local display = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.current_trading_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.fields.current_trading_state, range, value, display)
@@ -544,6 +559,9 @@ nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.event_code = {}
 
 -- Size: Event Code
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.event_code.size = 1
+
+-- Parse: Event Code
+nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.event_code.parse = TvbRange.string
 
 -- Display: Event Code
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.event_code.labels = {
@@ -561,7 +579,7 @@ end
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.event_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.event_code.parse(range)
   local display = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.fields.event_code, range, value, display)
@@ -574,6 +592,9 @@ nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.extended_hours_or_sold_code = {}
 
 -- Size: Extended Hours Or Sold Code
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.extended_hours_or_sold_code.size = 1
+
+-- Parse: Extended Hours Or Sold Code
+nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.extended_hours_or_sold_code.parse = TvbRange.string
 
 -- Display: Extended Hours Or Sold Code
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.extended_hours_or_sold_code.display = function(value)
@@ -600,7 +621,7 @@ end
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.extended_hours_or_sold_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.extended_hours_or_sold_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.extended_hours_or_sold_code.parse(range)
   local display = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.extended_hours_or_sold_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.fields.extended_hours_or_sold_code, range, value, display)
@@ -613,6 +634,9 @@ nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.financial_status_indicator = {}
 
 -- Size: Financial Status Indicator
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.financial_status_indicator.size = 1
+
+-- Parse: Financial Status Indicator
+nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.financial_status_indicator.parse = TvbRange.string
 
 -- Display: Financial Status Indicator
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.financial_status_indicator.display = function(value)
@@ -648,7 +672,7 @@ end
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.financial_status_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.financial_status_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.financial_status_indicator.parse(range)
   local display = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.financial_status_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.fields.financial_status_indicator, range, value, display)
@@ -685,6 +709,9 @@ nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.market_category = {}
 -- Size: Market Category
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.market_category.size = 1
 
+-- Parse: Market Category
+nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.market_category.parse = TvbRange.string
+
 -- Display: Market Category
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.market_category.display = function(value)
   if value == "N" then
@@ -716,7 +743,7 @@ end
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.market_category.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.market_category.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.market_category.parse(range)
   local display = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.market_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.fields.market_category, range, value, display)
@@ -729,6 +756,9 @@ nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.market_center_identifier = {}
 
 -- Size: Market Center Identifier
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.market_center_identifier.size = 1
+
+-- Parse: Market Center Identifier
+nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.market_center_identifier.parse = TvbRange.string
 
 -- Display: Market Center Identifier
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.market_center_identifier.labels = {
@@ -744,7 +774,7 @@ end
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.market_center_identifier.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.market_center_identifier.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.market_center_identifier.parse(range)
   local display = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.market_center_identifier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.fields.market_center_identifier, range, value, display)
@@ -758,6 +788,9 @@ nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.message_count = {}
 -- Size: Message Count
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.message_count.size = 2
 
+-- Parse: Message Count
+nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.message_count.parse = TvbRange.le_uint
+
 -- Display: Message Count
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.message_count.display = function(value)
   return "Message Count: "..value
@@ -767,7 +800,7 @@ end
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.message_count.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.message_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.message_count.parse(range)
   local display = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.fields.message_count, range, value, display)
@@ -781,6 +814,9 @@ nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.message_length = {}
 -- Size: Message Length
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.message_length.size = 2
 
+-- Parse: Message Length
+nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.message_length.parse = TvbRange.le_uint
+
 -- Display: Message Length
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.message_length.display = function(value)
   return "Message Length: "..value
@@ -790,7 +826,7 @@ end
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.message_length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.message_length.parse(range)
   local display = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.fields.message_length, range, value, display)
@@ -803,6 +839,9 @@ nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.message_type = {}
 
 -- Size: Message Type
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.message_type.size = 1
+
+-- Parse: Message Type
+nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.message_type.labels = {
@@ -822,7 +861,7 @@ end
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.message_type.parse(range)
   local display = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.fields.message_type, range, value, display)
@@ -835,6 +874,9 @@ nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.original_extended_hours_or_sold_
 
 -- Size: Original Extended Hours Or Sold Code
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.original_extended_hours_or_sold_code.size = 1
+
+-- Parse: Original Extended Hours Or Sold Code
+nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.original_extended_hours_or_sold_code.parse = TvbRange.string
 
 -- Display: Original Extended Hours Or Sold Code
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.original_extended_hours_or_sold_code.display = function(value)
@@ -861,7 +903,7 @@ end
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.original_extended_hours_or_sold_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.original_extended_hours_or_sold_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.original_extended_hours_or_sold_code.parse(range)
   local display = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.original_extended_hours_or_sold_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.fields.original_extended_hours_or_sold_code, range, value, display)
@@ -874,6 +916,9 @@ nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.original_settlement_type = {}
 
 -- Size: Original Settlement Type
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.original_settlement_type.size = 1
+
+-- Parse: Original Settlement Type
+nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.original_settlement_type.parse = TvbRange.string
 
 -- Display: Original Settlement Type
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.original_settlement_type.labels = {
@@ -891,7 +936,7 @@ end
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.original_settlement_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.original_settlement_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.original_settlement_type.parse(range)
   local display = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.original_settlement_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.fields.original_settlement_type, range, value, display)
@@ -904,6 +949,9 @@ nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.original_special_sale_condition 
 
 -- Size: Original Special Sale Condition
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.original_special_sale_condition.size = 1
+
+-- Parse: Original Special Sale Condition
+nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.original_special_sale_condition.parse = TvbRange.string
 
 -- Display: Original Special Sale Condition
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.original_special_sale_condition.display = function(value)
@@ -951,7 +999,7 @@ end
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.original_special_sale_condition.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.original_special_sale_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.original_special_sale_condition.parse(range)
   local display = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.original_special_sale_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.fields.original_special_sale_condition, range, value, display)
@@ -1071,6 +1119,9 @@ nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.original_trade_through_exemption
 -- Size: Original Trade Through Exemption
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.original_trade_through_exemption.size = 1
 
+-- Parse: Original Trade Through Exemption
+nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.original_trade_through_exemption.parse = TvbRange.string
+
 -- Display: Original Trade Through Exemption
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.original_trade_through_exemption.display = function(value)
   if value == "F" then
@@ -1099,7 +1150,7 @@ end
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.original_trade_through_exemption.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.original_trade_through_exemption.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.original_trade_through_exemption.parse(range)
   local display = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.original_trade_through_exemption.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.fields.original_trade_through_exemption, range, value, display)
@@ -1218,6 +1269,9 @@ nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.security_class = {}
 -- Size: Security Class
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.security_class.size = 1
 
+-- Parse: Security Class
+nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.security_class.parse = TvbRange.string
+
 -- Display: Security Class
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.security_class.labels = {
   ["Q"] = "Security Class: Nasdaq (Q)",
@@ -1234,7 +1288,7 @@ end
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.security_class.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.security_class.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.security_class.parse(range)
   local display = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.security_class.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.fields.security_class, range, value, display)
@@ -1248,6 +1302,9 @@ nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.sequence_number = {}
 -- Size: Sequence Number
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.sequence_number.size = 4
 
+-- Parse: Sequence Number
+nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.sequence_number.parse = TvbRange.le_uint
+
 -- Display: Sequence Number
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1257,7 +1314,7 @@ end
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.sequence_number.parse(range)
   local display = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.fields.sequence_number, range, value, display)
@@ -1294,6 +1351,9 @@ nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.settlement_type = {}
 -- Size: Settlement Type
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.settlement_type.size = 1
 
+-- Parse: Settlement Type
+nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.settlement_type.parse = TvbRange.string
+
 -- Display: Settlement Type
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.settlement_type.labels = {
   ["@"] = "Settlement Type: Regular Settlement (@)",
@@ -1310,7 +1370,7 @@ end
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.settlement_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.settlement_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.settlement_type.parse(range)
   local display = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.settlement_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.fields.settlement_type, range, value, display)
@@ -1323,6 +1383,9 @@ nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.special_sale_condition = {}
 
 -- Size: Special Sale Condition
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.special_sale_condition.size = 1
+
+-- Parse: Special Sale Condition
+nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.special_sale_condition.parse = TvbRange.string
 
 -- Display: Special Sale Condition
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.special_sale_condition.display = function(value)
@@ -1370,7 +1433,7 @@ end
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.special_sale_condition.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.special_sale_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.special_sale_condition.parse(range)
   local display = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.special_sale_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.fields.special_sale_condition, range, value, display)
@@ -1566,6 +1629,9 @@ nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.trade_through_exemption = {}
 -- Size: Trade Through Exemption
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.trade_through_exemption.size = 1
 
+-- Parse: Trade Through Exemption
+nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.trade_through_exemption.parse = TvbRange.string
+
 -- Display: Trade Through Exemption
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.trade_through_exemption.display = function(value)
   if value == "F" then
@@ -1594,7 +1660,7 @@ end
 nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.trade_through_exemption.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.trade_through_exemption.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.trade_through_exemption.parse(range)
   local display = nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.trade_through_exemption.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_lastsale_asciiitch_v1_0_2010.fields.trade_through_exemption, range, value, display)

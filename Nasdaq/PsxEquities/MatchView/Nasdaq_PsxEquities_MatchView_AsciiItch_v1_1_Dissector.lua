@@ -47,8 +47,8 @@ omi_nasdaq_psxequities_matchview_asciiitch_v1_1.fields.message_sequence_number =
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nasdaq_psxequities_matchview_asciiitch_v1_1.experts.message_after_end_of_session = ProtoExpert.new("omi.nasdaq.psxequities.matchview.asciiitch.v1.1.messageafterendofsession", "Message after the end of session, which must be the last block of its packet", expert.group.SEQUENCE, expert.severity.WARN)
-omi_nasdaq_psxequities_matchview_asciiitch_v1_1.experts.not_a_number = ProtoExpert.new("omi.nasdaq.psxequities.matchview.asciiitch.v1.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nasdaq_psxequities_matchview_asciiitch_v1_1.experts.message_after_end_of_session = ProtoExpert.new("nasdaq.psxequities.matchview.asciiitch.v1.1.messageafterendofsession", "Message after the end of session, which must be the last block of its packet", expert.group.SEQUENCE, expert.severity.WARN)
+omi_nasdaq_psxequities_matchview_asciiitch_v1_1.experts.not_a_number = ProtoExpert.new("nasdaq.psxequities.matchview.asciiitch.v1.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nasdaq PsxEquities MatchView AsciiItch 1.1 Formatting
@@ -292,6 +292,9 @@ nasdaq_psxequities_matchview_asciiitch_v1_1.message_count = {}
 -- Size: Message Count
 nasdaq_psxequities_matchview_asciiitch_v1_1.message_count.size = 2
 
+-- Parse: Message Count
+nasdaq_psxequities_matchview_asciiitch_v1_1.message_count.parse = TvbRange.le_uint
+
 -- Display: Message Count
 nasdaq_psxequities_matchview_asciiitch_v1_1.message_count.display = function(value)
   return "Message Count: "..value
@@ -301,7 +304,7 @@ end
 nasdaq_psxequities_matchview_asciiitch_v1_1.message_count.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_matchview_asciiitch_v1_1.message_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nasdaq_psxequities_matchview_asciiitch_v1_1.message_count.parse(range)
   local display = nasdaq_psxequities_matchview_asciiitch_v1_1.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_matchview_asciiitch_v1_1.fields.message_count, range, value, display)
@@ -315,6 +318,9 @@ nasdaq_psxequities_matchview_asciiitch_v1_1.message_length = {}
 -- Size: Message Length
 nasdaq_psxequities_matchview_asciiitch_v1_1.message_length.size = 2
 
+-- Parse: Message Length
+nasdaq_psxequities_matchview_asciiitch_v1_1.message_length.parse = TvbRange.le_uint
+
 -- Display: Message Length
 nasdaq_psxequities_matchview_asciiitch_v1_1.message_length.display = function(value)
   return "Message Length: "..value
@@ -324,7 +330,7 @@ end
 nasdaq_psxequities_matchview_asciiitch_v1_1.message_length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_matchview_asciiitch_v1_1.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nasdaq_psxequities_matchview_asciiitch_v1_1.message_length.parse(range)
   local display = nasdaq_psxequities_matchview_asciiitch_v1_1.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_matchview_asciiitch_v1_1.fields.message_length, range, value, display)
@@ -337,6 +343,9 @@ nasdaq_psxequities_matchview_asciiitch_v1_1.message_type = {}
 
 -- Size: Message Type
 nasdaq_psxequities_matchview_asciiitch_v1_1.message_type.size = 1
+
+-- Parse: Message Type
+nasdaq_psxequities_matchview_asciiitch_v1_1.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 nasdaq_psxequities_matchview_asciiitch_v1_1.message_type.labels = {
@@ -351,7 +360,7 @@ end
 nasdaq_psxequities_matchview_asciiitch_v1_1.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_matchview_asciiitch_v1_1.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_psxequities_matchview_asciiitch_v1_1.message_type.parse(range)
   local display = nasdaq_psxequities_matchview_asciiitch_v1_1.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_matchview_asciiitch_v1_1.fields.message_type, range, value, display)
@@ -365,6 +374,9 @@ nasdaq_psxequities_matchview_asciiitch_v1_1.sequence_number = {}
 -- Size: Sequence Number
 nasdaq_psxequities_matchview_asciiitch_v1_1.sequence_number.size = 4
 
+-- Parse: Sequence Number
+nasdaq_psxequities_matchview_asciiitch_v1_1.sequence_number.parse = TvbRange.le_uint
+
 -- Display: Sequence Number
 nasdaq_psxequities_matchview_asciiitch_v1_1.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -374,7 +386,7 @@ end
 nasdaq_psxequities_matchview_asciiitch_v1_1.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_psxequities_matchview_asciiitch_v1_1.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nasdaq_psxequities_matchview_asciiitch_v1_1.sequence_number.parse(range)
   local display = nasdaq_psxequities_matchview_asciiitch_v1_1.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_psxequities_matchview_asciiitch_v1_1.fields.sequence_number, range, value, display)

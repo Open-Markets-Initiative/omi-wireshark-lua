@@ -210,7 +210,7 @@ omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.scaled_trade_price = ProtoFiel
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number = ProtoExpert.new("omi.box.boxoptions.solamulticast.hsvf.v2.2.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_box_boxoptions_solamulticast_hsvf_v2_2.experts.not_a_number = ProtoExpert.new("box.boxoptions.solamulticast.hsvf.v2.2.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Box BoxOptions SolaMulticast Hsvf 2.2 Formatting
@@ -340,6 +340,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.ask_price_fraction_indicator = {}
 -- Size: Ask Price Fraction Indicator
 box_boxoptions_solamulticast_hsvf_v2_2.ask_price_fraction_indicator.size = 1
 
+-- Parse: Ask Price Fraction Indicator
+box_boxoptions_solamulticast_hsvf_v2_2.ask_price_fraction_indicator.parse = TvbRange.string
+
 -- Display: Ask Price Fraction Indicator
 box_boxoptions_solamulticast_hsvf_v2_2.ask_price_fraction_indicator.labels = {
   ["0"] = "Ask Price Fraction Indicator: Whole (0)",
@@ -369,7 +372,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.ask_price_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.ask_price_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.ask_price_fraction_indicator.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.ask_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.ask_price_fraction_indicator, range, value, display)
@@ -421,6 +424,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.ask_price_sign = {}
 -- Size: Ask Price Sign
 box_boxoptions_solamulticast_hsvf_v2_2.ask_price_sign.size = 1
 
+-- Parse: Ask Price Sign
+box_boxoptions_solamulticast_hsvf_v2_2.ask_price_sign.parse = TvbRange.string
+
 -- Display: Ask Price Sign
 box_boxoptions_solamulticast_hsvf_v2_2.ask_price_sign.labels = {
   ["+"] = "Ask Price Sign: Positive (+)",
@@ -435,7 +441,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.ask_price_sign.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.ask_price_sign.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.ask_price_sign.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.ask_price_sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.ask_price_sign, range, value, display)
@@ -492,6 +498,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.auction_type = {}
 -- Size: Auction Type
 box_boxoptions_solamulticast_hsvf_v2_2.auction_type.size = 1
 
+-- Parse: Auction Type
+box_boxoptions_solamulticast_hsvf_v2_2.auction_type.parse = TvbRange.string
+
 -- Display: Auction Type
 box_boxoptions_solamulticast_hsvf_v2_2.auction_type.labels = {
   ["G"] = "Auction Type: Regular Pip (G)",
@@ -508,7 +517,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.auction_type.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.auction_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.auction_type.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.auction_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.auction_type, range, value, display)
@@ -560,6 +569,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.bid_price_fraction_indicator = {}
 -- Size: Bid Price Fraction Indicator
 box_boxoptions_solamulticast_hsvf_v2_2.bid_price_fraction_indicator.size = 1
 
+-- Parse: Bid Price Fraction Indicator
+box_boxoptions_solamulticast_hsvf_v2_2.bid_price_fraction_indicator.parse = TvbRange.string
+
 -- Display: Bid Price Fraction Indicator
 box_boxoptions_solamulticast_hsvf_v2_2.bid_price_fraction_indicator.labels = {
   ["0"] = "Bid Price Fraction Indicator: Whole (0)",
@@ -589,7 +601,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.bid_price_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.bid_price_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.bid_price_fraction_indicator.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.bid_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.bid_price_fraction_indicator, range, value, display)
@@ -641,6 +653,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.bid_price_sign = {}
 -- Size: Bid Price Sign
 box_boxoptions_solamulticast_hsvf_v2_2.bid_price_sign.size = 1
 
+-- Parse: Bid Price Sign
+box_boxoptions_solamulticast_hsvf_v2_2.bid_price_sign.parse = TvbRange.string
+
 -- Display: Bid Price Sign
 box_boxoptions_solamulticast_hsvf_v2_2.bid_price_sign.display = function(value)
   return "Bid Price Sign: "..value
@@ -650,7 +665,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.bid_price_sign.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.bid_price_sign.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.bid_price_sign.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.bid_price_sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.bid_price_sign, range, value, display)
@@ -707,6 +722,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.cmta = {}
 -- Size: Cmta
 box_boxoptions_solamulticast_hsvf_v2_2.cmta.size = 4
 
+-- Parse: Cmta
+box_boxoptions_solamulticast_hsvf_v2_2.cmta.parse = TvbRange.string
+
 -- Display: Cmta
 box_boxoptions_solamulticast_hsvf_v2_2.cmta.display = function(value)
   return "Cmta: "..value
@@ -716,7 +734,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.cmta.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.cmta.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.cmta.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.cmta.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.cmta, range, value, display)
@@ -729,6 +747,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.complex_order_instrument_allow_implied = 
 
 -- Size: Complex Order Instrument Allow Implied
 box_boxoptions_solamulticast_hsvf_v2_2.complex_order_instrument_allow_implied.size = 1
+
+-- Parse: Complex Order Instrument Allow Implied
+box_boxoptions_solamulticast_hsvf_v2_2.complex_order_instrument_allow_implied.parse = TvbRange.string
 
 -- Display: Complex Order Instrument Allow Implied
 box_boxoptions_solamulticast_hsvf_v2_2.complex_order_instrument_allow_implied.labels = {
@@ -745,7 +766,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.complex_order_instrument_allow_implied.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.complex_order_instrument_allow_implied.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.complex_order_instrument_allow_implied.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.complex_order_instrument_allow_implied.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.complex_order_instrument_allow_implied, range, value, display)
@@ -825,6 +846,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.delivery_month = {}
 -- Size: Delivery Month
 box_boxoptions_solamulticast_hsvf_v2_2.delivery_month.size = 1
 
+-- Parse: Delivery Month
+box_boxoptions_solamulticast_hsvf_v2_2.delivery_month.parse = TvbRange.string
+
 -- Display: Delivery Month
 box_boxoptions_solamulticast_hsvf_v2_2.delivery_month.labels = {
   ["M"] = "Delivery Month: January Put (M)",
@@ -848,7 +872,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.delivery_month.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.delivery_month.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.delivery_month.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.delivery_month.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.delivery_month, range, value, display)
@@ -861,6 +885,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.end_of_the_exposition = {}
 
 -- Size: End Of The Exposition
 box_boxoptions_solamulticast_hsvf_v2_2.end_of_the_exposition.size = 8
+
+-- Parse: End Of The Exposition
+box_boxoptions_solamulticast_hsvf_v2_2.end_of_the_exposition.parse = TvbRange.string
 
 -- Display: End Of The Exposition
 box_boxoptions_solamulticast_hsvf_v2_2.end_of_the_exposition.display = function(value)
@@ -875,7 +902,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.end_of_the_exposition.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.end_of_the_exposition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.end_of_the_exposition.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.end_of_the_exposition.display(value, buffer, offset, packet, parent)
 
   -- Blank digits hold no value
@@ -894,6 +921,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.exchange_id = {}
 -- Size: Exchange Id
 box_boxoptions_solamulticast_hsvf_v2_2.exchange_id.size = 1
 
+-- Parse: Exchange Id
+box_boxoptions_solamulticast_hsvf_v2_2.exchange_id.parse = TvbRange.string
+
 -- Display: Exchange Id
 box_boxoptions_solamulticast_hsvf_v2_2.exchange_id.display = function(value)
   return "Exchange Id: "..value
@@ -903,7 +933,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.exchange_id.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.exchange_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.exchange_id.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.exchange_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.exchange_id, range, value, display)
@@ -955,6 +985,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.expiry_month_code = {}
 -- Size: Expiry Month Code
 box_boxoptions_solamulticast_hsvf_v2_2.expiry_month_code.size = 1
 
+-- Parse: Expiry Month Code
+box_boxoptions_solamulticast_hsvf_v2_2.expiry_month_code.parse = TvbRange.string
+
 -- Display: Expiry Month Code
 box_boxoptions_solamulticast_hsvf_v2_2.expiry_month_code.labels = {
   ["M"] = "Expiry Month Code: January Put (M)",
@@ -978,7 +1011,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.expiry_month_code.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.expiry_month_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.expiry_month_code.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.expiry_month_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.expiry_month_code, range, value, display)
@@ -1030,6 +1063,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.filler_1 = {}
 -- Size: Filler 1
 box_boxoptions_solamulticast_hsvf_v2_2.filler_1.size = 1
 
+-- Parse: Filler 1
+box_boxoptions_solamulticast_hsvf_v2_2.filler_1.parse = TvbRange.bytes
+
 -- Display: Filler 1
 box_boxoptions_solamulticast_hsvf_v2_2.filler_1.display = function(value)
   return "Filler 1: "..value
@@ -1039,7 +1075,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.filler_1.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.filler_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.filler_1.parse(range):tohex(false, " ")
   local display = box_boxoptions_solamulticast_hsvf_v2_2.filler_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.filler_1, range, range:raw(), display)
@@ -1053,6 +1089,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.filler_2 = {}
 -- Size: Filler 2
 box_boxoptions_solamulticast_hsvf_v2_2.filler_2.size = 2
 
+-- Parse: Filler 2
+box_boxoptions_solamulticast_hsvf_v2_2.filler_2.parse = TvbRange.bytes
+
 -- Display: Filler 2
 box_boxoptions_solamulticast_hsvf_v2_2.filler_2.display = function(value)
   return "Filler 2: "..value
@@ -1062,7 +1101,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.filler_2.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.filler_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.filler_2.parse(range):tohex(false, " ")
   local display = box_boxoptions_solamulticast_hsvf_v2_2.filler_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.filler_2, range, range:raw(), display)
@@ -1076,6 +1115,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.filler_4 = {}
 -- Size: Filler 4
 box_boxoptions_solamulticast_hsvf_v2_2.filler_4.size = 4
 
+-- Parse: Filler 4
+box_boxoptions_solamulticast_hsvf_v2_2.filler_4.parse = TvbRange.bytes
+
 -- Display: Filler 4
 box_boxoptions_solamulticast_hsvf_v2_2.filler_4.display = function(value)
   return "Filler 4: "..value
@@ -1085,7 +1127,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.filler_4.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.filler_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.filler_4.parse(range):tohex(false, " ")
   local display = box_boxoptions_solamulticast_hsvf_v2_2.filler_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.filler_4, range, range:raw(), display)
@@ -1099,6 +1141,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.filler_5 = {}
 -- Size: Filler 5
 box_boxoptions_solamulticast_hsvf_v2_2.filler_5.size = 5
 
+-- Parse: Filler 5
+box_boxoptions_solamulticast_hsvf_v2_2.filler_5.parse = TvbRange.bytes
+
 -- Display: Filler 5
 box_boxoptions_solamulticast_hsvf_v2_2.filler_5.display = function(value)
   return "Filler 5: "..value
@@ -1108,7 +1153,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.filler_5.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.filler_5.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.filler_5.parse(range):tohex(false, " ")
   local display = box_boxoptions_solamulticast_hsvf_v2_2.filler_5.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.filler_5, range, range:raw(), display)
@@ -1122,6 +1167,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.filler_6 = {}
 -- Size: Filler 6
 box_boxoptions_solamulticast_hsvf_v2_2.filler_6.size = 6
 
+-- Parse: Filler 6
+box_boxoptions_solamulticast_hsvf_v2_2.filler_6.parse = TvbRange.bytes
+
 -- Display: Filler 6
 box_boxoptions_solamulticast_hsvf_v2_2.filler_6.display = function(value)
   return "Filler 6: "..value
@@ -1131,7 +1179,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.filler_6.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.filler_6.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.filler_6.parse(range):tohex(false, " ")
   local display = box_boxoptions_solamulticast_hsvf_v2_2.filler_6.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.filler_6, range, range:raw(), display)
@@ -1145,6 +1193,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.filler_7 = {}
 -- Size: Filler 7
 box_boxoptions_solamulticast_hsvf_v2_2.filler_7.size = 7
 
+-- Parse: Filler 7
+box_boxoptions_solamulticast_hsvf_v2_2.filler_7.parse = TvbRange.bytes
+
 -- Display: Filler 7
 box_boxoptions_solamulticast_hsvf_v2_2.filler_7.display = function(value)
   return "Filler 7: "..value
@@ -1154,7 +1205,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.filler_7.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.filler_7.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.filler_7.parse(range):tohex(false, " ")
   local display = box_boxoptions_solamulticast_hsvf_v2_2.filler_7.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.filler_7, range, range:raw(), display)
@@ -1168,6 +1219,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.filler_8 = {}
 -- Size: Filler 8
 box_boxoptions_solamulticast_hsvf_v2_2.filler_8.size = 8
 
+-- Parse: Filler 8
+box_boxoptions_solamulticast_hsvf_v2_2.filler_8.parse = TvbRange.bytes
+
 -- Display: Filler 8
 box_boxoptions_solamulticast_hsvf_v2_2.filler_8.display = function(value)
   return "Filler 8: "..value
@@ -1177,7 +1231,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.filler_8.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.filler_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.filler_8.parse(range):tohex(false, " ")
   local display = box_boxoptions_solamulticast_hsvf_v2_2.filler_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.filler_8, range, range:raw(), display)
@@ -1191,6 +1245,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.firm_id = {}
 -- Size: Firm Id
 box_boxoptions_solamulticast_hsvf_v2_2.firm_id.size = 4
 
+-- Parse: Firm Id
+box_boxoptions_solamulticast_hsvf_v2_2.firm_id.parse = TvbRange.string
+
 -- Display: Firm Id
 box_boxoptions_solamulticast_hsvf_v2_2.firm_id.display = function(value)
   return "Firm Id: "..value
@@ -1200,7 +1257,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.firm_id.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.firm_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.firm_id.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.firm_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.firm_id, range, value, display)
@@ -1214,6 +1271,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.group = {}
 -- Size: Group
 box_boxoptions_solamulticast_hsvf_v2_2.group.size = 2
 
+-- Parse: Group
+box_boxoptions_solamulticast_hsvf_v2_2.group.parse = TvbRange.string
+
 -- Display: Group
 box_boxoptions_solamulticast_hsvf_v2_2.group.display = function(value)
   return "Group: "..value
@@ -1223,7 +1283,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.group.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.group.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.group.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.group, range, value, display)
@@ -1237,6 +1297,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.group_instrument = {}
 -- Size: Group Instrument
 box_boxoptions_solamulticast_hsvf_v2_2.group_instrument.size = 2
 
+-- Parse: Group Instrument
+box_boxoptions_solamulticast_hsvf_v2_2.group_instrument.parse = TvbRange.string
+
 -- Display: Group Instrument
 box_boxoptions_solamulticast_hsvf_v2_2.group_instrument.display = function(value)
   return "Group Instrument: "..value
@@ -1246,7 +1309,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.group_instrument.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.group_instrument.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.group_instrument.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.group_instrument.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.group_instrument, range, value, display)
@@ -1260,6 +1323,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.group_of_the_complex_order_instrument = {
 -- Size: Group Of The Complex Order Instrument
 box_boxoptions_solamulticast_hsvf_v2_2.group_of_the_complex_order_instrument.size = 2
 
+-- Parse: Group Of The Complex Order Instrument
+box_boxoptions_solamulticast_hsvf_v2_2.group_of_the_complex_order_instrument.parse = TvbRange.string
+
 -- Display: Group Of The Complex Order Instrument
 box_boxoptions_solamulticast_hsvf_v2_2.group_of_the_complex_order_instrument.display = function(value)
   return "Group Of The Complex Order Instrument: "..value
@@ -1269,7 +1335,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.group_of_the_complex_order_instrument.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.group_of_the_complex_order_instrument.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.group_of_the_complex_order_instrument.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.group_of_the_complex_order_instrument.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.group_of_the_complex_order_instrument, range, value, display)
@@ -1282,6 +1348,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.group_status = {}
 
 -- Size: Group Status
 box_boxoptions_solamulticast_hsvf_v2_2.group_status.size = 1
+
+-- Parse: Group Status
+box_boxoptions_solamulticast_hsvf_v2_2.group_status.parse = TvbRange.string
 
 -- Display: Group Status
 box_boxoptions_solamulticast_hsvf_v2_2.group_status.labels = {
@@ -1302,7 +1371,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.group_status.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.group_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.group_status.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.group_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.group_status, range, value, display)
@@ -1354,6 +1423,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.high_price_fraction_indicator = {}
 -- Size: High Price Fraction Indicator
 box_boxoptions_solamulticast_hsvf_v2_2.high_price_fraction_indicator.size = 1
 
+-- Parse: High Price Fraction Indicator
+box_boxoptions_solamulticast_hsvf_v2_2.high_price_fraction_indicator.parse = TvbRange.string
+
 -- Display: High Price Fraction Indicator
 box_boxoptions_solamulticast_hsvf_v2_2.high_price_fraction_indicator.labels = {
   ["0"] = "High Price Fraction Indicator: Whole (0)",
@@ -1383,7 +1455,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.high_price_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.high_price_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.high_price_fraction_indicator.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.high_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.high_price_fraction_indicator, range, value, display)
@@ -1396,6 +1468,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.high_price_sign = {}
 
 -- Size: High Price Sign
 box_boxoptions_solamulticast_hsvf_v2_2.high_price_sign.size = 1
+
+-- Parse: High Price Sign
+box_boxoptions_solamulticast_hsvf_v2_2.high_price_sign.parse = TvbRange.string
 
 -- Display: High Price Sign
 box_boxoptions_solamulticast_hsvf_v2_2.high_price_sign.labels = {
@@ -1411,7 +1486,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.high_price_sign.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.high_price_sign.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.high_price_sign.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.high_price_sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.high_price_sign, range, value, display)
@@ -1424,6 +1499,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.improvement_order_side = {}
 
 -- Size: Improvement Order Side
 box_boxoptions_solamulticast_hsvf_v2_2.improvement_order_side.size = 1
+
+-- Parse: Improvement Order Side
+box_boxoptions_solamulticast_hsvf_v2_2.improvement_order_side.parse = TvbRange.string
 
 -- Display: Improvement Order Side
 box_boxoptions_solamulticast_hsvf_v2_2.improvement_order_side.display = function(value)
@@ -1444,7 +1522,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.improvement_order_side.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.improvement_order_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.improvement_order_side.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.improvement_order_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.improvement_order_side, range, value, display)
@@ -1457,6 +1535,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.improvement_phase_expiry_time = {}
 
 -- Size: Improvement Phase Expiry Time
 box_boxoptions_solamulticast_hsvf_v2_2.improvement_phase_expiry_time.size = 8
+
+-- Parse: Improvement Phase Expiry Time
+box_boxoptions_solamulticast_hsvf_v2_2.improvement_phase_expiry_time.parse = TvbRange.string
 
 -- Display: Improvement Phase Expiry Time
 box_boxoptions_solamulticast_hsvf_v2_2.improvement_phase_expiry_time.display = function(value)
@@ -1471,7 +1552,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.improvement_phase_expiry_time.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.improvement_phase_expiry_time.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.improvement_phase_expiry_time.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.improvement_phase_expiry_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.improvement_phase_expiry_time, range, value, display)
@@ -1561,6 +1642,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.initial_order_price_fraction_indicator = 
 -- Size: Initial Order Price Fraction Indicator
 box_boxoptions_solamulticast_hsvf_v2_2.initial_order_price_fraction_indicator.size = 1
 
+-- Parse: Initial Order Price Fraction Indicator
+box_boxoptions_solamulticast_hsvf_v2_2.initial_order_price_fraction_indicator.parse = TvbRange.string
+
 -- Display: Initial Order Price Fraction Indicator
 box_boxoptions_solamulticast_hsvf_v2_2.initial_order_price_fraction_indicator.labels = {
   ["0"] = "Initial Order Price Fraction Indicator: Whole (0)",
@@ -1590,7 +1674,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.initial_order_price_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.initial_order_price_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.initial_order_price_fraction_indicator.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.initial_order_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.initial_order_price_fraction_indicator, range, value, display)
@@ -1603,6 +1687,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.initial_order_price_sign = {}
 
 -- Size: Initial Order Price Sign
 box_boxoptions_solamulticast_hsvf_v2_2.initial_order_price_sign.size = 1
+
+-- Parse: Initial Order Price Sign
+box_boxoptions_solamulticast_hsvf_v2_2.initial_order_price_sign.parse = TvbRange.string
 
 -- Display: Initial Order Price Sign
 box_boxoptions_solamulticast_hsvf_v2_2.initial_order_price_sign.labels = {
@@ -1618,7 +1705,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.initial_order_price_sign.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.initial_order_price_sign.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.initial_order_price_sign.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.initial_order_price_sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.initial_order_price_sign, range, value, display)
@@ -1632,6 +1719,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.initial_order_quantity = {}
 -- Size: Initial Order Quantity
 box_boxoptions_solamulticast_hsvf_v2_2.initial_order_quantity.size = 8
 
+-- Parse: Initial Order Quantity
+box_boxoptions_solamulticast_hsvf_v2_2.initial_order_quantity.parse = TvbRange.string
+
 -- Display: Initial Order Quantity
 box_boxoptions_solamulticast_hsvf_v2_2.initial_order_quantity.display = function(value)
   return "Initial Order Quantity: "..value
@@ -1641,7 +1731,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.initial_order_quantity.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.initial_order_quantity.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.initial_order_quantity.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.initial_order_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.initial_order_quantity, range, value, display)
@@ -1654,6 +1744,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.initial_order_side = {}
 
 -- Size: Initial Order Side
 box_boxoptions_solamulticast_hsvf_v2_2.initial_order_side.size = 1
+
+-- Parse: Initial Order Side
+box_boxoptions_solamulticast_hsvf_v2_2.initial_order_side.parse = TvbRange.string
 
 -- Display: Initial Order Side
 box_boxoptions_solamulticast_hsvf_v2_2.initial_order_side.labels = {
@@ -1669,7 +1762,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.initial_order_side.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.initial_order_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.initial_order_side.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.initial_order_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.initial_order_side, range, value, display)
@@ -1683,6 +1776,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.instrument = {}
 -- Size: Instrument
 box_boxoptions_solamulticast_hsvf_v2_2.instrument.size = 4
 
+-- Parse: Instrument
+box_boxoptions_solamulticast_hsvf_v2_2.instrument.parse = TvbRange.string
+
 -- Display: Instrument
 box_boxoptions_solamulticast_hsvf_v2_2.instrument.display = function(value)
   return "Instrument: "..value
@@ -1692,7 +1788,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.instrument.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.instrument.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.instrument.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.instrument.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.instrument, range, value, display)
@@ -1729,6 +1825,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.instrument_status_marker = {}
 -- Size: Instrument Status Marker
 box_boxoptions_solamulticast_hsvf_v2_2.instrument_status_marker.size = 1
 
+-- Parse: Instrument Status Marker
+box_boxoptions_solamulticast_hsvf_v2_2.instrument_status_marker.parse = TvbRange.string
+
 -- Display: Instrument Status Marker
 box_boxoptions_solamulticast_hsvf_v2_2.instrument_status_marker.labels = {
   ["Y"] = "Instrument Status Marker: Preopening Phase (Y)",
@@ -1750,7 +1849,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.instrument_status_marker.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.instrument_status_marker.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.instrument_status_marker.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.instrument_status_marker.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.instrument_status_marker, range, value, display)
@@ -1802,6 +1901,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.last_price_fraction_indicator = {}
 -- Size: Last Price Fraction Indicator
 box_boxoptions_solamulticast_hsvf_v2_2.last_price_fraction_indicator.size = 1
 
+-- Parse: Last Price Fraction Indicator
+box_boxoptions_solamulticast_hsvf_v2_2.last_price_fraction_indicator.parse = TvbRange.string
+
 -- Display: Last Price Fraction Indicator
 box_boxoptions_solamulticast_hsvf_v2_2.last_price_fraction_indicator.labels = {
   ["0"] = "Last Price Fraction Indicator: Whole (0)",
@@ -1831,7 +1933,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.last_price_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.last_price_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.last_price_fraction_indicator.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.last_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.last_price_fraction_indicator, range, value, display)
@@ -1845,6 +1947,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.last_price_sign = {}
 -- Size: Last Price Sign
 box_boxoptions_solamulticast_hsvf_v2_2.last_price_sign.size = 1
 
+-- Parse: Last Price Sign
+box_boxoptions_solamulticast_hsvf_v2_2.last_price_sign.parse = TvbRange.string
+
 -- Display: Last Price Sign
 box_boxoptions_solamulticast_hsvf_v2_2.last_price_sign.display = function(value)
   return "Last Price Sign: "..value
@@ -1854,7 +1959,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.last_price_sign.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.last_price_sign.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.last_price_sign.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.last_price_sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.last_price_sign, range, value, display)
@@ -1906,6 +2011,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.leg_ratio_sign = {}
 -- Size: Leg Ratio Sign
 box_boxoptions_solamulticast_hsvf_v2_2.leg_ratio_sign.size = 1
 
+-- Parse: Leg Ratio Sign
+box_boxoptions_solamulticast_hsvf_v2_2.leg_ratio_sign.parse = TvbRange.string
+
 -- Display: Leg Ratio Sign
 box_boxoptions_solamulticast_hsvf_v2_2.leg_ratio_sign.labels = {
   ["+"] = "Leg Ratio Sign: Positive (+)",
@@ -1920,7 +2028,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.leg_ratio_sign.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.leg_ratio_sign.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.leg_ratio_sign.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.leg_ratio_sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.leg_ratio_sign, range, value, display)
@@ -1957,6 +2065,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.level_of_market_depth = {}
 -- Size: Level Of Market Depth
 box_boxoptions_solamulticast_hsvf_v2_2.level_of_market_depth.size = 1
 
+-- Parse: Level Of Market Depth
+box_boxoptions_solamulticast_hsvf_v2_2.level_of_market_depth.parse = TvbRange.string
+
 -- Display: Level Of Market Depth
 box_boxoptions_solamulticast_hsvf_v2_2.level_of_market_depth.labels = {
   ["1"] = "Level Of Market Depth: Level 1 (1)",
@@ -1977,7 +2088,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.level_of_market_depth.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.level_of_market_depth.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.level_of_market_depth.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.level_of_market_depth.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.level_of_market_depth, range, value, display)
@@ -2029,6 +2140,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.limit_entered_for_an_order_sign = {}
 -- Size: Limit Entered For An Order Sign
 box_boxoptions_solamulticast_hsvf_v2_2.limit_entered_for_an_order_sign.size = 1
 
+-- Parse: Limit Entered For An Order Sign
+box_boxoptions_solamulticast_hsvf_v2_2.limit_entered_for_an_order_sign.parse = TvbRange.string
+
 -- Display: Limit Entered For An Order Sign
 box_boxoptions_solamulticast_hsvf_v2_2.limit_entered_for_an_order_sign.labels = {
   ["+"] = "Limit Entered For An Order Sign: Positive (+)",
@@ -2043,7 +2157,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.limit_entered_for_an_order_sign.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.limit_entered_for_an_order_sign.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.limit_entered_for_an_order_sign.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.limit_entered_for_an_order_sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.limit_entered_for_an_order_sign, range, value, display)
@@ -2056,6 +2170,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.limit_fraction_indicator = {}
 
 -- Size: Limit Fraction Indicator
 box_boxoptions_solamulticast_hsvf_v2_2.limit_fraction_indicator.size = 1
+
+-- Parse: Limit Fraction Indicator
+box_boxoptions_solamulticast_hsvf_v2_2.limit_fraction_indicator.parse = TvbRange.string
 
 -- Display: Limit Fraction Indicator
 box_boxoptions_solamulticast_hsvf_v2_2.limit_fraction_indicator.labels = {
@@ -2086,7 +2203,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.limit_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.limit_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.limit_fraction_indicator.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.limit_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.limit_fraction_indicator, range, value, display)
@@ -2138,6 +2255,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.low_price_fraction_indicator = {}
 -- Size: Low Price Fraction Indicator
 box_boxoptions_solamulticast_hsvf_v2_2.low_price_fraction_indicator.size = 1
 
+-- Parse: Low Price Fraction Indicator
+box_boxoptions_solamulticast_hsvf_v2_2.low_price_fraction_indicator.parse = TvbRange.string
+
 -- Display: Low Price Fraction Indicator
 box_boxoptions_solamulticast_hsvf_v2_2.low_price_fraction_indicator.labels = {
   ["0"] = "Low Price Fraction Indicator: Whole (0)",
@@ -2167,7 +2287,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.low_price_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.low_price_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.low_price_fraction_indicator.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.low_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.low_price_fraction_indicator, range, value, display)
@@ -2180,6 +2300,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.low_price_sign = {}
 
 -- Size: Low Price Sign
 box_boxoptions_solamulticast_hsvf_v2_2.low_price_sign.size = 1
+
+-- Parse: Low Price Sign
+box_boxoptions_solamulticast_hsvf_v2_2.low_price_sign.parse = TvbRange.string
 
 -- Display: Low Price Sign
 box_boxoptions_solamulticast_hsvf_v2_2.low_price_sign.labels = {
@@ -2195,7 +2318,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.low_price_sign.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.low_price_sign.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.low_price_sign.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.low_price_sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.low_price_sign, range, value, display)
@@ -2285,6 +2408,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.max_threshold_price_fraction_indicator = 
 -- Size: Max Threshold Price Fraction Indicator
 box_boxoptions_solamulticast_hsvf_v2_2.max_threshold_price_fraction_indicator.size = 1
 
+-- Parse: Max Threshold Price Fraction Indicator
+box_boxoptions_solamulticast_hsvf_v2_2.max_threshold_price_fraction_indicator.parse = TvbRange.string
+
 -- Display: Max Threshold Price Fraction Indicator
 box_boxoptions_solamulticast_hsvf_v2_2.max_threshold_price_fraction_indicator.labels = {
   ["0"] = "Max Threshold Price Fraction Indicator: Whole (0)",
@@ -2314,7 +2440,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.max_threshold_price_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.max_threshold_price_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.max_threshold_price_fraction_indicator.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.max_threshold_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.max_threshold_price_fraction_indicator, range, value, display)
@@ -2327,6 +2453,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.max_threshold_price_sign = {}
 
 -- Size: Max Threshold Price Sign
 box_boxoptions_solamulticast_hsvf_v2_2.max_threshold_price_sign.size = 1
+
+-- Parse: Max Threshold Price Sign
+box_boxoptions_solamulticast_hsvf_v2_2.max_threshold_price_sign.parse = TvbRange.string
 
 -- Display: Max Threshold Price Sign
 box_boxoptions_solamulticast_hsvf_v2_2.max_threshold_price_sign.labels = {
@@ -2342,7 +2471,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.max_threshold_price_sign.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.max_threshold_price_sign.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.max_threshold_price_sign.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.max_threshold_price_sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.max_threshold_price_sign, range, value, display)
@@ -2432,6 +2561,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.maximum_threshold_price_fraction_indicato
 -- Size: Maximum Threshold Price Fraction Indicator
 box_boxoptions_solamulticast_hsvf_v2_2.maximum_threshold_price_fraction_indicator.size = 1
 
+-- Parse: Maximum Threshold Price Fraction Indicator
+box_boxoptions_solamulticast_hsvf_v2_2.maximum_threshold_price_fraction_indicator.parse = TvbRange.string
+
 -- Display: Maximum Threshold Price Fraction Indicator
 box_boxoptions_solamulticast_hsvf_v2_2.maximum_threshold_price_fraction_indicator.labels = {
   ["0"] = "Maximum Threshold Price Fraction Indicator: Whole (0)",
@@ -2461,7 +2593,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.maximum_threshold_price_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.maximum_threshold_price_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.maximum_threshold_price_fraction_indicator.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.maximum_threshold_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.maximum_threshold_price_fraction_indicator, range, value, display)
@@ -2605,6 +2737,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.min_threshold_price_fraction_indicator = 
 -- Size: Min Threshold Price Fraction Indicator
 box_boxoptions_solamulticast_hsvf_v2_2.min_threshold_price_fraction_indicator.size = 1
 
+-- Parse: Min Threshold Price Fraction Indicator
+box_boxoptions_solamulticast_hsvf_v2_2.min_threshold_price_fraction_indicator.parse = TvbRange.string
+
 -- Display: Min Threshold Price Fraction Indicator
 box_boxoptions_solamulticast_hsvf_v2_2.min_threshold_price_fraction_indicator.labels = {
   ["0"] = "Min Threshold Price Fraction Indicator: Whole (0)",
@@ -2634,7 +2769,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.min_threshold_price_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.min_threshold_price_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.min_threshold_price_fraction_indicator.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.min_threshold_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.min_threshold_price_fraction_indicator, range, value, display)
@@ -2647,6 +2782,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.min_threshold_price_sign = {}
 
 -- Size: Min Threshold Price Sign
 box_boxoptions_solamulticast_hsvf_v2_2.min_threshold_price_sign.size = 1
+
+-- Parse: Min Threshold Price Sign
+box_boxoptions_solamulticast_hsvf_v2_2.min_threshold_price_sign.parse = TvbRange.string
 
 -- Display: Min Threshold Price Sign
 box_boxoptions_solamulticast_hsvf_v2_2.min_threshold_price_sign.labels = {
@@ -2662,7 +2800,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.min_threshold_price_sign.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.min_threshold_price_sign.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.min_threshold_price_sign.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.min_threshold_price_sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.min_threshold_price_sign, range, value, display)
@@ -2790,6 +2928,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.minimum_threshold_price_fraction_indicato
 -- Size: Minimum Threshold Price Fraction Indicator
 box_boxoptions_solamulticast_hsvf_v2_2.minimum_threshold_price_fraction_indicator.size = 1
 
+-- Parse: Minimum Threshold Price Fraction Indicator
+box_boxoptions_solamulticast_hsvf_v2_2.minimum_threshold_price_fraction_indicator.parse = TvbRange.string
+
 -- Display: Minimum Threshold Price Fraction Indicator
 box_boxoptions_solamulticast_hsvf_v2_2.minimum_threshold_price_fraction_indicator.labels = {
   ["0"] = "Minimum Threshold Price Fraction Indicator: Whole (0)",
@@ -2819,7 +2960,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.minimum_threshold_price_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.minimum_threshold_price_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.minimum_threshold_price_fraction_indicator.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.minimum_threshold_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.minimum_threshold_price_fraction_indicator, range, value, display)
@@ -2871,6 +3012,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.net_change_fraction_indicator = {}
 -- Size: Net Change Fraction Indicator
 box_boxoptions_solamulticast_hsvf_v2_2.net_change_fraction_indicator.size = 1
 
+-- Parse: Net Change Fraction Indicator
+box_boxoptions_solamulticast_hsvf_v2_2.net_change_fraction_indicator.parse = TvbRange.string
+
 -- Display: Net Change Fraction Indicator
 box_boxoptions_solamulticast_hsvf_v2_2.net_change_fraction_indicator.labels = {
   ["0"] = "Net Change Fraction Indicator: Whole (0)",
@@ -2900,7 +3044,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.net_change_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.net_change_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.net_change_fraction_indicator.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.net_change_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.net_change_fraction_indicator, range, value, display)
@@ -2913,6 +3057,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.net_change_sign = {}
 
 -- Size: Net Change Sign
 box_boxoptions_solamulticast_hsvf_v2_2.net_change_sign.size = 1
+
+-- Parse: Net Change Sign
+box_boxoptions_solamulticast_hsvf_v2_2.net_change_sign.parse = TvbRange.string
 
 -- Display: Net Change Sign
 box_boxoptions_solamulticast_hsvf_v2_2.net_change_sign.labels = {
@@ -2928,7 +3075,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.net_change_sign.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.net_change_sign.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.net_change_sign.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.net_change_sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.net_change_sign, range, value, display)
@@ -3142,6 +3289,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.open_price_fraction_indicator = {}
 -- Size: Open Price Fraction Indicator
 box_boxoptions_solamulticast_hsvf_v2_2.open_price_fraction_indicator.size = 1
 
+-- Parse: Open Price Fraction Indicator
+box_boxoptions_solamulticast_hsvf_v2_2.open_price_fraction_indicator.parse = TvbRange.string
+
 -- Display: Open Price Fraction Indicator
 box_boxoptions_solamulticast_hsvf_v2_2.open_price_fraction_indicator.labels = {
   ["0"] = "Open Price Fraction Indicator: Whole (0)",
@@ -3171,7 +3321,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.open_price_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.open_price_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.open_price_fraction_indicator.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.open_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.open_price_fraction_indicator, range, value, display)
@@ -3184,6 +3334,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.open_price_sign = {}
 
 -- Size: Open Price Sign
 box_boxoptions_solamulticast_hsvf_v2_2.open_price_sign.size = 1
+
+-- Parse: Open Price Sign
+box_boxoptions_solamulticast_hsvf_v2_2.open_price_sign.parse = TvbRange.string
 
 -- Display: Open Price Sign
 box_boxoptions_solamulticast_hsvf_v2_2.open_price_sign.labels = {
@@ -3199,7 +3352,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.open_price_sign.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.open_price_sign.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.open_price_sign.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.open_price_sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.open_price_sign, range, value, display)
@@ -3213,6 +3366,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.opra_trade_marker = {}
 -- Size: Opra Trade Marker
 box_boxoptions_solamulticast_hsvf_v2_2.opra_trade_marker.size = 1
 
+-- Parse: Opra Trade Marker
+box_boxoptions_solamulticast_hsvf_v2_2.opra_trade_marker.parse = TvbRange.string
+
 -- Display: Opra Trade Marker
 box_boxoptions_solamulticast_hsvf_v2_2.opra_trade_marker.display = function(value)
   return "Opra Trade Marker: "..value
@@ -3222,7 +3378,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.opra_trade_marker.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.opra_trade_marker.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.opra_trade_marker.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.opra_trade_marker.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.opra_trade_marker, range, value, display)
@@ -3235,6 +3391,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.option_type = {}
 
 -- Size: Option Type
 box_boxoptions_solamulticast_hsvf_v2_2.option_type.size = 1
+
+-- Parse: Option Type
+box_boxoptions_solamulticast_hsvf_v2_2.option_type.parse = TvbRange.string
 
 -- Display: Option Type
 box_boxoptions_solamulticast_hsvf_v2_2.option_type.labels = {
@@ -3250,7 +3409,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.option_type.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.option_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.option_type.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.option_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.option_type, range, value, display)
@@ -3340,6 +3499,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.order_side = {}
 -- Size: Order Side
 box_boxoptions_solamulticast_hsvf_v2_2.order_side.size = 1
 
+-- Parse: Order Side
+box_boxoptions_solamulticast_hsvf_v2_2.order_side.parse = TvbRange.string
+
 -- Display: Order Side
 box_boxoptions_solamulticast_hsvf_v2_2.order_side.labels = {
   ["B"] = "Order Side: Buy (B)",
@@ -3354,7 +3516,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.order_side.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.order_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.order_side.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.order_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.order_side, range, value, display)
@@ -3368,6 +3530,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.percentage_assured_to_initial_order = {}
 -- Size: Percentage Assured To Initial Order
 box_boxoptions_solamulticast_hsvf_v2_2.percentage_assured_to_initial_order.size = 8
 
+-- Parse: Percentage Assured To Initial Order
+box_boxoptions_solamulticast_hsvf_v2_2.percentage_assured_to_initial_order.parse = TvbRange.string
+
 -- Display: Percentage Assured To Initial Order
 box_boxoptions_solamulticast_hsvf_v2_2.percentage_assured_to_initial_order.display = function(value)
   return "Percentage Assured To Initial Order: "..value
@@ -3377,7 +3542,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.percentage_assured_to_initial_order.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.percentage_assured_to_initial_order.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.percentage_assured_to_initial_order.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.percentage_assured_to_initial_order.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.percentage_assured_to_initial_order, range, value, display)
@@ -3390,6 +3555,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.price_indicator_marker = {}
 
 -- Size: Price Indicator Marker
 box_boxoptions_solamulticast_hsvf_v2_2.price_indicator_marker.size = 1
+
+-- Parse: Price Indicator Marker
+box_boxoptions_solamulticast_hsvf_v2_2.price_indicator_marker.parse = TvbRange.string
 
 -- Display: Price Indicator Marker
 box_boxoptions_solamulticast_hsvf_v2_2.price_indicator_marker.display = function(value)
@@ -3431,7 +3599,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.price_indicator_marker.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.price_indicator_marker.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.price_indicator_marker.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.price_indicator_marker.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.price_indicator_marker, range, value, display)
@@ -3569,6 +3737,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.reference_price_fraction_indicator = {}
 -- Size: Reference Price Fraction Indicator
 box_boxoptions_solamulticast_hsvf_v2_2.reference_price_fraction_indicator.size = 1
 
+-- Parse: Reference Price Fraction Indicator
+box_boxoptions_solamulticast_hsvf_v2_2.reference_price_fraction_indicator.parse = TvbRange.string
+
 -- Display: Reference Price Fraction Indicator
 box_boxoptions_solamulticast_hsvf_v2_2.reference_price_fraction_indicator.labels = {
   ["0"] = "Reference Price Fraction Indicator: Whole (0)",
@@ -3598,7 +3769,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.reference_price_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.reference_price_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.reference_price_fraction_indicator.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.reference_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.reference_price_fraction_indicator, range, value, display)
@@ -3655,6 +3826,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.reserved = {}
 -- Size: Reserved
 box_boxoptions_solamulticast_hsvf_v2_2.reserved.size = 1
 
+-- Parse: Reserved
+box_boxoptions_solamulticast_hsvf_v2_2.reserved.parse = TvbRange.bytes
+
 -- Display: Reserved
 box_boxoptions_solamulticast_hsvf_v2_2.reserved.display = function(value)
   return "Reserved: "..value
@@ -3664,7 +3838,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.reserved.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.reserved.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.reserved.parse(range):tohex(false, " ")
   local display = box_boxoptions_solamulticast_hsvf_v2_2.reserved.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.reserved, range, range:raw(), display)
@@ -3701,6 +3875,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.scheduled_time = {}
 -- Size: Scheduled Time
 box_boxoptions_solamulticast_hsvf_v2_2.scheduled_time.size = 6
 
+-- Parse: Scheduled Time
+box_boxoptions_solamulticast_hsvf_v2_2.scheduled_time.parse = TvbRange.string
+
 -- Display: Scheduled Time
 box_boxoptions_solamulticast_hsvf_v2_2.scheduled_time.display = function(value)
   if #value < 6 then
@@ -3714,7 +3891,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.scheduled_time.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.scheduled_time.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.scheduled_time.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.scheduled_time.display(value, buffer, offset, packet, parent)
 
   -- Blank digits hold no value
@@ -3771,6 +3948,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.sola_message_end = {}
 -- Size: Sola Message End
 box_boxoptions_solamulticast_hsvf_v2_2.sola_message_end.size = 1
 
+-- Parse: Sola Message End
+box_boxoptions_solamulticast_hsvf_v2_2.sola_message_end.parse = TvbRange.uint
+
 -- Display: Sola Message End
 box_boxoptions_solamulticast_hsvf_v2_2.sola_message_end.display = function(value)
   if value == 3 then
@@ -3784,7 +3964,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.sola_message_end.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.sola_message_end.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.sola_message_end.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.sola_message_end.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.sola_message_end, range, value, display)
@@ -3797,6 +3977,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.sola_message_start = {}
 
 -- Size: Sola Message Start
 box_boxoptions_solamulticast_hsvf_v2_2.sola_message_start.size = 1
+
+-- Parse: Sola Message Start
+box_boxoptions_solamulticast_hsvf_v2_2.sola_message_start.parse = TvbRange.uint
 
 -- Display: Sola Message Start
 box_boxoptions_solamulticast_hsvf_v2_2.sola_message_start.display = function(value)
@@ -3811,7 +3994,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.sola_message_start.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.sola_message_start.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.sola_message_start.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.sola_message_start.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.sola_message_start, range, value, display)
@@ -3863,6 +4046,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.strike_price_currency = {}
 -- Size: Strike Price Currency
 box_boxoptions_solamulticast_hsvf_v2_2.strike_price_currency.size = 3
 
+-- Parse: Strike Price Currency
+box_boxoptions_solamulticast_hsvf_v2_2.strike_price_currency.parse = TvbRange.string
+
 -- Display: Strike Price Currency
 box_boxoptions_solamulticast_hsvf_v2_2.strike_price_currency.labels = {
   ["USD"] = "Strike Price Currency: Us Dollars (USD)",
@@ -3876,7 +4062,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.strike_price_currency.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.strike_price_currency.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.strike_price_currency.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.strike_price_currency.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.strike_price_currency, range, value, display)
@@ -3889,6 +4075,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.strike_price_fraction_indicator = {}
 
 -- Size: Strike Price Fraction Indicator
 box_boxoptions_solamulticast_hsvf_v2_2.strike_price_fraction_indicator.size = 1
+
+-- Parse: Strike Price Fraction Indicator
+box_boxoptions_solamulticast_hsvf_v2_2.strike_price_fraction_indicator.parse = TvbRange.string
 
 -- Display: Strike Price Fraction Indicator
 box_boxoptions_solamulticast_hsvf_v2_2.strike_price_fraction_indicator.labels = {
@@ -3919,7 +4108,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.strike_price_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.strike_price_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.strike_price_fraction_indicator.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.strike_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.strike_price_fraction_indicator, range, value, display)
@@ -3932,6 +4121,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.tick = {}
 
 -- Size: Tick
 box_boxoptions_solamulticast_hsvf_v2_2.tick.size = 1
+
+-- Parse: Tick
+box_boxoptions_solamulticast_hsvf_v2_2.tick.parse = TvbRange.string
 
 -- Display: Tick
 box_boxoptions_solamulticast_hsvf_v2_2.tick.labels = {
@@ -3947,7 +4139,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.tick.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.tick.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.tick.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.tick.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.tick, range, value, display)
@@ -3999,6 +4191,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.tick_increment_fraction_indicator = {}
 -- Size: Tick Increment Fraction Indicator
 box_boxoptions_solamulticast_hsvf_v2_2.tick_increment_fraction_indicator.size = 1
 
+-- Parse: Tick Increment Fraction Indicator
+box_boxoptions_solamulticast_hsvf_v2_2.tick_increment_fraction_indicator.parse = TvbRange.string
+
 -- Display: Tick Increment Fraction Indicator
 box_boxoptions_solamulticast_hsvf_v2_2.tick_increment_fraction_indicator.labels = {
   ["0"] = "Tick Increment Fraction Indicator: Whole (0)",
@@ -4028,7 +4223,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.tick_increment_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.tick_increment_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.tick_increment_fraction_indicator.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.tick_increment_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.tick_increment_fraction_indicator, range, value, display)
@@ -4041,6 +4236,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.time = {}
 
 -- Size: Time
 box_boxoptions_solamulticast_hsvf_v2_2.time.size = 6
+
+-- Parse: Time
+box_boxoptions_solamulticast_hsvf_v2_2.time.parse = TvbRange.string
 
 -- Display: Time
 box_boxoptions_solamulticast_hsvf_v2_2.time.display = function(value)
@@ -4055,7 +4253,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.time.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.time.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.time.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.time.display(value, buffer, offset, packet, parent)
 
   -- Blank digits hold no value
@@ -4074,6 +4272,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.timestamp = {}
 -- Size: Timestamp
 box_boxoptions_solamulticast_hsvf_v2_2.timestamp.size = 6
 
+-- Parse: Timestamp
+box_boxoptions_solamulticast_hsvf_v2_2.timestamp.parse = TvbRange.string
+
 -- Display: Timestamp
 box_boxoptions_solamulticast_hsvf_v2_2.timestamp.display = function(value)
   if #value < 6 then
@@ -4087,7 +4288,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.timestamp.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.timestamp.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.timestamp.display(value, buffer, offset, packet, parent)
 
   -- Blank digits hold no value
@@ -4144,6 +4345,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.trade_price_fraction_indicator = {}
 -- Size: Trade Price Fraction Indicator
 box_boxoptions_solamulticast_hsvf_v2_2.trade_price_fraction_indicator.size = 1
 
+-- Parse: Trade Price Fraction Indicator
+box_boxoptions_solamulticast_hsvf_v2_2.trade_price_fraction_indicator.parse = TvbRange.string
+
 -- Display: Trade Price Fraction Indicator
 box_boxoptions_solamulticast_hsvf_v2_2.trade_price_fraction_indicator.labels = {
   ["0"] = "Trade Price Fraction Indicator: Whole (0)",
@@ -4173,7 +4377,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.trade_price_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.trade_price_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.trade_price_fraction_indicator.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.trade_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.trade_price_fraction_indicator, range, value, display)
@@ -4187,6 +4391,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.trade_price_sign = {}
 -- Size: Trade Price Sign
 box_boxoptions_solamulticast_hsvf_v2_2.trade_price_sign.size = 1
 
+-- Parse: Trade Price Sign
+box_boxoptions_solamulticast_hsvf_v2_2.trade_price_sign.parse = TvbRange.string
+
 -- Display: Trade Price Sign
 box_boxoptions_solamulticast_hsvf_v2_2.trade_price_sign.display = function(value)
   return "Trade Price Sign: "..value
@@ -4196,7 +4403,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.trade_price_sign.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.trade_price_sign.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.trade_price_sign.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.trade_price_sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.trade_price_sign, range, value, display)
@@ -4209,6 +4416,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.trading_engine_timestamp = {}
 
 -- Size: Trading Engine Timestamp
 box_boxoptions_solamulticast_hsvf_v2_2.trading_engine_timestamp.size = 9
+
+-- Parse: Trading Engine Timestamp
+box_boxoptions_solamulticast_hsvf_v2_2.trading_engine_timestamp.parse = TvbRange.string
 
 -- Display: Trading Engine Timestamp
 box_boxoptions_solamulticast_hsvf_v2_2.trading_engine_timestamp.display = function(value)
@@ -4223,7 +4433,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.trading_engine_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.trading_engine_timestamp.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.trading_engine_timestamp.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.trading_engine_timestamp.display(value, buffer, offset, packet, parent)
 
   -- Blank digits hold no value
@@ -4241,6 +4451,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.type_of_clearing_account = {}
 
 -- Size: Type Of Clearing Account
 box_boxoptions_solamulticast_hsvf_v2_2.type_of_clearing_account.size = 1
+
+-- Parse: Type Of Clearing Account
+box_boxoptions_solamulticast_hsvf_v2_2.type_of_clearing_account.parse = TvbRange.string
 
 -- Display: Type Of Clearing Account
 box_boxoptions_solamulticast_hsvf_v2_2.type_of_clearing_account.labels = {
@@ -4260,7 +4473,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.type_of_clearing_account.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.type_of_clearing_account.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.type_of_clearing_account.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.type_of_clearing_account.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.type_of_clearing_account, range, value, display)
@@ -4273,6 +4486,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.type_of_instrument = {}
 
 -- Size: Type Of Instrument
 box_boxoptions_solamulticast_hsvf_v2_2.type_of_instrument.size = 1
+
+-- Parse: Type Of Instrument
+box_boxoptions_solamulticast_hsvf_v2_2.type_of_instrument.parse = TvbRange.string
 
 -- Display: Type Of Instrument
 box_boxoptions_solamulticast_hsvf_v2_2.type_of_instrument.labels = {
@@ -4288,7 +4504,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.type_of_instrument.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.type_of_instrument.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.type_of_instrument.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.type_of_instrument.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.type_of_instrument, range, value, display)
@@ -4302,6 +4518,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.type_of_market = {}
 -- Size: Type Of Market
 box_boxoptions_solamulticast_hsvf_v2_2.type_of_market.size = 1
 
+-- Parse: Type Of Market
+box_boxoptions_solamulticast_hsvf_v2_2.type_of_market.parse = TvbRange.string
+
 -- Display: Type Of Market
 box_boxoptions_solamulticast_hsvf_v2_2.type_of_market.display = function(value)
   return "Type Of Market: "..value
@@ -4311,7 +4530,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.type_of_market.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.type_of_market.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.type_of_market.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.type_of_market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.type_of_market, range, value, display)
@@ -4324,6 +4543,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.type_of_options = {}
 
 -- Size: Type Of Options
 box_boxoptions_solamulticast_hsvf_v2_2.type_of_options.size = 1
+
+-- Parse: Type Of Options
+box_boxoptions_solamulticast_hsvf_v2_2.type_of_options.parse = TvbRange.string
 
 -- Display: Type Of Options
 box_boxoptions_solamulticast_hsvf_v2_2.type_of_options.display = function(value)
@@ -4338,7 +4560,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.type_of_options.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.type_of_options.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.type_of_options.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.type_of_options.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.type_of_options, range, value, display)
@@ -4351,6 +4573,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.type_of_order = {}
 
 -- Size: Type Of Order
 box_boxoptions_solamulticast_hsvf_v2_2.type_of_order.size = 1
+
+-- Parse: Type Of Order
+box_boxoptions_solamulticast_hsvf_v2_2.type_of_order.parse = TvbRange.string
 
 -- Display: Type Of Order
 box_boxoptions_solamulticast_hsvf_v2_2.type_of_order.labels = {
@@ -4365,7 +4590,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.type_of_order.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.type_of_order.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.type_of_order.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.type_of_order.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.type_of_order, range, value, display)
@@ -4378,6 +4603,9 @@ box_boxoptions_solamulticast_hsvf_v2_2.type_of_underlying = {}
 
 -- Size: Type Of Underlying
 box_boxoptions_solamulticast_hsvf_v2_2.type_of_underlying.size = 1
+
+-- Parse: Type Of Underlying
+box_boxoptions_solamulticast_hsvf_v2_2.type_of_underlying.parse = TvbRange.string
 
 -- Display: Type Of Underlying
 box_boxoptions_solamulticast_hsvf_v2_2.type_of_underlying.labels = {
@@ -4392,7 +4620,7 @@ end
 box_boxoptions_solamulticast_hsvf_v2_2.type_of_underlying.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solamulticast_hsvf_v2_2.type_of_underlying.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solamulticast_hsvf_v2_2.type_of_underlying.parse(range)
   local display = box_boxoptions_solamulticast_hsvf_v2_2.type_of_underlying.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solamulticast_hsvf_v2_2.fields.type_of_underlying, range, value, display)

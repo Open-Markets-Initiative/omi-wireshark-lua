@@ -121,9 +121,9 @@ omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.trade_message = Proto
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.experts.undecoded = ProtoExpert.new("omi.aquis.aquisequities.tradingprotocol.atp.v2.10.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.experts.trailing_bytes = ProtoExpert.new("omi.aquis.aquisequities.tradingprotocol.atp.v2.10.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.experts.msg_length_too_small = ProtoExpert.new("omi.aquis.aquisequities.tradingprotocol.atp.v2.10.3.msglengthtoosmall", "Msg Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.experts.undecoded = ProtoExpert.new("aquis.aquisequities.tradingprotocol.atp.v2.10.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.experts.trailing_bytes = ProtoExpert.new("aquis.aquisequities.tradingprotocol.atp.v2.10.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.experts.msg_length_too_small = ProtoExpert.new("aquis.aquisequities.tradingprotocol.atp.v2.10.3.msglengthtoosmall", "Msg Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Aquis AquisEquities TradingProtocol Atp 2.10.3 Formatting
@@ -199,6 +199,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.account = {}
 -- Size: Account
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.account.size = 1
 
+-- Parse: Account
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.account.parse = TvbRange.uint
+
 -- Display: Account
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.account.display = function(value)
   return "Account: "..value
@@ -208,7 +211,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.account.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.account.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.account.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.account.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.account, range, value, display)
@@ -222,6 +225,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.atp_seq_no = {}
 -- Size: Atp Seq No
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.atp_seq_no.size = 4
 
+-- Parse: Atp Seq No
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.atp_seq_no.parse = TvbRange.le_uint
+
 -- Display: Atp Seq No
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.atp_seq_no.display = function(value)
   return "Atp Seq No: "..value
@@ -231,7 +237,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.atp_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.atp_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.atp_seq_no.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.atp_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.atp_seq_no, range, value, display)
@@ -245,11 +251,14 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.bust_timestamp = {}
 -- Size: Bust Timestamp
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.bust_timestamp.size = 8
 
+-- Parse: Bust Timestamp
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.bust_timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Bust Timestamp
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.bust_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.bust_timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.bust_timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.bust_timestamp
@@ -268,11 +277,14 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.cancellation_timestamp = {}
 -- Size: Cancellation Timestamp
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.cancellation_timestamp.size = 8
 
+-- Parse: Cancellation Timestamp
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.cancellation_timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Cancellation Timestamp
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.cancellation_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.cancellation_timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.cancellation_timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.cancellation_timestamp
@@ -291,6 +303,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.ccp_code = {}
 -- Size: Ccp Code
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.ccp_code.size = 1
 
+-- Parse: Ccp Code
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.ccp_code.parse = TvbRange.uint
+
 -- Display: Ccp Code
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.ccp_code.display = function(value)
   return "Ccp Code: "..value
@@ -300,7 +315,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.ccp_code.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.ccp_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.ccp_code.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.ccp_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.ccp_code, range, value, display)
@@ -314,6 +329,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.client_seq_no = {}
 -- Size: Client Seq No
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.client_seq_no.size = 4
 
+-- Parse: Client Seq No
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.client_seq_no.parse = TvbRange.le_uint
+
 -- Display: Client Seq No
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.client_seq_no.display = function(value)
   return "Client Seq No: "..value
@@ -323,7 +341,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.client_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.client_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.client_seq_no.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.client_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.client_seq_no, range, value, display)
@@ -336,6 +354,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.display_quantity = {}
 
 -- Size: Display Quantity
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.display_quantity.size = 4
+
+-- Parse: Display Quantity
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.display_quantity.parse = TvbRange.le_uint
 
 -- Display: Display Quantity
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.display_quantity.display = function(value)
@@ -351,7 +372,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.display_quantity.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.display_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.display_quantity.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.display_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.display_quantity, range, value, display)
@@ -365,6 +386,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.inactivity_timeout = {}
 -- Size: Inactivity Timeout
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.inactivity_timeout.size = 2
 
+-- Parse: Inactivity Timeout
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.inactivity_timeout.parse = TvbRange.le_uint
+
 -- Display: Inactivity Timeout
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.inactivity_timeout.display = function(value)
   return "Inactivity Timeout: "..value
@@ -374,7 +398,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.inactivity_timeout.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.inactivity_timeout.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.inactivity_timeout.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.inactivity_timeout.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.inactivity_timeout, range, value, display)
@@ -387,6 +411,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.liq_indicator = {}
 
 -- Size: Liq Indicator
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.liq_indicator.size = 1
+
+-- Parse: Liq Indicator
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.liq_indicator.parse = TvbRange.uint
 
 -- Display: Liq Indicator
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.liq_indicator.labels = {
@@ -405,7 +432,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.liq_indicator.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.liq_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.liq_indicator.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.liq_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.liq_indicator, range, value, display)
@@ -418,6 +445,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.logout_reason_code = {}
 
 -- Size: Logout Reason Code
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.logout_reason_code.size = 1
+
+-- Parse: Logout Reason Code
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.logout_reason_code.parse = TvbRange.uint
 
 -- Display: Logout Reason Code
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.logout_reason_code.labels = {
@@ -438,7 +468,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.logout_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.logout_reason_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.logout_reason_code.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.logout_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.logout_reason_code, range, value, display)
@@ -451,6 +481,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.market_data_id = {}
 
 -- Size: Market Data Id
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.market_data_id.size = 4
+
+-- Parse: Market Data Id
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.market_data_id.parse = TvbRange.le_uint
 
 -- Display: Market Data Id
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.market_data_id.display = function(value)
@@ -466,7 +499,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.market_data_id.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.market_data_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.market_data_id.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.market_data_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.market_data_id, range, value, display)
@@ -479,6 +512,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.min_qty = {}
 
 -- Size: Min Qty
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.min_qty.size = 4
+
+-- Parse: Min Qty
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.min_qty.parse = TvbRange.le_uint
 
 -- Display: Min Qty
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.min_qty.display = function(value)
@@ -494,7 +530,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.min_qty.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.min_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.min_qty.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.min_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.min_qty, range, value, display)
@@ -508,11 +544,14 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.modification_timestamp = {}
 -- Size: Modification Timestamp
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.modification_timestamp.size = 8
 
+-- Parse: Modification Timestamp
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.modification_timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Modification Timestamp
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.modification_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.modification_timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.modification_timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.modification_timestamp
@@ -531,6 +570,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.msg_length = {}
 -- Size: Msg Length
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.msg_length.size = 2
 
+-- Parse: Msg Length
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.msg_length.parse = TvbRange.le_uint
+
 -- Display: Msg Length
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.msg_length.display = function(value)
   return "Msg Length: "..value
@@ -540,7 +582,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.msg_length.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.msg_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.msg_length.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.msg_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.msg_length, range, value, display)
@@ -554,6 +596,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.msg_seq_no = {}
 -- Size: Msg Seq No
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.msg_seq_no.size = 4
 
+-- Parse: Msg Seq No
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.msg_seq_no.parse = TvbRange.le_uint
+
 -- Display: Msg Seq No
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.msg_seq_no.display = function(value)
   return "Msg Seq No: "..value
@@ -563,7 +608,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.msg_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.msg_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.msg_seq_no.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.msg_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.msg_seq_no, range, value, display)
@@ -576,6 +621,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.msg_type = {}
 
 -- Size: Msg Type
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.msg_type.size = 1
+
+-- Parse: Msg Type
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.msg_type.parse = TvbRange.uint
 
 -- Display: Msg Type
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.msg_type.labels = {
@@ -607,7 +655,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.msg_type.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.msg_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.msg_type.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.msg_type, range, value, display)
@@ -621,6 +669,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.new_aqx_ord_id = {}
 -- Size: New Aqx Ord Id
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.new_aqx_ord_id.size = 4
 
+-- Parse: New Aqx Ord Id
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.new_aqx_ord_id.parse = TvbRange.le_uint
+
 -- Display: New Aqx Ord Id
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.new_aqx_ord_id.display = function(value)
   return "New Aqx Ord Id: "..value
@@ -630,7 +681,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.new_aqx_ord_id.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.new_aqx_ord_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.new_aqx_ord_id.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.new_aqx_ord_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.new_aqx_ord_id, range, value, display)
@@ -643,6 +694,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_capacity = {}
 
 -- Size: Order Capacity
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_capacity.size = 1
+
+-- Parse: Order Capacity
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_capacity.parse = TvbRange.uint
 
 -- Display: Order Capacity
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_capacity.labels = {
@@ -659,7 +713,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_capacity.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_capacity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_capacity.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.order_capacity, range, value, display)
@@ -673,6 +727,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_ref = {}
 -- Size: Order Ref
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_ref.size = 4
 
+-- Parse: Order Ref
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_ref.parse = TvbRange.le_uint
+
 -- Display: Order Ref
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_ref.display = function(value)
   return "Order Ref: "..value
@@ -682,7 +739,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_ref.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_ref.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_ref.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_ref.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.order_ref, range, value, display)
@@ -695,6 +752,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_type = {}
 
 -- Size: Order Type
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_type.size = 1
+
+-- Parse: Order Type
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_type.parse = TvbRange.uint
 
 -- Display: Order Type
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_type.labels = {
@@ -715,7 +775,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_type.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_type.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.order_type, range, value, display)
@@ -729,6 +789,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.orig_aqx_ord_id = {}
 -- Size: Orig Aqx Ord Id
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.orig_aqx_ord_id.size = 4
 
+-- Parse: Orig Aqx Ord Id
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.orig_aqx_ord_id.parse = TvbRange.le_uint
+
 -- Display: Orig Aqx Ord Id
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.orig_aqx_ord_id.display = function(value)
   return "Orig Aqx Ord Id: "..value
@@ -738,7 +801,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.orig_aqx_ord_id.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.orig_aqx_ord_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.orig_aqx_ord_id.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.orig_aqx_ord_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.orig_aqx_ord_id, range, value, display)
@@ -791,6 +854,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.price = {}
 -- Size: Price
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.price.size = 8
 
+-- Parse: Price
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.price.parse = TvbRange.le_uint64
+
 -- Display: Price
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.price.display = function(raw, value)
   -- Check null sentinel value
@@ -815,7 +881,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.price.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = aquis_aquisequities_tradingprotocol_atp_v2_10_3.price.parse(range)
   local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.price.translate(raw)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.price.display(raw, value, buffer, offset, packet, parent)
 
@@ -830,6 +896,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.protocol_version = {}
 -- Size: Protocol Version
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.protocol_version.size = 2
 
+-- Parse: Protocol Version
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.protocol_version.parse = TvbRange.le_uint
+
 -- Display: Protocol Version
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.protocol_version.display = function(value)
   return "Protocol Version: "..value
@@ -839,7 +908,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.protocol_version.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.protocol_version.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.protocol_version.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.protocol_version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.protocol_version, range, value, display)
@@ -853,6 +922,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.quantity = {}
 -- Size: Quantity
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.quantity.size = 4
 
+-- Parse: Quantity
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.quantity.parse = TvbRange.le_uint
+
 -- Display: Quantity
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.quantity.display = function(value)
   return "Quantity: "..value
@@ -862,7 +934,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.quantity.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.quantity.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.quantity, range, value, display)
@@ -915,6 +987,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.request_ref = {}
 -- Size: Request Ref
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.request_ref.size = 4
 
+-- Parse: Request Ref
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.request_ref.parse = TvbRange.le_uint
+
 -- Display: Request Ref
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.request_ref.display = function(value)
   -- Check if field has value
@@ -929,7 +1004,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.request_ref.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.request_ref.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.request_ref.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.request_ref.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.request_ref, range, value, display)
@@ -942,6 +1017,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.result_code = {}
 
 -- Size: Result Code
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.result_code.size = 1
+
+-- Parse: Result Code
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.result_code.parse = TvbRange.uint
 
 -- Display: Result Code
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.result_code.labels = {
@@ -961,7 +1039,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.result_code.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.result_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.result_code.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.result_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.result_code, range, value, display)
@@ -975,6 +1053,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.security_id_long = {}
 -- Size: Security Id Long
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.security_id_long.size = 4
 
+-- Parse: Security Id Long
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.security_id_long.parse = TvbRange.le_uint
+
 -- Display: Security Id Long
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.security_id_long.display = function(value)
   return "Security Id Long: "..value
@@ -984,7 +1065,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.security_id_long.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.security_id_long.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.security_id_long.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.security_id_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.security_id_long, range, value, display)
@@ -998,6 +1079,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.security_id_short = {}
 -- Size: Security Id Short
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.security_id_short.size = 2
 
+-- Parse: Security Id Short
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.security_id_short.parse = TvbRange.le_uint
+
 -- Display: Security Id Short
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.security_id_short.display = function(value)
   return "Security Id Short: "..value
@@ -1007,7 +1091,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.security_id_short.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.security_id_short.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.security_id_short.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.security_id_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.security_id_short, range, value, display)
@@ -1060,6 +1144,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.short_code_1 = {}
 -- Size: Short Code 1
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.short_code_1.size = 4
 
+-- Parse: Short Code 1
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.short_code_1.parse = TvbRange.le_uint
+
 -- Display: Short Code 1
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.short_code_1.labels = {
   [0] = "Short Code 1: None (0)",
@@ -1076,7 +1163,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.short_code_1.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.short_code_1.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.short_code_1.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.short_code_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.short_code_1, range, value, display)
@@ -1089,6 +1176,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.short_code_2 = {}
 
 -- Size: Short Code 2
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.short_code_2.size = 4
+
+-- Parse: Short Code 2
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.short_code_2.parse = TvbRange.le_uint
 
 -- Display: Short Code 2
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.short_code_2.labels = {
@@ -1106,7 +1196,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.short_code_2.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.short_code_2.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.short_code_2.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.short_code_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.short_code_2, range, value, display)
@@ -1119,6 +1209,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.short_code_3 = {}
 
 -- Size: Short Code 3
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.short_code_3.size = 4
+
+-- Parse: Short Code 3
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.short_code_3.parse = TvbRange.le_uint
 
 -- Display: Short Code 3
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.short_code_3.labels = {
@@ -1136,7 +1229,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.short_code_3.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.short_code_3.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.short_code_3.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.short_code_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.short_code_3, range, value, display)
@@ -1150,6 +1243,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.side = {}
 -- Size: Side
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.side.size = 1
 
+-- Parse: Side
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.side.parse = TvbRange.uint
+
 -- Display: Side
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.side.display = function(value)
   return "Side: "..value
@@ -1159,7 +1255,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.side.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.side.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.side, range, value, display)
@@ -1172,6 +1268,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.time_in_force = {}
 
 -- Size: Time In Force
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.time_in_force.size = 1
+
+-- Parse: Time In Force
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.time_in_force.parse = TvbRange.uint
 
 -- Display: Time In Force
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.time_in_force.labels = {
@@ -1189,7 +1288,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.time_in_force.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.time_in_force.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.time_in_force.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.time_in_force.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.time_in_force, range, value, display)
@@ -1203,11 +1302,14 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.timestamp = {}
 -- Size: Timestamp
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.timestamp.size = 8
 
+-- Parse: Timestamp
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Timestamp
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.timestamp
@@ -1226,6 +1328,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_capture_type = {}
 -- Size: Trade Capture Type
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_capture_type.size = 1
 
+-- Parse: Trade Capture Type
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_capture_type.parse = TvbRange.uint
+
 -- Display: Trade Capture Type
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_capture_type.labels = {
   [1] = "Trade Capture Type: Lis Cross (1)",
@@ -1242,7 +1347,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_capture_type.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_capture_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_capture_type.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_capture_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.trade_capture_type, range, value, display)
@@ -1256,6 +1361,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_ref = {}
 -- Size: Trade Ref
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_ref.size = 4
 
+-- Parse: Trade Ref
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_ref.parse = TvbRange.le_uint
+
 -- Display: Trade Ref
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_ref.display = function(value)
   return "Trade Ref: "..value
@@ -1265,7 +1373,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_ref.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_ref.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_ref.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_ref.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.trade_ref, range, value, display)
@@ -1279,11 +1387,14 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_timestamp = {}
 -- Size: Trade Timestamp
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_timestamp.size = 8
 
+-- Parse: Trade Timestamp
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Trade Timestamp
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.trade_timestamp
@@ -1302,6 +1413,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.traded_quantity = {}
 -- Size: Traded Quantity
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.traded_quantity.size = 4
 
+-- Parse: Traded Quantity
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.traded_quantity.parse = TvbRange.le_uint
+
 -- Display: Traded Quantity
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.traded_quantity.display = function(value)
   return "Traded Quantity: "..value
@@ -1311,7 +1425,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.traded_quantity.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.traded_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.traded_quantity.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.traded_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.traded_quantity, range, value, display)
@@ -1325,6 +1439,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.user_tag = {}
 -- Size: User Tag
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.user_tag.size = 8
 
+-- Parse: User Tag
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.user_tag.parse = TvbRange.le_uint64
+
 -- Display: User Tag
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.user_tag.display = function(value)
   return "User Tag: "..value
@@ -1334,7 +1451,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.user_tag.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_tradingprotocol_atp_v2_10_3.user_tag.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.user_tag.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.user_tag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.user_tag, range, value, display)
@@ -1413,6 +1530,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_flags = {}
 -- Size: Trade Flags
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_flags.size = 1
 
+-- Parse: Trade Flags
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_flags.parse = TvbRange.le_uint
+
 -- Display: Trade Flags
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -1442,7 +1562,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_flags.dissect = function(buffer, offset, packet, parent)
   local size = aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_flags.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_flags.display(range, value, packet, parent)
   local element = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.trade_flags, range, display)
 
@@ -1539,6 +1659,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.status = {}
 -- Size: Status
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.status.size = 1
 
+-- Parse: Status
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.status.parse = TvbRange.le_uint
+
 -- Display: Status
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.status.display = function(range, value, packet, parent)
   local flags = {}
@@ -1565,7 +1688,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.status.dissect = function(buffer, offset, packet, parent)
   local size = aquis_aquisequities_tradingprotocol_atp_v2_10_3.status.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.status.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.status.display(range, value, packet, parent)
   local element = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.status, range, display)
 
@@ -1634,6 +1757,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_capture_flags = {}
 -- Size: Trade Capture Flags
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_capture_flags.size = 1
 
+-- Parse: Trade Capture Flags
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_capture_flags.parse = TvbRange.le_uint
+
 -- Display: Trade Capture Flags
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_capture_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -1663,7 +1789,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_capture_flags.dissect = function(buffer, offset, packet, parent)
   local size = aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_capture_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_capture_flags.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.trade_capture_flags.display(range, value, packet, parent)
   local element = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.trade_capture_flags, range, display)
 
@@ -1796,6 +1922,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_modify_response_flags = {}
 -- Size: Order Modify Response Flags
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_modify_response_flags.size = 1
 
+-- Parse: Order Modify Response Flags
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_modify_response_flags.parse = TvbRange.le_uint
+
 -- Display: Order Modify Response Flags
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_modify_response_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -1825,7 +1954,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_modify_response_flags.dissect = function(buffer, offset, packet, parent)
   local size = aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_modify_response_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_modify_response_flags.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_modify_response_flags.display(range, value, packet, parent)
   local element = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.order_modify_response_flags, range, display)
 
@@ -1841,6 +1970,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.status_modification_reason = {}
 
 -- Size: Status Modification Reason
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.status_modification_reason.size = 1
+
+-- Parse: Status Modification Reason
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.status_modification_reason.parse = TvbRange.le_uint
 
 -- Display: Status Modification Reason
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.status_modification_reason.display = function(range, value, packet, parent)
@@ -1868,7 +2000,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.status_modification_reason.dissect = function(buffer, offset, packet, parent)
   local size = aquis_aquisequities_tradingprotocol_atp_v2_10_3.status_modification_reason.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.status_modification_reason.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.status_modification_reason.display(range, value, packet, parent)
   local element = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.status_modification_reason, range, display)
 
@@ -1884,6 +2016,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.status_reject_reason = {}
 
 -- Size: Status Reject Reason
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.status_reject_reason.size = 1
+
+-- Parse: Status Reject Reason
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.status_reject_reason.parse = TvbRange.le_uint
 
 -- Display: Status Reject Reason
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.status_reject_reason.display = function(range, value, packet, parent)
@@ -1911,7 +2046,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.status_reject_reason.dissect = function(buffer, offset, packet, parent)
   local size = aquis_aquisequities_tradingprotocol_atp_v2_10_3.status_reject_reason.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.status_reject_reason.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.status_reject_reason.display(range, value, packet, parent)
   local element = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.status_reject_reason, range, display)
 
@@ -2011,6 +2146,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.status_cancel_reason = {}
 -- Size: Status Cancel Reason
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.status_cancel_reason.size = 1
 
+-- Parse: Status Cancel Reason
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.status_cancel_reason.parse = TvbRange.le_uint
+
 -- Display: Status Cancel Reason
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.status_cancel_reason.display = function(range, value, packet, parent)
   local flags = {}
@@ -2037,7 +2175,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.status_cancel_reason.dissect = function(buffer, offset, packet, parent)
   local size = aquis_aquisequities_tradingprotocol_atp_v2_10_3.status_cancel_reason.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.status_cancel_reason.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.status_cancel_reason.display(range, value, packet, parent)
   local element = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.status_cancel_reason, range, display)
 
@@ -2134,6 +2272,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_add_response_flags = {}
 -- Size: Order Add Response Flags
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_add_response_flags.size = 1
 
+-- Parse: Order Add Response Flags
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_add_response_flags.parse = TvbRange.le_uint
+
 -- Display: Order Add Response Flags
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_add_response_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -2163,7 +2304,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_add_response_flags.dissect = function(buffer, offset, packet, parent)
   local size = aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_add_response_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_add_response_flags.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.order_add_response_flags.display(range, value, packet, parent)
   local element = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.order_add_response_flags, range, display)
 
@@ -2268,6 +2409,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.table_select_3 = {}
 -- Size: Table Select 3
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.table_select_3.size = 1
 
+-- Parse: Table Select 3
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.table_select_3.parse = TvbRange.le_uint
+
 -- Display: Table Select 3
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.table_select_3.display = function(range, value, packet, parent)
   local flags = {}
@@ -2294,7 +2438,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.table_select_3.dissect = function(buffer, offset, packet, parent)
   local size = aquis_aquisequities_tradingprotocol_atp_v2_10_3.table_select_3.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.table_select_3.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.table_select_3.display(range, value, packet, parent)
   local element = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.table_select_3, range, display)
 
@@ -2310,6 +2454,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.table_select_2 = {}
 
 -- Size: Table Select 2
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.table_select_2.size = 1
+
+-- Parse: Table Select 2
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.table_select_2.parse = TvbRange.le_uint
 
 -- Display: Table Select 2
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.table_select_2.display = function(range, value, packet, parent)
@@ -2337,7 +2484,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.table_select_2.dissect = function(buffer, offset, packet, parent)
   local size = aquis_aquisequities_tradingprotocol_atp_v2_10_3.table_select_2.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.table_select_2.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.table_select_2.display(range, value, packet, parent)
   local element = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.table_select_2, range, display)
 
@@ -2353,6 +2500,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.table_select_1 = {}
 
 -- Size: Table Select 1
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.table_select_1.size = 1
+
+-- Parse: Table Select 1
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.table_select_1.parse = TvbRange.le_uint
 
 -- Display: Table Select 1
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.table_select_1.display = function(range, value, packet, parent)
@@ -2380,7 +2530,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.table_select_1.dissect = function(buffer, offset, packet, parent)
   local size = aquis_aquisequities_tradingprotocol_atp_v2_10_3.table_select_1.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.table_select_1.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.table_select_1.display(range, value, packet, parent)
   local element = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.table_select_1, range, display)
 
@@ -2396,6 +2546,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.flags = {}
 
 -- Size: Flags
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.flags.size = 1
+
+-- Parse: Flags
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.flags.parse = TvbRange.le_uint
 
 -- Display: Flags
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.flags.display = function(range, value, packet, parent)
@@ -2437,7 +2590,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.flags.dissect = function(buffer, offset, packet, parent)
   local size = aquis_aquisequities_tradingprotocol_atp_v2_10_3.flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.flags.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.flags.display(range, value, packet, parent)
   local element = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.flags, range, display)
 
@@ -2702,6 +2855,9 @@ aquis_aquisequities_tradingprotocol_atp_v2_10_3.extended_order_flags = {}
 -- Size: Extended Order Flags
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.extended_order_flags.size = 1
 
+-- Parse: Extended Order Flags
+aquis_aquisequities_tradingprotocol_atp_v2_10_3.extended_order_flags.parse = TvbRange.le_uint
+
 -- Display: Extended Order Flags
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.extended_order_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -2735,7 +2891,7 @@ end
 aquis_aquisequities_tradingprotocol_atp_v2_10_3.extended_order_flags.dissect = function(buffer, offset, packet, parent)
   local size = aquis_aquisequities_tradingprotocol_atp_v2_10_3.extended_order_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_tradingprotocol_atp_v2_10_3.extended_order_flags.parse(range)
   local display = aquis_aquisequities_tradingprotocol_atp_v2_10_3.extended_order_flags.display(range, value, packet, parent)
   local element = parent:add(omi_aquis_aquisequities_tradingprotocol_atp_v2_10_3.fields.extended_order_flags, range, display)
 

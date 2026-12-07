@@ -36,10 +36,10 @@ omi_lseg_millennium_udpunitheader_mitch_v1_0.fields.message_index = ProtoField.n
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_lseg_millennium_udpunitheader_mitch_v1_0.experts.undecoded = ProtoExpert.new("omi.lseg.millennium.udpunitheader.mitch.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_lseg_millennium_udpunitheader_mitch_v1_0.experts.trailing_bytes = ProtoExpert.new("omi.lseg.millennium.udpunitheader.mitch.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_lseg_millennium_udpunitheader_mitch_v1_0.experts.message_length_too_small = ProtoExpert.new("omi.lseg.millennium.udpunitheader.mitch.v1.0.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
-omi_lseg_millennium_udpunitheader_mitch_v1_0.experts.uncounted = ProtoExpert.new("omi.lseg.millennium.udpunitheader.mitch.v1.0.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
+omi_lseg_millennium_udpunitheader_mitch_v1_0.experts.undecoded = ProtoExpert.new("lseg.millennium.udpunitheader.mitch.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_lseg_millennium_udpunitheader_mitch_v1_0.experts.trailing_bytes = ProtoExpert.new("lseg.millennium.udpunitheader.mitch.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_lseg_millennium_udpunitheader_mitch_v1_0.experts.message_length_too_small = ProtoExpert.new("lseg.millennium.udpunitheader.mitch.v1.0.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_lseg_millennium_udpunitheader_mitch_v1_0.experts.uncounted = ProtoExpert.new("lseg.millennium.udpunitheader.mitch.v1.0.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -96,6 +96,9 @@ lseg_millennium_udpunitheader_mitch_v1_0.length = {}
 -- Size: Length
 lseg_millennium_udpunitheader_mitch_v1_0.length.size = 2
 
+-- Parse: Length
+lseg_millennium_udpunitheader_mitch_v1_0.length.parse = TvbRange.le_uint
+
 -- Display: Length
 lseg_millennium_udpunitheader_mitch_v1_0.length.display = function(value)
   return "Length: "..value
@@ -105,7 +108,7 @@ end
 lseg_millennium_udpunitheader_mitch_v1_0.length.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_udpunitheader_mitch_v1_0.length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_millennium_udpunitheader_mitch_v1_0.length.parse(range)
   local display = lseg_millennium_udpunitheader_mitch_v1_0.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_udpunitheader_mitch_v1_0.fields.length, range, value, display)
@@ -119,6 +122,9 @@ lseg_millennium_udpunitheader_mitch_v1_0.market_data_group = {}
 -- Size: Market Data Group
 lseg_millennium_udpunitheader_mitch_v1_0.market_data_group.size = 1
 
+-- Parse: Market Data Group
+lseg_millennium_udpunitheader_mitch_v1_0.market_data_group.parse = TvbRange.string
+
 -- Display: Market Data Group
 lseg_millennium_udpunitheader_mitch_v1_0.market_data_group.display = function(value)
   return "Market Data Group: "..value
@@ -128,7 +134,7 @@ end
 lseg_millennium_udpunitheader_mitch_v1_0.market_data_group.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_udpunitheader_mitch_v1_0.market_data_group.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lseg_millennium_udpunitheader_mitch_v1_0.market_data_group.parse(range)
   local display = lseg_millennium_udpunitheader_mitch_v1_0.market_data_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_udpunitheader_mitch_v1_0.fields.market_data_group, range, value, display)
@@ -142,6 +148,9 @@ lseg_millennium_udpunitheader_mitch_v1_0.message_count = {}
 -- Size: Message Count
 lseg_millennium_udpunitheader_mitch_v1_0.message_count.size = 1
 
+-- Parse: Message Count
+lseg_millennium_udpunitheader_mitch_v1_0.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 lseg_millennium_udpunitheader_mitch_v1_0.message_count.display = function(value)
   return "Message Count: "..value
@@ -151,7 +160,7 @@ end
 lseg_millennium_udpunitheader_mitch_v1_0.message_count.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_udpunitheader_mitch_v1_0.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_udpunitheader_mitch_v1_0.message_count.parse(range)
   local display = lseg_millennium_udpunitheader_mitch_v1_0.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_udpunitheader_mitch_v1_0.fields.message_count, range, value, display)
@@ -165,6 +174,9 @@ lseg_millennium_udpunitheader_mitch_v1_0.message_length = {}
 -- Size: Message Length
 lseg_millennium_udpunitheader_mitch_v1_0.message_length.size = 1
 
+-- Parse: Message Length
+lseg_millennium_udpunitheader_mitch_v1_0.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 lseg_millennium_udpunitheader_mitch_v1_0.message_length.display = function(value)
   return "Message Length: "..value
@@ -174,7 +186,7 @@ end
 lseg_millennium_udpunitheader_mitch_v1_0.message_length.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_udpunitheader_mitch_v1_0.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_udpunitheader_mitch_v1_0.message_length.parse(range)
   local display = lseg_millennium_udpunitheader_mitch_v1_0.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_udpunitheader_mitch_v1_0.fields.message_length, range, value, display)
@@ -188,6 +200,9 @@ lseg_millennium_udpunitheader_mitch_v1_0.message_type = {}
 -- Size: Message Type
 lseg_millennium_udpunitheader_mitch_v1_0.message_type.size = 1
 
+-- Parse: Message Type
+lseg_millennium_udpunitheader_mitch_v1_0.message_type.parse = TvbRange.uint
+
 -- Display: Message Type
 lseg_millennium_udpunitheader_mitch_v1_0.message_type.display = function(value)
   return "Message Type: "..value
@@ -197,7 +212,7 @@ end
 lseg_millennium_udpunitheader_mitch_v1_0.message_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_udpunitheader_mitch_v1_0.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_udpunitheader_mitch_v1_0.message_type.parse(range)
   local display = lseg_millennium_udpunitheader_mitch_v1_0.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_udpunitheader_mitch_v1_0.fields.message_type, range, value, display)
@@ -230,6 +245,9 @@ lseg_millennium_udpunitheader_mitch_v1_0.sequence_number = {}
 -- Size: Sequence Number
 lseg_millennium_udpunitheader_mitch_v1_0.sequence_number.size = 4
 
+-- Parse: Sequence Number
+lseg_millennium_udpunitheader_mitch_v1_0.sequence_number.parse = TvbRange.le_uint
+
 -- Display: Sequence Number
 lseg_millennium_udpunitheader_mitch_v1_0.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -239,7 +257,7 @@ end
 lseg_millennium_udpunitheader_mitch_v1_0.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_udpunitheader_mitch_v1_0.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_millennium_udpunitheader_mitch_v1_0.sequence_number.parse(range)
   local display = lseg_millennium_udpunitheader_mitch_v1_0.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_udpunitheader_mitch_v1_0.fields.sequence_number, range, value, display)

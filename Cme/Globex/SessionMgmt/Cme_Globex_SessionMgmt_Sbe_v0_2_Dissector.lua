@@ -103,9 +103,9 @@ omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_status_request_security_grou
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_cme_globex_sessionmgmt_sbe_v0_2.experts.undecoded = ProtoExpert.new("omi.cme.globex.sessionmgmt.sbe.v0.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cme_globex_sessionmgmt_sbe_v0_2.experts.trailing_bytes = ProtoExpert.new("omi.cme.globex.sessionmgmt.sbe.v0.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_cme_globex_sessionmgmt_sbe_v0_2.experts.message_size_too_small = ProtoExpert.new("omi.cme.globex.sessionmgmt.sbe.v0.2.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cme_globex_sessionmgmt_sbe_v0_2.experts.undecoded = ProtoExpert.new("cme.globex.sessionmgmt.sbe.v0.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cme_globex_sessionmgmt_sbe_v0_2.experts.trailing_bytes = ProtoExpert.new("cme.globex.sessionmgmt.sbe.v0.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_cme_globex_sessionmgmt_sbe_v0_2.experts.message_size_too_small = ProtoExpert.new("cme.globex.sessionmgmt.sbe.v0.2.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Cme Globex SessionMgmt Sbe 0.2 Formatting
@@ -245,6 +245,9 @@ cme_globex_sessionmgmt_sbe_v0_2.block_length = {}
 -- Size: Block Length
 cme_globex_sessionmgmt_sbe_v0_2.block_length.size = 2
 
+-- Parse: Block Length
+cme_globex_sessionmgmt_sbe_v0_2.block_length.parse = TvbRange.le_uint
+
 -- Display: Block Length
 cme_globex_sessionmgmt_sbe_v0_2.block_length.display = function(value)
   return "Block Length: "..value
@@ -254,7 +257,7 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.block_length.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_sessionmgmt_sbe_v0_2.block_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_sessionmgmt_sbe_v0_2.block_length.parse(range)
   local display = cme_globex_sessionmgmt_sbe_v0_2.block_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.block_length, range, value, display)
@@ -268,6 +271,9 @@ cme_globex_sessionmgmt_sbe_v0_2.encoding_type = {}
 -- Size: Encoding Type
 cme_globex_sessionmgmt_sbe_v0_2.encoding_type.size = 2
 
+-- Parse: Encoding Type
+cme_globex_sessionmgmt_sbe_v0_2.encoding_type.parse = TvbRange.le_uint
+
 -- Display: Encoding Type
 cme_globex_sessionmgmt_sbe_v0_2.encoding_type.display = function(value)
   return "Encoding Type: "..value
@@ -277,7 +283,7 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.encoding_type.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_sessionmgmt_sbe_v0_2.encoding_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_sessionmgmt_sbe_v0_2.encoding_type.parse(range)
   local display = cme_globex_sessionmgmt_sbe_v0_2.encoding_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.encoding_type, range, value, display)
@@ -290,6 +296,9 @@ cme_globex_sessionmgmt_sbe_v0_2.error_codes = {}
 
 -- Size: Error Codes
 cme_globex_sessionmgmt_sbe_v0_2.error_codes.size = 1
+
+-- Parse: Error Codes
+cme_globex_sessionmgmt_sbe_v0_2.error_codes.parse = TvbRange.uint
 
 -- Display: Error Codes
 cme_globex_sessionmgmt_sbe_v0_2.error_codes.labels = {
@@ -307,7 +316,7 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.error_codes.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_sessionmgmt_sbe_v0_2.error_codes.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_sessionmgmt_sbe_v0_2.error_codes.parse(range)
   local display = cme_globex_sessionmgmt_sbe_v0_2.error_codes.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.error_codes, range, value, display)
@@ -399,6 +408,9 @@ cme_globex_sessionmgmt_sbe_v0_2.md_req_id = {}
 -- Size: Md Req Id
 cme_globex_sessionmgmt_sbe_v0_2.md_req_id.size = 4
 
+-- Parse: Md Req Id
+cme_globex_sessionmgmt_sbe_v0_2.md_req_id.parse = TvbRange.le_uint
+
 -- Display: Md Req Id
 cme_globex_sessionmgmt_sbe_v0_2.md_req_id.display = function(value)
   return "Md Req Id: "..value
@@ -408,7 +420,7 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.md_req_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_sessionmgmt_sbe_v0_2.md_req_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_sessionmgmt_sbe_v0_2.md_req_id.parse(range)
   local display = cme_globex_sessionmgmt_sbe_v0_2.md_req_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.md_req_id, range, value, display)
@@ -421,6 +433,9 @@ cme_globex_sessionmgmt_sbe_v0_2.md_req_id_optional = {}
 
 -- Size: Md Req Id Optional
 cme_globex_sessionmgmt_sbe_v0_2.md_req_id_optional.size = 4
+
+-- Parse: Md Req Id Optional
+cme_globex_sessionmgmt_sbe_v0_2.md_req_id_optional.parse = TvbRange.le_uint
 
 -- Display: Md Req Id Optional
 cme_globex_sessionmgmt_sbe_v0_2.md_req_id_optional.display = function(value)
@@ -436,7 +451,7 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.md_req_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_sessionmgmt_sbe_v0_2.md_req_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_sessionmgmt_sbe_v0_2.md_req_id_optional.parse(range)
   local display = cme_globex_sessionmgmt_sbe_v0_2.md_req_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.md_req_id_optional, range, value, display)
@@ -449,6 +464,9 @@ cme_globex_sessionmgmt_sbe_v0_2.md_req_id_status = {}
 
 -- Size: Md Req Id Status
 cme_globex_sessionmgmt_sbe_v0_2.md_req_id_status.size = 1
+
+-- Parse: Md Req Id Status
+cme_globex_sessionmgmt_sbe_v0_2.md_req_id_status.parse = TvbRange.uint
 
 -- Display: Md Req Id Status
 cme_globex_sessionmgmt_sbe_v0_2.md_req_id_status.labels = {
@@ -464,7 +482,7 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.md_req_id_status.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_sessionmgmt_sbe_v0_2.md_req_id_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_sessionmgmt_sbe_v0_2.md_req_id_status.parse(range)
   local display = cme_globex_sessionmgmt_sbe_v0_2.md_req_id_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.md_req_id_status, range, value, display)
@@ -477,6 +495,9 @@ cme_globex_sessionmgmt_sbe_v0_2.md_req_rej_reason = {}
 
 -- Size: Md Req Rej Reason
 cme_globex_sessionmgmt_sbe_v0_2.md_req_rej_reason.size = 1
+
+-- Parse: Md Req Rej Reason
+cme_globex_sessionmgmt_sbe_v0_2.md_req_rej_reason.parse = TvbRange.uint
 
 -- Display: Md Req Rej Reason
 cme_globex_sessionmgmt_sbe_v0_2.md_req_rej_reason.labels = {
@@ -494,7 +515,7 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.md_req_rej_reason.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_sessionmgmt_sbe_v0_2.md_req_rej_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_sessionmgmt_sbe_v0_2.md_req_rej_reason.parse(range)
   local display = cme_globex_sessionmgmt_sbe_v0_2.md_req_rej_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.md_req_rej_reason, range, value, display)
@@ -508,6 +529,9 @@ cme_globex_sessionmgmt_sbe_v0_2.message_sequence_number = {}
 -- Size: Message Sequence Number
 cme_globex_sessionmgmt_sbe_v0_2.message_sequence_number.size = 4
 
+-- Parse: Message Sequence Number
+cme_globex_sessionmgmt_sbe_v0_2.message_sequence_number.parse = TvbRange.le_uint
+
 -- Display: Message Sequence Number
 cme_globex_sessionmgmt_sbe_v0_2.message_sequence_number.display = function(value)
   return "Message Sequence Number: "..value
@@ -517,7 +541,7 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.message_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_sessionmgmt_sbe_v0_2.message_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_sessionmgmt_sbe_v0_2.message_sequence_number.parse(range)
   local display = cme_globex_sessionmgmt_sbe_v0_2.message_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.message_sequence_number, range, value, display)
@@ -531,6 +555,9 @@ cme_globex_sessionmgmt_sbe_v0_2.message_size = {}
 -- Size: Message Size
 cme_globex_sessionmgmt_sbe_v0_2.message_size.size = 2
 
+-- Parse: Message Size
+cme_globex_sessionmgmt_sbe_v0_2.message_size.parse = TvbRange.le_uint
+
 -- Display: Message Size
 cme_globex_sessionmgmt_sbe_v0_2.message_size.display = function(value)
   return "Message Size: "..value
@@ -540,7 +567,7 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.message_size.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_sessionmgmt_sbe_v0_2.message_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_sessionmgmt_sbe_v0_2.message_size.parse(range)
   local display = cme_globex_sessionmgmt_sbe_v0_2.message_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.message_size, range, value, display)
@@ -554,6 +581,9 @@ cme_globex_sessionmgmt_sbe_v0_2.num_in_group = {}
 -- Size: Num In Group
 cme_globex_sessionmgmt_sbe_v0_2.num_in_group.size = 1
 
+-- Parse: Num In Group
+cme_globex_sessionmgmt_sbe_v0_2.num_in_group.parse = TvbRange.uint
+
 -- Display: Num In Group
 cme_globex_sessionmgmt_sbe_v0_2.num_in_group.display = function(value)
   return "Num In Group: "..value
@@ -563,7 +593,7 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.num_in_group.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_sessionmgmt_sbe_v0_2.num_in_group.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_sessionmgmt_sbe_v0_2.num_in_group.parse(range)
   local display = cme_globex_sessionmgmt_sbe_v0_2.num_in_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.num_in_group, range, value, display)
@@ -577,6 +607,9 @@ cme_globex_sessionmgmt_sbe_v0_2.padding_4 = {}
 -- Size: Padding 4
 cme_globex_sessionmgmt_sbe_v0_2.padding_4.size = 4
 
+-- Parse: Padding 4
+cme_globex_sessionmgmt_sbe_v0_2.padding_4.parse = TvbRange.bytes
+
 -- Display: Padding 4
 cme_globex_sessionmgmt_sbe_v0_2.padding_4.display = function(value)
   return "Padding 4: "..value
@@ -586,7 +619,7 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.padding_4.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_sessionmgmt_sbe_v0_2.padding_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = cme_globex_sessionmgmt_sbe_v0_2.padding_4.parse(range):tohex(false, " ")
   local display = cme_globex_sessionmgmt_sbe_v0_2.padding_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.padding_4, range, range:raw(), display)
@@ -600,6 +633,9 @@ cme_globex_sessionmgmt_sbe_v0_2.padding_5 = {}
 -- Size: Padding 5
 cme_globex_sessionmgmt_sbe_v0_2.padding_5.size = 5
 
+-- Parse: Padding 5
+cme_globex_sessionmgmt_sbe_v0_2.padding_5.parse = TvbRange.bytes
+
 -- Display: Padding 5
 cme_globex_sessionmgmt_sbe_v0_2.padding_5.display = function(value)
   return "Padding 5: "..value
@@ -609,7 +645,7 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.padding_5.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_sessionmgmt_sbe_v0_2.padding_5.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = cme_globex_sessionmgmt_sbe_v0_2.padding_5.parse(range):tohex(false, " ")
   local display = cme_globex_sessionmgmt_sbe_v0_2.padding_5.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.padding_5, range, range:raw(), display)
@@ -662,11 +698,14 @@ cme_globex_sessionmgmt_sbe_v0_2.request_timestamp = {}
 -- Size: Request Timestamp
 cme_globex_sessionmgmt_sbe_v0_2.request_timestamp.size = 8
 
+-- Parse: Request Timestamp
+cme_globex_sessionmgmt_sbe_v0_2.request_timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Request Timestamp
 cme_globex_sessionmgmt_sbe_v0_2.request_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_sessionmgmt_sbe_v0_2.request_timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_sessionmgmt_sbe_v0_2.request_timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cme_globex_sessionmgmt_sbe_v0_2.fields.request_timestamp
@@ -685,6 +724,9 @@ cme_globex_sessionmgmt_sbe_v0_2.schema_id = {}
 -- Size: Schema Id
 cme_globex_sessionmgmt_sbe_v0_2.schema_id.size = 2
 
+-- Parse: Schema Id
+cme_globex_sessionmgmt_sbe_v0_2.schema_id.parse = TvbRange.le_uint
+
 -- Display: Schema Id
 cme_globex_sessionmgmt_sbe_v0_2.schema_id.display = function(value)
   if value == 2 then
@@ -698,7 +740,7 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.schema_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_sessionmgmt_sbe_v0_2.schema_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_sessionmgmt_sbe_v0_2.schema_id.parse(range)
   local display = cme_globex_sessionmgmt_sbe_v0_2.schema_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.schema_id, range, value, display)
@@ -711,6 +753,9 @@ cme_globex_sessionmgmt_sbe_v0_2.secret_key_secure_id_expiration = {}
 
 -- Size: Secret Key Secure Id Expiration
 cme_globex_sessionmgmt_sbe_v0_2.secret_key_secure_id_expiration.size = 2
+
+-- Parse: Secret Key Secure Id Expiration
+cme_globex_sessionmgmt_sbe_v0_2.secret_key_secure_id_expiration.parse = TvbRange.le_uint
 
 -- Display: Secret Key Secure Id Expiration
 cme_globex_sessionmgmt_sbe_v0_2.secret_key_secure_id_expiration.display = function(value)
@@ -726,7 +771,7 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.secret_key_secure_id_expiration.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_sessionmgmt_sbe_v0_2.secret_key_secure_id_expiration.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_sessionmgmt_sbe_v0_2.secret_key_secure_id_expiration.parse(range)
   local display = cme_globex_sessionmgmt_sbe_v0_2.secret_key_secure_id_expiration.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.secret_key_secure_id_expiration, range, value, display)
@@ -779,6 +824,9 @@ cme_globex_sessionmgmt_sbe_v0_2.security_id = {}
 -- Size: Security Id
 cme_globex_sessionmgmt_sbe_v0_2.security_id.size = 4
 
+-- Parse: Security Id
+cme_globex_sessionmgmt_sbe_v0_2.security_id.parse = TvbRange.le_int
+
 -- Display: Security Id
 cme_globex_sessionmgmt_sbe_v0_2.security_id.display = function(value)
   return "Security Id: "..value
@@ -788,7 +836,7 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.security_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_sessionmgmt_sbe_v0_2.security_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = cme_globex_sessionmgmt_sbe_v0_2.security_id.parse(range)
   local display = cme_globex_sessionmgmt_sbe_v0_2.security_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.security_id, range, value, display)
@@ -802,11 +850,14 @@ cme_globex_sessionmgmt_sbe_v0_2.sending_time = {}
 -- Size: Sending Time
 cme_globex_sessionmgmt_sbe_v0_2.sending_time.size = 8
 
+-- Parse: Sending Time
+cme_globex_sessionmgmt_sbe_v0_2.sending_time.parse = TvbRange.le_uint64
+
 -- Dissect: Sending Time
 cme_globex_sessionmgmt_sbe_v0_2.sending_time.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_sessionmgmt_sbe_v0_2.sending_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_sessionmgmt_sbe_v0_2.sending_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cme_globex_sessionmgmt_sbe_v0_2.fields.sending_time
@@ -903,6 +954,9 @@ cme_globex_sessionmgmt_sbe_v0_2.subscription_req_type = {}
 -- Size: Subscription Req Type
 cme_globex_sessionmgmt_sbe_v0_2.subscription_req_type.size = 1
 
+-- Parse: Subscription Req Type
+cme_globex_sessionmgmt_sbe_v0_2.subscription_req_type.parse = TvbRange.uint
+
 -- Display: Subscription Req Type
 cme_globex_sessionmgmt_sbe_v0_2.subscription_req_type.labels = {
   [0] = "Subscription Req Type: Snapshot (0)",
@@ -918,7 +972,7 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.subscription_req_type.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_sessionmgmt_sbe_v0_2.subscription_req_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_sessionmgmt_sbe_v0_2.subscription_req_type.parse(range)
   local display = cme_globex_sessionmgmt_sbe_v0_2.subscription_req_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.subscription_req_type, range, value, display)
@@ -931,6 +985,9 @@ cme_globex_sessionmgmt_sbe_v0_2.template_id = {}
 
 -- Size: Template Id
 cme_globex_sessionmgmt_sbe_v0_2.template_id.size = 2
+
+-- Parse: Template Id
+cme_globex_sessionmgmt_sbe_v0_2.template_id.parse = TvbRange.le_uint
 
 -- Display: Template Id
 cme_globex_sessionmgmt_sbe_v0_2.template_id.labels = {
@@ -954,7 +1011,7 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.template_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_sessionmgmt_sbe_v0_2.template_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_sessionmgmt_sbe_v0_2.template_id.parse(range)
   local display = cme_globex_sessionmgmt_sbe_v0_2.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.template_id, range, value, display)
@@ -968,6 +1025,9 @@ cme_globex_sessionmgmt_sbe_v0_2.uuid = {}
 -- Size: Uuid
 cme_globex_sessionmgmt_sbe_v0_2.uuid.size = 8
 
+-- Parse: Uuid
+cme_globex_sessionmgmt_sbe_v0_2.uuid.parse = TvbRange.le_uint64
+
 -- Display: Uuid
 cme_globex_sessionmgmt_sbe_v0_2.uuid.display = function(value)
   return "Uuid: "..value
@@ -977,7 +1037,7 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.uuid.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_sessionmgmt_sbe_v0_2.uuid.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_sessionmgmt_sbe_v0_2.uuid.parse(range)
   local display = cme_globex_sessionmgmt_sbe_v0_2.uuid.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.uuid, range, value, display)
@@ -990,6 +1050,9 @@ cme_globex_sessionmgmt_sbe_v0_2.version = {}
 
 -- Size: Version
 cme_globex_sessionmgmt_sbe_v0_2.version.size = 2
+
+-- Parse: Version
+cme_globex_sessionmgmt_sbe_v0_2.version.parse = TvbRange.le_uint
 
 -- Display: Version
 cme_globex_sessionmgmt_sbe_v0_2.version.display = function(value)
@@ -1004,7 +1067,7 @@ end
 cme_globex_sessionmgmt_sbe_v0_2.version.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_sessionmgmt_sbe_v0_2.version.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_sessionmgmt_sbe_v0_2.version.parse(range)
   local display = cme_globex_sessionmgmt_sbe_v0_2.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_sessionmgmt_sbe_v0_2.fields.version, range, value, display)

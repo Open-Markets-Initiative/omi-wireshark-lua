@@ -217,6 +217,9 @@ biva_bivaequities_index_itch_v1_12.delisting_or_maturity_date = {}
 -- Size: Delisting Or Maturity Date
 biva_bivaequities_index_itch_v1_12.delisting_or_maturity_date.size = 4
 
+-- Parse: Delisting Or Maturity Date
+biva_bivaequities_index_itch_v1_12.delisting_or_maturity_date.parse = TvbRange.uint
+
 -- Display: Delisting Or Maturity Date
 biva_bivaequities_index_itch_v1_12.delisting_or_maturity_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -229,7 +232,7 @@ end
 biva_bivaequities_index_itch_v1_12.delisting_or_maturity_date.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_index_itch_v1_12.delisting_or_maturity_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = biva_bivaequities_index_itch_v1_12.delisting_or_maturity_date.parse(range)
   local display = biva_bivaequities_index_itch_v1_12.delisting_or_maturity_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_index_itch_v1_12.fields.delisting_or_maturity_date, range, value, display)
@@ -242,6 +245,9 @@ biva_bivaequities_index_itch_v1_12.delisting_time = {}
 
 -- Size: Delisting Time
 biva_bivaequities_index_itch_v1_12.delisting_time.size = 4
+
+-- Parse: Delisting Time
+biva_bivaequities_index_itch_v1_12.delisting_time.parse = TvbRange.uint
 
 -- Display: Delisting Time
 biva_bivaequities_index_itch_v1_12.delisting_time.display = function(value)
@@ -256,7 +262,7 @@ end
 biva_bivaequities_index_itch_v1_12.delisting_time.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_index_itch_v1_12.delisting_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = biva_bivaequities_index_itch_v1_12.delisting_time.parse(range)
   local display = biva_bivaequities_index_itch_v1_12.delisting_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_index_itch_v1_12.fields.delisting_time, range, value, display)
@@ -269,6 +275,9 @@ biva_bivaequities_index_itch_v1_12.event_code = {}
 
 -- Size: Event Code
 biva_bivaequities_index_itch_v1_12.event_code.size = 1
+
+-- Parse: Event Code
+biva_bivaequities_index_itch_v1_12.event_code.parse = TvbRange.string
 
 -- Display: Event Code
 biva_bivaequities_index_itch_v1_12.event_code.labels = {
@@ -292,7 +301,7 @@ end
 biva_bivaequities_index_itch_v1_12.event_code.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_index_itch_v1_12.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = biva_bivaequities_index_itch_v1_12.event_code.parse(range)
   local display = biva_bivaequities_index_itch_v1_12.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_index_itch_v1_12.fields.event_code, range, value, display)
@@ -408,6 +417,9 @@ biva_bivaequities_index_itch_v1_12.listing_type = {}
 -- Size: Listing Type
 biva_bivaequities_index_itch_v1_12.listing_type.size = 1
 
+-- Parse: Listing Type
+biva_bivaequities_index_itch_v1_12.listing_type.parse = TvbRange.string
+
 -- Display: Listing Type
 biva_bivaequities_index_itch_v1_12.listing_type.labels = {
   ["R"] = "Listing Type: Regular Securities (R)",
@@ -422,7 +434,7 @@ end
 biva_bivaequities_index_itch_v1_12.listing_type.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_index_itch_v1_12.listing_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = biva_bivaequities_index_itch_v1_12.listing_type.parse(range)
   local display = biva_bivaequities_index_itch_v1_12.listing_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_index_itch_v1_12.fields.listing_type, range, value, display)
@@ -436,6 +448,9 @@ biva_bivaequities_index_itch_v1_12.message_count = {}
 -- Size: Message Count
 biva_bivaequities_index_itch_v1_12.message_count.size = 2
 
+-- Parse: Message Count
+biva_bivaequities_index_itch_v1_12.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 biva_bivaequities_index_itch_v1_12.message_count.display = function(value)
   return "Message Count: "..value
@@ -445,7 +460,7 @@ end
 biva_bivaequities_index_itch_v1_12.message_count.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_index_itch_v1_12.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = biva_bivaequities_index_itch_v1_12.message_count.parse(range)
   local display = biva_bivaequities_index_itch_v1_12.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_index_itch_v1_12.fields.message_count, range, value, display)
@@ -459,6 +474,9 @@ biva_bivaequities_index_itch_v1_12.message_length = {}
 -- Size: Message Length
 biva_bivaequities_index_itch_v1_12.message_length.size = 2
 
+-- Parse: Message Length
+biva_bivaequities_index_itch_v1_12.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 biva_bivaequities_index_itch_v1_12.message_length.display = function(value)
   return "Message Length: "..value
@@ -468,7 +486,7 @@ end
 biva_bivaequities_index_itch_v1_12.message_length.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_index_itch_v1_12.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = biva_bivaequities_index_itch_v1_12.message_length.parse(range)
   local display = biva_bivaequities_index_itch_v1_12.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_index_itch_v1_12.fields.message_length, range, value, display)
@@ -481,6 +499,9 @@ biva_bivaequities_index_itch_v1_12.message_type = {}
 
 -- Size: Message Type
 biva_bivaequities_index_itch_v1_12.message_type.size = 1
+
+-- Parse: Message Type
+biva_bivaequities_index_itch_v1_12.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 biva_bivaequities_index_itch_v1_12.message_type.labels = {
@@ -501,7 +522,7 @@ end
 biva_bivaequities_index_itch_v1_12.message_type.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_index_itch_v1_12.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = biva_bivaequities_index_itch_v1_12.message_type.parse(range)
   local display = biva_bivaequities_index_itch_v1_12.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_index_itch_v1_12.fields.message_type, range, value, display)
@@ -515,6 +536,9 @@ biva_bivaequities_index_itch_v1_12.minimum_quantity = {}
 -- Size: Minimum Quantity
 biva_bivaequities_index_itch_v1_12.minimum_quantity.size = 8
 
+-- Parse: Minimum Quantity
+biva_bivaequities_index_itch_v1_12.minimum_quantity.parse = TvbRange.uint64
+
 -- Display: Minimum Quantity
 biva_bivaequities_index_itch_v1_12.minimum_quantity.display = function(value)
   return "Minimum Quantity: "..value
@@ -524,7 +548,7 @@ end
 biva_bivaequities_index_itch_v1_12.minimum_quantity.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_index_itch_v1_12.minimum_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = biva_bivaequities_index_itch_v1_12.minimum_quantity.parse(range)
   local display = biva_bivaequities_index_itch_v1_12.minimum_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_index_itch_v1_12.fields.minimum_quantity, range, value, display)
@@ -538,6 +562,9 @@ biva_bivaequities_index_itch_v1_12.nanoseconds = {}
 -- Size: Nanoseconds
 biva_bivaequities_index_itch_v1_12.nanoseconds.size = 4
 
+-- Parse: Nanoseconds
+biva_bivaequities_index_itch_v1_12.nanoseconds.parse = TvbRange.uint
+
 -- Display: Nanoseconds
 biva_bivaequities_index_itch_v1_12.nanoseconds.display = function(value)
   return "Nanoseconds: "..value
@@ -547,7 +574,7 @@ end
 biva_bivaequities_index_itch_v1_12.nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_index_itch_v1_12.nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = biva_bivaequities_index_itch_v1_12.nanoseconds.parse(range)
   local display = biva_bivaequities_index_itch_v1_12.nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_index_itch_v1_12.fields.nanoseconds, range, value, display)
@@ -561,6 +588,9 @@ biva_bivaequities_index_itch_v1_12.orderbook = {}
 -- Size: Orderbook
 biva_bivaequities_index_itch_v1_12.orderbook.size = 4
 
+-- Parse: Orderbook
+biva_bivaequities_index_itch_v1_12.orderbook.parse = TvbRange.uint
+
 -- Display: Orderbook
 biva_bivaequities_index_itch_v1_12.orderbook.display = function(value)
   return "Orderbook: "..value
@@ -570,7 +600,7 @@ end
 biva_bivaequities_index_itch_v1_12.orderbook.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_index_itch_v1_12.orderbook.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = biva_bivaequities_index_itch_v1_12.orderbook.parse(range)
   local display = biva_bivaequities_index_itch_v1_12.orderbook.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_index_itch_v1_12.fields.orderbook, range, value, display)
@@ -584,6 +614,9 @@ biva_bivaequities_index_itch_v1_12.price_decimals = {}
 -- Size: Price Decimals
 biva_bivaequities_index_itch_v1_12.price_decimals.size = 4
 
+-- Parse: Price Decimals
+biva_bivaequities_index_itch_v1_12.price_decimals.parse = TvbRange.uint
+
 -- Display: Price Decimals
 biva_bivaequities_index_itch_v1_12.price_decimals.display = function(value)
   return "Price Decimals: "..value
@@ -593,7 +626,7 @@ end
 biva_bivaequities_index_itch_v1_12.price_decimals.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_index_itch_v1_12.price_decimals.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = biva_bivaequities_index_itch_v1_12.price_decimals.parse(range)
   local display = biva_bivaequities_index_itch_v1_12.price_decimals.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_index_itch_v1_12.fields.price_decimals, range, value, display)
@@ -607,6 +640,9 @@ biva_bivaequities_index_itch_v1_12.price_start = {}
 -- Size: Price Start
 biva_bivaequities_index_itch_v1_12.price_start.size = 4
 
+-- Parse: Price Start
+biva_bivaequities_index_itch_v1_12.price_start.parse = TvbRange.uint
+
 -- Display: Price Start
 biva_bivaequities_index_itch_v1_12.price_start.display = function(value)
   return "Price Start: "..value
@@ -616,7 +652,7 @@ end
 biva_bivaequities_index_itch_v1_12.price_start.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_index_itch_v1_12.price_start.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = biva_bivaequities_index_itch_v1_12.price_start.parse(range)
   local display = biva_bivaequities_index_itch_v1_12.price_start.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_index_itch_v1_12.fields.price_start, range, value, display)
@@ -630,6 +666,9 @@ biva_bivaequities_index_itch_v1_12.price_tick_size = {}
 -- Size: Price Tick Size
 biva_bivaequities_index_itch_v1_12.price_tick_size.size = 4
 
+-- Parse: Price Tick Size
+biva_bivaequities_index_itch_v1_12.price_tick_size.parse = TvbRange.uint
+
 -- Display: Price Tick Size
 biva_bivaequities_index_itch_v1_12.price_tick_size.display = function(value)
   return "Price Tick Size: "..value
@@ -639,7 +678,7 @@ end
 biva_bivaequities_index_itch_v1_12.price_tick_size.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_index_itch_v1_12.price_tick_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = biva_bivaequities_index_itch_v1_12.price_tick_size.parse(range)
   local display = biva_bivaequities_index_itch_v1_12.price_tick_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_index_itch_v1_12.fields.price_tick_size, range, value, display)
@@ -653,6 +692,9 @@ biva_bivaequities_index_itch_v1_12.price_tick_size_table_id = {}
 -- Size: Price Tick Size Table Id
 biva_bivaequities_index_itch_v1_12.price_tick_size_table_id.size = 4
 
+-- Parse: Price Tick Size Table Id
+biva_bivaequities_index_itch_v1_12.price_tick_size_table_id.parse = TvbRange.uint
+
 -- Display: Price Tick Size Table Id
 biva_bivaequities_index_itch_v1_12.price_tick_size_table_id.display = function(value)
   return "Price Tick Size Table Id: "..value
@@ -662,7 +704,7 @@ end
 biva_bivaequities_index_itch_v1_12.price_tick_size_table_id.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_index_itch_v1_12.price_tick_size_table_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = biva_bivaequities_index_itch_v1_12.price_tick_size_table_id.parse(range)
   local display = biva_bivaequities_index_itch_v1_12.price_tick_size_table_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_index_itch_v1_12.fields.price_tick_size_table_id, range, value, display)
@@ -675,6 +717,9 @@ biva_bivaequities_index_itch_v1_12.price_type = {}
 
 -- Size: Price Type
 biva_bivaequities_index_itch_v1_12.price_type.size = 1
+
+-- Parse: Price Type
+biva_bivaequities_index_itch_v1_12.price_type.parse = TvbRange.string
 
 -- Display: Price Type
 biva_bivaequities_index_itch_v1_12.price_type.labels = {
@@ -692,7 +737,7 @@ end
 biva_bivaequities_index_itch_v1_12.price_type.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_index_itch_v1_12.price_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = biva_bivaequities_index_itch_v1_12.price_type.parse(range)
   local display = biva_bivaequities_index_itch_v1_12.price_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_index_itch_v1_12.fields.price_type, range, value, display)
@@ -706,6 +751,9 @@ biva_bivaequities_index_itch_v1_12.quantity_decimals = {}
 -- Size: Quantity Decimals
 biva_bivaequities_index_itch_v1_12.quantity_decimals.size = 4
 
+-- Parse: Quantity Decimals
+biva_bivaequities_index_itch_v1_12.quantity_decimals.parse = TvbRange.uint
+
 -- Display: Quantity Decimals
 biva_bivaequities_index_itch_v1_12.quantity_decimals.display = function(value)
   return "Quantity Decimals: "..value
@@ -715,7 +763,7 @@ end
 biva_bivaequities_index_itch_v1_12.quantity_decimals.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_index_itch_v1_12.quantity_decimals.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = biva_bivaequities_index_itch_v1_12.quantity_decimals.parse(range)
   local display = biva_bivaequities_index_itch_v1_12.quantity_decimals.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_index_itch_v1_12.fields.quantity_decimals, range, value, display)
@@ -729,6 +777,9 @@ biva_bivaequities_index_itch_v1_12.quantity_start = {}
 -- Size: Quantity Start
 biva_bivaequities_index_itch_v1_12.quantity_start.size = 8
 
+-- Parse: Quantity Start
+biva_bivaequities_index_itch_v1_12.quantity_start.parse = TvbRange.uint64
+
 -- Display: Quantity Start
 biva_bivaequities_index_itch_v1_12.quantity_start.display = function(value)
   return "Quantity Start: "..value
@@ -738,7 +789,7 @@ end
 biva_bivaequities_index_itch_v1_12.quantity_start.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_index_itch_v1_12.quantity_start.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = biva_bivaequities_index_itch_v1_12.quantity_start.parse(range)
   local display = biva_bivaequities_index_itch_v1_12.quantity_start.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_index_itch_v1_12.fields.quantity_start, range, value, display)
@@ -752,6 +803,9 @@ biva_bivaequities_index_itch_v1_12.quantity_tick_size = {}
 -- Size: Quantity Tick Size
 biva_bivaequities_index_itch_v1_12.quantity_tick_size.size = 8
 
+-- Parse: Quantity Tick Size
+biva_bivaequities_index_itch_v1_12.quantity_tick_size.parse = TvbRange.uint64
+
 -- Display: Quantity Tick Size
 biva_bivaequities_index_itch_v1_12.quantity_tick_size.display = function(value)
   return "Quantity Tick Size: "..value
@@ -761,7 +815,7 @@ end
 biva_bivaequities_index_itch_v1_12.quantity_tick_size.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_index_itch_v1_12.quantity_tick_size.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = biva_bivaequities_index_itch_v1_12.quantity_tick_size.parse(range)
   local display = biva_bivaequities_index_itch_v1_12.quantity_tick_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_index_itch_v1_12.fields.quantity_tick_size, range, value, display)
@@ -775,6 +829,9 @@ biva_bivaequities_index_itch_v1_12.quantity_tick_size_table_id = {}
 -- Size: Quantity Tick Size Table Id
 biva_bivaequities_index_itch_v1_12.quantity_tick_size_table_id.size = 4
 
+-- Parse: Quantity Tick Size Table Id
+biva_bivaequities_index_itch_v1_12.quantity_tick_size_table_id.parse = TvbRange.uint
+
 -- Display: Quantity Tick Size Table Id
 biva_bivaequities_index_itch_v1_12.quantity_tick_size_table_id.display = function(value)
   return "Quantity Tick Size Table Id: "..value
@@ -784,7 +841,7 @@ end
 biva_bivaequities_index_itch_v1_12.quantity_tick_size_table_id.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_index_itch_v1_12.quantity_tick_size_table_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = biva_bivaequities_index_itch_v1_12.quantity_tick_size_table_id.parse(range)
   local display = biva_bivaequities_index_itch_v1_12.quantity_tick_size_table_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_index_itch_v1_12.fields.quantity_tick_size_table_id, range, value, display)
@@ -831,6 +888,9 @@ biva_bivaequities_index_itch_v1_12.reference_price = {}
 -- Size: Reference Price
 biva_bivaequities_index_itch_v1_12.reference_price.size = 4
 
+-- Parse: Reference Price
+biva_bivaequities_index_itch_v1_12.reference_price.parse = TvbRange.uint
+
 -- Display: Reference Price
 biva_bivaequities_index_itch_v1_12.reference_price.display = function(value)
   return "Reference Price: "..value
@@ -840,7 +900,7 @@ end
 biva_bivaequities_index_itch_v1_12.reference_price.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_index_itch_v1_12.reference_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = biva_bivaequities_index_itch_v1_12.reference_price.parse(range)
   local display = biva_bivaequities_index_itch_v1_12.reference_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_index_itch_v1_12.fields.reference_price, range, value, display)
@@ -853,6 +913,9 @@ biva_bivaequities_index_itch_v1_12.reference_price_reason = {}
 
 -- Size: Reference Price Reason
 biva_bivaequities_index_itch_v1_12.reference_price_reason.size = 1
+
+-- Parse: Reference Price Reason
+biva_bivaequities_index_itch_v1_12.reference_price_reason.parse = TvbRange.string
 
 -- Display: Reference Price Reason
 biva_bivaequities_index_itch_v1_12.reference_price_reason.display = function(value)
@@ -867,7 +930,7 @@ end
 biva_bivaequities_index_itch_v1_12.reference_price_reason.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_index_itch_v1_12.reference_price_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = biva_bivaequities_index_itch_v1_12.reference_price_reason.parse(range)
   local display = biva_bivaequities_index_itch_v1_12.reference_price_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_index_itch_v1_12.fields.reference_price_reason, range, value, display)
@@ -904,6 +967,9 @@ biva_bivaequities_index_itch_v1_12.second = {}
 -- Size: Second
 biva_bivaequities_index_itch_v1_12.second.size = 4
 
+-- Parse: Second
+biva_bivaequities_index_itch_v1_12.second.parse = TvbRange.uint
+
 -- Store: Second
 biva_bivaequities_index_itch_v1_12.second.current = nil
 
@@ -923,7 +989,7 @@ end
 biva_bivaequities_index_itch_v1_12.second.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_index_itch_v1_12.second.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = biva_bivaequities_index_itch_v1_12.second.parse(range)
   local display = biva_bivaequities_index_itch_v1_12.second.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_index_itch_v1_12.fields.second, range, value, display)
@@ -937,6 +1003,9 @@ biva_bivaequities_index_itch_v1_12.sequence_number = {}
 -- Size: Sequence Number
 biva_bivaequities_index_itch_v1_12.sequence_number.size = 8
 
+-- Parse: Sequence Number
+biva_bivaequities_index_itch_v1_12.sequence_number.parse = TvbRange.uint64
+
 -- Display: Sequence Number
 biva_bivaequities_index_itch_v1_12.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -946,7 +1015,7 @@ end
 biva_bivaequities_index_itch_v1_12.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_index_itch_v1_12.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = biva_bivaequities_index_itch_v1_12.sequence_number.parse(range)
   local display = biva_bivaequities_index_itch_v1_12.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_index_itch_v1_12.fields.sequence_number, range, value, display)
@@ -999,6 +1068,9 @@ biva_bivaequities_index_itch_v1_12.tick_size_table_id = {}
 -- Size: Tick Size Table Id
 biva_bivaequities_index_itch_v1_12.tick_size_table_id.size = 4
 
+-- Parse: Tick Size Table Id
+biva_bivaequities_index_itch_v1_12.tick_size_table_id.parse = TvbRange.uint
+
 -- Display: Tick Size Table Id
 biva_bivaequities_index_itch_v1_12.tick_size_table_id.display = function(value)
   return "Tick Size Table Id: "..value
@@ -1008,7 +1080,7 @@ end
 biva_bivaequities_index_itch_v1_12.tick_size_table_id.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_index_itch_v1_12.tick_size_table_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = biva_bivaequities_index_itch_v1_12.tick_size_table_id.parse(range)
   local display = biva_bivaequities_index_itch_v1_12.tick_size_table_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_index_itch_v1_12.fields.tick_size_table_id, range, value, display)
@@ -1021,6 +1093,9 @@ biva_bivaequities_index_itch_v1_12.trading_action_reason = {}
 
 -- Size: Trading Action Reason
 biva_bivaequities_index_itch_v1_12.trading_action_reason.size = 1
+
+-- Parse: Trading Action Reason
+biva_bivaequities_index_itch_v1_12.trading_action_reason.parse = TvbRange.string
 
 -- Display: Trading Action Reason
 biva_bivaequities_index_itch_v1_12.trading_action_reason.labels = {
@@ -1046,7 +1121,7 @@ end
 biva_bivaequities_index_itch_v1_12.trading_action_reason.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_index_itch_v1_12.trading_action_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = biva_bivaequities_index_itch_v1_12.trading_action_reason.parse(range)
   local display = biva_bivaequities_index_itch_v1_12.trading_action_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_index_itch_v1_12.fields.trading_action_reason, range, value, display)
@@ -1059,6 +1134,9 @@ biva_bivaequities_index_itch_v1_12.trading_state = {}
 
 -- Size: Trading State
 biva_bivaequities_index_itch_v1_12.trading_state.size = 1
+
+-- Parse: Trading State
+biva_bivaequities_index_itch_v1_12.trading_state.parse = TvbRange.string
 
 -- Display: Trading State
 biva_bivaequities_index_itch_v1_12.trading_state.labels = {
@@ -1074,7 +1152,7 @@ end
 biva_bivaequities_index_itch_v1_12.trading_state.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_index_itch_v1_12.trading_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = biva_bivaequities_index_itch_v1_12.trading_state.parse(range)
   local display = biva_bivaequities_index_itch_v1_12.trading_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_index_itch_v1_12.fields.trading_state, range, value, display)

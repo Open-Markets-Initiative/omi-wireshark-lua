@@ -193,9 +193,9 @@ omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.message_index = ProtoFi
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.experts.undecoded = ProtoExpert.new("omi.hkex.hkexderivatives.premiumretrans.omd.v1.47.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.experts.trailing_bytes = ProtoExpert.new("omi.hkex.hkexderivatives.premiumretrans.omd.v1.47.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.experts.pkt_size_too_small = ProtoExpert.new("omi.hkex.hkexderivatives.premiumretrans.omd.v1.47.pktsizetoosmall", "Pkt Size too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.experts.undecoded = ProtoExpert.new("hkex.hkexderivatives.premiumretrans.omd.v1.47.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.experts.trailing_bytes = ProtoExpert.new("hkex.hkexderivatives.premiumretrans.omd.v1.47.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.experts.pkt_size_too_small = ProtoExpert.new("hkex.hkexderivatives.premiumretrans.omd.v1.47.pktsizetoosmall", "Pkt Size too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Hkex HkexDerivatives PremiumRetrans Omd 1.47 Formatting
@@ -353,6 +353,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.aggregate_quantity = {}
 -- Size: Aggregate Quantity
 hkex_hkexderivatives_premiumretrans_omd_v1_47.aggregate_quantity.size = 8
 
+-- Parse: Aggregate Quantity
+hkex_hkexderivatives_premiumretrans_omd_v1_47.aggregate_quantity.parse = TvbRange.le_uint64
+
 -- Display: Aggregate Quantity
 hkex_hkexderivatives_premiumretrans_omd_v1_47.aggregate_quantity.display = function(value)
   return "Aggregate Quantity: "..value
@@ -362,7 +365,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.aggregate_quantity.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.aggregate_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.aggregate_quantity.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.aggregate_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.aggregate_quantity, range, value, display)
@@ -376,6 +379,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.alert_id = {}
 -- Size: Alert Id
 hkex_hkexderivatives_premiumretrans_omd_v1_47.alert_id.size = 2
 
+-- Parse: Alert Id
+hkex_hkexderivatives_premiumretrans_omd_v1_47.alert_id.parse = TvbRange.le_uint
+
 -- Display: Alert Id
 hkex_hkexderivatives_premiumretrans_omd_v1_47.alert_id.display = function(value)
   return "Alert Id: "..value
@@ -385,7 +391,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.alert_id.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.alert_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.alert_id.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.alert_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.alert_id, range, value, display)
@@ -422,6 +428,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.begin_seq_num = {}
 -- Size: Begin Seq Num
 hkex_hkexderivatives_premiumretrans_omd_v1_47.begin_seq_num.size = 4
 
+-- Parse: Begin Seq Num
+hkex_hkexderivatives_premiumretrans_omd_v1_47.begin_seq_num.parse = TvbRange.le_uint
+
 -- Display: Begin Seq Num
 hkex_hkexderivatives_premiumretrans_omd_v1_47.begin_seq_num.display = function(value)
   return "Begin Seq Num: "..value
@@ -431,7 +440,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.begin_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.begin_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.begin_seq_num.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.begin_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.begin_seq_num, range, value, display)
@@ -444,6 +453,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.bid_ask_flag = {}
 
 -- Size: Bid Ask Flag
 hkex_hkexderivatives_premiumretrans_omd_v1_47.bid_ask_flag.size = 1
+
+-- Parse: Bid Ask Flag
+hkex_hkexderivatives_premiumretrans_omd_v1_47.bid_ask_flag.parse = TvbRange.uint
 
 -- Display: Bid Ask Flag
 hkex_hkexderivatives_premiumretrans_omd_v1_47.bid_ask_flag.labels = {
@@ -460,7 +472,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.bid_ask_flag.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.bid_ask_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.bid_ask_flag.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.bid_ask_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.bid_ask_flag, range, value, display)
@@ -473,6 +485,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.calculated_opening_price = {}
 
 -- Size: Calculated Opening Price
 hkex_hkexderivatives_premiumretrans_omd_v1_47.calculated_opening_price.size = 4
+
+-- Parse: Calculated Opening Price
+hkex_hkexderivatives_premiumretrans_omd_v1_47.calculated_opening_price.parse = TvbRange.le_int
 
 -- Display: Calculated Opening Price
 hkex_hkexderivatives_premiumretrans_omd_v1_47.calculated_opening_price.display = function(value)
@@ -488,7 +503,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.calculated_opening_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.calculated_opening_price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.calculated_opening_price.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.calculated_opening_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.calculated_opening_price, range, value, display)
@@ -502,6 +517,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.channel_id = {}
 -- Size: Channel Id
 hkex_hkexderivatives_premiumretrans_omd_v1_47.channel_id.size = 2
 
+-- Parse: Channel Id
+hkex_hkexderivatives_premiumretrans_omd_v1_47.channel_id.parse = TvbRange.le_uint
+
 -- Display: Channel Id
 hkex_hkexderivatives_premiumretrans_omd_v1_47.channel_id.display = function(value)
   return "Channel Id: "..value
@@ -511,7 +529,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.channel_id.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.channel_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.channel_id.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.channel_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.channel_id, range, value, display)
@@ -525,6 +543,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.combo_group_id = {}
 -- Size: Combo Group Id
 hkex_hkexderivatives_premiumretrans_omd_v1_47.combo_group_id.size = 4
 
+-- Parse: Combo Group Id
+hkex_hkexderivatives_premiumretrans_omd_v1_47.combo_group_id.parse = TvbRange.le_uint
+
 -- Display: Combo Group Id
 hkex_hkexderivatives_premiumretrans_omd_v1_47.combo_group_id.display = function(value)
   return "Combo Group Id: "..value
@@ -534,7 +555,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.combo_group_id.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.combo_group_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.combo_group_id.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.combo_group_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.combo_group_id, range, value, display)
@@ -548,6 +569,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.combo_orderbook_id = {}
 -- Size: Combo Orderbook Id
 hkex_hkexderivatives_premiumretrans_omd_v1_47.combo_orderbook_id.size = 4
 
+-- Parse: Combo Orderbook Id
+hkex_hkexderivatives_premiumretrans_omd_v1_47.combo_orderbook_id.parse = TvbRange.le_uint
+
 -- Display: Combo Orderbook Id
 hkex_hkexderivatives_premiumretrans_omd_v1_47.combo_orderbook_id.display = function(value)
   return "Combo Orderbook Id: "..value
@@ -557,7 +581,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.combo_orderbook_id.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.combo_orderbook_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.combo_orderbook_id.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.combo_orderbook_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.combo_orderbook_id, range, value, display)
@@ -571,6 +595,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.commodity_code = {}
 -- Size: Commodity Code
 hkex_hkexderivatives_premiumretrans_omd_v1_47.commodity_code.size = 2
 
+-- Parse: Commodity Code
+hkex_hkexderivatives_premiumretrans_omd_v1_47.commodity_code.parse = TvbRange.le_uint
+
 -- Display: Commodity Code
 hkex_hkexderivatives_premiumretrans_omd_v1_47.commodity_code.display = function(value)
   return "Commodity Code: "..value
@@ -580,7 +607,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.commodity_code.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.commodity_code.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.commodity_code.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.commodity_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.commodity_code, range, value, display)
@@ -640,6 +667,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.compression_mode = {}
 -- Size: Compression Mode
 hkex_hkexderivatives_premiumretrans_omd_v1_47.compression_mode.size = 1
 
+-- Parse: Compression Mode
+hkex_hkexderivatives_premiumretrans_omd_v1_47.compression_mode.parse = TvbRange.uint
+
 -- Display: Compression Mode
 hkex_hkexderivatives_premiumretrans_omd_v1_47.compression_mode.labels = {
   [0] = "Compression Mode: No Compression Applied (0)",
@@ -654,7 +684,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.compression_mode.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.compression_mode.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.compression_mode.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.compression_mode.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.compression_mode, range, value, display)
@@ -668,6 +698,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.content = {}
 -- Size: Content
 hkex_hkexderivatives_premiumretrans_omd_v1_47.content.size = 320
 
+-- Parse: Content
+hkex_hkexderivatives_premiumretrans_omd_v1_47.content.parse = TvbRange.string
+
 -- Display: Content
 hkex_hkexderivatives_premiumretrans_omd_v1_47.content.display = function(value)
   return "Content: "..value
@@ -677,7 +710,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.content.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.content.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_UTF_16 + ENC_LITTLE_ENDIAN)
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.content.parse(range, ENC_UTF_16 + ENC_LITTLE_ENDIAN)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.content.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.content, range, range:raw(), display)
@@ -691,6 +724,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.contract_size = {}
 -- Size: Contract Size
 hkex_hkexderivatives_premiumretrans_omd_v1_47.contract_size.size = 4
 
+-- Parse: Contract Size
+hkex_hkexderivatives_premiumretrans_omd_v1_47.contract_size.parse = TvbRange.le_uint
+
 -- Display: Contract Size
 hkex_hkexderivatives_premiumretrans_omd_v1_47.contract_size.display = function(value)
   return "Contract Size: "..value
@@ -700,7 +736,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.contract_size.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.contract_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.contract_size.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.contract_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.contract_size, range, value, display)
@@ -714,6 +750,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.contract_size_extended = {}
 -- Size: Contract Size Extended
 hkex_hkexderivatives_premiumretrans_omd_v1_47.contract_size_extended.size = 8
 
+-- Parse: Contract Size Extended
+hkex_hkexderivatives_premiumretrans_omd_v1_47.contract_size_extended.parse = TvbRange.le_int64
+
 -- Display: Contract Size Extended
 hkex_hkexderivatives_premiumretrans_omd_v1_47.contract_size_extended.display = function(value)
   return "Contract Size Extended: "..value
@@ -723,7 +762,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.contract_size_extended.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.contract_size_extended.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.contract_size_extended.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.contract_size_extended.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.contract_size_extended, range, value, display)
@@ -737,6 +776,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.country = {}
 -- Size: Country
 hkex_hkexderivatives_premiumretrans_omd_v1_47.country.size = 1
 
+-- Parse: Country
+hkex_hkexderivatives_premiumretrans_omd_v1_47.country.parse = TvbRange.uint
+
 -- Display: Country
 hkex_hkexderivatives_premiumretrans_omd_v1_47.country.display = function(value)
   return "Country: "..value
@@ -746,7 +788,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.country.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.country.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.country.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.country.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.country, range, value, display)
@@ -760,11 +802,14 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.date_time_first_trading = {}
 -- Size: Date Time First Trading
 hkex_hkexderivatives_premiumretrans_omd_v1_47.date_time_first_trading.size = 8
 
+-- Parse: Date Time First Trading
+hkex_hkexderivatives_premiumretrans_omd_v1_47.date_time_first_trading.parse = TvbRange.le_int64
+
 -- Dissect: Date Time First Trading
 hkex_hkexderivatives_premiumretrans_omd_v1_47.date_time_first_trading.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.date_time_first_trading.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.date_time_first_trading.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.date_time_first_trading
@@ -790,11 +835,14 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.date_time_last_trading = {}
 -- Size: Date Time Last Trading
 hkex_hkexderivatives_premiumretrans_omd_v1_47.date_time_last_trading.size = 8
 
+-- Parse: Date Time Last Trading
+hkex_hkexderivatives_premiumretrans_omd_v1_47.date_time_last_trading.parse = TvbRange.le_int64
+
 -- Dissect: Date Time Last Trading
 hkex_hkexderivatives_premiumretrans_omd_v1_47.date_time_last_trading.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.date_time_last_trading.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.date_time_last_trading.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.date_time_last_trading
@@ -813,6 +861,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.day_indicator = {}
 -- Size: Day Indicator
 hkex_hkexderivatives_premiumretrans_omd_v1_47.day_indicator.size = 2
 
+-- Parse: Day Indicator
+hkex_hkexderivatives_premiumretrans_omd_v1_47.day_indicator.parse = TvbRange.le_uint
+
 -- Display: Day Indicator
 hkex_hkexderivatives_premiumretrans_omd_v1_47.day_indicator.labels = {
   [0] = "Day Indicator: Current Business Day (0)",
@@ -827,7 +878,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.day_indicator.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.day_indicator.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.day_indicator.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.day_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.day_indicator, range, value, display)
@@ -841,6 +892,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.deal_count = {}
 -- Size: Deal Count
 hkex_hkexderivatives_premiumretrans_omd_v1_47.deal_count.size = 4
 
+-- Parse: Deal Count
+hkex_hkexderivatives_premiumretrans_omd_v1_47.deal_count.parse = TvbRange.le_uint
+
 -- Display: Deal Count
 hkex_hkexderivatives_premiumretrans_omd_v1_47.deal_count.display = function(value)
   return "Deal Count: "..value
@@ -850,7 +904,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.deal_count.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.deal_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.deal_count.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.deal_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.deal_count, range, value, display)
@@ -864,6 +918,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.decimal_in_contract_size = {}
 -- Size: Decimal In Contract Size
 hkex_hkexderivatives_premiumretrans_omd_v1_47.decimal_in_contract_size.size = 2
 
+-- Parse: Decimal In Contract Size
+hkex_hkexderivatives_premiumretrans_omd_v1_47.decimal_in_contract_size.parse = TvbRange.le_uint
+
 -- Display: Decimal In Contract Size
 hkex_hkexderivatives_premiumretrans_omd_v1_47.decimal_in_contract_size.display = function(value)
   return "Decimal In Contract Size: "..value
@@ -873,7 +930,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.decimal_in_contract_size.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.decimal_in_contract_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.decimal_in_contract_size.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.decimal_in_contract_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.decimal_in_contract_size, range, value, display)
@@ -887,6 +944,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.decimal_in_premium = {}
 -- Size: Decimal In Premium
 hkex_hkexderivatives_premiumretrans_omd_v1_47.decimal_in_premium.size = 2
 
+-- Parse: Decimal In Premium
+hkex_hkexderivatives_premiumretrans_omd_v1_47.decimal_in_premium.parse = TvbRange.le_uint
+
 -- Display: Decimal In Premium
 hkex_hkexderivatives_premiumretrans_omd_v1_47.decimal_in_premium.display = function(value)
   return "Decimal In Premium: "..value
@@ -896,7 +956,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.decimal_in_premium.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.decimal_in_premium.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.decimal_in_premium.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.decimal_in_premium.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.decimal_in_premium, range, value, display)
@@ -910,6 +970,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.decimal_in_strike_price = {}
 -- Size: Decimal In Strike Price
 hkex_hkexderivatives_premiumretrans_omd_v1_47.decimal_in_strike_price.size = 2
 
+-- Parse: Decimal In Strike Price
+hkex_hkexderivatives_premiumretrans_omd_v1_47.decimal_in_strike_price.parse = TvbRange.le_uint
+
 -- Display: Decimal In Strike Price
 hkex_hkexderivatives_premiumretrans_omd_v1_47.decimal_in_strike_price.display = function(value)
   return "Decimal In Strike Price: "..value
@@ -919,7 +982,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.decimal_in_strike_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.decimal_in_strike_price.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.decimal_in_strike_price.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.decimal_in_strike_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.decimal_in_strike_price, range, value, display)
@@ -933,6 +996,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.decimal_in_underlying_price = {}
 -- Size: Decimal In Underlying Price
 hkex_hkexderivatives_premiumretrans_omd_v1_47.decimal_in_underlying_price.size = 2
 
+-- Parse: Decimal In Underlying Price
+hkex_hkexderivatives_premiumretrans_omd_v1_47.decimal_in_underlying_price.parse = TvbRange.le_uint
+
 -- Display: Decimal In Underlying Price
 hkex_hkexderivatives_premiumretrans_omd_v1_47.decimal_in_underlying_price.display = function(value)
   return "Decimal In Underlying Price: "..value
@@ -942,7 +1008,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.decimal_in_underlying_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.decimal_in_underlying_price.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.decimal_in_underlying_price.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.decimal_in_underlying_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.decimal_in_underlying_price, range, value, display)
@@ -955,6 +1021,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.dr_status = {}
 
 -- Size: Dr Status
 hkex_hkexderivatives_premiumretrans_omd_v1_47.dr_status.size = 4
+
+-- Parse: Dr Status
+hkex_hkexderivatives_premiumretrans_omd_v1_47.dr_status.parse = TvbRange.le_uint
 
 -- Display: Dr Status
 hkex_hkexderivatives_premiumretrans_omd_v1_47.dr_status.labels = {
@@ -970,7 +1039,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.dr_status.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.dr_status.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.dr_status.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.dr_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.dr_status, range, value, display)
@@ -1021,6 +1090,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.effective_tomorrow = {}
 -- Size: Effective Tomorrow
 hkex_hkexderivatives_premiumretrans_omd_v1_47.effective_tomorrow.size = 1
 
+-- Parse: Effective Tomorrow
+hkex_hkexderivatives_premiumretrans_omd_v1_47.effective_tomorrow.parse = TvbRange.uint
+
 -- Display: Effective Tomorrow
 hkex_hkexderivatives_premiumretrans_omd_v1_47.effective_tomorrow.labels = {
   [0] = "Effective Tomorrow: False (0)",
@@ -1035,7 +1107,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.effective_tomorrow.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.effective_tomorrow.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.effective_tomorrow.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.effective_tomorrow.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.effective_tomorrow, range, value, display)
@@ -1049,6 +1121,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.end_seq_num = {}
 -- Size: End Seq Num
 hkex_hkexderivatives_premiumretrans_omd_v1_47.end_seq_num.size = 4
 
+-- Parse: End Seq Num
+hkex_hkexderivatives_premiumretrans_omd_v1_47.end_seq_num.parse = TvbRange.le_uint
+
 -- Display: End Seq Num
 hkex_hkexderivatives_premiumretrans_omd_v1_47.end_seq_num.display = function(value)
   return "End Seq Num: "..value
@@ -1058,7 +1133,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.end_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.end_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.end_seq_num.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.end_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.end_seq_num, range, value, display)
@@ -1099,6 +1174,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.expiry_date = {}
 -- Size: Expiry Date
 hkex_hkexderivatives_premiumretrans_omd_v1_47.expiry_date.size = 2
 
+-- Parse: Expiry Date
+hkex_hkexderivatives_premiumretrans_omd_v1_47.expiry_date.parse = TvbRange.le_uint
+
 -- Display: Expiry Date
 hkex_hkexderivatives_premiumretrans_omd_v1_47.expiry_date.display = function(value)
   return "Expiry Date: "..value
@@ -1108,7 +1186,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.expiry_date.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.expiry_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.expiry_date.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.expiry_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.expiry_date, range, value, display)
@@ -1122,6 +1200,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_1 = {}
 -- Size: Filler 1
 hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_1.size = 1
 
+-- Parse: Filler 1
+hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_1.parse = TvbRange.bytes
+
 -- Display: Filler 1
 hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_1.display = function(value)
   return "Filler 1: "..value
@@ -1131,7 +1212,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_1.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_1.parse(range):tohex(false, " ")
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.filler_1, range, range:raw(), display)
@@ -1145,6 +1226,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_2 = {}
 -- Size: Filler 2
 hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_2.size = 2
 
+-- Parse: Filler 2
+hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_2.parse = TvbRange.bytes
+
 -- Display: Filler 2
 hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_2.display = function(value)
   return "Filler 2: "..value
@@ -1154,7 +1238,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_2.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_2.parse(range):tohex(false, " ")
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.filler_2, range, range:raw(), display)
@@ -1168,6 +1252,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_3 = {}
 -- Size: Filler 3
 hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_3.size = 3
 
+-- Parse: Filler 3
+hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_3.parse = TvbRange.bytes
+
 -- Display: Filler 3
 hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_3.display = function(value)
   return "Filler 3: "..value
@@ -1177,7 +1264,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_3.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_3.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_3.parse(range):tohex(false, " ")
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.filler_3, range, range:raw(), display)
@@ -1191,6 +1278,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_4 = {}
 -- Size: Filler 4
 hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_4.size = 4
 
+-- Parse: Filler 4
+hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_4.parse = TvbRange.bytes
+
 -- Display: Filler 4
 hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_4.display = function(value)
   return "Filler 4: "..value
@@ -1200,7 +1290,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_4.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_4.parse(range):tohex(false, " ")
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.filler_4, range, range:raw(), display)
@@ -1214,6 +1304,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_6 = {}
 -- Size: Filler 6
 hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_6.size = 6
 
+-- Parse: Filler 6
+hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_6.parse = TvbRange.bytes
+
 -- Display: Filler 6
 hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_6.display = function(value)
   return "Filler 6: "..value
@@ -1223,7 +1316,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_6.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_6.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_6.parse(range):tohex(false, " ")
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.filler_6.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.filler_6, range, range:raw(), display)
@@ -1236,6 +1329,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.financial_product = {}
 
 -- Size: Financial Product
 hkex_hkexderivatives_premiumretrans_omd_v1_47.financial_product.size = 1
+
+-- Parse: Financial Product
+hkex_hkexderivatives_premiumretrans_omd_v1_47.financial_product.parse = TvbRange.uint
 
 -- Display: Financial Product
 hkex_hkexderivatives_premiumretrans_omd_v1_47.financial_product.labels = {
@@ -1264,7 +1360,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.financial_product.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.financial_product.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.financial_product.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.financial_product.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.financial_product, range, value, display)
@@ -1277,6 +1373,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.gross_oi = {}
 
 -- Size: Gross Oi
 hkex_hkexderivatives_premiumretrans_omd_v1_47.gross_oi.size = 4
+
+-- Parse: Gross Oi
+hkex_hkexderivatives_premiumretrans_omd_v1_47.gross_oi.parse = TvbRange.le_int
 
 -- Display: Gross Oi
 hkex_hkexderivatives_premiumretrans_omd_v1_47.gross_oi.display = function(value)
@@ -1292,7 +1391,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.gross_oi.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.gross_oi.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.gross_oi.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.gross_oi.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.gross_oi, range, value, display)
@@ -1306,6 +1405,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.header = {}
 -- Size: Header
 hkex_hkexderivatives_premiumretrans_omd_v1_47.header.size = 320
 
+-- Parse: Header
+hkex_hkexderivatives_premiumretrans_omd_v1_47.header.parse = TvbRange.string
+
 -- Display: Header
 hkex_hkexderivatives_premiumretrans_omd_v1_47.header.display = function(value)
   return "Header: "..value
@@ -1315,7 +1417,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.header.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.header.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_UTF_16 + ENC_LITTLE_ENDIAN)
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.header.parse(range, ENC_UTF_16 + ENC_LITTLE_ENDIAN)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.header.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.header, range, range:raw(), display)
@@ -1328,6 +1430,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.high = {}
 
 -- Size: High
 hkex_hkexderivatives_premiumretrans_omd_v1_47.high.size = 4
+
+-- Parse: High
+hkex_hkexderivatives_premiumretrans_omd_v1_47.high.parse = TvbRange.le_int
 
 -- Display: High
 hkex_hkexderivatives_premiumretrans_omd_v1_47.high.display = function(value)
@@ -1343,7 +1448,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.high.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.high.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.high.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.high.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.high, range, value, display)
@@ -1356,6 +1461,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.implied_volatility = {}
 
 -- Size: Implied Volatility
 hkex_hkexderivatives_premiumretrans_omd_v1_47.implied_volatility.size = 4
+
+-- Parse: Implied Volatility
+hkex_hkexderivatives_premiumretrans_omd_v1_47.implied_volatility.parse = TvbRange.le_uint
 
 -- Display: Implied Volatility
 hkex_hkexderivatives_premiumretrans_omd_v1_47.implied_volatility.display = function(value)
@@ -1371,7 +1479,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.implied_volatility.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.implied_volatility.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = hkex_hkexderivatives_premiumretrans_omd_v1_47.implied_volatility.parse(range)
   local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.implied_volatility.translate(raw)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.implied_volatility.display(value, buffer, offset, packet, parent)
 
@@ -1385,6 +1493,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.info_type = {}
 
 -- Size: Info Type
 hkex_hkexderivatives_premiumretrans_omd_v1_47.info_type.size = 1
+
+-- Parse: Info Type
+hkex_hkexderivatives_premiumretrans_omd_v1_47.info_type.parse = TvbRange.uint
 
 -- Display: Info Type
 hkex_hkexderivatives_premiumretrans_omd_v1_47.info_type.labels = {
@@ -1403,7 +1514,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.info_type.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.info_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.info_type.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.info_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.info_type, range, value, display)
@@ -1416,6 +1527,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.instrument = {}
 
 -- Size: Instrument
 hkex_hkexderivatives_premiumretrans_omd_v1_47.instrument.size = 1
+
+-- Parse: Instrument
+hkex_hkexderivatives_premiumretrans_omd_v1_47.instrument.parse = TvbRange.uint
 
 -- Display: Instrument
 hkex_hkexderivatives_premiumretrans_omd_v1_47.instrument.labels = {
@@ -1464,7 +1578,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.instrument.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.instrument.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.instrument.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.instrument.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.instrument, range, value, display)
@@ -1524,6 +1638,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.instrument_group = {}
 -- Size: Instrument Group
 hkex_hkexderivatives_premiumretrans_omd_v1_47.instrument_group.size = 1
 
+-- Parse: Instrument Group
+hkex_hkexderivatives_premiumretrans_omd_v1_47.instrument_group.parse = TvbRange.uint
+
 -- Display: Instrument Group
 hkex_hkexderivatives_premiumretrans_omd_v1_47.instrument_group.labels = {
   [4] = "Instrument Group: Futures (4)",
@@ -1570,7 +1687,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.instrument_group.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.instrument_group.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.instrument_group.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.instrument_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.instrument_group, range, value, display)
@@ -1583,6 +1700,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.is_fractions = {}
 
 -- Size: Is Fractions
 hkex_hkexderivatives_premiumretrans_omd_v1_47.is_fractions.size = 1
+
+-- Parse: Is Fractions
+hkex_hkexderivatives_premiumretrans_omd_v1_47.is_fractions.parse = TvbRange.string
 
 -- Display: Is Fractions
 hkex_hkexderivatives_premiumretrans_omd_v1_47.is_fractions.labels = {
@@ -1598,7 +1718,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.is_fractions.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.is_fractions.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.is_fractions.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.is_fractions.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.is_fractions, range, value, display)
@@ -1635,6 +1755,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.last_fragment = {}
 -- Size: Last Fragment
 hkex_hkexderivatives_premiumretrans_omd_v1_47.last_fragment.size = 1
 
+-- Parse: Last Fragment
+hkex_hkexderivatives_premiumretrans_omd_v1_47.last_fragment.parse = TvbRange.string
+
 -- Display: Last Fragment
 hkex_hkexderivatives_premiumretrans_omd_v1_47.last_fragment.labels = {
   ["Y"] = "Last Fragment: Complete (Y)",
@@ -1649,7 +1772,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.last_fragment.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.last_fragment.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.last_fragment.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.last_fragment.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.last_fragment, range, value, display)
@@ -1663,6 +1786,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.last_seq_num = {}
 -- Size: Last Seq Num
 hkex_hkexderivatives_premiumretrans_omd_v1_47.last_seq_num.size = 4
 
+-- Parse: Last Seq Num
+hkex_hkexderivatives_premiumretrans_omd_v1_47.last_seq_num.parse = TvbRange.le_uint
+
 -- Display: Last Seq Num
 hkex_hkexderivatives_premiumretrans_omd_v1_47.last_seq_num.display = function(value)
   return "Last Seq Num: "..value
@@ -1672,7 +1798,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.last_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.last_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.last_seq_num.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.last_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.last_seq_num, range, value, display)
@@ -1686,6 +1812,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.leg_orderbook_id = {}
 -- Size: Leg Orderbook Id
 hkex_hkexderivatives_premiumretrans_omd_v1_47.leg_orderbook_id.size = 4
 
+-- Parse: Leg Orderbook Id
+hkex_hkexderivatives_premiumretrans_omd_v1_47.leg_orderbook_id.parse = TvbRange.le_uint
+
 -- Display: Leg Orderbook Id
 hkex_hkexderivatives_premiumretrans_omd_v1_47.leg_orderbook_id.display = function(value)
   return "Leg Orderbook Id: "..value
@@ -1695,7 +1824,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.leg_orderbook_id.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.leg_orderbook_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.leg_orderbook_id.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.leg_orderbook_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.leg_orderbook_id, range, value, display)
@@ -1709,6 +1838,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.leg_ratio = {}
 -- Size: Leg Ratio
 hkex_hkexderivatives_premiumretrans_omd_v1_47.leg_ratio.size = 4
 
+-- Parse: Leg Ratio
+hkex_hkexderivatives_premiumretrans_omd_v1_47.leg_ratio.parse = TvbRange.le_int
+
 -- Display: Leg Ratio
 hkex_hkexderivatives_premiumretrans_omd_v1_47.leg_ratio.display = function(value)
   return "Leg Ratio: "..value
@@ -1718,7 +1850,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.leg_ratio.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.leg_ratio.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.leg_ratio.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.leg_ratio.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.leg_ratio, range, value, display)
@@ -1731,6 +1863,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.leg_side = {}
 
 -- Size: Leg Side
 hkex_hkexderivatives_premiumretrans_omd_v1_47.leg_side.size = 1
+
+-- Parse: Leg Side
+hkex_hkexderivatives_premiumretrans_omd_v1_47.leg_side.parse = TvbRange.string
 
 -- Display: Leg Side
 hkex_hkexderivatives_premiumretrans_omd_v1_47.leg_side.labels = {
@@ -1746,7 +1881,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.leg_side.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.leg_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.leg_side.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.leg_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.leg_side, range, value, display)
@@ -1759,6 +1894,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.locked = {}
 
 -- Size: Locked
 hkex_hkexderivatives_premiumretrans_omd_v1_47.locked.size = 1
+
+-- Parse: Locked
+hkex_hkexderivatives_premiumretrans_omd_v1_47.locked.parse = TvbRange.uint
 
 -- Display: Locked
 hkex_hkexderivatives_premiumretrans_omd_v1_47.locked.labels = {
@@ -1774,7 +1912,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.locked.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.locked.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.locked.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.locked.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.locked, range, value, display)
@@ -1787,6 +1925,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.low = {}
 
 -- Size: Low
 hkex_hkexderivatives_premiumretrans_omd_v1_47.low.size = 4
+
+-- Parse: Low
+hkex_hkexderivatives_premiumretrans_omd_v1_47.low.parse = TvbRange.le_int
 
 -- Display: Low
 hkex_hkexderivatives_premiumretrans_omd_v1_47.low.display = function(value)
@@ -1802,7 +1943,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.low.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.low.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.low.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.low.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.low, range, value, display)
@@ -1815,6 +1956,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.market = {}
 
 -- Size: Market
 hkex_hkexderivatives_premiumretrans_omd_v1_47.market.size = 1
+
+-- Parse: Market
+hkex_hkexderivatives_premiumretrans_omd_v1_47.market.parse = TvbRange.uint
 
 -- Display: Market
 hkex_hkexderivatives_premiumretrans_omd_v1_47.market.labels = {
@@ -1874,7 +2018,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.market.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.market.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.market.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.market, range, value, display)
@@ -1888,6 +2032,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.modifier = {}
 -- Size: Modifier
 hkex_hkexderivatives_premiumretrans_omd_v1_47.modifier.size = 1
 
+-- Parse: Modifier
+hkex_hkexderivatives_premiumretrans_omd_v1_47.modifier.parse = TvbRange.uint
+
 -- Display: Modifier
 hkex_hkexderivatives_premiumretrans_omd_v1_47.modifier.display = function(value)
   return "Modifier: "..value
@@ -1897,7 +2044,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.modifier.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.modifier.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.modifier.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.modifier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.modifier, range, value, display)
@@ -1911,6 +2058,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.msg_count = {}
 -- Size: Msg Count
 hkex_hkexderivatives_premiumretrans_omd_v1_47.msg_count.size = 1
 
+-- Parse: Msg Count
+hkex_hkexderivatives_premiumretrans_omd_v1_47.msg_count.parse = TvbRange.uint
+
 -- Display: Msg Count
 hkex_hkexderivatives_premiumretrans_omd_v1_47.msg_count.display = function(value)
   return "Msg Count: "..value
@@ -1920,7 +2070,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.msg_count.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.msg_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.msg_count.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.msg_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.msg_count, range, value, display)
@@ -1934,6 +2084,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.msg_size = {}
 -- Size: Msg Size
 hkex_hkexderivatives_premiumretrans_omd_v1_47.msg_size.size = 2
 
+-- Parse: Msg Size
+hkex_hkexderivatives_premiumretrans_omd_v1_47.msg_size.parse = TvbRange.le_uint
+
 -- Display: Msg Size
 hkex_hkexderivatives_premiumretrans_omd_v1_47.msg_size.display = function(value)
   return "Msg Size: "..value
@@ -1943,7 +2096,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.msg_size.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.msg_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.msg_size.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.msg_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.msg_size, range, value, display)
@@ -1956,6 +2109,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.msg_type = {}
 
 -- Size: Msg Type
 hkex_hkexderivatives_premiumretrans_omd_v1_47.msg_type.size = 2
+
+-- Parse: Msg Type
+hkex_hkexderivatives_premiumretrans_omd_v1_47.msg_type.parse = TvbRange.le_uint
 
 -- Display: Msg Type
 hkex_hkexderivatives_premiumretrans_omd_v1_47.msg_type.labels = {
@@ -1993,7 +2149,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.msg_type.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.msg_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.msg_type.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.msg_type, range, value, display)
@@ -2006,6 +2162,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.net_oi = {}
 
 -- Size: Net Oi
 hkex_hkexderivatives_premiumretrans_omd_v1_47.net_oi.size = 4
+
+-- Parse: Net Oi
+hkex_hkexderivatives_premiumretrans_omd_v1_47.net_oi.parse = TvbRange.le_int
 
 -- Display: Net Oi
 hkex_hkexderivatives_premiumretrans_omd_v1_47.net_oi.display = function(value)
@@ -2021,7 +2180,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.net_oi.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.net_oi.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.net_oi.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.net_oi.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.net_oi, range, value, display)
@@ -2035,6 +2194,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.new_seq_no = {}
 -- Size: New Seq No
 hkex_hkexderivatives_premiumretrans_omd_v1_47.new_seq_no.size = 4
 
+-- Parse: New Seq No
+hkex_hkexderivatives_premiumretrans_omd_v1_47.new_seq_no.parse = TvbRange.le_uint
+
 -- Display: New Seq No
 hkex_hkexderivatives_premiumretrans_omd_v1_47.new_seq_no.display = function(value)
   return "New Seq No: "..value
@@ -2044,7 +2206,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.new_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.new_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.new_seq_no.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.new_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.new_seq_no, range, value, display)
@@ -2058,6 +2220,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.no_entries = {}
 -- Size: No Entries
 hkex_hkexderivatives_premiumretrans_omd_v1_47.no_entries.size = 1
 
+-- Parse: No Entries
+hkex_hkexderivatives_premiumretrans_omd_v1_47.no_entries.parse = TvbRange.uint
+
 -- Display: No Entries
 hkex_hkexderivatives_premiumretrans_omd_v1_47.no_entries.display = function(value)
   return "No Entries: "..value
@@ -2067,7 +2232,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.no_entries.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.no_entries.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.no_entries.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.no_entries.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.no_entries, range, value, display)
@@ -2081,6 +2246,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.no_lines = {}
 -- Size: No Lines
 hkex_hkexderivatives_premiumretrans_omd_v1_47.no_lines.size = 1
 
+-- Parse: No Lines
+hkex_hkexderivatives_premiumretrans_omd_v1_47.no_lines.parse = TvbRange.uint
+
 -- Display: No Lines
 hkex_hkexderivatives_premiumretrans_omd_v1_47.no_lines.display = function(value)
   return "No Lines: "..value
@@ -2090,7 +2258,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.no_lines.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.no_lines.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.no_lines.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.no_lines.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.no_lines, range, value, display)
@@ -2104,6 +2272,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.nominal_value = {}
 -- Size: Nominal Value
 hkex_hkexderivatives_premiumretrans_omd_v1_47.nominal_value.size = 8
 
+-- Parse: Nominal Value
+hkex_hkexderivatives_premiumretrans_omd_v1_47.nominal_value.parse = TvbRange.le_int64
+
 -- Display: Nominal Value
 hkex_hkexderivatives_premiumretrans_omd_v1_47.nominal_value.display = function(value)
   return "Nominal Value: "..value
@@ -2113,7 +2284,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.nominal_value.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.nominal_value.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.nominal_value.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.nominal_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.nominal_value, range, value, display)
@@ -2127,6 +2298,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.number_of_decimals_price = {}
 -- Size: Number Of Decimals Price
 hkex_hkexderivatives_premiumretrans_omd_v1_47.number_of_decimals_price.size = 2
 
+-- Parse: Number Of Decimals Price
+hkex_hkexderivatives_premiumretrans_omd_v1_47.number_of_decimals_price.parse = TvbRange.le_uint
+
 -- Display: Number Of Decimals Price
 hkex_hkexderivatives_premiumretrans_omd_v1_47.number_of_decimals_price.display = function(value)
   return "Number Of Decimals Price: "..value
@@ -2136,7 +2310,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.number_of_decimals_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.number_of_decimals_price.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.number_of_decimals_price.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.number_of_decimals_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.number_of_decimals_price, range, value, display)
@@ -2150,6 +2324,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.number_of_legs = {}
 -- Size: Number Of Legs
 hkex_hkexderivatives_premiumretrans_omd_v1_47.number_of_legs.size = 1
 
+-- Parse: Number Of Legs
+hkex_hkexderivatives_premiumretrans_omd_v1_47.number_of_legs.parse = TvbRange.uint
+
 -- Display: Number Of Legs
 hkex_hkexderivatives_premiumretrans_omd_v1_47.number_of_legs.display = function(value)
   return "Number Of Legs: "..value
@@ -2159,7 +2336,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.number_of_legs.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.number_of_legs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.number_of_legs.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.number_of_legs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.number_of_legs, range, value, display)
@@ -2173,6 +2350,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.number_of_lots = {}
 -- Size: Number Of Lots
 hkex_hkexderivatives_premiumretrans_omd_v1_47.number_of_lots.size = 4
 
+-- Parse: Number Of Lots
+hkex_hkexderivatives_premiumretrans_omd_v1_47.number_of_lots.parse = TvbRange.le_int
+
 -- Display: Number Of Lots
 hkex_hkexderivatives_premiumretrans_omd_v1_47.number_of_lots.display = function(value)
   return "Number Of Lots: "..value
@@ -2182,7 +2362,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.number_of_lots.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.number_of_lots.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.number_of_lots.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.number_of_lots.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.number_of_lots, range, value, display)
@@ -2196,6 +2376,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.number_of_orders = {}
 -- Size: Number Of Orders
 hkex_hkexderivatives_premiumretrans_omd_v1_47.number_of_orders.size = 4
 
+-- Parse: Number Of Orders
+hkex_hkexderivatives_premiumretrans_omd_v1_47.number_of_orders.parse = TvbRange.le_uint
+
 -- Display: Number Of Orders
 hkex_hkexderivatives_premiumretrans_omd_v1_47.number_of_orders.display = function(value)
   return "Number Of Orders: "..value
@@ -2205,7 +2388,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.number_of_orders.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.number_of_orders.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.number_of_orders.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.number_of_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.number_of_orders, range, value, display)
@@ -2218,6 +2401,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.open = {}
 
 -- Size: Open
 hkex_hkexderivatives_premiumretrans_omd_v1_47.open.size = 4
+
+-- Parse: Open
+hkex_hkexderivatives_premiumretrans_omd_v1_47.open.parse = TvbRange.le_int
 
 -- Display: Open
 hkex_hkexderivatives_premiumretrans_omd_v1_47.open.display = function(value)
@@ -2233,7 +2419,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.open.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.open.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.open.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.open.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.open, range, value, display)
@@ -2247,6 +2433,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.order_id = {}
 -- Size: Order Id
 hkex_hkexderivatives_premiumretrans_omd_v1_47.order_id.size = 8
 
+-- Parse: Order Id
+hkex_hkexderivatives_premiumretrans_omd_v1_47.order_id.parse = TvbRange.le_uint64
+
 -- Display: Order Id
 hkex_hkexderivatives_premiumretrans_omd_v1_47.order_id.display = function(value)
   return "Order Id: "..value
@@ -2256,7 +2445,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.order_id.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.order_id.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.order_id, range, value, display)
@@ -2270,6 +2459,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.orderbook_id = {}
 -- Size: Orderbook Id
 hkex_hkexderivatives_premiumretrans_omd_v1_47.orderbook_id.size = 4
 
+-- Parse: Orderbook Id
+hkex_hkexderivatives_premiumretrans_omd_v1_47.orderbook_id.parse = TvbRange.le_uint
+
 -- Display: Orderbook Id
 hkex_hkexderivatives_premiumretrans_omd_v1_47.orderbook_id.display = function(value)
   return "Orderbook Id: "..value
@@ -2279,7 +2471,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.orderbook_id.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.orderbook_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.orderbook_id.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.orderbook_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.orderbook_id, range, value, display)
@@ -2293,6 +2485,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.pkt_size = {}
 -- Size: Pkt Size
 hkex_hkexderivatives_premiumretrans_omd_v1_47.pkt_size.size = 2
 
+-- Parse: Pkt Size
+hkex_hkexderivatives_premiumretrans_omd_v1_47.pkt_size.parse = TvbRange.le_uint
+
 -- Display: Pkt Size
 hkex_hkexderivatives_premiumretrans_omd_v1_47.pkt_size.display = function(value)
   return "Pkt Size: "..value
@@ -2302,7 +2497,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.pkt_size.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.pkt_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.pkt_size.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.pkt_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.pkt_size, range, value, display)
@@ -2362,6 +2557,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.premium_unit_4_price = {}
 -- Size: Premium Unit 4 Price
 hkex_hkexderivatives_premiumretrans_omd_v1_47.premium_unit_4_price.size = 1
 
+-- Parse: Premium Unit 4 Price
+hkex_hkexderivatives_premiumretrans_omd_v1_47.premium_unit_4_price.parse = TvbRange.uint
+
 -- Display: Premium Unit 4 Price
 hkex_hkexderivatives_premiumretrans_omd_v1_47.premium_unit_4_price.labels = {
   [1] = "Premium Unit 4 Price: Price (1)",
@@ -2383,7 +2581,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.premium_unit_4_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.premium_unit_4_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.premium_unit_4_price.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.premium_unit_4_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.premium_unit_4_price, range, value, display)
@@ -2396,6 +2594,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.price = {}
 
 -- Size: Price
 hkex_hkexderivatives_premiumretrans_omd_v1_47.price.size = 4
+
+-- Parse: Price
+hkex_hkexderivatives_premiumretrans_omd_v1_47.price.parse = TvbRange.le_int
 
 -- Display: Price
 hkex_hkexderivatives_premiumretrans_omd_v1_47.price.display = function(value)
@@ -2411,7 +2612,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.price.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.price, range, value, display)
@@ -2425,6 +2626,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.price_level = {}
 -- Size: Price Level
 hkex_hkexderivatives_premiumretrans_omd_v1_47.price_level.size = 1
 
+-- Parse: Price Level
+hkex_hkexderivatives_premiumretrans_omd_v1_47.price_level.parse = TvbRange.uint
+
 -- Display: Price Level
 hkex_hkexderivatives_premiumretrans_omd_v1_47.price_level.display = function(value)
   return "Price Level: "..value
@@ -2434,7 +2638,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.price_level.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.price_level.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.price_level.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.price_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.price_level, range, value, display)
@@ -2447,6 +2651,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.price_method = {}
 
 -- Size: Price Method
 hkex_hkexderivatives_premiumretrans_omd_v1_47.price_method.size = 1
+
+-- Parse: Price Method
+hkex_hkexderivatives_premiumretrans_omd_v1_47.price_method.parse = TvbRange.uint
 
 -- Display: Price Method
 hkex_hkexderivatives_premiumretrans_omd_v1_47.price_method.labels = {
@@ -2463,7 +2670,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.price_method.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.price_method.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.price_method.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.price_method.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.price_method, range, value, display)
@@ -2477,6 +2684,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.price_quotation_factor = {}
 -- Size: Price Quotation Factor
 hkex_hkexderivatives_premiumretrans_omd_v1_47.price_quotation_factor.size = 4
 
+-- Parse: Price Quotation Factor
+hkex_hkexderivatives_premiumretrans_omd_v1_47.price_quotation_factor.parse = TvbRange.le_int
+
 -- Display: Price Quotation Factor
 hkex_hkexderivatives_premiumretrans_omd_v1_47.price_quotation_factor.display = function(value)
   return "Price Quotation Factor: "..value
@@ -2486,7 +2696,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.price_quotation_factor.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.price_quotation_factor.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.price_quotation_factor.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.price_quotation_factor.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.price_quotation_factor, range, value, display)
@@ -2499,6 +2709,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.priority = {}
 
 -- Size: Priority
 hkex_hkexderivatives_premiumretrans_omd_v1_47.priority.size = 1
+
+-- Parse: Priority
+hkex_hkexderivatives_premiumretrans_omd_v1_47.priority.parse = TvbRange.uint
 
 -- Display: Priority
 hkex_hkexderivatives_premiumretrans_omd_v1_47.priority.labels = {
@@ -2517,7 +2730,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.priority.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.priority.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.priority.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.priority.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.priority, range, value, display)
@@ -2530,6 +2743,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.put_or_call = {}
 
 -- Size: Put Or Call
 hkex_hkexderivatives_premiumretrans_omd_v1_47.put_or_call.size = 1
+
+-- Parse: Put Or Call
+hkex_hkexderivatives_premiumretrans_omd_v1_47.put_or_call.parse = TvbRange.uint
 
 -- Display: Put Or Call
 hkex_hkexderivatives_premiumretrans_omd_v1_47.put_or_call.labels = {
@@ -2546,7 +2762,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.put_or_call.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.put_or_call.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.put_or_call.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.put_or_call.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.put_or_call, range, value, display)
@@ -2560,6 +2776,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.quantity = {}
 -- Size: Quantity
 hkex_hkexderivatives_premiumretrans_omd_v1_47.quantity.size = 8
 
+-- Parse: Quantity
+hkex_hkexderivatives_premiumretrans_omd_v1_47.quantity.parse = TvbRange.le_uint64
+
 -- Display: Quantity
 hkex_hkexderivatives_premiumretrans_omd_v1_47.quantity.display = function(value)
   return "Quantity: "..value
@@ -2569,7 +2788,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.quantity.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.quantity.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.quantity, range, value, display)
@@ -2582,6 +2801,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.ranking_type = {}
 
 -- Size: Ranking Type
 hkex_hkexderivatives_premiumretrans_omd_v1_47.ranking_type.size = 2
+
+-- Parse: Ranking Type
+hkex_hkexderivatives_premiumretrans_omd_v1_47.ranking_type.parse = TvbRange.le_uint
 
 -- Display: Ranking Type
 hkex_hkexderivatives_premiumretrans_omd_v1_47.ranking_type.labels = {
@@ -2605,7 +2827,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.ranking_type.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.ranking_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.ranking_type.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.ranking_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.ranking_type, range, value, display)
@@ -2618,6 +2840,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.retrans_status = {}
 
 -- Size: Retrans Status
 hkex_hkexderivatives_premiumretrans_omd_v1_47.retrans_status.size = 1
+
+-- Parse: Retrans Status
+hkex_hkexderivatives_premiumretrans_omd_v1_47.retrans_status.parse = TvbRange.uint
 
 -- Display: Retrans Status
 hkex_hkexderivatives_premiumretrans_omd_v1_47.retrans_status.labels = {
@@ -2636,7 +2861,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.retrans_status.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.retrans_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.retrans_status.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.retrans_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.retrans_status, range, value, display)
@@ -2650,6 +2875,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.seconds_to_state_change = {}
 -- Size: Seconds To State Change
 hkex_hkexderivatives_premiumretrans_omd_v1_47.seconds_to_state_change.size = 2
 
+-- Parse: Seconds To State Change
+hkex_hkexderivatives_premiumretrans_omd_v1_47.seconds_to_state_change.parse = TvbRange.le_uint
+
 -- Display: Seconds To State Change
 hkex_hkexderivatives_premiumretrans_omd_v1_47.seconds_to_state_change.display = function(value)
   return "Seconds To State Change: "..value
@@ -2659,7 +2887,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.seconds_to_state_change.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.seconds_to_state_change.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.seconds_to_state_change.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.seconds_to_state_change.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.seconds_to_state_change, range, value, display)
@@ -2673,11 +2901,14 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.send_time = {}
 -- Size: Send Time
 hkex_hkexderivatives_premiumretrans_omd_v1_47.send_time.size = 8
 
+-- Parse: Send Time
+hkex_hkexderivatives_premiumretrans_omd_v1_47.send_time.parse = TvbRange.le_uint64
+
 -- Dissect: Send Time
 hkex_hkexderivatives_premiumretrans_omd_v1_47.send_time.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.send_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.send_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.send_time
@@ -2696,6 +2927,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.seq_num = {}
 -- Size: Seq Num
 hkex_hkexderivatives_premiumretrans_omd_v1_47.seq_num.size = 4
 
+-- Parse: Seq Num
+hkex_hkexderivatives_premiumretrans_omd_v1_47.seq_num.parse = TvbRange.le_uint
+
 -- Display: Seq Num
 hkex_hkexderivatives_premiumretrans_omd_v1_47.seq_num.display = function(value)
   return "Seq Num: "..value
@@ -2705,7 +2939,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.seq_num.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.seq_num.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.seq_num, range, value, display)
@@ -2718,6 +2952,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.series_status = {}
 
 -- Size: Series Status
 hkex_hkexderivatives_premiumretrans_omd_v1_47.series_status.size = 1
+
+-- Parse: Series Status
+hkex_hkexderivatives_premiumretrans_omd_v1_47.series_status.parse = TvbRange.uint
 
 -- Display: Series Status
 hkex_hkexderivatives_premiumretrans_omd_v1_47.series_status.labels = {
@@ -2737,7 +2974,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.series_status.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.series_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.series_status.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.series_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.series_status, range, value, display)
@@ -2750,6 +2987,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.session = {}
 
 -- Size: Session
 hkex_hkexderivatives_premiumretrans_omd_v1_47.session.size = 1
+
+-- Parse: Session
+hkex_hkexderivatives_premiumretrans_omd_v1_47.session.parse = TvbRange.uint
 
 -- Display: Session
 hkex_hkexderivatives_premiumretrans_omd_v1_47.session.labels = {
@@ -2765,7 +3005,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.session.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.session.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.session.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.session.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.session, range, value, display)
@@ -2778,6 +3018,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.session_status = {}
 
 -- Size: Session Status
 hkex_hkexderivatives_premiumretrans_omd_v1_47.session_status.size = 1
+
+-- Parse: Session Status
+hkex_hkexderivatives_premiumretrans_omd_v1_47.session_status.parse = TvbRange.uint
 
 -- Display: Session Status
 hkex_hkexderivatives_premiumretrans_omd_v1_47.session_status.labels = {
@@ -2794,7 +3037,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.session_status.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.session_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.session_status.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.session_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.session_status, range, value, display)
@@ -2807,6 +3050,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.settlement = {}
 
 -- Size: Settlement
 hkex_hkexderivatives_premiumretrans_omd_v1_47.settlement.size = 4
+
+-- Parse: Settlement
+hkex_hkexderivatives_premiumretrans_omd_v1_47.settlement.parse = TvbRange.le_int
 
 -- Display: Settlement
 hkex_hkexderivatives_premiumretrans_omd_v1_47.settlement.display = function(value)
@@ -2822,7 +3068,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.settlement.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.settlement.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.settlement.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.settlement.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.settlement, range, value, display)
@@ -2859,6 +3105,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.side = {}
 -- Size: Side
 hkex_hkexderivatives_premiumretrans_omd_v1_47.side.size = 1
 
+-- Parse: Side
+hkex_hkexderivatives_premiumretrans_omd_v1_47.side.parse = TvbRange.uint
+
 -- Display: Side
 hkex_hkexderivatives_premiumretrans_omd_v1_47.side.labels = {
   [0] = "Side: Bid (0)",
@@ -2873,7 +3122,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.side.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.side.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.side, range, value, display)
@@ -2886,6 +3135,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.source = {}
 
 -- Size: Source
 hkex_hkexderivatives_premiumretrans_omd_v1_47.source.size = 1
+
+-- Parse: Source
+hkex_hkexderivatives_premiumretrans_omd_v1_47.source.parse = TvbRange.string
 
 -- Display: Source
 hkex_hkexderivatives_premiumretrans_omd_v1_47.source.labels = {
@@ -2901,7 +3153,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.source.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.source.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.source.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.source.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.source, range, value, display)
@@ -2914,6 +3166,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.state = {}
 
 -- Size: State
 hkex_hkexderivatives_premiumretrans_omd_v1_47.state.size = 2
+
+-- Parse: State
+hkex_hkexderivatives_premiumretrans_omd_v1_47.state.parse = TvbRange.le_uint
 
 -- Display: State
 hkex_hkexderivatives_premiumretrans_omd_v1_47.state.labels = {
@@ -2958,7 +3213,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.state.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.state.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.state.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.state, range, value, display)
@@ -2971,6 +3226,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.state_level = {}
 
 -- Size: State Level
 hkex_hkexderivatives_premiumretrans_omd_v1_47.state_level.size = 2
+
+-- Parse: State Level
+hkex_hkexderivatives_premiumretrans_omd_v1_47.state_level.parse = TvbRange.le_uint
 
 -- Display: State Level
 hkex_hkexderivatives_premiumretrans_omd_v1_47.state_level.labels = {
@@ -2990,7 +3248,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.state_level.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.state_level.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.state_level.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.state_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.state_level, range, value, display)
@@ -3004,6 +3262,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.strike_price = {}
 -- Size: Strike Price
 hkex_hkexderivatives_premiumretrans_omd_v1_47.strike_price.size = 4
 
+-- Parse: Strike Price
+hkex_hkexderivatives_premiumretrans_omd_v1_47.strike_price.parse = TvbRange.le_int
+
 -- Display: Strike Price
 hkex_hkexderivatives_premiumretrans_omd_v1_47.strike_price.display = function(value)
   return "Strike Price: "..value
@@ -3013,7 +3274,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.strike_price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.strike_price.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.strike_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.strike_price, range, value, display)
@@ -3026,6 +3287,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.suspended = {}
 
 -- Size: Suspended
 hkex_hkexderivatives_premiumretrans_omd_v1_47.suspended.size = 1
+
+-- Parse: Suspended
+hkex_hkexderivatives_premiumretrans_omd_v1_47.suspended.parse = TvbRange.string
 
 -- Display: Suspended
 hkex_hkexderivatives_premiumretrans_omd_v1_47.suspended.labels = {
@@ -3041,7 +3305,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.suspended.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.suspended.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.suspended.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.suspended.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.suspended, range, value, display)
@@ -3054,6 +3318,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.suspension_indicator = {}
 
 -- Size: Suspension Indicator
 hkex_hkexderivatives_premiumretrans_omd_v1_47.suspension_indicator.size = 1
+
+-- Parse: Suspension Indicator
+hkex_hkexderivatives_premiumretrans_omd_v1_47.suspension_indicator.parse = TvbRange.uint
 
 -- Display: Suspension Indicator
 hkex_hkexderivatives_premiumretrans_omd_v1_47.suspension_indicator.labels = {
@@ -3070,7 +3337,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.suspension_indicator.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.suspension_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.suspension_indicator.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.suspension_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.suspension_indicator, range, value, display)
@@ -3107,6 +3374,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.tick_step_size = {}
 -- Size: Tick Step Size
 hkex_hkexderivatives_premiumretrans_omd_v1_47.tick_step_size.size = 4
 
+-- Parse: Tick Step Size
+hkex_hkexderivatives_premiumretrans_omd_v1_47.tick_step_size.parse = TvbRange.le_int
+
 -- Display: Tick Step Size
 hkex_hkexderivatives_premiumretrans_omd_v1_47.tick_step_size.display = function(value)
   return "Tick Step Size: "..value
@@ -3116,7 +3386,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.tick_step_size.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.tick_step_size.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.tick_step_size.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.tick_step_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.tick_step_size, range, value, display)
@@ -3129,6 +3399,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.tradable = {}
 
 -- Size: Tradable
 hkex_hkexderivatives_premiumretrans_omd_v1_47.tradable.size = 1
+
+-- Parse: Tradable
+hkex_hkexderivatives_premiumretrans_omd_v1_47.tradable.parse = TvbRange.uint
 
 -- Display: Tradable
 hkex_hkexderivatives_premiumretrans_omd_v1_47.tradable.labels = {
@@ -3144,7 +3417,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.tradable.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.tradable.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.tradable.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.tradable.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.tradable, range, value, display)
@@ -3158,6 +3431,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_id = {}
 -- Size: Trade Id
 hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_id.size = 8
 
+-- Parse: Trade Id
+hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_id.parse = TvbRange.le_uint64
+
 -- Display: Trade Id
 hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -3167,7 +3443,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_id.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.trade_id, range, value, display)
@@ -3181,6 +3457,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_report_volume = {}
 -- Size: Trade Report Volume
 hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_report_volume.size = 8
 
+-- Parse: Trade Report Volume
+hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_report_volume.parse = TvbRange.le_uint64
+
 -- Display: Trade Report Volume
 hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_report_volume.display = function(value)
   return "Trade Report Volume: "..value
@@ -3190,7 +3469,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_report_volume.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_report_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_report_volume.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_report_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.trade_report_volume, range, value, display)
@@ -3203,6 +3482,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_side = {}
 
 -- Size: Trade Side
 hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_side.size = 1
+
+-- Parse: Trade Side
+hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_side.parse = TvbRange.uint
 
 -- Display: Trade Side
 hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_side.labels = {
@@ -3220,7 +3502,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_side.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_side.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.trade_side, range, value, display)
@@ -3233,6 +3515,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_state = {}
 
 -- Size: Trade State
 hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_state.size = 1
+
+-- Parse: Trade State
+hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_state.parse = TvbRange.uint
 
 -- Display: Trade State
 hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_state.labels = {
@@ -3249,7 +3534,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_state.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_state.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_state.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.trade_state, range, value, display)
@@ -3263,11 +3548,14 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_time = {}
 -- Size: Trade Time
 hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_time.size = 8
 
+-- Parse: Trade Time
+hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_time.parse = TvbRange.le_uint64
+
 -- Dissect: Trade Time
 hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_time.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.trade_time
@@ -3286,6 +3574,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.turnover = {}
 -- Size: Turnover
 hkex_hkexderivatives_premiumretrans_omd_v1_47.turnover.size = 8
 
+-- Parse: Turnover
+hkex_hkexderivatives_premiumretrans_omd_v1_47.turnover.parse = TvbRange.le_uint64
+
 -- Display: Turnover
 hkex_hkexderivatives_premiumretrans_omd_v1_47.turnover.display = function(value)
   return "Turnover: "..value
@@ -3295,7 +3586,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.turnover.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.turnover.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.turnover.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.turnover.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.turnover, range, value, display)
@@ -3332,6 +3623,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.underlying_price_unit = {}
 -- Size: Underlying Price Unit
 hkex_hkexderivatives_premiumretrans_omd_v1_47.underlying_price_unit.size = 1
 
+-- Parse: Underlying Price Unit
+hkex_hkexderivatives_premiumretrans_omd_v1_47.underlying_price_unit.parse = TvbRange.uint
+
 -- Display: Underlying Price Unit
 hkex_hkexderivatives_premiumretrans_omd_v1_47.underlying_price_unit.labels = {
   [1] = "Underlying Price Unit: Price (1)",
@@ -3353,7 +3647,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.underlying_price_unit.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.underlying_price_unit.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.underlying_price_unit.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.underlying_price_unit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.underlying_price_unit, range, value, display)
@@ -3366,6 +3660,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.underlying_type = {}
 
 -- Size: Underlying Type
 hkex_hkexderivatives_premiumretrans_omd_v1_47.underlying_type.size = 1
+
+-- Parse: Underlying Type
+hkex_hkexderivatives_premiumretrans_omd_v1_47.underlying_type.parse = TvbRange.uint
 
 -- Display: Underlying Type
 hkex_hkexderivatives_premiumretrans_omd_v1_47.underlying_type.labels = {
@@ -3391,7 +3688,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.underlying_type.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.underlying_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.underlying_type.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.underlying_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.underlying_type, range, value, display)
@@ -3404,6 +3701,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.update_action = {}
 
 -- Size: Update Action
 hkex_hkexderivatives_premiumretrans_omd_v1_47.update_action.size = 1
+
+-- Parse: Update Action
+hkex_hkexderivatives_premiumretrans_omd_v1_47.update_action.parse = TvbRange.uint
 
 -- Display: Update Action
 hkex_hkexderivatives_premiumretrans_omd_v1_47.update_action.labels = {
@@ -3421,7 +3721,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.update_action.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_premiumretrans_omd_v1_47.update_action.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.update_action.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.update_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.update_action, range, value, display)
@@ -3547,6 +3847,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.deal_info = {}
 -- Size: Deal Info
 hkex_hkexderivatives_premiumretrans_omd_v1_47.deal_info.size = 2
 
+-- Parse: Deal Info
+hkex_hkexderivatives_premiumretrans_omd_v1_47.deal_info.parse = TvbRange.le_uint
+
 -- Display: Deal Info
 hkex_hkexderivatives_premiumretrans_omd_v1_47.deal_info.display = function(range, value, packet, parent)
   local flags = {}
@@ -3573,7 +3876,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.deal_info.dissect = function(buffer, offset, packet, parent)
   local size = hkex_hkexderivatives_premiumretrans_omd_v1_47.deal_info.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.deal_info.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.deal_info.display(range, value, packet, parent)
   local element = parent:add_le(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.deal_info, range, display)
 
@@ -3589,6 +3892,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_condition = {}
 
 -- Size: Trade Condition
 hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_condition.size = 2
+
+-- Parse: Trade Condition
+hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_condition.parse = TvbRange.le_uint
 
 -- Display: Trade Condition
 hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_condition.display = function(range, value, packet, parent)
@@ -3640,7 +3946,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_condition.dissect = function(buffer, offset, packet, parent)
   local size = hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_condition.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_condition.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.trade_condition.display(range, value, packet, parent)
   local element = parent:add_le(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.trade_condition, range, display)
 
@@ -3656,6 +3962,9 @@ hkex_hkexderivatives_premiumretrans_omd_v1_47.deal_type = {}
 
 -- Size: Deal Type
 hkex_hkexderivatives_premiumretrans_omd_v1_47.deal_type.size = 1
+
+-- Parse: Deal Type
+hkex_hkexderivatives_premiumretrans_omd_v1_47.deal_type.parse = TvbRange.le_uint
 
 -- Display: Deal Type
 hkex_hkexderivatives_premiumretrans_omd_v1_47.deal_type.display = function(range, value, packet, parent)
@@ -3697,7 +4006,7 @@ end
 hkex_hkexderivatives_premiumretrans_omd_v1_47.deal_type.dissect = function(buffer, offset, packet, parent)
   local size = hkex_hkexderivatives_premiumretrans_omd_v1_47.deal_type.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_premiumretrans_omd_v1_47.deal_type.parse(range)
   local display = hkex_hkexderivatives_premiumretrans_omd_v1_47.deal_type.display(range, value, packet, parent)
   local element = parent:add(omi_hkex_hkexderivatives_premiumretrans_omd_v1_47.fields.deal_type, range, display)
 

@@ -272,10 +272,10 @@ omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttles_group_index = 
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.experts.undecoded = ProtoExpert.new("omi.hkex.chinaconnect.orderentry.cccgbinary.v1.4.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.experts.trailing_bytes = ProtoExpert.new("omi.hkex.chinaconnect.orderentry.cccgbinary.v1.4.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.experts.length_too_small = ProtoExpert.new("omi.hkex.chinaconnect.orderentry.cccgbinary.v1.4.lengthtoosmall", "Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
-omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.experts.checksum_incorrect = ProtoExpert.new("omi.hkex.chinaconnect.orderentry.cccgbinary.v1.4.checksumincorrect", "Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
+omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.experts.undecoded = ProtoExpert.new("hkex.chinaconnect.orderentry.cccgbinary.v1.4.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.experts.trailing_bytes = ProtoExpert.new("hkex.chinaconnect.orderentry.cccgbinary.v1.4.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.experts.length_too_small = ProtoExpert.new("hkex.chinaconnect.orderentry.cccgbinary.v1.4.lengthtoosmall", "Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.experts.checksum_incorrect = ProtoExpert.new("hkex.chinaconnect.orderentry.cccgbinary.v1.4.checksumincorrect", "Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Hkex ChinaConnect OrderEntry CccgBinary 1.4 Formatting
@@ -544,6 +544,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.business_reject_code = {}
 -- Size: Business Reject Code
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.business_reject_code.size = 2
 
+-- Parse: Business Reject Code
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.business_reject_code.parse = TvbRange.le_uint
+
 -- Display: Business Reject Code
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.business_reject_code.labels = {
   [0] = "Business Reject Code: Other (0)",
@@ -563,7 +566,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.business_reject_code.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.business_reject_code.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.business_reject_code.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.business_reject_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.business_reject_code, range, value, display)
@@ -621,6 +624,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.cancel_reject_code = {}
 -- Size: Cancel Reject Code
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.cancel_reject_code.size = 2
 
+-- Parse: Cancel Reject Code
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.cancel_reject_code.parse = TvbRange.le_uint
+
 -- Display: Cancel Reject Code
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.cancel_reject_code.labels = {
   [0] = "Cancel Reject Code: Too Late To Cancel (0)",
@@ -638,7 +644,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.cancel_reject_code.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.cancel_reject_code.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.cancel_reject_code.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.cancel_reject_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.cancel_reject_code, range, value, display)
@@ -652,6 +658,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.checksum = {}
 -- Size: Checksum
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.checksum.size = 4
 
+-- Parse: Checksum
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.checksum.parse = TvbRange.le_uint
+
 -- Display: Checksum
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.checksum.display = function(value)
   return "Checksum: "..value
@@ -661,7 +670,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.checksum.dissect = function(buffer, offset, packet, parent, span)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.checksum.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.checksum.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.checksum.display(value, buffer, offset, packet, parent)
 
   local item = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.checksum, range, value, display)
@@ -824,6 +833,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.cumulative_quantity = {}
 -- Size: Cumulative Quantity
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.cumulative_quantity.size = 8
 
+-- Parse: Cumulative Quantity
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.cumulative_quantity.parse = TvbRange.le_int64
+
 -- Display: Cumulative Quantity
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.cumulative_quantity.display = function(value)
   return "Cumulative Quantity: "..value
@@ -838,7 +850,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.cumulative_quantity.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.cumulative_quantity.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = hkex_chinaconnect_orderentry_cccgbinary_v1_4.cumulative_quantity.parse(range)
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.cumulative_quantity.translate(raw)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.cumulative_quantity.display(value, buffer, offset, packet, parent)
 
@@ -853,6 +865,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.disclosure_instructions = {}
 -- Size: Disclosure Instructions
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.disclosure_instructions.size = 2
 
+-- Parse: Disclosure Instructions
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.disclosure_instructions.parse = TvbRange.le_uint
+
 -- Display: Disclosure Instructions
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.disclosure_instructions.display = function(value)
   return "Disclosure Instructions: "..value
@@ -862,7 +877,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.disclosure_instructions.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.disclosure_instructions.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.disclosure_instructions.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.disclosure_instructions.display(value, buffer, offset, packet, parent)
 
   local item = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.disclosure_instructions, range, value, display)
@@ -877,6 +892,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.end_sequence = {}
 -- Size: End Sequence
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.end_sequence.size = 4
 
+-- Parse: End Sequence
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.end_sequence.parse = TvbRange.le_uint
+
 -- Display: End Sequence
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.end_sequence.display = function(value)
   return "End Sequence: "..value
@@ -886,7 +904,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.end_sequence.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.end_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.end_sequence.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.end_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.end_sequence, range, value, display)
@@ -944,6 +962,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_indicator = {}
 -- Size: Entitlement Indicator
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_indicator.size = 1
 
+-- Parse: Entitlement Indicator
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_indicator.parse = TvbRange.uint
+
 -- Display: Entitlement Indicator
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_indicator.labels = {
   [0] = "Entitlement Indicator: No (0)",
@@ -958,7 +979,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_indicator.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_indicator.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_indicator, range, value, display)
@@ -1060,6 +1081,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_type = {}
 -- Size: Entitlement Type
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_type.size = 1
 
+-- Parse: Entitlement Type
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_type.parse = TvbRange.uint
+
 -- Display: Entitlement Type
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_type.labels = {
   [0] = "Entitlement Type: Trade (0)",
@@ -1073,7 +1097,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_type.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_type.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_type, range, value, display)
@@ -1086,6 +1110,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.exec_restatement_reason = {}
 
 -- Size: Exec Restatement Reason
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.exec_restatement_reason.size = 2
+
+-- Parse: Exec Restatement Reason
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.exec_restatement_reason.parse = TvbRange.le_uint
 
 -- Display: Exec Restatement Reason
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.exec_restatement_reason.labels = {
@@ -1105,7 +1132,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.exec_restatement_reason.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.exec_restatement_reason.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.exec_restatement_reason.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.exec_restatement_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.exec_restatement_reason, range, value, display)
@@ -1118,6 +1145,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.exec_type = {}
 
 -- Size: Exec Type
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.exec_type.size = 1
+
+-- Parse: Exec Type
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.exec_type.parse = TvbRange.string
 
 -- Display: Exec Type
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.exec_type.labels = {
@@ -1138,7 +1168,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.exec_type.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.exec_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.exec_type.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.exec_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.exec_type, range, value, display)
@@ -1196,6 +1226,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_price = {}
 -- Size: Execution Price
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_price.size = 8
 
+-- Parse: Execution Price
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_price.parse = TvbRange.le_int64
+
 -- Display: Execution Price
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_price.display = function(value)
   return "Execution Price: "..value
@@ -1210,7 +1243,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_price.parse(range)
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_price.translate(raw)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_price.display(value, buffer, offset, packet, parent)
 
@@ -1224,6 +1257,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_quantity = {}
 
 -- Size: Execution Quantity
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_quantity.size = 8
+
+-- Parse: Execution Quantity
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_quantity.parse = TvbRange.le_int64
 
 -- Display: Execution Quantity
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_quantity.display = function(value)
@@ -1239,7 +1275,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_quantity.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_quantity.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_quantity.parse(range)
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_quantity.translate(raw)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.execution_quantity.display(value, buffer, offset, packet, parent)
 
@@ -1253,6 +1289,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.gap_fill = {}
 
 -- Size: Gap Fill
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.gap_fill.size = 1
+
+-- Parse: Gap Fill
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.gap_fill.parse = TvbRange.string
 
 -- Display: Gap Fill
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.gap_fill.labels = {
@@ -1268,7 +1307,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.gap_fill.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.gap_fill.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.gap_fill.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.gap_fill.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.gap_fill, range, value, display)
@@ -1281,6 +1320,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.last_fragment = {}
 
 -- Size: Last Fragment
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.last_fragment.size = 1
+
+-- Parse: Last Fragment
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.last_fragment.parse = TvbRange.uint
 
 -- Display: Last Fragment
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.last_fragment.labels = {
@@ -1296,7 +1338,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.last_fragment.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.last_fragment.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.last_fragment.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.last_fragment.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.last_fragment, range, value, display)
@@ -1309,6 +1351,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.leaves_quantity = {}
 
 -- Size: Leaves Quantity
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.leaves_quantity.size = 8
+
+-- Parse: Leaves Quantity
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.leaves_quantity.parse = TvbRange.le_int64
 
 -- Display: Leaves Quantity
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.leaves_quantity.display = function(value)
@@ -1324,7 +1369,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.leaves_quantity.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.leaves_quantity.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = hkex_chinaconnect_orderentry_cccgbinary_v1_4.leaves_quantity.parse(range)
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.leaves_quantity.translate(raw)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.leaves_quantity.display(value, buffer, offset, packet, parent)
 
@@ -1339,6 +1384,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.length = {}
 -- Size: Length
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.length.size = 2
 
+-- Parse: Length
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.length.parse = TvbRange.le_uint
+
 -- Display: Length
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.length.display = function(value)
   return "Length: "..value
@@ -1348,7 +1396,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.length.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.length.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.length, range, value, display)
@@ -1381,6 +1429,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.logout_text_length = {}
 -- Size: Logout Text Length
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.logout_text_length.size = 2
 
+-- Parse: Logout Text Length
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.logout_text_length.parse = TvbRange.le_uint
+
 -- Display: Logout Text Length
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.logout_text_length.display = function(value)
   return "Logout Text Length: "..value
@@ -1390,7 +1441,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.logout_text_length.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.logout_text_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.logout_text_length.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.logout_text_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.logout_text_length, range, value, display)
@@ -1403,6 +1454,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.lookup_reject_code = {}
 
 -- Size: Lookup Reject Code
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.lookup_reject_code.size = 1
+
+-- Parse: Lookup Reject Code
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.lookup_reject_code.parse = TvbRange.uint
 
 -- Display: Lookup Reject Code
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.lookup_reject_code.labels = {
@@ -1421,7 +1475,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.lookup_reject_code.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.lookup_reject_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.lookup_reject_code.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.lookup_reject_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.lookup_reject_code, range, value, display)
@@ -1434,6 +1488,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.lot_type = {}
 
 -- Size: Lot Type
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.lot_type.size = 1
+
+-- Parse: Lot Type
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.lot_type.parse = TvbRange.uint
 
 -- Display: Lot Type
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.lot_type.labels = {
@@ -1448,7 +1505,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.lot_type.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.lot_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.lot_type.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.lot_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.lot_type, range, value, display)
@@ -1506,6 +1563,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.match_type = {}
 -- Size: Match Type
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.match_type.size = 1
 
+-- Parse: Match Type
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.match_type.parse = TvbRange.uint
+
 -- Display: Match Type
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.match_type.labels = {
   [4] = "Match Type: Auto Match (4)",
@@ -1519,7 +1579,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.match_type.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.match_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.match_type.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.match_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.match_type, range, value, display)
@@ -1533,6 +1593,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.max_price_levels = {}
 -- Size: Max Price Levels
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.max_price_levels.size = 1
 
+-- Parse: Max Price Levels
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.max_price_levels.parse = TvbRange.uint
+
 -- Display: Max Price Levels
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.max_price_levels.display = function(value)
   return "Max Price Levels: "..value
@@ -1542,7 +1605,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.max_price_levels.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.max_price_levels.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.max_price_levels.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.max_price_levels.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.max_price_levels, range, value, display)
@@ -1555,6 +1618,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_reject_code = {}
 
 -- Size: Message Reject Code
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_reject_code.size = 2
+
+-- Parse: Message Reject Code
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_reject_code.parse = TvbRange.le_uint
 
 -- Display: Message Reject Code
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_reject_code.labels = {
@@ -1578,7 +1644,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_reject_code.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_reject_code.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_reject_code.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_reject_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.message_reject_code, range, value, display)
@@ -1591,6 +1657,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_type = {}
 
 -- Size: Message Type
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_type.size = 1
+
+-- Parse: Message Type
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_type.labels = {
@@ -1621,7 +1690,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_type.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_type.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.message_type, range, value, display)
@@ -1679,6 +1748,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.new_sequence_number = {}
 -- Size: New Sequence Number
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.new_sequence_number.size = 4
 
+-- Parse: New Sequence Number
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.new_sequence_number.parse = TvbRange.le_uint
+
 -- Display: New Sequence Number
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.new_sequence_number.display = function(value)
   return "New Sequence Number: "..value
@@ -1688,7 +1760,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.new_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.new_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.new_sequence_number.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.new_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.new_sequence_number, range, value, display)
@@ -1702,6 +1774,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.next_expected_message_sequence = {}
 -- Size: Next Expected Message Sequence
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.next_expected_message_sequence.size = 4
 
+-- Parse: Next Expected Message Sequence
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.next_expected_message_sequence.parse = TvbRange.le_uint
+
 -- Display: Next Expected Message Sequence
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.next_expected_message_sequence.display = function(value)
   return "Next Expected Message Sequence: "..value
@@ -1711,7 +1786,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.next_expected_message_sequence.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.next_expected_message_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.next_expected_message_sequence.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.next_expected_message_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.next_expected_message_sequence, range, value, display)
@@ -1725,6 +1800,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_entitlements = {}
 -- Size: No Entitlements
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_entitlements.size = 2
 
+-- Parse: No Entitlements
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_entitlements.parse = TvbRange.le_uint
+
 -- Display: No Entitlements
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_entitlements.display = function(value)
   return "No Entitlements: "..value
@@ -1734,7 +1812,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_entitlements.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_entitlements.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_entitlements.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_entitlements.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.no_entitlements, range, value, display)
@@ -1748,6 +1826,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_market_segments = {}
 -- Size: No Market Segments
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_market_segments.size = 2
 
+-- Parse: No Market Segments
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_market_segments.parse = TvbRange.le_uint
+
 -- Display: No Market Segments
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_market_segments.display = function(value)
   return "No Market Segments: "..value
@@ -1757,7 +1838,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_market_segments.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_market_segments.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_market_segments.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_market_segments.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.no_market_segments, range, value, display)
@@ -1771,6 +1852,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_throttles = {}
 -- Size: No Throttles
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_throttles.size = 2
 
+-- Parse: No Throttles
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_throttles.parse = TvbRange.le_uint
+
 -- Display: No Throttles
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_throttles.display = function(value)
   return "No Throttles: "..value
@@ -1780,7 +1864,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_throttles.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_throttles.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_throttles.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.no_throttles.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.no_throttles, range, value, display)
@@ -1793,6 +1877,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_capacity = {}
 
 -- Size: Order Capacity
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_capacity.size = 1
+
+-- Parse: Order Capacity
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_capacity.parse = TvbRange.uint
 
 -- Display: Order Capacity
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_capacity.labels = {
@@ -1808,7 +1895,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_capacity.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_capacity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_capacity.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.order_capacity, range, value, display)
@@ -1866,6 +1953,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_quantity = {}
 -- Size: Order Quantity
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_quantity.size = 8
 
+-- Parse: Order Quantity
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_quantity.parse = TvbRange.le_int64
+
 -- Display: Order Quantity
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_quantity.display = function(value)
   return "Order Quantity: "..value
@@ -1880,7 +1970,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_quantity.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_quantity.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_quantity.parse(range)
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_quantity.translate(raw)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_quantity.display(value, buffer, offset, packet, parent)
 
@@ -1894,6 +1984,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_reject_code = {}
 
 -- Size: Order Reject Code
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_reject_code.size = 2
+
+-- Parse: Order Reject Code
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_reject_code.parse = TvbRange.le_uint
 
 -- Display: Order Reject Code
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_reject_code.labels = {
@@ -1913,7 +2006,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_reject_code.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_reject_code.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_reject_code.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_reject_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.order_reject_code, range, value, display)
@@ -1926,6 +2019,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_status = {}
 
 -- Size: Order Status
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_status.size = 1
+
+-- Parse: Order Status
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_status.parse = TvbRange.uint
 
 -- Display: Order Status
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_status.labels = {
@@ -1946,7 +2042,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_status.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_status.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.order_status, range, value, display)
@@ -1959,6 +2055,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_type = {}
 
 -- Size: Order Type
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_type.size = 1
+
+-- Parse: Order Type
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_type.parse = TvbRange.uint
 
 -- Display: Order Type
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_type.labels = {
@@ -1973,7 +2072,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_type.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_type.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.order_type, range, value, display)
@@ -2119,6 +2218,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.position_effect = {}
 -- Size: Position Effect
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.position_effect.size = 1
 
+-- Parse: Position Effect
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.position_effect.parse = TvbRange.uint
+
 -- Display: Position Effect
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.position_effect.labels = {
   [1] = "Position Effect: Close Applicable Only If (1)",
@@ -2132,7 +2234,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.position_effect.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.position_effect.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.position_effect.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.position_effect.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.position_effect, range, value, display)
@@ -2146,6 +2248,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.possdup = {}
 -- Size: Possdup
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.possdup.size = 1
 
+-- Parse: Possdup
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.possdup.parse = TvbRange.uint
+
 -- Display: Possdup
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.possdup.display = function(value)
   return "Possdup: "..value
@@ -2155,7 +2260,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.possdup.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.possdup.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.possdup.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.possdup.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.possdup, range, value, display)
@@ -2169,6 +2274,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.possresend = {}
 -- Size: Possresend
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.possresend.size = 1
 
+-- Parse: Possresend
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.possresend.parse = TvbRange.uint
+
 -- Display: Possresend
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.possresend.display = function(value)
   return "Possresend: "..value
@@ -2178,7 +2286,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.possresend.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.possresend.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.possresend.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.possresend.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.possresend, range, value, display)
@@ -2191,6 +2299,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.price = {}
 
 -- Size: Price
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.price.size = 8
+
+-- Parse: Price
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.price.parse = TvbRange.le_int64
 
 -- Display: Price
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.price.display = function(value)
@@ -2206,7 +2317,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = hkex_chinaconnect_orderentry_cccgbinary_v1_4.price.parse(range)
   local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.price.translate(raw)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.price.display(value, buffer, offset, packet, parent)
 
@@ -2265,6 +2376,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.primary_port = {}
 -- Size: Primary Port
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.primary_port.size = 2
 
+-- Parse: Primary Port
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.primary_port.parse = TvbRange.le_uint
+
 -- Display: Primary Port
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.primary_port.display = function(value)
   return "Primary Port: "..value
@@ -2274,7 +2388,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.primary_port.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.primary_port.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.primary_port.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.primary_port.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.primary_port, range, value, display)
@@ -2287,6 +2401,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.protocol_type = {}
 
 -- Size: Protocol Type
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.protocol_type.size = 1
+
+-- Parse: Protocol Type
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.protocol_type.parse = TvbRange.uint
 
 -- Display: Protocol Type
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.protocol_type.labels = {
@@ -2301,7 +2418,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.protocol_type.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.protocol_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.protocol_type.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.protocol_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.protocol_type, range, value, display)
@@ -2334,6 +2451,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.reason_length = {}
 -- Size: Reason Length
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.reason_length.size = 2
 
+-- Parse: Reason Length
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.reason_length.parse = TvbRange.le_uint
+
 -- Display: Reason Length
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.reason_length.display = function(value)
   return "Reason Length: "..value
@@ -2343,7 +2463,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.reason_length.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.reason_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.reason_length.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.reason_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.reason_length, range, value, display)
@@ -2401,6 +2521,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_message_type = {}
 -- Size: Reference Message Type
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_message_type.size = 1
 
+-- Parse: Reference Message Type
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_message_type.parse = TvbRange.uint
+
 -- Display: Reference Message Type
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_message_type.display = function(value)
   return "Reference Message Type: "..value
@@ -2410,7 +2533,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_message_type.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_message_type.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.reference_message_type, range, value, display)
@@ -2424,6 +2547,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_sequence_number = {}
 -- Size: Reference Sequence Number
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_sequence_number.size = 4
 
+-- Parse: Reference Sequence Number
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_sequence_number.parse = TvbRange.le_uint
+
 -- Display: Reference Sequence Number
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_sequence_number.display = function(value)
   return "Reference Sequence Number: "..value
@@ -2433,7 +2559,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_sequence_number.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.reference_sequence_number, range, value, display)
@@ -2447,6 +2573,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_test_request_id = {}
 -- Size: Reference Test Request ID
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_test_request_id.size = 2
 
+-- Parse: Reference Test Request ID
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_test_request_id.parse = TvbRange.le_uint
+
 -- Display: Reference Test Request ID
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_test_request_id.display = function(value)
   return "Reference Test Request ID: "..value
@@ -2456,7 +2585,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_test_request_id.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_test_request_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_test_request_id.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.reference_test_request_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.reference_test_request_id, range, value, display)
@@ -2469,6 +2598,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.request_result = {}
 
 -- Size: Request Result
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.request_result.size = 2
+
+-- Parse: Request Result
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.request_result.parse = TvbRange.le_uint
 
 -- Display: Request Result
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.request_result.labels = {
@@ -2489,7 +2621,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.request_result.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.request_result.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.request_result.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.request_result.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.request_result, range, value, display)
@@ -2547,6 +2679,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.secondary_port = {}
 -- Size: Secondary Port
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.secondary_port.size = 2
 
+-- Parse: Secondary Port
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.secondary_port.parse = TvbRange.le_uint
+
 -- Display: Secondary Port
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.secondary_port.display = function(value)
   return "Secondary Port: "..value
@@ -2556,7 +2691,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.secondary_port.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.secondary_port.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.secondary_port.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.secondary_port.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.secondary_port, range, value, display)
@@ -2658,6 +2793,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.security_id_source = {}
 -- Size: Security ID Source
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.security_id_source.size = 1
 
+-- Parse: Security ID Source
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.security_id_source.parse = TvbRange.uint
+
 -- Display: Security ID Source
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.security_id_source.labels = {
   [8] = "Security ID Source: Exchange Symbol (8)",
@@ -2671,7 +2809,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.security_id_source.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.security_id_source.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.security_id_source.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.security_id_source.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.security_id_source, range, value, display)
@@ -2685,6 +2823,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.sequence_number = {}
 -- Size: Sequence Number
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.sequence_number.size = 4
 
+-- Parse: Sequence Number
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.sequence_number.parse = TvbRange.le_uint
+
 -- Display: Sequence Number
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -2694,7 +2835,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.sequence_number.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.sequence_number, range, value, display)
@@ -2707,6 +2848,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.session_status = {}
 
 -- Size: Session Status
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.session_status.size = 1
+
+-- Parse: Session Status
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.session_status.parse = TvbRange.uint
 
 -- Display: Session Status
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.session_status.labels = {
@@ -2731,7 +2875,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.session_status.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.session_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.session_status.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.session_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.session_status, range, value, display)
@@ -2744,6 +2888,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.side = {}
 
 -- Size: Side
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.side.size = 1
+
+-- Parse: Side
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.side.parse = TvbRange.uint
 
 -- Display: Side
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.side.labels = {
@@ -2760,7 +2907,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.side.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.side.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.side, range, value, display)
@@ -2818,6 +2965,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.start_of_message = {}
 -- Size: Start Of Message
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.start_of_message.size = 1
 
+-- Parse: Start Of Message
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.start_of_message.parse = TvbRange.uint
+
 -- Display: Start Of Message
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.start_of_message.display = function(value)
   return "Start Of Message: "..value
@@ -2827,7 +2977,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.start_of_message.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.start_of_message.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.start_of_message.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.start_of_message.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.start_of_message, range, value, display)
@@ -2841,6 +2991,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.start_sequence = {}
 -- Size: Start Sequence
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.start_sequence.size = 4
 
+-- Parse: Start Sequence
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.start_sequence.parse = TvbRange.le_uint
+
 -- Display: Start Sequence
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.start_sequence.display = function(value)
   return "Start Sequence: "..value
@@ -2850,7 +3003,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.start_sequence.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.start_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.start_sequence.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.start_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.start_sequence, range, value, display)
@@ -2863,6 +3016,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.status = {}
 
 -- Size: Status
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.status.size = 1
+
+-- Parse: Status
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.status.parse = TvbRange.uint
 
 -- Display: Status
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.status.labels = {
@@ -2878,7 +3034,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.status.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.status.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.status, range, value, display)
@@ -2936,6 +3092,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_message_indicator = {}
 -- Size: Test Message Indicator
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_message_indicator.size = 1
 
+-- Parse: Test Message Indicator
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_message_indicator.parse = TvbRange.uint
+
 -- Display: Test Message Indicator
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_message_indicator.labels = {
   [0] = "Test Message Indicator: No Production Mode (0)",
@@ -2950,7 +3109,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_message_indicator.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_message_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_message_indicator.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_message_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.test_message_indicator, range, value, display)
@@ -2964,6 +3123,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_request_id = {}
 -- Size: Test Request ID
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_request_id.size = 2
 
+-- Parse: Test Request ID
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_request_id.parse = TvbRange.le_uint
+
 -- Display: Test Request ID
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_request_id.display = function(value)
   return "Test Request ID: "..value
@@ -2973,7 +3135,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_request_id.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_request_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_request_id.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.test_request_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.test_request_id, range, value, display)
@@ -3006,6 +3168,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.text_length = {}
 -- Size: Text Length
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.text_length.size = 2
 
+-- Parse: Text Length
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.text_length.parse = TvbRange.le_uint
+
 -- Display: Text Length
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.text_length.display = function(value)
   return "Text Length: "..value
@@ -3015,7 +3180,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.text_length.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.text_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.text_length.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.text_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.text_length, range, value, display)
@@ -3028,6 +3193,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_action = {}
 
 -- Size: Throttle Action
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_action.size = 1
+
+-- Parse: Throttle Action
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_action.parse = TvbRange.uint
 
 -- Display: Throttle Action
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_action.labels = {
@@ -3042,7 +3210,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_action.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_action.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_action.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_action, range, value, display)
@@ -3056,6 +3224,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_no_messages = {}
 -- Size: Throttle No Messages
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_no_messages.size = 4
 
+-- Parse: Throttle No Messages
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_no_messages.parse = TvbRange.le_uint
+
 -- Display: Throttle No Messages
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_no_messages.display = function(value)
   return "Throttle No Messages: "..value
@@ -3065,7 +3236,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_no_messages.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_no_messages.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_no_messages.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_no_messages.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_no_messages, range, value, display)
@@ -3079,6 +3250,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_time_interval = {}
 -- Size: Throttle Time Interval
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_time_interval.size = 2
 
+-- Parse: Throttle Time Interval
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_time_interval.parse = TvbRange.le_uint
+
 -- Display: Throttle Time Interval
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_time_interval.display = function(value)
   return "Throttle Time Interval: "..value
@@ -3088,7 +3262,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_time_interval.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_time_interval.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_time_interval.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_time_interval.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_time_interval, range, value, display)
@@ -3101,6 +3275,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_time_unit = {}
 
 -- Size: Throttle Time Unit
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_time_unit.size = 1
+
+-- Parse: Throttle Time Unit
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_time_unit.parse = TvbRange.uint
 
 -- Display: Throttle Time Unit
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_time_unit.labels = {
@@ -3115,7 +3292,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_time_unit.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_time_unit.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_time_unit.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_time_unit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_time_unit, range, value, display)
@@ -3128,6 +3305,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_type = {}
 
 -- Size: Throttle Type
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_type.size = 1
+
+-- Parse: Throttle Type
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_type.parse = TvbRange.uint
 
 -- Display: Throttle Type
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_type.labels = {
@@ -3142,7 +3322,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_type.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_type.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_type, range, value, display)
@@ -3155,6 +3335,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.tif = {}
 
 -- Size: TIF
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.tif.size = 1
+
+-- Parse: TIF
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.tif.parse = TvbRange.uint
 
 -- Display: TIF
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.tif.labels = {
@@ -3169,7 +3352,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.tif.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.tif.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.tif.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.tif.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.tif, range, value, display)
@@ -3182,6 +3365,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.time_in_force_tif = {}
 
 -- Size: Time In Force TIF
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.time_in_force_tif.size = 1
+
+-- Parse: Time In Force TIF
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.time_in_force_tif.parse = TvbRange.uint
 
 -- Display: Time In Force TIF
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.time_in_force_tif.labels = {
@@ -3196,7 +3382,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.time_in_force_tif.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.time_in_force_tif.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.time_in_force_tif.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.time_in_force_tif.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.time_in_force_tif, range, value, display)
@@ -3210,6 +3396,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.total_no_party_list = {}
 -- Size: Total No Party List
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.total_no_party_list.size = 2
 
+-- Parse: Total No Party List
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.total_no_party_list.parse = TvbRange.le_uint
+
 -- Display: Total No Party List
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.total_no_party_list.display = function(value)
   return "Total No Party List: "..value
@@ -3219,7 +3408,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.total_no_party_list.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.total_no_party_list.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.total_no_party_list.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.total_no_party_list.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.total_no_party_list, range, value, display)
@@ -3233,6 +3422,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.trade_date = {}
 -- Size: Trade Date
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.trade_date.size = 4
 
+-- Parse: Trade Date
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.trade_date.parse = TvbRange.le_uint
+
 -- Display: Trade Date
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.trade_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -3245,7 +3437,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.trade_date.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.trade_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.trade_date.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.trade_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.trade_date, range, value, display)
@@ -3344,6 +3536,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.type_of_service = {}
 -- Size: Type Of Service
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.type_of_service.size = 1
 
+-- Parse: Type Of Service
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.type_of_service.parse = TvbRange.uint
+
 -- Display: Type Of Service
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.type_of_service.labels = {
   [1] = "Type Of Service: Order Input (1)",
@@ -3357,7 +3552,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.type_of_service.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.type_of_service.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.type_of_service.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.type_of_service.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.type_of_service, range, value, display)
@@ -3371,6 +3566,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.unassigned_presence_bits = {}
 -- Size: Unassigned Presence Bits
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.unassigned_presence_bits.size = 26
 
+-- Parse: Unassigned Presence Bits
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.unassigned_presence_bits.parse = TvbRange.bytes
+
 -- Display: Unassigned Presence Bits
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.unassigned_presence_bits.display = function(value)
   return "Unassigned Presence Bits: "..value
@@ -3380,7 +3578,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.unassigned_presence_bits.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.unassigned_presence_bits.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.unassigned_presence_bits.parse(range):tohex(false, " ")
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.unassigned_presence_bits.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.unassigned_presence_bits, range, range:raw(), display)
@@ -3482,6 +3680,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.user_request_type = {}
 -- Size: User Request Type
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.user_request_type.size = 1
 
+-- Parse: User Request Type
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.user_request_type.parse = TvbRange.uint
+
 -- Display: User Request Type
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.user_request_type.labels = {
   [5] = "User Request Type: Request Throttle Limit (5)",
@@ -3495,7 +3696,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.user_request_type.dissect = function(buffer, offset, packet, parent)
   local length = hkex_chinaconnect_orderentry_cccgbinary_v1_4.user_request_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.user_request_type.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.user_request_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.user_request_type, range, value, display)
@@ -3513,6 +3714,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_presence_byte_1 = {}
 
 -- Size: Throttle Presence Byte 1
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_presence_byte_1.size = 1
+
+-- Parse: Throttle Presence Byte 1
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_presence_byte_1.parse = TvbRange.le_uint
 
 -- Display: Throttle Presence Byte 1
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_presence_byte_1.display = function(range, value, packet, parent)
@@ -3586,7 +3790,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_presence_byte_1.dissect = function(buffer, offset, packet, parent)
   local size = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_presence_byte_1.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_presence_byte_1.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_presence_byte_1.display(range, value, packet, parent)
   local element = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_presence_byte_1, range, display)
 
@@ -3602,6 +3806,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_presence_byte_0 = {}
 
 -- Size: Throttle Presence Byte 0
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_presence_byte_0.size = 1
+
+-- Parse: Throttle Presence Byte 0
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_presence_byte_0.parse = TvbRange.le_uint
 
 -- Display: Throttle Presence Byte 0
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_presence_byte_0.display = function(range, value, packet, parent)
@@ -3675,7 +3882,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_presence_byte_0.dissect = function(buffer, offset, packet, parent)
   local size = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_presence_byte_0.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_presence_byte_0.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.throttle_presence_byte_0.display(range, value, packet, parent)
   local element = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.throttle_presence_byte_0, range, display)
 
@@ -4142,6 +4349,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_presence_byte_1 = {}
 -- Size: Market Segment Presence Byte 1
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_presence_byte_1.size = 1
 
+-- Parse: Market Segment Presence Byte 1
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_presence_byte_1.parse = TvbRange.le_uint
+
 -- Display: Market Segment Presence Byte 1
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_presence_byte_1.display = function(range, value, packet, parent)
   local flags = {}
@@ -4214,7 +4424,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_presence_byte_1.dissect = function(buffer, offset, packet, parent)
   local size = hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_presence_byte_1.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_presence_byte_1.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_presence_byte_1.display(range, value, packet, parent)
   local element = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_presence_byte_1, range, display)
 
@@ -4230,6 +4440,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_presence_byte_0 = {}
 
 -- Size: Market Segment Presence Byte 0
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_presence_byte_0.size = 1
+
+-- Parse: Market Segment Presence Byte 0
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_presence_byte_0.parse = TvbRange.le_uint
 
 -- Display: Market Segment Presence Byte 0
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_presence_byte_0.display = function(range, value, packet, parent)
@@ -4303,7 +4516,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_presence_byte_0.dissect = function(buffer, offset, packet, parent)
   local size = hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_presence_byte_0.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_presence_byte_0.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.market_segment_presence_byte_0.display(range, value, packet, parent)
   local element = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.market_segment_presence_byte_0, range, display)
 
@@ -4490,6 +4703,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_presence_byte_1 = {}
 -- Size: Entitlement Presence Byte 1
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_presence_byte_1.size = 1
 
+-- Parse: Entitlement Presence Byte 1
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_presence_byte_1.parse = TvbRange.le_uint
+
 -- Display: Entitlement Presence Byte 1
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_presence_byte_1.display = function(range, value, packet, parent)
   local flags = {}
@@ -4562,7 +4778,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_presence_byte_1.dissect = function(buffer, offset, packet, parent)
   local size = hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_presence_byte_1.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_presence_byte_1.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_presence_byte_1.display(range, value, packet, parent)
   local element = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_presence_byte_1, range, display)
 
@@ -4578,6 +4794,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_presence_byte_0 = {}
 
 -- Size: Entitlement Presence Byte 0
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_presence_byte_0.size = 1
+
+-- Parse: Entitlement Presence Byte 0
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_presence_byte_0.parse = TvbRange.le_uint
 
 -- Display: Entitlement Presence Byte 0
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_presence_byte_0.display = function(range, value, packet, parent)
@@ -4651,7 +4870,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_presence_byte_0.dissect = function(buffer, offset, packet, parent)
   local size = hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_presence_byte_0.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_presence_byte_0.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.entitlement_presence_byte_0.display(range, value, packet, parent)
   local element = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.entitlement_presence_byte_0, range, display)
 
@@ -7865,6 +8084,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_5 = {}
 -- Size: Body Field Presence Byte 5
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_5.size = 1
 
+-- Parse: Body Field Presence Byte 5
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_5.parse = TvbRange.le_uint
+
 -- Display: Body Field Presence Byte 5
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_5.display = function(range, value, packet, parent)
   local flags = {}
@@ -7937,7 +8159,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_5.dissect = function(buffer, offset, packet, parent)
   local size = hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_5.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_5.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_5.display(range, value, packet, parent)
   local element = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_presence_byte_5, range, display)
 
@@ -7953,6 +8175,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_4 = {}
 
 -- Size: Body Field Presence Byte 4
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_4.size = 1
+
+-- Parse: Body Field Presence Byte 4
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_4.parse = TvbRange.le_uint
 
 -- Display: Body Field Presence Byte 4
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_4.display = function(range, value, packet, parent)
@@ -8026,7 +8251,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_4.dissect = function(buffer, offset, packet, parent)
   local size = hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_4.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_4.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_4.display(range, value, packet, parent)
   local element = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_presence_byte_4, range, display)
 
@@ -8042,6 +8267,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_3 = {}
 
 -- Size: Body Field Presence Byte 3
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_3.size = 1
+
+-- Parse: Body Field Presence Byte 3
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_3.parse = TvbRange.le_uint
 
 -- Display: Body Field Presence Byte 3
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_3.display = function(range, value, packet, parent)
@@ -8115,7 +8343,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_3.dissect = function(buffer, offset, packet, parent)
   local size = hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_3.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_3.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_3.display(range, value, packet, parent)
   local element = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_presence_byte_3, range, display)
 
@@ -8131,6 +8359,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_2 = {}
 
 -- Size: Body Field Presence Byte 2
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_2.size = 1
+
+-- Parse: Body Field Presence Byte 2
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_2.parse = TvbRange.le_uint
 
 -- Display: Body Field Presence Byte 2
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_2.display = function(range, value, packet, parent)
@@ -8204,7 +8435,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_2.dissect = function(buffer, offset, packet, parent)
   local size = hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_2.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_2.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_2.display(range, value, packet, parent)
   local element = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_presence_byte_2, range, display)
 
@@ -8220,6 +8451,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_1 = {}
 
 -- Size: Body Field Presence Byte 1
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_1.size = 1
+
+-- Parse: Body Field Presence Byte 1
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_1.parse = TvbRange.le_uint
 
 -- Display: Body Field Presence Byte 1
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_1.display = function(range, value, packet, parent)
@@ -8293,7 +8527,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_1.dissect = function(buffer, offset, packet, parent)
   local size = hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_1.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_1.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_1.display(range, value, packet, parent)
   local element = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_presence_byte_1, range, display)
 
@@ -8309,6 +8543,9 @@ hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_0 = {}
 
 -- Size: Body Field Presence Byte 0
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_0.size = 1
+
+-- Parse: Body Field Presence Byte 0
+hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_0.parse = TvbRange.le_uint
 
 -- Display: Body Field Presence Byte 0
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_0.display = function(range, value, packet, parent)
@@ -8382,7 +8619,7 @@ end
 hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_0.dissect = function(buffer, offset, packet, parent)
   local size = hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_0.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_0.parse(range)
   local display = hkex_chinaconnect_orderentry_cccgbinary_v1_4.body_field_presence_byte_0.display(range, value, packet, parent)
   local element = parent:add(omi_hkex_chinaconnect_orderentry_cccgbinary_v1_4.fields.body_field_presence_byte_0, range, display)
 

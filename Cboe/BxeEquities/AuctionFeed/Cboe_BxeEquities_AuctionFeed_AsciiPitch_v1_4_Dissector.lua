@@ -57,9 +57,9 @@ omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.auction_update_message =
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.experts.not_a_number = ProtoExpert.new("omi.cboe.bxeequities.auctionfeed.asciipitch.v1.4.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.experts.undecoded = ProtoExpert.new("omi.cboe.bxeequities.auctionfeed.asciipitch.v1.4.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.experts.trailing_bytes = ProtoExpert.new("omi.cboe.bxeequities.auctionfeed.asciipitch.v1.4.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.experts.not_a_number = ProtoExpert.new("cboe.bxeequities.auctionfeed.asciipitch.v1.4.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.experts.undecoded = ProtoExpert.new("cboe.bxeequities.auctionfeed.asciipitch.v1.4.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.experts.trailing_bytes = ProtoExpert.new("cboe.bxeequities.auctionfeed.asciipitch.v1.4.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Cboe BxeEquities AuctionFeed AsciiPitch 1.4 Formatting
@@ -231,6 +231,9 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.auction_type = {}
 -- Size: Auction Type
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.auction_type.size = 1
 
+-- Parse: Auction Type
+cboe_bxeequities_auctionfeed_asciipitch_v1_4.auction_type.parse = TvbRange.string
+
 -- Display: Auction Type
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.auction_type.display = function(value)
   return "Auction Type: "..value
@@ -240,7 +243,7 @@ end
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.auction_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_auctionfeed_asciipitch_v1_4.auction_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_bxeequities_auctionfeed_asciipitch_v1_4.auction_type.parse(range)
   local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.auction_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.auction_type, range, value, display)
@@ -254,6 +257,9 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.includes_primary = {}
 -- Size: Includes Primary
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.includes_primary.size = 1
 
+-- Parse: Includes Primary
+cboe_bxeequities_auctionfeed_asciipitch_v1_4.includes_primary.parse = TvbRange.string
+
 -- Display: Includes Primary
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.includes_primary.display = function(value)
   return "Includes Primary: "..value
@@ -263,7 +269,7 @@ end
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.includes_primary.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_auctionfeed_asciipitch_v1_4.includes_primary.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_bxeequities_auctionfeed_asciipitch_v1_4.includes_primary.parse(range)
   local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.includes_primary.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.includes_primary, range, value, display)
@@ -360,6 +366,9 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.outside_tolerance = {}
 -- Size: Outside Tolerance
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.outside_tolerance.size = 1
 
+-- Parse: Outside Tolerance
+cboe_bxeequities_auctionfeed_asciipitch_v1_4.outside_tolerance.parse = TvbRange.string
+
 -- Display: Outside Tolerance
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.outside_tolerance.display = function(value)
   return "Outside Tolerance: "..value
@@ -369,7 +378,7 @@ end
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.outside_tolerance.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_auctionfeed_asciipitch_v1_4.outside_tolerance.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_bxeequities_auctionfeed_asciipitch_v1_4.outside_tolerance.parse(range)
   local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.outside_tolerance.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.outside_tolerance, range, value, display)
@@ -382,6 +391,9 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.packet_type = {}
 
 -- Size: Packet Type
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.packet_type.size = 1
+
+-- Parse: Packet Type
+cboe_bxeequities_auctionfeed_asciipitch_v1_4.packet_type.parse = TvbRange.string
 
 -- Display: Packet Type
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.packet_type.labels = {
@@ -404,7 +416,7 @@ end
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.packet_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_auctionfeed_asciipitch_v1_4.packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_bxeequities_auctionfeed_asciipitch_v1_4.packet_type.parse(range)
   local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.packet_type, range, value, display)
@@ -531,6 +543,9 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.reject_reason_code = {}
 -- Size: Reject Reason Code
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.reject_reason_code.size = 1
 
+-- Parse: Reject Reason Code
+cboe_bxeequities_auctionfeed_asciipitch_v1_4.reject_reason_code.parse = TvbRange.string
+
 -- Display: Reject Reason Code
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.reject_reason_code.display = function(value)
   return "Reject Reason Code: "..value
@@ -540,7 +555,7 @@ end
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.reject_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_auctionfeed_asciipitch_v1_4.reject_reason_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_bxeequities_auctionfeed_asciipitch_v1_4.reject_reason_code.parse(range)
   local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.reject_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.reject_reason_code, range, value, display)
@@ -623,6 +638,9 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.sequenced_message_type = {}
 -- Size: Sequenced Message Type
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.sequenced_message_type.size = 1
 
+-- Parse: Sequenced Message Type
+cboe_bxeequities_auctionfeed_asciipitch_v1_4.sequenced_message_type.parse = TvbRange.string
+
 -- Display: Sequenced Message Type
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.sequenced_message_type.labels = {
   ["l"] = "Sequenced Message Type: Auction Update Message (l)",
@@ -637,7 +655,7 @@ end
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_auctionfeed_asciipitch_v1_4.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_bxeequities_auctionfeed_asciipitch_v1_4.sequenced_message_type.parse(range)
   local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.sequenced_message_type, range, value, display)
@@ -712,6 +730,9 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.soup_lf = {}
 -- Size: Soup Lf
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.soup_lf.size = 1
 
+-- Parse: Soup Lf
+cboe_bxeequities_auctionfeed_asciipitch_v1_4.soup_lf.parse = TvbRange.uint
+
 -- Display: Soup Lf
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.soup_lf.display = function(value)
   if value == 10 then
@@ -725,7 +746,7 @@ end
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.soup_lf.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_auctionfeed_asciipitch_v1_4.soup_lf.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_bxeequities_auctionfeed_asciipitch_v1_4.soup_lf.parse(range)
   local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.soup_lf.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.soup_lf, range, value, display)
@@ -762,6 +783,9 @@ cboe_bxeequities_auctionfeed_asciipitch_v1_4.text = {}
 -- Size: Text
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.text.size = 1
 
+-- Parse: Text
+cboe_bxeequities_auctionfeed_asciipitch_v1_4.text.parse = TvbRange.string
+
 -- Display: Text
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.text.display = function(value)
   return "Text: "..value
@@ -771,7 +795,7 @@ end
 cboe_bxeequities_auctionfeed_asciipitch_v1_4.text.dissect = function(buffer, offset, packet, parent)
   local length = cboe_bxeequities_auctionfeed_asciipitch_v1_4.text.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_bxeequities_auctionfeed_asciipitch_v1_4.text.parse(range)
   local display = cboe_bxeequities_auctionfeed_asciipitch_v1_4.text.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_bxeequities_auctionfeed_asciipitch_v1_4.fields.text, range, value, display)

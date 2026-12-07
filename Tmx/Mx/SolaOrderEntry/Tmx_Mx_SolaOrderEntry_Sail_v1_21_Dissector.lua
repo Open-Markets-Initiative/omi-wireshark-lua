@@ -328,8 +328,8 @@ omi_tmx_mx_solaorderentry_sail_v1_21.fields.user_connection_occurrence_index = P
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number = ProtoExpert.new("omi.tmx.mx.solaorderentry.sail.v1.21.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_tmx_mx_solaorderentry_sail_v1_21.experts.message_length_too_small = ProtoExpert.new("omi.tmx.mx.solaorderentry.sail.v1.21.messagelengthtoosmall", "Message Length too small to cover itself", expert.group.MALFORMED, expert.severity.ERROR)
+omi_tmx_mx_solaorderentry_sail_v1_21.experts.not_a_number = ProtoExpert.new("tmx.mx.solaorderentry.sail.v1.21.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_tmx_mx_solaorderentry_sail_v1_21.experts.message_length_too_small = ProtoExpert.new("tmx.mx.solaorderentry.sail.v1.21.messagelengthtoosmall", "Message Length too small to cover itself", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Tmx Mx SolaOrderEntry Sail 1.21 Formatting
@@ -420,6 +420,9 @@ tmx_mx_solaorderentry_sail_v1_21.account_type = {}
 -- Size: Account Type
 tmx_mx_solaorderentry_sail_v1_21.account_type.size = 1
 
+-- Parse: Account Type
+tmx_mx_solaorderentry_sail_v1_21.account_type.parse = TvbRange.string
+
 -- Display: Account Type
 tmx_mx_solaorderentry_sail_v1_21.account_type.labels = {
   ["1"] = "Account Type: Customer (1)",
@@ -444,7 +447,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.account_type.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.account_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.account_type.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.account_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.account_type, range, value, display)
@@ -458,6 +461,9 @@ tmx_mx_solaorderentry_sail_v1_21.account_type_filter = {}
 -- Size: Account Type Filter
 tmx_mx_solaorderentry_sail_v1_21.account_type_filter.size = 8
 
+-- Parse: Account Type Filter
+tmx_mx_solaorderentry_sail_v1_21.account_type_filter.parse = TvbRange.string
+
 -- Display: Account Type Filter
 tmx_mx_solaorderentry_sail_v1_21.account_type_filter.display = function(value)
   return "Account Type Filter: "..value
@@ -467,7 +473,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.account_type_filter.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.account_type_filter.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.account_type_filter.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.account_type_filter.display(value, buffer, offset, packet, parent)
 
   -- Holds no value when every byte is a space
@@ -486,6 +492,9 @@ tmx_mx_solaorderentry_sail_v1_21.active_y_on_n_off = {}
 -- Size: Active Y On N Off
 tmx_mx_solaorderentry_sail_v1_21.active_y_on_n_off.size = 1
 
+-- Parse: Active Y On N Off
+tmx_mx_solaorderentry_sail_v1_21.active_y_on_n_off.parse = TvbRange.string
+
 -- Display: Active Y On N Off
 tmx_mx_solaorderentry_sail_v1_21.active_y_on_n_off.labels = {
   ["Y"] = "Active Y On N Off: Yes (Y)",
@@ -500,7 +509,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.active_y_on_n_off.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.active_y_on_n_off.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.active_y_on_n_off.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.active_y_on_n_off.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.active_y_on_n_off, range, value, display)
@@ -514,6 +523,9 @@ tmx_mx_solaorderentry_sail_v1_21.additional_price = {}
 -- Size: Additional Price
 tmx_mx_solaorderentry_sail_v1_21.additional_price.size = 10
 
+-- Parse: Additional Price
+tmx_mx_solaorderentry_sail_v1_21.additional_price.parse = TvbRange.string
+
 -- Display: Additional Price
 tmx_mx_solaorderentry_sail_v1_21.additional_price.display = function(value)
   return "Additional Price: "..value
@@ -523,7 +535,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.additional_price.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.additional_price.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.additional_price.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.additional_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.additional_price, range, value, display)
@@ -580,6 +592,9 @@ tmx_mx_solaorderentry_sail_v1_21.alignment_padding = {}
 -- Size: Alignment Padding
 tmx_mx_solaorderentry_sail_v1_21.alignment_padding.size = 0
 
+-- Parse: Alignment Padding
+tmx_mx_solaorderentry_sail_v1_21.alignment_padding.parse = TvbRange.bytes
+
 -- Display: Alignment Padding
 tmx_mx_solaorderentry_sail_v1_21.alignment_padding.display = function(value)
   return "Alignment Padding: "..value
@@ -589,7 +604,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.alignment_padding.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.alignment_padding.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = tmx_mx_solaorderentry_sail_v1_21.alignment_padding.parse(range):tohex(false, " ")
   local display = tmx_mx_solaorderentry_sail_v1_21.alignment_padding.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.alignment_padding, range, range:raw(), display)
@@ -603,6 +618,9 @@ tmx_mx_solaorderentry_sail_v1_21.anti_wash_id = {}
 -- Size: Anti Wash Id
 tmx_mx_solaorderentry_sail_v1_21.anti_wash_id.size = 8
 
+-- Parse: Anti Wash Id
+tmx_mx_solaorderentry_sail_v1_21.anti_wash_id.parse = TvbRange.string
+
 -- Display: Anti Wash Id
 tmx_mx_solaorderentry_sail_v1_21.anti_wash_id.display = function(value)
   return "Anti Wash Id: "..value
@@ -612,7 +630,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.anti_wash_id.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.anti_wash_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.anti_wash_id.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.anti_wash_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.anti_wash_id, range, value, display)
@@ -668,6 +686,9 @@ tmx_mx_solaorderentry_sail_v1_21.assigned_price = {}
 -- Size: Assigned Price
 tmx_mx_solaorderentry_sail_v1_21.assigned_price.size = 10
 
+-- Parse: Assigned Price
+tmx_mx_solaorderentry_sail_v1_21.assigned_price.parse = TvbRange.string
+
 -- Display: Assigned Price
 tmx_mx_solaorderentry_sail_v1_21.assigned_price.display = function(value)
   return "Assigned Price: "..value
@@ -677,7 +698,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.assigned_price.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.assigned_price.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.assigned_price.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.assigned_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.assigned_price, range, value, display)
@@ -734,6 +755,9 @@ tmx_mx_solaorderentry_sail_v1_21.cancel_reason = {}
 -- Size: Cancel Reason
 tmx_mx_solaorderentry_sail_v1_21.cancel_reason.size = 1
 
+-- Parse: Cancel Reason
+tmx_mx_solaorderentry_sail_v1_21.cancel_reason.parse = TvbRange.string
+
 -- Display: Cancel Reason
 tmx_mx_solaorderentry_sail_v1_21.cancel_reason.labels = {
   ["A"] = "Cancel Reason: Cancelled By Trader (A)",
@@ -758,7 +782,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.cancel_reason.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.cancel_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.cancel_reason.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.cancel_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.cancel_reason, range, value, display)
@@ -772,6 +796,9 @@ tmx_mx_solaorderentry_sail_v1_21.cancelled_order_id = {}
 -- Size: Cancelled Order Id
 tmx_mx_solaorderentry_sail_v1_21.cancelled_order_id.size = 8
 
+-- Parse: Cancelled Order Id
+tmx_mx_solaorderentry_sail_v1_21.cancelled_order_id.parse = TvbRange.string
+
 -- Display: Cancelled Order Id
 tmx_mx_solaorderentry_sail_v1_21.cancelled_order_id.display = function(value)
   return "Cancelled Order Id: "..value
@@ -781,7 +808,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.cancelled_order_id.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.cancelled_order_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.cancelled_order_id.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.cancelled_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.cancelled_order_id, range, value, display)
@@ -795,6 +822,9 @@ tmx_mx_solaorderentry_sail_v1_21.clearing_instruction = {}
 -- Size: Clearing Instruction
 tmx_mx_solaorderentry_sail_v1_21.clearing_instruction.size = 12
 
+-- Parse: Clearing Instruction
+tmx_mx_solaorderentry_sail_v1_21.clearing_instruction.parse = TvbRange.string
+
 -- Display: Clearing Instruction
 tmx_mx_solaorderentry_sail_v1_21.clearing_instruction.display = function(value)
   return "Clearing Instruction: "..value
@@ -804,7 +834,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.clearing_instruction.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.clearing_instruction.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.clearing_instruction.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.clearing_instruction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.clearing_instruction, range, value, display)
@@ -856,6 +886,9 @@ tmx_mx_solaorderentry_sail_v1_21.counterpart_order_id = {}
 -- Size: Counterpart Order Id
 tmx_mx_solaorderentry_sail_v1_21.counterpart_order_id.size = 8
 
+-- Parse: Counterpart Order Id
+tmx_mx_solaorderentry_sail_v1_21.counterpart_order_id.parse = TvbRange.string
+
 -- Display: Counterpart Order Id
 tmx_mx_solaorderentry_sail_v1_21.counterpart_order_id.display = function(value)
   return "Counterpart Order Id: "..value
@@ -865,7 +898,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.counterpart_order_id.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.counterpart_order_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.counterpart_order_id.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.counterpart_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.counterpart_order_id, range, value, display)
@@ -879,6 +912,9 @@ tmx_mx_solaorderentry_sail_v1_21.counterpart_trader_id = {}
 -- Size: Counterpart Trader Id
 tmx_mx_solaorderentry_sail_v1_21.counterpart_trader_id.size = 8
 
+-- Parse: Counterpart Trader Id
+tmx_mx_solaorderentry_sail_v1_21.counterpart_trader_id.parse = TvbRange.string
+
 -- Display: Counterpart Trader Id
 tmx_mx_solaorderentry_sail_v1_21.counterpart_trader_id.display = function(value)
   return "Counterpart Trader Id: "..value
@@ -888,7 +924,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.counterpart_trader_id.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.counterpart_trader_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.counterpart_trader_id.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.counterpart_trader_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.counterpart_trader_id, range, value, display)
@@ -901,6 +937,9 @@ tmx_mx_solaorderentry_sail_v1_21.creation_status = {}
 
 -- Size: Creation Status
 tmx_mx_solaorderentry_sail_v1_21.creation_status.size = 1
+
+-- Parse: Creation Status
+tmx_mx_solaorderentry_sail_v1_21.creation_status.parse = TvbRange.string
 
 -- Display: Creation Status
 tmx_mx_solaorderentry_sail_v1_21.creation_status.labels = {
@@ -916,7 +955,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.creation_status.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.creation_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.creation_status.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.creation_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.creation_status, range, value, display)
@@ -930,6 +969,9 @@ tmx_mx_solaorderentry_sail_v1_21.current_session_id = {}
 -- Size: Current Session Id
 tmx_mx_solaorderentry_sail_v1_21.current_session_id.size = 4
 
+-- Parse: Current Session Id
+tmx_mx_solaorderentry_sail_v1_21.current_session_id.parse = TvbRange.string
+
 -- Display: Current Session Id
 tmx_mx_solaorderentry_sail_v1_21.current_session_id.display = function(value)
   return "Current Session Id: "..value
@@ -939,7 +981,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.current_session_id.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.current_session_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.current_session_id.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.current_session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.current_session_id, range, value, display)
@@ -953,6 +995,9 @@ tmx_mx_solaorderentry_sail_v1_21.current_usage = {}
 -- Size: Current Usage
 tmx_mx_solaorderentry_sail_v1_21.current_usage.size = 10
 
+-- Parse: Current Usage
+tmx_mx_solaorderentry_sail_v1_21.current_usage.parse = TvbRange.string
+
 -- Display: Current Usage
 tmx_mx_solaorderentry_sail_v1_21.current_usage.display = function(value)
   return "Current Usage: "..value
@@ -962,7 +1007,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.current_usage.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.current_usage.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.current_usage.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.current_usage.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.current_usage, range, value, display)
@@ -975,6 +1020,9 @@ tmx_mx_solaorderentry_sail_v1_21.default_long_exposure_action = {}
 
 -- Size: Default Long Exposure Action
 tmx_mx_solaorderentry_sail_v1_21.default_long_exposure_action.size = 1
+
+-- Parse: Default Long Exposure Action
+tmx_mx_solaorderentry_sail_v1_21.default_long_exposure_action.parse = TvbRange.string
 
 -- Display: Default Long Exposure Action
 tmx_mx_solaorderentry_sail_v1_21.default_long_exposure_action.labels = {
@@ -992,7 +1040,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.default_long_exposure_action.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.default_long_exposure_action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.default_long_exposure_action.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.default_long_exposure_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.default_long_exposure_action, range, value, display)
@@ -1039,6 +1087,9 @@ tmx_mx_solaorderentry_sail_v1_21.default_long_position_action = {}
 -- Size: Default Long Position Action
 tmx_mx_solaorderentry_sail_v1_21.default_long_position_action.size = 1
 
+-- Parse: Default Long Position Action
+tmx_mx_solaorderentry_sail_v1_21.default_long_position_action.parse = TvbRange.string
+
 -- Display: Default Long Position Action
 tmx_mx_solaorderentry_sail_v1_21.default_long_position_action.labels = {
   ["?"] = "Default Long Position Action: Not Set (?)",
@@ -1055,7 +1106,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.default_long_position_action.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.default_long_position_action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.default_long_position_action.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.default_long_position_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.default_long_position_action, range, value, display)
@@ -1150,6 +1201,9 @@ tmx_mx_solaorderentry_sail_v1_21.default_net_exposure_action = {}
 -- Size: Default Net Exposure Action
 tmx_mx_solaorderentry_sail_v1_21.default_net_exposure_action.size = 1
 
+-- Parse: Default Net Exposure Action
+tmx_mx_solaorderentry_sail_v1_21.default_net_exposure_action.parse = TvbRange.string
+
 -- Display: Default Net Exposure Action
 tmx_mx_solaorderentry_sail_v1_21.default_net_exposure_action.labels = {
   ["?"] = "Default Net Exposure Action: Not Set (?)",
@@ -1166,7 +1220,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.default_net_exposure_action.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.default_net_exposure_action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.default_net_exposure_action.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.default_net_exposure_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.default_net_exposure_action, range, value, display)
@@ -1213,6 +1267,9 @@ tmx_mx_solaorderentry_sail_v1_21.default_net_position_action = {}
 -- Size: Default Net Position Action
 tmx_mx_solaorderentry_sail_v1_21.default_net_position_action.size = 1
 
+-- Parse: Default Net Position Action
+tmx_mx_solaorderentry_sail_v1_21.default_net_position_action.parse = TvbRange.string
+
 -- Display: Default Net Position Action
 tmx_mx_solaorderentry_sail_v1_21.default_net_position_action.labels = {
   ["?"] = "Default Net Position Action: Not Set (?)",
@@ -1229,7 +1286,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.default_net_position_action.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.default_net_position_action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.default_net_position_action.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.default_net_position_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.default_net_position_action, range, value, display)
@@ -1286,6 +1343,9 @@ tmx_mx_solaorderentry_sail_v1_21.default_short_exposure_action = {}
 -- Size: Default Short Exposure Action
 tmx_mx_solaorderentry_sail_v1_21.default_short_exposure_action.size = 1
 
+-- Parse: Default Short Exposure Action
+tmx_mx_solaorderentry_sail_v1_21.default_short_exposure_action.parse = TvbRange.string
+
 -- Display: Default Short Exposure Action
 tmx_mx_solaorderentry_sail_v1_21.default_short_exposure_action.labels = {
   ["?"] = "Default Short Exposure Action: Not Set (?)",
@@ -1302,7 +1362,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.default_short_exposure_action.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.default_short_exposure_action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.default_short_exposure_action.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.default_short_exposure_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.default_short_exposure_action, range, value, display)
@@ -1349,6 +1409,9 @@ tmx_mx_solaorderentry_sail_v1_21.default_short_position_action = {}
 -- Size: Default Short Position Action
 tmx_mx_solaorderentry_sail_v1_21.default_short_position_action.size = 1
 
+-- Parse: Default Short Position Action
+tmx_mx_solaorderentry_sail_v1_21.default_short_position_action.parse = TvbRange.string
+
 -- Display: Default Short Position Action
 tmx_mx_solaorderentry_sail_v1_21.default_short_position_action.labels = {
   ["?"] = "Default Short Position Action: Not Set (?)",
@@ -1365,7 +1428,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.default_short_position_action.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.default_short_position_action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.default_short_position_action.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.default_short_position_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.default_short_position_action, range, value, display)
@@ -1508,6 +1571,9 @@ tmx_mx_solaorderentry_sail_v1_21.disconnection_instruction_note_cancel_quotes_on
 -- Size: Disconnection Instruction Note Cancel Quotes Only Q Quotes Only
 tmx_mx_solaorderentry_sail_v1_21.disconnection_instruction_note_cancel_quotes_only_q_quotes_only.size = 1
 
+-- Parse: Disconnection Instruction Note Cancel Quotes Only Q Quotes Only
+tmx_mx_solaorderentry_sail_v1_21.disconnection_instruction_note_cancel_quotes_only_q_quotes_only.parse = TvbRange.string
+
 -- Display: Disconnection Instruction Note Cancel Quotes Only Q Quotes Only
 tmx_mx_solaorderentry_sail_v1_21.disconnection_instruction_note_cancel_quotes_only_q_quotes_only.labels = {
   ["A"] = "Disconnection Instruction Note Cancel Quotes Only Q Quotes Only: All (A)",
@@ -1525,7 +1591,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.disconnection_instruction_note_cancel_quotes_only_q_quotes_only.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.disconnection_instruction_note_cancel_quotes_only_q_quotes_only.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.disconnection_instruction_note_cancel_quotes_only_q_quotes_only.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.disconnection_instruction_note_cancel_quotes_only_q_quotes_only.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.disconnection_instruction_note_cancel_quotes_only_q_quotes_only, range, value, display)
@@ -1538,6 +1604,9 @@ tmx_mx_solaorderentry_sail_v1_21.duration_type = {}
 
 -- Size: Duration Type
 tmx_mx_solaorderentry_sail_v1_21.duration_type.size = 1
+
+-- Parse: Duration Type
+tmx_mx_solaorderentry_sail_v1_21.duration_type.parse = TvbRange.string
 
 -- Display: Duration Type
 tmx_mx_solaorderentry_sail_v1_21.duration_type.labels = {
@@ -1557,7 +1626,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.duration_type.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.duration_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.duration_type.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.duration_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.duration_type, range, value, display)
@@ -1570,6 +1639,9 @@ tmx_mx_solaorderentry_sail_v1_21.end_of_text = {}
 
 -- Size: End Of Text
 tmx_mx_solaorderentry_sail_v1_21.end_of_text.size = 1
+
+-- Parse: End Of Text
+tmx_mx_solaorderentry_sail_v1_21.end_of_text.parse = TvbRange.uint
 
 -- Display: End Of Text
 tmx_mx_solaorderentry_sail_v1_21.end_of_text.display = function(value)
@@ -1584,7 +1656,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.end_of_text.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.end_of_text.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tmx_mx_solaorderentry_sail_v1_21.end_of_text.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.end_of_text.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.end_of_text, range, value, display)
@@ -1598,6 +1670,9 @@ tmx_mx_solaorderentry_sail_v1_21.ended_session_id = {}
 -- Size: Ended Session Id
 tmx_mx_solaorderentry_sail_v1_21.ended_session_id.size = 4
 
+-- Parse: Ended Session Id
+tmx_mx_solaorderentry_sail_v1_21.ended_session_id.parse = TvbRange.string
+
 -- Display: Ended Session Id
 tmx_mx_solaorderentry_sail_v1_21.ended_session_id.display = function(value)
   return "Ended Session Id: "..value
@@ -1607,7 +1682,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.ended_session_id.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.ended_session_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.ended_session_id.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.ended_session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.ended_session_id, range, value, display)
@@ -1838,6 +1913,9 @@ tmx_mx_solaorderentry_sail_v1_21.exchange_message_id = {}
 -- Size: Exchange Message Id
 tmx_mx_solaorderentry_sail_v1_21.exchange_message_id.size = 6
 
+-- Parse: Exchange Message Id
+tmx_mx_solaorderentry_sail_v1_21.exchange_message_id.parse = TvbRange.string
+
 -- Display: Exchange Message Id
 tmx_mx_solaorderentry_sail_v1_21.exchange_message_id.display = function(value)
   return "Exchange Message Id: "..value
@@ -1847,7 +1925,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.exchange_message_id.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.exchange_message_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.exchange_message_id.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.exchange_message_id.display(value, buffer, offset, packet, parent)
 
   -- Holds no value when every byte is a space
@@ -1866,6 +1944,9 @@ tmx_mx_solaorderentry_sail_v1_21.executing_participant = {}
 -- Size: Executing Participant
 tmx_mx_solaorderentry_sail_v1_21.executing_participant.size = 4
 
+-- Parse: Executing Participant
+tmx_mx_solaorderentry_sail_v1_21.executing_participant.parse = TvbRange.string
+
 -- Display: Executing Participant
 tmx_mx_solaorderentry_sail_v1_21.executing_participant.display = function(value)
   return "Executing Participant: "..value
@@ -1875,7 +1956,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.executing_participant.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.executing_participant.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.executing_participant.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.executing_participant.display(value, buffer, offset, packet, parent)
 
   -- Holds no value when every byte is a space
@@ -1932,6 +2013,9 @@ tmx_mx_solaorderentry_sail_v1_21.filler_1 = {}
 -- Size: Filler 1
 tmx_mx_solaorderentry_sail_v1_21.filler_1.size = 1
 
+-- Parse: Filler 1
+tmx_mx_solaorderentry_sail_v1_21.filler_1.parse = TvbRange.bytes
+
 -- Display: Filler 1
 tmx_mx_solaorderentry_sail_v1_21.filler_1.display = function(value)
   return "Filler 1: "..value
@@ -1941,7 +2025,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.filler_1.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.filler_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = tmx_mx_solaorderentry_sail_v1_21.filler_1.parse(range):tohex(false, " ")
   local display = tmx_mx_solaorderentry_sail_v1_21.filler_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.filler_1, range, range:raw(), display)
@@ -1955,6 +2039,9 @@ tmx_mx_solaorderentry_sail_v1_21.filler_2 = {}
 -- Size: Filler 2
 tmx_mx_solaorderentry_sail_v1_21.filler_2.size = 2
 
+-- Parse: Filler 2
+tmx_mx_solaorderentry_sail_v1_21.filler_2.parse = TvbRange.bytes
+
 -- Display: Filler 2
 tmx_mx_solaorderentry_sail_v1_21.filler_2.display = function(value)
   return "Filler 2: "..value
@@ -1964,7 +2051,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.filler_2.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.filler_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = tmx_mx_solaorderentry_sail_v1_21.filler_2.parse(range):tohex(false, " ")
   local display = tmx_mx_solaorderentry_sail_v1_21.filler_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.filler_2, range, range:raw(), display)
@@ -1978,6 +2065,9 @@ tmx_mx_solaorderentry_sail_v1_21.filler_20 = {}
 -- Size: Filler 20
 tmx_mx_solaorderentry_sail_v1_21.filler_20.size = 20
 
+-- Parse: Filler 20
+tmx_mx_solaorderentry_sail_v1_21.filler_20.parse = TvbRange.bytes
+
 -- Display: Filler 20
 tmx_mx_solaorderentry_sail_v1_21.filler_20.display = function(value)
   return "Filler 20: "..value
@@ -1987,7 +2077,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.filler_20.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.filler_20.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = tmx_mx_solaorderentry_sail_v1_21.filler_20.parse(range):tohex(false, " ")
   local display = tmx_mx_solaorderentry_sail_v1_21.filler_20.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.filler_20, range, range:raw(), display)
@@ -2001,6 +2091,9 @@ tmx_mx_solaorderentry_sail_v1_21.filler_4 = {}
 -- Size: Filler 4
 tmx_mx_solaorderentry_sail_v1_21.filler_4.size = 4
 
+-- Parse: Filler 4
+tmx_mx_solaorderentry_sail_v1_21.filler_4.parse = TvbRange.bytes
+
 -- Display: Filler 4
 tmx_mx_solaorderentry_sail_v1_21.filler_4.display = function(value)
   return "Filler 4: "..value
@@ -2010,7 +2103,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.filler_4.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.filler_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = tmx_mx_solaorderentry_sail_v1_21.filler_4.parse(range):tohex(false, " ")
   local display = tmx_mx_solaorderentry_sail_v1_21.filler_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.filler_4, range, range:raw(), display)
@@ -2024,6 +2117,9 @@ tmx_mx_solaorderentry_sail_v1_21.filler_5 = {}
 -- Size: Filler 5
 tmx_mx_solaorderentry_sail_v1_21.filler_5.size = 5
 
+-- Parse: Filler 5
+tmx_mx_solaorderentry_sail_v1_21.filler_5.parse = TvbRange.bytes
+
 -- Display: Filler 5
 tmx_mx_solaorderentry_sail_v1_21.filler_5.display = function(value)
   return "Filler 5: "..value
@@ -2033,7 +2129,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.filler_5.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.filler_5.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = tmx_mx_solaorderentry_sail_v1_21.filler_5.parse(range):tohex(false, " ")
   local display = tmx_mx_solaorderentry_sail_v1_21.filler_5.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.filler_5, range, range:raw(), display)
@@ -2047,6 +2143,9 @@ tmx_mx_solaorderentry_sail_v1_21.filler_6 = {}
 -- Size: Filler 6
 tmx_mx_solaorderentry_sail_v1_21.filler_6.size = 6
 
+-- Parse: Filler 6
+tmx_mx_solaorderentry_sail_v1_21.filler_6.parse = TvbRange.bytes
+
 -- Display: Filler 6
 tmx_mx_solaorderentry_sail_v1_21.filler_6.display = function(value)
   return "Filler 6: "..value
@@ -2056,7 +2155,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.filler_6.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.filler_6.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = tmx_mx_solaorderentry_sail_v1_21.filler_6.parse(range):tohex(false, " ")
   local display = tmx_mx_solaorderentry_sail_v1_21.filler_6.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.filler_6, range, range:raw(), display)
@@ -2069,6 +2168,9 @@ tmx_mx_solaorderentry_sail_v1_21.firm_level_risk_option = {}
 
 -- Size: Firm Level Risk Option
 tmx_mx_solaorderentry_sail_v1_21.firm_level_risk_option.size = 1
+
+-- Parse: Firm Level Risk Option
+tmx_mx_solaorderentry_sail_v1_21.firm_level_risk_option.parse = TvbRange.string
 
 -- Display: Firm Level Risk Option
 tmx_mx_solaorderentry_sail_v1_21.firm_level_risk_option.display = function(value)
@@ -2092,7 +2194,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.firm_level_risk_option.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.firm_level_risk_option.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.firm_level_risk_option.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.firm_level_risk_option.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.firm_level_risk_option, range, value, display)
@@ -2144,6 +2246,9 @@ tmx_mx_solaorderentry_sail_v1_21.global_net_exposure_action = {}
 -- Size: Global Net Exposure Action
 tmx_mx_solaorderentry_sail_v1_21.global_net_exposure_action.size = 1
 
+-- Parse: Global Net Exposure Action
+tmx_mx_solaorderentry_sail_v1_21.global_net_exposure_action.parse = TvbRange.string
+
 -- Display: Global Net Exposure Action
 tmx_mx_solaorderentry_sail_v1_21.global_net_exposure_action.labels = {
   ["?"] = "Global Net Exposure Action: Not Set (?)",
@@ -2160,7 +2265,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.global_net_exposure_action.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.global_net_exposure_action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.global_net_exposure_action.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.global_net_exposure_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.global_net_exposure_action, range, value, display)
@@ -2207,6 +2312,9 @@ tmx_mx_solaorderentry_sail_v1_21.group = {}
 -- Size: Group
 tmx_mx_solaorderentry_sail_v1_21.group.size = 2
 
+-- Parse: Group
+tmx_mx_solaorderentry_sail_v1_21.group.parse = TvbRange.string
+
 -- Display: Group
 tmx_mx_solaorderentry_sail_v1_21.group.display = function(value)
   return "Group: "..value
@@ -2216,7 +2324,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.group.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.group.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.group.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.group, range, value, display)
@@ -2230,6 +2338,9 @@ tmx_mx_solaorderentry_sail_v1_21.group_filter = {}
 -- Size: Group Filter
 tmx_mx_solaorderentry_sail_v1_21.group_filter.size = 2
 
+-- Parse: Group Filter
+tmx_mx_solaorderentry_sail_v1_21.group_filter.parse = TvbRange.string
+
 -- Display: Group Filter
 tmx_mx_solaorderentry_sail_v1_21.group_filter.display = function(value)
   return "Group Filter: "..value
@@ -2239,7 +2350,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.group_filter.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.group_filter.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.group_filter.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.group_filter.display(value, buffer, offset, packet, parent)
 
   -- Holds no value when every byte is a space
@@ -2257,6 +2368,9 @@ tmx_mx_solaorderentry_sail_v1_21.group_state = {}
 
 -- Size: Group State
 tmx_mx_solaorderentry_sail_v1_21.group_state.size = 1
+
+-- Parse: Group State
+tmx_mx_solaorderentry_sail_v1_21.group_state.parse = TvbRange.string
 
 -- Display: Group State
 tmx_mx_solaorderentry_sail_v1_21.group_state.labels = {
@@ -2281,7 +2395,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.group_state.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.group_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.group_state.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.group_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.group_state, range, value, display)
@@ -2327,6 +2441,9 @@ tmx_mx_solaorderentry_sail_v1_21.hedge_spec = {}
 -- Size: Hedge Spec
 tmx_mx_solaorderentry_sail_v1_21.hedge_spec.size = 1
 
+-- Parse: Hedge Spec
+tmx_mx_solaorderentry_sail_v1_21.hedge_spec.parse = TvbRange.string
+
 -- Display: Hedge Spec
 tmx_mx_solaorderentry_sail_v1_21.hedge_spec.labels = {
   ["H"] = "Hedge Spec: Hedger (H)",
@@ -2341,7 +2458,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.hedge_spec.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.hedge_spec.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.hedge_spec.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.hedge_spec.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.hedge_spec, range, value, display)
@@ -2355,6 +2472,9 @@ tmx_mx_solaorderentry_sail_v1_21.id_code_for_the_counterpart_participant = {}
 -- Size: Id Code For The Counterpart Participant
 tmx_mx_solaorderentry_sail_v1_21.id_code_for_the_counterpart_participant.size = 4
 
+-- Parse: Id Code For The Counterpart Participant
+tmx_mx_solaorderentry_sail_v1_21.id_code_for_the_counterpart_participant.parse = TvbRange.string
+
 -- Display: Id Code For The Counterpart Participant
 tmx_mx_solaorderentry_sail_v1_21.id_code_for_the_counterpart_participant.display = function(value)
   return "Id Code For The Counterpart Participant: "..value
@@ -2364,7 +2484,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.id_code_for_the_counterpart_participant.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.id_code_for_the_counterpart_participant.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.id_code_for_the_counterpart_participant.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.id_code_for_the_counterpart_participant.display(value, buffer, offset, packet, parent)
 
   -- Holds no value when every byte is a space
@@ -2421,6 +2541,9 @@ tmx_mx_solaorderentry_sail_v1_21.instrument = {}
 -- Size: Instrument
 tmx_mx_solaorderentry_sail_v1_21.instrument.size = 4
 
+-- Parse: Instrument
+tmx_mx_solaorderentry_sail_v1_21.instrument.parse = TvbRange.string
+
 -- Display: Instrument
 tmx_mx_solaorderentry_sail_v1_21.instrument.display = function(value)
   return "Instrument: "..value
@@ -2430,7 +2553,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.instrument.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.instrument.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.instrument.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.instrument.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.instrument, range, value, display)
@@ -2444,6 +2567,9 @@ tmx_mx_solaorderentry_sail_v1_21.instrument_filter = {}
 -- Size: Instrument Filter
 tmx_mx_solaorderentry_sail_v1_21.instrument_filter.size = 4
 
+-- Parse: Instrument Filter
+tmx_mx_solaorderentry_sail_v1_21.instrument_filter.parse = TvbRange.string
+
 -- Display: Instrument Filter
 tmx_mx_solaorderentry_sail_v1_21.instrument_filter.display = function(value)
   return "Instrument Filter: "..value
@@ -2453,7 +2579,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.instrument_filter.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.instrument_filter.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.instrument_filter.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.instrument_filter.display(value, buffer, offset, packet, parent)
 
   -- Holds no value when every byte is a space
@@ -2472,6 +2598,9 @@ tmx_mx_solaorderentry_sail_v1_21.instrument_state = {}
 -- Size: Instrument State
 tmx_mx_solaorderentry_sail_v1_21.instrument_state.size = 1
 
+-- Parse: Instrument State
+tmx_mx_solaorderentry_sail_v1_21.instrument_state.parse = TvbRange.string
+
 -- Display: Instrument State
 tmx_mx_solaorderentry_sail_v1_21.instrument_state.labels = {
   ["N"] = "Instrument State: Normal (N)",
@@ -2487,7 +2616,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.instrument_state.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.instrument_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.instrument_state.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.instrument_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.instrument_state, range, value, display)
@@ -2501,6 +2630,9 @@ tmx_mx_solaorderentry_sail_v1_21.last_exchange_message_id_sent_to_participant = 
 -- Size: Last Exchange Message Id Sent To Participant
 tmx_mx_solaorderentry_sail_v1_21.last_exchange_message_id_sent_to_participant.size = 6
 
+-- Parse: Last Exchange Message Id Sent To Participant
+tmx_mx_solaorderentry_sail_v1_21.last_exchange_message_id_sent_to_participant.parse = TvbRange.string
+
 -- Display: Last Exchange Message Id Sent To Participant
 tmx_mx_solaorderentry_sail_v1_21.last_exchange_message_id_sent_to_participant.display = function(value)
   return "Last Exchange Message Id Sent To Participant: "..value
@@ -2510,7 +2642,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.last_exchange_message_id_sent_to_participant.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.last_exchange_message_id_sent_to_participant.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.last_exchange_message_id_sent_to_participant.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.last_exchange_message_id_sent_to_participant.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.last_exchange_message_id_sent_to_participant, range, value, display)
@@ -2610,6 +2742,9 @@ tmx_mx_solaorderentry_sail_v1_21.leg_group = {}
 -- Size: Leg Group
 tmx_mx_solaorderentry_sail_v1_21.leg_group.size = 2
 
+-- Parse: Leg Group
+tmx_mx_solaorderentry_sail_v1_21.leg_group.parse = TvbRange.string
+
 -- Display: Leg Group
 tmx_mx_solaorderentry_sail_v1_21.leg_group.display = function(value)
   return "Leg Group: "..value
@@ -2619,7 +2754,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.leg_group.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.leg_group.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.leg_group.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.leg_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.leg_group, range, value, display)
@@ -2633,6 +2768,9 @@ tmx_mx_solaorderentry_sail_v1_21.leg_instrument = {}
 -- Size: Leg Instrument
 tmx_mx_solaorderentry_sail_v1_21.leg_instrument.size = 4
 
+-- Parse: Leg Instrument
+tmx_mx_solaorderentry_sail_v1_21.leg_instrument.parse = TvbRange.string
+
 -- Display: Leg Instrument
 tmx_mx_solaorderentry_sail_v1_21.leg_instrument.display = function(value)
   return "Leg Instrument: "..value
@@ -2642,7 +2780,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.leg_instrument.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.leg_instrument.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.leg_instrument.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.leg_instrument.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.leg_instrument, range, value, display)
@@ -2732,6 +2870,9 @@ tmx_mx_solaorderentry_sail_v1_21.leg_verb = {}
 -- Size: Leg Verb
 tmx_mx_solaorderentry_sail_v1_21.leg_verb.size = 1
 
+-- Parse: Leg Verb
+tmx_mx_solaorderentry_sail_v1_21.leg_verb.parse = TvbRange.string
+
 -- Display: Leg Verb
 tmx_mx_solaorderentry_sail_v1_21.leg_verb.labels = {
   ["B"] = "Leg Verb: Buy (B)",
@@ -2746,7 +2887,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.leg_verb.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.leg_verb.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.leg_verb.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.leg_verb.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.leg_verb, range, value, display)
@@ -2759,6 +2900,9 @@ tmx_mx_solaorderentry_sail_v1_21.limit_type = {}
 
 -- Size: Limit Type
 tmx_mx_solaorderentry_sail_v1_21.limit_type.size = 1
+
+-- Parse: Limit Type
+tmx_mx_solaorderentry_sail_v1_21.limit_type.parse = TvbRange.string
 
 -- Display: Limit Type
 tmx_mx_solaorderentry_sail_v1_21.limit_type.labels = {
@@ -2778,7 +2922,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.limit_type.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.limit_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.limit_type.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.limit_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.limit_type, range, value, display)
@@ -2792,6 +2936,9 @@ tmx_mx_solaorderentry_sail_v1_21.limit_value = {}
 -- Size: Limit Value
 tmx_mx_solaorderentry_sail_v1_21.limit_value.size = 10
 
+-- Parse: Limit Value
+tmx_mx_solaorderentry_sail_v1_21.limit_value.parse = TvbRange.string
+
 -- Display: Limit Value
 tmx_mx_solaorderentry_sail_v1_21.limit_value.display = function(value)
   return "Limit Value: "..value
@@ -2801,7 +2948,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.limit_value.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.limit_value.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.limit_value.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.limit_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.limit_value, range, value, display)
@@ -2814,6 +2961,9 @@ tmx_mx_solaorderentry_sail_v1_21.long_exposure_action = {}
 
 -- Size: Long Exposure Action
 tmx_mx_solaorderentry_sail_v1_21.long_exposure_action.size = 1
+
+-- Parse: Long Exposure Action
+tmx_mx_solaorderentry_sail_v1_21.long_exposure_action.parse = TvbRange.string
 
 -- Display: Long Exposure Action
 tmx_mx_solaorderentry_sail_v1_21.long_exposure_action.labels = {
@@ -2831,7 +2981,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.long_exposure_action.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.long_exposure_action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.long_exposure_action.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.long_exposure_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.long_exposure_action, range, value, display)
@@ -2878,6 +3028,9 @@ tmx_mx_solaorderentry_sail_v1_21.long_position_action = {}
 -- Size: Long Position Action
 tmx_mx_solaorderentry_sail_v1_21.long_position_action.size = 1
 
+-- Parse: Long Position Action
+tmx_mx_solaorderentry_sail_v1_21.long_position_action.parse = TvbRange.string
+
 -- Display: Long Position Action
 tmx_mx_solaorderentry_sail_v1_21.long_position_action.labels = {
   ["?"] = "Long Position Action: Not Set (?)",
@@ -2894,7 +3047,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.long_position_action.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.long_position_action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.long_position_action.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.long_position_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.long_position_action, range, value, display)
@@ -3190,6 +3343,9 @@ tmx_mx_solaorderentry_sail_v1_21.message_length = {}
 -- Size: Message Length
 tmx_mx_solaorderentry_sail_v1_21.message_length.size = 4
 
+-- Parse: Message Length
+tmx_mx_solaorderentry_sail_v1_21.message_length.parse = TvbRange.le_uint
+
 -- Display: Message Length
 tmx_mx_solaorderentry_sail_v1_21.message_length.display = function(value)
   return "Message Length: "..value
@@ -3199,7 +3355,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.message_length.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_mx_solaorderentry_sail_v1_21.message_length.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.message_length, range, value, display)
@@ -3212,6 +3368,9 @@ tmx_mx_solaorderentry_sail_v1_21.message_type = {}
 
 -- Size: Message Type
 tmx_mx_solaorderentry_sail_v1_21.message_type.size = 2
+
+-- Parse: Message Type
+tmx_mx_solaorderentry_sail_v1_21.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 tmx_mx_solaorderentry_sail_v1_21.message_type.labels = {
@@ -3290,7 +3449,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.message_type.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.message_type.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.message_type, range, value, display)
@@ -3304,6 +3463,9 @@ tmx_mx_solaorderentry_sail_v1_21.message_types_to_be_received = {}
 -- Size: Message Types To Be Received
 tmx_mx_solaorderentry_sail_v1_21.message_types_to_be_received.size = 2
 
+-- Parse: Message Types To Be Received
+tmx_mx_solaorderentry_sail_v1_21.message_types_to_be_received.parse = TvbRange.string
+
 -- Display: Message Types To Be Received
 tmx_mx_solaorderentry_sail_v1_21.message_types_to_be_received.display = function(value)
   return "Message Types To Be Received: "..value
@@ -3313,7 +3475,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.message_types_to_be_received.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.message_types_to_be_received.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.message_types_to_be_received.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.message_types_to_be_received.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.message_types_to_be_received, range, value, display)
@@ -3370,6 +3532,9 @@ tmx_mx_solaorderentry_sail_v1_21.modified_order_id = {}
 -- Size: Modified Order Id
 tmx_mx_solaorderentry_sail_v1_21.modified_order_id.size = 8
 
+-- Parse: Modified Order Id
+tmx_mx_solaorderentry_sail_v1_21.modified_order_id.parse = TvbRange.string
+
 -- Display: Modified Order Id
 tmx_mx_solaorderentry_sail_v1_21.modified_order_id.display = function(value)
   return "Modified Order Id: "..value
@@ -3379,7 +3544,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.modified_order_id.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.modified_order_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.modified_order_id.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.modified_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.modified_order_id, range, value, display)
@@ -3431,6 +3596,9 @@ tmx_mx_solaorderentry_sail_v1_21.net_exposure_action = {}
 -- Size: Net Exposure Action
 tmx_mx_solaorderentry_sail_v1_21.net_exposure_action.size = 1
 
+-- Parse: Net Exposure Action
+tmx_mx_solaorderentry_sail_v1_21.net_exposure_action.parse = TvbRange.string
+
 -- Display: Net Exposure Action
 tmx_mx_solaorderentry_sail_v1_21.net_exposure_action.labels = {
   ["?"] = "Net Exposure Action: Not Set (?)",
@@ -3447,7 +3615,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.net_exposure_action.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.net_exposure_action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.net_exposure_action.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.net_exposure_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.net_exposure_action, range, value, display)
@@ -3494,6 +3662,9 @@ tmx_mx_solaorderentry_sail_v1_21.net_position_action = {}
 -- Size: Net Position Action
 tmx_mx_solaorderentry_sail_v1_21.net_position_action.size = 1
 
+-- Parse: Net Position Action
+tmx_mx_solaorderentry_sail_v1_21.net_position_action.parse = TvbRange.string
+
 -- Display: Net Position Action
 tmx_mx_solaorderentry_sail_v1_21.net_position_action.labels = {
   ["?"] = "Net Position Action: Not Set (?)",
@@ -3510,7 +3681,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.net_position_action.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.net_position_action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.net_position_action.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.net_position_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.net_position_action, range, value, display)
@@ -3947,6 +4118,9 @@ tmx_mx_solaorderentry_sail_v1_21.open_close = {}
 -- Size: Open Close
 tmx_mx_solaorderentry_sail_v1_21.open_close.size = 1
 
+-- Parse: Open Close
+tmx_mx_solaorderentry_sail_v1_21.open_close.parse = TvbRange.string
+
 -- Display: Open Close
 tmx_mx_solaorderentry_sail_v1_21.open_close.labels = {
   ["O"] = "Open Close: All Legs Are Open Or Single Security (O)",
@@ -3983,7 +4157,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.open_close.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.open_close.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.open_close.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.open_close.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.open_close, range, value, display)
@@ -3997,6 +4171,9 @@ tmx_mx_solaorderentry_sail_v1_21.order_id = {}
 -- Size: Order Id
 tmx_mx_solaorderentry_sail_v1_21.order_id.size = 8
 
+-- Parse: Order Id
+tmx_mx_solaorderentry_sail_v1_21.order_id.parse = TvbRange.string
+
 -- Display: Order Id
 tmx_mx_solaorderentry_sail_v1_21.order_id.display = function(value)
   return "Order Id: "..value
@@ -4006,7 +4183,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.order_id.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.order_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.order_id.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.order_id, range, value, display)
@@ -4019,6 +4196,9 @@ tmx_mx_solaorderentry_sail_v1_21.order_type = {}
 
 -- Size: Order Type
 tmx_mx_solaorderentry_sail_v1_21.order_type.size = 1
+
+-- Parse: Order Type
+tmx_mx_solaorderentry_sail_v1_21.order_type.parse = TvbRange.string
 
 -- Display: Order Type
 tmx_mx_solaorderentry_sail_v1_21.order_type.labels = {
@@ -4034,7 +4214,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.order_type.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.order_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.order_type.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.order_type, range, value, display)
@@ -4048,6 +4228,9 @@ tmx_mx_solaorderentry_sail_v1_21.original_message_type_af_gz_ml_ox_or_rq = {}
 -- Size: Original Message Type Af Gz Ml Ox Or Rq
 tmx_mx_solaorderentry_sail_v1_21.original_message_type_af_gz_ml_ox_or_rq.size = 2
 
+-- Parse: Original Message Type Af Gz Ml Ox Or Rq
+tmx_mx_solaorderentry_sail_v1_21.original_message_type_af_gz_ml_ox_or_rq.parse = TvbRange.string
+
 -- Display: Original Message Type Af Gz Ml Ox Or Rq
 tmx_mx_solaorderentry_sail_v1_21.original_message_type_af_gz_ml_ox_or_rq.display = function(value)
   return "Original Message Type Af Gz Ml Ox Or Rq: "..value
@@ -4057,7 +4240,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.original_message_type_af_gz_ml_ox_or_rq.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.original_message_type_af_gz_ml_ox_or_rq.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.original_message_type_af_gz_ml_ox_or_rq.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.original_message_type_af_gz_ml_ox_or_rq.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.original_message_type_af_gz_ml_ox_or_rq, range, value, display)
@@ -4071,6 +4254,9 @@ tmx_mx_solaorderentry_sail_v1_21.original_order_id = {}
 -- Size: Original Order Id
 tmx_mx_solaorderentry_sail_v1_21.original_order_id.size = 8
 
+-- Parse: Original Order Id
+tmx_mx_solaorderentry_sail_v1_21.original_order_id.parse = TvbRange.string
+
 -- Display: Original Order Id
 tmx_mx_solaorderentry_sail_v1_21.original_order_id.display = function(value)
   return "Original Order Id: "..value
@@ -4080,7 +4266,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.original_order_id.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.original_order_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.original_order_id.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.original_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.original_order_id, range, value, display)
@@ -4094,6 +4280,9 @@ tmx_mx_solaorderentry_sail_v1_21.original_reference_id = {}
 -- Size: Original Reference Id
 tmx_mx_solaorderentry_sail_v1_21.original_reference_id.size = 8
 
+-- Parse: Original Reference Id
+tmx_mx_solaorderentry_sail_v1_21.original_reference_id.parse = TvbRange.string
+
 -- Display: Original Reference Id
 tmx_mx_solaorderentry_sail_v1_21.original_reference_id.display = function(value)
   return "Original Reference Id: "..value
@@ -4103,7 +4292,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.original_reference_id.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.original_reference_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.original_reference_id.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.original_reference_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.original_reference_id, range, value, display)
@@ -4117,6 +4306,9 @@ tmx_mx_solaorderentry_sail_v1_21.password_md_5_encryption = {}
 -- Size: Password Md 5 Encryption
 tmx_mx_solaorderentry_sail_v1_21.password_md_5_encryption.size = 8
 
+-- Parse: Password Md 5 Encryption
+tmx_mx_solaorderentry_sail_v1_21.password_md_5_encryption.parse = TvbRange.string
+
 -- Display: Password Md 5 Encryption
 tmx_mx_solaorderentry_sail_v1_21.password_md_5_encryption.display = function(value)
   return "Password Md 5 Encryption: "..value
@@ -4126,7 +4318,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.password_md_5_encryption.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.password_md_5_encryption.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.password_md_5_encryption.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.password_md_5_encryption.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.password_md_5_encryption, range, value, display)
@@ -4310,6 +4502,9 @@ tmx_mx_solaorderentry_sail_v1_21.price_type = {}
 -- Size: Price Type
 tmx_mx_solaorderentry_sail_v1_21.price_type.size = 1
 
+-- Parse: Price Type
+tmx_mx_solaorderentry_sail_v1_21.price_type.parse = TvbRange.string
+
 -- Display: Price Type
 tmx_mx_solaorderentry_sail_v1_21.price_type.labels = {
   ["C"] = "Price Type: Committed (C)",
@@ -4326,7 +4521,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.price_type.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.price_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.price_type.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.price_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.price_type, range, value, display)
@@ -4339,6 +4534,9 @@ tmx_mx_solaorderentry_sail_v1_21.protection_type_advanced_protection_advanced_pr
 
 -- Size: Protection Type Advanced Protection Advanced Protection Disabled
 tmx_mx_solaorderentry_sail_v1_21.protection_type_advanced_protection_advanced_protection_disabled.size = 1
+
+-- Parse: Protection Type Advanced Protection Advanced Protection Disabled
+tmx_mx_solaorderentry_sail_v1_21.protection_type_advanced_protection_advanced_protection_disabled.parse = TvbRange.string
 
 -- Display: Protection Type Advanced Protection Advanced Protection Disabled
 tmx_mx_solaorderentry_sail_v1_21.protection_type_advanced_protection_advanced_protection_disabled.labels = {
@@ -4354,7 +4552,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.protection_type_advanced_protection_advanced_protection_disabled.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.protection_type_advanced_protection_advanced_protection_disabled.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.protection_type_advanced_protection_advanced_protection_disabled.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.protection_type_advanced_protection_advanced_protection_disabled.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.protection_type_advanced_protection_advanced_protection_disabled, range, value, display)
@@ -4368,6 +4566,9 @@ tmx_mx_solaorderentry_sail_v1_21.protocol_id = {}
 -- Size: Protocol Id
 tmx_mx_solaorderentry_sail_v1_21.protocol_id.size = 2
 
+-- Parse: Protocol Id
+tmx_mx_solaorderentry_sail_v1_21.protocol_id.parse = TvbRange.string
+
 -- Display: Protocol Id
 tmx_mx_solaorderentry_sail_v1_21.protocol_id.display = function(value)
   return "Protocol Id: "..value
@@ -4377,7 +4578,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.protocol_id.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.protocol_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.protocol_id.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.protocol_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.protocol_id, range, value, display)
@@ -4601,6 +4802,9 @@ tmx_mx_solaorderentry_sail_v1_21.quantity_sign = {}
 -- Size: Quantity Sign
 tmx_mx_solaorderentry_sail_v1_21.quantity_sign.size = 1
 
+-- Parse: Quantity Sign
+tmx_mx_solaorderentry_sail_v1_21.quantity_sign.parse = TvbRange.string
+
 -- Display: Quantity Sign
 tmx_mx_solaorderentry_sail_v1_21.quantity_sign.labels = {
   ["+"] = "Quantity Sign: Adds The Incoming Quantity To The Booked Quantity (+)",
@@ -4616,7 +4820,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.quantity_sign.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.quantity_sign.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.quantity_sign.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.quantity_sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.quantity_sign, range, value, display)
@@ -4629,6 +4833,9 @@ tmx_mx_solaorderentry_sail_v1_21.quantity_sign_or = {}
 
 -- Size: Quantity Sign Or
 tmx_mx_solaorderentry_sail_v1_21.quantity_sign_or.size = 1
+
+-- Parse: Quantity Sign Or
+tmx_mx_solaorderentry_sail_v1_21.quantity_sign_or.parse = TvbRange.string
 
 -- Display: Quantity Sign Or
 tmx_mx_solaorderentry_sail_v1_21.quantity_sign_or.labels = {
@@ -4645,7 +4852,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.quantity_sign_or.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.quantity_sign_or.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.quantity_sign_or.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.quantity_sign_or.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.quantity_sign_or, range, value, display)
@@ -4658,6 +4865,9 @@ tmx_mx_solaorderentry_sail_v1_21.quantity_term = {}
 
 -- Size: Quantity Term
 tmx_mx_solaorderentry_sail_v1_21.quantity_term.size = 1
+
+-- Parse: Quantity Term
+tmx_mx_solaorderentry_sail_v1_21.quantity_term.parse = TvbRange.string
 
 -- Display: Quantity Term
 tmx_mx_solaorderentry_sail_v1_21.quantity_term.display = function(value)
@@ -4678,7 +4888,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.quantity_term.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.quantity_term.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.quantity_term.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.quantity_term.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.quantity_term, range, value, display)
@@ -4730,6 +4940,9 @@ tmx_mx_solaorderentry_sail_v1_21.quote_id_identifies_traders_quote_on_this_group
 -- Size: Quote Id Identifies Traders Quote On This Group
 tmx_mx_solaorderentry_sail_v1_21.quote_id_identifies_traders_quote_on_this_group.size = 8
 
+-- Parse: Quote Id Identifies Traders Quote On This Group
+tmx_mx_solaorderentry_sail_v1_21.quote_id_identifies_traders_quote_on_this_group.parse = TvbRange.string
+
 -- Display: Quote Id Identifies Traders Quote On This Group
 tmx_mx_solaorderentry_sail_v1_21.quote_id_identifies_traders_quote_on_this_group.display = function(value)
   return "Quote Id Identifies Traders Quote On This Group: "..value
@@ -4739,7 +4952,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.quote_id_identifies_traders_quote_on_this_group.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.quote_id_identifies_traders_quote_on_this_group.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.quote_id_identifies_traders_quote_on_this_group.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.quote_id_identifies_traders_quote_on_this_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.quote_id_identifies_traders_quote_on_this_group, range, value, display)
@@ -4753,6 +4966,9 @@ tmx_mx_solaorderentry_sail_v1_21.quote_identifier_on_this_group = {}
 -- Size: Quote Identifier On This Group
 tmx_mx_solaorderentry_sail_v1_21.quote_identifier_on_this_group.size = 8
 
+-- Parse: Quote Identifier On This Group
+tmx_mx_solaorderentry_sail_v1_21.quote_identifier_on_this_group.parse = TvbRange.string
+
 -- Display: Quote Identifier On This Group
 tmx_mx_solaorderentry_sail_v1_21.quote_identifier_on_this_group.display = function(value)
   return "Quote Identifier On This Group: "..value
@@ -4762,7 +4978,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.quote_identifier_on_this_group.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.quote_identifier_on_this_group.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.quote_identifier_on_this_group.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.quote_identifier_on_this_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.quote_identifier_on_this_group, range, value, display)
@@ -4814,6 +5030,9 @@ tmx_mx_solaorderentry_sail_v1_21.received_message_type = {}
 -- Size: Received Message Type
 tmx_mx_solaorderentry_sail_v1_21.received_message_type.size = 2
 
+-- Parse: Received Message Type
+tmx_mx_solaorderentry_sail_v1_21.received_message_type.parse = TvbRange.string
+
 -- Display: Received Message Type
 tmx_mx_solaorderentry_sail_v1_21.received_message_type.display = function(value)
   return "Received Message Type: "..value
@@ -4823,7 +5042,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.received_message_type.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.received_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.received_message_type.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.received_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.received_message_type, range, value, display)
@@ -4875,6 +5094,9 @@ tmx_mx_solaorderentry_sail_v1_21.reference_id_order_id_or_quote_id = {}
 -- Size: Reference Id Order Id Or Quote Id
 tmx_mx_solaorderentry_sail_v1_21.reference_id_order_id_or_quote_id.size = 8
 
+-- Parse: Reference Id Order Id Or Quote Id
+tmx_mx_solaorderentry_sail_v1_21.reference_id_order_id_or_quote_id.parse = TvbRange.string
+
 -- Display: Reference Id Order Id Or Quote Id
 tmx_mx_solaorderentry_sail_v1_21.reference_id_order_id_or_quote_id.display = function(value)
   return "Reference Id Order Id Or Quote Id: "..value
@@ -4884,7 +5106,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.reference_id_order_id_or_quote_id.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.reference_id_order_id_or_quote_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.reference_id_order_id_or_quote_id.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.reference_id_order_id_or_quote_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.reference_id_order_id_or_quote_id, range, value, display)
@@ -4897,6 +5119,9 @@ tmx_mx_solaorderentry_sail_v1_21.reset_all_groups = {}
 
 -- Size: Reset All Groups
 tmx_mx_solaorderentry_sail_v1_21.reset_all_groups.size = 1
+
+-- Parse: Reset All Groups
+tmx_mx_solaorderentry_sail_v1_21.reset_all_groups.parse = TvbRange.string
 
 -- Display: Reset All Groups
 tmx_mx_solaorderentry_sail_v1_21.reset_all_groups.labels = {
@@ -4912,7 +5137,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.reset_all_groups.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.reset_all_groups.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.reset_all_groups.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.reset_all_groups.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.reset_all_groups, range, value, display)
@@ -4926,6 +5151,9 @@ tmx_mx_solaorderentry_sail_v1_21.session_id = {}
 -- Size: Session Id
 tmx_mx_solaorderentry_sail_v1_21.session_id.size = 4
 
+-- Parse: Session Id
+tmx_mx_solaorderentry_sail_v1_21.session_id.parse = TvbRange.string
+
 -- Display: Session Id
 tmx_mx_solaorderentry_sail_v1_21.session_id.display = function(value)
   return "Session Id: "..value
@@ -4935,7 +5163,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.session_id.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.session_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.session_id.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.session_id.display(value, buffer, offset, packet, parent)
 
   -- Holds no value when every byte is a space
@@ -4954,6 +5182,9 @@ tmx_mx_solaorderentry_sail_v1_21.short_exposure_action = {}
 -- Size: Short Exposure Action
 tmx_mx_solaorderentry_sail_v1_21.short_exposure_action.size = 1
 
+-- Parse: Short Exposure Action
+tmx_mx_solaorderentry_sail_v1_21.short_exposure_action.parse = TvbRange.string
+
 -- Display: Short Exposure Action
 tmx_mx_solaorderentry_sail_v1_21.short_exposure_action.labels = {
   ["?"] = "Short Exposure Action: Not Set (?)",
@@ -4970,7 +5201,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.short_exposure_action.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.short_exposure_action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.short_exposure_action.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.short_exposure_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.short_exposure_action, range, value, display)
@@ -5017,6 +5248,9 @@ tmx_mx_solaorderentry_sail_v1_21.short_position_action = {}
 -- Size: Short Position Action
 tmx_mx_solaorderentry_sail_v1_21.short_position_action.size = 1
 
+-- Parse: Short Position Action
+tmx_mx_solaorderentry_sail_v1_21.short_position_action.parse = TvbRange.string
+
 -- Display: Short Position Action
 tmx_mx_solaorderentry_sail_v1_21.short_position_action.labels = {
   ["?"] = "Short Position Action: Not Set (?)",
@@ -5033,7 +5267,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.short_position_action.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.short_position_action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.short_position_action.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.short_position_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.short_position_action, range, value, display)
@@ -5090,6 +5324,9 @@ tmx_mx_solaorderentry_sail_v1_21.special_price_term = {}
 -- Size: Special Price Term
 tmx_mx_solaorderentry_sail_v1_21.special_price_term.size = 1
 
+-- Parse: Special Price Term
+tmx_mx_solaorderentry_sail_v1_21.special_price_term.parse = TvbRange.string
+
 -- Display: Special Price Term
 tmx_mx_solaorderentry_sail_v1_21.special_price_term.display = function(value)
   if value == " " then
@@ -5106,7 +5343,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.special_price_term.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.special_price_term.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.special_price_term.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.special_price_term.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.special_price_term, range, value, display)
@@ -5119,6 +5356,9 @@ tmx_mx_solaorderentry_sail_v1_21.special_trade_indicator = {}
 
 -- Size: Special Trade Indicator
 tmx_mx_solaorderentry_sail_v1_21.special_trade_indicator.size = 1
+
+-- Parse: Special Trade Indicator
+tmx_mx_solaorderentry_sail_v1_21.special_trade_indicator.parse = TvbRange.string
 
 -- Display: Special Trade Indicator
 tmx_mx_solaorderentry_sail_v1_21.special_trade_indicator.display = function(value)
@@ -5190,7 +5430,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.special_trade_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.special_trade_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.special_trade_indicator.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.special_trade_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.special_trade_indicator, range, value, display)
@@ -5226,6 +5466,9 @@ tmx_mx_solaorderentry_sail_v1_21.status = {}
 
 -- Size: Status
 tmx_mx_solaorderentry_sail_v1_21.status.size = 1
+
+-- Parse: Status
+tmx_mx_solaorderentry_sail_v1_21.status.parse = TvbRange.string
 
 -- Display: Status
 tmx_mx_solaorderentry_sail_v1_21.status.display = function(value)
@@ -5282,7 +5525,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.status.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.status.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.status, range, value, display)
@@ -5296,6 +5539,9 @@ tmx_mx_solaorderentry_sail_v1_21.strategy_group = {}
 -- Size: Strategy Group
 tmx_mx_solaorderentry_sail_v1_21.strategy_group.size = 2
 
+-- Parse: Strategy Group
+tmx_mx_solaorderentry_sail_v1_21.strategy_group.parse = TvbRange.string
+
 -- Display: Strategy Group
 tmx_mx_solaorderentry_sail_v1_21.strategy_group.display = function(value)
   return "Strategy Group: "..value
@@ -5305,7 +5551,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.strategy_group.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.strategy_group.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.strategy_group.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.strategy_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.strategy_group, range, value, display)
@@ -5319,6 +5565,9 @@ tmx_mx_solaorderentry_sail_v1_21.strategy_instrument = {}
 -- Size: Strategy Instrument
 tmx_mx_solaorderentry_sail_v1_21.strategy_instrument.size = 4
 
+-- Parse: Strategy Instrument
+tmx_mx_solaorderentry_sail_v1_21.strategy_instrument.parse = TvbRange.string
+
 -- Display: Strategy Instrument
 tmx_mx_solaorderentry_sail_v1_21.strategy_instrument.display = function(value)
   return "Strategy Instrument: "..value
@@ -5328,7 +5577,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.strategy_instrument.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.strategy_instrument.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.strategy_instrument.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.strategy_instrument.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.strategy_instrument, range, value, display)
@@ -5342,6 +5591,9 @@ tmx_mx_solaorderentry_sail_v1_21.strategy_instrument_id = {}
 -- Size: Strategy Instrument Id
 tmx_mx_solaorderentry_sail_v1_21.strategy_instrument_id.size = 4
 
+-- Parse: Strategy Instrument Id
+tmx_mx_solaorderentry_sail_v1_21.strategy_instrument_id.parse = TvbRange.string
+
 -- Display: Strategy Instrument Id
 tmx_mx_solaorderentry_sail_v1_21.strategy_instrument_id.display = function(value)
   return "Strategy Instrument Id: "..value
@@ -5351,7 +5603,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.strategy_instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.strategy_instrument_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.strategy_instrument_id.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.strategy_instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.strategy_instrument_id, range, value, display)
@@ -5403,6 +5655,9 @@ tmx_mx_solaorderentry_sail_v1_21.strategy_verb_side = {}
 -- Size: Strategy Verb Side
 tmx_mx_solaorderentry_sail_v1_21.strategy_verb_side.size = 1
 
+-- Parse: Strategy Verb Side
+tmx_mx_solaorderentry_sail_v1_21.strategy_verb_side.parse = TvbRange.string
+
 -- Display: Strategy Verb Side
 tmx_mx_solaorderentry_sail_v1_21.strategy_verb_side.display = function(value)
   return "Strategy Verb Side: "..value
@@ -5412,7 +5667,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.strategy_verb_side.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.strategy_verb_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.strategy_verb_side.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.strategy_verb_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.strategy_verb_side, range, value, display)
@@ -5425,6 +5680,9 @@ tmx_mx_solaorderentry_sail_v1_21.team_level_risk_option = {}
 
 -- Size: Team Level Risk Option
 tmx_mx_solaorderentry_sail_v1_21.team_level_risk_option.size = 1
+
+-- Parse: Team Level Risk Option
+tmx_mx_solaorderentry_sail_v1_21.team_level_risk_option.parse = TvbRange.string
 
 -- Display: Team Level Risk Option
 tmx_mx_solaorderentry_sail_v1_21.team_level_risk_option.display = function(value)
@@ -5448,7 +5706,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.team_level_risk_option.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.team_level_risk_option.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.team_level_risk_option.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.team_level_risk_option.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.team_level_risk_option, range, value, display)
@@ -5556,6 +5814,9 @@ tmx_mx_solaorderentry_sail_v1_21.trade_type = {}
 -- Size: Trade Type
 tmx_mx_solaorderentry_sail_v1_21.trade_type.size = 1
 
+-- Parse: Trade Type
+tmx_mx_solaorderentry_sail_v1_21.trade_type.parse = TvbRange.string
+
 -- Display: Trade Type
 tmx_mx_solaorderentry_sail_v1_21.trade_type.labels = {
   ["F"] = "Trade Type: Traded During Continuous Trading Following Fifo Algorithm (F)",
@@ -5571,7 +5832,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.trade_type.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.trade_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.trade_type.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.trade_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.trade_type, range, value, display)
@@ -5585,6 +5846,9 @@ tmx_mx_solaorderentry_sail_v1_21.trader = {}
 -- Size: Trader
 tmx_mx_solaorderentry_sail_v1_21.trader.size = 4
 
+-- Parse: Trader
+tmx_mx_solaorderentry_sail_v1_21.trader.parse = TvbRange.string
+
 -- Display: Trader
 tmx_mx_solaorderentry_sail_v1_21.trader.display = function(value)
   return "Trader: "..value
@@ -5594,7 +5858,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.trader.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.trader.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.trader.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.trader.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.trader, range, value, display)
@@ -5608,6 +5872,9 @@ tmx_mx_solaorderentry_sail_v1_21.trader_id = {}
 -- Size: Trader Id
 tmx_mx_solaorderentry_sail_v1_21.trader_id.size = 8
 
+-- Parse: Trader Id
+tmx_mx_solaorderentry_sail_v1_21.trader_id.parse = TvbRange.string
+
 -- Display: Trader Id
 tmx_mx_solaorderentry_sail_v1_21.trader_id.display = function(value)
   return "Trader Id: "..value
@@ -5617,7 +5884,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.trader_id.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.trader_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.trader_id.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.trader_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.trader_id, range, value, display)
@@ -5630,6 +5897,9 @@ tmx_mx_solaorderentry_sail_v1_21.trading_engine_timestamp_local_hhmmss = {}
 
 -- Size: Trading Engine Timestamp Local Hhmmss
 tmx_mx_solaorderentry_sail_v1_21.trading_engine_timestamp_local_hhmmss.size = 6
+
+-- Parse: Trading Engine Timestamp Local Hhmmss
+tmx_mx_solaorderentry_sail_v1_21.trading_engine_timestamp_local_hhmmss.parse = TvbRange.string
 
 -- Display: Trading Engine Timestamp Local Hhmmss
 tmx_mx_solaorderentry_sail_v1_21.trading_engine_timestamp_local_hhmmss.display = function(value)
@@ -5644,7 +5914,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.trading_engine_timestamp_local_hhmmss.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.trading_engine_timestamp_local_hhmmss.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.trading_engine_timestamp_local_hhmmss.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.trading_engine_timestamp_local_hhmmss.display(value, buffer, offset, packet, parent)
 
   -- Blank digits hold no value
@@ -5663,6 +5933,9 @@ tmx_mx_solaorderentry_sail_v1_21.trading_engine_timestamp_of_the_trade_local_hhm
 -- Size: Trading Engine Timestamp Of The Trade Local Hhmmss
 tmx_mx_solaorderentry_sail_v1_21.trading_engine_timestamp_of_the_trade_local_hhmmss.size = 6
 
+-- Parse: Trading Engine Timestamp Of The Trade Local Hhmmss
+tmx_mx_solaorderentry_sail_v1_21.trading_engine_timestamp_of_the_trade_local_hhmmss.parse = TvbRange.string
+
 -- Display: Trading Engine Timestamp Of The Trade Local Hhmmss
 tmx_mx_solaorderentry_sail_v1_21.trading_engine_timestamp_of_the_trade_local_hhmmss.display = function(value)
   if #value < 6 then
@@ -5676,7 +5949,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.trading_engine_timestamp_of_the_trade_local_hhmmss.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.trading_engine_timestamp_of_the_trade_local_hhmmss.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.trading_engine_timestamp_of_the_trade_local_hhmmss.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.trading_engine_timestamp_of_the_trade_local_hhmmss.display(value, buffer, offset, packet, parent)
 
   -- Blank digits hold no value
@@ -5695,6 +5968,9 @@ tmx_mx_solaorderentry_sail_v1_21.type_of_cancellation = {}
 -- Size: Type Of Cancellation
 tmx_mx_solaorderentry_sail_v1_21.type_of_cancellation.size = 1
 
+-- Parse: Type Of Cancellation
+tmx_mx_solaorderentry_sail_v1_21.type_of_cancellation.parse = TvbRange.string
+
 -- Display: Type Of Cancellation
 tmx_mx_solaorderentry_sail_v1_21.type_of_cancellation.labels = {
   ["A"] = "Type Of Cancellation: All (A)",
@@ -5712,7 +5988,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.type_of_cancellation.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.type_of_cancellation.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.type_of_cancellation.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.type_of_cancellation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.type_of_cancellation, range, value, display)
@@ -5725,6 +6001,9 @@ tmx_mx_solaorderentry_sail_v1_21.type_of_cancellation_only_q_quotes_only_can_be_
 
 -- Size: Type Of Cancellation Only Q Quotes Only Can Be Returned
 tmx_mx_solaorderentry_sail_v1_21.type_of_cancellation_only_q_quotes_only_can_be_returned.size = 1
+
+-- Parse: Type Of Cancellation Only Q Quotes Only Can Be Returned
+tmx_mx_solaorderentry_sail_v1_21.type_of_cancellation_only_q_quotes_only_can_be_returned.parse = TvbRange.string
 
 -- Display: Type Of Cancellation Only Q Quotes Only Can Be Returned
 tmx_mx_solaorderentry_sail_v1_21.type_of_cancellation_only_q_quotes_only_can_be_returned.labels = {
@@ -5743,7 +6022,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.type_of_cancellation_only_q_quotes_only_can_be_returned.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.type_of_cancellation_only_q_quotes_only_can_be_returned.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.type_of_cancellation_only_q_quotes_only_can_be_returned.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.type_of_cancellation_only_q_quotes_only_can_be_returned.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.type_of_cancellation_only_q_quotes_only_can_be_returned, range, value, display)
@@ -5756,6 +6035,9 @@ tmx_mx_solaorderentry_sail_v1_21.type_of_cancellation_q_quotes_only = {}
 
 -- Size: Type Of Cancellation Q Quotes Only
 tmx_mx_solaorderentry_sail_v1_21.type_of_cancellation_q_quotes_only.size = 1
+
+-- Parse: Type Of Cancellation Q Quotes Only
+tmx_mx_solaorderentry_sail_v1_21.type_of_cancellation_q_quotes_only.parse = TvbRange.string
 
 -- Display: Type Of Cancellation Q Quotes Only
 tmx_mx_solaorderentry_sail_v1_21.type_of_cancellation_q_quotes_only.labels = {
@@ -5774,7 +6056,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.type_of_cancellation_q_quotes_only.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.type_of_cancellation_q_quotes_only.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.type_of_cancellation_q_quotes_only.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.type_of_cancellation_q_quotes_only.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.type_of_cancellation_q_quotes_only, range, value, display)
@@ -5788,6 +6070,9 @@ tmx_mx_solaorderentry_sail_v1_21.usage_group = {}
 -- Size: Usage Group
 tmx_mx_solaorderentry_sail_v1_21.usage_group.size = 2
 
+-- Parse: Usage Group
+tmx_mx_solaorderentry_sail_v1_21.usage_group.parse = TvbRange.string
+
 -- Display: Usage Group
 tmx_mx_solaorderentry_sail_v1_21.usage_group.display = function(value)
   return "Usage Group: "..value
@@ -5797,7 +6082,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.usage_group.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.usage_group.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.usage_group.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.usage_group.display(value, buffer, offset, packet, parent)
 
   -- Holds no value when every byte is a space
@@ -5816,6 +6101,9 @@ tmx_mx_solaorderentry_sail_v1_21.usage_status = {}
 -- Size: Usage Status
 tmx_mx_solaorderentry_sail_v1_21.usage_status.size = 1
 
+-- Parse: Usage Status
+tmx_mx_solaorderentry_sail_v1_21.usage_status.parse = TvbRange.string
+
 -- Display: Usage Status
 tmx_mx_solaorderentry_sail_v1_21.usage_status.labels = {
   ["I"] = "Usage Status: Info (I)",
@@ -5832,7 +6120,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.usage_status.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.usage_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.usage_status.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.usage_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.usage_status, range, value, display)
@@ -5846,6 +6134,9 @@ tmx_mx_solaorderentry_sail_v1_21.usage_trader = {}
 -- Size: Usage Trader
 tmx_mx_solaorderentry_sail_v1_21.usage_trader.size = 4
 
+-- Parse: Usage Trader
+tmx_mx_solaorderentry_sail_v1_21.usage_trader.parse = TvbRange.string
+
 -- Display: Usage Trader
 tmx_mx_solaorderentry_sail_v1_21.usage_trader.display = function(value)
   return "Usage Trader: "..value
@@ -5855,7 +6146,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.usage_trader.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.usage_trader.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.usage_trader.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.usage_trader.display(value, buffer, offset, packet, parent)
 
   -- Holds no value when every byte is a space
@@ -5874,6 +6165,9 @@ tmx_mx_solaorderentry_sail_v1_21.user_id = {}
 -- Size: User Id
 tmx_mx_solaorderentry_sail_v1_21.user_id.size = 8
 
+-- Parse: User Id
+tmx_mx_solaorderentry_sail_v1_21.user_id.parse = TvbRange.string
+
 -- Display: User Id
 tmx_mx_solaorderentry_sail_v1_21.user_id.display = function(value)
   return "User Id: "..value
@@ -5883,7 +6177,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.user_id.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.user_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.user_id.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.user_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.user_id, range, value, display)
@@ -5896,6 +6190,9 @@ tmx_mx_solaorderentry_sail_v1_21.user_message_timestamp_local_hhmmss = {}
 
 -- Size: User Message Timestamp Local Hhmmss
 tmx_mx_solaorderentry_sail_v1_21.user_message_timestamp_local_hhmmss.size = 6
+
+-- Parse: User Message Timestamp Local Hhmmss
+tmx_mx_solaorderentry_sail_v1_21.user_message_timestamp_local_hhmmss.parse = TvbRange.string
 
 -- Display: User Message Timestamp Local Hhmmss
 tmx_mx_solaorderentry_sail_v1_21.user_message_timestamp_local_hhmmss.display = function(value)
@@ -5910,7 +6207,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.user_message_timestamp_local_hhmmss.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.user_message_timestamp_local_hhmmss.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.user_message_timestamp_local_hhmmss.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.user_message_timestamp_local_hhmmss.display(value, buffer, offset, packet, parent)
 
   -- Blank digits hold no value
@@ -6010,6 +6307,9 @@ tmx_mx_solaorderentry_sail_v1_21.user_timestamp_local_hhmmss = {}
 -- Size: User Timestamp Local Hhmmss
 tmx_mx_solaorderentry_sail_v1_21.user_timestamp_local_hhmmss.size = 6
 
+-- Parse: User Timestamp Local Hhmmss
+tmx_mx_solaorderentry_sail_v1_21.user_timestamp_local_hhmmss.parse = TvbRange.string
+
 -- Display: User Timestamp Local Hhmmss
 tmx_mx_solaorderentry_sail_v1_21.user_timestamp_local_hhmmss.display = function(value)
   if #value < 6 then
@@ -6023,7 +6323,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.user_timestamp_local_hhmmss.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.user_timestamp_local_hhmmss.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.user_timestamp_local_hhmmss.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.user_timestamp_local_hhmmss.display(value, buffer, offset, packet, parent)
 
   -- Blank digits hold no value
@@ -6042,6 +6342,9 @@ tmx_mx_solaorderentry_sail_v1_21.verb = {}
 -- Size: Verb
 tmx_mx_solaorderentry_sail_v1_21.verb.size = 1
 
+-- Parse: Verb
+tmx_mx_solaorderentry_sail_v1_21.verb.parse = TvbRange.string
+
 -- Display: Verb
 tmx_mx_solaorderentry_sail_v1_21.verb.labels = {
   ["B"] = "Verb: Buy (B)",
@@ -6056,7 +6359,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.verb.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.verb.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.verb.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.verb.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.verb, range, value, display)
@@ -6069,6 +6372,9 @@ tmx_mx_solaorderentry_sail_v1_21.verb_side = {}
 
 -- Size: Verb Side
 tmx_mx_solaorderentry_sail_v1_21.verb_side.size = 1
+
+-- Parse: Verb Side
+tmx_mx_solaorderentry_sail_v1_21.verb_side.parse = TvbRange.string
 
 -- Display: Verb Side
 tmx_mx_solaorderentry_sail_v1_21.verb_side.labels = {
@@ -6084,7 +6390,7 @@ end
 tmx_mx_solaorderentry_sail_v1_21.verb_side.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solaorderentry_sail_v1_21.verb_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solaorderentry_sail_v1_21.verb_side.parse(range)
   local display = tmx_mx_solaorderentry_sail_v1_21.verb_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solaorderentry_sail_v1_21.fields.verb_side, range, value, display)

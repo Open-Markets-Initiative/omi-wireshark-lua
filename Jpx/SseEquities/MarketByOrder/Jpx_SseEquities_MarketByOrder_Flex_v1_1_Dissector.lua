@@ -94,9 +94,9 @@ omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.timestamp = ProtoField.new("T
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_jpx_sseequities_marketbyorder_flex_v1_1.experts.undecoded = ProtoExpert.new("omi.jpx.sseequities.marketbyorder.flex.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_jpx_sseequities_marketbyorder_flex_v1_1.experts.trailing_bytes = ProtoExpert.new("omi.jpx.sseequities.marketbyorder.flex.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_jpx_sseequities_marketbyorder_flex_v1_1.experts.packet_length_too_small = ProtoExpert.new("omi.jpx.sseequities.marketbyorder.flex.v1.1.packetlengthtoosmall", "Packet Length too small to reach the end of its Tcp Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_jpx_sseequities_marketbyorder_flex_v1_1.experts.undecoded = ProtoExpert.new("jpx.sseequities.marketbyorder.flex.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_jpx_sseequities_marketbyorder_flex_v1_1.experts.trailing_bytes = ProtoExpert.new("jpx.sseequities.marketbyorder.flex.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_jpx_sseequities_marketbyorder_flex_v1_1.experts.packet_length_too_small = ProtoExpert.new("jpx.sseequities.marketbyorder.flex.v1.1.packetlengthtoosmall", "Packet Length too small to reach the end of its Tcp Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Jpx SseEquities MarketByOrder Flex 1.1 Formatting
@@ -219,6 +219,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.adopted_pricing_method = {}
 -- Size: Adopted Pricing Method
 jpx_sseequities_marketbyorder_flex_v1_1.adopted_pricing_method.size = 1
 
+-- Parse: Adopted Pricing Method
+jpx_sseequities_marketbyorder_flex_v1_1.adopted_pricing_method.parse = TvbRange.uint
+
 -- Display: Adopted Pricing Method
 jpx_sseequities_marketbyorder_flex_v1_1.adopted_pricing_method.labels = {
   [1] = "Adopted Pricing Method: Itayose Method (1)",
@@ -233,7 +236,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.adopted_pricing_method.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.adopted_pricing_method.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_sseequities_marketbyorder_flex_v1_1.adopted_pricing_method.parse(range)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.adopted_pricing_method.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.adopted_pricing_method, range, value, display)
@@ -246,6 +249,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.best_bid = {}
 
 -- Size: Best Bid
 jpx_sseequities_marketbyorder_flex_v1_1.best_bid.size = 8
+
+-- Parse: Best Bid
+jpx_sseequities_marketbyorder_flex_v1_1.best_bid.parse = TvbRange.uint64
 
 -- Display: Best Bid
 jpx_sseequities_marketbyorder_flex_v1_1.best_bid.display = function(raw, value)
@@ -271,7 +277,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.best_bid.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.best_bid.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = jpx_sseequities_marketbyorder_flex_v1_1.best_bid.parse(range)
   local value = jpx_sseequities_marketbyorder_flex_v1_1.best_bid.translate(raw)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.best_bid.display(raw, value, buffer, offset, packet, parent)
 
@@ -285,6 +291,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.best_offer = {}
 
 -- Size: Best Offer
 jpx_sseequities_marketbyorder_flex_v1_1.best_offer.size = 8
+
+-- Parse: Best Offer
+jpx_sseequities_marketbyorder_flex_v1_1.best_offer.parse = TvbRange.uint64
 
 -- Display: Best Offer
 jpx_sseequities_marketbyorder_flex_v1_1.best_offer.display = function(raw, value)
@@ -310,7 +319,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.best_offer.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.best_offer.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = jpx_sseequities_marketbyorder_flex_v1_1.best_offer.parse(range)
   local value = jpx_sseequities_marketbyorder_flex_v1_1.best_offer.translate(raw)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.best_offer.display(raw, value, buffer, offset, packet, parent)
 
@@ -324,6 +333,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.book_center_price = {}
 
 -- Size: Book Center Price
 jpx_sseequities_marketbyorder_flex_v1_1.book_center_price.size = 8
+
+-- Parse: Book Center Price
+jpx_sseequities_marketbyorder_flex_v1_1.book_center_price.parse = TvbRange.uint64
 
 -- Display: Book Center Price
 jpx_sseequities_marketbyorder_flex_v1_1.book_center_price.display = function(value)
@@ -339,7 +351,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.book_center_price.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.book_center_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = jpx_sseequities_marketbyorder_flex_v1_1.book_center_price.parse(range)
   local value = jpx_sseequities_marketbyorder_flex_v1_1.book_center_price.translate(raw)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.book_center_price.display(value, buffer, offset, packet, parent)
 
@@ -353,6 +365,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.communication_start_end_flag = {}
 
 -- Size: Communication Start End Flag
 jpx_sseequities_marketbyorder_flex_v1_1.communication_start_end_flag.size = 1
+
+-- Parse: Communication Start End Flag
+jpx_sseequities_marketbyorder_flex_v1_1.communication_start_end_flag.parse = TvbRange.uint
 
 -- Display: Communication Start End Flag
 jpx_sseequities_marketbyorder_flex_v1_1.communication_start_end_flag.labels = {
@@ -369,7 +384,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.communication_start_end_flag.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.communication_start_end_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_sseequities_marketbyorder_flex_v1_1.communication_start_end_flag.parse(range)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.communication_start_end_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.communication_start_end_flag, range, value, display)
@@ -402,6 +417,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.execution_price = {}
 -- Size: Execution Price
 jpx_sseequities_marketbyorder_flex_v1_1.execution_price.size = 8
 
+-- Parse: Execution Price
+jpx_sseequities_marketbyorder_flex_v1_1.execution_price.parse = TvbRange.uint64
+
 -- Display: Execution Price
 jpx_sseequities_marketbyorder_flex_v1_1.execution_price.display = function(value)
   return "Execution Price: "..value
@@ -416,7 +434,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.execution_price.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.execution_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = jpx_sseequities_marketbyorder_flex_v1_1.execution_price.parse(range)
   local value = jpx_sseequities_marketbyorder_flex_v1_1.execution_price.translate(raw)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.execution_price.display(value, buffer, offset, packet, parent)
 
@@ -464,6 +482,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.last_price = {}
 -- Size: Last Price
 jpx_sseequities_marketbyorder_flex_v1_1.last_price.size = 8
 
+-- Parse: Last Price
+jpx_sseequities_marketbyorder_flex_v1_1.last_price.parse = TvbRange.uint64
+
 -- Display: Last Price
 jpx_sseequities_marketbyorder_flex_v1_1.last_price.display = function(value)
   return "Last Price: "..value
@@ -478,7 +499,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.last_price.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.last_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = jpx_sseequities_marketbyorder_flex_v1_1.last_price.parse(range)
   local value = jpx_sseequities_marketbyorder_flex_v1_1.last_price.translate(raw)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.last_price.display(value, buffer, offset, packet, parent)
 
@@ -492,6 +513,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.market_status = {}
 
 -- Size: Market Status
 jpx_sseequities_marketbyorder_flex_v1_1.market_status.size = 1
+
+-- Parse: Market Status
+jpx_sseequities_marketbyorder_flex_v1_1.market_status.parse = TvbRange.uint
 
 -- Display: Market Status
 jpx_sseequities_marketbyorder_flex_v1_1.market_status.labels = {
@@ -512,7 +536,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.market_status.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.market_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_sseequities_marketbyorder_flex_v1_1.market_status.parse(range)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.market_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.market_status, range, value, display)
@@ -526,6 +550,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.match_id = {}
 -- Size: Match Id
 jpx_sseequities_marketbyorder_flex_v1_1.match_id.size = 4
 
+-- Parse: Match Id
+jpx_sseequities_marketbyorder_flex_v1_1.match_id.parse = TvbRange.uint
+
 -- Display: Match Id
 jpx_sseequities_marketbyorder_flex_v1_1.match_id.display = function(value)
   return "Match Id: "..value
@@ -535,7 +562,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.match_id.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.match_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_sseequities_marketbyorder_flex_v1_1.match_id.parse(range)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.match_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.match_id, range, value, display)
@@ -549,6 +576,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.message_count = {}
 -- Size: Message Count
 jpx_sseequities_marketbyorder_flex_v1_1.message_count.size = 1
 
+-- Parse: Message Count
+jpx_sseequities_marketbyorder_flex_v1_1.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 jpx_sseequities_marketbyorder_flex_v1_1.message_count.display = function(value)
   return "Message Count: "..value
@@ -558,7 +588,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.message_count.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_sseequities_marketbyorder_flex_v1_1.message_count.parse(range)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.message_count, range, value, display)
@@ -571,6 +601,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.message_type = {}
 
 -- Size: Message Type
 jpx_sseequities_marketbyorder_flex_v1_1.message_type.size = 1
+
+-- Parse: Message Type
+jpx_sseequities_marketbyorder_flex_v1_1.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 jpx_sseequities_marketbyorder_flex_v1_1.message_type.labels = {
@@ -593,7 +626,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.message_type.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_sseequities_marketbyorder_flex_v1_1.message_type.parse(range)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.message_type, range, value, display)
@@ -606,6 +639,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.modification_flag = {}
 
 -- Size: Modification Flag
 jpx_sseequities_marketbyorder_flex_v1_1.modification_flag.size = 1
+
+-- Parse: Modification Flag
+jpx_sseequities_marketbyorder_flex_v1_1.modification_flag.parse = TvbRange.uint
 
 -- Display: Modification Flag
 jpx_sseequities_marketbyorder_flex_v1_1.modification_flag.labels = {
@@ -621,7 +657,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.modification_flag.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.modification_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_sseequities_marketbyorder_flex_v1_1.modification_flag.parse(range)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.modification_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.modification_flag, range, value, display)
@@ -635,6 +671,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.multicast_group_number = {}
 -- Size: Multicast Group Number
 jpx_sseequities_marketbyorder_flex_v1_1.multicast_group_number.size = 1
 
+-- Parse: Multicast Group Number
+jpx_sseequities_marketbyorder_flex_v1_1.multicast_group_number.parse = TvbRange.uint
+
 -- Display: Multicast Group Number
 jpx_sseequities_marketbyorder_flex_v1_1.multicast_group_number.display = function(value)
   return "Multicast Group Number: "..value
@@ -644,7 +683,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.multicast_group_number.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.multicast_group_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_sseequities_marketbyorder_flex_v1_1.multicast_group_number.parse(range)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.multicast_group_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.multicast_group_number, range, value, display)
@@ -658,6 +697,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.next_sequence_number = {}
 -- Size: Next Sequence Number
 jpx_sseequities_marketbyorder_flex_v1_1.next_sequence_number.size = 4
 
+-- Parse: Next Sequence Number
+jpx_sseequities_marketbyorder_flex_v1_1.next_sequence_number.parse = TvbRange.uint
+
 -- Display: Next Sequence Number
 jpx_sseequities_marketbyorder_flex_v1_1.next_sequence_number.display = function(value)
   return "Next Sequence Number: "..value
@@ -667,7 +709,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.next_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.next_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_sseequities_marketbyorder_flex_v1_1.next_sequence_number.parse(range)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.next_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.next_sequence_number, range, value, display)
@@ -681,6 +723,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.number_of_system_reboots = {}
 -- Size: Number Of System Reboots
 jpx_sseequities_marketbyorder_flex_v1_1.number_of_system_reboots.size = 1
 
+-- Parse: Number Of System Reboots
+jpx_sseequities_marketbyorder_flex_v1_1.number_of_system_reboots.parse = TvbRange.uint
+
 -- Display: Number Of System Reboots
 jpx_sseequities_marketbyorder_flex_v1_1.number_of_system_reboots.display = function(value)
   return "Number Of System Reboots: "..value
@@ -690,7 +735,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.number_of_system_reboots.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.number_of_system_reboots.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_sseequities_marketbyorder_flex_v1_1.number_of_system_reboots.parse(range)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.number_of_system_reboots.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.number_of_system_reboots, range, value, display)
@@ -703,6 +748,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.order_condition = {}
 
 -- Size: Order Condition
 jpx_sseequities_marketbyorder_flex_v1_1.order_condition.size = 1
+
+-- Parse: Order Condition
+jpx_sseequities_marketbyorder_flex_v1_1.order_condition.parse = TvbRange.uint
 
 -- Display: Order Condition
 jpx_sseequities_marketbyorder_flex_v1_1.order_condition.labels = {
@@ -720,7 +768,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.order_condition.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.order_condition.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_sseequities_marketbyorder_flex_v1_1.order_condition.parse(range)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.order_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.order_condition, range, value, display)
@@ -734,6 +782,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.order_id = {}
 -- Size: Order Id
 jpx_sseequities_marketbyorder_flex_v1_1.order_id.size = 4
 
+-- Parse: Order Id
+jpx_sseequities_marketbyorder_flex_v1_1.order_id.parse = TvbRange.uint
+
 -- Display: Order Id
 jpx_sseequities_marketbyorder_flex_v1_1.order_id.display = function(value)
   return "Order Id: "..value
@@ -743,7 +794,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.order_id.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.order_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_sseequities_marketbyorder_flex_v1_1.order_id.parse(range)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.order_id, range, value, display)
@@ -757,6 +808,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.packet_length = {}
 -- Size: Packet Length
 jpx_sseequities_marketbyorder_flex_v1_1.packet_length.size = 2
 
+-- Parse: Packet Length
+jpx_sseequities_marketbyorder_flex_v1_1.packet_length.parse = TvbRange.uint
+
 -- Display: Packet Length
 jpx_sseequities_marketbyorder_flex_v1_1.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -766,7 +820,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.packet_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_sseequities_marketbyorder_flex_v1_1.packet_length.parse(range)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.packet_length, range, value, display)
@@ -780,6 +834,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.packet_number = {}
 -- Size: Packet Number
 jpx_sseequities_marketbyorder_flex_v1_1.packet_number.size = 1
 
+-- Parse: Packet Number
+jpx_sseequities_marketbyorder_flex_v1_1.packet_number.parse = TvbRange.uint
+
 -- Display: Packet Number
 jpx_sseequities_marketbyorder_flex_v1_1.packet_number.display = function(value)
   return "Packet Number: "..value
@@ -789,7 +846,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.packet_number.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.packet_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_sseequities_marketbyorder_flex_v1_1.packet_number.parse(range)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.packet_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.packet_number, range, value, display)
@@ -802,6 +859,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.packet_type = {}
 
 -- Size: Packet Type
 jpx_sseequities_marketbyorder_flex_v1_1.packet_type.size = 1
+
+-- Parse: Packet Type
+jpx_sseequities_marketbyorder_flex_v1_1.packet_type.parse = TvbRange.string
 
 -- Display: Packet Type
 jpx_sseequities_marketbyorder_flex_v1_1.packet_type.labels = {
@@ -821,7 +881,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.packet_type.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_sseequities_marketbyorder_flex_v1_1.packet_type.parse(range)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.packet_type, range, value, display)
@@ -834,6 +894,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.price = {}
 
 -- Size: Price
 jpx_sseequities_marketbyorder_flex_v1_1.price.size = 8
+
+-- Parse: Price
+jpx_sseequities_marketbyorder_flex_v1_1.price.parse = TvbRange.uint64
 
 -- Display: Price
 jpx_sseequities_marketbyorder_flex_v1_1.price.display = function(raw, value)
@@ -859,7 +922,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.price.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = jpx_sseequities_marketbyorder_flex_v1_1.price.parse(range)
   local value = jpx_sseequities_marketbyorder_flex_v1_1.price.translate(raw)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.price.display(raw, value, buffer, offset, packet, parent)
 
@@ -873,6 +936,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.pricing_method = {}
 
 -- Size: Pricing Method
 jpx_sseequities_marketbyorder_flex_v1_1.pricing_method.size = 1
+
+-- Parse: Pricing Method
+jpx_sseequities_marketbyorder_flex_v1_1.pricing_method.parse = TvbRange.uint
 
 -- Display: Pricing Method
 jpx_sseequities_marketbyorder_flex_v1_1.pricing_method.labels = {
@@ -893,7 +959,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.pricing_method.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.pricing_method.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_sseequities_marketbyorder_flex_v1_1.pricing_method.parse(range)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.pricing_method.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.pricing_method, range, value, display)
@@ -907,6 +973,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.quantity = {}
 -- Size: Quantity
 jpx_sseequities_marketbyorder_flex_v1_1.quantity.size = 6
 
+-- Parse: Quantity
+jpx_sseequities_marketbyorder_flex_v1_1.quantity.parse = TvbRange.uint64
+
 -- Display: Quantity
 jpx_sseequities_marketbyorder_flex_v1_1.quantity.display = function(value)
   return "Quantity: "..value
@@ -916,7 +985,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.quantity.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = jpx_sseequities_marketbyorder_flex_v1_1.quantity.parse(range)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.quantity, range, value, display)
@@ -930,6 +999,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.requested_message_count = {}
 -- Size: Requested Message Count
 jpx_sseequities_marketbyorder_flex_v1_1.requested_message_count.size = 3
 
+-- Parse: Requested Message Count
+jpx_sseequities_marketbyorder_flex_v1_1.requested_message_count.parse = TvbRange.bytes
+
 -- Display: Requested Message Count
 jpx_sseequities_marketbyorder_flex_v1_1.requested_message_count.display = function(value)
   return "Requested Message Count: "..value
@@ -939,7 +1011,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.requested_message_count.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.requested_message_count.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = jpx_sseequities_marketbyorder_flex_v1_1.requested_message_count.parse(range):tohex(false, " ")
   local display = jpx_sseequities_marketbyorder_flex_v1_1.requested_message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.requested_message_count, range, range:raw(), display)
@@ -952,6 +1024,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.reset_start_end_flag = {}
 
 -- Size: Reset Start End Flag
 jpx_sseequities_marketbyorder_flex_v1_1.reset_start_end_flag.size = 1
+
+-- Parse: Reset Start End Flag
+jpx_sseequities_marketbyorder_flex_v1_1.reset_start_end_flag.parse = TvbRange.uint
 
 -- Display: Reset Start End Flag
 jpx_sseequities_marketbyorder_flex_v1_1.reset_start_end_flag.labels = {
@@ -967,7 +1042,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.reset_start_end_flag.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.reset_start_end_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_sseequities_marketbyorder_flex_v1_1.reset_start_end_flag.parse(range)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.reset_start_end_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.reset_start_end_flag, range, value, display)
@@ -980,6 +1055,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.result_code = {}
 
 -- Size: Result Code
 jpx_sseequities_marketbyorder_flex_v1_1.result_code.size = 1
+
+-- Parse: Result Code
+jpx_sseequities_marketbyorder_flex_v1_1.result_code.parse = TvbRange.string
 
 -- Display: Result Code
 jpx_sseequities_marketbyorder_flex_v1_1.result_code.labels = {
@@ -1000,7 +1078,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.result_code.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.result_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_sseequities_marketbyorder_flex_v1_1.result_code.parse(range)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.result_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.result_code, range, value, display)
@@ -1014,6 +1092,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.sequence_number = {}
 -- Size: Sequence Number
 jpx_sseequities_marketbyorder_flex_v1_1.sequence_number.size = 4
 
+-- Parse: Sequence Number
+jpx_sseequities_marketbyorder_flex_v1_1.sequence_number.parse = TvbRange.uint
+
 -- Display: Sequence Number
 jpx_sseequities_marketbyorder_flex_v1_1.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1023,7 +1104,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_sseequities_marketbyorder_flex_v1_1.sequence_number.parse(range)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.sequence_number, range, value, display)
@@ -1036,6 +1117,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.short_selling_status = {}
 
 -- Size: Short Selling Status
 jpx_sseequities_marketbyorder_flex_v1_1.short_selling_status.size = 1
+
+-- Parse: Short Selling Status
+jpx_sseequities_marketbyorder_flex_v1_1.short_selling_status.parse = TvbRange.uint
 
 -- Display: Short Selling Status
 jpx_sseequities_marketbyorder_flex_v1_1.short_selling_status.labels = {
@@ -1051,7 +1135,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.short_selling_status.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.short_selling_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_sseequities_marketbyorder_flex_v1_1.short_selling_status.parse(range)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.short_selling_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.short_selling_status, range, value, display)
@@ -1064,6 +1148,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.side = {}
 
 -- Size: Side
 jpx_sseequities_marketbyorder_flex_v1_1.side.size = 1
+
+-- Parse: Side
+jpx_sseequities_marketbyorder_flex_v1_1.side.parse = TvbRange.string
 
 -- Display: Side
 jpx_sseequities_marketbyorder_flex_v1_1.side.labels = {
@@ -1079,7 +1166,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.side.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_sseequities_marketbyorder_flex_v1_1.side.parse(range)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.side, range, value, display)
@@ -1141,6 +1228,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.tag_length = {}
 -- Size: Tag Length
 jpx_sseequities_marketbyorder_flex_v1_1.tag_length.size = 1
 
+-- Parse: Tag Length
+jpx_sseequities_marketbyorder_flex_v1_1.tag_length.parse = TvbRange.uint
+
 -- Display: Tag Length
 jpx_sseequities_marketbyorder_flex_v1_1.tag_length.display = function(value)
   return "Tag Length: "..value
@@ -1150,7 +1240,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.tag_length.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.tag_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_sseequities_marketbyorder_flex_v1_1.tag_length.parse(range)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.tag_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.tag_length, range, value, display)
@@ -1163,6 +1253,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.test_mode_flag = {}
 
 -- Size: Test Mode Flag
 jpx_sseequities_marketbyorder_flex_v1_1.test_mode_flag.size = 1
+
+-- Parse: Test Mode Flag
+jpx_sseequities_marketbyorder_flex_v1_1.test_mode_flag.parse = TvbRange.uint
 
 -- Display: Test Mode Flag
 jpx_sseequities_marketbyorder_flex_v1_1.test_mode_flag.labels = {
@@ -1178,7 +1271,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.test_mode_flag.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.test_mode_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_sseequities_marketbyorder_flex_v1_1.test_mode_flag.parse(range)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.test_mode_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.test_mode_flag, range, value, display)
@@ -1192,6 +1285,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.time_microseconds = {}
 -- Size: Time Microseconds
 jpx_sseequities_marketbyorder_flex_v1_1.time_microseconds.size = 4
 
+-- Parse: Time Microseconds
+jpx_sseequities_marketbyorder_flex_v1_1.time_microseconds.parse = TvbRange.uint
+
 -- Display: Time Microseconds
 jpx_sseequities_marketbyorder_flex_v1_1.time_microseconds.display = function(value)
   return "Time Microseconds: "..value
@@ -1201,7 +1297,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.time_microseconds.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.time_microseconds.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_sseequities_marketbyorder_flex_v1_1.time_microseconds.parse(range)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.time_microseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.time_microseconds, range, value, display)
@@ -1214,6 +1310,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.time_seconds = {}
 
 -- Size: Time Seconds
 jpx_sseequities_marketbyorder_flex_v1_1.time_seconds.size = 4
+
+-- Parse: Time Seconds
+jpx_sseequities_marketbyorder_flex_v1_1.time_seconds.parse = TvbRange.uint
 
 -- Store: Time Seconds
 jpx_sseequities_marketbyorder_flex_v1_1.time_seconds.current = nil
@@ -1231,7 +1330,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.time_seconds.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.time_seconds.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_sseequities_marketbyorder_flex_v1_1.time_seconds.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.time_seconds
@@ -1250,6 +1349,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.total_invalidation = {}
 -- Size: Total Invalidation
 jpx_sseequities_marketbyorder_flex_v1_1.total_invalidation.size = 6
 
+-- Parse: Total Invalidation
+jpx_sseequities_marketbyorder_flex_v1_1.total_invalidation.parse = TvbRange.uint64
+
 -- Display: Total Invalidation
 jpx_sseequities_marketbyorder_flex_v1_1.total_invalidation.display = function(value)
   return "Total Invalidation: "..value
@@ -1259,7 +1361,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.total_invalidation.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.total_invalidation.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = jpx_sseequities_marketbyorder_flex_v1_1.total_invalidation.parse(range)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.total_invalidation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.total_invalidation, range, value, display)
@@ -1273,6 +1375,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.total_number_of_packets = {}
 -- Size: Total Number Of Packets
 jpx_sseequities_marketbyorder_flex_v1_1.total_number_of_packets.size = 1
 
+-- Parse: Total Number Of Packets
+jpx_sseequities_marketbyorder_flex_v1_1.total_number_of_packets.parse = TvbRange.uint
+
 -- Display: Total Number Of Packets
 jpx_sseequities_marketbyorder_flex_v1_1.total_number_of_packets.display = function(value)
   return "Total Number Of Packets: "..value
@@ -1282,7 +1387,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.total_number_of_packets.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.total_number_of_packets.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_sseequities_marketbyorder_flex_v1_1.total_number_of_packets.parse(range)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.total_number_of_packets.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.total_number_of_packets, range, value, display)
@@ -1296,6 +1401,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.total_volume = {}
 -- Size: Total Volume
 jpx_sseequities_marketbyorder_flex_v1_1.total_volume.size = 6
 
+-- Parse: Total Volume
+jpx_sseequities_marketbyorder_flex_v1_1.total_volume.parse = TvbRange.uint64
+
 -- Display: Total Volume
 jpx_sseequities_marketbyorder_flex_v1_1.total_volume.display = function(value)
   return "Total Volume: "..value
@@ -1305,7 +1413,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.total_volume.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.total_volume.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = jpx_sseequities_marketbyorder_flex_v1_1.total_volume.parse(range)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.total_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.total_volume, range, value, display)
@@ -1318,6 +1426,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.triggered_side = {}
 
 -- Size: Triggered Side
 jpx_sseequities_marketbyorder_flex_v1_1.triggered_side.size = 1
+
+-- Parse: Triggered Side
+jpx_sseequities_marketbyorder_flex_v1_1.triggered_side.parse = TvbRange.string
 
 -- Display: Triggered Side
 jpx_sseequities_marketbyorder_flex_v1_1.triggered_side.display = function(value)
@@ -1338,7 +1449,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.triggered_side.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.triggered_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_sseequities_marketbyorder_flex_v1_1.triggered_side.parse(range)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.triggered_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.triggered_side, range, value, display)
@@ -1352,6 +1463,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.update_number = {}
 -- Size: Update Number
 jpx_sseequities_marketbyorder_flex_v1_1.update_number.size = 4
 
+-- Parse: Update Number
+jpx_sseequities_marketbyorder_flex_v1_1.update_number.parse = TvbRange.uint
+
 -- Display: Update Number
 jpx_sseequities_marketbyorder_flex_v1_1.update_number.display = function(value)
   return "Update Number: "..value
@@ -1361,7 +1475,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.update_number.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.update_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_sseequities_marketbyorder_flex_v1_1.update_number.parse(range)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.update_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.update_number, range, value, display)
@@ -1398,6 +1512,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.utility_flag = {}
 -- Size: Utility Flag
 jpx_sseequities_marketbyorder_flex_v1_1.utility_flag.size = 1
 
+-- Parse: Utility Flag
+jpx_sseequities_marketbyorder_flex_v1_1.utility_flag.parse = TvbRange.uint
+
 -- Display: Utility Flag
 jpx_sseequities_marketbyorder_flex_v1_1.utility_flag.display = function(value)
   return "Utility Flag: "..value
@@ -1407,7 +1524,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.utility_flag.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.utility_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_sseequities_marketbyorder_flex_v1_1.utility_flag.parse(range)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.utility_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.utility_flag, range, value, display)
@@ -1421,6 +1538,9 @@ jpx_sseequities_marketbyorder_flex_v1_1.volume = {}
 -- Size: Volume
 jpx_sseequities_marketbyorder_flex_v1_1.volume.size = 6
 
+-- Parse: Volume
+jpx_sseequities_marketbyorder_flex_v1_1.volume.parse = TvbRange.uint64
+
 -- Display: Volume
 jpx_sseequities_marketbyorder_flex_v1_1.volume.display = function(value)
   return "Volume: "..value
@@ -1430,7 +1550,7 @@ end
 jpx_sseequities_marketbyorder_flex_v1_1.volume.dissect = function(buffer, offset, packet, parent)
   local length = jpx_sseequities_marketbyorder_flex_v1_1.volume.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = jpx_sseequities_marketbyorder_flex_v1_1.volume.parse(range)
   local display = jpx_sseequities_marketbyorder_flex_v1_1.volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_sseequities_marketbyorder_flex_v1_1.fields.volume, range, value, display)

@@ -289,6 +289,9 @@ nasdaq_index_gids_itch_v1_0_i.base_date = {}
 -- Size: Base Date
 nasdaq_index_gids_itch_v1_0_i.base_date.size = 4
 
+-- Parse: Base Date
+nasdaq_index_gids_itch_v1_0_i.base_date.parse = TvbRange.uint
+
 -- Display: Base Date
 nasdaq_index_gids_itch_v1_0_i.base_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -301,7 +304,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.base_date.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.base_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_index_gids_itch_v1_0_i.base_date.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.base_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.base_date, range, value, display)
@@ -314,6 +317,9 @@ nasdaq_index_gids_itch_v1_0_i.base_value = {}
 
 -- Size: Base Value
 nasdaq_index_gids_itch_v1_0_i.base_value.size = 8
+
+-- Parse: Base Value
+nasdaq_index_gids_itch_v1_0_i.base_value.parse = TvbRange.int64
 
 -- Display: Base Value
 nasdaq_index_gids_itch_v1_0_i.base_value.display = function(value)
@@ -329,7 +335,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.base_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.base_value.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = nasdaq_index_gids_itch_v1_0_i.base_value.parse(range)
   local value = nasdaq_index_gids_itch_v1_0_i.base_value.translate(raw)
   local display = nasdaq_index_gids_itch_v1_0_i.base_value.display(value, buffer, offset, packet, parent)
 
@@ -398,6 +404,9 @@ nasdaq_index_gids_itch_v1_0_i.coupon = {}
 -- Size: Coupon
 nasdaq_index_gids_itch_v1_0_i.coupon.size = 8
 
+-- Parse: Coupon
+nasdaq_index_gids_itch_v1_0_i.coupon.parse = TvbRange.int64
+
 -- Display: Coupon
 nasdaq_index_gids_itch_v1_0_i.coupon.display = function(value)
   return "Coupon: "..value
@@ -412,7 +421,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.coupon.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.coupon.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = nasdaq_index_gids_itch_v1_0_i.coupon.parse(range)
   local value = nasdaq_index_gids_itch_v1_0_i.coupon.translate(raw)
   local display = nasdaq_index_gids_itch_v1_0_i.coupon.display(value, buffer, offset, packet, parent)
 
@@ -450,6 +459,9 @@ nasdaq_index_gids_itch_v1_0_i.dissemination_flag = {}
 -- Size: Dissemination Flag
 nasdaq_index_gids_itch_v1_0_i.dissemination_flag.size = 1
 
+-- Parse: Dissemination Flag
+nasdaq_index_gids_itch_v1_0_i.dissemination_flag.parse = TvbRange.string
+
 -- Display: Dissemination Flag
 nasdaq_index_gids_itch_v1_0_i.dissemination_flag.labels = {
   ["Y"] = "Dissemination Flag: Disseminated (Y)",
@@ -464,7 +476,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.dissemination_flag.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.dissemination_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_index_gids_itch_v1_0_i.dissemination_flag.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.dissemination_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.dissemination_flag, range, value, display)
@@ -477,6 +489,9 @@ nasdaq_index_gids_itch_v1_0_i.duration = {}
 
 -- Size: Duration
 nasdaq_index_gids_itch_v1_0_i.duration.size = 8
+
+-- Parse: Duration
+nasdaq_index_gids_itch_v1_0_i.duration.parse = TvbRange.int64
 
 -- Display: Duration
 nasdaq_index_gids_itch_v1_0_i.duration.display = function(value)
@@ -492,7 +507,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.duration.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.duration.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = nasdaq_index_gids_itch_v1_0_i.duration.parse(range)
   local value = nasdaq_index_gids_itch_v1_0_i.duration.translate(raw)
   local display = nasdaq_index_gids_itch_v1_0_i.duration.display(value, buffer, offset, packet, parent)
 
@@ -506,6 +521,9 @@ nasdaq_index_gids_itch_v1_0_i.ecs = {}
 
 -- Size: Ecs
 nasdaq_index_gids_itch_v1_0_i.ecs.size = 8
+
+-- Parse: Ecs
+nasdaq_index_gids_itch_v1_0_i.ecs.parse = TvbRange.int64
 
 -- Display: Ecs
 nasdaq_index_gids_itch_v1_0_i.ecs.display = function(value)
@@ -521,7 +539,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.ecs.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.ecs.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = nasdaq_index_gids_itch_v1_0_i.ecs.parse(range)
   local value = nasdaq_index_gids_itch_v1_0_i.ecs.translate(raw)
   local display = nasdaq_index_gids_itch_v1_0_i.ecs.display(value, buffer, offset, packet, parent)
 
@@ -535,6 +553,9 @@ nasdaq_index_gids_itch_v1_0_i.ecu = {}
 
 -- Size: Ecu
 nasdaq_index_gids_itch_v1_0_i.ecu.size = 8
+
+-- Parse: Ecu
+nasdaq_index_gids_itch_v1_0_i.ecu.parse = TvbRange.int64
 
 -- Display: Ecu
 nasdaq_index_gids_itch_v1_0_i.ecu.display = function(value)
@@ -550,7 +571,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.ecu.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.ecu.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = nasdaq_index_gids_itch_v1_0_i.ecu.parse(range)
   local value = nasdaq_index_gids_itch_v1_0_i.ecu.translate(raw)
   local display = nasdaq_index_gids_itch_v1_0_i.ecu.display(value, buffer, offset, packet, parent)
 
@@ -565,6 +586,9 @@ nasdaq_index_gids_itch_v1_0_i.effective_date = {}
 -- Size: Effective Date
 nasdaq_index_gids_itch_v1_0_i.effective_date.size = 4
 
+-- Parse: Effective Date
+nasdaq_index_gids_itch_v1_0_i.effective_date.parse = TvbRange.uint
+
 -- Display: Effective Date
 nasdaq_index_gids_itch_v1_0_i.effective_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -577,7 +601,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.effective_date.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.effective_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_index_gids_itch_v1_0_i.effective_date.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.effective_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.effective_date, range, value, display)
@@ -590,6 +614,9 @@ nasdaq_index_gids_itch_v1_0_i.eod_value = {}
 
 -- Size: Eod Value
 nasdaq_index_gids_itch_v1_0_i.eod_value.size = 8
+
+-- Parse: Eod Value
+nasdaq_index_gids_itch_v1_0_i.eod_value.parse = TvbRange.int64
 
 -- Display: Eod Value
 nasdaq_index_gids_itch_v1_0_i.eod_value.display = function(value)
@@ -605,7 +632,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.eod_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.eod_value.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = nasdaq_index_gids_itch_v1_0_i.eod_value.parse(range)
   local value = nasdaq_index_gids_itch_v1_0_i.eod_value.translate(raw)
   local display = nasdaq_index_gids_itch_v1_0_i.eod_value.display(value, buffer, offset, packet, parent)
 
@@ -708,6 +735,9 @@ nasdaq_index_gids_itch_v1_0_i.etp_name_length = {}
 -- Size: Etp Name Length
 nasdaq_index_gids_itch_v1_0_i.etp_name_length.size = 2
 
+-- Parse: Etp Name Length
+nasdaq_index_gids_itch_v1_0_i.etp_name_length.parse = TvbRange.int
+
 -- Display: Etp Name Length
 nasdaq_index_gids_itch_v1_0_i.etp_name_length.display = function(value)
   return "Etp Name Length: "..value
@@ -717,7 +747,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.etp_name_length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.etp_name_length.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nasdaq_index_gids_itch_v1_0_i.etp_name_length.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.etp_name_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.etp_name_length, range, value, display)
@@ -754,6 +784,9 @@ nasdaq_index_gids_itch_v1_0_i.event_code = {}
 -- Size: Event Code
 nasdaq_index_gids_itch_v1_0_i.event_code.size = 1
 
+-- Parse: Event Code
+nasdaq_index_gids_itch_v1_0_i.event_code.parse = TvbRange.string
+
 -- Display: Event Code
 nasdaq_index_gids_itch_v1_0_i.event_code.labels = {
   ["O"] = "Event Code: Start Of Messages (O)",
@@ -772,7 +805,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.event_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_index_gids_itch_v1_0_i.event_code.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.event_code, range, value, display)
@@ -785,6 +818,9 @@ nasdaq_index_gids_itch_v1_0_i.financial_product_type = {}
 
 -- Size: Financial Product Type
 nasdaq_index_gids_itch_v1_0_i.financial_product_type.size = 1
+
+-- Parse: Financial Product Type
+nasdaq_index_gids_itch_v1_0_i.financial_product_type.parse = TvbRange.string
 
 -- Display: Financial Product Type
 nasdaq_index_gids_itch_v1_0_i.financial_product_type.display = function(value)
@@ -826,7 +862,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.financial_product_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.financial_product_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_index_gids_itch_v1_0_i.financial_product_type.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.financial_product_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.financial_product_type, range, value, display)
@@ -1035,6 +1071,9 @@ nasdaq_index_gids_itch_v1_0_i.high = {}
 -- Size: High
 nasdaq_index_gids_itch_v1_0_i.high.size = 8
 
+-- Parse: High
+nasdaq_index_gids_itch_v1_0_i.high.parse = TvbRange.int64
+
 -- Display: High
 nasdaq_index_gids_itch_v1_0_i.high.display = function(value)
   return "High: "..value
@@ -1049,7 +1088,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.high.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.high.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = nasdaq_index_gids_itch_v1_0_i.high.parse(range)
   local value = nasdaq_index_gids_itch_v1_0_i.high.translate(raw)
   local display = nasdaq_index_gids_itch_v1_0_i.high.display(value, buffer, offset, packet, parent)
 
@@ -1178,6 +1217,9 @@ nasdaq_index_gids_itch_v1_0_i.index_settlement_type = {}
 -- Size: Index Settlement Type
 nasdaq_index_gids_itch_v1_0_i.index_settlement_type.size = 1
 
+-- Parse: Index Settlement Type
+nasdaq_index_gids_itch_v1_0_i.index_settlement_type.parse = TvbRange.string
+
 -- Display: Index Settlement Type
 nasdaq_index_gids_itch_v1_0_i.index_settlement_type.display = function(value)
   if value == " " then
@@ -1200,7 +1242,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.index_settlement_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.index_settlement_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_index_gids_itch_v1_0_i.index_settlement_type.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.index_settlement_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.index_settlement_type, range, value, display)
@@ -1213,6 +1255,9 @@ nasdaq_index_gids_itch_v1_0_i.index_usage = {}
 
 -- Size: Index Usage
 nasdaq_index_gids_itch_v1_0_i.index_usage.size = 1
+
+-- Parse: Index Usage
+nasdaq_index_gids_itch_v1_0_i.index_usage.parse = TvbRange.string
 
 -- Display: Index Usage
 nasdaq_index_gids_itch_v1_0_i.index_usage.labels = {
@@ -1229,7 +1274,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.index_usage.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.index_usage.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_index_gids_itch_v1_0_i.index_usage.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.index_usage.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.index_usage, range, value, display)
@@ -1354,6 +1399,9 @@ nasdaq_index_gids_itch_v1_0_i.ipv_value = {}
 -- Size: Ipv Value
 nasdaq_index_gids_itch_v1_0_i.ipv_value.size = 8
 
+-- Parse: Ipv Value
+nasdaq_index_gids_itch_v1_0_i.ipv_value.parse = TvbRange.int64
+
 -- Display: Ipv Value
 nasdaq_index_gids_itch_v1_0_i.ipv_value.display = function(value)
   return "Ipv Value: "..value
@@ -1368,7 +1416,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.ipv_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.ipv_value.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = nasdaq_index_gids_itch_v1_0_i.ipv_value.parse(range)
   local value = nasdaq_index_gids_itch_v1_0_i.ipv_value.translate(raw)
   local display = nasdaq_index_gids_itch_v1_0_i.ipv_value.display(value, buffer, offset, packet, parent)
 
@@ -1448,6 +1496,9 @@ nasdaq_index_gids_itch_v1_0_i.low = {}
 -- Size: Low
 nasdaq_index_gids_itch_v1_0_i.low.size = 8
 
+-- Parse: Low
+nasdaq_index_gids_itch_v1_0_i.low.parse = TvbRange.int64
+
 -- Display: Low
 nasdaq_index_gids_itch_v1_0_i.low.display = function(value)
   return "Low: "..value
@@ -1462,7 +1513,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.low.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.low.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = nasdaq_index_gids_itch_v1_0_i.low.parse(range)
   local value = nasdaq_index_gids_itch_v1_0_i.low.translate(raw)
   local display = nasdaq_index_gids_itch_v1_0_i.low.display(value, buffer, offset, packet, parent)
 
@@ -1476,6 +1527,9 @@ nasdaq_index_gids_itch_v1_0_i.market_cap_size = {}
 
 -- Size: Market Cap Size
 nasdaq_index_gids_itch_v1_0_i.market_cap_size.size = 1
+
+-- Parse: Market Cap Size
+nasdaq_index_gids_itch_v1_0_i.market_cap_size.parse = TvbRange.string
 
 -- Display: Market Cap Size
 nasdaq_index_gids_itch_v1_0_i.market_cap_size.display = function(value)
@@ -1508,7 +1562,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.market_cap_size.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.market_cap_size.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_index_gids_itch_v1_0_i.market_cap_size.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.market_cap_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.market_cap_size, range, value, display)
@@ -1522,6 +1576,9 @@ nasdaq_index_gids_itch_v1_0_i.maturity_date = {}
 -- Size: Maturity Date
 nasdaq_index_gids_itch_v1_0_i.maturity_date.size = 4
 
+-- Parse: Maturity Date
+nasdaq_index_gids_itch_v1_0_i.maturity_date.parse = TvbRange.uint
+
 -- Display: Maturity Date
 nasdaq_index_gids_itch_v1_0_i.maturity_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -1534,7 +1591,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.maturity_date.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.maturity_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_index_gids_itch_v1_0_i.maturity_date.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.maturity_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.maturity_date, range, value, display)
@@ -1548,6 +1605,9 @@ nasdaq_index_gids_itch_v1_0_i.message_count = {}
 -- Size: Message Count
 nasdaq_index_gids_itch_v1_0_i.message_count.size = 2
 
+-- Parse: Message Count
+nasdaq_index_gids_itch_v1_0_i.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 nasdaq_index_gids_itch_v1_0_i.message_count.display = function(value)
   return "Message Count: "..value
@@ -1557,7 +1617,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.message_count.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_index_gids_itch_v1_0_i.message_count.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.message_count, range, value, display)
@@ -1571,6 +1631,9 @@ nasdaq_index_gids_itch_v1_0_i.message_length = {}
 -- Size: Message Length
 nasdaq_index_gids_itch_v1_0_i.message_length.size = 2
 
+-- Parse: Message Length
+nasdaq_index_gids_itch_v1_0_i.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 nasdaq_index_gids_itch_v1_0_i.message_length.display = function(value)
   return "Message Length: "..value
@@ -1580,7 +1643,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.message_length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_index_gids_itch_v1_0_i.message_length.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.message_length, range, value, display)
@@ -1593,6 +1656,9 @@ nasdaq_index_gids_itch_v1_0_i.message_type = {}
 
 -- Size: Message Type
 nasdaq_index_gids_itch_v1_0_i.message_type.size = 1
+
+-- Parse: Message Type
+nasdaq_index_gids_itch_v1_0_i.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 nasdaq_index_gids_itch_v1_0_i.message_type.labels = {
@@ -1618,7 +1684,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_index_gids_itch_v1_0_i.message_type.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.message_type, range, value, display)
@@ -1632,6 +1698,9 @@ nasdaq_index_gids_itch_v1_0_i.name_length = {}
 -- Size: Name Length
 nasdaq_index_gids_itch_v1_0_i.name_length.size = 2
 
+-- Parse: Name Length
+nasdaq_index_gids_itch_v1_0_i.name_length.parse = TvbRange.int
+
 -- Display: Name Length
 nasdaq_index_gids_itch_v1_0_i.name_length.display = function(value)
   return "Name Length: "..value
@@ -1641,7 +1710,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.name_length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.name_length.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nasdaq_index_gids_itch_v1_0_i.name_length.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.name_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.name_length, range, value, display)
@@ -1655,6 +1724,9 @@ nasdaq_index_gids_itch_v1_0_i.nanoseconds = {}
 -- Size: Nanoseconds
 nasdaq_index_gids_itch_v1_0_i.nanoseconds.size = 4
 
+-- Parse: Nanoseconds
+nasdaq_index_gids_itch_v1_0_i.nanoseconds.parse = TvbRange.int
+
 -- Display: Nanoseconds
 nasdaq_index_gids_itch_v1_0_i.nanoseconds.display = function(value)
   return "Nanoseconds: "..value
@@ -1664,7 +1736,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nasdaq_index_gids_itch_v1_0_i.nanoseconds.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.nanoseconds, range, value, display)
@@ -1677,6 +1749,9 @@ nasdaq_index_gids_itch_v1_0_i.nav = {}
 
 -- Size: Nav
 nasdaq_index_gids_itch_v1_0_i.nav.size = 8
+
+-- Parse: Nav
+nasdaq_index_gids_itch_v1_0_i.nav.parse = TvbRange.int64
 
 -- Display: Nav
 nasdaq_index_gids_itch_v1_0_i.nav.display = function(value)
@@ -1692,7 +1767,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.nav.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.nav.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = nasdaq_index_gids_itch_v1_0_i.nav.parse(range)
   local value = nasdaq_index_gids_itch_v1_0_i.nav.translate(raw)
   local display = nasdaq_index_gids_itch_v1_0_i.nav.display(value, buffer, offset, packet, parent)
 
@@ -1730,6 +1805,9 @@ nasdaq_index_gids_itch_v1_0_i.net_change = {}
 -- Size: Net Change
 nasdaq_index_gids_itch_v1_0_i.net_change.size = 8
 
+-- Parse: Net Change
+nasdaq_index_gids_itch_v1_0_i.net_change.parse = TvbRange.int64
+
 -- Display: Net Change
 nasdaq_index_gids_itch_v1_0_i.net_change.display = function(value)
   return "Net Change: "..value
@@ -1744,7 +1822,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.net_change.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.net_change.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = nasdaq_index_gids_itch_v1_0_i.net_change.parse(range)
   local value = nasdaq_index_gids_itch_v1_0_i.net_change.translate(raw)
   local display = nasdaq_index_gids_itch_v1_0_i.net_change.display(value, buffer, offset, packet, parent)
 
@@ -1759,6 +1837,9 @@ nasdaq_index_gids_itch_v1_0_i.number_of_issue_participation_messages = {}
 -- Size: Number Of Issue Participation Messages
 nasdaq_index_gids_itch_v1_0_i.number_of_issue_participation_messages.size = 4
 
+-- Parse: Number Of Issue Participation Messages
+nasdaq_index_gids_itch_v1_0_i.number_of_issue_participation_messages.parse = TvbRange.int
+
 -- Display: Number Of Issue Participation Messages
 nasdaq_index_gids_itch_v1_0_i.number_of_issue_participation_messages.display = function(value)
   return "Number Of Issue Participation Messages: "..value
@@ -1768,7 +1849,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.number_of_issue_participation_messages.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.number_of_issue_participation_messages.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nasdaq_index_gids_itch_v1_0_i.number_of_issue_participation_messages.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.number_of_issue_participation_messages.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.number_of_issue_participation_messages, range, value, display)
@@ -1842,6 +1923,9 @@ nasdaq_index_gids_itch_v1_0_i.second = {}
 -- Size: Second
 nasdaq_index_gids_itch_v1_0_i.second.size = 4
 
+-- Parse: Second
+nasdaq_index_gids_itch_v1_0_i.second.parse = TvbRange.int
+
 -- Store: Second
 nasdaq_index_gids_itch_v1_0_i.second.current = nil
 
@@ -1858,7 +1942,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.second.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.second.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nasdaq_index_gids_itch_v1_0_i.second.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nasdaq_index_gids_itch_v1_0_i.fields.second
@@ -1877,6 +1961,9 @@ nasdaq_index_gids_itch_v1_0_i.sequence_number = {}
 -- Size: Sequence Number
 nasdaq_index_gids_itch_v1_0_i.sequence_number.size = 8
 
+-- Parse: Sequence Number
+nasdaq_index_gids_itch_v1_0_i.sequence_number.parse = TvbRange.uint64
+
 -- Display: Sequence Number
 nasdaq_index_gids_itch_v1_0_i.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1886,7 +1973,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_index_gids_itch_v1_0_i.sequence_number.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.sequence_number, range, value, display)
@@ -2017,6 +2104,9 @@ nasdaq_index_gids_itch_v1_0_i.settlement_type = {}
 -- Size: Settlement Type
 nasdaq_index_gids_itch_v1_0_i.settlement_type.size = 1
 
+-- Parse: Settlement Type
+nasdaq_index_gids_itch_v1_0_i.settlement_type.parse = TvbRange.string
+
 -- Display: Settlement Type
 nasdaq_index_gids_itch_v1_0_i.settlement_type.display = function(value)
   if value == " " then
@@ -2039,7 +2129,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.settlement_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.settlement_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_index_gids_itch_v1_0_i.settlement_type.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.settlement_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.settlement_type, range, value, display)
@@ -2052,6 +2142,9 @@ nasdaq_index_gids_itch_v1_0_i.settlement_value = {}
 
 -- Size: Settlement Value
 nasdaq_index_gids_itch_v1_0_i.settlement_value.size = 8
+
+-- Parse: Settlement Value
+nasdaq_index_gids_itch_v1_0_i.settlement_value.parse = TvbRange.int64
 
 -- Display: Settlement Value
 nasdaq_index_gids_itch_v1_0_i.settlement_value.display = function(value)
@@ -2067,7 +2160,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.settlement_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.settlement_value.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = nasdaq_index_gids_itch_v1_0_i.settlement_value.parse(range)
   local value = nasdaq_index_gids_itch_v1_0_i.settlement_value.translate(raw)
   local display = nasdaq_index_gids_itch_v1_0_i.settlement_value.display(value, buffer, offset, packet, parent)
 
@@ -2081,6 +2174,9 @@ nasdaq_index_gids_itch_v1_0_i.sod_value = {}
 
 -- Size: Sod Value
 nasdaq_index_gids_itch_v1_0_i.sod_value.size = 8
+
+-- Parse: Sod Value
+nasdaq_index_gids_itch_v1_0_i.sod_value.parse = TvbRange.int64
 
 -- Display: Sod Value
 nasdaq_index_gids_itch_v1_0_i.sod_value.display = function(value)
@@ -2096,7 +2192,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.sod_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.sod_value.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = nasdaq_index_gids_itch_v1_0_i.sod_value.parse(range)
   local value = nasdaq_index_gids_itch_v1_0_i.sod_value.translate(raw)
   local display = nasdaq_index_gids_itch_v1_0_i.sod_value.display(value, buffer, offset, packet, parent)
 
@@ -2110,6 +2206,9 @@ nasdaq_index_gids_itch_v1_0_i.state = {}
 
 -- Size: State
 nasdaq_index_gids_itch_v1_0_i.state.size = 1
+
+-- Parse: State
+nasdaq_index_gids_itch_v1_0_i.state.parse = TvbRange.string
 
 -- Display: State
 nasdaq_index_gids_itch_v1_0_i.state.labels = {
@@ -2127,7 +2226,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.state.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_index_gids_itch_v1_0_i.state.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.state, range, value, display)
@@ -2250,6 +2349,9 @@ nasdaq_index_gids_itch_v1_0_i.tick_direction = {}
 -- Size: Tick Direction
 nasdaq_index_gids_itch_v1_0_i.tick_direction.size = 1
 
+-- Parse: Tick Direction
+nasdaq_index_gids_itch_v1_0_i.tick_direction.parse = TvbRange.string
+
 -- Display: Tick Direction
 nasdaq_index_gids_itch_v1_0_i.tick_direction.display = function(value)
   if value == "+" then
@@ -2269,7 +2371,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.tick_direction.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.tick_direction.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_index_gids_itch_v1_0_i.tick_direction.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.tick_direction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.tick_direction, range, value, display)
@@ -2282,6 +2384,9 @@ nasdaq_index_gids_itch_v1_0_i.tick_value = {}
 
 -- Size: Tick Value
 nasdaq_index_gids_itch_v1_0_i.tick_value.size = 8
+
+-- Parse: Tick Value
+nasdaq_index_gids_itch_v1_0_i.tick_value.parse = TvbRange.int64
 
 -- Display: Tick Value
 nasdaq_index_gids_itch_v1_0_i.tick_value.display = function(value)
@@ -2297,7 +2402,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.tick_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.tick_value.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = nasdaq_index_gids_itch_v1_0_i.tick_value.parse(range)
   local value = nasdaq_index_gids_itch_v1_0_i.tick_value.translate(raw)
   local display = nasdaq_index_gids_itch_v1_0_i.tick_value.display(value, buffer, offset, packet, parent)
 
@@ -2311,6 +2416,9 @@ nasdaq_index_gids_itch_v1_0_i.total_cash_per_cu = {}
 
 -- Size: Total Cash Per Cu
 nasdaq_index_gids_itch_v1_0_i.total_cash_per_cu.size = 8
+
+-- Parse: Total Cash Per Cu
+nasdaq_index_gids_itch_v1_0_i.total_cash_per_cu.parse = TvbRange.int64
 
 -- Display: Total Cash Per Cu
 nasdaq_index_gids_itch_v1_0_i.total_cash_per_cu.display = function(value)
@@ -2326,7 +2434,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.total_cash_per_cu.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.total_cash_per_cu.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = nasdaq_index_gids_itch_v1_0_i.total_cash_per_cu.parse(range)
   local value = nasdaq_index_gids_itch_v1_0_i.total_cash_per_cu.translate(raw)
   local display = nasdaq_index_gids_itch_v1_0_i.total_cash_per_cu.display(value, buffer, offset, packet, parent)
 
@@ -2364,6 +2472,9 @@ nasdaq_index_gids_itch_v1_0_i.tso_outstanding = {}
 -- Size: Tso Outstanding
 nasdaq_index_gids_itch_v1_0_i.tso_outstanding.size = 8
 
+-- Parse: Tso Outstanding
+nasdaq_index_gids_itch_v1_0_i.tso_outstanding.parse = TvbRange.int64
+
 -- Display: Tso Outstanding
 nasdaq_index_gids_itch_v1_0_i.tso_outstanding.display = function(value)
   return "Tso Outstanding: "..value
@@ -2373,7 +2484,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.tso_outstanding.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.tso_outstanding.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = nasdaq_index_gids_itch_v1_0_i.tso_outstanding.parse(range)
   local display = nasdaq_index_gids_itch_v1_0_i.tso_outstanding.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_index_gids_itch_v1_0_i.fields.tso_outstanding, range, value, display)
@@ -2410,6 +2521,9 @@ nasdaq_index_gids_itch_v1_0_i.yield = {}
 -- Size: Yield
 nasdaq_index_gids_itch_v1_0_i.yield.size = 8
 
+-- Parse: Yield
+nasdaq_index_gids_itch_v1_0_i.yield.parse = TvbRange.int64
+
 -- Display: Yield
 nasdaq_index_gids_itch_v1_0_i.yield.display = function(value)
   return "Yield: "..value
@@ -2424,7 +2538,7 @@ end
 nasdaq_index_gids_itch_v1_0_i.yield.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_index_gids_itch_v1_0_i.yield.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = nasdaq_index_gids_itch_v1_0_i.yield.parse(range)
   local value = nasdaq_index_gids_itch_v1_0_i.yield.translate(raw)
   local display = nasdaq_index_gids_itch_v1_0_i.yield.display(value, buffer, offset, packet, parent)
 

@@ -440,9 +440,9 @@ omi_ice_icefutures_bgw_sbe_v7_0.fields.security_definition_request_create_strate
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_ice_icefutures_bgw_sbe_v7_0.experts.undecoded = ProtoExpert.new("omi.ice.icefutures.bgw.sbe.v7.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_ice_icefutures_bgw_sbe_v7_0.experts.trailing_bytes = ProtoExpert.new("omi.ice.icefutures.bgw.sbe.v7.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_ice_icefutures_bgw_sbe_v7_0.experts.message_length_too_small = ProtoExpert.new("omi.ice.icefutures.bgw.sbe.v7.0.messagelengthtoosmall", "Message Length too small to reach the end of its Simple Open Framing Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_ice_icefutures_bgw_sbe_v7_0.experts.undecoded = ProtoExpert.new("ice.icefutures.bgw.sbe.v7.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_ice_icefutures_bgw_sbe_v7_0.experts.trailing_bytes = ProtoExpert.new("ice.icefutures.bgw.sbe.v7.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_ice_icefutures_bgw_sbe_v7_0.experts.message_length_too_small = ProtoExpert.new("ice.icefutures.bgw.sbe.v7.0.messagelengthtoosmall", "Message Length too small to reach the end of its Simple Open Framing Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Ice IceFutures Bgw Sbe 7.0 Formatting
@@ -628,6 +628,9 @@ ice_icefutures_bgw_sbe_v7_0.aon_allowed = {}
 -- Size: Aon Allowed
 ice_icefutures_bgw_sbe_v7_0.aon_allowed.size = 1
 
+-- Parse: Aon Allowed
+ice_icefutures_bgw_sbe_v7_0.aon_allowed.parse = TvbRange.uint
+
 -- Display: Aon Allowed
 ice_icefutures_bgw_sbe_v7_0.aon_allowed.display = function(value)
   if value == 0 then
@@ -647,7 +650,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.aon_allowed.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.aon_allowed.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.aon_allowed.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.aon_allowed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.aon_allowed, range, value, display)
@@ -778,6 +781,9 @@ ice_icefutures_bgw_sbe_v7_0.base_num_lots = {}
 -- Size: Base Num Lots
 ice_icefutures_bgw_sbe_v7_0.base_num_lots.size = 4
 
+-- Parse: Base Num Lots
+ice_icefutures_bgw_sbe_v7_0.base_num_lots.parse = TvbRange.le_int
+
 -- Display: Base Num Lots
 ice_icefutures_bgw_sbe_v7_0.base_num_lots.display = function(value)
   -- Check if field has value
@@ -792,7 +798,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.base_num_lots.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.base_num_lots.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.base_num_lots.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.base_num_lots.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.base_num_lots, range, value, display)
@@ -806,6 +812,9 @@ ice_icefutures_bgw_sbe_v7_0.begin_seq_no = {}
 -- Size: Begin Seq No
 ice_icefutures_bgw_sbe_v7_0.begin_seq_no.size = 4
 
+-- Parse: Begin Seq No
+ice_icefutures_bgw_sbe_v7_0.begin_seq_no.parse = TvbRange.le_uint
+
 -- Display: Begin Seq No
 ice_icefutures_bgw_sbe_v7_0.begin_seq_no.display = function(value)
   return "Begin Seq No: "..value
@@ -815,7 +824,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.begin_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.begin_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.begin_seq_no.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.begin_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.begin_seq_no, range, value, display)
@@ -828,6 +837,9 @@ ice_icefutures_bgw_sbe_v7_0.bench_mark_price_type = {}
 
 -- Size: Bench Mark Price Type
 ice_icefutures_bgw_sbe_v7_0.bench_mark_price_type.size = 1
+
+-- Parse: Bench Mark Price Type
+ice_icefutures_bgw_sbe_v7_0.bench_mark_price_type.parse = TvbRange.uint
 
 -- Display: Bench Mark Price Type
 ice_icefutures_bgw_sbe_v7_0.bench_mark_price_type.display = function(value)
@@ -845,7 +857,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.bench_mark_price_type.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.bench_mark_price_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.bench_mark_price_type.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.bench_mark_price_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.bench_mark_price_type, range, value, display)
@@ -858,6 +870,9 @@ ice_icefutures_bgw_sbe_v7_0.benchmark_price = {}
 
 -- Size: Benchmark Price
 ice_icefutures_bgw_sbe_v7_0.benchmark_price.size = 8
+
+-- Parse: Benchmark Price
+ice_icefutures_bgw_sbe_v7_0.benchmark_price.parse = TvbRange.le_int64
 
 -- Display: Benchmark Price
 ice_icefutures_bgw_sbe_v7_0.benchmark_price.display = function(raw, value)
@@ -883,7 +898,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.benchmark_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.benchmark_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = ice_icefutures_bgw_sbe_v7_0.benchmark_price.parse(range)
   local value = ice_icefutures_bgw_sbe_v7_0.benchmark_price.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.benchmark_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -897,6 +912,9 @@ ice_icefutures_bgw_sbe_v7_0.bid_px = {}
 
 -- Size: Bid Px
 ice_icefutures_bgw_sbe_v7_0.bid_px.size = 8
+
+-- Parse: Bid Px
+ice_icefutures_bgw_sbe_v7_0.bid_px.parse = TvbRange.le_int64
 
 -- Display: Bid Px
 ice_icefutures_bgw_sbe_v7_0.bid_px.display = function(value)
@@ -912,7 +930,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.bid_px.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.bid_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = ice_icefutures_bgw_sbe_v7_0.bid_px.parse(range)
   local value = ice_icefutures_bgw_sbe_v7_0.bid_px.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.bid_px.display(value, buffer, offset, packet, parent)
 
@@ -926,6 +944,9 @@ ice_icefutures_bgw_sbe_v7_0.bid_sz = {}
 
 -- Size: Bid Sz
 ice_icefutures_bgw_sbe_v7_0.bid_sz.size = 8
+
+-- Parse: Bid Sz
+ice_icefutures_bgw_sbe_v7_0.bid_sz.parse = TvbRange.le_int64
 
 -- Display: Bid Sz
 ice_icefutures_bgw_sbe_v7_0.bid_sz.display = function(value)
@@ -941,7 +962,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.bid_sz.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.bid_sz.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = ice_icefutures_bgw_sbe_v7_0.bid_sz.parse(range)
   local value = ice_icefutures_bgw_sbe_v7_0.bid_sz.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.bid_sz.display(value, buffer, offset, packet, parent)
 
@@ -955,6 +976,9 @@ ice_icefutures_bgw_sbe_v7_0.block_details_block_type = {}
 
 -- Size: Block Details Block Type
 ice_icefutures_bgw_sbe_v7_0.block_details_block_type.size = 1
+
+-- Parse: Block Details Block Type
+ice_icefutures_bgw_sbe_v7_0.block_details_block_type.parse = TvbRange.uint
 
 -- Display: Block Details Block Type
 ice_icefutures_bgw_sbe_v7_0.block_details_block_type.labels = {
@@ -972,7 +996,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.block_details_block_type.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.block_details_block_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.block_details_block_type.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.block_details_block_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.block_details_block_type, range, value, display)
@@ -985,6 +1009,9 @@ ice_icefutures_bgw_sbe_v7_0.block_details_min_qty = {}
 
 -- Size: Block Details Min Qty
 ice_icefutures_bgw_sbe_v7_0.block_details_min_qty.size = 8
+
+-- Parse: Block Details Min Qty
+ice_icefutures_bgw_sbe_v7_0.block_details_min_qty.parse = TvbRange.le_int64
 
 -- Display: Block Details Min Qty
 ice_icefutures_bgw_sbe_v7_0.block_details_min_qty.display = function(value)
@@ -1000,7 +1027,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.block_details_min_qty.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.block_details_min_qty.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = ice_icefutures_bgw_sbe_v7_0.block_details_min_qty.parse(range)
   local value = ice_icefutures_bgw_sbe_v7_0.block_details_min_qty.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.block_details_min_qty.display(value, buffer, offset, packet, parent)
 
@@ -1059,6 +1086,9 @@ ice_icefutures_bgw_sbe_v7_0.block_length = {}
 -- Size: Block Length
 ice_icefutures_bgw_sbe_v7_0.block_length.size = 2
 
+-- Parse: Block Length
+ice_icefutures_bgw_sbe_v7_0.block_length.parse = TvbRange.le_uint
+
 -- Display: Block Length
 ice_icefutures_bgw_sbe_v7_0.block_length.display = function(value)
   return "Block Length: "..value
@@ -1068,7 +1098,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.block_length.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.block_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.block_length.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.block_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.block_length, range, value, display)
@@ -1081,6 +1111,9 @@ ice_icefutures_bgw_sbe_v7_0.block_only = {}
 
 -- Size: Block Only
 ice_icefutures_bgw_sbe_v7_0.block_only.size = 1
+
+-- Parse: Block Only
+ice_icefutures_bgw_sbe_v7_0.block_only.parse = TvbRange.uint
 
 -- Display: Block Only
 ice_icefutures_bgw_sbe_v7_0.block_only.display = function(value)
@@ -1101,7 +1134,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.block_only.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.block_only.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.block_only.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.block_only.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.block_only, range, value, display)
@@ -1114,6 +1147,9 @@ ice_icefutures_bgw_sbe_v7_0.block_tick_value = {}
 
 -- Size: Block Tick Value
 ice_icefutures_bgw_sbe_v7_0.block_tick_value.size = 8
+
+-- Parse: Block Tick Value
+ice_icefutures_bgw_sbe_v7_0.block_tick_value.parse = TvbRange.le_int64
 
 -- Display: Block Tick Value
 ice_icefutures_bgw_sbe_v7_0.block_tick_value.display = function(value)
@@ -1129,7 +1165,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.block_tick_value.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.block_tick_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = ice_icefutures_bgw_sbe_v7_0.block_tick_value.parse(range)
   local value = ice_icefutures_bgw_sbe_v7_0.block_tick_value.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.block_tick_value.display(value, buffer, offset, packet, parent)
 
@@ -1143,6 +1179,9 @@ ice_icefutures_bgw_sbe_v7_0.bypass_mqr = {}
 
 -- Size: Bypass Mqr
 ice_icefutures_bgw_sbe_v7_0.bypass_mqr.size = 1
+
+-- Parse: Bypass Mqr
+ice_icefutures_bgw_sbe_v7_0.bypass_mqr.parse = TvbRange.uint
 
 -- Display: Bypass Mqr
 ice_icefutures_bgw_sbe_v7_0.bypass_mqr.display = function(value)
@@ -1163,7 +1202,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.bypass_mqr.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.bypass_mqr.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.bypass_mqr.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.bypass_mqr.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.bypass_mqr, range, value, display)
@@ -1176,6 +1215,9 @@ ice_icefutures_bgw_sbe_v7_0.cancel_reason = {}
 
 -- Size: Cancel Reason
 ice_icefutures_bgw_sbe_v7_0.cancel_reason.size = 1
+
+-- Parse: Cancel Reason
+ice_icefutures_bgw_sbe_v7_0.cancel_reason.parse = TvbRange.uint
 
 -- Display: Cancel Reason
 ice_icefutures_bgw_sbe_v7_0.cancel_reason.display = function(value)
@@ -1214,7 +1256,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.cancel_reason.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.cancel_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.cancel_reason.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.cancel_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.cancel_reason, range, value, display)
@@ -1267,6 +1309,9 @@ ice_icefutures_bgw_sbe_v7_0.cl_ord_id = {}
 -- Size: Cl Ord Id
 ice_icefutures_bgw_sbe_v7_0.cl_ord_id.size = 8
 
+-- Parse: Cl Ord Id
+ice_icefutures_bgw_sbe_v7_0.cl_ord_id.parse = TvbRange.le_int64
+
 -- Display: Cl Ord Id
 ice_icefutures_bgw_sbe_v7_0.cl_ord_id.display = function(value)
   return "Cl Ord Id: "..value
@@ -1276,7 +1321,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.cl_ord_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.cl_ord_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.cl_ord_id.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.cl_ord_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.cl_ord_id, range, value, display)
@@ -1289,6 +1334,9 @@ ice_icefutures_bgw_sbe_v7_0.clearable = {}
 
 -- Size: Clearable
 ice_icefutures_bgw_sbe_v7_0.clearable.size = 1
+
+-- Parse: Clearable
+ice_icefutures_bgw_sbe_v7_0.clearable.parse = TvbRange.uint
 
 -- Display: Clearable
 ice_icefutures_bgw_sbe_v7_0.clearable.labels = {
@@ -1304,7 +1352,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.clearable.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.clearable.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.clearable.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.clearable.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.clearable, range, value, display)
@@ -1337,6 +1385,9 @@ ice_icefutures_bgw_sbe_v7_0.cleared_alias_length = {}
 -- Size: Cleared Alias Length
 ice_icefutures_bgw_sbe_v7_0.cleared_alias_length.size = 2
 
+-- Parse: Cleared Alias Length
+ice_icefutures_bgw_sbe_v7_0.cleared_alias_length.parse = TvbRange.le_uint
+
 -- Display: Cleared Alias Length
 ice_icefutures_bgw_sbe_v7_0.cleared_alias_length.display = function(value)
   return "Cleared Alias Length: "..value
@@ -1346,7 +1397,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.cleared_alias_length.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.cleared_alias_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.cleared_alias_length.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.cleared_alias_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.cleared_alias_length, range, value, display)
@@ -1443,6 +1494,9 @@ ice_icefutures_bgw_sbe_v7_0.clearing_firm = {}
 -- Size: Clearing Firm
 ice_icefutures_bgw_sbe_v7_0.clearing_firm.size = 4
 
+-- Parse: Clearing Firm
+ice_icefutures_bgw_sbe_v7_0.clearing_firm.parse = TvbRange.le_int
+
 -- Display: Clearing Firm
 ice_icefutures_bgw_sbe_v7_0.clearing_firm.display = function(value)
   return "Clearing Firm: "..value
@@ -1452,7 +1506,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.clearing_firm.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.clearing_firm.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.clearing_firm.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.clearing_firm.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.clearing_firm, range, value, display)
@@ -1465,6 +1519,9 @@ ice_icefutures_bgw_sbe_v7_0.clearing_firm_optional = {}
 
 -- Size: Clearing Firm Optional
 ice_icefutures_bgw_sbe_v7_0.clearing_firm_optional.size = 4
+
+-- Parse: Clearing Firm Optional
+ice_icefutures_bgw_sbe_v7_0.clearing_firm_optional.parse = TvbRange.le_int
 
 -- Display: Clearing Firm Optional
 ice_icefutures_bgw_sbe_v7_0.clearing_firm_optional.display = function(value)
@@ -1480,7 +1537,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.clearing_firm_optional.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.clearing_firm_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.clearing_firm_optional.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.clearing_firm_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.clearing_firm_optional, range, value, display)
@@ -1494,6 +1551,9 @@ ice_icefutures_bgw_sbe_v7_0.client_id = {}
 -- Size: Client Id
 ice_icefutures_bgw_sbe_v7_0.client_id.size = 4
 
+-- Parse: Client Id
+ice_icefutures_bgw_sbe_v7_0.client_id.parse = TvbRange.le_int
+
 -- Display: Client Id
 ice_icefutures_bgw_sbe_v7_0.client_id.display = function(value)
   return "Client Id: "..value
@@ -1503,7 +1563,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.client_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.client_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.client_id.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.client_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.client_id, range, value, display)
@@ -1516,6 +1576,9 @@ ice_icefutures_bgw_sbe_v7_0.client_id_code = {}
 
 -- Size: Client Id Code
 ice_icefutures_bgw_sbe_v7_0.client_id_code.size = 8
+
+-- Parse: Client Id Code
+ice_icefutures_bgw_sbe_v7_0.client_id_code.parse = TvbRange.le_int64
 
 -- Display: Client Id Code
 ice_icefutures_bgw_sbe_v7_0.client_id_code.display = function(value)
@@ -1531,7 +1594,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.client_id_code.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.client_id_code.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.client_id_code.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.client_id_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.client_id_code, range, value, display)
@@ -1544,6 +1607,9 @@ ice_icefutures_bgw_sbe_v7_0.commodity_deriv_indicator = {}
 
 -- Size: Commodity Deriv Indicator
 ice_icefutures_bgw_sbe_v7_0.commodity_deriv_indicator.size = 1
+
+-- Parse: Commodity Deriv Indicator
+ice_icefutures_bgw_sbe_v7_0.commodity_deriv_indicator.parse = TvbRange.uint
 
 -- Display: Commodity Deriv Indicator
 ice_icefutures_bgw_sbe_v7_0.commodity_deriv_indicator.display = function(value)
@@ -1564,7 +1630,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.commodity_deriv_indicator.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.commodity_deriv_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.commodity_deriv_indicator.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.commodity_deriv_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.commodity_deriv_indicator, range, value, display)
@@ -1578,6 +1644,9 @@ ice_icefutures_bgw_sbe_v7_0.contract_multiplier = {}
 -- Size: Contract Multiplier
 ice_icefutures_bgw_sbe_v7_0.contract_multiplier.size = 4
 
+-- Parse: Contract Multiplier
+ice_icefutures_bgw_sbe_v7_0.contract_multiplier.parse = TvbRange.le_int
+
 -- Display: Contract Multiplier
 ice_icefutures_bgw_sbe_v7_0.contract_multiplier.display = function(value)
   return "Contract Multiplier: "..value
@@ -1587,7 +1656,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.contract_multiplier.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.contract_multiplier.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.contract_multiplier.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.contract_multiplier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.contract_multiplier, range, value, display)
@@ -1601,6 +1670,9 @@ ice_icefutures_bgw_sbe_v7_0.contract_size = {}
 -- Size: Contract Size
 ice_icefutures_bgw_sbe_v7_0.contract_size.size = 4
 
+-- Parse: Contract Size
+ice_icefutures_bgw_sbe_v7_0.contract_size.parse = TvbRange.le_int
+
 -- Display: Contract Size
 ice_icefutures_bgw_sbe_v7_0.contract_size.display = function(value)
   return "Contract Size: "..value
@@ -1610,7 +1682,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.contract_size.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.contract_size.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.contract_size.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.contract_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.contract_size, range, value, display)
@@ -1623,6 +1695,9 @@ ice_icefutures_bgw_sbe_v7_0.cross_i_d_optional = {}
 
 -- Size: Cross I D Optional
 ice_icefutures_bgw_sbe_v7_0.cross_i_d_optional.size = 8
+
+-- Parse: Cross I D Optional
+ice_icefutures_bgw_sbe_v7_0.cross_i_d_optional.parse = TvbRange.le_int64
 
 -- Display: Cross I D Optional
 ice_icefutures_bgw_sbe_v7_0.cross_i_d_optional.display = function(value)
@@ -1638,7 +1713,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.cross_i_d_optional.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.cross_i_d_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.cross_i_d_optional.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.cross_i_d_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.cross_i_d_optional, range, value, display)
@@ -1652,6 +1727,9 @@ ice_icefutures_bgw_sbe_v7_0.cross_id = {}
 -- Size: Cross Id
 ice_icefutures_bgw_sbe_v7_0.cross_id.size = 8
 
+-- Parse: Cross Id
+ice_icefutures_bgw_sbe_v7_0.cross_id.parse = TvbRange.le_int64
+
 -- Display: Cross Id
 ice_icefutures_bgw_sbe_v7_0.cross_id.display = function(value)
   return "Cross Id: "..value
@@ -1661,7 +1739,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.cross_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.cross_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.cross_id.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.cross_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.cross_id, range, value, display)
@@ -1769,6 +1847,9 @@ ice_icefutures_bgw_sbe_v7_0.crossing_order_futures_allowed = {}
 -- Size: Crossing Order Futures Allowed
 ice_icefutures_bgw_sbe_v7_0.crossing_order_futures_allowed.size = 1
 
+-- Parse: Crossing Order Futures Allowed
+ice_icefutures_bgw_sbe_v7_0.crossing_order_futures_allowed.parse = TvbRange.uint
+
 -- Display: Crossing Order Futures Allowed
 ice_icefutures_bgw_sbe_v7_0.crossing_order_futures_allowed.display = function(value)
   if value == 0 then
@@ -1788,7 +1869,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.crossing_order_futures_allowed.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.crossing_order_futures_allowed.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.crossing_order_futures_allowed.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.crossing_order_futures_allowed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.crossing_order_futures_allowed, range, value, display)
@@ -1801,6 +1882,9 @@ ice_icefutures_bgw_sbe_v7_0.crossing_order_options_allowed = {}
 
 -- Size: Crossing Order Options Allowed
 ice_icefutures_bgw_sbe_v7_0.crossing_order_options_allowed.size = 1
+
+-- Parse: Crossing Order Options Allowed
+ice_icefutures_bgw_sbe_v7_0.crossing_order_options_allowed.parse = TvbRange.uint
 
 -- Display: Crossing Order Options Allowed
 ice_icefutures_bgw_sbe_v7_0.crossing_order_options_allowed.display = function(value)
@@ -1821,7 +1905,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.crossing_order_options_allowed.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.crossing_order_options_allowed.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.crossing_order_options_allowed.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.crossing_order_options_allowed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.crossing_order_options_allowed, range, value, display)
@@ -1834,6 +1918,9 @@ ice_icefutures_bgw_sbe_v7_0.cum_qty = {}
 
 -- Size: Cum Qty
 ice_icefutures_bgw_sbe_v7_0.cum_qty.size = 8
+
+-- Parse: Cum Qty
+ice_icefutures_bgw_sbe_v7_0.cum_qty.parse = TvbRange.le_int64
 
 -- Display: Cum Qty
 ice_icefutures_bgw_sbe_v7_0.cum_qty.display = function(value)
@@ -1849,7 +1936,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.cum_qty.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.cum_qty.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = ice_icefutures_bgw_sbe_v7_0.cum_qty.parse(range)
   local value = ice_icefutures_bgw_sbe_v7_0.cum_qty.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.cum_qty.display(value, buffer, offset, packet, parent)
 
@@ -2015,11 +2102,14 @@ ice_icefutures_bgw_sbe_v7_0.delivery_end_date = {}
 -- Size: Delivery End Date
 ice_icefutures_bgw_sbe_v7_0.delivery_end_date.size = 8
 
+-- Parse: Delivery End Date
+ice_icefutures_bgw_sbe_v7_0.delivery_end_date.parse = TvbRange.le_uint64
+
 -- Dissect: Delivery End Date
 ice_icefutures_bgw_sbe_v7_0.delivery_end_date.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.delivery_end_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = ice_icefutures_bgw_sbe_v7_0.delivery_end_date.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_bgw_sbe_v7_0.fields.delivery_end_date
@@ -2045,11 +2135,14 @@ ice_icefutures_bgw_sbe_v7_0.delivery_start_date = {}
 -- Size: Delivery Start Date
 ice_icefutures_bgw_sbe_v7_0.delivery_start_date.size = 8
 
+-- Parse: Delivery Start Date
+ice_icefutures_bgw_sbe_v7_0.delivery_start_date.parse = TvbRange.le_uint64
+
 -- Dissect: Delivery Start Date
 ice_icefutures_bgw_sbe_v7_0.delivery_start_date.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.delivery_start_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = ice_icefutures_bgw_sbe_v7_0.delivery_start_date.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_bgw_sbe_v7_0.fields.delivery_start_date
@@ -2075,6 +2168,9 @@ ice_icefutures_bgw_sbe_v7_0.denominator = {}
 -- Size: Denominator
 ice_icefutures_bgw_sbe_v7_0.denominator.size = 4
 
+-- Parse: Denominator
+ice_icefutures_bgw_sbe_v7_0.denominator.parse = TvbRange.le_int
+
 -- Display: Denominator
 ice_icefutures_bgw_sbe_v7_0.denominator.display = function(value)
   return "Denominator: "..value
@@ -2084,7 +2180,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.denominator.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.denominator.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.denominator.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.denominator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.denominator, range, value, display)
@@ -2097,6 +2193,9 @@ ice_icefutures_bgw_sbe_v7_0.direct_electronic_access = {}
 
 -- Size: Direct Electronic Access
 ice_icefutures_bgw_sbe_v7_0.direct_electronic_access.size = 1
+
+-- Parse: Direct Electronic Access
+ice_icefutures_bgw_sbe_v7_0.direct_electronic_access.parse = TvbRange.uint
 
 -- Display: Direct Electronic Access
 ice_icefutures_bgw_sbe_v7_0.direct_electronic_access.display = function(value)
@@ -2117,7 +2216,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.direct_electronic_access.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.direct_electronic_access.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.direct_electronic_access.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.direct_electronic_access.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.direct_electronic_access, range, value, display)
@@ -2131,6 +2230,9 @@ ice_icefutures_bgw_sbe_v7_0.encoding_type = {}
 -- Size: Encoding Type
 ice_icefutures_bgw_sbe_v7_0.encoding_type.size = 2
 
+-- Parse: Encoding Type
+ice_icefutures_bgw_sbe_v7_0.encoding_type.parse = TvbRange.le_uint
+
 -- Display: Encoding Type
 ice_icefutures_bgw_sbe_v7_0.encoding_type.display = function(value)
   return "Encoding Type: "..value
@@ -2140,7 +2242,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.encoding_type.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.encoding_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.encoding_type.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.encoding_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.encoding_type, range, value, display)
@@ -2153,6 +2255,9 @@ ice_icefutures_bgw_sbe_v7_0.end_date = {}
 
 -- Size: End Date
 ice_icefutures_bgw_sbe_v7_0.end_date.size = 2
+
+-- Parse: End Date
+ice_icefutures_bgw_sbe_v7_0.end_date.parse = TvbRange.le_uint
 
 -- Display: End Date
 ice_icefutures_bgw_sbe_v7_0.end_date.display = function(value)
@@ -2168,7 +2273,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.end_date.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.end_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.end_date.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.end_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.end_date, range, value, display)
@@ -2182,6 +2287,9 @@ ice_icefutures_bgw_sbe_v7_0.end_seq_no = {}
 -- Size: End Seq No
 ice_icefutures_bgw_sbe_v7_0.end_seq_no.size = 4
 
+-- Parse: End Seq No
+ice_icefutures_bgw_sbe_v7_0.end_seq_no.parse = TvbRange.le_uint
+
 -- Display: End Seq No
 ice_icefutures_bgw_sbe_v7_0.end_seq_no.display = function(value)
   return "End Seq No: "..value
@@ -2191,7 +2299,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.end_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.end_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.end_seq_no.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.end_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.end_seq_no, range, value, display)
@@ -2204,6 +2312,9 @@ ice_icefutures_bgw_sbe_v7_0.exchange_code = {}
 
 -- Size: Exchange Code
 ice_icefutures_bgw_sbe_v7_0.exchange_code.size = 4
+
+-- Parse: Exchange Code
+ice_icefutures_bgw_sbe_v7_0.exchange_code.parse = TvbRange.le_int
 
 -- Display: Exchange Code
 ice_icefutures_bgw_sbe_v7_0.exchange_code.display = function(value)
@@ -2219,7 +2330,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.exchange_code.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.exchange_code.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.exchange_code.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.exchange_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.exchange_code, range, value, display)
@@ -2232,6 +2343,9 @@ ice_icefutures_bgw_sbe_v7_0.exchange_silo = {}
 
 -- Size: Exchange Silo
 ice_icefutures_bgw_sbe_v7_0.exchange_silo.size = 1
+
+-- Parse: Exchange Silo
+ice_icefutures_bgw_sbe_v7_0.exchange_silo.parse = TvbRange.uint
 
 -- Display: Exchange Silo
 ice_icefutures_bgw_sbe_v7_0.exchange_silo.labels = {
@@ -2248,7 +2362,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.exchange_silo.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.exchange_silo.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.exchange_silo.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.exchange_silo.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.exchange_silo, range, value, display)
@@ -2262,6 +2376,9 @@ ice_icefutures_bgw_sbe_v7_0.exec_i_d_int_64 = {}
 -- Size: Exec I D int 64
 ice_icefutures_bgw_sbe_v7_0.exec_i_d_int_64.size = 8
 
+-- Parse: Exec I D int 64
+ice_icefutures_bgw_sbe_v7_0.exec_i_d_int_64.parse = TvbRange.le_int64
+
 -- Display: Exec I D int 64
 ice_icefutures_bgw_sbe_v7_0.exec_i_d_int_64.display = function(value)
   return "Exec I D int 64: "..value
@@ -2271,7 +2388,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.exec_i_d_int_64.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.exec_i_d_int_64.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.exec_i_d_int_64.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.exec_i_d_int_64.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.exec_i_d_int_64, range, value, display)
@@ -2339,6 +2456,9 @@ ice_icefutures_bgw_sbe_v7_0.exec_ref_id = {}
 -- Size: Exec Ref Id
 ice_icefutures_bgw_sbe_v7_0.exec_ref_id.size = 8
 
+-- Parse: Exec Ref Id
+ice_icefutures_bgw_sbe_v7_0.exec_ref_id.parse = TvbRange.le_int64
+
 -- Display: Exec Ref Id
 ice_icefutures_bgw_sbe_v7_0.exec_ref_id.display = function(value)
   -- Check if field has value
@@ -2353,7 +2473,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.exec_ref_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.exec_ref_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.exec_ref_id.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.exec_ref_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.exec_ref_id, range, value, display)
@@ -2366,6 +2486,9 @@ ice_icefutures_bgw_sbe_v7_0.exec_restatement_reason = {}
 
 -- Size: Exec Restatement Reason
 ice_icefutures_bgw_sbe_v7_0.exec_restatement_reason.size = 1
+
+-- Parse: Exec Restatement Reason
+ice_icefutures_bgw_sbe_v7_0.exec_restatement_reason.parse = TvbRange.uint
 
 -- Display: Exec Restatement Reason
 ice_icefutures_bgw_sbe_v7_0.exec_restatement_reason.display = function(value)
@@ -2386,7 +2509,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.exec_restatement_reason.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.exec_restatement_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.exec_restatement_reason.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.exec_restatement_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.exec_restatement_reason, range, value, display)
@@ -2464,6 +2587,9 @@ ice_icefutures_bgw_sbe_v7_0.execution_decision = {}
 -- Size: Execution Decision
 ice_icefutures_bgw_sbe_v7_0.execution_decision.size = 8
 
+-- Parse: Execution Decision
+ice_icefutures_bgw_sbe_v7_0.execution_decision.parse = TvbRange.le_int64
+
 -- Display: Execution Decision
 ice_icefutures_bgw_sbe_v7_0.execution_decision.display = function(value)
   -- Check if field has value
@@ -2478,7 +2604,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.execution_decision.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.execution_decision.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.execution_decision.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.execution_decision.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.execution_decision, range, value, display)
@@ -2491,6 +2617,9 @@ ice_icefutures_bgw_sbe_v7_0.expire_date = {}
 
 -- Size: Expire Date
 ice_icefutures_bgw_sbe_v7_0.expire_date.size = 2
+
+-- Parse: Expire Date
+ice_icefutures_bgw_sbe_v7_0.expire_date.parse = TvbRange.le_uint
 
 -- Display: Expire Date
 ice_icefutures_bgw_sbe_v7_0.expire_date.display = function(value)
@@ -2506,7 +2635,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.expire_date.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.expire_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.expire_date.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.expire_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.expire_date, range, value, display)
@@ -2519,6 +2648,9 @@ ice_icefutures_bgw_sbe_v7_0.flex_allowed = {}
 
 -- Size: Flex Allowed
 ice_icefutures_bgw_sbe_v7_0.flex_allowed.size = 1
+
+-- Parse: Flex Allowed
+ice_icefutures_bgw_sbe_v7_0.flex_allowed.parse = TvbRange.uint
 
 -- Display: Flex Allowed
 ice_icefutures_bgw_sbe_v7_0.flex_allowed.display = function(value)
@@ -2539,7 +2671,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.flex_allowed.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.flex_allowed.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.flex_allowed.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.flex_allowed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.flex_allowed, range, value, display)
@@ -2552,6 +2684,9 @@ ice_icefutures_bgw_sbe_v7_0.flex_strike_allowed = {}
 
 -- Size: Flex Strike Allowed
 ice_icefutures_bgw_sbe_v7_0.flex_strike_allowed.size = 1
+
+-- Parse: Flex Strike Allowed
+ice_icefutures_bgw_sbe_v7_0.flex_strike_allowed.parse = TvbRange.uint
 
 -- Display: Flex Strike Allowed
 ice_icefutures_bgw_sbe_v7_0.flex_strike_allowed.display = function(value)
@@ -2572,7 +2707,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.flex_strike_allowed.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.flex_strike_allowed.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.flex_strike_allowed.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.flex_strike_allowed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.flex_strike_allowed, range, value, display)
@@ -2585,6 +2720,9 @@ ice_icefutures_bgw_sbe_v7_0.gap_fill_flag = {}
 
 -- Size: Gap Fill Flag
 ice_icefutures_bgw_sbe_v7_0.gap_fill_flag.size = 1
+
+-- Parse: Gap Fill Flag
+ice_icefutures_bgw_sbe_v7_0.gap_fill_flag.parse = TvbRange.uint
 
 -- Display: Gap Fill Flag
 ice_icefutures_bgw_sbe_v7_0.gap_fill_flag.display = function(value)
@@ -2605,7 +2743,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.gap_fill_flag.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.gap_fill_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.gap_fill_flag.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.gap_fill_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.gap_fill_flag, range, value, display)
@@ -2618,6 +2756,9 @@ ice_icefutures_bgw_sbe_v7_0.give_up_clearing_firm = {}
 
 -- Size: Give Up Clearing Firm
 ice_icefutures_bgw_sbe_v7_0.give_up_clearing_firm.size = 4
+
+-- Parse: Give Up Clearing Firm
+ice_icefutures_bgw_sbe_v7_0.give_up_clearing_firm.parse = TvbRange.le_int
 
 -- Display: Give Up Clearing Firm
 ice_icefutures_bgw_sbe_v7_0.give_up_clearing_firm.display = function(value)
@@ -2633,7 +2774,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.give_up_clearing_firm.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.give_up_clearing_firm.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.give_up_clearing_firm.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.give_up_clearing_firm.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.give_up_clearing_firm, range, value, display)
@@ -2686,6 +2827,9 @@ ice_icefutures_bgw_sbe_v7_0.gt_allowed = {}
 -- Size: Gt Allowed
 ice_icefutures_bgw_sbe_v7_0.gt_allowed.size = 1
 
+-- Parse: Gt Allowed
+ice_icefutures_bgw_sbe_v7_0.gt_allowed.parse = TvbRange.uint
+
 -- Display: Gt Allowed
 ice_icefutures_bgw_sbe_v7_0.gt_allowed.display = function(value)
   if value == 0 then
@@ -2705,7 +2849,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.gt_allowed.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.gt_allowed.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.gt_allowed.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.gt_allowed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.gt_allowed, range, value, display)
@@ -2718,6 +2862,9 @@ ice_icefutures_bgw_sbe_v7_0.heart_beat_interval = {}
 
 -- Size: Heart Beat Interval
 ice_icefutures_bgw_sbe_v7_0.heart_beat_interval.size = 2
+
+-- Parse: Heart Beat Interval
+ice_icefutures_bgw_sbe_v7_0.heart_beat_interval.parse = TvbRange.le_uint
 
 -- Display: Heart Beat Interval
 ice_icefutures_bgw_sbe_v7_0.heart_beat_interval.display = function(value)
@@ -2733,7 +2880,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.heart_beat_interval.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.heart_beat_interval.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.heart_beat_interval.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.heart_beat_interval.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.heart_beat_interval, range, value, display)
@@ -2746,6 +2893,9 @@ ice_icefutures_bgw_sbe_v7_0.hedge_market_id = {}
 
 -- Size: Hedge Market Id
 ice_icefutures_bgw_sbe_v7_0.hedge_market_id.size = 4
+
+-- Parse: Hedge Market Id
+ice_icefutures_bgw_sbe_v7_0.hedge_market_id.parse = TvbRange.le_int
 
 -- Display: Hedge Market Id
 ice_icefutures_bgw_sbe_v7_0.hedge_market_id.display = function(value)
@@ -2761,7 +2911,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.hedge_market_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.hedge_market_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.hedge_market_id.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.hedge_market_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.hedge_market_id, range, value, display)
@@ -2774,6 +2924,9 @@ ice_icefutures_bgw_sbe_v7_0.hedge_only = {}
 
 -- Size: Hedge Only
 ice_icefutures_bgw_sbe_v7_0.hedge_only.size = 1
+
+-- Parse: Hedge Only
+ice_icefutures_bgw_sbe_v7_0.hedge_only.parse = TvbRange.uint
 
 -- Display: Hedge Only
 ice_icefutures_bgw_sbe_v7_0.hedge_only.display = function(value)
@@ -2794,7 +2947,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.hedge_only.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.hedge_only.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.hedge_only.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.hedge_only.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.hedge_only, range, value, display)
@@ -2807,6 +2960,9 @@ ice_icefutures_bgw_sbe_v7_0.hedge_product_id = {}
 
 -- Size: Hedge Product Id
 ice_icefutures_bgw_sbe_v7_0.hedge_product_id.size = 4
+
+-- Parse: Hedge Product Id
+ice_icefutures_bgw_sbe_v7_0.hedge_product_id.parse = TvbRange.le_int
 
 -- Display: Hedge Product Id
 ice_icefutures_bgw_sbe_v7_0.hedge_product_id.display = function(value)
@@ -2822,7 +2978,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.hedge_product_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.hedge_product_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.hedge_product_id.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.hedge_product_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.hedge_product_id, range, value, display)
@@ -2855,6 +3011,9 @@ ice_icefutures_bgw_sbe_v7_0.home_exchange_length = {}
 -- Size: Home Exchange Length
 ice_icefutures_bgw_sbe_v7_0.home_exchange_length.size = 2
 
+-- Parse: Home Exchange Length
+ice_icefutures_bgw_sbe_v7_0.home_exchange_length.parse = TvbRange.le_uint
+
 -- Display: Home Exchange Length
 ice_icefutures_bgw_sbe_v7_0.home_exchange_length.display = function(value)
   return "Home Exchange Length: "..value
@@ -2864,7 +3023,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.home_exchange_length.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.home_exchange_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.home_exchange_length.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.home_exchange_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.home_exchange_length, range, value, display)
@@ -2897,6 +3056,9 @@ ice_icefutures_bgw_sbe_v7_0.hub_alias_length = {}
 -- Size: Hub Alias Length
 ice_icefutures_bgw_sbe_v7_0.hub_alias_length.size = 2
 
+-- Parse: Hub Alias Length
+ice_icefutures_bgw_sbe_v7_0.hub_alias_length.parse = TvbRange.le_uint
+
 -- Display: Hub Alias Length
 ice_icefutures_bgw_sbe_v7_0.hub_alias_length.display = function(value)
   return "Hub Alias Length: "..value
@@ -2906,7 +3068,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.hub_alias_length.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.hub_alias_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.hub_alias_length.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.hub_alias_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.hub_alias_length, range, value, display)
@@ -2920,6 +3082,9 @@ ice_icefutures_bgw_sbe_v7_0.hub_id = {}
 -- Size: Hub Id
 ice_icefutures_bgw_sbe_v7_0.hub_id.size = 4
 
+-- Parse: Hub Id
+ice_icefutures_bgw_sbe_v7_0.hub_id.parse = TvbRange.le_int
+
 -- Display: Hub Id
 ice_icefutures_bgw_sbe_v7_0.hub_id.display = function(value)
   return "Hub Id: "..value
@@ -2929,7 +3094,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.hub_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.hub_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.hub_id.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.hub_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.hub_id, range, value, display)
@@ -2962,6 +3127,9 @@ ice_icefutures_bgw_sbe_v7_0.hub_name_length = {}
 -- Size: Hub Name Length
 ice_icefutures_bgw_sbe_v7_0.hub_name_length.size = 2
 
+-- Parse: Hub Name Length
+ice_icefutures_bgw_sbe_v7_0.hub_name_length.parse = TvbRange.le_uint
+
 -- Display: Hub Name Length
 ice_icefutures_bgw_sbe_v7_0.hub_name_length.display = function(value)
   return "Hub Name Length: "..value
@@ -2971,7 +3139,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.hub_name_length.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.hub_name_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.hub_name_length.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.hub_name_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.hub_name_length, range, value, display)
@@ -3026,6 +3194,9 @@ ice_icefutures_bgw_sbe_v7_0.increment_price = {}
 -- Size: Increment Price
 ice_icefutures_bgw_sbe_v7_0.increment_price.size = 8
 
+-- Parse: Increment Price
+ice_icefutures_bgw_sbe_v7_0.increment_price.parse = TvbRange.le_int64
+
 -- Display: Increment Price
 ice_icefutures_bgw_sbe_v7_0.increment_price.display = function(value)
   return "Increment Price: "..value
@@ -3040,7 +3211,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.increment_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.increment_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = ice_icefutures_bgw_sbe_v7_0.increment_price.parse(range)
   local value = ice_icefutures_bgw_sbe_v7_0.increment_price.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.increment_price.display(value, buffer, offset, packet, parent)
 
@@ -3054,6 +3225,9 @@ ice_icefutures_bgw_sbe_v7_0.increment_qty = {}
 
 -- Size: Increment Qty
 ice_icefutures_bgw_sbe_v7_0.increment_qty.size = 8
+
+-- Parse: Increment Qty
+ice_icefutures_bgw_sbe_v7_0.increment_qty.parse = TvbRange.le_int64
 
 -- Display: Increment Qty
 ice_icefutures_bgw_sbe_v7_0.increment_qty.display = function(value)
@@ -3069,7 +3243,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.increment_qty.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.increment_qty.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = ice_icefutures_bgw_sbe_v7_0.increment_qty.parse(range)
   local value = ice_icefutures_bgw_sbe_v7_0.increment_qty.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.increment_qty.display(value, buffer, offset, packet, parent)
 
@@ -3084,6 +3258,9 @@ ice_icefutures_bgw_sbe_v7_0.initial_margin = {}
 -- Size: Initial Margin
 ice_icefutures_bgw_sbe_v7_0.initial_margin.size = 4
 
+-- Parse: Initial Margin
+ice_icefutures_bgw_sbe_v7_0.initial_margin.parse = TvbRange.le_int
+
 -- Display: Initial Margin
 ice_icefutures_bgw_sbe_v7_0.initial_margin.display = function(value)
   return "Initial Margin: "..value
@@ -3093,7 +3270,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.initial_margin.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.initial_margin.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.initial_margin.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.initial_margin.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.initial_margin, range, value, display)
@@ -3106,6 +3283,9 @@ ice_icefutures_bgw_sbe_v7_0.investment_decision = {}
 
 -- Size: Investment Decision
 ice_icefutures_bgw_sbe_v7_0.investment_decision.size = 8
+
+-- Parse: Investment Decision
+ice_icefutures_bgw_sbe_v7_0.investment_decision.parse = TvbRange.le_int64
 
 -- Display: Investment Decision
 ice_icefutures_bgw_sbe_v7_0.investment_decision.display = function(value)
@@ -3121,7 +3301,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.investment_decision.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.investment_decision.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.investment_decision.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.investment_decision.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.investment_decision, range, value, display)
@@ -3223,6 +3403,9 @@ ice_icefutures_bgw_sbe_v7_0.is_dividend_adjusted = {}
 -- Size: Is Dividend Adjusted
 ice_icefutures_bgw_sbe_v7_0.is_dividend_adjusted.size = 1
 
+-- Parse: Is Dividend Adjusted
+ice_icefutures_bgw_sbe_v7_0.is_dividend_adjusted.parse = TvbRange.uint
+
 -- Display: Is Dividend Adjusted
 ice_icefutures_bgw_sbe_v7_0.is_dividend_adjusted.display = function(value)
   if value == 0 then
@@ -3242,7 +3425,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.is_dividend_adjusted.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.is_dividend_adjusted.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.is_dividend_adjusted.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.is_dividend_adjusted.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.is_dividend_adjusted, range, value, display)
@@ -3255,6 +3438,9 @@ ice_icefutures_bgw_sbe_v7_0.last_par_px = {}
 
 -- Size: Last Par Px
 ice_icefutures_bgw_sbe_v7_0.last_par_px.size = 8
+
+-- Parse: Last Par Px
+ice_icefutures_bgw_sbe_v7_0.last_par_px.parse = TvbRange.le_int64
 
 -- Display: Last Par Px
 ice_icefutures_bgw_sbe_v7_0.last_par_px.display = function(raw, value)
@@ -3280,7 +3466,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.last_par_px.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.last_par_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = ice_icefutures_bgw_sbe_v7_0.last_par_px.parse(range)
   local value = ice_icefutures_bgw_sbe_v7_0.last_par_px.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.last_par_px.display(raw, value, buffer, offset, packet, parent)
 
@@ -3294,6 +3480,9 @@ ice_icefutures_bgw_sbe_v7_0.last_px = {}
 
 -- Size: Last Px
 ice_icefutures_bgw_sbe_v7_0.last_px.size = 8
+
+-- Parse: Last Px
+ice_icefutures_bgw_sbe_v7_0.last_px.parse = TvbRange.le_int64
 
 -- Display: Last Px
 ice_icefutures_bgw_sbe_v7_0.last_px.display = function(raw, value)
@@ -3319,7 +3508,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.last_px.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.last_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = ice_icefutures_bgw_sbe_v7_0.last_px.parse(range)
   local value = ice_icefutures_bgw_sbe_v7_0.last_px.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.last_px.display(raw, value, buffer, offset, packet, parent)
 
@@ -3333,6 +3522,9 @@ ice_icefutures_bgw_sbe_v7_0.last_shares = {}
 
 -- Size: Last Shares
 ice_icefutures_bgw_sbe_v7_0.last_shares.size = 8
+
+-- Parse: Last Shares
+ice_icefutures_bgw_sbe_v7_0.last_shares.parse = TvbRange.le_int64
 
 -- Display: Last Shares
 ice_icefutures_bgw_sbe_v7_0.last_shares.display = function(value)
@@ -3348,7 +3540,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.last_shares.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.last_shares.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = ice_icefutures_bgw_sbe_v7_0.last_shares.parse(range)
   local value = ice_icefutures_bgw_sbe_v7_0.last_shares.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.last_shares.display(value, buffer, offset, packet, parent)
 
@@ -3362,6 +3554,9 @@ ice_icefutures_bgw_sbe_v7_0.leaves_qty = {}
 
 -- Size: Leaves Qty
 ice_icefutures_bgw_sbe_v7_0.leaves_qty.size = 8
+
+-- Parse: Leaves Qty
+ice_icefutures_bgw_sbe_v7_0.leaves_qty.parse = TvbRange.le_int64
 
 -- Display: Leaves Qty
 ice_icefutures_bgw_sbe_v7_0.leaves_qty.display = function(value)
@@ -3377,7 +3572,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.leaves_qty.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.leaves_qty.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = ice_icefutures_bgw_sbe_v7_0.leaves_qty.parse(range)
   local value = ice_icefutures_bgw_sbe_v7_0.leaves_qty.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.leaves_qty.display(value, buffer, offset, packet, parent)
 
@@ -3391,6 +3586,9 @@ ice_icefutures_bgw_sbe_v7_0.leg_deals_suppressed = {}
 
 -- Size: Leg Deals Suppressed
 ice_icefutures_bgw_sbe_v7_0.leg_deals_suppressed.size = 1
+
+-- Parse: Leg Deals Suppressed
+ice_icefutures_bgw_sbe_v7_0.leg_deals_suppressed.parse = TvbRange.uint
 
 -- Display: Leg Deals Suppressed
 ice_icefutures_bgw_sbe_v7_0.leg_deals_suppressed.labels = {
@@ -3406,7 +3604,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.leg_deals_suppressed.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.leg_deals_suppressed.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.leg_deals_suppressed.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.leg_deals_suppressed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.leg_deals_suppressed, range, value, display)
@@ -3464,6 +3662,9 @@ ice_icefutures_bgw_sbe_v7_0.leg_opt_attribute = {}
 -- Size: Leg Opt Attribute
 ice_icefutures_bgw_sbe_v7_0.leg_opt_attribute.size = 4
 
+-- Parse: Leg Opt Attribute
+ice_icefutures_bgw_sbe_v7_0.leg_opt_attribute.parse = TvbRange.le_int
+
 -- Display: Leg Opt Attribute
 ice_icefutures_bgw_sbe_v7_0.leg_opt_attribute.display = function(value)
   -- Check if field has value
@@ -3478,7 +3679,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.leg_opt_attribute.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.leg_opt_attribute.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.leg_opt_attribute.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.leg_opt_attribute.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.leg_opt_attribute, range, value, display)
@@ -3491,6 +3692,9 @@ ice_icefutures_bgw_sbe_v7_0.leg_option_delta = {}
 
 -- Size: Leg Option Delta
 ice_icefutures_bgw_sbe_v7_0.leg_option_delta.size = 4
+
+-- Parse: Leg Option Delta
+ice_icefutures_bgw_sbe_v7_0.leg_option_delta.parse = TvbRange.le_int
 
 -- Display: Leg Option Delta
 ice_icefutures_bgw_sbe_v7_0.leg_option_delta.display = function(value)
@@ -3506,7 +3710,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.leg_option_delta.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.leg_option_delta.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.leg_option_delta.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.leg_option_delta.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.leg_option_delta, range, value, display)
@@ -3519,6 +3723,9 @@ ice_icefutures_bgw_sbe_v7_0.leg_price = {}
 
 -- Size: Leg Price
 ice_icefutures_bgw_sbe_v7_0.leg_price.size = 8
+
+-- Parse: Leg Price
+ice_icefutures_bgw_sbe_v7_0.leg_price.parse = TvbRange.le_int64
 
 -- Display: Leg Price
 ice_icefutures_bgw_sbe_v7_0.leg_price.display = function(raw, value)
@@ -3544,7 +3751,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.leg_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.leg_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = ice_icefutures_bgw_sbe_v7_0.leg_price.parse(range)
   local value = ice_icefutures_bgw_sbe_v7_0.leg_price.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.leg_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -3558,6 +3765,9 @@ ice_icefutures_bgw_sbe_v7_0.leg_qty = {}
 
 -- Size: Leg Qty
 ice_icefutures_bgw_sbe_v7_0.leg_qty.size = 8
+
+-- Parse: Leg Qty
+ice_icefutures_bgw_sbe_v7_0.leg_qty.parse = TvbRange.le_int64
 
 -- Display: Leg Qty
 ice_icefutures_bgw_sbe_v7_0.leg_qty.display = function(raw, value)
@@ -3583,7 +3793,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.leg_qty.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.leg_qty.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = ice_icefutures_bgw_sbe_v7_0.leg_qty.parse(range)
   local value = ice_icefutures_bgw_sbe_v7_0.leg_qty.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.leg_qty.display(raw, value, buffer, offset, packet, parent)
 
@@ -3598,6 +3808,9 @@ ice_icefutures_bgw_sbe_v7_0.leg_ratio_price_denominator = {}
 -- Size: Leg Ratio Price Denominator
 ice_icefutures_bgw_sbe_v7_0.leg_ratio_price_denominator.size = 2
 
+-- Parse: Leg Ratio Price Denominator
+ice_icefutures_bgw_sbe_v7_0.leg_ratio_price_denominator.parse = TvbRange.le_int
+
 -- Display: Leg Ratio Price Denominator
 ice_icefutures_bgw_sbe_v7_0.leg_ratio_price_denominator.display = function(value)
   return "Leg Ratio Price Denominator: "..value
@@ -3607,7 +3820,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.leg_ratio_price_denominator.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.leg_ratio_price_denominator.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.leg_ratio_price_denominator.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.leg_ratio_price_denominator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.leg_ratio_price_denominator, range, value, display)
@@ -3621,6 +3834,9 @@ ice_icefutures_bgw_sbe_v7_0.leg_ratio_price_numerator = {}
 -- Size: Leg Ratio Price Numerator
 ice_icefutures_bgw_sbe_v7_0.leg_ratio_price_numerator.size = 2
 
+-- Parse: Leg Ratio Price Numerator
+ice_icefutures_bgw_sbe_v7_0.leg_ratio_price_numerator.parse = TvbRange.le_int
+
 -- Display: Leg Ratio Price Numerator
 ice_icefutures_bgw_sbe_v7_0.leg_ratio_price_numerator.display = function(value)
   return "Leg Ratio Price Numerator: "..value
@@ -3630,7 +3846,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.leg_ratio_price_numerator.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.leg_ratio_price_numerator.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.leg_ratio_price_numerator.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.leg_ratio_price_numerator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.leg_ratio_price_numerator, range, value, display)
@@ -3644,6 +3860,9 @@ ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_denominator = {}
 -- Size: Leg Ratio Qty Denominator
 ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_denominator.size = 2
 
+-- Parse: Leg Ratio Qty Denominator
+ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_denominator.parse = TvbRange.le_int
+
 -- Display: Leg Ratio Qty Denominator
 ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_denominator.display = function(value)
   return "Leg Ratio Qty Denominator: "..value
@@ -3653,7 +3872,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_denominator.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_denominator.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_denominator.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_denominator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.leg_ratio_qty_denominator, range, value, display)
@@ -3666,6 +3885,9 @@ ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_denominator_optional = {}
 
 -- Size: Leg Ratio Qty Denominator Optional
 ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_denominator_optional.size = 2
+
+-- Parse: Leg Ratio Qty Denominator Optional
+ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_denominator_optional.parse = TvbRange.le_int
 
 -- Display: Leg Ratio Qty Denominator Optional
 ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_denominator_optional.display = function(value)
@@ -3681,7 +3903,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_denominator_optional.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_denominator_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_denominator_optional.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_denominator_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.leg_ratio_qty_denominator_optional, range, value, display)
@@ -3695,6 +3917,9 @@ ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_numerator = {}
 -- Size: Leg Ratio Qty Numerator
 ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_numerator.size = 2
 
+-- Parse: Leg Ratio Qty Numerator
+ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_numerator.parse = TvbRange.le_int
+
 -- Display: Leg Ratio Qty Numerator
 ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_numerator.display = function(value)
   return "Leg Ratio Qty Numerator: "..value
@@ -3704,7 +3929,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_numerator.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_numerator.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_numerator.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_numerator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.leg_ratio_qty_numerator, range, value, display)
@@ -3717,6 +3942,9 @@ ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_numerator_optional = {}
 
 -- Size: Leg Ratio Qty Numerator Optional
 ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_numerator_optional.size = 2
+
+-- Parse: Leg Ratio Qty Numerator Optional
+ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_numerator_optional.parse = TvbRange.le_int
 
 -- Display: Leg Ratio Qty Numerator Optional
 ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_numerator_optional.display = function(value)
@@ -3732,7 +3960,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_numerator_optional.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_numerator_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_numerator_optional.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.leg_ratio_qty_numerator_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.leg_ratio_qty_numerator_optional, range, value, display)
@@ -3790,6 +4018,9 @@ ice_icefutures_bgw_sbe_v7_0.leg_security_id_source = {}
 -- Size: Leg Security Id Source
 ice_icefutures_bgw_sbe_v7_0.leg_security_id_source.size = 1
 
+-- Parse: Leg Security Id Source
+ice_icefutures_bgw_sbe_v7_0.leg_security_id_source.parse = TvbRange.int
+
 -- Display: Leg Security Id Source
 ice_icefutures_bgw_sbe_v7_0.leg_security_id_source.display = function(value)
   -- Check if field has value
@@ -3804,7 +4035,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.leg_security_id_source.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.leg_security_id_source.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_bgw_sbe_v7_0.leg_security_id_source.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.leg_security_id_source.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.leg_security_id_source, range, value, display)
@@ -3817,6 +4048,9 @@ ice_icefutures_bgw_sbe_v7_0.leg_security_sub_type = {}
 
 -- Size: Leg Security Sub Type
 ice_icefutures_bgw_sbe_v7_0.leg_security_sub_type.size = 2
+
+-- Parse: Leg Security Sub Type
+ice_icefutures_bgw_sbe_v7_0.leg_security_sub_type.parse = TvbRange.le_int
 
 -- Display: Leg Security Sub Type
 ice_icefutures_bgw_sbe_v7_0.leg_security_sub_type.display = function(value)
@@ -3832,7 +4066,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.leg_security_sub_type.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.leg_security_sub_type.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.leg_security_sub_type.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.leg_security_sub_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.leg_security_sub_type, range, value, display)
@@ -3845,6 +4079,9 @@ ice_icefutures_bgw_sbe_v7_0.leg_security_type = {}
 
 -- Size: Leg Security Type
 ice_icefutures_bgw_sbe_v7_0.leg_security_type.size = 1
+
+-- Parse: Leg Security Type
+ice_icefutures_bgw_sbe_v7_0.leg_security_type.parse = TvbRange.uint
 
 -- Display: Leg Security Type
 ice_icefutures_bgw_sbe_v7_0.leg_security_type.labels = {
@@ -3862,7 +4099,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.leg_security_type.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.leg_security_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.leg_security_type.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.leg_security_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.leg_security_type, range, value, display)
@@ -3875,6 +4112,9 @@ ice_icefutures_bgw_sbe_v7_0.leg_side = {}
 
 -- Size: Leg Side
 ice_icefutures_bgw_sbe_v7_0.leg_side.size = 1
+
+-- Parse: Leg Side
+ice_icefutures_bgw_sbe_v7_0.leg_side.parse = TvbRange.uint
 
 -- Display: Leg Side
 ice_icefutures_bgw_sbe_v7_0.leg_side.labels = {
@@ -3890,7 +4130,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.leg_side.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.leg_side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.leg_side.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.leg_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.leg_side, range, value, display)
@@ -3904,6 +4144,9 @@ ice_icefutures_bgw_sbe_v7_0.leg_symbol = {}
 -- Size: Leg Symbol
 ice_icefutures_bgw_sbe_v7_0.leg_symbol.size = 4
 
+-- Parse: Leg Symbol
+ice_icefutures_bgw_sbe_v7_0.leg_symbol.parse = TvbRange.le_int
+
 -- Display: Leg Symbol
 ice_icefutures_bgw_sbe_v7_0.leg_symbol.display = function(value)
   return "Leg Symbol: "..value
@@ -3913,7 +4156,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.leg_symbol.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.leg_symbol.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.leg_symbol.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.leg_symbol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.leg_symbol, range, value, display)
@@ -3926,6 +4169,9 @@ ice_icefutures_bgw_sbe_v7_0.leg_symbol_optional = {}
 
 -- Size: Leg Symbol Optional
 ice_icefutures_bgw_sbe_v7_0.leg_symbol_optional.size = 4
+
+-- Parse: Leg Symbol Optional
+ice_icefutures_bgw_sbe_v7_0.leg_symbol_optional.parse = TvbRange.le_int
 
 -- Display: Leg Symbol Optional
 ice_icefutures_bgw_sbe_v7_0.leg_symbol_optional.display = function(value)
@@ -3941,7 +4187,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.leg_symbol_optional.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.leg_symbol_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.leg_symbol_optional.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.leg_symbol_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.leg_symbol_optional, range, value, display)
@@ -3954,6 +4200,9 @@ ice_icefutures_bgw_sbe_v7_0.link_exec_id = {}
 
 -- Size: Link Exec Id
 ice_icefutures_bgw_sbe_v7_0.link_exec_id.size = 8
+
+-- Parse: Link Exec Id
+ice_icefutures_bgw_sbe_v7_0.link_exec_id.parse = TvbRange.le_int64
 
 -- Display: Link Exec Id
 ice_icefutures_bgw_sbe_v7_0.link_exec_id.display = function(value)
@@ -3969,7 +4218,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.link_exec_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.link_exec_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.link_exec_id.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.link_exec_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.link_exec_id, range, value, display)
@@ -3982,6 +4231,9 @@ ice_icefutures_bgw_sbe_v7_0.liquidity_provision = {}
 
 -- Size: Liquidity Provision
 ice_icefutures_bgw_sbe_v7_0.liquidity_provision.size = 1
+
+-- Parse: Liquidity Provision
+ice_icefutures_bgw_sbe_v7_0.liquidity_provision.parse = TvbRange.uint
 
 -- Display: Liquidity Provision
 ice_icefutures_bgw_sbe_v7_0.liquidity_provision.display = function(value)
@@ -4002,7 +4254,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.liquidity_provision.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.liquidity_provision.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.liquidity_provision.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.liquidity_provision.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.liquidity_provision, range, value, display)
@@ -4016,6 +4268,9 @@ ice_icefutures_bgw_sbe_v7_0.list_seq_no = {}
 -- Size: List Seq No
 ice_icefutures_bgw_sbe_v7_0.list_seq_no.size = 4
 
+-- Parse: List Seq No
+ice_icefutures_bgw_sbe_v7_0.list_seq_no.parse = TvbRange.le_int
+
 -- Display: List Seq No
 ice_icefutures_bgw_sbe_v7_0.list_seq_no.display = function(value)
   return "List Seq No: "..value
@@ -4025,7 +4280,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.list_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.list_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.list_seq_no.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.list_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.list_seq_no, range, value, display)
@@ -4039,6 +4294,9 @@ ice_icefutures_bgw_sbe_v7_0.lot_size = {}
 -- Size: Lot Size
 ice_icefutures_bgw_sbe_v7_0.lot_size.size = 4
 
+-- Parse: Lot Size
+ice_icefutures_bgw_sbe_v7_0.lot_size.parse = TvbRange.le_int
+
 -- Display: Lot Size
 ice_icefutures_bgw_sbe_v7_0.lot_size.display = function(value)
   return "Lot Size: "..value
@@ -4048,7 +4306,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.lot_size.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.lot_size.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.lot_size.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.lot_size, range, value, display)
@@ -4061,6 +4319,9 @@ ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier = {}
 
 -- Size: Lot Size Multiplier
 ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier.size = 8
+
+-- Parse: Lot Size Multiplier
+ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier.parse = TvbRange.le_int64
 
 -- Display: Lot Size Multiplier
 ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier.display = function(value)
@@ -4076,7 +4337,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier.parse(range)
   local value = ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier.display(value, buffer, offset, packet, parent)
 
@@ -4090,6 +4351,9 @@ ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier_optional = {}
 
 -- Size: Lot Size Multiplier Optional
 ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier_optional.size = 8
+
+-- Parse: Lot Size Multiplier Optional
+ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier_optional.parse = TvbRange.le_int64
 
 -- Display: Lot Size Multiplier Optional
 ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier_optional.display = function(raw, value)
@@ -4115,7 +4379,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier_optional.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier_optional.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier_optional.parse(range)
   local value = ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier_optional.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.lot_size_multiplier_optional.display(raw, value, buffer, offset, packet, parent)
 
@@ -4129,6 +4393,9 @@ ice_icefutures_bgw_sbe_v7_0.manual_order_indicator = {}
 
 -- Size: Manual Order Indicator
 ice_icefutures_bgw_sbe_v7_0.manual_order_indicator.size = 1
+
+-- Parse: Manual Order Indicator
+ice_icefutures_bgw_sbe_v7_0.manual_order_indicator.parse = TvbRange.uint
 
 -- Display: Manual Order Indicator
 ice_icefutures_bgw_sbe_v7_0.manual_order_indicator.display = function(value)
@@ -4149,7 +4416,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.manual_order_indicator.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.manual_order_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.manual_order_indicator.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.manual_order_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.manual_order_indicator, range, value, display)
@@ -4162,6 +4429,9 @@ ice_icefutures_bgw_sbe_v7_0.market_transparency_type = {}
 
 -- Size: Market Transparency Type
 ice_icefutures_bgw_sbe_v7_0.market_transparency_type.size = 1
+
+-- Parse: Market Transparency Type
+ice_icefutures_bgw_sbe_v7_0.market_transparency_type.parse = TvbRange.uint
 
 -- Display: Market Transparency Type
 ice_icefutures_bgw_sbe_v7_0.market_transparency_type.display = function(value)
@@ -4182,7 +4452,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.market_transparency_type.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.market_transparency_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.market_transparency_type.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.market_transparency_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.market_transparency_type, range, value, display)
@@ -4195,6 +4465,9 @@ ice_icefutures_bgw_sbe_v7_0.market_type_i_d_optional = {}
 
 -- Size: Market Type I D Optional
 ice_icefutures_bgw_sbe_v7_0.market_type_i_d_optional.size = 4
+
+-- Parse: Market Type I D Optional
+ice_icefutures_bgw_sbe_v7_0.market_type_i_d_optional.parse = TvbRange.le_int
 
 -- Display: Market Type I D Optional
 ice_icefutures_bgw_sbe_v7_0.market_type_i_d_optional.display = function(value)
@@ -4210,7 +4483,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.market_type_i_d_optional.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.market_type_i_d_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.market_type_i_d_optional.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.market_type_i_d_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.market_type_i_d_optional, range, value, display)
@@ -4224,6 +4497,9 @@ ice_icefutures_bgw_sbe_v7_0.market_type_id = {}
 -- Size: Market Type Id
 ice_icefutures_bgw_sbe_v7_0.market_type_id.size = 4
 
+-- Parse: Market Type Id
+ice_icefutures_bgw_sbe_v7_0.market_type_id.parse = TvbRange.le_int
+
 -- Display: Market Type Id
 ice_icefutures_bgw_sbe_v7_0.market_type_id.display = function(value)
   return "Market Type Id: "..value
@@ -4233,7 +4509,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.market_type_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.market_type_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.market_type_id.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.market_type_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.market_type_id, range, value, display)
@@ -4246,6 +4522,9 @@ ice_icefutures_bgw_sbe_v7_0.mass_cancel_reject_reason = {}
 
 -- Size: Mass Cancel Reject Reason
 ice_icefutures_bgw_sbe_v7_0.mass_cancel_reject_reason.size = 1
+
+-- Parse: Mass Cancel Reject Reason
+ice_icefutures_bgw_sbe_v7_0.mass_cancel_reject_reason.parse = TvbRange.uint
 
 -- Display: Mass Cancel Reject Reason
 ice_icefutures_bgw_sbe_v7_0.mass_cancel_reject_reason.display = function(value)
@@ -4272,7 +4551,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.mass_cancel_reject_reason.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.mass_cancel_reject_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.mass_cancel_reject_reason.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.mass_cancel_reject_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.mass_cancel_reject_reason, range, value, display)
@@ -4285,6 +4564,9 @@ ice_icefutures_bgw_sbe_v7_0.mass_cancel_request_type = {}
 
 -- Size: Mass Cancel Request Type
 ice_icefutures_bgw_sbe_v7_0.mass_cancel_request_type.size = 1
+
+-- Parse: Mass Cancel Request Type
+ice_icefutures_bgw_sbe_v7_0.mass_cancel_request_type.parse = TvbRange.uint
 
 -- Display: Mass Cancel Request Type
 ice_icefutures_bgw_sbe_v7_0.mass_cancel_request_type.labels = {
@@ -4300,7 +4582,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.mass_cancel_request_type.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.mass_cancel_request_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.mass_cancel_request_type.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.mass_cancel_request_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.mass_cancel_request_type, range, value, display)
@@ -4313,6 +4595,9 @@ ice_icefutures_bgw_sbe_v7_0.mass_cancel_response = {}
 
 -- Size: Mass Cancel Response
 ice_icefutures_bgw_sbe_v7_0.mass_cancel_response.size = 1
+
+-- Parse: Mass Cancel Response
+ice_icefutures_bgw_sbe_v7_0.mass_cancel_response.parse = TvbRange.uint
 
 -- Display: Mass Cancel Response
 ice_icefutures_bgw_sbe_v7_0.mass_cancel_response.labels = {
@@ -4329,7 +4614,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.mass_cancel_response.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.mass_cancel_response.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.mass_cancel_response.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.mass_cancel_response.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.mass_cancel_response, range, value, display)
@@ -4342,6 +4627,9 @@ ice_icefutures_bgw_sbe_v7_0.mass_quotes_allowed = {}
 
 -- Size: Mass Quotes Allowed
 ice_icefutures_bgw_sbe_v7_0.mass_quotes_allowed.size = 1
+
+-- Parse: Mass Quotes Allowed
+ice_icefutures_bgw_sbe_v7_0.mass_quotes_allowed.parse = TvbRange.uint
 
 -- Display: Mass Quotes Allowed
 ice_icefutures_bgw_sbe_v7_0.mass_quotes_allowed.display = function(value)
@@ -4362,7 +4650,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.mass_quotes_allowed.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.mass_quotes_allowed.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.mass_quotes_allowed.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.mass_quotes_allowed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.mass_quotes_allowed, range, value, display)
@@ -4375,6 +4663,9 @@ ice_icefutures_bgw_sbe_v7_0.maturity_date = {}
 
 -- Size: Maturity Date
 ice_icefutures_bgw_sbe_v7_0.maturity_date.size = 2
+
+-- Parse: Maturity Date
+ice_icefutures_bgw_sbe_v7_0.maturity_date.parse = TvbRange.le_uint
 
 -- Display: Maturity Date
 ice_icefutures_bgw_sbe_v7_0.maturity_date.display = function(value)
@@ -4390,7 +4681,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.maturity_date.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.maturity_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.maturity_date.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.maturity_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.maturity_date, range, value, display)
@@ -4403,6 +4694,9 @@ ice_icefutures_bgw_sbe_v7_0.max_price = {}
 
 -- Size: Max Price
 ice_icefutures_bgw_sbe_v7_0.max_price.size = 8
+
+-- Parse: Max Price
+ice_icefutures_bgw_sbe_v7_0.max_price.parse = TvbRange.le_int64
 
 -- Display: Max Price
 ice_icefutures_bgw_sbe_v7_0.max_price.display = function(value)
@@ -4418,7 +4712,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.max_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.max_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = ice_icefutures_bgw_sbe_v7_0.max_price.parse(range)
   local value = ice_icefutures_bgw_sbe_v7_0.max_price.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.max_price.display(value, buffer, offset, packet, parent)
 
@@ -4432,6 +4726,9 @@ ice_icefutures_bgw_sbe_v7_0.max_show = {}
 
 -- Size: Max Show
 ice_icefutures_bgw_sbe_v7_0.max_show.size = 8
+
+-- Parse: Max Show
+ice_icefutures_bgw_sbe_v7_0.max_show.parse = TvbRange.le_int64
 
 -- Display: Max Show
 ice_icefutures_bgw_sbe_v7_0.max_show.display = function(raw, value)
@@ -4457,7 +4754,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.max_show.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.max_show.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = ice_icefutures_bgw_sbe_v7_0.max_show.parse(range)
   local value = ice_icefutures_bgw_sbe_v7_0.max_show.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.max_show.display(raw, value, buffer, offset, packet, parent)
 
@@ -4472,11 +4769,14 @@ ice_icefutures_bgw_sbe_v7_0.me_acceptance_time = {}
 -- Size: Me Acceptance Time
 ice_icefutures_bgw_sbe_v7_0.me_acceptance_time.size = 8
 
+-- Parse: Me Acceptance Time
+ice_icefutures_bgw_sbe_v7_0.me_acceptance_time.parse = TvbRange.le_uint64
+
 -- Dissect: Me Acceptance Time
 ice_icefutures_bgw_sbe_v7_0.me_acceptance_time.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.me_acceptance_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = ice_icefutures_bgw_sbe_v7_0.me_acceptance_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_bgw_sbe_v7_0.fields.me_acceptance_time
@@ -4495,11 +4795,14 @@ ice_icefutures_bgw_sbe_v7_0.me_acceptance_time_optional = {}
 -- Size: Me Acceptance Time Optional
 ice_icefutures_bgw_sbe_v7_0.me_acceptance_time_optional.size = 8
 
+-- Parse: Me Acceptance Time Optional
+ice_icefutures_bgw_sbe_v7_0.me_acceptance_time_optional.parse = TvbRange.le_uint64
+
 -- Dissect: Me Acceptance Time Optional
 ice_icefutures_bgw_sbe_v7_0.me_acceptance_time_optional.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.me_acceptance_time_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = ice_icefutures_bgw_sbe_v7_0.me_acceptance_time_optional.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_bgw_sbe_v7_0.fields.me_acceptance_time_optional
@@ -4569,6 +4872,9 @@ ice_icefutures_bgw_sbe_v7_0.message_length = {}
 -- Size: Message Length
 ice_icefutures_bgw_sbe_v7_0.message_length.size = 2
 
+-- Parse: Message Length
+ice_icefutures_bgw_sbe_v7_0.message_length.parse = TvbRange.le_uint
+
 -- Display: Message Length
 ice_icefutures_bgw_sbe_v7_0.message_length.display = function(value)
   return "Message Length: "..value
@@ -4578,7 +4884,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.message_length.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.message_length.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.message_length, range, value, display)
@@ -4591,6 +4897,9 @@ ice_icefutures_bgw_sbe_v7_0.mifid_id = {}
 
 -- Size: Mifid Id
 ice_icefutures_bgw_sbe_v7_0.mifid_id.size = 8
+
+-- Parse: Mifid Id
+ice_icefutures_bgw_sbe_v7_0.mifid_id.parse = TvbRange.le_int64
 
 -- Display: Mifid Id
 ice_icefutures_bgw_sbe_v7_0.mifid_id.display = function(value)
@@ -4606,7 +4915,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.mifid_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.mifid_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.mifid_id.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.mifid_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.mifid_id, range, value, display)
@@ -4619,6 +4928,9 @@ ice_icefutures_bgw_sbe_v7_0.mifid_regulated_market = {}
 
 -- Size: Mifid Regulated Market
 ice_icefutures_bgw_sbe_v7_0.mifid_regulated_market.size = 1
+
+-- Parse: Mifid Regulated Market
+ice_icefutures_bgw_sbe_v7_0.mifid_regulated_market.parse = TvbRange.uint
 
 -- Display: Mifid Regulated Market
 ice_icefutures_bgw_sbe_v7_0.mifid_regulated_market.labels = {
@@ -4634,7 +4946,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.mifid_regulated_market.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.mifid_regulated_market.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.mifid_regulated_market.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.mifid_regulated_market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.mifid_regulated_market, range, value, display)
@@ -4647,6 +4959,9 @@ ice_icefutures_bgw_sbe_v7_0.mifid_regulated_market_optional = {}
 
 -- Size: Mifid Regulated Market Optional
 ice_icefutures_bgw_sbe_v7_0.mifid_regulated_market_optional.size = 1
+
+-- Parse: Mifid Regulated Market Optional
+ice_icefutures_bgw_sbe_v7_0.mifid_regulated_market_optional.parse = TvbRange.uint
 
 -- Display: Mifid Regulated Market Optional
 ice_icefutures_bgw_sbe_v7_0.mifid_regulated_market_optional.display = function(value)
@@ -4667,7 +4982,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.mifid_regulated_market_optional.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.mifid_regulated_market_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.mifid_regulated_market_optional.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.mifid_regulated_market_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.mifid_regulated_market_optional, range, value, display)
@@ -4680,6 +4995,9 @@ ice_icefutures_bgw_sbe_v7_0.min_price = {}
 
 -- Size: Min Price
 ice_icefutures_bgw_sbe_v7_0.min_price.size = 8
+
+-- Parse: Min Price
+ice_icefutures_bgw_sbe_v7_0.min_price.parse = TvbRange.le_int64
 
 -- Display: Min Price
 ice_icefutures_bgw_sbe_v7_0.min_price.display = function(value)
@@ -4695,7 +5013,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.min_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.min_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = ice_icefutures_bgw_sbe_v7_0.min_price.parse(range)
   local value = ice_icefutures_bgw_sbe_v7_0.min_price.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.min_price.display(value, buffer, offset, packet, parent)
 
@@ -4710,6 +5028,9 @@ ice_icefutures_bgw_sbe_v7_0.new_seq_no = {}
 -- Size: New Seq No
 ice_icefutures_bgw_sbe_v7_0.new_seq_no.size = 4
 
+-- Parse: New Seq No
+ice_icefutures_bgw_sbe_v7_0.new_seq_no.parse = TvbRange.le_uint
+
 -- Display: New Seq No
 ice_icefutures_bgw_sbe_v7_0.new_seq_no.display = function(value)
   return "New Seq No: "..value
@@ -4719,7 +5040,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.new_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.new_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.new_seq_no.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.new_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.new_seq_no, range, value, display)
@@ -4732,6 +5053,9 @@ ice_icefutures_bgw_sbe_v7_0.no_leg_executions = {}
 
 -- Size: No Leg Executions
 ice_icefutures_bgw_sbe_v7_0.no_leg_executions.size = 2
+
+-- Parse: No Leg Executions
+ice_icefutures_bgw_sbe_v7_0.no_leg_executions.parse = TvbRange.le_int
 
 -- Display: No Leg Executions
 ice_icefutures_bgw_sbe_v7_0.no_leg_executions.display = function(value)
@@ -4747,7 +5071,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.no_leg_executions.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.no_leg_executions.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.no_leg_executions.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.no_leg_executions.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.no_leg_executions, range, value, display)
@@ -4761,6 +5085,9 @@ ice_icefutures_bgw_sbe_v7_0.no_rpts = {}
 -- Size: No Rpts
 ice_icefutures_bgw_sbe_v7_0.no_rpts.size = 4
 
+-- Parse: No Rpts
+ice_icefutures_bgw_sbe_v7_0.no_rpts.parse = TvbRange.le_int
+
 -- Display: No Rpts
 ice_icefutures_bgw_sbe_v7_0.no_rpts.display = function(value)
   return "No Rpts: "..value
@@ -4770,7 +5097,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.no_rpts.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.no_rpts.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.no_rpts.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.no_rpts.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.no_rpts, range, value, display)
@@ -4783,6 +5110,9 @@ ice_icefutures_bgw_sbe_v7_0.non_commoditized_market = {}
 
 -- Size: Non Commoditized Market
 ice_icefutures_bgw_sbe_v7_0.non_commoditized_market.size = 1
+
+-- Parse: Non Commoditized Market
+ice_icefutures_bgw_sbe_v7_0.non_commoditized_market.parse = TvbRange.uint
 
 -- Display: Non Commoditized Market
 ice_icefutures_bgw_sbe_v7_0.non_commoditized_market.display = function(value)
@@ -4803,7 +5133,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.non_commoditized_market.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.non_commoditized_market.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.non_commoditized_market.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.non_commoditized_market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.non_commoditized_market, range, value, display)
@@ -4817,6 +5147,9 @@ ice_icefutures_bgw_sbe_v7_0.num_in_group = {}
 -- Size: Num In Group
 ice_icefutures_bgw_sbe_v7_0.num_in_group.size = 2
 
+-- Parse: Num In Group
+ice_icefutures_bgw_sbe_v7_0.num_in_group.parse = TvbRange.le_uint
+
 -- Display: Num In Group
 ice_icefutures_bgw_sbe_v7_0.num_in_group.display = function(value)
   return "Num In Group: "..value
@@ -4826,7 +5159,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.num_in_group.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.num_in_group.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.num_in_group.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.num_in_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.num_in_group, range, value, display)
@@ -4840,6 +5173,9 @@ ice_icefutures_bgw_sbe_v7_0.num_of_cycles = {}
 -- Size: Num Of Cycles
 ice_icefutures_bgw_sbe_v7_0.num_of_cycles.size = 2
 
+-- Parse: Num Of Cycles
+ice_icefutures_bgw_sbe_v7_0.num_of_cycles.parse = TvbRange.le_int
+
 -- Display: Num Of Cycles
 ice_icefutures_bgw_sbe_v7_0.num_of_cycles.display = function(value)
   return "Num Of Cycles: "..value
@@ -4849,7 +5185,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.num_of_cycles.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.num_of_cycles.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.num_of_cycles.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.num_of_cycles.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.num_of_cycles, range, value, display)
@@ -4862,6 +5198,9 @@ ice_icefutures_bgw_sbe_v7_0.num_of_cycles_optional = {}
 
 -- Size: Num Of Cycles Optional
 ice_icefutures_bgw_sbe_v7_0.num_of_cycles_optional.size = 2
+
+-- Parse: Num Of Cycles Optional
+ice_icefutures_bgw_sbe_v7_0.num_of_cycles_optional.parse = TvbRange.le_int
 
 -- Display: Num Of Cycles Optional
 ice_icefutures_bgw_sbe_v7_0.num_of_cycles_optional.display = function(value)
@@ -4877,7 +5216,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.num_of_cycles_optional.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.num_of_cycles_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.num_of_cycles_optional.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.num_of_cycles_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.num_of_cycles_optional, range, value, display)
@@ -4891,6 +5230,9 @@ ice_icefutures_bgw_sbe_v7_0.num_of_decimal_price = {}
 -- Size: Num Of Decimal Price
 ice_icefutures_bgw_sbe_v7_0.num_of_decimal_price.size = 1
 
+-- Parse: Num Of Decimal Price
+ice_icefutures_bgw_sbe_v7_0.num_of_decimal_price.parse = TvbRange.int
+
 -- Display: Num Of Decimal Price
 ice_icefutures_bgw_sbe_v7_0.num_of_decimal_price.display = function(value)
   return "Num Of Decimal Price: "..value
@@ -4900,7 +5242,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.num_of_decimal_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.num_of_decimal_price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_bgw_sbe_v7_0.num_of_decimal_price.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.num_of_decimal_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.num_of_decimal_price, range, value, display)
@@ -4914,6 +5256,9 @@ ice_icefutures_bgw_sbe_v7_0.num_of_decimal_qty = {}
 -- Size: Num Of Decimal Qty
 ice_icefutures_bgw_sbe_v7_0.num_of_decimal_qty.size = 1
 
+-- Parse: Num Of Decimal Qty
+ice_icefutures_bgw_sbe_v7_0.num_of_decimal_qty.parse = TvbRange.int
+
 -- Display: Num Of Decimal Qty
 ice_icefutures_bgw_sbe_v7_0.num_of_decimal_qty.display = function(value)
   return "Num Of Decimal Qty: "..value
@@ -4923,7 +5268,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.num_of_decimal_qty.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.num_of_decimal_qty.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_bgw_sbe_v7_0.num_of_decimal_qty.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.num_of_decimal_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.num_of_decimal_qty, range, value, display)
@@ -4936,6 +5281,9 @@ ice_icefutures_bgw_sbe_v7_0.num_of_decimal_strike_price = {}
 
 -- Size: Num Of Decimal Strike Price
 ice_icefutures_bgw_sbe_v7_0.num_of_decimal_strike_price.size = 1
+
+-- Parse: Num Of Decimal Strike Price
+ice_icefutures_bgw_sbe_v7_0.num_of_decimal_strike_price.parse = TvbRange.int
 
 -- Display: Num Of Decimal Strike Price
 ice_icefutures_bgw_sbe_v7_0.num_of_decimal_strike_price.display = function(value)
@@ -4951,7 +5299,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.num_of_decimal_strike_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.num_of_decimal_strike_price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_bgw_sbe_v7_0.num_of_decimal_strike_price.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.num_of_decimal_strike_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.num_of_decimal_strike_price, range, value, display)
@@ -4964,6 +5312,9 @@ ice_icefutures_bgw_sbe_v7_0.num_of_lots = {}
 
 -- Size: Num Of Lots
 ice_icefutures_bgw_sbe_v7_0.num_of_lots.size = 8
+
+-- Parse: Num Of Lots
+ice_icefutures_bgw_sbe_v7_0.num_of_lots.parse = TvbRange.le_int64
 
 -- Display: Num Of Lots
 ice_icefutures_bgw_sbe_v7_0.num_of_lots.display = function(value)
@@ -4979,7 +5330,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.num_of_lots.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.num_of_lots.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.num_of_lots.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.num_of_lots.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.num_of_lots, range, value, display)
@@ -4992,6 +5343,9 @@ ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price = {}
 
 -- Size: Off Exchange Increment Price
 ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price.size = 8
+
+-- Parse: Off Exchange Increment Price
+ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price.parse = TvbRange.le_int64
 
 -- Display: Off Exchange Increment Price
 ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price.display = function(value)
@@ -5007,7 +5361,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price.parse(range)
   local value = ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price.display(value, buffer, offset, packet, parent)
 
@@ -5021,6 +5375,9 @@ ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price_optional = {}
 
 -- Size: Off Exchange Increment Price Optional
 ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price_optional.size = 8
+
+-- Parse: Off Exchange Increment Price Optional
+ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price_optional.parse = TvbRange.le_int64
 
 -- Display: Off Exchange Increment Price Optional
 ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price_optional.display = function(raw, value)
@@ -5046,7 +5403,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price_optional.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price_optional.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price_optional.parse(range)
   local value = ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price_optional.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_price_optional.display(raw, value, buffer, offset, packet, parent)
 
@@ -5060,6 +5417,9 @@ ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty = {}
 
 -- Size: Off Exchange Increment Qty
 ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty.size = 8
+
+-- Parse: Off Exchange Increment Qty
+ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty.parse = TvbRange.le_int64
 
 -- Display: Off Exchange Increment Qty
 ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty.display = function(value)
@@ -5075,7 +5435,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty.parse(range)
   local value = ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty.display(value, buffer, offset, packet, parent)
 
@@ -5089,6 +5449,9 @@ ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty_optional = {}
 
 -- Size: Off Exchange Increment Qty Optional
 ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty_optional.size = 8
+
+-- Parse: Off Exchange Increment Qty Optional
+ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty_optional.parse = TvbRange.le_int64
 
 -- Display: Off Exchange Increment Qty Optional
 ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty_optional.display = function(raw, value)
@@ -5114,7 +5477,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty_optional.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty_optional.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty_optional.parse(range)
   local value = ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty_optional.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.off_exchange_increment_qty_optional.display(raw, value, buffer, offset, packet, parent)
 
@@ -5128,6 +5491,9 @@ ice_icefutures_bgw_sbe_v7_0.offer_px = {}
 
 -- Size: Offer Px
 ice_icefutures_bgw_sbe_v7_0.offer_px.size = 8
+
+-- Parse: Offer Px
+ice_icefutures_bgw_sbe_v7_0.offer_px.parse = TvbRange.le_int64
 
 -- Display: Offer Px
 ice_icefutures_bgw_sbe_v7_0.offer_px.display = function(value)
@@ -5143,7 +5509,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.offer_px.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.offer_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = ice_icefutures_bgw_sbe_v7_0.offer_px.parse(range)
   local value = ice_icefutures_bgw_sbe_v7_0.offer_px.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.offer_px.display(value, buffer, offset, packet, parent)
 
@@ -5157,6 +5523,9 @@ ice_icefutures_bgw_sbe_v7_0.offer_sz = {}
 
 -- Size: Offer Sz
 ice_icefutures_bgw_sbe_v7_0.offer_sz.size = 8
+
+-- Parse: Offer Sz
+ice_icefutures_bgw_sbe_v7_0.offer_sz.parse = TvbRange.le_int64
 
 -- Display: Offer Sz
 ice_icefutures_bgw_sbe_v7_0.offer_sz.display = function(value)
@@ -5172,7 +5541,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.offer_sz.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.offer_sz.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = ice_icefutures_bgw_sbe_v7_0.offer_sz.parse(range)
   local value = ice_icefutures_bgw_sbe_v7_0.offer_sz.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.offer_sz.display(value, buffer, offset, packet, parent)
 
@@ -5397,6 +5766,9 @@ ice_icefutures_bgw_sbe_v7_0.options_allowed = {}
 -- Size: Options Allowed
 ice_icefutures_bgw_sbe_v7_0.options_allowed.size = 1
 
+-- Parse: Options Allowed
+ice_icefutures_bgw_sbe_v7_0.options_allowed.parse = TvbRange.uint
+
 -- Display: Options Allowed
 ice_icefutures_bgw_sbe_v7_0.options_allowed.display = function(value)
   if value == 0 then
@@ -5416,7 +5788,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.options_allowed.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.options_allowed.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.options_allowed.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.options_allowed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.options_allowed, range, value, display)
@@ -5429,6 +5801,9 @@ ice_icefutures_bgw_sbe_v7_0.ord_type = {}
 
 -- Size: Ord Type
 ice_icefutures_bgw_sbe_v7_0.ord_type.size = 1
+
+-- Parse: Ord Type
+ice_icefutures_bgw_sbe_v7_0.ord_type.parse = TvbRange.uint
 
 -- Display: Ord Type
 ice_icefutures_bgw_sbe_v7_0.ord_type.labels = {
@@ -5446,7 +5821,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.ord_type.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.ord_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.ord_type.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.ord_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.ord_type, range, value, display)
@@ -5459,6 +5834,9 @@ ice_icefutures_bgw_sbe_v7_0.ord_type_optional = {}
 
 -- Size: Ord Type Optional
 ice_icefutures_bgw_sbe_v7_0.ord_type_optional.size = 1
+
+-- Parse: Ord Type Optional
+ice_icefutures_bgw_sbe_v7_0.ord_type_optional.parse = TvbRange.uint
 
 -- Display: Ord Type Optional
 ice_icefutures_bgw_sbe_v7_0.ord_type_optional.display = function(value)
@@ -5485,7 +5863,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.ord_type_optional.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.ord_type_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.ord_type_optional.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.ord_type_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.ord_type_optional, range, value, display)
@@ -5499,6 +5877,9 @@ ice_icefutures_bgw_sbe_v7_0.order_id = {}
 -- Size: Order Id
 ice_icefutures_bgw_sbe_v7_0.order_id.size = 8
 
+-- Parse: Order Id
+ice_icefutures_bgw_sbe_v7_0.order_id.parse = TvbRange.le_int64
+
 -- Display: Order Id
 ice_icefutures_bgw_sbe_v7_0.order_id.display = function(value)
   return "Order Id: "..value
@@ -5508,7 +5889,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.order_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.order_id.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.order_id, range, value, display)
@@ -5521,6 +5902,9 @@ ice_icefutures_bgw_sbe_v7_0.order_qty = {}
 
 -- Size: Order Qty
 ice_icefutures_bgw_sbe_v7_0.order_qty.size = 8
+
+-- Parse: Order Qty
+ice_icefutures_bgw_sbe_v7_0.order_qty.parse = TvbRange.le_int64
 
 -- Display: Order Qty
 ice_icefutures_bgw_sbe_v7_0.order_qty.display = function(value)
@@ -5536,7 +5920,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.order_qty.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.order_qty.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = ice_icefutures_bgw_sbe_v7_0.order_qty.parse(range)
   local value = ice_icefutures_bgw_sbe_v7_0.order_qty.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.order_qty.display(value, buffer, offset, packet, parent)
 
@@ -5550,6 +5934,9 @@ ice_icefutures_bgw_sbe_v7_0.order_qty_optional = {}
 
 -- Size: Order Qty Optional
 ice_icefutures_bgw_sbe_v7_0.order_qty_optional.size = 8
+
+-- Parse: Order Qty Optional
+ice_icefutures_bgw_sbe_v7_0.order_qty_optional.parse = TvbRange.le_int64
 
 -- Display: Order Qty Optional
 ice_icefutures_bgw_sbe_v7_0.order_qty_optional.display = function(raw, value)
@@ -5575,7 +5962,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.order_qty_optional.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.order_qty_optional.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = ice_icefutures_bgw_sbe_v7_0.order_qty_optional.parse(range)
   local value = ice_icefutures_bgw_sbe_v7_0.order_qty_optional.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.order_qty_optional.display(raw, value, buffer, offset, packet, parent)
 
@@ -5589,6 +5976,9 @@ ice_icefutures_bgw_sbe_v7_0.order_state = {}
 
 -- Size: Order State
 ice_icefutures_bgw_sbe_v7_0.order_state.size = 1
+
+-- Parse: Order State
+ice_icefutures_bgw_sbe_v7_0.order_state.parse = TvbRange.uint
 
 -- Display: Order State
 ice_icefutures_bgw_sbe_v7_0.order_state.display = function(value)
@@ -5618,7 +6008,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.order_state.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.order_state.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.order_state.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.order_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.order_state, range, value, display)
@@ -5631,6 +6021,9 @@ ice_icefutures_bgw_sbe_v7_0.order_status = {}
 
 -- Size: Order Status
 ice_icefutures_bgw_sbe_v7_0.order_status.size = 1
+
+-- Parse: Order Status
+ice_icefutures_bgw_sbe_v7_0.order_status.parse = TvbRange.uint
 
 -- Display: Order Status
 ice_icefutures_bgw_sbe_v7_0.order_status.display = function(value)
@@ -5663,7 +6056,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.order_status.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.order_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.order_status.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.order_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.order_status, range, value, display)
@@ -5676,6 +6069,9 @@ ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_i_d_optional = {}
 
 -- Size: Orig Cl Ord I D Optional
 ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_i_d_optional.size = 8
+
+-- Parse: Orig Cl Ord I D Optional
+ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_i_d_optional.parse = TvbRange.le_int64
 
 -- Display: Orig Cl Ord I D Optional
 ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_i_d_optional.display = function(value)
@@ -5691,7 +6087,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_i_d_optional.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_i_d_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_i_d_optional.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_i_d_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.orig_cl_ord_i_d_optional, range, value, display)
@@ -5705,6 +6101,9 @@ ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_id = {}
 -- Size: Orig Cl Ord Id
 ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_id.size = 8
 
+-- Parse: Orig Cl Ord Id
+ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_id.parse = TvbRange.le_int64
+
 -- Display: Orig Cl Ord Id
 ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_id.display = function(value)
   return "Orig Cl Ord Id: "..value
@@ -5714,7 +6113,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_id.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.orig_cl_ord_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.orig_cl_ord_id, range, value, display)
@@ -5728,6 +6127,9 @@ ice_icefutures_bgw_sbe_v7_0.original_creation_timestamp = {}
 -- Size: Original Creation Timestamp
 ice_icefutures_bgw_sbe_v7_0.original_creation_timestamp.size = 8
 
+-- Parse: Original Creation Timestamp
+ice_icefutures_bgw_sbe_v7_0.original_creation_timestamp.parse = TvbRange.le_uint64
+
 -- Display: Original Creation Timestamp
 ice_icefutures_bgw_sbe_v7_0.original_creation_timestamp.display = function(value)
   return "Original Creation Timestamp: "..value
@@ -5737,7 +6139,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.original_creation_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.original_creation_timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = ice_icefutures_bgw_sbe_v7_0.original_creation_timestamp.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.original_creation_timestamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.original_creation_timestamp, range, value, display)
@@ -5751,6 +6153,9 @@ ice_icefutures_bgw_sbe_v7_0.original_system_id = {}
 -- Size: Original System Id
 ice_icefutures_bgw_sbe_v7_0.original_system_id.size = 8
 
+-- Parse: Original System Id
+ice_icefutures_bgw_sbe_v7_0.original_system_id.parse = TvbRange.le_int64
+
 -- Display: Original System Id
 ice_icefutures_bgw_sbe_v7_0.original_system_id.display = function(value)
   return "Original System Id: "..value
@@ -5760,7 +6165,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.original_system_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.original_system_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.original_system_id.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.original_system_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.original_system_id, range, value, display)
@@ -5813,6 +6218,9 @@ ice_icefutures_bgw_sbe_v7_0.override_block_min = {}
 -- Size: Override Block Min
 ice_icefutures_bgw_sbe_v7_0.override_block_min.size = 1
 
+-- Parse: Override Block Min
+ice_icefutures_bgw_sbe_v7_0.override_block_min.parse = TvbRange.uint
+
 -- Display: Override Block Min
 ice_icefutures_bgw_sbe_v7_0.override_block_min.display = function(value)
   if value == 0 then
@@ -5832,7 +6240,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.override_block_min.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.override_block_min.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.override_block_min.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.override_block_min.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.override_block_min, range, value, display)
@@ -5865,6 +6273,9 @@ ice_icefutures_bgw_sbe_v7_0.physical_code_length = {}
 -- Size: Physical Code Length
 ice_icefutures_bgw_sbe_v7_0.physical_code_length.size = 2
 
+-- Parse: Physical Code Length
+ice_icefutures_bgw_sbe_v7_0.physical_code_length.parse = TvbRange.le_uint
+
 -- Display: Physical Code Length
 ice_icefutures_bgw_sbe_v7_0.physical_code_length.display = function(value)
   return "Physical Code Length: "..value
@@ -5874,7 +6285,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.physical_code_length.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.physical_code_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.physical_code_length.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.physical_code_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.physical_code_length, range, value, display)
@@ -5887,6 +6298,9 @@ ice_icefutures_bgw_sbe_v7_0.port = {}
 
 -- Size: Port
 ice_icefutures_bgw_sbe_v7_0.port.size = 2
+
+-- Parse: Port
+ice_icefutures_bgw_sbe_v7_0.port.parse = TvbRange.le_int
 
 -- Display: Port
 ice_icefutures_bgw_sbe_v7_0.port.display = function(value)
@@ -5902,7 +6316,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.port.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.port.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.port.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.port.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.port, range, value, display)
@@ -5967,6 +6381,9 @@ ice_icefutures_bgw_sbe_v7_0.price = {}
 -- Size: Price
 ice_icefutures_bgw_sbe_v7_0.price.size = 8
 
+-- Parse: Price
+ice_icefutures_bgw_sbe_v7_0.price.parse = TvbRange.le_int64
+
 -- Display: Price
 ice_icefutures_bgw_sbe_v7_0.price.display = function(value)
   return "Price: "..value
@@ -5981,7 +6398,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = ice_icefutures_bgw_sbe_v7_0.price.parse(range)
   local value = ice_icefutures_bgw_sbe_v7_0.price.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.price.display(value, buffer, offset, packet, parent)
 
@@ -6015,6 +6432,9 @@ ice_icefutures_bgw_sbe_v7_0.price_denomination_length = {}
 -- Size: Price Denomination Length
 ice_icefutures_bgw_sbe_v7_0.price_denomination_length.size = 2
 
+-- Parse: Price Denomination Length
+ice_icefutures_bgw_sbe_v7_0.price_denomination_length.parse = TvbRange.le_uint
+
 -- Display: Price Denomination Length
 ice_icefutures_bgw_sbe_v7_0.price_denomination_length.display = function(value)
   return "Price Denomination Length: "..value
@@ -6024,7 +6444,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.price_denomination_length.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.price_denomination_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.price_denomination_length.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.price_denomination_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.price_denomination_length, range, value, display)
@@ -6037,6 +6457,9 @@ ice_icefutures_bgw_sbe_v7_0.price_optional = {}
 
 -- Size: Price Optional
 ice_icefutures_bgw_sbe_v7_0.price_optional.size = 8
+
+-- Parse: Price Optional
+ice_icefutures_bgw_sbe_v7_0.price_optional.parse = TvbRange.le_int64
 
 -- Display: Price Optional
 ice_icefutures_bgw_sbe_v7_0.price_optional.display = function(raw, value)
@@ -6062,7 +6485,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.price_optional.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.price_optional.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = ice_icefutures_bgw_sbe_v7_0.price_optional.parse(range)
   local value = ice_icefutures_bgw_sbe_v7_0.price_optional.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.price_optional.display(raw, value, buffer, offset, packet, parent)
 
@@ -6076,6 +6499,9 @@ ice_icefutures_bgw_sbe_v7_0.price_type = {}
 
 -- Size: Price Type
 ice_icefutures_bgw_sbe_v7_0.price_type.size = 1
+
+-- Parse: Price Type
+ice_icefutures_bgw_sbe_v7_0.price_type.parse = TvbRange.uint
 
 -- Display: Price Type
 ice_icefutures_bgw_sbe_v7_0.price_type.display = function(value)
@@ -6108,7 +6534,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.price_type.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.price_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.price_type.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.price_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.price_type, range, value, display)
@@ -6141,6 +6567,9 @@ ice_icefutures_bgw_sbe_v7_0.price_unit_length = {}
 -- Size: Price Unit Length
 ice_icefutures_bgw_sbe_v7_0.price_unit_length.size = 2
 
+-- Parse: Price Unit Length
+ice_icefutures_bgw_sbe_v7_0.price_unit_length.parse = TvbRange.le_uint
+
 -- Display: Price Unit Length
 ice_icefutures_bgw_sbe_v7_0.price_unit_length.display = function(value)
   return "Price Unit Length: "..value
@@ -6150,7 +6579,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.price_unit_length.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.price_unit_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.price_unit_length.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.price_unit_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.price_unit_length, range, value, display)
@@ -6183,6 +6612,9 @@ ice_icefutures_bgw_sbe_v7_0.product_desc_length = {}
 -- Size: Product Desc Length
 ice_icefutures_bgw_sbe_v7_0.product_desc_length.size = 2
 
+-- Parse: Product Desc Length
+ice_icefutures_bgw_sbe_v7_0.product_desc_length.parse = TvbRange.le_uint
+
 -- Display: Product Desc Length
 ice_icefutures_bgw_sbe_v7_0.product_desc_length.display = function(value)
   return "Product Desc Length: "..value
@@ -6192,7 +6624,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.product_desc_length.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.product_desc_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.product_desc_length.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.product_desc_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.product_desc_length, range, value, display)
@@ -6225,6 +6657,9 @@ ice_icefutures_bgw_sbe_v7_0.product_group_length = {}
 -- Size: Product Group Length
 ice_icefutures_bgw_sbe_v7_0.product_group_length.size = 2
 
+-- Parse: Product Group Length
+ice_icefutures_bgw_sbe_v7_0.product_group_length.parse = TvbRange.le_uint
+
 -- Display: Product Group Length
 ice_icefutures_bgw_sbe_v7_0.product_group_length.display = function(value)
   return "Product Group Length: "..value
@@ -6234,7 +6669,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.product_group_length.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.product_group_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.product_group_length.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.product_group_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.product_group_length, range, value, display)
@@ -6247,6 +6682,9 @@ ice_icefutures_bgw_sbe_v7_0.product_i_d_optional = {}
 
 -- Size: Product I D Optional
 ice_icefutures_bgw_sbe_v7_0.product_i_d_optional.size = 4
+
+-- Parse: Product I D Optional
+ice_icefutures_bgw_sbe_v7_0.product_i_d_optional.parse = TvbRange.le_int
 
 -- Display: Product I D Optional
 ice_icefutures_bgw_sbe_v7_0.product_i_d_optional.display = function(value)
@@ -6262,7 +6700,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.product_i_d_optional.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.product_i_d_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.product_i_d_optional.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.product_i_d_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.product_i_d_optional, range, value, display)
@@ -6276,6 +6714,9 @@ ice_icefutures_bgw_sbe_v7_0.product_id = {}
 -- Size: Product Id
 ice_icefutures_bgw_sbe_v7_0.product_id.size = 4
 
+-- Parse: Product Id
+ice_icefutures_bgw_sbe_v7_0.product_id.parse = TvbRange.le_int
+
 -- Display: Product Id
 ice_icefutures_bgw_sbe_v7_0.product_id.display = function(value)
   return "Product Id: "..value
@@ -6285,7 +6726,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.product_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.product_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.product_id.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.product_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.product_id, range, value, display)
@@ -6318,6 +6759,9 @@ ice_icefutures_bgw_sbe_v7_0.product_name_length = {}
 -- Size: Product Name Length
 ice_icefutures_bgw_sbe_v7_0.product_name_length.size = 2
 
+-- Parse: Product Name Length
+ice_icefutures_bgw_sbe_v7_0.product_name_length.parse = TvbRange.le_uint
+
 -- Display: Product Name Length
 ice_icefutures_bgw_sbe_v7_0.product_name_length.display = function(value)
   return "Product Name Length: "..value
@@ -6327,7 +6771,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.product_name_length.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.product_name_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.product_name_length.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.product_name_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.product_name_length, range, value, display)
@@ -6385,6 +6829,9 @@ ice_icefutures_bgw_sbe_v7_0.put_or_call = {}
 -- Size: Put Or Call
 ice_icefutures_bgw_sbe_v7_0.put_or_call.size = 1
 
+-- Parse: Put Or Call
+ice_icefutures_bgw_sbe_v7_0.put_or_call.parse = TvbRange.uint
+
 -- Display: Put Or Call
 ice_icefutures_bgw_sbe_v7_0.put_or_call.display = function(value)
   if value == 0 then
@@ -6404,7 +6851,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.put_or_call.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.put_or_call.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.put_or_call.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.put_or_call.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.put_or_call, range, value, display)
@@ -6417,6 +6864,9 @@ ice_icefutures_bgw_sbe_v7_0.quote_ack_status = {}
 
 -- Size: Quote Ack Status
 ice_icefutures_bgw_sbe_v7_0.quote_ack_status.size = 2
+
+-- Parse: Quote Ack Status
+ice_icefutures_bgw_sbe_v7_0.quote_ack_status.parse = TvbRange.le_uint
 
 -- Display: Quote Ack Status
 ice_icefutures_bgw_sbe_v7_0.quote_ack_status.labels = {
@@ -6435,7 +6885,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.quote_ack_status.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.quote_ack_status.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.quote_ack_status.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.quote_ack_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.quote_ack_status, range, value, display)
@@ -6448,6 +6898,9 @@ ice_icefutures_bgw_sbe_v7_0.quote_cancel_type = {}
 
 -- Size: Quote Cancel Type
 ice_icefutures_bgw_sbe_v7_0.quote_cancel_type.size = 1
+
+-- Parse: Quote Cancel Type
+ice_icefutures_bgw_sbe_v7_0.quote_cancel_type.parse = TvbRange.uint
 
 -- Display: Quote Cancel Type
 ice_icefutures_bgw_sbe_v7_0.quote_cancel_type.labels = {
@@ -6464,7 +6917,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.quote_cancel_type.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.quote_cancel_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.quote_cancel_type.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.quote_cancel_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.quote_cancel_type, range, value, display)
@@ -6477,6 +6930,9 @@ ice_icefutures_bgw_sbe_v7_0.quote_entry_exchange_code = {}
 
 -- Size: Quote Entry Exchange Code
 ice_icefutures_bgw_sbe_v7_0.quote_entry_exchange_code.size = 4
+
+-- Parse: Quote Entry Exchange Code
+ice_icefutures_bgw_sbe_v7_0.quote_entry_exchange_code.parse = TvbRange.le_int
 
 -- Display: Quote Entry Exchange Code
 ice_icefutures_bgw_sbe_v7_0.quote_entry_exchange_code.display = function(value)
@@ -6492,7 +6948,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.quote_entry_exchange_code.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.quote_entry_exchange_code.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.quote_entry_exchange_code.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.quote_entry_exchange_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.quote_entry_exchange_code, range, value, display)
@@ -6506,6 +6962,9 @@ ice_icefutures_bgw_sbe_v7_0.quote_entry_id = {}
 -- Size: Quote Entry Id
 ice_icefutures_bgw_sbe_v7_0.quote_entry_id.size = 4
 
+-- Parse: Quote Entry Id
+ice_icefutures_bgw_sbe_v7_0.quote_entry_id.parse = TvbRange.le_int
+
 -- Display: Quote Entry Id
 ice_icefutures_bgw_sbe_v7_0.quote_entry_id.display = function(value)
   return "Quote Entry Id: "..value
@@ -6515,7 +6974,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.quote_entry_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.quote_entry_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.quote_entry_id.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.quote_entry_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.quote_entry_id, range, value, display)
@@ -6528,6 +6987,9 @@ ice_icefutures_bgw_sbe_v7_0.quote_entry_reject_reason = {}
 
 -- Size: Quote Entry Reject Reason
 ice_icefutures_bgw_sbe_v7_0.quote_entry_reject_reason.size = 1
+
+-- Parse: Quote Entry Reject Reason
+ice_icefutures_bgw_sbe_v7_0.quote_entry_reject_reason.parse = TvbRange.uint
 
 -- Display: Quote Entry Reject Reason
 ice_icefutures_bgw_sbe_v7_0.quote_entry_reject_reason.display = function(value)
@@ -6551,7 +7013,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.quote_entry_reject_reason.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.quote_entry_reject_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.quote_entry_reject_reason.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.quote_entry_reject_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.quote_entry_reject_reason, range, value, display)
@@ -6609,6 +7071,9 @@ ice_icefutures_bgw_sbe_v7_0.quote_id = {}
 -- Size: Quote Id
 ice_icefutures_bgw_sbe_v7_0.quote_id.size = 8
 
+-- Parse: Quote Id
+ice_icefutures_bgw_sbe_v7_0.quote_id.parse = TvbRange.le_int64
+
 -- Display: Quote Id
 ice_icefutures_bgw_sbe_v7_0.quote_id.display = function(value)
   return "Quote Id: "..value
@@ -6618,7 +7083,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.quote_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.quote_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.quote_id.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.quote_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.quote_id, range, value, display)
@@ -6631,6 +7096,9 @@ ice_icefutures_bgw_sbe_v7_0.quote_reject_reason = {}
 
 -- Size: Quote Reject Reason
 ice_icefutures_bgw_sbe_v7_0.quote_reject_reason.size = 1
+
+-- Parse: Quote Reject Reason
+ice_icefutures_bgw_sbe_v7_0.quote_reject_reason.parse = TvbRange.uint
 
 -- Display: Quote Reject Reason
 ice_icefutures_bgw_sbe_v7_0.quote_reject_reason.display = function(value)
@@ -6687,7 +7155,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.quote_reject_reason.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.quote_reject_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.quote_reject_reason.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.quote_reject_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.quote_reject_reason, range, value, display)
@@ -6701,6 +7169,9 @@ ice_icefutures_bgw_sbe_v7_0.quote_set_id = {}
 -- Size: Quote Set Id
 ice_icefutures_bgw_sbe_v7_0.quote_set_id.size = 4
 
+-- Parse: Quote Set Id
+ice_icefutures_bgw_sbe_v7_0.quote_set_id.parse = TvbRange.le_int
+
 -- Display: Quote Set Id
 ice_icefutures_bgw_sbe_v7_0.quote_set_id.display = function(value)
   return "Quote Set Id: "..value
@@ -6710,7 +7181,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.quote_set_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.quote_set_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.quote_set_id.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.quote_set_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.quote_set_id, range, value, display)
@@ -6763,6 +7234,9 @@ ice_icefutures_bgw_sbe_v7_0.ref_sequence_id = {}
 -- Size: Ref Sequence Id
 ice_icefutures_bgw_sbe_v7_0.ref_sequence_id.size = 4
 
+-- Parse: Ref Sequence Id
+ice_icefutures_bgw_sbe_v7_0.ref_sequence_id.parse = TvbRange.le_uint
+
 -- Display: Ref Sequence Id
 ice_icefutures_bgw_sbe_v7_0.ref_sequence_id.display = function(value)
   return "Ref Sequence Id: "..value
@@ -6772,7 +7246,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.ref_sequence_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.ref_sequence_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.ref_sequence_id.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.ref_sequence_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.ref_sequence_id, range, value, display)
@@ -6785,6 +7259,9 @@ ice_icefutures_bgw_sbe_v7_0.ref_sprd_product_id = {}
 
 -- Size: Ref Sprd Product Id
 ice_icefutures_bgw_sbe_v7_0.ref_sprd_product_id.size = 4
+
+-- Parse: Ref Sprd Product Id
+ice_icefutures_bgw_sbe_v7_0.ref_sprd_product_id.parse = TvbRange.le_int
 
 -- Display: Ref Sprd Product Id
 ice_icefutures_bgw_sbe_v7_0.ref_sprd_product_id.display = function(value)
@@ -6800,7 +7277,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.ref_sprd_product_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.ref_sprd_product_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.ref_sprd_product_id.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.ref_sprd_product_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.ref_sprd_product_id, range, value, display)
@@ -6813,6 +7290,9 @@ ice_icefutures_bgw_sbe_v7_0.reject_reason = {}
 
 -- Size: Reject Reason
 ice_icefutures_bgw_sbe_v7_0.reject_reason.size = 1
+
+-- Parse: Reject Reason
+ice_icefutures_bgw_sbe_v7_0.reject_reason.parse = TvbRange.uint
 
 -- Display: Reject Reason
 ice_icefutures_bgw_sbe_v7_0.reject_reason.display = function(value)
@@ -6863,7 +7343,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.reject_reason.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.reject_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.reject_reason.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.reject_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.reject_reason, range, value, display)
@@ -6876,6 +7356,9 @@ ice_icefutures_bgw_sbe_v7_0.reject_response_to = {}
 
 -- Size: Reject Response To
 ice_icefutures_bgw_sbe_v7_0.reject_response_to.size = 1
+
+-- Parse: Reject Response To
+ice_icefutures_bgw_sbe_v7_0.reject_response_to.parse = TvbRange.uint
 
 -- Display: Reject Response To
 ice_icefutures_bgw_sbe_v7_0.reject_response_to.labels = {
@@ -6892,7 +7375,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.reject_response_to.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.reject_response_to.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.reject_response_to.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.reject_response_to.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.reject_response_to, range, value, display)
@@ -6905,6 +7388,9 @@ ice_icefutures_bgw_sbe_v7_0.rfc_status = {}
 
 -- Size: Rfc Status
 ice_icefutures_bgw_sbe_v7_0.rfc_status.size = 1
+
+-- Parse: Rfc Status
+ice_icefutures_bgw_sbe_v7_0.rfc_status.parse = TvbRange.uint
 
 -- Display: Rfc Status
 ice_icefutures_bgw_sbe_v7_0.rfc_status.labels = {
@@ -6923,7 +7409,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.rfc_status.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.rfc_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.rfc_status.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.rfc_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.rfc_status, range, value, display)
@@ -6936,6 +7422,9 @@ ice_icefutures_bgw_sbe_v7_0.rfq_futures_allowed = {}
 
 -- Size: Rfq Futures Allowed
 ice_icefutures_bgw_sbe_v7_0.rfq_futures_allowed.size = 1
+
+-- Parse: Rfq Futures Allowed
+ice_icefutures_bgw_sbe_v7_0.rfq_futures_allowed.parse = TvbRange.uint
 
 -- Display: Rfq Futures Allowed
 ice_icefutures_bgw_sbe_v7_0.rfq_futures_allowed.display = function(value)
@@ -6956,7 +7445,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.rfq_futures_allowed.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.rfq_futures_allowed.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.rfq_futures_allowed.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.rfq_futures_allowed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.rfq_futures_allowed, range, value, display)
@@ -6969,6 +7458,9 @@ ice_icefutures_bgw_sbe_v7_0.rfq_options_allowed = {}
 
 -- Size: Rfq Options Allowed
 ice_icefutures_bgw_sbe_v7_0.rfq_options_allowed.size = 1
+
+-- Parse: Rfq Options Allowed
+ice_icefutures_bgw_sbe_v7_0.rfq_options_allowed.parse = TvbRange.uint
 
 -- Display: Rfq Options Allowed
 ice_icefutures_bgw_sbe_v7_0.rfq_options_allowed.display = function(value)
@@ -6989,7 +7481,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.rfq_options_allowed.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.rfq_options_allowed.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.rfq_options_allowed.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.rfq_options_allowed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.rfq_options_allowed, range, value, display)
@@ -7003,6 +7495,9 @@ ice_icefutures_bgw_sbe_v7_0.rfq_req_id = {}
 -- Size: Rfq Req Id
 ice_icefutures_bgw_sbe_v7_0.rfq_req_id.size = 8
 
+-- Parse: Rfq Req Id
+ice_icefutures_bgw_sbe_v7_0.rfq_req_id.parse = TvbRange.le_int64
+
 -- Display: Rfq Req Id
 ice_icefutures_bgw_sbe_v7_0.rfq_req_id.display = function(value)
   return "Rfq Req Id: "..value
@@ -7012,7 +7507,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.rfq_req_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.rfq_req_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.rfq_req_id.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.rfq_req_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.rfq_req_id, range, value, display)
@@ -7026,6 +7521,9 @@ ice_icefutures_bgw_sbe_v7_0.rfq_system_id = {}
 -- Size: Rfq System Id
 ice_icefutures_bgw_sbe_v7_0.rfq_system_id.size = 8
 
+-- Parse: Rfq System Id
+ice_icefutures_bgw_sbe_v7_0.rfq_system_id.parse = TvbRange.le_int64
+
 -- Display: Rfq System Id
 ice_icefutures_bgw_sbe_v7_0.rfq_system_id.display = function(value)
   return "Rfq System Id: "..value
@@ -7035,7 +7533,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.rfq_system_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.rfq_system_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.rfq_system_id.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.rfq_system_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.rfq_system_id, range, value, display)
@@ -7048,6 +7546,9 @@ ice_icefutures_bgw_sbe_v7_0.risk_protection_reset = {}
 
 -- Size: Risk Protection Reset
 ice_icefutures_bgw_sbe_v7_0.risk_protection_reset.size = 1
+
+-- Parse: Risk Protection Reset
+ice_icefutures_bgw_sbe_v7_0.risk_protection_reset.parse = TvbRange.uint
 
 -- Display: Risk Protection Reset
 ice_icefutures_bgw_sbe_v7_0.risk_protection_reset.display = function(value)
@@ -7068,7 +7569,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.risk_protection_reset.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.risk_protection_reset.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.risk_protection_reset.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.risk_protection_reset.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.risk_protection_reset, range, value, display)
@@ -7081,6 +7582,9 @@ ice_icefutures_bgw_sbe_v7_0.schema_id = {}
 
 -- Size: Schema Id
 ice_icefutures_bgw_sbe_v7_0.schema_id.size = 2
+
+-- Parse: Schema Id
+ice_icefutures_bgw_sbe_v7_0.schema_id.parse = TvbRange.le_uint
 
 -- Display: Schema Id
 ice_icefutures_bgw_sbe_v7_0.schema_id.display = function(value)
@@ -7095,7 +7599,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.schema_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.schema_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.schema_id.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.schema_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.schema_id, range, value, display)
@@ -7108,6 +7612,9 @@ ice_icefutures_bgw_sbe_v7_0.screen_last_trade_date = {}
 
 -- Size: Screen Last Trade Date
 ice_icefutures_bgw_sbe_v7_0.screen_last_trade_date.size = 2
+
+-- Parse: Screen Last Trade Date
+ice_icefutures_bgw_sbe_v7_0.screen_last_trade_date.parse = TvbRange.le_uint
 
 -- Display: Screen Last Trade Date
 ice_icefutures_bgw_sbe_v7_0.screen_last_trade_date.display = function(value)
@@ -7123,7 +7630,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.screen_last_trade_date.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.screen_last_trade_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.screen_last_trade_date.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.screen_last_trade_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.screen_last_trade_date, range, value, display)
@@ -7136,6 +7643,9 @@ ice_icefutures_bgw_sbe_v7_0.screen_tick_value = {}
 
 -- Size: Screen Tick Value
 ice_icefutures_bgw_sbe_v7_0.screen_tick_value.size = 8
+
+-- Parse: Screen Tick Value
+ice_icefutures_bgw_sbe_v7_0.screen_tick_value.parse = TvbRange.le_int64
 
 -- Display: Screen Tick Value
 ice_icefutures_bgw_sbe_v7_0.screen_tick_value.display = function(value)
@@ -7151,7 +7661,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.screen_tick_value.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.screen_tick_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = ice_icefutures_bgw_sbe_v7_0.screen_tick_value.parse(range)
   local value = ice_icefutures_bgw_sbe_v7_0.screen_tick_value.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.screen_tick_value.display(value, buffer, offset, packet, parent)
 
@@ -7165,6 +7675,9 @@ ice_icefutures_bgw_sbe_v7_0.secondary_exec_id = {}
 
 -- Size: Secondary Exec Id
 ice_icefutures_bgw_sbe_v7_0.secondary_exec_id.size = 8
+
+-- Parse: Secondary Exec Id
+ice_icefutures_bgw_sbe_v7_0.secondary_exec_id.parse = TvbRange.le_int64
 
 -- Display: Secondary Exec Id
 ice_icefutures_bgw_sbe_v7_0.secondary_exec_id.display = function(value)
@@ -7180,7 +7693,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.secondary_exec_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.secondary_exec_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.secondary_exec_id.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.secondary_exec_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.secondary_exec_id, range, value, display)
@@ -7301,6 +7814,9 @@ ice_icefutures_bgw_sbe_v7_0.security_desc_length = {}
 -- Size: Security Desc Length
 ice_icefutures_bgw_sbe_v7_0.security_desc_length.size = 2
 
+-- Parse: Security Desc Length
+ice_icefutures_bgw_sbe_v7_0.security_desc_length.parse = TvbRange.le_uint
+
 -- Display: Security Desc Length
 ice_icefutures_bgw_sbe_v7_0.security_desc_length.display = function(value)
   return "Security Desc Length: "..value
@@ -7310,7 +7826,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.security_desc_length.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.security_desc_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.security_desc_length.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.security_desc_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.security_desc_length, range, value, display)
@@ -7343,6 +7859,9 @@ ice_icefutures_bgw_sbe_v7_0.security_exchange_length = {}
 -- Size: Security Exchange Length
 ice_icefutures_bgw_sbe_v7_0.security_exchange_length.size = 2
 
+-- Parse: Security Exchange Length
+ice_icefutures_bgw_sbe_v7_0.security_exchange_length.parse = TvbRange.le_uint
+
 -- Display: Security Exchange Length
 ice_icefutures_bgw_sbe_v7_0.security_exchange_length.display = function(value)
   return "Security Exchange Length: "..value
@@ -7352,7 +7871,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.security_exchange_length.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.security_exchange_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.security_exchange_length.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.security_exchange_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.security_exchange_length, range, value, display)
@@ -7385,6 +7904,9 @@ ice_icefutures_bgw_sbe_v7_0.security_id_length = {}
 -- Size: Security Id Length
 ice_icefutures_bgw_sbe_v7_0.security_id_length.size = 2
 
+-- Parse: Security Id Length
+ice_icefutures_bgw_sbe_v7_0.security_id_length.parse = TvbRange.le_uint
+
 -- Display: Security Id Length
 ice_icefutures_bgw_sbe_v7_0.security_id_length.display = function(value)
   return "Security Id Length: "..value
@@ -7394,7 +7916,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.security_id_length.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.security_id_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.security_id_length.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.security_id_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.security_id_length, range, value, display)
@@ -7408,6 +7930,9 @@ ice_icefutures_bgw_sbe_v7_0.security_req_id = {}
 -- Size: Security Req Id
 ice_icefutures_bgw_sbe_v7_0.security_req_id.size = 4
 
+-- Parse: Security Req Id
+ice_icefutures_bgw_sbe_v7_0.security_req_id.parse = TvbRange.le_int
+
 -- Display: Security Req Id
 ice_icefutures_bgw_sbe_v7_0.security_req_id.display = function(value)
   return "Security Req Id: "..value
@@ -7417,7 +7942,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.security_req_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.security_req_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.security_req_id.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.security_req_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.security_req_id, range, value, display)
@@ -7430,6 +7955,9 @@ ice_icefutures_bgw_sbe_v7_0.security_request_type = {}
 
 -- Size: Security Request Type
 ice_icefutures_bgw_sbe_v7_0.security_request_type.size = 1
+
+-- Parse: Security Request Type
+ice_icefutures_bgw_sbe_v7_0.security_request_type.parse = TvbRange.uint
 
 -- Display: Security Request Type
 ice_icefutures_bgw_sbe_v7_0.security_request_type.labels = {
@@ -7450,7 +7978,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.security_request_type.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.security_request_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.security_request_type.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.security_request_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.security_request_type, range, value, display)
@@ -7464,6 +7992,9 @@ ice_icefutures_bgw_sbe_v7_0.security_response_id = {}
 -- Size: Security Response Id
 ice_icefutures_bgw_sbe_v7_0.security_response_id.size = 4
 
+-- Parse: Security Response Id
+ice_icefutures_bgw_sbe_v7_0.security_response_id.parse = TvbRange.le_int
+
 -- Display: Security Response Id
 ice_icefutures_bgw_sbe_v7_0.security_response_id.display = function(value)
   return "Security Response Id: "..value
@@ -7473,7 +8004,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.security_response_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.security_response_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.security_response_id.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.security_response_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.security_response_id, range, value, display)
@@ -7486,6 +8017,9 @@ ice_icefutures_bgw_sbe_v7_0.security_response_type = {}
 
 -- Size: Security Response Type
 ice_icefutures_bgw_sbe_v7_0.security_response_type.size = 1
+
+-- Parse: Security Response Type
+ice_icefutures_bgw_sbe_v7_0.security_response_type.parse = TvbRange.uint
 
 -- Display: Security Response Type
 ice_icefutures_bgw_sbe_v7_0.security_response_type.labels = {
@@ -7503,7 +8037,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.security_response_type.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.security_response_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.security_response_type.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.security_response_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.security_response_type, range, value, display)
@@ -7517,6 +8051,9 @@ ice_icefutures_bgw_sbe_v7_0.security_sub_type = {}
 -- Size: Security Sub Type
 ice_icefutures_bgw_sbe_v7_0.security_sub_type.size = 2
 
+-- Parse: Security Sub Type
+ice_icefutures_bgw_sbe_v7_0.security_sub_type.parse = TvbRange.le_int
+
 -- Display: Security Sub Type
 ice_icefutures_bgw_sbe_v7_0.security_sub_type.display = function(value)
   return "Security Sub Type: "..value
@@ -7526,7 +8063,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.security_sub_type.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.security_sub_type.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.security_sub_type.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.security_sub_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.security_sub_type, range, value, display)
@@ -7539,6 +8076,9 @@ ice_icefutures_bgw_sbe_v7_0.security_sub_type_optional = {}
 
 -- Size: Security Sub Type Optional
 ice_icefutures_bgw_sbe_v7_0.security_sub_type_optional.size = 2
+
+-- Parse: Security Sub Type Optional
+ice_icefutures_bgw_sbe_v7_0.security_sub_type_optional.parse = TvbRange.le_int
 
 -- Display: Security Sub Type Optional
 ice_icefutures_bgw_sbe_v7_0.security_sub_type_optional.display = function(value)
@@ -7554,7 +8094,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.security_sub_type_optional.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.security_sub_type_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.security_sub_type_optional.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.security_sub_type_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.security_sub_type_optional, range, value, display)
@@ -7567,6 +8107,9 @@ ice_icefutures_bgw_sbe_v7_0.security_trading_status = {}
 
 -- Size: Security Trading Status
 ice_icefutures_bgw_sbe_v7_0.security_trading_status.size = 1
+
+-- Parse: Security Trading Status
+ice_icefutures_bgw_sbe_v7_0.security_trading_status.parse = TvbRange.uint
 
 -- Display: Security Trading Status
 ice_icefutures_bgw_sbe_v7_0.security_trading_status.labels = {
@@ -7588,7 +8131,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.security_trading_status.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.security_trading_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.security_trading_status.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.security_trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.security_trading_status, range, value, display)
@@ -7601,6 +8144,9 @@ ice_icefutures_bgw_sbe_v7_0.security_type = {}
 
 -- Size: Security Type
 ice_icefutures_bgw_sbe_v7_0.security_type.size = 1
+
+-- Parse: Security Type
+ice_icefutures_bgw_sbe_v7_0.security_type.parse = TvbRange.uint
 
 -- Display: Security Type
 ice_icefutures_bgw_sbe_v7_0.security_type.labels = {
@@ -7618,7 +8164,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.security_type.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.security_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.security_type.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.security_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.security_type, range, value, display)
@@ -7631,6 +8177,9 @@ ice_icefutures_bgw_sbe_v7_0.security_type_optional = {}
 
 -- Size: Security Type Optional
 ice_icefutures_bgw_sbe_v7_0.security_type_optional.size = 1
+
+-- Parse: Security Type Optional
+ice_icefutures_bgw_sbe_v7_0.security_type_optional.parse = TvbRange.uint
 
 -- Display: Security Type Optional
 ice_icefutures_bgw_sbe_v7_0.security_type_optional.display = function(value)
@@ -7657,7 +8206,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.security_type_optional.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.security_type_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.security_type_optional.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.security_type_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.security_type_optional, range, value, display)
@@ -7670,6 +8219,9 @@ ice_icefutures_bgw_sbe_v7_0.self_block_allowed = {}
 
 -- Size: Self Block Allowed
 ice_icefutures_bgw_sbe_v7_0.self_block_allowed.size = 1
+
+-- Parse: Self Block Allowed
+ice_icefutures_bgw_sbe_v7_0.self_block_allowed.parse = TvbRange.uint
 
 -- Display: Self Block Allowed
 ice_icefutures_bgw_sbe_v7_0.self_block_allowed.display = function(value)
@@ -7690,7 +8242,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.self_block_allowed.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.self_block_allowed.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.self_block_allowed.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.self_block_allowed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.self_block_allowed, range, value, display)
@@ -7703,6 +8255,9 @@ ice_icefutures_bgw_sbe_v7_0.self_match_prevention_id = {}
 
 -- Size: Self Match Prevention Id
 ice_icefutures_bgw_sbe_v7_0.self_match_prevention_id.size = 8
+
+-- Parse: Self Match Prevention Id
+ice_icefutures_bgw_sbe_v7_0.self_match_prevention_id.parse = TvbRange.le_int64
 
 -- Display: Self Match Prevention Id
 ice_icefutures_bgw_sbe_v7_0.self_match_prevention_id.display = function(value)
@@ -7718,7 +8273,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.self_match_prevention_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.self_match_prevention_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.self_match_prevention_id.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.self_match_prevention_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.self_match_prevention_id, range, value, display)
@@ -7786,11 +8341,14 @@ ice_icefutures_bgw_sbe_v7_0.send_time = {}
 -- Size: Send Time
 ice_icefutures_bgw_sbe_v7_0.send_time.size = 8
 
+-- Parse: Send Time
+ice_icefutures_bgw_sbe_v7_0.send_time.parse = TvbRange.le_uint64
+
 -- Dissect: Send Time
 ice_icefutures_bgw_sbe_v7_0.send_time.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.send_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = ice_icefutures_bgw_sbe_v7_0.send_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_bgw_sbe_v7_0.fields.send_time
@@ -7809,6 +8367,9 @@ ice_icefutures_bgw_sbe_v7_0.sequence_id = {}
 -- Size: Sequence Id
 ice_icefutures_bgw_sbe_v7_0.sequence_id.size = 4
 
+-- Parse: Sequence Id
+ice_icefutures_bgw_sbe_v7_0.sequence_id.parse = TvbRange.le_uint
+
 -- Display: Sequence Id
 ice_icefutures_bgw_sbe_v7_0.sequence_id.display = function(value)
   return "Sequence Id: "..value
@@ -7818,7 +8379,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.sequence_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.sequence_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.sequence_id.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.sequence_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.sequence_id, range, value, display)
@@ -7875,6 +8436,9 @@ ice_icefutures_bgw_sbe_v7_0.severity_level = {}
 -- Size: Severity Level
 ice_icefutures_bgw_sbe_v7_0.severity_level.size = 1
 
+-- Parse: Severity Level
+ice_icefutures_bgw_sbe_v7_0.severity_level.parse = TvbRange.uint
+
 -- Display: Severity Level
 ice_icefutures_bgw_sbe_v7_0.severity_level.display = function(value)
   if value == 1 then
@@ -7900,7 +8464,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.severity_level.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.severity_level.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.severity_level.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.severity_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.severity_level, range, value, display)
@@ -7913,6 +8477,9 @@ ice_icefutures_bgw_sbe_v7_0.side = {}
 
 -- Size: Side
 ice_icefutures_bgw_sbe_v7_0.side.size = 1
+
+-- Parse: Side
+ice_icefutures_bgw_sbe_v7_0.side.parse = TvbRange.uint
 
 -- Display: Side
 ice_icefutures_bgw_sbe_v7_0.side.labels = {
@@ -7928,7 +8495,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.side.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.side.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.side, range, value, display)
@@ -7941,6 +8508,9 @@ ice_icefutures_bgw_sbe_v7_0.side_optional = {}
 
 -- Size: Side Optional
 ice_icefutures_bgw_sbe_v7_0.side_optional.size = 1
+
+-- Parse: Side Optional
+ice_icefutures_bgw_sbe_v7_0.side_optional.parse = TvbRange.uint
 
 -- Display: Side Optional
 ice_icefutures_bgw_sbe_v7_0.side_optional.display = function(value)
@@ -7961,7 +8531,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.side_optional.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.side_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.side_optional.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.side_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.side_optional, range, value, display)
@@ -7974,6 +8544,9 @@ ice_icefutures_bgw_sbe_v7_0.start_date = {}
 
 -- Size: Start Date
 ice_icefutures_bgw_sbe_v7_0.start_date.size = 2
+
+-- Parse: Start Date
+ice_icefutures_bgw_sbe_v7_0.start_date.parse = TvbRange.le_uint
 
 -- Display: Start Date
 ice_icefutures_bgw_sbe_v7_0.start_date.display = function(value)
@@ -7989,7 +8562,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.start_date.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.start_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.start_date.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.start_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.start_date, range, value, display)
@@ -8002,6 +8575,9 @@ ice_icefutures_bgw_sbe_v7_0.status = {}
 
 -- Size: Status
 ice_icefutures_bgw_sbe_v7_0.status.size = 1
+
+-- Parse: Status
+ice_icefutures_bgw_sbe_v7_0.status.parse = TvbRange.uint
 
 -- Display: Status
 ice_icefutures_bgw_sbe_v7_0.status.labels = {
@@ -8018,7 +8594,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.status.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.status.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.status, range, value, display)
@@ -8031,6 +8607,9 @@ ice_icefutures_bgw_sbe_v7_0.stop_px = {}
 
 -- Size: Stop Px
 ice_icefutures_bgw_sbe_v7_0.stop_px.size = 8
+
+-- Parse: Stop Px
+ice_icefutures_bgw_sbe_v7_0.stop_px.parse = TvbRange.le_int64
 
 -- Display: Stop Px
 ice_icefutures_bgw_sbe_v7_0.stop_px.display = function(raw, value)
@@ -8056,7 +8635,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.stop_px.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.stop_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = ice_icefutures_bgw_sbe_v7_0.stop_px.parse(range)
   local value = ice_icefutures_bgw_sbe_v7_0.stop_px.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.stop_px.display(raw, value, buffer, offset, packet, parent)
 
@@ -8070,6 +8649,9 @@ ice_icefutures_bgw_sbe_v7_0.stops_allowed = {}
 
 -- Size: Stops Allowed
 ice_icefutures_bgw_sbe_v7_0.stops_allowed.size = 1
+
+-- Parse: Stops Allowed
+ice_icefutures_bgw_sbe_v7_0.stops_allowed.parse = TvbRange.uint
 
 -- Display: Stops Allowed
 ice_icefutures_bgw_sbe_v7_0.stops_allowed.display = function(value)
@@ -8090,7 +8672,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.stops_allowed.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.stops_allowed.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.stops_allowed.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.stops_allowed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.stops_allowed, range, value, display)
@@ -8123,6 +8705,9 @@ ice_icefutures_bgw_sbe_v7_0.strategy_security_id_length = {}
 -- Size: Strategy Security Id Length
 ice_icefutures_bgw_sbe_v7_0.strategy_security_id_length.size = 2
 
+-- Parse: Strategy Security Id Length
+ice_icefutures_bgw_sbe_v7_0.strategy_security_id_length.parse = TvbRange.le_uint
+
 -- Display: Strategy Security Id Length
 ice_icefutures_bgw_sbe_v7_0.strategy_security_id_length.display = function(value)
   return "Strategy Security Id Length: "..value
@@ -8132,7 +8717,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.strategy_security_id_length.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.strategy_security_id_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.strategy_security_id_length.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.strategy_security_id_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.strategy_security_id_length, range, value, display)
@@ -8145,6 +8730,9 @@ ice_icefutures_bgw_sbe_v7_0.strike_exercise_style = {}
 
 -- Size: Strike Exercise Style
 ice_icefutures_bgw_sbe_v7_0.strike_exercise_style.size = 1
+
+-- Parse: Strike Exercise Style
+ice_icefutures_bgw_sbe_v7_0.strike_exercise_style.parse = TvbRange.uint
 
 -- Display: Strike Exercise Style
 ice_icefutures_bgw_sbe_v7_0.strike_exercise_style.display = function(value)
@@ -8168,7 +8756,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.strike_exercise_style.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.strike_exercise_style.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.strike_exercise_style.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.strike_exercise_style.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.strike_exercise_style, range, value, display)
@@ -8181,6 +8769,9 @@ ice_icefutures_bgw_sbe_v7_0.strike_price = {}
 
 -- Size: Strike Price
 ice_icefutures_bgw_sbe_v7_0.strike_price.size = 8
+
+-- Parse: Strike Price
+ice_icefutures_bgw_sbe_v7_0.strike_price.parse = TvbRange.le_int64
 
 -- Display: Strike Price
 ice_icefutures_bgw_sbe_v7_0.strike_price.display = function(raw, value)
@@ -8206,7 +8797,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = ice_icefutures_bgw_sbe_v7_0.strike_price.parse(range)
   local value = ice_icefutures_bgw_sbe_v7_0.strike_price.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.strike_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -8221,6 +8812,9 @@ ice_icefutures_bgw_sbe_v7_0.strip_id = {}
 -- Size: Strip Id
 ice_icefutures_bgw_sbe_v7_0.strip_id.size = 4
 
+-- Parse: Strip Id
+ice_icefutures_bgw_sbe_v7_0.strip_id.parse = TvbRange.le_int
+
 -- Display: Strip Id
 ice_icefutures_bgw_sbe_v7_0.strip_id.display = function(value)
   return "Strip Id: "..value
@@ -8230,7 +8824,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.strip_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.strip_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.strip_id.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.strip_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.strip_id, range, value, display)
@@ -8263,6 +8857,9 @@ ice_icefutures_bgw_sbe_v7_0.strip_name_length = {}
 -- Size: Strip Name Length
 ice_icefutures_bgw_sbe_v7_0.strip_name_length.size = 2
 
+-- Parse: Strip Name Length
+ice_icefutures_bgw_sbe_v7_0.strip_name_length.parse = TvbRange.le_uint
+
 -- Display: Strip Name Length
 ice_icefutures_bgw_sbe_v7_0.strip_name_length.display = function(value)
   return "Strip Name Length: "..value
@@ -8272,7 +8869,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.strip_name_length.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.strip_name_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.strip_name_length.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.strip_name_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.strip_name_length, range, value, display)
@@ -8286,6 +8883,9 @@ ice_icefutures_bgw_sbe_v7_0.strip_type = {}
 -- Size: Strip Type
 ice_icefutures_bgw_sbe_v7_0.strip_type.size = 2
 
+-- Parse: Strip Type
+ice_icefutures_bgw_sbe_v7_0.strip_type.parse = TvbRange.le_int
+
 -- Display: Strip Type
 ice_icefutures_bgw_sbe_v7_0.strip_type.display = function(value)
   return "Strip Type: "..value
@@ -8295,7 +8895,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.strip_type.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.strip_type.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.strip_type.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.strip_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.strip_type, range, value, display)
@@ -8308,6 +8908,9 @@ ice_icefutures_bgw_sbe_v7_0.success = {}
 
 -- Size: Success
 ice_icefutures_bgw_sbe_v7_0.success.size = 1
+
+-- Parse: Success
+ice_icefutures_bgw_sbe_v7_0.success.parse = TvbRange.uint
 
 -- Display: Success
 ice_icefutures_bgw_sbe_v7_0.success.display = function(value)
@@ -8328,7 +8931,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.success.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.success.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.success.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.success.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.success, range, value, display)
@@ -8381,6 +8984,9 @@ ice_icefutures_bgw_sbe_v7_0.symbol = {}
 -- Size: Symbol
 ice_icefutures_bgw_sbe_v7_0.symbol.size = 4
 
+-- Parse: Symbol
+ice_icefutures_bgw_sbe_v7_0.symbol.parse = TvbRange.le_int
+
 -- Display: Symbol
 ice_icefutures_bgw_sbe_v7_0.symbol.display = function(value)
   return "Symbol: "..value
@@ -8390,7 +8996,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.symbol.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.symbol.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.symbol.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.symbol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.symbol, range, value, display)
@@ -8403,6 +9009,9 @@ ice_icefutures_bgw_sbe_v7_0.symbol_optional = {}
 
 -- Size: Symbol Optional
 ice_icefutures_bgw_sbe_v7_0.symbol_optional.size = 4
+
+-- Parse: Symbol Optional
+ice_icefutures_bgw_sbe_v7_0.symbol_optional.parse = TvbRange.le_int
 
 -- Display: Symbol Optional
 ice_icefutures_bgw_sbe_v7_0.symbol_optional.display = function(value)
@@ -8418,7 +9027,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.symbol_optional.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.symbol_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.symbol_optional.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.symbol_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.symbol_optional, range, value, display)
@@ -8432,6 +9041,9 @@ ice_icefutures_bgw_sbe_v7_0.system_id = {}
 -- Size: System Id
 ice_icefutures_bgw_sbe_v7_0.system_id.size = 8
 
+-- Parse: System Id
+ice_icefutures_bgw_sbe_v7_0.system_id.parse = TvbRange.le_int64
+
 -- Display: System Id
 ice_icefutures_bgw_sbe_v7_0.system_id.display = function(value)
   return "System Id: "..value
@@ -8441,7 +9053,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.system_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.system_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = ice_icefutures_bgw_sbe_v7_0.system_id.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.system_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.system_id, range, value, display)
@@ -8455,6 +9067,9 @@ ice_icefutures_bgw_sbe_v7_0.system_sequence_id = {}
 -- Size: System Sequence Id
 ice_icefutures_bgw_sbe_v7_0.system_sequence_id.size = 4
 
+-- Parse: System Sequence Id
+ice_icefutures_bgw_sbe_v7_0.system_sequence_id.parse = TvbRange.le_int
+
 -- Display: System Sequence Id
 ice_icefutures_bgw_sbe_v7_0.system_sequence_id.display = function(value)
   return "System Sequence Id: "..value
@@ -8464,7 +9079,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.system_sequence_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.system_sequence_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.system_sequence_id.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.system_sequence_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.system_sequence_id, range, value, display)
@@ -8477,6 +9092,9 @@ ice_icefutures_bgw_sbe_v7_0.template_id = {}
 
 -- Size: Template Id
 ice_icefutures_bgw_sbe_v7_0.template_id.size = 2
+
+-- Parse: Template Id
+ice_icefutures_bgw_sbe_v7_0.template_id.parse = TvbRange.le_uint
 
 -- Display: Template Id
 ice_icefutures_bgw_sbe_v7_0.template_id.labels = {
@@ -8532,7 +9150,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.template_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.template_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.template_id.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.template_id, range, value, display)
@@ -8545,6 +9163,9 @@ ice_icefutures_bgw_sbe_v7_0.test_market_indicator = {}
 
 -- Size: Test Market Indicator
 ice_icefutures_bgw_sbe_v7_0.test_market_indicator.size = 1
+
+-- Parse: Test Market Indicator
+ice_icefutures_bgw_sbe_v7_0.test_market_indicator.parse = TvbRange.uint
 
 -- Display: Test Market Indicator
 ice_icefutures_bgw_sbe_v7_0.test_market_indicator.labels = {
@@ -8560,7 +9181,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.test_market_indicator.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.test_market_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.test_market_indicator.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.test_market_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.test_market_indicator, range, value, display)
@@ -8573,6 +9194,9 @@ ice_icefutures_bgw_sbe_v7_0.test_market_indicator_optional = {}
 
 -- Size: Test Market Indicator Optional
 ice_icefutures_bgw_sbe_v7_0.test_market_indicator_optional.size = 1
+
+-- Parse: Test Market Indicator Optional
+ice_icefutures_bgw_sbe_v7_0.test_market_indicator_optional.parse = TvbRange.uint
 
 -- Display: Test Market Indicator Optional
 ice_icefutures_bgw_sbe_v7_0.test_market_indicator_optional.display = function(value)
@@ -8593,7 +9217,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.test_market_indicator_optional.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.test_market_indicator_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.test_market_indicator_optional.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.test_market_indicator_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.test_market_indicator_optional, range, value, display)
@@ -8670,6 +9294,9 @@ ice_icefutures_bgw_sbe_v7_0.text_length = {}
 -- Size: Text Length
 ice_icefutures_bgw_sbe_v7_0.text_length.size = 2
 
+-- Parse: Text Length
+ice_icefutures_bgw_sbe_v7_0.text_length.parse = TvbRange.le_uint
+
 -- Display: Text Length
 ice_icefutures_bgw_sbe_v7_0.text_length.display = function(value)
   return "Text Length: "..value
@@ -8679,7 +9306,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.text_length.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.text_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.text_length.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.text_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.text_length, range, value, display)
@@ -8692,6 +9319,9 @@ ice_icefutures_bgw_sbe_v7_0.tick_value = {}
 
 -- Size: Tick Value
 ice_icefutures_bgw_sbe_v7_0.tick_value.size = 8
+
+-- Parse: Tick Value
+ice_icefutures_bgw_sbe_v7_0.tick_value.parse = TvbRange.le_int64
 
 -- Display: Tick Value
 ice_icefutures_bgw_sbe_v7_0.tick_value.display = function(value)
@@ -8707,7 +9337,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.tick_value.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.tick_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = ice_icefutures_bgw_sbe_v7_0.tick_value.parse(range)
   local value = ice_icefutures_bgw_sbe_v7_0.tick_value.translate(raw)
   local display = ice_icefutures_bgw_sbe_v7_0.tick_value.display(value, buffer, offset, packet, parent)
 
@@ -8721,6 +9351,9 @@ ice_icefutures_bgw_sbe_v7_0.time_in_force = {}
 
 -- Size: Time In Force
 ice_icefutures_bgw_sbe_v7_0.time_in_force.size = 1
+
+-- Parse: Time In Force
+ice_icefutures_bgw_sbe_v7_0.time_in_force.parse = TvbRange.uint
 
 -- Display: Time In Force
 ice_icefutures_bgw_sbe_v7_0.time_in_force.labels = {
@@ -8739,7 +9372,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.time_in_force.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.time_in_force.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.time_in_force.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.time_in_force.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.time_in_force, range, value, display)
@@ -8752,6 +9385,9 @@ ice_icefutures_bgw_sbe_v7_0.time_in_force_optional = {}
 
 -- Size: Time In Force Optional
 ice_icefutures_bgw_sbe_v7_0.time_in_force_optional.size = 1
+
+-- Parse: Time In Force Optional
+ice_icefutures_bgw_sbe_v7_0.time_in_force_optional.parse = TvbRange.uint
 
 -- Display: Time In Force Optional
 ice_icefutures_bgw_sbe_v7_0.time_in_force_optional.display = function(value)
@@ -8781,7 +9417,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.time_in_force_optional.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.time_in_force_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.time_in_force_optional.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.time_in_force_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.time_in_force_optional, range, value, display)
@@ -8795,11 +9431,14 @@ ice_icefutures_bgw_sbe_v7_0.time_priority = {}
 -- Size: Time Priority
 ice_icefutures_bgw_sbe_v7_0.time_priority.size = 8
 
+-- Parse: Time Priority
+ice_icefutures_bgw_sbe_v7_0.time_priority.parse = TvbRange.le_uint64
+
 -- Dissect: Time Priority
 ice_icefutures_bgw_sbe_v7_0.time_priority.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.time_priority.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = ice_icefutures_bgw_sbe_v7_0.time_priority.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_bgw_sbe_v7_0.fields.time_priority
@@ -8862,6 +9501,9 @@ ice_icefutures_bgw_sbe_v7_0.trading_capacity = {}
 -- Size: Trading Capacity
 ice_icefutures_bgw_sbe_v7_0.trading_capacity.size = 1
 
+-- Parse: Trading Capacity
+ice_icefutures_bgw_sbe_v7_0.trading_capacity.parse = TvbRange.uint
+
 -- Display: Trading Capacity
 ice_icefutures_bgw_sbe_v7_0.trading_capacity.display = function(value)
   if value == 0 then
@@ -8884,7 +9526,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.trading_capacity.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.trading_capacity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.trading_capacity.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.trading_capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.trading_capacity, range, value, display)
@@ -8942,11 +9584,14 @@ ice_icefutures_bgw_sbe_v7_0.transact_time = {}
 -- Size: Transact Time
 ice_icefutures_bgw_sbe_v7_0.transact_time.size = 8
 
+-- Parse: Transact Time
+ice_icefutures_bgw_sbe_v7_0.transact_time.parse = TvbRange.le_uint64
+
 -- Dissect: Transact Time
 ice_icefutures_bgw_sbe_v7_0.transact_time.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.transact_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = ice_icefutures_bgw_sbe_v7_0.transact_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_bgw_sbe_v7_0.fields.transact_time
@@ -8965,11 +9610,14 @@ ice_icefutures_bgw_sbe_v7_0.transact_time_optional = {}
 -- Size: Transact Time Optional
 ice_icefutures_bgw_sbe_v7_0.transact_time_optional.size = 8
 
+-- Parse: Transact Time Optional
+ice_icefutures_bgw_sbe_v7_0.transact_time_optional.parse = TvbRange.le_uint64
+
 -- Dissect: Transact Time Optional
 ice_icefutures_bgw_sbe_v7_0.transact_time_optional.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.transact_time_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = ice_icefutures_bgw_sbe_v7_0.transact_time_optional.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_bgw_sbe_v7_0.fields.transact_time_optional
@@ -8995,11 +9643,14 @@ ice_icefutures_bgw_sbe_v7_0.transact_time_utc_timestamp = {}
 -- Size: Transact Time Utc Timestamp
 ice_icefutures_bgw_sbe_v7_0.transact_time_utc_timestamp.size = 8
 
+-- Parse: Transact Time Utc Timestamp
+ice_icefutures_bgw_sbe_v7_0.transact_time_utc_timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Transact Time Utc Timestamp
 ice_icefutures_bgw_sbe_v7_0.transact_time_utc_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.transact_time_utc_timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = ice_icefutures_bgw_sbe_v7_0.transact_time_utc_timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_bgw_sbe_v7_0.fields.transact_time_utc_timestamp
@@ -9017,6 +9668,9 @@ ice_icefutures_bgw_sbe_v7_0.uds_futures_allowed = {}
 
 -- Size: Uds Futures Allowed
 ice_icefutures_bgw_sbe_v7_0.uds_futures_allowed.size = 1
+
+-- Parse: Uds Futures Allowed
+ice_icefutures_bgw_sbe_v7_0.uds_futures_allowed.parse = TvbRange.uint
 
 -- Display: Uds Futures Allowed
 ice_icefutures_bgw_sbe_v7_0.uds_futures_allowed.display = function(value)
@@ -9037,7 +9691,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.uds_futures_allowed.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.uds_futures_allowed.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.uds_futures_allowed.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.uds_futures_allowed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.uds_futures_allowed, range, value, display)
@@ -9050,6 +9704,9 @@ ice_icefutures_bgw_sbe_v7_0.uds_options_allowed = {}
 
 -- Size: Uds Options Allowed
 ice_icefutures_bgw_sbe_v7_0.uds_options_allowed.size = 1
+
+-- Parse: Uds Options Allowed
+ice_icefutures_bgw_sbe_v7_0.uds_options_allowed.parse = TvbRange.uint
 
 -- Display: Uds Options Allowed
 ice_icefutures_bgw_sbe_v7_0.uds_options_allowed.display = function(value)
@@ -9070,7 +9727,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.uds_options_allowed.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.uds_options_allowed.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.uds_options_allowed.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.uds_options_allowed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.uds_options_allowed, range, value, display)
@@ -9083,6 +9740,9 @@ ice_icefutures_bgw_sbe_v7_0.underlying_product = {}
 
 -- Size: Underlying Product
 ice_icefutures_bgw_sbe_v7_0.underlying_product.size = 4
+
+-- Parse: Underlying Product
+ice_icefutures_bgw_sbe_v7_0.underlying_product.parse = TvbRange.le_int
 
 -- Display: Underlying Product
 ice_icefutures_bgw_sbe_v7_0.underlying_product.display = function(value)
@@ -9098,7 +9758,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.underlying_product.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.underlying_product.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.underlying_product.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.underlying_product.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.underlying_product, range, value, display)
@@ -9111,6 +9771,9 @@ ice_icefutures_bgw_sbe_v7_0.underlying_security_id = {}
 
 -- Size: Underlying Security Id
 ice_icefutures_bgw_sbe_v7_0.underlying_security_id.size = 4
+
+-- Parse: Underlying Security Id
+ice_icefutures_bgw_sbe_v7_0.underlying_security_id.parse = TvbRange.le_int
 
 -- Display: Underlying Security Id
 ice_icefutures_bgw_sbe_v7_0.underlying_security_id.display = function(value)
@@ -9126,7 +9789,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.underlying_security_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.underlying_security_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.underlying_security_id.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.underlying_security_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.underlying_security_id, range, value, display)
@@ -9140,6 +9803,9 @@ ice_icefutures_bgw_sbe_v7_0.underlying_strategy_symbol = {}
 -- Size: Underlying Strategy Symbol
 ice_icefutures_bgw_sbe_v7_0.underlying_strategy_symbol.size = 4
 
+-- Parse: Underlying Strategy Symbol
+ice_icefutures_bgw_sbe_v7_0.underlying_strategy_symbol.parse = TvbRange.le_int
+
 -- Display: Underlying Strategy Symbol
 ice_icefutures_bgw_sbe_v7_0.underlying_strategy_symbol.display = function(value)
   return "Underlying Strategy Symbol: "..value
@@ -9149,7 +9815,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.underlying_strategy_symbol.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.underlying_strategy_symbol.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.underlying_strategy_symbol.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.underlying_strategy_symbol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.underlying_strategy_symbol, range, value, display)
@@ -9163,6 +9829,9 @@ ice_icefutures_bgw_sbe_v7_0.underlying_symbol = {}
 -- Size: Underlying Symbol
 ice_icefutures_bgw_sbe_v7_0.underlying_symbol.size = 4
 
+-- Parse: Underlying Symbol
+ice_icefutures_bgw_sbe_v7_0.underlying_symbol.parse = TvbRange.le_int
+
 -- Display: Underlying Symbol
 ice_icefutures_bgw_sbe_v7_0.underlying_symbol.display = function(value)
   return "Underlying Symbol: "..value
@@ -9172,7 +9841,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.underlying_symbol.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.underlying_symbol.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.underlying_symbol.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.underlying_symbol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.underlying_symbol, range, value, display)
@@ -9185,6 +9854,9 @@ ice_icefutures_bgw_sbe_v7_0.underlying_symbol_optional = {}
 
 -- Size: Underlying Symbol Optional
 ice_icefutures_bgw_sbe_v7_0.underlying_symbol_optional.size = 4
+
+-- Parse: Underlying Symbol Optional
+ice_icefutures_bgw_sbe_v7_0.underlying_symbol_optional.parse = TvbRange.le_int
 
 -- Display: Underlying Symbol Optional
 ice_icefutures_bgw_sbe_v7_0.underlying_symbol_optional.display = function(value)
@@ -9200,7 +9872,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.underlying_symbol_optional.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.underlying_symbol_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = ice_icefutures_bgw_sbe_v7_0.underlying_symbol_optional.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.underlying_symbol_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.underlying_symbol_optional, range, value, display)
@@ -9233,6 +9905,9 @@ ice_icefutures_bgw_sbe_v7_0.unit_of_measure_length = {}
 -- Size: Unit Of Measure Length
 ice_icefutures_bgw_sbe_v7_0.unit_of_measure_length.size = 2
 
+-- Parse: Unit Of Measure Length
+ice_icefutures_bgw_sbe_v7_0.unit_of_measure_length.parse = TvbRange.le_uint
+
 -- Display: Unit Of Measure Length
 ice_icefutures_bgw_sbe_v7_0.unit_of_measure_length.display = function(value)
   return "Unit Of Measure Length: "..value
@@ -9242,7 +9917,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.unit_of_measure_length.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.unit_of_measure_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.unit_of_measure_length.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.unit_of_measure_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.unit_of_measure_length, range, value, display)
@@ -9295,6 +9970,9 @@ ice_icefutures_bgw_sbe_v7_0.version = {}
 -- Size: Version
 ice_icefutures_bgw_sbe_v7_0.version.size = 2
 
+-- Parse: Version
+ice_icefutures_bgw_sbe_v7_0.version.parse = TvbRange.le_uint
+
 -- Display: Version
 ice_icefutures_bgw_sbe_v7_0.version.display = function(value)
   if value == 0 then
@@ -9308,7 +9986,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.version.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.version.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.version.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.version, range, value, display)
@@ -9321,6 +9999,9 @@ ice_icefutures_bgw_sbe_v7_0.waiver_indicator = {}
 
 -- Size: Waiver Indicator
 ice_icefutures_bgw_sbe_v7_0.waiver_indicator.size = 1
+
+-- Parse: Waiver Indicator
+ice_icefutures_bgw_sbe_v7_0.waiver_indicator.parse = TvbRange.uint
 
 -- Display: Waiver Indicator
 ice_icefutures_bgw_sbe_v7_0.waiver_indicator.display = function(value)
@@ -9344,7 +10025,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.waiver_indicator.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_bgw_sbe_v7_0.waiver_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.waiver_indicator.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.waiver_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.waiver_indicator, range, value, display)
@@ -9980,6 +10661,9 @@ ice_icefutures_bgw_sbe_v7_0.trade_flags = {}
 -- Size: Trade Flags
 ice_icefutures_bgw_sbe_v7_0.trade_flags.size = 1
 
+-- Parse: Trade Flags
+ice_icefutures_bgw_sbe_v7_0.trade_flags.parse = TvbRange.le_uint
+
 -- Display: Trade Flags
 ice_icefutures_bgw_sbe_v7_0.trade_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -10013,7 +10697,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.trade_flags.dissect = function(buffer, offset, packet, parent)
   local size = ice_icefutures_bgw_sbe_v7_0.trade_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.trade_flags.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.trade_flags.display(range, value, packet, parent)
   local element = parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.trade_flags, range, display)
 
@@ -10658,6 +11342,9 @@ ice_icefutures_bgw_sbe_v7_0.order_modification_flags = {}
 -- Size: Order Modification Flags
 ice_icefutures_bgw_sbe_v7_0.order_modification_flags.size = 1
 
+-- Parse: Order Modification Flags
+ice_icefutures_bgw_sbe_v7_0.order_modification_flags.parse = TvbRange.le_uint
+
 -- Display: Order Modification Flags
 ice_icefutures_bgw_sbe_v7_0.order_modification_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -10691,7 +11378,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.order_modification_flags.dissect = function(buffer, offset, packet, parent)
   local size = ice_icefutures_bgw_sbe_v7_0.order_modification_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.order_modification_flags.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.order_modification_flags.display(range, value, packet, parent)
   local element = parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.order_modification_flags, range, display)
 
@@ -16439,6 +17126,9 @@ ice_icefutures_bgw_sbe_v7_0.header_flags = {}
 -- Size: Header Flags
 ice_icefutures_bgw_sbe_v7_0.header_flags.size = 1
 
+-- Parse: Header Flags
+ice_icefutures_bgw_sbe_v7_0.header_flags.parse = TvbRange.le_uint
+
 -- Display: Header Flags
 ice_icefutures_bgw_sbe_v7_0.header_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -16472,7 +17162,7 @@ end
 ice_icefutures_bgw_sbe_v7_0.header_flags.dissect = function(buffer, offset, packet, parent)
   local size = ice_icefutures_bgw_sbe_v7_0.header_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = ice_icefutures_bgw_sbe_v7_0.header_flags.parse(range)
   local display = ice_icefutures_bgw_sbe_v7_0.header_flags.display(range, value, packet, parent)
   local element = parent:add(omi_ice_icefutures_bgw_sbe_v7_0.fields.header_flags, range, display)
 

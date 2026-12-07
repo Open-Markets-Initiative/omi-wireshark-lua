@@ -76,7 +76,7 @@ omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.message_index = ProtoF
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number = ProtoExpert.new("omi.nasdaq.nasdaqcanada.chixmmd.asciiitch.v1.1.3.5.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.experts.not_a_number = ProtoExpert.new("nasdaq.nasdaqcanada.chixmmd.asciiitch.v1.1.3.5.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nasdaq NasdaqCanada Chixmmd AsciiItch 1.1.3.5 Formatting
@@ -326,6 +326,9 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.buy_sell_indicator = {}
 -- Size: Buy Sell Indicator
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.buy_sell_indicator.size = 1
 
+-- Parse: Buy Sell Indicator
+nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.buy_sell_indicator.parse = TvbRange.string
+
 -- Display: Buy Sell Indicator
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.buy_sell_indicator.labels = {
   ["B"] = "Buy Sell Indicator: Buy (B)",
@@ -340,7 +343,7 @@ end
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.buy_sell_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.buy_sell_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.buy_sell_indicator.parse(range)
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.buy_sell_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.buy_sell_indicator, range, value, display)
@@ -468,6 +471,9 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.cross_type = {}
 -- Size: Cross Type
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.cross_type.size = 1
 
+-- Parse: Cross Type
+nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.cross_type.parse = TvbRange.string
+
 -- Display: Cross Type
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.cross_type.labels = {
   ["I"] = "Cross Type: Internal (I)",
@@ -487,7 +493,7 @@ end
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.cross_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.cross_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.cross_type.parse(range)
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.cross_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.cross_type, range, value, display)
@@ -529,6 +535,9 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.event_code = {}
 -- Size: Event Code
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.event_code.size = 1
 
+-- Parse: Event Code
+nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.event_code.parse = TvbRange.string
+
 -- Display: Event Code
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.event_code.labels = {
   ["O"] = "Event Code: Start Of Messages (O)",
@@ -549,7 +558,7 @@ end
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.event_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.event_code.parse(range)
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.event_code, range, value, display)
@@ -601,6 +610,9 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.gef_eligible = {}
 -- Size: Gef Eligible
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.gef_eligible.size = 1
 
+-- Parse: Gef Eligible
+nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.gef_eligible.parse = TvbRange.string
+
 -- Display: Gef Eligible
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.gef_eligible.labels = {
   ["Y"] = "Gef Eligible: Gef Eligible (Y)",
@@ -615,7 +627,7 @@ end
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.gef_eligible.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.gef_eligible.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.gef_eligible.parse(range)
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.gef_eligible.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.gef_eligible, range, value, display)
@@ -629,6 +641,9 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.length = {}
 -- Size: Length
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.length.size = 2
 
+-- Parse: Length
+nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.length.parse = TvbRange.uint
+
 -- Display: Length
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.length.display = function(value)
   return "Length: "..value
@@ -638,7 +653,7 @@ end
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.length.parse(range)
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.length, range, value, display)
@@ -651,6 +666,9 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.listing_market = {}
 
 -- Size: Listing Market
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.listing_market.size = 1
+
+-- Parse: Listing Market
+nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.listing_market.parse = TvbRange.string
 
 -- Display: Listing Market
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.listing_market.labels = {
@@ -668,7 +686,7 @@ end
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.listing_market.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.listing_market.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.listing_market.parse(range)
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.listing_market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.listing_market, range, value, display)
@@ -841,6 +859,9 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_count = {}
 -- Size: Message Count
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_count.size = 2
 
+-- Parse: Message Count
+nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_count.display = function(value)
   return "Message Count: "..value
@@ -850,7 +871,7 @@ end
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_count.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_count.parse(range)
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.message_count, range, value, display)
@@ -863,6 +884,9 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_type = {}
 
 -- Size: Message Type
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_type.size = 1
+
+-- Parse: Message Type
+nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_type.labels = {
@@ -887,7 +911,7 @@ end
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_type.parse(range)
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.message_type, range, value, display)
@@ -984,6 +1008,9 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.reserved_1 = {}
 -- Size: Reserved 1
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.reserved_1.size = 1
 
+-- Parse: Reserved 1
+nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.reserved_1.parse = TvbRange.string
+
 -- Display: Reserved 1
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -993,7 +1020,7 @@ end
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.reserved_1.parse(range)
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.reserved_1, range, value, display)
@@ -1007,6 +1034,9 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.sequence = {}
 -- Size: Sequence
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.sequence.size = 4
 
+-- Parse: Sequence
+nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.sequence.parse = TvbRange.uint
+
 -- Display: Sequence
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.sequence.display = function(value)
   return "Sequence: "..value
@@ -1016,7 +1046,7 @@ end
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.sequence.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.sequence.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.sequence.parse(range)
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.sequence, range, value, display)
@@ -1053,6 +1083,9 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.settlement_terms = {}
 -- Size: Settlement Terms
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.settlement_terms.size = 1
 
+-- Parse: Settlement Terms
+nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.settlement_terms.parse = TvbRange.string
+
 -- Display: Settlement Terms
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.settlement_terms.labels = {
   ["T"] = "Settlement Terms: Cash Today (T)",
@@ -1067,7 +1100,7 @@ end
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.settlement_terms.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.settlement_terms.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.settlement_terms.parse(range)
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.settlement_terms.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.settlement_terms, range, value, display)
@@ -1218,6 +1251,9 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trade_attribute = {}
 -- Size: Trade Attribute
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trade_attribute.size = 1
 
+-- Parse: Trade Attribute
+nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trade_attribute.parse = TvbRange.string
+
 -- Display: Trade Attribute
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trade_attribute.labels = {
   ["B"] = "Trade Attribute: Bypass (B)",
@@ -1234,7 +1270,7 @@ end
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trade_attribute.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trade_attribute.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trade_attribute.parse(range)
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trade_attribute.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.trade_attribute, range, value, display)
@@ -1286,6 +1322,9 @@ nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trading_state = {}
 -- Size: Trading State
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trading_state.size = 1
 
+-- Parse: Trading State
+nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trading_state.parse = TvbRange.string
+
 -- Display: Trading State
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trading_state.labels = {
   ["H"] = "Trading State: Halted (H)",
@@ -1300,7 +1339,7 @@ end
 nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trading_state.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trading_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trading_state.parse(range)
   local display = nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.trading_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_chixmmd_asciiitch_v1_1_3_5.fields.trading_state, range, value, display)

@@ -149,6 +149,9 @@ lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.filler = {}
 -- Size: Filler
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.filler.size = 1
 
+-- Parse: Filler
+lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.filler.parse = TvbRange.string
+
 -- Display: Filler
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.filler.display = function(value)
   return "Filler: "..value
@@ -158,7 +161,7 @@ end
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.filler.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.filler.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.filler.parse(range)
   local display = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.filler.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.fields.filler, range, value, display)
@@ -172,6 +175,9 @@ lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.last_seq_num = {}
 -- Size: Last Seq Num
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.last_seq_num.size = 4
 
+-- Parse: Last Seq Num
+lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.last_seq_num.parse = TvbRange.le_uint
+
 -- Display: Last Seq Num
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.last_seq_num.display = function(value)
   return "Last Seq Num: "..value
@@ -181,7 +187,7 @@ end
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.last_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.last_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.last_seq_num.parse(range)
   local display = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.last_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.fields.last_seq_num, range, value, display)
@@ -195,6 +201,9 @@ lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.leg_match_id = {}
 -- Size: Leg Match Id
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.leg_match_id.size = 8
 
+-- Parse: Leg Match Id
+lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.leg_match_id.parse = TvbRange.le_uint64
+
 -- Display: Leg Match Id
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.leg_match_id.display = function(value)
   return "Leg Match Id: "..value
@@ -204,7 +213,7 @@ end
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.leg_match_id.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.leg_match_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.leg_match_id.parse(range)
   local display = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.leg_match_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.fields.leg_match_id, range, value, display)
@@ -217,6 +226,9 @@ lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.leg_price = {}
 
 -- Size: Leg Price
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.leg_price.size = 8
+
+-- Parse: Leg Price
+lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.leg_price.parse = TvbRange.le_int64
 
 -- Display: Leg Price
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.leg_price.display = function(value)
@@ -232,7 +244,7 @@ end
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.leg_price.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.leg_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.leg_price.parse(range)
   local value = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.leg_price.translate(raw)
   local display = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.leg_price.display(value, buffer, offset, packet, parent)
 
@@ -246,6 +258,9 @@ lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.leg_trade_at_reference_price =
 
 -- Size: Leg Trade At Reference Price
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.leg_trade_at_reference_price.size = 1
+
+-- Parse: Leg Trade At Reference Price
+lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.leg_trade_at_reference_price.parse = TvbRange.string
 
 -- Display: Leg Trade At Reference Price
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.leg_trade_at_reference_price.display = function(value)
@@ -266,7 +281,7 @@ end
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.leg_trade_at_reference_price.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.leg_trade_at_reference_price.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.leg_trade_at_reference_price.parse(range)
   local display = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.leg_trade_at_reference_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.fields.leg_trade_at_reference_price, range, value, display)
@@ -280,6 +295,9 @@ lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.leg_volume = {}
 -- Size: Leg Volume
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.leg_volume.size = 4
 
+-- Parse: Leg Volume
+lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.leg_volume.parse = TvbRange.le_uint
+
 -- Display: Leg Volume
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.leg_volume.display = function(value)
   return "Leg Volume: "..value
@@ -289,7 +307,7 @@ end
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.leg_volume.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.leg_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.leg_volume.parse(range)
   local display = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.leg_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.fields.leg_volume, range, value, display)
@@ -303,6 +321,9 @@ lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.match_id = {}
 -- Size: Match Id
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.match_id.size = 8
 
+-- Parse: Match Id
+lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.match_id.parse = TvbRange.le_uint64
+
 -- Display: Match Id
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.match_id.display = function(value)
   return "Match Id: "..value
@@ -312,7 +333,7 @@ end
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.match_id.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.match_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.match_id.parse(range)
   local display = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.match_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.fields.match_id, range, value, display)
@@ -326,11 +347,14 @@ lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.matched_time = {}
 -- Size: Matched Time
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.matched_time.size = 8
 
+-- Parse: Matched Time
+lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.matched_time.parse = TvbRange.le_uint64
+
 -- Dissect: Matched Time
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.matched_time.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.matched_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.matched_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.fields.matched_time
@@ -356,6 +380,9 @@ lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.msg_count = {}
 -- Size: Msg Count
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.msg_count.size = 1
 
+-- Parse: Msg Count
+lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.msg_count.parse = TvbRange.uint
+
 -- Display: Msg Count
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.msg_count.display = function(value)
   return "Msg Count: "..value
@@ -365,7 +392,7 @@ end
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.msg_count.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.msg_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.msg_count.parse(range)
   local display = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.msg_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.fields.msg_count, range, value, display)
@@ -379,6 +406,9 @@ lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.msg_size = {}
 -- Size: Msg Size
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.msg_size.size = 2
 
+-- Parse: Msg Size
+lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.msg_size.parse = TvbRange.le_uint
+
 -- Display: Msg Size
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.msg_size.display = function(value)
   return "Msg Size: "..value
@@ -388,7 +418,7 @@ end
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.msg_size.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.msg_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.msg_size.parse(range)
   local display = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.msg_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.fields.msg_size, range, value, display)
@@ -401,6 +431,9 @@ lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.msg_type = {}
 
 -- Size: Msg Type
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.msg_type.size = 2
+
+-- Parse: Msg Type
+lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.msg_type.parse = TvbRange.le_uint
 
 -- Display: Msg Type
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.msg_type.labels = {
@@ -417,7 +450,7 @@ end
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.msg_type.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.msg_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.msg_type.parse(range)
   local display = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.fields.msg_type, range, value, display)
@@ -431,6 +464,9 @@ lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.new_seq_no = {}
 -- Size: New Seq No
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.new_seq_no.size = 4
 
+-- Parse: New Seq No
+lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.new_seq_no.parse = TvbRange.le_uint
+
 -- Display: New Seq No
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.new_seq_no.display = function(value)
   return "New Seq No: "..value
@@ -440,7 +476,7 @@ end
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.new_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.new_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.new_seq_no.parse(range)
   local display = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.new_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.fields.new_seq_no, range, value, display)
@@ -454,6 +490,9 @@ lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.pkt_size = {}
 -- Size: Pkt Size
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.pkt_size.size = 2
 
+-- Parse: Pkt Size
+lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.pkt_size.parse = TvbRange.le_uint
+
 -- Display: Pkt Size
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.pkt_size.display = function(value)
   return "Pkt Size: "..value
@@ -463,7 +502,7 @@ end
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.pkt_size.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.pkt_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.pkt_size.parse(range)
   local display = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.pkt_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.fields.pkt_size, range, value, display)
@@ -476,6 +515,9 @@ lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.price = {}
 
 -- Size: Price
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.price.size = 8
+
+-- Parse: Price
+lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.price.parse = TvbRange.le_int64
 
 -- Display: Price
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.price.display = function(raw, value)
@@ -501,7 +543,7 @@ end
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.price.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.price.parse(range)
   local value = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.price.translate(raw)
   local display = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.price.display(raw, value, buffer, offset, packet, parent)
 
@@ -516,6 +558,9 @@ lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.record_count = {}
 -- Size: Record Count
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.record_count.size = 2
 
+-- Parse: Record Count
+lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.record_count.parse = TvbRange.le_uint
+
 -- Display: Record Count
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.record_count.display = function(value)
   return "Record Count: "..value
@@ -525,7 +570,7 @@ end
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.record_count.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.record_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.record_count.parse(range)
   local display = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.record_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.fields.record_count, range, value, display)
@@ -539,6 +584,9 @@ lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.remaining_records = {}
 -- Size: Remaining Records
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.remaining_records.size = 2
 
+-- Parse: Remaining Records
+lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.remaining_records.parse = TvbRange.le_uint
+
 -- Display: Remaining Records
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.remaining_records.display = function(value)
   return "Remaining Records: "..value
@@ -548,7 +596,7 @@ end
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.remaining_records.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.remaining_records.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.remaining_records.parse(range)
   local display = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.remaining_records.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.fields.remaining_records, range, value, display)
@@ -626,11 +674,14 @@ lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.send_time = {}
 -- Size: Send Time
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.send_time.size = 8
 
+-- Parse: Send Time
+lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.send_time.parse = TvbRange.le_uint64
+
 -- Dissect: Send Time
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.send_time.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.send_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.send_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.fields.send_time
@@ -649,6 +700,9 @@ lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.seq_num = {}
 -- Size: Seq Num
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.seq_num.size = 4
 
+-- Parse: Seq Num
+lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.seq_num.parse = TvbRange.le_uint
+
 -- Display: Seq Num
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.seq_num.display = function(value)
   return "Seq Num: "..value
@@ -658,7 +712,7 @@ end
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.seq_num.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.seq_num.parse(range)
   local display = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.fields.seq_num, range, value, display)
@@ -672,6 +726,9 @@ lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.strategy_leg_count = {}
 -- Size: Strategy Leg Count
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.strategy_leg_count.size = 4
 
+-- Parse: Strategy Leg Count
+lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.strategy_leg_count.parse = TvbRange.le_uint
+
 -- Display: Strategy Leg Count
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.strategy_leg_count.display = function(value)
   return "Strategy Leg Count: "..value
@@ -681,7 +738,7 @@ end
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.strategy_leg_count.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.strategy_leg_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.strategy_leg_count.parse(range)
   local display = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.strategy_leg_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.fields.strategy_leg_count, range, value, display)
@@ -694,6 +751,9 @@ lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.sub_type_of_trade = {}
 
 -- Size: Sub Type Of Trade
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.sub_type_of_trade.size = 1
+
+-- Parse: Sub Type Of Trade
+lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.sub_type_of_trade.parse = TvbRange.uint
 
 -- Display: Sub Type Of Trade
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.sub_type_of_trade.labels = {
@@ -712,7 +772,7 @@ end
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.sub_type_of_trade.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.sub_type_of_trade.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.sub_type_of_trade.parse(range)
   local display = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.sub_type_of_trade.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.fields.sub_type_of_trade, range, value, display)
@@ -726,11 +786,14 @@ lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.time_of_event = {}
 -- Size: Time Of Event
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.time_of_event.size = 8
 
+-- Parse: Time Of Event
+lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.time_of_event.parse = TvbRange.le_uint64
+
 -- Dissect: Time Of Event
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.time_of_event.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.time_of_event.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.time_of_event.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.fields.time_of_event
@@ -749,6 +812,9 @@ lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.tradable_instrument_id = {}
 -- Size: Tradable Instrument Id
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.tradable_instrument_id.size = 8
 
+-- Parse: Tradable Instrument Id
+lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.tradable_instrument_id.parse = TvbRange.le_uint64
+
 -- Display: Tradable Instrument Id
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.tradable_instrument_id.display = function(value)
   return "Tradable Instrument Id: "..value
@@ -758,7 +824,7 @@ end
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.tradable_instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.tradable_instrument_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.tradable_instrument_id.parse(range)
   local display = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.tradable_instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.fields.tradable_instrument_id, range, value, display)
@@ -771,6 +837,9 @@ lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.trade_at_reference_price_type 
 
 -- Size: Trade At Reference Price Type
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.trade_at_reference_price_type.size = 1
+
+-- Parse: Trade At Reference Price Type
+lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.trade_at_reference_price_type.parse = TvbRange.string
 
 -- Display: Trade At Reference Price Type
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.trade_at_reference_price_type.display = function(value)
@@ -791,7 +860,7 @@ end
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.trade_at_reference_price_type.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.trade_at_reference_price_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.trade_at_reference_price_type.parse(range)
   local display = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.trade_at_reference_price_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.fields.trade_at_reference_price_type, range, value, display)
@@ -804,6 +873,9 @@ lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.trade_cancel_flag = {}
 
 -- Size: Trade Cancel Flag
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.trade_cancel_flag.size = 1
+
+-- Parse: Trade Cancel Flag
+lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.trade_cancel_flag.parse = TvbRange.uint
 
 -- Display: Trade Cancel Flag
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.trade_cancel_flag.labels = {
@@ -819,7 +891,7 @@ end
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.trade_cancel_flag.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.trade_cancel_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.trade_cancel_flag.parse(range)
   local display = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.trade_cancel_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.fields.trade_cancel_flag, range, value, display)
@@ -862,6 +934,9 @@ lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.volume = {}
 -- Size: Volume
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.volume.size = 4
 
+-- Parse: Volume
+lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.volume.parse = TvbRange.le_uint
+
 -- Display: Volume
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.volume.display = function(value)
   -- Check if field has value
@@ -876,7 +951,7 @@ end
 lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.volume.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.volume.parse(range)
   local display = lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_tradereplaysnapshot_lmesource_v4_18.fields.volume, range, value, display)

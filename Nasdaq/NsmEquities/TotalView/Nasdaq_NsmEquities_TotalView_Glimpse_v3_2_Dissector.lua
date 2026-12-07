@@ -81,9 +81,9 @@ omi_nasdaq_nsmequities_totalview_glimpse_v3_2.fields.unsequenced_data_packet = P
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nasdaq_nsmequities_totalview_glimpse_v3_2.experts.not_a_number = ProtoExpert.new("omi.nasdaq.nsmequities.totalview.glimpse.v3.2.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_nasdaq_nsmequities_totalview_glimpse_v3_2.experts.undecoded = ProtoExpert.new("omi.nasdaq.nsmequities.totalview.glimpse.v3.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nasdaq_nsmequities_totalview_glimpse_v3_2.experts.trailing_bytes = ProtoExpert.new("omi.nasdaq.nsmequities.totalview.glimpse.v3.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nasdaq_nsmequities_totalview_glimpse_v3_2.experts.not_a_number = ProtoExpert.new("nasdaq.nsmequities.totalview.glimpse.v3.2.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nasdaq_nsmequities_totalview_glimpse_v3_2.experts.undecoded = ProtoExpert.new("nasdaq.nsmequities.totalview.glimpse.v3.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_nsmequities_totalview_glimpse_v3_2.experts.trailing_bytes = ProtoExpert.new("nasdaq.nsmequities.totalview.glimpse.v3.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nasdaq NsmEquities TotalView Glimpse 3.2 Formatting
@@ -353,6 +353,9 @@ nasdaq_nsmequities_totalview_glimpse_v3_2.buy_sell_indicator = {}
 -- Size: Buy Sell Indicator
 nasdaq_nsmequities_totalview_glimpse_v3_2.buy_sell_indicator.size = 1
 
+-- Parse: Buy Sell Indicator
+nasdaq_nsmequities_totalview_glimpse_v3_2.buy_sell_indicator.parse = TvbRange.string
+
 -- Display: Buy Sell Indicator
 nasdaq_nsmequities_totalview_glimpse_v3_2.buy_sell_indicator.labels = {
   ["B"] = "Buy Sell Indicator: Buy Order (B)",
@@ -367,7 +370,7 @@ end
 nasdaq_nsmequities_totalview_glimpse_v3_2.buy_sell_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_totalview_glimpse_v3_2.buy_sell_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_totalview_glimpse_v3_2.buy_sell_indicator.parse(range)
   local display = nasdaq_nsmequities_totalview_glimpse_v3_2.buy_sell_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_totalview_glimpse_v3_2.fields.buy_sell_indicator, range, value, display)
@@ -380,6 +383,9 @@ nasdaq_nsmequities_totalview_glimpse_v3_2.client_packet_type = {}
 
 -- Size: Client Packet Type
 nasdaq_nsmequities_totalview_glimpse_v3_2.client_packet_type.size = 1
+
+-- Parse: Client Packet Type
+nasdaq_nsmequities_totalview_glimpse_v3_2.client_packet_type.parse = TvbRange.string
 
 -- Display: Client Packet Type
 nasdaq_nsmequities_totalview_glimpse_v3_2.client_packet_type.labels = {
@@ -398,7 +404,7 @@ end
 nasdaq_nsmequities_totalview_glimpse_v3_2.client_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_totalview_glimpse_v3_2.client_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_totalview_glimpse_v3_2.client_packet_type.parse(range)
   local display = nasdaq_nsmequities_totalview_glimpse_v3_2.client_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_totalview_glimpse_v3_2.fields.client_packet_type, range, value, display)
@@ -411,6 +417,9 @@ nasdaq_nsmequities_totalview_glimpse_v3_2.event_code = {}
 
 -- Size: Event Code
 nasdaq_nsmequities_totalview_glimpse_v3_2.event_code.size = 1
+
+-- Parse: Event Code
+nasdaq_nsmequities_totalview_glimpse_v3_2.event_code.parse = TvbRange.string
 
 -- Display: Event Code
 nasdaq_nsmequities_totalview_glimpse_v3_2.event_code.labels = {
@@ -433,7 +442,7 @@ end
 nasdaq_nsmequities_totalview_glimpse_v3_2.event_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_totalview_glimpse_v3_2.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_totalview_glimpse_v3_2.event_code.parse(range)
   local display = nasdaq_nsmequities_totalview_glimpse_v3_2.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_totalview_glimpse_v3_2.fields.event_code, range, value, display)
@@ -446,6 +455,9 @@ nasdaq_nsmequities_totalview_glimpse_v3_2.financial_status_indicator = {}
 
 -- Size: Financial Status Indicator
 nasdaq_nsmequities_totalview_glimpse_v3_2.financial_status_indicator.size = 1
+
+-- Parse: Financial Status Indicator
+nasdaq_nsmequities_totalview_glimpse_v3_2.financial_status_indicator.parse = TvbRange.string
 
 -- Display: Financial Status Indicator
 nasdaq_nsmequities_totalview_glimpse_v3_2.financial_status_indicator.labels = {
@@ -467,7 +479,7 @@ end
 nasdaq_nsmequities_totalview_glimpse_v3_2.financial_status_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_totalview_glimpse_v3_2.financial_status_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_totalview_glimpse_v3_2.financial_status_indicator.parse(range)
   local display = nasdaq_nsmequities_totalview_glimpse_v3_2.financial_status_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_totalview_glimpse_v3_2.fields.financial_status_indicator, range, value, display)
@@ -480,6 +492,9 @@ nasdaq_nsmequities_totalview_glimpse_v3_2.interest_flag = {}
 
 -- Size: Interest Flag
 nasdaq_nsmequities_totalview_glimpse_v3_2.interest_flag.size = 1
+
+-- Parse: Interest Flag
+nasdaq_nsmequities_totalview_glimpse_v3_2.interest_flag.parse = TvbRange.string
 
 -- Display: Interest Flag
 nasdaq_nsmequities_totalview_glimpse_v3_2.interest_flag.labels = {
@@ -497,7 +512,7 @@ end
 nasdaq_nsmequities_totalview_glimpse_v3_2.interest_flag.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_totalview_glimpse_v3_2.interest_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_totalview_glimpse_v3_2.interest_flag.parse(range)
   local display = nasdaq_nsmequities_totalview_glimpse_v3_2.interest_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_totalview_glimpse_v3_2.fields.interest_flag, range, value, display)
@@ -549,6 +564,9 @@ nasdaq_nsmequities_totalview_glimpse_v3_2.market_category = {}
 -- Size: Market Category
 nasdaq_nsmequities_totalview_glimpse_v3_2.market_category.size = 1
 
+-- Parse: Market Category
+nasdaq_nsmequities_totalview_glimpse_v3_2.market_category.parse = TvbRange.string
+
 -- Display: Market Category
 nasdaq_nsmequities_totalview_glimpse_v3_2.market_category.labels = {
   ["N"] = "Market Category: New York Stock Exchange (N)",
@@ -568,7 +586,7 @@ end
 nasdaq_nsmequities_totalview_glimpse_v3_2.market_category.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_totalview_glimpse_v3_2.market_category.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_totalview_glimpse_v3_2.market_category.parse(range)
   local display = nasdaq_nsmequities_totalview_glimpse_v3_2.market_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_totalview_glimpse_v3_2.fields.market_category, range, value, display)
@@ -581,6 +599,9 @@ nasdaq_nsmequities_totalview_glimpse_v3_2.message_type = {}
 
 -- Size: Message Type
 nasdaq_nsmequities_totalview_glimpse_v3_2.message_type.size = 1
+
+-- Parse: Message Type
+nasdaq_nsmequities_totalview_glimpse_v3_2.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 nasdaq_nsmequities_totalview_glimpse_v3_2.message_type.labels = {
@@ -604,7 +625,7 @@ end
 nasdaq_nsmequities_totalview_glimpse_v3_2.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_totalview_glimpse_v3_2.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_totalview_glimpse_v3_2.message_type.parse(range)
   local display = nasdaq_nsmequities_totalview_glimpse_v3_2.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_totalview_glimpse_v3_2.fields.message_type, range, value, display)
@@ -785,6 +806,9 @@ nasdaq_nsmequities_totalview_glimpse_v3_2.reg_sho_action = {}
 -- Size: Reg Sho Action
 nasdaq_nsmequities_totalview_glimpse_v3_2.reg_sho_action.size = 1
 
+-- Parse: Reg Sho Action
+nasdaq_nsmequities_totalview_glimpse_v3_2.reg_sho_action.parse = TvbRange.string
+
 -- Display: Reg Sho Action
 nasdaq_nsmequities_totalview_glimpse_v3_2.reg_sho_action.labels = {
   ["0"] = "Reg Sho Action: No Price Test (0)",
@@ -800,7 +824,7 @@ end
 nasdaq_nsmequities_totalview_glimpse_v3_2.reg_sho_action.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_totalview_glimpse_v3_2.reg_sho_action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_totalview_glimpse_v3_2.reg_sho_action.parse(range)
   local display = nasdaq_nsmequities_totalview_glimpse_v3_2.reg_sho_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_totalview_glimpse_v3_2.fields.reg_sho_action, range, value, display)
@@ -814,6 +838,9 @@ nasdaq_nsmequities_totalview_glimpse_v3_2.reject_reason_code = {}
 -- Size: Reject Reason Code
 nasdaq_nsmequities_totalview_glimpse_v3_2.reject_reason_code.size = 1
 
+-- Parse: Reject Reason Code
+nasdaq_nsmequities_totalview_glimpse_v3_2.reject_reason_code.parse = TvbRange.string
+
 -- Display: Reject Reason Code
 nasdaq_nsmequities_totalview_glimpse_v3_2.reject_reason_code.display = function(value)
   return "Reject Reason Code: "..value
@@ -823,7 +850,7 @@ end
 nasdaq_nsmequities_totalview_glimpse_v3_2.reject_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_totalview_glimpse_v3_2.reject_reason_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_totalview_glimpse_v3_2.reject_reason_code.parse(range)
   local display = nasdaq_nsmequities_totalview_glimpse_v3_2.reject_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_totalview_glimpse_v3_2.fields.reject_reason_code, range, value, display)
@@ -898,6 +925,9 @@ nasdaq_nsmequities_totalview_glimpse_v3_2.reserved_1 = {}
 -- Size: Reserved 1
 nasdaq_nsmequities_totalview_glimpse_v3_2.reserved_1.size = 1
 
+-- Parse: Reserved 1
+nasdaq_nsmequities_totalview_glimpse_v3_2.reserved_1.parse = TvbRange.string
+
 -- Display: Reserved 1
 nasdaq_nsmequities_totalview_glimpse_v3_2.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -907,7 +937,7 @@ end
 nasdaq_nsmequities_totalview_glimpse_v3_2.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_totalview_glimpse_v3_2.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_totalview_glimpse_v3_2.reserved_1.parse(range)
   local display = nasdaq_nsmequities_totalview_glimpse_v3_2.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_totalview_glimpse_v3_2.fields.reserved_1, range, value, display)
@@ -959,6 +989,9 @@ nasdaq_nsmequities_totalview_glimpse_v3_2.round_lots_only = {}
 -- Size: Round Lots Only
 nasdaq_nsmequities_totalview_glimpse_v3_2.round_lots_only.size = 1
 
+-- Parse: Round Lots Only
+nasdaq_nsmequities_totalview_glimpse_v3_2.round_lots_only.parse = TvbRange.string
+
 -- Display: Round Lots Only
 nasdaq_nsmequities_totalview_glimpse_v3_2.round_lots_only.labels = {
   ["Y"] = "Round Lots Only: Round Lots Only (Y)",
@@ -973,7 +1006,7 @@ end
 nasdaq_nsmequities_totalview_glimpse_v3_2.round_lots_only.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_totalview_glimpse_v3_2.round_lots_only.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_totalview_glimpse_v3_2.round_lots_only.parse(range)
   local display = nasdaq_nsmequities_totalview_glimpse_v3_2.round_lots_only.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_totalview_glimpse_v3_2.fields.round_lots_only, range, value, display)
@@ -1054,6 +1087,9 @@ nasdaq_nsmequities_totalview_glimpse_v3_2.server_packet_type = {}
 -- Size: Server Packet Type
 nasdaq_nsmequities_totalview_glimpse_v3_2.server_packet_type.size = 1
 
+-- Parse: Server Packet Type
+nasdaq_nsmequities_totalview_glimpse_v3_2.server_packet_type.parse = TvbRange.string
+
 -- Display: Server Packet Type
 nasdaq_nsmequities_totalview_glimpse_v3_2.server_packet_type.labels = {
   ["+"] = "Server Packet Type: Debug Packet (+)",
@@ -1071,7 +1107,7 @@ end
 nasdaq_nsmequities_totalview_glimpse_v3_2.server_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_totalview_glimpse_v3_2.server_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_totalview_glimpse_v3_2.server_packet_type.parse(range)
   local display = nasdaq_nsmequities_totalview_glimpse_v3_2.server_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_totalview_glimpse_v3_2.fields.server_packet_type, range, value, display)
@@ -1123,6 +1159,9 @@ nasdaq_nsmequities_totalview_glimpse_v3_2.soup_lf = {}
 -- Size: Soup Lf
 nasdaq_nsmequities_totalview_glimpse_v3_2.soup_lf.size = 1
 
+-- Parse: Soup Lf
+nasdaq_nsmequities_totalview_glimpse_v3_2.soup_lf.parse = TvbRange.uint
+
 -- Display: Soup Lf
 nasdaq_nsmequities_totalview_glimpse_v3_2.soup_lf.display = function(value)
   if value == 10 then
@@ -1136,7 +1175,7 @@ end
 nasdaq_nsmequities_totalview_glimpse_v3_2.soup_lf.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_totalview_glimpse_v3_2.soup_lf.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_totalview_glimpse_v3_2.soup_lf.parse(range)
   local display = nasdaq_nsmequities_totalview_glimpse_v3_2.soup_lf.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_totalview_glimpse_v3_2.fields.soup_lf, range, value, display)
@@ -1192,6 +1231,9 @@ nasdaq_nsmequities_totalview_glimpse_v3_2.trading_state = {}
 -- Size: Trading State
 nasdaq_nsmequities_totalview_glimpse_v3_2.trading_state.size = 1
 
+-- Parse: Trading State
+nasdaq_nsmequities_totalview_glimpse_v3_2.trading_state.parse = TvbRange.string
+
 -- Display: Trading State
 nasdaq_nsmequities_totalview_glimpse_v3_2.trading_state.labels = {
   ["H"] = "Trading State: Halted (H)",
@@ -1208,7 +1250,7 @@ end
 nasdaq_nsmequities_totalview_glimpse_v3_2.trading_state.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_totalview_glimpse_v3_2.trading_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_totalview_glimpse_v3_2.trading_state.parse(range)
   local display = nasdaq_nsmequities_totalview_glimpse_v3_2.trading_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_totalview_glimpse_v3_2.fields.trading_state, range, value, display)

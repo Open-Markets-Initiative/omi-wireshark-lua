@@ -30,7 +30,7 @@ omi_imperative_intelligentcross_rerequest_aspen_v1_08.fields.rerequest_packet = 
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_imperative_intelligentcross_rerequest_aspen_v1_08.experts.not_a_number = ProtoExpert.new("omi.imperative.intelligentcross.rerequest.aspen.v1.08.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_imperative_intelligentcross_rerequest_aspen_v1_08.experts.not_a_number = ProtoExpert.new("imperative.intelligentcross.rerequest.aspen.v1.08.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -64,6 +64,9 @@ imperative_intelligentcross_rerequest_aspen_v1_08.count = {}
 -- Size: Count
 imperative_intelligentcross_rerequest_aspen_v1_08.count.size = 2
 
+-- Parse: Count
+imperative_intelligentcross_rerequest_aspen_v1_08.count.parse = TvbRange.le_uint
+
 -- Display: Count
 imperative_intelligentcross_rerequest_aspen_v1_08.count.display = function(value)
   return "Count: "..value
@@ -73,7 +76,7 @@ end
 imperative_intelligentcross_rerequest_aspen_v1_08.count.dissect = function(buffer, offset, packet, parent)
   local length = imperative_intelligentcross_rerequest_aspen_v1_08.count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = imperative_intelligentcross_rerequest_aspen_v1_08.count.parse(range)
   local display = imperative_intelligentcross_rerequest_aspen_v1_08.count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_imperative_intelligentcross_rerequest_aspen_v1_08.fields.count, range, value, display)
@@ -87,6 +90,9 @@ imperative_intelligentcross_rerequest_aspen_v1_08.feed_identifier = {}
 -- Size: Feed Identifier
 imperative_intelligentcross_rerequest_aspen_v1_08.feed_identifier.size = 1
 
+-- Parse: Feed Identifier
+imperative_intelligentcross_rerequest_aspen_v1_08.feed_identifier.parse = TvbRange.string
+
 -- Display: Feed Identifier
 imperative_intelligentcross_rerequest_aspen_v1_08.feed_identifier.display = function(value)
   return "Feed Identifier: "..value
@@ -96,7 +102,7 @@ end
 imperative_intelligentcross_rerequest_aspen_v1_08.feed_identifier.dissect = function(buffer, offset, packet, parent)
   local length = imperative_intelligentcross_rerequest_aspen_v1_08.feed_identifier.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = imperative_intelligentcross_rerequest_aspen_v1_08.feed_identifier.parse(range)
   local display = imperative_intelligentcross_rerequest_aspen_v1_08.feed_identifier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_imperative_intelligentcross_rerequest_aspen_v1_08.fields.feed_identifier, range, value, display)
@@ -148,6 +154,9 @@ imperative_intelligentcross_rerequest_aspen_v1_08.sequence = {}
 -- Size: Sequence
 imperative_intelligentcross_rerequest_aspen_v1_08.sequence.size = 8
 
+-- Parse: Sequence
+imperative_intelligentcross_rerequest_aspen_v1_08.sequence.parse = TvbRange.le_uint64
+
 -- Display: Sequence
 imperative_intelligentcross_rerequest_aspen_v1_08.sequence.display = function(value)
   return "Sequence: "..value
@@ -157,7 +166,7 @@ end
 imperative_intelligentcross_rerequest_aspen_v1_08.sequence.dissect = function(buffer, offset, packet, parent)
   local length = imperative_intelligentcross_rerequest_aspen_v1_08.sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = imperative_intelligentcross_rerequest_aspen_v1_08.sequence.parse(range)
   local display = imperative_intelligentcross_rerequest_aspen_v1_08.sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_imperative_intelligentcross_rerequest_aspen_v1_08.fields.sequence, range, value, display)

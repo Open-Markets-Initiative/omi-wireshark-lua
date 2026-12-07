@@ -86,9 +86,9 @@ omi_cboe_cxeequities_lastsale_asciipitch_v1_9.fields.last_sale_europe_message_ne
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_cboe_cxeequities_lastsale_asciipitch_v1_9.experts.not_a_number = ProtoExpert.new("omi.cboe.cxeequities.lastsale.asciipitch.v1.9.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_cboe_cxeequities_lastsale_asciipitch_v1_9.experts.undecoded = ProtoExpert.new("omi.cboe.cxeequities.lastsale.asciipitch.v1.9.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cboe_cxeequities_lastsale_asciipitch_v1_9.experts.trailing_bytes = ProtoExpert.new("omi.cboe.cxeequities.lastsale.asciipitch.v1.9.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_cboe_cxeequities_lastsale_asciipitch_v1_9.experts.not_a_number = ProtoExpert.new("cboe.cxeequities.lastsale.asciipitch.v1.9.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_cboe_cxeequities_lastsale_asciipitch_v1_9.experts.undecoded = ProtoExpert.new("cboe.cxeequities.lastsale.asciipitch.v1.9.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cboe_cxeequities_lastsale_asciipitch_v1_9.experts.trailing_bytes = ProtoExpert.new("cboe.cxeequities.lastsale.asciipitch.v1.9.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Cboe CxeEquities LastSale AsciiPitch 1.9 Formatting
@@ -739,6 +739,9 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.packet_type = {}
 -- Size: Packet Type
 cboe_cxeequities_lastsale_asciipitch_v1_9.packet_type.size = 1
 
+-- Parse: Packet Type
+cboe_cxeequities_lastsale_asciipitch_v1_9.packet_type.parse = TvbRange.string
+
 -- Display: Packet Type
 cboe_cxeequities_lastsale_asciipitch_v1_9.packet_type.labels = {
   ["+"] = "Packet Type: Debug Packet (+)",
@@ -760,7 +763,7 @@ end
 cboe_cxeequities_lastsale_asciipitch_v1_9.packet_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxeequities_lastsale_asciipitch_v1_9.packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cxeequities_lastsale_asciipitch_v1_9.packet_type.parse(range)
   local display = cboe_cxeequities_lastsale_asciipitch_v1_9.packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxeequities_lastsale_asciipitch_v1_9.fields.packet_type, range, value, display)
@@ -973,6 +976,9 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.publication_date_time = {}
 -- Size: Publication Date Time
 cboe_cxeequities_lastsale_asciipitch_v1_9.publication_date_time.size = 27
 
+-- Parse: Publication Date Time
+cboe_cxeequities_lastsale_asciipitch_v1_9.publication_date_time.parse = TvbRange.string
+
 -- Display: Publication Date Time
 cboe_cxeequities_lastsale_asciipitch_v1_9.publication_date_time.display = function(value)
   return "Publication Date Time: "..value
@@ -982,7 +988,7 @@ end
 cboe_cxeequities_lastsale_asciipitch_v1_9.publication_date_time.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxeequities_lastsale_asciipitch_v1_9.publication_date_time.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cxeequities_lastsale_asciipitch_v1_9.publication_date_time.parse(range)
   local display = cboe_cxeequities_lastsale_asciipitch_v1_9.publication_date_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxeequities_lastsale_asciipitch_v1_9.fields.publication_date_time, range, value, display)
@@ -996,6 +1002,9 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.reject_reason_code = {}
 -- Size: Reject Reason Code
 cboe_cxeequities_lastsale_asciipitch_v1_9.reject_reason_code.size = 1
 
+-- Parse: Reject Reason Code
+cboe_cxeequities_lastsale_asciipitch_v1_9.reject_reason_code.parse = TvbRange.string
+
 -- Display: Reject Reason Code
 cboe_cxeequities_lastsale_asciipitch_v1_9.reject_reason_code.display = function(value)
   return "Reject Reason Code: "..value
@@ -1005,7 +1014,7 @@ end
 cboe_cxeequities_lastsale_asciipitch_v1_9.reject_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxeequities_lastsale_asciipitch_v1_9.reject_reason_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cxeequities_lastsale_asciipitch_v1_9.reject_reason_code.parse(range)
   local display = cboe_cxeequities_lastsale_asciipitch_v1_9.reject_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxeequities_lastsale_asciipitch_v1_9.fields.reject_reason_code, range, value, display)
@@ -1088,6 +1097,9 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.sequenced_message_type = {}
 -- Size: Sequenced Message Type
 cboe_cxeequities_lastsale_asciipitch_v1_9.sequenced_message_type.size = 1
 
+-- Parse: Sequenced Message Type
+cboe_cxeequities_lastsale_asciipitch_v1_9.sequenced_message_type.parse = TvbRange.string
+
 -- Display: Sequenced Message Type
 cboe_cxeequities_lastsale_asciipitch_v1_9.sequenced_message_type.labels = {
   ["u"] = "Sequenced Message Type: Last Sale Europe Message (u)",
@@ -1102,7 +1114,7 @@ end
 cboe_cxeequities_lastsale_asciipitch_v1_9.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxeequities_lastsale_asciipitch_v1_9.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cxeequities_lastsale_asciipitch_v1_9.sequenced_message_type.parse(range)
   local display = cboe_cxeequities_lastsale_asciipitch_v1_9.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxeequities_lastsale_asciipitch_v1_9.fields.sequenced_message_type, range, value, display)
@@ -1139,6 +1151,9 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.soup_lf = {}
 -- Size: Soup Lf
 cboe_cxeequities_lastsale_asciipitch_v1_9.soup_lf.size = 1
 
+-- Parse: Soup Lf
+cboe_cxeequities_lastsale_asciipitch_v1_9.soup_lf.parse = TvbRange.uint
+
 -- Display: Soup Lf
 cboe_cxeequities_lastsale_asciipitch_v1_9.soup_lf.display = function(value)
   if value == 10 then
@@ -1152,7 +1167,7 @@ end
 cboe_cxeequities_lastsale_asciipitch_v1_9.soup_lf.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxeequities_lastsale_asciipitch_v1_9.soup_lf.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_cxeequities_lastsale_asciipitch_v1_9.soup_lf.parse(range)
   local display = cboe_cxeequities_lastsale_asciipitch_v1_9.soup_lf.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxeequities_lastsale_asciipitch_v1_9.fields.soup_lf, range, value, display)
@@ -1212,6 +1227,9 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.text = {}
 -- Size: Text
 cboe_cxeequities_lastsale_asciipitch_v1_9.text.size = 1
 
+-- Parse: Text
+cboe_cxeequities_lastsale_asciipitch_v1_9.text.parse = TvbRange.string
+
 -- Display: Text
 cboe_cxeequities_lastsale_asciipitch_v1_9.text.display = function(value)
   return "Text: "..value
@@ -1221,7 +1239,7 @@ end
 cboe_cxeequities_lastsale_asciipitch_v1_9.text.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxeequities_lastsale_asciipitch_v1_9.text.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cxeequities_lastsale_asciipitch_v1_9.text.parse(range)
   local display = cboe_cxeequities_lastsale_asciipitch_v1_9.text.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxeequities_lastsale_asciipitch_v1_9.fields.text, range, value, display)
@@ -1334,6 +1352,9 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.trade_id = {}
 -- Size: Trade Id
 cboe_cxeequities_lastsale_asciipitch_v1_9.trade_id.size = 12
 
+-- Parse: Trade Id
+cboe_cxeequities_lastsale_asciipitch_v1_9.trade_id.parse = TvbRange.string
+
 -- Display: Trade Id
 cboe_cxeequities_lastsale_asciipitch_v1_9.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -1343,7 +1364,7 @@ end
 cboe_cxeequities_lastsale_asciipitch_v1_9.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxeequities_lastsale_asciipitch_v1_9.trade_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cxeequities_lastsale_asciipitch_v1_9.trade_id.parse(range)
   local display = cboe_cxeequities_lastsale_asciipitch_v1_9.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxeequities_lastsale_asciipitch_v1_9.fields.trade_id, range, value, display)
@@ -1357,6 +1378,9 @@ cboe_cxeequities_lastsale_asciipitch_v1_9.trading_date_time = {}
 -- Size: Trading Date Time
 cboe_cxeequities_lastsale_asciipitch_v1_9.trading_date_time.size = 27
 
+-- Parse: Trading Date Time
+cboe_cxeequities_lastsale_asciipitch_v1_9.trading_date_time.parse = TvbRange.string
+
 -- Display: Trading Date Time
 cboe_cxeequities_lastsale_asciipitch_v1_9.trading_date_time.display = function(value)
   return "Trading Date Time: "..value
@@ -1366,7 +1390,7 @@ end
 cboe_cxeequities_lastsale_asciipitch_v1_9.trading_date_time.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxeequities_lastsale_asciipitch_v1_9.trading_date_time.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cxeequities_lastsale_asciipitch_v1_9.trading_date_time.parse(range)
   local display = cboe_cxeequities_lastsale_asciipitch_v1_9.trading_date_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxeequities_lastsale_asciipitch_v1_9.fields.trading_date_time, range, value, display)

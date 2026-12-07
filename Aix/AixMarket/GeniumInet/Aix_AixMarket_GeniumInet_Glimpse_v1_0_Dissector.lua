@@ -110,10 +110,10 @@ omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.scaled_tick_size = ProtoField.n
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_aix_aixmarket_geniuminet_glimpse_v1_0.experts.not_a_number = ProtoExpert.new("omi.aix.aixmarket.geniuminet.glimpse.v1.0.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_aix_aixmarket_geniuminet_glimpse_v1_0.experts.undecoded = ProtoExpert.new("omi.aix.aixmarket.geniuminet.glimpse.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_aix_aixmarket_geniuminet_glimpse_v1_0.experts.trailing_bytes = ProtoExpert.new("omi.aix.aixmarket.geniuminet.glimpse.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_aix_aixmarket_geniuminet_glimpse_v1_0.experts.packet_length_too_small = ProtoExpert.new("omi.aix.aixmarket.geniuminet.glimpse.v1.0.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_aix_aixmarket_geniuminet_glimpse_v1_0.experts.not_a_number = ProtoExpert.new("aix.aixmarket.geniuminet.glimpse.v1.0.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_aix_aixmarket_geniuminet_glimpse_v1_0.experts.undecoded = ProtoExpert.new("aix.aixmarket.geniuminet.glimpse.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_aix_aixmarket_geniuminet_glimpse_v1_0.experts.trailing_bytes = ProtoExpert.new("aix.aixmarket.geniuminet.glimpse.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_aix_aixmarket_geniuminet_glimpse_v1_0.experts.packet_length_too_small = ProtoExpert.new("aix.aixmarket.geniuminet.glimpse.v1.0.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Aix AixMarket GeniumInet Glimpse 1.0 Formatting
@@ -364,6 +364,9 @@ aix_aixmarket_geniuminet_glimpse_v1_0.block_lot_size = {}
 -- Size: Block Lot Size
 aix_aixmarket_geniuminet_glimpse_v1_0.block_lot_size.size = 4
 
+-- Parse: Block Lot Size
+aix_aixmarket_geniuminet_glimpse_v1_0.block_lot_size.parse = TvbRange.uint
+
 -- Display: Block Lot Size
 aix_aixmarket_geniuminet_glimpse_v1_0.block_lot_size.display = function(value)
   return "Block Lot Size: "..value
@@ -373,7 +376,7 @@ end
 aix_aixmarket_geniuminet_glimpse_v1_0.block_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.block_lot_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.block_lot_size.parse(range)
   local display = aix_aixmarket_geniuminet_glimpse_v1_0.block_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.block_lot_size, range, value, display)
@@ -386,6 +389,9 @@ aix_aixmarket_geniuminet_glimpse_v1_0.client_packet_type = {}
 
 -- Size: Client Packet Type
 aix_aixmarket_geniuminet_glimpse_v1_0.client_packet_type.size = 1
+
+-- Parse: Client Packet Type
+aix_aixmarket_geniuminet_glimpse_v1_0.client_packet_type.parse = TvbRange.string
 
 -- Display: Client Packet Type
 aix_aixmarket_geniuminet_glimpse_v1_0.client_packet_type.labels = {
@@ -404,7 +410,7 @@ end
 aix_aixmarket_geniuminet_glimpse_v1_0.client_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.client_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.client_packet_type.parse(range)
   local display = aix_aixmarket_geniuminet_glimpse_v1_0.client_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.client_packet_type, range, value, display)
@@ -437,6 +443,9 @@ aix_aixmarket_geniuminet_glimpse_v1_0.expiration_date = {}
 -- Size: Expiration Date
 aix_aixmarket_geniuminet_glimpse_v1_0.expiration_date.size = 4
 
+-- Parse: Expiration Date
+aix_aixmarket_geniuminet_glimpse_v1_0.expiration_date.parse = TvbRange.uint
+
 -- Display: Expiration Date
 aix_aixmarket_geniuminet_glimpse_v1_0.expiration_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -449,7 +458,7 @@ end
 aix_aixmarket_geniuminet_glimpse_v1_0.expiration_date.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.expiration_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.expiration_date.parse(range)
   local display = aix_aixmarket_geniuminet_glimpse_v1_0.expiration_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.expiration_date, range, value, display)
@@ -462,6 +471,9 @@ aix_aixmarket_geniuminet_glimpse_v1_0.financial_product = {}
 
 -- Size: Financial Product
 aix_aixmarket_geniuminet_glimpse_v1_0.financial_product.size = 1
+
+-- Parse: Financial Product
+aix_aixmarket_geniuminet_glimpse_v1_0.financial_product.parse = TvbRange.uint
 
 -- Display: Financial Product
 aix_aixmarket_geniuminet_glimpse_v1_0.financial_product.labels = {
@@ -491,7 +503,7 @@ end
 aix_aixmarket_geniuminet_glimpse_v1_0.financial_product.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.financial_product.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.financial_product.parse(range)
   local display = aix_aixmarket_geniuminet_glimpse_v1_0.financial_product.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.financial_product, range, value, display)
@@ -551,6 +563,9 @@ aix_aixmarket_geniuminet_glimpse_v1_0.lot_type = {}
 -- Size: Lot Type
 aix_aixmarket_geniuminet_glimpse_v1_0.lot_type.size = 1
 
+-- Parse: Lot Type
+aix_aixmarket_geniuminet_glimpse_v1_0.lot_type.parse = TvbRange.uint
+
 -- Display: Lot Type
 aix_aixmarket_geniuminet_glimpse_v1_0.lot_type.labels = {
   [2] = "Lot Type: Round Lot (2)",
@@ -564,7 +579,7 @@ end
 aix_aixmarket_geniuminet_glimpse_v1_0.lot_type.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.lot_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.lot_type.parse(range)
   local display = aix_aixmarket_geniuminet_glimpse_v1_0.lot_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.lot_type, range, value, display)
@@ -578,6 +593,9 @@ aix_aixmarket_geniuminet_glimpse_v1_0.nanoseconds = {}
 -- Size: Nanoseconds
 aix_aixmarket_geniuminet_glimpse_v1_0.nanoseconds.size = 4
 
+-- Parse: Nanoseconds
+aix_aixmarket_geniuminet_glimpse_v1_0.nanoseconds.parse = TvbRange.uint
+
 -- Display: Nanoseconds
 aix_aixmarket_geniuminet_glimpse_v1_0.nanoseconds.display = function(value)
   return "Nanoseconds: "..value
@@ -587,7 +605,7 @@ end
 aix_aixmarket_geniuminet_glimpse_v1_0.nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.nanoseconds.parse(range)
   local display = aix_aixmarket_geniuminet_glimpse_v1_0.nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.nanoseconds, range, value, display)
@@ -601,6 +619,9 @@ aix_aixmarket_geniuminet_glimpse_v1_0.nominal_value = {}
 -- Size: Nominal Value
 aix_aixmarket_geniuminet_glimpse_v1_0.nominal_value.size = 8
 
+-- Parse: Nominal Value
+aix_aixmarket_geniuminet_glimpse_v1_0.nominal_value.parse = TvbRange.uint64
+
 -- Display: Nominal Value
 aix_aixmarket_geniuminet_glimpse_v1_0.nominal_value.display = function(value)
   return "Nominal Value: "..value
@@ -610,7 +631,7 @@ end
 aix_aixmarket_geniuminet_glimpse_v1_0.nominal_value.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.nominal_value.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.nominal_value.parse(range)
   local display = aix_aixmarket_geniuminet_glimpse_v1_0.nominal_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.nominal_value, range, value, display)
@@ -623,6 +644,9 @@ aix_aixmarket_geniuminet_glimpse_v1_0.number_of_decimals_in_nominal_value = {}
 
 -- Size: Number Of Decimals In Nominal Value
 aix_aixmarket_geniuminet_glimpse_v1_0.number_of_decimals_in_nominal_value.size = 2
+
+-- Parse: Number Of Decimals In Nominal Value
+aix_aixmarket_geniuminet_glimpse_v1_0.number_of_decimals_in_nominal_value.parse = TvbRange.uint
 
 -- Display: Number Of Decimals In Nominal Value
 aix_aixmarket_geniuminet_glimpse_v1_0.number_of_decimals_in_nominal_value.labels = {
@@ -646,7 +670,7 @@ end
 aix_aixmarket_geniuminet_glimpse_v1_0.number_of_decimals_in_nominal_value.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.number_of_decimals_in_nominal_value.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.number_of_decimals_in_nominal_value.parse(range)
   local display = aix_aixmarket_geniuminet_glimpse_v1_0.number_of_decimals_in_nominal_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.number_of_decimals_in_nominal_value, range, value, display)
@@ -660,6 +684,9 @@ aix_aixmarket_geniuminet_glimpse_v1_0.number_of_decimals_in_price = {}
 -- Size: Number Of Decimals In Price
 aix_aixmarket_geniuminet_glimpse_v1_0.number_of_decimals_in_price.size = 2
 
+-- Parse: Number Of Decimals In Price
+aix_aixmarket_geniuminet_glimpse_v1_0.number_of_decimals_in_price.parse = TvbRange.uint
+
 -- Display: Number Of Decimals In Price
 aix_aixmarket_geniuminet_glimpse_v1_0.number_of_decimals_in_price.display = function(value)
   return "Number Of Decimals In Price: "..value
@@ -669,7 +696,7 @@ end
 aix_aixmarket_geniuminet_glimpse_v1_0.number_of_decimals_in_price.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.number_of_decimals_in_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.number_of_decimals_in_price.parse(range)
   local display = aix_aixmarket_geniuminet_glimpse_v1_0.number_of_decimals_in_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.number_of_decimals_in_price, range, value, display)
@@ -682,6 +709,9 @@ aix_aixmarket_geniuminet_glimpse_v1_0.number_of_decimals_in_strike_price = {}
 
 -- Size: Number Of Decimals In Strike Price
 aix_aixmarket_geniuminet_glimpse_v1_0.number_of_decimals_in_strike_price.size = 2
+
+-- Parse: Number Of Decimals In Strike Price
+aix_aixmarket_geniuminet_glimpse_v1_0.number_of_decimals_in_strike_price.parse = TvbRange.uint
 
 -- Display: Number Of Decimals In Strike Price
 aix_aixmarket_geniuminet_glimpse_v1_0.number_of_decimals_in_strike_price.labels = {
@@ -705,7 +735,7 @@ end
 aix_aixmarket_geniuminet_glimpse_v1_0.number_of_decimals_in_strike_price.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.number_of_decimals_in_strike_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.number_of_decimals_in_strike_price.parse(range)
   local display = aix_aixmarket_geniuminet_glimpse_v1_0.number_of_decimals_in_strike_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.number_of_decimals_in_strike_price, range, value, display)
@@ -719,6 +749,9 @@ aix_aixmarket_geniuminet_glimpse_v1_0.odd_lot_size = {}
 -- Size: Odd Lot Size
 aix_aixmarket_geniuminet_glimpse_v1_0.odd_lot_size.size = 4
 
+-- Parse: Odd Lot Size
+aix_aixmarket_geniuminet_glimpse_v1_0.odd_lot_size.parse = TvbRange.uint
+
 -- Display: Odd Lot Size
 aix_aixmarket_geniuminet_glimpse_v1_0.odd_lot_size.display = function(value)
   return "Odd Lot Size: "..value
@@ -728,7 +761,7 @@ end
 aix_aixmarket_geniuminet_glimpse_v1_0.odd_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.odd_lot_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.odd_lot_size.parse(range)
   local display = aix_aixmarket_geniuminet_glimpse_v1_0.odd_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.odd_lot_size, range, value, display)
@@ -741,6 +774,9 @@ aix_aixmarket_geniuminet_glimpse_v1_0.order_attributes = {}
 
 -- Size: Order Attributes
 aix_aixmarket_geniuminet_glimpse_v1_0.order_attributes.size = 2
+
+-- Parse: Order Attributes
+aix_aixmarket_geniuminet_glimpse_v1_0.order_attributes.parse = TvbRange.uint
 
 -- Display: Order Attributes
 aix_aixmarket_geniuminet_glimpse_v1_0.order_attributes.labels = {
@@ -755,7 +791,7 @@ end
 aix_aixmarket_geniuminet_glimpse_v1_0.order_attributes.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.order_attributes.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.order_attributes.parse(range)
   local display = aix_aixmarket_geniuminet_glimpse_v1_0.order_attributes.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.order_attributes, range, value, display)
@@ -769,11 +805,14 @@ aix_aixmarket_geniuminet_glimpse_v1_0.order_book_id = {}
 -- Size: Order Book Id
 aix_aixmarket_geniuminet_glimpse_v1_0.order_book_id.size = 4
 
+-- Parse: Order Book Id
+aix_aixmarket_geniuminet_glimpse_v1_0.order_book_id.parse = TvbRange.uint
+
 -- Lookup: Order Book Id
 aix_aixmarket_geniuminet_glimpse_v1_0.order_book_id.lookup = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.order_book_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.order_book_id.parse(range)
   local display = aix_aixmarket_geniuminet_glimpse_v1_0.order_book_id.display(value, buffer, offset, packet, parent)
 
   if not show.records then
@@ -815,7 +854,7 @@ end
 aix_aixmarket_geniuminet_glimpse_v1_0.order_book_id.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.order_book_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.order_book_id.parse(range)
   local display = aix_aixmarket_geniuminet_glimpse_v1_0.order_book_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.order_book_id, range, value, display)
@@ -829,6 +868,9 @@ aix_aixmarket_geniuminet_glimpse_v1_0.order_id = {}
 -- Size: Order Id
 aix_aixmarket_geniuminet_glimpse_v1_0.order_id.size = 8
 
+-- Parse: Order Id
+aix_aixmarket_geniuminet_glimpse_v1_0.order_id.parse = TvbRange.uint64
+
 -- Display: Order Id
 aix_aixmarket_geniuminet_glimpse_v1_0.order_id.display = function(value)
   return "Order Id: "..value
@@ -838,7 +880,7 @@ end
 aix_aixmarket_geniuminet_glimpse_v1_0.order_id.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.order_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.order_id.parse(range)
   local display = aix_aixmarket_geniuminet_glimpse_v1_0.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.order_id, range, value, display)
@@ -852,6 +894,9 @@ aix_aixmarket_geniuminet_glimpse_v1_0.packet_length = {}
 -- Size: Packet Length
 aix_aixmarket_geniuminet_glimpse_v1_0.packet_length.size = 2
 
+-- Parse: Packet Length
+aix_aixmarket_geniuminet_glimpse_v1_0.packet_length.parse = TvbRange.uint
+
 -- Display: Packet Length
 aix_aixmarket_geniuminet_glimpse_v1_0.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -861,7 +906,7 @@ end
 aix_aixmarket_geniuminet_glimpse_v1_0.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.packet_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.packet_length.parse(range)
   local display = aix_aixmarket_geniuminet_glimpse_v1_0.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.packet_length, range, value, display)
@@ -898,6 +943,9 @@ aix_aixmarket_geniuminet_glimpse_v1_0.price = {}
 -- Size: Price
 aix_aixmarket_geniuminet_glimpse_v1_0.price.size = 4
 
+-- Parse: Price
+aix_aixmarket_geniuminet_glimpse_v1_0.price.parse = TvbRange.int
+
 -- Display: Price
 aix_aixmarket_geniuminet_glimpse_v1_0.price.display = function(value)
   -- Check if field has value
@@ -912,7 +960,7 @@ end
 aix_aixmarket_geniuminet_glimpse_v1_0.price.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.price.parse(range)
   local display = aix_aixmarket_geniuminet_glimpse_v1_0.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.price, range, value, display)
@@ -925,6 +973,9 @@ aix_aixmarket_geniuminet_glimpse_v1_0.price_from = {}
 
 -- Size: Price From
 aix_aixmarket_geniuminet_glimpse_v1_0.price_from.size = 4
+
+-- Parse: Price From
+aix_aixmarket_geniuminet_glimpse_v1_0.price_from.parse = TvbRange.int
 
 -- Display: Price From
 aix_aixmarket_geniuminet_glimpse_v1_0.price_from.display = function(value)
@@ -940,7 +991,7 @@ end
 aix_aixmarket_geniuminet_glimpse_v1_0.price_from.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.price_from.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.price_from.parse(range)
   local display = aix_aixmarket_geniuminet_glimpse_v1_0.price_from.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.price_from, range, value, display)
@@ -953,6 +1004,9 @@ aix_aixmarket_geniuminet_glimpse_v1_0.price_to = {}
 
 -- Size: Price To
 aix_aixmarket_geniuminet_glimpse_v1_0.price_to.size = 4
+
+-- Parse: Price To
+aix_aixmarket_geniuminet_glimpse_v1_0.price_to.parse = TvbRange.int
 
 -- Display: Price To
 aix_aixmarket_geniuminet_glimpse_v1_0.price_to.display = function(value)
@@ -971,7 +1025,7 @@ end
 aix_aixmarket_geniuminet_glimpse_v1_0.price_to.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.price_to.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.price_to.parse(range)
   local display = aix_aixmarket_geniuminet_glimpse_v1_0.price_to.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.price_to, range, value, display)
@@ -984,6 +1038,9 @@ aix_aixmarket_geniuminet_glimpse_v1_0.put_or_call = {}
 
 -- Size: Put Or Call
 aix_aixmarket_geniuminet_glimpse_v1_0.put_or_call.size = 1
+
+-- Parse: Put Or Call
+aix_aixmarket_geniuminet_glimpse_v1_0.put_or_call.parse = TvbRange.uint
 
 -- Display: Put Or Call
 aix_aixmarket_geniuminet_glimpse_v1_0.put_or_call.labels = {
@@ -1000,7 +1057,7 @@ end
 aix_aixmarket_geniuminet_glimpse_v1_0.put_or_call.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.put_or_call.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.put_or_call.parse(range)
   local display = aix_aixmarket_geniuminet_glimpse_v1_0.put_or_call.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.put_or_call, range, value, display)
@@ -1014,6 +1071,9 @@ aix_aixmarket_geniuminet_glimpse_v1_0.quantity = {}
 -- Size: Quantity
 aix_aixmarket_geniuminet_glimpse_v1_0.quantity.size = 8
 
+-- Parse: Quantity
+aix_aixmarket_geniuminet_glimpse_v1_0.quantity.parse = TvbRange.uint64
+
 -- Display: Quantity
 aix_aixmarket_geniuminet_glimpse_v1_0.quantity.display = function(value)
   return "Quantity: "..value
@@ -1023,7 +1083,7 @@ end
 aix_aixmarket_geniuminet_glimpse_v1_0.quantity.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.quantity.parse(range)
   local display = aix_aixmarket_geniuminet_glimpse_v1_0.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.quantity, range, value, display)
@@ -1037,6 +1097,9 @@ aix_aixmarket_geniuminet_glimpse_v1_0.ranking_sequence_number = {}
 -- Size: Ranking Sequence Number
 aix_aixmarket_geniuminet_glimpse_v1_0.ranking_sequence_number.size = 4
 
+-- Parse: Ranking Sequence Number
+aix_aixmarket_geniuminet_glimpse_v1_0.ranking_sequence_number.parse = TvbRange.uint
+
 -- Display: Ranking Sequence Number
 aix_aixmarket_geniuminet_glimpse_v1_0.ranking_sequence_number.display = function(value)
   return "Ranking Sequence Number: "..value
@@ -1046,7 +1109,7 @@ end
 aix_aixmarket_geniuminet_glimpse_v1_0.ranking_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.ranking_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.ranking_sequence_number.parse(range)
   local display = aix_aixmarket_geniuminet_glimpse_v1_0.ranking_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.ranking_sequence_number, range, value, display)
@@ -1060,11 +1123,14 @@ aix_aixmarket_geniuminet_glimpse_v1_0.ranking_time = {}
 -- Size: Ranking Time
 aix_aixmarket_geniuminet_glimpse_v1_0.ranking_time.size = 8
 
+-- Parse: Ranking Time
+aix_aixmarket_geniuminet_glimpse_v1_0.ranking_time.parse = TvbRange.uint64
+
 -- Dissect: Ranking Time
 aix_aixmarket_geniuminet_glimpse_v1_0.ranking_time.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.ranking_time.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.ranking_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.ranking_time
@@ -1083,6 +1149,9 @@ aix_aixmarket_geniuminet_glimpse_v1_0.ranking_type = {}
 -- Size: Ranking Type
 aix_aixmarket_geniuminet_glimpse_v1_0.ranking_type.size = 1
 
+-- Parse: Ranking Type
+aix_aixmarket_geniuminet_glimpse_v1_0.ranking_type.parse = TvbRange.uint
+
 -- Display: Ranking Type
 aix_aixmarket_geniuminet_glimpse_v1_0.ranking_type.labels = {
   [1] = "Ranking Type: Price Time (1)",
@@ -1096,7 +1165,7 @@ end
 aix_aixmarket_geniuminet_glimpse_v1_0.ranking_type.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.ranking_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.ranking_type.parse(range)
   local display = aix_aixmarket_geniuminet_glimpse_v1_0.ranking_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.ranking_type, range, value, display)
@@ -1109,6 +1178,9 @@ aix_aixmarket_geniuminet_glimpse_v1_0.reject_reason_code = {}
 
 -- Size: Reject Reason Code
 aix_aixmarket_geniuminet_glimpse_v1_0.reject_reason_code.size = 1
+
+-- Parse: Reject Reason Code
+aix_aixmarket_geniuminet_glimpse_v1_0.reject_reason_code.parse = TvbRange.string
 
 -- Display: Reject Reason Code
 aix_aixmarket_geniuminet_glimpse_v1_0.reject_reason_code.labels = {
@@ -1124,7 +1196,7 @@ end
 aix_aixmarket_geniuminet_glimpse_v1_0.reject_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.reject_reason_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.reject_reason_code.parse(range)
   local display = aix_aixmarket_geniuminet_glimpse_v1_0.reject_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.reject_reason_code, range, value, display)
@@ -1199,6 +1271,9 @@ aix_aixmarket_geniuminet_glimpse_v1_0.reserved_1 = {}
 -- Size: Reserved 1
 aix_aixmarket_geniuminet_glimpse_v1_0.reserved_1.size = 1
 
+-- Parse: Reserved 1
+aix_aixmarket_geniuminet_glimpse_v1_0.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 aix_aixmarket_geniuminet_glimpse_v1_0.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -1208,7 +1283,7 @@ end
 aix_aixmarket_geniuminet_glimpse_v1_0.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.reserved_1.parse(range):tohex(false, " ")
   local display = aix_aixmarket_geniuminet_glimpse_v1_0.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.reserved_1, range, range:raw(), display)
@@ -1222,6 +1297,9 @@ aix_aixmarket_geniuminet_glimpse_v1_0.round_lot_size = {}
 -- Size: Round Lot Size
 aix_aixmarket_geniuminet_glimpse_v1_0.round_lot_size.size = 4
 
+-- Parse: Round Lot Size
+aix_aixmarket_geniuminet_glimpse_v1_0.round_lot_size.parse = TvbRange.uint
+
 -- Display: Round Lot Size
 aix_aixmarket_geniuminet_glimpse_v1_0.round_lot_size.display = function(value)
   return "Round Lot Size: "..value
@@ -1231,7 +1309,7 @@ end
 aix_aixmarket_geniuminet_glimpse_v1_0.round_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.round_lot_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.round_lot_size.parse(range)
   local display = aix_aixmarket_geniuminet_glimpse_v1_0.round_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.round_lot_size, range, value, display)
@@ -1244,6 +1322,9 @@ aix_aixmarket_geniuminet_glimpse_v1_0.second = {}
 
 -- Size: Second
 aix_aixmarket_geniuminet_glimpse_v1_0.second.size = 4
+
+-- Parse: Second
+aix_aixmarket_geniuminet_glimpse_v1_0.second.parse = TvbRange.uint
 
 -- Store: Second
 aix_aixmarket_geniuminet_glimpse_v1_0.second.current = nil
@@ -1261,7 +1342,7 @@ end
 aix_aixmarket_geniuminet_glimpse_v1_0.second.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.second.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.second.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.second
@@ -1303,6 +1384,9 @@ aix_aixmarket_geniuminet_glimpse_v1_0.sequenced_message_type = {}
 -- Size: Sequenced Message Type
 aix_aixmarket_geniuminet_glimpse_v1_0.sequenced_message_type.size = 1
 
+-- Parse: Sequenced Message Type
+aix_aixmarket_geniuminet_glimpse_v1_0.sequenced_message_type.parse = TvbRange.string
+
 -- Display: Sequenced Message Type
 aix_aixmarket_geniuminet_glimpse_v1_0.sequenced_message_type.labels = {
   ["T"] = "Sequenced Message Type: Seconds Message (T)",
@@ -1322,7 +1406,7 @@ end
 aix_aixmarket_geniuminet_glimpse_v1_0.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.sequenced_message_type.parse(range)
   local display = aix_aixmarket_geniuminet_glimpse_v1_0.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.sequenced_message_type, range, value, display)
@@ -1335,6 +1419,9 @@ aix_aixmarket_geniuminet_glimpse_v1_0.server_packet_type = {}
 
 -- Size: Server Packet Type
 aix_aixmarket_geniuminet_glimpse_v1_0.server_packet_type.size = 1
+
+-- Parse: Server Packet Type
+aix_aixmarket_geniuminet_glimpse_v1_0.server_packet_type.parse = TvbRange.string
 
 -- Display: Server Packet Type
 aix_aixmarket_geniuminet_glimpse_v1_0.server_packet_type.labels = {
@@ -1354,7 +1441,7 @@ end
 aix_aixmarket_geniuminet_glimpse_v1_0.server_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.server_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.server_packet_type.parse(range)
   local display = aix_aixmarket_geniuminet_glimpse_v1_0.server_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.server_packet_type, range, value, display)
@@ -1367,6 +1454,9 @@ aix_aixmarket_geniuminet_glimpse_v1_0.short_sale_restriction = {}
 
 -- Size: Short Sale Restriction
 aix_aixmarket_geniuminet_glimpse_v1_0.short_sale_restriction.size = 1
+
+-- Parse: Short Sale Restriction
+aix_aixmarket_geniuminet_glimpse_v1_0.short_sale_restriction.parse = TvbRange.uint
 
 -- Display: Short Sale Restriction
 aix_aixmarket_geniuminet_glimpse_v1_0.short_sale_restriction.labels = {
@@ -1383,7 +1473,7 @@ end
 aix_aixmarket_geniuminet_glimpse_v1_0.short_sale_restriction.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.short_sale_restriction.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.short_sale_restriction.parse(range)
   local display = aix_aixmarket_geniuminet_glimpse_v1_0.short_sale_restriction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.short_sale_restriction, range, value, display)
@@ -1396,6 +1486,9 @@ aix_aixmarket_geniuminet_glimpse_v1_0.side = {}
 
 -- Size: Side
 aix_aixmarket_geniuminet_glimpse_v1_0.side.size = 1
+
+-- Parse: Side
+aix_aixmarket_geniuminet_glimpse_v1_0.side.parse = TvbRange.string
 
 -- Display: Side
 aix_aixmarket_geniuminet_glimpse_v1_0.side.labels = {
@@ -1411,7 +1504,7 @@ end
 aix_aixmarket_geniuminet_glimpse_v1_0.side.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.side.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.side.parse(range, ENC_ISO_8859_1)
   local display = aix_aixmarket_geniuminet_glimpse_v1_0.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.side, range, value, display)
@@ -1448,6 +1541,9 @@ aix_aixmarket_geniuminet_glimpse_v1_0.strike_price = {}
 -- Size: Strike Price
 aix_aixmarket_geniuminet_glimpse_v1_0.strike_price.size = 4
 
+-- Parse: Strike Price
+aix_aixmarket_geniuminet_glimpse_v1_0.strike_price.parse = TvbRange.int
+
 -- Display: Strike Price
 aix_aixmarket_geniuminet_glimpse_v1_0.strike_price.display = function(value)
   -- Check if field has value
@@ -1462,7 +1558,7 @@ end
 aix_aixmarket_geniuminet_glimpse_v1_0.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.strike_price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.strike_price.parse(range)
   local display = aix_aixmarket_geniuminet_glimpse_v1_0.strike_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.strike_price, range, value, display)
@@ -1499,6 +1595,9 @@ aix_aixmarket_geniuminet_glimpse_v1_0.tick_size = {}
 -- Size: Tick Size
 aix_aixmarket_geniuminet_glimpse_v1_0.tick_size.size = 8
 
+-- Parse: Tick Size
+aix_aixmarket_geniuminet_glimpse_v1_0.tick_size.parse = TvbRange.uint64
+
 -- Display: Tick Size
 aix_aixmarket_geniuminet_glimpse_v1_0.tick_size.display = function(value)
   return "Tick Size: "..value
@@ -1508,7 +1607,7 @@ end
 aix_aixmarket_geniuminet_glimpse_v1_0.tick_size.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.tick_size.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.tick_size.parse(range)
   local display = aix_aixmarket_geniuminet_glimpse_v1_0.tick_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.tick_size, range, value, display)
@@ -1545,6 +1644,9 @@ aix_aixmarket_geniuminet_glimpse_v1_0.underlying_order_book_id = {}
 -- Size: Underlying Order Book Id
 aix_aixmarket_geniuminet_glimpse_v1_0.underlying_order_book_id.size = 4
 
+-- Parse: Underlying Order Book Id
+aix_aixmarket_geniuminet_glimpse_v1_0.underlying_order_book_id.parse = TvbRange.uint
+
 -- Display: Underlying Order Book Id
 aix_aixmarket_geniuminet_glimpse_v1_0.underlying_order_book_id.display = function(value)
   return "Underlying Order Book Id: "..value
@@ -1554,7 +1656,7 @@ end
 aix_aixmarket_geniuminet_glimpse_v1_0.underlying_order_book_id.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.underlying_order_book_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.underlying_order_book_id.parse(range)
   local display = aix_aixmarket_geniuminet_glimpse_v1_0.underlying_order_book_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.underlying_order_book_id, range, value, display)
@@ -1587,6 +1689,9 @@ aix_aixmarket_geniuminet_glimpse_v1_0.unsequenced_message_type = {}
 -- Size: Unsequenced Message Type
 aix_aixmarket_geniuminet_glimpse_v1_0.unsequenced_message_type.size = 1
 
+-- Parse: Unsequenced Message Type
+aix_aixmarket_geniuminet_glimpse_v1_0.unsequenced_message_type.parse = TvbRange.string
+
 -- Display: Unsequenced Message Type
 aix_aixmarket_geniuminet_glimpse_v1_0.unsequenced_message_type.display = function(value)
   return "Unsequenced Message Type: "..value
@@ -1596,7 +1701,7 @@ end
 aix_aixmarket_geniuminet_glimpse_v1_0.unsequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = aix_aixmarket_geniuminet_glimpse_v1_0.unsequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = aix_aixmarket_geniuminet_glimpse_v1_0.unsequenced_message_type.parse(range)
   local display = aix_aixmarket_geniuminet_glimpse_v1_0.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aix_aixmarket_geniuminet_glimpse_v1_0.fields.unsequenced_message_type, range, value, display)

@@ -250,6 +250,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.available_ask_quantity_at_equi
 -- Size: Available Ask Quantity At Equilibrium Price
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.available_ask_quantity_at_equilibrium_price.size = 8
 
+-- Parse: Available Ask Quantity At Equilibrium Price
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.available_ask_quantity_at_equilibrium_price.parse = TvbRange.uint64
+
 -- Display: Available Ask Quantity At Equilibrium Price
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.available_ask_quantity_at_equilibrium_price.display = function(value)
   return "Available Ask Quantity At Equilibrium Price: "..value
@@ -259,7 +262,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.available_ask_quantity_at_equilibrium_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.available_ask_quantity_at_equilibrium_price.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.available_ask_quantity_at_equilibrium_price.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.available_ask_quantity_at_equilibrium_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.available_ask_quantity_at_equilibrium_price, range, value, display)
@@ -273,6 +276,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.available_bid_quantity_at_equi
 -- Size: Available Bid Quantity At Equilibrium Price
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.available_bid_quantity_at_equilibrium_price.size = 8
 
+-- Parse: Available Bid Quantity At Equilibrium Price
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.available_bid_quantity_at_equilibrium_price.parse = TvbRange.uint64
+
 -- Display: Available Bid Quantity At Equilibrium Price
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.available_bid_quantity_at_equilibrium_price.display = function(value)
   return "Available Bid Quantity At Equilibrium Price: "..value
@@ -282,7 +288,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.available_bid_quantity_at_equilibrium_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.available_bid_quantity_at_equilibrium_price.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.available_bid_quantity_at_equilibrium_price.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.available_bid_quantity_at_equilibrium_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.available_bid_quantity_at_equilibrium_price, range, value, display)
@@ -296,6 +302,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.block_lot_size = {}
 -- Size: Block Lot Size
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.block_lot_size.size = 4
 
+-- Parse: Block Lot Size
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.block_lot_size.parse = TvbRange.uint
+
 -- Display: Block Lot Size
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.block_lot_size.display = function(value)
   return "Block Lot Size: "..value
@@ -305,7 +314,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.block_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.block_lot_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.block_lot_size.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.block_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.block_lot_size, range, value, display)
@@ -318,6 +327,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.equilibrium_price = {}
 
 -- Size: Equilibrium Price
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.equilibrium_price.size = 4
+
+-- Parse: Equilibrium Price
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.equilibrium_price.parse = TvbRange.int
 
 -- Display: Equilibrium Price
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.equilibrium_price.display = function(value)
@@ -333,7 +345,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.equilibrium_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.equilibrium_price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.equilibrium_price.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.equilibrium_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.equilibrium_price, range, value, display)
@@ -346,6 +358,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.event_code = {}
 
 -- Size: Event Code
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.event_code.size = 1
+
+-- Parse: Event Code
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.event_code.parse = TvbRange.string
 
 -- Display: Event Code
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.event_code.labels = {
@@ -361,7 +376,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.event_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.event_code.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.event_code.parse(range, ENC_ISO_8859_1)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.event_code, range, value, display)
@@ -374,6 +389,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.exceptional_market = {}
 
 -- Size: Exceptional Market
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.exceptional_market.size = 1
+
+-- Parse: Exceptional Market
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.exceptional_market.parse = TvbRange.string
 
 -- Display: Exceptional Market
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.exceptional_market.labels = {
@@ -389,7 +407,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.exceptional_market.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.exceptional_market.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.exceptional_market.parse(range, ENC_ISO_8859_1)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.exceptional_market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.exceptional_market, range, value, display)
@@ -403,6 +421,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.executed_quantity = {}
 -- Size: Executed Quantity
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.executed_quantity.size = 8
 
+-- Parse: Executed Quantity
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.executed_quantity.parse = TvbRange.uint64
+
 -- Display: Executed Quantity
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.executed_quantity.display = function(value)
   return "Executed Quantity: "..value
@@ -412,7 +433,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.executed_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.executed_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.executed_quantity.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.executed_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.executed_quantity, range, value, display)
@@ -425,6 +446,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.financial_product = {}
 
 -- Size: Financial Product
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.financial_product.size = 1
+
+-- Parse: Financial Product
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.financial_product.parse = TvbRange.uint
 
 -- Display: Financial Product
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.financial_product.labels = {
@@ -455,7 +479,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.financial_product.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.financial_product.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.financial_product.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.financial_product.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.financial_product, range, value, display)
@@ -492,6 +516,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_1_ratio = {}
 -- Size: Leg 1 Ratio
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_1_ratio.size = 4
 
+-- Parse: Leg 1 Ratio
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_1_ratio.parse = TvbRange.uint
+
 -- Display: Leg 1 Ratio
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_1_ratio.display = function(value)
   return "Leg 1 Ratio: "..value
@@ -501,7 +528,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_1_ratio.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_1_ratio.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_1_ratio.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_1_ratio.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.leg_1_ratio, range, value, display)
@@ -514,6 +541,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_1_side = {}
 
 -- Size: Leg 1 Side
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_1_side.size = 1
+
+-- Parse: Leg 1 Side
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_1_side.parse = TvbRange.string
 
 -- Display: Leg 1 Side
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_1_side.labels = {
@@ -529,7 +559,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_1_side.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_1_side.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_1_side.parse(range, ENC_ISO_8859_1)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_1_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.leg_1_side, range, value, display)
@@ -566,6 +596,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_2_ratio = {}
 -- Size: Leg 2 Ratio
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_2_ratio.size = 4
 
+-- Parse: Leg 2 Ratio
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_2_ratio.parse = TvbRange.uint
+
 -- Display: Leg 2 Ratio
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_2_ratio.display = function(value)
   return "Leg 2 Ratio: "..value
@@ -575,7 +608,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_2_ratio.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_2_ratio.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_2_ratio.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_2_ratio.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.leg_2_ratio, range, value, display)
@@ -588,6 +621,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_2_side = {}
 
 -- Size: Leg 2 Side
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_2_side.size = 1
+
+-- Parse: Leg 2 Side
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_2_side.parse = TvbRange.string
 
 -- Display: Leg 2 Side
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_2_side.labels = {
@@ -603,7 +639,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_2_side.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_2_side.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_2_side.parse(range, ENC_ISO_8859_1)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_2_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.leg_2_side, range, value, display)
@@ -640,6 +676,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_3_ratio = {}
 -- Size: Leg 3 Ratio
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_3_ratio.size = 4
 
+-- Parse: Leg 3 Ratio
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_3_ratio.parse = TvbRange.uint
+
 -- Display: Leg 3 Ratio
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_3_ratio.display = function(value)
   return "Leg 3 Ratio: "..value
@@ -649,7 +688,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_3_ratio.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_3_ratio.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_3_ratio.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_3_ratio.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.leg_3_ratio, range, value, display)
@@ -662,6 +701,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_3_side = {}
 
 -- Size: Leg 3 Side
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_3_side.size = 1
+
+-- Parse: Leg 3 Side
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_3_side.parse = TvbRange.string
 
 -- Display: Leg 3 Side
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_3_side.labels = {
@@ -677,7 +719,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_3_side.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_3_side.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_3_side.parse(range, ENC_ISO_8859_1)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_3_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.leg_3_side, range, value, display)
@@ -714,6 +756,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_4_ratio = {}
 -- Size: Leg 4 Ratio
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_4_ratio.size = 4
 
+-- Parse: Leg 4 Ratio
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_4_ratio.parse = TvbRange.uint
+
 -- Display: Leg 4 Ratio
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_4_ratio.display = function(value)
   return "Leg 4 Ratio: "..value
@@ -723,7 +768,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_4_ratio.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_4_ratio.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_4_ratio.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_4_ratio.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.leg_4_ratio, range, value, display)
@@ -736,6 +781,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_4_side = {}
 
 -- Size: Leg 4 Side
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_4_side.size = 1
+
+-- Parse: Leg 4 Side
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_4_side.parse = TvbRange.string
 
 -- Display: Leg 4 Side
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_4_side.labels = {
@@ -751,7 +799,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_4_side.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_4_side.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_4_side.parse(range, ENC_ISO_8859_1)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.leg_4_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.leg_4_side, range, value, display)
@@ -811,6 +859,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.lot_type = {}
 -- Size: Lot Type
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.lot_type.size = 1
 
+-- Parse: Lot Type
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.lot_type.parse = TvbRange.uint
+
 -- Display: Lot Type
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.lot_type.labels = {
   [0] = "Lot Type: Undefined (0)",
@@ -828,7 +879,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.lot_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.lot_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.lot_type.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.lot_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.lot_type, range, value, display)
@@ -842,6 +893,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.match_id = {}
 -- Size: Match Id
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.match_id.size = 12
 
+-- Parse: Match Id
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.match_id.parse = TvbRange.bytes
+
 -- Display: Match Id
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.match_id.display = function(value)
   return "Match Id: "..value
@@ -851,7 +905,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.match_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.match_id.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.match_id.parse(range):tohex(false, " ")
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.match_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.match_id, range, range:raw(), display)
@@ -865,6 +919,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_count = {}
 -- Size: Message Count
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_count.size = 2
 
+-- Parse: Message Count
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_count.display = function(value)
   return "Message Count: "..value
@@ -874,7 +931,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_count.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_count.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.message_count, range, value, display)
@@ -888,6 +945,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_length = {}
 -- Size: Message Length
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_length.size = 2
 
+-- Parse: Message Length
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_length.display = function(value)
   return "Message Length: "..value
@@ -897,7 +957,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_length.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.message_length, range, value, display)
@@ -910,6 +970,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_type = {}
 
 -- Size: Message Type
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_type.size = 1
+
+-- Parse: Message Type
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_type.labels = {
@@ -940,7 +1003,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_type.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.message_type, range, value, display)
@@ -954,6 +1017,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.nanoseconds = {}
 -- Size: Nanoseconds
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.nanoseconds.size = 4
 
+-- Parse: Nanoseconds
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.nanoseconds.parse = TvbRange.uint
+
 -- Display: Nanoseconds
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.nanoseconds.display = function(value)
   return "Nanoseconds: "..value
@@ -963,7 +1029,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.nanoseconds.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.nanoseconds, range, value, display)
@@ -977,6 +1043,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.new_order_book_position = {}
 -- Size: New Order Book Position
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.new_order_book_position.size = 4
 
+-- Parse: New Order Book Position
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.new_order_book_position.parse = TvbRange.uint
+
 -- Display: New Order Book Position
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.new_order_book_position.display = function(value)
   return "New Order Book Position: "..value
@@ -986,7 +1055,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.new_order_book_position.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.new_order_book_position.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.new_order_book_position.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.new_order_book_position.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.new_order_book_position, range, value, display)
@@ -1000,6 +1069,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.nominal_value = {}
 -- Size: Nominal Value
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.nominal_value.size = 8
 
+-- Parse: Nominal Value
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.nominal_value.parse = TvbRange.uint64
+
 -- Display: Nominal Value
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.nominal_value.display = function(value)
   return "Nominal Value: "..value
@@ -1009,7 +1081,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.nominal_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.nominal_value.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.nominal_value.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.nominal_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.nominal_value, range, value, display)
@@ -1023,6 +1095,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.number_of_decimals_in_nominal_
 -- Size: Number Of Decimals In Nominal Value
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.number_of_decimals_in_nominal_value.size = 2
 
+-- Parse: Number Of Decimals In Nominal Value
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.number_of_decimals_in_nominal_value.parse = TvbRange.uint
+
 -- Display: Number Of Decimals In Nominal Value
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.number_of_decimals_in_nominal_value.display = function(value)
   return "Number Of Decimals In Nominal Value: "..value
@@ -1032,7 +1107,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.number_of_decimals_in_nominal_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.number_of_decimals_in_nominal_value.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.number_of_decimals_in_nominal_value.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.number_of_decimals_in_nominal_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.number_of_decimals_in_nominal_value, range, value, display)
@@ -1046,6 +1121,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.number_of_decimals_in_price = 
 -- Size: Number Of Decimals In Price
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.number_of_decimals_in_price.size = 2
 
+-- Parse: Number Of Decimals In Price
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.number_of_decimals_in_price.parse = TvbRange.uint
+
 -- Display: Number Of Decimals In Price
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.number_of_decimals_in_price.display = function(value)
   return "Number Of Decimals In Price: "..value
@@ -1055,7 +1133,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.number_of_decimals_in_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.number_of_decimals_in_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.number_of_decimals_in_price.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.number_of_decimals_in_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.number_of_decimals_in_price, range, value, display)
@@ -1068,6 +1146,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.occurred_at_cross = {}
 
 -- Size: Occurred At Cross
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.occurred_at_cross.size = 1
+
+-- Parse: Occurred At Cross
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.occurred_at_cross.parse = TvbRange.string
 
 -- Display: Occurred At Cross
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.occurred_at_cross.labels = {
@@ -1083,7 +1164,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.occurred_at_cross.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.occurred_at_cross.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.occurred_at_cross.parse(range, ENC_ISO_8859_1)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.occurred_at_cross.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.occurred_at_cross, range, value, display)
@@ -1097,6 +1178,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.odd_lot_size = {}
 -- Size: Odd Lot Size
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.odd_lot_size.size = 4
 
+-- Parse: Odd Lot Size
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.odd_lot_size.parse = TvbRange.uint
+
 -- Display: Odd Lot Size
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.odd_lot_size.display = function(value)
   return "Odd Lot Size: "..value
@@ -1106,7 +1190,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.odd_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.odd_lot_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.odd_lot_size.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.odd_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.odd_lot_size, range, value, display)
@@ -1120,6 +1204,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_id = {}
 -- Size: Order Book Id
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_id.size = 4
 
+-- Parse: Order Book Id
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_id.parse = TvbRange.uint
+
 -- Display: Order Book Id
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_id.display = function(value)
   return "Order Book Id: "..value
@@ -1129,7 +1216,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_id.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.order_book_id, range, value, display)
@@ -1143,6 +1230,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_position = {}
 -- Size: Order Book Position
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_position.size = 4
 
+-- Parse: Order Book Position
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_position.parse = TvbRange.uint
+
 -- Display: Order Book Position
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_position.display = function(value)
   return "Order Book Position: "..value
@@ -1152,7 +1242,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_position.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_position.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_position.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_book_position.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.order_book_position, range, value, display)
@@ -1166,6 +1256,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_id = {}
 -- Size: Order Id
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_id.size = 8
 
+-- Parse: Order Id
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_id.parse = TvbRange.uint64
+
 -- Display: Order Id
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_id.display = function(value)
   return "Order Id: "..value
@@ -1175,7 +1268,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_id.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.order_id, range, value, display)
@@ -1278,6 +1371,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price = {}
 -- Size: Price
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price.size = 4
 
+-- Parse: Price
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price.parse = TvbRange.int
+
 -- Display: Price
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price.display = function(value)
   -- Check if field has value
@@ -1292,7 +1388,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.price, range, value, display)
@@ -1306,6 +1402,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price_from = {}
 -- Size: Price From
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price_from.size = 4
 
+-- Parse: Price From
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price_from.parse = TvbRange.int
+
 -- Display: Price From
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price_from.display = function(value)
   return "Price From: "..value
@@ -1315,7 +1414,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price_from.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price_from.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price_from.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price_from.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.price_from, range, value, display)
@@ -1329,6 +1428,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price_to = {}
 -- Size: Price To
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price_to.size = 4
 
+-- Parse: Price To
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price_to.parse = TvbRange.int
+
 -- Display: Price To
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price_to.display = function(value)
   return "Price To: "..value
@@ -1338,7 +1440,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price_to.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price_to.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price_to.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.price_to.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.price_to, range, value, display)
@@ -1351,6 +1453,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.printable = {}
 
 -- Size: Printable
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.printable.size = 1
+
+-- Parse: Printable
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.printable.parse = TvbRange.string
 
 -- Display: Printable
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.printable.labels = {
@@ -1366,7 +1471,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.printable.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.printable.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.printable.parse(range, ENC_ISO_8859_1)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.printable.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.printable, range, value, display)
@@ -1380,6 +1485,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.quantity = {}
 -- Size: Quantity
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.quantity.size = 8
 
+-- Parse: Quantity
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.quantity.parse = TvbRange.uint64
+
 -- Display: Quantity
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.quantity.display = function(value)
   return "Quantity: "..value
@@ -1389,7 +1497,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.quantity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.quantity.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.quantity, range, value, display)
@@ -1403,6 +1511,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_1 = {}
 -- Size: Reserved 1
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_1.size = 1
 
+-- Parse: Reserved 1
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -1412,7 +1523,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_1.parse(range):tohex(false, " ")
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.reserved_1, range, range:raw(), display)
@@ -1426,6 +1537,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_4_a = {}
 -- Size: Reserved 4 A
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_4_a.size = 4
 
+-- Parse: Reserved 4 A
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_4_a.parse = TvbRange.bytes
+
 -- Display: Reserved 4 A
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_4_a.display = function(value)
   return "Reserved 4 A: "..value
@@ -1435,7 +1549,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_4_a.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_4_a.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_4_a.parse(range):tohex(false, " ")
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_4_a.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.reserved_4_a, range, range:raw(), display)
@@ -1449,6 +1563,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_4_b = {}
 -- Size: Reserved 4 B
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_4_b.size = 4
 
+-- Parse: Reserved 4 B
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_4_b.parse = TvbRange.bytes
+
 -- Display: Reserved 4 B
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_4_b.display = function(value)
   return "Reserved 4 B: "..value
@@ -1458,7 +1575,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_4_b.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_4_b.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_4_b.parse(range):tohex(false, " ")
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_4_b.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.reserved_4_b, range, range:raw(), display)
@@ -1472,6 +1589,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_5 = {}
 -- Size: Reserved 5
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_5.size = 5
 
+-- Parse: Reserved 5
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_5.parse = TvbRange.bytes
+
 -- Display: Reserved 5
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_5.display = function(value)
   return "Reserved 5: "..value
@@ -1481,7 +1601,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_5.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_5.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_5.parse(range):tohex(false, " ")
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_5.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.reserved_5, range, range:raw(), display)
@@ -1495,6 +1615,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_7 = {}
 -- Size: Reserved 7
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_7.size = 7
 
+-- Parse: Reserved 7
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_7.parse = TvbRange.bytes
+
 -- Display: Reserved 7
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_7.display = function(value)
   return "Reserved 7: "..value
@@ -1504,7 +1627,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_7.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_7.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_7.parse(range):tohex(false, " ")
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_7.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.reserved_7, range, range:raw(), display)
@@ -1518,6 +1641,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_8_a = {}
 -- Size: Reserved 8 A
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_8_a.size = 8
 
+-- Parse: Reserved 8 A
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_8_a.parse = TvbRange.bytes
+
 -- Display: Reserved 8 A
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_8_a.display = function(value)
   return "Reserved 8 A: "..value
@@ -1527,7 +1653,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_8_a.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_8_a.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_8_a.parse(range):tohex(false, " ")
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_8_a.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.reserved_8_a, range, range:raw(), display)
@@ -1541,6 +1667,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_8_b = {}
 -- Size: Reserved 8 B
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_8_b.size = 8
 
+-- Parse: Reserved 8 B
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_8_b.parse = TvbRange.bytes
+
 -- Display: Reserved 8 B
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_8_b.display = function(value)
   return "Reserved 8 B: "..value
@@ -1550,7 +1679,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_8_b.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_8_b.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_8_b.parse(range):tohex(false, " ")
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.reserved_8_b.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.reserved_8_b, range, range:raw(), display)
@@ -1564,6 +1693,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.round_lot_size = {}
 -- Size: Round Lot Size
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.round_lot_size.size = 4
 
+-- Parse: Round Lot Size
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.round_lot_size.parse = TvbRange.uint
+
 -- Display: Round Lot Size
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.round_lot_size.display = function(value)
   return "Round Lot Size: "..value
@@ -1573,7 +1705,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.round_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.round_lot_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.round_lot_size.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.round_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.round_lot_size, range, value, display)
@@ -1586,6 +1718,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.second = {}
 
 -- Size: Second
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.second.size = 4
+
+-- Parse: Second
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.second.parse = TvbRange.uint
 
 -- Store: Second
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.second.current = nil
@@ -1603,7 +1738,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.second.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.second.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.second.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.second
@@ -1622,6 +1757,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.sequence_number = {}
 -- Size: Sequence Number
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.sequence_number.size = 8
 
+-- Parse: Sequence Number
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.sequence_number.parse = TvbRange.uint64
+
 -- Display: Sequence Number
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1631,7 +1769,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.sequence_number.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.sequence_number, range, value, display)
@@ -1684,6 +1822,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.side = {}
 -- Size: Side
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.side.size = 1
 
+-- Parse: Side
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.side.parse = TvbRange.string
+
 -- Display: Side
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.side.display = function(value)
   if value == "B" then
@@ -1706,7 +1847,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.side.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.side.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.side.parse(range, ENC_ISO_8859_1)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.side, range, value, display)
@@ -1743,6 +1884,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.stressed_market = {}
 -- Size: Stressed Market
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.stressed_market.size = 1
 
+-- Parse: Stressed Market
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.stressed_market.parse = TvbRange.string
+
 -- Display: Stressed Market
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.stressed_market.labels = {
   ["Y"] = "Stressed Market: Yes (Y)",
@@ -1757,7 +1901,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.stressed_market.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.stressed_market.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.stressed_market.parse(range, ENC_ISO_8859_1)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.stressed_market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.stressed_market, range, value, display)
@@ -1794,6 +1938,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.tick_size = {}
 -- Size: Tick Size
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.tick_size.size = 8
 
+-- Parse: Tick Size
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.tick_size.parse = TvbRange.int64
+
 -- Display: Tick Size
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.tick_size.display = function(value)
   return "Tick Size: "..value
@@ -1803,7 +1950,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.tick_size.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.tick_size.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.tick_size.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.tick_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.tick_size, range, value, display)
@@ -1817,6 +1964,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.trade_price = {}
 -- Size: Trade Price
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.trade_price.size = 4
 
+-- Parse: Trade Price
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.trade_price.parse = TvbRange.int
+
 -- Display: Trade Price
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.trade_price.display = function(value)
   return "Trade Price: "..value
@@ -1826,7 +1976,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.trade_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.trade_price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.trade_price.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.trade_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.trade_price, range, value, display)
@@ -2208,6 +2358,9 @@ nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_attributes = {}
 -- Size: Order Attributes
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_attributes.size = 2
 
+-- Parse: Order Attributes
+nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_attributes.parse = TvbRange.uint
+
 -- Display: Order Attributes
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_attributes.display = function(range, value, packet, parent)
   local flags = {}
@@ -2300,7 +2453,7 @@ end
 nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_attributes.dissect = function(buffer, offset, packet, parent)
   local size = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_attributes.size
   local range = buffer(offset, size)
-  local value = range:uint()
+  local value = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_attributes.parse(range)
   local display = nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.order_attributes.display(range, value, packet, parent)
   local element = parent:add(omi_nasdaq_nordicderivatives_depthofbook_itch_v2_22_4.fields.order_attributes, range, display)
 

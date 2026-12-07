@@ -168,6 +168,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.authenticity = {}
 -- Size: Authenticity
 nasdaq_nsmequities_noiview_itch_v3_0_2017.authenticity.size = 1
 
+-- Parse: Authenticity
+nasdaq_nsmequities_noiview_itch_v3_0_2017.authenticity.parse = TvbRange.string
+
 -- Display: Authenticity
 nasdaq_nsmequities_noiview_itch_v3_0_2017.authenticity.labels = {
   ["P"] = "Authenticity: Live Production (P)",
@@ -182,7 +185,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.authenticity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.authenticity.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.authenticity.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.authenticity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2017.fields.authenticity, range, value, display)
@@ -195,6 +198,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.cross_price = {}
 
 -- Size: Cross Price
 nasdaq_nsmequities_noiview_itch_v3_0_2017.cross_price.size = 4
+
+-- Parse: Cross Price
+nasdaq_nsmequities_noiview_itch_v3_0_2017.cross_price.parse = TvbRange.uint
 
 -- Display: Cross Price
 nasdaq_nsmequities_noiview_itch_v3_0_2017.cross_price.display = function(value)
@@ -210,7 +216,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.cross_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.cross_price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_nsmequities_noiview_itch_v3_0_2017.cross_price.parse(range)
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.cross_price.translate(raw)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.cross_price.display(value, buffer, offset, packet, parent)
 
@@ -224,6 +230,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.cross_type = {}
 
 -- Size: Cross Type
 nasdaq_nsmequities_noiview_itch_v3_0_2017.cross_type.size = 1
+
+-- Parse: Cross Type
+nasdaq_nsmequities_noiview_itch_v3_0_2017.cross_type.parse = TvbRange.string
 
 -- Display: Cross Type
 nasdaq_nsmequities_noiview_itch_v3_0_2017.cross_type.labels = {
@@ -240,7 +249,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.cross_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.cross_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.cross_type.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.cross_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2017.fields.cross_type, range, value, display)
@@ -253,6 +262,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.current_reference_price = {}
 
 -- Size: Current Reference Price
 nasdaq_nsmequities_noiview_itch_v3_0_2017.current_reference_price.size = 4
+
+-- Parse: Current Reference Price
+nasdaq_nsmequities_noiview_itch_v3_0_2017.current_reference_price.parse = TvbRange.uint
 
 -- Display: Current Reference Price
 nasdaq_nsmequities_noiview_itch_v3_0_2017.current_reference_price.display = function(value)
@@ -268,7 +280,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.current_reference_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.current_reference_price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_nsmequities_noiview_itch_v3_0_2017.current_reference_price.parse(range)
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.current_reference_price.translate(raw)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.current_reference_price.display(value, buffer, offset, packet, parent)
 
@@ -282,6 +294,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.current_trading_state = {}
 
 -- Size: Current Trading State
 nasdaq_nsmequities_noiview_itch_v3_0_2017.current_trading_state.size = 1
+
+-- Parse: Current Trading State
+nasdaq_nsmequities_noiview_itch_v3_0_2017.current_trading_state.parse = TvbRange.string
 
 -- Display: Current Trading State
 nasdaq_nsmequities_noiview_itch_v3_0_2017.current_trading_state.labels = {
@@ -298,7 +313,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.current_trading_state.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.current_trading_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.current_trading_state.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.current_trading_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2017.fields.current_trading_state, range, value, display)
@@ -311,6 +326,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.etp_flag = {}
 
 -- Size: Etp Flag
 nasdaq_nsmequities_noiview_itch_v3_0_2017.etp_flag.size = 1
+
+-- Parse: Etp Flag
+nasdaq_nsmequities_noiview_itch_v3_0_2017.etp_flag.parse = TvbRange.string
 
 -- Display: Etp Flag
 nasdaq_nsmequities_noiview_itch_v3_0_2017.etp_flag.display = function(value)
@@ -331,7 +349,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.etp_flag.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.etp_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.etp_flag.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.etp_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2017.fields.etp_flag, range, value, display)
@@ -345,6 +363,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.etp_leverage_factor = {}
 -- Size: Etp Leverage Factor
 nasdaq_nsmequities_noiview_itch_v3_0_2017.etp_leverage_factor.size = 4
 
+-- Parse: Etp Leverage Factor
+nasdaq_nsmequities_noiview_itch_v3_0_2017.etp_leverage_factor.parse = TvbRange.uint
+
 -- Display: Etp Leverage Factor
 nasdaq_nsmequities_noiview_itch_v3_0_2017.etp_leverage_factor.display = function(value)
   return "Etp Leverage Factor: "..value
@@ -354,7 +375,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.etp_leverage_factor.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.etp_leverage_factor.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.etp_leverage_factor.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.etp_leverage_factor.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2017.fields.etp_leverage_factor, range, value, display)
@@ -367,6 +388,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.event_code = {}
 
 -- Size: Event Code
 nasdaq_nsmequities_noiview_itch_v3_0_2017.event_code.size = 1
+
+-- Parse: Event Code
+nasdaq_nsmequities_noiview_itch_v3_0_2017.event_code.parse = TvbRange.string
 
 -- Display: Event Code
 nasdaq_nsmequities_noiview_itch_v3_0_2017.event_code.labels = {
@@ -387,7 +411,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.event_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.event_code.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2017.fields.event_code, range, value, display)
@@ -400,6 +424,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.far_price = {}
 
 -- Size: Far Price
 nasdaq_nsmequities_noiview_itch_v3_0_2017.far_price.size = 4
+
+-- Parse: Far Price
+nasdaq_nsmequities_noiview_itch_v3_0_2017.far_price.parse = TvbRange.uint
 
 -- Display: Far Price
 nasdaq_nsmequities_noiview_itch_v3_0_2017.far_price.display = function(value)
@@ -415,7 +442,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.far_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.far_price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_nsmequities_noiview_itch_v3_0_2017.far_price.parse(range)
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.far_price.translate(raw)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.far_price.display(value, buffer, offset, packet, parent)
 
@@ -429,6 +456,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.financial_status_indicator = {}
 
 -- Size: Financial Status Indicator
 nasdaq_nsmequities_noiview_itch_v3_0_2017.financial_status_indicator.size = 1
+
+-- Parse: Financial Status Indicator
+nasdaq_nsmequities_noiview_itch_v3_0_2017.financial_status_indicator.parse = TvbRange.string
 
 -- Display: Financial Status Indicator
 nasdaq_nsmequities_noiview_itch_v3_0_2017.financial_status_indicator.display = function(value)
@@ -473,7 +503,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.financial_status_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.financial_status_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.financial_status_indicator.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.financial_status_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2017.fields.financial_status_indicator, range, value, display)
@@ -486,6 +516,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.imbalance_direction = {}
 
 -- Size: Imbalance Direction
 nasdaq_nsmequities_noiview_itch_v3_0_2017.imbalance_direction.size = 1
+
+-- Parse: Imbalance Direction
+nasdaq_nsmequities_noiview_itch_v3_0_2017.imbalance_direction.parse = TvbRange.string
 
 -- Display: Imbalance Direction
 nasdaq_nsmequities_noiview_itch_v3_0_2017.imbalance_direction.labels = {
@@ -503,7 +536,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.imbalance_direction.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.imbalance_direction.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.imbalance_direction.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.imbalance_direction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2017.fields.imbalance_direction, range, value, display)
@@ -517,6 +550,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.imbalance_shares = {}
 -- Size: Imbalance Shares
 nasdaq_nsmequities_noiview_itch_v3_0_2017.imbalance_shares.size = 8
 
+-- Parse: Imbalance Shares
+nasdaq_nsmequities_noiview_itch_v3_0_2017.imbalance_shares.parse = TvbRange.uint64
+
 -- Display: Imbalance Shares
 nasdaq_nsmequities_noiview_itch_v3_0_2017.imbalance_shares.display = function(value)
   return "Imbalance Shares: "..value
@@ -526,7 +562,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.imbalance_shares.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.imbalance_shares.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.imbalance_shares.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.imbalance_shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2017.fields.imbalance_shares, range, value, display)
@@ -539,6 +575,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.inverse_indicator = {}
 
 -- Size: Inverse Indicator
 nasdaq_nsmequities_noiview_itch_v3_0_2017.inverse_indicator.size = 1
+
+-- Parse: Inverse Indicator
+nasdaq_nsmequities_noiview_itch_v3_0_2017.inverse_indicator.parse = TvbRange.string
 
 -- Display: Inverse Indicator
 nasdaq_nsmequities_noiview_itch_v3_0_2017.inverse_indicator.labels = {
@@ -554,7 +593,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.inverse_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.inverse_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.inverse_indicator.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.inverse_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2017.fields.inverse_indicator, range, value, display)
@@ -567,6 +606,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.ipo_flag = {}
 
 -- Size: Ipo Flag
 nasdaq_nsmequities_noiview_itch_v3_0_2017.ipo_flag.size = 1
+
+-- Parse: Ipo Flag
+nasdaq_nsmequities_noiview_itch_v3_0_2017.ipo_flag.parse = TvbRange.string
 
 -- Display: Ipo Flag
 nasdaq_nsmequities_noiview_itch_v3_0_2017.ipo_flag.display = function(value)
@@ -587,7 +629,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.ipo_flag.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.ipo_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.ipo_flag.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.ipo_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2017.fields.ipo_flag, range, value, display)
@@ -600,6 +642,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.ipo_price = {}
 
 -- Size: Ipo Price
 nasdaq_nsmequities_noiview_itch_v3_0_2017.ipo_price.size = 4
+
+-- Parse: Ipo Price
+nasdaq_nsmequities_noiview_itch_v3_0_2017.ipo_price.parse = TvbRange.uint
 
 -- Display: Ipo Price
 nasdaq_nsmequities_noiview_itch_v3_0_2017.ipo_price.display = function(value)
@@ -615,7 +660,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.ipo_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.ipo_price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_nsmequities_noiview_itch_v3_0_2017.ipo_price.parse(range)
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.ipo_price.translate(raw)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.ipo_price.display(value, buffer, offset, packet, parent)
 
@@ -629,6 +674,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.ipo_quotation_release_qualifier = {}
 
 -- Size: Ipo Quotation Release Qualifier
 nasdaq_nsmequities_noiview_itch_v3_0_2017.ipo_quotation_release_qualifier.size = 1
+
+-- Parse: Ipo Quotation Release Qualifier
+nasdaq_nsmequities_noiview_itch_v3_0_2017.ipo_quotation_release_qualifier.parse = TvbRange.string
 
 -- Display: Ipo Quotation Release Qualifier
 nasdaq_nsmequities_noiview_itch_v3_0_2017.ipo_quotation_release_qualifier.labels = {
@@ -644,7 +692,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.ipo_quotation_release_qualifier.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.ipo_quotation_release_qualifier.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.ipo_quotation_release_qualifier.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.ipo_quotation_release_qualifier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2017.fields.ipo_quotation_release_qualifier, range, value, display)
@@ -657,6 +705,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.ipo_quotation_release_time = {}
 
 -- Size: Ipo Quotation Release Time
 nasdaq_nsmequities_noiview_itch_v3_0_2017.ipo_quotation_release_time.size = 4
+
+-- Parse: Ipo Quotation Release Time
+nasdaq_nsmequities_noiview_itch_v3_0_2017.ipo_quotation_release_time.parse = TvbRange.uint
 
 -- Display: Ipo Quotation Release Time
 nasdaq_nsmequities_noiview_itch_v3_0_2017.ipo_quotation_release_time.display = function(value)
@@ -671,7 +722,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.ipo_quotation_release_time.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.ipo_quotation_release_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.ipo_quotation_release_time.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.ipo_quotation_release_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2017.fields.ipo_quotation_release_time, range, value, display)
@@ -685,6 +736,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.issue_classification = {}
 -- Size: Issue Classification
 nasdaq_nsmequities_noiview_itch_v3_0_2017.issue_classification.size = 1
 
+-- Parse: Issue Classification
+nasdaq_nsmequities_noiview_itch_v3_0_2017.issue_classification.parse = TvbRange.string
+
 -- Display: Issue Classification
 nasdaq_nsmequities_noiview_itch_v3_0_2017.issue_classification.display = function(value)
   return "Issue Classification: "..value
@@ -694,7 +748,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.issue_classification.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.issue_classification.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.issue_classification.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.issue_classification.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2017.fields.issue_classification, range, value, display)
@@ -731,6 +785,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.luld_reference_price_tier = {}
 -- Size: Luld Reference Price Tier
 nasdaq_nsmequities_noiview_itch_v3_0_2017.luld_reference_price_tier.size = 1
 
+-- Parse: Luld Reference Price Tier
+nasdaq_nsmequities_noiview_itch_v3_0_2017.luld_reference_price_tier.parse = TvbRange.string
+
 -- Display: Luld Reference Price Tier
 nasdaq_nsmequities_noiview_itch_v3_0_2017.luld_reference_price_tier.display = function(value)
   if value == "1" then
@@ -750,7 +807,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.luld_reference_price_tier.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.luld_reference_price_tier.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.luld_reference_price_tier.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.luld_reference_price_tier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2017.fields.luld_reference_price_tier, range, value, display)
@@ -763,6 +820,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.market_category = {}
 
 -- Size: Market Category
 nasdaq_nsmequities_noiview_itch_v3_0_2017.market_category.size = 1
+
+-- Parse: Market Category
+nasdaq_nsmequities_noiview_itch_v3_0_2017.market_category.parse = TvbRange.string
 
 -- Display: Market Category
 nasdaq_nsmequities_noiview_itch_v3_0_2017.market_category.display = function(value)
@@ -801,7 +861,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.market_category.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.market_category.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.market_category.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.market_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2017.fields.market_category, range, value, display)
@@ -815,6 +875,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.match_number = {}
 -- Size: Match Number
 nasdaq_nsmequities_noiview_itch_v3_0_2017.match_number.size = 8
 
+-- Parse: Match Number
+nasdaq_nsmequities_noiview_itch_v3_0_2017.match_number.parse = TvbRange.uint64
+
 -- Display: Match Number
 nasdaq_nsmequities_noiview_itch_v3_0_2017.match_number.display = function(value)
   return "Match Number: "..value
@@ -824,7 +887,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.match_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.match_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.match_number.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.match_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2017.fields.match_number, range, value, display)
@@ -838,6 +901,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.message_count = {}
 -- Size: Message Count
 nasdaq_nsmequities_noiview_itch_v3_0_2017.message_count.size = 2
 
+-- Parse: Message Count
+nasdaq_nsmequities_noiview_itch_v3_0_2017.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 nasdaq_nsmequities_noiview_itch_v3_0_2017.message_count.display = function(value)
   return "Message Count: "..value
@@ -847,7 +913,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.message_count.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.message_count.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2017.fields.message_count, range, value, display)
@@ -861,6 +927,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.message_length = {}
 -- Size: Message Length
 nasdaq_nsmequities_noiview_itch_v3_0_2017.message_length.size = 2
 
+-- Parse: Message Length
+nasdaq_nsmequities_noiview_itch_v3_0_2017.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 nasdaq_nsmequities_noiview_itch_v3_0_2017.message_length.display = function(value)
   return "Message Length: "..value
@@ -870,7 +939,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.message_length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.message_length.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2017.fields.message_length, range, value, display)
@@ -883,6 +952,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.message_type = {}
 
 -- Size: Message Type
 nasdaq_nsmequities_noiview_itch_v3_0_2017.message_type.size = 1
+
+-- Parse: Message Type
+nasdaq_nsmequities_noiview_itch_v3_0_2017.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 nasdaq_nsmequities_noiview_itch_v3_0_2017.message_type.labels = {
@@ -903,7 +975,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.message_type.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2017.fields.message_type, range, value, display)
@@ -916,6 +988,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.near_price = {}
 
 -- Size: Near Price
 nasdaq_nsmequities_noiview_itch_v3_0_2017.near_price.size = 4
+
+-- Parse: Near Price
+nasdaq_nsmequities_noiview_itch_v3_0_2017.near_price.parse = TvbRange.uint
 
 -- Display: Near Price
 nasdaq_nsmequities_noiview_itch_v3_0_2017.near_price.display = function(value)
@@ -931,7 +1006,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.near_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.near_price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_nsmequities_noiview_itch_v3_0_2017.near_price.parse(range)
   local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.near_price.translate(raw)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.near_price.display(value, buffer, offset, packet, parent)
 
@@ -946,6 +1021,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.paired_shares = {}
 -- Size: Paired Shares
 nasdaq_nsmequities_noiview_itch_v3_0_2017.paired_shares.size = 8
 
+-- Parse: Paired Shares
+nasdaq_nsmequities_noiview_itch_v3_0_2017.paired_shares.parse = TvbRange.uint64
+
 -- Display: Paired Shares
 nasdaq_nsmequities_noiview_itch_v3_0_2017.paired_shares.display = function(value)
   return "Paired Shares: "..value
@@ -955,7 +1033,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.paired_shares.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.paired_shares.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.paired_shares.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.paired_shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2017.fields.paired_shares, range, value, display)
@@ -968,6 +1046,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.price_variation_indicator = {}
 
 -- Size: Price Variation Indicator
 nasdaq_nsmequities_noiview_itch_v3_0_2017.price_variation_indicator.size = 1
+
+-- Parse: Price Variation Indicator
+nasdaq_nsmequities_noiview_itch_v3_0_2017.price_variation_indicator.parse = TvbRange.string
 
 -- Display: Price Variation Indicator
 nasdaq_nsmequities_noiview_itch_v3_0_2017.price_variation_indicator.labels = {
@@ -994,7 +1075,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.price_variation_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.price_variation_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.price_variation_indicator.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.price_variation_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2017.fields.price_variation_indicator, range, value, display)
@@ -1031,6 +1112,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.reg_sho_action = {}
 -- Size: Reg Sho Action
 nasdaq_nsmequities_noiview_itch_v3_0_2017.reg_sho_action.size = 1
 
+-- Parse: Reg Sho Action
+nasdaq_nsmequities_noiview_itch_v3_0_2017.reg_sho_action.parse = TvbRange.string
+
 -- Display: Reg Sho Action
 nasdaq_nsmequities_noiview_itch_v3_0_2017.reg_sho_action.labels = {
   ["0"] = "Reg Sho Action: No Price Test (0)",
@@ -1046,7 +1130,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.reg_sho_action.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.reg_sho_action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.reg_sho_action.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.reg_sho_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2017.fields.reg_sho_action, range, value, display)
@@ -1060,6 +1144,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.round_lot_size = {}
 -- Size: Round Lot Size
 nasdaq_nsmequities_noiview_itch_v3_0_2017.round_lot_size.size = 4
 
+-- Parse: Round Lot Size
+nasdaq_nsmequities_noiview_itch_v3_0_2017.round_lot_size.parse = TvbRange.uint
+
 -- Display: Round Lot Size
 nasdaq_nsmequities_noiview_itch_v3_0_2017.round_lot_size.display = function(value)
   return "Round Lot Size: "..value
@@ -1069,7 +1156,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.round_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.round_lot_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.round_lot_size.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.round_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2017.fields.round_lot_size, range, value, display)
@@ -1082,6 +1169,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.round_lots_only = {}
 
 -- Size: Round Lots Only
 nasdaq_nsmequities_noiview_itch_v3_0_2017.round_lots_only.size = 1
+
+-- Parse: Round Lots Only
+nasdaq_nsmequities_noiview_itch_v3_0_2017.round_lots_only.parse = TvbRange.string
 
 -- Display: Round Lots Only
 nasdaq_nsmequities_noiview_itch_v3_0_2017.round_lots_only.labels = {
@@ -1097,7 +1187,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.round_lots_only.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.round_lots_only.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.round_lots_only.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.round_lots_only.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2017.fields.round_lots_only, range, value, display)
@@ -1111,6 +1201,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.sequence_number = {}
 -- Size: Sequence Number
 nasdaq_nsmequities_noiview_itch_v3_0_2017.sequence_number.size = 8
 
+-- Parse: Sequence Number
+nasdaq_nsmequities_noiview_itch_v3_0_2017.sequence_number.parse = TvbRange.uint64
+
 -- Display: Sequence Number
 nasdaq_nsmequities_noiview_itch_v3_0_2017.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1120,7 +1213,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.sequence_number.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2017.fields.sequence_number, range, value, display)
@@ -1173,6 +1266,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.shares = {}
 -- Size: Shares
 nasdaq_nsmequities_noiview_itch_v3_0_2017.shares.size = 8
 
+-- Parse: Shares
+nasdaq_nsmequities_noiview_itch_v3_0_2017.shares.parse = TvbRange.uint64
+
 -- Display: Shares
 nasdaq_nsmequities_noiview_itch_v3_0_2017.shares.display = function(value)
   return "Shares: "..value
@@ -1182,7 +1278,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.shares.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.shares.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.shares.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2017.fields.shares, range, value, display)
@@ -1195,6 +1291,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.short_sale_threshold_indicator = {}
 
 -- Size: Short Sale Threshold Indicator
 nasdaq_nsmequities_noiview_itch_v3_0_2017.short_sale_threshold_indicator.size = 1
+
+-- Parse: Short Sale Threshold Indicator
+nasdaq_nsmequities_noiview_itch_v3_0_2017.short_sale_threshold_indicator.parse = TvbRange.string
 
 -- Display: Short Sale Threshold Indicator
 nasdaq_nsmequities_noiview_itch_v3_0_2017.short_sale_threshold_indicator.display = function(value)
@@ -1215,7 +1314,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.short_sale_threshold_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.short_sale_threshold_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.short_sale_threshold_indicator.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.short_sale_threshold_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2017.fields.short_sale_threshold_indicator, range, value, display)
@@ -1251,6 +1350,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.timestamp = {}
 
 -- Size: Timestamp
 nasdaq_nsmequities_noiview_itch_v3_0_2017.timestamp.size = 6
+
+-- Parse: Timestamp
+nasdaq_nsmequities_noiview_itch_v3_0_2017.timestamp.parse = TvbRange.uint64
 
 -- Display: Timestamp
 nasdaq_nsmequities_noiview_itch_v3_0_2017.timestamp.display = function(value, buffer, offset, packet, parent)
@@ -1292,7 +1394,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.timestamp.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.timestamp.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.timestamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2017.fields.timestamp, range, value, display)
@@ -1306,6 +1408,9 @@ nasdaq_nsmequities_noiview_itch_v3_0_2017.tracking_number = {}
 -- Size: Tracking Number
 nasdaq_nsmequities_noiview_itch_v3_0_2017.tracking_number.size = 2
 
+-- Parse: Tracking Number
+nasdaq_nsmequities_noiview_itch_v3_0_2017.tracking_number.parse = TvbRange.uint
+
 -- Display: Tracking Number
 nasdaq_nsmequities_noiview_itch_v3_0_2017.tracking_number.display = function(value)
   return "Tracking Number: "..value
@@ -1315,7 +1420,7 @@ end
 nasdaq_nsmequities_noiview_itch_v3_0_2017.tracking_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_itch_v3_0_2017.tracking_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_noiview_itch_v3_0_2017.tracking_number.parse(range)
   local display = nasdaq_nsmequities_noiview_itch_v3_0_2017.tracking_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_itch_v3_0_2017.fields.tracking_number, range, value, display)

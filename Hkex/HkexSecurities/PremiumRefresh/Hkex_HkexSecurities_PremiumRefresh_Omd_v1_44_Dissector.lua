@@ -188,8 +188,8 @@ omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.underlying_security_inde
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.experts.undecoded = ProtoExpert.new("omi.hkex.hkexsecurities.premiumrefresh.omd.v1.44.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.experts.trailing_bytes = ProtoExpert.new("omi.hkex.hkexsecurities.premiumrefresh.omd.v1.44.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.experts.undecoded = ProtoExpert.new("hkex.hkexsecurities.premiumrefresh.omd.v1.44.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.experts.trailing_bytes = ProtoExpert.new("hkex.hkexsecurities.premiumrefresh.omd.v1.44.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Hkex HkexSecurities PremiumRefresh Omd 1.44 Formatting
@@ -291,6 +291,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.accrued_interest = {}
 -- Size: Accrued Interest
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.accrued_interest.size = 4
 
+-- Parse: Accrued Interest
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.accrued_interest.parse = TvbRange.le_uint
+
 -- Display: Accrued Interest
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.accrued_interest.display = function(value)
   return "Accrued Interest: "..value
@@ -305,7 +308,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.accrued_interest.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.accrued_interest.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = hkex_hkexsecurities_premiumrefresh_omd_v1_44.accrued_interest.parse(range)
   local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.accrued_interest.translate(raw)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.accrued_interest.display(value, buffer, offset, packet, parent)
 
@@ -320,6 +323,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.aggregate_quantity = {}
 -- Size: Aggregate Quantity
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.aggregate_quantity.size = 8
 
+-- Parse: Aggregate Quantity
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.aggregate_quantity.parse = TvbRange.le_uint64
+
 -- Display: Aggregate Quantity
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.aggregate_quantity.display = function(value)
   return "Aggregate Quantity: "..value
@@ -329,7 +335,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.aggregate_quantity.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.aggregate_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.aggregate_quantity.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.aggregate_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.aggregate_quantity, range, value, display)
@@ -343,6 +349,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.bond_maturity_date = {}
 -- Size: Bond Maturity Date
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.bond_maturity_date.size = 4
 
+-- Parse: Bond Maturity Date
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.bond_maturity_date.parse = TvbRange.le_uint
+
 -- Display: Bond Maturity Date
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.bond_maturity_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -355,7 +364,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.bond_maturity_date.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.bond_maturity_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.bond_maturity_date.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.bond_maturity_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.bond_maturity_date, range, value, display)
@@ -369,6 +378,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.call_price = {}
 -- Size: Call Price
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.call_price.size = 4
 
+-- Parse: Call Price
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.call_price.parse = TvbRange.le_int
+
 -- Display: Call Price
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.call_price.display = function(value)
   return "Call Price: "..value
@@ -378,7 +390,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.call_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.call_price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.call_price.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.call_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.call_price, range, value, display)
@@ -391,6 +403,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.call_put_flag = {}
 
 -- Size: Call Put Flag
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.call_put_flag.size = 1
+
+-- Parse: Call Put Flag
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.call_put_flag.parse = TvbRange.string
 
 -- Display: Call Put Flag
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.call_put_flag.labels = {
@@ -407,7 +422,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.call_put_flag.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.call_put_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.call_put_flag.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.call_put_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.call_put_flag, range, value, display)
@@ -420,6 +435,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.cancel_flag = {}
 
 -- Size: Cancel Flag
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.cancel_flag.size = 1
+
+-- Parse: Cancel Flag
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.cancel_flag.parse = TvbRange.string
 
 -- Display: Cancel Flag
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.cancel_flag.labels = {
@@ -435,7 +453,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.cancel_flag.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.cancel_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.cancel_flag.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.cancel_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.cancel_flag, range, value, display)
@@ -448,6 +466,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.cas_flag = {}
 
 -- Size: Cas Flag
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.cas_flag.size = 1
+
+-- Parse: Cas Flag
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.cas_flag.parse = TvbRange.string
 
 -- Display: Cas Flag
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.cas_flag.labels = {
@@ -463,7 +484,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.cas_flag.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.cas_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.cas_flag.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.cas_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.cas_flag, range, value, display)
@@ -476,6 +497,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.ccass_flag = {}
 
 -- Size: Ccass Flag
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.ccass_flag.size = 1
+
+-- Parse: Ccass Flag
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.ccass_flag.parse = TvbRange.string
 
 -- Display: Ccass Flag
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.ccass_flag.labels = {
@@ -491,7 +515,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.ccass_flag.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.ccass_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.ccass_flag.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.ccass_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.ccass_flag, range, value, display)
@@ -504,6 +528,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.closing_price = {}
 
 -- Size: Closing Price
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.closing_price.size = 4
+
+-- Parse: Closing Price
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.closing_price.parse = TvbRange.le_int
 
 -- Display: Closing Price
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.closing_price.display = function(value)
@@ -519,7 +546,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.closing_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.closing_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = hkex_hkexsecurities_premiumrefresh_omd_v1_44.closing_price.parse(range)
   local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.closing_price.translate(raw)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.closing_price.display(value, buffer, offset, packet, parent)
 
@@ -533,6 +560,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.conversion_ratio = {}
 
 -- Size: Conversion Ratio
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.conversion_ratio.size = 4
+
+-- Parse: Conversion Ratio
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.conversion_ratio.parse = TvbRange.le_uint
 
 -- Display: Conversion Ratio
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.conversion_ratio.display = function(value)
@@ -548,7 +578,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.conversion_ratio.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.conversion_ratio.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = hkex_hkexsecurities_premiumrefresh_omd_v1_44.conversion_ratio.parse(range)
   local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.conversion_ratio.translate(raw)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.conversion_ratio.display(value, buffer, offset, packet, parent)
 
@@ -563,11 +593,14 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.cooling_off_end_time = {}
 -- Size: Cooling Off End Time
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.cooling_off_end_time.size = 8
 
+-- Parse: Cooling Off End Time
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.cooling_off_end_time.parse = TvbRange.le_uint64
+
 -- Dissect: Cooling Off End Time
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.cooling_off_end_time.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.cooling_off_end_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.cooling_off_end_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.cooling_off_end_time
@@ -586,11 +619,14 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.cooling_off_start_time = {}
 -- Size: Cooling Off Start Time
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.cooling_off_start_time.size = 8
 
+-- Parse: Cooling Off Start Time
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.cooling_off_start_time.parse = TvbRange.le_uint64
+
 -- Dissect: Cooling Off Start Time
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.cooling_off_start_time.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.cooling_off_start_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.cooling_off_start_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.cooling_off_start_time
@@ -609,6 +645,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.coupon_rate = {}
 -- Size: Coupon Rate
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.coupon_rate.size = 4
 
+-- Parse: Coupon Rate
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.coupon_rate.parse = TvbRange.le_uint
+
 -- Display: Coupon Rate
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.coupon_rate.display = function(value)
   return "Coupon Rate: "..value
@@ -623,7 +662,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.coupon_rate.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.coupon_rate.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = hkex_hkexsecurities_premiumrefresh_omd_v1_44.coupon_rate.parse(range)
   local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.coupon_rate.translate(raw)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.coupon_rate.display(value, buffer, offset, packet, parent)
 
@@ -661,6 +700,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.currency_factor = {}
 -- Size: Currency Factor
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.currency_factor.size = 2
 
+-- Parse: Currency Factor
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.currency_factor.parse = TvbRange.le_uint
+
 -- Display: Currency Factor
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.currency_factor.display = function(value)
   return "Currency Factor: "..value
@@ -670,7 +712,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.currency_factor.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.currency_factor.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.currency_factor.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.currency_factor.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.currency_factor, range, value, display)
@@ -683,6 +725,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.currency_rate = {}
 
 -- Size: Currency Rate
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.currency_rate.size = 4
+
+-- Parse: Currency Rate
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.currency_rate.parse = TvbRange.le_uint
 
 -- Display: Currency Rate
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.currency_rate.display = function(value)
@@ -698,7 +743,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.currency_rate.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.currency_rate.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = hkex_hkexsecurities_premiumrefresh_omd_v1_44.currency_rate.parse(range)
   local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.currency_rate.translate(raw)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.currency_rate.display(value, buffer, offset, packet, parent)
 
@@ -713,6 +758,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.decimals_in_call_price = {}
 -- Size: Decimals In Call Price
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.decimals_in_call_price.size = 1
 
+-- Parse: Decimals In Call Price
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.decimals_in_call_price.parse = TvbRange.uint
+
 -- Display: Decimals In Call Price
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.decimals_in_call_price.display = function(value)
   return "Decimals In Call Price: "..value
@@ -722,7 +770,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.decimals_in_call_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.decimals_in_call_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.decimals_in_call_price.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.decimals_in_call_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.decimals_in_call_price, range, value, display)
@@ -736,6 +784,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.decimals_in_entitlement = {}
 -- Size: Decimals In Entitlement
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.decimals_in_entitlement.size = 1
 
+-- Parse: Decimals In Entitlement
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.decimals_in_entitlement.parse = TvbRange.uint
+
 -- Display: Decimals In Entitlement
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.decimals_in_entitlement.display = function(value)
   return "Decimals In Entitlement: "..value
@@ -745,7 +796,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.decimals_in_entitlement.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.decimals_in_entitlement.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.decimals_in_entitlement.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.decimals_in_entitlement.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.decimals_in_entitlement, range, value, display)
@@ -759,6 +810,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.decimals_in_face_value = {}
 -- Size: Decimals In Face Value
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.decimals_in_face_value.size = 1
 
+-- Parse: Decimals In Face Value
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.decimals_in_face_value.parse = TvbRange.uint
+
 -- Display: Decimals In Face Value
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.decimals_in_face_value.display = function(value)
   return "Decimals In Face Value: "..value
@@ -768,7 +822,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.decimals_in_face_value.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.decimals_in_face_value.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.decimals_in_face_value.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.decimals_in_face_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.decimals_in_face_value, range, value, display)
@@ -781,6 +835,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.delisting_date = {}
 
 -- Size: Delisting Date
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.delisting_date.size = 4
+
+-- Parse: Delisting Date
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.delisting_date.parse = TvbRange.le_uint
 
 -- Display: Delisting Date
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.delisting_date.display = function(value)
@@ -799,7 +856,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.delisting_date.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.delisting_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.delisting_date.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.delisting_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.delisting_date, range, value, display)
@@ -813,6 +870,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.domain_stmt_security_code = {}
 -- Size: Domain Stmt Security Code
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.domain_stmt_security_code.size = 4
 
+-- Parse: Domain Stmt Security Code
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.domain_stmt_security_code.parse = TvbRange.le_uint
+
 -- Display: Domain Stmt Security Code
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.domain_stmt_security_code.display = function(value)
   return "Domain Stmt Security Code: "..value
@@ -822,7 +882,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.domain_stmt_security_code.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.domain_stmt_security_code.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.domain_stmt_security_code.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.domain_stmt_security_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.domain_stmt_security_code, range, value, display)
@@ -835,6 +895,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.dummy_security_flag = {}
 
 -- Size: Dummy Security Flag
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.dummy_security_flag.size = 1
+
+-- Parse: Dummy Security Flag
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.dummy_security_flag.parse = TvbRange.string
 
 -- Display: Dummy Security Flag
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.dummy_security_flag.labels = {
@@ -850,7 +913,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.dummy_security_flag.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.dummy_security_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.dummy_security_flag.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.dummy_security_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.dummy_security_flag, range, value, display)
@@ -863,6 +926,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.efn_flag = {}
 
 -- Size: Efn Flag
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.efn_flag.size = 1
+
+-- Parse: Efn Flag
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.efn_flag.parse = TvbRange.string
 
 -- Display: Efn Flag
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.efn_flag.labels = {
@@ -878,7 +944,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.efn_flag.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.efn_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.efn_flag.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.efn_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.efn_flag, range, value, display)
@@ -892,11 +958,14 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.end_date_time = {}
 -- Size: End Date Time
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.end_date_time.size = 8
 
+-- Parse: End Date Time
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.end_date_time.parse = TvbRange.le_uint64
+
 -- Dissect: End Date Time
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.end_date_time.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.end_date_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.end_date_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.end_date_time
@@ -922,6 +991,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.entitlement = {}
 -- Size: Entitlement
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.entitlement.size = 4
 
+-- Parse: Entitlement
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.entitlement.parse = TvbRange.le_int
+
 -- Display: Entitlement
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.entitlement.display = function(value)
   return "Entitlement: "..value
@@ -931,7 +1003,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.entitlement.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.entitlement.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.entitlement.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.entitlement.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.entitlement, range, value, display)
@@ -945,6 +1017,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.face_value = {}
 -- Size: Face Value
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.face_value.size = 8
 
+-- Parse: Face Value
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.face_value.parse = TvbRange.le_uint64
+
 -- Display: Face Value
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.face_value.display = function(value)
   return "Face Value: "..value
@@ -954,7 +1029,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.face_value.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.face_value.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.face_value.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.face_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.face_value, range, value, display)
@@ -991,6 +1066,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler = {}
 -- Size: Filler
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler.size = 1
 
+-- Parse: Filler
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler.parse = TvbRange.bytes
+
 -- Display: Filler
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler.display = function(value)
   return "Filler: "..value
@@ -1000,7 +1078,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler.parse(range):tohex(false, " ")
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.filler, range, range:raw(), display)
@@ -1014,6 +1092,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_1 = {}
 -- Size: Filler 1
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_1.size = 1
 
+-- Parse: Filler 1
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_1.parse = TvbRange.bytes
+
 -- Display: Filler 1
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_1.display = function(value)
   return "Filler 1: "..value
@@ -1023,7 +1104,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_1.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_1.parse(range):tohex(false, " ")
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.filler_1, range, range:raw(), display)
@@ -1037,6 +1118,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_2 = {}
 -- Size: Filler 2
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_2.size = 2
 
+-- Parse: Filler 2
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_2.parse = TvbRange.bytes
+
 -- Display: Filler 2
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_2.display = function(value)
   return "Filler 2: "..value
@@ -1046,7 +1130,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_2.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_2.parse(range):tohex(false, " ")
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.filler_2, range, range:raw(), display)
@@ -1060,6 +1144,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_3 = {}
 -- Size: Filler 3
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_3.size = 3
 
+-- Parse: Filler 3
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_3.parse = TvbRange.bytes
+
 -- Display: Filler 3
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_3.display = function(value)
   return "Filler 3: "..value
@@ -1069,7 +1156,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_3.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_3.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_3.parse(range):tohex(false, " ")
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.filler_3, range, range:raw(), display)
@@ -1083,6 +1170,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_37 = {}
 -- Size: Filler 37
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_37.size = 37
 
+-- Parse: Filler 37
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_37.parse = TvbRange.bytes
+
 -- Display: Filler 37
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_37.display = function(value)
   return "Filler 37: "..value
@@ -1092,7 +1182,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_37.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_37.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_37.parse(range):tohex(false, " ")
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_37.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.filler_37, range, range:raw(), display)
@@ -1106,6 +1196,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_4 = {}
 -- Size: Filler 4
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_4.size = 4
 
+-- Parse: Filler 4
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_4.parse = TvbRange.bytes
+
 -- Display: Filler 4
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_4.display = function(value)
   return "Filler 4: "..value
@@ -1115,7 +1208,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_4.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_4.parse(range):tohex(false, " ")
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.filler_4, range, range:raw(), display)
@@ -1129,6 +1222,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_44 = {}
 -- Size: Filler 44
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_44.size = 44
 
+-- Parse: Filler 44
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_44.parse = TvbRange.bytes
+
 -- Display: Filler 44
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_44.display = function(value)
   return "Filler 44: "..value
@@ -1138,7 +1234,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_44.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_44.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_44.parse(range):tohex(false, " ")
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_44.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.filler_44, range, range:raw(), display)
@@ -1152,6 +1248,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_62 = {}
 -- Size: Filler 62
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_62.size = 62
 
+-- Parse: Filler 62
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_62.parse = TvbRange.bytes
+
 -- Display: Filler 62
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_62.display = function(value)
   return "Filler 62: "..value
@@ -1161,7 +1260,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_62.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_62.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_62.parse(range):tohex(false, " ")
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_62.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.filler_62, range, range:raw(), display)
@@ -1175,6 +1274,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_63 = {}
 -- Size: Filler 63
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_63.size = 63
 
+-- Parse: Filler 63
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_63.parse = TvbRange.bytes
+
 -- Display: Filler 63
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_63.display = function(value)
   return "Filler 63: "..value
@@ -1184,7 +1286,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_63.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_63.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_63.parse(range):tohex(false, " ")
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.filler_63.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.filler_63, range, range:raw(), display)
@@ -1198,6 +1300,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.fourth_filler_1 = {}
 -- Size: Fourth Filler 1
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.fourth_filler_1.size = 1
 
+-- Parse: Fourth Filler 1
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.fourth_filler_1.parse = TvbRange.bytes
+
 -- Display: Fourth Filler 1
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.fourth_filler_1.display = function(value)
   return "Fourth Filler 1: "..value
@@ -1207,7 +1312,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.fourth_filler_1.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.fourth_filler_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.fourth_filler_1.parse(range):tohex(false, " ")
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.fourth_filler_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.fourth_filler_1, range, range:raw(), display)
@@ -1293,6 +1398,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.headline_utf16 = {}
 -- Size: Headline Utf16
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.headline_utf16.size = 320
 
+-- Parse: Headline Utf16
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.headline_utf16.parse = TvbRange.string
+
 -- Display: Headline Utf16
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.headline_utf16.display = function(value)
   return "Headline Utf16: "..value
@@ -1302,7 +1410,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.headline_utf16.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.headline_utf16.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_UTF_16 + ENC_LITTLE_ENDIAN)
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.headline_utf16.parse(range, ENC_UTF_16 + ENC_LITTLE_ENDIAN)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.headline_utf16.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.headline_utf16, range, range:raw(), display)
@@ -1315,6 +1423,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.high_price = {}
 
 -- Size: High Price
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.high_price.size = 4
+
+-- Parse: High Price
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.high_price.parse = TvbRange.le_int
 
 -- Display: High Price
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.high_price.display = function(value)
@@ -1330,7 +1441,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.high_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.high_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = hkex_hkexsecurities_premiumrefresh_omd_v1_44.high_price.parse(range)
   local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.high_price.translate(raw)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.high_price.display(value, buffer, offset, packet, parent)
 
@@ -1375,6 +1486,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.investor_type = {}
 -- Size: Investor Type
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.investor_type.size = 1
 
+-- Parse: Investor Type
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.investor_type.parse = TvbRange.string
+
 -- Display: Investor Type
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.investor_type.labels = {
   ["R"] = "Investor Type: Retail Investor (R)",
@@ -1389,7 +1503,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.investor_type.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.investor_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.investor_type.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.investor_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.investor_type, range, value, display)
@@ -1426,6 +1540,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.last_fragment = {}
 -- Size: Last Fragment
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.last_fragment.size = 1
 
+-- Parse: Last Fragment
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.last_fragment.parse = TvbRange.string
+
 -- Display: Last Fragment
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.last_fragment.labels = {
   ["Y"] = "Last Fragment: Complete (Y)",
@@ -1440,7 +1557,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.last_fragment.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.last_fragment.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.last_fragment.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.last_fragment.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.last_fragment, range, value, display)
@@ -1453,6 +1570,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.last_price = {}
 
 -- Size: Last Price
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.last_price.size = 4
+
+-- Parse: Last Price
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.last_price.parse = TvbRange.le_int
 
 -- Display: Last Price
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.last_price.display = function(value)
@@ -1468,7 +1588,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.last_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.last_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = hkex_hkexsecurities_premiumrefresh_omd_v1_44.last_price.parse(range)
   local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.last_price.translate(raw)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.last_price.display(value, buffer, offset, packet, parent)
 
@@ -1483,6 +1603,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.last_seq_num = {}
 -- Size: Last Seq Num
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.last_seq_num.size = 4
 
+-- Parse: Last Seq Num
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.last_seq_num.parse = TvbRange.le_uint
+
 -- Display: Last Seq Num
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.last_seq_num.display = function(value)
   return "Last Seq Num: "..value
@@ -1492,7 +1615,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.last_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.last_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.last_seq_num.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.last_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.last_seq_num, range, value, display)
@@ -1505,6 +1628,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.listing_date = {}
 
 -- Size: Listing Date
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.listing_date.size = 4
+
+-- Parse: Listing Date
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.listing_date.parse = TvbRange.le_uint
 
 -- Display: Listing Date
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.listing_date.display = function(value)
@@ -1523,7 +1649,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.listing_date.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.listing_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.listing_date.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.listing_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.listing_date, range, value, display)
@@ -1537,6 +1663,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.lot_size = {}
 -- Size: Lot Size
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.lot_size.size = 4
 
+-- Parse: Lot Size
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.lot_size.parse = TvbRange.le_uint
+
 -- Display: Lot Size
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.lot_size.display = function(value)
   return "Lot Size: "..value
@@ -1546,7 +1675,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.lot_size.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.lot_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.lot_size.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.lot_size, range, value, display)
@@ -1559,6 +1688,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.low_price = {}
 
 -- Size: Low Price
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.low_price.size = 4
+
+-- Parse: Low Price
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.low_price.parse = TvbRange.le_int
 
 -- Display: Low Price
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.low_price.display = function(value)
@@ -1574,7 +1706,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.low_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.low_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = hkex_hkexsecurities_premiumrefresh_omd_v1_44.low_price.parse(range)
   local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.low_price.translate(raw)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.low_price.display(value, buffer, offset, packet, parent)
 
@@ -1588,6 +1720,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.lower_price = {}
 
 -- Size: Lower Price
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.lower_price.size = 4
+
+-- Parse: Lower Price
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.lower_price.parse = TvbRange.le_int
 
 -- Display: Lower Price
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.lower_price.display = function(value)
@@ -1603,7 +1738,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.lower_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.lower_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = hkex_hkexsecurities_premiumrefresh_omd_v1_44.lower_price.parse(range)
   local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.lower_price.translate(raw)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.lower_price.display(value, buffer, offset, packet, parent)
 
@@ -1618,6 +1753,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.lp_broker_number = {}
 -- Size: Lp Broker Number
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.lp_broker_number.size = 2
 
+-- Parse: Lp Broker Number
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.lp_broker_number.parse = TvbRange.le_uint
+
 -- Display: Lp Broker Number
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.lp_broker_number.display = function(value)
   return "Lp Broker Number: "..value
@@ -1627,7 +1765,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.lp_broker_number.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.lp_broker_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.lp_broker_number.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.lp_broker_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.lp_broker_number, range, value, display)
@@ -1694,6 +1832,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.msg_count = {}
 -- Size: Msg Count
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.msg_count.size = 1
 
+-- Parse: Msg Count
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.msg_count.parse = TvbRange.uint
+
 -- Display: Msg Count
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.msg_count.display = function(value)
   return "Msg Count: "..value
@@ -1703,7 +1844,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.msg_count.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.msg_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.msg_count.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.msg_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.msg_count, range, value, display)
@@ -1717,6 +1858,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.msg_size = {}
 -- Size: Msg Size
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.msg_size.size = 2
 
+-- Parse: Msg Size
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.msg_size.parse = TvbRange.le_uint
+
 -- Display: Msg Size
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.msg_size.display = function(value)
   return "Msg Size: "..value
@@ -1726,7 +1870,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.msg_size.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.msg_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.msg_size.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.msg_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.msg_size, range, value, display)
@@ -1739,6 +1883,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.msg_type = {}
 
 -- Size: Msg Type
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.msg_type.size = 2
+
+-- Parse: Msg Type
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.msg_type.parse = TvbRange.le_uint
 
 -- Display: Msg Type
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.msg_type.labels = {
@@ -1770,7 +1917,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.msg_type.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.msg_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.msg_type.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.msg_type, range, value, display)
@@ -1846,6 +1993,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.news_line_utf16 = {}
 -- Size: News Line Utf16
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.news_line_utf16.size = 160
 
+-- Parse: News Line Utf16
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.news_line_utf16.parse = TvbRange.string
+
 -- Display: News Line Utf16
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.news_line_utf16.display = function(value)
   return "News Line Utf16: "..value
@@ -1855,7 +2005,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.news_line_utf16.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.news_line_utf16.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_UTF_16 + ENC_LITTLE_ENDIAN)
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.news_line_utf16.parse(range, ENC_UTF_16 + ENC_LITTLE_ENDIAN)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.news_line_utf16.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.news_line_utf16, range, range:raw(), display)
@@ -1897,6 +2047,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_entries = {}
 -- Size: No Entries
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_entries.size = 1
 
+-- Parse: No Entries
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_entries.parse = TvbRange.uint
+
 -- Display: No Entries
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_entries.display = function(value)
   return "No Entries: "..value
@@ -1906,7 +2059,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_entries.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_entries.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_entries.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_entries.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.no_entries, range, value, display)
@@ -1920,6 +2073,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_liquidity_providers = {}
 -- Size: No Liquidity Providers
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_liquidity_providers.size = 2
 
+-- Parse: No Liquidity Providers
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_liquidity_providers.parse = TvbRange.le_uint
+
 -- Display: No Liquidity Providers
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_liquidity_providers.display = function(value)
   return "No Liquidity Providers: "..value
@@ -1929,7 +2085,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_liquidity_providers.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_liquidity_providers.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_liquidity_providers.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_liquidity_providers.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.no_liquidity_providers, range, value, display)
@@ -1943,6 +2099,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_market_codes = {}
 -- Size: No Market Codes
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_market_codes.size = 2
 
+-- Parse: No Market Codes
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_market_codes.parse = TvbRange.le_uint
+
 -- Display: No Market Codes
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_market_codes.display = function(value)
   return "No Market Codes: "..value
@@ -1952,7 +2111,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_market_codes.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_market_codes.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_market_codes.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_market_codes.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.no_market_codes, range, value, display)
@@ -1966,6 +2125,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_news_lines = {}
 -- Size: No News Lines
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_news_lines.size = 2
 
+-- Parse: No News Lines
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_news_lines.parse = TvbRange.le_uint
+
 -- Display: No News Lines
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_news_lines.display = function(value)
   return "No News Lines: "..value
@@ -1975,7 +2137,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_news_lines.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_news_lines.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_news_lines.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_news_lines.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.no_news_lines, range, value, display)
@@ -1989,6 +2151,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_security_codes = {}
 -- Size: No Security Codes
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_security_codes.size = 2
 
+-- Parse: No Security Codes
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_security_codes.parse = TvbRange.le_uint
+
 -- Display: No Security Codes
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_security_codes.display = function(value)
   return "No Security Codes: "..value
@@ -1998,7 +2163,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_security_codes.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_security_codes.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_security_codes.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_security_codes.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.no_security_codes, range, value, display)
@@ -2012,6 +2177,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_underlying_securities = {}
 -- Size: No Underlying Securities
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_underlying_securities.size = 2
 
+-- Parse: No Underlying Securities
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_underlying_securities.parse = TvbRange.le_uint
+
 -- Display: No Underlying Securities
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_underlying_securities.display = function(value)
   return "No Underlying Securities: "..value
@@ -2021,7 +2189,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_underlying_securities.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_underlying_securities.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_underlying_securities.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_underlying_securities.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.no_underlying_securities, range, value, display)
@@ -2035,6 +2203,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_warrants_per_entitlement = {}
 -- Size: No Warrants Per Entitlement
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_warrants_per_entitlement.size = 4
 
+-- Parse: No Warrants Per Entitlement
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_warrants_per_entitlement.parse = TvbRange.le_uint
+
 -- Display: No Warrants Per Entitlement
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_warrants_per_entitlement.display = function(value)
   return "No Warrants Per Entitlement: "..value
@@ -2044,7 +2215,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_warrants_per_entitlement.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_warrants_per_entitlement.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_warrants_per_entitlement.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.no_warrants_per_entitlement.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.no_warrants_per_entitlement, range, value, display)
@@ -2057,6 +2228,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.nominal_price = {}
 
 -- Size: Nominal Price
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.nominal_price.size = 4
+
+-- Parse: Nominal Price
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.nominal_price.parse = TvbRange.le_int
 
 -- Display: Nominal Price
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.nominal_price.display = function(value)
@@ -2072,7 +2246,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.nominal_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.nominal_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = hkex_hkexsecurities_premiumrefresh_omd_v1_44.nominal_price.parse(range)
   local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.nominal_price.translate(raw)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.nominal_price.display(value, buffer, offset, packet, parent)
 
@@ -2087,6 +2261,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.number_of_orders = {}
 -- Size: Number Of Orders
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.number_of_orders.size = 4
 
+-- Parse: Number Of Orders
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.number_of_orders.parse = TvbRange.le_uint
+
 -- Display: Number Of Orders
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.number_of_orders.display = function(value)
   return "Number Of Orders: "..value
@@ -2096,7 +2273,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.number_of_orders.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.number_of_orders.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.number_of_orders.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.number_of_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.number_of_orders, range, value, display)
@@ -2110,6 +2287,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.number_of_securities = {}
 -- Size: Number Of Securities
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.number_of_securities.size = 4
 
+-- Parse: Number Of Securities
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.number_of_securities.parse = TvbRange.le_uint
+
 -- Display: Number Of Securities
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.number_of_securities.display = function(value)
   return "Number Of Securities: "..value
@@ -2119,7 +2299,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.number_of_securities.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.number_of_securities.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.number_of_securities.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.number_of_securities.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.number_of_securities, range, value, display)
@@ -2133,6 +2313,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.number_of_trades = {}
 -- Size: Number Of Trades
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.number_of_trades.size = 4
 
+-- Parse: Number Of Trades
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.number_of_trades.parse = TvbRange.le_uint
+
 -- Display: Number Of Trades
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.number_of_trades.display = function(value)
   return "Number Of Trades: "..value
@@ -2142,7 +2325,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.number_of_trades.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.number_of_trades.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.number_of_trades.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.number_of_trades.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.number_of_trades, range, value, display)
@@ -2155,6 +2338,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.order_imbalance_direction = {}
 
 -- Size: Order Imbalance Direction
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.order_imbalance_direction.size = 1
+
+-- Parse: Order Imbalance Direction
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.order_imbalance_direction.parse = TvbRange.string
 
 -- Display: Order Imbalance Direction
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.order_imbalance_direction.display = function(value)
@@ -2178,7 +2364,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.order_imbalance_direction.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.order_imbalance_direction.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.order_imbalance_direction.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.order_imbalance_direction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.order_imbalance_direction, range, value, display)
@@ -2192,6 +2378,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.order_imbalance_quantity = {}
 -- Size: Order Imbalance Quantity
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.order_imbalance_quantity.size = 8
 
+-- Parse: Order Imbalance Quantity
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.order_imbalance_quantity.parse = TvbRange.le_uint64
+
 -- Display: Order Imbalance Quantity
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.order_imbalance_quantity.display = function(value)
   return "Order Imbalance Quantity: "..value
@@ -2201,7 +2390,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.order_imbalance_quantity.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.order_imbalance_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.order_imbalance_quantity.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.order_imbalance_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.order_imbalance_quantity, range, value, display)
@@ -2215,6 +2404,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.pkt_size = {}
 -- Size: Pkt Size
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.pkt_size.size = 2
 
+-- Parse: Pkt Size
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.pkt_size.parse = TvbRange.le_uint
+
 -- Display: Pkt Size
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.pkt_size.display = function(value)
   return "Pkt Size: "..value
@@ -2224,7 +2416,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.pkt_size.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.pkt_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.pkt_size.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.pkt_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.pkt_size, range, value, display)
@@ -2237,6 +2429,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.pos_flag = {}
 
 -- Size: Pos Flag
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.pos_flag.size = 1
+
+-- Parse: Pos Flag
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.pos_flag.parse = TvbRange.string
 
 -- Display: Pos Flag
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.pos_flag.labels = {
@@ -2252,7 +2447,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.pos_flag.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.pos_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.pos_flag.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.pos_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.pos_flag, range, value, display)
@@ -2265,6 +2460,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.pos_lower_limit = {}
 
 -- Size: Pos Lower Limit
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.pos_lower_limit.size = 4
+
+-- Parse: Pos Lower Limit
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.pos_lower_limit.parse = TvbRange.le_int
 
 -- Display: Pos Lower Limit
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.pos_lower_limit.display = function(value)
@@ -2280,7 +2478,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.pos_lower_limit.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.pos_lower_limit.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = hkex_hkexsecurities_premiumrefresh_omd_v1_44.pos_lower_limit.parse(range)
   local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.pos_lower_limit.translate(raw)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.pos_lower_limit.display(value, buffer, offset, packet, parent)
 
@@ -2294,6 +2492,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.pos_upper_limit = {}
 
 -- Size: Pos Upper Limit
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.pos_upper_limit.size = 4
+
+-- Parse: Pos Upper Limit
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.pos_upper_limit.parse = TvbRange.le_int
 
 -- Display: Pos Upper Limit
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.pos_upper_limit.display = function(value)
@@ -2309,7 +2510,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.pos_upper_limit.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.pos_upper_limit.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = hkex_hkexsecurities_premiumrefresh_omd_v1_44.pos_upper_limit.parse(range)
   local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.pos_upper_limit.translate(raw)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.pos_upper_limit.display(value, buffer, offset, packet, parent)
 
@@ -2323,6 +2524,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.previous_closing_price = {}
 
 -- Size: Previous Closing Price
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.previous_closing_price.size = 4
+
+-- Parse: Previous Closing Price
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.previous_closing_price.parse = TvbRange.le_int
 
 -- Display: Previous Closing Price
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.previous_closing_price.display = function(value)
@@ -2338,7 +2542,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.previous_closing_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.previous_closing_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = hkex_hkexsecurities_premiumrefresh_omd_v1_44.previous_closing_price.parse(range)
   local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.previous_closing_price.translate(raw)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.previous_closing_price.display(value, buffer, offset, packet, parent)
 
@@ -2352,6 +2556,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.price = {}
 
 -- Size: Price
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.price.size = 4
+
+-- Parse: Price
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.price.parse = TvbRange.le_int
 
 -- Display: Price
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.price.display = function(value)
@@ -2367,7 +2574,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = hkex_hkexsecurities_premiumrefresh_omd_v1_44.price.parse(range)
   local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.price.translate(raw)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.price.display(value, buffer, offset, packet, parent)
 
@@ -2382,6 +2589,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.price_level = {}
 -- Size: Price Level
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.price_level.size = 1
 
+-- Parse: Price Level
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.price_level.parse = TvbRange.uint
+
 -- Display: Price Level
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.price_level.display = function(value)
   return "Price Level: "..value
@@ -2391,7 +2601,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.price_level.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.price_level.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.price_level.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.price_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.price_level, range, value, display)
@@ -2404,6 +2614,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.product_type = {}
 
 -- Size: Product Type
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.product_type.size = 1
+
+-- Parse: Product Type
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.product_type.parse = TvbRange.uint
 
 -- Display: Product Type
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.product_type.labels = {
@@ -2437,7 +2650,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.product_type.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.product_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.product_type.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.product_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.product_type, range, value, display)
@@ -2450,6 +2663,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.reference_price = {}
 
 -- Size: Reference Price
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.reference_price.size = 4
+
+-- Parse: Reference Price
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.reference_price.parse = TvbRange.le_int
 
 -- Display: Reference Price
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.reference_price.display = function(value)
@@ -2465,7 +2681,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.reference_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.reference_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = hkex_hkexsecurities_premiumrefresh_omd_v1_44.reference_price.parse(range)
   local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.reference_price.translate(raw)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.reference_price.display(value, buffer, offset, packet, parent)
 
@@ -2480,11 +2696,14 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.release_time = {}
 -- Size: Release Time
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.release_time.size = 8
 
+-- Parse: Release Time
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.release_time.parse = TvbRange.le_uint64
+
 -- Dissect: Release Time
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.release_time.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.release_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.release_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.release_time
@@ -2503,6 +2722,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.second_filler_1 = {}
 -- Size: Second Filler 1
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.second_filler_1.size = 1
 
+-- Parse: Second Filler 1
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.second_filler_1.parse = TvbRange.bytes
+
 -- Display: Second Filler 1
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.second_filler_1.display = function(value)
   return "Second Filler 1: "..value
@@ -2512,7 +2734,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.second_filler_1.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.second_filler_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.second_filler_1.parse(range):tohex(false, " ")
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.second_filler_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.second_filler_1, range, range:raw(), display)
@@ -2526,6 +2748,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.second_filler_2 = {}
 -- Size: Second Filler 2
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.second_filler_2.size = 2
 
+-- Parse: Second Filler 2
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.second_filler_2.parse = TvbRange.bytes
+
 -- Display: Second Filler 2
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.second_filler_2.display = function(value)
   return "Second Filler 2: "..value
@@ -2535,7 +2760,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.second_filler_2.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.second_filler_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.second_filler_2.parse(range):tohex(false, " ")
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.second_filler_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.second_filler_2, range, range:raw(), display)
@@ -2549,6 +2774,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.security_code = {}
 -- Size: Security Code
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.security_code.size = 4
 
+-- Parse: Security Code
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.security_code.parse = TvbRange.le_uint
+
 -- Display: Security Code
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.security_code.display = function(value)
   return "Security Code: "..value
@@ -2558,7 +2786,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.security_code.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.security_code.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.security_code.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.security_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.security_code, range, value, display)
@@ -2572,6 +2800,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.security_name_gb = {}
 -- Size: Security Name Gb
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.security_name_gb.size = 60
 
+-- Parse: Security Name Gb
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.security_name_gb.parse = TvbRange.string
+
 -- Display: Security Name Gb
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.security_name_gb.display = function(value)
   return "Security Name Gb: "..value
@@ -2581,7 +2812,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.security_name_gb.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.security_name_gb.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_UTF_16 + ENC_LITTLE_ENDIAN)
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.security_name_gb.parse(range, ENC_UTF_16 + ENC_LITTLE_ENDIAN)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.security_name_gb.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.security_name_gb, range, range:raw(), display)
@@ -2595,6 +2826,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.security_name_gccs = {}
 -- Size: Security Name Gccs
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.security_name_gccs.size = 60
 
+-- Parse: Security Name Gccs
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.security_name_gccs.parse = TvbRange.string
+
 -- Display: Security Name Gccs
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.security_name_gccs.display = function(value)
   return "Security Name Gccs: "..value
@@ -2604,7 +2838,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.security_name_gccs.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.security_name_gccs.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_UTF_16 + ENC_LITTLE_ENDIAN)
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.security_name_gccs.parse(range, ENC_UTF_16 + ENC_LITTLE_ENDIAN)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.security_name_gccs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.security_name_gccs, range, range:raw(), display)
@@ -2641,11 +2875,14 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.send_time = {}
 -- Size: Send Time
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.send_time.size = 8
 
+-- Parse: Send Time
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.send_time.parse = TvbRange.le_uint64
+
 -- Dissect: Send Time
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.send_time.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.send_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.send_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.send_time
@@ -2664,6 +2901,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.seq_num = {}
 -- Size: Seq Num
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.seq_num.size = 4
 
+-- Parse: Seq Num
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.seq_num.parse = TvbRange.le_uint
+
 -- Display: Seq Num
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.seq_num.display = function(value)
   return "Seq Num: "..value
@@ -2673,7 +2913,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.seq_num.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.seq_num.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.seq_num, range, value, display)
@@ -2687,6 +2927,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.shares_traded = {}
 -- Size: Shares Traded
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.shares_traded.size = 8
 
+-- Parse: Shares Traded
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.shares_traded.parse = TvbRange.le_uint64
+
 -- Display: Shares Traded
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.shares_traded.display = function(value)
   return "Shares Traded: "..value
@@ -2696,7 +2939,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.shares_traded.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.shares_traded.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.shares_traded.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.shares_traded.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.shares_traded, range, value, display)
@@ -2709,6 +2952,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.short_sell_flag = {}
 
 -- Size: Short Sell Flag
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.short_sell_flag.size = 1
+
+-- Parse: Short Sell Flag
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.short_sell_flag.parse = TvbRange.string
 
 -- Display: Short Sell Flag
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.short_sell_flag.labels = {
@@ -2724,7 +2970,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.short_sell_flag.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.short_sell_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.short_sell_flag.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.short_sell_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.short_sell_flag, range, value, display)
@@ -2738,6 +2984,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.short_sell_shares_traded = {}
 -- Size: Short Sell Shares Traded
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.short_sell_shares_traded.size = 4
 
+-- Parse: Short Sell Shares Traded
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.short_sell_shares_traded.parse = TvbRange.le_uint
+
 -- Display: Short Sell Shares Traded
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.short_sell_shares_traded.display = function(value)
   return "Short Sell Shares Traded: "..value
@@ -2747,7 +2996,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.short_sell_shares_traded.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.short_sell_shares_traded.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.short_sell_shares_traded.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.short_sell_shares_traded.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.short_sell_shares_traded, range, value, display)
@@ -2760,6 +3009,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.short_sell_turnover = {}
 
 -- Size: Short Sell Turnover
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.short_sell_turnover.size = 8
+
+-- Parse: Short Sell Turnover
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.short_sell_turnover.parse = TvbRange.le_int64
 
 -- Display: Short Sell Turnover
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.short_sell_turnover.display = function(value)
@@ -2775,7 +3027,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.short_sell_turnover.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.short_sell_turnover.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = hkex_hkexsecurities_premiumrefresh_omd_v1_44.short_sell_turnover.parse(range)
   local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.short_sell_turnover.translate(raw)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.short_sell_turnover.display(value, buffer, offset, packet, parent)
 
@@ -2789,6 +3041,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.side = {}
 
 -- Size: Side
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.side.size = 2
+
+-- Parse: Side
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.side.parse = TvbRange.le_uint
 
 -- Display: Side
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.side.labels = {
@@ -2804,7 +3059,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.side.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.side.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.side.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.side, range, value, display)
@@ -2849,6 +3104,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.stamp_duty_flag = {}
 -- Size: Stamp Duty Flag
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.stamp_duty_flag.size = 1
 
+-- Parse: Stamp Duty Flag
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.stamp_duty_flag.parse = TvbRange.string
+
 -- Display: Stamp Duty Flag
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.stamp_duty_flag.labels = {
   ["Y"] = "Stamp Duty Flag: Stamp Duty Required (Y)",
@@ -2863,7 +3121,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.stamp_duty_flag.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.stamp_duty_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.stamp_duty_flag.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.stamp_duty_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.stamp_duty_flag, range, value, display)
@@ -2877,11 +3135,14 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.start_date_time = {}
 -- Size: Start Date Time
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.start_date_time.size = 8
 
+-- Parse: Start Date Time
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.start_date_time.parse = TvbRange.le_uint64
+
 -- Dissect: Start Date Time
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.start_date_time.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.start_date_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.start_date_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.start_date_time
@@ -2907,6 +3168,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.strike_price_1 = {}
 -- Size: Strike Price 1
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.strike_price_1.size = 4
 
+-- Parse: Strike Price 1
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.strike_price_1.parse = TvbRange.le_int
+
 -- Display: Strike Price 1
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.strike_price_1.display = function(value)
   return "Strike Price 1: "..value
@@ -2921,7 +3185,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.strike_price_1.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.strike_price_1.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = hkex_hkexsecurities_premiumrefresh_omd_v1_44.strike_price_1.parse(range)
   local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.strike_price_1.translate(raw)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.strike_price_1.display(value, buffer, offset, packet, parent)
 
@@ -2935,6 +3199,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.strike_price_2 = {}
 
 -- Size: Strike Price 2
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.strike_price_2.size = 4
+
+-- Parse: Strike Price 2
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.strike_price_2.parse = TvbRange.le_int
 
 -- Display: Strike Price 2
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.strike_price_2.display = function(value)
@@ -2950,7 +3217,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.strike_price_2.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.strike_price_2.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = hkex_hkexsecurities_premiumrefresh_omd_v1_44.strike_price_2.parse(range)
   local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.strike_price_2.translate(raw)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.strike_price_2.display(value, buffer, offset, packet, parent)
 
@@ -2964,6 +3231,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.style = {}
 
 -- Size: Style
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.style.size = 1
+
+-- Parse: Style
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.style.parse = TvbRange.string
 
 -- Display: Style
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.style.display = function(value)
@@ -2984,7 +3254,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.style.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.style.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.style.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.style.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.style, range, value, display)
@@ -2997,6 +3267,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.suspension_indicator = {}
 
 -- Size: Suspension Indicator
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.suspension_indicator.size = 1
+
+-- Parse: Suspension Indicator
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.suspension_indicator.parse = TvbRange.uint
 
 -- Display: Suspension Indicator
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.suspension_indicator.labels = {
@@ -3012,7 +3285,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.suspension_indicator.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.suspension_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.suspension_indicator.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.suspension_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.suspension_indicator, range, value, display)
@@ -3026,6 +3299,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.third_filler_1 = {}
 -- Size: Third Filler 1
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.third_filler_1.size = 1
 
+-- Parse: Third Filler 1
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.third_filler_1.parse = TvbRange.bytes
+
 -- Display: Third Filler 1
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.third_filler_1.display = function(value)
   return "Third Filler 1: "..value
@@ -3035,7 +3311,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.third_filler_1.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.third_filler_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.third_filler_1.parse(range):tohex(false, " ")
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.third_filler_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.third_filler_1, range, range:raw(), display)
@@ -3049,6 +3325,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.third_filler_2 = {}
 -- Size: Third Filler 2
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.third_filler_2.size = 2
 
+-- Parse: Third Filler 2
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.third_filler_2.parse = TvbRange.bytes
+
 -- Display: Third Filler 2
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.third_filler_2.display = function(value)
   return "Third Filler 2: "..value
@@ -3058,7 +3337,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.third_filler_2.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.third_filler_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.third_filler_2.parse(range):tohex(false, " ")
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.third_filler_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.third_filler_2, range, range:raw(), display)
@@ -3071,6 +3350,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.trading_ses_control_flag = {}
 
 -- Size: Trading Ses Control Flag
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.trading_ses_control_flag.size = 1
+
+-- Parse: Trading Ses Control Flag
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.trading_ses_control_flag.parse = TvbRange.string
 
 -- Display: Trading Ses Control Flag
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.trading_ses_control_flag.labels = {
@@ -3086,7 +3368,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.trading_ses_control_flag.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.trading_ses_control_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.trading_ses_control_flag.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.trading_ses_control_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.trading_ses_control_flag, range, value, display)
@@ -3099,6 +3381,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.trading_ses_status = {}
 
 -- Size: Trading Ses Status
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.trading_ses_status.size = 1
+
+-- Parse: Trading Ses Status
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.trading_ses_status.parse = TvbRange.uint
 
 -- Display: Trading Ses Status
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.trading_ses_status.labels = {
@@ -3119,7 +3404,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.trading_ses_status.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.trading_ses_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.trading_ses_status.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.trading_ses_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.trading_ses_status, range, value, display)
@@ -3132,6 +3417,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.trading_session_sub_id = {}
 
 -- Size: Trading Session Sub Id
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.trading_session_sub_id.size = 1
+
+-- Parse: Trading Session Sub Id
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.trading_session_sub_id.parse = TvbRange.uint
 
 -- Display: Trading Session Sub Id
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.trading_session_sub_id.labels = {
@@ -3161,7 +3449,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.trading_session_sub_id.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.trading_session_sub_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.trading_session_sub_id.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.trading_session_sub_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.trading_session_sub_id, range, value, display)
@@ -3174,6 +3462,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.turnover = {}
 
 -- Size: Turnover
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.turnover.size = 8
+
+-- Parse: Turnover
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.turnover.parse = TvbRange.le_int64
 
 -- Display: Turnover
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.turnover.display = function(value)
@@ -3189,7 +3480,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.turnover.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.turnover.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = hkex_hkexsecurities_premiumrefresh_omd_v1_44.turnover.parse(range)
   local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.turnover.translate(raw)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.turnover.display(value, buffer, offset, packet, parent)
 
@@ -3204,6 +3495,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.underlying_security_code = {}
 -- Size: Underlying Security Code
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.underlying_security_code.size = 4
 
+-- Parse: Underlying Security Code
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.underlying_security_code.parse = TvbRange.le_uint
+
 -- Display: Underlying Security Code
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.underlying_security_code.display = function(value)
   return "Underlying Security Code: "..value
@@ -3213,7 +3507,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.underlying_security_code.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.underlying_security_code.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.underlying_security_code.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.underlying_security_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.underlying_security_code, range, value, display)
@@ -3226,6 +3520,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.update_action = {}
 
 -- Size: Update Action
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.update_action.size = 1
+
+-- Parse: Update Action
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.update_action.parse = TvbRange.uint
 
 -- Display: Update Action
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.update_action.labels = {
@@ -3243,7 +3540,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.update_action.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.update_action.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.update_action.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.update_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.update_action, range, value, display)
@@ -3256,6 +3553,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.upper_price = {}
 
 -- Size: Upper Price
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.upper_price.size = 4
+
+-- Parse: Upper Price
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.upper_price.parse = TvbRange.le_int
 
 -- Display: Upper Price
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.upper_price.display = function(value)
@@ -3271,7 +3571,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.upper_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.upper_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = hkex_hkexsecurities_premiumrefresh_omd_v1_44.upper_price.parse(range)
   local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.upper_price.translate(raw)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.upper_price.display(value, buffer, offset, packet, parent)
 
@@ -3285,6 +3585,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_flag = {}
 
 -- Size: Vcm Flag
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_flag.size = 1
+
+-- Parse: Vcm Flag
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_flag.parse = TvbRange.string
 
 -- Display: Vcm Flag
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_flag.labels = {
@@ -3300,7 +3603,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_flag.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_flag.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.vcm_flag, range, value, display)
@@ -3313,6 +3616,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_lower_price = {}
 
 -- Size: Vcm Lower Price
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_lower_price.size = 4
+
+-- Parse: Vcm Lower Price
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_lower_price.parse = TvbRange.le_int
 
 -- Display: Vcm Lower Price
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_lower_price.display = function(value)
@@ -3328,7 +3634,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_lower_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_lower_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_lower_price.parse(range)
   local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_lower_price.translate(raw)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_lower_price.display(value, buffer, offset, packet, parent)
 
@@ -3342,6 +3648,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_reference_price = {}
 
 -- Size: Vcm Reference Price
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_reference_price.size = 4
+
+-- Parse: Vcm Reference Price
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_reference_price.parse = TvbRange.le_int
 
 -- Display: Vcm Reference Price
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_reference_price.display = function(value)
@@ -3357,7 +3666,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_reference_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_reference_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_reference_price.parse(range)
   local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_reference_price.translate(raw)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_reference_price.display(value, buffer, offset, packet, parent)
 
@@ -3371,6 +3680,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_upper_price = {}
 
 -- Size: Vcm Upper Price
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_upper_price.size = 4
+
+-- Parse: Vcm Upper Price
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_upper_price.parse = TvbRange.le_int
 
 -- Display: Vcm Upper Price
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_upper_price.display = function(value)
@@ -3386,7 +3698,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_upper_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_upper_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_upper_price.parse(range)
   local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_upper_price.translate(raw)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.vcm_upper_price.display(value, buffer, offset, packet, parent)
 
@@ -3400,6 +3712,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.vwap = {}
 
 -- Size: Vwap
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.vwap.size = 4
+
+-- Parse: Vwap
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.vwap.parse = TvbRange.le_int
 
 -- Display: Vwap
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.vwap.display = function(value)
@@ -3415,7 +3730,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.vwap.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.vwap.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = hkex_hkexsecurities_premiumrefresh_omd_v1_44.vwap.parse(range)
   local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.vwap.translate(raw)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.vwap.display(value, buffer, offset, packet, parent)
 
@@ -3430,6 +3745,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.warrant_maturity_date = {}
 -- Size: Warrant Maturity Date
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.warrant_maturity_date.size = 4
 
+-- Parse: Warrant Maturity Date
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.warrant_maturity_date.parse = TvbRange.le_uint
+
 -- Display: Warrant Maturity Date
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.warrant_maturity_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -3442,7 +3760,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.warrant_maturity_date.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.warrant_maturity_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.warrant_maturity_date.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.warrant_maturity_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.warrant_maturity_date, range, value, display)
@@ -3455,6 +3773,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.warrant_type = {}
 
 -- Size: Warrant Type
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.warrant_type.size = 1
+
+-- Parse: Warrant Type
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.warrant_type.parse = TvbRange.string
 
 -- Display: Warrant Type
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.warrant_type.labels = {
@@ -3471,7 +3792,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.warrant_type.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.warrant_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.warrant_type.parse(range)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.warrant_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexsecurities_premiumrefresh_omd_v1_44.fields.warrant_type, range, value, display)
@@ -3484,6 +3805,9 @@ hkex_hkexsecurities_premiumrefresh_omd_v1_44.yield = {}
 
 -- Size: Yield
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.yield.size = 4
+
+-- Parse: Yield
+hkex_hkexsecurities_premiumrefresh_omd_v1_44.yield.parse = TvbRange.le_int
 
 -- Display: Yield
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.yield.display = function(value)
@@ -3499,7 +3823,7 @@ end
 hkex_hkexsecurities_premiumrefresh_omd_v1_44.yield.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexsecurities_premiumrefresh_omd_v1_44.yield.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = hkex_hkexsecurities_premiumrefresh_omd_v1_44.yield.parse(range)
   local value = hkex_hkexsecurities_premiumrefresh_omd_v1_44.yield.translate(raw)
   local display = hkex_hkexsecurities_premiumrefresh_omd_v1_44.yield.display(value, buffer, offset, packet, parent)
 

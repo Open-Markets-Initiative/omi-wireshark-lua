@@ -88,8 +88,8 @@ omi_currenex_currenexforex_orderservice_cbp_v26.fields.trade_pending = ProtoFiel
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_currenex_currenexforex_orderservice_cbp_v26.experts.undecoded = ProtoExpert.new("omi.currenex.currenexforex.orderservice.cbp.v26.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_currenex_currenexforex_orderservice_cbp_v26.experts.trailing_bytes = ProtoExpert.new("omi.currenex.currenexforex.orderservice.cbp.v26.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_currenex_currenexforex_orderservice_cbp_v26.experts.undecoded = ProtoExpert.new("currenex.currenexforex.orderservice.cbp.v26.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_currenex_currenexforex_orderservice_cbp_v26.experts.trailing_bytes = ProtoExpert.new("currenex.currenexforex.orderservice.cbp.v26.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -243,6 +243,9 @@ currenex_currenexforex_orderservice_cbp_v26.begin_seq_no = {}
 -- Size: Begin Seq No
 currenex_currenexforex_orderservice_cbp_v26.begin_seq_no.size = 4
 
+-- Parse: Begin Seq No
+currenex_currenexforex_orderservice_cbp_v26.begin_seq_no.parse = TvbRange.int
+
 -- Display: Begin Seq No
 currenex_currenexforex_orderservice_cbp_v26.begin_seq_no.display = function(value)
   return "Begin Seq No: "..value
@@ -252,7 +255,7 @@ end
 currenex_currenexforex_orderservice_cbp_v26.begin_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_orderservice_cbp_v26.begin_seq_no.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = currenex_currenexforex_orderservice_cbp_v26.begin_seq_no.parse(range)
   local display = currenex_currenexforex_orderservice_cbp_v26.begin_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_orderservice_cbp_v26.fields.begin_seq_no, range, value, display)
@@ -266,6 +269,9 @@ currenex_currenexforex_orderservice_cbp_v26.cl_order_id = {}
 -- Size: Cl Order Id
 currenex_currenexforex_orderservice_cbp_v26.cl_order_id.size = 4
 
+-- Parse: Cl Order Id
+currenex_currenexforex_orderservice_cbp_v26.cl_order_id.parse = TvbRange.int
+
 -- Display: Cl Order Id
 currenex_currenexforex_orderservice_cbp_v26.cl_order_id.display = function(value)
   return "Cl Order Id: "..value
@@ -275,7 +281,7 @@ end
 currenex_currenexforex_orderservice_cbp_v26.cl_order_id.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_orderservice_cbp_v26.cl_order_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = currenex_currenexforex_orderservice_cbp_v26.cl_order_id.parse(range)
   local display = currenex_currenexforex_orderservice_cbp_v26.cl_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_orderservice_cbp_v26.fields.cl_order_id, range, value, display)
@@ -289,6 +295,9 @@ currenex_currenexforex_orderservice_cbp_v26.error_code = {}
 -- Size: Error Code
 currenex_currenexforex_orderservice_cbp_v26.error_code.size = 2
 
+-- Parse: Error Code
+currenex_currenexforex_orderservice_cbp_v26.error_code.parse = TvbRange.int
+
 -- Display: Error Code
 currenex_currenexforex_orderservice_cbp_v26.error_code.display = function(value)
   return "Error Code: "..value
@@ -298,7 +307,7 @@ end
 currenex_currenexforex_orderservice_cbp_v26.error_code.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_orderservice_cbp_v26.error_code.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = currenex_currenexforex_orderservice_cbp_v26.error_code.parse(range)
   local display = currenex_currenexforex_orderservice_cbp_v26.error_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_orderservice_cbp_v26.fields.error_code, range, value, display)
@@ -312,6 +321,9 @@ currenex_currenexforex_orderservice_cbp_v26.etx = {}
 -- Size: Etx
 currenex_currenexforex_orderservice_cbp_v26.etx.size = 1
 
+-- Parse: Etx
+currenex_currenexforex_orderservice_cbp_v26.etx.parse = TvbRange.uint
+
 -- Display: Etx
 currenex_currenexforex_orderservice_cbp_v26.etx.display = function(value)
   return "Etx: "..value
@@ -321,7 +333,7 @@ end
 currenex_currenexforex_orderservice_cbp_v26.etx.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_orderservice_cbp_v26.etx.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = currenex_currenexforex_orderservice_cbp_v26.etx.parse(range)
   local display = currenex_currenexforex_orderservice_cbp_v26.etx.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_orderservice_cbp_v26.fields.etx, range, value, display)
@@ -464,6 +476,9 @@ currenex_currenexforex_orderservice_cbp_v26.fill_amt = {}
 -- Size: Fill Amt
 currenex_currenexforex_orderservice_cbp_v26.fill_amt.size = 8
 
+-- Parse: Fill Amt
+currenex_currenexforex_orderservice_cbp_v26.fill_amt.parse = TvbRange.int64
+
 -- Display: Fill Amt
 currenex_currenexforex_orderservice_cbp_v26.fill_amt.display = function(value)
   return "Fill Amt: "..value
@@ -478,7 +493,7 @@ end
 currenex_currenexforex_orderservice_cbp_v26.fill_amt.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_orderservice_cbp_v26.fill_amt.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = currenex_currenexforex_orderservice_cbp_v26.fill_amt.parse(range)
   local value = currenex_currenexforex_orderservice_cbp_v26.fill_amt.translate(raw)
   local display = currenex_currenexforex_orderservice_cbp_v26.fill_amt.display(value, buffer, offset, packet, parent)
 
@@ -492,6 +507,9 @@ currenex_currenexforex_orderservice_cbp_v26.fill_rate = {}
 
 -- Size: Fill Rate
 currenex_currenexforex_orderservice_cbp_v26.fill_rate.size = 4
+
+-- Parse: Fill Rate
+currenex_currenexforex_orderservice_cbp_v26.fill_rate.parse = TvbRange.int
 
 -- Display: Fill Rate
 currenex_currenexforex_orderservice_cbp_v26.fill_rate.display = function(value)
@@ -507,7 +525,7 @@ end
 currenex_currenexforex_orderservice_cbp_v26.fill_rate.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_orderservice_cbp_v26.fill_rate.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = currenex_currenexforex_orderservice_cbp_v26.fill_rate.parse(range)
   local value = currenex_currenexforex_orderservice_cbp_v26.fill_rate.translate(raw)
   local display = currenex_currenexforex_orderservice_cbp_v26.fill_rate.display(value, buffer, offset, packet, parent)
 
@@ -545,6 +563,9 @@ currenex_currenexforex_orderservice_cbp_v26.instrument_index = {}
 -- Size: Instrument Index
 currenex_currenexforex_orderservice_cbp_v26.instrument_index.size = 2
 
+-- Parse: Instrument Index
+currenex_currenexforex_orderservice_cbp_v26.instrument_index.parse = TvbRange.int
+
 -- Display: Instrument Index
 currenex_currenexforex_orderservice_cbp_v26.instrument_index.display = function(value)
   return "Instrument Index: "..value
@@ -554,7 +575,7 @@ end
 currenex_currenexforex_orderservice_cbp_v26.instrument_index.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_orderservice_cbp_v26.instrument_index.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = currenex_currenexforex_orderservice_cbp_v26.instrument_index.parse(range)
   local display = currenex_currenexforex_orderservice_cbp_v26.instrument_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_orderservice_cbp_v26.fields.instrument_index, range, value, display)
@@ -611,6 +632,9 @@ currenex_currenexforex_orderservice_cbp_v26.leaves_amt = {}
 -- Size: Leaves Amt
 currenex_currenexforex_orderservice_cbp_v26.leaves_amt.size = 8
 
+-- Parse: Leaves Amt
+currenex_currenexforex_orderservice_cbp_v26.leaves_amt.parse = TvbRange.int64
+
 -- Display: Leaves Amt
 currenex_currenexforex_orderservice_cbp_v26.leaves_amt.display = function(value)
   return "Leaves Amt: "..value
@@ -625,7 +649,7 @@ end
 currenex_currenexforex_orderservice_cbp_v26.leaves_amt.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_orderservice_cbp_v26.leaves_amt.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = currenex_currenexforex_orderservice_cbp_v26.leaves_amt.parse(range)
   local value = currenex_currenexforex_orderservice_cbp_v26.leaves_amt.translate(raw)
   local display = currenex_currenexforex_orderservice_cbp_v26.leaves_amt.display(value, buffer, offset, packet, parent)
 
@@ -639,6 +663,9 @@ currenex_currenexforex_orderservice_cbp_v26.message_type = {}
 
 -- Size: Message Type
 currenex_currenexforex_orderservice_cbp_v26.message_type.size = 1
+
+-- Parse: Message Type
+currenex_currenexforex_orderservice_cbp_v26.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 currenex_currenexforex_orderservice_cbp_v26.message_type.labels = {
@@ -670,7 +697,7 @@ end
 currenex_currenexforex_orderservice_cbp_v26.message_type.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_orderservice_cbp_v26.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = currenex_currenexforex_orderservice_cbp_v26.message_type.parse(range)
   local display = currenex_currenexforex_orderservice_cbp_v26.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_orderservice_cbp_v26.fields.message_type, range, value, display)
@@ -683,6 +710,9 @@ currenex_currenexforex_orderservice_cbp_v26.min_amt = {}
 
 -- Size: Min Amt
 currenex_currenexforex_orderservice_cbp_v26.min_amt.size = 8
+
+-- Parse: Min Amt
+currenex_currenexforex_orderservice_cbp_v26.min_amt.parse = TvbRange.int64
 
 -- Display: Min Amt
 currenex_currenexforex_orderservice_cbp_v26.min_amt.display = function(value)
@@ -698,7 +728,7 @@ end
 currenex_currenexforex_orderservice_cbp_v26.min_amt.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_orderservice_cbp_v26.min_amt.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = currenex_currenexforex_orderservice_cbp_v26.min_amt.parse(range)
   local value = currenex_currenexforex_orderservice_cbp_v26.min_amt.translate(raw)
   local display = currenex_currenexforex_orderservice_cbp_v26.min_amt.display(value, buffer, offset, packet, parent)
 
@@ -713,6 +743,9 @@ currenex_currenexforex_orderservice_cbp_v26.new_cl_order_id = {}
 -- Size: New Cl Order Id
 currenex_currenexforex_orderservice_cbp_v26.new_cl_order_id.size = 4
 
+-- Parse: New Cl Order Id
+currenex_currenexforex_orderservice_cbp_v26.new_cl_order_id.parse = TvbRange.int
+
 -- Display: New Cl Order Id
 currenex_currenexforex_orderservice_cbp_v26.new_cl_order_id.display = function(value)
   return "New Cl Order Id: "..value
@@ -722,7 +755,7 @@ end
 currenex_currenexforex_orderservice_cbp_v26.new_cl_order_id.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_orderservice_cbp_v26.new_cl_order_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = currenex_currenexforex_orderservice_cbp_v26.new_cl_order_id.parse(range)
   local display = currenex_currenexforex_orderservice_cbp_v26.new_cl_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_orderservice_cbp_v26.fields.new_cl_order_id, range, value, display)
@@ -736,6 +769,9 @@ currenex_currenexforex_orderservice_cbp_v26.new_seq_no = {}
 -- Size: New Seq No
 currenex_currenexforex_orderservice_cbp_v26.new_seq_no.size = 4
 
+-- Parse: New Seq No
+currenex_currenexforex_orderservice_cbp_v26.new_seq_no.parse = TvbRange.int
+
 -- Display: New Seq No
 currenex_currenexforex_orderservice_cbp_v26.new_seq_no.display = function(value)
   return "New Seq No: "..value
@@ -745,7 +781,7 @@ end
 currenex_currenexforex_orderservice_cbp_v26.new_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_orderservice_cbp_v26.new_seq_no.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = currenex_currenexforex_orderservice_cbp_v26.new_seq_no.parse(range)
   local display = currenex_currenexforex_orderservice_cbp_v26.new_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_orderservice_cbp_v26.fields.new_seq_no, range, value, display)
@@ -758,6 +794,9 @@ currenex_currenexforex_orderservice_cbp_v26.order_amt = {}
 
 -- Size: Order Amt
 currenex_currenexforex_orderservice_cbp_v26.order_amt.size = 8
+
+-- Parse: Order Amt
+currenex_currenexforex_orderservice_cbp_v26.order_amt.parse = TvbRange.int64
 
 -- Display: Order Amt
 currenex_currenexforex_orderservice_cbp_v26.order_amt.display = function(value)
@@ -773,7 +812,7 @@ end
 currenex_currenexforex_orderservice_cbp_v26.order_amt.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_orderservice_cbp_v26.order_amt.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = currenex_currenexforex_orderservice_cbp_v26.order_amt.parse(range)
   local value = currenex_currenexforex_orderservice_cbp_v26.order_amt.translate(raw)
   local display = currenex_currenexforex_orderservice_cbp_v26.order_amt.display(value, buffer, offset, packet, parent)
 
@@ -788,6 +827,9 @@ currenex_currenexforex_orderservice_cbp_v26.order_id = {}
 -- Size: Order Id
 currenex_currenexforex_orderservice_cbp_v26.order_id.size = 8
 
+-- Parse: Order Id
+currenex_currenexforex_orderservice_cbp_v26.order_id.parse = TvbRange.int64
+
 -- Display: Order Id
 currenex_currenexforex_orderservice_cbp_v26.order_id.display = function(value)
   return "Order Id: "..value
@@ -797,7 +839,7 @@ end
 currenex_currenexforex_orderservice_cbp_v26.order_id.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_orderservice_cbp_v26.order_id.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = currenex_currenexforex_orderservice_cbp_v26.order_id.parse(range)
   local display = currenex_currenexforex_orderservice_cbp_v26.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_orderservice_cbp_v26.fields.order_id, range, value, display)
@@ -854,6 +896,9 @@ currenex_currenexforex_orderservice_cbp_v26.orig_cl_order_id = {}
 -- Size: Orig Cl Order Id
 currenex_currenexforex_orderservice_cbp_v26.orig_cl_order_id.size = 4
 
+-- Parse: Orig Cl Order Id
+currenex_currenexforex_orderservice_cbp_v26.orig_cl_order_id.parse = TvbRange.int
+
 -- Display: Orig Cl Order Id
 currenex_currenexforex_orderservice_cbp_v26.orig_cl_order_id.display = function(value)
   return "Orig Cl Order Id: "..value
@@ -863,7 +908,7 @@ end
 currenex_currenexforex_orderservice_cbp_v26.orig_cl_order_id.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_orderservice_cbp_v26.orig_cl_order_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = currenex_currenexforex_orderservice_cbp_v26.orig_cl_order_id.parse(range)
   local display = currenex_currenexforex_orderservice_cbp_v26.orig_cl_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_orderservice_cbp_v26.fields.orig_cl_order_id, range, value, display)
@@ -900,6 +945,9 @@ currenex_currenexforex_orderservice_cbp_v26.prev_cl_order_id = {}
 -- Size: Prev Cl Order Id
 currenex_currenexforex_orderservice_cbp_v26.prev_cl_order_id.size = 4
 
+-- Parse: Prev Cl Order Id
+currenex_currenexforex_orderservice_cbp_v26.prev_cl_order_id.parse = TvbRange.int
+
 -- Display: Prev Cl Order Id
 currenex_currenexforex_orderservice_cbp_v26.prev_cl_order_id.display = function(value)
   return "Prev Cl Order Id: "..value
@@ -909,7 +957,7 @@ end
 currenex_currenexforex_orderservice_cbp_v26.prev_cl_order_id.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_orderservice_cbp_v26.prev_cl_order_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = currenex_currenexforex_orderservice_cbp_v26.prev_cl_order_id.parse(range)
   local display = currenex_currenexforex_orderservice_cbp_v26.prev_cl_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_orderservice_cbp_v26.fields.prev_cl_order_id, range, value, display)
@@ -922,6 +970,9 @@ currenex_currenexforex_orderservice_cbp_v26.price = {}
 
 -- Size: Price
 currenex_currenexforex_orderservice_cbp_v26.price.size = 4
+
+-- Parse: Price
+currenex_currenexforex_orderservice_cbp_v26.price.parse = TvbRange.int
 
 -- Display: Price
 currenex_currenexforex_orderservice_cbp_v26.price.display = function(value)
@@ -937,7 +988,7 @@ end
 currenex_currenexforex_orderservice_cbp_v26.price.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_orderservice_cbp_v26.price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = currenex_currenexforex_orderservice_cbp_v26.price.parse(range)
   local value = currenex_currenexforex_orderservice_cbp_v26.price.translate(raw)
   local display = currenex_currenexforex_orderservice_cbp_v26.price.display(value, buffer, offset, packet, parent)
 
@@ -1018,6 +1069,9 @@ currenex_currenexforex_orderservice_cbp_v26.sequence_number = {}
 -- Size: Sequence Number
 currenex_currenexforex_orderservice_cbp_v26.sequence_number.size = 4
 
+-- Parse: Sequence Number
+currenex_currenexforex_orderservice_cbp_v26.sequence_number.parse = TvbRange.uint
+
 -- Display: Sequence Number
 currenex_currenexforex_orderservice_cbp_v26.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1027,7 +1081,7 @@ end
 currenex_currenexforex_orderservice_cbp_v26.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_orderservice_cbp_v26.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = currenex_currenexforex_orderservice_cbp_v26.sequence_number.parse(range)
   local display = currenex_currenexforex_orderservice_cbp_v26.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_orderservice_cbp_v26.fields.sequence_number, range, value, display)
@@ -1041,6 +1095,9 @@ currenex_currenexforex_orderservice_cbp_v26.session_id = {}
 -- Size: Session Id
 currenex_currenexforex_orderservice_cbp_v26.session_id.size = 4
 
+-- Parse: Session Id
+currenex_currenexforex_orderservice_cbp_v26.session_id.parse = TvbRange.int
+
 -- Display: Session Id
 currenex_currenexforex_orderservice_cbp_v26.session_id.display = function(value)
   return "Session Id: "..value
@@ -1050,7 +1107,7 @@ end
 currenex_currenexforex_orderservice_cbp_v26.session_id.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_orderservice_cbp_v26.session_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = currenex_currenexforex_orderservice_cbp_v26.session_id.parse(range)
   local display = currenex_currenexforex_orderservice_cbp_v26.session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_orderservice_cbp_v26.fields.session_id, range, value, display)
@@ -1064,6 +1121,9 @@ currenex_currenexforex_orderservice_cbp_v26.settle_date = {}
 -- Size: Settle Date
 currenex_currenexforex_orderservice_cbp_v26.settle_date.size = 8
 
+-- Parse: Settle Date
+currenex_currenexforex_orderservice_cbp_v26.settle_date.parse = TvbRange.int64
+
 -- Display: Settle Date
 currenex_currenexforex_orderservice_cbp_v26.settle_date.display = function(value)
   return "Settle Date: "..value
@@ -1073,7 +1133,7 @@ end
 currenex_currenexforex_orderservice_cbp_v26.settle_date.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_orderservice_cbp_v26.settle_date.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = currenex_currenexforex_orderservice_cbp_v26.settle_date.parse(range)
   local display = currenex_currenexforex_orderservice_cbp_v26.settle_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_orderservice_cbp_v26.fields.settle_date, range, value, display)
@@ -1087,6 +1147,9 @@ currenex_currenexforex_orderservice_cbp_v26.settlement_date = {}
 -- Size: Settlement Date
 currenex_currenexforex_orderservice_cbp_v26.settlement_date.size = 8
 
+-- Parse: Settlement Date
+currenex_currenexforex_orderservice_cbp_v26.settlement_date.parse = TvbRange.int64
+
 -- Display: Settlement Date
 currenex_currenexforex_orderservice_cbp_v26.settlement_date.display = function(value)
   return "Settlement Date: "..value
@@ -1096,7 +1159,7 @@ end
 currenex_currenexforex_orderservice_cbp_v26.settlement_date.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_orderservice_cbp_v26.settlement_date.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = currenex_currenexforex_orderservice_cbp_v26.settlement_date.parse(range)
   local display = currenex_currenexforex_orderservice_cbp_v26.settlement_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_orderservice_cbp_v26.fields.settlement_date, range, value, display)
@@ -1109,6 +1172,9 @@ currenex_currenexforex_orderservice_cbp_v26.show_amt = {}
 
 -- Size: Show Amt
 currenex_currenexforex_orderservice_cbp_v26.show_amt.size = 8
+
+-- Parse: Show Amt
+currenex_currenexforex_orderservice_cbp_v26.show_amt.parse = TvbRange.int64
 
 -- Display: Show Amt
 currenex_currenexforex_orderservice_cbp_v26.show_amt.display = function(value)
@@ -1124,7 +1190,7 @@ end
 currenex_currenexforex_orderservice_cbp_v26.show_amt.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_orderservice_cbp_v26.show_amt.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = currenex_currenexforex_orderservice_cbp_v26.show_amt.parse(range)
   local value = currenex_currenexforex_orderservice_cbp_v26.show_amt.translate(raw)
   local display = currenex_currenexforex_orderservice_cbp_v26.show_amt.display(value, buffer, offset, packet, parent)
 
@@ -1182,6 +1248,9 @@ currenex_currenexforex_orderservice_cbp_v26.soh = {}
 -- Size: Soh
 currenex_currenexforex_orderservice_cbp_v26.soh.size = 1
 
+-- Parse: Soh
+currenex_currenexforex_orderservice_cbp_v26.soh.parse = TvbRange.uint
+
 -- Display: Soh
 currenex_currenexforex_orderservice_cbp_v26.soh.display = function(value)
   if value == 1 then
@@ -1195,7 +1264,7 @@ end
 currenex_currenexforex_orderservice_cbp_v26.soh.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_orderservice_cbp_v26.soh.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = currenex_currenexforex_orderservice_cbp_v26.soh.parse(range)
   local display = currenex_currenexforex_orderservice_cbp_v26.soh.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_orderservice_cbp_v26.fields.soh, range, value, display)
@@ -1258,6 +1327,9 @@ currenex_currenexforex_orderservice_cbp_v26.timestamp = {}
 -- Size: Timestamp
 currenex_currenexforex_orderservice_cbp_v26.timestamp.size = 4
 
+-- Parse: Timestamp
+currenex_currenexforex_orderservice_cbp_v26.timestamp.parse = TvbRange.uint
+
 -- Display: Timestamp
 currenex_currenexforex_orderservice_cbp_v26.timestamp.display = function(value)
   return "Timestamp: "..value
@@ -1267,7 +1339,7 @@ end
 currenex_currenexforex_orderservice_cbp_v26.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_orderservice_cbp_v26.timestamp.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = currenex_currenexforex_orderservice_cbp_v26.timestamp.parse(range)
   local display = currenex_currenexforex_orderservice_cbp_v26.timestamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_orderservice_cbp_v26.fields.timestamp, range, value, display)
@@ -1281,6 +1353,9 @@ currenex_currenexforex_orderservice_cbp_v26.trade_date = {}
 -- Size: Trade Date
 currenex_currenexforex_orderservice_cbp_v26.trade_date.size = 8
 
+-- Parse: Trade Date
+currenex_currenexforex_orderservice_cbp_v26.trade_date.parse = TvbRange.int64
+
 -- Display: Trade Date
 currenex_currenexforex_orderservice_cbp_v26.trade_date.display = function(value)
   return "Trade Date: "..value
@@ -1290,7 +1365,7 @@ end
 currenex_currenexforex_orderservice_cbp_v26.trade_date.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_orderservice_cbp_v26.trade_date.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = currenex_currenexforex_orderservice_cbp_v26.trade_date.parse(range)
   local display = currenex_currenexforex_orderservice_cbp_v26.trade_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_orderservice_cbp_v26.fields.trade_date, range, value, display)
@@ -1304,6 +1379,9 @@ currenex_currenexforex_orderservice_cbp_v26.trade_link_id = {}
 -- Size: Trade Link Id
 currenex_currenexforex_orderservice_cbp_v26.trade_link_id.size = 4
 
+-- Parse: Trade Link Id
+currenex_currenexforex_orderservice_cbp_v26.trade_link_id.parse = TvbRange.int
+
 -- Display: Trade Link Id
 currenex_currenexforex_orderservice_cbp_v26.trade_link_id.display = function(value)
   return "Trade Link Id: "..value
@@ -1313,7 +1391,7 @@ end
 currenex_currenexforex_orderservice_cbp_v26.trade_link_id.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_orderservice_cbp_v26.trade_link_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = currenex_currenexforex_orderservice_cbp_v26.trade_link_id.parse(range)
   local display = currenex_currenexforex_orderservice_cbp_v26.trade_link_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_orderservice_cbp_v26.fields.trade_link_id, range, value, display)
@@ -1327,6 +1405,9 @@ currenex_currenexforex_orderservice_cbp_v26.transact_time = {}
 -- Size: Transact Time
 currenex_currenexforex_orderservice_cbp_v26.transact_time.size = 8
 
+-- Parse: Transact Time
+currenex_currenexforex_orderservice_cbp_v26.transact_time.parse = TvbRange.int64
+
 -- Display: Transact Time
 currenex_currenexforex_orderservice_cbp_v26.transact_time.display = function(value)
   return "Transact Time: "..value
@@ -1336,7 +1417,7 @@ end
 currenex_currenexforex_orderservice_cbp_v26.transact_time.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_orderservice_cbp_v26.transact_time.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = currenex_currenexforex_orderservice_cbp_v26.transact_time.parse(range)
   local display = currenex_currenexforex_orderservice_cbp_v26.transact_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_orderservice_cbp_v26.fields.transact_time, range, value, display)
@@ -1349,6 +1430,9 @@ currenex_currenexforex_orderservice_cbp_v26.type = {}
 
 -- Size: Type
 currenex_currenexforex_orderservice_cbp_v26.type.size = 2
+
+-- Parse: Type
+currenex_currenexforex_orderservice_cbp_v26.type.parse = TvbRange.int
 
 -- Display: Type
 currenex_currenexforex_orderservice_cbp_v26.type.labels = {
@@ -1365,7 +1449,7 @@ end
 currenex_currenexforex_orderservice_cbp_v26.type.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_orderservice_cbp_v26.type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = currenex_currenexforex_orderservice_cbp_v26.type.parse(range)
   local display = currenex_currenexforex_orderservice_cbp_v26.type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_orderservice_cbp_v26.fields.type, range, value, display)

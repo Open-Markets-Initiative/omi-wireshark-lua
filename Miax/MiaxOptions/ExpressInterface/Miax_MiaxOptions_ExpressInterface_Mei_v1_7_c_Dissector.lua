@@ -150,9 +150,9 @@ omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.single_side_quote_respon
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_miax_miaxoptions_expressinterface_mei_v1_7_c.experts.undecoded = ProtoExpert.new("omi.miax.miaxoptions.expressinterface.mei.v1.7.c.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_miax_miaxoptions_expressinterface_mei_v1_7_c.experts.trailing_bytes = ProtoExpert.new("omi.miax.miaxoptions.expressinterface.mei.v1.7.c.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_miax_miaxoptions_expressinterface_mei_v1_7_c.experts.sesm_packet_length_too_small = ProtoExpert.new("omi.miax.miaxoptions.expressinterface.mei.v1.7.c.sesmpacketlengthtoosmall", "Sesm Packet Length too small to reach the end of its Sesm Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_miaxoptions_expressinterface_mei_v1_7_c.experts.undecoded = ProtoExpert.new("miax.miaxoptions.expressinterface.mei.v1.7.c.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_miaxoptions_expressinterface_mei_v1_7_c.experts.trailing_bytes = ProtoExpert.new("miax.miaxoptions.expressinterface.mei.v1.7.c.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_miax_miaxoptions_expressinterface_mei_v1_7_c.experts.sesm_packet_length_too_small = ProtoExpert.new("miax.miaxoptions.expressinterface.mei.v1.7.c.sesmpacketlengthtoosmall", "Sesm Packet Length too small to reach the end of its Sesm Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Miax MiaxOptions ExpressInterface Mei 1.7.c Formatting
@@ -262,6 +262,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.action = {}
 -- Size: Action
 miax_miaxoptions_expressinterface_mei_v1_7_c.action.size = 1
 
+-- Parse: Action
+miax_miaxoptions_expressinterface_mei_v1_7_c.action.parse = TvbRange.string
+
 -- Display: Action
 miax_miaxoptions_expressinterface_mei_v1_7_c.action.labels = {
   ["S"] = "Action: Set Add Or Update Arm Settings (S)",
@@ -276,7 +279,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.action.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.action.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.action, range, value, display)
@@ -289,6 +292,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.active_on_miax = {}
 
 -- Size: Active On Miax
 miax_miaxoptions_expressinterface_mei_v1_7_c.active_on_miax.size = 1
+
+-- Parse: Active On Miax
+miax_miaxoptions_expressinterface_mei_v1_7_c.active_on_miax.parse = TvbRange.string
 
 -- Display: Active On Miax
 miax_miaxoptions_expressinterface_mei_v1_7_c.active_on_miax.labels = {
@@ -304,7 +310,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.active_on_miax.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.active_on_miax.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.active_on_miax.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.active_on_miax.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.active_on_miax, range, value, display)
@@ -318,6 +324,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.allowable_engagement_percentage = {
 -- Size: Allowable Engagement Percentage
 miax_miaxoptions_expressinterface_mei_v1_7_c.allowable_engagement_percentage.size = 4
 
+-- Parse: Allowable Engagement Percentage
+miax_miaxoptions_expressinterface_mei_v1_7_c.allowable_engagement_percentage.parse = TvbRange.le_uint
+
 -- Display: Allowable Engagement Percentage
 miax_miaxoptions_expressinterface_mei_v1_7_c.allowable_engagement_percentage.display = function(value)
   return "Allowable Engagement Percentage: "..value
@@ -327,7 +336,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.allowable_engagement_percentage.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.allowable_engagement_percentage.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.allowable_engagement_percentage.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.allowable_engagement_percentage.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.allowable_engagement_percentage, range, value, display)
@@ -363,6 +372,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.arm_settings_update_status = {}
 
 -- Size: Arm Settings Update Status
 miax_miaxoptions_expressinterface_mei_v1_7_c.arm_settings_update_status.size = 1
+
+-- Parse: Arm Settings Update Status
+miax_miaxoptions_expressinterface_mei_v1_7_c.arm_settings_update_status.parse = TvbRange.string
 
 -- Display: Arm Settings Update Status
 miax_miaxoptions_expressinterface_mei_v1_7_c.arm_settings_update_status.display = function(value)
@@ -401,7 +413,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.arm_settings_update_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.arm_settings_update_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.arm_settings_update_status.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.arm_settings_update_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.arm_settings_update_status, range, value, display)
@@ -415,6 +427,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.bulk_quote_index = {}
 -- Size: Bulk Quote Index
 miax_miaxoptions_expressinterface_mei_v1_7_c.bulk_quote_index.size = 1
 
+-- Parse: Bulk Quote Index
+miax_miaxoptions_expressinterface_mei_v1_7_c.bulk_quote_index.parse = TvbRange.uint
+
 -- Display: Bulk Quote Index
 miax_miaxoptions_expressinterface_mei_v1_7_c.bulk_quote_index.display = function(value)
   return "Bulk Quote Index: "..value
@@ -424,7 +439,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.bulk_quote_index.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.bulk_quote_index.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.bulk_quote_index.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.bulk_quote_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.bulk_quote_index, range, value, display)
@@ -437,6 +452,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.bulk_quote_status = {}
 
 -- Size: Bulk Quote Status
 miax_miaxoptions_expressinterface_mei_v1_7_c.bulk_quote_status.size = 1
+
+-- Parse: Bulk Quote Status
+miax_miaxoptions_expressinterface_mei_v1_7_c.bulk_quote_status.parse = TvbRange.string
 
 -- Display: Bulk Quote Status
 miax_miaxoptions_expressinterface_mei_v1_7_c.bulk_quote_status.display = function(value)
@@ -457,7 +475,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.bulk_quote_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.bulk_quote_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.bulk_quote_status.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.bulk_quote_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.bulk_quote_status, range, value, display)
@@ -470,6 +488,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.call_or_put = {}
 
 -- Size: Call Or Put
 miax_miaxoptions_expressinterface_mei_v1_7_c.call_or_put.size = 1
+
+-- Parse: Call Or Put
+miax_miaxoptions_expressinterface_mei_v1_7_c.call_or_put.parse = TvbRange.string
 
 -- Display: Call Or Put
 miax_miaxoptions_expressinterface_mei_v1_7_c.call_or_put.labels = {
@@ -485,7 +506,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.call_or_put.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.call_or_put.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.call_or_put.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.call_or_put.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.call_or_put, range, value, display)
@@ -498,6 +519,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.cancel_reason = {}
 
 -- Size: Cancel Reason
 miax_miaxoptions_expressinterface_mei_v1_7_c.cancel_reason.size = 1
+
+-- Parse: Cancel Reason
+miax_miaxoptions_expressinterface_mei_v1_7_c.cancel_reason.parse = TvbRange.string
 
 -- Display: Cancel Reason
 miax_miaxoptions_expressinterface_mei_v1_7_c.cancel_reason.labels = {
@@ -514,7 +538,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.cancel_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.cancel_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.cancel_reason.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.cancel_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.cancel_reason, range, value, display)
@@ -528,6 +552,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.client_message_id = {}
 -- Size: Client Message Id
 miax_miaxoptions_expressinterface_mei_v1_7_c.client_message_id.size = 4
 
+-- Parse: Client Message Id
+miax_miaxoptions_expressinterface_mei_v1_7_c.client_message_id.parse = TvbRange.le_uint
+
 -- Display: Client Message Id
 miax_miaxoptions_expressinterface_mei_v1_7_c.client_message_id.display = function(value)
   return "Client Message Id: "..value
@@ -537,7 +564,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.client_message_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.client_message_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.client_message_id.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.client_message_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.client_message_id, range, value, display)
@@ -597,6 +624,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.counting_period = {}
 -- Size: Counting Period
 miax_miaxoptions_expressinterface_mei_v1_7_c.counting_period.size = 2
 
+-- Parse: Counting Period
+miax_miaxoptions_expressinterface_mei_v1_7_c.counting_period.parse = TvbRange.le_uint
+
 -- Display: Counting Period
 miax_miaxoptions_expressinterface_mei_v1_7_c.counting_period.display = function(value)
   return "Counting Period: "..value
@@ -606,7 +636,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.counting_period.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.counting_period.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.counting_period.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.counting_period.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.counting_period, range, value, display)
@@ -619,6 +649,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.e_quote_action = {}
 
 -- Size: E Quote Action
 miax_miaxoptions_expressinterface_mei_v1_7_c.e_quote_action.size = 1
+
+-- Parse: E Quote Action
+miax_miaxoptions_expressinterface_mei_v1_7_c.e_quote_action.parse = TvbRange.string
 
 -- Display: E Quote Action
 miax_miaxoptions_expressinterface_mei_v1_7_c.e_quote_action.labels = {
@@ -635,7 +668,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.e_quote_action.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.e_quote_action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.e_quote_action.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.e_quote_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.e_quote_action, range, value, display)
@@ -649,6 +682,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.e_quote_id = {}
 -- Size: E Quote Id
 miax_miaxoptions_expressinterface_mei_v1_7_c.e_quote_id.size = 8
 
+-- Parse: E Quote Id
+miax_miaxoptions_expressinterface_mei_v1_7_c.e_quote_id.parse = TvbRange.le_uint64
+
 -- Display: E Quote Id
 miax_miaxoptions_expressinterface_mei_v1_7_c.e_quote_id.display = function(value)
   return "E Quote Id: "..value
@@ -658,7 +694,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.e_quote_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.e_quote_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.e_quote_id.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.e_quote_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.e_quote_id, range, value, display)
@@ -671,6 +707,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.e_quote_request_status = {}
 
 -- Size: E Quote Request Status
 miax_miaxoptions_expressinterface_mei_v1_7_c.e_quote_request_status.size = 1
+
+-- Parse: E Quote Request Status
+miax_miaxoptions_expressinterface_mei_v1_7_c.e_quote_request_status.parse = TvbRange.string
 
 -- Display: E Quote Request Status
 miax_miaxoptions_expressinterface_mei_v1_7_c.e_quote_request_status.display = function(value)
@@ -742,7 +781,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.e_quote_request_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.e_quote_request_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.e_quote_request_status.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.e_quote_request_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.e_quote_request_status, range, value, display)
@@ -755,6 +794,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.e_quote_type = {}
 
 -- Size: E Quote Type
 miax_miaxoptions_expressinterface_mei_v1_7_c.e_quote_type.size = 1
+
+-- Parse: E Quote Type
+miax_miaxoptions_expressinterface_mei_v1_7_c.e_quote_type.parse = TvbRange.string
 
 -- Display: E Quote Type
 miax_miaxoptions_expressinterface_mei_v1_7_c.e_quote_type.labels = {
@@ -773,7 +815,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.e_quote_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.e_quote_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.e_quote_type.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.e_quote_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.e_quote_type, range, value, display)
@@ -787,6 +829,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.end_sequence_number = {}
 -- Size: End Sequence Number
 miax_miaxoptions_expressinterface_mei_v1_7_c.end_sequence_number.size = 8
 
+-- Parse: End Sequence Number
+miax_miaxoptions_expressinterface_mei_v1_7_c.end_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: End Sequence Number
 miax_miaxoptions_expressinterface_mei_v1_7_c.end_sequence_number.display = function(value)
   return "End Sequence Number: "..value
@@ -796,7 +841,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.end_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.end_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.end_sequence_number.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.end_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.end_sequence_number, range, value, display)
@@ -810,6 +855,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.engine_sequence_number = {}
 -- Size: Engine Sequence Number
 miax_miaxoptions_expressinterface_mei_v1_7_c.engine_sequence_number.size = 8
 
+-- Parse: Engine Sequence Number
+miax_miaxoptions_expressinterface_mei_v1_7_c.engine_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Engine Sequence Number
 miax_miaxoptions_expressinterface_mei_v1_7_c.engine_sequence_number.display = function(value)
   return "Engine Sequence Number: "..value
@@ -819,7 +867,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.engine_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.engine_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.engine_sequence_number.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.engine_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.engine_sequence_number, range, value, display)
@@ -833,6 +881,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.event_id = {}
 -- Size: Event Id
 miax_miaxoptions_expressinterface_mei_v1_7_c.event_id.size = 4
 
+-- Parse: Event Id
+miax_miaxoptions_expressinterface_mei_v1_7_c.event_id.parse = TvbRange.le_uint
+
 -- Display: Event Id
 miax_miaxoptions_expressinterface_mei_v1_7_c.event_id.display = function(value)
   return "Event Id: "..value
@@ -842,7 +893,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.event_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.event_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.event_id.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.event_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.event_id, range, value, display)
@@ -855,6 +906,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.event_reason = {}
 
 -- Size: Event Reason
 miax_miaxoptions_expressinterface_mei_v1_7_c.event_reason.size = 1
+
+-- Parse: Event Reason
+miax_miaxoptions_expressinterface_mei_v1_7_c.event_reason.parse = TvbRange.string
 
 -- Display: Event Reason
 miax_miaxoptions_expressinterface_mei_v1_7_c.event_reason.labels = {
@@ -870,7 +924,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.event_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.event_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.event_reason.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.event_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.event_reason, range, value, display)
@@ -884,6 +938,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.execution_id = {}
 -- Size: Execution Id
 miax_miaxoptions_expressinterface_mei_v1_7_c.execution_id.size = 8
 
+-- Parse: Execution Id
+miax_miaxoptions_expressinterface_mei_v1_7_c.execution_id.parse = TvbRange.le_uint64
+
 -- Display: Execution Id
 miax_miaxoptions_expressinterface_mei_v1_7_c.execution_id.display = function(value)
   return "Execution Id: "..value
@@ -893,7 +950,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.execution_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.execution_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.execution_id.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.execution_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.execution_id, range, value, display)
@@ -906,6 +963,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.expected_event_time = {}
 
 -- Size: Expected Event Time
 miax_miaxoptions_expressinterface_mei_v1_7_c.expected_event_time.size = 8
+
+-- Parse: Expected Event Time
+miax_miaxoptions_expressinterface_mei_v1_7_c.expected_event_time.parse = TvbRange.le_uint64
 
 -- Display: Expected Event Time
 miax_miaxoptions_expressinterface_mei_v1_7_c.expected_event_time.display = function(value, buffer, offset, packet, parent)
@@ -947,7 +1007,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.expected_event_time.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.expected_event_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.expected_event_time.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.expected_event_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.expected_event_time, range, value, display)
@@ -988,6 +1048,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.goodbye_reason = {}
 -- Size: Goodbye Reason
 miax_miaxoptions_expressinterface_mei_v1_7_c.goodbye_reason.size = 1
 
+-- Parse: Goodbye Reason
+miax_miaxoptions_expressinterface_mei_v1_7_c.goodbye_reason.parse = TvbRange.string
+
 -- Display: Goodbye Reason
 miax_miaxoptions_expressinterface_mei_v1_7_c.goodbye_reason.labels = {
   ["B"] = "Goodbye Reason: Bad Sesm Packet (B)",
@@ -1003,7 +1066,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.goodbye_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.goodbye_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.goodbye_reason.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.goodbye_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.goodbye_reason, range, value, display)
@@ -1017,6 +1080,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.highest_sequence_number = {}
 -- Size: Highest Sequence Number
 miax_miaxoptions_expressinterface_mei_v1_7_c.highest_sequence_number.size = 8
 
+-- Parse: Highest Sequence Number
+miax_miaxoptions_expressinterface_mei_v1_7_c.highest_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Highest Sequence Number
 miax_miaxoptions_expressinterface_mei_v1_7_c.highest_sequence_number.display = function(value)
   return "Highest Sequence Number: "..value
@@ -1026,7 +1092,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.highest_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.highest_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.highest_sequence_number.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.highest_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.highest_sequence_number, range, value, display)
@@ -1040,6 +1106,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.invalid_quote_count = {}
 -- Size: Invalid Quote Count
 miax_miaxoptions_expressinterface_mei_v1_7_c.invalid_quote_count.size = 1
 
+-- Parse: Invalid Quote Count
+miax_miaxoptions_expressinterface_mei_v1_7_c.invalid_quote_count.parse = TvbRange.uint
+
 -- Display: Invalid Quote Count
 miax_miaxoptions_expressinterface_mei_v1_7_c.invalid_quote_count.display = function(value)
   return "Invalid Quote Count: "..value
@@ -1049,7 +1118,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.invalid_quote_count.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.invalid_quote_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.invalid_quote_count.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.invalid_quote_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.invalid_quote_count, range, value, display)
@@ -1062,6 +1131,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.last_price = {}
 
 -- Size: Last Price
 miax_miaxoptions_expressinterface_mei_v1_7_c.last_price.size = 4
+
+-- Parse: Last Price
+miax_miaxoptions_expressinterface_mei_v1_7_c.last_price.parse = TvbRange.le_uint
 
 -- Display: Last Price
 miax_miaxoptions_expressinterface_mei_v1_7_c.last_price.display = function(value)
@@ -1077,7 +1149,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.last_price.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.last_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = miax_miaxoptions_expressinterface_mei_v1_7_c.last_price.parse(range)
   local value = miax_miaxoptions_expressinterface_mei_v1_7_c.last_price.translate(raw)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.last_price.display(value, buffer, offset, packet, parent)
 
@@ -1092,6 +1164,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.last_size = {}
 -- Size: Last Size
 miax_miaxoptions_expressinterface_mei_v1_7_c.last_size.size = 4
 
+-- Parse: Last Size
+miax_miaxoptions_expressinterface_mei_v1_7_c.last_size.parse = TvbRange.le_uint
+
 -- Display: Last Size
 miax_miaxoptions_expressinterface_mei_v1_7_c.last_size.display = function(value)
   return "Last Size: "..value
@@ -1101,7 +1176,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.last_size.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.last_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.last_size.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.last_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.last_size, range, value, display)
@@ -1114,6 +1189,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.liquidity_type = {}
 
 -- Size: Liquidity Type
 miax_miaxoptions_expressinterface_mei_v1_7_c.liquidity_type.size = 1
+
+-- Parse: Liquidity Type
+miax_miaxoptions_expressinterface_mei_v1_7_c.liquidity_type.parse = TvbRange.string
 
 -- Display: Liquidity Type
 miax_miaxoptions_expressinterface_mei_v1_7_c.liquidity_type.labels = {
@@ -1129,7 +1207,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.liquidity_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.liquidity_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.liquidity_type.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.liquidity_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.liquidity_type, range, value, display)
@@ -1142,6 +1220,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.login_status = {}
 
 -- Size: Login Status
 miax_miaxoptions_expressinterface_mei_v1_7_c.login_status.size = 1
+
+-- Parse: Login Status
+miax_miaxoptions_expressinterface_mei_v1_7_c.login_status.parse = TvbRange.string
 
 -- Display: Login Status
 miax_miaxoptions_expressinterface_mei_v1_7_c.login_status.display = function(value)
@@ -1174,7 +1255,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.login_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.login_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.login_status.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.login_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.login_status, range, value, display)
@@ -1187,6 +1268,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.logout_reason = {}
 
 -- Size: Logout Reason
 miax_miaxoptions_expressinterface_mei_v1_7_c.logout_reason.size = 1
+
+-- Parse: Logout Reason
+miax_miaxoptions_expressinterface_mei_v1_7_c.logout_reason.parse = TvbRange.string
 
 -- Display: Logout Reason
 miax_miaxoptions_expressinterface_mei_v1_7_c.logout_reason.display = function(value)
@@ -1210,7 +1294,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.logout_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.logout_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.logout_reason.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.logout_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.logout_reason, range, value, display)
@@ -1243,6 +1327,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.long_term_option = {}
 -- Size: Long Term Option
 miax_miaxoptions_expressinterface_mei_v1_7_c.long_term_option.size = 1
 
+-- Parse: Long Term Option
+miax_miaxoptions_expressinterface_mei_v1_7_c.long_term_option.parse = TvbRange.string
+
 -- Display: Long Term Option
 miax_miaxoptions_expressinterface_mei_v1_7_c.long_term_option.labels = {
   ["Y"] = "Long Term Option: Far Month Expiration As Defined By Miax Rules (Y)",
@@ -1257,7 +1344,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.long_term_option.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.long_term_option.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.long_term_option.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.long_term_option.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.long_term_option, range, value, display)
@@ -1270,6 +1357,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.long_term_option_multiplier = {}
 
 -- Size: Long Term Option Multiplier
 miax_miaxoptions_expressinterface_mei_v1_7_c.long_term_option_multiplier.size = 4
+
+-- Parse: Long Term Option Multiplier
+miax_miaxoptions_expressinterface_mei_v1_7_c.long_term_option_multiplier.parse = TvbRange.le_uint
 
 -- Display: Long Term Option Multiplier
 miax_miaxoptions_expressinterface_mei_v1_7_c.long_term_option_multiplier.display = function(value)
@@ -1285,7 +1375,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.long_term_option_multiplier.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.long_term_option_multiplier.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = miax_miaxoptions_expressinterface_mei_v1_7_c.long_term_option_multiplier.parse(range)
   local value = miax_miaxoptions_expressinterface_mei_v1_7_c.long_term_option_multiplier.translate(raw)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.long_term_option_multiplier.display(value, buffer, offset, packet, parent)
 
@@ -1299,6 +1389,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.low_end_of_applicable_range = {}
 
 -- Size: Low End Of Applicable Range
 miax_miaxoptions_expressinterface_mei_v1_7_c.low_end_of_applicable_range.size = 4
+
+-- Parse: Low End Of Applicable Range
+miax_miaxoptions_expressinterface_mei_v1_7_c.low_end_of_applicable_range.parse = TvbRange.le_uint
 
 -- Display: Low End Of Applicable Range
 miax_miaxoptions_expressinterface_mei_v1_7_c.low_end_of_applicable_range.display = function(value)
@@ -1314,7 +1407,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.low_end_of_applicable_range.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.low_end_of_applicable_range.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = miax_miaxoptions_expressinterface_mei_v1_7_c.low_end_of_applicable_range.parse(range)
   local value = miax_miaxoptions_expressinterface_mei_v1_7_c.low_end_of_applicable_range.translate(raw)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.low_end_of_applicable_range.display(value, buffer, offset, packet, parent)
 
@@ -1328,6 +1421,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.mass_quote_cancel_status = {}
 
 -- Size: Mass Quote Cancel Status
 miax_miaxoptions_expressinterface_mei_v1_7_c.mass_quote_cancel_status.size = 1
+
+-- Parse: Mass Quote Cancel Status
+miax_miaxoptions_expressinterface_mei_v1_7_c.mass_quote_cancel_status.parse = TvbRange.string
 
 -- Display: Mass Quote Cancel Status
 miax_miaxoptions_expressinterface_mei_v1_7_c.mass_quote_cancel_status.display = function(value)
@@ -1366,7 +1462,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.mass_quote_cancel_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.mass_quote_cancel_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.mass_quote_cancel_status.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.mass_quote_cancel_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.mass_quote_cancel_status, range, value, display)
@@ -1379,6 +1475,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.maximum_quote_width = {}
 
 -- Size: Maximum Quote Width
 miax_miaxoptions_expressinterface_mei_v1_7_c.maximum_quote_width.size = 4
+
+-- Parse: Maximum Quote Width
+miax_miaxoptions_expressinterface_mei_v1_7_c.maximum_quote_width.parse = TvbRange.le_uint
 
 -- Display: Maximum Quote Width
 miax_miaxoptions_expressinterface_mei_v1_7_c.maximum_quote_width.display = function(value)
@@ -1394,7 +1493,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.maximum_quote_width.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.maximum_quote_width.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = miax_miaxoptions_expressinterface_mei_v1_7_c.maximum_quote_width.parse(range)
   local value = miax_miaxoptions_expressinterface_mei_v1_7_c.maximum_quote_width.translate(raw)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.maximum_quote_width.display(value, buffer, offset, packet, parent)
 
@@ -1432,6 +1531,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.miax_bbo_posting_increment_indicato
 -- Size: Miax Bbo Posting Increment Indicator
 miax_miaxoptions_expressinterface_mei_v1_7_c.miax_bbo_posting_increment_indicator.size = 1
 
+-- Parse: Miax Bbo Posting Increment Indicator
+miax_miaxoptions_expressinterface_mei_v1_7_c.miax_bbo_posting_increment_indicator.parse = TvbRange.string
+
 -- Display: Miax Bbo Posting Increment Indicator
 miax_miaxoptions_expressinterface_mei_v1_7_c.miax_bbo_posting_increment_indicator.labels = {
   ["P"] = "Miax Bbo Posting Increment Indicator: Penny (P)",
@@ -1447,7 +1549,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.miax_bbo_posting_increment_indicator.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.miax_bbo_posting_increment_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.miax_bbo_posting_increment_indicator.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.miax_bbo_posting_increment_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.miax_bbo_posting_increment_indicator, range, value, display)
@@ -1484,6 +1586,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.mpv_class = {}
 -- Size: Mpv Class
 miax_miaxoptions_expressinterface_mei_v1_7_c.mpv_class.size = 1
 
+-- Parse: Mpv Class
+miax_miaxoptions_expressinterface_mei_v1_7_c.mpv_class.parse = TvbRange.string
+
 -- Display: Mpv Class
 miax_miaxoptions_expressinterface_mei_v1_7_c.mpv_class.labels = {
   ["P"] = "Mpv Class: Penny (P)",
@@ -1499,7 +1604,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.mpv_class.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.mpv_class.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.mpv_class.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.mpv_class.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.mpv_class, range, value, display)
@@ -1512,6 +1617,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.notification_time = {}
 
 -- Size: Notification Time
 miax_miaxoptions_expressinterface_mei_v1_7_c.notification_time.size = 8
+
+-- Parse: Notification Time
+miax_miaxoptions_expressinterface_mei_v1_7_c.notification_time.parse = TvbRange.le_uint64
 
 -- Display: Notification Time
 miax_miaxoptions_expressinterface_mei_v1_7_c.notification_time.display = function(value, buffer, offset, packet, parent)
@@ -1553,7 +1661,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.notification_time.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.notification_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.notification_time.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.notification_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.notification_time, range, value, display)
@@ -1590,6 +1698,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.opening_underlying_market_code = {}
 -- Size: Opening Underlying Market Code
 miax_miaxoptions_expressinterface_mei_v1_7_c.opening_underlying_market_code.size = 1
 
+-- Parse: Opening Underlying Market Code
+miax_miaxoptions_expressinterface_mei_v1_7_c.opening_underlying_market_code.parse = TvbRange.string
+
 -- Display: Opening Underlying Market Code
 miax_miaxoptions_expressinterface_mei_v1_7_c.opening_underlying_market_code.labels = {
   ["A"] = "Opening Underlying Market Code: Nyse Amex (A)",
@@ -1619,7 +1730,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.opening_underlying_market_code.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.opening_underlying_market_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.opening_underlying_market_code.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.opening_underlying_market_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.opening_underlying_market_code, range, value, display)
@@ -1632,6 +1743,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.price = {}
 
 -- Size: Price
 miax_miaxoptions_expressinterface_mei_v1_7_c.price.size = 4
+
+-- Parse: Price
+miax_miaxoptions_expressinterface_mei_v1_7_c.price.parse = TvbRange.le_uint
 
 -- Display: Price
 miax_miaxoptions_expressinterface_mei_v1_7_c.price.display = function(value)
@@ -1647,7 +1761,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.price.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = miax_miaxoptions_expressinterface_mei_v1_7_c.price.parse(range)
   local value = miax_miaxoptions_expressinterface_mei_v1_7_c.price.translate(raw)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.price.display(value, buffer, offset, packet, parent)
 
@@ -1661,6 +1775,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.priority_quote_width = {}
 
 -- Size: Priority Quote Width
 miax_miaxoptions_expressinterface_mei_v1_7_c.priority_quote_width.size = 4
+
+-- Parse: Priority Quote Width
+miax_miaxoptions_expressinterface_mei_v1_7_c.priority_quote_width.parse = TvbRange.le_uint
 
 -- Display: Priority Quote Width
 miax_miaxoptions_expressinterface_mei_v1_7_c.priority_quote_width.display = function(value)
@@ -1676,7 +1793,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.priority_quote_width.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.priority_quote_width.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = miax_miaxoptions_expressinterface_mei_v1_7_c.priority_quote_width.parse(range)
   local value = miax_miaxoptions_expressinterface_mei_v1_7_c.priority_quote_width.translate(raw)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.priority_quote_width.display(value, buffer, offset, packet, parent)
 
@@ -1690,6 +1807,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.product_add_update_time = {}
 
 -- Size: Product Add Update Time
 miax_miaxoptions_expressinterface_mei_v1_7_c.product_add_update_time.size = 8
+
+-- Parse: Product Add Update Time
+miax_miaxoptions_expressinterface_mei_v1_7_c.product_add_update_time.parse = TvbRange.le_uint64
 
 -- Display: Product Add Update Time
 miax_miaxoptions_expressinterface_mei_v1_7_c.product_add_update_time.display = function(value, buffer, offset, packet, parent)
@@ -1731,7 +1851,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.product_add_update_time.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.product_add_update_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.product_add_update_time.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.product_add_update_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.product_add_update_time, range, value, display)
@@ -1745,6 +1865,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.product_id = {}
 -- Size: Product Id
 miax_miaxoptions_expressinterface_mei_v1_7_c.product_id.size = 4
 
+-- Parse: Product Id
+miax_miaxoptions_expressinterface_mei_v1_7_c.product_id.parse = TvbRange.le_uint
+
 -- Display: Product Id
 miax_miaxoptions_expressinterface_mei_v1_7_c.product_id.display = function(value)
   return "Product Id: "..value
@@ -1754,7 +1877,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.product_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.product_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.product_id.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.product_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.product_id, range, value, display)
@@ -1767,6 +1890,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.quote_acceptance_increment_indicato
 
 -- Size: Quote Acceptance Increment Indicator
 miax_miaxoptions_expressinterface_mei_v1_7_c.quote_acceptance_increment_indicator.size = 1
+
+-- Parse: Quote Acceptance Increment Indicator
+miax_miaxoptions_expressinterface_mei_v1_7_c.quote_acceptance_increment_indicator.parse = TvbRange.string
 
 -- Display: Quote Acceptance Increment Indicator
 miax_miaxoptions_expressinterface_mei_v1_7_c.quote_acceptance_increment_indicator.labels = {
@@ -1783,7 +1909,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.quote_acceptance_increment_indicator.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.quote_acceptance_increment_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.quote_acceptance_increment_indicator.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.quote_acceptance_increment_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.quote_acceptance_increment_indicator, range, value, display)
@@ -1796,6 +1922,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.quote_ack_time = {}
 
 -- Size: Quote Ack Time
 miax_miaxoptions_expressinterface_mei_v1_7_c.quote_ack_time.size = 8
+
+-- Parse: Quote Ack Time
+miax_miaxoptions_expressinterface_mei_v1_7_c.quote_ack_time.parse = TvbRange.le_uint64
 
 -- Display: Quote Ack Time
 miax_miaxoptions_expressinterface_mei_v1_7_c.quote_ack_time.display = function(value, buffer, offset, packet, parent)
@@ -1837,7 +1966,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.quote_ack_time.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.quote_ack_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.quote_ack_time.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.quote_ack_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.quote_ack_time, range, value, display)
@@ -1851,6 +1980,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.quote_count = {}
 -- Size: Quote Count
 miax_miaxoptions_expressinterface_mei_v1_7_c.quote_count.size = 1
 
+-- Parse: Quote Count
+miax_miaxoptions_expressinterface_mei_v1_7_c.quote_count.parse = TvbRange.uint
+
 -- Display: Quote Count
 miax_miaxoptions_expressinterface_mei_v1_7_c.quote_count.display = function(value)
   return "Quote Count: "..value
@@ -1860,7 +1992,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.quote_count.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.quote_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.quote_count.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.quote_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.quote_count, range, value, display)
@@ -1873,6 +2005,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.quote_protection_reset_status = {}
 
 -- Size: Quote Protection Reset Status
 miax_miaxoptions_expressinterface_mei_v1_7_c.quote_protection_reset_status.size = 1
+
+-- Parse: Quote Protection Reset Status
+miax_miaxoptions_expressinterface_mei_v1_7_c.quote_protection_reset_status.parse = TvbRange.string
 
 -- Display: Quote Protection Reset Status
 miax_miaxoptions_expressinterface_mei_v1_7_c.quote_protection_reset_status.display = function(value)
@@ -1908,7 +2043,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.quote_protection_reset_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.quote_protection_reset_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.quote_protection_reset_status.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.quote_protection_reset_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.quote_protection_reset_status, range, value, display)
@@ -1921,6 +2056,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.quote_status = {}
 
 -- Size: Quote Status
 miax_miaxoptions_expressinterface_mei_v1_7_c.quote_status.size = 1
+
+-- Parse: Quote Status
+miax_miaxoptions_expressinterface_mei_v1_7_c.quote_status.parse = TvbRange.string
 
 -- Display: Quote Status
 miax_miaxoptions_expressinterface_mei_v1_7_c.quote_status.display = function(value)
@@ -1971,7 +2109,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.quote_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.quote_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.quote_status.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.quote_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.quote_status, range, value, display)
@@ -1984,6 +2122,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.quotee_quote_side = {}
 
 -- Size: Quotee Quote Side
 miax_miaxoptions_expressinterface_mei_v1_7_c.quotee_quote_side.size = 1
+
+-- Parse: Quotee Quote Side
+miax_miaxoptions_expressinterface_mei_v1_7_c.quotee_quote_side.parse = TvbRange.string
 
 -- Display: Quotee Quote Side
 miax_miaxoptions_expressinterface_mei_v1_7_c.quotee_quote_side.labels = {
@@ -1999,7 +2140,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.quotee_quote_side.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.quotee_quote_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.quotee_quote_side.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.quotee_quote_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.quotee_quote_side, range, value, display)
@@ -2012,6 +2153,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.relief_multiplier = {}
 
 -- Size: Relief Multiplier
 miax_miaxoptions_expressinterface_mei_v1_7_c.relief_multiplier.size = 4
+
+-- Parse: Relief Multiplier
+miax_miaxoptions_expressinterface_mei_v1_7_c.relief_multiplier.parse = TvbRange.le_uint
 
 -- Display: Relief Multiplier
 miax_miaxoptions_expressinterface_mei_v1_7_c.relief_multiplier.display = function(value)
@@ -2027,7 +2171,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.relief_multiplier.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.relief_multiplier.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = miax_miaxoptions_expressinterface_mei_v1_7_c.relief_multiplier.parse(range)
   local value = miax_miaxoptions_expressinterface_mei_v1_7_c.relief_multiplier.translate(raw)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.relief_multiplier.display(value, buffer, offset, packet, parent)
 
@@ -2042,6 +2186,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.requested_sequence_number = {}
 -- Size: Requested Sequence Number
 miax_miaxoptions_expressinterface_mei_v1_7_c.requested_sequence_number.size = 8
 
+-- Parse: Requested Sequence Number
+miax_miaxoptions_expressinterface_mei_v1_7_c.requested_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Requested Sequence Number
 miax_miaxoptions_expressinterface_mei_v1_7_c.requested_sequence_number.display = function(value)
   return "Requested Sequence Number: "..value
@@ -2051,7 +2198,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.requested_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.requested_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.requested_sequence_number.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.requested_sequence_number, range, value, display)
@@ -2065,6 +2212,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.requested_session = {}
 -- Size: Requested Session
 miax_miaxoptions_expressinterface_mei_v1_7_c.requested_session.size = 1
 
+-- Parse: Requested Session
+miax_miaxoptions_expressinterface_mei_v1_7_c.requested_session.parse = TvbRange.uint
+
 -- Display: Requested Session
 miax_miaxoptions_expressinterface_mei_v1_7_c.requested_session.display = function(value)
   return "Requested Session: "..value
@@ -2074,7 +2224,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.requested_session.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.requested_session.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.requested_session.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.requested_session.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.requested_session, range, value, display)
@@ -2088,6 +2238,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.reserved_1 = {}
 -- Size: Reserved 1
 miax_miaxoptions_expressinterface_mei_v1_7_c.reserved_1.size = 1
 
+-- Parse: Reserved 1
+miax_miaxoptions_expressinterface_mei_v1_7_c.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 miax_miaxoptions_expressinterface_mei_v1_7_c.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -2097,7 +2250,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.reserved_1.parse(range):tohex(false, " ")
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.reserved_1, range, range:raw(), display)
@@ -2111,6 +2264,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.reserved_8 = {}
 -- Size: Reserved 8
 miax_miaxoptions_expressinterface_mei_v1_7_c.reserved_8.size = 8
 
+-- Parse: Reserved 8
+miax_miaxoptions_expressinterface_mei_v1_7_c.reserved_8.parse = TvbRange.bytes
+
 -- Display: Reserved 8
 miax_miaxoptions_expressinterface_mei_v1_7_c.reserved_8.display = function(value)
   return "Reserved 8: "..value
@@ -2120,7 +2276,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.reserved_8.parse(range):tohex(false, " ")
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.reserved_8, range, range:raw(), display)
@@ -2133,6 +2289,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.restricted_option = {}
 
 -- Size: Restricted Option
 miax_miaxoptions_expressinterface_mei_v1_7_c.restricted_option.size = 1
+
+-- Parse: Restricted Option
+miax_miaxoptions_expressinterface_mei_v1_7_c.restricted_option.parse = TvbRange.string
 
 -- Display: Restricted Option
 miax_miaxoptions_expressinterface_mei_v1_7_c.restricted_option.labels = {
@@ -2148,7 +2307,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.restricted_option.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.restricted_option.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.restricted_option.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.restricted_option.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.restricted_option, range, value, display)
@@ -2185,6 +2344,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.sequence_number = {}
 -- Size: Sequence Number
 miax_miaxoptions_expressinterface_mei_v1_7_c.sequence_number.size = 8
 
+-- Parse: Sequence Number
+miax_miaxoptions_expressinterface_mei_v1_7_c.sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Sequence Number
 miax_miaxoptions_expressinterface_mei_v1_7_c.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -2194,7 +2356,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.sequence_number.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.sequence_number, range, value, display)
@@ -2207,6 +2369,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
 miax_miaxoptions_expressinterface_mei_v1_7_c.sequenced_message_type.size = 2
+
+-- Parse: Sequenced Message Type
+miax_miaxoptions_expressinterface_mei_v1_7_c.sequenced_message_type.parse = TvbRange.string
 
 -- Display: Sequenced Message Type
 miax_miaxoptions_expressinterface_mei_v1_7_c.sequenced_message_type.labels = {
@@ -2230,7 +2395,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.sequenced_message_type.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.sequenced_message_type, range, value, display)
@@ -2244,6 +2409,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.sesm_packet_length = {}
 -- Size: Sesm Packet Length
 miax_miaxoptions_expressinterface_mei_v1_7_c.sesm_packet_length.size = 2
 
+-- Parse: Sesm Packet Length
+miax_miaxoptions_expressinterface_mei_v1_7_c.sesm_packet_length.parse = TvbRange.le_uint
+
 -- Display: Sesm Packet Length
 miax_miaxoptions_expressinterface_mei_v1_7_c.sesm_packet_length.display = function(value)
   return "Sesm Packet Length: "..value
@@ -2253,7 +2421,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.sesm_packet_length.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.sesm_packet_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.sesm_packet_length.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.sesm_packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.sesm_packet_length, range, value, display)
@@ -2266,6 +2434,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.sesm_packet_type = {}
 
 -- Size: Sesm Packet Type
 miax_miaxoptions_expressinterface_mei_v1_7_c.sesm_packet_type.size = 1
+
+-- Parse: Sesm Packet Type
+miax_miaxoptions_expressinterface_mei_v1_7_c.sesm_packet_type.parse = TvbRange.string
 
 -- Display: Sesm Packet Type
 miax_miaxoptions_expressinterface_mei_v1_7_c.sesm_packet_type.labels = {
@@ -2291,7 +2462,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.sesm_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.sesm_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.sesm_packet_type.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.sesm_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.sesm_packet_type, range, value, display)
@@ -2328,6 +2499,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.session_id = {}
 -- Size: Session Id
 miax_miaxoptions_expressinterface_mei_v1_7_c.session_id.size = 1
 
+-- Parse: Session Id
+miax_miaxoptions_expressinterface_mei_v1_7_c.session_id.parse = TvbRange.uint
+
 -- Display: Session Id
 miax_miaxoptions_expressinterface_mei_v1_7_c.session_id.display = function(value)
   return "Session Id: "..value
@@ -2337,7 +2511,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.session_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.session_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.session_id.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.session_id, range, value, display)
@@ -2350,6 +2524,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.side = {}
 
 -- Size: Side
 miax_miaxoptions_expressinterface_mei_v1_7_c.side.size = 1
+
+-- Parse: Side
+miax_miaxoptions_expressinterface_mei_v1_7_c.side.parse = TvbRange.string
 
 -- Display: Side
 miax_miaxoptions_expressinterface_mei_v1_7_c.side.labels = {
@@ -2366,7 +2543,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.side.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.side.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.side, range, value, display)
@@ -2380,6 +2557,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.size = {}
 -- Size: Size
 miax_miaxoptions_expressinterface_mei_v1_7_c.size.size = 4
 
+-- Parse: Size
+miax_miaxoptions_expressinterface_mei_v1_7_c.size.parse = TvbRange.le_uint
+
 -- Display: Size
 miax_miaxoptions_expressinterface_mei_v1_7_c.size.display = function(value)
   return "Size: "..value
@@ -2389,7 +2569,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.size.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.size.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.size, range, value, display)
@@ -2402,6 +2582,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.source = {}
 
 -- Size: Source
 miax_miaxoptions_expressinterface_mei_v1_7_c.source.size = 1
+
+-- Parse: Source
+miax_miaxoptions_expressinterface_mei_v1_7_c.source.parse = TvbRange.string
 
 -- Display: Source
 miax_miaxoptions_expressinterface_mei_v1_7_c.source.labels = {
@@ -2417,7 +2600,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.source.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.source.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.source.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.source.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.source, range, value, display)
@@ -2431,6 +2614,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.start_sequence_number = {}
 -- Size: Start Sequence Number
 miax_miaxoptions_expressinterface_mei_v1_7_c.start_sequence_number.size = 8
 
+-- Parse: Start Sequence Number
+miax_miaxoptions_expressinterface_mei_v1_7_c.start_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Start Sequence Number
 miax_miaxoptions_expressinterface_mei_v1_7_c.start_sequence_number.display = function(value)
   return "Start Sequence Number: "..value
@@ -2440,7 +2626,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.start_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.start_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.start_sequence_number.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.start_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.start_sequence_number, range, value, display)
@@ -2453,6 +2639,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.strike_price = {}
 
 -- Size: Strike Price
 miax_miaxoptions_expressinterface_mei_v1_7_c.strike_price.size = 4
+
+-- Parse: Strike Price
+miax_miaxoptions_expressinterface_mei_v1_7_c.strike_price.parse = TvbRange.le_uint
 
 -- Display: Strike Price
 miax_miaxoptions_expressinterface_mei_v1_7_c.strike_price.display = function(value)
@@ -2468,7 +2657,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = miax_miaxoptions_expressinterface_mei_v1_7_c.strike_price.parse(range)
   local value = miax_miaxoptions_expressinterface_mei_v1_7_c.strike_price.translate(raw)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.strike_price.display(value, buffer, offset, packet, parent)
 
@@ -2482,6 +2671,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.system_status = {}
 
 -- Size: System Status
 miax_miaxoptions_expressinterface_mei_v1_7_c.system_status.size = 1
+
+-- Parse: System Status
+miax_miaxoptions_expressinterface_mei_v1_7_c.system_status.parse = TvbRange.string
 
 -- Display: System Status
 miax_miaxoptions_expressinterface_mei_v1_7_c.system_status.labels = {
@@ -2502,7 +2694,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.system_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.system_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.system_status.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.system_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.system_status, range, value, display)
@@ -2516,6 +2708,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.target_message_id = {}
 -- Size: Target Message Id
 miax_miaxoptions_expressinterface_mei_v1_7_c.target_message_id.size = 4
 
+-- Parse: Target Message Id
+miax_miaxoptions_expressinterface_mei_v1_7_c.target_message_id.parse = TvbRange.le_uint
+
 -- Display: Target Message Id
 miax_miaxoptions_expressinterface_mei_v1_7_c.target_message_id.display = function(value)
   return "Target Message Id: "..value
@@ -2525,7 +2720,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.target_message_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.target_message_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.target_message_id.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.target_message_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.target_message_id, range, value, display)
@@ -2558,6 +2753,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.trade_id = {}
 -- Size: Trade Id
 miax_miaxoptions_expressinterface_mei_v1_7_c.trade_id.size = 4
 
+-- Parse: Trade Id
+miax_miaxoptions_expressinterface_mei_v1_7_c.trade_id.parse = TvbRange.le_uint
+
 -- Display: Trade Id
 miax_miaxoptions_expressinterface_mei_v1_7_c.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -2567,7 +2765,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.trade_id.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.trade_id, range, value, display)
@@ -2580,6 +2778,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.trade_status = {}
 
 -- Size: Trade Status
 miax_miaxoptions_expressinterface_mei_v1_7_c.trade_status.size = 1
+
+-- Parse: Trade Status
+miax_miaxoptions_expressinterface_mei_v1_7_c.trade_status.parse = TvbRange.string
 
 -- Display: Trade Status
 miax_miaxoptions_expressinterface_mei_v1_7_c.trade_status.labels = {
@@ -2594,7 +2795,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.trade_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.trade_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.trade_status.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.trade_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.trade_status, range, value, display)
@@ -2607,6 +2808,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.trading_status = {}
 
 -- Size: Trading Status
 miax_miaxoptions_expressinterface_mei_v1_7_c.trading_status.size = 1
+
+-- Parse: Trading Status
+miax_miaxoptions_expressinterface_mei_v1_7_c.trading_status.parse = TvbRange.string
 
 -- Display: Trading Status
 miax_miaxoptions_expressinterface_mei_v1_7_c.trading_status.labels = {
@@ -2624,7 +2828,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.trading_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.trading_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.trading_status.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.trading_status, range, value, display)
@@ -2637,6 +2841,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.trigger_reason = {}
 
 -- Size: Trigger Reason
 miax_miaxoptions_expressinterface_mei_v1_7_c.trigger_reason.size = 1
+
+-- Parse: Trigger Reason
+miax_miaxoptions_expressinterface_mei_v1_7_c.trigger_reason.parse = TvbRange.string
 
 -- Display: Trigger Reason
 miax_miaxoptions_expressinterface_mei_v1_7_c.trigger_reason.labels = {
@@ -2654,7 +2861,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.trigger_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.trigger_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.trigger_reason.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.trigger_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.trigger_reason, range, value, display)
@@ -2691,6 +2898,9 @@ miax_miaxoptions_expressinterface_mei_v1_7_c.unsequenced_message_type = {}
 -- Size: Unsequenced Message Type
 miax_miaxoptions_expressinterface_mei_v1_7_c.unsequenced_message_type.size = 2
 
+-- Parse: Unsequenced Message Type
+miax_miaxoptions_expressinterface_mei_v1_7_c.unsequenced_message_type.parse = TvbRange.string
+
 -- Display: Unsequenced Message Type
 miax_miaxoptions_expressinterface_mei_v1_7_c.unsequenced_message_type.labels = {
   ["AS"] = "Unsequenced Message Type: Arm Settings Update Request (AS)",
@@ -2714,7 +2924,7 @@ end
 miax_miaxoptions_expressinterface_mei_v1_7_c.unsequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_miaxoptions_expressinterface_mei_v1_7_c.unsequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_miaxoptions_expressinterface_mei_v1_7_c.unsequenced_message_type.parse(range)
   local display = miax_miaxoptions_expressinterface_mei_v1_7_c.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_miaxoptions_expressinterface_mei_v1_7_c.fields.unsequenced_message_type, range, value, display)

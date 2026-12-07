@@ -149,6 +149,9 @@ okx_okxdigital_marketdata_sbe_v1_0.ask_ord_count = {}
 -- Size: Ask Ord Count
 okx_okxdigital_marketdata_sbe_v1_0.ask_ord_count.size = 4
 
+-- Parse: Ask Ord Count
+okx_okxdigital_marketdata_sbe_v1_0.ask_ord_count.parse = TvbRange.le_int
+
 -- Display: Ask Ord Count
 okx_okxdigital_marketdata_sbe_v1_0.ask_ord_count.display = function(value)
   return "Ask Ord Count: "..value
@@ -158,7 +161,7 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.ask_ord_count.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_marketdata_sbe_v1_0.ask_ord_count.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = okx_okxdigital_marketdata_sbe_v1_0.ask_ord_count.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.ask_ord_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.ask_ord_count, range, value, display)
@@ -172,6 +175,9 @@ okx_okxdigital_marketdata_sbe_v1_0.ask_px_mantissa = {}
 -- Size: Ask Px Mantissa
 okx_okxdigital_marketdata_sbe_v1_0.ask_px_mantissa.size = 8
 
+-- Parse: Ask Px Mantissa
+okx_okxdigital_marketdata_sbe_v1_0.ask_px_mantissa.parse = TvbRange.le_int64
+
 -- Display: Ask Px Mantissa
 okx_okxdigital_marketdata_sbe_v1_0.ask_px_mantissa.display = function(value)
   return "Ask Px Mantissa: "..value
@@ -181,7 +187,7 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.ask_px_mantissa.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_marketdata_sbe_v1_0.ask_px_mantissa.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = okx_okxdigital_marketdata_sbe_v1_0.ask_px_mantissa.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.ask_px_mantissa.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.ask_px_mantissa, range, value, display)
@@ -195,6 +201,9 @@ okx_okxdigital_marketdata_sbe_v1_0.ask_sz_mantissa = {}
 -- Size: Ask Sz Mantissa
 okx_okxdigital_marketdata_sbe_v1_0.ask_sz_mantissa.size = 8
 
+-- Parse: Ask Sz Mantissa
+okx_okxdigital_marketdata_sbe_v1_0.ask_sz_mantissa.parse = TvbRange.le_int64
+
 -- Display: Ask Sz Mantissa
 okx_okxdigital_marketdata_sbe_v1_0.ask_sz_mantissa.display = function(value)
   return "Ask Sz Mantissa: "..value
@@ -204,7 +213,7 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.ask_sz_mantissa.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_marketdata_sbe_v1_0.ask_sz_mantissa.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = okx_okxdigital_marketdata_sbe_v1_0.ask_sz_mantissa.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.ask_sz_mantissa.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.ask_sz_mantissa, range, value, display)
@@ -218,6 +227,9 @@ okx_okxdigital_marketdata_sbe_v1_0.bid_ord_count = {}
 -- Size: Bid Ord Count
 okx_okxdigital_marketdata_sbe_v1_0.bid_ord_count.size = 4
 
+-- Parse: Bid Ord Count
+okx_okxdigital_marketdata_sbe_v1_0.bid_ord_count.parse = TvbRange.le_int
+
 -- Display: Bid Ord Count
 okx_okxdigital_marketdata_sbe_v1_0.bid_ord_count.display = function(value)
   return "Bid Ord Count: "..value
@@ -227,7 +239,7 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.bid_ord_count.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_marketdata_sbe_v1_0.bid_ord_count.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = okx_okxdigital_marketdata_sbe_v1_0.bid_ord_count.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.bid_ord_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.bid_ord_count, range, value, display)
@@ -241,6 +253,9 @@ okx_okxdigital_marketdata_sbe_v1_0.bid_px_mantissa = {}
 -- Size: Bid Px Mantissa
 okx_okxdigital_marketdata_sbe_v1_0.bid_px_mantissa.size = 8
 
+-- Parse: Bid Px Mantissa
+okx_okxdigital_marketdata_sbe_v1_0.bid_px_mantissa.parse = TvbRange.le_int64
+
 -- Display: Bid Px Mantissa
 okx_okxdigital_marketdata_sbe_v1_0.bid_px_mantissa.display = function(value)
   return "Bid Px Mantissa: "..value
@@ -250,7 +265,7 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.bid_px_mantissa.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_marketdata_sbe_v1_0.bid_px_mantissa.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = okx_okxdigital_marketdata_sbe_v1_0.bid_px_mantissa.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.bid_px_mantissa.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.bid_px_mantissa, range, value, display)
@@ -264,6 +279,9 @@ okx_okxdigital_marketdata_sbe_v1_0.bid_sz_mantissa = {}
 -- Size: Bid Sz Mantissa
 okx_okxdigital_marketdata_sbe_v1_0.bid_sz_mantissa.size = 8
 
+-- Parse: Bid Sz Mantissa
+okx_okxdigital_marketdata_sbe_v1_0.bid_sz_mantissa.parse = TvbRange.le_int64
+
 -- Display: Bid Sz Mantissa
 okx_okxdigital_marketdata_sbe_v1_0.bid_sz_mantissa.display = function(value)
   return "Bid Sz Mantissa: "..value
@@ -273,7 +291,7 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.bid_sz_mantissa.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_marketdata_sbe_v1_0.bid_sz_mantissa.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = okx_okxdigital_marketdata_sbe_v1_0.bid_sz_mantissa.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.bid_sz_mantissa.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.bid_sz_mantissa, range, value, display)
@@ -287,6 +305,9 @@ okx_okxdigital_marketdata_sbe_v1_0.block_length = {}
 -- Size: Block Length
 okx_okxdigital_marketdata_sbe_v1_0.block_length.size = 2
 
+-- Parse: Block Length
+okx_okxdigital_marketdata_sbe_v1_0.block_length.parse = TvbRange.le_uint
+
 -- Display: Block Length
 okx_okxdigital_marketdata_sbe_v1_0.block_length.display = function(value)
   return "Block Length: "..value
@@ -296,7 +317,7 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.block_length.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_marketdata_sbe_v1_0.block_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = okx_okxdigital_marketdata_sbe_v1_0.block_length.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.block_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.block_length, range, value, display)
@@ -310,6 +331,9 @@ okx_okxdigital_marketdata_sbe_v1_0.count = {}
 -- Size: Count
 okx_okxdigital_marketdata_sbe_v1_0.count.size = 2
 
+-- Parse: Count
+okx_okxdigital_marketdata_sbe_v1_0.count.parse = TvbRange.le_int
+
 -- Display: Count
 okx_okxdigital_marketdata_sbe_v1_0.count.display = function(value)
   return "Count: "..value
@@ -319,7 +343,7 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.count.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_marketdata_sbe_v1_0.count.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = okx_okxdigital_marketdata_sbe_v1_0.count.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.count, range, value, display)
@@ -333,6 +357,9 @@ okx_okxdigital_marketdata_sbe_v1_0.inst_id_code = {}
 -- Size: Inst Id Code
 okx_okxdigital_marketdata_sbe_v1_0.inst_id_code.size = 8
 
+-- Parse: Inst Id Code
+okx_okxdigital_marketdata_sbe_v1_0.inst_id_code.parse = TvbRange.le_int64
+
 -- Display: Inst Id Code
 okx_okxdigital_marketdata_sbe_v1_0.inst_id_code.display = function(value)
   return "Inst Id Code: "..value
@@ -342,7 +369,7 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.inst_id_code.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_marketdata_sbe_v1_0.inst_id_code.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = okx_okxdigital_marketdata_sbe_v1_0.inst_id_code.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.inst_id_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.inst_id_code, range, value, display)
@@ -356,6 +383,9 @@ okx_okxdigital_marketdata_sbe_v1_0.num_in_group = {}
 -- Size: Num In Group
 okx_okxdigital_marketdata_sbe_v1_0.num_in_group.size = 2
 
+-- Parse: Num In Group
+okx_okxdigital_marketdata_sbe_v1_0.num_in_group.parse = TvbRange.le_uint
+
 -- Display: Num In Group
 okx_okxdigital_marketdata_sbe_v1_0.num_in_group.display = function(value)
   return "Num In Group: "..value
@@ -365,7 +395,7 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.num_in_group.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_marketdata_sbe_v1_0.num_in_group.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = okx_okxdigital_marketdata_sbe_v1_0.num_in_group.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.num_in_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.num_in_group, range, value, display)
@@ -379,6 +409,9 @@ okx_okxdigital_marketdata_sbe_v1_0.ord_count = {}
 -- Size: Ord Count
 okx_okxdigital_marketdata_sbe_v1_0.ord_count.size = 4
 
+-- Parse: Ord Count
+okx_okxdigital_marketdata_sbe_v1_0.ord_count.parse = TvbRange.le_int
+
 -- Display: Ord Count
 okx_okxdigital_marketdata_sbe_v1_0.ord_count.display = function(value)
   return "Ord Count: "..value
@@ -388,7 +421,7 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.ord_count.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_marketdata_sbe_v1_0.ord_count.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = okx_okxdigital_marketdata_sbe_v1_0.ord_count.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.ord_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.ord_count, range, value, display)
@@ -402,11 +435,14 @@ okx_okxdigital_marketdata_sbe_v1_0.out_time = {}
 -- Size: Out Time
 okx_okxdigital_marketdata_sbe_v1_0.out_time.size = 8
 
+-- Parse: Out Time
+okx_okxdigital_marketdata_sbe_v1_0.out_time.parse = TvbRange.le_int64
+
 -- Dissect: Out Time
 okx_okxdigital_marketdata_sbe_v1_0.out_time.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_marketdata_sbe_v1_0.out_time.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = okx_okxdigital_marketdata_sbe_v1_0.out_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_okx_okxdigital_marketdata_sbe_v1_0.fields.out_time
@@ -425,6 +461,9 @@ okx_okxdigital_marketdata_sbe_v1_0.prev_seq_id = {}
 -- Size: Prev Seq Id
 okx_okxdigital_marketdata_sbe_v1_0.prev_seq_id.size = 8
 
+-- Parse: Prev Seq Id
+okx_okxdigital_marketdata_sbe_v1_0.prev_seq_id.parse = TvbRange.le_int64
+
 -- Display: Prev Seq Id
 okx_okxdigital_marketdata_sbe_v1_0.prev_seq_id.display = function(value)
   return "Prev Seq Id: "..value
@@ -434,7 +473,7 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.prev_seq_id.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_marketdata_sbe_v1_0.prev_seq_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = okx_okxdigital_marketdata_sbe_v1_0.prev_seq_id.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.prev_seq_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.prev_seq_id, range, value, display)
@@ -448,6 +487,9 @@ okx_okxdigital_marketdata_sbe_v1_0.px_exponent = {}
 -- Size: Px Exponent
 okx_okxdigital_marketdata_sbe_v1_0.px_exponent.size = 1
 
+-- Parse: Px Exponent
+okx_okxdigital_marketdata_sbe_v1_0.px_exponent.parse = TvbRange.int
+
 -- Display: Px Exponent
 okx_okxdigital_marketdata_sbe_v1_0.px_exponent.display = function(value)
   return "Px Exponent: "..value
@@ -457,7 +499,7 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.px_exponent.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_marketdata_sbe_v1_0.px_exponent.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = okx_okxdigital_marketdata_sbe_v1_0.px_exponent.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.px_exponent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.px_exponent, range, value, display)
@@ -471,6 +513,9 @@ okx_okxdigital_marketdata_sbe_v1_0.px_mantissa = {}
 -- Size: Px Mantissa
 okx_okxdigital_marketdata_sbe_v1_0.px_mantissa.size = 8
 
+-- Parse: Px Mantissa
+okx_okxdigital_marketdata_sbe_v1_0.px_mantissa.parse = TvbRange.le_int64
+
 -- Display: Px Mantissa
 okx_okxdigital_marketdata_sbe_v1_0.px_mantissa.display = function(value)
   return "Px Mantissa: "..value
@@ -480,7 +525,7 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.px_mantissa.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_marketdata_sbe_v1_0.px_mantissa.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = okx_okxdigital_marketdata_sbe_v1_0.px_mantissa.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.px_mantissa.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.px_mantissa, range, value, display)
@@ -493,6 +538,9 @@ okx_okxdigital_marketdata_sbe_v1_0.schema_id = {}
 
 -- Size: Schema Id
 okx_okxdigital_marketdata_sbe_v1_0.schema_id.size = 2
+
+-- Parse: Schema Id
+okx_okxdigital_marketdata_sbe_v1_0.schema_id.parse = TvbRange.le_uint
 
 -- Display: Schema Id
 okx_okxdigital_marketdata_sbe_v1_0.schema_id.display = function(value)
@@ -507,7 +555,7 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.schema_id.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_marketdata_sbe_v1_0.schema_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = okx_okxdigital_marketdata_sbe_v1_0.schema_id.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.schema_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.schema_id, range, value, display)
@@ -521,6 +569,9 @@ okx_okxdigital_marketdata_sbe_v1_0.seq_id = {}
 -- Size: Seq Id
 okx_okxdigital_marketdata_sbe_v1_0.seq_id.size = 8
 
+-- Parse: Seq Id
+okx_okxdigital_marketdata_sbe_v1_0.seq_id.parse = TvbRange.le_int64
+
 -- Display: Seq Id
 okx_okxdigital_marketdata_sbe_v1_0.seq_id.display = function(value)
   return "Seq Id: "..value
@@ -530,7 +581,7 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.seq_id.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_marketdata_sbe_v1_0.seq_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = okx_okxdigital_marketdata_sbe_v1_0.seq_id.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.seq_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.seq_id, range, value, display)
@@ -543,6 +594,9 @@ okx_okxdigital_marketdata_sbe_v1_0.side = {}
 
 -- Size: Side
 okx_okxdigital_marketdata_sbe_v1_0.side.size = 1
+
+-- Parse: Side
+okx_okxdigital_marketdata_sbe_v1_0.side.parse = TvbRange.int
 
 -- Display: Side
 okx_okxdigital_marketdata_sbe_v1_0.side.labels = {
@@ -558,7 +612,7 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.side.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_marketdata_sbe_v1_0.side.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = okx_okxdigital_marketdata_sbe_v1_0.side.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.side, range, value, display)
@@ -571,6 +625,9 @@ okx_okxdigital_marketdata_sbe_v1_0.source = {}
 
 -- Size: Source
 okx_okxdigital_marketdata_sbe_v1_0.source.size = 1
+
+-- Parse: Source
+okx_okxdigital_marketdata_sbe_v1_0.source.parse = TvbRange.int
 
 -- Display: Source
 okx_okxdigital_marketdata_sbe_v1_0.source.labels = {
@@ -586,7 +643,7 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.source.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_marketdata_sbe_v1_0.source.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = okx_okxdigital_marketdata_sbe_v1_0.source.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.source.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.source, range, value, display)
@@ -600,6 +657,9 @@ okx_okxdigital_marketdata_sbe_v1_0.sz_exponent = {}
 -- Size: Sz Exponent
 okx_okxdigital_marketdata_sbe_v1_0.sz_exponent.size = 1
 
+-- Parse: Sz Exponent
+okx_okxdigital_marketdata_sbe_v1_0.sz_exponent.parse = TvbRange.int
+
 -- Display: Sz Exponent
 okx_okxdigital_marketdata_sbe_v1_0.sz_exponent.display = function(value)
   return "Sz Exponent: "..value
@@ -609,7 +669,7 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.sz_exponent.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_marketdata_sbe_v1_0.sz_exponent.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = okx_okxdigital_marketdata_sbe_v1_0.sz_exponent.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.sz_exponent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.sz_exponent, range, value, display)
@@ -623,6 +683,9 @@ okx_okxdigital_marketdata_sbe_v1_0.sz_mantissa = {}
 -- Size: Sz Mantissa
 okx_okxdigital_marketdata_sbe_v1_0.sz_mantissa.size = 8
 
+-- Parse: Sz Mantissa
+okx_okxdigital_marketdata_sbe_v1_0.sz_mantissa.parse = TvbRange.le_int64
+
 -- Display: Sz Mantissa
 okx_okxdigital_marketdata_sbe_v1_0.sz_mantissa.display = function(value)
   return "Sz Mantissa: "..value
@@ -632,7 +695,7 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.sz_mantissa.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_marketdata_sbe_v1_0.sz_mantissa.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = okx_okxdigital_marketdata_sbe_v1_0.sz_mantissa.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.sz_mantissa.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.sz_mantissa, range, value, display)
@@ -645,6 +708,9 @@ okx_okxdigital_marketdata_sbe_v1_0.template_id = {}
 
 -- Size: Template Id
 okx_okxdigital_marketdata_sbe_v1_0.template_id.size = 2
+
+-- Parse: Template Id
+okx_okxdigital_marketdata_sbe_v1_0.template_id.parse = TvbRange.le_uint
 
 -- Display: Template Id
 okx_okxdigital_marketdata_sbe_v1_0.template_id.labels = {
@@ -665,7 +731,7 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.template_id.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_marketdata_sbe_v1_0.template_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = okx_okxdigital_marketdata_sbe_v1_0.template_id.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.template_id, range, value, display)
@@ -679,6 +745,9 @@ okx_okxdigital_marketdata_sbe_v1_0.trade_id = {}
 -- Size: Trade Id
 okx_okxdigital_marketdata_sbe_v1_0.trade_id.size = 8
 
+-- Parse: Trade Id
+okx_okxdigital_marketdata_sbe_v1_0.trade_id.parse = TvbRange.le_int64
+
 -- Display: Trade Id
 okx_okxdigital_marketdata_sbe_v1_0.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -688,7 +757,7 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_marketdata_sbe_v1_0.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = okx_okxdigital_marketdata_sbe_v1_0.trade_id.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.trade_id, range, value, display)
@@ -702,11 +771,14 @@ okx_okxdigital_marketdata_sbe_v1_0.ts_us = {}
 -- Size: Ts Us
 okx_okxdigital_marketdata_sbe_v1_0.ts_us.size = 8
 
+-- Parse: Ts Us
+okx_okxdigital_marketdata_sbe_v1_0.ts_us.parse = TvbRange.le_int64
+
 -- Dissect: Ts Us
 okx_okxdigital_marketdata_sbe_v1_0.ts_us.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_marketdata_sbe_v1_0.ts_us.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = okx_okxdigital_marketdata_sbe_v1_0.ts_us.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_okx_okxdigital_marketdata_sbe_v1_0.fields.ts_us
@@ -725,6 +797,9 @@ okx_okxdigital_marketdata_sbe_v1_0.version = {}
 -- Size: Version
 okx_okxdigital_marketdata_sbe_v1_0.version.size = 2
 
+-- Parse: Version
+okx_okxdigital_marketdata_sbe_v1_0.version.parse = TvbRange.le_uint
+
 -- Display: Version
 okx_okxdigital_marketdata_sbe_v1_0.version.display = function(value)
   if value == 0 then
@@ -738,7 +813,7 @@ end
 okx_okxdigital_marketdata_sbe_v1_0.version.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_marketdata_sbe_v1_0.version.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = okx_okxdigital_marketdata_sbe_v1_0.version.parse(range)
   local display = okx_okxdigital_marketdata_sbe_v1_0.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_marketdata_sbe_v1_0.fields.version, range, value, display)

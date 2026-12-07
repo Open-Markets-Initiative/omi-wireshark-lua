@@ -102,7 +102,7 @@ omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.message_sequence_number = ProtoF
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nasdaq_phlxoptions_orders_itch_v1_91.experts.message_after_end_of_session = ProtoExpert.new("omi.nasdaq.phlxoptions.orders.itch.v1.91.messageafterendofsession", "Message after the end of session, which must be the last block of its packet", expert.group.SEQUENCE, expert.severity.WARN)
+omi_nasdaq_phlxoptions_orders_itch_v1_91.experts.message_after_end_of_session = ProtoExpert.new("nasdaq.phlxoptions.orders.itch.v1.91.messageafterendofsession", "Message after the end of session, which must be the last block of its packet", expert.group.SEQUENCE, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nasdaq PhlxOptions Orders Itch 1.91 Formatting
@@ -199,6 +199,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.action = {}
 -- Size: Action
 nasdaq_phlxoptions_orders_itch_v1_91.action.size = 1
 
+-- Parse: Action
+nasdaq_phlxoptions_orders_itch_v1_91.action.parse = TvbRange.string
+
 -- Display: Action
 nasdaq_phlxoptions_orders_itch_v1_91.action.labels = {
   ["A"] = "Action: Add (A)",
@@ -213,7 +216,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.action.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.action.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.action, range, value, display)
@@ -226,6 +229,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.all_or_none = {}
 
 -- Size: All Or None
 nasdaq_phlxoptions_orders_itch_v1_91.all_or_none.size = 1
+
+-- Parse: All Or None
+nasdaq_phlxoptions_orders_itch_v1_91.all_or_none.parse = TvbRange.string
 
 -- Display: All Or None
 nasdaq_phlxoptions_orders_itch_v1_91.all_or_none.labels = {
@@ -241,7 +247,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.all_or_none.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.all_or_none.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.all_or_none.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.all_or_none.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.all_or_none, range, value, display)
@@ -255,6 +261,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.auction_id = {}
 -- Size: Auction Id
 nasdaq_phlxoptions_orders_itch_v1_91.auction_id.size = 4
 
+-- Parse: Auction Id
+nasdaq_phlxoptions_orders_itch_v1_91.auction_id.parse = TvbRange.uint
+
 -- Display: Auction Id
 nasdaq_phlxoptions_orders_itch_v1_91.auction_id.display = function(value)
   return "Auction Id: "..value
@@ -264,7 +273,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.auction_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.auction_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.auction_id.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.auction_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.auction_id, range, value, display)
@@ -277,6 +286,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.auction_side = {}
 
 -- Size: Auction Side
 nasdaq_phlxoptions_orders_itch_v1_91.auction_side.size = 1
+
+-- Parse: Auction Side
+nasdaq_phlxoptions_orders_itch_v1_91.auction_side.parse = TvbRange.string
 
 -- Display: Auction Side
 nasdaq_phlxoptions_orders_itch_v1_91.auction_side.labels = {
@@ -293,7 +305,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.auction_side.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.auction_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.auction_side.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.auction_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.auction_side, range, value, display)
@@ -306,6 +318,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.auction_type = {}
 
 -- Size: Auction Type
 nasdaq_phlxoptions_orders_itch_v1_91.auction_type.size = 1
+
+-- Parse: Auction Type
+nasdaq_phlxoptions_orders_itch_v1_91.auction_type.parse = TvbRange.string
 
 -- Display: Auction Type
 nasdaq_phlxoptions_orders_itch_v1_91.auction_type.labels = {
@@ -325,7 +340,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.auction_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.auction_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.auction_type.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.auction_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.auction_type, range, value, display)
@@ -338,6 +353,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.current_trading_state = {}
 
 -- Size: Current Trading State
 nasdaq_phlxoptions_orders_itch_v1_91.current_trading_state.size = 1
+
+-- Parse: Current Trading State
+nasdaq_phlxoptions_orders_itch_v1_91.current_trading_state.parse = TvbRange.string
 
 -- Display: Current Trading State
 nasdaq_phlxoptions_orders_itch_v1_91.current_trading_state.labels = {
@@ -353,7 +371,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.current_trading_state.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.current_trading_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.current_trading_state.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.current_trading_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.current_trading_state, range, value, display)
@@ -366,6 +384,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.customer_firm_indicator = {}
 
 -- Size: Customer Firm Indicator
 nasdaq_phlxoptions_orders_itch_v1_91.customer_firm_indicator.size = 1
+
+-- Parse: Customer Firm Indicator
+nasdaq_phlxoptions_orders_itch_v1_91.customer_firm_indicator.parse = TvbRange.string
 
 -- Display: Customer Firm Indicator
 nasdaq_phlxoptions_orders_itch_v1_91.customer_firm_indicator.display = function(value)
@@ -395,7 +416,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.customer_firm_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.customer_firm_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.customer_firm_indicator.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.customer_firm_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.customer_firm_indicator, range, value, display)
@@ -408,6 +429,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.debit_or_credit = {}
 
 -- Size: Debit Or Credit
 nasdaq_phlxoptions_orders_itch_v1_91.debit_or_credit.size = 1
+
+-- Parse: Debit Or Credit
+nasdaq_phlxoptions_orders_itch_v1_91.debit_or_credit.parse = TvbRange.string
 
 -- Display: Debit Or Credit
 nasdaq_phlxoptions_orders_itch_v1_91.debit_or_credit.display = function(value)
@@ -431,7 +455,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.debit_or_credit.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.debit_or_credit.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.debit_or_credit.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.debit_or_credit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.debit_or_credit, range, value, display)
@@ -444,6 +468,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.event_code = {}
 
 -- Size: Event Code
 nasdaq_phlxoptions_orders_itch_v1_91.event_code.size = 1
+
+-- Parse: Event Code
+nasdaq_phlxoptions_orders_itch_v1_91.event_code.parse = TvbRange.string
 
 -- Display: Event Code
 nasdaq_phlxoptions_orders_itch_v1_91.event_code.labels = {
@@ -465,7 +492,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.event_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.event_code.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.event_code, range, value, display)
@@ -479,6 +506,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.executable_order_volume = {}
 -- Size: Executable Order Volume
 nasdaq_phlxoptions_orders_itch_v1_91.executable_order_volume.size = 4
 
+-- Parse: Executable Order Volume
+nasdaq_phlxoptions_orders_itch_v1_91.executable_order_volume.parse = TvbRange.uint
+
 -- Display: Executable Order Volume
 nasdaq_phlxoptions_orders_itch_v1_91.executable_order_volume.display = function(value)
   return "Executable Order Volume: "..value
@@ -488,7 +518,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.executable_order_volume.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.executable_order_volume.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.executable_order_volume.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.executable_order_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.executable_order_volume, range, value, display)
@@ -501,6 +531,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.explicit_strike_price = {}
 
 -- Size: Explicit Strike Price
 nasdaq_phlxoptions_orders_itch_v1_91.explicit_strike_price.size = 4
+
+-- Parse: Explicit Strike Price
+nasdaq_phlxoptions_orders_itch_v1_91.explicit_strike_price.parse = TvbRange.uint
 
 -- Display: Explicit Strike Price
 nasdaq_phlxoptions_orders_itch_v1_91.explicit_strike_price.display = function(value)
@@ -516,7 +549,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.explicit_strike_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.explicit_strike_price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_phlxoptions_orders_itch_v1_91.explicit_strike_price.parse(range)
   local value = nasdaq_phlxoptions_orders_itch_v1_91.explicit_strike_price.translate(raw)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.explicit_strike_price.display(value, buffer, offset, packet, parent)
 
@@ -531,6 +564,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.imbalance_volume = {}
 -- Size: Imbalance Volume
 nasdaq_phlxoptions_orders_itch_v1_91.imbalance_volume.size = 4
 
+-- Parse: Imbalance Volume
+nasdaq_phlxoptions_orders_itch_v1_91.imbalance_volume.parse = TvbRange.uint
+
 -- Display: Imbalance Volume
 nasdaq_phlxoptions_orders_itch_v1_91.imbalance_volume.display = function(value)
   return "Imbalance Volume: "..value
@@ -540,7 +576,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.imbalance_volume.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.imbalance_volume.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.imbalance_volume.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.imbalance_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.imbalance_volume, range, value, display)
@@ -553,6 +589,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.leg_open_close_indicator = {}
 
 -- Size: Leg Open Close Indicator
 nasdaq_phlxoptions_orders_itch_v1_91.leg_open_close_indicator.size = 1
+
+-- Parse: Leg Open Close Indicator
+nasdaq_phlxoptions_orders_itch_v1_91.leg_open_close_indicator.parse = TvbRange.string
 
 -- Display: Leg Open Close Indicator
 nasdaq_phlxoptions_orders_itch_v1_91.leg_open_close_indicator.display = function(value)
@@ -573,7 +612,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.leg_open_close_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.leg_open_close_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.leg_open_close_indicator.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.leg_open_close_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.leg_open_close_indicator, range, value, display)
@@ -587,6 +626,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.leg_ratio = {}
 -- Size: Leg Ratio
 nasdaq_phlxoptions_orders_itch_v1_91.leg_ratio.size = 4
 
+-- Parse: Leg Ratio
+nasdaq_phlxoptions_orders_itch_v1_91.leg_ratio.parse = TvbRange.uint
+
 -- Display: Leg Ratio
 nasdaq_phlxoptions_orders_itch_v1_91.leg_ratio.display = function(value)
   return "Leg Ratio: "..value
@@ -596,7 +638,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.leg_ratio.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.leg_ratio.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.leg_ratio.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.leg_ratio.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.leg_ratio, range, value, display)
@@ -609,6 +651,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.limit_price = {}
 
 -- Size: Limit Price
 nasdaq_phlxoptions_orders_itch_v1_91.limit_price.size = 4
+
+-- Parse: Limit Price
+nasdaq_phlxoptions_orders_itch_v1_91.limit_price.parse = TvbRange.uint
 
 -- Display: Limit Price
 nasdaq_phlxoptions_orders_itch_v1_91.limit_price.display = function(value)
@@ -624,7 +669,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.limit_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.limit_price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_phlxoptions_orders_itch_v1_91.limit_price.parse(range)
   local value = nasdaq_phlxoptions_orders_itch_v1_91.limit_price.translate(raw)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.limit_price.display(value, buffer, offset, packet, parent)
 
@@ -638,6 +683,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.market_qualifier = {}
 
 -- Size: Market Qualifier
 nasdaq_phlxoptions_orders_itch_v1_91.market_qualifier.size = 1
+
+-- Parse: Market Qualifier
+nasdaq_phlxoptions_orders_itch_v1_91.market_qualifier.parse = TvbRange.string
 
 -- Display: Market Qualifier
 nasdaq_phlxoptions_orders_itch_v1_91.market_qualifier.display = function(value)
@@ -658,7 +706,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.market_qualifier.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.market_qualifier.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.market_qualifier.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.market_qualifier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.market_qualifier, range, value, display)
@@ -672,6 +720,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.matched_volume = {}
 -- Size: Matched Volume
 nasdaq_phlxoptions_orders_itch_v1_91.matched_volume.size = 4
 
+-- Parse: Matched Volume
+nasdaq_phlxoptions_orders_itch_v1_91.matched_volume.parse = TvbRange.uint
+
 -- Display: Matched Volume
 nasdaq_phlxoptions_orders_itch_v1_91.matched_volume.display = function(value)
   return "Matched Volume: "..value
@@ -681,7 +732,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.matched_volume.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.matched_volume.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.matched_volume.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.matched_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.matched_volume, range, value, display)
@@ -695,6 +746,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.message_count = {}
 -- Size: Message Count
 nasdaq_phlxoptions_orders_itch_v1_91.message_count.size = 2
 
+-- Parse: Message Count
+nasdaq_phlxoptions_orders_itch_v1_91.message_count.parse = TvbRange.le_uint
+
 -- Display: Message Count
 nasdaq_phlxoptions_orders_itch_v1_91.message_count.display = function(value)
   return "Message Count: "..value
@@ -704,7 +758,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.message_count.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.message_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.message_count.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.message_count, range, value, display)
@@ -718,6 +772,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.message_length = {}
 -- Size: Message Length
 nasdaq_phlxoptions_orders_itch_v1_91.message_length.size = 2
 
+-- Parse: Message Length
+nasdaq_phlxoptions_orders_itch_v1_91.message_length.parse = TvbRange.le_uint
+
 -- Display: Message Length
 nasdaq_phlxoptions_orders_itch_v1_91.message_length.display = function(value)
   return "Message Length: "..value
@@ -727,7 +784,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.message_length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.message_length.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.message_length, range, value, display)
@@ -740,6 +797,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.message_type = {}
 
 -- Size: Message Type
 nasdaq_phlxoptions_orders_itch_v1_91.message_type.size = 1
+
+-- Parse: Message Type
+nasdaq_phlxoptions_orders_itch_v1_91.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 nasdaq_phlxoptions_orders_itch_v1_91.message_type.labels = {
@@ -764,7 +824,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.message_type.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.message_type, range, value, display)
@@ -778,6 +838,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.nanoseconds = {}
 -- Size: Nanoseconds
 nasdaq_phlxoptions_orders_itch_v1_91.nanoseconds.size = 4
 
+-- Parse: Nanoseconds
+nasdaq_phlxoptions_orders_itch_v1_91.nanoseconds.parse = TvbRange.uint
+
 -- Display: Nanoseconds
 nasdaq_phlxoptions_orders_itch_v1_91.nanoseconds.display = function(value)
   return "Nanoseconds: "..value
@@ -787,7 +850,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.nanoseconds.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.nanoseconds, range, value, display)
@@ -801,6 +864,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.number_of_legs = {}
 -- Size: Number Of Legs
 nasdaq_phlxoptions_orders_itch_v1_91.number_of_legs.size = 1
 
+-- Parse: Number Of Legs
+nasdaq_phlxoptions_orders_itch_v1_91.number_of_legs.parse = TvbRange.uint
+
 -- Display: Number Of Legs
 nasdaq_phlxoptions_orders_itch_v1_91.number_of_legs.display = function(value)
   return "Number Of Legs: "..value
@@ -810,7 +876,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.number_of_legs.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.number_of_legs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.number_of_legs.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.number_of_legs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.number_of_legs, range, value, display)
@@ -823,6 +889,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.open_close_indicator = {}
 
 -- Size: Open Close Indicator
 nasdaq_phlxoptions_orders_itch_v1_91.open_close_indicator.size = 1
+
+-- Parse: Open Close Indicator
+nasdaq_phlxoptions_orders_itch_v1_91.open_close_indicator.parse = TvbRange.string
 
 -- Display: Open Close Indicator
 nasdaq_phlxoptions_orders_itch_v1_91.open_close_indicator.display = function(value)
@@ -843,7 +912,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.open_close_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.open_close_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.open_close_indicator.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.open_close_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.open_close_indicator, range, value, display)
@@ -856,6 +925,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.open_state = {}
 
 -- Size: Open State
 nasdaq_phlxoptions_orders_itch_v1_91.open_state.size = 1
+
+-- Parse: Open State
+nasdaq_phlxoptions_orders_itch_v1_91.open_state.parse = TvbRange.string
 
 -- Display: Open State
 nasdaq_phlxoptions_orders_itch_v1_91.open_state.labels = {
@@ -871,7 +943,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.open_state.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.open_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.open_state.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.open_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.open_state, range, value, display)
@@ -884,6 +956,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.option_closing_type = {}
 
 -- Size: Option Closing Type
 nasdaq_phlxoptions_orders_itch_v1_91.option_closing_type.size = 1
+
+-- Parse: Option Closing Type
+nasdaq_phlxoptions_orders_itch_v1_91.option_closing_type.parse = TvbRange.string
 
 -- Display: Option Closing Type
 nasdaq_phlxoptions_orders_itch_v1_91.option_closing_type.labels = {
@@ -900,7 +975,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.option_closing_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.option_closing_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.option_closing_type.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.option_closing_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.option_closing_type, range, value, display)
@@ -914,6 +989,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.option_id = {}
 -- Size: Option Id
 nasdaq_phlxoptions_orders_itch_v1_91.option_id.size = 4
 
+-- Parse: Option Id
+nasdaq_phlxoptions_orders_itch_v1_91.option_id.parse = TvbRange.uint
+
 -- Display: Option Id
 nasdaq_phlxoptions_orders_itch_v1_91.option_id.display = function(value)
   return "Option Id: "..value
@@ -923,7 +1001,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.option_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.option_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.option_id.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.option_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.option_id, range, value, display)
@@ -936,6 +1014,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.option_type = {}
 
 -- Size: Option Type
 nasdaq_phlxoptions_orders_itch_v1_91.option_type.size = 1
+
+-- Parse: Option Type
+nasdaq_phlxoptions_orders_itch_v1_91.option_type.parse = TvbRange.string
 
 -- Display: Option Type
 nasdaq_phlxoptions_orders_itch_v1_91.option_type.display = function(value)
@@ -956,7 +1037,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.option_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.option_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.option_type.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.option_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.option_type, range, value, display)
@@ -970,6 +1051,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.order_id = {}
 -- Size: Order Id
 nasdaq_phlxoptions_orders_itch_v1_91.order_id.size = 4
 
+-- Parse: Order Id
+nasdaq_phlxoptions_orders_itch_v1_91.order_id.parse = TvbRange.uint
+
 -- Display: Order Id
 nasdaq_phlxoptions_orders_itch_v1_91.order_id.display = function(value)
   return "Order Id: "..value
@@ -979,7 +1063,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.order_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.order_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.order_id.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.order_id, range, value, display)
@@ -992,6 +1076,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.order_status = {}
 
 -- Size: Order Status
 nasdaq_phlxoptions_orders_itch_v1_91.order_status.size = 1
+
+-- Parse: Order Status
+nasdaq_phlxoptions_orders_itch_v1_91.order_status.parse = TvbRange.string
 
 -- Display: Order Status
 nasdaq_phlxoptions_orders_itch_v1_91.order_status.labels = {
@@ -1009,7 +1096,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.order_status.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.order_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.order_status.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.order_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.order_status, range, value, display)
@@ -1022,6 +1109,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.order_type = {}
 
 -- Size: Order Type
 nasdaq_phlxoptions_orders_itch_v1_91.order_type.size = 1
+
+-- Parse: Order Type
+nasdaq_phlxoptions_orders_itch_v1_91.order_type.parse = TvbRange.string
 
 -- Display: Order Type
 nasdaq_phlxoptions_orders_itch_v1_91.order_type.labels = {
@@ -1038,7 +1128,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.order_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.order_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.order_type.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.order_type, range, value, display)
@@ -1052,6 +1142,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.original_order_volume = {}
 -- Size: Original Order Volume
 nasdaq_phlxoptions_orders_itch_v1_91.original_order_volume.size = 4
 
+-- Parse: Original Order Volume
+nasdaq_phlxoptions_orders_itch_v1_91.original_order_volume.parse = TvbRange.uint
+
 -- Display: Original Order Volume
 nasdaq_phlxoptions_orders_itch_v1_91.original_order_volume.display = function(value)
   return "Original Order Volume: "..value
@@ -1061,7 +1154,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.original_order_volume.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.original_order_volume.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.original_order_volume.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.original_order_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.original_order_volume, range, value, display)
@@ -1074,6 +1167,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.phlx_tradable = {}
 
 -- Size: Phlx Tradable
 nasdaq_phlxoptions_orders_itch_v1_91.phlx_tradable.size = 1
+
+-- Parse: Phlx Tradable
+nasdaq_phlxoptions_orders_itch_v1_91.phlx_tradable.parse = TvbRange.string
 
 -- Display: Phlx Tradable
 nasdaq_phlxoptions_orders_itch_v1_91.phlx_tradable.labels = {
@@ -1089,7 +1185,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.phlx_tradable.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.phlx_tradable.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.phlx_tradable.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.phlx_tradable.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.phlx_tradable, range, value, display)
@@ -1102,6 +1198,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.price = {}
 
 -- Size: Price
 nasdaq_phlxoptions_orders_itch_v1_91.price.size = 4
+
+-- Parse: Price
+nasdaq_phlxoptions_orders_itch_v1_91.price.parse = TvbRange.uint
 
 -- Display: Price
 nasdaq_phlxoptions_orders_itch_v1_91.price.display = function(value)
@@ -1117,7 +1216,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_phlxoptions_orders_itch_v1_91.price.parse(range)
   local value = nasdaq_phlxoptions_orders_itch_v1_91.price.translate(raw)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.price.display(value, buffer, offset, packet, parent)
 
@@ -1132,6 +1231,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.reserved_3 = {}
 -- Size: Reserved 3
 nasdaq_phlxoptions_orders_itch_v1_91.reserved_3.size = 3
 
+-- Parse: Reserved 3
+nasdaq_phlxoptions_orders_itch_v1_91.reserved_3.parse = TvbRange.bytes
+
 -- Display: Reserved 3
 nasdaq_phlxoptions_orders_itch_v1_91.reserved_3.display = function(value)
   return "Reserved 3: "..value
@@ -1141,7 +1243,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.reserved_3.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.reserved_3.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.reserved_3.parse(range):tohex(false, " ")
   local display = nasdaq_phlxoptions_orders_itch_v1_91.reserved_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.reserved_3, range, range:raw(), display)
@@ -1155,6 +1257,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.seconds = {}
 -- Size: Seconds
 nasdaq_phlxoptions_orders_itch_v1_91.seconds.size = 4
 
+-- Parse: Seconds
+nasdaq_phlxoptions_orders_itch_v1_91.seconds.parse = TvbRange.uint
+
 -- Display: Seconds
 nasdaq_phlxoptions_orders_itch_v1_91.seconds.display = function(value)
   return "Seconds: "..value
@@ -1164,7 +1269,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.seconds.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.seconds.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.seconds.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.seconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.seconds, range, value, display)
@@ -1211,6 +1316,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.sequence_number = {}
 -- Size: Sequence Number
 nasdaq_phlxoptions_orders_itch_v1_91.sequence_number.size = 4
 
+-- Parse: Sequence Number
+nasdaq_phlxoptions_orders_itch_v1_91.sequence_number.parse = TvbRange.le_uint
+
 -- Display: Sequence Number
 nasdaq_phlxoptions_orders_itch_v1_91.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1220,7 +1328,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.sequence_number.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.sequence_number, range, value, display)
@@ -1257,6 +1365,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.side = {}
 -- Size: Side
 nasdaq_phlxoptions_orders_itch_v1_91.side.size = 1
 
+-- Parse: Side
+nasdaq_phlxoptions_orders_itch_v1_91.side.parse = TvbRange.string
+
 -- Display: Side
 nasdaq_phlxoptions_orders_itch_v1_91.side.labels = {
   ["B"] = "Side: Buy (B)",
@@ -1272,7 +1383,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.side.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.side.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.side, range, value, display)
@@ -1286,6 +1397,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.source = {}
 -- Size: Source
 nasdaq_phlxoptions_orders_itch_v1_91.source.size = 1
 
+-- Parse: Source
+nasdaq_phlxoptions_orders_itch_v1_91.source.parse = TvbRange.uint
+
 -- Display: Source
 nasdaq_phlxoptions_orders_itch_v1_91.source.display = function(value)
   return "Source: "..value
@@ -1295,7 +1409,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.source.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.source.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.source.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.source.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.source, range, value, display)
@@ -1309,6 +1423,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.strategy_id = {}
 -- Size: Strategy Id
 nasdaq_phlxoptions_orders_itch_v1_91.strategy_id.size = 4
 
+-- Parse: Strategy Id
+nasdaq_phlxoptions_orders_itch_v1_91.strategy_id.parse = TvbRange.uint
+
 -- Display: Strategy Id
 nasdaq_phlxoptions_orders_itch_v1_91.strategy_id.display = function(value)
   return "Strategy Id: "..value
@@ -1318,7 +1435,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.strategy_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.strategy_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.strategy_id.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.strategy_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.strategy_id, range, value, display)
@@ -1331,6 +1448,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.time_in_force = {}
 
 -- Size: Time In Force
 nasdaq_phlxoptions_orders_itch_v1_91.time_in_force.size = 1
+
+-- Parse: Time In Force
+nasdaq_phlxoptions_orders_itch_v1_91.time_in_force.parse = TvbRange.string
 
 -- Display: Time In Force
 nasdaq_phlxoptions_orders_itch_v1_91.time_in_force.labels = {
@@ -1347,7 +1467,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.time_in_force.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.time_in_force.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.time_in_force.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.time_in_force.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.time_in_force, range, value, display)
@@ -1384,6 +1504,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.version = {}
 -- Size: Version
 nasdaq_phlxoptions_orders_itch_v1_91.version.size = 1
 
+-- Parse: Version
+nasdaq_phlxoptions_orders_itch_v1_91.version.parse = TvbRange.uint
+
 -- Display: Version
 nasdaq_phlxoptions_orders_itch_v1_91.version.display = function(value)
   return "Version: "..value
@@ -1393,7 +1516,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.version.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.version.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.version.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.version, range, value, display)
@@ -1407,6 +1530,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.volume = {}
 -- Size: Volume
 nasdaq_phlxoptions_orders_itch_v1_91.volume.size = 4
 
+-- Parse: Volume
+nasdaq_phlxoptions_orders_itch_v1_91.volume.parse = TvbRange.uint
+
 -- Display: Volume
 nasdaq_phlxoptions_orders_itch_v1_91.volume.display = function(value)
   return "Volume: "..value
@@ -1416,7 +1542,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.volume.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_orders_itch_v1_91.volume.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.volume.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.volume, range, value, display)
@@ -1560,6 +1686,9 @@ nasdaq_phlxoptions_orders_itch_v1_91.expiration = {}
 -- Size: Expiration
 nasdaq_phlxoptions_orders_itch_v1_91.expiration.size = 2
 
+-- Parse: Expiration
+nasdaq_phlxoptions_orders_itch_v1_91.expiration.parse = TvbRange.uint
+
 -- Display: Expiration
 nasdaq_phlxoptions_orders_itch_v1_91.expiration.display = function(range, value, packet, parent)
   local flags = {}
@@ -1591,7 +1720,7 @@ end
 nasdaq_phlxoptions_orders_itch_v1_91.expiration.dissect = function(buffer, offset, packet, parent)
   local size = nasdaq_phlxoptions_orders_itch_v1_91.expiration.size
   local range = buffer(offset, size)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_orders_itch_v1_91.expiration.parse(range)
   local display = nasdaq_phlxoptions_orders_itch_v1_91.expiration.display(range, value, packet, parent)
   local element = parent:add(omi_nasdaq_phlxoptions_orders_itch_v1_91.fields.expiration, range, display)
 

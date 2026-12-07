@@ -121,10 +121,10 @@ omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.timestamp = ProtoField.ne
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.experts.undecoded = ProtoExpert.new("omi.miax.pearloptions.liquidityfeed.mach.v1.2.a.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.experts.trailing_bytes = ProtoExpert.new("omi.miax.pearloptions.liquidityfeed.mach.v1.2.a.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.experts.packet_length_too_small = ProtoExpert.new("omi.miax.pearloptions.liquidityfeed.mach.v1.2.a.packetlengthtoosmall", "Packet Length too small to reach the end of its Mach Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
-omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.experts.sesm_packet_length_too_small = ProtoExpert.new("omi.miax.pearloptions.liquidityfeed.mach.v1.2.a.sesmpacketlengthtoosmall", "Sesm Packet Length too small to reach the end of its Sesm Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.experts.undecoded = ProtoExpert.new("miax.pearloptions.liquidityfeed.mach.v1.2.a.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.experts.trailing_bytes = ProtoExpert.new("miax.pearloptions.liquidityfeed.mach.v1.2.a.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.experts.packet_length_too_small = ProtoExpert.new("miax.pearloptions.liquidityfeed.mach.v1.2.a.packetlengthtoosmall", "Packet Length too small to reach the end of its Mach Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.experts.sesm_packet_length_too_small = ProtoExpert.new("miax.pearloptions.liquidityfeed.mach.v1.2.a.sesmpacketlengthtoosmall", "Sesm Packet Length too small to reach the end of its Sesm Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Miax PearlOptions LiquidityFeed Mach 1.2.a Formatting
@@ -247,6 +247,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.action = {}
 -- Size: Action
 miax_pearloptions_liquidityfeed_mach_v1_2_a.action.size = 1
 
+-- Parse: Action
+miax_pearloptions_liquidityfeed_mach_v1_2_a.action.parse = TvbRange.string
+
 -- Display: Action
 miax_pearloptions_liquidityfeed_mach_v1_2_a.action.labels = {
   ["O"] = "Action: Open (O)",
@@ -260,7 +263,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.action.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.action.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.action, range, value, display)
@@ -273,6 +276,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.active_on_pearl = {}
 
 -- Size: Active On Pearl
 miax_pearloptions_liquidityfeed_mach_v1_2_a.active_on_pearl.size = 1
+
+-- Parse: Active On Pearl
+miax_pearloptions_liquidityfeed_mach_v1_2_a.active_on_pearl.parse = TvbRange.string
 
 -- Display: Active On Pearl
 miax_pearloptions_liquidityfeed_mach_v1_2_a.active_on_pearl.labels = {
@@ -288,7 +294,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.active_on_pearl.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.active_on_pearl.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.active_on_pearl.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.active_on_pearl.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.active_on_pearl, range, value, display)
@@ -325,6 +331,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.call_or_put = {}
 -- Size: Call Or Put
 miax_pearloptions_liquidityfeed_mach_v1_2_a.call_or_put.size = 1
 
+-- Parse: Call Or Put
+miax_pearloptions_liquidityfeed_mach_v1_2_a.call_or_put.parse = TvbRange.string
+
 -- Display: Call Or Put
 miax_pearloptions_liquidityfeed_mach_v1_2_a.call_or_put.labels = {
   ["C"] = "Call Or Put: Call (C)",
@@ -339,7 +348,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.call_or_put.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.call_or_put.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.call_or_put.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.call_or_put.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.call_or_put, range, value, display)
@@ -399,6 +408,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.end_sequence_number = {}
 -- Size: End Sequence Number
 miax_pearloptions_liquidityfeed_mach_v1_2_a.end_sequence_number.size = 8
 
+-- Parse: End Sequence Number
+miax_pearloptions_liquidityfeed_mach_v1_2_a.end_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: End Sequence Number
 miax_pearloptions_liquidityfeed_mach_v1_2_a.end_sequence_number.display = function(value)
   return "End Sequence Number: "..value
@@ -408,7 +420,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.end_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.end_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.end_sequence_number.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.end_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.end_sequence_number, range, value, display)
@@ -421,6 +433,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.event_reason = {}
 
 -- Size: Event Reason
 miax_pearloptions_liquidityfeed_mach_v1_2_a.event_reason.size = 1
+
+-- Parse: Event Reason
+miax_pearloptions_liquidityfeed_mach_v1_2_a.event_reason.parse = TvbRange.string
 
 -- Display: Event Reason
 miax_pearloptions_liquidityfeed_mach_v1_2_a.event_reason.labels = {
@@ -436,7 +451,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.event_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.event_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.event_reason.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.event_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.event_reason, range, value, display)
@@ -450,6 +465,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.expected_event_time_nano_seconds_par
 -- Size: Expected Event Time Nano Seconds Part
 miax_pearloptions_liquidityfeed_mach_v1_2_a.expected_event_time_nano_seconds_part.size = 4
 
+-- Parse: Expected Event Time Nano Seconds Part
+miax_pearloptions_liquidityfeed_mach_v1_2_a.expected_event_time_nano_seconds_part.parse = TvbRange.le_uint
+
 -- Display: Expected Event Time Nano Seconds Part
 miax_pearloptions_liquidityfeed_mach_v1_2_a.expected_event_time_nano_seconds_part.display = function(value)
   return "Expected Event Time Nano Seconds Part: "..value
@@ -459,7 +477,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.expected_event_time_nano_seconds_part.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.expected_event_time_nano_seconds_part.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.expected_event_time_nano_seconds_part.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.expected_event_time_nano_seconds_part.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.expected_event_time_nano_seconds_part, range, value, display)
@@ -473,11 +491,14 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.expected_event_time_seconds_part = {
 -- Size: Expected Event Time Seconds Part
 miax_pearloptions_liquidityfeed_mach_v1_2_a.expected_event_time_seconds_part.size = 4
 
+-- Parse: Expected Event Time Seconds Part
+miax_pearloptions_liquidityfeed_mach_v1_2_a.expected_event_time_seconds_part.parse = TvbRange.le_uint
+
 -- Dissect: Expected Event Time Seconds Part
 miax_pearloptions_liquidityfeed_mach_v1_2_a.expected_event_time_seconds_part.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.expected_event_time_seconds_part.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.expected_event_time_seconds_part.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.expected_event_time_seconds_part
@@ -530,6 +551,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.highest_sequence_number = {}
 -- Size: Highest Sequence Number
 miax_pearloptions_liquidityfeed_mach_v1_2_a.highest_sequence_number.size = 8
 
+-- Parse: Highest Sequence Number
+miax_pearloptions_liquidityfeed_mach_v1_2_a.highest_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Highest Sequence Number
 miax_pearloptions_liquidityfeed_mach_v1_2_a.highest_sequence_number.display = function(value)
   return "Highest Sequence Number: "..value
@@ -539,7 +563,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.highest_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.highest_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.highest_sequence_number.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.highest_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.highest_sequence_number, range, value, display)
@@ -552,6 +576,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.liquidity_acceptance_increment_indic
 
 -- Size: Liquidity Acceptance Increment Indicator
 miax_pearloptions_liquidityfeed_mach_v1_2_a.liquidity_acceptance_increment_indicator.size = 1
+
+-- Parse: Liquidity Acceptance Increment Indicator
+miax_pearloptions_liquidityfeed_mach_v1_2_a.liquidity_acceptance_increment_indicator.parse = TvbRange.string
 
 -- Display: Liquidity Acceptance Increment Indicator
 miax_pearloptions_liquidityfeed_mach_v1_2_a.liquidity_acceptance_increment_indicator.labels = {
@@ -568,7 +595,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.liquidity_acceptance_increment_indicator.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.liquidity_acceptance_increment_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.liquidity_acceptance_increment_indicator.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.liquidity_acceptance_increment_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.liquidity_acceptance_increment_indicator, range, value, display)
@@ -581,6 +608,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.login_status = {}
 
 -- Size: Login Status
 miax_pearloptions_liquidityfeed_mach_v1_2_a.login_status.size = 1
+
+-- Parse: Login Status
+miax_pearloptions_liquidityfeed_mach_v1_2_a.login_status.parse = TvbRange.string
 
 -- Display: Login Status
 miax_pearloptions_liquidityfeed_mach_v1_2_a.login_status.display = function(value)
@@ -616,7 +646,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.login_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.login_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.login_status.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.login_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.login_status, range, value, display)
@@ -629,6 +659,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.logout_reason = {}
 
 -- Size: Logout Reason
 miax_pearloptions_liquidityfeed_mach_v1_2_a.logout_reason.size = 1
+
+-- Parse: Logout Reason
+miax_pearloptions_liquidityfeed_mach_v1_2_a.logout_reason.parse = TvbRange.string
 
 -- Display: Logout Reason
 miax_pearloptions_liquidityfeed_mach_v1_2_a.logout_reason.display = function(value)
@@ -652,7 +685,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.logout_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.logout_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.logout_reason.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.logout_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.logout_reason, range, value, display)
@@ -685,6 +718,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.long_term_option = {}
 -- Size: Long Term Option
 miax_pearloptions_liquidityfeed_mach_v1_2_a.long_term_option.size = 1
 
+-- Parse: Long Term Option
+miax_pearloptions_liquidityfeed_mach_v1_2_a.long_term_option.parse = TvbRange.string
+
 -- Display: Long Term Option
 miax_pearloptions_liquidityfeed_mach_v1_2_a.long_term_option.labels = {
   ["Y"] = "Long Term Option: Yes (Y)",
@@ -699,7 +735,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.long_term_option.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.long_term_option.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.long_term_option.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.long_term_option.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.long_term_option, range, value, display)
@@ -713,6 +749,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.matching_engine_id = {}
 -- Size: Matching Engine Id
 miax_pearloptions_liquidityfeed_mach_v1_2_a.matching_engine_id.size = 1
 
+-- Parse: Matching Engine Id
+miax_pearloptions_liquidityfeed_mach_v1_2_a.matching_engine_id.parse = TvbRange.uint
+
 -- Display: Matching Engine Id
 miax_pearloptions_liquidityfeed_mach_v1_2_a.matching_engine_id.display = function(value)
   return "Matching Engine Id: "..value
@@ -722,7 +761,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.matching_engine_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.matching_engine_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.matching_engine_id.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.matching_engine_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.matching_engine_id, range, value, display)
@@ -735,6 +774,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.message_type = {}
 
 -- Size: Message Type
 miax_pearloptions_liquidityfeed_mach_v1_2_a.message_type.size = 1
+
+-- Parse: Message Type
+miax_pearloptions_liquidityfeed_mach_v1_2_a.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 miax_pearloptions_liquidityfeed_mach_v1_2_a.message_type.labels = {
@@ -754,7 +796,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.message_type.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.message_type, range, value, display)
@@ -768,6 +810,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.nanoseconds = {}
 -- Size: Nanoseconds
 miax_pearloptions_liquidityfeed_mach_v1_2_a.nanoseconds.size = 4
 
+-- Parse: Nanoseconds
+miax_pearloptions_liquidityfeed_mach_v1_2_a.nanoseconds.parse = TvbRange.le_uint
+
 -- Display: Nanoseconds
 miax_pearloptions_liquidityfeed_mach_v1_2_a.nanoseconds.display = function(value)
   return "Nanoseconds: "..value
@@ -777,7 +822,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.nanoseconds.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.nanoseconds, range, value, display)
@@ -791,6 +836,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.number_of_matching_engines = {}
 -- Size: Number Of Matching Engines
 miax_pearloptions_liquidityfeed_mach_v1_2_a.number_of_matching_engines.size = 1
 
+-- Parse: Number Of Matching Engines
+miax_pearloptions_liquidityfeed_mach_v1_2_a.number_of_matching_engines.parse = TvbRange.uint
+
 -- Display: Number Of Matching Engines
 miax_pearloptions_liquidityfeed_mach_v1_2_a.number_of_matching_engines.display = function(value)
   return "Number Of Matching Engines: "..value
@@ -800,7 +848,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.number_of_matching_engines.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.number_of_matching_engines.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.number_of_matching_engines.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.number_of_matching_engines.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.number_of_matching_engines, range, value, display)
@@ -813,6 +861,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.openclose_indicator = {}
 
 -- Size: Openclose Indicator
 miax_pearloptions_liquidityfeed_mach_v1_2_a.openclose_indicator.size = 1
+
+-- Parse: Openclose Indicator
+miax_pearloptions_liquidityfeed_mach_v1_2_a.openclose_indicator.parse = TvbRange.string
 
 -- Display: Openclose Indicator
 miax_pearloptions_liquidityfeed_mach_v1_2_a.openclose_indicator.display = function(value)
@@ -833,7 +884,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.openclose_indicator.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.openclose_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.openclose_indicator.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.openclose_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.openclose_indicator, range, value, display)
@@ -870,6 +921,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.opening_underlying_market_code = {}
 -- Size: Opening Underlying Market Code
 miax_pearloptions_liquidityfeed_mach_v1_2_a.opening_underlying_market_code.size = 1
 
+-- Parse: Opening Underlying Market Code
+miax_pearloptions_liquidityfeed_mach_v1_2_a.opening_underlying_market_code.parse = TvbRange.string
+
 -- Display: Opening Underlying Market Code
 miax_pearloptions_liquidityfeed_mach_v1_2_a.opening_underlying_market_code.labels = {
   ["A"] = "Opening Underlying Market Code: Nyse Amex (A)",
@@ -904,7 +958,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.opening_underlying_market_code.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.opening_underlying_market_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.opening_underlying_market_code.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.opening_underlying_market_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.opening_underlying_market_code, range, value, display)
@@ -918,6 +972,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.order_id = {}
 -- Size: Order Id
 miax_pearloptions_liquidityfeed_mach_v1_2_a.order_id.size = 8
 
+-- Parse: Order Id
+miax_pearloptions_liquidityfeed_mach_v1_2_a.order_id.parse = TvbRange.le_uint64
+
 -- Display: Order Id
 miax_pearloptions_liquidityfeed_mach_v1_2_a.order_id.display = function(value)
   return "Order Id: "..value
@@ -927,7 +984,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.order_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.order_id.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.order_id, range, value, display)
@@ -940,6 +997,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.order_instruction = {}
 
 -- Size: Order Instruction
 miax_pearloptions_liquidityfeed_mach_v1_2_a.order_instruction.size = 1
+
+-- Parse: Order Instruction
+miax_pearloptions_liquidityfeed_mach_v1_2_a.order_instruction.parse = TvbRange.string
 
 -- Display: Order Instruction
 miax_pearloptions_liquidityfeed_mach_v1_2_a.order_instruction.labels = {
@@ -956,7 +1016,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.order_instruction.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.order_instruction.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.order_instruction.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.order_instruction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.order_instruction, range, value, display)
@@ -970,6 +1030,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.order_original_volume = {}
 -- Size: Order Original Volume
 miax_pearloptions_liquidityfeed_mach_v1_2_a.order_original_volume.size = 4
 
+-- Parse: Order Original Volume
+miax_pearloptions_liquidityfeed_mach_v1_2_a.order_original_volume.parse = TvbRange.le_uint
+
 -- Display: Order Original Volume
 miax_pearloptions_liquidityfeed_mach_v1_2_a.order_original_volume.display = function(value)
   return "Order Original Volume: "..value
@@ -979,7 +1042,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.order_original_volume.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.order_original_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.order_original_volume.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.order_original_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.order_original_volume, range, value, display)
@@ -992,6 +1055,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.order_price = {}
 
 -- Size: Order Price
 miax_pearloptions_liquidityfeed_mach_v1_2_a.order_price.size = 4
+
+-- Parse: Order Price
+miax_pearloptions_liquidityfeed_mach_v1_2_a.order_price.parse = TvbRange.le_uint
 
 -- Display: Order Price
 miax_pearloptions_liquidityfeed_mach_v1_2_a.order_price.display = function(value)
@@ -1007,7 +1073,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.order_price.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.order_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = miax_pearloptions_liquidityfeed_mach_v1_2_a.order_price.parse(range)
   local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.order_price.translate(raw)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.order_price.display(value, buffer, offset, packet, parent)
 
@@ -1021,6 +1087,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.order_side = {}
 
 -- Size: Order Side
 miax_pearloptions_liquidityfeed_mach_v1_2_a.order_side.size = 1
+
+-- Parse: Order Side
+miax_pearloptions_liquidityfeed_mach_v1_2_a.order_side.parse = TvbRange.string
 
 -- Display: Order Side
 miax_pearloptions_liquidityfeed_mach_v1_2_a.order_side.labels = {
@@ -1036,7 +1105,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.order_side.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.order_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.order_side.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.order_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.order_side, range, value, display)
@@ -1049,6 +1118,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.order_type = {}
 
 -- Size: Order Type
 miax_pearloptions_liquidityfeed_mach_v1_2_a.order_type.size = 1
+
+-- Parse: Order Type
+miax_pearloptions_liquidityfeed_mach_v1_2_a.order_type.parse = TvbRange.string
 
 -- Display: Order Type
 miax_pearloptions_liquidityfeed_mach_v1_2_a.order_type.labels = {
@@ -1064,7 +1136,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.order_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.order_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.order_type.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.order_type, range, value, display)
@@ -1077,6 +1149,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.origin = {}
 
 -- Size: Origin
 miax_pearloptions_liquidityfeed_mach_v1_2_a.origin.size = 1
+
+-- Parse: Origin
+miax_pearloptions_liquidityfeed_mach_v1_2_a.origin.parse = TvbRange.string
 
 -- Display: Origin
 miax_pearloptions_liquidityfeed_mach_v1_2_a.origin.labels = {
@@ -1096,7 +1171,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.origin.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.origin.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.origin.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.origin.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.origin, range, value, display)
@@ -1110,6 +1185,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.packet_length = {}
 -- Size: Packet Length
 miax_pearloptions_liquidityfeed_mach_v1_2_a.packet_length.size = 2
 
+-- Parse: Packet Length
+miax_pearloptions_liquidityfeed_mach_v1_2_a.packet_length.parse = TvbRange.le_uint
+
 -- Display: Packet Length
 miax_pearloptions_liquidityfeed_mach_v1_2_a.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -1119,7 +1197,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.packet_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.packet_length.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.packet_length, range, value, display)
@@ -1132,6 +1210,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.packet_type = {}
 
 -- Size: Packet Type
 miax_pearloptions_liquidityfeed_mach_v1_2_a.packet_type.size = 1
+
+-- Parse: Packet Type
+miax_pearloptions_liquidityfeed_mach_v1_2_a.packet_type.parse = TvbRange.uint
 
 -- Display: Packet Type
 miax_pearloptions_liquidityfeed_mach_v1_2_a.packet_type.labels = {
@@ -1149,7 +1230,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.packet_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.packet_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.packet_type.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.packet_type, range, value, display)
@@ -1162,6 +1243,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.pearl_bbo_posting_increment_indicato
 
 -- Size: Pearl Bbo Posting Increment Indicator
 miax_pearloptions_liquidityfeed_mach_v1_2_a.pearl_bbo_posting_increment_indicator.size = 1
+
+-- Parse: Pearl Bbo Posting Increment Indicator
+miax_pearloptions_liquidityfeed_mach_v1_2_a.pearl_bbo_posting_increment_indicator.parse = TvbRange.string
 
 -- Display: Pearl Bbo Posting Increment Indicator
 miax_pearloptions_liquidityfeed_mach_v1_2_a.pearl_bbo_posting_increment_indicator.labels = {
@@ -1178,7 +1262,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.pearl_bbo_posting_increment_indicator.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.pearl_bbo_posting_increment_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.pearl_bbo_posting_increment_indicator.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.pearl_bbo_posting_increment_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.pearl_bbo_posting_increment_indicator, range, value, display)
@@ -1215,6 +1299,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.product_id = {}
 -- Size: Product Id
 miax_pearloptions_liquidityfeed_mach_v1_2_a.product_id.size = 4
 
+-- Parse: Product Id
+miax_pearloptions_liquidityfeed_mach_v1_2_a.product_id.parse = TvbRange.le_uint
+
 -- Display: Product Id
 miax_pearloptions_liquidityfeed_mach_v1_2_a.product_id.display = function(value)
   return "Product Id: "..value
@@ -1224,7 +1311,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.product_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.product_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.product_id.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.product_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.product_id, range, value, display)
@@ -1237,6 +1324,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.refresh_message_type = {}
 
 -- Size: Refresh Message Type
 miax_pearloptions_liquidityfeed_mach_v1_2_a.refresh_message_type.size = 1
+
+-- Parse: Refresh Message Type
+miax_pearloptions_liquidityfeed_mach_v1_2_a.refresh_message_type.parse = TvbRange.string
 
 -- Display: Refresh Message Type
 miax_pearloptions_liquidityfeed_mach_v1_2_a.refresh_message_type.labels = {
@@ -1254,7 +1344,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.refresh_message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.refresh_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.refresh_message_type.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.refresh_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.refresh_message_type, range, value, display)
@@ -1268,6 +1358,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.remaining_volume_open = {}
 -- Size: Remaining Volume Open
 miax_pearloptions_liquidityfeed_mach_v1_2_a.remaining_volume_open.size = 4
 
+-- Parse: Remaining Volume Open
+miax_pearloptions_liquidityfeed_mach_v1_2_a.remaining_volume_open.parse = TvbRange.le_uint
+
 -- Display: Remaining Volume Open
 miax_pearloptions_liquidityfeed_mach_v1_2_a.remaining_volume_open.display = function(value)
   return "Remaining Volume Open: "..value
@@ -1277,7 +1370,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.remaining_volume_open.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.remaining_volume_open.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.remaining_volume_open.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.remaining_volume_open.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.remaining_volume_open, range, value, display)
@@ -1291,6 +1384,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.requested_sequence_number = {}
 -- Size: Requested Sequence Number
 miax_pearloptions_liquidityfeed_mach_v1_2_a.requested_sequence_number.size = 8
 
+-- Parse: Requested Sequence Number
+miax_pearloptions_liquidityfeed_mach_v1_2_a.requested_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Requested Sequence Number
 miax_pearloptions_liquidityfeed_mach_v1_2_a.requested_sequence_number.display = function(value)
   return "Requested Sequence Number: "..value
@@ -1300,7 +1396,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.requested_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.requested_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.requested_sequence_number.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.requested_sequence_number, range, value, display)
@@ -1314,6 +1410,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.requested_trading_session_id = {}
 -- Size: Requested Trading Session Id
 miax_pearloptions_liquidityfeed_mach_v1_2_a.requested_trading_session_id.size = 1
 
+-- Parse: Requested Trading Session Id
+miax_pearloptions_liquidityfeed_mach_v1_2_a.requested_trading_session_id.parse = TvbRange.uint
+
 -- Display: Requested Trading Session Id
 miax_pearloptions_liquidityfeed_mach_v1_2_a.requested_trading_session_id.display = function(value)
   return "Requested Trading Session Id: "..value
@@ -1323,7 +1422,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.requested_trading_session_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.requested_trading_session_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.requested_trading_session_id.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.requested_trading_session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.requested_trading_session_id, range, value, display)
@@ -1337,6 +1436,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.reserved_12 = {}
 -- Size: Reserved 12
 miax_pearloptions_liquidityfeed_mach_v1_2_a.reserved_12.size = 12
 
+-- Parse: Reserved 12
+miax_pearloptions_liquidityfeed_mach_v1_2_a.reserved_12.parse = TvbRange.bytes
+
 -- Display: Reserved 12
 miax_pearloptions_liquidityfeed_mach_v1_2_a.reserved_12.display = function(value)
   return "Reserved 12: "..value
@@ -1346,7 +1448,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.reserved_12.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.reserved_12.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.reserved_12.parse(range):tohex(false, " ")
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.reserved_12.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.reserved_12, range, range:raw(), display)
@@ -1360,6 +1462,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.reserved_8 = {}
 -- Size: Reserved 8
 miax_pearloptions_liquidityfeed_mach_v1_2_a.reserved_8.size = 8
 
+-- Parse: Reserved 8
+miax_pearloptions_liquidityfeed_mach_v1_2_a.reserved_8.parse = TvbRange.bytes
+
 -- Display: Reserved 8
 miax_pearloptions_liquidityfeed_mach_v1_2_a.reserved_8.display = function(value)
   return "Reserved 8: "..value
@@ -1369,7 +1474,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.reserved_8.parse(range):tohex(false, " ")
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.reserved_8, range, range:raw(), display)
@@ -1382,6 +1487,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.restricted_option = {}
 
 -- Size: Restricted Option
 miax_pearloptions_liquidityfeed_mach_v1_2_a.restricted_option.size = 1
+
+-- Parse: Restricted Option
+miax_pearloptions_liquidityfeed_mach_v1_2_a.restricted_option.parse = TvbRange.string
 
 -- Display: Restricted Option
 miax_pearloptions_liquidityfeed_mach_v1_2_a.restricted_option.labels = {
@@ -1397,7 +1505,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.restricted_option.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.restricted_option.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.restricted_option.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.restricted_option.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.restricted_option, range, value, display)
@@ -1410,6 +1518,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.seconds = {}
 
 -- Size: Seconds
 miax_pearloptions_liquidityfeed_mach_v1_2_a.seconds.size = 4
+
+-- Parse: Seconds
+miax_pearloptions_liquidityfeed_mach_v1_2_a.seconds.parse = TvbRange.le_uint
 
 -- Store: Seconds
 miax_pearloptions_liquidityfeed_mach_v1_2_a.seconds.current = nil
@@ -1427,7 +1538,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.seconds.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.seconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.seconds.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.seconds
@@ -1469,6 +1580,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.sequence_number = {}
 -- Size: Sequence Number
 miax_pearloptions_liquidityfeed_mach_v1_2_a.sequence_number.size = 8
 
+-- Parse: Sequence Number
+miax_pearloptions_liquidityfeed_mach_v1_2_a.sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Sequence Number
 miax_pearloptions_liquidityfeed_mach_v1_2_a.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1478,7 +1592,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.sequence_number.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.sequence_number, range, value, display)
@@ -1492,6 +1606,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.sequenced_message_type = {}
 -- Size: Sequenced Message Type
 miax_pearloptions_liquidityfeed_mach_v1_2_a.sequenced_message_type.size = 1
 
+-- Parse: Sequenced Message Type
+miax_pearloptions_liquidityfeed_mach_v1_2_a.sequenced_message_type.parse = TvbRange.string
+
 -- Display: Sequenced Message Type
 miax_pearloptions_liquidityfeed_mach_v1_2_a.sequenced_message_type.display = function(value)
   return "Sequenced Message Type: "..value
@@ -1501,7 +1618,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.sequenced_message_type.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.sequenced_message_type, range, value, display)
@@ -1515,6 +1632,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.sesm_packet_length = {}
 -- Size: Sesm Packet Length
 miax_pearloptions_liquidityfeed_mach_v1_2_a.sesm_packet_length.size = 2
 
+-- Parse: Sesm Packet Length
+miax_pearloptions_liquidityfeed_mach_v1_2_a.sesm_packet_length.parse = TvbRange.le_uint
+
 -- Display: Sesm Packet Length
 miax_pearloptions_liquidityfeed_mach_v1_2_a.sesm_packet_length.display = function(value)
   return "Sesm Packet Length: "..value
@@ -1524,7 +1644,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.sesm_packet_length.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.sesm_packet_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.sesm_packet_length.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.sesm_packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.sesm_packet_length, range, value, display)
@@ -1537,6 +1657,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.sesm_packet_type = {}
 
 -- Size: Sesm Packet Type
 miax_pearloptions_liquidityfeed_mach_v1_2_a.sesm_packet_type.size = 1
+
+-- Parse: Sesm Packet Type
+miax_pearloptions_liquidityfeed_mach_v1_2_a.sesm_packet_type.parse = TvbRange.string
 
 -- Display: Sesm Packet Type
 miax_pearloptions_liquidityfeed_mach_v1_2_a.sesm_packet_type.labels = {
@@ -1562,7 +1685,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.sesm_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.sesm_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.sesm_packet_type.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.sesm_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.sesm_packet_type, range, value, display)
@@ -1599,6 +1722,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.session_id = {}
 -- Size: Session Id
 miax_pearloptions_liquidityfeed_mach_v1_2_a.session_id.size = 4
 
+-- Parse: Session Id
+miax_pearloptions_liquidityfeed_mach_v1_2_a.session_id.parse = TvbRange.le_uint
+
 -- Display: Session Id
 miax_pearloptions_liquidityfeed_mach_v1_2_a.session_id.display = function(value)
   return "Session Id: "..value
@@ -1608,7 +1734,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.session_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.session_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.session_id.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.session_id, range, value, display)
@@ -1622,6 +1748,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.session_number = {}
 -- Size: Session Number
 miax_pearloptions_liquidityfeed_mach_v1_2_a.session_number.size = 1
 
+-- Parse: Session Number
+miax_pearloptions_liquidityfeed_mach_v1_2_a.session_number.parse = TvbRange.uint
+
 -- Display: Session Number
 miax_pearloptions_liquidityfeed_mach_v1_2_a.session_number.display = function(value)
   return "Session Number: "..value
@@ -1631,7 +1760,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.session_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.session_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.session_number.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.session_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.session_number, range, value, display)
@@ -1645,6 +1774,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.start_sequence_number = {}
 -- Size: Start Sequence Number
 miax_pearloptions_liquidityfeed_mach_v1_2_a.start_sequence_number.size = 8
 
+-- Parse: Start Sequence Number
+miax_pearloptions_liquidityfeed_mach_v1_2_a.start_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Start Sequence Number
 miax_pearloptions_liquidityfeed_mach_v1_2_a.start_sequence_number.display = function(value)
   return "Start Sequence Number: "..value
@@ -1654,7 +1786,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.start_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.start_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.start_sequence_number.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.start_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.start_sequence_number, range, value, display)
@@ -1667,6 +1799,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.strike_price = {}
 
 -- Size: Strike Price
 miax_pearloptions_liquidityfeed_mach_v1_2_a.strike_price.size = 4
+
+-- Parse: Strike Price
+miax_pearloptions_liquidityfeed_mach_v1_2_a.strike_price.parse = TvbRange.le_uint
 
 -- Display: Strike Price
 miax_pearloptions_liquidityfeed_mach_v1_2_a.strike_price.display = function(value)
@@ -1682,7 +1817,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = miax_pearloptions_liquidityfeed_mach_v1_2_a.strike_price.parse(range)
   local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.strike_price.translate(raw)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.strike_price.display(value, buffer, offset, packet, parent)
 
@@ -1696,6 +1831,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.system_status = {}
 
 -- Size: System Status
 miax_pearloptions_liquidityfeed_mach_v1_2_a.system_status.size = 1
+
+-- Parse: System Status
+miax_pearloptions_liquidityfeed_mach_v1_2_a.system_status.parse = TvbRange.string
 
 -- Display: System Status
 miax_pearloptions_liquidityfeed_mach_v1_2_a.system_status.labels = {
@@ -1713,7 +1851,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.system_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.system_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.system_status.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.system_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.system_status, range, value, display)
@@ -1746,6 +1884,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.time_in_force_tif = {}
 -- Size: Time In Force Tif
 miax_pearloptions_liquidityfeed_mach_v1_2_a.time_in_force_tif.size = 1
 
+-- Parse: Time In Force Tif
+miax_pearloptions_liquidityfeed_mach_v1_2_a.time_in_force_tif.parse = TvbRange.string
+
 -- Display: Time In Force Tif
 miax_pearloptions_liquidityfeed_mach_v1_2_a.time_in_force_tif.labels = {
   ["G"] = "Time In Force Tif: Gtc (G)",
@@ -1760,7 +1901,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.time_in_force_tif.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.time_in_force_tif.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.time_in_force_tif.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.time_in_force_tif.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.time_in_force_tif, range, value, display)
@@ -1774,6 +1915,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.trading_session_id = {}
 -- Size: Trading Session Id
 miax_pearloptions_liquidityfeed_mach_v1_2_a.trading_session_id.size = 1
 
+-- Parse: Trading Session Id
+miax_pearloptions_liquidityfeed_mach_v1_2_a.trading_session_id.parse = TvbRange.uint
+
 -- Display: Trading Session Id
 miax_pearloptions_liquidityfeed_mach_v1_2_a.trading_session_id.display = function(value)
   return "Trading Session Id: "..value
@@ -1783,7 +1927,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.trading_session_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.trading_session_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.trading_session_id.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.trading_session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.trading_session_id, range, value, display)
@@ -1796,6 +1940,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.trading_status = {}
 
 -- Size: Trading Status
 miax_pearloptions_liquidityfeed_mach_v1_2_a.trading_status.size = 1
+
+-- Parse: Trading Status
+miax_pearloptions_liquidityfeed_mach_v1_2_a.trading_status.parse = TvbRange.string
 
 -- Display: Trading Status
 miax_pearloptions_liquidityfeed_mach_v1_2_a.trading_status.labels = {
@@ -1813,7 +1960,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.trading_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.trading_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.trading_status.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.trading_status, range, value, display)
@@ -1850,6 +1997,9 @@ miax_pearloptions_liquidityfeed_mach_v1_2_a.unsequenced_message_type = {}
 -- Size: Unsequenced Message Type
 miax_pearloptions_liquidityfeed_mach_v1_2_a.unsequenced_message_type.size = 1
 
+-- Parse: Unsequenced Message Type
+miax_pearloptions_liquidityfeed_mach_v1_2_a.unsequenced_message_type.parse = TvbRange.string
+
 -- Display: Unsequenced Message Type
 miax_pearloptions_liquidityfeed_mach_v1_2_a.unsequenced_message_type.labels = {
   ["R"] = "Unsequenced Message Type: Refresh Request Message (R)",
@@ -1865,7 +2015,7 @@ end
 miax_pearloptions_liquidityfeed_mach_v1_2_a.unsequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_liquidityfeed_mach_v1_2_a.unsequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_liquidityfeed_mach_v1_2_a.unsequenced_message_type.parse(range)
   local display = miax_pearloptions_liquidityfeed_mach_v1_2_a.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_liquidityfeed_mach_v1_2_a.fields.unsequenced_message_type, range, value, display)

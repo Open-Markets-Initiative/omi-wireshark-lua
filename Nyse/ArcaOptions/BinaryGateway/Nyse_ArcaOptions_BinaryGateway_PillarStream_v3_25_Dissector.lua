@@ -285,7 +285,7 @@ omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.quote_ack_with_id_g
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.experts.msg_length_too_small = ProtoExpert.new("omi.nyse.arcaoptions.binarygateway.pillarstream.v3.25.msglengthtoosmall", "Msg Length too small to reach the end of its Msg Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.experts.msg_length_too_small = ProtoExpert.new("nyse.arcaoptions.binarygateway.pillarstream.v3.25.msglengthtoosmall", "Msg Length too small to reach the end of its Msg Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Nyse ArcaOptions BinaryGateway PillarStream 3.25 Formatting
@@ -394,6 +394,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.access = {}
 -- Size: Access
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.access.size = 1
 
+-- Parse: Access
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.access.parse = TvbRange.uint
+
 -- Display: Access
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.access.display = function(value)
   return "Access: "..value
@@ -403,7 +406,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.access.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.access.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.access.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.access.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.access, range, value, display)
@@ -416,6 +419,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.ack_status = {}
 
 -- Size: Ack Status
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.ack_status.size = 1
+
+-- Parse: Ack Status
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.ack_status.parse = TvbRange.uint
 
 -- Display: Ack Status
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.ack_status.labels = {
@@ -432,7 +438,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.ack_status.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.ack_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.ack_status.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.ack_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.ack_status, range, value, display)
@@ -445,6 +451,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.ack_type = {}
 
 -- Size: Ack Type
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.ack_type.size = 1
+
+-- Parse: Ack Type
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.ack_type.parse = TvbRange.uint
 
 -- Display: Ack Type
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.ack_type.labels = {
@@ -471,7 +480,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.ack_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.ack_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.ack_type.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.ack_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.ack_type, range, value, display)
@@ -485,6 +494,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.allocation_pct = {}
 -- Size: Allocation Pct
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.allocation_pct.size = 1
 
+-- Parse: Allocation Pct
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.allocation_pct.parse = TvbRange.uint
+
 -- Display: Allocation Pct
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.allocation_pct.display = function(value)
   return "Allocation Pct: "..value
@@ -494,7 +506,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.allocation_pct.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.allocation_pct.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.allocation_pct.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.allocation_pct.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.allocation_pct, range, value, display)
@@ -507,6 +519,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.appointment_status = {}
 
 -- Size: Appointment Status
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.appointment_status.size = 1
+
+-- Parse: Appointment Status
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.appointment_status.parse = TvbRange.uint
 
 -- Display: Appointment Status
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.appointment_status.labels = {
@@ -522,7 +537,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.appointment_status.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.appointment_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.appointment_status.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.appointment_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.appointment_status, range, value, display)
@@ -536,6 +551,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.auction_id = {}
 -- Size: Auction Id
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.auction_id.size = 8
 
+-- Parse: Auction Id
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.auction_id.parse = TvbRange.le_uint64
+
 -- Display: Auction Id
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.auction_id.display = function(value)
   return "Auction Id: "..value
@@ -545,7 +563,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.auction_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.auction_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.auction_id.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.auction_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.auction_id, range, value, display)
@@ -558,6 +576,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.blocked_by_breach_indicator = 
 
 -- Size: Blocked By Breach Indicator
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.blocked_by_breach_indicator.size = 1
+
+-- Parse: Blocked By Breach Indicator
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.blocked_by_breach_indicator.parse = TvbRange.uint
 
 -- Display: Blocked By Breach Indicator
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.blocked_by_breach_indicator.labels = {
@@ -575,7 +596,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.blocked_by_breach_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.blocked_by_breach_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.blocked_by_breach_indicator.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.blocked_by_breach_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.blocked_by_breach_indicator, range, value, display)
@@ -588,6 +609,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.blocked_by_kill_switch_indicat
 
 -- Size: Blocked By Kill Switch Indicator
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.blocked_by_kill_switch_indicator.size = 1
+
+-- Parse: Blocked By Kill Switch Indicator
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.blocked_by_kill_switch_indicator.parse = TvbRange.uint
 
 -- Display: Blocked By Kill Switch Indicator
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.blocked_by_kill_switch_indicator.labels = {
@@ -603,7 +627,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.blocked_by_kill_switch_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.blocked_by_kill_switch_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.blocked_by_kill_switch_indicator.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.blocked_by_kill_switch_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.blocked_by_kill_switch_indicator, range, value, display)
@@ -616,6 +640,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.bold_designation = {}
 
 -- Size: Bold Designation
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.bold_designation.size = 1
+
+-- Parse: Bold Designation
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.bold_designation.parse = TvbRange.uint
 
 -- Display: Bold Designation
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.bold_designation.labels = {
@@ -630,7 +657,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.bold_designation.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.bold_designation.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.bold_designation.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.bold_designation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.bold_designation, range, value, display)
@@ -643,6 +670,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.breach_action_request = {}
 
 -- Size: Breach Action Request
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.breach_action_request.size = 1
+
+-- Parse: Breach Action Request
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.breach_action_request.parse = TvbRange.uint
 
 -- Display: Breach Action Request
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.breach_action_request.labels = {
@@ -660,7 +690,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.breach_action_request.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.breach_action_request.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.breach_action_request.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.breach_action_request.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.breach_action_request, range, value, display)
@@ -673,6 +703,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.breach_action_response = {}
 
 -- Size: Breach Action Response
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.breach_action_response.size = 1
+
+-- Parse: Breach Action Response
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.breach_action_response.parse = TvbRange.uint
 
 -- Display: Breach Action Response
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.breach_action_response.labels = {
@@ -690,7 +723,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.breach_action_response.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.breach_action_response.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.breach_action_response.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.breach_action_response.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.breach_action_response, range, value, display)
@@ -703,6 +736,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.bulk_action = {}
 
 -- Size: Bulk Action
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.bulk_action.size = 1
+
+-- Parse: Bulk Action
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.bulk_action.parse = TvbRange.uint
 
 -- Display: Bulk Action
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.bulk_action.labels = {
@@ -722,7 +758,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.bulk_action.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.bulk_action.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.bulk_action.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.bulk_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.bulk_action, range, value, display)
@@ -735,6 +771,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.bust_correct_indicator = {}
 
 -- Size: Bust Correct Indicator
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.bust_correct_indicator.size = 1
+
+-- Parse: Bust Correct Indicator
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.bust_correct_indicator.parse = TvbRange.uint
 
 -- Display: Bust Correct Indicator
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.bust_correct_indicator.labels = {
@@ -750,7 +789,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.bust_correct_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.bust_correct_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.bust_correct_indicator.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.bust_correct_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.bust_correct_indicator, range, value, display)
@@ -763,6 +802,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.cancel_on_disconnect = {}
 
 -- Size: Cancel On Disconnect
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.cancel_on_disconnect.size = 1
+
+-- Parse: Cancel On Disconnect
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.cancel_on_disconnect.parse = TvbRange.uint
 
 -- Display: Cancel On Disconnect
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.cancel_on_disconnect.labels = {
@@ -778,7 +820,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.cancel_on_disconnect.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.cancel_on_disconnect.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.cancel_on_disconnect.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.cancel_on_disconnect.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.cancel_on_disconnect, range, value, display)
@@ -791,6 +833,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.cancel_scope = {}
 
 -- Size: Cancel Scope
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.cancel_scope.size = 1
+
+-- Parse: Cancel Scope
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.cancel_scope.parse = TvbRange.uint
 
 -- Display: Cancel Scope
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.cancel_scope.labels = {
@@ -807,7 +852,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.cancel_scope.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.cancel_scope.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.cancel_scope.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.cancel_scope.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.cancel_scope, range, value, display)
@@ -821,6 +866,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.channel_id = {}
 -- Size: Channel Id
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.channel_id.size = 1
 
+-- Parse: Channel Id
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.channel_id.parse = TvbRange.uint
+
 -- Display: Channel Id
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.channel_id.display = function(value)
   return "Channel Id: "..value
@@ -830,7 +878,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.channel_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.channel_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.channel_id.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.channel_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.channel_id, range, value, display)
@@ -844,6 +892,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.cl_ord_id = {}
 -- Size: Cl Ord Id
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.cl_ord_id.size = 8
 
+-- Parse: Cl Ord Id
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.cl_ord_id.parse = TvbRange.le_uint64
+
 -- Display: Cl Ord Id
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.cl_ord_id.display = function(value)
   return "Cl Ord Id: "..value
@@ -853,7 +904,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.cl_ord_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.cl_ord_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.cl_ord_id.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.cl_ord_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.cl_ord_id, range, value, display)
@@ -1140,6 +1191,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.closing_only_indicator = {}
 -- Size: Closing Only Indicator
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.closing_only_indicator.size = 1
 
+-- Parse: Closing Only Indicator
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.closing_only_indicator.parse = TvbRange.uint
+
 -- Display: Closing Only Indicator
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.closing_only_indicator.labels = {
   [0] = "Closing Only Indicator: Standard Series (0)",
@@ -1154,7 +1208,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.closing_only_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.closing_only_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.closing_only_indicator.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.closing_only_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.closing_only_indicator, range, value, display)
@@ -1246,6 +1300,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.contra_covered_or_uncovered = 
 -- Size: Contra Covered Or Uncovered
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.contra_covered_or_uncovered.size = 1
 
+-- Parse: Contra Covered Or Uncovered
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.contra_covered_or_uncovered.parse = TvbRange.uint
+
 -- Display: Contra Covered Or Uncovered
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.contra_covered_or_uncovered.labels = {
   [0] = "Contra Covered Or Uncovered: Not Applicable (0)",
@@ -1261,7 +1318,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.contra_covered_or_uncovered.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.contra_covered_or_uncovered.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.contra_covered_or_uncovered.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.contra_covered_or_uncovered.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.contra_covered_or_uncovered, range, value, display)
@@ -1274,6 +1331,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.contra_cross_type = {}
 
 -- Size: Contra Cross Type
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.contra_cross_type.size = 2
+
+-- Parse: Contra Cross Type
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.contra_cross_type.parse = TvbRange.le_uint
 
 -- Display: Contra Cross Type
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.contra_cross_type.labels = {
@@ -1290,7 +1350,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.contra_cross_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.contra_cross_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.contra_cross_type.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.contra_cross_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.contra_cross_type, range, value, display)
@@ -1303,6 +1363,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.contra_customer_or_firm = {}
 
 -- Size: Contra Customer Or Firm
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.contra_customer_or_firm.size = 1
+
+-- Parse: Contra Customer Or Firm
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.contra_customer_or_firm.parse = TvbRange.uint
 
 -- Display: Contra Customer Or Firm
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.contra_customer_or_firm.labels = {
@@ -1323,7 +1386,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.contra_customer_or_firm.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.contra_customer_or_firm.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.contra_customer_or_firm.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.contra_customer_or_firm.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.contra_customer_or_firm, range, value, display)
@@ -1415,6 +1478,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.contra_open_close = {}
 -- Size: Contra Open Close
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.contra_open_close.size = 1
 
+-- Parse: Contra Open Close
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.contra_open_close.parse = TvbRange.uint
+
 -- Display: Contra Open Close
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.contra_open_close.labels = {
   [0] = "Contra Open Close: Not Applicable (0)",
@@ -1430,7 +1496,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.contra_open_close.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.contra_open_close.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.contra_open_close.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.contra_open_close.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.contra_open_close, range, value, display)
@@ -1444,6 +1510,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.contract_multiplier = {}
 -- Size: Contract Multiplier
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.contract_multiplier.size = 4
 
+-- Parse: Contract Multiplier
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.contract_multiplier.parse = TvbRange.le_uint
+
 -- Display: Contract Multiplier
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.contract_multiplier.display = function(value)
   return "Contract Multiplier: "..value
@@ -1453,7 +1522,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.contract_multiplier.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.contract_multiplier.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.contract_multiplier.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.contract_multiplier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.contract_multiplier, range, value, display)
@@ -1467,6 +1536,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.count_calculation = {}
 -- Size: Count Calculation
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.count_calculation.size = 4
 
+-- Parse: Count Calculation
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.count_calculation.parse = TvbRange.le_uint
+
 -- Display: Count Calculation
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.count_calculation.display = function(value)
   return "Count Calculation: "..value
@@ -1476,7 +1548,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.count_calculation.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.count_calculation.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.count_calculation.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.count_calculation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.count_calculation, range, value, display)
@@ -1490,6 +1562,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.count_limit = {}
 -- Size: Count Limit
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.count_limit.size = 4
 
+-- Parse: Count Limit
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.count_limit.parse = TvbRange.le_int
+
 -- Display: Count Limit
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.count_limit.display = function(value)
   return "Count Limit: "..value
@@ -1499,7 +1574,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.count_limit.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.count_limit.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.count_limit.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.count_limit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.count_limit, range, value, display)
@@ -1512,6 +1587,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.covered_or_uncovered = {}
 
 -- Size: Covered Or Uncovered
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.covered_or_uncovered.size = 1
+
+-- Parse: Covered Or Uncovered
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.covered_or_uncovered.parse = TvbRange.uint
 
 -- Display: Covered Or Uncovered
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.covered_or_uncovered.labels = {
@@ -1528,7 +1606,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.covered_or_uncovered.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.covered_or_uncovered.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.covered_or_uncovered.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.covered_or_uncovered.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.covered_or_uncovered, range, value, display)
@@ -1542,6 +1620,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.cross_id = {}
 -- Size: Cross Id
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.cross_id.size = 8
 
+-- Parse: Cross Id
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.cross_id.parse = TvbRange.le_uint64
+
 -- Display: Cross Id
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.cross_id.display = function(value)
   return "Cross Id: "..value
@@ -1551,7 +1632,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.cross_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.cross_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.cross_id.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.cross_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.cross_id, range, value, display)
@@ -1565,6 +1646,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.cum_qty = {}
 -- Size: Cum Qty
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.cum_qty.size = 4
 
+-- Parse: Cum Qty
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.cum_qty.parse = TvbRange.le_uint
+
 -- Display: Cum Qty
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.cum_qty.display = function(value)
   return "Cum Qty: "..value
@@ -1574,7 +1658,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.cum_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.cum_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.cum_qty.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.cum_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.cum_qty, range, value, display)
@@ -1588,6 +1672,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.deal_id = {}
 -- Size: Deal Id
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.deal_id.size = 8
 
+-- Parse: Deal Id
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.deal_id.parse = TvbRange.le_uint64
+
 -- Display: Deal Id
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.deal_id.display = function(value)
   return "Deal Id: "..value
@@ -1597,7 +1684,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.deal_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.deal_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.deal_id.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.deal_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.deal_id, range, value, display)
@@ -1650,6 +1737,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.end_seq = {}
 -- Size: End Seq
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.end_seq.size = 8
 
+-- Parse: End Seq
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.end_seq.parse = TvbRange.le_uint64
+
 -- Display: End Seq
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.end_seq.display = function(value)
   return "End Seq: "..value
@@ -1659,7 +1749,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.end_seq.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.end_seq.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.end_seq.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.end_seq.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.end_seq, range, value, display)
@@ -1673,6 +1763,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.group_id = {}
 -- Size: Group Id
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.group_id.size = 4
 
+-- Parse: Group Id
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.group_id.parse = TvbRange.le_uint
+
 -- Display: Group Id
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.group_id.display = function(value)
   return "Group Id: "..value
@@ -1682,7 +1775,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.group_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.group_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.group_id.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.group_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.group_id, range, value, display)
@@ -1695,6 +1788,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.ioc_attribution = {}
 
 -- Size: Ioc Attribution
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.ioc_attribution.size = 1
+
+-- Parse: Ioc Attribution
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.ioc_attribution.parse = TvbRange.uint
 
 -- Display: Ioc Attribution
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.ioc_attribution.labels = {
@@ -1711,7 +1807,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.ioc_attribution.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.ioc_attribution.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.ioc_attribution.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.ioc_attribution.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.ioc_attribution, range, value, display)
@@ -1724,6 +1820,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.last_px = {}
 
 -- Size: Last Px
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.last_px.size = 8
+
+-- Parse: Last Px
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.last_px.parse = TvbRange.le_int64
 
 -- Display: Last Px
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.last_px.display = function(value)
@@ -1739,7 +1838,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.last_px.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.last_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = nyse_arcaoptions_binarygateway_pillarstream_v3_25.last_px.parse(range)
   local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.last_px.translate(raw)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.last_px.display(value, buffer, offset, packet, parent)
 
@@ -1754,6 +1853,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.last_qty = {}
 -- Size: Last Qty
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.last_qty.size = 4
 
+-- Parse: Last Qty
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.last_qty.parse = TvbRange.le_uint
+
 -- Display: Last Qty
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.last_qty.display = function(value)
   return "Last Qty: "..value
@@ -1763,7 +1865,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.last_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.last_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.last_qty.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.last_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.last_qty, range, value, display)
@@ -1777,6 +1879,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.leaves_qty = {}
 -- Size: Leaves Qty
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.leaves_qty.size = 4
 
+-- Parse: Leaves Qty
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.leaves_qty.parse = TvbRange.le_uint
+
 -- Display: Leaves Qty
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.leaves_qty.display = function(value)
   return "Leaves Qty: "..value
@@ -1786,7 +1891,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.leaves_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.leaves_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.leaves_qty.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.leaves_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.leaves_qty, range, value, display)
@@ -1799,6 +1904,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.leg_open_close = {}
 
 -- Size: Leg Open Close
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.leg_open_close.size = 8
+
+-- Parse: Leg Open Close
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.leg_open_close.parse = TvbRange.le_uint64
 
 -- Display: Leg Open Close
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.leg_open_close.labels = {
@@ -1814,7 +1922,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.leg_open_close.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.leg_open_close.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.leg_open_close.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.leg_open_close.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.leg_open_close, range, value, display)
@@ -1828,6 +1936,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.leg_ratio_qty = {}
 -- Size: Leg Ratio Qty
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.leg_ratio_qty.size = 2
 
+-- Parse: Leg Ratio Qty
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.leg_ratio_qty.parse = TvbRange.le_uint
+
 -- Display: Leg Ratio Qty
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.leg_ratio_qty.display = function(value)
   return "Leg Ratio Qty: "..value
@@ -1837,7 +1948,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.leg_ratio_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.leg_ratio_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.leg_ratio_qty.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.leg_ratio_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.leg_ratio_qty, range, value, display)
@@ -1850,6 +1961,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.leg_side = {}
 
 -- Size: Leg Side
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.leg_side.size = 1
+
+-- Parse: Leg Side
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.leg_side.parse = TvbRange.uint
 
 -- Display: Leg Side
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.leg_side.labels = {
@@ -1865,7 +1979,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.leg_side.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.leg_side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.leg_side.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.leg_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.leg_side, range, value, display)
@@ -1879,6 +1993,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.leg_symbol_id = {}
 -- Size: Leg Symbol Id
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.leg_symbol_id.size = 4
 
+-- Parse: Leg Symbol Id
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.leg_symbol_id.parse = TvbRange.le_uint
+
 -- Display: Leg Symbol Id
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.leg_symbol_id.display = function(value)
   return "Leg Symbol Id: "..value
@@ -1888,7 +2005,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.leg_symbol_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.leg_symbol_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.leg_symbol_id.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.leg_symbol_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.leg_symbol_id, range, value, display)
@@ -1902,6 +2019,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.legal_width_multiplier = {}
 -- Size: Legal Width Multiplier
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.legal_width_multiplier.size = 1
 
+-- Parse: Legal Width Multiplier
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.legal_width_multiplier.parse = TvbRange.uint
+
 -- Display: Legal Width Multiplier
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.legal_width_multiplier.display = function(value)
   return "Legal Width Multiplier: "..value
@@ -1911,7 +2031,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.legal_width_multiplier.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.legal_width_multiplier.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.legal_width_multiplier.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.legal_width_multiplier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.legal_width_multiplier, range, value, display)
@@ -2003,6 +2123,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.locate_reqd = {}
 -- Size: Locate Reqd
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.locate_reqd.size = 1
 
+-- Parse: Locate Reqd
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.locate_reqd.parse = TvbRange.uint
+
 -- Display: Locate Reqd
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.locate_reqd.labels = {
   [0] = "Locate Reqd: No Locate Reqd (0)",
@@ -2016,7 +2139,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.locate_reqd.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.locate_reqd.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.locate_reqd.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.locate_reqd.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.locate_reqd, range, value, display)
@@ -2029,6 +2152,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.luldmpv = {}
 
 -- Size: Luldmpv
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.luldmpv.size = 8
+
+-- Parse: Luldmpv
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.luldmpv.parse = TvbRange.le_uint64
 
 -- Display: Luldmpv
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.luldmpv.display = function(value)
@@ -2044,7 +2170,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.luldmpv.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.luldmpv.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = nyse_arcaoptions_binarygateway_pillarstream_v3_25.luldmpv.parse(range)
   local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.luldmpv.translate(raw)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.luldmpv.display(value, buffer, offset, packet, parent)
 
@@ -2136,6 +2262,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.max_floor = {}
 -- Size: Max Floor
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.max_floor.size = 4
 
+-- Parse: Max Floor
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.max_floor.parse = TvbRange.le_uint
+
 -- Display: Max Floor
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.max_floor.display = function(value)
   return "Max Floor: "..value
@@ -2145,7 +2274,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.max_floor.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.max_floor.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.max_floor.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.max_floor.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.max_floor, range, value, display)
@@ -2158,6 +2287,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.max_order_price = {}
 
 -- Size: Max Order Price
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.max_order_price.size = 8
+
+-- Parse: Max Order Price
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.max_order_price.parse = TvbRange.le_int64
 
 -- Display: Max Order Price
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.max_order_price.display = function(value)
@@ -2173,7 +2305,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.max_order_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.max_order_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = nyse_arcaoptions_binarygateway_pillarstream_v3_25.max_order_price.parse(range)
   local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.max_order_price.translate(raw)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.max_order_price.display(value, buffer, offset, packet, parent)
 
@@ -2188,6 +2320,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.max_order_quantity = {}
 -- Size: Max Order Quantity
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.max_order_quantity.size = 4
 
+-- Parse: Max Order Quantity
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.max_order_quantity.parse = TvbRange.le_uint
+
 -- Display: Max Order Quantity
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.max_order_quantity.display = function(value)
   return "Max Order Quantity: "..value
@@ -2197,7 +2332,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.max_order_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.max_order_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.max_order_quantity.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.max_order_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.max_order_quantity, range, value, display)
@@ -2238,6 +2373,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.min_qty = {}
 -- Size: Min Qty
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.min_qty.size = 4
 
+-- Parse: Min Qty
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.min_qty.parse = TvbRange.le_uint
+
 -- Display: Min Qty
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.min_qty.display = function(value)
   return "Min Qty: "..value
@@ -2247,7 +2385,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.min_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.min_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.min_qty.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.min_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.min_qty, range, value, display)
@@ -2261,11 +2399,14 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.mm_sent_time = {}
 -- Size: Mm Sent Time
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.mm_sent_time.size = 8
 
+-- Parse: Mm Sent Time
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.mm_sent_time.parse = TvbRange.le_uint64
+
 -- Dissect: Mm Sent Time
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.mm_sent_time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.mm_sent_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.mm_sent_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.mm_sent_time
@@ -2284,6 +2425,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.mm_type = {}
 -- Size: Mm Type
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.mm_type.size = 1
 
+-- Parse: Mm Type
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.mm_type.parse = TvbRange.uint
+
 -- Display: Mm Type
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.mm_type.labels = {
   [1] = "Mm Type: Nyse Arca Options Lead Market Maker (1)",
@@ -2298,7 +2442,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.mm_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.mm_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.mm_type.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.mm_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.mm_type, range, value, display)
@@ -2312,6 +2456,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.mode = {}
 -- Size: Mode
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.mode.size = 1
 
+-- Parse: Mode
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.mode.parse = TvbRange.uint
+
 -- Display: Mode
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.mode.display = function(value)
   return "Mode: "..value
@@ -2321,7 +2468,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.mode.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.mode.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.mode.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.mode.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.mode, range, value, display)
@@ -2413,6 +2560,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.mpid_status = {}
 -- Size: Mpid Status
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.mpid_status.size = 1
 
+-- Parse: Mpid Status
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.mpid_status.parse = TvbRange.uint
+
 -- Display: Mpid Status
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.mpid_status.labels = {
   [1] = "Mpid Status: Active (1)",
@@ -2428,7 +2578,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.mpid_status.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.mpid_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.mpid_status.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.mpid_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.mpid_status, range, value, display)
@@ -2442,6 +2592,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.mpv_class_id = {}
 -- Size: Mpv Class Id
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.mpv_class_id.size = 2
 
+-- Parse: Mpv Class Id
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.mpv_class_id.parse = TvbRange.le_uint
+
 -- Display: Mpv Class Id
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.mpv_class_id.display = function(value)
   return "Mpv Class Id: "..value
@@ -2451,7 +2604,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.mpv_class_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.mpv_class_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.mpv_class_id.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.mpv_class_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.mpv_class_id, range, value, display)
@@ -2527,6 +2680,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.msg_length = {}
 -- Size: Msg Length
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.msg_length.size = 2
 
+-- Parse: Msg Length
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.msg_length.parse = TvbRange.le_uint
+
 -- Display: Msg Length
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.msg_length.display = function(value)
   return "Msg Length: "..value
@@ -2536,7 +2692,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.msg_length.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.msg_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.msg_length.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.msg_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.msg_length, range, value, display)
@@ -2549,6 +2705,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.msg_type = {}
 
 -- Size: Msg Type
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.msg_type.size = 2
+
+-- Parse: Msg Type
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.msg_type.parse = TvbRange.le_uint
 
 -- Display: Msg Type
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.msg_type.display = function(value)
@@ -2587,7 +2746,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.msg_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.msg_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.msg_type.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.msg_type, range, value, display)
@@ -2600,6 +2759,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.multileg_reporting_type = {}
 
 -- Size: Multileg Reporting Type
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.multileg_reporting_type.size = 1
+
+-- Parse: Multileg Reporting Type
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.multileg_reporting_type.parse = TvbRange.uint
 
 -- Display: Multileg Reporting Type
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.multileg_reporting_type.labels = {
@@ -2616,7 +2778,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.multileg_reporting_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.multileg_reporting_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.multileg_reporting_type.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.multileg_reporting_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.multileg_reporting_type, range, value, display)
@@ -2630,6 +2792,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.next_seq = {}
 -- Size: Next Seq
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.next_seq.size = 8
 
+-- Parse: Next Seq
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.next_seq.parse = TvbRange.le_uint64
+
 -- Display: Next Seq
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.next_seq.display = function(value)
   return "Next Seq: "..value
@@ -2639,7 +2804,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.next_seq.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.next_seq.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.next_seq.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.next_seq.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.next_seq, range, value, display)
@@ -2699,6 +2864,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.open_close = {}
 -- Size: Open Close
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.open_close.size = 1
 
+-- Parse: Open Close
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.open_close.parse = TvbRange.uint
+
 -- Display: Open Close
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.open_close.labels = {
   [0] = "Open Close: Not Applicable (0)",
@@ -2714,7 +2882,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.open_close.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.open_close.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.open_close.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.open_close.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.open_close, range, value, display)
@@ -2845,6 +3013,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.order_entry_limit_price = {}
 -- Size: Order Entry Limit Price
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.order_entry_limit_price.size = 8
 
+-- Parse: Order Entry Limit Price
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.order_entry_limit_price.parse = TvbRange.le_uint64
+
 -- Display: Order Entry Limit Price
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.order_entry_limit_price.display = function(value)
   return "Order Entry Limit Price: "..value
@@ -2859,7 +3030,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.order_entry_limit_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.order_entry_limit_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = nyse_arcaoptions_binarygateway_pillarstream_v3_25.order_entry_limit_price.parse(range)
   local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.order_entry_limit_price.translate(raw)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.order_entry_limit_price.display(value, buffer, offset, packet, parent)
 
@@ -2874,6 +3045,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.order_id = {}
 -- Size: Order Id
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.order_id.size = 8
 
+-- Parse: Order Id
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.order_id.parse = TvbRange.le_uint64
+
 -- Display: Order Id
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.order_id.display = function(value)
   return "Order Id: "..value
@@ -2883,7 +3057,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.order_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.order_id.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.order_id, range, value, display)
@@ -2896,6 +3070,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.order_priority_update_ack_subs
 
 -- Size: Order Priority Update Ack Subscription
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.order_priority_update_ack_subscription.size = 1
+
+-- Parse: Order Priority Update Ack Subscription
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.order_priority_update_ack_subscription.parse = TvbRange.uint
 
 -- Display: Order Priority Update Ack Subscription
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.order_priority_update_ack_subscription.labels = {
@@ -2912,7 +3089,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.order_priority_update_ack_subscription.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.order_priority_update_ack_subscription.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.order_priority_update_ack_subscription.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.order_priority_update_ack_subscription.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.order_priority_update_ack_subscription, range, value, display)
@@ -2926,6 +3103,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.order_qty = {}
 -- Size: Order Qty
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.order_qty.size = 4
 
+-- Parse: Order Qty
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.order_qty.parse = TvbRange.le_uint
+
 -- Display: Order Qty
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.order_qty.display = function(value)
   return "Order Qty: "..value
@@ -2935,7 +3115,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.order_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.order_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.order_qty.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.order_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.order_qty, range, value, display)
@@ -2949,6 +3129,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.orig_cl_ord_id = {}
 -- Size: Orig Cl Ord Id
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.orig_cl_ord_id.size = 8
 
+-- Parse: Orig Cl Ord Id
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.orig_cl_ord_id.parse = TvbRange.le_uint64
+
 -- Display: Orig Cl Ord Id
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.orig_cl_ord_id.display = function(value)
   return "Orig Cl Ord Id: "..value
@@ -2958,7 +3141,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.orig_cl_ord_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.orig_cl_ord_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.orig_cl_ord_id.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.orig_cl_ord_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.orig_cl_ord_id, range, value, display)
@@ -2971,6 +3154,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.participant_type = {}
 
 -- Size: Participant Type
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.participant_type.size = 1
+
+-- Parse: Participant Type
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.participant_type.parse = TvbRange.uint
 
 -- Display: Participant Type
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.participant_type.labels = {
@@ -2985,7 +3171,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.participant_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.participant_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.participant_type.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.participant_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.participant_type, range, value, display)
@@ -3038,6 +3224,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.percentage_limit = {}
 -- Size: Percentage Limit
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.percentage_limit.size = 4
 
+-- Parse: Percentage Limit
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.percentage_limit.parse = TvbRange.le_int
+
 -- Display: Percentage Limit
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.percentage_limit.display = function(value)
   return "Percentage Limit: "..value
@@ -3047,7 +3236,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.percentage_limit.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.percentage_limit.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.percentage_limit.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.percentage_limit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.percentage_limit, range, value, display)
@@ -3102,6 +3291,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.price = {}
 -- Size: Price
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.price.size = 8
 
+-- Parse: Price
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.price.parse = TvbRange.le_int64
+
 -- Display: Price
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.price.display = function(value)
   return "Price: "..value
@@ -3116,7 +3308,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = nyse_arcaoptions_binarygateway_pillarstream_v3_25.price.parse(range)
   local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.price.translate(raw)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.price.display(value, buffer, offset, packet, parent)
 
@@ -3130,6 +3322,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.price_scale = {}
 
 -- Size: Price Scale
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.price_scale.size = 1
+
+-- Parse: Price Scale
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.price_scale.parse = TvbRange.uint
 
 -- Display: Price Scale
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.price_scale.labels = {
@@ -3145,7 +3340,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.price_scale.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.price_scale.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.price_scale.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.price_scale.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.price_scale, range, value, display)
@@ -3158,6 +3353,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.put_or_call = {}
 
 -- Size: Put Or Call
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.put_or_call.size = 1
+
+-- Parse: Put Or Call
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.put_or_call.parse = TvbRange.uint
 
 -- Display: Put Or Call
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.put_or_call.labels = {
@@ -3173,7 +3371,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.put_or_call.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.put_or_call.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.put_or_call.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.put_or_call.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.put_or_call, range, value, display)
@@ -3187,6 +3385,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.quantity = {}
 -- Size: Quantity
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.quantity.size = 4
 
+-- Parse: Quantity
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.quantity.parse = TvbRange.le_uint
+
 -- Display: Quantity
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.quantity.display = function(value)
   return "Quantity: "..value
@@ -3196,7 +3397,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.quantity.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.quantity.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.quantity, range, value, display)
@@ -3209,6 +3410,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.quoting_mpv = {}
 
 -- Size: Quoting Mpv
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.quoting_mpv.size = 8
+
+-- Parse: Quoting Mpv
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.quoting_mpv.parse = TvbRange.le_uint64
 
 -- Display: Quoting Mpv
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.quoting_mpv.display = function(value)
@@ -3224,7 +3428,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.quoting_mpv.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.quoting_mpv.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = nyse_arcaoptions_binarygateway_pillarstream_v3_25.quoting_mpv.parse(range)
   local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.quoting_mpv.translate(raw)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.quoting_mpv.display(value, buffer, offset, packet, parent)
 
@@ -3238,6 +3442,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.reason_code = {}
 
 -- Size: Reason Code
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reason_code.size = 2
+
+-- Parse: Reason Code
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.reason_code.parse = TvbRange.le_uint
 
 -- Display: Reason Code
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reason_code.labels = {
@@ -3609,7 +3816,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reason_code.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reason_code.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reason_code.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.reason_code, range, value, display)
@@ -3623,6 +3830,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.ref_cl_ord_id = {}
 -- Size: Ref Cl Ord Id
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.ref_cl_ord_id.size = 8
 
+-- Parse: Ref Cl Ord Id
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.ref_cl_ord_id.parse = TvbRange.le_uint64
+
 -- Display: Ref Cl Ord Id
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.ref_cl_ord_id.display = function(value)
   return "Ref Cl Ord Id: "..value
@@ -3632,7 +3842,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.ref_cl_ord_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.ref_cl_ord_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.ref_cl_ord_id.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.ref_cl_ord_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.ref_cl_ord_id, range, value, display)
@@ -3645,6 +3855,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.reinstatement_required_by_othe
 
 -- Size: Reinstatement Required By Other
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reinstatement_required_by_other.size = 1
+
+-- Parse: Reinstatement Required By Other
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.reinstatement_required_by_other.parse = TvbRange.uint
 
 -- Display: Reinstatement Required By Other
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reinstatement_required_by_other.labels = {
@@ -3660,7 +3873,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reinstatement_required_by_other.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reinstatement_required_by_other.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reinstatement_required_by_other.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reinstatement_required_by_other.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.reinstatement_required_by_other, range, value, display)
@@ -3673,6 +3886,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.reinstatement_required_by_self
 
 -- Size: Reinstatement Required By Self
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reinstatement_required_by_self.size = 1
+
+-- Parse: Reinstatement Required By Self
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.reinstatement_required_by_self.parse = TvbRange.uint
 
 -- Display: Reinstatement Required By Self
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reinstatement_required_by_self.labels = {
@@ -3688,7 +3904,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reinstatement_required_by_self.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reinstatement_required_by_self.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reinstatement_required_by_self.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reinstatement_required_by_self.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.reinstatement_required_by_self, range, value, display)
@@ -3701,6 +3917,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.reject_type = {}
 
 -- Size: Reject Type
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reject_type.size = 1
+
+-- Parse: Reject Type
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.reject_type.parse = TvbRange.uint
 
 -- Display: Reject Type
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reject_type.labels = {
@@ -3722,7 +3941,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reject_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reject_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reject_type.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reject_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.reject_type, range, value, display)
@@ -3736,6 +3955,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.repeating_groups = {}
 -- Size: Repeating Groups
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.repeating_groups.size = 1
 
+-- Parse: Repeating Groups
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.repeating_groups.parse = TvbRange.uint
+
 -- Display: Repeating Groups
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.repeating_groups.display = function(value)
   return "Repeating Groups: "..value
@@ -3745,7 +3967,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.repeating_groups.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.repeating_groups.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.repeating_groups.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.repeating_groups.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.repeating_groups, range, value, display)
@@ -3759,6 +3981,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_1 = {}
 -- Size: Reserved 1
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_1.size = 1
 
+-- Parse: Reserved 1
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -3768,7 +3993,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_1.parse(range):tohex(false, " ")
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.reserved_1, range, range:raw(), display)
@@ -3782,6 +4007,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_16 = {}
 -- Size: Reserved 16
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_16.size = 16
 
+-- Parse: Reserved 16
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_16.parse = TvbRange.bytes
+
 -- Display: Reserved 16
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_16.display = function(value)
   return "Reserved 16: "..value
@@ -3791,7 +4019,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_16.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_16.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_16.parse(range):tohex(false, " ")
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_16.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.reserved_16, range, range:raw(), display)
@@ -3805,6 +4033,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_190 = {}
 -- Size: Reserved 190
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_190.size = 190
 
+-- Parse: Reserved 190
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_190.parse = TvbRange.bytes
+
 -- Display: Reserved 190
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_190.display = function(value)
   return "Reserved 190: "..value
@@ -3814,7 +4045,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_190.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_190.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_190.parse(range):tohex(false, " ")
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_190.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.reserved_190, range, range:raw(), display)
@@ -3828,6 +4059,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_199 = {}
 -- Size: Reserved 199
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_199.size = 199
 
+-- Parse: Reserved 199
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_199.parse = TvbRange.bytes
+
 -- Display: Reserved 199
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_199.display = function(value)
   return "Reserved 199: "..value
@@ -3837,7 +4071,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_199.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_199.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_199.parse(range):tohex(false, " ")
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_199.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.reserved_199, range, range:raw(), display)
@@ -3851,6 +4085,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_2 = {}
 -- Size: Reserved 2
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_2.size = 2
 
+-- Parse: Reserved 2
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_2.parse = TvbRange.bytes
+
 -- Display: Reserved 2
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_2.display = function(value)
   return "Reserved 2: "..value
@@ -3860,7 +4097,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_2.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_2.parse(range):tohex(false, " ")
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.reserved_2, range, range:raw(), display)
@@ -3874,6 +4111,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_20 = {}
 -- Size: Reserved 20
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_20.size = 20
 
+-- Parse: Reserved 20
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_20.parse = TvbRange.bytes
+
 -- Display: Reserved 20
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_20.display = function(value)
   return "Reserved 20: "..value
@@ -3883,7 +4123,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_20.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_20.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_20.parse(range):tohex(false, " ")
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_20.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.reserved_20, range, range:raw(), display)
@@ -3897,6 +4137,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_200 = {}
 -- Size: Reserved 200
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_200.size = 200
 
+-- Parse: Reserved 200
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_200.parse = TvbRange.bytes
+
 -- Display: Reserved 200
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_200.display = function(value)
   return "Reserved 200: "..value
@@ -3906,7 +4149,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_200.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_200.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_200.parse(range):tohex(false, " ")
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_200.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.reserved_200, range, range:raw(), display)
@@ -3920,6 +4163,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_4 = {}
 -- Size: Reserved 4
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_4.size = 4
 
+-- Parse: Reserved 4
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_4.parse = TvbRange.bytes
+
 -- Display: Reserved 4
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_4.display = function(value)
   return "Reserved 4: "..value
@@ -3929,7 +4175,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_4.parse(range):tohex(false, " ")
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.reserved_4, range, range:raw(), display)
@@ -3943,6 +4189,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_49 = {}
 -- Size: Reserved 49
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_49.size = 49
 
+-- Parse: Reserved 49
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_49.parse = TvbRange.bytes
+
 -- Display: Reserved 49
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_49.display = function(value)
   return "Reserved 49: "..value
@@ -3952,7 +4201,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_49.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_49.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_49.parse(range):tohex(false, " ")
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_49.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.reserved_49, range, range:raw(), display)
@@ -3966,6 +4215,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_50 = {}
 -- Size: Reserved 50
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_50.size = 50
 
+-- Parse: Reserved 50
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_50.parse = TvbRange.bytes
+
 -- Display: Reserved 50
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_50.display = function(value)
   return "Reserved 50: "..value
@@ -3975,7 +4227,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_50.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_50.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_50.parse(range):tohex(false, " ")
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.reserved_50.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.reserved_50, range, range:raw(), display)
@@ -3989,6 +4241,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_ack_type = {}
 -- Size: Risk Ack Type
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_ack_type.size = 1
 
+-- Parse: Risk Ack Type
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_ack_type.parse = TvbRange.uint
+
 -- Display: Risk Ack Type
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_ack_type.display = function(value)
   return "Risk Ack Type: "..value
@@ -3998,7 +4253,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_ack_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_ack_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_ack_type.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_ack_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.risk_ack_type, range, value, display)
@@ -4011,6 +4266,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_action_type = {}
 
 -- Size: Risk Action Type
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_action_type.size = 1
+
+-- Parse: Risk Action Type
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_action_type.parse = TvbRange.uint
 
 -- Display: Risk Action Type
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_action_type.labels = {
@@ -4033,7 +4291,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_action_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_action_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_action_type.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_action_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.risk_action_type, range, value, display)
@@ -4046,6 +4304,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_control_activation = {}
 
 -- Size: Risk Control Activation
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_control_activation.size = 1
+
+-- Parse: Risk Control Activation
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_control_activation.parse = TvbRange.uint
 
 -- Display: Risk Control Activation
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_control_activation.labels = {
@@ -4061,7 +4322,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_control_activation.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_control_activation.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_control_activation.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_control_activation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.risk_control_activation, range, value, display)
@@ -4074,6 +4335,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_control_type = {}
 
 -- Size: Risk Control Type
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_control_type.size = 1
+
+-- Parse: Risk Control Type
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_control_type.parse = TvbRange.uint
 
 -- Display: Risk Control Type
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_control_type.labels = {
@@ -4106,7 +4370,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_control_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_control_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_control_type.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_control_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.risk_control_type, range, value, display)
@@ -4120,6 +4384,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_minimum_value = {}
 -- Size: Risk Minimum Value
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_minimum_value.size = 8
 
+-- Parse: Risk Minimum Value
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_minimum_value.parse = TvbRange.le_int64
+
 -- Display: Risk Minimum Value
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_minimum_value.display = function(value)
   return "Risk Minimum Value: "..value
@@ -4129,7 +4396,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_minimum_value.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_minimum_value.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_minimum_value.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_minimum_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.risk_minimum_value, range, value, display)
@@ -4143,6 +4410,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_range_id = {}
 -- Size: Risk Range Id
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_range_id.size = 1
 
+-- Parse: Risk Range Id
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_range_id.parse = TvbRange.uint
+
 -- Display: Risk Range Id
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_range_id.display = function(value)
   return "Risk Range Id: "..value
@@ -4152,7 +4422,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_range_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_range_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_range_id.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_range_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.risk_range_id, range, value, display)
@@ -4166,6 +4436,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_user_crd = {}
 -- Size: Risk User Crd
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_user_crd.size = 4
 
+-- Parse: Risk User Crd
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_user_crd.parse = TvbRange.le_uint
+
 -- Display: Risk User Crd
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_user_crd.display = function(value)
   return "Risk User Crd: "..value
@@ -4175,7 +4448,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_user_crd.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_user_crd.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_user_crd.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_user_crd.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.risk_user_crd, range, value, display)
@@ -4188,6 +4461,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_user_type = {}
 
 -- Size: Risk User Type
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_user_type.size = 1
+
+-- Parse: Risk User Type
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_user_type.parse = TvbRange.string
 
 -- Display: Risk User Type
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_user_type.labels = {
@@ -4204,7 +4480,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_user_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_user_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_user_type.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.risk_user_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.risk_user_type, range, value, display)
@@ -4217,6 +4493,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.rpimpv = {}
 
 -- Size: Rpimpv
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.rpimpv.size = 8
+
+-- Parse: Rpimpv
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.rpimpv.parse = TvbRange.le_uint64
 
 -- Display: Rpimpv
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.rpimpv.display = function(value)
@@ -4232,7 +4511,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.rpimpv.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.rpimpv.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = nyse_arcaoptions_binarygateway_pillarstream_v3_25.rpimpv.parse(range)
   local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.rpimpv.translate(raw)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.rpimpv.display(value, buffer, offset, packet, parent)
 
@@ -4246,6 +4525,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.self_trade_prevention = {}
 
 -- Size: Self Trade Prevention
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.self_trade_prevention.size = 1
+
+-- Parse: Self Trade Prevention
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.self_trade_prevention.parse = TvbRange.uint
 
 -- Display: Self Trade Prevention
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.self_trade_prevention.labels = {
@@ -4263,7 +4545,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.self_trade_prevention.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.self_trade_prevention.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.self_trade_prevention.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.self_trade_prevention.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.self_trade_prevention, range, value, display)
@@ -4276,6 +4558,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.self_trade_type = {}
 
 -- Size: Self Trade Type
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.self_trade_type.size = 1
+
+-- Parse: Self Trade Type
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.self_trade_type.parse = TvbRange.uint
 
 -- Display: Self Trade Type
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.self_trade_type.labels = {
@@ -4294,7 +4579,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.self_trade_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.self_trade_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.self_trade_type.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.self_trade_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.self_trade_type, range, value, display)
@@ -4308,6 +4593,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.seq = {}
 -- Size: Seq
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.seq.size = 8
 
+-- Parse: Seq
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.seq.parse = TvbRange.le_uint64
+
 -- Display: Seq
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.seq.display = function(value)
   return "Seq: "..value
@@ -4317,7 +4605,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.seq.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.seq.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.seq.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.seq.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.seq, range, value, display)
@@ -4331,6 +4619,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.seq_msg_length = {}
 -- Size: Seq Msg Length
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.seq_msg_length.size = 2
 
+-- Parse: Seq Msg Length
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.seq_msg_length.parse = TvbRange.le_uint
+
 -- Display: Seq Msg Length
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.seq_msg_length.display = function(value)
   return "Seq Msg Length: "..value
@@ -4340,7 +4631,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.seq_msg_length.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.seq_msg_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.seq_msg_length.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.seq_msg_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.seq_msg_length, range, value, display)
@@ -4353,6 +4644,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.seq_msg_type = {}
 
 -- Size: Seq Msg Type
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.seq_msg_type.size = 2
+
+-- Parse: Seq Msg Type
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.seq_msg_type.parse = TvbRange.le_uint
 
 -- Display: Seq Msg Type
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.seq_msg_type.display = function(value)
@@ -4457,7 +4751,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.seq_msg_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.seq_msg_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.seq_msg_type.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.seq_msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.seq_msg_type, range, value, display)
@@ -4471,6 +4765,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.series_index = {}
 -- Size: Series Index
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.series_index.size = 4
 
+-- Parse: Series Index
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.series_index.parse = TvbRange.le_uint
+
 -- Display: Series Index
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.series_index.display = function(value)
   return "Series Index: "..value
@@ -4480,7 +4777,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.series_index.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.series_index.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.series_index.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.series_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.series_index, range, value, display)
@@ -4493,6 +4790,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.series_type = {}
 
 -- Size: Series Type
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.series_type.size = 1
+
+-- Parse: Series Type
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.series_type.parse = TvbRange.uint
 
 -- Display: Series Type
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.series_type.labels = {
@@ -4507,7 +4807,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.series_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.series_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.series_type.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.series_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.series_type, range, value, display)
@@ -4521,6 +4821,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.sess = {}
 -- Size: Sess
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.sess.size = 4
 
+-- Parse: Sess
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.sess.parse = TvbRange.le_uint
+
 -- Display: Sess
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.sess.display = function(value)
   return "Sess: "..value
@@ -4530,7 +4833,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.sess.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.sess.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.sess.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.sess.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.sess, range, value, display)
@@ -4543,6 +4846,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.side = {}
 
 -- Size: Side
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.side.size = 1
+
+-- Parse: Side
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.side.parse = TvbRange.uint
 
 -- Display: Side
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.side.labels = {
@@ -4559,7 +4865,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.side.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.side.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.side, range, value, display)
@@ -4573,6 +4879,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.start_seq = {}
 -- Size: Start Seq
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.start_seq.size = 8
 
+-- Parse: Start Seq
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.start_seq.parse = TvbRange.le_uint64
+
 -- Display: Start Seq
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.start_seq.display = function(value)
   return "Start Seq: "..value
@@ -4582,7 +4891,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.start_seq.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.start_seq.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.start_seq.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.start_seq.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.start_seq, range, value, display)
@@ -4595,6 +4904,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.status = {}
 
 -- Size: Status
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.status.size = 1
+
+-- Parse: Status
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.status.parse = TvbRange.uint
 
 -- Display: Status
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.status.labels = {
@@ -4624,7 +4936,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.status.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.status.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.status, range, value, display)
@@ -4637,6 +4949,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.stop_px = {}
 
 -- Size: Stop Px
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.stop_px.size = 8
+
+-- Parse: Stop Px
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.stop_px.parse = TvbRange.le_int64
 
 -- Display: Stop Px
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.stop_px.display = function(value)
@@ -4652,7 +4967,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.stop_px.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.stop_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = nyse_arcaoptions_binarygateway_pillarstream_v3_25.stop_px.parse(range)
   local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.stop_px.translate(raw)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.stop_px.display(value, buffer, offset, packet, parent)
 
@@ -4666,6 +4981,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.strike_price = {}
 
 -- Size: Strike Price
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.strike_price.size = 8
+
+-- Parse: Strike Price
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.strike_price.parse = TvbRange.le_uint64
 
 -- Display: Strike Price
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.strike_price.display = function(value)
@@ -4681,7 +4999,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = nyse_arcaoptions_binarygateway_pillarstream_v3_25.strike_price.parse(range)
   local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.strike_price.translate(raw)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.strike_price.display(value, buffer, offset, packet, parent)
 
@@ -4735,6 +5053,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.sub_msg_length = {}
 -- Size: Sub Msg Length
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.sub_msg_length.size = 2
 
+-- Parse: Sub Msg Length
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.sub_msg_length.parse = TvbRange.le_uint
+
 -- Display: Sub Msg Length
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.sub_msg_length.display = function(value)
   return "Sub Msg Length: "..value
@@ -4744,7 +5065,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.sub_msg_length.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.sub_msg_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.sub_msg_length.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.sub_msg_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.sub_msg_length, range, value, display)
@@ -4758,6 +5079,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.sub_msg_type = {}
 -- Size: Sub Msg Type
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.sub_msg_type.size = 2
 
+-- Parse: Sub Msg Type
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.sub_msg_type.parse = TvbRange.le_uint
+
 -- Display: Sub Msg Type
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.sub_msg_type.display = function(value)
   return "Sub Msg Type: "..value
@@ -4767,7 +5091,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.sub_msg_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.sub_msg_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.sub_msg_type.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.sub_msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.sub_msg_type, range, value, display)
@@ -4780,6 +5104,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.symbol_eligibility = {}
 
 -- Size: Symbol Eligibility
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.symbol_eligibility.size = 1
+
+-- Parse: Symbol Eligibility
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.symbol_eligibility.parse = TvbRange.uint
 
 -- Display: Symbol Eligibility
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.symbol_eligibility.labels = {
@@ -4795,7 +5122,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.symbol_eligibility.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.symbol_eligibility.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.symbol_eligibility.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.symbol_eligibility.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.symbol_eligibility, range, value, display)
@@ -4809,6 +5136,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.symbol_id = {}
 -- Size: Symbol Id
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.symbol_id.size = 4
 
+-- Parse: Symbol Id
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.symbol_id.parse = TvbRange.le_uint
+
 -- Display: Symbol Id
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.symbol_id.display = function(value)
   return "Symbol Id: "..value
@@ -4818,7 +5148,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.symbol_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.symbol_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.symbol_id.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.symbol_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.symbol_id, range, value, display)
@@ -4894,6 +5224,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.test_symbol_indicator = {}
 -- Size: Test Symbol Indicator
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.test_symbol_indicator.size = 1
 
+-- Parse: Test Symbol Indicator
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.test_symbol_indicator.parse = TvbRange.uint
+
 -- Display: Test Symbol Indicator
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.test_symbol_indicator.labels = {
   [0] = "Test Symbol Indicator: Production (0)",
@@ -4908,7 +5241,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.test_symbol_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.test_symbol_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.test_symbol_indicator.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.test_symbol_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.test_symbol_indicator, range, value, display)
@@ -4921,6 +5254,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.threshold_breach_level = {}
 
 -- Size: Threshold Breach Level
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.threshold_breach_level.size = 1
+
+-- Parse: Threshold Breach Level
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.threshold_breach_level.parse = TvbRange.uint
 
 -- Display: Threshold Breach Level
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.threshold_breach_level.labels = {
@@ -4936,7 +5272,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.threshold_breach_level.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.threshold_breach_level.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.threshold_breach_level.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.threshold_breach_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.threshold_breach_level, range, value, display)
@@ -4949,6 +5285,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.throttle_preference = {}
 
 -- Size: Throttle Preference
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.throttle_preference.size = 1
+
+-- Parse: Throttle Preference
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.throttle_preference.parse = TvbRange.uint
 
 -- Display: Throttle Preference
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.throttle_preference.labels = {
@@ -4964,7 +5303,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.throttle_preference.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.throttle_preference.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.throttle_preference.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.throttle_preference.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.throttle_preference, range, value, display)
@@ -4978,6 +5317,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.throttle_threshold = {}
 -- Size: Throttle Threshold
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.throttle_threshold.size = 2
 
+-- Parse: Throttle Threshold
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.throttle_threshold.parse = TvbRange.le_uint
+
 -- Display: Throttle Threshold
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.throttle_threshold.display = function(value)
   return "Throttle Threshold: "..value
@@ -4987,7 +5329,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.throttle_threshold.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.throttle_threshold.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.throttle_threshold.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.throttle_threshold.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.throttle_threshold, range, value, display)
@@ -5001,6 +5343,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.throttle_window = {}
 -- Size: Throttle Window
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.throttle_window.size = 2
 
+-- Parse: Throttle Window
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.throttle_window.parse = TvbRange.le_uint
+
 -- Display: Throttle Window
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.throttle_window.display = function(value)
   return "Throttle Window: "..value
@@ -5010,7 +5355,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.throttle_window.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.throttle_window.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.throttle_window.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.throttle_window.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.throttle_window, range, value, display)
@@ -5024,6 +5369,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.time_limit = {}
 -- Size: Time Limit
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.time_limit.size = 4
 
+-- Parse: Time Limit
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.time_limit.parse = TvbRange.le_int
+
 -- Display: Time Limit
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.time_limit.display = function(value)
   return "Time Limit: "..value
@@ -5033,7 +5381,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.time_limit.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.time_limit.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.time_limit.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.time_limit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.time_limit, range, value, display)
@@ -5047,11 +5395,14 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.timestamp = {}
 -- Size: Timestamp
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.timestamp.size = 8
 
+-- Parse: Timestamp
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Timestamp
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.timestamp
@@ -5070,6 +5421,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.trading_mpv = {}
 -- Size: Trading Mpv
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.trading_mpv.size = 8
 
+-- Parse: Trading Mpv
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.trading_mpv.parse = TvbRange.le_uint64
+
 -- Display: Trading Mpv
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.trading_mpv.display = function(value)
   return "Trading Mpv: "..value
@@ -5084,7 +5438,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.trading_mpv.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.trading_mpv.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = nyse_arcaoptions_binarygateway_pillarstream_v3_25.trading_mpv.parse(range)
   local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.trading_mpv.translate(raw)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.trading_mpv.display(value, buffer, offset, packet, parent)
 
@@ -5099,11 +5453,14 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.transact_time = {}
 -- Size: Transact Time
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.transact_time.size = 8
 
+-- Parse: Transact Time
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.transact_time.parse = TvbRange.le_uint64
+
 -- Dissect: Transact Time
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.transact_time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.transact_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.transact_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.transact_time
@@ -5121,6 +5478,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.underlying_type = {}
 
 -- Size: Underlying Type
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.underlying_type.size = 1
+
+-- Parse: Underlying Type
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.underlying_type.parse = TvbRange.string
 
 -- Display: Underlying Type
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.underlying_type.labels = {
@@ -5153,7 +5513,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.underlying_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.underlying_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.underlying_type.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.underlying_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.underlying_type, range, value, display)
@@ -5167,6 +5527,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_calculation_1 = {}
 -- Size: Usd Calculation 1
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_calculation_1.size = 8
 
+-- Parse: Usd Calculation 1
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_calculation_1.parse = TvbRange.le_int64
+
 -- Display: Usd Calculation 1
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_calculation_1.display = function(value)
   return "Usd Calculation 1: "..value
@@ -5176,7 +5539,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_calculation_1.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_calculation_1.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_calculation_1.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_calculation_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.usd_calculation_1, range, value, display)
@@ -5190,6 +5553,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_calculation_2 = {}
 -- Size: Usd Calculation 2
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_calculation_2.size = 8
 
+-- Parse: Usd Calculation 2
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_calculation_2.parse = TvbRange.le_int64
+
 -- Display: Usd Calculation 2
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_calculation_2.display = function(value)
   return "Usd Calculation 2: "..value
@@ -5199,7 +5565,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_calculation_2.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_calculation_2.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_calculation_2.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_calculation_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.usd_calculation_2, range, value, display)
@@ -5213,6 +5579,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_calculation_3 = {}
 -- Size: Usd Calculation 3
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_calculation_3.size = 8
 
+-- Parse: Usd Calculation 3
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_calculation_3.parse = TvbRange.le_int64
+
 -- Display: Usd Calculation 3
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_calculation_3.display = function(value)
   return "Usd Calculation 3: "..value
@@ -5222,7 +5591,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_calculation_3.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_calculation_3.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_calculation_3.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_calculation_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.usd_calculation_3, range, value, display)
@@ -5236,6 +5605,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_calculation_4 = {}
 -- Size: Usd Calculation 4
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_calculation_4.size = 8
 
+-- Parse: Usd Calculation 4
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_calculation_4.parse = TvbRange.le_int64
+
 -- Display: Usd Calculation 4
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_calculation_4.display = function(value)
   return "Usd Calculation 4: "..value
@@ -5245,7 +5617,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_calculation_4.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_calculation_4.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_calculation_4.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_calculation_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.usd_calculation_4, range, value, display)
@@ -5259,6 +5631,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_limit = {}
 -- Size: Usd Limit
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_limit.size = 8
 
+-- Parse: Usd Limit
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_limit.parse = TvbRange.le_int64
+
 -- Display: Usd Limit
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_limit.display = function(value)
   return "Usd Limit: "..value
@@ -5268,7 +5643,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_limit.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_limit.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_limit.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.usd_limit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.usd_limit, range, value, display)
@@ -5321,6 +5696,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.user_session_status = {}
 -- Size: User Session Status
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.user_session_status.size = 1
 
+-- Parse: User Session Status
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.user_session_status.parse = TvbRange.uint
+
 -- Display: User Session Status
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.user_session_status.labels = {
   [1] = "User Session Status: Active (1)",
@@ -5336,7 +5714,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.user_session_status.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.user_session_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.user_session_status.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.user_session_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.user_session_status, range, value, display)
@@ -5349,6 +5727,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.user_session_type = {}
 
 -- Size: User Session Type
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.user_session_type.size = 1
+
+-- Parse: User Session Type
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.user_session_type.parse = TvbRange.uint
 
 -- Display: User Session Type
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.user_session_type.labels = {
@@ -5366,7 +5747,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.user_session_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.user_session_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.user_session_type.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.user_session_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.user_session_type, range, value, display)
@@ -5403,6 +5784,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.value = {}
 -- Size: Value
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.value.size = 4
 
+-- Parse: Value
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.value.parse = TvbRange.le_uint
+
 -- Display: Value
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.value.display = function(value)
   return "Value: "..value
@@ -5412,7 +5796,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.value.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.value.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.value.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.value, range, value, display)
@@ -5465,6 +5849,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.working_away_from_display = {}
 -- Size: Working Away From Display
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.working_away_from_display.size = 1
 
+-- Parse: Working Away From Display
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.working_away_from_display.parse = TvbRange.uint
+
 -- Display: Working Away From Display
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.working_away_from_display.labels = {
   [0] = "Working Away From Display: Equal To Display Price (0)",
@@ -5479,7 +5866,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.working_away_from_display.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.working_away_from_display.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.working_away_from_display.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.working_away_from_display.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.working_away_from_display, range, value, display)
@@ -5492,6 +5879,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.working_price = {}
 
 -- Size: Working Price
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.working_price.size = 8
+
+-- Parse: Working Price
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.working_price.parse = TvbRange.le_int64
 
 -- Display: Working Price
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.working_price.display = function(value)
@@ -5507,7 +5897,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.working_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_binarygateway_pillarstream_v3_25.working_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = nyse_arcaoptions_binarygateway_pillarstream_v3_25.working_price.parse(range)
   local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.working_price.translate(raw)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.working_price.display(value, buffer, offset, packet, parent)
 
@@ -6532,6 +6922,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.bitfield_flow_indicator = {}
 -- Size: Bitfield Flow Indicator
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.bitfield_flow_indicator.size = 1
 
+-- Parse: Bitfield Flow Indicator
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.bitfield_flow_indicator.parse = TvbRange.le_uint
+
 -- Display: Bitfield Flow Indicator
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.bitfield_flow_indicator.display = function(range, value, packet, parent)
   local flags = {}
@@ -6558,7 +6951,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.bitfield_flow_indicator.dissect = function(buffer, offset, packet, parent)
   local size = nyse_arcaoptions_binarygateway_pillarstream_v3_25.bitfield_flow_indicator.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.bitfield_flow_indicator.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.bitfield_flow_indicator.display(range, value, packet, parent)
   local element = parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.bitfield_flow_indicator, range, display)
 
@@ -6987,6 +7380,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.bitfield_order_instructions = 
 -- Size: Bitfield Order Instructions
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.bitfield_order_instructions.size = 16
 
+-- Parse: Bitfield Order Instructions
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.bitfield_order_instructions.parse = TvbRange.range
+
 -- Display: Bitfield Order Instructions
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.bitfield_order_instructions.display = function(range, value, packet, parent)
   local flags = {}
@@ -7106,7 +7502,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.bitfield_order_instructions.dissect = function(buffer, offset, packet, parent)
   local size = nyse_arcaoptions_binarygateway_pillarstream_v3_25.bitfield_order_instructions.size
   local range = buffer(offset, size)
-  local value = range:range()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.bitfield_order_instructions.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.bitfield_order_instructions.display(range, value, packet, parent)
   local element = parent:add_le(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.bitfield_order_instructions, range, display)
 
@@ -9198,6 +9594,9 @@ nyse_arcaoptions_binarygateway_pillarstream_v3_25.bitfield_quote_inst = {}
 -- Size: Bitfield Quote Inst
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.bitfield_quote_inst.size = 1
 
+-- Parse: Bitfield Quote Inst
+nyse_arcaoptions_binarygateway_pillarstream_v3_25.bitfield_quote_inst.parse = TvbRange.le_uint
+
 -- Display: Bitfield Quote Inst
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.bitfield_quote_inst.display = function(range, value, packet, parent)
   local flags = {}
@@ -9227,7 +9626,7 @@ end
 nyse_arcaoptions_binarygateway_pillarstream_v3_25.bitfield_quote_inst.dissect = function(buffer, offset, packet, parent)
   local size = nyse_arcaoptions_binarygateway_pillarstream_v3_25.bitfield_quote_inst.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_binarygateway_pillarstream_v3_25.bitfield_quote_inst.parse(range)
   local display = nyse_arcaoptions_binarygateway_pillarstream_v3_25.bitfield_quote_inst.display(range, value, packet, parent)
   local element = parent:add(omi_nyse_arcaoptions_binarygateway_pillarstream_v3_25.fields.bitfield_quote_inst, range, display)
 

@@ -105,6 +105,9 @@ iex_iexequities_iextpheader_udp_v1_0.channel_id = {}
 -- Size: Channel Id
 iex_iexequities_iextpheader_udp_v1_0.channel_id.size = 4
 
+-- Parse: Channel Id
+iex_iexequities_iextpheader_udp_v1_0.channel_id.parse = TvbRange.le_uint
+
 -- Display: Channel Id
 iex_iexequities_iextpheader_udp_v1_0.channel_id.display = function(value)
   return "Channel Id: "..value
@@ -114,7 +117,7 @@ end
 iex_iexequities_iextpheader_udp_v1_0.channel_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_iextpheader_udp_v1_0.channel_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexequities_iextpheader_udp_v1_0.channel_id.parse(range)
   local display = iex_iexequities_iextpheader_udp_v1_0.channel_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_iextpheader_udp_v1_0.fields.channel_id, range, value, display)
@@ -128,6 +131,9 @@ iex_iexequities_iextpheader_udp_v1_0.first_message_sequence_number = {}
 -- Size: First Message Sequence Number
 iex_iexequities_iextpheader_udp_v1_0.first_message_sequence_number.size = 8
 
+-- Parse: First Message Sequence Number
+iex_iexequities_iextpheader_udp_v1_0.first_message_sequence_number.parse = TvbRange.le_int64
+
 -- Display: First Message Sequence Number
 iex_iexequities_iextpheader_udp_v1_0.first_message_sequence_number.display = function(value)
   return "First Message Sequence Number: "..value
@@ -137,7 +143,7 @@ end
 iex_iexequities_iextpheader_udp_v1_0.first_message_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_iextpheader_udp_v1_0.first_message_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = iex_iexequities_iextpheader_udp_v1_0.first_message_sequence_number.parse(range)
   local display = iex_iexequities_iextpheader_udp_v1_0.first_message_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_iextpheader_udp_v1_0.fields.first_message_sequence_number, range, value, display)
@@ -151,6 +157,9 @@ iex_iexequities_iextpheader_udp_v1_0.message_count = {}
 -- Size: Message Count
 iex_iexequities_iextpheader_udp_v1_0.message_count.size = 2
 
+-- Parse: Message Count
+iex_iexequities_iextpheader_udp_v1_0.message_count.parse = TvbRange.le_uint
+
 -- Display: Message Count
 iex_iexequities_iextpheader_udp_v1_0.message_count.display = function(value)
   return "Message Count: "..value
@@ -160,7 +169,7 @@ end
 iex_iexequities_iextpheader_udp_v1_0.message_count.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_iextpheader_udp_v1_0.message_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexequities_iextpheader_udp_v1_0.message_count.parse(range)
   local display = iex_iexequities_iextpheader_udp_v1_0.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_iextpheader_udp_v1_0.fields.message_count, range, value, display)
@@ -193,6 +202,9 @@ iex_iexequities_iextpheader_udp_v1_0.message_length = {}
 -- Size: Message Length
 iex_iexequities_iextpheader_udp_v1_0.message_length.size = 2
 
+-- Parse: Message Length
+iex_iexequities_iextpheader_udp_v1_0.message_length.parse = TvbRange.le_uint
+
 -- Display: Message Length
 iex_iexequities_iextpheader_udp_v1_0.message_length.display = function(value)
   return "Message Length: "..value
@@ -202,7 +214,7 @@ end
 iex_iexequities_iextpheader_udp_v1_0.message_length.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_iextpheader_udp_v1_0.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexequities_iextpheader_udp_v1_0.message_length.parse(range)
   local display = iex_iexequities_iextpheader_udp_v1_0.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_iextpheader_udp_v1_0.fields.message_length, range, value, display)
@@ -216,6 +228,9 @@ iex_iexequities_iextpheader_udp_v1_0.message_protocol_id = {}
 -- Size: Message Protocol Id
 iex_iexequities_iextpheader_udp_v1_0.message_protocol_id.size = 2
 
+-- Parse: Message Protocol Id
+iex_iexequities_iextpheader_udp_v1_0.message_protocol_id.parse = TvbRange.le_uint
+
 -- Display: Message Protocol Id
 iex_iexequities_iextpheader_udp_v1_0.message_protocol_id.display = function(value)
   return "Message Protocol Id: "..value
@@ -225,7 +240,7 @@ end
 iex_iexequities_iextpheader_udp_v1_0.message_protocol_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_iextpheader_udp_v1_0.message_protocol_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexequities_iextpheader_udp_v1_0.message_protocol_id.parse(range)
   local display = iex_iexequities_iextpheader_udp_v1_0.message_protocol_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_iextpheader_udp_v1_0.fields.message_protocol_id, range, value, display)
@@ -239,6 +254,9 @@ iex_iexequities_iextpheader_udp_v1_0.message_type = {}
 -- Size: Message Type
 iex_iexequities_iextpheader_udp_v1_0.message_type.size = 1
 
+-- Parse: Message Type
+iex_iexequities_iextpheader_udp_v1_0.message_type.parse = TvbRange.string
+
 -- Display: Message Type
 iex_iexequities_iextpheader_udp_v1_0.message_type.display = function(value)
   return "Message Type: "..value
@@ -248,7 +266,7 @@ end
 iex_iexequities_iextpheader_udp_v1_0.message_type.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_iextpheader_udp_v1_0.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = iex_iexequities_iextpheader_udp_v1_0.message_type.parse(range)
   local display = iex_iexequities_iextpheader_udp_v1_0.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_iextpheader_udp_v1_0.fields.message_type, range, value, display)
@@ -262,6 +280,9 @@ iex_iexequities_iextpheader_udp_v1_0.payload_length = {}
 -- Size: Payload Length
 iex_iexequities_iextpheader_udp_v1_0.payload_length.size = 2
 
+-- Parse: Payload Length
+iex_iexequities_iextpheader_udp_v1_0.payload_length.parse = TvbRange.le_uint
+
 -- Display: Payload Length
 iex_iexequities_iextpheader_udp_v1_0.payload_length.display = function(value)
   return "Payload Length: "..value
@@ -271,7 +292,7 @@ end
 iex_iexequities_iextpheader_udp_v1_0.payload_length.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_iextpheader_udp_v1_0.payload_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexequities_iextpheader_udp_v1_0.payload_length.parse(range)
   local display = iex_iexequities_iextpheader_udp_v1_0.payload_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_iextpheader_udp_v1_0.fields.payload_length, range, value, display)
@@ -285,6 +306,9 @@ iex_iexequities_iextpheader_udp_v1_0.reserved = {}
 -- Size: Reserved
 iex_iexequities_iextpheader_udp_v1_0.reserved.size = 1
 
+-- Parse: Reserved
+iex_iexequities_iextpheader_udp_v1_0.reserved.parse = TvbRange.bytes
+
 -- Display: Reserved
 iex_iexequities_iextpheader_udp_v1_0.reserved.display = function(value)
   return "Reserved: "..value
@@ -294,7 +318,7 @@ end
 iex_iexequities_iextpheader_udp_v1_0.reserved.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_iextpheader_udp_v1_0.reserved.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = iex_iexequities_iextpheader_udp_v1_0.reserved.parse(range):tohex(false, " ")
   local display = iex_iexequities_iextpheader_udp_v1_0.reserved.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_iextpheader_udp_v1_0.fields.reserved, range, range:raw(), display)
@@ -308,11 +332,14 @@ iex_iexequities_iextpheader_udp_v1_0.send_time = {}
 -- Size: Send Time
 iex_iexequities_iextpheader_udp_v1_0.send_time.size = 8
 
+-- Parse: Send Time
+iex_iexequities_iextpheader_udp_v1_0.send_time.parse = TvbRange.le_uint64
+
 -- Dissect: Send Time
 iex_iexequities_iextpheader_udp_v1_0.send_time.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_iextpheader_udp_v1_0.send_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = iex_iexequities_iextpheader_udp_v1_0.send_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_iex_iexequities_iextpheader_udp_v1_0.fields.send_time
@@ -331,6 +358,9 @@ iex_iexequities_iextpheader_udp_v1_0.session_id = {}
 -- Size: Session Id
 iex_iexequities_iextpheader_udp_v1_0.session_id.size = 4
 
+-- Parse: Session Id
+iex_iexequities_iextpheader_udp_v1_0.session_id.parse = TvbRange.le_uint
+
 -- Display: Session Id
 iex_iexequities_iextpheader_udp_v1_0.session_id.display = function(value)
   return "Session Id: "..value
@@ -340,7 +370,7 @@ end
 iex_iexequities_iextpheader_udp_v1_0.session_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_iextpheader_udp_v1_0.session_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexequities_iextpheader_udp_v1_0.session_id.parse(range)
   local display = iex_iexequities_iextpheader_udp_v1_0.session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_iextpheader_udp_v1_0.fields.session_id, range, value, display)
@@ -354,6 +384,9 @@ iex_iexequities_iextpheader_udp_v1_0.stream_offset = {}
 -- Size: Stream Offset
 iex_iexequities_iextpheader_udp_v1_0.stream_offset.size = 8
 
+-- Parse: Stream Offset
+iex_iexequities_iextpheader_udp_v1_0.stream_offset.parse = TvbRange.le_int64
+
 -- Display: Stream Offset
 iex_iexequities_iextpheader_udp_v1_0.stream_offset.display = function(value)
   return "Stream Offset: "..value
@@ -363,7 +396,7 @@ end
 iex_iexequities_iextpheader_udp_v1_0.stream_offset.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_iextpheader_udp_v1_0.stream_offset.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = iex_iexequities_iextpheader_udp_v1_0.stream_offset.parse(range)
   local display = iex_iexequities_iextpheader_udp_v1_0.stream_offset.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_iextpheader_udp_v1_0.fields.stream_offset, range, value, display)
@@ -377,6 +410,9 @@ iex_iexequities_iextpheader_udp_v1_0.version = {}
 -- Size: Version
 iex_iexequities_iextpheader_udp_v1_0.version.size = 1
 
+-- Parse: Version
+iex_iexequities_iextpheader_udp_v1_0.version.parse = TvbRange.uint
+
 -- Display: Version
 iex_iexequities_iextpheader_udp_v1_0.version.display = function(value)
   return "Version: "..value
@@ -386,7 +422,7 @@ end
 iex_iexequities_iextpheader_udp_v1_0.version.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_iextpheader_udp_v1_0.version.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexequities_iextpheader_udp_v1_0.version.parse(range)
   local display = iex_iexequities_iextpheader_udp_v1_0.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_iextpheader_udp_v1_0.fields.version, range, value, display)

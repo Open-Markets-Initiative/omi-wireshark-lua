@@ -66,11 +66,11 @@ omi_imperative_intelligentcross_depthofbook_aspen_v1_11.fields.message_index = P
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_imperative_intelligentcross_depthofbook_aspen_v1_11.experts.not_a_number = ProtoExpert.new("omi.imperative.intelligentcross.depthofbook.aspen.v1.11.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_imperative_intelligentcross_depthofbook_aspen_v1_11.experts.undecoded = ProtoExpert.new("omi.imperative.intelligentcross.depthofbook.aspen.v1.11.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_imperative_intelligentcross_depthofbook_aspen_v1_11.experts.trailing_bytes = ProtoExpert.new("omi.imperative.intelligentcross.depthofbook.aspen.v1.11.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_imperative_intelligentcross_depthofbook_aspen_v1_11.experts.length_too_small = ProtoExpert.new("omi.imperative.intelligentcross.depthofbook.aspen.v1.11.lengthtoosmall", "Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
-omi_imperative_intelligentcross_depthofbook_aspen_v1_11.experts.uncounted = ProtoExpert.new("omi.imperative.intelligentcross.depthofbook.aspen.v1.11.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
+omi_imperative_intelligentcross_depthofbook_aspen_v1_11.experts.not_a_number = ProtoExpert.new("imperative.intelligentcross.depthofbook.aspen.v1.11.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_imperative_intelligentcross_depthofbook_aspen_v1_11.experts.undecoded = ProtoExpert.new("imperative.intelligentcross.depthofbook.aspen.v1.11.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_imperative_intelligentcross_depthofbook_aspen_v1_11.experts.trailing_bytes = ProtoExpert.new("imperative.intelligentcross.depthofbook.aspen.v1.11.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_imperative_intelligentcross_depthofbook_aspen_v1_11.experts.length_too_small = ProtoExpert.new("imperative.intelligentcross.depthofbook.aspen.v1.11.lengthtoosmall", "Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_imperative_intelligentcross_depthofbook_aspen_v1_11.experts.uncounted = ProtoExpert.new("imperative.intelligentcross.depthofbook.aspen.v1.11.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Imperative IntelligentCross DepthOfBook Aspen 1.11 Formatting
@@ -162,6 +162,9 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.count = {}
 -- Size: Count
 imperative_intelligentcross_depthofbook_aspen_v1_11.count.size = 2
 
+-- Parse: Count
+imperative_intelligentcross_depthofbook_aspen_v1_11.count.parse = TvbRange.le_uint
+
 -- Display: Count
 imperative_intelligentcross_depthofbook_aspen_v1_11.count.display = function(value)
   return "Count: "..value
@@ -171,7 +174,7 @@ end
 imperative_intelligentcross_depthofbook_aspen_v1_11.count.dissect = function(buffer, offset, packet, parent)
   local length = imperative_intelligentcross_depthofbook_aspen_v1_11.count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = imperative_intelligentcross_depthofbook_aspen_v1_11.count.parse(range)
   local display = imperative_intelligentcross_depthofbook_aspen_v1_11.count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_imperative_intelligentcross_depthofbook_aspen_v1_11.fields.count, range, value, display)
@@ -184,6 +187,9 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.event = {}
 
 -- Size: Event
 imperative_intelligentcross_depthofbook_aspen_v1_11.event.size = 1
+
+-- Parse: Event
+imperative_intelligentcross_depthofbook_aspen_v1_11.event.parse = TvbRange.string
 
 -- Display: Event
 imperative_intelligentcross_depthofbook_aspen_v1_11.event.labels = {
@@ -202,7 +208,7 @@ end
 imperative_intelligentcross_depthofbook_aspen_v1_11.event.dissect = function(buffer, offset, packet, parent)
   local length = imperative_intelligentcross_depthofbook_aspen_v1_11.event.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = imperative_intelligentcross_depthofbook_aspen_v1_11.event.parse(range)
   local display = imperative_intelligentcross_depthofbook_aspen_v1_11.event.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_imperative_intelligentcross_depthofbook_aspen_v1_11.fields.event, range, value, display)
@@ -216,6 +222,9 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.execution_id = {}
 -- Size: Execution Id
 imperative_intelligentcross_depthofbook_aspen_v1_11.execution_id.size = 8
 
+-- Parse: Execution Id
+imperative_intelligentcross_depthofbook_aspen_v1_11.execution_id.parse = TvbRange.le_uint64
+
 -- Display: Execution Id
 imperative_intelligentcross_depthofbook_aspen_v1_11.execution_id.display = function(value)
   return "Execution Id: "..value
@@ -225,7 +234,7 @@ end
 imperative_intelligentcross_depthofbook_aspen_v1_11.execution_id.dissect = function(buffer, offset, packet, parent)
   local length = imperative_intelligentcross_depthofbook_aspen_v1_11.execution_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = imperative_intelligentcross_depthofbook_aspen_v1_11.execution_id.parse(range)
   local display = imperative_intelligentcross_depthofbook_aspen_v1_11.execution_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_imperative_intelligentcross_depthofbook_aspen_v1_11.fields.execution_id, range, value, display)
@@ -239,6 +248,9 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.feed_identifier = {}
 -- Size: Feed Identifier
 imperative_intelligentcross_depthofbook_aspen_v1_11.feed_identifier.size = 1
 
+-- Parse: Feed Identifier
+imperative_intelligentcross_depthofbook_aspen_v1_11.feed_identifier.parse = TvbRange.string
+
 -- Display: Feed Identifier
 imperative_intelligentcross_depthofbook_aspen_v1_11.feed_identifier.display = function(value)
   return "Feed Identifier: "..value
@@ -248,7 +260,7 @@ end
 imperative_intelligentcross_depthofbook_aspen_v1_11.feed_identifier.dissect = function(buffer, offset, packet, parent)
   local length = imperative_intelligentcross_depthofbook_aspen_v1_11.feed_identifier.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = imperative_intelligentcross_depthofbook_aspen_v1_11.feed_identifier.parse(range)
   local display = imperative_intelligentcross_depthofbook_aspen_v1_11.feed_identifier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_imperative_intelligentcross_depthofbook_aspen_v1_11.fields.feed_identifier, range, value, display)
@@ -285,6 +297,9 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.length = {}
 -- Size: Length
 imperative_intelligentcross_depthofbook_aspen_v1_11.length.size = 2
 
+-- Parse: Length
+imperative_intelligentcross_depthofbook_aspen_v1_11.length.parse = TvbRange.le_uint
+
 -- Display: Length
 imperative_intelligentcross_depthofbook_aspen_v1_11.length.display = function(value)
   return "Length: "..value
@@ -294,7 +309,7 @@ end
 imperative_intelligentcross_depthofbook_aspen_v1_11.length.dissect = function(buffer, offset, packet, parent)
   local length = imperative_intelligentcross_depthofbook_aspen_v1_11.length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = imperative_intelligentcross_depthofbook_aspen_v1_11.length.parse(range)
   local display = imperative_intelligentcross_depthofbook_aspen_v1_11.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_imperative_intelligentcross_depthofbook_aspen_v1_11.fields.length, range, value, display)
@@ -307,6 +322,9 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.listing_market = {}
 
 -- Size: Listing Market
 imperative_intelligentcross_depthofbook_aspen_v1_11.listing_market.size = 1
+
+-- Parse: Listing Market
+imperative_intelligentcross_depthofbook_aspen_v1_11.listing_market.parse = TvbRange.string
 
 -- Display: Listing Market
 imperative_intelligentcross_depthofbook_aspen_v1_11.listing_market.labels = {
@@ -326,7 +344,7 @@ end
 imperative_intelligentcross_depthofbook_aspen_v1_11.listing_market.dissect = function(buffer, offset, packet, parent)
   local length = imperative_intelligentcross_depthofbook_aspen_v1_11.listing_market.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = imperative_intelligentcross_depthofbook_aspen_v1_11.listing_market.parse(range)
   local display = imperative_intelligentcross_depthofbook_aspen_v1_11.listing_market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_imperative_intelligentcross_depthofbook_aspen_v1_11.fields.listing_market, range, value, display)
@@ -378,6 +396,9 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.message_type = {}
 -- Size: Message Type
 imperative_intelligentcross_depthofbook_aspen_v1_11.message_type.size = 1
 
+-- Parse: Message Type
+imperative_intelligentcross_depthofbook_aspen_v1_11.message_type.parse = TvbRange.string
+
 -- Display: Message Type
 imperative_intelligentcross_depthofbook_aspen_v1_11.message_type.labels = {
   ["A"] = "Message Type: Market Event Message (A)",
@@ -400,7 +421,7 @@ end
 imperative_intelligentcross_depthofbook_aspen_v1_11.message_type.dissect = function(buffer, offset, packet, parent)
   local length = imperative_intelligentcross_depthofbook_aspen_v1_11.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = imperative_intelligentcross_depthofbook_aspen_v1_11.message_type.parse(range)
   local display = imperative_intelligentcross_depthofbook_aspen_v1_11.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_imperative_intelligentcross_depthofbook_aspen_v1_11.fields.message_type, range, value, display)
@@ -414,6 +435,9 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.order_id = {}
 -- Size: Order Id
 imperative_intelligentcross_depthofbook_aspen_v1_11.order_id.size = 8
 
+-- Parse: Order Id
+imperative_intelligentcross_depthofbook_aspen_v1_11.order_id.parse = TvbRange.le_uint64
+
 -- Display: Order Id
 imperative_intelligentcross_depthofbook_aspen_v1_11.order_id.display = function(value)
   return "Order Id: "..value
@@ -423,7 +447,7 @@ end
 imperative_intelligentcross_depthofbook_aspen_v1_11.order_id.dissect = function(buffer, offset, packet, parent)
   local length = imperative_intelligentcross_depthofbook_aspen_v1_11.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = imperative_intelligentcross_depthofbook_aspen_v1_11.order_id.parse(range)
   local display = imperative_intelligentcross_depthofbook_aspen_v1_11.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_imperative_intelligentcross_depthofbook_aspen_v1_11.fields.order_id, range, value, display)
@@ -436,6 +460,9 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.price = {}
 
 -- Size: Price
 imperative_intelligentcross_depthofbook_aspen_v1_11.price.size = 8
+
+-- Parse: Price
+imperative_intelligentcross_depthofbook_aspen_v1_11.price.parse = TvbRange.le_int64
 
 -- Display: Price
 imperative_intelligentcross_depthofbook_aspen_v1_11.price.display = function(value)
@@ -451,7 +478,7 @@ end
 imperative_intelligentcross_depthofbook_aspen_v1_11.price.dissect = function(buffer, offset, packet, parent)
   local length = imperative_intelligentcross_depthofbook_aspen_v1_11.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = imperative_intelligentcross_depthofbook_aspen_v1_11.price.parse(range)
   local value = imperative_intelligentcross_depthofbook_aspen_v1_11.price.translate(raw)
   local display = imperative_intelligentcross_depthofbook_aspen_v1_11.price.display(value, buffer, offset, packet, parent)
 
@@ -466,6 +493,9 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.reserved_1 = {}
 -- Size: Reserved 1
 imperative_intelligentcross_depthofbook_aspen_v1_11.reserved_1.size = 1
 
+-- Parse: Reserved 1
+imperative_intelligentcross_depthofbook_aspen_v1_11.reserved_1.parse = TvbRange.string
+
 -- Display: Reserved 1
 imperative_intelligentcross_depthofbook_aspen_v1_11.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -475,7 +505,7 @@ end
 imperative_intelligentcross_depthofbook_aspen_v1_11.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = imperative_intelligentcross_depthofbook_aspen_v1_11.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = imperative_intelligentcross_depthofbook_aspen_v1_11.reserved_1.parse(range)
   local display = imperative_intelligentcross_depthofbook_aspen_v1_11.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_imperative_intelligentcross_depthofbook_aspen_v1_11.fields.reserved_1, range, value, display)
@@ -535,6 +565,9 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.reserved_8 = {}
 -- Size: Reserved 8
 imperative_intelligentcross_depthofbook_aspen_v1_11.reserved_8.size = 8
 
+-- Parse: Reserved 8
+imperative_intelligentcross_depthofbook_aspen_v1_11.reserved_8.parse = TvbRange.le_uint64
+
 -- Display: Reserved 8
 imperative_intelligentcross_depthofbook_aspen_v1_11.reserved_8.display = function(value)
   return "Reserved 8: "..value
@@ -544,7 +577,7 @@ end
 imperative_intelligentcross_depthofbook_aspen_v1_11.reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = imperative_intelligentcross_depthofbook_aspen_v1_11.reserved_8.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = imperative_intelligentcross_depthofbook_aspen_v1_11.reserved_8.parse(range)
   local display = imperative_intelligentcross_depthofbook_aspen_v1_11.reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_imperative_intelligentcross_depthofbook_aspen_v1_11.fields.reserved_8, range, value, display)
@@ -558,6 +591,9 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.round_lot_size = {}
 -- Size: Round Lot Size
 imperative_intelligentcross_depthofbook_aspen_v1_11.round_lot_size.size = 4
 
+-- Parse: Round Lot Size
+imperative_intelligentcross_depthofbook_aspen_v1_11.round_lot_size.parse = TvbRange.le_uint
+
 -- Display: Round Lot Size
 imperative_intelligentcross_depthofbook_aspen_v1_11.round_lot_size.display = function(value)
   return "Round Lot Size: "..value
@@ -567,7 +603,7 @@ end
 imperative_intelligentcross_depthofbook_aspen_v1_11.round_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = imperative_intelligentcross_depthofbook_aspen_v1_11.round_lot_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = imperative_intelligentcross_depthofbook_aspen_v1_11.round_lot_size.parse(range)
   local display = imperative_intelligentcross_depthofbook_aspen_v1_11.round_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_imperative_intelligentcross_depthofbook_aspen_v1_11.fields.round_lot_size, range, value, display)
@@ -581,6 +617,9 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.sequence = {}
 -- Size: Sequence
 imperative_intelligentcross_depthofbook_aspen_v1_11.sequence.size = 8
 
+-- Parse: Sequence
+imperative_intelligentcross_depthofbook_aspen_v1_11.sequence.parse = TvbRange.le_uint64
+
 -- Display: Sequence
 imperative_intelligentcross_depthofbook_aspen_v1_11.sequence.display = function(value)
   return "Sequence: "..value
@@ -590,7 +629,7 @@ end
 imperative_intelligentcross_depthofbook_aspen_v1_11.sequence.dissect = function(buffer, offset, packet, parent)
   local length = imperative_intelligentcross_depthofbook_aspen_v1_11.sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = imperative_intelligentcross_depthofbook_aspen_v1_11.sequence.parse(range)
   local display = imperative_intelligentcross_depthofbook_aspen_v1_11.sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_imperative_intelligentcross_depthofbook_aspen_v1_11.fields.sequence, range, value, display)
@@ -604,6 +643,9 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.shares = {}
 -- Size: Shares
 imperative_intelligentcross_depthofbook_aspen_v1_11.shares.size = 4
 
+-- Parse: Shares
+imperative_intelligentcross_depthofbook_aspen_v1_11.shares.parse = TvbRange.le_uint
+
 -- Display: Shares
 imperative_intelligentcross_depthofbook_aspen_v1_11.shares.display = function(value)
   return "Shares: "..value
@@ -613,7 +655,7 @@ end
 imperative_intelligentcross_depthofbook_aspen_v1_11.shares.dissect = function(buffer, offset, packet, parent)
   local length = imperative_intelligentcross_depthofbook_aspen_v1_11.shares.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = imperative_intelligentcross_depthofbook_aspen_v1_11.shares.parse(range)
   local display = imperative_intelligentcross_depthofbook_aspen_v1_11.shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_imperative_intelligentcross_depthofbook_aspen_v1_11.fields.shares, range, value, display)
@@ -627,6 +669,9 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.shares_canceled = {}
 -- Size: Shares Canceled
 imperative_intelligentcross_depthofbook_aspen_v1_11.shares_canceled.size = 4
 
+-- Parse: Shares Canceled
+imperative_intelligentcross_depthofbook_aspen_v1_11.shares_canceled.parse = TvbRange.le_uint
+
 -- Display: Shares Canceled
 imperative_intelligentcross_depthofbook_aspen_v1_11.shares_canceled.display = function(value)
   return "Shares Canceled: "..value
@@ -636,7 +681,7 @@ end
 imperative_intelligentcross_depthofbook_aspen_v1_11.shares_canceled.dissect = function(buffer, offset, packet, parent)
   local length = imperative_intelligentcross_depthofbook_aspen_v1_11.shares_canceled.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = imperative_intelligentcross_depthofbook_aspen_v1_11.shares_canceled.parse(range)
   local display = imperative_intelligentcross_depthofbook_aspen_v1_11.shares_canceled.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_imperative_intelligentcross_depthofbook_aspen_v1_11.fields.shares_canceled, range, value, display)
@@ -649,6 +694,9 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.side = {}
 
 -- Size: Side
 imperative_intelligentcross_depthofbook_aspen_v1_11.side.size = 1
+
+-- Parse: Side
+imperative_intelligentcross_depthofbook_aspen_v1_11.side.parse = TvbRange.string
 
 -- Display: Side
 imperative_intelligentcross_depthofbook_aspen_v1_11.side.labels = {
@@ -664,7 +712,7 @@ end
 imperative_intelligentcross_depthofbook_aspen_v1_11.side.dissect = function(buffer, offset, packet, parent)
   local length = imperative_intelligentcross_depthofbook_aspen_v1_11.side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = imperative_intelligentcross_depthofbook_aspen_v1_11.side.parse(range)
   local display = imperative_intelligentcross_depthofbook_aspen_v1_11.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_imperative_intelligentcross_depthofbook_aspen_v1_11.fields.side, range, value, display)
@@ -677,6 +725,9 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.state = {}
 
 -- Size: State
 imperative_intelligentcross_depthofbook_aspen_v1_11.state.size = 1
+
+-- Parse: State
+imperative_intelligentcross_depthofbook_aspen_v1_11.state.parse = TvbRange.string
 
 -- Display: State
 imperative_intelligentcross_depthofbook_aspen_v1_11.state.labels = {
@@ -694,7 +745,7 @@ end
 imperative_intelligentcross_depthofbook_aspen_v1_11.state.dissect = function(buffer, offset, packet, parent)
   local length = imperative_intelligentcross_depthofbook_aspen_v1_11.state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = imperative_intelligentcross_depthofbook_aspen_v1_11.state.parse(range)
   local display = imperative_intelligentcross_depthofbook_aspen_v1_11.state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_imperative_intelligentcross_depthofbook_aspen_v1_11.fields.state, range, value, display)
@@ -731,6 +782,9 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.symbol_id = {}
 -- Size: Symbol Id
 imperative_intelligentcross_depthofbook_aspen_v1_11.symbol_id.size = 2
 
+-- Parse: Symbol Id
+imperative_intelligentcross_depthofbook_aspen_v1_11.symbol_id.parse = TvbRange.le_uint
+
 -- Display: Symbol Id
 imperative_intelligentcross_depthofbook_aspen_v1_11.symbol_id.display = function(value)
   return "Symbol Id: "..value
@@ -740,7 +794,7 @@ end
 imperative_intelligentcross_depthofbook_aspen_v1_11.symbol_id.dissect = function(buffer, offset, packet, parent)
   local length = imperative_intelligentcross_depthofbook_aspen_v1_11.symbol_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = imperative_intelligentcross_depthofbook_aspen_v1_11.symbol_id.parse(range)
   local display = imperative_intelligentcross_depthofbook_aspen_v1_11.symbol_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_imperative_intelligentcross_depthofbook_aspen_v1_11.fields.symbol_id, range, value, display)
@@ -754,11 +808,14 @@ imperative_intelligentcross_depthofbook_aspen_v1_11.timestamp = {}
 -- Size: Timestamp
 imperative_intelligentcross_depthofbook_aspen_v1_11.timestamp.size = 8
 
+-- Parse: Timestamp
+imperative_intelligentcross_depthofbook_aspen_v1_11.timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Timestamp
 imperative_intelligentcross_depthofbook_aspen_v1_11.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = imperative_intelligentcross_depthofbook_aspen_v1_11.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = imperative_intelligentcross_depthofbook_aspen_v1_11.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_imperative_intelligentcross_depthofbook_aspen_v1_11.fields.timestamp

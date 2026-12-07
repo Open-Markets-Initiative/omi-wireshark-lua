@@ -216,6 +216,9 @@ jnx_jnxequities_pts_itch_v2_02.buy_sell_indicator = {}
 -- Size: Buy Sell Indicator
 jnx_jnxequities_pts_itch_v2_02.buy_sell_indicator.size = 1
 
+-- Parse: Buy Sell Indicator
+jnx_jnxequities_pts_itch_v2_02.buy_sell_indicator.parse = TvbRange.string
+
 -- Display: Buy Sell Indicator
 jnx_jnxequities_pts_itch_v2_02.buy_sell_indicator.labels = {
   ["B"] = "Buy Sell Indicator: Buy (B)",
@@ -230,7 +233,7 @@ end
 jnx_jnxequities_pts_itch_v2_02.buy_sell_indicator.dissect = function(buffer, offset, packet, parent)
   local length = jnx_jnxequities_pts_itch_v2_02.buy_sell_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jnx_jnxequities_pts_itch_v2_02.buy_sell_indicator.parse(range)
   local display = jnx_jnxequities_pts_itch_v2_02.buy_sell_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jnx_jnxequities_pts_itch_v2_02.fields.buy_sell_indicator, range, value, display)
@@ -244,6 +247,9 @@ jnx_jnxequities_pts_itch_v2_02.executed_quantity = {}
 -- Size: Executed Quantity
 jnx_jnxequities_pts_itch_v2_02.executed_quantity.size = 4
 
+-- Parse: Executed Quantity
+jnx_jnxequities_pts_itch_v2_02.executed_quantity.parse = TvbRange.uint
+
 -- Display: Executed Quantity
 jnx_jnxequities_pts_itch_v2_02.executed_quantity.display = function(value)
   return "Executed Quantity: "..value
@@ -253,7 +259,7 @@ end
 jnx_jnxequities_pts_itch_v2_02.executed_quantity.dissect = function(buffer, offset, packet, parent)
   local length = jnx_jnxequities_pts_itch_v2_02.executed_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jnx_jnxequities_pts_itch_v2_02.executed_quantity.parse(range)
   local display = jnx_jnxequities_pts_itch_v2_02.executed_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jnx_jnxequities_pts_itch_v2_02.fields.executed_quantity, range, value, display)
@@ -297,6 +303,9 @@ jnx_jnxequities_pts_itch_v2_02.lower_price_limit = {}
 -- Size: Lower Price Limit
 jnx_jnxequities_pts_itch_v2_02.lower_price_limit.size = 4
 
+-- Parse: Lower Price Limit
+jnx_jnxequities_pts_itch_v2_02.lower_price_limit.parse = TvbRange.uint
+
 -- Display: Lower Price Limit
 jnx_jnxequities_pts_itch_v2_02.lower_price_limit.display = function(value)
   return "Lower Price Limit: "..value
@@ -311,7 +320,7 @@ end
 jnx_jnxequities_pts_itch_v2_02.lower_price_limit.dissect = function(buffer, offset, packet, parent)
   local length = jnx_jnxequities_pts_itch_v2_02.lower_price_limit.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = jnx_jnxequities_pts_itch_v2_02.lower_price_limit.parse(range)
   local value = jnx_jnxequities_pts_itch_v2_02.lower_price_limit.translate(raw)
   local display = jnx_jnxequities_pts_itch_v2_02.lower_price_limit.display(value, buffer, offset, packet, parent)
 
@@ -326,6 +335,9 @@ jnx_jnxequities_pts_itch_v2_02.match_number = {}
 -- Size: Match Number
 jnx_jnxequities_pts_itch_v2_02.match_number.size = 8
 
+-- Parse: Match Number
+jnx_jnxequities_pts_itch_v2_02.match_number.parse = TvbRange.uint64
+
 -- Display: Match Number
 jnx_jnxequities_pts_itch_v2_02.match_number.display = function(value)
   return "Match Number: "..value
@@ -335,7 +347,7 @@ end
 jnx_jnxequities_pts_itch_v2_02.match_number.dissect = function(buffer, offset, packet, parent)
   local length = jnx_jnxequities_pts_itch_v2_02.match_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = jnx_jnxequities_pts_itch_v2_02.match_number.parse(range)
   local display = jnx_jnxequities_pts_itch_v2_02.match_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jnx_jnxequities_pts_itch_v2_02.fields.match_number, range, value, display)
@@ -349,6 +361,9 @@ jnx_jnxequities_pts_itch_v2_02.message_count = {}
 -- Size: Message Count
 jnx_jnxequities_pts_itch_v2_02.message_count.size = 2
 
+-- Parse: Message Count
+jnx_jnxequities_pts_itch_v2_02.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 jnx_jnxequities_pts_itch_v2_02.message_count.display = function(value)
   return "Message Count: "..value
@@ -358,7 +373,7 @@ end
 jnx_jnxequities_pts_itch_v2_02.message_count.dissect = function(buffer, offset, packet, parent)
   local length = jnx_jnxequities_pts_itch_v2_02.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jnx_jnxequities_pts_itch_v2_02.message_count.parse(range)
   local display = jnx_jnxequities_pts_itch_v2_02.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jnx_jnxequities_pts_itch_v2_02.fields.message_count, range, value, display)
@@ -372,6 +387,9 @@ jnx_jnxequities_pts_itch_v2_02.message_length = {}
 -- Size: Message Length
 jnx_jnxequities_pts_itch_v2_02.message_length.size = 2
 
+-- Parse: Message Length
+jnx_jnxequities_pts_itch_v2_02.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 jnx_jnxequities_pts_itch_v2_02.message_length.display = function(value)
   return "Message Length: "..value
@@ -381,7 +399,7 @@ end
 jnx_jnxequities_pts_itch_v2_02.message_length.dissect = function(buffer, offset, packet, parent)
   local length = jnx_jnxequities_pts_itch_v2_02.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jnx_jnxequities_pts_itch_v2_02.message_length.parse(range)
   local display = jnx_jnxequities_pts_itch_v2_02.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jnx_jnxequities_pts_itch_v2_02.fields.message_length, range, value, display)
@@ -394,6 +412,9 @@ jnx_jnxequities_pts_itch_v2_02.message_type = {}
 
 -- Size: Message Type
 jnx_jnxequities_pts_itch_v2_02.message_type.size = 1
+
+-- Parse: Message Type
+jnx_jnxequities_pts_itch_v2_02.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 jnx_jnxequities_pts_itch_v2_02.message_type.labels = {
@@ -418,7 +439,7 @@ end
 jnx_jnxequities_pts_itch_v2_02.message_type.dissect = function(buffer, offset, packet, parent)
   local length = jnx_jnxequities_pts_itch_v2_02.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jnx_jnxequities_pts_itch_v2_02.message_type.parse(range)
   local display = jnx_jnxequities_pts_itch_v2_02.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jnx_jnxequities_pts_itch_v2_02.fields.message_type, range, value, display)
@@ -432,6 +453,9 @@ jnx_jnxequities_pts_itch_v2_02.nanoseconds = {}
 -- Size: Nanoseconds
 jnx_jnxequities_pts_itch_v2_02.nanoseconds.size = 4
 
+-- Parse: Nanoseconds
+jnx_jnxequities_pts_itch_v2_02.nanoseconds.parse = TvbRange.uint
+
 -- Display: Nanoseconds
 jnx_jnxequities_pts_itch_v2_02.nanoseconds.display = function(value)
   return "Nanoseconds: "..value
@@ -441,7 +465,7 @@ end
 jnx_jnxequities_pts_itch_v2_02.nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = jnx_jnxequities_pts_itch_v2_02.nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jnx_jnxequities_pts_itch_v2_02.nanoseconds.parse(range)
   local display = jnx_jnxequities_pts_itch_v2_02.nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jnx_jnxequities_pts_itch_v2_02.fields.nanoseconds, range, value, display)
@@ -455,6 +479,9 @@ jnx_jnxequities_pts_itch_v2_02.new_order_number = {}
 -- Size: New Order Number
 jnx_jnxequities_pts_itch_v2_02.new_order_number.size = 8
 
+-- Parse: New Order Number
+jnx_jnxequities_pts_itch_v2_02.new_order_number.parse = TvbRange.uint64
+
 -- Display: New Order Number
 jnx_jnxequities_pts_itch_v2_02.new_order_number.display = function(value)
   return "New Order Number: "..value
@@ -464,7 +491,7 @@ end
 jnx_jnxequities_pts_itch_v2_02.new_order_number.dissect = function(buffer, offset, packet, parent)
   local length = jnx_jnxequities_pts_itch_v2_02.new_order_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = jnx_jnxequities_pts_itch_v2_02.new_order_number.parse(range)
   local display = jnx_jnxequities_pts_itch_v2_02.new_order_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jnx_jnxequities_pts_itch_v2_02.fields.new_order_number, range, value, display)
@@ -478,6 +505,9 @@ jnx_jnxequities_pts_itch_v2_02.order_number = {}
 -- Size: Order Number
 jnx_jnxequities_pts_itch_v2_02.order_number.size = 8
 
+-- Parse: Order Number
+jnx_jnxequities_pts_itch_v2_02.order_number.parse = TvbRange.uint64
+
 -- Display: Order Number
 jnx_jnxequities_pts_itch_v2_02.order_number.display = function(value)
   return "Order Number: "..value
@@ -487,7 +517,7 @@ end
 jnx_jnxequities_pts_itch_v2_02.order_number.dissect = function(buffer, offset, packet, parent)
   local length = jnx_jnxequities_pts_itch_v2_02.order_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = jnx_jnxequities_pts_itch_v2_02.order_number.parse(range)
   local display = jnx_jnxequities_pts_itch_v2_02.order_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jnx_jnxequities_pts_itch_v2_02.fields.order_number, range, value, display)
@@ -500,6 +530,9 @@ jnx_jnxequities_pts_itch_v2_02.order_type = {}
 
 -- Size: Order Type
 jnx_jnxequities_pts_itch_v2_02.order_type.size = 1
+
+-- Parse: Order Type
+jnx_jnxequities_pts_itch_v2_02.order_type.parse = TvbRange.string
 
 -- Display: Order Type
 jnx_jnxequities_pts_itch_v2_02.order_type.labels = {
@@ -514,7 +547,7 @@ end
 jnx_jnxequities_pts_itch_v2_02.order_type.dissect = function(buffer, offset, packet, parent)
   local length = jnx_jnxequities_pts_itch_v2_02.order_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jnx_jnxequities_pts_itch_v2_02.order_type.parse(range)
   local display = jnx_jnxequities_pts_itch_v2_02.order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jnx_jnxequities_pts_itch_v2_02.fields.order_type, range, value, display)
@@ -574,6 +607,9 @@ jnx_jnxequities_pts_itch_v2_02.original_order_number = {}
 -- Size: Original Order Number
 jnx_jnxequities_pts_itch_v2_02.original_order_number.size = 8
 
+-- Parse: Original Order Number
+jnx_jnxequities_pts_itch_v2_02.original_order_number.parse = TvbRange.uint64
+
 -- Display: Original Order Number
 jnx_jnxequities_pts_itch_v2_02.original_order_number.display = function(value)
   return "Original Order Number: "..value
@@ -583,7 +619,7 @@ end
 jnx_jnxequities_pts_itch_v2_02.original_order_number.dissect = function(buffer, offset, packet, parent)
   local length = jnx_jnxequities_pts_itch_v2_02.original_order_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = jnx_jnxequities_pts_itch_v2_02.original_order_number.parse(range)
   local display = jnx_jnxequities_pts_itch_v2_02.original_order_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jnx_jnxequities_pts_itch_v2_02.fields.original_order_number, range, value, display)
@@ -596,6 +632,9 @@ jnx_jnxequities_pts_itch_v2_02.price = {}
 
 -- Size: Price
 jnx_jnxequities_pts_itch_v2_02.price.size = 4
+
+-- Parse: Price
+jnx_jnxequities_pts_itch_v2_02.price.parse = TvbRange.uint
 
 -- Display: Price
 jnx_jnxequities_pts_itch_v2_02.price.display = function(raw, value)
@@ -621,7 +660,7 @@ end
 jnx_jnxequities_pts_itch_v2_02.price.dissect = function(buffer, offset, packet, parent)
   local length = jnx_jnxequities_pts_itch_v2_02.price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = jnx_jnxequities_pts_itch_v2_02.price.parse(range)
   local value = jnx_jnxequities_pts_itch_v2_02.price.translate(raw)
   local display = jnx_jnxequities_pts_itch_v2_02.price.display(raw, value, buffer, offset, packet, parent)
 
@@ -636,6 +675,9 @@ jnx_jnxequities_pts_itch_v2_02.price_decimals = {}
 -- Size: Price Decimals
 jnx_jnxequities_pts_itch_v2_02.price_decimals.size = 4
 
+-- Parse: Price Decimals
+jnx_jnxequities_pts_itch_v2_02.price_decimals.parse = TvbRange.uint
+
 -- Display: Price Decimals
 jnx_jnxequities_pts_itch_v2_02.price_decimals.display = function(value)
   return "Price Decimals: "..value
@@ -645,7 +687,7 @@ end
 jnx_jnxequities_pts_itch_v2_02.price_decimals.dissect = function(buffer, offset, packet, parent)
   local length = jnx_jnxequities_pts_itch_v2_02.price_decimals.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jnx_jnxequities_pts_itch_v2_02.price_decimals.parse(range)
   local display = jnx_jnxequities_pts_itch_v2_02.price_decimals.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jnx_jnxequities_pts_itch_v2_02.fields.price_decimals, range, value, display)
@@ -658,6 +700,9 @@ jnx_jnxequities_pts_itch_v2_02.price_start = {}
 
 -- Size: Price Start
 jnx_jnxequities_pts_itch_v2_02.price_start.size = 4
+
+-- Parse: Price Start
+jnx_jnxequities_pts_itch_v2_02.price_start.parse = TvbRange.uint
 
 -- Display: Price Start
 jnx_jnxequities_pts_itch_v2_02.price_start.display = function(value)
@@ -673,7 +718,7 @@ end
 jnx_jnxequities_pts_itch_v2_02.price_start.dissect = function(buffer, offset, packet, parent)
   local length = jnx_jnxequities_pts_itch_v2_02.price_start.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = jnx_jnxequities_pts_itch_v2_02.price_start.parse(range)
   local value = jnx_jnxequities_pts_itch_v2_02.price_start.translate(raw)
   local display = jnx_jnxequities_pts_itch_v2_02.price_start.display(value, buffer, offset, packet, parent)
 
@@ -687,6 +732,9 @@ jnx_jnxequities_pts_itch_v2_02.price_tick_size = {}
 
 -- Size: Price Tick Size
 jnx_jnxequities_pts_itch_v2_02.price_tick_size.size = 4
+
+-- Parse: Price Tick Size
+jnx_jnxequities_pts_itch_v2_02.price_tick_size.parse = TvbRange.uint
 
 -- Display: Price Tick Size
 jnx_jnxequities_pts_itch_v2_02.price_tick_size.display = function(value)
@@ -702,7 +750,7 @@ end
 jnx_jnxequities_pts_itch_v2_02.price_tick_size.dissect = function(buffer, offset, packet, parent)
   local length = jnx_jnxequities_pts_itch_v2_02.price_tick_size.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = jnx_jnxequities_pts_itch_v2_02.price_tick_size.parse(range)
   local value = jnx_jnxequities_pts_itch_v2_02.price_tick_size.translate(raw)
   local display = jnx_jnxequities_pts_itch_v2_02.price_tick_size.display(value, buffer, offset, packet, parent)
 
@@ -717,6 +765,9 @@ jnx_jnxequities_pts_itch_v2_02.price_tick_size_table_id = {}
 -- Size: Price Tick Size Table Id
 jnx_jnxequities_pts_itch_v2_02.price_tick_size_table_id.size = 4
 
+-- Parse: Price Tick Size Table Id
+jnx_jnxequities_pts_itch_v2_02.price_tick_size_table_id.parse = TvbRange.uint
+
 -- Display: Price Tick Size Table Id
 jnx_jnxequities_pts_itch_v2_02.price_tick_size_table_id.display = function(value)
   return "Price Tick Size Table Id: "..value
@@ -726,7 +777,7 @@ end
 jnx_jnxequities_pts_itch_v2_02.price_tick_size_table_id.dissect = function(buffer, offset, packet, parent)
   local length = jnx_jnxequities_pts_itch_v2_02.price_tick_size_table_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jnx_jnxequities_pts_itch_v2_02.price_tick_size_table_id.parse(range)
   local display = jnx_jnxequities_pts_itch_v2_02.price_tick_size_table_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jnx_jnxequities_pts_itch_v2_02.fields.price_tick_size_table_id, range, value, display)
@@ -740,6 +791,9 @@ jnx_jnxequities_pts_itch_v2_02.quantity = {}
 -- Size: Quantity
 jnx_jnxequities_pts_itch_v2_02.quantity.size = 4
 
+-- Parse: Quantity
+jnx_jnxequities_pts_itch_v2_02.quantity.parse = TvbRange.uint
+
 -- Display: Quantity
 jnx_jnxequities_pts_itch_v2_02.quantity.display = function(value)
   return "Quantity: "..value
@@ -749,7 +803,7 @@ end
 jnx_jnxequities_pts_itch_v2_02.quantity.dissect = function(buffer, offset, packet, parent)
   local length = jnx_jnxequities_pts_itch_v2_02.quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jnx_jnxequities_pts_itch_v2_02.quantity.parse(range)
   local display = jnx_jnxequities_pts_itch_v2_02.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jnx_jnxequities_pts_itch_v2_02.fields.quantity, range, value, display)
@@ -763,6 +817,9 @@ jnx_jnxequities_pts_itch_v2_02.round_lot_size = {}
 -- Size: Round Lot Size
 jnx_jnxequities_pts_itch_v2_02.round_lot_size.size = 4
 
+-- Parse: Round Lot Size
+jnx_jnxequities_pts_itch_v2_02.round_lot_size.parse = TvbRange.uint
+
 -- Display: Round Lot Size
 jnx_jnxequities_pts_itch_v2_02.round_lot_size.display = function(value)
   return "Round Lot Size: "..value
@@ -772,7 +829,7 @@ end
 jnx_jnxequities_pts_itch_v2_02.round_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = jnx_jnxequities_pts_itch_v2_02.round_lot_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jnx_jnxequities_pts_itch_v2_02.round_lot_size.parse(range)
   local display = jnx_jnxequities_pts_itch_v2_02.round_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jnx_jnxequities_pts_itch_v2_02.fields.round_lot_size, range, value, display)
@@ -785,6 +842,9 @@ jnx_jnxequities_pts_itch_v2_02.seconds = {}
 
 -- Size: Seconds
 jnx_jnxequities_pts_itch_v2_02.seconds.size = 4
+
+-- Parse: Seconds
+jnx_jnxequities_pts_itch_v2_02.seconds.parse = TvbRange.uint
 
 -- Store: Seconds
 jnx_jnxequities_pts_itch_v2_02.seconds.current = nil
@@ -805,7 +865,7 @@ end
 jnx_jnxequities_pts_itch_v2_02.seconds.dissect = function(buffer, offset, packet, parent)
   local length = jnx_jnxequities_pts_itch_v2_02.seconds.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jnx_jnxequities_pts_itch_v2_02.seconds.parse(range)
   local display = jnx_jnxequities_pts_itch_v2_02.seconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jnx_jnxequities_pts_itch_v2_02.fields.seconds, range, value, display)
@@ -819,6 +879,9 @@ jnx_jnxequities_pts_itch_v2_02.sequence_number = {}
 -- Size: Sequence Number
 jnx_jnxequities_pts_itch_v2_02.sequence_number.size = 8
 
+-- Parse: Sequence Number
+jnx_jnxequities_pts_itch_v2_02.sequence_number.parse = TvbRange.uint64
+
 -- Display: Sequence Number
 jnx_jnxequities_pts_itch_v2_02.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -828,7 +891,7 @@ end
 jnx_jnxequities_pts_itch_v2_02.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = jnx_jnxequities_pts_itch_v2_02.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = jnx_jnxequities_pts_itch_v2_02.sequence_number.parse(range)
   local display = jnx_jnxequities_pts_itch_v2_02.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jnx_jnxequities_pts_itch_v2_02.fields.sequence_number, range, value, display)
@@ -881,6 +944,9 @@ jnx_jnxequities_pts_itch_v2_02.short_selling_state = {}
 -- Size: Short Selling State
 jnx_jnxequities_pts_itch_v2_02.short_selling_state.size = 1
 
+-- Parse: Short Selling State
+jnx_jnxequities_pts_itch_v2_02.short_selling_state.parse = TvbRange.string
+
 -- Display: Short Selling State
 jnx_jnxequities_pts_itch_v2_02.short_selling_state.labels = {
   ["0"] = "Short Selling State: No Price Restriction (0)",
@@ -895,7 +961,7 @@ end
 jnx_jnxequities_pts_itch_v2_02.short_selling_state.dissect = function(buffer, offset, packet, parent)
   local length = jnx_jnxequities_pts_itch_v2_02.short_selling_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jnx_jnxequities_pts_itch_v2_02.short_selling_state.parse(range)
   local display = jnx_jnxequities_pts_itch_v2_02.short_selling_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jnx_jnxequities_pts_itch_v2_02.fields.short_selling_state, range, value, display)
@@ -908,6 +974,9 @@ jnx_jnxequities_pts_itch_v2_02.system_event = {}
 
 -- Size: System Event
 jnx_jnxequities_pts_itch_v2_02.system_event.size = 1
+
+-- Parse: System Event
+jnx_jnxequities_pts_itch_v2_02.system_event.parse = TvbRange.string
 
 -- Display: System Event
 jnx_jnxequities_pts_itch_v2_02.system_event.labels = {
@@ -927,7 +996,7 @@ end
 jnx_jnxequities_pts_itch_v2_02.system_event.dissect = function(buffer, offset, packet, parent)
   local length = jnx_jnxequities_pts_itch_v2_02.system_event.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jnx_jnxequities_pts_itch_v2_02.system_event.parse(range)
   local display = jnx_jnxequities_pts_itch_v2_02.system_event.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jnx_jnxequities_pts_itch_v2_02.fields.system_event, range, value, display)
@@ -940,6 +1009,9 @@ jnx_jnxequities_pts_itch_v2_02.trading_state = {}
 
 -- Size: Trading State
 jnx_jnxequities_pts_itch_v2_02.trading_state.size = 1
+
+-- Parse: Trading State
+jnx_jnxequities_pts_itch_v2_02.trading_state.parse = TvbRange.string
 
 -- Display: Trading State
 jnx_jnxequities_pts_itch_v2_02.trading_state.labels = {
@@ -955,7 +1027,7 @@ end
 jnx_jnxequities_pts_itch_v2_02.trading_state.dissect = function(buffer, offset, packet, parent)
   local length = jnx_jnxequities_pts_itch_v2_02.trading_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jnx_jnxequities_pts_itch_v2_02.trading_state.parse(range)
   local display = jnx_jnxequities_pts_itch_v2_02.trading_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jnx_jnxequities_pts_itch_v2_02.fields.trading_state, range, value, display)
@@ -968,6 +1040,9 @@ jnx_jnxequities_pts_itch_v2_02.upper_price_limit = {}
 
 -- Size: Upper Price Limit
 jnx_jnxequities_pts_itch_v2_02.upper_price_limit.size = 4
+
+-- Parse: Upper Price Limit
+jnx_jnxequities_pts_itch_v2_02.upper_price_limit.parse = TvbRange.uint
 
 -- Display: Upper Price Limit
 jnx_jnxequities_pts_itch_v2_02.upper_price_limit.display = function(value)
@@ -983,7 +1058,7 @@ end
 jnx_jnxequities_pts_itch_v2_02.upper_price_limit.dissect = function(buffer, offset, packet, parent)
   local length = jnx_jnxequities_pts_itch_v2_02.upper_price_limit.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = jnx_jnxequities_pts_itch_v2_02.upper_price_limit.parse(range)
   local value = jnx_jnxequities_pts_itch_v2_02.upper_price_limit.translate(raw)
   local display = jnx_jnxequities_pts_itch_v2_02.upper_price_limit.display(value, buffer, offset, packet, parent)
 

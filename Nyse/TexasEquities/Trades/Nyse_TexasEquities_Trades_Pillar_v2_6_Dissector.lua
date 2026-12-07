@@ -250,6 +250,9 @@ nyse_texasequities_trades_pillar_v2_6.begin_seq_num = {}
 -- Size: Begin Seq Num
 nyse_texasequities_trades_pillar_v2_6.begin_seq_num.size = 4
 
+-- Parse: Begin Seq Num
+nyse_texasequities_trades_pillar_v2_6.begin_seq_num.parse = TvbRange.le_uint
+
 -- Display: Begin Seq Num
 nyse_texasequities_trades_pillar_v2_6.begin_seq_num.display = function(value)
   return "Begin Seq Num: "..value
@@ -259,7 +262,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.begin_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.begin_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.begin_seq_num.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.begin_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.begin_seq_num, range, value, display)
@@ -273,6 +276,9 @@ nyse_texasequities_trades_pillar_v2_6.channel_id = {}
 -- Size: Channel Id
 nyse_texasequities_trades_pillar_v2_6.channel_id.size = 1
 
+-- Parse: Channel Id
+nyse_texasequities_trades_pillar_v2_6.channel_id.parse = TvbRange.uint
+
 -- Display: Channel Id
 nyse_texasequities_trades_pillar_v2_6.channel_id.display = function(value)
   return "Channel Id: "..value
@@ -282,7 +288,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.channel_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.channel_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.channel_id.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.channel_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.channel_id, range, value, display)
@@ -296,6 +302,9 @@ nyse_texasequities_trades_pillar_v2_6.close = {}
 -- Size: Close
 nyse_texasequities_trades_pillar_v2_6.close.size = 4
 
+-- Parse: Close
+nyse_texasequities_trades_pillar_v2_6.close.parse = TvbRange.le_uint
+
 -- Display: Close
 nyse_texasequities_trades_pillar_v2_6.close.display = function(value)
   return "Close: "..value
@@ -305,7 +314,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.close.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.close.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.close.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.close.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.close, range, value, display)
@@ -319,6 +328,9 @@ nyse_texasequities_trades_pillar_v2_6.current_refresh_pkt = {}
 -- Size: Current Refresh Pkt
 nyse_texasequities_trades_pillar_v2_6.current_refresh_pkt.size = 2
 
+-- Parse: Current Refresh Pkt
+nyse_texasequities_trades_pillar_v2_6.current_refresh_pkt.parse = TvbRange.le_uint
+
 -- Display: Current Refresh Pkt
 nyse_texasequities_trades_pillar_v2_6.current_refresh_pkt.display = function(value)
   return "Current Refresh Pkt: "..value
@@ -328,7 +340,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.current_refresh_pkt.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.current_refresh_pkt.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.current_refresh_pkt.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.current_refresh_pkt.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.current_refresh_pkt, range, value, display)
@@ -341,6 +353,9 @@ nyse_texasequities_trades_pillar_v2_6.delivery_flag = {}
 
 -- Size: Delivery Flag
 nyse_texasequities_trades_pillar_v2_6.delivery_flag.size = 1
+
+-- Parse: Delivery Flag
+nyse_texasequities_trades_pillar_v2_6.delivery_flag.parse = TvbRange.uint
 
 -- Display: Delivery Flag
 nyse_texasequities_trades_pillar_v2_6.delivery_flag.labels = {
@@ -365,7 +380,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.delivery_flag.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.delivery_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.delivery_flag.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.delivery_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.delivery_flag, range, value, display)
@@ -379,6 +394,9 @@ nyse_texasequities_trades_pillar_v2_6.end_seq_num = {}
 -- Size: End Seq Num
 nyse_texasequities_trades_pillar_v2_6.end_seq_num.size = 4
 
+-- Parse: End Seq Num
+nyse_texasequities_trades_pillar_v2_6.end_seq_num.parse = TvbRange.le_uint
+
 -- Display: End Seq Num
 nyse_texasequities_trades_pillar_v2_6.end_seq_num.display = function(value)
   return "End Seq Num: "..value
@@ -388,7 +406,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.end_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.end_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.end_seq_num.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.end_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.end_seq_num, range, value, display)
@@ -463,6 +481,9 @@ nyse_texasequities_trades_pillar_v2_6.exec_day_time = {}
 -- Size: Exec Day Time
 nyse_texasequities_trades_pillar_v2_6.exec_day_time.size = 4
 
+-- Parse: Exec Day Time
+nyse_texasequities_trades_pillar_v2_6.exec_day_time.parse = TvbRange.le_uint
+
 -- Display: Exec Day Time
 nyse_texasequities_trades_pillar_v2_6.exec_day_time.display = function(value)
   return "Exec Day Time: "..value
@@ -472,7 +493,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.exec_day_time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.exec_day_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.exec_day_time.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.exec_day_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.exec_day_time, range, value, display)
@@ -486,6 +507,9 @@ nyse_texasequities_trades_pillar_v2_6.exec_day_time_ns = {}
 -- Size: Exec Day Time Ns
 nyse_texasequities_trades_pillar_v2_6.exec_day_time_ns.size = 4
 
+-- Parse: Exec Day Time Ns
+nyse_texasequities_trades_pillar_v2_6.exec_day_time_ns.parse = TvbRange.le_uint
+
 -- Display: Exec Day Time Ns
 nyse_texasequities_trades_pillar_v2_6.exec_day_time_ns.display = function(value)
   return "Exec Day Time Ns: "..value
@@ -495,7 +519,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.exec_day_time_ns.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.exec_day_time_ns.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.exec_day_time_ns.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.exec_day_time_ns.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.exec_day_time_ns, range, value, display)
@@ -509,6 +533,9 @@ nyse_texasequities_trades_pillar_v2_6.fractional_volume = {}
 -- Size: Fractional Volume
 nyse_texasequities_trades_pillar_v2_6.fractional_volume.size = 8
 
+-- Parse: Fractional Volume
+nyse_texasequities_trades_pillar_v2_6.fractional_volume.parse = TvbRange.le_uint64
+
 -- Display: Fractional Volume
 nyse_texasequities_trades_pillar_v2_6.fractional_volume.display = function(value)
   return "Fractional Volume: "..value
@@ -518,7 +545,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.fractional_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.fractional_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_texasequities_trades_pillar_v2_6.fractional_volume.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.fractional_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.fractional_volume, range, value, display)
@@ -620,6 +647,9 @@ nyse_texasequities_trades_pillar_v2_6.high_price = {}
 -- Size: High Price
 nyse_texasequities_trades_pillar_v2_6.high_price.size = 4
 
+-- Parse: High Price
+nyse_texasequities_trades_pillar_v2_6.high_price.parse = TvbRange.le_int
+
 -- Display: High Price
 nyse_texasequities_trades_pillar_v2_6.high_price.display = function(value)
   return "High Price: "..value
@@ -629,7 +659,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.high_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.high_price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_texasequities_trades_pillar_v2_6.high_price.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.high_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.high_price, range, value, display)
@@ -643,6 +673,9 @@ nyse_texasequities_trades_pillar_v2_6.id = {}
 -- Size: Id
 nyse_texasequities_trades_pillar_v2_6.id.size = 4
 
+-- Parse: Id
+nyse_texasequities_trades_pillar_v2_6.id.parse = TvbRange.le_uint
+
 -- Display: Id
 nyse_texasequities_trades_pillar_v2_6.id.display = function(value)
   return "Id: "..value
@@ -652,7 +685,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.id.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.id, range, value, display)
@@ -666,6 +699,9 @@ nyse_texasequities_trades_pillar_v2_6.last_seq_num = {}
 -- Size: Last Seq Num
 nyse_texasequities_trades_pillar_v2_6.last_seq_num.size = 4
 
+-- Parse: Last Seq Num
+nyse_texasequities_trades_pillar_v2_6.last_seq_num.parse = TvbRange.le_uint
+
 -- Display: Last Seq Num
 nyse_texasequities_trades_pillar_v2_6.last_seq_num.display = function(value)
   return "Last Seq Num: "..value
@@ -675,7 +711,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.last_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.last_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.last_seq_num.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.last_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.last_seq_num, range, value, display)
@@ -689,6 +725,9 @@ nyse_texasequities_trades_pillar_v2_6.last_symbol_seq_num = {}
 -- Size: Last Symbol Seq Num
 nyse_texasequities_trades_pillar_v2_6.last_symbol_seq_num.size = 4
 
+-- Parse: Last Symbol Seq Num
+nyse_texasequities_trades_pillar_v2_6.last_symbol_seq_num.parse = TvbRange.le_uint
+
 -- Display: Last Symbol Seq Num
 nyse_texasequities_trades_pillar_v2_6.last_symbol_seq_num.display = function(value)
   return "Last Symbol Seq Num: "..value
@@ -698,7 +737,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.last_symbol_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.last_symbol_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.last_symbol_seq_num.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.last_symbol_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.last_symbol_seq_num, range, value, display)
@@ -712,6 +751,9 @@ nyse_texasequities_trades_pillar_v2_6.lot_size = {}
 -- Size: Lot Size
 nyse_texasequities_trades_pillar_v2_6.lot_size.size = 2
 
+-- Parse: Lot Size
+nyse_texasequities_trades_pillar_v2_6.lot_size.parse = TvbRange.le_uint
+
 -- Display: Lot Size
 nyse_texasequities_trades_pillar_v2_6.lot_size.display = function(value)
   return "Lot Size: "..value
@@ -721,7 +763,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.lot_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.lot_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.lot_size.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.lot_size, range, value, display)
@@ -735,6 +777,9 @@ nyse_texasequities_trades_pillar_v2_6.low_price = {}
 -- Size: Low Price
 nyse_texasequities_trades_pillar_v2_6.low_price.size = 4
 
+-- Parse: Low Price
+nyse_texasequities_trades_pillar_v2_6.low_price.parse = TvbRange.le_int
+
 -- Display: Low Price
 nyse_texasequities_trades_pillar_v2_6.low_price.display = function(value)
   return "Low Price: "..value
@@ -744,7 +789,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.low_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.low_price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_texasequities_trades_pillar_v2_6.low_price.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.low_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.low_price, range, value, display)
@@ -757,6 +802,9 @@ nyse_texasequities_trades_pillar_v2_6.market_id = {}
 
 -- Size: Market Id
 nyse_texasequities_trades_pillar_v2_6.market_id.size = 2
+
+-- Parse: Market Id
+nyse_texasequities_trades_pillar_v2_6.market_id.parse = TvbRange.le_uint
 
 -- Display: Market Id
 nyse_texasequities_trades_pillar_v2_6.market_id.labels = {
@@ -778,7 +826,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.market_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.market_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.market_id.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.market_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.market_id, range, value, display)
@@ -844,6 +892,9 @@ nyse_texasequities_trades_pillar_v2_6.message_size = {}
 -- Size: Message Size
 nyse_texasequities_trades_pillar_v2_6.message_size.size = 2
 
+-- Parse: Message Size
+nyse_texasequities_trades_pillar_v2_6.message_size.parse = TvbRange.le_uint
+
 -- Display: Message Size
 nyse_texasequities_trades_pillar_v2_6.message_size.display = function(value)
   return "Message Size: "..value
@@ -853,7 +904,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.message_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.message_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.message_size.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.message_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.message_size, range, value, display)
@@ -866,6 +917,9 @@ nyse_texasequities_trades_pillar_v2_6.message_type = {}
 
 -- Size: Message Type
 nyse_texasequities_trades_pillar_v2_6.message_type.size = 2
+
+-- Parse: Message Type
+nyse_texasequities_trades_pillar_v2_6.message_type.parse = TvbRange.le_uint
 
 -- Display: Message Type
 nyse_texasequities_trades_pillar_v2_6.message_type.labels = {
@@ -900,7 +954,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.message_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.message_type.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.message_type, range, value, display)
@@ -914,6 +968,9 @@ nyse_texasequities_trades_pillar_v2_6.mpv = {}
 -- Size: Mpv
 nyse_texasequities_trades_pillar_v2_6.mpv.size = 2
 
+-- Parse: Mpv
+nyse_texasequities_trades_pillar_v2_6.mpv.parse = TvbRange.le_uint
+
 -- Display: Mpv
 nyse_texasequities_trades_pillar_v2_6.mpv.display = function(value)
   return "Mpv: "..value
@@ -923,7 +980,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.mpv.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.mpv.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.mpv.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.mpv.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.mpv, range, value, display)
@@ -937,6 +994,9 @@ nyse_texasequities_trades_pillar_v2_6.nanoseconds = {}
 -- Size: Nanoseconds
 nyse_texasequities_trades_pillar_v2_6.nanoseconds.size = 4
 
+-- Parse: Nanoseconds
+nyse_texasequities_trades_pillar_v2_6.nanoseconds.parse = TvbRange.le_uint
+
 -- Display: Nanoseconds
 nyse_texasequities_trades_pillar_v2_6.nanoseconds.display = function(value)
   return "Nanoseconds: "..value
@@ -946,7 +1006,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.nanoseconds.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.nanoseconds, range, value, display)
@@ -960,6 +1020,9 @@ nyse_texasequities_trades_pillar_v2_6.next_source_seq_num = {}
 -- Size: Next Source Seq Num
 nyse_texasequities_trades_pillar_v2_6.next_source_seq_num.size = 4
 
+-- Parse: Next Source Seq Num
+nyse_texasequities_trades_pillar_v2_6.next_source_seq_num.parse = TvbRange.le_uint
+
 -- Display: Next Source Seq Num
 nyse_texasequities_trades_pillar_v2_6.next_source_seq_num.display = function(value)
   return "Next Source Seq Num: "..value
@@ -969,7 +1032,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.next_source_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.next_source_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.next_source_seq_num.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.next_source_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.next_source_seq_num, range, value, display)
@@ -983,6 +1046,9 @@ nyse_texasequities_trades_pillar_v2_6.number_msgs = {}
 -- Size: Number Msgs
 nyse_texasequities_trades_pillar_v2_6.number_msgs.size = 1
 
+-- Parse: Number Msgs
+nyse_texasequities_trades_pillar_v2_6.number_msgs.parse = TvbRange.uint
+
 -- Display: Number Msgs
 nyse_texasequities_trades_pillar_v2_6.number_msgs.display = function(value)
   return "Number Msgs: "..value
@@ -992,7 +1058,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.number_msgs.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.number_msgs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.number_msgs.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.number_msgs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.number_msgs, range, value, display)
@@ -1006,6 +1072,9 @@ nyse_texasequities_trades_pillar_v2_6.open = {}
 -- Size: Open
 nyse_texasequities_trades_pillar_v2_6.open.size = 4
 
+-- Parse: Open
+nyse_texasequities_trades_pillar_v2_6.open.parse = TvbRange.le_uint
+
 -- Display: Open
 nyse_texasequities_trades_pillar_v2_6.open.display = function(value)
   return "Open: "..value
@@ -1015,7 +1084,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.open.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.open.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.open.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.open.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.open, range, value, display)
@@ -1029,6 +1098,9 @@ nyse_texasequities_trades_pillar_v2_6.original_trade_id = {}
 -- Size: Original Trade Id
 nyse_texasequities_trades_pillar_v2_6.original_trade_id.size = 4
 
+-- Parse: Original Trade Id
+nyse_texasequities_trades_pillar_v2_6.original_trade_id.parse = TvbRange.le_uint
+
 -- Display: Original Trade Id
 nyse_texasequities_trades_pillar_v2_6.original_trade_id.display = function(value)
   return "Original Trade Id: "..value
@@ -1038,7 +1110,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.original_trade_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.original_trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.original_trade_id.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.original_trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.original_trade_id, range, value, display)
@@ -1052,6 +1124,9 @@ nyse_texasequities_trades_pillar_v2_6.pkt_size = {}
 -- Size: Pkt Size
 nyse_texasequities_trades_pillar_v2_6.pkt_size.size = 2
 
+-- Parse: Pkt Size
+nyse_texasequities_trades_pillar_v2_6.pkt_size.parse = TvbRange.le_uint
+
 -- Display: Pkt Size
 nyse_texasequities_trades_pillar_v2_6.pkt_size.display = function(value)
   return "Pkt Size: "..value
@@ -1061,7 +1136,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.pkt_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.pkt_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.pkt_size.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.pkt_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.pkt_size, range, value, display)
@@ -1075,6 +1150,9 @@ nyse_texasequities_trades_pillar_v2_6.prev_close_price = {}
 -- Size: Prev Close Price
 nyse_texasequities_trades_pillar_v2_6.prev_close_price.size = 4
 
+-- Parse: Prev Close Price
+nyse_texasequities_trades_pillar_v2_6.prev_close_price.parse = TvbRange.le_uint
+
 -- Display: Prev Close Price
 nyse_texasequities_trades_pillar_v2_6.prev_close_price.display = function(value)
   return "Prev Close Price: "..value
@@ -1084,7 +1162,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.prev_close_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.prev_close_price.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.prev_close_price.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.prev_close_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.prev_close_price, range, value, display)
@@ -1098,6 +1176,9 @@ nyse_texasequities_trades_pillar_v2_6.prev_close_volume = {}
 -- Size: Prev Close Volume
 nyse_texasequities_trades_pillar_v2_6.prev_close_volume.size = 4
 
+-- Parse: Prev Close Volume
+nyse_texasequities_trades_pillar_v2_6.prev_close_volume.parse = TvbRange.le_uint
+
 -- Display: Prev Close Volume
 nyse_texasequities_trades_pillar_v2_6.prev_close_volume.display = function(value)
   return "Prev Close Volume: "..value
@@ -1107,7 +1188,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.prev_close_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.prev_close_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.prev_close_volume.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.prev_close_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.prev_close_volume, range, value, display)
@@ -1121,6 +1202,9 @@ nyse_texasequities_trades_pillar_v2_6.price = {}
 -- Size: Price
 nyse_texasequities_trades_pillar_v2_6.price.size = 4
 
+-- Parse: Price
+nyse_texasequities_trades_pillar_v2_6.price.parse = TvbRange.le_int
+
 -- Display: Price
 nyse_texasequities_trades_pillar_v2_6.price.display = function(value)
   return "Price: "..value
@@ -1130,7 +1214,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_texasequities_trades_pillar_v2_6.price.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.price, range, value, display)
@@ -1144,6 +1228,9 @@ nyse_texasequities_trades_pillar_v2_6.price_1 = {}
 -- Size: Price 1
 nyse_texasequities_trades_pillar_v2_6.price_1.size = 4
 
+-- Parse: Price 1
+nyse_texasequities_trades_pillar_v2_6.price_1.parse = TvbRange.le_uint
+
 -- Display: Price 1
 nyse_texasequities_trades_pillar_v2_6.price_1.display = function(value)
   return "Price 1: "..value
@@ -1153,7 +1240,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.price_1.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.price_1.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.price_1.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.price_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.price_1, range, value, display)
@@ -1167,6 +1254,9 @@ nyse_texasequities_trades_pillar_v2_6.price_2 = {}
 -- Size: Price 2
 nyse_texasequities_trades_pillar_v2_6.price_2.size = 4
 
+-- Parse: Price 2
+nyse_texasequities_trades_pillar_v2_6.price_2.parse = TvbRange.le_uint
+
 -- Display: Price 2
 nyse_texasequities_trades_pillar_v2_6.price_2.display = function(value)
   return "Price 2: "..value
@@ -1176,7 +1266,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.price_2.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.price_2.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.price_2.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.price_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.price_2, range, value, display)
@@ -1189,6 +1279,9 @@ nyse_texasequities_trades_pillar_v2_6.price_resolution = {}
 
 -- Size: Price Resolution
 nyse_texasequities_trades_pillar_v2_6.price_resolution.size = 1
+
+-- Parse: Price Resolution
+nyse_texasequities_trades_pillar_v2_6.price_resolution.parse = TvbRange.uint
 
 -- Display: Price Resolution
 nyse_texasequities_trades_pillar_v2_6.price_resolution.labels = {
@@ -1205,7 +1298,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.price_resolution.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.price_resolution.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.price_resolution.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.price_resolution.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.price_resolution, range, value, display)
@@ -1219,6 +1312,9 @@ nyse_texasequities_trades_pillar_v2_6.price_scale_code = {}
 -- Size: Price Scale Code
 nyse_texasequities_trades_pillar_v2_6.price_scale_code.size = 1
 
+-- Parse: Price Scale Code
+nyse_texasequities_trades_pillar_v2_6.price_scale_code.parse = TvbRange.uint
+
 -- Display: Price Scale Code
 nyse_texasequities_trades_pillar_v2_6.price_scale_code.display = function(value)
   return "Price Scale Code: "..value
@@ -1228,7 +1324,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.price_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.price_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.price_scale_code.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.price_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.price_scale_code, range, value, display)
@@ -1242,6 +1338,9 @@ nyse_texasequities_trades_pillar_v2_6.prior_day_time = {}
 -- Size: Prior Day Time
 nyse_texasequities_trades_pillar_v2_6.prior_day_time.size = 4
 
+-- Parse: Prior Day Time
+nyse_texasequities_trades_pillar_v2_6.prior_day_time.parse = TvbRange.le_uint
+
 -- Display: Prior Day Time
 nyse_texasequities_trades_pillar_v2_6.prior_day_time.display = function(value)
   return "Prior Day Time: "..value
@@ -1251,7 +1350,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.prior_day_time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.prior_day_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.prior_day_time.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.prior_day_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.prior_day_time, range, value, display)
@@ -1265,6 +1364,9 @@ nyse_texasequities_trades_pillar_v2_6.prior_day_time_ns = {}
 -- Size: Prior Day Time Ns
 nyse_texasequities_trades_pillar_v2_6.prior_day_time_ns.size = 4
 
+-- Parse: Prior Day Time Ns
+nyse_texasequities_trades_pillar_v2_6.prior_day_time_ns.parse = TvbRange.le_uint
+
 -- Display: Prior Day Time Ns
 nyse_texasequities_trades_pillar_v2_6.prior_day_time_ns.display = function(value)
   return "Prior Day Time Ns: "..value
@@ -1274,7 +1376,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.prior_day_time_ns.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.prior_day_time_ns.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.prior_day_time_ns.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.prior_day_time_ns.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.prior_day_time_ns, range, value, display)
@@ -1288,6 +1390,9 @@ nyse_texasequities_trades_pillar_v2_6.product_id = {}
 -- Size: Product Id
 nyse_texasequities_trades_pillar_v2_6.product_id.size = 1
 
+-- Parse: Product Id
+nyse_texasequities_trades_pillar_v2_6.product_id.parse = TvbRange.uint
+
 -- Display: Product Id
 nyse_texasequities_trades_pillar_v2_6.product_id.display = function(value)
   return "Product Id: "..value
@@ -1297,7 +1402,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.product_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.product_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.product_id.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.product_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.product_id, range, value, display)
@@ -1311,6 +1416,9 @@ nyse_texasequities_trades_pillar_v2_6.request_seq_num = {}
 -- Size: Request Seq Num
 nyse_texasequities_trades_pillar_v2_6.request_seq_num.size = 4
 
+-- Parse: Request Seq Num
+nyse_texasequities_trades_pillar_v2_6.request_seq_num.parse = TvbRange.le_uint
+
 -- Display: Request Seq Num
 nyse_texasequities_trades_pillar_v2_6.request_seq_num.display = function(value)
   return "Request Seq Num: "..value
@@ -1320,7 +1428,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.request_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.request_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.request_seq_num.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.request_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.request_seq_num, range, value, display)
@@ -1334,6 +1442,9 @@ nyse_texasequities_trades_pillar_v2_6.reserved_1 = {}
 -- Size: Reserved 1
 nyse_texasequities_trades_pillar_v2_6.reserved_1.size = 1
 
+-- Parse: Reserved 1
+nyse_texasequities_trades_pillar_v2_6.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 nyse_texasequities_trades_pillar_v2_6.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -1343,7 +1454,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_texasequities_trades_pillar_v2_6.reserved_1.parse(range):tohex(false, " ")
   local display = nyse_texasequities_trades_pillar_v2_6.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.reserved_1, range, range:raw(), display)
@@ -1357,6 +1468,9 @@ nyse_texasequities_trades_pillar_v2_6.reserved_2 = {}
 -- Size: Reserved 2
 nyse_texasequities_trades_pillar_v2_6.reserved_2.size = 2
 
+-- Parse: Reserved 2
+nyse_texasequities_trades_pillar_v2_6.reserved_2.parse = TvbRange.bytes
+
 -- Display: Reserved 2
 nyse_texasequities_trades_pillar_v2_6.reserved_2.display = function(value)
   return "Reserved 2: "..value
@@ -1366,7 +1480,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.reserved_2.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.reserved_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_texasequities_trades_pillar_v2_6.reserved_2.parse(range):tohex(false, " ")
   local display = nyse_texasequities_trades_pillar_v2_6.reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.reserved_2, range, range:raw(), display)
@@ -1380,6 +1494,9 @@ nyse_texasequities_trades_pillar_v2_6.reserved_4 = {}
 -- Size: Reserved 4
 nyse_texasequities_trades_pillar_v2_6.reserved_4.size = 4
 
+-- Parse: Reserved 4
+nyse_texasequities_trades_pillar_v2_6.reserved_4.parse = TvbRange.bytes
+
 -- Display: Reserved 4
 nyse_texasequities_trades_pillar_v2_6.reserved_4.display = function(value)
   return "Reserved 4: "..value
@@ -1389,7 +1506,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.reserved_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_texasequities_trades_pillar_v2_6.reserved_4.parse(range):tohex(false, " ")
   local display = nyse_texasequities_trades_pillar_v2_6.reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.reserved_4, range, range:raw(), display)
@@ -1402,6 +1519,9 @@ nyse_texasequities_trades_pillar_v2_6.retransmit_method = {}
 
 -- Size: Retransmit Method
 nyse_texasequities_trades_pillar_v2_6.retransmit_method.size = 1
+
+-- Parse: Retransmit Method
+nyse_texasequities_trades_pillar_v2_6.retransmit_method.parse = TvbRange.uint
 
 -- Display: Retransmit Method
 nyse_texasequities_trades_pillar_v2_6.retransmit_method.labels = {
@@ -1416,7 +1536,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.retransmit_method.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.retransmit_method.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.retransmit_method.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.retransmit_method.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.retransmit_method, range, value, display)
@@ -1473,11 +1593,14 @@ nyse_texasequities_trades_pillar_v2_6.seconds = {}
 -- Size: Seconds
 nyse_texasequities_trades_pillar_v2_6.seconds.size = 4
 
+-- Parse: Seconds
+nyse_texasequities_trades_pillar_v2_6.seconds.parse = TvbRange.le_uint
+
 -- Dissect: Seconds
 nyse_texasequities_trades_pillar_v2_6.seconds.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.seconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.seconds.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nyse_texasequities_trades_pillar_v2_6.fields.seconds
@@ -1660,6 +1783,9 @@ nyse_texasequities_trades_pillar_v2_6.seq_num = {}
 -- Size: Seq Num
 nyse_texasequities_trades_pillar_v2_6.seq_num.size = 4
 
+-- Parse: Seq Num
+nyse_texasequities_trades_pillar_v2_6.seq_num.parse = TvbRange.le_uint
+
 -- Display: Seq Num
 nyse_texasequities_trades_pillar_v2_6.seq_num.display = function(value)
   return "Seq Num: "..value
@@ -1669,7 +1795,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.seq_num.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.seq_num, range, value, display)
@@ -1763,6 +1889,9 @@ nyse_texasequities_trades_pillar_v2_6.source_time = {}
 -- Size: Source Time
 nyse_texasequities_trades_pillar_v2_6.source_time.size = 4
 
+-- Parse: Source Time
+nyse_texasequities_trades_pillar_v2_6.source_time.parse = TvbRange.le_uint
+
 -- Store: Source Time
 nyse_texasequities_trades_pillar_v2_6.source_time.current = nil
 
@@ -1779,7 +1908,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.source_time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.source_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.source_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nyse_texasequities_trades_pillar_v2_6.fields.source_time
@@ -1798,6 +1927,9 @@ nyse_texasequities_trades_pillar_v2_6.source_time_ns = {}
 -- Size: Source Time Ns
 nyse_texasequities_trades_pillar_v2_6.source_time_ns.size = 4
 
+-- Parse: Source Time Ns
+nyse_texasequities_trades_pillar_v2_6.source_time_ns.parse = TvbRange.le_uint
+
 -- Display: Source Time Ns
 nyse_texasequities_trades_pillar_v2_6.source_time_ns.display = function(value)
   return "Source Time Ns: "..value
@@ -1807,7 +1939,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.source_time_ns.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.source_time_ns.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.source_time_ns.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.source_time_ns.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.source_time_ns, range, value, display)
@@ -1967,6 +2099,9 @@ nyse_texasequities_trades_pillar_v2_6.ssr_triggering_volume = {}
 -- Size: Ssr Triggering Volume
 nyse_texasequities_trades_pillar_v2_6.ssr_triggering_volume.size = 4
 
+-- Parse: Ssr Triggering Volume
+nyse_texasequities_trades_pillar_v2_6.ssr_triggering_volume.parse = TvbRange.le_uint
+
 -- Display: Ssr Triggering Volume
 nyse_texasequities_trades_pillar_v2_6.ssr_triggering_volume.display = function(value)
   return "Ssr Triggering Volume: "..value
@@ -1976,7 +2111,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.ssr_triggering_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.ssr_triggering_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.ssr_triggering_volume.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.ssr_triggering_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.ssr_triggering_volume, range, value, display)
@@ -2093,11 +2228,14 @@ nyse_texasequities_trades_pillar_v2_6.symbol_index = {}
 -- Size: Symbol Index
 nyse_texasequities_trades_pillar_v2_6.symbol_index.size = 4
 
+-- Parse: Symbol Index
+nyse_texasequities_trades_pillar_v2_6.symbol_index.parse = TvbRange.le_uint
+
 -- Lookup: Symbol Index
 nyse_texasequities_trades_pillar_v2_6.symbol_index.lookup = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.symbol_index.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.symbol_index.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.symbol_index.display(value, buffer, offset, packet, parent)
 
   if not show.records then
@@ -2143,7 +2281,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.symbol_index.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.symbol_index.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.symbol_index.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.symbol_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.symbol_index, range, value, display)
@@ -2157,6 +2295,9 @@ nyse_texasequities_trades_pillar_v2_6.symbol_seq_num = {}
 -- Size: Symbol Seq Num
 nyse_texasequities_trades_pillar_v2_6.symbol_seq_num.size = 4
 
+-- Parse: Symbol Seq Num
+nyse_texasequities_trades_pillar_v2_6.symbol_seq_num.parse = TvbRange.le_uint
+
 -- Display: Symbol Seq Num
 nyse_texasequities_trades_pillar_v2_6.symbol_seq_num.display = function(value)
   return "Symbol Seq Num: "..value
@@ -2166,7 +2307,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.symbol_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.symbol_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.symbol_seq_num.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.symbol_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.symbol_seq_num, range, value, display)
@@ -2180,6 +2321,9 @@ nyse_texasequities_trades_pillar_v2_6.system_id = {}
 -- Size: System Id
 nyse_texasequities_trades_pillar_v2_6.system_id.size = 1
 
+-- Parse: System Id
+nyse_texasequities_trades_pillar_v2_6.system_id.parse = TvbRange.uint
+
 -- Display: System Id
 nyse_texasequities_trades_pillar_v2_6.system_id.display = function(value)
   return "System Id: "..value
@@ -2189,7 +2333,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.system_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.system_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.system_id.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.system_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.system_id, range, value, display)
@@ -2202,6 +2346,9 @@ nyse_texasequities_trades_pillar_v2_6.time = {}
 
 -- Size: Time
 nyse_texasequities_trades_pillar_v2_6.time.size = 4
+
+-- Parse: Time
+nyse_texasequities_trades_pillar_v2_6.time.parse = TvbRange.le_uint
 
 -- Display: Time
 nyse_texasequities_trades_pillar_v2_6.time.display = function(value)
@@ -2222,7 +2369,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.time.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.time, range, value, display)
@@ -2236,6 +2383,9 @@ nyse_texasequities_trades_pillar_v2_6.total_refresh_pkts = {}
 -- Size: Total Refresh Pkts
 nyse_texasequities_trades_pillar_v2_6.total_refresh_pkts.size = 2
 
+-- Parse: Total Refresh Pkts
+nyse_texasequities_trades_pillar_v2_6.total_refresh_pkts.parse = TvbRange.le_uint
+
 -- Display: Total Refresh Pkts
 nyse_texasequities_trades_pillar_v2_6.total_refresh_pkts.display = function(value)
   return "Total Refresh Pkts: "..value
@@ -2245,7 +2395,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.total_refresh_pkts.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.total_refresh_pkts.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.total_refresh_pkts.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.total_refresh_pkts.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.total_refresh_pkts, range, value, display)
@@ -2259,6 +2409,9 @@ nyse_texasequities_trades_pillar_v2_6.total_volume = {}
 -- Size: Total Volume
 nyse_texasequities_trades_pillar_v2_6.total_volume.size = 4
 
+-- Parse: Total Volume
+nyse_texasequities_trades_pillar_v2_6.total_volume.parse = TvbRange.le_uint
+
 -- Display: Total Volume
 nyse_texasequities_trades_pillar_v2_6.total_volume.display = function(value)
   return "Total Volume: "..value
@@ -2268,7 +2421,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.total_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.total_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.total_volume.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.total_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.total_volume, range, value, display)
@@ -2499,6 +2652,9 @@ nyse_texasequities_trades_pillar_v2_6.trade_id = {}
 -- Size: Trade Id
 nyse_texasequities_trades_pillar_v2_6.trade_id.size = 4
 
+-- Parse: Trade Id
+nyse_texasequities_trades_pillar_v2_6.trade_id.parse = TvbRange.le_uint
+
 -- Display: Trade Id
 nyse_texasequities_trades_pillar_v2_6.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -2508,7 +2664,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.trade_id.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.trade_id, range, value, display)
@@ -2522,6 +2678,9 @@ nyse_texasequities_trades_pillar_v2_6.unit_of_trade = {}
 -- Size: Unit Of Trade
 nyse_texasequities_trades_pillar_v2_6.unit_of_trade.size = 2
 
+-- Parse: Unit Of Trade
+nyse_texasequities_trades_pillar_v2_6.unit_of_trade.parse = TvbRange.le_uint
+
 -- Display: Unit Of Trade
 nyse_texasequities_trades_pillar_v2_6.unit_of_trade.display = function(value)
   return "Unit Of Trade: "..value
@@ -2531,7 +2690,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.unit_of_trade.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.unit_of_trade.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.unit_of_trade.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.unit_of_trade.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.unit_of_trade, range, value, display)
@@ -2545,6 +2704,9 @@ nyse_texasequities_trades_pillar_v2_6.volume = {}
 -- Size: Volume
 nyse_texasequities_trades_pillar_v2_6.volume.size = 4
 
+-- Parse: Volume
+nyse_texasequities_trades_pillar_v2_6.volume.parse = TvbRange.le_uint
+
 -- Display: Volume
 nyse_texasequities_trades_pillar_v2_6.volume.display = function(value)
   return "Volume: "..value
@@ -2554,7 +2716,7 @@ end
 nyse_texasequities_trades_pillar_v2_6.volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_texasequities_trades_pillar_v2_6.volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_texasequities_trades_pillar_v2_6.volume.parse(range)
   local display = nyse_texasequities_trades_pillar_v2_6.volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_texasequities_trades_pillar_v2_6.fields.volume, range, value, display)

@@ -127,6 +127,9 @@ moex_asts_instrumentstatus_simba_v1_2.block_length = {}
 -- Size: Block Length
 moex_asts_instrumentstatus_simba_v1_2.block_length.size = 2
 
+-- Parse: Block Length
+moex_asts_instrumentstatus_simba_v1_2.block_length.parse = TvbRange.le_uint
+
 -- Display: Block Length
 moex_asts_instrumentstatus_simba_v1_2.block_length.display = function(value)
   return "Block Length: "..value
@@ -136,7 +139,7 @@ end
 moex_asts_instrumentstatus_simba_v1_2.block_length.dissect = function(buffer, offset, packet, parent)
   local length = moex_asts_instrumentstatus_simba_v1_2.block_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_asts_instrumentstatus_simba_v1_2.block_length.parse(range)
   local display = moex_asts_instrumentstatus_simba_v1_2.block_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_asts_instrumentstatus_simba_v1_2.fields.block_length, range, value, display)
@@ -183,6 +186,9 @@ moex_asts_instrumentstatus_simba_v1_2.high_limit_px = {}
 -- Size: High Limit Px
 moex_asts_instrumentstatus_simba_v1_2.high_limit_px.size = 8
 
+-- Parse: High Limit Px
+moex_asts_instrumentstatus_simba_v1_2.high_limit_px.parse = TvbRange.le_int64
+
 -- Display: High Limit Px
 moex_asts_instrumentstatus_simba_v1_2.high_limit_px.display = function(raw, value)
   -- Check null sentinel value
@@ -207,7 +213,7 @@ end
 moex_asts_instrumentstatus_simba_v1_2.high_limit_px.dissect = function(buffer, offset, packet, parent)
   local length = moex_asts_instrumentstatus_simba_v1_2.high_limit_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = moex_asts_instrumentstatus_simba_v1_2.high_limit_px.parse(range)
   local value = moex_asts_instrumentstatus_simba_v1_2.high_limit_px.translate(raw)
   local display = moex_asts_instrumentstatus_simba_v1_2.high_limit_px.display(raw, value, buffer, offset, packet, parent)
 
@@ -221,6 +227,9 @@ moex_asts_instrumentstatus_simba_v1_2.low_limit_px = {}
 
 -- Size: Low Limit Px
 moex_asts_instrumentstatus_simba_v1_2.low_limit_px.size = 8
+
+-- Parse: Low Limit Px
+moex_asts_instrumentstatus_simba_v1_2.low_limit_px.parse = TvbRange.le_int64
 
 -- Display: Low Limit Px
 moex_asts_instrumentstatus_simba_v1_2.low_limit_px.display = function(raw, value)
@@ -246,7 +255,7 @@ end
 moex_asts_instrumentstatus_simba_v1_2.low_limit_px.dissect = function(buffer, offset, packet, parent)
   local length = moex_asts_instrumentstatus_simba_v1_2.low_limit_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = moex_asts_instrumentstatus_simba_v1_2.low_limit_px.parse(range)
   local value = moex_asts_instrumentstatus_simba_v1_2.low_limit_px.translate(raw)
   local display = moex_asts_instrumentstatus_simba_v1_2.low_limit_px.display(raw, value, buffer, offset, packet, parent)
 
@@ -297,6 +306,9 @@ moex_asts_instrumentstatus_simba_v1_2.msg_seq_num = {}
 -- Size: Msg Seq Num
 moex_asts_instrumentstatus_simba_v1_2.msg_seq_num.size = 4
 
+-- Parse: Msg Seq Num
+moex_asts_instrumentstatus_simba_v1_2.msg_seq_num.parse = TvbRange.le_uint
+
 -- Display: Msg Seq Num
 moex_asts_instrumentstatus_simba_v1_2.msg_seq_num.display = function(value)
   return "Msg Seq Num: "..value
@@ -306,7 +318,7 @@ end
 moex_asts_instrumentstatus_simba_v1_2.msg_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = moex_asts_instrumentstatus_simba_v1_2.msg_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_asts_instrumentstatus_simba_v1_2.msg_seq_num.parse(range)
   local display = moex_asts_instrumentstatus_simba_v1_2.msg_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_asts_instrumentstatus_simba_v1_2.fields.msg_seq_num, range, value, display)
@@ -320,6 +332,9 @@ moex_asts_instrumentstatus_simba_v1_2.msg_size = {}
 -- Size: Msg Size
 moex_asts_instrumentstatus_simba_v1_2.msg_size.size = 2
 
+-- Parse: Msg Size
+moex_asts_instrumentstatus_simba_v1_2.msg_size.parse = TvbRange.le_uint
+
 -- Display: Msg Size
 moex_asts_instrumentstatus_simba_v1_2.msg_size.display = function(value)
   return "Msg Size: "..value
@@ -329,7 +344,7 @@ end
 moex_asts_instrumentstatus_simba_v1_2.msg_size.dissect = function(buffer, offset, packet, parent)
   local length = moex_asts_instrumentstatus_simba_v1_2.msg_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_asts_instrumentstatus_simba_v1_2.msg_size.parse(range)
   local display = moex_asts_instrumentstatus_simba_v1_2.msg_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_asts_instrumentstatus_simba_v1_2.fields.msg_size, range, value, display)
@@ -342,6 +357,9 @@ moex_asts_instrumentstatus_simba_v1_2.schema_id = {}
 
 -- Size: Schema Id
 moex_asts_instrumentstatus_simba_v1_2.schema_id.size = 2
+
+-- Parse: Schema Id
+moex_asts_instrumentstatus_simba_v1_2.schema_id.parse = TvbRange.le_uint
 
 -- Display: Schema Id
 moex_asts_instrumentstatus_simba_v1_2.schema_id.display = function(value)
@@ -356,7 +374,7 @@ end
 moex_asts_instrumentstatus_simba_v1_2.schema_id.dissect = function(buffer, offset, packet, parent)
   local length = moex_asts_instrumentstatus_simba_v1_2.schema_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_asts_instrumentstatus_simba_v1_2.schema_id.parse(range)
   local display = moex_asts_instrumentstatus_simba_v1_2.schema_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_asts_instrumentstatus_simba_v1_2.fields.schema_id, range, value, display)
@@ -406,11 +424,14 @@ moex_asts_instrumentstatus_simba_v1_2.sending_time = {}
 -- Size: Sending Time
 moex_asts_instrumentstatus_simba_v1_2.sending_time.size = 8
 
+-- Parse: Sending Time
+moex_asts_instrumentstatus_simba_v1_2.sending_time.parse = TvbRange.le_uint64
+
 -- Dissect: Sending Time
 moex_asts_instrumentstatus_simba_v1_2.sending_time.dissect = function(buffer, offset, packet, parent)
   local length = moex_asts_instrumentstatus_simba_v1_2.sending_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = moex_asts_instrumentstatus_simba_v1_2.sending_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_moex_asts_instrumentstatus_simba_v1_2.fields.sending_time
@@ -469,6 +490,9 @@ moex_asts_instrumentstatus_simba_v1_2.template_id = {}
 -- Size: Template Id
 moex_asts_instrumentstatus_simba_v1_2.template_id.size = 2
 
+-- Parse: Template Id
+moex_asts_instrumentstatus_simba_v1_2.template_id.parse = TvbRange.le_uint
+
 -- Display: Template Id
 moex_asts_instrumentstatus_simba_v1_2.template_id.labels = {
   [1] = "Template Id: Heartbeat Message (1)",
@@ -496,7 +520,7 @@ end
 moex_asts_instrumentstatus_simba_v1_2.template_id.dissect = function(buffer, offset, packet, parent)
   local length = moex_asts_instrumentstatus_simba_v1_2.template_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_asts_instrumentstatus_simba_v1_2.template_id.parse(range)
   local display = moex_asts_instrumentstatus_simba_v1_2.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_asts_instrumentstatus_simba_v1_2.fields.template_id, range, value, display)
@@ -509,6 +533,9 @@ moex_asts_instrumentstatus_simba_v1_2.trad_ses_status = {}
 
 -- Size: Trad Ses Status
 moex_asts_instrumentstatus_simba_v1_2.trad_ses_status.size = 1
+
+-- Parse: Trad Ses Status
+moex_asts_instrumentstatus_simba_v1_2.trad_ses_status.parse = TvbRange.uint
 
 -- Display: Trad Ses Status
 moex_asts_instrumentstatus_simba_v1_2.trad_ses_status.labels = {
@@ -534,7 +561,7 @@ end
 moex_asts_instrumentstatus_simba_v1_2.trad_ses_status.dissect = function(buffer, offset, packet, parent)
   local length = moex_asts_instrumentstatus_simba_v1_2.trad_ses_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = moex_asts_instrumentstatus_simba_v1_2.trad_ses_status.parse(range)
   local display = moex_asts_instrumentstatus_simba_v1_2.trad_ses_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_asts_instrumentstatus_simba_v1_2.fields.trad_ses_status, range, value, display)
@@ -712,6 +739,9 @@ moex_asts_instrumentstatus_simba_v1_2.version = {}
 -- Size: Version
 moex_asts_instrumentstatus_simba_v1_2.version.size = 2
 
+-- Parse: Version
+moex_asts_instrumentstatus_simba_v1_2.version.parse = TvbRange.le_uint
+
 -- Display: Version
 moex_asts_instrumentstatus_simba_v1_2.version.display = function(value)
   if value == 2 then
@@ -725,7 +755,7 @@ end
 moex_asts_instrumentstatus_simba_v1_2.version.dissect = function(buffer, offset, packet, parent)
   local length = moex_asts_instrumentstatus_simba_v1_2.version.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_asts_instrumentstatus_simba_v1_2.version.parse(range)
   local display = moex_asts_instrumentstatus_simba_v1_2.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_asts_instrumentstatus_simba_v1_2.fields.version, range, value, display)
@@ -997,6 +1027,9 @@ moex_asts_instrumentstatus_simba_v1_2.msg_flags = {}
 -- Size: Msg Flags
 moex_asts_instrumentstatus_simba_v1_2.msg_flags.size = 2
 
+-- Parse: Msg Flags
+moex_asts_instrumentstatus_simba_v1_2.msg_flags.parse = TvbRange.le_uint
+
 -- Display: Msg Flags
 moex_asts_instrumentstatus_simba_v1_2.msg_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -1044,7 +1077,7 @@ end
 moex_asts_instrumentstatus_simba_v1_2.msg_flags.dissect = function(buffer, offset, packet, parent)
   local size = moex_asts_instrumentstatus_simba_v1_2.msg_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = moex_asts_instrumentstatus_simba_v1_2.msg_flags.parse(range)
   local display = moex_asts_instrumentstatus_simba_v1_2.msg_flags.display(range, value, packet, parent)
   local element = parent:add_le(omi_moex_asts_instrumentstatus_simba_v1_2.fields.msg_flags, range, display)
 

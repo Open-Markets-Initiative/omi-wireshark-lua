@@ -195,10 +195,10 @@ omi_jse_itac_marketdata_mitch_v4_07.fields.timestamp = ProtoField.new("Timestamp
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_jse_itac_marketdata_mitch_v4_07.experts.undecoded = ProtoExpert.new("omi.jse.itac.marketdata.mitch.v4.07.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_jse_itac_marketdata_mitch_v4_07.experts.trailing_bytes = ProtoExpert.new("omi.jse.itac.marketdata.mitch.v4.07.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_jse_itac_marketdata_mitch_v4_07.experts.message_length_too_small = ProtoExpert.new("omi.jse.itac.marketdata.mitch.v4.07.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
-omi_jse_itac_marketdata_mitch_v4_07.experts.uncounted = ProtoExpert.new("omi.jse.itac.marketdata.mitch.v4.07.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
+omi_jse_itac_marketdata_mitch_v4_07.experts.undecoded = ProtoExpert.new("jse.itac.marketdata.mitch.v4.07.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_jse_itac_marketdata_mitch_v4_07.experts.trailing_bytes = ProtoExpert.new("jse.itac.marketdata.mitch.v4.07.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_jse_itac_marketdata_mitch_v4_07.experts.message_length_too_small = ProtoExpert.new("jse.itac.marketdata.mitch.v4.07.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_jse_itac_marketdata_mitch_v4_07.experts.uncounted = ProtoExpert.new("jse.itac.marketdata.mitch.v4.07.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Jse Itac MarketData Mitch 4.07 Formatting
@@ -327,6 +327,9 @@ jse_itac_marketdata_mitch_v4_07.action = {}
 -- Size: Action
 jse_itac_marketdata_mitch_v4_07.action.size = 1
 
+-- Parse: Action
+jse_itac_marketdata_mitch_v4_07.action.parse = TvbRange.string
+
 -- Display: Action
 jse_itac_marketdata_mitch_v4_07.action.labels = {
   ["1"] = "Action: Update (1)",
@@ -341,7 +344,7 @@ end
 jse_itac_marketdata_mitch_v4_07.action.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jse_itac_marketdata_mitch_v4_07.action.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.action, range, value, display)
@@ -354,6 +357,9 @@ jse_itac_marketdata_mitch_v4_07.action_type = {}
 
 -- Size: Action Type
 jse_itac_marketdata_mitch_v4_07.action_type.size = 1
+
+-- Parse: Action Type
+jse_itac_marketdata_mitch_v4_07.action_type.parse = TvbRange.string
 
 -- Display: Action Type
 jse_itac_marketdata_mitch_v4_07.action_type.labels = {
@@ -369,7 +375,7 @@ end
 jse_itac_marketdata_mitch_v4_07.action_type.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.action_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jse_itac_marketdata_mitch_v4_07.action_type.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.action_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.action_type, range, value, display)
@@ -452,6 +458,9 @@ jse_itac_marketdata_mitch_v4_07.book_level = {}
 -- Size: Book Level
 jse_itac_marketdata_mitch_v4_07.book_level.size = 1
 
+-- Parse: Book Level
+jse_itac_marketdata_mitch_v4_07.book_level.parse = TvbRange.string
+
 -- Display: Book Level
 jse_itac_marketdata_mitch_v4_07.book_level.labels = {
   ["0"] = "Book Level: Market By Order (0)",
@@ -466,7 +475,7 @@ end
 jse_itac_marketdata_mitch_v4_07.book_level.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.book_level.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jse_itac_marketdata_mitch_v4_07.book_level.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.book_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.book_level, range, value, display)
@@ -479,6 +488,9 @@ jse_itac_marketdata_mitch_v4_07.book_type = {}
 
 -- Size: Book Type
 jse_itac_marketdata_mitch_v4_07.book_type.size = 1
+
+-- Parse: Book Type
+jse_itac_marketdata_mitch_v4_07.book_type.parse = TvbRange.uint
 
 -- Display: Book Type
 jse_itac_marketdata_mitch_v4_07.book_type.labels = {
@@ -497,7 +509,7 @@ end
 jse_itac_marketdata_mitch_v4_07.book_type.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.book_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jse_itac_marketdata_mitch_v4_07.book_type.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.book_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.book_type, range, value, display)
@@ -510,6 +522,9 @@ jse_itac_marketdata_mitch_v4_07.contract_multiplier = {}
 
 -- Size: Contract Multiplier
 jse_itac_marketdata_mitch_v4_07.contract_multiplier.size = 8
+
+-- Parse: Contract Multiplier
+jse_itac_marketdata_mitch_v4_07.contract_multiplier.parse = TvbRange.le_int64
 
 -- Display: Contract Multiplier
 jse_itac_marketdata_mitch_v4_07.contract_multiplier.display = function(value)
@@ -525,7 +540,7 @@ end
 jse_itac_marketdata_mitch_v4_07.contract_multiplier.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.contract_multiplier.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = jse_itac_marketdata_mitch_v4_07.contract_multiplier.parse(range)
   local value = jse_itac_marketdata_mitch_v4_07.contract_multiplier.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.contract_multiplier.display(value, buffer, offset, packet, parent)
 
@@ -563,6 +578,9 @@ jse_itac_marketdata_mitch_v4_07.count = {}
 -- Size: Count
 jse_itac_marketdata_mitch_v4_07.count.size = 2
 
+-- Parse: Count
+jse_itac_marketdata_mitch_v4_07.count.parse = TvbRange.le_uint
+
 -- Display: Count
 jse_itac_marketdata_mitch_v4_07.count.display = function(value)
   return "Count: "..value
@@ -572,7 +590,7 @@ end
 jse_itac_marketdata_mitch_v4_07.count.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = jse_itac_marketdata_mitch_v4_07.count.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.count, range, value, display)
@@ -585,6 +603,9 @@ jse_itac_marketdata_mitch_v4_07.coupon = {}
 
 -- Size: Coupon
 jse_itac_marketdata_mitch_v4_07.coupon.size = 8
+
+-- Parse: Coupon
+jse_itac_marketdata_mitch_v4_07.coupon.parse = TvbRange.le_int64
 
 -- Display: Coupon
 jse_itac_marketdata_mitch_v4_07.coupon.display = function(value)
@@ -600,7 +621,7 @@ end
 jse_itac_marketdata_mitch_v4_07.coupon.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.coupon.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = jse_itac_marketdata_mitch_v4_07.coupon.parse(range)
   local value = jse_itac_marketdata_mitch_v4_07.coupon.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.coupon.display(value, buffer, offset, packet, parent)
 
@@ -614,6 +635,9 @@ jse_itac_marketdata_mitch_v4_07.delta = {}
 
 -- Size: Delta
 jse_itac_marketdata_mitch_v4_07.delta.size = 8
+
+-- Parse: Delta
+jse_itac_marketdata_mitch_v4_07.delta.parse = TvbRange.le_int64
 
 -- Display: Delta
 jse_itac_marketdata_mitch_v4_07.delta.display = function(value)
@@ -629,7 +653,7 @@ end
 jse_itac_marketdata_mitch_v4_07.delta.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.delta.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = jse_itac_marketdata_mitch_v4_07.delta.parse(range)
   local value = jse_itac_marketdata_mitch_v4_07.delta.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.delta.display(value, buffer, offset, packet, parent)
 
@@ -644,6 +668,9 @@ jse_itac_marketdata_mitch_v4_07.display_quantity = {}
 -- Size: Display Quantity
 jse_itac_marketdata_mitch_v4_07.display_quantity.size = 4
 
+-- Parse: Display Quantity
+jse_itac_marketdata_mitch_v4_07.display_quantity.parse = TvbRange.le_uint
+
 -- Display: Display Quantity
 jse_itac_marketdata_mitch_v4_07.display_quantity.display = function(value)
   return "Display Quantity: "..value
@@ -653,7 +680,7 @@ end
 jse_itac_marketdata_mitch_v4_07.display_quantity.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.display_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = jse_itac_marketdata_mitch_v4_07.display_quantity.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.display_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.display_quantity, range, value, display)
@@ -666,6 +693,9 @@ jse_itac_marketdata_mitch_v4_07.event_code = {}
 
 -- Size: Event Code
 jse_itac_marketdata_mitch_v4_07.event_code.size = 1
+
+-- Parse: Event Code
+jse_itac_marketdata_mitch_v4_07.event_code.parse = TvbRange.string
 
 -- Display: Event Code
 jse_itac_marketdata_mitch_v4_07.event_code.labels = {
@@ -681,7 +711,7 @@ end
 jse_itac_marketdata_mitch_v4_07.event_code.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jse_itac_marketdata_mitch_v4_07.event_code.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.event_code, range, value, display)
@@ -695,6 +725,9 @@ jse_itac_marketdata_mitch_v4_07.executed_quantity = {}
 -- Size: Executed Quantity
 jse_itac_marketdata_mitch_v4_07.executed_quantity.size = 4
 
+-- Parse: Executed Quantity
+jse_itac_marketdata_mitch_v4_07.executed_quantity.parse = TvbRange.le_uint
+
 -- Display: Executed Quantity
 jse_itac_marketdata_mitch_v4_07.executed_quantity.display = function(value)
   return "Executed Quantity: "..value
@@ -704,7 +737,7 @@ end
 jse_itac_marketdata_mitch_v4_07.executed_quantity.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.executed_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = jse_itac_marketdata_mitch_v4_07.executed_quantity.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.executed_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.executed_quantity, range, value, display)
@@ -717,6 +750,9 @@ jse_itac_marketdata_mitch_v4_07.exercise_style = {}
 
 -- Size: Exercise Style
 jse_itac_marketdata_mitch_v4_07.exercise_style.size = 1
+
+-- Parse: Exercise Style
+jse_itac_marketdata_mitch_v4_07.exercise_style.parse = TvbRange.string
 
 -- Display: Exercise Style
 jse_itac_marketdata_mitch_v4_07.exercise_style.display = function(value)
@@ -737,7 +773,7 @@ end
 jse_itac_marketdata_mitch_v4_07.exercise_style.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.exercise_style.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jse_itac_marketdata_mitch_v4_07.exercise_style.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.exercise_style.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.exercise_style, range, value, display)
@@ -788,6 +824,9 @@ jse_itac_marketdata_mitch_v4_07.first_message = {}
 -- Size: First Message
 jse_itac_marketdata_mitch_v4_07.first_message.size = 4
 
+-- Parse: First Message
+jse_itac_marketdata_mitch_v4_07.first_message.parse = TvbRange.le_uint
+
 -- Display: First Message
 jse_itac_marketdata_mitch_v4_07.first_message.display = function(value)
   return "First Message: "..value
@@ -797,7 +836,7 @@ end
 jse_itac_marketdata_mitch_v4_07.first_message.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.first_message.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = jse_itac_marketdata_mitch_v4_07.first_message.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.first_message.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.first_message, range, value, display)
@@ -810,6 +849,9 @@ jse_itac_marketdata_mitch_v4_07.gamma = {}
 
 -- Size: Gamma
 jse_itac_marketdata_mitch_v4_07.gamma.size = 8
+
+-- Parse: Gamma
+jse_itac_marketdata_mitch_v4_07.gamma.parse = TvbRange.le_int64
 
 -- Display: Gamma
 jse_itac_marketdata_mitch_v4_07.gamma.display = function(value)
@@ -825,7 +867,7 @@ end
 jse_itac_marketdata_mitch_v4_07.gamma.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.gamma.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = jse_itac_marketdata_mitch_v4_07.gamma.parse(range)
   local value = jse_itac_marketdata_mitch_v4_07.gamma.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.gamma.display(value, buffer, offset, packet, parent)
 
@@ -863,6 +905,9 @@ jse_itac_marketdata_mitch_v4_07.high_price = {}
 -- Size: High Price
 jse_itac_marketdata_mitch_v4_07.high_price.size = 8
 
+-- Parse: High Price
+jse_itac_marketdata_mitch_v4_07.high_price.parse = TvbRange.le_int64
+
 -- Display: High Price
 jse_itac_marketdata_mitch_v4_07.high_price.display = function(value)
   return "High Price: "..value
@@ -877,7 +922,7 @@ end
 jse_itac_marketdata_mitch_v4_07.high_price.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.high_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = jse_itac_marketdata_mitch_v4_07.high_price.parse(range)
   local value = jse_itac_marketdata_mitch_v4_07.high_price.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.high_price.display(value, buffer, offset, packet, parent)
 
@@ -892,6 +937,9 @@ jse_itac_marketdata_mitch_v4_07.imbalance_direction = {}
 -- Size: Imbalance Direction
 jse_itac_marketdata_mitch_v4_07.imbalance_direction.size = 1
 
+-- Parse: Imbalance Direction
+jse_itac_marketdata_mitch_v4_07.imbalance_direction.parse = TvbRange.string
+
 -- Display: Imbalance Direction
 jse_itac_marketdata_mitch_v4_07.imbalance_direction.labels = {
   ["O"] = "Imbalance Direction: Insufficient Orders For Auction (O)",
@@ -905,7 +953,7 @@ end
 jse_itac_marketdata_mitch_v4_07.imbalance_direction.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.imbalance_direction.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jse_itac_marketdata_mitch_v4_07.imbalance_direction.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.imbalance_direction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.imbalance_direction, range, value, display)
@@ -918,6 +966,9 @@ jse_itac_marketdata_mitch_v4_07.indicative_bid_price = {}
 
 -- Size: Indicative Bid Price
 jse_itac_marketdata_mitch_v4_07.indicative_bid_price.size = 8
+
+-- Parse: Indicative Bid Price
+jse_itac_marketdata_mitch_v4_07.indicative_bid_price.parse = TvbRange.le_int64
 
 -- Display: Indicative Bid Price
 jse_itac_marketdata_mitch_v4_07.indicative_bid_price.display = function(value)
@@ -933,7 +984,7 @@ end
 jse_itac_marketdata_mitch_v4_07.indicative_bid_price.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.indicative_bid_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = jse_itac_marketdata_mitch_v4_07.indicative_bid_price.parse(range)
   local value = jse_itac_marketdata_mitch_v4_07.indicative_bid_price.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.indicative_bid_price.display(value, buffer, offset, packet, parent)
 
@@ -947,6 +998,9 @@ jse_itac_marketdata_mitch_v4_07.indicative_offer_price = {}
 
 -- Size: Indicative Offer Price
 jse_itac_marketdata_mitch_v4_07.indicative_offer_price.size = 8
+
+-- Parse: Indicative Offer Price
+jse_itac_marketdata_mitch_v4_07.indicative_offer_price.parse = TvbRange.le_int64
 
 -- Display: Indicative Offer Price
 jse_itac_marketdata_mitch_v4_07.indicative_offer_price.display = function(value)
@@ -962,7 +1016,7 @@ end
 jse_itac_marketdata_mitch_v4_07.indicative_offer_price.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.indicative_offer_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = jse_itac_marketdata_mitch_v4_07.indicative_offer_price.parse(range)
   local value = jse_itac_marketdata_mitch_v4_07.indicative_offer_price.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.indicative_offer_price.display(value, buffer, offset, packet, parent)
 
@@ -977,6 +1031,9 @@ jse_itac_marketdata_mitch_v4_07.instrument_id = {}
 -- Size: Instrument Id
 jse_itac_marketdata_mitch_v4_07.instrument_id.size = 4
 
+-- Parse: Instrument Id
+jse_itac_marketdata_mitch_v4_07.instrument_id.parse = TvbRange.le_uint
+
 -- Display: Instrument Id
 jse_itac_marketdata_mitch_v4_07.instrument_id.display = function(value)
   return "Instrument Id: "..value
@@ -986,7 +1043,7 @@ end
 jse_itac_marketdata_mitch_v4_07.instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.instrument_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = jse_itac_marketdata_mitch_v4_07.instrument_id.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.instrument_id, range, value, display)
@@ -1139,6 +1196,9 @@ jse_itac_marketdata_mitch_v4_07.last_opt_px = {}
 -- Size: Last Opt Px
 jse_itac_marketdata_mitch_v4_07.last_opt_px.size = 8
 
+-- Parse: Last Opt Px
+jse_itac_marketdata_mitch_v4_07.last_opt_px.parse = TvbRange.le_int64
+
 -- Display: Last Opt Px
 jse_itac_marketdata_mitch_v4_07.last_opt_px.display = function(value)
   return "Last Opt Px: "..value
@@ -1153,7 +1213,7 @@ end
 jse_itac_marketdata_mitch_v4_07.last_opt_px.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.last_opt_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = jse_itac_marketdata_mitch_v4_07.last_opt_px.parse(range)
   local value = jse_itac_marketdata_mitch_v4_07.last_opt_px.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.last_opt_px.display(value, buffer, offset, packet, parent)
 
@@ -1234,6 +1294,9 @@ jse_itac_marketdata_mitch_v4_07.length = {}
 -- Size: Length
 jse_itac_marketdata_mitch_v4_07.length.size = 2
 
+-- Parse: Length
+jse_itac_marketdata_mitch_v4_07.length.parse = TvbRange.le_uint
+
 -- Display: Length
 jse_itac_marketdata_mitch_v4_07.length.display = function(value)
   return "Length: "..value
@@ -1243,7 +1306,7 @@ end
 jse_itac_marketdata_mitch_v4_07.length.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = jse_itac_marketdata_mitch_v4_07.length.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.length, range, value, display)
@@ -1256,6 +1319,9 @@ jse_itac_marketdata_mitch_v4_07.low_price = {}
 
 -- Size: Low Price
 jse_itac_marketdata_mitch_v4_07.low_price.size = 8
+
+-- Parse: Low Price
+jse_itac_marketdata_mitch_v4_07.low_price.parse = TvbRange.le_int64
 
 -- Display: Low Price
 jse_itac_marketdata_mitch_v4_07.low_price.display = function(value)
@@ -1271,7 +1337,7 @@ end
 jse_itac_marketdata_mitch_v4_07.low_price.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.low_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = jse_itac_marketdata_mitch_v4_07.low_price.parse(range)
   local value = jse_itac_marketdata_mitch_v4_07.low_price.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.low_price.display(value, buffer, offset, packet, parent)
 
@@ -1286,6 +1352,9 @@ jse_itac_marketdata_mitch_v4_07.market_data_group = {}
 -- Size: Market Data Group
 jse_itac_marketdata_mitch_v4_07.market_data_group.size = 1
 
+-- Parse: Market Data Group
+jse_itac_marketdata_mitch_v4_07.market_data_group.parse = TvbRange.string
+
 -- Display: Market Data Group
 jse_itac_marketdata_mitch_v4_07.market_data_group.display = function(value)
   return "Market Data Group: "..value
@@ -1295,7 +1364,7 @@ end
 jse_itac_marketdata_mitch_v4_07.market_data_group.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.market_data_group.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jse_itac_marketdata_mitch_v4_07.market_data_group.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.market_data_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.market_data_group, range, value, display)
@@ -1309,6 +1378,9 @@ jse_itac_marketdata_mitch_v4_07.market_order_quantity = {}
 -- Size: Market Order Quantity
 jse_itac_marketdata_mitch_v4_07.market_order_quantity.size = 4
 
+-- Parse: Market Order Quantity
+jse_itac_marketdata_mitch_v4_07.market_order_quantity.parse = TvbRange.le_uint
+
 -- Display: Market Order Quantity
 jse_itac_marketdata_mitch_v4_07.market_order_quantity.display = function(value)
   return "Market Order Quantity: "..value
@@ -1318,7 +1390,7 @@ end
 jse_itac_marketdata_mitch_v4_07.market_order_quantity.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.market_order_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = jse_itac_marketdata_mitch_v4_07.market_order_quantity.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.market_order_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.market_order_quantity, range, value, display)
@@ -1332,6 +1404,9 @@ jse_itac_marketdata_mitch_v4_07.message_count = {}
 -- Size: Message Count
 jse_itac_marketdata_mitch_v4_07.message_count.size = 1
 
+-- Parse: Message Count
+jse_itac_marketdata_mitch_v4_07.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 jse_itac_marketdata_mitch_v4_07.message_count.display = function(value)
   return "Message Count: "..value
@@ -1341,7 +1416,7 @@ end
 jse_itac_marketdata_mitch_v4_07.message_count.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jse_itac_marketdata_mitch_v4_07.message_count.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.message_count, range, value, display)
@@ -1355,6 +1430,9 @@ jse_itac_marketdata_mitch_v4_07.message_length = {}
 -- Size: Message Length
 jse_itac_marketdata_mitch_v4_07.message_length.size = 2
 
+-- Parse: Message Length
+jse_itac_marketdata_mitch_v4_07.message_length.parse = TvbRange.le_uint
+
 -- Display: Message Length
 jse_itac_marketdata_mitch_v4_07.message_length.display = function(value)
   return "Message Length: "..value
@@ -1364,7 +1442,7 @@ end
 jse_itac_marketdata_mitch_v4_07.message_length.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = jse_itac_marketdata_mitch_v4_07.message_length.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.message_length, range, value, display)
@@ -1377,6 +1455,9 @@ jse_itac_marketdata_mitch_v4_07.message_type = {}
 
 -- Size: Message Type
 jse_itac_marketdata_mitch_v4_07.message_type.size = 1
+
+-- Parse: Message Type
+jse_itac_marketdata_mitch_v4_07.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 jse_itac_marketdata_mitch_v4_07.message_type.display = function(value)
@@ -1475,7 +1556,7 @@ end
 jse_itac_marketdata_mitch_v4_07.message_type.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jse_itac_marketdata_mitch_v4_07.message_type.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.message_type, range, value, display)
@@ -1489,6 +1570,9 @@ jse_itac_marketdata_mitch_v4_07.nanosecond = {}
 -- Size: Nanosecond
 jse_itac_marketdata_mitch_v4_07.nanosecond.size = 4
 
+-- Parse: Nanosecond
+jse_itac_marketdata_mitch_v4_07.nanosecond.parse = TvbRange.le_uint
+
 -- Display: Nanosecond
 jse_itac_marketdata_mitch_v4_07.nanosecond.display = function(value)
   return "Nanosecond: "..value
@@ -1498,7 +1582,7 @@ end
 jse_itac_marketdata_mitch_v4_07.nanosecond.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.nanosecond.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = jse_itac_marketdata_mitch_v4_07.nanosecond.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.nanosecond.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.nanosecond, range, value, display)
@@ -1512,6 +1596,9 @@ jse_itac_marketdata_mitch_v4_07.new_end_time = {}
 -- Size: New End Time
 jse_itac_marketdata_mitch_v4_07.new_end_time.size = 12
 
+-- Parse: New End Time
+jse_itac_marketdata_mitch_v4_07.new_end_time.parse = TvbRange.string
+
 -- Display: New End Time
 jse_itac_marketdata_mitch_v4_07.new_end_time.display = function(value)
   return "New End Time: "..value
@@ -1521,7 +1608,7 @@ end
 jse_itac_marketdata_mitch_v4_07.new_end_time.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.new_end_time.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jse_itac_marketdata_mitch_v4_07.new_end_time.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.new_end_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.new_end_time, range, value, display)
@@ -1534,6 +1621,9 @@ jse_itac_marketdata_mitch_v4_07.new_price = {}
 
 -- Size: New Price
 jse_itac_marketdata_mitch_v4_07.new_price.size = 8
+
+-- Parse: New Price
+jse_itac_marketdata_mitch_v4_07.new_price.parse = TvbRange.le_int64
 
 -- Display: New Price
 jse_itac_marketdata_mitch_v4_07.new_price.display = function(value)
@@ -1549,7 +1639,7 @@ end
 jse_itac_marketdata_mitch_v4_07.new_price.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.new_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = jse_itac_marketdata_mitch_v4_07.new_price.parse(range)
   local value = jse_itac_marketdata_mitch_v4_07.new_price.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.new_price.display(value, buffer, offset, packet, parent)
 
@@ -1564,6 +1654,9 @@ jse_itac_marketdata_mitch_v4_07.new_quantity = {}
 -- Size: New Quantity
 jse_itac_marketdata_mitch_v4_07.new_quantity.size = 4
 
+-- Parse: New Quantity
+jse_itac_marketdata_mitch_v4_07.new_quantity.parse = TvbRange.le_uint
+
 -- Display: New Quantity
 jse_itac_marketdata_mitch_v4_07.new_quantity.display = function(value)
   return "New Quantity: "..value
@@ -1573,7 +1666,7 @@ end
 jse_itac_marketdata_mitch_v4_07.new_quantity.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.new_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = jse_itac_marketdata_mitch_v4_07.new_quantity.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.new_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.new_quantity, range, value, display)
@@ -1586,6 +1679,9 @@ jse_itac_marketdata_mitch_v4_07.notional_delta_exposure = {}
 
 -- Size: Notional Delta Exposure
 jse_itac_marketdata_mitch_v4_07.notional_delta_exposure.size = 8
+
+-- Parse: Notional Delta Exposure
+jse_itac_marketdata_mitch_v4_07.notional_delta_exposure.parse = TvbRange.le_int64
 
 -- Display: Notional Delta Exposure
 jse_itac_marketdata_mitch_v4_07.notional_delta_exposure.display = function(value)
@@ -1601,7 +1697,7 @@ end
 jse_itac_marketdata_mitch_v4_07.notional_delta_exposure.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.notional_delta_exposure.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = jse_itac_marketdata_mitch_v4_07.notional_delta_exposure.parse(range)
   local value = jse_itac_marketdata_mitch_v4_07.notional_delta_exposure.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.notional_delta_exposure.display(value, buffer, offset, packet, parent)
 
@@ -1615,6 +1711,9 @@ jse_itac_marketdata_mitch_v4_07.notional_exposure = {}
 
 -- Size: Notional Exposure
 jse_itac_marketdata_mitch_v4_07.notional_exposure.size = 8
+
+-- Parse: Notional Exposure
+jse_itac_marketdata_mitch_v4_07.notional_exposure.parse = TvbRange.le_int64
 
 -- Display: Notional Exposure
 jse_itac_marketdata_mitch_v4_07.notional_exposure.display = function(value)
@@ -1630,7 +1729,7 @@ end
 jse_itac_marketdata_mitch_v4_07.notional_exposure.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.notional_exposure.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = jse_itac_marketdata_mitch_v4_07.notional_exposure.parse(range)
   local value = jse_itac_marketdata_mitch_v4_07.notional_exposure.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.notional_exposure.display(value, buffer, offset, packet, parent)
 
@@ -1645,6 +1744,9 @@ jse_itac_marketdata_mitch_v4_07.number_of_trades = {}
 -- Size: Number Of Trades
 jse_itac_marketdata_mitch_v4_07.number_of_trades.size = 4
 
+-- Parse: Number Of Trades
+jse_itac_marketdata_mitch_v4_07.number_of_trades.parse = TvbRange.le_uint
+
 -- Display: Number Of Trades
 jse_itac_marketdata_mitch_v4_07.number_of_trades.display = function(value)
   return "Number Of Trades: "..value
@@ -1654,7 +1756,7 @@ end
 jse_itac_marketdata_mitch_v4_07.number_of_trades.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.number_of_trades.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = jse_itac_marketdata_mitch_v4_07.number_of_trades.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.number_of_trades.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.number_of_trades, range, value, display)
@@ -1748,6 +1850,9 @@ jse_itac_marketdata_mitch_v4_07.open_close_indicator = {}
 -- Size: Open Close Indicator
 jse_itac_marketdata_mitch_v4_07.open_close_indicator.size = 1
 
+-- Parse: Open Close Indicator
+jse_itac_marketdata_mitch_v4_07.open_close_indicator.parse = TvbRange.string
+
 -- Display: Open Close Indicator
 jse_itac_marketdata_mitch_v4_07.open_close_indicator.labels = {
   ["A"] = "Open Close Indicator: Ut (A)",
@@ -1773,7 +1878,7 @@ end
 jse_itac_marketdata_mitch_v4_07.open_close_indicator.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.open_close_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jse_itac_marketdata_mitch_v4_07.open_close_indicator.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.open_close_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.open_close_indicator, range, value, display)
@@ -1786,6 +1891,9 @@ jse_itac_marketdata_mitch_v4_07.open_interest = {}
 
 -- Size: Open Interest
 jse_itac_marketdata_mitch_v4_07.open_interest.size = 8
+
+-- Parse: Open Interest
+jse_itac_marketdata_mitch_v4_07.open_interest.parse = TvbRange.le_int64
 
 -- Display: Open Interest
 jse_itac_marketdata_mitch_v4_07.open_interest.display = function(value)
@@ -1801,7 +1909,7 @@ end
 jse_itac_marketdata_mitch_v4_07.open_interest.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.open_interest.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = jse_itac_marketdata_mitch_v4_07.open_interest.parse(range)
   local value = jse_itac_marketdata_mitch_v4_07.open_interest.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.open_interest.display(value, buffer, offset, packet, parent)
 
@@ -1815,6 +1923,9 @@ jse_itac_marketdata_mitch_v4_07.option_type = {}
 
 -- Size: Option Type
 jse_itac_marketdata_mitch_v4_07.option_type.size = 1
+
+-- Parse: Option Type
+jse_itac_marketdata_mitch_v4_07.option_type.parse = TvbRange.string
 
 -- Display: Option Type
 jse_itac_marketdata_mitch_v4_07.option_type.display = function(value)
@@ -1835,7 +1946,7 @@ end
 jse_itac_marketdata_mitch_v4_07.option_type.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.option_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jse_itac_marketdata_mitch_v4_07.option_type.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.option_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.option_type, range, value, display)
@@ -1849,6 +1960,9 @@ jse_itac_marketdata_mitch_v4_07.order_count = {}
 -- Size: Order Count
 jse_itac_marketdata_mitch_v4_07.order_count.size = 4
 
+-- Parse: Order Count
+jse_itac_marketdata_mitch_v4_07.order_count.parse = TvbRange.le_uint
+
 -- Display: Order Count
 jse_itac_marketdata_mitch_v4_07.order_count.display = function(value)
   return "Order Count: "..value
@@ -1858,7 +1972,7 @@ end
 jse_itac_marketdata_mitch_v4_07.order_count.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.order_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = jse_itac_marketdata_mitch_v4_07.order_count.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.order_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.order_count, range, value, display)
@@ -1872,6 +1986,9 @@ jse_itac_marketdata_mitch_v4_07.order_id = {}
 -- Size: Order Id
 jse_itac_marketdata_mitch_v4_07.order_id.size = 8
 
+-- Parse: Order Id
+jse_itac_marketdata_mitch_v4_07.order_id.parse = TvbRange.le_uint64
+
 -- Display: Order Id
 jse_itac_marketdata_mitch_v4_07.order_id.display = function(value)
   return "Order Id: "..value
@@ -1881,7 +1998,7 @@ end
 jse_itac_marketdata_mitch_v4_07.order_id.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = jse_itac_marketdata_mitch_v4_07.order_id.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.order_id, range, value, display)
@@ -1895,6 +2012,9 @@ jse_itac_marketdata_mitch_v4_07.paired_quantity = {}
 -- Size: Paired Quantity
 jse_itac_marketdata_mitch_v4_07.paired_quantity.size = 4
 
+-- Parse: Paired Quantity
+jse_itac_marketdata_mitch_v4_07.paired_quantity.parse = TvbRange.le_uint
+
 -- Display: Paired Quantity
 jse_itac_marketdata_mitch_v4_07.paired_quantity.display = function(value)
   return "Paired Quantity: "..value
@@ -1904,7 +2024,7 @@ end
 jse_itac_marketdata_mitch_v4_07.paired_quantity.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.paired_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = jse_itac_marketdata_mitch_v4_07.paired_quantity.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.paired_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.paired_quantity, range, value, display)
@@ -1941,6 +2061,9 @@ jse_itac_marketdata_mitch_v4_07.previous_close_price = {}
 -- Size: Previous Close Price
 jse_itac_marketdata_mitch_v4_07.previous_close_price.size = 8
 
+-- Parse: Previous Close Price
+jse_itac_marketdata_mitch_v4_07.previous_close_price.parse = TvbRange.le_int64
+
 -- Display: Previous Close Price
 jse_itac_marketdata_mitch_v4_07.previous_close_price.display = function(value)
   return "Previous Close Price: "..value
@@ -1955,7 +2078,7 @@ end
 jse_itac_marketdata_mitch_v4_07.previous_close_price.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.previous_close_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = jse_itac_marketdata_mitch_v4_07.previous_close_price.parse(range)
   local value = jse_itac_marketdata_mitch_v4_07.previous_close_price.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.previous_close_price.display(value, buffer, offset, packet, parent)
 
@@ -1969,6 +2092,9 @@ jse_itac_marketdata_mitch_v4_07.price = {}
 
 -- Size: Price
 jse_itac_marketdata_mitch_v4_07.price.size = 8
+
+-- Parse: Price
+jse_itac_marketdata_mitch_v4_07.price.parse = TvbRange.le_int64
 
 -- Display: Price
 jse_itac_marketdata_mitch_v4_07.price.display = function(value)
@@ -1984,7 +2110,7 @@ end
 jse_itac_marketdata_mitch_v4_07.price.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = jse_itac_marketdata_mitch_v4_07.price.parse(range)
   local value = jse_itac_marketdata_mitch_v4_07.price.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.price.display(value, buffer, offset, packet, parent)
 
@@ -1998,6 +2124,9 @@ jse_itac_marketdata_mitch_v4_07.printable = {}
 
 -- Size: Printable
 jse_itac_marketdata_mitch_v4_07.printable.size = 1
+
+-- Parse: Printable
+jse_itac_marketdata_mitch_v4_07.printable.parse = TvbRange.string
 
 -- Display: Printable
 jse_itac_marketdata_mitch_v4_07.printable.labels = {
@@ -2013,7 +2142,7 @@ end
 jse_itac_marketdata_mitch_v4_07.printable.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.printable.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jse_itac_marketdata_mitch_v4_07.printable.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.printable.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.printable, range, value, display)
@@ -2073,6 +2202,9 @@ jse_itac_marketdata_mitch_v4_07.quantity = {}
 -- Size: Quantity
 jse_itac_marketdata_mitch_v4_07.quantity.size = 4
 
+-- Parse: Quantity
+jse_itac_marketdata_mitch_v4_07.quantity.parse = TvbRange.le_uint
+
 -- Display: Quantity
 jse_itac_marketdata_mitch_v4_07.quantity.display = function(value)
   return "Quantity: "..value
@@ -2082,7 +2214,7 @@ end
 jse_itac_marketdata_mitch_v4_07.quantity.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = jse_itac_marketdata_mitch_v4_07.quantity.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.quantity, range, value, display)
@@ -2119,6 +2251,9 @@ jse_itac_marketdata_mitch_v4_07.recover_from_time = {}
 -- Size: Recover From Time
 jse_itac_marketdata_mitch_v4_07.recover_from_time.size = 8
 
+-- Parse: Recover From Time
+jse_itac_marketdata_mitch_v4_07.recover_from_time.parse = TvbRange.string
+
 -- Display: Recover From Time
 jse_itac_marketdata_mitch_v4_07.recover_from_time.display = function(value)
   return "Recover From Time: "..value
@@ -2128,7 +2263,7 @@ end
 jse_itac_marketdata_mitch_v4_07.recover_from_time.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.recover_from_time.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jse_itac_marketdata_mitch_v4_07.recover_from_time.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.recover_from_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.recover_from_time, range, value, display)
@@ -2142,6 +2277,9 @@ jse_itac_marketdata_mitch_v4_07.request_id = {}
 -- Size: Request Id
 jse_itac_marketdata_mitch_v4_07.request_id.size = 4
 
+-- Parse: Request Id
+jse_itac_marketdata_mitch_v4_07.request_id.parse = TvbRange.le_uint
+
 -- Display: Request Id
 jse_itac_marketdata_mitch_v4_07.request_id.display = function(value)
   return "Request Id: "..value
@@ -2151,7 +2289,7 @@ end
 jse_itac_marketdata_mitch_v4_07.request_id.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.request_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = jse_itac_marketdata_mitch_v4_07.request_id.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.request_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.request_id, range, value, display)
@@ -2165,6 +2303,9 @@ jse_itac_marketdata_mitch_v4_07.reserve_field = {}
 -- Size: Reserve Field
 jse_itac_marketdata_mitch_v4_07.reserve_field.size = 2
 
+-- Parse: Reserve Field
+jse_itac_marketdata_mitch_v4_07.reserve_field.parse = TvbRange.le_uint
+
 -- Display: Reserve Field
 jse_itac_marketdata_mitch_v4_07.reserve_field.display = function(value)
   return "Reserve Field: "..value
@@ -2174,7 +2315,7 @@ end
 jse_itac_marketdata_mitch_v4_07.reserve_field.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.reserve_field.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = jse_itac_marketdata_mitch_v4_07.reserve_field.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.reserve_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.reserve_field, range, value, display)
@@ -2188,6 +2329,9 @@ jse_itac_marketdata_mitch_v4_07.reserved_2 = {}
 -- Size: Reserved 2
 jse_itac_marketdata_mitch_v4_07.reserved_2.size = 2
 
+-- Parse: Reserved 2
+jse_itac_marketdata_mitch_v4_07.reserved_2.parse = TvbRange.bytes
+
 -- Display: Reserved 2
 jse_itac_marketdata_mitch_v4_07.reserved_2.display = function(value)
   return "Reserved 2: "..value
@@ -2197,7 +2341,7 @@ end
 jse_itac_marketdata_mitch_v4_07.reserved_2.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.reserved_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = jse_itac_marketdata_mitch_v4_07.reserved_2.parse(range):tohex(false, " ")
   local display = jse_itac_marketdata_mitch_v4_07.reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.reserved_2, range, range:raw(), display)
@@ -2211,6 +2355,9 @@ jse_itac_marketdata_mitch_v4_07.reserved_4 = {}
 -- Size: Reserved 4
 jse_itac_marketdata_mitch_v4_07.reserved_4.size = 4
 
+-- Parse: Reserved 4
+jse_itac_marketdata_mitch_v4_07.reserved_4.parse = TvbRange.bytes
+
 -- Display: Reserved 4
 jse_itac_marketdata_mitch_v4_07.reserved_4.display = function(value)
   return "Reserved 4: "..value
@@ -2220,7 +2367,7 @@ end
 jse_itac_marketdata_mitch_v4_07.reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.reserved_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = jse_itac_marketdata_mitch_v4_07.reserved_4.parse(range):tohex(false, " ")
   local display = jse_itac_marketdata_mitch_v4_07.reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.reserved_4, range, range:raw(), display)
@@ -2234,6 +2381,9 @@ jse_itac_marketdata_mitch_v4_07.reserved_8 = {}
 -- Size: Reserved 8
 jse_itac_marketdata_mitch_v4_07.reserved_8.size = 8
 
+-- Parse: Reserved 8
+jse_itac_marketdata_mitch_v4_07.reserved_8.parse = TvbRange.bytes
+
 -- Display: Reserved 8
 jse_itac_marketdata_mitch_v4_07.reserved_8.display = function(value)
   return "Reserved 8: "..value
@@ -2243,7 +2393,7 @@ end
 jse_itac_marketdata_mitch_v4_07.reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = jse_itac_marketdata_mitch_v4_07.reserved_8.parse(range):tohex(false, " ")
   local display = jse_itac_marketdata_mitch_v4_07.reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.reserved_8, range, range:raw(), display)
@@ -2257,6 +2407,9 @@ jse_itac_marketdata_mitch_v4_07.reserved_a = {}
 -- Size: Reserved A
 jse_itac_marketdata_mitch_v4_07.reserved_a.size = 1
 
+-- Parse: Reserved A
+jse_itac_marketdata_mitch_v4_07.reserved_a.parse = TvbRange.bytes
+
 -- Display: Reserved A
 jse_itac_marketdata_mitch_v4_07.reserved_a.display = function(value)
   return "Reserved A: "..value
@@ -2266,7 +2419,7 @@ end
 jse_itac_marketdata_mitch_v4_07.reserved_a.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.reserved_a.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = jse_itac_marketdata_mitch_v4_07.reserved_a.parse(range):tohex(false, " ")
   local display = jse_itac_marketdata_mitch_v4_07.reserved_a.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.reserved_a, range, range:raw(), display)
@@ -2280,6 +2433,9 @@ jse_itac_marketdata_mitch_v4_07.reserved_b = {}
 -- Size: Reserved B
 jse_itac_marketdata_mitch_v4_07.reserved_b.size = 1
 
+-- Parse: Reserved B
+jse_itac_marketdata_mitch_v4_07.reserved_b.parse = TvbRange.bytes
+
 -- Display: Reserved B
 jse_itac_marketdata_mitch_v4_07.reserved_b.display = function(value)
   return "Reserved B: "..value
@@ -2289,7 +2445,7 @@ end
 jse_itac_marketdata_mitch_v4_07.reserved_b.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.reserved_b.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = jse_itac_marketdata_mitch_v4_07.reserved_b.parse(range):tohex(false, " ")
   local display = jse_itac_marketdata_mitch_v4_07.reserved_b.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.reserved_b, range, range:raw(), display)
@@ -2326,6 +2482,9 @@ jse_itac_marketdata_mitch_v4_07.rho = {}
 -- Size: Rho
 jse_itac_marketdata_mitch_v4_07.rho.size = 8
 
+-- Parse: Rho
+jse_itac_marketdata_mitch_v4_07.rho.parse = TvbRange.le_int64
+
 -- Display: Rho
 jse_itac_marketdata_mitch_v4_07.rho.display = function(value)
   return "Rho: "..value
@@ -2340,7 +2499,7 @@ end
 jse_itac_marketdata_mitch_v4_07.rho.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.rho.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = jse_itac_marketdata_mitch_v4_07.rho.parse(range)
   local value = jse_itac_marketdata_mitch_v4_07.rho.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.rho.display(value, buffer, offset, packet, parent)
 
@@ -2354,6 +2513,9 @@ jse_itac_marketdata_mitch_v4_07.seconds = {}
 
 -- Size: Seconds
 jse_itac_marketdata_mitch_v4_07.seconds.size = 4
+
+-- Parse: Seconds
+jse_itac_marketdata_mitch_v4_07.seconds.parse = TvbRange.le_uint
 
 -- Store: Seconds
 jse_itac_marketdata_mitch_v4_07.seconds.current = nil
@@ -2374,7 +2536,7 @@ end
 jse_itac_marketdata_mitch_v4_07.seconds.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.seconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = jse_itac_marketdata_mitch_v4_07.seconds.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.seconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.seconds, range, value, display)
@@ -2421,6 +2583,9 @@ jse_itac_marketdata_mitch_v4_07.sequence_number = {}
 -- Size: Sequence Number
 jse_itac_marketdata_mitch_v4_07.sequence_number.size = 4
 
+-- Parse: Sequence Number
+jse_itac_marketdata_mitch_v4_07.sequence_number.parse = TvbRange.le_uint
+
 -- Display: Sequence Number
 jse_itac_marketdata_mitch_v4_07.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -2430,7 +2595,7 @@ end
 jse_itac_marketdata_mitch_v4_07.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = jse_itac_marketdata_mitch_v4_07.sequence_number.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.sequence_number, range, value, display)
@@ -2443,6 +2608,9 @@ jse_itac_marketdata_mitch_v4_07.session_change_reason = {}
 
 -- Size: Session Change Reason
 jse_itac_marketdata_mitch_v4_07.session_change_reason.size = 1
+
+-- Parse: Session Change Reason
+jse_itac_marketdata_mitch_v4_07.session_change_reason.parse = TvbRange.uint
 
 -- Display: Session Change Reason
 jse_itac_marketdata_mitch_v4_07.session_change_reason.labels = {
@@ -2463,7 +2631,7 @@ end
 jse_itac_marketdata_mitch_v4_07.session_change_reason.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.session_change_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jse_itac_marketdata_mitch_v4_07.session_change_reason.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.session_change_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.session_change_reason, range, value, display)
@@ -2476,6 +2644,9 @@ jse_itac_marketdata_mitch_v4_07.settlement_method = {}
 
 -- Size: Settlement Method
 jse_itac_marketdata_mitch_v4_07.settlement_method.size = 1
+
+-- Parse: Settlement Method
+jse_itac_marketdata_mitch_v4_07.settlement_method.parse = TvbRange.string
 
 -- Display: Settlement Method
 jse_itac_marketdata_mitch_v4_07.settlement_method.display = function(value)
@@ -2496,7 +2667,7 @@ end
 jse_itac_marketdata_mitch_v4_07.settlement_method.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.settlement_method.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jse_itac_marketdata_mitch_v4_07.settlement_method.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.settlement_method.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.settlement_method, range, value, display)
@@ -2509,6 +2680,9 @@ jse_itac_marketdata_mitch_v4_07.side = {}
 
 -- Size: Side
 jse_itac_marketdata_mitch_v4_07.side.size = 1
+
+-- Parse: Side
+jse_itac_marketdata_mitch_v4_07.side.parse = TvbRange.string
 
 -- Display: Side
 jse_itac_marketdata_mitch_v4_07.side.labels = {
@@ -2524,7 +2698,7 @@ end
 jse_itac_marketdata_mitch_v4_07.side.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jse_itac_marketdata_mitch_v4_07.side.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.side, range, value, display)
@@ -2537,6 +2711,9 @@ jse_itac_marketdata_mitch_v4_07.snapshot_type = {}
 
 -- Size: Snapshot Type
 jse_itac_marketdata_mitch_v4_07.snapshot_type.size = 1
+
+-- Parse: Snapshot Type
+jse_itac_marketdata_mitch_v4_07.snapshot_type.parse = TvbRange.uint
 
 -- Display: Snapshot Type
 jse_itac_marketdata_mitch_v4_07.snapshot_type.labels = {
@@ -2557,7 +2734,7 @@ end
 jse_itac_marketdata_mitch_v4_07.snapshot_type.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.snapshot_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jse_itac_marketdata_mitch_v4_07.snapshot_type.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.snapshot_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.snapshot_type, range, value, display)
@@ -2571,6 +2748,9 @@ jse_itac_marketdata_mitch_v4_07.splits = {}
 -- Size: Splits
 jse_itac_marketdata_mitch_v4_07.splits.size = 4
 
+-- Parse: Splits
+jse_itac_marketdata_mitch_v4_07.splits.parse = TvbRange.le_uint
+
 -- Display: Splits
 jse_itac_marketdata_mitch_v4_07.splits.display = function(value)
   return "Splits: "..value
@@ -2580,7 +2760,7 @@ end
 jse_itac_marketdata_mitch_v4_07.splits.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.splits.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = jse_itac_marketdata_mitch_v4_07.splits.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.splits.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.splits, range, value, display)
@@ -2593,6 +2773,9 @@ jse_itac_marketdata_mitch_v4_07.statistic_type = {}
 
 -- Size: Statistic Type
 jse_itac_marketdata_mitch_v4_07.statistic_type.size = 1
+
+-- Parse: Statistic Type
+jse_itac_marketdata_mitch_v4_07.statistic_type.parse = TvbRange.string
 
 -- Display: Statistic Type
 jse_itac_marketdata_mitch_v4_07.statistic_type.labels = {
@@ -2608,7 +2791,7 @@ end
 jse_itac_marketdata_mitch_v4_07.statistic_type.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.statistic_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jse_itac_marketdata_mitch_v4_07.statistic_type.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.statistic_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.statistic_type, range, value, display)
@@ -2622,6 +2805,9 @@ jse_itac_marketdata_mitch_v4_07.status = {}
 -- Size: Status
 jse_itac_marketdata_mitch_v4_07.status.size = 1
 
+-- Parse: Status
+jse_itac_marketdata_mitch_v4_07.status.parse = TvbRange.string
+
 -- Display: Status
 jse_itac_marketdata_mitch_v4_07.status.display = function(value)
   return "Status: "..value
@@ -2631,7 +2817,7 @@ end
 jse_itac_marketdata_mitch_v4_07.status.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jse_itac_marketdata_mitch_v4_07.status.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.status, range, value, display)
@@ -2644,6 +2830,9 @@ jse_itac_marketdata_mitch_v4_07.strike_price = {}
 
 -- Size: Strike Price
 jse_itac_marketdata_mitch_v4_07.strike_price.size = 8
+
+-- Parse: Strike Price
+jse_itac_marketdata_mitch_v4_07.strike_price.parse = TvbRange.le_int64
 
 -- Display: Strike Price
 jse_itac_marketdata_mitch_v4_07.strike_price.display = function(value)
@@ -2659,7 +2848,7 @@ end
 jse_itac_marketdata_mitch_v4_07.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = jse_itac_marketdata_mitch_v4_07.strike_price.parse(range)
   local value = jse_itac_marketdata_mitch_v4_07.strike_price.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.strike_price.display(value, buffer, offset, packet, parent)
 
@@ -2673,6 +2862,9 @@ jse_itac_marketdata_mitch_v4_07.sub_book = {}
 
 -- Size: Sub Book
 jse_itac_marketdata_mitch_v4_07.sub_book.size = 1
+
+-- Parse: Sub Book
+jse_itac_marketdata_mitch_v4_07.sub_book.parse = TvbRange.uint
 
 -- Display: Sub Book
 jse_itac_marketdata_mitch_v4_07.sub_book.labels = {
@@ -2691,7 +2883,7 @@ end
 jse_itac_marketdata_mitch_v4_07.sub_book.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.sub_book.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jse_itac_marketdata_mitch_v4_07.sub_book.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.sub_book.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.sub_book, range, value, display)
@@ -2728,6 +2920,9 @@ jse_itac_marketdata_mitch_v4_07.symbol_status = {}
 -- Size: Symbol Status
 jse_itac_marketdata_mitch_v4_07.symbol_status.size = 1
 
+-- Parse: Symbol Status
+jse_itac_marketdata_mitch_v4_07.symbol_status.parse = TvbRange.string
+
 -- Display: Symbol Status
 jse_itac_marketdata_mitch_v4_07.symbol_status.display = function(value)
   if value == " " then
@@ -2750,7 +2945,7 @@ end
 jse_itac_marketdata_mitch_v4_07.symbol_status.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.symbol_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jse_itac_marketdata_mitch_v4_07.symbol_status.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.symbol_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.symbol_status, range, value, display)
@@ -2787,6 +2982,9 @@ jse_itac_marketdata_mitch_v4_07.theoretical_price = {}
 -- Size: Theoretical Price
 jse_itac_marketdata_mitch_v4_07.theoretical_price.size = 8
 
+-- Parse: Theoretical Price
+jse_itac_marketdata_mitch_v4_07.theoretical_price.parse = TvbRange.le_int64
+
 -- Display: Theoretical Price
 jse_itac_marketdata_mitch_v4_07.theoretical_price.display = function(value)
   return "Theoretical Price: "..value
@@ -2801,7 +2999,7 @@ end
 jse_itac_marketdata_mitch_v4_07.theoretical_price.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.theoretical_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = jse_itac_marketdata_mitch_v4_07.theoretical_price.parse(range)
   local value = jse_itac_marketdata_mitch_v4_07.theoretical_price.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.theoretical_price.display(value, buffer, offset, packet, parent)
 
@@ -2815,6 +3013,9 @@ jse_itac_marketdata_mitch_v4_07.theta = {}
 
 -- Size: Theta
 jse_itac_marketdata_mitch_v4_07.theta.size = 8
+
+-- Parse: Theta
+jse_itac_marketdata_mitch_v4_07.theta.parse = TvbRange.le_int64
 
 -- Display: Theta
 jse_itac_marketdata_mitch_v4_07.theta.display = function(value)
@@ -2830,7 +3031,7 @@ end
 jse_itac_marketdata_mitch_v4_07.theta.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.theta.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = jse_itac_marketdata_mitch_v4_07.theta.parse(range)
   local value = jse_itac_marketdata_mitch_v4_07.theta.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.theta.display(value, buffer, offset, packet, parent)
 
@@ -2868,6 +3069,9 @@ jse_itac_marketdata_mitch_v4_07.time = {}
 -- Size: Time
 jse_itac_marketdata_mitch_v4_07.time.size = 8
 
+-- Parse: Time
+jse_itac_marketdata_mitch_v4_07.time.parse = TvbRange.string
+
 -- Display: Time
 jse_itac_marketdata_mitch_v4_07.time.display = function(value)
   return "Time: "..value
@@ -2877,7 +3081,7 @@ end
 jse_itac_marketdata_mitch_v4_07.time.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.time.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jse_itac_marketdata_mitch_v4_07.time.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.time, range, value, display)
@@ -2928,6 +3132,9 @@ jse_itac_marketdata_mitch_v4_07.trade_id = {}
 -- Size: Trade Id
 jse_itac_marketdata_mitch_v4_07.trade_id.size = 8
 
+-- Parse: Trade Id
+jse_itac_marketdata_mitch_v4_07.trade_id.parse = TvbRange.le_uint64
+
 -- Display: Trade Id
 jse_itac_marketdata_mitch_v4_07.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -2937,7 +3144,7 @@ end
 jse_itac_marketdata_mitch_v4_07.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = jse_itac_marketdata_mitch_v4_07.trade_id.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.trade_id, range, value, display)
@@ -2981,6 +3188,9 @@ jse_itac_marketdata_mitch_v4_07.trade_time = {}
 -- Size: Trade Time
 jse_itac_marketdata_mitch_v4_07.trade_time.size = 8
 
+-- Parse: Trade Time
+jse_itac_marketdata_mitch_v4_07.trade_time.parse = TvbRange.string
+
 -- Display: Trade Time
 jse_itac_marketdata_mitch_v4_07.trade_time.display = function(value)
   return "Trade Time: "..value
@@ -2990,7 +3200,7 @@ end
 jse_itac_marketdata_mitch_v4_07.trade_time.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.trade_time.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jse_itac_marketdata_mitch_v4_07.trade_time.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.trade_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.trade_time, range, value, display)
@@ -3003,6 +3213,9 @@ jse_itac_marketdata_mitch_v4_07.trading_status = {}
 
 -- Size: Trading Status
 jse_itac_marketdata_mitch_v4_07.trading_status.size = 1
+
+-- Parse: Trading Status
+jse_itac_marketdata_mitch_v4_07.trading_status.parse = TvbRange.string
 
 -- Display: Trading Status
 jse_itac_marketdata_mitch_v4_07.trading_status.labels = {
@@ -3035,7 +3248,7 @@ end
 jse_itac_marketdata_mitch_v4_07.trading_status.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.trading_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jse_itac_marketdata_mitch_v4_07.trading_status.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.trading_status, range, value, display)
@@ -3048,6 +3261,9 @@ jse_itac_marketdata_mitch_v4_07.turnover = {}
 
 -- Size: Turnover
 jse_itac_marketdata_mitch_v4_07.turnover.size = 8
+
+-- Parse: Turnover
+jse_itac_marketdata_mitch_v4_07.turnover.parse = TvbRange.le_int64
 
 -- Display: Turnover
 jse_itac_marketdata_mitch_v4_07.turnover.display = function(value)
@@ -3063,7 +3279,7 @@ end
 jse_itac_marketdata_mitch_v4_07.turnover.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.turnover.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = jse_itac_marketdata_mitch_v4_07.turnover.parse(range)
   local value = jse_itac_marketdata_mitch_v4_07.turnover.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.turnover.display(value, buffer, offset, packet, parent)
 
@@ -3111,6 +3327,9 @@ jse_itac_marketdata_mitch_v4_07.underlying_reference_price = {}
 -- Size: Underlying Reference Price
 jse_itac_marketdata_mitch_v4_07.underlying_reference_price.size = 8
 
+-- Parse: Underlying Reference Price
+jse_itac_marketdata_mitch_v4_07.underlying_reference_price.parse = TvbRange.le_int64
+
 -- Display: Underlying Reference Price
 jse_itac_marketdata_mitch_v4_07.underlying_reference_price.display = function(value)
   return "Underlying Reference Price: "..value
@@ -3125,7 +3344,7 @@ end
 jse_itac_marketdata_mitch_v4_07.underlying_reference_price.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.underlying_reference_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = jse_itac_marketdata_mitch_v4_07.underlying_reference_price.parse(range)
   local value = jse_itac_marketdata_mitch_v4_07.underlying_reference_price.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.underlying_reference_price.display(value, buffer, offset, packet, parent)
 
@@ -3163,6 +3382,9 @@ jse_itac_marketdata_mitch_v4_07.urgency = {}
 -- Size: Urgency
 jse_itac_marketdata_mitch_v4_07.urgency.size = 1
 
+-- Parse: Urgency
+jse_itac_marketdata_mitch_v4_07.urgency.parse = TvbRange.string
+
 -- Display: Urgency
 jse_itac_marketdata_mitch_v4_07.urgency.labels = {
   ["0"] = "Urgency: Regular (0)",
@@ -3178,7 +3400,7 @@ end
 jse_itac_marketdata_mitch_v4_07.urgency.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.urgency.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jse_itac_marketdata_mitch_v4_07.urgency.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.urgency.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.urgency, range, value, display)
@@ -3215,6 +3437,9 @@ jse_itac_marketdata_mitch_v4_07.vega = {}
 -- Size: Vega
 jse_itac_marketdata_mitch_v4_07.vega.size = 8
 
+-- Parse: Vega
+jse_itac_marketdata_mitch_v4_07.vega.parse = TvbRange.le_int64
+
 -- Display: Vega
 jse_itac_marketdata_mitch_v4_07.vega.display = function(value)
   return "Vega: "..value
@@ -3229,7 +3454,7 @@ end
 jse_itac_marketdata_mitch_v4_07.vega.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.vega.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = jse_itac_marketdata_mitch_v4_07.vega.parse(range)
   local value = jse_itac_marketdata_mitch_v4_07.vega.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.vega.display(value, buffer, offset, packet, parent)
 
@@ -3267,6 +3492,9 @@ jse_itac_marketdata_mitch_v4_07.volatility = {}
 -- Size: Volatility
 jse_itac_marketdata_mitch_v4_07.volatility.size = 8
 
+-- Parse: Volatility
+jse_itac_marketdata_mitch_v4_07.volatility.parse = TvbRange.le_int64
+
 -- Display: Volatility
 jse_itac_marketdata_mitch_v4_07.volatility.display = function(value)
   return "Volatility: "..value
@@ -3281,7 +3509,7 @@ end
 jse_itac_marketdata_mitch_v4_07.volatility.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.volatility.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = jse_itac_marketdata_mitch_v4_07.volatility.parse(range)
   local value = jse_itac_marketdata_mitch_v4_07.volatility.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.volatility.display(value, buffer, offset, packet, parent)
 
@@ -3296,6 +3524,9 @@ jse_itac_marketdata_mitch_v4_07.volume = {}
 -- Size: Volume
 jse_itac_marketdata_mitch_v4_07.volume.size = 4
 
+-- Parse: Volume
+jse_itac_marketdata_mitch_v4_07.volume.parse = TvbRange.le_uint
+
 -- Display: Volume
 jse_itac_marketdata_mitch_v4_07.volume.display = function(value)
   return "Volume: "..value
@@ -3305,7 +3536,7 @@ end
 jse_itac_marketdata_mitch_v4_07.volume.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = jse_itac_marketdata_mitch_v4_07.volume.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.volume, range, value, display)
@@ -3318,6 +3549,9 @@ jse_itac_marketdata_mitch_v4_07.vwap = {}
 
 -- Size: Vwap
 jse_itac_marketdata_mitch_v4_07.vwap.size = 8
+
+-- Parse: Vwap
+jse_itac_marketdata_mitch_v4_07.vwap.parse = TvbRange.le_int64
 
 -- Display: Vwap
 jse_itac_marketdata_mitch_v4_07.vwap.display = function(value)
@@ -3333,7 +3567,7 @@ end
 jse_itac_marketdata_mitch_v4_07.vwap.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_marketdata_mitch_v4_07.vwap.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = jse_itac_marketdata_mitch_v4_07.vwap.parse(range)
   local value = jse_itac_marketdata_mitch_v4_07.vwap.translate(raw)
   local display = jse_itac_marketdata_mitch_v4_07.vwap.display(value, buffer, offset, packet, parent)
 
@@ -3476,6 +3710,9 @@ jse_itac_marketdata_mitch_v4_07.sub_book_flags = {}
 -- Size: Sub Book Flags
 jse_itac_marketdata_mitch_v4_07.sub_book_flags.size = 1
 
+-- Parse: Sub Book Flags
+jse_itac_marketdata_mitch_v4_07.sub_book_flags.parse = TvbRange.le_uint
+
 -- Display: Sub Book Flags
 jse_itac_marketdata_mitch_v4_07.sub_book_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -3530,7 +3767,7 @@ end
 jse_itac_marketdata_mitch_v4_07.sub_book_flags.dissect = function(buffer, offset, packet, parent)
   local size = jse_itac_marketdata_mitch_v4_07.sub_book_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = jse_itac_marketdata_mitch_v4_07.sub_book_flags.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.sub_book_flags.display(range, value, packet, parent)
   local element = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.sub_book_flags, range, display)
 
@@ -3975,6 +4212,9 @@ jse_itac_marketdata_mitch_v4_07.recovery_trade_flags = {}
 -- Size: Recovery Trade Flags
 jse_itac_marketdata_mitch_v4_07.recovery_trade_flags.size = 1
 
+-- Parse: Recovery Trade Flags
+jse_itac_marketdata_mitch_v4_07.recovery_trade_flags.parse = TvbRange.le_uint
+
 -- Display: Recovery Trade Flags
 jse_itac_marketdata_mitch_v4_07.recovery_trade_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -4008,7 +4248,7 @@ end
 jse_itac_marketdata_mitch_v4_07.recovery_trade_flags.dissect = function(buffer, offset, packet, parent)
   local size = jse_itac_marketdata_mitch_v4_07.recovery_trade_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = jse_itac_marketdata_mitch_v4_07.recovery_trade_flags.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.recovery_trade_flags.display(range, value, packet, parent)
   local element = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.recovery_trade_flags, range, display)
 
@@ -4349,6 +4589,9 @@ jse_itac_marketdata_mitch_v4_07.trade_flags = {}
 -- Size: Trade Flags
 jse_itac_marketdata_mitch_v4_07.trade_flags.size = 1
 
+-- Parse: Trade Flags
+jse_itac_marketdata_mitch_v4_07.trade_flags.parse = TvbRange.le_uint
+
 -- Display: Trade Flags
 jse_itac_marketdata_mitch_v4_07.trade_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -4389,7 +4632,7 @@ end
 jse_itac_marketdata_mitch_v4_07.trade_flags.dissect = function(buffer, offset, packet, parent)
   local size = jse_itac_marketdata_mitch_v4_07.trade_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = jse_itac_marketdata_mitch_v4_07.trade_flags.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.trade_flags.display(range, value, packet, parent)
   local element = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.trade_flags, range, display)
 
@@ -4714,6 +4957,9 @@ jse_itac_marketdata_mitch_v4_07.order_modified_flags = {}
 -- Size: Order Modified Flags
 jse_itac_marketdata_mitch_v4_07.order_modified_flags.size = 1
 
+-- Parse: Order Modified Flags
+jse_itac_marketdata_mitch_v4_07.order_modified_flags.parse = TvbRange.le_uint
+
 -- Display: Order Modified Flags
 jse_itac_marketdata_mitch_v4_07.order_modified_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -4740,7 +4986,7 @@ end
 jse_itac_marketdata_mitch_v4_07.order_modified_flags.dissect = function(buffer, offset, packet, parent)
   local size = jse_itac_marketdata_mitch_v4_07.order_modified_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = jse_itac_marketdata_mitch_v4_07.order_modified_flags.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.order_modified_flags.display(range, value, packet, parent)
   local element = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.order_modified_flags, range, display)
 
@@ -4857,6 +5103,9 @@ jse_itac_marketdata_mitch_v4_07.add_attributed_order_flags = {}
 -- Size: Add Attributed Order Flags
 jse_itac_marketdata_mitch_v4_07.add_attributed_order_flags.size = 1
 
+-- Parse: Add Attributed Order Flags
+jse_itac_marketdata_mitch_v4_07.add_attributed_order_flags.parse = TvbRange.le_uint
+
 -- Display: Add Attributed Order Flags
 jse_itac_marketdata_mitch_v4_07.add_attributed_order_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -4893,7 +5142,7 @@ end
 jse_itac_marketdata_mitch_v4_07.add_attributed_order_flags.dissect = function(buffer, offset, packet, parent)
   local size = jse_itac_marketdata_mitch_v4_07.add_attributed_order_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = jse_itac_marketdata_mitch_v4_07.add_attributed_order_flags.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.add_attributed_order_flags.display(range, value, packet, parent)
   local element = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.add_attributed_order_flags, range, display)
 
@@ -4978,6 +5227,9 @@ jse_itac_marketdata_mitch_v4_07.add_order_flags = {}
 -- Size: Add Order Flags
 jse_itac_marketdata_mitch_v4_07.add_order_flags.size = 1
 
+-- Parse: Add Order Flags
+jse_itac_marketdata_mitch_v4_07.add_order_flags.parse = TvbRange.le_uint
+
 -- Display: Add Order Flags
 jse_itac_marketdata_mitch_v4_07.add_order_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -5014,7 +5266,7 @@ end
 jse_itac_marketdata_mitch_v4_07.add_order_flags.dissect = function(buffer, offset, packet, parent)
   local size = jse_itac_marketdata_mitch_v4_07.add_order_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = jse_itac_marketdata_mitch_v4_07.add_order_flags.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.add_order_flags.display(range, value, packet, parent)
   local element = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.add_order_flags, range, display)
 
@@ -5115,6 +5367,9 @@ jse_itac_marketdata_mitch_v4_07.symbol_status_flags = {}
 -- Size: Symbol Status Flags
 jse_itac_marketdata_mitch_v4_07.symbol_status_flags.size = 1
 
+-- Parse: Symbol Status Flags
+jse_itac_marketdata_mitch_v4_07.symbol_status_flags.parse = TvbRange.le_uint
+
 -- Display: Symbol Status Flags
 jse_itac_marketdata_mitch_v4_07.symbol_status_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -5136,7 +5391,7 @@ end
 jse_itac_marketdata_mitch_v4_07.symbol_status_flags.dissect = function(buffer, offset, packet, parent)
   local size = jse_itac_marketdata_mitch_v4_07.symbol_status_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = jse_itac_marketdata_mitch_v4_07.symbol_status_flags.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.symbol_status_flags.display(range, value, packet, parent)
   local element = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.symbol_status_flags, range, display)
 
@@ -5237,6 +5492,9 @@ jse_itac_marketdata_mitch_v4_07.symbol_directory_flags = {}
 -- Size: Symbol Directory Flags
 jse_itac_marketdata_mitch_v4_07.symbol_directory_flags.size = 1
 
+-- Parse: Symbol Directory Flags
+jse_itac_marketdata_mitch_v4_07.symbol_directory_flags.parse = TvbRange.le_uint
+
 -- Display: Symbol Directory Flags
 jse_itac_marketdata_mitch_v4_07.symbol_directory_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -5263,7 +5521,7 @@ end
 jse_itac_marketdata_mitch_v4_07.symbol_directory_flags.dissect = function(buffer, offset, packet, parent)
   local size = jse_itac_marketdata_mitch_v4_07.symbol_directory_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = jse_itac_marketdata_mitch_v4_07.symbol_directory_flags.parse(range)
   local display = jse_itac_marketdata_mitch_v4_07.symbol_directory_flags.display(range, value, packet, parent)
   local element = parent:add(omi_jse_itac_marketdata_mitch_v4_07.fields.symbol_directory_flags, range, display)
 

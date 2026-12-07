@@ -90,9 +90,9 @@ omi_cboe_edgxequities_top_asciipitch_v1_3_8.fields.trading_status_message = Prot
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_cboe_edgxequities_top_asciipitch_v1_3_8.experts.not_a_number = ProtoExpert.new("omi.cboe.edgxequities.top.asciipitch.v1.3.8.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_cboe_edgxequities_top_asciipitch_v1_3_8.experts.undecoded = ProtoExpert.new("omi.cboe.edgxequities.top.asciipitch.v1.3.8.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cboe_edgxequities_top_asciipitch_v1_3_8.experts.trailing_bytes = ProtoExpert.new("omi.cboe.edgxequities.top.asciipitch.v1.3.8.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_cboe_edgxequities_top_asciipitch_v1_3_8.experts.not_a_number = ProtoExpert.new("cboe.edgxequities.top.asciipitch.v1.3.8.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_cboe_edgxequities_top_asciipitch_v1_3_8.experts.undecoded = ProtoExpert.new("cboe.edgxequities.top.asciipitch.v1.3.8.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cboe_edgxequities_top_asciipitch_v1_3_8.experts.trailing_bytes = ProtoExpert.new("cboe.edgxequities.top.asciipitch.v1.3.8.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Cboe EdgxEquities Top AsciiPitch 1.3.8 Formatting
@@ -738,6 +738,9 @@ cboe_edgxequities_top_asciipitch_v1_3_8.halt_status = {}
 -- Size: Halt Status
 cboe_edgxequities_top_asciipitch_v1_3_8.halt_status.size = 1
 
+-- Parse: Halt Status
+cboe_edgxequities_top_asciipitch_v1_3_8.halt_status.parse = TvbRange.string
+
 -- Display: Halt Status
 cboe_edgxequities_top_asciipitch_v1_3_8.halt_status.labels = {
   ["A"] = "Halt Status: Accepting Orders For Queuing (A)",
@@ -755,7 +758,7 @@ end
 cboe_edgxequities_top_asciipitch_v1_3_8.halt_status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_top_asciipitch_v1_3_8.halt_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxequities_top_asciipitch_v1_3_8.halt_status.parse(range)
   local display = cboe_edgxequities_top_asciipitch_v1_3_8.halt_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_8.fields.halt_status, range, value, display)
@@ -1184,6 +1187,9 @@ cboe_edgxequities_top_asciipitch_v1_3_8.message_type = {}
 -- Size: Message Type
 cboe_edgxequities_top_asciipitch_v1_3_8.message_type.size = 1
 
+-- Parse: Message Type
+cboe_edgxequities_top_asciipitch_v1_3_8.message_type.parse = TvbRange.string
+
 -- Display: Message Type
 cboe_edgxequities_top_asciipitch_v1_3_8.message_type.labels = {
   ["L"] = "Message Type: Logon Message (L)",
@@ -1223,7 +1229,7 @@ end
 cboe_edgxequities_top_asciipitch_v1_3_8.message_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_top_asciipitch_v1_3_8.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxequities_top_asciipitch_v1_3_8.message_type.parse(range)
   local display = cboe_edgxequities_top_asciipitch_v1_3_8.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_8.fields.message_type, range, value, display)
@@ -1298,6 +1304,9 @@ cboe_edgxequities_top_asciipitch_v1_3_8.reg_sho_action = {}
 -- Size: Reg SHO Action
 cboe_edgxequities_top_asciipitch_v1_3_8.reg_sho_action.size = 1
 
+-- Parse: Reg SHO Action
+cboe_edgxequities_top_asciipitch_v1_3_8.reg_sho_action.parse = TvbRange.string
+
 -- Display: Reg SHO Action
 cboe_edgxequities_top_asciipitch_v1_3_8.reg_sho_action.labels = {
   ["0"] = "Reg SHO Action: No Price Test In Effect (0)",
@@ -1312,7 +1321,7 @@ end
 cboe_edgxequities_top_asciipitch_v1_3_8.reg_sho_action.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_top_asciipitch_v1_3_8.reg_sho_action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxequities_top_asciipitch_v1_3_8.reg_sho_action.parse(range)
   local display = cboe_edgxequities_top_asciipitch_v1_3_8.reg_sho_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_8.fields.reg_sho_action, range, value, display)
@@ -1326,6 +1335,9 @@ cboe_edgxequities_top_asciipitch_v1_3_8.reject_reason = {}
 -- Size: Reject Reason
 cboe_edgxequities_top_asciipitch_v1_3_8.reject_reason.size = 1
 
+-- Parse: Reject Reason
+cboe_edgxequities_top_asciipitch_v1_3_8.reject_reason.parse = TvbRange.string
+
 -- Display: Reject Reason
 cboe_edgxequities_top_asciipitch_v1_3_8.reject_reason.display = function(value)
   return "Reject Reason: "..value
@@ -1335,7 +1347,7 @@ end
 cboe_edgxequities_top_asciipitch_v1_3_8.reject_reason.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_top_asciipitch_v1_3_8.reject_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxequities_top_asciipitch_v1_3_8.reject_reason.parse(range)
   local display = cboe_edgxequities_top_asciipitch_v1_3_8.reject_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_8.fields.reject_reason, range, value, display)
@@ -1349,6 +1361,9 @@ cboe_edgxequities_top_asciipitch_v1_3_8.reserved_1 = {}
 -- Size: Reserved 1
 cboe_edgxequities_top_asciipitch_v1_3_8.reserved_1.size = 1
 
+-- Parse: Reserved 1
+cboe_edgxequities_top_asciipitch_v1_3_8.reserved_1.parse = TvbRange.string
+
 -- Display: Reserved 1
 cboe_edgxequities_top_asciipitch_v1_3_8.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -1358,7 +1373,7 @@ end
 cboe_edgxequities_top_asciipitch_v1_3_8.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_top_asciipitch_v1_3_8.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxequities_top_asciipitch_v1_3_8.reserved_1.parse(range)
   local display = cboe_edgxequities_top_asciipitch_v1_3_8.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_8.fields.reserved_1, range, value, display)
@@ -1372,6 +1387,9 @@ cboe_edgxequities_top_asciipitch_v1_3_8.reserved_2 = {}
 -- Size: Reserved 2
 cboe_edgxequities_top_asciipitch_v1_3_8.reserved_2.size = 1
 
+-- Parse: Reserved 2
+cboe_edgxequities_top_asciipitch_v1_3_8.reserved_2.parse = TvbRange.string
+
 -- Display: Reserved 2
 cboe_edgxequities_top_asciipitch_v1_3_8.reserved_2.display = function(value)
   return "Reserved 2: "..value
@@ -1381,7 +1399,7 @@ end
 cboe_edgxequities_top_asciipitch_v1_3_8.reserved_2.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_top_asciipitch_v1_3_8.reserved_2.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxequities_top_asciipitch_v1_3_8.reserved_2.parse(range)
   local display = cboe_edgxequities_top_asciipitch_v1_3_8.reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_8.fields.reserved_2, range, value, display)
@@ -1469,6 +1487,9 @@ cboe_edgxequities_top_asciipitch_v1_3_8.spin_flag = {}
 -- Size: Spin Flag
 cboe_edgxequities_top_asciipitch_v1_3_8.spin_flag.size = 1
 
+-- Parse: Spin Flag
+cboe_edgxequities_top_asciipitch_v1_3_8.spin_flag.parse = TvbRange.string
+
 -- Display: Spin Flag
 cboe_edgxequities_top_asciipitch_v1_3_8.spin_flag.display = function(value)
   return "Spin Flag: "..value
@@ -1478,7 +1499,7 @@ end
 cboe_edgxequities_top_asciipitch_v1_3_8.spin_flag.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_top_asciipitch_v1_3_8.spin_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxequities_top_asciipitch_v1_3_8.spin_flag.parse(range)
   local display = cboe_edgxequities_top_asciipitch_v1_3_8.spin_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_8.fields.spin_flag, range, value, display)
@@ -1637,6 +1658,9 @@ cboe_edgxequities_top_asciipitch_v1_3_8.top_lf = {}
 -- Size: Top Lf
 cboe_edgxequities_top_asciipitch_v1_3_8.top_lf.size = 1
 
+-- Parse: Top Lf
+cboe_edgxequities_top_asciipitch_v1_3_8.top_lf.parse = TvbRange.uint
+
 -- Display: Top Lf
 cboe_edgxequities_top_asciipitch_v1_3_8.top_lf.display = function(value)
   if value == 10 then
@@ -1650,7 +1674,7 @@ end
 cboe_edgxequities_top_asciipitch_v1_3_8.top_lf.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_top_asciipitch_v1_3_8.top_lf.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_edgxequities_top_asciipitch_v1_3_8.top_lf.parse(range)
   local display = cboe_edgxequities_top_asciipitch_v1_3_8.top_lf.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_top_asciipitch_v1_3_8.fields.top_lf, range, value, display)

@@ -341,8 +341,8 @@ omi_ice_icefutures_mdf_impact_v1_1_51.fields.strategy_leg_definition_index = Pro
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_ice_icefutures_mdf_impact_v1_1_51.experts.undecoded = ProtoExpert.new("omi.ice.icefutures.mdf.impact.v1.1.51.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_ice_icefutures_mdf_impact_v1_1_51.experts.trailing_bytes = ProtoExpert.new("omi.ice.icefutures.mdf.impact.v1.1.51.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_ice_icefutures_mdf_impact_v1_1_51.experts.undecoded = ProtoExpert.new("ice.icefutures.mdf.impact.v1.1.51.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_ice_icefutures_mdf_impact_v1_1_51.experts.trailing_bytes = ProtoExpert.new("ice.icefutures.mdf.impact.v1.1.51.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Ice IceFutures Mdf iMpact 1.1.51 Formatting
@@ -433,6 +433,9 @@ ice_icefutures_mdf_impact_v1_1_51.accrued_distribution = {}
 -- Size: Accrued Distribution
 ice_icefutures_mdf_impact_v1_1_51.accrued_distribution.size = 8
 
+-- Parse: Accrued Distribution
+ice_icefutures_mdf_impact_v1_1_51.accrued_distribution.parse = TvbRange.int64
+
 -- Display: Accrued Distribution
 ice_icefutures_mdf_impact_v1_1_51.accrued_distribution.display = function(value)
   return "Accrued Distribution: "..value
@@ -447,7 +450,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.accrued_distribution.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.accrued_distribution.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = ice_icefutures_mdf_impact_v1_1_51.accrued_distribution.parse(range)
   local value = ice_icefutures_mdf_impact_v1_1_51.accrued_distribution.translate(raw)
   local display = ice_icefutures_mdf_impact_v1_1_51.accrued_distribution.display(value, buffer, offset, packet, parent)
 
@@ -461,6 +464,9 @@ ice_icefutures_mdf_impact_v1_1_51.accrued_funding = {}
 
 -- Size: Accrued Funding
 ice_icefutures_mdf_impact_v1_1_51.accrued_funding.size = 8
+
+-- Parse: Accrued Funding
+ice_icefutures_mdf_impact_v1_1_51.accrued_funding.parse = TvbRange.int64
 
 -- Display: Accrued Funding
 ice_icefutures_mdf_impact_v1_1_51.accrued_funding.display = function(value)
@@ -476,7 +482,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.accrued_funding.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.accrued_funding.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = ice_icefutures_mdf_impact_v1_1_51.accrued_funding.parse(range)
   local value = ice_icefutures_mdf_impact_v1_1_51.accrued_funding.translate(raw)
   local display = ice_icefutures_mdf_impact_v1_1_51.accrued_funding.display(value, buffer, offset, packet, parent)
 
@@ -491,6 +497,9 @@ ice_icefutures_mdf_impact_v1_1_51.agg_bid_qty = {}
 -- Size: Agg Bid Qty
 ice_icefutures_mdf_impact_v1_1_51.agg_bid_qty.size = 4
 
+-- Parse: Agg Bid Qty
+ice_icefutures_mdf_impact_v1_1_51.agg_bid_qty.parse = TvbRange.int
+
 -- Display: Agg Bid Qty
 ice_icefutures_mdf_impact_v1_1_51.agg_bid_qty.display = function(value)
   return "Agg Bid Qty: "..value
@@ -500,7 +509,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.agg_bid_qty.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.agg_bid_qty.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.agg_bid_qty.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.agg_bid_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.agg_bid_qty, range, value, display)
@@ -514,6 +523,9 @@ ice_icefutures_mdf_impact_v1_1_51.agg_offer_qty = {}
 -- Size: Agg Offer Qty
 ice_icefutures_mdf_impact_v1_1_51.agg_offer_qty.size = 4
 
+-- Parse: Agg Offer Qty
+ice_icefutures_mdf_impact_v1_1_51.agg_offer_qty.parse = TvbRange.int
+
 -- Display: Agg Offer Qty
 ice_icefutures_mdf_impact_v1_1_51.agg_offer_qty.display = function(value)
   return "Agg Offer Qty: "..value
@@ -523,7 +535,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.agg_offer_qty.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.agg_offer_qty.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.agg_offer_qty.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.agg_offer_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.agg_offer_qty, range, value, display)
@@ -669,6 +681,9 @@ ice_icefutures_mdf_impact_v1_1_51.alt_high_price = {}
 -- Size: Alt High Price
 ice_icefutures_mdf_impact_v1_1_51.alt_high_price.size = 8
 
+-- Parse: Alt High Price
+ice_icefutures_mdf_impact_v1_1_51.alt_high_price.parse = TvbRange.int64
+
 -- Display: Alt High Price
 ice_icefutures_mdf_impact_v1_1_51.alt_high_price.display = function(value)
   return "Alt High Price: "..value
@@ -678,7 +693,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.alt_high_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.alt_high_price.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.alt_high_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.alt_high_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.alt_high_price, range, value, display)
@@ -692,6 +707,9 @@ ice_icefutures_mdf_impact_v1_1_51.alt_last_trade_price = {}
 -- Size: Alt Last Trade Price
 ice_icefutures_mdf_impact_v1_1_51.alt_last_trade_price.size = 8
 
+-- Parse: Alt Last Trade Price
+ice_icefutures_mdf_impact_v1_1_51.alt_last_trade_price.parse = TvbRange.int64
+
 -- Display: Alt Last Trade Price
 ice_icefutures_mdf_impact_v1_1_51.alt_last_trade_price.display = function(value)
   return "Alt Last Trade Price: "..value
@@ -701,7 +719,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.alt_last_trade_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.alt_last_trade_price.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.alt_last_trade_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.alt_last_trade_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.alt_last_trade_price, range, value, display)
@@ -715,6 +733,9 @@ ice_icefutures_mdf_impact_v1_1_51.alt_low_price = {}
 -- Size: Alt Low Price
 ice_icefutures_mdf_impact_v1_1_51.alt_low_price.size = 8
 
+-- Parse: Alt Low Price
+ice_icefutures_mdf_impact_v1_1_51.alt_low_price.parse = TvbRange.int64
+
 -- Display: Alt Low Price
 ice_icefutures_mdf_impact_v1_1_51.alt_low_price.display = function(value)
   return "Alt Low Price: "..value
@@ -724,7 +745,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.alt_low_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.alt_low_price.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.alt_low_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.alt_low_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.alt_low_price, range, value, display)
@@ -738,6 +759,9 @@ ice_icefutures_mdf_impact_v1_1_51.alt_market_id = {}
 -- Size: Alt Market Id
 ice_icefutures_mdf_impact_v1_1_51.alt_market_id.size = 4
 
+-- Parse: Alt Market Id
+ice_icefutures_mdf_impact_v1_1_51.alt_market_id.parse = TvbRange.int
+
 -- Display: Alt Market Id
 ice_icefutures_mdf_impact_v1_1_51.alt_market_id.display = function(value)
   return "Alt Market Id: "..value
@@ -747,7 +771,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.alt_market_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.alt_market_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.alt_market_id.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.alt_market_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.alt_market_id, range, value, display)
@@ -761,6 +785,9 @@ ice_icefutures_mdf_impact_v1_1_51.alt_price = {}
 -- Size: Alt Price
 ice_icefutures_mdf_impact_v1_1_51.alt_price.size = 8
 
+-- Parse: Alt Price
+ice_icefutures_mdf_impact_v1_1_51.alt_price.parse = TvbRange.int64
+
 -- Display: Alt Price
 ice_icefutures_mdf_impact_v1_1_51.alt_price.display = function(value)
   return "Alt Price: "..value
@@ -770,7 +797,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.alt_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.alt_price.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.alt_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.alt_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.alt_price, range, value, display)
@@ -784,6 +811,9 @@ ice_icefutures_mdf_impact_v1_1_51.alt_vwap = {}
 -- Size: Alt Vwap
 ice_icefutures_mdf_impact_v1_1_51.alt_vwap.size = 8
 
+-- Parse: Alt Vwap
+ice_icefutures_mdf_impact_v1_1_51.alt_vwap.parse = TvbRange.int64
+
 -- Display: Alt Vwap
 ice_icefutures_mdf_impact_v1_1_51.alt_vwap.display = function(value)
   return "Alt Vwap: "..value
@@ -793,7 +823,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.alt_vwap.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.alt_vwap.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.alt_vwap.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.alt_vwap.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.alt_vwap, range, value, display)
@@ -807,6 +837,9 @@ ice_icefutures_mdf_impact_v1_1_51.annualization_factor = {}
 -- Size: Annualization Factor
 ice_icefutures_mdf_impact_v1_1_51.annualization_factor.size = 4
 
+-- Parse: Annualization Factor
+ice_icefutures_mdf_impact_v1_1_51.annualization_factor.parse = TvbRange.int
+
 -- Display: Annualization Factor
 ice_icefutures_mdf_impact_v1_1_51.annualization_factor.display = function(value)
   return "Annualization Factor: "..value
@@ -816,7 +849,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.annualization_factor.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.annualization_factor.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.annualization_factor.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.annualization_factor.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.annualization_factor, range, value, display)
@@ -866,6 +899,9 @@ ice_icefutures_mdf_impact_v1_1_51.auction_date = {}
 -- Size: Auction Date
 ice_icefutures_mdf_impact_v1_1_51.auction_date.size = 10
 
+-- Parse: Auction Date
+ice_icefutures_mdf_impact_v1_1_51.auction_date.parse = TvbRange.string
+
 -- Display: Auction Date
 ice_icefutures_mdf_impact_v1_1_51.auction_date.display = function(value)
   return "Auction Date: "..value
@@ -875,7 +911,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.auction_date.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.auction_date.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = ice_icefutures_mdf_impact_v1_1_51.auction_date.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.auction_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.auction_date, range, value, display)
@@ -889,11 +925,14 @@ ice_icefutures_mdf_impact_v1_1_51.auction_end_time = {}
 -- Size: Auction End Time
 ice_icefutures_mdf_impact_v1_1_51.auction_end_time.size = 8
 
+-- Parse: Auction End Time
+ice_icefutures_mdf_impact_v1_1_51.auction_end_time.parse = TvbRange.int64
+
 -- Dissect: Auction End Time
 ice_icefutures_mdf_impact_v1_1_51.auction_end_time.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.auction_end_time.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.auction_end_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_mdf_impact_v1_1_51.fields.auction_end_time
@@ -912,6 +951,9 @@ ice_icefutures_mdf_impact_v1_1_51.begin_day = {}
 -- Size: Begin Day
 ice_icefutures_mdf_impact_v1_1_51.begin_day.size = 2
 
+-- Parse: Begin Day
+ice_icefutures_mdf_impact_v1_1_51.begin_day.parse = TvbRange.int
+
 -- Display: Begin Day
 ice_icefutures_mdf_impact_v1_1_51.begin_day.display = function(value)
   return "Begin Day: "..value
@@ -921,7 +963,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.begin_day.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.begin_day.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.begin_day.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.begin_day.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.begin_day, range, value, display)
@@ -935,6 +977,9 @@ ice_icefutures_mdf_impact_v1_1_51.begin_month = {}
 -- Size: Begin Month
 ice_icefutures_mdf_impact_v1_1_51.begin_month.size = 2
 
+-- Parse: Begin Month
+ice_icefutures_mdf_impact_v1_1_51.begin_month.parse = TvbRange.int
+
 -- Display: Begin Month
 ice_icefutures_mdf_impact_v1_1_51.begin_month.display = function(value)
   return "Begin Month: "..value
@@ -944,7 +989,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.begin_month.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.begin_month.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.begin_month.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.begin_month.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.begin_month, range, value, display)
@@ -958,6 +1003,9 @@ ice_icefutures_mdf_impact_v1_1_51.begin_year = {}
 -- Size: Begin Year
 ice_icefutures_mdf_impact_v1_1_51.begin_year.size = 2
 
+-- Parse: Begin Year
+ice_icefutures_mdf_impact_v1_1_51.begin_year.parse = TvbRange.int
+
 -- Display: Begin Year
 ice_icefutures_mdf_impact_v1_1_51.begin_year.display = function(value)
   return "Begin Year: "..value
@@ -967,7 +1015,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.begin_year.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.begin_year.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.begin_year.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.begin_year.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.begin_year, range, value, display)
@@ -981,6 +1029,9 @@ ice_icefutures_mdf_impact_v1_1_51.block_volume = {}
 -- Size: Block Volume
 ice_icefutures_mdf_impact_v1_1_51.block_volume.size = 4
 
+-- Parse: Block Volume
+ice_icefutures_mdf_impact_v1_1_51.block_volume.parse = TvbRange.int
+
 -- Display: Block Volume
 ice_icefutures_mdf_impact_v1_1_51.block_volume.display = function(value)
   return "Block Volume: "..value
@@ -990,7 +1041,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.block_volume.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.block_volume.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.block_volume.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.block_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.block_volume, range, value, display)
@@ -1043,6 +1094,9 @@ ice_icefutures_mdf_impact_v1_1_51.close_price = {}
 -- Size: Close Price
 ice_icefutures_mdf_impact_v1_1_51.close_price.size = 8
 
+-- Parse: Close Price
+ice_icefutures_mdf_impact_v1_1_51.close_price.parse = TvbRange.int64
+
 -- Display: Close Price
 ice_icefutures_mdf_impact_v1_1_51.close_price.display = function(value)
   return "Close Price: "..value
@@ -1052,7 +1106,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.close_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.close_price.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.close_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.close_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.close_price, range, value, display)
@@ -1262,11 +1316,14 @@ ice_icefutures_mdf_impact_v1_1_51.delivery_begin_date_time = {}
 -- Size: Delivery Begin Date Time
 ice_icefutures_mdf_impact_v1_1_51.delivery_begin_date_time.size = 8
 
+-- Parse: Delivery Begin Date Time
+ice_icefutures_mdf_impact_v1_1_51.delivery_begin_date_time.parse = TvbRange.int64
+
 -- Dissect: Delivery Begin Date Time
 ice_icefutures_mdf_impact_v1_1_51.delivery_begin_date_time.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.delivery_begin_date_time.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.delivery_begin_date_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_mdf_impact_v1_1_51.fields.delivery_begin_date_time
@@ -1285,11 +1342,14 @@ ice_icefutures_mdf_impact_v1_1_51.delivery_end_date_time = {}
 -- Size: Delivery End Date Time
 ice_icefutures_mdf_impact_v1_1_51.delivery_end_date_time.size = 8
 
+-- Parse: Delivery End Date Time
+ice_icefutures_mdf_impact_v1_1_51.delivery_end_date_time.parse = TvbRange.int64
+
 -- Dissect: Delivery End Date Time
 ice_icefutures_mdf_impact_v1_1_51.delivery_end_date_time.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.delivery_end_date_time.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.delivery_end_date_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_mdf_impact_v1_1_51.fields.delivery_end_date_time
@@ -1308,6 +1368,9 @@ ice_icefutures_mdf_impact_v1_1_51.delta = {}
 -- Size: Delta
 ice_icefutures_mdf_impact_v1_1_51.delta.size = 8
 
+-- Parse: Delta
+ice_icefutures_mdf_impact_v1_1_51.delta.parse = TvbRange.int64
+
 -- Display: Delta
 ice_icefutures_mdf_impact_v1_1_51.delta.display = function(value)
   return "Delta: "..value
@@ -1322,7 +1385,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.delta.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.delta.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = ice_icefutures_mdf_impact_v1_1_51.delta.parse(range)
   local value = ice_icefutures_mdf_impact_v1_1_51.delta.translate(raw)
   local display = ice_icefutures_mdf_impact_v1_1_51.delta.display(value, buffer, offset, packet, parent)
 
@@ -1376,6 +1439,9 @@ ice_icefutures_mdf_impact_v1_1_51.efp_volume = {}
 -- Size: Efp Volume
 ice_icefutures_mdf_impact_v1_1_51.efp_volume.size = 4
 
+-- Parse: Efp Volume
+ice_icefutures_mdf_impact_v1_1_51.efp_volume.parse = TvbRange.int
+
 -- Display: Efp Volume
 ice_icefutures_mdf_impact_v1_1_51.efp_volume.display = function(value)
   return "Efp Volume: "..value
@@ -1385,7 +1451,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.efp_volume.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.efp_volume.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.efp_volume.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.efp_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.efp_volume, range, value, display)
@@ -1399,6 +1465,9 @@ ice_icefutures_mdf_impact_v1_1_51.efs_volume = {}
 -- Size: Efs Volume
 ice_icefutures_mdf_impact_v1_1_51.efs_volume.size = 4
 
+-- Parse: Efs Volume
+ice_icefutures_mdf_impact_v1_1_51.efs_volume.parse = TvbRange.int
+
 -- Display: Efs Volume
 ice_icefutures_mdf_impact_v1_1_51.efs_volume.display = function(value)
   return "Efs Volume: "..value
@@ -1408,7 +1477,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.efs_volume.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.efs_volume.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.efs_volume.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.efs_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.efs_volume, range, value, display)
@@ -1422,6 +1491,9 @@ ice_icefutures_mdf_impact_v1_1_51.end_day = {}
 -- Size: End Day
 ice_icefutures_mdf_impact_v1_1_51.end_day.size = 2
 
+-- Parse: End Day
+ice_icefutures_mdf_impact_v1_1_51.end_day.parse = TvbRange.int
+
 -- Display: End Day
 ice_icefutures_mdf_impact_v1_1_51.end_day.display = function(value)
   return "End Day: "..value
@@ -1431,7 +1503,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.end_day.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.end_day.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.end_day.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.end_day.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.end_day, range, value, display)
@@ -1445,6 +1517,9 @@ ice_icefutures_mdf_impact_v1_1_51.end_month = {}
 -- Size: End Month
 ice_icefutures_mdf_impact_v1_1_51.end_month.size = 2
 
+-- Parse: End Month
+ice_icefutures_mdf_impact_v1_1_51.end_month.parse = TvbRange.int
+
 -- Display: End Month
 ice_icefutures_mdf_impact_v1_1_51.end_month.display = function(value)
   return "End Month: "..value
@@ -1454,7 +1529,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.end_month.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.end_month.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.end_month.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.end_month.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.end_month, range, value, display)
@@ -1468,6 +1543,9 @@ ice_icefutures_mdf_impact_v1_1_51.end_year = {}
 -- Size: End Year
 ice_icefutures_mdf_impact_v1_1_51.end_year.size = 2
 
+-- Parse: End Year
+ice_icefutures_mdf_impact_v1_1_51.end_year.parse = TvbRange.int
+
 -- Display: End Year
 ice_icefutures_mdf_impact_v1_1_51.end_year.display = function(value)
   return "End Year: "..value
@@ -1477,7 +1555,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.end_year.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.end_year.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.end_year.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.end_year.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.end_year, range, value, display)
@@ -1540,6 +1618,9 @@ ice_icefutures_mdf_impact_v1_1_51.eur_price = {}
 -- Size: Eur Price
 ice_icefutures_mdf_impact_v1_1_51.eur_price.size = 8
 
+-- Parse: Eur Price
+ice_icefutures_mdf_impact_v1_1_51.eur_price.parse = TvbRange.int64
+
 -- Display: Eur Price
 ice_icefutures_mdf_impact_v1_1_51.eur_price.display = function(value)
   return "Eur Price: "..value
@@ -1549,7 +1630,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.eur_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.eur_price.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.eur_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.eur_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.eur_price, range, value, display)
@@ -1674,6 +1755,9 @@ ice_icefutures_mdf_impact_v1_1_51.extra_flags = {}
 -- Size: Extra Flags
 ice_icefutures_mdf_impact_v1_1_51.extra_flags.size = 1
 
+-- Parse: Extra Flags
+ice_icefutures_mdf_impact_v1_1_51.extra_flags.parse = TvbRange.int
+
 -- Display: Extra Flags
 ice_icefutures_mdf_impact_v1_1_51.extra_flags.display = function(value)
   return "Extra Flags: "..value
@@ -1683,7 +1767,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.extra_flags.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.extra_flags.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.extra_flags.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.extra_flags.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.extra_flags, range, value, display)
@@ -1805,6 +1889,9 @@ ice_icefutures_mdf_impact_v1_1_51.fragment_length = {}
 -- Size: Fragment Length
 ice_icefutures_mdf_impact_v1_1_51.fragment_length.size = 2
 
+-- Parse: Fragment Length
+ice_icefutures_mdf_impact_v1_1_51.fragment_length.parse = TvbRange.int
+
 -- Display: Fragment Length
 ice_icefutures_mdf_impact_v1_1_51.fragment_length.display = function(value)
   return "Fragment Length: "..value
@@ -1814,7 +1901,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.fragment_length.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.fragment_length.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.fragment_length.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.fragment_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.fragment_length, range, value, display)
@@ -1828,6 +1915,9 @@ ice_icefutures_mdf_impact_v1_1_51.fragment_offset = {}
 -- Size: Fragment Offset
 ice_icefutures_mdf_impact_v1_1_51.fragment_offset.size = 2
 
+-- Parse: Fragment Offset
+ice_icefutures_mdf_impact_v1_1_51.fragment_offset.parse = TvbRange.int
+
 -- Display: Fragment Offset
 ice_icefutures_mdf_impact_v1_1_51.fragment_offset.display = function(value)
   return "Fragment Offset: "..value
@@ -1837,7 +1927,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.fragment_offset.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.fragment_offset.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.fragment_offset.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.fragment_offset.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.fragment_offset, range, value, display)
@@ -1890,6 +1980,9 @@ ice_icefutures_mdf_impact_v1_1_51.gbp_price = {}
 -- Size: Gbp Price
 ice_icefutures_mdf_impact_v1_1_51.gbp_price.size = 8
 
+-- Parse: Gbp Price
+ice_icefutures_mdf_impact_v1_1_51.gbp_price.parse = TvbRange.int64
+
 -- Display: Gbp Price
 ice_icefutures_mdf_impact_v1_1_51.gbp_price.display = function(value)
   return "Gbp Price: "..value
@@ -1899,7 +1992,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.gbp_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.gbp_price.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.gbp_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.gbp_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.gbp_price, range, value, display)
@@ -2078,6 +2171,9 @@ ice_icefutures_mdf_impact_v1_1_51.hedge_body_length = {}
 -- Size: Hedge Body Length
 ice_icefutures_mdf_impact_v1_1_51.hedge_body_length.size = 1
 
+-- Parse: Hedge Body Length
+ice_icefutures_mdf_impact_v1_1_51.hedge_body_length.parse = TvbRange.int
+
 -- Display: Hedge Body Length
 ice_icefutures_mdf_impact_v1_1_51.hedge_body_length.display = function(value)
   return "Hedge Body Length: "..value
@@ -2087,7 +2183,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.hedge_body_length.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.hedge_body_length.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.hedge_body_length.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.hedge_body_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.hedge_body_length, range, value, display)
@@ -2101,6 +2197,9 @@ ice_icefutures_mdf_impact_v1_1_51.hedge_delta = {}
 -- Size: Hedge Delta
 ice_icefutures_mdf_impact_v1_1_51.hedge_delta.size = 4
 
+-- Parse: Hedge Delta
+ice_icefutures_mdf_impact_v1_1_51.hedge_delta.parse = TvbRange.int
+
 -- Display: Hedge Delta
 ice_icefutures_mdf_impact_v1_1_51.hedge_delta.display = function(value)
   return "Hedge Delta: "..value
@@ -2110,7 +2209,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.hedge_delta.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.hedge_delta.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.hedge_delta.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.hedge_delta.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.hedge_delta, range, value, display)
@@ -2124,6 +2223,9 @@ ice_icefutures_mdf_impact_v1_1_51.hedge_delta_obsolete = {}
 -- Size: Hedge Delta Obsolete
 ice_icefutures_mdf_impact_v1_1_51.hedge_delta_obsolete.size = 2
 
+-- Parse: Hedge Delta Obsolete
+ice_icefutures_mdf_impact_v1_1_51.hedge_delta_obsolete.parse = TvbRange.int
+
 -- Display: Hedge Delta Obsolete
 ice_icefutures_mdf_impact_v1_1_51.hedge_delta_obsolete.display = function(value)
   return "Hedge Delta Obsolete: "..value
@@ -2133,7 +2235,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.hedge_delta_obsolete.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.hedge_delta_obsolete.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.hedge_delta_obsolete.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.hedge_delta_obsolete.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.hedge_delta_obsolete, range, value, display)
@@ -2147,6 +2249,9 @@ ice_icefutures_mdf_impact_v1_1_51.hedge_market_id = {}
 -- Size: Hedge Market Id
 ice_icefutures_mdf_impact_v1_1_51.hedge_market_id.size = 4
 
+-- Parse: Hedge Market Id
+ice_icefutures_mdf_impact_v1_1_51.hedge_market_id.parse = TvbRange.int
+
 -- Display: Hedge Market Id
 ice_icefutures_mdf_impact_v1_1_51.hedge_market_id.display = function(value)
   return "Hedge Market Id: "..value
@@ -2156,7 +2261,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.hedge_market_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.hedge_market_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.hedge_market_id.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.hedge_market_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.hedge_market_id, range, value, display)
@@ -2213,6 +2318,9 @@ ice_icefutures_mdf_impact_v1_1_51.hedge_price = {}
 -- Size: Hedge Price
 ice_icefutures_mdf_impact_v1_1_51.hedge_price.size = 8
 
+-- Parse: Hedge Price
+ice_icefutures_mdf_impact_v1_1_51.hedge_price.parse = TvbRange.int64
+
 -- Display: Hedge Price
 ice_icefutures_mdf_impact_v1_1_51.hedge_price.display = function(value)
   return "Hedge Price: "..value
@@ -2222,7 +2330,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.hedge_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.hedge_price.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.hedge_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.hedge_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.hedge_price, range, value, display)
@@ -2354,6 +2462,9 @@ ice_icefutures_mdf_impact_v1_1_51.hedge_strategy_code = {}
 -- Size: Hedge Strategy Code
 ice_icefutures_mdf_impact_v1_1_51.hedge_strategy_code.size = 2
 
+-- Parse: Hedge Strategy Code
+ice_icefutures_mdf_impact_v1_1_51.hedge_strategy_code.parse = TvbRange.int
+
 -- Display: Hedge Strategy Code
 ice_icefutures_mdf_impact_v1_1_51.hedge_strategy_code.display = function(value)
   return "Hedge Strategy Code: "..value
@@ -2363,7 +2474,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.hedge_strategy_code.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.hedge_strategy_code.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.hedge_strategy_code.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.hedge_strategy_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.hedge_strategy_code, range, value, display)
@@ -2377,6 +2488,9 @@ ice_icefutures_mdf_impact_v1_1_51.high = {}
 -- Size: High
 ice_icefutures_mdf_impact_v1_1_51.high.size = 8
 
+-- Parse: High
+ice_icefutures_mdf_impact_v1_1_51.high.parse = TvbRange.int64
+
 -- Display: High
 ice_icefutures_mdf_impact_v1_1_51.high.display = function(value)
   return "High: "..value
@@ -2386,7 +2500,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.high.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.high.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.high.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.high.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.high, range, value, display)
@@ -2439,6 +2553,9 @@ ice_icefutures_mdf_impact_v1_1_51.hub_id = {}
 -- Size: Hub Id
 ice_icefutures_mdf_impact_v1_1_51.hub_id.size = 4
 
+-- Parse: Hub Id
+ice_icefutures_mdf_impact_v1_1_51.hub_id.parse = TvbRange.int
+
 -- Display: Hub Id
 ice_icefutures_mdf_impact_v1_1_51.hub_id.display = function(value)
   return "Hub Id: "..value
@@ -2448,7 +2565,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.hub_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.hub_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.hub_id.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.hub_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.hub_id, range, value, display)
@@ -2501,6 +2618,9 @@ ice_icefutures_mdf_impact_v1_1_51.implied_order_count = {}
 -- Size: Implied Order Count
 ice_icefutures_mdf_impact_v1_1_51.implied_order_count.size = 2
 
+-- Parse: Implied Order Count
+ice_icefutures_mdf_impact_v1_1_51.implied_order_count.parse = TvbRange.int
+
 -- Display: Implied Order Count
 ice_icefutures_mdf_impact_v1_1_51.implied_order_count.display = function(value)
   return "Implied Order Count: "..value
@@ -2510,7 +2630,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.implied_order_count.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.implied_order_count.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.implied_order_count.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.implied_order_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.implied_order_count, range, value, display)
@@ -2524,6 +2644,9 @@ ice_icefutures_mdf_impact_v1_1_51.implied_quantity = {}
 -- Size: Implied Quantity
 ice_icefutures_mdf_impact_v1_1_51.implied_quantity.size = 4
 
+-- Parse: Implied Quantity
+ice_icefutures_mdf_impact_v1_1_51.implied_quantity.parse = TvbRange.int
+
 -- Display: Implied Quantity
 ice_icefutures_mdf_impact_v1_1_51.implied_quantity.display = function(value)
   return "Implied Quantity: "..value
@@ -2533,7 +2656,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.implied_quantity.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.implied_quantity.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.implied_quantity.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.implied_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.implied_quantity, range, value, display)
@@ -2547,6 +2670,9 @@ ice_icefutures_mdf_impact_v1_1_51.increment_premium_price = {}
 -- Size: Increment Premium Price
 ice_icefutures_mdf_impact_v1_1_51.increment_premium_price.size = 4
 
+-- Parse: Increment Premium Price
+ice_icefutures_mdf_impact_v1_1_51.increment_premium_price.parse = TvbRange.int
+
 -- Display: Increment Premium Price
 ice_icefutures_mdf_impact_v1_1_51.increment_premium_price.display = function(value)
   return "Increment Premium Price: "..value
@@ -2556,7 +2682,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.increment_premium_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.increment_premium_price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.increment_premium_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.increment_premium_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.increment_premium_price, range, value, display)
@@ -2570,6 +2696,9 @@ ice_icefutures_mdf_impact_v1_1_51.increment_price = {}
 -- Size: Increment Price
 ice_icefutures_mdf_impact_v1_1_51.increment_price.size = 4
 
+-- Parse: Increment Price
+ice_icefutures_mdf_impact_v1_1_51.increment_price.parse = TvbRange.int
+
 -- Display: Increment Price
 ice_icefutures_mdf_impact_v1_1_51.increment_price.display = function(value)
   return "Increment Price: "..value
@@ -2579,7 +2708,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.increment_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.increment_price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.increment_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.increment_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.increment_price, range, value, display)
@@ -2593,6 +2722,9 @@ ice_icefutures_mdf_impact_v1_1_51.increment_qty = {}
 -- Size: Increment Qty
 ice_icefutures_mdf_impact_v1_1_51.increment_qty.size = 4
 
+-- Parse: Increment Qty
+ice_icefutures_mdf_impact_v1_1_51.increment_qty.parse = TvbRange.int
+
 -- Display: Increment Qty
 ice_icefutures_mdf_impact_v1_1_51.increment_qty.display = function(value)
   return "Increment Qty: "..value
@@ -2602,7 +2734,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.increment_qty.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.increment_qty.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.increment_qty.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.increment_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.increment_qty, range, value, display)
@@ -2695,6 +2827,9 @@ ice_icefutures_mdf_impact_v1_1_51.ipl_tpl_down = {}
 -- Size: Ipl Tpl Down
 ice_icefutures_mdf_impact_v1_1_51.ipl_tpl_down.size = 8
 
+-- Parse: Ipl Tpl Down
+ice_icefutures_mdf_impact_v1_1_51.ipl_tpl_down.parse = TvbRange.int64
+
 -- Display: Ipl Tpl Down
 ice_icefutures_mdf_impact_v1_1_51.ipl_tpl_down.display = function(value)
   return "Ipl Tpl Down: "..value
@@ -2704,7 +2839,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.ipl_tpl_down.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.ipl_tpl_down.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.ipl_tpl_down.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.ipl_tpl_down.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.ipl_tpl_down, range, value, display)
@@ -2718,6 +2853,9 @@ ice_icefutures_mdf_impact_v1_1_51.ipl_tpl_hold_duration = {}
 -- Size: Ipl Tpl Hold Duration
 ice_icefutures_mdf_impact_v1_1_51.ipl_tpl_hold_duration.size = 4
 
+-- Parse: Ipl Tpl Hold Duration
+ice_icefutures_mdf_impact_v1_1_51.ipl_tpl_hold_duration.parse = TvbRange.int
+
 -- Display: Ipl Tpl Hold Duration
 ice_icefutures_mdf_impact_v1_1_51.ipl_tpl_hold_duration.display = function(value)
   return "Ipl Tpl Hold Duration: "..value
@@ -2727,7 +2865,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.ipl_tpl_hold_duration.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.ipl_tpl_hold_duration.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.ipl_tpl_hold_duration.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.ipl_tpl_hold_duration.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.ipl_tpl_hold_duration, range, value, display)
@@ -2827,6 +2965,9 @@ ice_icefutures_mdf_impact_v1_1_51.ipl_tpl_up = {}
 -- Size: Ipl Tpl Up
 ice_icefutures_mdf_impact_v1_1_51.ipl_tpl_up.size = 8
 
+-- Parse: Ipl Tpl Up
+ice_icefutures_mdf_impact_v1_1_51.ipl_tpl_up.parse = TvbRange.int64
+
 -- Display: Ipl Tpl Up
 ice_icefutures_mdf_impact_v1_1_51.ipl_tpl_up.display = function(value)
   return "Ipl Tpl Up: "..value
@@ -2836,7 +2977,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.ipl_tpl_up.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.ipl_tpl_up.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.ipl_tpl_up.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.ipl_tpl_up.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.ipl_tpl_up, range, value, display)
@@ -3395,6 +3536,9 @@ ice_icefutures_mdf_impact_v1_1_51.last_message_sequence_id = {}
 -- Size: Last Message Sequence Id
 ice_icefutures_mdf_impact_v1_1_51.last_message_sequence_id.size = 4
 
+-- Parse: Last Message Sequence Id
+ice_icefutures_mdf_impact_v1_1_51.last_message_sequence_id.parse = TvbRange.int
+
 -- Display: Last Message Sequence Id
 ice_icefutures_mdf_impact_v1_1_51.last_message_sequence_id.display = function(value)
   return "Last Message Sequence Id: "..value
@@ -3404,7 +3548,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.last_message_sequence_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.last_message_sequence_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.last_message_sequence_id.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.last_message_sequence_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.last_message_sequence_id, range, value, display)
@@ -3418,11 +3562,14 @@ ice_icefutures_mdf_impact_v1_1_51.last_trade_date_time = {}
 -- Size: Last Trade Date Time
 ice_icefutures_mdf_impact_v1_1_51.last_trade_date_time.size = 8
 
+-- Parse: Last Trade Date Time
+ice_icefutures_mdf_impact_v1_1_51.last_trade_date_time.parse = TvbRange.int64
+
 -- Dissect: Last Trade Date Time
 ice_icefutures_mdf_impact_v1_1_51.last_trade_date_time.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.last_trade_date_time.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.last_trade_date_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_mdf_impact_v1_1_51.fields.last_trade_date_time
@@ -3441,6 +3588,9 @@ ice_icefutures_mdf_impact_v1_1_51.last_trade_price = {}
 -- Size: Last Trade Price
 ice_icefutures_mdf_impact_v1_1_51.last_trade_price.size = 8
 
+-- Parse: Last Trade Price
+ice_icefutures_mdf_impact_v1_1_51.last_trade_price.parse = TvbRange.int64
+
 -- Display: Last Trade Price
 ice_icefutures_mdf_impact_v1_1_51.last_trade_price.display = function(value)
   return "Last Trade Price: "..value
@@ -3450,7 +3600,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.last_trade_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.last_trade_price.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.last_trade_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.last_trade_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.last_trade_price, range, value, display)
@@ -3464,6 +3614,9 @@ ice_icefutures_mdf_impact_v1_1_51.last_trade_quantity = {}
 -- Size: Last Trade Quantity
 ice_icefutures_mdf_impact_v1_1_51.last_trade_quantity.size = 4
 
+-- Parse: Last Trade Quantity
+ice_icefutures_mdf_impact_v1_1_51.last_trade_quantity.parse = TvbRange.int
+
 -- Display: Last Trade Quantity
 ice_icefutures_mdf_impact_v1_1_51.last_trade_quantity.display = function(value)
   return "Last Trade Quantity: "..value
@@ -3473,7 +3626,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.last_trade_quantity.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.last_trade_quantity.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.last_trade_quantity.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.last_trade_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.last_trade_quantity, range, value, display)
@@ -3487,6 +3640,9 @@ ice_icefutures_mdf_impact_v1_1_51.leg_body_length = {}
 -- Size: Leg Body Length
 ice_icefutures_mdf_impact_v1_1_51.leg_body_length.size = 1
 
+-- Parse: Leg Body Length
+ice_icefutures_mdf_impact_v1_1_51.leg_body_length.parse = TvbRange.int
+
 -- Display: Leg Body Length
 ice_icefutures_mdf_impact_v1_1_51.leg_body_length.display = function(value)
   return "Leg Body Length: "..value
@@ -3496,7 +3652,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.leg_body_length.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.leg_body_length.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.leg_body_length.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.leg_body_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.leg_body_length, range, value, display)
@@ -3553,6 +3709,9 @@ ice_icefutures_mdf_impact_v1_1_51.leg_market_id = {}
 -- Size: Leg Market Id
 ice_icefutures_mdf_impact_v1_1_51.leg_market_id.size = 4
 
+-- Parse: Leg Market Id
+ice_icefutures_mdf_impact_v1_1_51.leg_market_id.parse = TvbRange.int
+
 -- Display: Leg Market Id
 ice_icefutures_mdf_impact_v1_1_51.leg_market_id.display = function(value)
   return "Leg Market Id: "..value
@@ -3562,7 +3721,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.leg_market_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.leg_market_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.leg_market_id.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.leg_market_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.leg_market_id, range, value, display)
@@ -3576,6 +3735,9 @@ ice_icefutures_mdf_impact_v1_1_51.leg_ratio_obsolete = {}
 -- Size: Leg Ratio Obsolete
 ice_icefutures_mdf_impact_v1_1_51.leg_ratio_obsolete.size = 2
 
+-- Parse: Leg Ratio Obsolete
+ice_icefutures_mdf_impact_v1_1_51.leg_ratio_obsolete.parse = TvbRange.int
+
 -- Display: Leg Ratio Obsolete
 ice_icefutures_mdf_impact_v1_1_51.leg_ratio_obsolete.display = function(value)
   return "Leg Ratio Obsolete: "..value
@@ -3585,7 +3747,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.leg_ratio_obsolete.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.leg_ratio_obsolete.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.leg_ratio_obsolete.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.leg_ratio_obsolete.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.leg_ratio_obsolete, range, value, display)
@@ -3599,6 +3761,9 @@ ice_icefutures_mdf_impact_v1_1_51.leg_ratio_price_denominator = {}
 -- Size: Leg Ratio Price Denominator
 ice_icefutures_mdf_impact_v1_1_51.leg_ratio_price_denominator.size = 4
 
+-- Parse: Leg Ratio Price Denominator
+ice_icefutures_mdf_impact_v1_1_51.leg_ratio_price_denominator.parse = TvbRange.int
+
 -- Display: Leg Ratio Price Denominator
 ice_icefutures_mdf_impact_v1_1_51.leg_ratio_price_denominator.display = function(value)
   return "Leg Ratio Price Denominator: "..value
@@ -3608,7 +3773,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.leg_ratio_price_denominator.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.leg_ratio_price_denominator.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.leg_ratio_price_denominator.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.leg_ratio_price_denominator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.leg_ratio_price_denominator, range, value, display)
@@ -3622,6 +3787,9 @@ ice_icefutures_mdf_impact_v1_1_51.leg_ratio_price_numerator = {}
 -- Size: Leg Ratio Price Numerator
 ice_icefutures_mdf_impact_v1_1_51.leg_ratio_price_numerator.size = 4
 
+-- Parse: Leg Ratio Price Numerator
+ice_icefutures_mdf_impact_v1_1_51.leg_ratio_price_numerator.parse = TvbRange.int
+
 -- Display: Leg Ratio Price Numerator
 ice_icefutures_mdf_impact_v1_1_51.leg_ratio_price_numerator.display = function(value)
   return "Leg Ratio Price Numerator: "..value
@@ -3631,7 +3799,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.leg_ratio_price_numerator.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.leg_ratio_price_numerator.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.leg_ratio_price_numerator.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.leg_ratio_price_numerator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.leg_ratio_price_numerator, range, value, display)
@@ -3645,6 +3813,9 @@ ice_icefutures_mdf_impact_v1_1_51.leg_ratio_qty_denominator = {}
 -- Size: Leg Ratio Qty Denominator
 ice_icefutures_mdf_impact_v1_1_51.leg_ratio_qty_denominator.size = 4
 
+-- Parse: Leg Ratio Qty Denominator
+ice_icefutures_mdf_impact_v1_1_51.leg_ratio_qty_denominator.parse = TvbRange.int
+
 -- Display: Leg Ratio Qty Denominator
 ice_icefutures_mdf_impact_v1_1_51.leg_ratio_qty_denominator.display = function(value)
   return "Leg Ratio Qty Denominator: "..value
@@ -3654,7 +3825,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.leg_ratio_qty_denominator.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.leg_ratio_qty_denominator.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.leg_ratio_qty_denominator.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.leg_ratio_qty_denominator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.leg_ratio_qty_denominator, range, value, display)
@@ -3668,6 +3839,9 @@ ice_icefutures_mdf_impact_v1_1_51.leg_ratio_qty_numerator = {}
 -- Size: Leg Ratio Qty Numerator
 ice_icefutures_mdf_impact_v1_1_51.leg_ratio_qty_numerator.size = 4
 
+-- Parse: Leg Ratio Qty Numerator
+ice_icefutures_mdf_impact_v1_1_51.leg_ratio_qty_numerator.parse = TvbRange.int
+
 -- Display: Leg Ratio Qty Numerator
 ice_icefutures_mdf_impact_v1_1_51.leg_ratio_qty_numerator.display = function(value)
   return "Leg Ratio Qty Numerator: "..value
@@ -3677,7 +3851,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.leg_ratio_qty_numerator.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.leg_ratio_qty_numerator.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.leg_ratio_qty_numerator.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.leg_ratio_qty_numerator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.leg_ratio_qty_numerator, range, value, display)
@@ -3737,6 +3911,9 @@ ice_icefutures_mdf_impact_v1_1_51.leg_strategy_code = {}
 -- Size: Leg Strategy Code
 ice_icefutures_mdf_impact_v1_1_51.leg_strategy_code.size = 2
 
+-- Parse: Leg Strategy Code
+ice_icefutures_mdf_impact_v1_1_51.leg_strategy_code.parse = TvbRange.int
+
 -- Display: Leg Strategy Code
 ice_icefutures_mdf_impact_v1_1_51.leg_strategy_code.display = function(value)
   return "Leg Strategy Code: "..value
@@ -3746,7 +3923,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.leg_strategy_code.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.leg_strategy_code.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.leg_strategy_code.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.leg_strategy_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.leg_strategy_code, range, value, display)
@@ -3760,6 +3937,9 @@ ice_icefutures_mdf_impact_v1_1_51.leg_underlying_market_id = {}
 -- Size: Leg Underlying Market Id
 ice_icefutures_mdf_impact_v1_1_51.leg_underlying_market_id.size = 4
 
+-- Parse: Leg Underlying Market Id
+ice_icefutures_mdf_impact_v1_1_51.leg_underlying_market_id.parse = TvbRange.int
+
 -- Display: Leg Underlying Market Id
 ice_icefutures_mdf_impact_v1_1_51.leg_underlying_market_id.display = function(value)
   return "Leg Underlying Market Id: "..value
@@ -3769,7 +3949,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.leg_underlying_market_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.leg_underlying_market_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.leg_underlying_market_id.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.leg_underlying_market_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.leg_underlying_market_id, range, value, display)
@@ -3783,6 +3963,9 @@ ice_icefutures_mdf_impact_v1_1_51.length = {}
 -- Size: Length
 ice_icefutures_mdf_impact_v1_1_51.length.size = 2
 
+-- Parse: Length
+ice_icefutures_mdf_impact_v1_1_51.length.parse = TvbRange.uint
+
 -- Display: Length
 ice_icefutures_mdf_impact_v1_1_51.length.display = function(value)
   return "Length: "..value
@@ -3792,7 +3975,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.length.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_mdf_impact_v1_1_51.length.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.length, range, value, display)
@@ -3806,6 +3989,9 @@ ice_icefutures_mdf_impact_v1_1_51.lot_size = {}
 -- Size: Lot Size
 ice_icefutures_mdf_impact_v1_1_51.lot_size.size = 4
 
+-- Parse: Lot Size
+ice_icefutures_mdf_impact_v1_1_51.lot_size.parse = TvbRange.int
+
 -- Display: Lot Size
 ice_icefutures_mdf_impact_v1_1_51.lot_size.display = function(value)
   return "Lot Size: "..value
@@ -3815,7 +4001,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.lot_size.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.lot_size.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.lot_size.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.lot_size, range, value, display)
@@ -3829,6 +4015,9 @@ ice_icefutures_mdf_impact_v1_1_51.low = {}
 -- Size: Low
 ice_icefutures_mdf_impact_v1_1_51.low.size = 8
 
+-- Parse: Low
+ice_icefutures_mdf_impact_v1_1_51.low.parse = TvbRange.int64
+
 -- Display: Low
 ice_icefutures_mdf_impact_v1_1_51.low.display = function(value)
   return "Low: "..value
@@ -3838,7 +4027,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.low.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.low.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.low.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.low.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.low, range, value, display)
@@ -3891,6 +4080,9 @@ ice_icefutures_mdf_impact_v1_1_51.market_id = {}
 -- Size: Market Id
 ice_icefutures_mdf_impact_v1_1_51.market_id.size = 4
 
+-- Parse: Market Id
+ice_icefutures_mdf_impact_v1_1_51.market_id.parse = TvbRange.int
+
 -- Display: Market Id
 ice_icefutures_mdf_impact_v1_1_51.market_id.display = function(value)
   return "Market Id: "..value
@@ -3900,7 +4092,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.market_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.market_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.market_id.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.market_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.market_id, range, value, display)
@@ -3914,6 +4106,9 @@ ice_icefutures_mdf_impact_v1_1_51.market_type = {}
 -- Size: Market Type
 ice_icefutures_mdf_impact_v1_1_51.market_type.size = 2
 
+-- Parse: Market Type
+ice_icefutures_mdf_impact_v1_1_51.market_type.parse = TvbRange.int
+
 -- Display: Market Type
 ice_icefutures_mdf_impact_v1_1_51.market_type.display = function(value)
   return "Market Type: "..value
@@ -3923,7 +4118,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.market_type.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.market_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.market_type.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.market_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.market_type, range, value, display)
@@ -3936,6 +4131,9 @@ ice_icefutures_mdf_impact_v1_1_51.market_type_id = {}
 
 -- Size: Market Type Id
 ice_icefutures_mdf_impact_v1_1_51.market_type_id.size = 2
+
+-- Parse: Market Type Id
+ice_icefutures_mdf_impact_v1_1_51.market_type_id.parse = TvbRange.int
 
 -- Display: Market Type Id
 ice_icefutures_mdf_impact_v1_1_51.market_type_id.labels = {
@@ -4089,7 +4287,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.market_type_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.market_type_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.market_type_id.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.market_type_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.market_type_id, range, value, display)
@@ -4103,6 +4301,9 @@ ice_icefutures_mdf_impact_v1_1_51.maturity_day = {}
 -- Size: Maturity Day
 ice_icefutures_mdf_impact_v1_1_51.maturity_day.size = 2
 
+-- Parse: Maturity Day
+ice_icefutures_mdf_impact_v1_1_51.maturity_day.parse = TvbRange.int
+
 -- Display: Maturity Day
 ice_icefutures_mdf_impact_v1_1_51.maturity_day.display = function(value)
   return "Maturity Day: "..value
@@ -4112,7 +4313,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.maturity_day.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.maturity_day.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.maturity_day.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.maturity_day.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.maturity_day, range, value, display)
@@ -4126,6 +4327,9 @@ ice_icefutures_mdf_impact_v1_1_51.maturity_month = {}
 -- Size: Maturity Month
 ice_icefutures_mdf_impact_v1_1_51.maturity_month.size = 2
 
+-- Parse: Maturity Month
+ice_icefutures_mdf_impact_v1_1_51.maturity_month.parse = TvbRange.int
+
 -- Display: Maturity Month
 ice_icefutures_mdf_impact_v1_1_51.maturity_month.display = function(value)
   return "Maturity Month: "..value
@@ -4135,7 +4339,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.maturity_month.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.maturity_month.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.maturity_month.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.maturity_month.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.maturity_month, range, value, display)
@@ -4149,6 +4353,9 @@ ice_icefutures_mdf_impact_v1_1_51.maturity_year = {}
 -- Size: Maturity Year
 ice_icefutures_mdf_impact_v1_1_51.maturity_year.size = 2
 
+-- Parse: Maturity Year
+ice_icefutures_mdf_impact_v1_1_51.maturity_year.parse = TvbRange.int
+
 -- Display: Maturity Year
 ice_icefutures_mdf_impact_v1_1_51.maturity_year.display = function(value)
   return "Maturity Year: "..value
@@ -4158,7 +4365,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.maturity_year.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.maturity_year.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.maturity_year.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.maturity_year.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.maturity_year, range, value, display)
@@ -4172,6 +4379,9 @@ ice_icefutures_mdf_impact_v1_1_51.max_options_price = {}
 -- Size: Max Options Price
 ice_icefutures_mdf_impact_v1_1_51.max_options_price.size = 8
 
+-- Parse: Max Options Price
+ice_icefutures_mdf_impact_v1_1_51.max_options_price.parse = TvbRange.int64
+
 -- Display: Max Options Price
 ice_icefutures_mdf_impact_v1_1_51.max_options_price.display = function(value)
   return "Max Options Price: "..value
@@ -4181,7 +4391,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.max_options_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.max_options_price.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.max_options_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.max_options_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.max_options_price, range, value, display)
@@ -4195,6 +4405,9 @@ ice_icefutures_mdf_impact_v1_1_51.max_price = {}
 -- Size: Max Price
 ice_icefutures_mdf_impact_v1_1_51.max_price.size = 8
 
+-- Parse: Max Price
+ice_icefutures_mdf_impact_v1_1_51.max_price.parse = TvbRange.int64
+
 -- Display: Max Price
 ice_icefutures_mdf_impact_v1_1_51.max_price.display = function(value)
   return "Max Price: "..value
@@ -4204,7 +4417,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.max_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.max_price.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.max_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.max_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.max_price, range, value, display)
@@ -4218,11 +4431,14 @@ ice_icefutures_mdf_impact_v1_1_51.message_date_time = {}
 -- Size: Message Date Time
 ice_icefutures_mdf_impact_v1_1_51.message_date_time.size = 8
 
+-- Parse: Message Date Time
+ice_icefutures_mdf_impact_v1_1_51.message_date_time.parse = TvbRange.int64
+
 -- Dissect: Message Date Time
 ice_icefutures_mdf_impact_v1_1_51.message_date_time.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.message_date_time.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.message_date_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_mdf_impact_v1_1_51.fields.message_date_time
@@ -4241,11 +4457,14 @@ ice_icefutures_mdf_impact_v1_1_51.message_timestamp = {}
 -- Size: Message Timestamp
 ice_icefutures_mdf_impact_v1_1_51.message_timestamp.size = 8
 
+-- Parse: Message Timestamp
+ice_icefutures_mdf_impact_v1_1_51.message_timestamp.parse = TvbRange.int64
+
 -- Dissect: Message Timestamp
 ice_icefutures_mdf_impact_v1_1_51.message_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.message_timestamp.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.message_timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_mdf_impact_v1_1_51.fields.message_timestamp
@@ -4263,6 +4482,9 @@ ice_icefutures_mdf_impact_v1_1_51.message_type = {}
 
 -- Size: Message Type
 ice_icefutures_mdf_impact_v1_1_51.message_type.size = 1
+
+-- Parse: Message Type
+ice_icefutures_mdf_impact_v1_1_51.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 ice_icefutures_mdf_impact_v1_1_51.message_type.labels = {
@@ -4314,7 +4536,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.message_type.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = ice_icefutures_mdf_impact_v1_1_51.message_type.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.message_type, range, value, display)
@@ -4410,6 +4632,9 @@ ice_icefutures_mdf_impact_v1_1_51.min_options_price = {}
 -- Size: Min Options Price
 ice_icefutures_mdf_impact_v1_1_51.min_options_price.size = 8
 
+-- Parse: Min Options Price
+ice_icefutures_mdf_impact_v1_1_51.min_options_price.parse = TvbRange.int64
+
 -- Display: Min Options Price
 ice_icefutures_mdf_impact_v1_1_51.min_options_price.display = function(value)
   return "Min Options Price: "..value
@@ -4419,7 +4644,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.min_options_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.min_options_price.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.min_options_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.min_options_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.min_options_price, range, value, display)
@@ -4433,6 +4658,9 @@ ice_icefutures_mdf_impact_v1_1_51.min_price = {}
 -- Size: Min Price
 ice_icefutures_mdf_impact_v1_1_51.min_price.size = 8
 
+-- Parse: Min Price
+ice_icefutures_mdf_impact_v1_1_51.min_price.parse = TvbRange.int64
+
 -- Display: Min Price
 ice_icefutures_mdf_impact_v1_1_51.min_price.display = function(value)
   return "Min Price: "..value
@@ -4442,7 +4670,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.min_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.min_price.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.min_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.min_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.min_price, range, value, display)
@@ -4456,6 +4684,9 @@ ice_icefutures_mdf_impact_v1_1_51.min_qty = {}
 -- Size: Min Qty
 ice_icefutures_mdf_impact_v1_1_51.min_qty.size = 4
 
+-- Parse: Min Qty
+ice_icefutures_mdf_impact_v1_1_51.min_qty.parse = TvbRange.int
+
 -- Display: Min Qty
 ice_icefutures_mdf_impact_v1_1_51.min_qty.display = function(value)
   return "Min Qty: "..value
@@ -4465,7 +4696,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.min_qty.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.min_qty.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.min_qty.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.min_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.min_qty, range, value, display)
@@ -4479,11 +4710,14 @@ ice_icefutures_mdf_impact_v1_1_51.modification_timestamp = {}
 -- Size: Modification Timestamp
 ice_icefutures_mdf_impact_v1_1_51.modification_timestamp.size = 8
 
+-- Parse: Modification Timestamp
+ice_icefutures_mdf_impact_v1_1_51.modification_timestamp.parse = TvbRange.int64
+
 -- Dissect: Modification Timestamp
 ice_icefutures_mdf_impact_v1_1_51.modification_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.modification_timestamp.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.modification_timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_mdf_impact_v1_1_51.fields.modification_timestamp
@@ -4502,11 +4736,14 @@ ice_icefutures_mdf_impact_v1_1_51.notification_date_time = {}
 -- Size: Notification Date Time
 ice_icefutures_mdf_impact_v1_1_51.notification_date_time.size = 8
 
+-- Parse: Notification Date Time
+ice_icefutures_mdf_impact_v1_1_51.notification_date_time.parse = TvbRange.int64
+
 -- Dissect: Notification Date Time
 ice_icefutures_mdf_impact_v1_1_51.notification_date_time.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.notification_date_time.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.notification_date_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_mdf_impact_v1_1_51.fields.notification_date_time
@@ -4561,6 +4798,9 @@ ice_icefutures_mdf_impact_v1_1_51.num_decimals_price = {}
 -- Size: Num Decimals Price
 ice_icefutures_mdf_impact_v1_1_51.num_decimals_price.size = 1
 
+-- Parse: Num Decimals Price
+ice_icefutures_mdf_impact_v1_1_51.num_decimals_price.parse = TvbRange.int
+
 -- Display: Num Decimals Price
 ice_icefutures_mdf_impact_v1_1_51.num_decimals_price.display = function(value)
   return "Num Decimals Price: "..value
@@ -4570,7 +4810,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.num_decimals_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.num_decimals_price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.num_decimals_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.num_decimals_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.num_decimals_price, range, value, display)
@@ -4584,6 +4824,9 @@ ice_icefutures_mdf_impact_v1_1_51.num_decimals_price_in_gram = {}
 -- Size: Num Decimals Price In Gram
 ice_icefutures_mdf_impact_v1_1_51.num_decimals_price_in_gram.size = 1
 
+-- Parse: Num Decimals Price In Gram
+ice_icefutures_mdf_impact_v1_1_51.num_decimals_price_in_gram.parse = TvbRange.int
+
 -- Display: Num Decimals Price In Gram
 ice_icefutures_mdf_impact_v1_1_51.num_decimals_price_in_gram.display = function(value)
   return "Num Decimals Price In Gram: "..value
@@ -4593,7 +4836,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.num_decimals_price_in_gram.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.num_decimals_price_in_gram.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.num_decimals_price_in_gram.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.num_decimals_price_in_gram.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.num_decimals_price_in_gram, range, value, display)
@@ -4607,6 +4850,9 @@ ice_icefutures_mdf_impact_v1_1_51.num_decimals_quantity = {}
 -- Size: Num Decimals Quantity
 ice_icefutures_mdf_impact_v1_1_51.num_decimals_quantity.size = 1
 
+-- Parse: Num Decimals Quantity
+ice_icefutures_mdf_impact_v1_1_51.num_decimals_quantity.parse = TvbRange.int
+
 -- Display: Num Decimals Quantity
 ice_icefutures_mdf_impact_v1_1_51.num_decimals_quantity.display = function(value)
   return "Num Decimals Quantity: "..value
@@ -4616,7 +4862,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.num_decimals_quantity.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.num_decimals_quantity.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.num_decimals_quantity.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.num_decimals_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.num_decimals_quantity, range, value, display)
@@ -4666,6 +4912,9 @@ ice_icefutures_mdf_impact_v1_1_51.num_of_book_entries = {}
 -- Size: Num Of Book Entries
 ice_icefutures_mdf_impact_v1_1_51.num_of_book_entries.size = 4
 
+-- Parse: Num Of Book Entries
+ice_icefutures_mdf_impact_v1_1_51.num_of_book_entries.parse = TvbRange.int
+
 -- Display: Num Of Book Entries
 ice_icefutures_mdf_impact_v1_1_51.num_of_book_entries.display = function(value)
   return "Num Of Book Entries: "..value
@@ -4675,7 +4924,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.num_of_book_entries.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.num_of_book_entries.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.num_of_book_entries.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.num_of_book_entries.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.num_of_book_entries, range, value, display)
@@ -4689,6 +4938,9 @@ ice_icefutures_mdf_impact_v1_1_51.num_of_cycles = {}
 -- Size: Num Of Cycles
 ice_icefutures_mdf_impact_v1_1_51.num_of_cycles.size = 4
 
+-- Parse: Num Of Cycles
+ice_icefutures_mdf_impact_v1_1_51.num_of_cycles.parse = TvbRange.int
+
 -- Display: Num Of Cycles
 ice_icefutures_mdf_impact_v1_1_51.num_of_cycles.display = function(value)
   return "Num Of Cycles: "..value
@@ -4698,7 +4950,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.num_of_cycles.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.num_of_cycles.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.num_of_cycles.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.num_of_cycles.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.num_of_cycles, range, value, display)
@@ -4712,6 +4964,9 @@ ice_icefutures_mdf_impact_v1_1_51.number_of_extra_leg_definitions = {}
 -- Size: Number Of Extra Leg Definitions
 ice_icefutures_mdf_impact_v1_1_51.number_of_extra_leg_definitions.size = 1
 
+-- Parse: Number Of Extra Leg Definitions
+ice_icefutures_mdf_impact_v1_1_51.number_of_extra_leg_definitions.parse = TvbRange.int
+
 -- Display: Number Of Extra Leg Definitions
 ice_icefutures_mdf_impact_v1_1_51.number_of_extra_leg_definitions.display = function(value)
   return "Number Of Extra Leg Definitions: "..value
@@ -4721,7 +4976,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.number_of_extra_leg_definitions.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.number_of_extra_leg_definitions.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.number_of_extra_leg_definitions.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.number_of_extra_leg_definitions.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.number_of_extra_leg_definitions, range, value, display)
@@ -4735,6 +4990,9 @@ ice_icefutures_mdf_impact_v1_1_51.number_of_extra_strategy_leg_definitions = {}
 -- Size: Number Of Extra Strategy Leg Definitions
 ice_icefutures_mdf_impact_v1_1_51.number_of_extra_strategy_leg_definitions.size = 1
 
+-- Parse: Number Of Extra Strategy Leg Definitions
+ice_icefutures_mdf_impact_v1_1_51.number_of_extra_strategy_leg_definitions.parse = TvbRange.int
+
 -- Display: Number Of Extra Strategy Leg Definitions
 ice_icefutures_mdf_impact_v1_1_51.number_of_extra_strategy_leg_definitions.display = function(value)
   return "Number Of Extra Strategy Leg Definitions: "..value
@@ -4744,7 +5002,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.number_of_extra_strategy_leg_definitions.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.number_of_extra_strategy_leg_definitions.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.number_of_extra_strategy_leg_definitions.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.number_of_extra_strategy_leg_definitions.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.number_of_extra_strategy_leg_definitions, range, value, display)
@@ -4758,6 +5016,9 @@ ice_icefutures_mdf_impact_v1_1_51.number_of_hedge_definitions = {}
 -- Size: Number Of Hedge Definitions
 ice_icefutures_mdf_impact_v1_1_51.number_of_hedge_definitions.size = 1
 
+-- Parse: Number Of Hedge Definitions
+ice_icefutures_mdf_impact_v1_1_51.number_of_hedge_definitions.parse = TvbRange.int
+
 -- Display: Number Of Hedge Definitions
 ice_icefutures_mdf_impact_v1_1_51.number_of_hedge_definitions.display = function(value)
   return "Number Of Hedge Definitions: "..value
@@ -4767,7 +5028,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.number_of_hedge_definitions.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.number_of_hedge_definitions.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.number_of_hedge_definitions.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.number_of_hedge_definitions.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.number_of_hedge_definitions, range, value, display)
@@ -4781,6 +5042,9 @@ ice_icefutures_mdf_impact_v1_1_51.number_of_leg_definitions = {}
 -- Size: Number Of Leg Definitions
 ice_icefutures_mdf_impact_v1_1_51.number_of_leg_definitions.size = 1
 
+-- Parse: Number Of Leg Definitions
+ice_icefutures_mdf_impact_v1_1_51.number_of_leg_definitions.parse = TvbRange.int
+
 -- Display: Number Of Leg Definitions
 ice_icefutures_mdf_impact_v1_1_51.number_of_leg_definitions.display = function(value)
   return "Number Of Leg Definitions: "..value
@@ -4790,7 +5054,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.number_of_leg_definitions.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.number_of_leg_definitions.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.number_of_leg_definitions.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.number_of_leg_definitions.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.number_of_leg_definitions, range, value, display)
@@ -4804,6 +5068,9 @@ ice_icefutures_mdf_impact_v1_1_51.number_of_msgs = {}
 -- Size: Number Of Msgs
 ice_icefutures_mdf_impact_v1_1_51.number_of_msgs.size = 2
 
+-- Parse: Number Of Msgs
+ice_icefutures_mdf_impact_v1_1_51.number_of_msgs.parse = TvbRange.uint
+
 -- Display: Number Of Msgs
 ice_icefutures_mdf_impact_v1_1_51.number_of_msgs.display = function(value)
   return "Number Of Msgs: "..value
@@ -4813,7 +5080,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.number_of_msgs.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.number_of_msgs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_mdf_impact_v1_1_51.number_of_msgs.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.number_of_msgs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.number_of_msgs, range, value, display)
@@ -4827,6 +5094,9 @@ ice_icefutures_mdf_impact_v1_1_51.number_of_special_fields = {}
 -- Size: Number Of Special Fields
 ice_icefutures_mdf_impact_v1_1_51.number_of_special_fields.size = 1
 
+-- Parse: Number Of Special Fields
+ice_icefutures_mdf_impact_v1_1_51.number_of_special_fields.parse = TvbRange.int
+
 -- Display: Number Of Special Fields
 ice_icefutures_mdf_impact_v1_1_51.number_of_special_fields.display = function(value)
   return "Number Of Special Fields: "..value
@@ -4836,7 +5106,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.number_of_special_fields.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.number_of_special_fields.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.number_of_special_fields.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.number_of_special_fields.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.number_of_special_fields, range, value, display)
@@ -4850,6 +5120,9 @@ ice_icefutures_mdf_impact_v1_1_51.number_of_strategy_leg_definitions = {}
 -- Size: Number Of Strategy Leg Definitions
 ice_icefutures_mdf_impact_v1_1_51.number_of_strategy_leg_definitions.size = 1
 
+-- Parse: Number Of Strategy Leg Definitions
+ice_icefutures_mdf_impact_v1_1_51.number_of_strategy_leg_definitions.parse = TvbRange.int
+
 -- Display: Number Of Strategy Leg Definitions
 ice_icefutures_mdf_impact_v1_1_51.number_of_strategy_leg_definitions.display = function(value)
   return "Number Of Strategy Leg Definitions: "..value
@@ -4859,7 +5132,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.number_of_strategy_leg_definitions.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.number_of_strategy_leg_definitions.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.number_of_strategy_leg_definitions.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.number_of_strategy_leg_definitions.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.number_of_strategy_leg_definitions, range, value, display)
@@ -4873,6 +5146,9 @@ ice_icefutures_mdf_impact_v1_1_51.off_exchange_increment_option_price = {}
 -- Size: Off Exchange Increment Option Price
 ice_icefutures_mdf_impact_v1_1_51.off_exchange_increment_option_price.size = 4
 
+-- Parse: Off Exchange Increment Option Price
+ice_icefutures_mdf_impact_v1_1_51.off_exchange_increment_option_price.parse = TvbRange.int
+
 -- Display: Off Exchange Increment Option Price
 ice_icefutures_mdf_impact_v1_1_51.off_exchange_increment_option_price.display = function(value)
   return "Off Exchange Increment Option Price: "..value
@@ -4882,7 +5158,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.off_exchange_increment_option_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.off_exchange_increment_option_price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.off_exchange_increment_option_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.off_exchange_increment_option_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.off_exchange_increment_option_price, range, value, display)
@@ -4896,6 +5172,9 @@ ice_icefutures_mdf_impact_v1_1_51.off_exchange_increment_price = {}
 -- Size: Off Exchange Increment Price
 ice_icefutures_mdf_impact_v1_1_51.off_exchange_increment_price.size = 4
 
+-- Parse: Off Exchange Increment Price
+ice_icefutures_mdf_impact_v1_1_51.off_exchange_increment_price.parse = TvbRange.int
+
 -- Display: Off Exchange Increment Price
 ice_icefutures_mdf_impact_v1_1_51.off_exchange_increment_price.display = function(value)
   return "Off Exchange Increment Price: "..value
@@ -4905,7 +5184,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.off_exchange_increment_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.off_exchange_increment_price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.off_exchange_increment_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.off_exchange_increment_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.off_exchange_increment_price, range, value, display)
@@ -4919,6 +5198,9 @@ ice_icefutures_mdf_impact_v1_1_51.off_exchange_increment_qty = {}
 -- Size: Off Exchange Increment Qty
 ice_icefutures_mdf_impact_v1_1_51.off_exchange_increment_qty.size = 4
 
+-- Parse: Off Exchange Increment Qty
+ice_icefutures_mdf_impact_v1_1_51.off_exchange_increment_qty.parse = TvbRange.int
+
 -- Display: Off Exchange Increment Qty
 ice_icefutures_mdf_impact_v1_1_51.off_exchange_increment_qty.display = function(value)
   return "Off Exchange Increment Qty: "..value
@@ -4928,7 +5210,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.off_exchange_increment_qty.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.off_exchange_increment_qty.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.off_exchange_increment_qty.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.off_exchange_increment_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.off_exchange_increment_qty, range, value, display)
@@ -5049,6 +5331,9 @@ ice_icefutures_mdf_impact_v1_1_51.old_num_of_cycles = {}
 -- Size: Old Num Of Cycles
 ice_icefutures_mdf_impact_v1_1_51.old_num_of_cycles.size = 2
 
+-- Parse: Old Num Of Cycles
+ice_icefutures_mdf_impact_v1_1_51.old_num_of_cycles.parse = TvbRange.int
+
 -- Display: Old Num Of Cycles
 ice_icefutures_mdf_impact_v1_1_51.old_num_of_cycles.display = function(value)
   return "Old Num Of Cycles: "..value
@@ -5058,7 +5343,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.old_num_of_cycles.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.old_num_of_cycles.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.old_num_of_cycles.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.old_num_of_cycles.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.old_num_of_cycles, range, value, display)
@@ -5108,6 +5393,9 @@ ice_icefutures_mdf_impact_v1_1_51.old_strip_id = {}
 -- Size: Old Strip Id
 ice_icefutures_mdf_impact_v1_1_51.old_strip_id.size = 2
 
+-- Parse: Old Strip Id
+ice_icefutures_mdf_impact_v1_1_51.old_strip_id.parse = TvbRange.int
+
 -- Display: Old Strip Id
 ice_icefutures_mdf_impact_v1_1_51.old_strip_id.display = function(value)
   return "Old Strip Id: "..value
@@ -5117,7 +5405,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.old_strip_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.old_strip_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.old_strip_id.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.old_strip_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.old_strip_id, range, value, display)
@@ -5131,6 +5419,9 @@ ice_icefutures_mdf_impact_v1_1_51.open_interest = {}
 -- Size: Open Interest
 ice_icefutures_mdf_impact_v1_1_51.open_interest.size = 4
 
+-- Parse: Open Interest
+ice_icefutures_mdf_impact_v1_1_51.open_interest.parse = TvbRange.int
+
 -- Display: Open Interest
 ice_icefutures_mdf_impact_v1_1_51.open_interest.display = function(value)
   return "Open Interest: "..value
@@ -5140,7 +5431,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.open_interest.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.open_interest.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.open_interest.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.open_interest.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.open_interest, range, value, display)
@@ -5154,6 +5445,9 @@ ice_icefutures_mdf_impact_v1_1_51.open_interest_change = {}
 -- Size: Open Interest Change
 ice_icefutures_mdf_impact_v1_1_51.open_interest_change.size = 4
 
+-- Parse: Open Interest Change
+ice_icefutures_mdf_impact_v1_1_51.open_interest_change.parse = TvbRange.int
+
 -- Display: Open Interest Change
 ice_icefutures_mdf_impact_v1_1_51.open_interest_change.display = function(value)
   return "Open Interest Change: "..value
@@ -5163,7 +5457,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.open_interest_change.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.open_interest_change.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.open_interest_change.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.open_interest_change.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.open_interest_change, range, value, display)
@@ -5177,6 +5471,9 @@ ice_icefutures_mdf_impact_v1_1_51.open_interest_date = {}
 -- Size: Open Interest Date
 ice_icefutures_mdf_impact_v1_1_51.open_interest_date.size = 10
 
+-- Parse: Open Interest Date
+ice_icefutures_mdf_impact_v1_1_51.open_interest_date.parse = TvbRange.string
+
 -- Display: Open Interest Date
 ice_icefutures_mdf_impact_v1_1_51.open_interest_date.display = function(value)
   return "Open Interest Date: "..value
@@ -5186,7 +5483,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.open_interest_date.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.open_interest_date.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = ice_icefutures_mdf_impact_v1_1_51.open_interest_date.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.open_interest_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.open_interest_date, range, value, display)
@@ -5200,6 +5497,9 @@ ice_icefutures_mdf_impact_v1_1_51.open_price = {}
 -- Size: Open Price
 ice_icefutures_mdf_impact_v1_1_51.open_price.size = 8
 
+-- Parse: Open Price
+ice_icefutures_mdf_impact_v1_1_51.open_price.parse = TvbRange.int64
+
 -- Display: Open Price
 ice_icefutures_mdf_impact_v1_1_51.open_price.display = function(value)
   return "Open Price: "..value
@@ -5209,7 +5509,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.open_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.open_price.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.open_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.open_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.open_price, range, value, display)
@@ -5223,6 +5523,9 @@ ice_icefutures_mdf_impact_v1_1_51.opening_price = {}
 -- Size: Opening Price
 ice_icefutures_mdf_impact_v1_1_51.opening_price.size = 8
 
+-- Parse: Opening Price
+ice_icefutures_mdf_impact_v1_1_51.opening_price.parse = TvbRange.int64
+
 -- Display: Opening Price
 ice_icefutures_mdf_impact_v1_1_51.opening_price.display = function(value)
   return "Opening Price: "..value
@@ -5232,7 +5535,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.opening_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.opening_price.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.opening_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.opening_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.opening_price, range, value, display)
@@ -5289,6 +5592,9 @@ ice_icefutures_mdf_impact_v1_1_51.options_expiration_day = {}
 -- Size: Options Expiration Day
 ice_icefutures_mdf_impact_v1_1_51.options_expiration_day.size = 2
 
+-- Parse: Options Expiration Day
+ice_icefutures_mdf_impact_v1_1_51.options_expiration_day.parse = TvbRange.int
+
 -- Display: Options Expiration Day
 ice_icefutures_mdf_impact_v1_1_51.options_expiration_day.display = function(value)
   return "Options Expiration Day: "..value
@@ -5298,7 +5604,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.options_expiration_day.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.options_expiration_day.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.options_expiration_day.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.options_expiration_day.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.options_expiration_day, range, value, display)
@@ -5312,6 +5618,9 @@ ice_icefutures_mdf_impact_v1_1_51.options_expiration_month = {}
 -- Size: Options Expiration Month
 ice_icefutures_mdf_impact_v1_1_51.options_expiration_month.size = 2
 
+-- Parse: Options Expiration Month
+ice_icefutures_mdf_impact_v1_1_51.options_expiration_month.parse = TvbRange.int
+
 -- Display: Options Expiration Month
 ice_icefutures_mdf_impact_v1_1_51.options_expiration_month.display = function(value)
   return "Options Expiration Month: "..value
@@ -5321,7 +5630,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.options_expiration_month.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.options_expiration_month.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.options_expiration_month.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.options_expiration_month.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.options_expiration_month, range, value, display)
@@ -5378,6 +5687,9 @@ ice_icefutures_mdf_impact_v1_1_51.options_expiration_year = {}
 -- Size: Options Expiration Year
 ice_icefutures_mdf_impact_v1_1_51.options_expiration_year.size = 2
 
+-- Parse: Options Expiration Year
+ice_icefutures_mdf_impact_v1_1_51.options_expiration_year.parse = TvbRange.int
+
 -- Display: Options Expiration Year
 ice_icefutures_mdf_impact_v1_1_51.options_expiration_year.display = function(value)
   return "Options Expiration Year: "..value
@@ -5387,7 +5699,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.options_expiration_year.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.options_expiration_year.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.options_expiration_year.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.options_expiration_year.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.options_expiration_year, range, value, display)
@@ -5453,6 +5765,9 @@ ice_icefutures_mdf_impact_v1_1_51.order_count = {}
 -- Size: Order Count
 ice_icefutures_mdf_impact_v1_1_51.order_count.size = 2
 
+-- Parse: Order Count
+ice_icefutures_mdf_impact_v1_1_51.order_count.parse = TvbRange.int
+
 -- Display: Order Count
 ice_icefutures_mdf_impact_v1_1_51.order_count.display = function(value)
   return "Order Count: "..value
@@ -5462,7 +5777,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.order_count.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.order_count.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.order_count.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.order_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.order_count, range, value, display)
@@ -5476,11 +5791,14 @@ ice_icefutures_mdf_impact_v1_1_51.order_entry_date_time = {}
 -- Size: Order Entry Date Time
 ice_icefutures_mdf_impact_v1_1_51.order_entry_date_time.size = 8
 
+-- Parse: Order Entry Date Time
+ice_icefutures_mdf_impact_v1_1_51.order_entry_date_time.parse = TvbRange.int64
+
 -- Dissect: Order Entry Date Time
 ice_icefutures_mdf_impact_v1_1_51.order_entry_date_time.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.order_entry_date_time.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.order_entry_date_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_mdf_impact_v1_1_51.fields.order_entry_date_time
@@ -5499,6 +5817,9 @@ ice_icefutures_mdf_impact_v1_1_51.order_id = {}
 -- Size: Order Id
 ice_icefutures_mdf_impact_v1_1_51.order_id.size = 8
 
+-- Parse: Order Id
+ice_icefutures_mdf_impact_v1_1_51.order_id.parse = TvbRange.int64
+
 -- Display: Order Id
 ice_icefutures_mdf_impact_v1_1_51.order_id.display = function(value)
   return "Order Id: "..value
@@ -5508,7 +5829,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.order_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.order_id.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.order_id.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.order_id, range, value, display)
@@ -5558,6 +5879,9 @@ ice_icefutures_mdf_impact_v1_1_51.order_sequence_id = {}
 -- Size: Order Sequence Id
 ice_icefutures_mdf_impact_v1_1_51.order_sequence_id.size = 2
 
+-- Parse: Order Sequence Id
+ice_icefutures_mdf_impact_v1_1_51.order_sequence_id.parse = TvbRange.int
+
 -- Display: Order Sequence Id
 ice_icefutures_mdf_impact_v1_1_51.order_sequence_id.display = function(value)
   return "Order Sequence Id: "..value
@@ -5567,7 +5891,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.order_sequence_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.order_sequence_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.order_sequence_id.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.order_sequence_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.order_sequence_id, range, value, display)
@@ -5617,6 +5941,9 @@ ice_icefutures_mdf_impact_v1_1_51.pre_open_price = {}
 -- Size: Pre Open Price
 ice_icefutures_mdf_impact_v1_1_51.pre_open_price.size = 8
 
+-- Parse: Pre Open Price
+ice_icefutures_mdf_impact_v1_1_51.pre_open_price.parse = TvbRange.int64
+
 -- Display: Pre Open Price
 ice_icefutures_mdf_impact_v1_1_51.pre_open_price.display = function(value)
   return "Pre Open Price: "..value
@@ -5626,7 +5953,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.pre_open_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.pre_open_price.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.pre_open_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.pre_open_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.pre_open_price, range, value, display)
@@ -5640,6 +5967,9 @@ ice_icefutures_mdf_impact_v1_1_51.pre_open_volume = {}
 -- Size: Pre Open Volume
 ice_icefutures_mdf_impact_v1_1_51.pre_open_volume.size = 4
 
+-- Parse: Pre Open Volume
+ice_icefutures_mdf_impact_v1_1_51.pre_open_volume.parse = TvbRange.int
+
 -- Display: Pre Open Volume
 ice_icefutures_mdf_impact_v1_1_51.pre_open_volume.display = function(value)
   return "Pre Open Volume: "..value
@@ -5649,7 +5979,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.pre_open_volume.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.pre_open_volume.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.pre_open_volume.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.pre_open_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.pre_open_volume, range, value, display)
@@ -5663,6 +5993,9 @@ ice_icefutures_mdf_impact_v1_1_51.previous_day_settlement_price = {}
 -- Size: Previous Day Settlement Price
 ice_icefutures_mdf_impact_v1_1_51.previous_day_settlement_price.size = 8
 
+-- Parse: Previous Day Settlement Price
+ice_icefutures_mdf_impact_v1_1_51.previous_day_settlement_price.parse = TvbRange.int64
+
 -- Display: Previous Day Settlement Price
 ice_icefutures_mdf_impact_v1_1_51.previous_day_settlement_price.display = function(value)
   return "Previous Day Settlement Price: "..value
@@ -5672,7 +6005,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.previous_day_settlement_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.previous_day_settlement_price.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.previous_day_settlement_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.previous_day_settlement_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.previous_day_settlement_price, range, value, display)
@@ -5686,6 +6019,9 @@ ice_icefutures_mdf_impact_v1_1_51.price = {}
 -- Size: Price
 ice_icefutures_mdf_impact_v1_1_51.price.size = 8
 
+-- Parse: Price
+ice_icefutures_mdf_impact_v1_1_51.price.parse = TvbRange.int64
+
 -- Display: Price
 ice_icefutures_mdf_impact_v1_1_51.price.display = function(value)
   return "Price: "..value
@@ -5695,7 +6031,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.price.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.price, range, value, display)
@@ -5709,6 +6045,9 @@ ice_icefutures_mdf_impact_v1_1_51.price_in_gram = {}
 -- Size: Price In Gram
 ice_icefutures_mdf_impact_v1_1_51.price_in_gram.size = 8
 
+-- Parse: Price In Gram
+ice_icefutures_mdf_impact_v1_1_51.price_in_gram.parse = TvbRange.int64
+
 -- Display: Price In Gram
 ice_icefutures_mdf_impact_v1_1_51.price_in_gram.display = function(value)
   return "Price In Gram: "..value
@@ -5718,7 +6057,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.price_in_gram.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.price_in_gram.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.price_in_gram.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.price_in_gram.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.price_in_gram, range, value, display)
@@ -5732,6 +6071,9 @@ ice_icefutures_mdf_impact_v1_1_51.price_level_position = {}
 -- Size: Price Level Position
 ice_icefutures_mdf_impact_v1_1_51.price_level_position.size = 1
 
+-- Parse: Price Level Position
+ice_icefutures_mdf_impact_v1_1_51.price_level_position.parse = TvbRange.int
+
 -- Display: Price Level Position
 ice_icefutures_mdf_impact_v1_1_51.price_level_position.display = function(value)
   return "Price Level Position: "..value
@@ -5741,7 +6083,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.price_level_position.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.price_level_position.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.price_level_position.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.price_level_position.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.price_level_position, range, value, display)
@@ -5755,6 +6097,9 @@ ice_icefutures_mdf_impact_v1_1_51.product_id = {}
 -- Size: Product Id
 ice_icefutures_mdf_impact_v1_1_51.product_id.size = 4
 
+-- Parse: Product Id
+ice_icefutures_mdf_impact_v1_1_51.product_id.parse = TvbRange.int
+
 -- Display: Product Id
 ice_icefutures_mdf_impact_v1_1_51.product_id.display = function(value)
   return "Product Id: "..value
@@ -5764,7 +6109,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.product_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.product_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.product_id.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.product_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.product_id, range, value, display)
@@ -5817,11 +6162,14 @@ ice_icefutures_mdf_impact_v1_1_51.published_date_time = {}
 -- Size: Published Date Time
 ice_icefutures_mdf_impact_v1_1_51.published_date_time.size = 8
 
+-- Parse: Published Date Time
+ice_icefutures_mdf_impact_v1_1_51.published_date_time.parse = TvbRange.int64
+
 -- Dissect: Published Date Time
 ice_icefutures_mdf_impact_v1_1_51.published_date_time.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.published_date_time.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.published_date_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_mdf_impact_v1_1_51.fields.published_date_time
@@ -5840,6 +6188,9 @@ ice_icefutures_mdf_impact_v1_1_51.quantity = {}
 -- Size: Quantity
 ice_icefutures_mdf_impact_v1_1_51.quantity.size = 4
 
+-- Parse: Quantity
+ice_icefutures_mdf_impact_v1_1_51.quantity.parse = TvbRange.int
+
 -- Display: Quantity
 ice_icefutures_mdf_impact_v1_1_51.quantity.display = function(value)
   return "Quantity: "..value
@@ -5849,7 +6200,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.quantity.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.quantity.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.quantity.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.quantity, range, value, display)
@@ -5863,11 +6214,14 @@ ice_icefutures_mdf_impact_v1_1_51.request_trading_engine_received_timestamp = {}
 -- Size: Request Trading Engine Received Timestamp
 ice_icefutures_mdf_impact_v1_1_51.request_trading_engine_received_timestamp.size = 8
 
+-- Parse: Request Trading Engine Received Timestamp
+ice_icefutures_mdf_impact_v1_1_51.request_trading_engine_received_timestamp.parse = TvbRange.int64
+
 -- Dissect: Request Trading Engine Received Timestamp
 ice_icefutures_mdf_impact_v1_1_51.request_trading_engine_received_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.request_trading_engine_received_timestamp.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.request_trading_engine_received_timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_mdf_impact_v1_1_51.fields.request_trading_engine_received_timestamp
@@ -5886,6 +6240,9 @@ ice_icefutures_mdf_impact_v1_1_51.reserved_2 = {}
 -- Size: Reserved 2
 ice_icefutures_mdf_impact_v1_1_51.reserved_2.size = 2
 
+-- Parse: Reserved 2
+ice_icefutures_mdf_impact_v1_1_51.reserved_2.parse = TvbRange.bytes
+
 -- Display: Reserved 2
 ice_icefutures_mdf_impact_v1_1_51.reserved_2.display = function(value)
   return "Reserved 2: "..value
@@ -5895,7 +6252,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.reserved_2.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.reserved_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = ice_icefutures_mdf_impact_v1_1_51.reserved_2.parse(range):tohex(false, " ")
   local display = ice_icefutures_mdf_impact_v1_1_51.reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.reserved_2, range, range:raw(), display)
@@ -5909,6 +6266,9 @@ ice_icefutures_mdf_impact_v1_1_51.reserved_4 = {}
 -- Size: Reserved 4
 ice_icefutures_mdf_impact_v1_1_51.reserved_4.size = 4
 
+-- Parse: Reserved 4
+ice_icefutures_mdf_impact_v1_1_51.reserved_4.parse = TvbRange.bytes
+
 -- Display: Reserved 4
 ice_icefutures_mdf_impact_v1_1_51.reserved_4.display = function(value)
   return "Reserved 4: "..value
@@ -5918,7 +6278,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.reserved_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = ice_icefutures_mdf_impact_v1_1_51.reserved_4.parse(range):tohex(false, " ")
   local display = ice_icefutures_mdf_impact_v1_1_51.reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.reserved_4, range, range:raw(), display)
@@ -5932,6 +6292,9 @@ ice_icefutures_mdf_impact_v1_1_51.rfq_system_id = {}
 -- Size: Rfq System Id
 ice_icefutures_mdf_impact_v1_1_51.rfq_system_id.size = 8
 
+-- Parse: Rfq System Id
+ice_icefutures_mdf_impact_v1_1_51.rfq_system_id.parse = TvbRange.int64
+
 -- Display: Rfq System Id
 ice_icefutures_mdf_impact_v1_1_51.rfq_system_id.display = function(value)
   return "Rfq System Id: "..value
@@ -5941,7 +6304,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.rfq_system_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.rfq_system_id.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.rfq_system_id.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.rfq_system_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.rfq_system_id, range, value, display)
@@ -5955,6 +6318,9 @@ ice_icefutures_mdf_impact_v1_1_51.round = {}
 -- Size: Round
 ice_icefutures_mdf_impact_v1_1_51.round.size = 2
 
+-- Parse: Round
+ice_icefutures_mdf_impact_v1_1_51.round.parse = TvbRange.int
+
 -- Display: Round
 ice_icefutures_mdf_impact_v1_1_51.round.display = function(value)
   return "Round: "..value
@@ -5964,7 +6330,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.round.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.round.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.round.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.round.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.round, range, value, display)
@@ -5978,6 +6344,9 @@ ice_icefutures_mdf_impact_v1_1_51.screen_last_trade_day = {}
 -- Size: Screen Last Trade Day
 ice_icefutures_mdf_impact_v1_1_51.screen_last_trade_day.size = 2
 
+-- Parse: Screen Last Trade Day
+ice_icefutures_mdf_impact_v1_1_51.screen_last_trade_day.parse = TvbRange.int
+
 -- Display: Screen Last Trade Day
 ice_icefutures_mdf_impact_v1_1_51.screen_last_trade_day.display = function(value)
   return "Screen Last Trade Day: "..value
@@ -5987,7 +6356,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.screen_last_trade_day.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.screen_last_trade_day.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.screen_last_trade_day.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.screen_last_trade_day.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.screen_last_trade_day, range, value, display)
@@ -6001,6 +6370,9 @@ ice_icefutures_mdf_impact_v1_1_51.screen_last_trade_month = {}
 -- Size: Screen Last Trade Month
 ice_icefutures_mdf_impact_v1_1_51.screen_last_trade_month.size = 2
 
+-- Parse: Screen Last Trade Month
+ice_icefutures_mdf_impact_v1_1_51.screen_last_trade_month.parse = TvbRange.int
+
 -- Display: Screen Last Trade Month
 ice_icefutures_mdf_impact_v1_1_51.screen_last_trade_month.display = function(value)
   return "Screen Last Trade Month: "..value
@@ -6010,7 +6382,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.screen_last_trade_month.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.screen_last_trade_month.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.screen_last_trade_month.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.screen_last_trade_month.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.screen_last_trade_month, range, value, display)
@@ -6024,6 +6396,9 @@ ice_icefutures_mdf_impact_v1_1_51.screen_last_trade_year = {}
 -- Size: Screen Last Trade Year
 ice_icefutures_mdf_impact_v1_1_51.screen_last_trade_year.size = 2
 
+-- Parse: Screen Last Trade Year
+ice_icefutures_mdf_impact_v1_1_51.screen_last_trade_year.parse = TvbRange.int
+
 -- Display: Screen Last Trade Year
 ice_icefutures_mdf_impact_v1_1_51.screen_last_trade_year.display = function(value)
   return "Screen Last Trade Year: "..value
@@ -6033,7 +6408,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.screen_last_trade_year.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.screen_last_trade_year.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.screen_last_trade_year.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.screen_last_trade_year.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.screen_last_trade_year, range, value, display)
@@ -6047,6 +6422,9 @@ ice_icefutures_mdf_impact_v1_1_51.seconds_to_end_tpl_hold = {}
 -- Size: Seconds To End Tpl Hold
 ice_icefutures_mdf_impact_v1_1_51.seconds_to_end_tpl_hold.size = 4
 
+-- Parse: Seconds To End Tpl Hold
+ice_icefutures_mdf_impact_v1_1_51.seconds_to_end_tpl_hold.parse = TvbRange.int
+
 -- Display: Seconds To End Tpl Hold
 ice_icefutures_mdf_impact_v1_1_51.seconds_to_end_tpl_hold.display = function(value)
   return "Seconds To End Tpl Hold: "..value
@@ -6056,7 +6434,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.seconds_to_end_tpl_hold.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.seconds_to_end_tpl_hold.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.seconds_to_end_tpl_hold.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.seconds_to_end_tpl_hold.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.seconds_to_end_tpl_hold, range, value, display)
@@ -6069,6 +6447,9 @@ ice_icefutures_mdf_impact_v1_1_51.security_sub_type = {}
 
 -- Size: Security Sub Type
 ice_icefutures_mdf_impact_v1_1_51.security_sub_type.size = 2
+
+-- Parse: Security Sub Type
+ice_icefutures_mdf_impact_v1_1_51.security_sub_type.parse = TvbRange.int
 
 -- Display: Security Sub Type
 ice_icefutures_mdf_impact_v1_1_51.security_sub_type.labels = {
@@ -6201,7 +6582,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.security_sub_type.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.security_sub_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.security_sub_type.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.security_sub_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.security_sub_type, range, value, display)
@@ -6215,11 +6596,14 @@ ice_icefutures_mdf_impact_v1_1_51.sent_date_time = {}
 -- Size: Sent Date Time
 ice_icefutures_mdf_impact_v1_1_51.sent_date_time.size = 8
 
+-- Parse: Sent Date Time
+ice_icefutures_mdf_impact_v1_1_51.sent_date_time.parse = TvbRange.uint64
+
 -- Dissect: Sent Date Time
 ice_icefutures_mdf_impact_v1_1_51.sent_date_time.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.sent_date_time.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.sent_date_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_mdf_impact_v1_1_51.fields.sent_date_time
@@ -6238,6 +6622,9 @@ ice_icefutures_mdf_impact_v1_1_51.sequence = {}
 -- Size: Sequence
 ice_icefutures_mdf_impact_v1_1_51.sequence.size = 4
 
+-- Parse: Sequence
+ice_icefutures_mdf_impact_v1_1_51.sequence.parse = TvbRange.uint
+
 -- Display: Sequence
 ice_icefutures_mdf_impact_v1_1_51.sequence.display = function(value)
   return "Sequence: "..value
@@ -6247,7 +6634,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.sequence.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.sequence.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_mdf_impact_v1_1_51.sequence.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.sequence, range, value, display)
@@ -6261,6 +6648,9 @@ ice_icefutures_mdf_impact_v1_1_51.sequence_within_millis = {}
 -- Size: Sequence Within Millis
 ice_icefutures_mdf_impact_v1_1_51.sequence_within_millis.size = 4
 
+-- Parse: Sequence Within Millis
+ice_icefutures_mdf_impact_v1_1_51.sequence_within_millis.parse = TvbRange.int
+
 -- Display: Sequence Within Millis
 ice_icefutures_mdf_impact_v1_1_51.sequence_within_millis.display = function(value)
   return "Sequence Within Millis: "..value
@@ -6270,7 +6660,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.sequence_within_millis.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.sequence_within_millis.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.sequence_within_millis.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.sequence_within_millis.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.sequence_within_millis, range, value, display)
@@ -6284,6 +6674,9 @@ ice_icefutures_mdf_impact_v1_1_51.session = {}
 -- Size: Session
 ice_icefutures_mdf_impact_v1_1_51.session.size = 2
 
+-- Parse: Session
+ice_icefutures_mdf_impact_v1_1_51.session.parse = TvbRange.uint
+
 -- Display: Session
 ice_icefutures_mdf_impact_v1_1_51.session.display = function(value)
   return "Session: "..value
@@ -6293,7 +6686,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.session.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.session.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icefutures_mdf_impact_v1_1_51.session.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.session.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.session, range, value, display)
@@ -6307,11 +6700,14 @@ ice_icefutures_mdf_impact_v1_1_51.settle_price_date_time = {}
 -- Size: Settle Price Date Time
 ice_icefutures_mdf_impact_v1_1_51.settle_price_date_time.size = 8
 
+-- Parse: Settle Price Date Time
+ice_icefutures_mdf_impact_v1_1_51.settle_price_date_time.parse = TvbRange.int64
+
 -- Dissect: Settle Price Date Time
 ice_icefutures_mdf_impact_v1_1_51.settle_price_date_time.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.settle_price_date_time.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.settle_price_date_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_mdf_impact_v1_1_51.fields.settle_price_date_time
@@ -6366,6 +6762,9 @@ ice_icefutures_mdf_impact_v1_1_51.settlement_price = {}
 -- Size: Settlement Price
 ice_icefutures_mdf_impact_v1_1_51.settlement_price.size = 8
 
+-- Parse: Settlement Price
+ice_icefutures_mdf_impact_v1_1_51.settlement_price.parse = TvbRange.int64
+
 -- Display: Settlement Price
 ice_icefutures_mdf_impact_v1_1_51.settlement_price.display = function(value)
   return "Settlement Price: "..value
@@ -6375,7 +6774,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.settlement_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.settlement_price.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.settlement_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.settlement_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.settlement_price, range, value, display)
@@ -6389,6 +6788,9 @@ ice_icefutures_mdf_impact_v1_1_51.settlement_price_with_deal_price_precision = {
 -- Size: Settlement Price With Deal Price Precision
 ice_icefutures_mdf_impact_v1_1_51.settlement_price_with_deal_price_precision.size = 8
 
+-- Parse: Settlement Price With Deal Price Precision
+ice_icefutures_mdf_impact_v1_1_51.settlement_price_with_deal_price_precision.parse = TvbRange.int64
+
 -- Display: Settlement Price With Deal Price Precision
 ice_icefutures_mdf_impact_v1_1_51.settlement_price_with_deal_price_precision.display = function(value)
   return "Settlement Price With Deal Price Precision: "..value
@@ -6398,7 +6800,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.settlement_price_with_deal_price_precision.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.settlement_price_with_deal_price_precision.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.settlement_price_with_deal_price_precision.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.settlement_price_with_deal_price_precision.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.settlement_price_with_deal_price_precision, range, value, display)
@@ -6540,6 +6942,9 @@ ice_icefutures_mdf_impact_v1_1_51.special_field_id = {}
 -- Size: Special Field Id
 ice_icefutures_mdf_impact_v1_1_51.special_field_id.size = 1
 
+-- Parse: Special Field Id
+ice_icefutures_mdf_impact_v1_1_51.special_field_id.parse = TvbRange.int
+
 -- Display: Special Field Id
 ice_icefutures_mdf_impact_v1_1_51.special_field_id.labels = {
   [1] = "Special Field Id: Alt Price (1)",
@@ -6563,7 +6968,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.special_field_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.special_field_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.special_field_id.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.special_field_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.special_field_id, range, value, display)
@@ -6577,6 +6982,9 @@ ice_icefutures_mdf_impact_v1_1_51.special_field_length = {}
 -- Size: Special Field Length
 ice_icefutures_mdf_impact_v1_1_51.special_field_length.size = 2
 
+-- Parse: Special Field Length
+ice_icefutures_mdf_impact_v1_1_51.special_field_length.parse = TvbRange.int
+
 -- Display: Special Field Length
 ice_icefutures_mdf_impact_v1_1_51.special_field_length.display = function(value)
   return "Special Field Length: "..value
@@ -6586,7 +6994,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.special_field_length.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.special_field_length.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.special_field_length.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.special_field_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.special_field_length, range, value, display)
@@ -6682,6 +7090,9 @@ ice_icefutures_mdf_impact_v1_1_51.strike_price = {}
 -- Size: Strike Price
 ice_icefutures_mdf_impact_v1_1_51.strike_price.size = 8
 
+-- Parse: Strike Price
+ice_icefutures_mdf_impact_v1_1_51.strike_price.parse = TvbRange.int64
+
 -- Display: Strike Price
 ice_icefutures_mdf_impact_v1_1_51.strike_price.display = function(value)
   return "Strike Price: "..value
@@ -6691,7 +7102,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.strike_price.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.strike_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.strike_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.strike_price, range, value, display)
@@ -6705,6 +7116,9 @@ ice_icefutures_mdf_impact_v1_1_51.strip_id = {}
 -- Size: Strip Id
 ice_icefutures_mdf_impact_v1_1_51.strip_id.size = 4
 
+-- Parse: Strip Id
+ice_icefutures_mdf_impact_v1_1_51.strip_id.parse = TvbRange.int
+
 -- Display: Strip Id
 ice_icefutures_mdf_impact_v1_1_51.strip_id.display = function(value)
   return "Strip Id: "..value
@@ -6714,7 +7128,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.strip_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.strip_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.strip_id.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.strip_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.strip_id, range, value, display)
@@ -7009,6 +7423,9 @@ ice_icefutures_mdf_impact_v1_1_51.threshold_imbalance_qty = {}
 -- Size: Threshold Imbalance Qty
 ice_icefutures_mdf_impact_v1_1_51.threshold_imbalance_qty.size = 4
 
+-- Parse: Threshold Imbalance Qty
+ice_icefutures_mdf_impact_v1_1_51.threshold_imbalance_qty.parse = TvbRange.int
+
 -- Display: Threshold Imbalance Qty
 ice_icefutures_mdf_impact_v1_1_51.threshold_imbalance_qty.display = function(value)
   return "Threshold Imbalance Qty: "..value
@@ -7018,7 +7435,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.threshold_imbalance_qty.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.threshold_imbalance_qty.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.threshold_imbalance_qty.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.threshold_imbalance_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.threshold_imbalance_qty, range, value, display)
@@ -7032,6 +7449,9 @@ ice_icefutures_mdf_impact_v1_1_51.tick_value = {}
 -- Size: Tick Value
 ice_icefutures_mdf_impact_v1_1_51.tick_value.size = 8
 
+-- Parse: Tick Value
+ice_icefutures_mdf_impact_v1_1_51.tick_value.parse = TvbRange.int64
+
 -- Display: Tick Value
 ice_icefutures_mdf_impact_v1_1_51.tick_value.display = function(value)
   return "Tick Value: "..value
@@ -7041,7 +7461,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.tick_value.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.tick_value.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.tick_value.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.tick_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.tick_value, range, value, display)
@@ -7055,11 +7475,14 @@ ice_icefutures_mdf_impact_v1_1_51.timestamp = {}
 -- Size: Timestamp
 ice_icefutures_mdf_impact_v1_1_51.timestamp.size = 8
 
+-- Parse: Timestamp
+ice_icefutures_mdf_impact_v1_1_51.timestamp.parse = TvbRange.int64
+
 -- Dissect: Timestamp
 ice_icefutures_mdf_impact_v1_1_51.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.timestamp.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_mdf_impact_v1_1_51.fields.timestamp
@@ -7078,6 +7501,9 @@ ice_icefutures_mdf_impact_v1_1_51.total_length = {}
 -- Size: Total Length
 ice_icefutures_mdf_impact_v1_1_51.total_length.size = 2
 
+-- Parse: Total Length
+ice_icefutures_mdf_impact_v1_1_51.total_length.parse = TvbRange.int
+
 -- Display: Total Length
 ice_icefutures_mdf_impact_v1_1_51.total_length.display = function(value)
   return "Total Length: "..value
@@ -7087,7 +7513,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.total_length.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.total_length.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.total_length.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.total_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.total_length, range, value, display)
@@ -7101,6 +7527,9 @@ ice_icefutures_mdf_impact_v1_1_51.trade_id = {}
 -- Size: Trade Id
 ice_icefutures_mdf_impact_v1_1_51.trade_id.size = 8
 
+-- Parse: Trade Id
+ice_icefutures_mdf_impact_v1_1_51.trade_id.parse = TvbRange.int64
+
 -- Display: Trade Id
 ice_icefutures_mdf_impact_v1_1_51.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -7110,7 +7539,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.trade_id.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.trade_id.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.trade_id, range, value, display)
@@ -7124,6 +7553,9 @@ ice_icefutures_mdf_impact_v1_1_51.trade_transaction_id = {}
 -- Size: Trade Transaction Id
 ice_icefutures_mdf_impact_v1_1_51.trade_transaction_id.size = 8
 
+-- Parse: Trade Transaction Id
+ice_icefutures_mdf_impact_v1_1_51.trade_transaction_id.parse = TvbRange.int64
+
 -- Display: Trade Transaction Id
 ice_icefutures_mdf_impact_v1_1_51.trade_transaction_id.display = function(value)
   return "Trade Transaction Id: "..value
@@ -7133,7 +7565,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.trade_transaction_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.trade_transaction_id.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.trade_transaction_id.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.trade_transaction_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.trade_transaction_id, range, value, display)
@@ -7199,11 +7631,14 @@ ice_icefutures_mdf_impact_v1_1_51.transact_date_time = {}
 -- Size: Transact Date Time
 ice_icefutures_mdf_impact_v1_1_51.transact_date_time.size = 8
 
+-- Parse: Transact Date Time
+ice_icefutures_mdf_impact_v1_1_51.transact_date_time.parse = TvbRange.int64
+
 -- Dissect: Transact Date Time
 ice_icefutures_mdf_impact_v1_1_51.transact_date_time.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.transact_date_time.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.transact_date_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_mdf_impact_v1_1_51.fields.transact_date_time
@@ -7222,6 +7657,9 @@ ice_icefutures_mdf_impact_v1_1_51.trf_days_to_maturity = {}
 -- Size: Trf Days To Maturity
 ice_icefutures_mdf_impact_v1_1_51.trf_days_to_maturity.size = 4
 
+-- Parse: Trf Days To Maturity
+ice_icefutures_mdf_impact_v1_1_51.trf_days_to_maturity.parse = TvbRange.int
+
 -- Display: Trf Days To Maturity
 ice_icefutures_mdf_impact_v1_1_51.trf_days_to_maturity.display = function(value)
   return "Trf Days To Maturity: "..value
@@ -7231,7 +7669,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.trf_days_to_maturity.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.trf_days_to_maturity.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.trf_days_to_maturity.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.trf_days_to_maturity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.trf_days_to_maturity, range, value, display)
@@ -7284,6 +7722,9 @@ ice_icefutures_mdf_impact_v1_1_51.underlying_market_id = {}
 -- Size: Underlying Market Id
 ice_icefutures_mdf_impact_v1_1_51.underlying_market_id.size = 4
 
+-- Parse: Underlying Market Id
+ice_icefutures_mdf_impact_v1_1_51.underlying_market_id.parse = TvbRange.int
+
 -- Display: Underlying Market Id
 ice_icefutures_mdf_impact_v1_1_51.underlying_market_id.display = function(value)
   return "Underlying Market Id: "..value
@@ -7293,7 +7734,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.underlying_market_id.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.underlying_market_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.underlying_market_id.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.underlying_market_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.underlying_market_id, range, value, display)
@@ -7382,6 +7823,9 @@ ice_icefutures_mdf_impact_v1_1_51.unit_quantity = {}
 -- Size: Unit Quantity
 ice_icefutures_mdf_impact_v1_1_51.unit_quantity.size = 4
 
+-- Parse: Unit Quantity
+ice_icefutures_mdf_impact_v1_1_51.unit_quantity.parse = TvbRange.int
+
 -- Display: Unit Quantity
 ice_icefutures_mdf_impact_v1_1_51.unit_quantity.display = function(value)
   return "Unit Quantity: "..value
@@ -7391,7 +7835,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.unit_quantity.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.unit_quantity.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.unit_quantity.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.unit_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.unit_quantity, range, value, display)
@@ -7405,6 +7849,9 @@ ice_icefutures_mdf_impact_v1_1_51.usd_price = {}
 -- Size: Usd Price
 ice_icefutures_mdf_impact_v1_1_51.usd_price.size = 8
 
+-- Parse: Usd Price
+ice_icefutures_mdf_impact_v1_1_51.usd_price.parse = TvbRange.int64
+
 -- Display: Usd Price
 ice_icefutures_mdf_impact_v1_1_51.usd_price.display = function(value)
   return "Usd Price: "..value
@@ -7414,7 +7861,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.usd_price.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.usd_price.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.usd_price.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.usd_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.usd_price, range, value, display)
@@ -7428,6 +7875,9 @@ ice_icefutures_mdf_impact_v1_1_51.valuation_date_applying_date = {}
 -- Size: Valuation Date Applying Date
 ice_icefutures_mdf_impact_v1_1_51.valuation_date_applying_date.size = 10
 
+-- Parse: Valuation Date Applying Date
+ice_icefutures_mdf_impact_v1_1_51.valuation_date_applying_date.parse = TvbRange.string
+
 -- Display: Valuation Date Applying Date
 ice_icefutures_mdf_impact_v1_1_51.valuation_date_applying_date.display = function(value)
   return "Valuation Date Applying Date: "..value
@@ -7437,7 +7887,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.valuation_date_applying_date.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.valuation_date_applying_date.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = ice_icefutures_mdf_impact_v1_1_51.valuation_date_applying_date.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.valuation_date_applying_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.valuation_date_applying_date, range, value, display)
@@ -7451,11 +7901,14 @@ ice_icefutures_mdf_impact_v1_1_51.valuation_date_time = {}
 -- Size: Valuation Date Time
 ice_icefutures_mdf_impact_v1_1_51.valuation_date_time.size = 8
 
+-- Parse: Valuation Date Time
+ice_icefutures_mdf_impact_v1_1_51.valuation_date_time.parse = TvbRange.int64
+
 -- Dissect: Valuation Date Time
 ice_icefutures_mdf_impact_v1_1_51.valuation_date_time.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.valuation_date_time.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.valuation_date_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_ice_icefutures_mdf_impact_v1_1_51.fields.valuation_date_time
@@ -7474,6 +7927,9 @@ ice_icefutures_mdf_impact_v1_1_51.volatility = {}
 -- Size: Volatility
 ice_icefutures_mdf_impact_v1_1_51.volatility.size = 8
 
+-- Parse: Volatility
+ice_icefutures_mdf_impact_v1_1_51.volatility.parse = TvbRange.int64
+
 -- Display: Volatility
 ice_icefutures_mdf_impact_v1_1_51.volatility.display = function(value)
   return "Volatility: "..value
@@ -7488,7 +7944,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.volatility.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.volatility.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = ice_icefutures_mdf_impact_v1_1_51.volatility.parse(range)
   local value = ice_icefutures_mdf_impact_v1_1_51.volatility.translate(raw)
   local display = ice_icefutures_mdf_impact_v1_1_51.volatility.display(value, buffer, offset, packet, parent)
 
@@ -7503,6 +7959,9 @@ ice_icefutures_mdf_impact_v1_1_51.volume = {}
 -- Size: Volume
 ice_icefutures_mdf_impact_v1_1_51.volume.size = 4
 
+-- Parse: Volume
+ice_icefutures_mdf_impact_v1_1_51.volume.parse = TvbRange.int
+
 -- Display: Volume
 ice_icefutures_mdf_impact_v1_1_51.volume.display = function(value)
   return "Volume: "..value
@@ -7512,7 +7971,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.volume.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.volume.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = ice_icefutures_mdf_impact_v1_1_51.volume.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.volume, range, value, display)
@@ -7526,6 +7985,9 @@ ice_icefutures_mdf_impact_v1_1_51.vwap = {}
 -- Size: Vwap
 ice_icefutures_mdf_impact_v1_1_51.vwap.size = 8
 
+-- Parse: Vwap
+ice_icefutures_mdf_impact_v1_1_51.vwap.parse = TvbRange.int64
+
 -- Display: Vwap
 ice_icefutures_mdf_impact_v1_1_51.vwap.display = function(value)
   return "Vwap: "..value
@@ -7535,7 +7997,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.vwap.dissect = function(buffer, offset, packet, parent)
   local length = ice_icefutures_mdf_impact_v1_1_51.vwap.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = ice_icefutures_mdf_impact_v1_1_51.vwap.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.vwap.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.vwap, range, value, display)
@@ -8194,6 +8656,9 @@ ice_icefutures_mdf_impact_v1_1_51.modify_flags = {}
 -- Size: Modify Flags
 ice_icefutures_mdf_impact_v1_1_51.modify_flags.size = 1
 
+-- Parse: Modify Flags
+ice_icefutures_mdf_impact_v1_1_51.modify_flags.parse = TvbRange.le_uint
+
 -- Display: Modify Flags
 ice_icefutures_mdf_impact_v1_1_51.modify_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -8220,7 +8685,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.modify_flags.dissect = function(buffer, offset, packet, parent)
   local size = ice_icefutures_mdf_impact_v1_1_51.modify_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = ice_icefutures_mdf_impact_v1_1_51.modify_flags.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.modify_flags.display(range, value, packet, parent)
   local element = parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.modify_flags, range, display)
 
@@ -11082,6 +11547,9 @@ ice_icefutures_mdf_impact_v1_1_51.trade_flags = {}
 -- Size: Trade Flags
 ice_icefutures_mdf_impact_v1_1_51.trade_flags.size = 1
 
+-- Parse: Trade Flags
+ice_icefutures_mdf_impact_v1_1_51.trade_flags.parse = TvbRange.le_uint
+
 -- Display: Trade Flags
 ice_icefutures_mdf_impact_v1_1_51.trade_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -11143,7 +11611,7 @@ end
 ice_icefutures_mdf_impact_v1_1_51.trade_flags.dissect = function(buffer, offset, packet, parent)
   local size = ice_icefutures_mdf_impact_v1_1_51.trade_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = ice_icefutures_mdf_impact_v1_1_51.trade_flags.parse(range)
   local display = ice_icefutures_mdf_impact_v1_1_51.trade_flags.display(range, value, packet, parent)
   local element = parent:add(omi_ice_icefutures_mdf_impact_v1_1_51.fields.trade_flags, range, display)
 

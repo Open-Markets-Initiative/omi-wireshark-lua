@@ -2262,6 +2262,9 @@ ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.frame_end = {}
 -- Size: Frame End
 ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.frame_end.size = 1
 
+-- Parse: Frame End
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.frame_end.parse = TvbRange.uint
+
 -- Display: Frame End
 ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.frame_end.display = function(value)
   if value == 3 then
@@ -2275,7 +2278,7 @@ end
 ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.frame_end.dissect = function(buffer, offset, packet, parent)
   local length = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.frame_end.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.frame_end.parse(range)
   local display = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.frame_end.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.fields.frame_end, range, value, display)
@@ -2288,6 +2291,9 @@ ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.frame_start = {}
 
 -- Size: Frame Start
 ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.frame_start.size = 1
+
+-- Parse: Frame Start
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.frame_start.parse = TvbRange.uint
 
 -- Display: Frame Start
 ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.frame_start.display = function(value)
@@ -2302,7 +2308,7 @@ end
 ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.frame_start.dissect = function(buffer, offset, packet, parent)
   local length = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.frame_start.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.frame_start.parse(range)
   local display = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.frame_start.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.fields.frame_start, range, value, display)
@@ -2316,6 +2322,9 @@ ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.length = {}
 -- Size: Length
 ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.length.size = 4
 
+-- Parse: Length
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.length.parse = TvbRange.uint
+
 -- Display: Length
 ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.length.display = function(value)
   return "Length: "..value
@@ -2325,7 +2334,7 @@ end
 ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.length.dissect = function(buffer, offset, packet, parent)
   local length = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.length.parse(range)
   local display = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.fields.length, range, value, display)
@@ -2414,6 +2423,9 @@ ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.protocol_signature 
 -- Size: Protocol Signature
 ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.protocol_signature.size = 1
 
+-- Parse: Protocol Signature
+ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.protocol_signature.parse = TvbRange.uint
+
 -- Display: Protocol Signature
 ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.protocol_signature.display = function(value)
   if value == 32 then
@@ -2427,7 +2439,7 @@ end
 ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.protocol_signature.dissect = function(buffer, offset, packet, parent)
   local length = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.protocol_signature.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.protocol_signature.parse(range)
   local display = ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.protocol_signature.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ice_icedataservices_zhengzhoucommoditylevel1_ctf_v2019_08_21.fields.protocol_signature, range, value, display)

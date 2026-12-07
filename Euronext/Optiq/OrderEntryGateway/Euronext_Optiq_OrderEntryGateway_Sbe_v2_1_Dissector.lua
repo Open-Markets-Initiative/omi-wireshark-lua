@@ -455,9 +455,9 @@ omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.wholesale_legs_group_index 
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_euronext_optiq_orderentrygateway_sbe_v2_1.experts.undecoded = ProtoExpert.new("omi.euronext.optiq.orderentrygateway.sbe.v2.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_euronext_optiq_orderentrygateway_sbe_v2_1.experts.trailing_bytes = ProtoExpert.new("omi.euronext.optiq.orderentrygateway.sbe.v2.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_euronext_optiq_orderentrygateway_sbe_v2_1.experts.frame_too_small = ProtoExpert.new("omi.euronext.optiq.orderentrygateway.sbe.v2.1.frametoosmall", "Frame too small to reach the end of its Frame Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_euronext_optiq_orderentrygateway_sbe_v2_1.experts.undecoded = ProtoExpert.new("euronext.optiq.orderentrygateway.sbe.v2.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_euronext_optiq_orderentrygateway_sbe_v2_1.experts.trailing_bytes = ProtoExpert.new("euronext.optiq.orderentrygateway.sbe.v2.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_euronext_optiq_orderentrygateway_sbe_v2_1.experts.frame_too_small = ProtoExpert.new("euronext.optiq.orderentrygateway.sbe.v2.1.frametoosmall", "Frame too small to reach the end of its Frame Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Euronext Optiq OrderEntryGateway Sbe 2.1 Formatting
@@ -631,6 +631,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.account_type = {}
 -- Size: Account Type
 euronext_optiq_orderentrygateway_sbe_v2_1.account_type.size = 1
 
+-- Parse: Account Type
+euronext_optiq_orderentrygateway_sbe_v2_1.account_type.parse = TvbRange.uint
+
 -- Display: Account Type
 euronext_optiq_orderentrygateway_sbe_v2_1.account_type.labels = {
   [1] = "Account Type: Client (1)",
@@ -651,7 +654,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.account_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.account_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.account_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.account_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.account_type, range, value, display)
@@ -664,6 +667,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.account_type_cross = {}
 
 -- Size: Account Type Cross
 euronext_optiq_orderentrygateway_sbe_v2_1.account_type_cross.size = 1
+
+-- Parse: Account Type Cross
+euronext_optiq_orderentrygateway_sbe_v2_1.account_type_cross.parse = TvbRange.uint
 
 -- Display: Account Type Cross
 euronext_optiq_orderentrygateway_sbe_v2_1.account_type_cross.display = function(value)
@@ -702,7 +708,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.account_type_cross.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.account_type_cross.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.account_type_cross.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.account_type_cross.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.account_type_cross, range, value, display)
@@ -715,6 +721,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.account_type_optional = {}
 
 -- Size: Account Type Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.account_type_optional.size = 1
+
+-- Parse: Account Type Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.account_type_optional.parse = TvbRange.uint
 
 -- Display: Account Type Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.account_type_optional.display = function(value)
@@ -753,7 +762,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.account_type_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.account_type_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.account_type_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.account_type_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.account_type_optional, range, value, display)
@@ -766,6 +775,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.ack_phase = {}
 
 -- Size: Ack Phase
 euronext_optiq_orderentrygateway_sbe_v2_1.ack_phase.size = 1
+
+-- Parse: Ack Phase
+euronext_optiq_orderentrygateway_sbe_v2_1.ack_phase.parse = TvbRange.uint
 
 -- Display: Ack Phase
 euronext_optiq_orderentrygateway_sbe_v2_1.ack_phase.display = function(value)
@@ -804,7 +816,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.ack_phase.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.ack_phase.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.ack_phase.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.ack_phase.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.ack_phase, range, value, display)
@@ -817,6 +829,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.ack_type = {}
 
 -- Size: Ack Type
 euronext_optiq_orderentrygateway_sbe_v2_1.ack_type.size = 1
+
+-- Parse: Ack Type
+euronext_optiq_orderentrygateway_sbe_v2_1.ack_type.parse = TvbRange.uint
 
 -- Display: Ack Type
 euronext_optiq_orderentrygateway_sbe_v2_1.ack_type.labels = {
@@ -850,7 +865,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.ack_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.ack_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.ack_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.ack_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.ack_type, range, value, display)
@@ -863,6 +878,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.action_type = {}
 
 -- Size: Action Type
 euronext_optiq_orderentrygateway_sbe_v2_1.action_type.size = 1
+
+-- Parse: Action Type
+euronext_optiq_orderentrygateway_sbe_v2_1.action_type.parse = TvbRange.uint
 
 -- Display: Action Type
 euronext_optiq_orderentrygateway_sbe_v2_1.action_type.labels = {
@@ -879,7 +897,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.action_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.action_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.action_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.action_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.action_type, range, value, display)
@@ -892,6 +910,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.afq_reason = {}
 
 -- Size: Afq Reason
 euronext_optiq_orderentrygateway_sbe_v2_1.afq_reason.size = 1
+
+-- Parse: Afq Reason
+euronext_optiq_orderentrygateway_sbe_v2_1.afq_reason.parse = TvbRange.uint
 
 -- Display: Afq Reason
 euronext_optiq_orderentrygateway_sbe_v2_1.afq_reason.labels = {
@@ -910,7 +931,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.afq_reason.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.afq_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.afq_reason.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.afq_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.afq_reason, range, value, display)
@@ -923,6 +944,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.bid_error_code = {}
 
 -- Size: Bid Error Code
 euronext_optiq_orderentrygateway_sbe_v2_1.bid_error_code.size = 2
+
+-- Parse: Bid Error Code
+euronext_optiq_orderentrygateway_sbe_v2_1.bid_error_code.parse = TvbRange.le_uint
 
 -- Display: Bid Error Code
 euronext_optiq_orderentrygateway_sbe_v2_1.bid_error_code.display = function(value)
@@ -938,7 +962,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.bid_error_code.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.bid_error_code.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.bid_error_code.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.bid_error_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.bid_error_code, range, value, display)
@@ -951,6 +975,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.bid_order_id = {}
 
 -- Size: Bid Order Id
 euronext_optiq_orderentrygateway_sbe_v2_1.bid_order_id.size = 8
+
+-- Parse: Bid Order Id
+euronext_optiq_orderentrygateway_sbe_v2_1.bid_order_id.parse = TvbRange.le_uint64
 
 -- Display: Bid Order Id
 euronext_optiq_orderentrygateway_sbe_v2_1.bid_order_id.display = function(value)
@@ -966,7 +993,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.bid_order_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.bid_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.bid_order_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.bid_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.bid_order_id, range, value, display)
@@ -979,6 +1006,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.bid_px = {}
 
 -- Size: Bid Px
 euronext_optiq_orderentrygateway_sbe_v2_1.bid_px.size = 8
+
+-- Parse: Bid Px
+euronext_optiq_orderentrygateway_sbe_v2_1.bid_px.parse = TvbRange.le_int64
 
 -- Display: Bid Px
 euronext_optiq_orderentrygateway_sbe_v2_1.bid_px.display = function(value)
@@ -994,7 +1024,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.bid_px.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.bid_px.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.bid_px.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.bid_px.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.bid_px, range, value, display)
@@ -1007,6 +1037,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.bid_quantity = {}
 
 -- Size: Bid Quantity
 euronext_optiq_orderentrygateway_sbe_v2_1.bid_quantity.size = 8
+
+-- Parse: Bid Quantity
+euronext_optiq_orderentrygateway_sbe_v2_1.bid_quantity.parse = TvbRange.le_uint64
 
 -- Display: Bid Quantity
 euronext_optiq_orderentrygateway_sbe_v2_1.bid_quantity.display = function(value)
@@ -1022,7 +1055,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.bid_quantity.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.bid_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.bid_quantity.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.bid_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.bid_quantity, range, value, display)
@@ -1035,6 +1068,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.bid_size = {}
 
 -- Size: Bid Size
 euronext_optiq_orderentrygateway_sbe_v2_1.bid_size.size = 8
+
+-- Parse: Bid Size
+euronext_optiq_orderentrygateway_sbe_v2_1.bid_size.parse = TvbRange.le_uint64
 
 -- Display: Bid Size
 euronext_optiq_orderentrygateway_sbe_v2_1.bid_size.display = function(value)
@@ -1050,7 +1086,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.bid_size.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.bid_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.bid_size.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.bid_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.bid_size, range, value, display)
@@ -1064,6 +1100,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.block_length = {}
 -- Size: Block Length
 euronext_optiq_orderentrygateway_sbe_v2_1.block_length.size = 2
 
+-- Parse: Block Length
+euronext_optiq_orderentrygateway_sbe_v2_1.block_length.parse = TvbRange.le_uint
+
 -- Display: Block Length
 euronext_optiq_orderentrygateway_sbe_v2_1.block_length.display = function(value)
   return "Block Length: "..value
@@ -1073,7 +1112,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.block_length.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.block_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.block_length.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.block_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.block_length, range, value, display)
@@ -1087,6 +1126,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.block_length_short = {}
 -- Size: Block Length Short
 euronext_optiq_orderentrygateway_sbe_v2_1.block_length_short.size = 1
 
+-- Parse: Block Length Short
+euronext_optiq_orderentrygateway_sbe_v2_1.block_length_short.parse = TvbRange.uint
+
 -- Display: Block Length Short
 euronext_optiq_orderentrygateway_sbe_v2_1.block_length_short.display = function(value)
   return "Block Length Short: "..value
@@ -1096,7 +1138,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.block_length_short.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.block_length_short.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.block_length_short.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.block_length_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.block_length_short, range, value, display)
@@ -1110,6 +1152,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.book_in = {}
 -- Size: Book In
 euronext_optiq_orderentrygateway_sbe_v2_1.book_in.size = 8
 
+-- Parse: Book In
+euronext_optiq_orderentrygateway_sbe_v2_1.book_in.parse = TvbRange.le_uint64
+
 -- Display: Book In
 euronext_optiq_orderentrygateway_sbe_v2_1.book_in.display = function(value)
   return "Book In: "..value
@@ -1119,7 +1164,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.book_in.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.book_in.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.book_in.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.book_in.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.book_in, range, value, display)
@@ -1132,6 +1177,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.book_in_optional = {}
 
 -- Size: Book In Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.book_in_optional.size = 8
+
+-- Parse: Book In Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.book_in_optional.parse = TvbRange.le_uint64
 
 -- Display: Book In Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.book_in_optional.display = function(value)
@@ -1147,7 +1195,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.book_in_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.book_in_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.book_in_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.book_in_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.book_in_optional, range, value, display)
@@ -1161,6 +1209,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.book_out_time = {}
 -- Size: Book Out Time
 euronext_optiq_orderentrygateway_sbe_v2_1.book_out_time.size = 8
 
+-- Parse: Book Out Time
+euronext_optiq_orderentrygateway_sbe_v2_1.book_out_time.parse = TvbRange.le_uint64
+
 -- Display: Book Out Time
 euronext_optiq_orderentrygateway_sbe_v2_1.book_out_time.display = function(value)
   return "Book Out Time: "..value
@@ -1170,7 +1221,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.book_out_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.book_out_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.book_out_time.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.book_out_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.book_out_time, range, value, display)
@@ -1183,6 +1234,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.book_out_time_optional = {}
 
 -- Size: Book Out Time Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.book_out_time_optional.size = 8
+
+-- Parse: Book Out Time Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.book_out_time_optional.parse = TvbRange.le_uint64
 
 -- Display: Book Out Time Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.book_out_time_optional.display = function(value)
@@ -1198,7 +1252,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.book_out_time_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.book_out_time_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.book_out_time_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.book_out_time_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.book_out_time_optional, range, value, display)
@@ -1211,6 +1265,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.breach_action = {}
 
 -- Size: Breach Action
 euronext_optiq_orderentrygateway_sbe_v2_1.breach_action.size = 1
+
+-- Parse: Breach Action
+euronext_optiq_orderentrygateway_sbe_v2_1.breach_action.parse = TvbRange.uint
 
 -- Display: Breach Action
 euronext_optiq_orderentrygateway_sbe_v2_1.breach_action.display = function(value)
@@ -1231,7 +1288,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.breach_action.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.breach_action.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.breach_action.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.breach_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.breach_action, range, value, display)
@@ -1244,6 +1301,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.breach_status = {}
 
 -- Size: Breach Status
 euronext_optiq_orderentrygateway_sbe_v2_1.breach_status.size = 1
+
+-- Parse: Breach Status
+euronext_optiq_orderentrygateway_sbe_v2_1.breach_status.parse = TvbRange.uint
 
 -- Display: Breach Status
 euronext_optiq_orderentrygateway_sbe_v2_1.breach_status.display = function(value)
@@ -1259,7 +1319,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.breach_status.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.breach_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.breach_status.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.breach_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.breach_status, range, value, display)
@@ -1272,6 +1332,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.breached_collar_price = {}
 
 -- Size: Breached Collar Price
 euronext_optiq_orderentrygateway_sbe_v2_1.breached_collar_price.size = 8
+
+-- Parse: Breached Collar Price
+euronext_optiq_orderentrygateway_sbe_v2_1.breached_collar_price.parse = TvbRange.le_int64
 
 -- Display: Breached Collar Price
 euronext_optiq_orderentrygateway_sbe_v2_1.breached_collar_price.display = function(value)
@@ -1287,7 +1350,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.breached_collar_price.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.breached_collar_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.breached_collar_price.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.breached_collar_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.breached_collar_price, range, value, display)
@@ -1300,6 +1363,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.buy_revision_flag = {}
 
 -- Size: Buy Revision Flag
 euronext_optiq_orderentrygateway_sbe_v2_1.buy_revision_flag.size = 1
+
+-- Parse: Buy Revision Flag
+euronext_optiq_orderentrygateway_sbe_v2_1.buy_revision_flag.parse = TvbRange.uint
 
 -- Display: Buy Revision Flag
 euronext_optiq_orderentrygateway_sbe_v2_1.buy_revision_flag.display = function(value)
@@ -1323,7 +1389,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.buy_revision_flag.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.buy_revision_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.buy_revision_flag.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.buy_revision_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.buy_revision_flag, range, value, display)
@@ -1336,6 +1402,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.bypass_indicator = {}
 
 -- Size: Bypass Indicator
 euronext_optiq_orderentrygateway_sbe_v2_1.bypass_indicator.size = 1
+
+-- Parse: Bypass Indicator
+euronext_optiq_orderentrygateway_sbe_v2_1.bypass_indicator.parse = TvbRange.uint
 
 -- Display: Bypass Indicator
 euronext_optiq_orderentrygateway_sbe_v2_1.bypass_indicator.display = function(value)
@@ -1351,7 +1420,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.bypass_indicator.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.bypass_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.bypass_indicator.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.bypass_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.bypass_indicator, range, value, display)
@@ -1364,6 +1433,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.ccpid = {}
 
 -- Size: Ccpid
 euronext_optiq_orderentrygateway_sbe_v2_1.ccpid.size = 1
+
+-- Parse: Ccpid
+euronext_optiq_orderentrygateway_sbe_v2_1.ccpid.parse = TvbRange.uint
 
 -- Display: Ccpid
 euronext_optiq_orderentrygateway_sbe_v2_1.ccpid.display = function(value)
@@ -1384,7 +1456,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.ccpid.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.ccpid.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.ccpid.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.ccpid.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.ccpid, range, value, display)
@@ -1442,6 +1514,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.cl_msg_seq_num = {}
 -- Size: Cl Msg Seq Num
 euronext_optiq_orderentrygateway_sbe_v2_1.cl_msg_seq_num.size = 4
 
+-- Parse: Cl Msg Seq Num
+euronext_optiq_orderentrygateway_sbe_v2_1.cl_msg_seq_num.parse = TvbRange.le_uint
+
 -- Display: Cl Msg Seq Num
 euronext_optiq_orderentrygateway_sbe_v2_1.cl_msg_seq_num.display = function(value)
   return "Cl Msg Seq Num: "..value
@@ -1451,7 +1526,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.cl_msg_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.cl_msg_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.cl_msg_seq_num.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.cl_msg_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.cl_msg_seq_num, range, value, display)
@@ -1509,6 +1584,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.clearing_instruction = {}
 -- Size: Clearing Instruction
 euronext_optiq_orderentrygateway_sbe_v2_1.clearing_instruction.size = 2
 
+-- Parse: Clearing Instruction
+euronext_optiq_orderentrygateway_sbe_v2_1.clearing_instruction.parse = TvbRange.le_uint
+
 -- Display: Clearing Instruction
 euronext_optiq_orderentrygateway_sbe_v2_1.clearing_instruction.display = function(value)
   if value == 0 then
@@ -1543,7 +1621,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.clearing_instruction.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.clearing_instruction.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.clearing_instruction.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.clearing_instruction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.clearing_instruction, range, value, display)
@@ -1601,6 +1679,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.client_identification_short_code_cross
 -- Size: Client Identification Short Code Cross
 euronext_optiq_orderentrygateway_sbe_v2_1.client_identification_short_code_cross.size = 4
 
+-- Parse: Client Identification Short Code Cross
+euronext_optiq_orderentrygateway_sbe_v2_1.client_identification_short_code_cross.parse = TvbRange.le_int
+
 -- Display: Client Identification Short Code Cross
 euronext_optiq_orderentrygateway_sbe_v2_1.client_identification_short_code_cross.display = function(value)
   -- Check if field has value
@@ -1615,7 +1696,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.client_identification_short_code_cross.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.client_identification_short_code_cross.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.client_identification_short_code_cross.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.client_identification_short_code_cross.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.client_identification_short_code_cross, range, value, display)
@@ -1628,6 +1709,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.client_identification_shortcode = {}
 
 -- Size: Client Identification Shortcode
 euronext_optiq_orderentrygateway_sbe_v2_1.client_identification_shortcode.size = 4
+
+-- Parse: Client Identification Shortcode
+euronext_optiq_orderentrygateway_sbe_v2_1.client_identification_shortcode.parse = TvbRange.le_int
 
 -- Display: Client Identification Shortcode
 euronext_optiq_orderentrygateway_sbe_v2_1.client_identification_shortcode.display = function(value)
@@ -1643,7 +1727,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.client_identification_shortcode.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.client_identification_shortcode.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.client_identification_shortcode.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.client_identification_shortcode.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.client_identification_shortcode, range, value, display)
@@ -1657,6 +1741,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.client_order_id = {}
 -- Size: Client Order Id
 euronext_optiq_orderentrygateway_sbe_v2_1.client_order_id.size = 8
 
+-- Parse: Client Order Id
+euronext_optiq_orderentrygateway_sbe_v2_1.client_order_id.parse = TvbRange.le_int64
+
 -- Display: Client Order Id
 euronext_optiq_orderentrygateway_sbe_v2_1.client_order_id.display = function(value)
   return "Client Order Id: "..value
@@ -1666,7 +1753,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.client_order_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.client_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.client_order_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.client_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.client_order_id, range, value, display)
@@ -1679,6 +1766,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.client_order_id_optional = {}
 
 -- Size: Client Order Id Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.client_order_id_optional.size = 8
+
+-- Parse: Client Order Id Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.client_order_id_optional.parse = TvbRange.le_int64
 
 -- Display: Client Order Id Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.client_order_id_optional.display = function(value)
@@ -1694,7 +1784,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.client_order_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.client_order_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.client_order_id_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.client_order_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.client_order_id_optional, range, value, display)
@@ -1707,6 +1797,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.collar_rej_type = {}
 
 -- Size: Collar Rej Type
 euronext_optiq_orderentrygateway_sbe_v2_1.collar_rej_type.size = 1
+
+-- Parse: Collar Rej Type
+euronext_optiq_orderentrygateway_sbe_v2_1.collar_rej_type.parse = TvbRange.uint
 
 -- Display: Collar Rej Type
 euronext_optiq_orderentrygateway_sbe_v2_1.collar_rej_type.display = function(value)
@@ -1727,7 +1820,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.collar_rej_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.collar_rej_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.collar_rej_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.collar_rej_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.collar_rej_type, range, value, display)
@@ -1740,6 +1833,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.contract_id = {}
 
 -- Size: Contract Id
 euronext_optiq_orderentrygateway_sbe_v2_1.contract_id.size = 4
+
+-- Parse: Contract Id
+euronext_optiq_orderentrygateway_sbe_v2_1.contract_id.parse = TvbRange.le_uint
 
 -- Display: Contract Id
 euronext_optiq_orderentrygateway_sbe_v2_1.contract_id.display = function(value)
@@ -1755,7 +1851,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.contract_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.contract_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.contract_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.contract_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.contract_id, range, value, display)
@@ -1769,6 +1865,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.contract_symbol_index = {}
 -- Size: Contract Symbol Index
 euronext_optiq_orderentrygateway_sbe_v2_1.contract_symbol_index.size = 4
 
+-- Parse: Contract Symbol Index
+euronext_optiq_orderentrygateway_sbe_v2_1.contract_symbol_index.parse = TvbRange.le_uint
+
 -- Display: Contract Symbol Index
 euronext_optiq_orderentrygateway_sbe_v2_1.contract_symbol_index.display = function(value)
   return "Contract Symbol Index: "..value
@@ -1778,7 +1877,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.contract_symbol_index.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.contract_symbol_index.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.contract_symbol_index.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.contract_symbol_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.contract_symbol_index, range, value, display)
@@ -1836,6 +1935,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.current_mmp_position = {}
 -- Size: Current Mmp Position
 euronext_optiq_orderentrygateway_sbe_v2_1.current_mmp_position.size = 8
 
+-- Parse: Current Mmp Position
+euronext_optiq_orderentrygateway_sbe_v2_1.current_mmp_position.parse = TvbRange.le_int64
+
 -- Display: Current Mmp Position
 euronext_optiq_orderentrygateway_sbe_v2_1.current_mmp_position.display = function(value)
   -- Check if field has value
@@ -1850,7 +1952,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.current_mmp_position.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.current_mmp_position.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.current_mmp_position.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.current_mmp_position.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.current_mmp_position, range, value, display)
@@ -1864,6 +1966,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.declaration_id = {}
 -- Size: Declaration Id
 euronext_optiq_orderentrygateway_sbe_v2_1.declaration_id.size = 8
 
+-- Parse: Declaration Id
+euronext_optiq_orderentrygateway_sbe_v2_1.declaration_id.parse = TvbRange.le_uint64
+
 -- Display: Declaration Id
 euronext_optiq_orderentrygateway_sbe_v2_1.declaration_id.display = function(value)
   return "Declaration Id: "..value
@@ -1873,7 +1978,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.declaration_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.declaration_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.declaration_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.declaration_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.declaration_id, range, value, display)
@@ -1886,6 +1991,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.declaration_id_optional = {}
 
 -- Size: Declaration Id Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.declaration_id_optional.size = 8
+
+-- Parse: Declaration Id Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.declaration_id_optional.parse = TvbRange.le_uint64
 
 -- Display: Declaration Id Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.declaration_id_optional.display = function(value)
@@ -1901,7 +2009,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.declaration_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.declaration_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.declaration_id_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.declaration_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.declaration_id_optional, range, value, display)
@@ -1914,6 +2022,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.declaration_status = {}
 
 -- Size: Declaration Status
 euronext_optiq_orderentrygateway_sbe_v2_1.declaration_status.size = 1
+
+-- Parse: Declaration Status
+euronext_optiq_orderentrygateway_sbe_v2_1.declaration_status.parse = TvbRange.uint
 
 -- Display: Declaration Status
 euronext_optiq_orderentrygateway_sbe_v2_1.declaration_status.labels = {
@@ -1940,7 +2051,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.declaration_status.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.declaration_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.declaration_status.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.declaration_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.declaration_status, range, value, display)
@@ -1953,6 +2064,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.disclosed_qty = {}
 
 -- Size: Disclosed Qty
 euronext_optiq_orderentrygateway_sbe_v2_1.disclosed_qty.size = 8
+
+-- Parse: Disclosed Qty
+euronext_optiq_orderentrygateway_sbe_v2_1.disclosed_qty.parse = TvbRange.le_uint64
 
 -- Display: Disclosed Qty
 euronext_optiq_orderentrygateway_sbe_v2_1.disclosed_qty.display = function(value)
@@ -1968,7 +2082,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.disclosed_qty.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.disclosed_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.disclosed_qty.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.disclosed_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.disclosed_qty, range, value, display)
@@ -1981,6 +2095,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.emm = {}
 
 -- Size: Emm
 euronext_optiq_orderentrygateway_sbe_v2_1.emm.size = 1
+
+-- Parse: Emm
+euronext_optiq_orderentrygateway_sbe_v2_1.emm.parse = TvbRange.uint
 
 -- Display: Emm
 euronext_optiq_orderentrygateway_sbe_v2_1.emm.labels = {
@@ -2004,7 +2121,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.emm.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.emm.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.emm.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.emm.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.emm, range, value, display)
@@ -2017,6 +2134,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.emm_optional = {}
 
 -- Size: Emm Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.emm_optional.size = 1
+
+-- Parse: Emm Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.emm_optional.parse = TvbRange.uint
 
 -- Display: Emm Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.emm_optional.display = function(value)
@@ -2061,7 +2181,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.emm_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.emm_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.emm_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.emm_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.emm_optional, range, value, display)
@@ -2119,6 +2239,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.end_time_vwap = {}
 -- Size: End Time Vwap
 euronext_optiq_orderentrygateway_sbe_v2_1.end_time_vwap.size = 4
 
+-- Parse: End Time Vwap
+euronext_optiq_orderentrygateway_sbe_v2_1.end_time_vwap.parse = TvbRange.le_uint
+
 -- Display: End Time Vwap
 euronext_optiq_orderentrygateway_sbe_v2_1.end_time_vwap.display = function(value)
   -- Check if field has value
@@ -2133,7 +2256,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.end_time_vwap.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.end_time_vwap.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.end_time_vwap.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.end_time_vwap.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.end_time_vwap, range, value, display)
@@ -2191,6 +2314,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.error_code = {}
 -- Size: Error Code
 euronext_optiq_orderentrygateway_sbe_v2_1.error_code.size = 2
 
+-- Parse: Error Code
+euronext_optiq_orderentrygateway_sbe_v2_1.error_code.parse = TvbRange.le_uint
+
 -- Display: Error Code
 euronext_optiq_orderentrygateway_sbe_v2_1.error_code.display = function(value)
   return "Error Code: "..value
@@ -2200,7 +2326,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.error_code.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.error_code.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.error_code.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.error_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.error_code, range, value, display)
@@ -2213,6 +2339,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.escb_membership = {}
 
 -- Size: Escb Membership
 euronext_optiq_orderentrygateway_sbe_v2_1.escb_membership.size = 1
+
+-- Parse: Escb Membership
+euronext_optiq_orderentrygateway_sbe_v2_1.escb_membership.parse = TvbRange.uint
 
 -- Display: Escb Membership
 euronext_optiq_orderentrygateway_sbe_v2_1.escb_membership.display = function(value)
@@ -2228,7 +2357,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.escb_membership.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.escb_membership.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.escb_membership.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.escb_membership.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.escb_membership, range, value, display)
@@ -2241,6 +2370,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.evaluated_price = {}
 
 -- Size: Evaluated Price
 euronext_optiq_orderentrygateway_sbe_v2_1.evaluated_price.size = 8
+
+-- Parse: Evaluated Price
+euronext_optiq_orderentrygateway_sbe_v2_1.evaluated_price.parse = TvbRange.le_int64
 
 -- Display: Evaluated Price
 euronext_optiq_orderentrygateway_sbe_v2_1.evaluated_price.display = function(value)
@@ -2256,7 +2388,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.evaluated_price.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.evaluated_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.evaluated_price.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.evaluated_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.evaluated_price, range, value, display)
@@ -2309,6 +2441,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.execution_id = {}
 -- Size: Execution Id
 euronext_optiq_orderentrygateway_sbe_v2_1.execution_id.size = 4
 
+-- Parse: Execution Id
+euronext_optiq_orderentrygateway_sbe_v2_1.execution_id.parse = TvbRange.le_uint
+
 -- Display: Execution Id
 euronext_optiq_orderentrygateway_sbe_v2_1.execution_id.display = function(value)
   return "Execution Id: "..value
@@ -2318,7 +2453,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.execution_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.execution_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.execution_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.execution_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.execution_id, range, value, display)
@@ -2331,6 +2466,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.execution_id_optional = {}
 
 -- Size: Execution Id Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.execution_id_optional.size = 4
+
+-- Parse: Execution Id Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.execution_id_optional.parse = TvbRange.le_uint
 
 -- Display: Execution Id Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.execution_id_optional.display = function(value)
@@ -2346,7 +2484,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.execution_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.execution_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.execution_id_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.execution_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.execution_id_optional, range, value, display)
@@ -2359,6 +2497,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.execution_phase = {}
 
 -- Size: Execution Phase
 euronext_optiq_orderentrygateway_sbe_v2_1.execution_phase.size = 1
+
+-- Parse: Execution Phase
+euronext_optiq_orderentrygateway_sbe_v2_1.execution_phase.parse = TvbRange.uint
 
 -- Display: Execution Phase
 euronext_optiq_orderentrygateway_sbe_v2_1.execution_phase.labels = {
@@ -2377,7 +2518,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.execution_phase.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.execution_phase.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.execution_phase.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.execution_phase.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.execution_phase, range, value, display)
@@ -2391,6 +2532,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.execution_within_firm_short_code = {}
 -- Size: Execution Within Firm Short Code
 euronext_optiq_orderentrygateway_sbe_v2_1.execution_within_firm_short_code.size = 4
 
+-- Parse: Execution Within Firm Short Code
+euronext_optiq_orderentrygateway_sbe_v2_1.execution_within_firm_short_code.parse = TvbRange.le_int
+
 -- Display: Execution Within Firm Short Code
 euronext_optiq_orderentrygateway_sbe_v2_1.execution_within_firm_short_code.display = function(value)
   return "Execution Within Firm Short Code: "..value
@@ -2400,7 +2544,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.execution_within_firm_short_code.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.execution_within_firm_short_code.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.execution_within_firm_short_code.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.execution_within_firm_short_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.execution_within_firm_short_code, range, value, display)
@@ -2413,6 +2557,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.execution_within_firm_short_code_optio
 
 -- Size: Execution Within Firm Short Code Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.execution_within_firm_short_code_optional.size = 4
+
+-- Parse: Execution Within Firm Short Code Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.execution_within_firm_short_code_optional.parse = TvbRange.le_int
 
 -- Display: Execution Within Firm Short Code Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.execution_within_firm_short_code_optional.display = function(value)
@@ -2428,7 +2575,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.execution_within_firm_short_code_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.execution_within_firm_short_code_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.execution_within_firm_short_code_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.execution_within_firm_short_code_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.execution_within_firm_short_code_optional, range, value, display)
@@ -2486,6 +2633,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.final_execution_id = {}
 -- Size: Final Execution Id
 euronext_optiq_orderentrygateway_sbe_v2_1.final_execution_id.size = 4
 
+-- Parse: Final Execution Id
+euronext_optiq_orderentrygateway_sbe_v2_1.final_execution_id.parse = TvbRange.le_uint
+
 -- Display: Final Execution Id
 euronext_optiq_orderentrygateway_sbe_v2_1.final_execution_id.display = function(value)
   -- Check if field has value
@@ -2500,7 +2650,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.final_execution_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.final_execution_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.final_execution_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.final_execution_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.final_execution_id, range, value, display)
@@ -2513,6 +2663,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.final_symbol_index = {}
 
 -- Size: Final Symbol Index
 euronext_optiq_orderentrygateway_sbe_v2_1.final_symbol_index.size = 4
+
+-- Parse: Final Symbol Index
+euronext_optiq_orderentrygateway_sbe_v2_1.final_symbol_index.parse = TvbRange.le_uint
 
 -- Display: Final Symbol Index
 euronext_optiq_orderentrygateway_sbe_v2_1.final_symbol_index.display = function(value)
@@ -2528,7 +2681,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.final_symbol_index.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.final_symbol_index.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.final_symbol_index.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.final_symbol_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.final_symbol_index, range, value, display)
@@ -2625,6 +2778,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.firm_id_publication = {}
 -- Size: Firm Id Publication
 euronext_optiq_orderentrygateway_sbe_v2_1.firm_id_publication.size = 1
 
+-- Parse: Firm Id Publication
+euronext_optiq_orderentrygateway_sbe_v2_1.firm_id_publication.parse = TvbRange.uint
+
 -- Display: Firm Id Publication
 euronext_optiq_orderentrygateway_sbe_v2_1.firm_id_publication.display = function(value)
   -- Check if field has value
@@ -2639,7 +2795,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.firm_id_publication.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.firm_id_publication.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.firm_id_publication.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.firm_id_publication.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.firm_id_publication, range, value, display)
@@ -2653,6 +2809,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.frame = {}
 -- Size: Frame
 euronext_optiq_orderentrygateway_sbe_v2_1.frame.size = 2
 
+-- Parse: Frame
+euronext_optiq_orderentrygateway_sbe_v2_1.frame.parse = TvbRange.le_uint
+
 -- Display: Frame
 euronext_optiq_orderentrygateway_sbe_v2_1.frame.display = function(value)
   return "Frame: "..value
@@ -2662,7 +2821,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.frame.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.frame.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.frame.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.frame.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.frame, range, value, display)
@@ -2764,6 +2923,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.gross_trade_amount = {}
 -- Size: Gross Trade Amount
 euronext_optiq_orderentrygateway_sbe_v2_1.gross_trade_amount.size = 8
 
+-- Parse: Gross Trade Amount
+euronext_optiq_orderentrygateway_sbe_v2_1.gross_trade_amount.parse = TvbRange.le_int64
+
 -- Display: Gross Trade Amount
 euronext_optiq_orderentrygateway_sbe_v2_1.gross_trade_amount.display = function(value)
   -- Check if field has value
@@ -2778,7 +2940,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.gross_trade_amount.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.gross_trade_amount.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.gross_trade_amount.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.gross_trade_amount.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.gross_trade_amount, range, value, display)
@@ -2791,6 +2953,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.guarantee_flag = {}
 
 -- Size: Guarantee Flag
 euronext_optiq_orderentrygateway_sbe_v2_1.guarantee_flag.size = 1
+
+-- Parse: Guarantee Flag
+euronext_optiq_orderentrygateway_sbe_v2_1.guarantee_flag.parse = TvbRange.uint
 
 -- Display: Guarantee Flag
 euronext_optiq_orderentrygateway_sbe_v2_1.guarantee_flag.labels = {
@@ -2806,7 +2971,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.guarantee_flag.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.guarantee_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.guarantee_flag.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.guarantee_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.guarantee_flag, range, value, display)
@@ -2819,6 +2984,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.guarantee_flag_optional = {}
 
 -- Size: Guarantee Flag Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.guarantee_flag_optional.size = 1
+
+-- Parse: Guarantee Flag Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.guarantee_flag_optional.parse = TvbRange.uint
 
 -- Display: Guarantee Flag Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.guarantee_flag_optional.display = function(value)
@@ -2839,7 +3007,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.guarantee_flag_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.guarantee_flag_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.guarantee_flag_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.guarantee_flag_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.guarantee_flag_optional, range, value, display)
@@ -2852,6 +3020,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.input_price_type = {}
 
 -- Size: Input Price Type
 euronext_optiq_orderentrygateway_sbe_v2_1.input_price_type.size = 1
+
+-- Parse: Input Price Type
+euronext_optiq_orderentrygateway_sbe_v2_1.input_price_type.parse = TvbRange.uint
 
 -- Display: Input Price Type
 euronext_optiq_orderentrygateway_sbe_v2_1.input_price_type.labels = {
@@ -2867,7 +3038,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.input_price_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.input_price_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.input_price_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.input_price_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.input_price_type, range, value, display)
@@ -2925,6 +3096,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.investment_decision_w_firm_short_code 
 -- Size: Investment Decision W Firm Short Code
 euronext_optiq_orderentrygateway_sbe_v2_1.investment_decision_w_firm_short_code.size = 4
 
+-- Parse: Investment Decision W Firm Short Code
+euronext_optiq_orderentrygateway_sbe_v2_1.investment_decision_w_firm_short_code.parse = TvbRange.le_int
+
 -- Display: Investment Decision W Firm Short Code
 euronext_optiq_orderentrygateway_sbe_v2_1.investment_decision_w_firm_short_code.display = function(value)
   -- Check if field has value
@@ -2939,7 +3113,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.investment_decision_w_firm_short_code.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.investment_decision_w_firm_short_code.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.investment_decision_w_firm_short_code.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.investment_decision_w_firm_short_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.investment_decision_w_firm_short_code, range, value, display)
@@ -2952,6 +3126,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.kill_reason = {}
 
 -- Size: Kill Reason
 euronext_optiq_orderentrygateway_sbe_v2_1.kill_reason.size = 2
+
+-- Parse: Kill Reason
+euronext_optiq_orderentrygateway_sbe_v2_1.kill_reason.parse = TvbRange.le_uint
 
 -- Display: Kill Reason
 euronext_optiq_orderentrygateway_sbe_v2_1.kill_reason.labels = {
@@ -2993,7 +3170,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.kill_reason.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.kill_reason.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.kill_reason.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.kill_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.kill_reason, range, value, display)
@@ -3007,6 +3184,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.last_book_in_time = {}
 -- Size: Last Book In Time
 euronext_optiq_orderentrygateway_sbe_v2_1.last_book_in_time.size = 8
 
+-- Parse: Last Book In Time
+euronext_optiq_orderentrygateway_sbe_v2_1.last_book_in_time.parse = TvbRange.le_uint64
+
 -- Display: Last Book In Time
 euronext_optiq_orderentrygateway_sbe_v2_1.last_book_in_time.display = function(value)
   return "Last Book In Time: "..value
@@ -3016,7 +3196,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.last_book_in_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.last_book_in_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.last_book_in_time.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.last_book_in_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.last_book_in_time, range, value, display)
@@ -3030,6 +3210,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.last_cl_msg_seq_num = {}
 -- Size: Last Cl Msg Seq Num
 euronext_optiq_orderentrygateway_sbe_v2_1.last_cl_msg_seq_num.size = 4
 
+-- Parse: Last Cl Msg Seq Num
+euronext_optiq_orderentrygateway_sbe_v2_1.last_cl_msg_seq_num.parse = TvbRange.le_uint
+
 -- Display: Last Cl Msg Seq Num
 euronext_optiq_orderentrygateway_sbe_v2_1.last_cl_msg_seq_num.display = function(value)
   return "Last Cl Msg Seq Num: "..value
@@ -3039,7 +3222,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.last_cl_msg_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.last_cl_msg_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.last_cl_msg_seq_num.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.last_cl_msg_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.last_cl_msg_seq_num, range, value, display)
@@ -3053,6 +3236,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.last_msg_seq_num = {}
 -- Size: Last Msg Seq Num
 euronext_optiq_orderentrygateway_sbe_v2_1.last_msg_seq_num.size = 4
 
+-- Parse: Last Msg Seq Num
+euronext_optiq_orderentrygateway_sbe_v2_1.last_msg_seq_num.parse = TvbRange.le_uint
+
 -- Display: Last Msg Seq Num
 euronext_optiq_orderentrygateway_sbe_v2_1.last_msg_seq_num.display = function(value)
   return "Last Msg Seq Num: "..value
@@ -3062,7 +3248,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.last_msg_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.last_msg_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.last_msg_seq_num.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.last_msg_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.last_msg_seq_num, range, value, display)
@@ -3075,6 +3261,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.last_msg_seq_num_optional = {}
 
 -- Size: Last Msg Seq Num Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.last_msg_seq_num_optional.size = 4
+
+-- Parse: Last Msg Seq Num Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.last_msg_seq_num_optional.parse = TvbRange.le_uint
 
 -- Display: Last Msg Seq Num Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.last_msg_seq_num_optional.display = function(value)
@@ -3090,7 +3279,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.last_msg_seq_num_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.last_msg_seq_num_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.last_msg_seq_num_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.last_msg_seq_num_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.last_msg_seq_num_optional, range, value, display)
@@ -3104,6 +3293,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.last_shares = {}
 -- Size: Last Shares
 euronext_optiq_orderentrygateway_sbe_v2_1.last_shares.size = 8
 
+-- Parse: Last Shares
+euronext_optiq_orderentrygateway_sbe_v2_1.last_shares.parse = TvbRange.le_uint64
+
 -- Display: Last Shares
 euronext_optiq_orderentrygateway_sbe_v2_1.last_shares.display = function(value)
   return "Last Shares: "..value
@@ -3113,7 +3305,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.last_shares.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.last_shares.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.last_shares.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.last_shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.last_shares, range, value, display)
@@ -3127,6 +3319,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.last_traded_px = {}
 -- Size: Last Traded Px
 euronext_optiq_orderentrygateway_sbe_v2_1.last_traded_px.size = 8
 
+-- Parse: Last Traded Px
+euronext_optiq_orderentrygateway_sbe_v2_1.last_traded_px.parse = TvbRange.le_int64
+
 -- Display: Last Traded Px
 euronext_optiq_orderentrygateway_sbe_v2_1.last_traded_px.display = function(value)
   return "Last Traded Px: "..value
@@ -3136,7 +3331,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.last_traded_px.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.last_traded_px.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.last_traded_px.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.last_traded_px.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.last_traded_px, range, value, display)
@@ -3150,6 +3345,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.leaves_qty = {}
 -- Size: Leaves Qty
 euronext_optiq_orderentrygateway_sbe_v2_1.leaves_qty.size = 8
 
+-- Parse: Leaves Qty
+euronext_optiq_orderentrygateway_sbe_v2_1.leaves_qty.parse = TvbRange.le_uint64
+
 -- Display: Leaves Qty
 euronext_optiq_orderentrygateway_sbe_v2_1.leaves_qty.display = function(value)
   return "Leaves Qty: "..value
@@ -3159,7 +3357,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.leaves_qty.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.leaves_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.leaves_qty.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.leaves_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.leaves_qty, range, value, display)
@@ -3172,6 +3370,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.leg_bid_order_id = {}
 
 -- Size: Leg Bid Order Id
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_bid_order_id.size = 8
+
+-- Parse: Leg Bid Order Id
+euronext_optiq_orderentrygateway_sbe_v2_1.leg_bid_order_id.parse = TvbRange.le_uint64
 
 -- Display: Leg Bid Order Id
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_bid_order_id.display = function(value)
@@ -3187,7 +3388,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_bid_order_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.leg_bid_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.leg_bid_order_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.leg_bid_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.leg_bid_order_id, range, value, display)
@@ -3200,6 +3401,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.leg_error_code = {}
 
 -- Size: Leg Error Code
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_error_code.size = 2
+
+-- Parse: Leg Error Code
+euronext_optiq_orderentrygateway_sbe_v2_1.leg_error_code.parse = TvbRange.le_uint
 
 -- Display: Leg Error Code
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_error_code.display = function(value)
@@ -3215,7 +3419,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_error_code.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.leg_error_code.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.leg_error_code.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.leg_error_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.leg_error_code, range, value, display)
@@ -3228,6 +3432,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.leg_instrument_id = {}
 
 -- Size: Leg Instrument Id
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_instrument_id.size = 4
+
+-- Parse: Leg Instrument Id
+euronext_optiq_orderentrygateway_sbe_v2_1.leg_instrument_id.parse = TvbRange.le_uint
 
 -- Display: Leg Instrument Id
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_instrument_id.display = function(value)
@@ -3243,7 +3450,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.leg_instrument_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.leg_instrument_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.leg_instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.leg_instrument_id, range, value, display)
@@ -3256,6 +3463,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.leg_last_px = {}
 
 -- Size: Leg Last Px
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_last_px.size = 8
+
+-- Parse: Leg Last Px
+euronext_optiq_orderentrygateway_sbe_v2_1.leg_last_px.parse = TvbRange.le_int64
 
 -- Display: Leg Last Px
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_last_px.display = function(value)
@@ -3271,7 +3481,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_last_px.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.leg_last_px.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.leg_last_px.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.leg_last_px.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.leg_last_px, range, value, display)
@@ -3284,6 +3494,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.leg_last_qty = {}
 
 -- Size: Leg Last Qty
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_last_qty.size = 8
+
+-- Parse: Leg Last Qty
+euronext_optiq_orderentrygateway_sbe_v2_1.leg_last_qty.parse = TvbRange.le_uint64
 
 -- Display: Leg Last Qty
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_last_qty.display = function(value)
@@ -3299,7 +3512,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_last_qty.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.leg_last_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.leg_last_qty.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.leg_last_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.leg_last_qty, range, value, display)
@@ -3357,6 +3570,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.leg_offer_order_id = {}
 -- Size: Leg Offer Order Id
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_offer_order_id.size = 8
 
+-- Parse: Leg Offer Order Id
+euronext_optiq_orderentrygateway_sbe_v2_1.leg_offer_order_id.parse = TvbRange.le_uint64
+
 -- Display: Leg Offer Order Id
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_offer_order_id.display = function(value)
   -- Check if field has value
@@ -3371,7 +3587,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_offer_order_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.leg_offer_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.leg_offer_order_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.leg_offer_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.leg_offer_order_id, range, value, display)
@@ -3385,6 +3601,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.leg_price = {}
 -- Size: Leg Price
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_price.size = 8
 
+-- Parse: Leg Price
+euronext_optiq_orderentrygateway_sbe_v2_1.leg_price.parse = TvbRange.le_int64
+
 -- Display: Leg Price
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_price.display = function(value)
   return "Leg Price: "..value
@@ -3394,7 +3613,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_price.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.leg_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.leg_price.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.leg_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.leg_price, range, value, display)
@@ -3407,6 +3626,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.leg_price_optional = {}
 
 -- Size: Leg Price Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_price_optional.size = 8
+
+-- Parse: Leg Price Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.leg_price_optional.parse = TvbRange.le_int64
 
 -- Display: Leg Price Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_price_optional.display = function(value)
@@ -3422,7 +3644,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_price_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.leg_price_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.leg_price_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.leg_price_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.leg_price_optional, range, value, display)
@@ -3435,6 +3657,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.leg_put_or_call = {}
 
 -- Size: Leg Put Or Call
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_put_or_call.size = 1
+
+-- Parse: Leg Put Or Call
+euronext_optiq_orderentrygateway_sbe_v2_1.leg_put_or_call.parse = TvbRange.uint
 
 -- Display: Leg Put Or Call
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_put_or_call.display = function(value)
@@ -3455,7 +3680,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_put_or_call.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.leg_put_or_call.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.leg_put_or_call.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.leg_put_or_call.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.leg_put_or_call, range, value, display)
@@ -3469,6 +3694,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.leg_ratio = {}
 -- Size: Leg Ratio
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_ratio.size = 4
 
+-- Parse: Leg Ratio
+euronext_optiq_orderentrygateway_sbe_v2_1.leg_ratio.parse = TvbRange.le_uint
+
 -- Display: Leg Ratio
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_ratio.display = function(value)
   return "Leg Ratio: "..value
@@ -3478,7 +3706,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_ratio.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.leg_ratio.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.leg_ratio.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.leg_ratio.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.leg_ratio, range, value, display)
@@ -3491,6 +3719,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.leg_ratio_optional = {}
 
 -- Size: Leg Ratio Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_ratio_optional.size = 4
+
+-- Parse: Leg Ratio Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.leg_ratio_optional.parse = TvbRange.le_uint
 
 -- Display: Leg Ratio Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_ratio_optional.display = function(value)
@@ -3506,7 +3737,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_ratio_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.leg_ratio_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.leg_ratio_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.leg_ratio_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.leg_ratio_optional, range, value, display)
@@ -3519,6 +3750,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.leg_security_type = {}
 
 -- Size: Leg Security Type
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_security_type.size = 1
+
+-- Parse: Leg Security Type
+euronext_optiq_orderentrygateway_sbe_v2_1.leg_security_type.parse = TvbRange.uint
 
 -- Display: Leg Security Type
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_security_type.labels = {
@@ -3535,7 +3769,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_security_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.leg_security_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.leg_security_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.leg_security_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.leg_security_type, range, value, display)
@@ -3548,6 +3782,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.leg_side = {}
 
 -- Size: Leg Side
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_side.size = 1
+
+-- Parse: Leg Side
+euronext_optiq_orderentrygateway_sbe_v2_1.leg_side.parse = TvbRange.uint
 
 -- Display: Leg Side
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_side.labels = {
@@ -3563,7 +3800,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_side.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.leg_side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.leg_side.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.leg_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.leg_side, range, value, display)
@@ -3576,6 +3813,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.leg_side_optional = {}
 
 -- Size: Leg Side Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_side_optional.size = 1
+
+-- Parse: Leg Side Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.leg_side_optional.parse = TvbRange.uint
 
 -- Display: Leg Side Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_side_optional.display = function(value)
@@ -3596,7 +3836,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_side_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.leg_side_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.leg_side_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.leg_side_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.leg_side_optional, range, value, display)
@@ -3609,6 +3849,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.leg_strike_price = {}
 
 -- Size: Leg Strike Price
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_strike_price.size = 8
+
+-- Parse: Leg Strike Price
+euronext_optiq_orderentrygateway_sbe_v2_1.leg_strike_price.parse = TvbRange.le_int64
 
 -- Display: Leg Strike Price
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_strike_price.display = function(value)
@@ -3624,7 +3867,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_strike_price.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.leg_strike_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.leg_strike_price.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.leg_strike_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.leg_strike_price, range, value, display)
@@ -3638,6 +3881,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.leg_symbol_index = {}
 -- Size: Leg Symbol Index
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_symbol_index.size = 4
 
+-- Parse: Leg Symbol Index
+euronext_optiq_orderentrygateway_sbe_v2_1.leg_symbol_index.parse = TvbRange.le_uint
+
 -- Display: Leg Symbol Index
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_symbol_index.display = function(value)
   return "Leg Symbol Index: "..value
@@ -3647,7 +3893,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.leg_symbol_index.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.leg_symbol_index.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.leg_symbol_index.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.leg_symbol_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.leg_symbol_index, range, value, display)
@@ -3660,6 +3906,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.lis_transaction_id = {}
 
 -- Size: Lis Transaction Id
 euronext_optiq_orderentrygateway_sbe_v2_1.lis_transaction_id.size = 4
+
+-- Parse: Lis Transaction Id
+euronext_optiq_orderentrygateway_sbe_v2_1.lis_transaction_id.parse = TvbRange.le_uint
 
 -- Display: Lis Transaction Id
 euronext_optiq_orderentrygateway_sbe_v2_1.lis_transaction_id.display = function(value)
@@ -3675,7 +3924,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.lis_transaction_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.lis_transaction_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.lis_transaction_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.lis_transaction_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.lis_transaction_id, range, value, display)
@@ -3688,6 +3937,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.log_out_reason_code = {}
 
 -- Size: Log Out Reason Code
 euronext_optiq_orderentrygateway_sbe_v2_1.log_out_reason_code.size = 1
+
+-- Parse: Log Out Reason Code
+euronext_optiq_orderentrygateway_sbe_v2_1.log_out_reason_code.parse = TvbRange.uint
 
 -- Display: Log Out Reason Code
 euronext_optiq_orderentrygateway_sbe_v2_1.log_out_reason_code.labels = {
@@ -3707,7 +3959,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.log_out_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.log_out_reason_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.log_out_reason_code.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.log_out_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.log_out_reason_code, range, value, display)
@@ -3721,6 +3973,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.logical_access_id = {}
 -- Size: Logical Access Id
 euronext_optiq_orderentrygateway_sbe_v2_1.logical_access_id.size = 4
 
+-- Parse: Logical Access Id
+euronext_optiq_orderentrygateway_sbe_v2_1.logical_access_id.parse = TvbRange.le_uint
+
 -- Display: Logical Access Id
 euronext_optiq_orderentrygateway_sbe_v2_1.logical_access_id.display = function(value)
   return "Logical Access Id: "..value
@@ -3730,7 +3985,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.logical_access_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.logical_access_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.logical_access_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.logical_access_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.logical_access_id, range, value, display)
@@ -3743,6 +3998,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.logical_access_id_optional = {}
 
 -- Size: Logical Access Id Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.logical_access_id_optional.size = 4
+
+-- Parse: Logical Access Id Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.logical_access_id_optional.parse = TvbRange.le_uint
 
 -- Display: Logical Access Id Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.logical_access_id_optional.display = function(value)
@@ -3758,7 +4016,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.logical_access_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.logical_access_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.logical_access_id_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.logical_access_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.logical_access_id_optional, range, value, display)
@@ -3771,6 +4029,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.logon_reject_code = {}
 
 -- Size: Logon Reject Code
 euronext_optiq_orderentrygateway_sbe_v2_1.logon_reject_code.size = 1
+
+-- Parse: Logon Reject Code
+euronext_optiq_orderentrygateway_sbe_v2_1.logon_reject_code.parse = TvbRange.uint
 
 -- Display: Logon Reject Code
 euronext_optiq_orderentrygateway_sbe_v2_1.logon_reject_code.labels = {
@@ -3791,7 +4052,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.logon_reject_code.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.logon_reject_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.logon_reject_code.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.logon_reject_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.logon_reject_code, range, value, display)
@@ -3849,6 +4110,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.lp_action_code = {}
 -- Size: Lp Action Code
 euronext_optiq_orderentrygateway_sbe_v2_1.lp_action_code.size = 1
 
+-- Parse: Lp Action Code
+euronext_optiq_orderentrygateway_sbe_v2_1.lp_action_code.parse = TvbRange.uint
+
 -- Display: Lp Action Code
 euronext_optiq_orderentrygateway_sbe_v2_1.lp_action_code.labels = {
   [1] = "Lp Action Code: Knock In By Issuer Kibi (1)",
@@ -3866,7 +4130,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.lp_action_code.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.lp_action_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.lp_action_code.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.lp_action_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.lp_action_code, range, value, display)
@@ -3879,6 +4143,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.lp_role = {}
 
 -- Size: Lp Role
 euronext_optiq_orderentrygateway_sbe_v2_1.lp_role.size = 1
+
+-- Parse: Lp Role
+euronext_optiq_orderentrygateway_sbe_v2_1.lp_role.parse = TvbRange.uint
 
 -- Display: Lp Role
 euronext_optiq_orderentrygateway_sbe_v2_1.lp_role.labels = {
@@ -3895,7 +4162,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.lp_role.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.lp_role.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.lp_role.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.lp_role.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.lp_role, range, value, display)
@@ -3908,6 +4175,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.lp_role_optional = {}
 
 -- Size: Lp Role Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.lp_role_optional.size = 1
+
+-- Parse: Lp Role Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.lp_role_optional.parse = TvbRange.uint
 
 -- Display: Lp Role Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.lp_role_optional.display = function(value)
@@ -3931,7 +4201,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.lp_role_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.lp_role_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.lp_role_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.lp_role_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.lp_role_optional, range, value, display)
@@ -3989,6 +4259,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.message_price_notation = {}
 -- Size: Message Price Notation
 euronext_optiq_orderentrygateway_sbe_v2_1.message_price_notation.size = 1
 
+-- Parse: Message Price Notation
+euronext_optiq_orderentrygateway_sbe_v2_1.message_price_notation.parse = TvbRange.uint
+
 -- Display: Message Price Notation
 euronext_optiq_orderentrygateway_sbe_v2_1.message_price_notation.display = function(value)
   if value == 1 then
@@ -4011,7 +4284,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.message_price_notation.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.message_price_notation.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.message_price_notation.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.message_price_notation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.message_price_notation, range, value, display)
@@ -4069,6 +4342,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.min_order_qty = {}
 -- Size: Min Order Qty
 euronext_optiq_orderentrygateway_sbe_v2_1.min_order_qty.size = 8
 
+-- Parse: Min Order Qty
+euronext_optiq_orderentrygateway_sbe_v2_1.min_order_qty.parse = TvbRange.le_uint64
+
 -- Display: Min Order Qty
 euronext_optiq_orderentrygateway_sbe_v2_1.min_order_qty.display = function(value)
   -- Check if field has value
@@ -4083,7 +4359,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.min_order_qty.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.min_order_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.min_order_qty.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.min_order_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.min_order_qty, range, value, display)
@@ -4096,6 +4372,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.miscellaneous_fee_amount = {}
 
 -- Size: Miscellaneous Fee Amount
 euronext_optiq_orderentrygateway_sbe_v2_1.miscellaneous_fee_amount.size = 8
+
+-- Parse: Miscellaneous Fee Amount
+euronext_optiq_orderentrygateway_sbe_v2_1.miscellaneous_fee_amount.parse = TvbRange.le_int64
 
 -- Display: Miscellaneous Fee Amount
 euronext_optiq_orderentrygateway_sbe_v2_1.miscellaneous_fee_amount.display = function(value)
@@ -4111,7 +4390,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.miscellaneous_fee_amount.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.miscellaneous_fee_amount.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.miscellaneous_fee_amount.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.miscellaneous_fee_amount.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.miscellaneous_fee_amount, range, value, display)
@@ -4125,6 +4404,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.msg_seq_num = {}
 -- Size: Msg Seq Num
 euronext_optiq_orderentrygateway_sbe_v2_1.msg_seq_num.size = 4
 
+-- Parse: Msg Seq Num
+euronext_optiq_orderentrygateway_sbe_v2_1.msg_seq_num.parse = TvbRange.le_uint
+
 -- Display: Msg Seq Num
 euronext_optiq_orderentrygateway_sbe_v2_1.msg_seq_num.display = function(value)
   return "Msg Seq Num: "..value
@@ -4134,7 +4416,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.msg_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.msg_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.msg_seq_num.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.msg_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.msg_seq_num, range, value, display)
@@ -4147,6 +4429,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.non_executing_broker_short_code = {}
 
 -- Size: Non Executing Broker Short Code
 euronext_optiq_orderentrygateway_sbe_v2_1.non_executing_broker_short_code.size = 4
+
+-- Parse: Non Executing Broker Short Code
+euronext_optiq_orderentrygateway_sbe_v2_1.non_executing_broker_short_code.parse = TvbRange.le_int
 
 -- Display: Non Executing Broker Short Code
 euronext_optiq_orderentrygateway_sbe_v2_1.non_executing_broker_short_code.display = function(value)
@@ -4162,7 +4447,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.non_executing_broker_short_code.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.non_executing_broker_short_code.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.non_executing_broker_short_code.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.non_executing_broker_short_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.non_executing_broker_short_code, range, value, display)
@@ -4175,6 +4460,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.non_executing_client_id = {}
 
 -- Size: Non Executing Client Id
 euronext_optiq_orderentrygateway_sbe_v2_1.non_executing_client_id.size = 2
+
+-- Parse: Non Executing Client Id
+euronext_optiq_orderentrygateway_sbe_v2_1.non_executing_client_id.parse = TvbRange.le_uint
 
 -- Display: Non Executing Client Id
 euronext_optiq_orderentrygateway_sbe_v2_1.non_executing_client_id.display = function(value)
@@ -4190,7 +4478,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.non_executing_client_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.non_executing_client_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.non_executing_client_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.non_executing_client_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.non_executing_client_id, range, value, display)
@@ -4204,6 +4492,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.num_in_group = {}
 -- Size: Num In Group
 euronext_optiq_orderentrygateway_sbe_v2_1.num_in_group.size = 1
 
+-- Parse: Num In Group
+euronext_optiq_orderentrygateway_sbe_v2_1.num_in_group.parse = TvbRange.uint
+
 -- Display: Num In Group
 euronext_optiq_orderentrygateway_sbe_v2_1.num_in_group.display = function(value)
   return "Num In Group: "..value
@@ -4213,7 +4504,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.num_in_group.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.num_in_group.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.num_in_group.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.num_in_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.num_in_group, range, value, display)
@@ -4226,6 +4517,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.number_of_lps = {}
 
 -- Size: Number Of Lps
 euronext_optiq_orderentrygateway_sbe_v2_1.number_of_lps.size = 1
+
+-- Parse: Number Of Lps
+euronext_optiq_orderentrygateway_sbe_v2_1.number_of_lps.parse = TvbRange.uint
 
 -- Display: Number Of Lps
 euronext_optiq_orderentrygateway_sbe_v2_1.number_of_lps.display = function(value)
@@ -4241,7 +4535,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.number_of_lps.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.number_of_lps.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.number_of_lps.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.number_of_lps.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.number_of_lps, range, value, display)
@@ -4255,6 +4549,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.oe_partition_id = {}
 -- Size: Oe Partition Id
 euronext_optiq_orderentrygateway_sbe_v2_1.oe_partition_id.size = 2
 
+-- Parse: Oe Partition Id
+euronext_optiq_orderentrygateway_sbe_v2_1.oe_partition_id.parse = TvbRange.le_uint
+
 -- Display: Oe Partition Id
 euronext_optiq_orderentrygateway_sbe_v2_1.oe_partition_id.display = function(value)
   return "Oe Partition Id: "..value
@@ -4264,7 +4561,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.oe_partition_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.oe_partition_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.oe_partition_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.oe_partition_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.oe_partition_id, range, value, display)
@@ -4277,6 +4574,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.oe_partition_id_optional = {}
 
 -- Size: Oe Partition Id Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.oe_partition_id_optional.size = 2
+
+-- Parse: Oe Partition Id Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.oe_partition_id_optional.parse = TvbRange.le_uint
 
 -- Display: Oe Partition Id Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.oe_partition_id_optional.display = function(value)
@@ -4292,7 +4592,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.oe_partition_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.oe_partition_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.oe_partition_id_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.oe_partition_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.oe_partition_id_optional, range, value, display)
@@ -4306,6 +4606,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.oeg_in_from_me = {}
 -- Size: Oeg In From Me
 euronext_optiq_orderentrygateway_sbe_v2_1.oeg_in_from_me.size = 8
 
+-- Parse: Oeg In From Me
+euronext_optiq_orderentrygateway_sbe_v2_1.oeg_in_from_me.parse = TvbRange.le_uint64
+
 -- Display: Oeg In From Me
 euronext_optiq_orderentrygateway_sbe_v2_1.oeg_in_from_me.display = function(value)
   return "Oeg In From Me: "..value
@@ -4315,7 +4618,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.oeg_in_from_me.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.oeg_in_from_me.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.oeg_in_from_me.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.oeg_in_from_me.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.oeg_in_from_me, range, value, display)
@@ -4328,6 +4631,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.oeg_in_from_me_optional = {}
 
 -- Size: Oeg In From Me Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.oeg_in_from_me_optional.size = 8
+
+-- Parse: Oeg In From Me Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.oeg_in_from_me_optional.parse = TvbRange.le_uint64
 
 -- Display: Oeg In From Me Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.oeg_in_from_me_optional.display = function(value)
@@ -4343,7 +4649,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.oeg_in_from_me_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.oeg_in_from_me_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.oeg_in_from_me_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.oeg_in_from_me_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.oeg_in_from_me_optional, range, value, display)
@@ -4356,6 +4662,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.oeg_in_from_member = {}
 
 -- Size: Oeg In From Member
 euronext_optiq_orderentrygateway_sbe_v2_1.oeg_in_from_member.size = 8
+
+-- Parse: Oeg In From Member
+euronext_optiq_orderentrygateway_sbe_v2_1.oeg_in_from_member.parse = TvbRange.le_uint64
 
 -- Display: Oeg In From Member
 euronext_optiq_orderentrygateway_sbe_v2_1.oeg_in_from_member.display = function(value)
@@ -4371,7 +4680,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.oeg_in_from_member.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.oeg_in_from_member.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.oeg_in_from_member.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.oeg_in_from_member.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.oeg_in_from_member, range, value, display)
@@ -4384,6 +4693,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.oeg_out_time_to_me = {}
 
 -- Size: Oeg Out Time To Me
 euronext_optiq_orderentrygateway_sbe_v2_1.oeg_out_time_to_me.size = 8
+
+-- Parse: Oeg Out Time To Me
+euronext_optiq_orderentrygateway_sbe_v2_1.oeg_out_time_to_me.parse = TvbRange.le_uint64
 
 -- Display: Oeg Out Time To Me
 euronext_optiq_orderentrygateway_sbe_v2_1.oeg_out_time_to_me.display = function(value)
@@ -4399,7 +4711,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.oeg_out_time_to_me.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.oeg_out_time_to_me.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.oeg_out_time_to_me.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.oeg_out_time_to_me.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.oeg_out_time_to_me, range, value, display)
@@ -4413,6 +4725,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.oeg_out_to_member = {}
 -- Size: Oeg Out To Member
 euronext_optiq_orderentrygateway_sbe_v2_1.oeg_out_to_member.size = 8
 
+-- Parse: Oeg Out To Member
+euronext_optiq_orderentrygateway_sbe_v2_1.oeg_out_to_member.parse = TvbRange.le_uint64
+
 -- Display: Oeg Out To Member
 euronext_optiq_orderentrygateway_sbe_v2_1.oeg_out_to_member.display = function(value)
   return "Oeg Out To Member: "..value
@@ -4422,7 +4737,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.oeg_out_to_member.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.oeg_out_to_member.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.oeg_out_to_member.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.oeg_out_to_member.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.oeg_out_to_member, range, value, display)
@@ -4435,6 +4750,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.oeg_out_to_member_optional = {}
 
 -- Size: Oeg Out To Member Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.oeg_out_to_member_optional.size = 8
+
+-- Parse: Oeg Out To Member Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.oeg_out_to_member_optional.parse = TvbRange.le_uint64
 
 -- Display: Oeg Out To Member Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.oeg_out_to_member_optional.display = function(value)
@@ -4450,7 +4768,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.oeg_out_to_member_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.oeg_out_to_member_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.oeg_out_to_member_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.oeg_out_to_member_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.oeg_out_to_member_optional, range, value, display)
@@ -4463,6 +4781,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.offer_error_code = {}
 
 -- Size: Offer Error Code
 euronext_optiq_orderentrygateway_sbe_v2_1.offer_error_code.size = 2
+
+-- Parse: Offer Error Code
+euronext_optiq_orderentrygateway_sbe_v2_1.offer_error_code.parse = TvbRange.le_uint
 
 -- Display: Offer Error Code
 euronext_optiq_orderentrygateway_sbe_v2_1.offer_error_code.display = function(value)
@@ -4478,7 +4799,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.offer_error_code.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.offer_error_code.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.offer_error_code.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.offer_error_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.offer_error_code, range, value, display)
@@ -4491,6 +4812,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.offer_order_id = {}
 
 -- Size: Offer Order Id
 euronext_optiq_orderentrygateway_sbe_v2_1.offer_order_id.size = 8
+
+-- Parse: Offer Order Id
+euronext_optiq_orderentrygateway_sbe_v2_1.offer_order_id.parse = TvbRange.le_uint64
 
 -- Display: Offer Order Id
 euronext_optiq_orderentrygateway_sbe_v2_1.offer_order_id.display = function(value)
@@ -4506,7 +4830,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.offer_order_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.offer_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.offer_order_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.offer_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.offer_order_id, range, value, display)
@@ -4519,6 +4843,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.offer_px = {}
 
 -- Size: Offer Px
 euronext_optiq_orderentrygateway_sbe_v2_1.offer_px.size = 8
+
+-- Parse: Offer Px
+euronext_optiq_orderentrygateway_sbe_v2_1.offer_px.parse = TvbRange.le_int64
 
 -- Display: Offer Px
 euronext_optiq_orderentrygateway_sbe_v2_1.offer_px.display = function(value)
@@ -4534,7 +4861,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.offer_px.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.offer_px.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.offer_px.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.offer_px.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.offer_px, range, value, display)
@@ -4547,6 +4874,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.offer_quantity = {}
 
 -- Size: Offer Quantity
 euronext_optiq_orderentrygateway_sbe_v2_1.offer_quantity.size = 8
+
+-- Parse: Offer Quantity
+euronext_optiq_orderentrygateway_sbe_v2_1.offer_quantity.parse = TvbRange.le_uint64
 
 -- Display: Offer Quantity
 euronext_optiq_orderentrygateway_sbe_v2_1.offer_quantity.display = function(value)
@@ -4562,7 +4892,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.offer_quantity.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.offer_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.offer_quantity.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.offer_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.offer_quantity, range, value, display)
@@ -4575,6 +4905,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.offer_size = {}
 
 -- Size: Offer Size
 euronext_optiq_orderentrygateway_sbe_v2_1.offer_size.size = 8
+
+-- Parse: Offer Size
+euronext_optiq_orderentrygateway_sbe_v2_1.offer_size.parse = TvbRange.le_uint64
 
 -- Display: Offer Size
 euronext_optiq_orderentrygateway_sbe_v2_1.offer_size.display = function(value)
@@ -4590,7 +4923,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.offer_size.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.offer_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.offer_size.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.offer_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.offer_size, range, value, display)
@@ -4603,6 +4936,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.operation_type = {}
 
 -- Size: Operation Type
 euronext_optiq_orderentrygateway_sbe_v2_1.operation_type.size = 1
+
+-- Parse: Operation Type
+euronext_optiq_orderentrygateway_sbe_v2_1.operation_type.parse = TvbRange.uint
 
 -- Display: Operation Type
 euronext_optiq_orderentrygateway_sbe_v2_1.operation_type.labels = {
@@ -4621,7 +4957,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.operation_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.operation_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.operation_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.operation_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.operation_type, range, value, display)
@@ -4634,6 +4970,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.option_type = {}
 
 -- Size: Option Type
 euronext_optiq_orderentrygateway_sbe_v2_1.option_type.size = 1
+
+-- Parse: Option Type
+euronext_optiq_orderentrygateway_sbe_v2_1.option_type.parse = TvbRange.uint
 
 -- Display: Option Type
 euronext_optiq_orderentrygateway_sbe_v2_1.option_type.display = function(value)
@@ -4654,7 +4993,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.option_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.option_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.option_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.option_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.option_type, range, value, display)
@@ -4667,6 +5006,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.order_actor_type = {}
 
 -- Size: Order Actor Type
 euronext_optiq_orderentrygateway_sbe_v2_1.order_actor_type.size = 1
+
+-- Parse: Order Actor Type
+euronext_optiq_orderentrygateway_sbe_v2_1.order_actor_type.parse = TvbRange.uint
 
 -- Display: Order Actor Type
 euronext_optiq_orderentrygateway_sbe_v2_1.order_actor_type.labels = {
@@ -4682,7 +5024,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.order_actor_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.order_actor_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.order_actor_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.order_actor_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.order_actor_type, range, value, display)
@@ -4695,6 +5037,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.order_category = {}
 
 -- Size: Order Category
 euronext_optiq_orderentrygateway_sbe_v2_1.order_category.size = 1
+
+-- Parse: Order Category
+euronext_optiq_orderentrygateway_sbe_v2_1.order_category.parse = TvbRange.uint
 
 -- Display: Order Category
 euronext_optiq_orderentrygateway_sbe_v2_1.order_category.display = function(value)
@@ -4721,7 +5066,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.order_category.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.order_category.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.order_category.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.order_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.order_category, range, value, display)
@@ -4734,6 +5079,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.order_expiration_date = {}
 
 -- Size: Order Expiration Date
 euronext_optiq_orderentrygateway_sbe_v2_1.order_expiration_date.size = 2
+
+-- Parse: Order Expiration Date
+euronext_optiq_orderentrygateway_sbe_v2_1.order_expiration_date.parse = TvbRange.le_uint
 
 -- Display: Order Expiration Date
 euronext_optiq_orderentrygateway_sbe_v2_1.order_expiration_date.display = function(value)
@@ -4749,7 +5097,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.order_expiration_date.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.order_expiration_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.order_expiration_date.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.order_expiration_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.order_expiration_date, range, value, display)
@@ -4762,6 +5110,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.order_expiration_time = {}
 
 -- Size: Order Expiration Time
 euronext_optiq_orderentrygateway_sbe_v2_1.order_expiration_time.size = 4
+
+-- Parse: Order Expiration Time
+euronext_optiq_orderentrygateway_sbe_v2_1.order_expiration_time.parse = TvbRange.le_uint
 
 -- Display: Order Expiration Time
 euronext_optiq_orderentrygateway_sbe_v2_1.order_expiration_time.display = function(value)
@@ -4777,7 +5128,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.order_expiration_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.order_expiration_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.order_expiration_time.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.order_expiration_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.order_expiration_time, range, value, display)
@@ -4791,6 +5142,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.order_id = {}
 -- Size: Order Id
 euronext_optiq_orderentrygateway_sbe_v2_1.order_id.size = 8
 
+-- Parse: Order Id
+euronext_optiq_orderentrygateway_sbe_v2_1.order_id.parse = TvbRange.le_uint64
+
 -- Display: Order Id
 euronext_optiq_orderentrygateway_sbe_v2_1.order_id.display = function(value)
   return "Order Id: "..value
@@ -4800,7 +5154,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.order_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.order_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.order_id, range, value, display)
@@ -4813,6 +5167,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.order_id_optional = {}
 
 -- Size: Order Id Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.order_id_optional.size = 8
+
+-- Parse: Order Id Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.order_id_optional.parse = TvbRange.le_uint64
 
 -- Display: Order Id Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.order_id_optional.display = function(value)
@@ -4828,7 +5185,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.order_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.order_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.order_id_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.order_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.order_id_optional, range, value, display)
@@ -4841,6 +5198,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.order_priority = {}
 
 -- Size: Order Priority
 euronext_optiq_orderentrygateway_sbe_v2_1.order_priority.size = 8
+
+-- Parse: Order Priority
+euronext_optiq_orderentrygateway_sbe_v2_1.order_priority.parse = TvbRange.le_uint64
 
 -- Display: Order Priority
 euronext_optiq_orderentrygateway_sbe_v2_1.order_priority.display = function(value)
@@ -4856,7 +5216,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.order_priority.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.order_priority.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.order_priority.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.order_priority.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.order_priority, range, value, display)
@@ -4870,6 +5230,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.order_px = {}
 -- Size: Order Px
 euronext_optiq_orderentrygateway_sbe_v2_1.order_px.size = 8
 
+-- Parse: Order Px
+euronext_optiq_orderentrygateway_sbe_v2_1.order_px.parse = TvbRange.le_int64
+
 -- Display: Order Px
 euronext_optiq_orderentrygateway_sbe_v2_1.order_px.display = function(value)
   return "Order Px: "..value
@@ -4879,7 +5242,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.order_px.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.order_px.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.order_px.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.order_px.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.order_px, range, value, display)
@@ -4892,6 +5255,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.order_px_optional = {}
 
 -- Size: Order Px Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.order_px_optional.size = 8
+
+-- Parse: Order Px Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.order_px_optional.parse = TvbRange.le_int64
 
 -- Display: Order Px Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.order_px_optional.display = function(value)
@@ -4907,7 +5273,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.order_px_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.order_px_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.order_px_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.order_px_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.order_px_optional, range, value, display)
@@ -4921,6 +5287,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.order_qty = {}
 -- Size: Order Qty
 euronext_optiq_orderentrygateway_sbe_v2_1.order_qty.size = 8
 
+-- Parse: Order Qty
+euronext_optiq_orderentrygateway_sbe_v2_1.order_qty.parse = TvbRange.le_uint64
+
 -- Display: Order Qty
 euronext_optiq_orderentrygateway_sbe_v2_1.order_qty.display = function(value)
   return "Order Qty: "..value
@@ -4930,7 +5299,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.order_qty.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.order_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.order_qty.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.order_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.order_qty, range, value, display)
@@ -4943,6 +5312,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.order_qty_optional = {}
 
 -- Size: Order Qty Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.order_qty_optional.size = 8
+
+-- Parse: Order Qty Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.order_qty_optional.parse = TvbRange.le_uint64
 
 -- Display: Order Qty Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.order_qty_optional.display = function(value)
@@ -4958,7 +5330,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.order_qty_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.order_qty_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.order_qty_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.order_qty_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.order_qty_optional, range, value, display)
@@ -4971,6 +5343,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.order_size_limit = {}
 
 -- Size: Order Size Limit
 euronext_optiq_orderentrygateway_sbe_v2_1.order_size_limit.size = 8
+
+-- Parse: Order Size Limit
+euronext_optiq_orderentrygateway_sbe_v2_1.order_size_limit.parse = TvbRange.le_uint64
 
 -- Display: Order Size Limit
 euronext_optiq_orderentrygateway_sbe_v2_1.order_size_limit.display = function(value)
@@ -4986,7 +5361,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.order_size_limit.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.order_size_limit.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.order_size_limit.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.order_size_limit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.order_size_limit, range, value, display)
@@ -4999,6 +5374,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.order_type = {}
 
 -- Size: Order Type
 euronext_optiq_orderentrygateway_sbe_v2_1.order_type.size = 1
+
+-- Parse: Order Type
+euronext_optiq_orderentrygateway_sbe_v2_1.order_type.parse = TvbRange.uint
 
 -- Display: Order Type
 euronext_optiq_orderentrygateway_sbe_v2_1.order_type.labels = {
@@ -5022,7 +5400,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.order_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.order_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.order_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.order_type, range, value, display)
@@ -5035,6 +5413,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.orig_client_order_id = {}
 
 -- Size: Orig Client Order Id
 euronext_optiq_orderentrygateway_sbe_v2_1.orig_client_order_id.size = 8
+
+-- Parse: Orig Client Order Id
+euronext_optiq_orderentrygateway_sbe_v2_1.orig_client_order_id.parse = TvbRange.le_int64
 
 -- Display: Orig Client Order Id
 euronext_optiq_orderentrygateway_sbe_v2_1.orig_client_order_id.display = function(value)
@@ -5050,7 +5431,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.orig_client_order_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.orig_client_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.orig_client_order_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.orig_client_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.orig_client_order_id, range, value, display)
@@ -5063,6 +5444,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.other_leg_last_px = {}
 
 -- Size: Other Leg Last Px
 euronext_optiq_orderentrygateway_sbe_v2_1.other_leg_last_px.size = 8
+
+-- Parse: Other Leg Last Px
+euronext_optiq_orderentrygateway_sbe_v2_1.other_leg_last_px.parse = TvbRange.le_int64
 
 -- Display: Other Leg Last Px
 euronext_optiq_orderentrygateway_sbe_v2_1.other_leg_last_px.display = function(value)
@@ -5078,7 +5462,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.other_leg_last_px.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.other_leg_last_px.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.other_leg_last_px.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.other_leg_last_px.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.other_leg_last_px, range, value, display)
@@ -5136,6 +5520,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.parent_exec_id = {}
 -- Size: Parent Exec Id
 euronext_optiq_orderentrygateway_sbe_v2_1.parent_exec_id.size = 4
 
+-- Parse: Parent Exec Id
+euronext_optiq_orderentrygateway_sbe_v2_1.parent_exec_id.parse = TvbRange.le_uint
+
 -- Display: Parent Exec Id
 euronext_optiq_orderentrygateway_sbe_v2_1.parent_exec_id.display = function(value)
   -- Check if field has value
@@ -5150,7 +5537,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.parent_exec_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.parent_exec_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.parent_exec_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.parent_exec_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.parent_exec_id, range, value, display)
@@ -5163,6 +5550,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.parent_symbol_index = {}
 
 -- Size: Parent Symbol Index
 euronext_optiq_orderentrygateway_sbe_v2_1.parent_symbol_index.size = 4
+
+-- Parse: Parent Symbol Index
+euronext_optiq_orderentrygateway_sbe_v2_1.parent_symbol_index.parse = TvbRange.le_uint
 
 -- Display: Parent Symbol Index
 euronext_optiq_orderentrygateway_sbe_v2_1.parent_symbol_index.display = function(value)
@@ -5178,7 +5568,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.parent_symbol_index.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.parent_symbol_index.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.parent_symbol_index.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.parent_symbol_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.parent_symbol_index, range, value, display)
@@ -5191,6 +5581,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.peg_offset = {}
 
 -- Size: Peg Offset
 euronext_optiq_orderentrygateway_sbe_v2_1.peg_offset.size = 1
+
+-- Parse: Peg Offset
+euronext_optiq_orderentrygateway_sbe_v2_1.peg_offset.parse = TvbRange.int
 
 -- Display: Peg Offset
 euronext_optiq_orderentrygateway_sbe_v2_1.peg_offset.display = function(value)
@@ -5206,7 +5599,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.peg_offset.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.peg_offset.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.peg_offset.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.peg_offset.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.peg_offset, range, value, display)
@@ -5219,6 +5612,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.potential_matching_px = {}
 
 -- Size: Potential Matching Px
 euronext_optiq_orderentrygateway_sbe_v2_1.potential_matching_px.size = 8
+
+-- Parse: Potential Matching Px
+euronext_optiq_orderentrygateway_sbe_v2_1.potential_matching_px.parse = TvbRange.le_int64
 
 -- Display: Potential Matching Px
 euronext_optiq_orderentrygateway_sbe_v2_1.potential_matching_px.display = function(value)
@@ -5234,7 +5630,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.potential_matching_px.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.potential_matching_px.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.potential_matching_px.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.potential_matching_px.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.potential_matching_px, range, value, display)
@@ -5248,6 +5644,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.potential_matching_qty = {}
 -- Size: Potential Matching Qty
 euronext_optiq_orderentrygateway_sbe_v2_1.potential_matching_qty.size = 8
 
+-- Parse: Potential Matching Qty
+euronext_optiq_orderentrygateway_sbe_v2_1.potential_matching_qty.parse = TvbRange.le_uint64
+
 -- Display: Potential Matching Qty
 euronext_optiq_orderentrygateway_sbe_v2_1.potential_matching_qty.display = function(value)
   return "Potential Matching Qty: "..value
@@ -5257,7 +5656,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.potential_matching_qty.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.potential_matching_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.potential_matching_qty.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.potential_matching_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.potential_matching_qty, range, value, display)
@@ -5270,6 +5669,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.pre_matching_type = {}
 
 -- Size: Pre Matching Type
 euronext_optiq_orderentrygateway_sbe_v2_1.pre_matching_type.size = 1
+
+-- Parse: Pre Matching Type
+euronext_optiq_orderentrygateway_sbe_v2_1.pre_matching_type.parse = TvbRange.uint
 
 -- Display: Pre Matching Type
 euronext_optiq_orderentrygateway_sbe_v2_1.pre_matching_type.display = function(value)
@@ -5302,7 +5704,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.pre_matching_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.pre_matching_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.pre_matching_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.pre_matching_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.pre_matching_type, range, value, display)
@@ -5315,6 +5717,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.previous_day_indicator = {}
 
 -- Size: Previous Day Indicator
 euronext_optiq_orderentrygateway_sbe_v2_1.previous_day_indicator.size = 1
+
+-- Parse: Previous Day Indicator
+euronext_optiq_orderentrygateway_sbe_v2_1.previous_day_indicator.parse = TvbRange.uint
 
 -- Display: Previous Day Indicator
 euronext_optiq_orderentrygateway_sbe_v2_1.previous_day_indicator.display = function(value)
@@ -5330,7 +5735,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.previous_day_indicator.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.previous_day_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.previous_day_indicator.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.previous_day_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.previous_day_indicator, range, value, display)
@@ -5344,6 +5749,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.price = {}
 -- Size: Price
 euronext_optiq_orderentrygateway_sbe_v2_1.price.size = 8
 
+-- Parse: Price
+euronext_optiq_orderentrygateway_sbe_v2_1.price.parse = TvbRange.le_int64
+
 -- Display: Price
 euronext_optiq_orderentrygateway_sbe_v2_1.price.display = function(value)
   return "Price: "..value
@@ -5353,7 +5761,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.price.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.price.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.price, range, value, display)
@@ -5366,6 +5774,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.price_optional = {}
 
 -- Size: Price Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.price_optional.size = 8
+
+-- Parse: Price Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.price_optional.parse = TvbRange.le_int64
 
 -- Display: Price Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.price_optional.display = function(value)
@@ -5381,7 +5792,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.price_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.price_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.price_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.price_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.price_optional, range, value, display)
@@ -5483,6 +5894,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.protection_threshold = {}
 -- Size: Protection Threshold
 euronext_optiq_orderentrygateway_sbe_v2_1.protection_threshold.size = 8
 
+-- Parse: Protection Threshold
+euronext_optiq_orderentrygateway_sbe_v2_1.protection_threshold.parse = TvbRange.le_uint64
+
 -- Display: Protection Threshold
 euronext_optiq_orderentrygateway_sbe_v2_1.protection_threshold.display = function(value)
   -- Check if field has value
@@ -5497,7 +5911,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.protection_threshold.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.protection_threshold.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.protection_threshold.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.protection_threshold.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.protection_threshold, range, value, display)
@@ -5510,6 +5924,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.protection_type = {}
 
 -- Size: Protection Type
 euronext_optiq_orderentrygateway_sbe_v2_1.protection_type.size = 1
+
+-- Parse: Protection Type
+euronext_optiq_orderentrygateway_sbe_v2_1.protection_type.parse = TvbRange.uint
 
 -- Display: Protection Type
 euronext_optiq_orderentrygateway_sbe_v2_1.protection_type.labels = {
@@ -5525,7 +5942,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.protection_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.protection_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.protection_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.protection_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.protection_type, range, value, display)
@@ -5538,6 +5955,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.protection_type_optional = {}
 
 -- Size: Protection Type Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.protection_type_optional.size = 1
+
+-- Parse: Protection Type Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.protection_type_optional.parse = TvbRange.uint
 
 -- Display: Protection Type Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.protection_type_optional.display = function(value)
@@ -5558,7 +5978,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.protection_type_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.protection_type_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.protection_type_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.protection_type_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.protection_type_optional, range, value, display)
@@ -5572,6 +5992,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.quantity = {}
 -- Size: Quantity
 euronext_optiq_orderentrygateway_sbe_v2_1.quantity.size = 8
 
+-- Parse: Quantity
+euronext_optiq_orderentrygateway_sbe_v2_1.quantity.parse = TvbRange.le_uint64
+
 -- Display: Quantity
 euronext_optiq_orderentrygateway_sbe_v2_1.quantity.display = function(value)
   return "Quantity: "..value
@@ -5581,7 +6004,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.quantity.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.quantity.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.quantity, range, value, display)
@@ -5594,6 +6017,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.quantity_optional = {}
 
 -- Size: Quantity Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.quantity_optional.size = 8
+
+-- Parse: Quantity Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.quantity_optional.parse = TvbRange.le_uint64
 
 -- Display: Quantity Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.quantity_optional.display = function(value)
@@ -5609,7 +6035,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.quantity_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.quantity_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.quantity_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.quantity_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.quantity_optional, range, value, display)
@@ -5623,6 +6049,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.queueing_indicator = {}
 -- Size: Queueing Indicator
 euronext_optiq_orderentrygateway_sbe_v2_1.queueing_indicator.size = 1
 
+-- Parse: Queueing Indicator
+euronext_optiq_orderentrygateway_sbe_v2_1.queueing_indicator.parse = TvbRange.uint
+
 -- Display: Queueing Indicator
 euronext_optiq_orderentrygateway_sbe_v2_1.queueing_indicator.display = function(value)
   return "Queueing Indicator: "..value
@@ -5632,7 +6061,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.queueing_indicator.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.queueing_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.queueing_indicator.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.queueing_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.queueing_indicator, range, value, display)
@@ -5646,6 +6075,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.quote_req_id = {}
 -- Size: Quote Req Id
 euronext_optiq_orderentrygateway_sbe_v2_1.quote_req_id.size = 8
 
+-- Parse: Quote Req Id
+euronext_optiq_orderentrygateway_sbe_v2_1.quote_req_id.parse = TvbRange.le_uint64
+
 -- Display: Quote Req Id
 euronext_optiq_orderentrygateway_sbe_v2_1.quote_req_id.display = function(value)
   return "Quote Req Id: "..value
@@ -5655,7 +6087,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.quote_req_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.quote_req_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.quote_req_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.quote_req_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.quote_req_id, range, value, display)
@@ -5668,6 +6100,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.quote_req_id_optional = {}
 
 -- Size: Quote Req Id Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.quote_req_id_optional.size = 8
+
+-- Parse: Quote Req Id Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.quote_req_id_optional.parse = TvbRange.le_uint64
 
 -- Display: Quote Req Id Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.quote_req_id_optional.display = function(value)
@@ -5683,7 +6118,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.quote_req_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.quote_req_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.quote_req_id_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.quote_req_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.quote_req_id_optional, range, value, display)
@@ -5696,6 +6131,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.recipient_type = {}
 
 -- Size: Recipient Type
 euronext_optiq_orderentrygateway_sbe_v2_1.recipient_type.size = 1
+
+-- Parse: Recipient Type
+euronext_optiq_orderentrygateway_sbe_v2_1.recipient_type.parse = TvbRange.uint
 
 -- Display: Recipient Type
 euronext_optiq_orderentrygateway_sbe_v2_1.recipient_type.labels = {
@@ -5711,7 +6149,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.recipient_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.recipient_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.recipient_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.recipient_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.recipient_type, range, value, display)
@@ -5724,6 +6162,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.rejected_client_message_sequence_numbe
 
 -- Size: Rejected Client Message Sequence Number
 euronext_optiq_orderentrygateway_sbe_v2_1.rejected_client_message_sequence_number.size = 4
+
+-- Parse: Rejected Client Message Sequence Number
+euronext_optiq_orderentrygateway_sbe_v2_1.rejected_client_message_sequence_number.parse = TvbRange.le_uint
 
 -- Display: Rejected Client Message Sequence Number
 euronext_optiq_orderentrygateway_sbe_v2_1.rejected_client_message_sequence_number.display = function(value)
@@ -5739,7 +6180,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.rejected_client_message_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.rejected_client_message_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.rejected_client_message_sequence_number.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.rejected_client_message_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.rejected_client_message_sequence_number, range, value, display)
@@ -5752,6 +6193,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.rejected_message = {}
 
 -- Size: Rejected Message
 euronext_optiq_orderentrygateway_sbe_v2_1.rejected_message.size = 1
+
+-- Parse: Rejected Message
+euronext_optiq_orderentrygateway_sbe_v2_1.rejected_message.parse = TvbRange.uint
 
 -- Display: Rejected Message
 euronext_optiq_orderentrygateway_sbe_v2_1.rejected_message.display = function(value)
@@ -5767,7 +6211,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.rejected_message.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.rejected_message.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.rejected_message.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.rejected_message.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.rejected_message, range, value, display)
@@ -5780,6 +6224,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.rejected_message_id = {}
 
 -- Size: Rejected Message Id
 euronext_optiq_orderentrygateway_sbe_v2_1.rejected_message_id.size = 2
+
+-- Parse: Rejected Message Id
+euronext_optiq_orderentrygateway_sbe_v2_1.rejected_message_id.parse = TvbRange.le_uint
 
 -- Display: Rejected Message Id
 euronext_optiq_orderentrygateway_sbe_v2_1.rejected_message_id.display = function(value)
@@ -5795,7 +6242,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.rejected_message_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.rejected_message_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.rejected_message_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.rejected_message_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.rejected_message_id, range, value, display)
@@ -5808,6 +6255,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.request_type = {}
 
 -- Size: Request Type
 euronext_optiq_orderentrygateway_sbe_v2_1.request_type.size = 1
+
+-- Parse: Request Type
+euronext_optiq_orderentrygateway_sbe_v2_1.request_type.parse = TvbRange.uint
 
 -- Display: Request Type
 euronext_optiq_orderentrygateway_sbe_v2_1.request_type.labels = {
@@ -5824,7 +6274,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.request_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.request_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.request_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.request_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.request_type, range, value, display)
@@ -5837,6 +6287,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.response_type = {}
 
 -- Size: Response Type
 euronext_optiq_orderentrygateway_sbe_v2_1.response_type.size = 1
+
+-- Parse: Response Type
+euronext_optiq_orderentrygateway_sbe_v2_1.response_type.parse = TvbRange.uint
 
 -- Display: Response Type
 euronext_optiq_orderentrygateway_sbe_v2_1.response_type.labels = {
@@ -5852,7 +6305,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.response_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.response_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.response_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.response_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.response_type, range, value, display)
@@ -5866,6 +6319,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.resynchronization_id = {}
 -- Size: Resynchronization Id
 euronext_optiq_orderentrygateway_sbe_v2_1.resynchronization_id.size = 2
 
+-- Parse: Resynchronization Id
+euronext_optiq_orderentrygateway_sbe_v2_1.resynchronization_id.parse = TvbRange.le_uint
+
 -- Display: Resynchronization Id
 euronext_optiq_orderentrygateway_sbe_v2_1.resynchronization_id.display = function(value)
   return "Resynchronization Id: "..value
@@ -5875,7 +6331,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.resynchronization_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.resynchronization_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.resynchronization_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.resynchronization_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.resynchronization_id, range, value, display)
@@ -5889,6 +6345,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.rfe_answer = {}
 -- Size: Rfe Answer
 euronext_optiq_orderentrygateway_sbe_v2_1.rfe_answer.size = 1
 
+-- Parse: Rfe Answer
+euronext_optiq_orderentrygateway_sbe_v2_1.rfe_answer.parse = TvbRange.uint
+
 -- Display: Rfe Answer
 euronext_optiq_orderentrygateway_sbe_v2_1.rfe_answer.display = function(value)
   return "Rfe Answer: "..value
@@ -5898,7 +6357,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.rfe_answer.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.rfe_answer.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.rfe_answer.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.rfe_answer.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.rfe_answer, range, value, display)
@@ -5911,6 +6370,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.rfq_update_type = {}
 
 -- Size: Rfq Update Type
 euronext_optiq_orderentrygateway_sbe_v2_1.rfq_update_type.size = 1
+
+-- Parse: Rfq Update Type
+euronext_optiq_orderentrygateway_sbe_v2_1.rfq_update_type.parse = TvbRange.uint
 
 -- Display: Rfq Update Type
 euronext_optiq_orderentrygateway_sbe_v2_1.rfq_update_type.labels = {
@@ -5928,7 +6390,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.rfq_update_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.rfq_update_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.rfq_update_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.rfq_update_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.rfq_update_type, range, value, display)
@@ -5941,6 +6403,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.schema_id = {}
 
 -- Size: Schema Id
 euronext_optiq_orderentrygateway_sbe_v2_1.schema_id.size = 2
+
+-- Parse: Schema Id
+euronext_optiq_orderentrygateway_sbe_v2_1.schema_id.parse = TvbRange.le_uint
 
 -- Display: Schema Id
 euronext_optiq_orderentrygateway_sbe_v2_1.schema_id.display = function(value)
@@ -5955,7 +6420,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.schema_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.schema_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.schema_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.schema_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.schema_id, range, value, display)
@@ -5969,6 +6434,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.security_req_id = {}
 -- Size: Security Req Id
 euronext_optiq_orderentrygateway_sbe_v2_1.security_req_id.size = 8
 
+-- Parse: Security Req Id
+euronext_optiq_orderentrygateway_sbe_v2_1.security_req_id.parse = TvbRange.le_int64
+
 -- Display: Security Req Id
 euronext_optiq_orderentrygateway_sbe_v2_1.security_req_id.display = function(value)
   return "Security Req Id: "..value
@@ -5978,7 +6446,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.security_req_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.security_req_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.security_req_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.security_req_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.security_req_id, range, value, display)
@@ -5991,6 +6459,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.sell_revision_flag = {}
 
 -- Size: Sell Revision Flag
 euronext_optiq_orderentrygateway_sbe_v2_1.sell_revision_flag.size = 1
+
+-- Parse: Sell Revision Flag
+euronext_optiq_orderentrygateway_sbe_v2_1.sell_revision_flag.parse = TvbRange.uint
 
 -- Display: Sell Revision Flag
 euronext_optiq_orderentrygateway_sbe_v2_1.sell_revision_flag.display = function(value)
@@ -6014,7 +6485,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.sell_revision_flag.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.sell_revision_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.sell_revision_flag.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.sell_revision_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.sell_revision_flag, range, value, display)
@@ -6028,11 +6499,14 @@ euronext_optiq_orderentrygateway_sbe_v2_1.sending_time = {}
 -- Size: Sending Time
 euronext_optiq_orderentrygateway_sbe_v2_1.sending_time.size = 8
 
+-- Parse: Sending Time
+euronext_optiq_orderentrygateway_sbe_v2_1.sending_time.parse = TvbRange.le_uint64
+
 -- Dissect: Sending Time
 euronext_optiq_orderentrygateway_sbe_v2_1.sending_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.sending_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.sending_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.sending_time
@@ -6051,6 +6525,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.sending_time_optional = {}
 -- Size: Sending Time Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.sending_time_optional.size = 8
 
+-- Parse: Sending Time Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.sending_time_optional.parse = TvbRange.le_uint64
+
 -- Display: Sending Time Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.sending_time_optional.display = function(value)
   -- Check if field has value
@@ -6065,7 +6542,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.sending_time_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.sending_time_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.sending_time_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.sending_time_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.sending_time_optional, range, value, display)
@@ -6079,6 +6556,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.settlement_flag = {}
 -- Size: Settlement Flag
 euronext_optiq_orderentrygateway_sbe_v2_1.settlement_flag.size = 1
 
+-- Parse: Settlement Flag
+euronext_optiq_orderentrygateway_sbe_v2_1.settlement_flag.parse = TvbRange.uint
+
 -- Display: Settlement Flag
 euronext_optiq_orderentrygateway_sbe_v2_1.settlement_flag.display = function(value)
   return "Settlement Flag: "..value
@@ -6088,7 +6568,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.settlement_flag.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.settlement_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.settlement_flag.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.settlement_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.settlement_flag, range, value, display)
@@ -6101,6 +6581,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.settlement_flag_optional = {}
 
 -- Size: Settlement Flag Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.settlement_flag_optional.size = 1
+
+-- Parse: Settlement Flag Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.settlement_flag_optional.parse = TvbRange.uint
 
 -- Display: Settlement Flag Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.settlement_flag_optional.display = function(value)
@@ -6116,7 +6599,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.settlement_flag_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.settlement_flag_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.settlement_flag_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.settlement_flag_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.settlement_flag_optional, range, value, display)
@@ -6130,6 +6613,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.settlement_period = {}
 -- Size: Settlement Period
 euronext_optiq_orderentrygateway_sbe_v2_1.settlement_period.size = 1
 
+-- Parse: Settlement Period
+euronext_optiq_orderentrygateway_sbe_v2_1.settlement_period.parse = TvbRange.uint
+
 -- Display: Settlement Period
 euronext_optiq_orderentrygateway_sbe_v2_1.settlement_period.display = function(value)
   return "Settlement Period: "..value
@@ -6139,7 +6625,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.settlement_period.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.settlement_period.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.settlement_period.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.settlement_period.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.settlement_period, range, value, display)
@@ -6152,6 +6638,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.settlement_period_optional = {}
 
 -- Size: Settlement Period Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.settlement_period_optional.size = 1
+
+-- Parse: Settlement Period Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.settlement_period_optional.parse = TvbRange.uint
 
 -- Display: Settlement Period Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.settlement_period_optional.display = function(value)
@@ -6167,7 +6656,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.settlement_period_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.settlement_period_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.settlement_period_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.settlement_period_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.settlement_period_optional, range, value, display)
@@ -6180,6 +6669,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.side = {}
 
 -- Size: Side
 euronext_optiq_orderentrygateway_sbe_v2_1.side.size = 1
+
+-- Parse: Side
+euronext_optiq_orderentrygateway_sbe_v2_1.side.parse = TvbRange.uint
 
 -- Display: Side
 euronext_optiq_orderentrygateway_sbe_v2_1.side.labels = {
@@ -6196,7 +6688,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.side.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.side.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.side, range, value, display)
@@ -6209,6 +6701,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.side_optional = {}
 
 -- Size: Side Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.side_optional.size = 1
+
+-- Parse: Side Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.side_optional.parse = TvbRange.uint
 
 -- Display: Side Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.side_optional.display = function(value)
@@ -6232,7 +6727,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.side_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.side_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.side_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.side_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.side_optional, range, value, display)
@@ -6290,6 +6785,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.start_time_vwap = {}
 -- Size: Start Time Vwap
 euronext_optiq_orderentrygateway_sbe_v2_1.start_time_vwap.size = 4
 
+-- Parse: Start Time Vwap
+euronext_optiq_orderentrygateway_sbe_v2_1.start_time_vwap.parse = TvbRange.le_uint
+
 -- Display: Start Time Vwap
 euronext_optiq_orderentrygateway_sbe_v2_1.start_time_vwap.display = function(value)
   -- Check if field has value
@@ -6304,7 +6802,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.start_time_vwap.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.start_time_vwap.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.start_time_vwap.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.start_time_vwap.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.start_time_vwap, range, value, display)
@@ -6317,6 +6815,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.stop_px = {}
 
 -- Size: Stop Px
 euronext_optiq_orderentrygateway_sbe_v2_1.stop_px.size = 8
+
+-- Parse: Stop Px
+euronext_optiq_orderentrygateway_sbe_v2_1.stop_px.parse = TvbRange.le_int64
 
 -- Display: Stop Px
 euronext_optiq_orderentrygateway_sbe_v2_1.stop_px.display = function(value)
@@ -6332,7 +6833,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.stop_px.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.stop_px.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.stop_px.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.stop_px.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.stop_px, range, value, display)
@@ -6345,6 +6846,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.stop_triggered_time_in_force = {}
 
 -- Size: Stop Triggered Time In Force
 euronext_optiq_orderentrygateway_sbe_v2_1.stop_triggered_time_in_force.size = 1
+
+-- Parse: Stop Triggered Time In Force
+euronext_optiq_orderentrygateway_sbe_v2_1.stop_triggered_time_in_force.parse = TvbRange.uint
 
 -- Display: Stop Triggered Time In Force
 euronext_optiq_orderentrygateway_sbe_v2_1.stop_triggered_time_in_force.display = function(value)
@@ -6368,7 +6872,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.stop_triggered_time_in_force.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.stop_triggered_time_in_force.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.stop_triggered_time_in_force.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.stop_triggered_time_in_force.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.stop_triggered_time_in_force, range, value, display)
@@ -6381,6 +6885,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.stpid = {}
 
 -- Size: Stpid
 euronext_optiq_orderentrygateway_sbe_v2_1.stpid.size = 2
+
+-- Parse: Stpid
+euronext_optiq_orderentrygateway_sbe_v2_1.stpid.parse = TvbRange.le_uint
 
 -- Display: Stpid
 euronext_optiq_orderentrygateway_sbe_v2_1.stpid.display = function(value)
@@ -6396,7 +6903,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.stpid.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.stpid.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.stpid.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.stpid.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.stpid, range, value, display)
@@ -6780,6 +7287,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.symbol_index = {}
 -- Size: Symbol Index
 euronext_optiq_orderentrygateway_sbe_v2_1.symbol_index.size = 4
 
+-- Parse: Symbol Index
+euronext_optiq_orderentrygateway_sbe_v2_1.symbol_index.parse = TvbRange.le_uint
+
 -- Display: Symbol Index
 euronext_optiq_orderentrygateway_sbe_v2_1.symbol_index.display = function(value)
   return "Symbol Index: "..value
@@ -6789,7 +7299,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.symbol_index.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.symbol_index.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.symbol_index.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.symbol_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.symbol_index, range, value, display)
@@ -6802,6 +7312,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.symbol_index_optional = {}
 
 -- Size: Symbol Index Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.symbol_index_optional.size = 4
+
+-- Parse: Symbol Index Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.symbol_index_optional.parse = TvbRange.le_uint
 
 -- Display: Symbol Index Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.symbol_index_optional.display = function(value)
@@ -6817,7 +7330,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.symbol_index_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.symbol_index_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.symbol_index_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.symbol_index_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.symbol_index_optional, range, value, display)
@@ -6830,6 +7343,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.target_execution_within_firm_short_cod
 
 -- Size: Target Execution Within Firm Short Code
 euronext_optiq_orderentrygateway_sbe_v2_1.target_execution_within_firm_short_code.size = 4
+
+-- Parse: Target Execution Within Firm Short Code
+euronext_optiq_orderentrygateway_sbe_v2_1.target_execution_within_firm_short_code.parse = TvbRange.le_int
 
 -- Display: Target Execution Within Firm Short Code
 euronext_optiq_orderentrygateway_sbe_v2_1.target_execution_within_firm_short_code.display = function(value)
@@ -6845,7 +7361,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.target_execution_within_firm_short_code.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.target_execution_within_firm_short_code.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.target_execution_within_firm_short_code.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.target_execution_within_firm_short_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.target_execution_within_firm_short_code, range, value, display)
@@ -6858,6 +7374,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.technical_origin = {}
 
 -- Size: Technical Origin
 euronext_optiq_orderentrygateway_sbe_v2_1.technical_origin.size = 1
+
+-- Parse: Technical Origin
+euronext_optiq_orderentrygateway_sbe_v2_1.technical_origin.parse = TvbRange.uint
 
 -- Display: Technical Origin
 euronext_optiq_orderentrygateway_sbe_v2_1.technical_origin.display = function(value)
@@ -6887,7 +7406,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.technical_origin.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.technical_origin.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.technical_origin.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.technical_origin.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.technical_origin, range, value, display)
@@ -6900,6 +7419,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.template_id = {}
 
 -- Size: Template Id
 euronext_optiq_orderentrygateway_sbe_v2_1.template_id.size = 2
+
+-- Parse: Template Id
+euronext_optiq_orderentrygateway_sbe_v2_1.template_id.parse = TvbRange.le_uint
 
 -- Display: Template Id
 euronext_optiq_orderentrygateway_sbe_v2_1.template_id.labels = {
@@ -6964,7 +7486,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.template_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.template_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.template_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.template_id, range, value, display)
@@ -6977,6 +7499,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.time_in_force = {}
 
 -- Size: Time In Force
 euronext_optiq_orderentrygateway_sbe_v2_1.time_in_force.size = 1
+
+-- Parse: Time In Force
+euronext_optiq_orderentrygateway_sbe_v2_1.time_in_force.parse = TvbRange.uint
 
 -- Display: Time In Force
 euronext_optiq_orderentrygateway_sbe_v2_1.time_in_force.labels = {
@@ -6999,7 +7524,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.time_in_force.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.time_in_force.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.time_in_force.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.time_in_force.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.time_in_force, range, value, display)
@@ -7013,6 +7538,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.total_affected_orders = {}
 -- Size: Total Affected Orders
 euronext_optiq_orderentrygateway_sbe_v2_1.total_affected_orders.size = 4
 
+-- Parse: Total Affected Orders
+euronext_optiq_orderentrygateway_sbe_v2_1.total_affected_orders.parse = TvbRange.le_int
+
 -- Display: Total Affected Orders
 euronext_optiq_orderentrygateway_sbe_v2_1.total_affected_orders.display = function(value)
   return "Total Affected Orders: "..value
@@ -7022,7 +7550,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.total_affected_orders.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.total_affected_orders.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.total_affected_orders.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.total_affected_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.total_affected_orders, range, value, display)
@@ -7036,6 +7564,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.trade_time = {}
 -- Size: Trade Time
 euronext_optiq_orderentrygateway_sbe_v2_1.trade_time.size = 8
 
+-- Parse: Trade Time
+euronext_optiq_orderentrygateway_sbe_v2_1.trade_time.parse = TvbRange.le_uint64
+
 -- Display: Trade Time
 euronext_optiq_orderentrygateway_sbe_v2_1.trade_time.display = function(value)
   return "Trade Time: "..value
@@ -7045,7 +7576,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.trade_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.trade_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.trade_time.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.trade_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.trade_time, range, value, display)
@@ -7058,6 +7589,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.trade_time_optional = {}
 
 -- Size: Trade Time Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.trade_time_optional.size = 8
+
+-- Parse: Trade Time Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.trade_time_optional.parse = TvbRange.le_uint64
 
 -- Display: Trade Time Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.trade_time_optional.display = function(value)
@@ -7073,7 +7607,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.trade_time_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.trade_time_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.trade_time_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.trade_time_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.trade_time_optional, range, value, display)
@@ -7086,6 +7620,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.trade_type = {}
 
 -- Size: Trade Type
 euronext_optiq_orderentrygateway_sbe_v2_1.trade_type.size = 1
+
+-- Parse: Trade Type
+euronext_optiq_orderentrygateway_sbe_v2_1.trade_type.parse = TvbRange.uint
 
 -- Display: Trade Type
 euronext_optiq_orderentrygateway_sbe_v2_1.trade_type.labels = {
@@ -7141,7 +7678,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.trade_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.trade_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.trade_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.trade_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.trade_type, range, value, display)
@@ -7154,6 +7691,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.trading_capacity = {}
 
 -- Size: Trading Capacity
 euronext_optiq_orderentrygateway_sbe_v2_1.trading_capacity.size = 1
+
+-- Parse: Trading Capacity
+euronext_optiq_orderentrygateway_sbe_v2_1.trading_capacity.parse = TvbRange.uint
 
 -- Display: Trading Capacity
 euronext_optiq_orderentrygateway_sbe_v2_1.trading_capacity.labels = {
@@ -7170,7 +7710,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.trading_capacity.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.trading_capacity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.trading_capacity.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.trading_capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.trading_capacity, range, value, display)
@@ -7183,6 +7723,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.trading_capacity_cross = {}
 
 -- Size: Trading Capacity Cross
 euronext_optiq_orderentrygateway_sbe_v2_1.trading_capacity_cross.size = 1
+
+-- Parse: Trading Capacity Cross
+euronext_optiq_orderentrygateway_sbe_v2_1.trading_capacity_cross.parse = TvbRange.uint
 
 -- Display: Trading Capacity Cross
 euronext_optiq_orderentrygateway_sbe_v2_1.trading_capacity_cross.display = function(value)
@@ -7206,7 +7749,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.trading_capacity_cross.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.trading_capacity_cross.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.trading_capacity_cross.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.trading_capacity_cross.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.trading_capacity_cross, range, value, display)
@@ -7219,6 +7762,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.trading_capacity_optional = {}
 
 -- Size: Trading Capacity Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.trading_capacity_optional.size = 1
+
+-- Parse: Trading Capacity Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.trading_capacity_optional.parse = TvbRange.uint
 
 -- Display: Trading Capacity Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.trading_capacity_optional.display = function(value)
@@ -7242,7 +7788,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.trading_capacity_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.trading_capacity_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.trading_capacity_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.trading_capacity_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.trading_capacity_optional, range, value, display)
@@ -7255,6 +7801,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.transaction_price_type = {}
 
 -- Size: Transaction Price Type
 euronext_optiq_orderentrygateway_sbe_v2_1.transaction_price_type.size = 1
+
+-- Parse: Transaction Price Type
+euronext_optiq_orderentrygateway_sbe_v2_1.transaction_price_type.parse = TvbRange.uint
 
 -- Display: Transaction Price Type
 euronext_optiq_orderentrygateway_sbe_v2_1.transaction_price_type.display = function(value)
@@ -7281,7 +7830,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.transaction_price_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.transaction_price_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.transaction_price_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.transaction_price_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.transaction_price_type, range, value, display)
@@ -7294,6 +7843,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.underlying_instrument_id = {}
 
 -- Size: Underlying Instrument Id
 euronext_optiq_orderentrygateway_sbe_v2_1.underlying_instrument_id.size = 4
+
+-- Parse: Underlying Instrument Id
+euronext_optiq_orderentrygateway_sbe_v2_1.underlying_instrument_id.parse = TvbRange.le_uint
 
 -- Display: Underlying Instrument Id
 euronext_optiq_orderentrygateway_sbe_v2_1.underlying_instrument_id.display = function(value)
@@ -7309,7 +7861,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.underlying_instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.underlying_instrument_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.underlying_instrument_id.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.underlying_instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.underlying_instrument_id, range, value, display)
@@ -7322,6 +7874,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.undisclosed_iceberg_type = {}
 
 -- Size: Undisclosed Iceberg Type
 euronext_optiq_orderentrygateway_sbe_v2_1.undisclosed_iceberg_type.size = 1
+
+-- Parse: Undisclosed Iceberg Type
+euronext_optiq_orderentrygateway_sbe_v2_1.undisclosed_iceberg_type.parse = TvbRange.uint
 
 -- Display: Undisclosed Iceberg Type
 euronext_optiq_orderentrygateway_sbe_v2_1.undisclosed_iceberg_type.display = function(value)
@@ -7348,7 +7903,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.undisclosed_iceberg_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.undisclosed_iceberg_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.undisclosed_iceberg_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.undisclosed_iceberg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.undisclosed_iceberg_type, range, value, display)
@@ -7361,6 +7916,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.undisclosed_price = {}
 
 -- Size: Undisclosed Price
 euronext_optiq_orderentrygateway_sbe_v2_1.undisclosed_price.size = 8
+
+-- Parse: Undisclosed Price
+euronext_optiq_orderentrygateway_sbe_v2_1.undisclosed_price.parse = TvbRange.le_int64
 
 -- Display: Undisclosed Price
 euronext_optiq_orderentrygateway_sbe_v2_1.undisclosed_price.display = function(value)
@@ -7376,7 +7934,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.undisclosed_price.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.undisclosed_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.undisclosed_price.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.undisclosed_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.undisclosed_price, range, value, display)
@@ -7389,6 +7947,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.user_status = {}
 
 -- Size: User Status
 euronext_optiq_orderentrygateway_sbe_v2_1.user_status.size = 1
+
+-- Parse: User Status
+euronext_optiq_orderentrygateway_sbe_v2_1.user_status.parse = TvbRange.uint
 
 -- Display: User Status
 euronext_optiq_orderentrygateway_sbe_v2_1.user_status.labels = {
@@ -7432,7 +7993,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.user_status.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.user_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.user_status.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.user_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.user_status, range, value, display)
@@ -7445,6 +8006,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.version = {}
 
 -- Size: Version
 euronext_optiq_orderentrygateway_sbe_v2_1.version.size = 2
+
+-- Parse: Version
+euronext_optiq_orderentrygateway_sbe_v2_1.version.parse = TvbRange.le_uint
 
 -- Display: Version
 euronext_optiq_orderentrygateway_sbe_v2_1.version.display = function(value)
@@ -7459,7 +8023,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.version.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.version.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.version.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.version, range, value, display)
@@ -7472,6 +8036,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.wholesale_side = {}
 
 -- Size: Wholesale Side
 euronext_optiq_orderentrygateway_sbe_v2_1.wholesale_side.size = 1
+
+-- Parse: Wholesale Side
+euronext_optiq_orderentrygateway_sbe_v2_1.wholesale_side.parse = TvbRange.uint
 
 -- Display: Wholesale Side
 euronext_optiq_orderentrygateway_sbe_v2_1.wholesale_side.labels = {
@@ -7488,7 +8055,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.wholesale_side.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.wholesale_side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.wholesale_side.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.wholesale_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.wholesale_side, range, value, display)
@@ -7501,6 +8068,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.wholesale_trade_type = {}
 
 -- Size: Wholesale Trade Type
 euronext_optiq_orderentrygateway_sbe_v2_1.wholesale_trade_type.size = 1
+
+-- Parse: Wholesale Trade Type
+euronext_optiq_orderentrygateway_sbe_v2_1.wholesale_trade_type.parse = TvbRange.uint
 
 -- Display: Wholesale Trade Type
 euronext_optiq_orderentrygateway_sbe_v2_1.wholesale_trade_type.labels = {
@@ -7517,7 +8087,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.wholesale_trade_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_orderentrygateway_sbe_v2_1.wholesale_trade_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.wholesale_trade_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.wholesale_trade_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.wholesale_trade_type, range, value, display)
@@ -7997,6 +8567,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.waiver_indicator = {}
 -- Size: Waiver Indicator
 euronext_optiq_orderentrygateway_sbe_v2_1.waiver_indicator.size = 1
 
+-- Parse: Waiver Indicator
+euronext_optiq_orderentrygateway_sbe_v2_1.waiver_indicator.parse = TvbRange.le_uint
+
 -- Display: Waiver Indicator
 euronext_optiq_orderentrygateway_sbe_v2_1.waiver_indicator.display = function(range, value, packet, parent)
   local flags = {}
@@ -8069,7 +8642,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.waiver_indicator.dissect = function(buffer, offset, packet, parent)
   local size = euronext_optiq_orderentrygateway_sbe_v2_1.waiver_indicator.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.waiver_indicator.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.waiver_indicator.display(range, value, packet, parent)
   local element = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.waiver_indicator, range, display)
 
@@ -8421,6 +8994,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.mifid_indicators = {}
 -- Size: Mifid Indicators
 euronext_optiq_orderentrygateway_sbe_v2_1.mifid_indicators.size = 1
 
+-- Parse: Mifid Indicators
+euronext_optiq_orderentrygateway_sbe_v2_1.mifid_indicators.parse = TvbRange.le_uint
+
 -- Display: Mifid Indicators
 euronext_optiq_orderentrygateway_sbe_v2_1.mifid_indicators.display = function(range, value, packet, parent)
   local flags = {}
@@ -8482,7 +9058,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.mifid_indicators.dissect = function(buffer, offset, packet, parent)
   local size = euronext_optiq_orderentrygateway_sbe_v2_1.mifid_indicators.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.mifid_indicators.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.mifid_indicators.display(range, value, packet, parent)
   local element = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.mifid_indicators, range, display)
 
@@ -9117,6 +9693,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.open_close = {}
 -- Size: Open Close
 euronext_optiq_orderentrygateway_sbe_v2_1.open_close.size = 2
 
+-- Parse: Open Close
+euronext_optiq_orderentrygateway_sbe_v2_1.open_close.parse = TvbRange.le_uint
+
 -- Display: Open Close
 euronext_optiq_orderentrygateway_sbe_v2_1.open_close.display = function(range, value, packet, parent)
   local flags = {}
@@ -9206,7 +9785,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.open_close.dissect = function(buffer, offset, packet, parent)
   local size = euronext_optiq_orderentrygateway_sbe_v2_1.open_close.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.open_close.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.open_close.display(range, value, packet, parent)
   local element = parent:add_le(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.open_close, range, display)
 
@@ -10021,6 +10600,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.ack_qualifiers = {}
 -- Size: Ack Qualifiers
 euronext_optiq_orderentrygateway_sbe_v2_1.ack_qualifiers.size = 1
 
+-- Parse: Ack Qualifiers
+euronext_optiq_orderentrygateway_sbe_v2_1.ack_qualifiers.parse = TvbRange.le_uint
+
 -- Display: Ack Qualifiers
 euronext_optiq_orderentrygateway_sbe_v2_1.ack_qualifiers.display = function(range, value, packet, parent)
   local flags = {}
@@ -10093,7 +10675,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.ack_qualifiers.dissect = function(buffer, offset, packet, parent)
   local size = euronext_optiq_orderentrygateway_sbe_v2_1.ack_qualifiers.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.ack_qualifiers.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.ack_qualifiers.display(range, value, packet, parent)
   local element = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.ack_qualifiers, range, display)
 
@@ -10817,6 +11399,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.mmp_execution_type = {}
 -- Size: Mmp Execution Type
 euronext_optiq_orderentrygateway_sbe_v2_1.mmp_execution_type.size = 1
 
+-- Parse: Mmp Execution Type
+euronext_optiq_orderentrygateway_sbe_v2_1.mmp_execution_type.parse = TvbRange.le_uint
+
 -- Display: Mmp Execution Type
 euronext_optiq_orderentrygateway_sbe_v2_1.mmp_execution_type.display = function(range, value, packet, parent)
   local flags = {}
@@ -10857,7 +11442,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.mmp_execution_type.dissect = function(buffer, offset, packet, parent)
   local size = euronext_optiq_orderentrygateway_sbe_v2_1.mmp_execution_type.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.mmp_execution_type.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.mmp_execution_type.display(range, value, packet, parent)
   local element = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.mmp_execution_type, range, display)
 
@@ -12176,6 +12761,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.dark_execution_instruction = {}
 -- Size: Dark Execution Instruction
 euronext_optiq_orderentrygateway_sbe_v2_1.dark_execution_instruction.size = 1
 
+-- Parse: Dark Execution Instruction
+euronext_optiq_orderentrygateway_sbe_v2_1.dark_execution_instruction.parse = TvbRange.le_uint
+
 -- Display: Dark Execution Instruction
 euronext_optiq_orderentrygateway_sbe_v2_1.dark_execution_instruction.display = function(range, value, packet, parent)
   local flags = {}
@@ -12230,7 +12818,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.dark_execution_instruction.dissect = function(buffer, offset, packet, parent)
   local size = euronext_optiq_orderentrygateway_sbe_v2_1.dark_execution_instruction.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.dark_execution_instruction.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.dark_execution_instruction.display(range, value, packet, parent)
   local element = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.dark_execution_instruction, range, display)
 
@@ -13011,6 +13599,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.mifid_indicators_optional = {}
 -- Size: Mifid Indicators Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.mifid_indicators_optional.size = 1
 
+-- Parse: Mifid Indicators Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.mifid_indicators_optional.parse = TvbRange.le_uint
+
 -- Display: Mifid Indicators Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.mifid_indicators_optional.display = function(range, value, packet, parent)
   local flags = {}
@@ -13072,7 +13663,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.mifid_indicators_optional.dissect = function(buffer, offset, packet, parent)
   local size = euronext_optiq_orderentrygateway_sbe_v2_1.mifid_indicators_optional.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.mifid_indicators_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.mifid_indicators_optional.display(range, value, packet, parent)
   local element = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.mifid_indicators_optional, range, display)
 
@@ -13200,6 +13791,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.ack_qualifiers_optional = {}
 -- Size: Ack Qualifiers Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.ack_qualifiers_optional.size = 1
 
+-- Parse: Ack Qualifiers Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.ack_qualifiers_optional.parse = TvbRange.le_uint
+
 -- Display: Ack Qualifiers Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.ack_qualifiers_optional.display = function(range, value, packet, parent)
   local flags = {}
@@ -13272,7 +13866,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.ack_qualifiers_optional.dissect = function(buffer, offset, packet, parent)
   local size = euronext_optiq_orderentrygateway_sbe_v2_1.ack_qualifiers_optional.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.ack_qualifiers_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.ack_qualifiers_optional.display(range, value, packet, parent)
   local element = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.ack_qualifiers_optional, range, display)
 
@@ -14297,6 +14891,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.execution_instruction_optional = {}
 -- Size: Execution Instruction Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.execution_instruction_optional.size = 1
 
+-- Parse: Execution Instruction Optional
+euronext_optiq_orderentrygateway_sbe_v2_1.execution_instruction_optional.parse = TvbRange.le_uint
+
 -- Display: Execution Instruction Optional
 euronext_optiq_orderentrygateway_sbe_v2_1.execution_instruction_optional.display = function(range, value, packet, parent)
   local flags = {}
@@ -14365,7 +14962,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.execution_instruction_optional.dissect = function(buffer, offset, packet, parent)
   local size = euronext_optiq_orderentrygateway_sbe_v2_1.execution_instruction_optional.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.execution_instruction_optional.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.execution_instruction_optional.display(range, value, packet, parent)
   local element = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.execution_instruction_optional, range, display)
 
@@ -14960,6 +15557,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.trading_session = {}
 -- Size: Trading Session
 euronext_optiq_orderentrygateway_sbe_v2_1.trading_session.size = 1
 
+-- Parse: Trading Session
+euronext_optiq_orderentrygateway_sbe_v2_1.trading_session.parse = TvbRange.le_uint
+
 -- Display: Trading Session
 euronext_optiq_orderentrygateway_sbe_v2_1.trading_session.display = function(range, value, packet, parent)
   local flags = {}
@@ -15003,7 +15603,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.trading_session.dissect = function(buffer, offset, packet, parent)
   local size = euronext_optiq_orderentrygateway_sbe_v2_1.trading_session.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.trading_session.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.trading_session.display(range, value, packet, parent)
   local element = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.trading_session, range, display)
 
@@ -15155,6 +15755,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.execution_instruction = {}
 -- Size: Execution Instruction
 euronext_optiq_orderentrygateway_sbe_v2_1.execution_instruction.size = 1
 
+-- Parse: Execution Instruction
+euronext_optiq_orderentrygateway_sbe_v2_1.execution_instruction.parse = TvbRange.le_uint
+
 -- Display: Execution Instruction
 euronext_optiq_orderentrygateway_sbe_v2_1.execution_instruction.display = function(range, value, packet, parent)
   local flags = {}
@@ -15223,7 +15826,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.execution_instruction.dissect = function(buffer, offset, packet, parent)
   local size = euronext_optiq_orderentrygateway_sbe_v2_1.execution_instruction.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.execution_instruction.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.execution_instruction.display(range, value, packet, parent)
   local element = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.execution_instruction, range, display)
 
@@ -15889,6 +16492,9 @@ euronext_optiq_orderentrygateway_sbe_v2_1.trade_qualifier = {}
 -- Size: Trade Qualifier
 euronext_optiq_orderentrygateway_sbe_v2_1.trade_qualifier.size = 1
 
+-- Parse: Trade Qualifier
+euronext_optiq_orderentrygateway_sbe_v2_1.trade_qualifier.parse = TvbRange.le_uint
+
 -- Display: Trade Qualifier
 euronext_optiq_orderentrygateway_sbe_v2_1.trade_qualifier.display = function(range, value, packet, parent)
   local flags = {}
@@ -15961,7 +16567,7 @@ end
 euronext_optiq_orderentrygateway_sbe_v2_1.trade_qualifier.dissect = function(buffer, offset, packet, parent)
   local size = euronext_optiq_orderentrygateway_sbe_v2_1.trade_qualifier.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = euronext_optiq_orderentrygateway_sbe_v2_1.trade_qualifier.parse(range)
   local display = euronext_optiq_orderentrygateway_sbe_v2_1.trade_qualifier.display(range, value, packet, parent)
   local element = parent:add(omi_euronext_optiq_orderentrygateway_sbe_v2_1.fields.trade_qualifier, range, display)
 

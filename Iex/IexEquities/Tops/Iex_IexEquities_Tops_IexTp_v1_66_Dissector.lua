@@ -195,6 +195,9 @@ iex_iexequities_tops_iextp_v1_66.adjusted_poc_price = {}
 -- Size: Adjusted Poc Price
 iex_iexequities_tops_iextp_v1_66.adjusted_poc_price.size = 8
 
+-- Parse: Adjusted Poc Price
+iex_iexequities_tops_iextp_v1_66.adjusted_poc_price.parse = TvbRange.le_int64
+
 -- Display: Adjusted Poc Price
 iex_iexequities_tops_iextp_v1_66.adjusted_poc_price.display = function(value)
   return "Adjusted Poc Price: "..value
@@ -209,7 +212,7 @@ end
 iex_iexequities_tops_iextp_v1_66.adjusted_poc_price.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.adjusted_poc_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = iex_iexequities_tops_iextp_v1_66.adjusted_poc_price.parse(range)
   local value = iex_iexequities_tops_iextp_v1_66.adjusted_poc_price.translate(raw)
   local display = iex_iexequities_tops_iextp_v1_66.adjusted_poc_price.display(value, buffer, offset, packet, parent)
 
@@ -223,6 +226,9 @@ iex_iexequities_tops_iextp_v1_66.ask_price = {}
 
 -- Size: Ask Price
 iex_iexequities_tops_iextp_v1_66.ask_price.size = 8
+
+-- Parse: Ask Price
+iex_iexequities_tops_iextp_v1_66.ask_price.parse = TvbRange.le_int64
 
 -- Display: Ask Price
 iex_iexequities_tops_iextp_v1_66.ask_price.display = function(value)
@@ -238,7 +244,7 @@ end
 iex_iexequities_tops_iextp_v1_66.ask_price.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.ask_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = iex_iexequities_tops_iextp_v1_66.ask_price.parse(range)
   local value = iex_iexequities_tops_iextp_v1_66.ask_price.translate(raw)
   local display = iex_iexequities_tops_iextp_v1_66.ask_price.display(value, buffer, offset, packet, parent)
 
@@ -253,6 +259,9 @@ iex_iexequities_tops_iextp_v1_66.ask_size = {}
 -- Size: Ask Size
 iex_iexequities_tops_iextp_v1_66.ask_size.size = 4
 
+-- Parse: Ask Size
+iex_iexequities_tops_iextp_v1_66.ask_size.parse = TvbRange.le_uint
+
 -- Display: Ask Size
 iex_iexequities_tops_iextp_v1_66.ask_size.display = function(value)
   return "Ask Size: "..value
@@ -262,7 +271,7 @@ end
 iex_iexequities_tops_iextp_v1_66.ask_size.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.ask_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexequities_tops_iextp_v1_66.ask_size.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.ask_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.ask_size, range, value, display)
@@ -275,6 +284,9 @@ iex_iexequities_tops_iextp_v1_66.auction_book_clearing_price = {}
 
 -- Size: Auction Book Clearing Price
 iex_iexequities_tops_iextp_v1_66.auction_book_clearing_price.size = 8
+
+-- Parse: Auction Book Clearing Price
+iex_iexequities_tops_iextp_v1_66.auction_book_clearing_price.parse = TvbRange.le_int64
 
 -- Display: Auction Book Clearing Price
 iex_iexequities_tops_iextp_v1_66.auction_book_clearing_price.display = function(value)
@@ -290,7 +302,7 @@ end
 iex_iexequities_tops_iextp_v1_66.auction_book_clearing_price.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.auction_book_clearing_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = iex_iexequities_tops_iextp_v1_66.auction_book_clearing_price.parse(range)
   local value = iex_iexequities_tops_iextp_v1_66.auction_book_clearing_price.translate(raw)
   local display = iex_iexequities_tops_iextp_v1_66.auction_book_clearing_price.display(value, buffer, offset, packet, parent)
 
@@ -304,6 +316,9 @@ iex_iexequities_tops_iextp_v1_66.auction_type = {}
 
 -- Size: Auction Type
 iex_iexequities_tops_iextp_v1_66.auction_type.size = 1
+
+-- Parse: Auction Type
+iex_iexequities_tops_iextp_v1_66.auction_type.parse = TvbRange.string
 
 -- Display: Auction Type
 iex_iexequities_tops_iextp_v1_66.auction_type.labels = {
@@ -322,7 +337,7 @@ end
 iex_iexequities_tops_iextp_v1_66.auction_type.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.auction_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = iex_iexequities_tops_iextp_v1_66.auction_type.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.auction_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.auction_type, range, value, display)
@@ -335,6 +350,9 @@ iex_iexequities_tops_iextp_v1_66.bid_price = {}
 
 -- Size: Bid Price
 iex_iexequities_tops_iextp_v1_66.bid_price.size = 8
+
+-- Parse: Bid Price
+iex_iexequities_tops_iextp_v1_66.bid_price.parse = TvbRange.le_int64
 
 -- Display: Bid Price
 iex_iexequities_tops_iextp_v1_66.bid_price.display = function(value)
@@ -350,7 +368,7 @@ end
 iex_iexequities_tops_iextp_v1_66.bid_price.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.bid_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = iex_iexequities_tops_iextp_v1_66.bid_price.parse(range)
   local value = iex_iexequities_tops_iextp_v1_66.bid_price.translate(raw)
   local display = iex_iexequities_tops_iextp_v1_66.bid_price.display(value, buffer, offset, packet, parent)
 
@@ -365,6 +383,9 @@ iex_iexequities_tops_iextp_v1_66.bid_size = {}
 -- Size: Bid Size
 iex_iexequities_tops_iextp_v1_66.bid_size.size = 4
 
+-- Parse: Bid Size
+iex_iexequities_tops_iextp_v1_66.bid_size.parse = TvbRange.le_uint
+
 -- Display: Bid Size
 iex_iexequities_tops_iextp_v1_66.bid_size.display = function(value)
   return "Bid Size: "..value
@@ -374,7 +395,7 @@ end
 iex_iexequities_tops_iextp_v1_66.bid_size.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.bid_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexequities_tops_iextp_v1_66.bid_size.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.bid_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.bid_size, range, value, display)
@@ -387,6 +408,9 @@ iex_iexequities_tops_iextp_v1_66.channel_id = {}
 
 -- Size: Channel Id
 iex_iexequities_tops_iextp_v1_66.channel_id.size = 4
+
+-- Parse: Channel Id
+iex_iexequities_tops_iextp_v1_66.channel_id.parse = TvbRange.le_uint
 
 -- Display: Channel Id
 iex_iexequities_tops_iextp_v1_66.channel_id.display = function(value)
@@ -401,7 +425,7 @@ end
 iex_iexequities_tops_iextp_v1_66.channel_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.channel_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexequities_tops_iextp_v1_66.channel_id.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.channel_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.channel_id, range, value, display)
@@ -414,6 +438,9 @@ iex_iexequities_tops_iextp_v1_66.collar_reference_price = {}
 
 -- Size: Collar Reference Price
 iex_iexequities_tops_iextp_v1_66.collar_reference_price.size = 8
+
+-- Parse: Collar Reference Price
+iex_iexequities_tops_iextp_v1_66.collar_reference_price.parse = TvbRange.le_int64
 
 -- Display: Collar Reference Price
 iex_iexequities_tops_iextp_v1_66.collar_reference_price.display = function(value)
@@ -429,7 +456,7 @@ end
 iex_iexequities_tops_iextp_v1_66.collar_reference_price.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.collar_reference_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = iex_iexequities_tops_iextp_v1_66.collar_reference_price.parse(range)
   local value = iex_iexequities_tops_iextp_v1_66.collar_reference_price.translate(raw)
   local display = iex_iexequities_tops_iextp_v1_66.collar_reference_price.display(value, buffer, offset, packet, parent)
 
@@ -443,6 +470,9 @@ iex_iexequities_tops_iextp_v1_66.detail = {}
 
 -- Size: Detail
 iex_iexequities_tops_iextp_v1_66.detail.size = 1
+
+-- Parse: Detail
+iex_iexequities_tops_iextp_v1_66.detail.parse = TvbRange.string
 
 -- Display: Detail
 iex_iexequities_tops_iextp_v1_66.detail.display = function(value)
@@ -469,7 +499,7 @@ end
 iex_iexequities_tops_iextp_v1_66.detail.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.detail.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = iex_iexequities_tops_iextp_v1_66.detail.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.detail.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.detail, range, value, display)
@@ -483,6 +513,9 @@ iex_iexequities_tops_iextp_v1_66.extension_number = {}
 -- Size: Extension Number
 iex_iexequities_tops_iextp_v1_66.extension_number.size = 1
 
+-- Parse: Extension Number
+iex_iexequities_tops_iextp_v1_66.extension_number.parse = TvbRange.uint
+
 -- Display: Extension Number
 iex_iexequities_tops_iextp_v1_66.extension_number.display = function(value)
   return "Extension Number: "..value
@@ -492,7 +525,7 @@ end
 iex_iexequities_tops_iextp_v1_66.extension_number.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.extension_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexequities_tops_iextp_v1_66.extension_number.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.extension_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.extension_number, range, value, display)
@@ -506,6 +539,9 @@ iex_iexequities_tops_iextp_v1_66.first_message_sequence_number = {}
 -- Size: First Message Sequence Number
 iex_iexequities_tops_iextp_v1_66.first_message_sequence_number.size = 8
 
+-- Parse: First Message Sequence Number
+iex_iexequities_tops_iextp_v1_66.first_message_sequence_number.parse = TvbRange.le_int64
+
 -- Display: First Message Sequence Number
 iex_iexequities_tops_iextp_v1_66.first_message_sequence_number.display = function(value)
   return "First Message Sequence Number: "..value
@@ -515,7 +551,7 @@ end
 iex_iexequities_tops_iextp_v1_66.first_message_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.first_message_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = iex_iexequities_tops_iextp_v1_66.first_message_sequence_number.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.first_message_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.first_message_sequence_number, range, value, display)
@@ -529,6 +565,9 @@ iex_iexequities_tops_iextp_v1_66.imbalance_shares = {}
 -- Size: Imbalance Shares
 iex_iexequities_tops_iextp_v1_66.imbalance_shares.size = 4
 
+-- Parse: Imbalance Shares
+iex_iexequities_tops_iextp_v1_66.imbalance_shares.parse = TvbRange.le_uint
+
 -- Display: Imbalance Shares
 iex_iexequities_tops_iextp_v1_66.imbalance_shares.display = function(value)
   return "Imbalance Shares: "..value
@@ -538,7 +577,7 @@ end
 iex_iexequities_tops_iextp_v1_66.imbalance_shares.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.imbalance_shares.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexequities_tops_iextp_v1_66.imbalance_shares.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.imbalance_shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.imbalance_shares, range, value, display)
@@ -551,6 +590,9 @@ iex_iexequities_tops_iextp_v1_66.imbalance_side = {}
 
 -- Size: Imbalance Side
 iex_iexequities_tops_iextp_v1_66.imbalance_side.size = 1
+
+-- Parse: Imbalance Side
+iex_iexequities_tops_iextp_v1_66.imbalance_side.parse = TvbRange.string
 
 -- Display: Imbalance Side
 iex_iexequities_tops_iextp_v1_66.imbalance_side.labels = {
@@ -567,7 +609,7 @@ end
 iex_iexequities_tops_iextp_v1_66.imbalance_side.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.imbalance_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = iex_iexequities_tops_iextp_v1_66.imbalance_side.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.imbalance_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.imbalance_side, range, value, display)
@@ -580,6 +622,9 @@ iex_iexequities_tops_iextp_v1_66.indicative_clearing_price = {}
 
 -- Size: Indicative Clearing Price
 iex_iexequities_tops_iextp_v1_66.indicative_clearing_price.size = 8
+
+-- Parse: Indicative Clearing Price
+iex_iexequities_tops_iextp_v1_66.indicative_clearing_price.parse = TvbRange.le_int64
 
 -- Display: Indicative Clearing Price
 iex_iexequities_tops_iextp_v1_66.indicative_clearing_price.display = function(value)
@@ -595,7 +640,7 @@ end
 iex_iexequities_tops_iextp_v1_66.indicative_clearing_price.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.indicative_clearing_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = iex_iexequities_tops_iextp_v1_66.indicative_clearing_price.parse(range)
   local value = iex_iexequities_tops_iextp_v1_66.indicative_clearing_price.translate(raw)
   local display = iex_iexequities_tops_iextp_v1_66.indicative_clearing_price.display(value, buffer, offset, packet, parent)
 
@@ -609,6 +654,9 @@ iex_iexequities_tops_iextp_v1_66.lower_auction_collar = {}
 
 -- Size: Lower Auction Collar
 iex_iexequities_tops_iextp_v1_66.lower_auction_collar.size = 8
+
+-- Parse: Lower Auction Collar
+iex_iexequities_tops_iextp_v1_66.lower_auction_collar.parse = TvbRange.le_int64
 
 -- Display: Lower Auction Collar
 iex_iexequities_tops_iextp_v1_66.lower_auction_collar.display = function(value)
@@ -624,7 +672,7 @@ end
 iex_iexequities_tops_iextp_v1_66.lower_auction_collar.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.lower_auction_collar.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = iex_iexequities_tops_iextp_v1_66.lower_auction_collar.parse(range)
   local value = iex_iexequities_tops_iextp_v1_66.lower_auction_collar.translate(raw)
   local display = iex_iexequities_tops_iextp_v1_66.lower_auction_collar.display(value, buffer, offset, packet, parent)
 
@@ -638,6 +686,9 @@ iex_iexequities_tops_iextp_v1_66.luld_tier = {}
 
 -- Size: Luld Tier
 iex_iexequities_tops_iextp_v1_66.luld_tier.size = 1
+
+-- Parse: Luld Tier
+iex_iexequities_tops_iextp_v1_66.luld_tier.parse = TvbRange.uint
 
 -- Display: Luld Tier
 iex_iexequities_tops_iextp_v1_66.luld_tier.labels = {
@@ -654,7 +705,7 @@ end
 iex_iexequities_tops_iextp_v1_66.luld_tier.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.luld_tier.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexequities_tops_iextp_v1_66.luld_tier.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.luld_tier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.luld_tier, range, value, display)
@@ -668,6 +719,9 @@ iex_iexequities_tops_iextp_v1_66.message_count = {}
 -- Size: Message Count
 iex_iexequities_tops_iextp_v1_66.message_count.size = 2
 
+-- Parse: Message Count
+iex_iexequities_tops_iextp_v1_66.message_count.parse = TvbRange.le_uint
+
 -- Display: Message Count
 iex_iexequities_tops_iextp_v1_66.message_count.display = function(value)
   return "Message Count: "..value
@@ -677,7 +731,7 @@ end
 iex_iexequities_tops_iextp_v1_66.message_count.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.message_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexequities_tops_iextp_v1_66.message_count.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.message_count, range, value, display)
@@ -691,6 +745,9 @@ iex_iexequities_tops_iextp_v1_66.message_length = {}
 -- Size: Message Length
 iex_iexequities_tops_iextp_v1_66.message_length.size = 2
 
+-- Parse: Message Length
+iex_iexequities_tops_iextp_v1_66.message_length.parse = TvbRange.le_uint
+
 -- Display: Message Length
 iex_iexequities_tops_iextp_v1_66.message_length.display = function(value)
   return "Message Length: "..value
@@ -700,7 +757,7 @@ end
 iex_iexequities_tops_iextp_v1_66.message_length.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexequities_tops_iextp_v1_66.message_length.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.message_length, range, value, display)
@@ -713,6 +770,9 @@ iex_iexequities_tops_iextp_v1_66.message_protocol_id = {}
 
 -- Size: Message Protocol Id
 iex_iexequities_tops_iextp_v1_66.message_protocol_id.size = 2
+
+-- Parse: Message Protocol Id
+iex_iexequities_tops_iextp_v1_66.message_protocol_id.parse = TvbRange.le_uint
 
 -- Display: Message Protocol Id
 iex_iexequities_tops_iextp_v1_66.message_protocol_id.display = function(value)
@@ -727,7 +787,7 @@ end
 iex_iexequities_tops_iextp_v1_66.message_protocol_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.message_protocol_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexequities_tops_iextp_v1_66.message_protocol_id.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.message_protocol_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.message_protocol_id, range, value, display)
@@ -740,6 +800,9 @@ iex_iexequities_tops_iextp_v1_66.message_type = {}
 
 -- Size: Message Type
 iex_iexequities_tops_iextp_v1_66.message_type.size = 1
+
+-- Parse: Message Type
+iex_iexequities_tops_iextp_v1_66.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 iex_iexequities_tops_iextp_v1_66.message_type.labels = {
@@ -764,7 +827,7 @@ end
 iex_iexequities_tops_iextp_v1_66.message_type.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = iex_iexequities_tops_iextp_v1_66.message_type.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.message_type, range, value, display)
@@ -777,6 +840,9 @@ iex_iexequities_tops_iextp_v1_66.official_price = {}
 
 -- Size: Official Price
 iex_iexequities_tops_iextp_v1_66.official_price.size = 8
+
+-- Parse: Official Price
+iex_iexequities_tops_iextp_v1_66.official_price.parse = TvbRange.le_int64
 
 -- Display: Official Price
 iex_iexequities_tops_iextp_v1_66.official_price.display = function(value)
@@ -792,7 +858,7 @@ end
 iex_iexequities_tops_iextp_v1_66.official_price.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.official_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = iex_iexequities_tops_iextp_v1_66.official_price.parse(range)
   local value = iex_iexequities_tops_iextp_v1_66.official_price.translate(raw)
   local display = iex_iexequities_tops_iextp_v1_66.official_price.display(value, buffer, offset, packet, parent)
 
@@ -806,6 +872,9 @@ iex_iexequities_tops_iextp_v1_66.operational_halt_status = {}
 
 -- Size: Operational Halt Status
 iex_iexequities_tops_iextp_v1_66.operational_halt_status.size = 1
+
+-- Parse: Operational Halt Status
+iex_iexequities_tops_iextp_v1_66.operational_halt_status.parse = TvbRange.string
 
 -- Display: Operational Halt Status
 iex_iexequities_tops_iextp_v1_66.operational_halt_status.labels = {
@@ -821,7 +890,7 @@ end
 iex_iexequities_tops_iextp_v1_66.operational_halt_status.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.operational_halt_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = iex_iexequities_tops_iextp_v1_66.operational_halt_status.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.operational_halt_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.operational_halt_status, range, value, display)
@@ -835,6 +904,9 @@ iex_iexequities_tops_iextp_v1_66.paired_shares = {}
 -- Size: Paired Shares
 iex_iexequities_tops_iextp_v1_66.paired_shares.size = 4
 
+-- Parse: Paired Shares
+iex_iexequities_tops_iextp_v1_66.paired_shares.parse = TvbRange.le_uint
+
 -- Display: Paired Shares
 iex_iexequities_tops_iextp_v1_66.paired_shares.display = function(value)
   return "Paired Shares: "..value
@@ -844,7 +916,7 @@ end
 iex_iexequities_tops_iextp_v1_66.paired_shares.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.paired_shares.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexequities_tops_iextp_v1_66.paired_shares.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.paired_shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.paired_shares, range, value, display)
@@ -858,6 +930,9 @@ iex_iexequities_tops_iextp_v1_66.payload_length = {}
 -- Size: Payload Length
 iex_iexequities_tops_iextp_v1_66.payload_length.size = 2
 
+-- Parse: Payload Length
+iex_iexequities_tops_iextp_v1_66.payload_length.parse = TvbRange.le_uint
+
 -- Display: Payload Length
 iex_iexequities_tops_iextp_v1_66.payload_length.display = function(value)
   return "Payload Length: "..value
@@ -867,7 +942,7 @@ end
 iex_iexequities_tops_iextp_v1_66.payload_length.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.payload_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexequities_tops_iextp_v1_66.payload_length.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.payload_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.payload_length, range, value, display)
@@ -880,6 +955,9 @@ iex_iexequities_tops_iextp_v1_66.price = {}
 
 -- Size: Price
 iex_iexequities_tops_iextp_v1_66.price.size = 8
+
+-- Parse: Price
+iex_iexequities_tops_iextp_v1_66.price.parse = TvbRange.le_int64
 
 -- Display: Price
 iex_iexequities_tops_iextp_v1_66.price.display = function(value)
@@ -895,7 +973,7 @@ end
 iex_iexequities_tops_iextp_v1_66.price.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = iex_iexequities_tops_iextp_v1_66.price.parse(range)
   local value = iex_iexequities_tops_iextp_v1_66.price.translate(raw)
   local display = iex_iexequities_tops_iextp_v1_66.price.display(value, buffer, offset, packet, parent)
 
@@ -909,6 +987,9 @@ iex_iexequities_tops_iextp_v1_66.price_type = {}
 
 -- Size: Price Type
 iex_iexequities_tops_iextp_v1_66.price_type.size = 1
+
+-- Parse: Price Type
+iex_iexequities_tops_iextp_v1_66.price_type.parse = TvbRange.string
 
 -- Display: Price Type
 iex_iexequities_tops_iextp_v1_66.price_type.labels = {
@@ -924,7 +1005,7 @@ end
 iex_iexequities_tops_iextp_v1_66.price_type.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.price_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = iex_iexequities_tops_iextp_v1_66.price_type.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.price_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.price_type, range, value, display)
@@ -961,6 +1042,9 @@ iex_iexequities_tops_iextp_v1_66.reference_price = {}
 -- Size: Reference Price
 iex_iexequities_tops_iextp_v1_66.reference_price.size = 8
 
+-- Parse: Reference Price
+iex_iexequities_tops_iextp_v1_66.reference_price.parse = TvbRange.le_int64
+
 -- Display: Reference Price
 iex_iexequities_tops_iextp_v1_66.reference_price.display = function(value)
   return "Reference Price: "..value
@@ -975,7 +1059,7 @@ end
 iex_iexequities_tops_iextp_v1_66.reference_price.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.reference_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = iex_iexequities_tops_iextp_v1_66.reference_price.parse(range)
   local value = iex_iexequities_tops_iextp_v1_66.reference_price.translate(raw)
   local display = iex_iexequities_tops_iextp_v1_66.reference_price.display(value, buffer, offset, packet, parent)
 
@@ -990,6 +1074,9 @@ iex_iexequities_tops_iextp_v1_66.reserved = {}
 -- Size: Reserved
 iex_iexequities_tops_iextp_v1_66.reserved.size = 1
 
+-- Parse: Reserved
+iex_iexequities_tops_iextp_v1_66.reserved.parse = TvbRange.bytes
+
 -- Display: Reserved
 iex_iexequities_tops_iextp_v1_66.reserved.display = function(value)
   return "Reserved: "..value
@@ -999,7 +1086,7 @@ end
 iex_iexequities_tops_iextp_v1_66.reserved.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.reserved.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = iex_iexequities_tops_iextp_v1_66.reserved.parse(range):tohex(false, " ")
   local display = iex_iexequities_tops_iextp_v1_66.reserved.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.reserved, range, range:raw(), display)
@@ -1012,6 +1099,9 @@ iex_iexequities_tops_iextp_v1_66.retail_liquidity_indicator = {}
 
 -- Size: Retail Liquidity Indicator
 iex_iexequities_tops_iextp_v1_66.retail_liquidity_indicator.size = 1
+
+-- Parse: Retail Liquidity Indicator
+iex_iexequities_tops_iextp_v1_66.retail_liquidity_indicator.parse = TvbRange.string
 
 -- Display: Retail Liquidity Indicator
 iex_iexequities_tops_iextp_v1_66.retail_liquidity_indicator.display = function(value)
@@ -1035,7 +1125,7 @@ end
 iex_iexequities_tops_iextp_v1_66.retail_liquidity_indicator.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.retail_liquidity_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = iex_iexequities_tops_iextp_v1_66.retail_liquidity_indicator.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.retail_liquidity_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.retail_liquidity_indicator, range, value, display)
@@ -1049,6 +1139,9 @@ iex_iexequities_tops_iextp_v1_66.round_lot_size = {}
 -- Size: Round Lot Size
 iex_iexequities_tops_iextp_v1_66.round_lot_size.size = 4
 
+-- Parse: Round Lot Size
+iex_iexequities_tops_iextp_v1_66.round_lot_size.parse = TvbRange.le_uint
+
 -- Display: Round Lot Size
 iex_iexequities_tops_iextp_v1_66.round_lot_size.display = function(value)
   return "Round Lot Size: "..value
@@ -1058,7 +1151,7 @@ end
 iex_iexequities_tops_iextp_v1_66.round_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.round_lot_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexequities_tops_iextp_v1_66.round_lot_size.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.round_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.round_lot_size, range, value, display)
@@ -1072,11 +1165,14 @@ iex_iexequities_tops_iextp_v1_66.scheduled_auction_time = {}
 -- Size: Scheduled Auction Time
 iex_iexequities_tops_iextp_v1_66.scheduled_auction_time.size = 4
 
+-- Parse: Scheduled Auction Time
+iex_iexequities_tops_iextp_v1_66.scheduled_auction_time.parse = TvbRange.le_uint
+
 -- Dissect: Scheduled Auction Time
 iex_iexequities_tops_iextp_v1_66.scheduled_auction_time.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.scheduled_auction_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexequities_tops_iextp_v1_66.scheduled_auction_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_iex_iexequities_tops_iextp_v1_66.fields.scheduled_auction_time
@@ -1095,11 +1191,14 @@ iex_iexequities_tops_iextp_v1_66.send_time = {}
 -- Size: Send Time
 iex_iexequities_tops_iextp_v1_66.send_time.size = 8
 
+-- Parse: Send Time
+iex_iexequities_tops_iextp_v1_66.send_time.parse = TvbRange.le_uint64
+
 -- Dissect: Send Time
 iex_iexequities_tops_iextp_v1_66.send_time.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.send_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = iex_iexequities_tops_iextp_v1_66.send_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_iex_iexequities_tops_iextp_v1_66.fields.send_time
@@ -1118,6 +1217,9 @@ iex_iexequities_tops_iextp_v1_66.session_id = {}
 -- Size: Session Id
 iex_iexequities_tops_iextp_v1_66.session_id.size = 4
 
+-- Parse: Session Id
+iex_iexequities_tops_iextp_v1_66.session_id.parse = TvbRange.le_uint
+
 -- Display: Session Id
 iex_iexequities_tops_iextp_v1_66.session_id.display = function(value)
   return "Session Id: "..value
@@ -1127,7 +1229,7 @@ end
 iex_iexequities_tops_iextp_v1_66.session_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.session_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexequities_tops_iextp_v1_66.session_id.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.session_id, range, value, display)
@@ -1140,6 +1242,9 @@ iex_iexequities_tops_iextp_v1_66.short_sale_price_test_status = {}
 
 -- Size: Short Sale Price Test Status
 iex_iexequities_tops_iextp_v1_66.short_sale_price_test_status.size = 1
+
+-- Parse: Short Sale Price Test Status
+iex_iexequities_tops_iextp_v1_66.short_sale_price_test_status.parse = TvbRange.uint
 
 -- Display: Short Sale Price Test Status
 iex_iexequities_tops_iextp_v1_66.short_sale_price_test_status.labels = {
@@ -1155,7 +1260,7 @@ end
 iex_iexequities_tops_iextp_v1_66.short_sale_price_test_status.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.short_sale_price_test_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexequities_tops_iextp_v1_66.short_sale_price_test_status.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.short_sale_price_test_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.short_sale_price_test_status, range, value, display)
@@ -1169,6 +1274,9 @@ iex_iexequities_tops_iextp_v1_66.size = {}
 -- Size: Size
 iex_iexequities_tops_iextp_v1_66.size.size = 4
 
+-- Parse: Size
+iex_iexequities_tops_iextp_v1_66.size.parse = TvbRange.le_uint
+
 -- Display: Size
 iex_iexequities_tops_iextp_v1_66.size.display = function(value)
   return "Size: "..value
@@ -1178,7 +1286,7 @@ end
 iex_iexequities_tops_iextp_v1_66.size.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexequities_tops_iextp_v1_66.size.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.size, range, value, display)
@@ -1192,6 +1300,9 @@ iex_iexequities_tops_iextp_v1_66.stream_offset = {}
 -- Size: Stream Offset
 iex_iexequities_tops_iextp_v1_66.stream_offset.size = 8
 
+-- Parse: Stream Offset
+iex_iexequities_tops_iextp_v1_66.stream_offset.parse = TvbRange.le_int64
+
 -- Display: Stream Offset
 iex_iexequities_tops_iextp_v1_66.stream_offset.display = function(value)
   return "Stream Offset: "..value
@@ -1201,7 +1312,7 @@ end
 iex_iexequities_tops_iextp_v1_66.stream_offset.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.stream_offset.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = iex_iexequities_tops_iextp_v1_66.stream_offset.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.stream_offset.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.stream_offset, range, value, display)
@@ -1238,6 +1349,9 @@ iex_iexequities_tops_iextp_v1_66.system_event = {}
 -- Size: System Event
 iex_iexequities_tops_iextp_v1_66.system_event.size = 1
 
+-- Parse: System Event
+iex_iexequities_tops_iextp_v1_66.system_event.parse = TvbRange.string
+
 -- Display: System Event
 iex_iexequities_tops_iextp_v1_66.system_event.labels = {
   ["O"] = "System Event: Start Of Messages (O)",
@@ -1256,7 +1370,7 @@ end
 iex_iexequities_tops_iextp_v1_66.system_event.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.system_event.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = iex_iexequities_tops_iextp_v1_66.system_event.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.system_event.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.system_event, range, value, display)
@@ -1270,11 +1384,14 @@ iex_iexequities_tops_iextp_v1_66.timestamp = {}
 -- Size: Timestamp
 iex_iexequities_tops_iextp_v1_66.timestamp.size = 8
 
+-- Parse: Timestamp
+iex_iexequities_tops_iextp_v1_66.timestamp.parse = TvbRange.le_int64
+
 -- Dissect: Timestamp
 iex_iexequities_tops_iextp_v1_66.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = iex_iexequities_tops_iextp_v1_66.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_iex_iexequities_tops_iextp_v1_66.fields.timestamp
@@ -1293,6 +1410,9 @@ iex_iexequities_tops_iextp_v1_66.trade_id = {}
 -- Size: Trade Id
 iex_iexequities_tops_iextp_v1_66.trade_id.size = 8
 
+-- Parse: Trade Id
+iex_iexequities_tops_iextp_v1_66.trade_id.parse = TvbRange.le_int64
+
 -- Display: Trade Id
 iex_iexequities_tops_iextp_v1_66.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -1302,7 +1422,7 @@ end
 iex_iexequities_tops_iextp_v1_66.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = iex_iexequities_tops_iextp_v1_66.trade_id.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.trade_id, range, value, display)
@@ -1315,6 +1435,9 @@ iex_iexequities_tops_iextp_v1_66.trading_status = {}
 
 -- Size: Trading Status
 iex_iexequities_tops_iextp_v1_66.trading_status.size = 1
+
+-- Parse: Trading Status
+iex_iexequities_tops_iextp_v1_66.trading_status.parse = TvbRange.string
 
 -- Display: Trading Status
 iex_iexequities_tops_iextp_v1_66.trading_status.labels = {
@@ -1332,7 +1455,7 @@ end
 iex_iexequities_tops_iextp_v1_66.trading_status.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.trading_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = iex_iexequities_tops_iextp_v1_66.trading_status.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.trading_status, range, value, display)
@@ -1345,6 +1468,9 @@ iex_iexequities_tops_iextp_v1_66.upper_auction_collar = {}
 
 -- Size: Upper Auction Collar
 iex_iexequities_tops_iextp_v1_66.upper_auction_collar.size = 8
+
+-- Parse: Upper Auction Collar
+iex_iexequities_tops_iextp_v1_66.upper_auction_collar.parse = TvbRange.le_int64
 
 -- Display: Upper Auction Collar
 iex_iexequities_tops_iextp_v1_66.upper_auction_collar.display = function(value)
@@ -1360,7 +1486,7 @@ end
 iex_iexequities_tops_iextp_v1_66.upper_auction_collar.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.upper_auction_collar.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = iex_iexequities_tops_iextp_v1_66.upper_auction_collar.parse(range)
   local value = iex_iexequities_tops_iextp_v1_66.upper_auction_collar.translate(raw)
   local display = iex_iexequities_tops_iextp_v1_66.upper_auction_collar.display(value, buffer, offset, packet, parent)
 
@@ -1375,6 +1501,9 @@ iex_iexequities_tops_iextp_v1_66.version = {}
 -- Size: Version
 iex_iexequities_tops_iextp_v1_66.version.size = 1
 
+-- Parse: Version
+iex_iexequities_tops_iextp_v1_66.version.parse = TvbRange.uint
+
 -- Display: Version
 iex_iexequities_tops_iextp_v1_66.version.display = function(value)
   if value == 1 then
@@ -1388,7 +1517,7 @@ end
 iex_iexequities_tops_iextp_v1_66.version.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexequities_tops_iextp_v1_66.version.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexequities_tops_iextp_v1_66.version.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.version, range, value, display)
@@ -1499,6 +1628,9 @@ iex_iexequities_tops_iextp_v1_66.sale_condition_flags = {}
 -- Size: Sale Condition Flags
 iex_iexequities_tops_iextp_v1_66.sale_condition_flags.size = 1
 
+-- Parse: Sale Condition Flags
+iex_iexequities_tops_iextp_v1_66.sale_condition_flags.parse = TvbRange.le_uint
+
 -- Display: Sale Condition Flags
 iex_iexequities_tops_iextp_v1_66.sale_condition_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -1553,7 +1685,7 @@ end
 iex_iexequities_tops_iextp_v1_66.sale_condition_flags.dissect = function(buffer, offset, packet, parent)
   local size = iex_iexequities_tops_iextp_v1_66.sale_condition_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = iex_iexequities_tops_iextp_v1_66.sale_condition_flags.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.sale_condition_flags.display(range, value, packet, parent)
   local element = parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.sale_condition_flags, range, display)
 
@@ -1742,6 +1874,9 @@ iex_iexequities_tops_iextp_v1_66.quote_update_flags = {}
 -- Size: Quote Update Flags
 iex_iexequities_tops_iextp_v1_66.quote_update_flags.size = 1
 
+-- Parse: Quote Update Flags
+iex_iexequities_tops_iextp_v1_66.quote_update_flags.parse = TvbRange.le_uint
+
 -- Display: Quote Update Flags
 iex_iexequities_tops_iextp_v1_66.quote_update_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -1775,7 +1910,7 @@ end
 iex_iexequities_tops_iextp_v1_66.quote_update_flags.dissect = function(buffer, offset, packet, parent)
   local size = iex_iexequities_tops_iextp_v1_66.quote_update_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = iex_iexequities_tops_iextp_v1_66.quote_update_flags.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.quote_update_flags.display(range, value, packet, parent)
   local element = parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.quote_update_flags, range, display)
 
@@ -2056,6 +2191,9 @@ iex_iexequities_tops_iextp_v1_66.security_directory_flags = {}
 -- Size: Security Directory Flags
 iex_iexequities_tops_iextp_v1_66.security_directory_flags.size = 1
 
+-- Parse: Security Directory Flags
+iex_iexequities_tops_iextp_v1_66.security_directory_flags.parse = TvbRange.le_uint
+
 -- Display: Security Directory Flags
 iex_iexequities_tops_iextp_v1_66.security_directory_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -2096,7 +2234,7 @@ end
 iex_iexequities_tops_iextp_v1_66.security_directory_flags.dissect = function(buffer, offset, packet, parent)
   local size = iex_iexequities_tops_iextp_v1_66.security_directory_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = iex_iexequities_tops_iextp_v1_66.security_directory_flags.parse(range)
   local display = iex_iexequities_tops_iextp_v1_66.security_directory_flags.display(range, value, packet, parent)
   local element = parent:add(omi_iex_iexequities_tops_iextp_v1_66.fields.security_directory_flags, range, display)
 

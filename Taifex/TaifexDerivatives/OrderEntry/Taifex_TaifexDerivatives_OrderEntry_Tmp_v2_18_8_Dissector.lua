@@ -223,7 +223,7 @@ omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.leg_report_txt_index 
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.experts.msg_length_too_small = ProtoExpert.new("omi.taifex.taifexderivatives.orderentry.tmp.v2.18.8.msglengthtoosmall", "Msg Length too small to reach the end of its Hdr", expert.group.MALFORMED, expert.severity.ERROR)
+omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.experts.msg_length_too_small = ProtoExpert.new("taifex.taifexderivatives.orderentry.tmp.v2.18.8.msglengthtoosmall", "Msg Length too small to reach the end of its Hdr", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Taifex TaifexDerivatives OrderEntry Tmp 2.18.8 Formatting
@@ -301,6 +301,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.ap_code = {}
 -- Size: Ap Code
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.ap_code.size = 1
 
+-- Parse: Ap Code
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.ap_code.parse = TvbRange.uint
+
 -- Display: Ap Code
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.ap_code.labels = {
   [4] = "Ap Code: Fcm Order Transaction (4)",
@@ -317,7 +320,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.ap_code.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.ap_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.ap_code.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.ap_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.ap_code, range, value, display)
@@ -331,6 +334,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.append_no = {}
 -- Size: Append No
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.append_no.size = 2
 
+-- Parse: Append No
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.append_no.parse = TvbRange.uint
+
 -- Display: Append No
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.append_no.display = function(value)
   return "Append No: "..value
@@ -340,7 +346,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.append_no.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.append_no.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.append_no.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.append_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.append_no, range, value, display)
@@ -353,6 +359,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.application_type = {}
 
 -- Size: Application Type
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.application_type.size = 1
+
+-- Parse: Application Type
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.application_type.parse = TvbRange.string
 
 -- Display: Application Type
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.application_type.labels = {
@@ -369,7 +378,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.application_type.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.application_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.application_type.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.application_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.application_type, range, value, display)
@@ -383,6 +392,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.before_qty = {}
 -- Size: Before Qty
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.before_qty.size = 2
 
+-- Parse: Before Qty
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.before_qty.parse = TvbRange.uint
+
 -- Display: Before Qty
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.before_qty.display = function(value)
   return "Before Qty: "..value
@@ -392,7 +404,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.before_qty.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.before_qty.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.before_qty.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.before_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.before_qty, range, value, display)
@@ -406,6 +418,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.bid_px = {}
 -- Size: Bid Px
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.bid_px.size = 4
 
+-- Parse: Bid Px
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.bid_px.parse = TvbRange.int
+
 -- Display: Bid Px
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.bid_px.display = function(value)
   return "Bid Px: "..value
@@ -415,7 +430,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.bid_px.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.bid_px.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.bid_px.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.bid_px.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.bid_px, range, value, display)
@@ -429,6 +444,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.bid_size = {}
 -- Size: Bid Size
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.bid_size.size = 2
 
+-- Parse: Bid Size
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.bid_size.parse = TvbRange.uint
+
 -- Display: Bid Size
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.bid_size.display = function(value)
   return "Bid Size: "..value
@@ -438,7 +456,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.bid_size.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.bid_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.bid_size.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.bid_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.bid_size, range, value, display)
@@ -452,6 +470,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.both_leg_pxs = {}
 -- Size: Both Leg Pxs
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.both_leg_pxs.size = 4
 
+-- Parse: Both Leg Pxs
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.both_leg_pxs.parse = TvbRange.int
+
 -- Display: Both Leg Pxs
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.both_leg_pxs.display = function(value)
   return "Both Leg Pxs: "..value
@@ -461,7 +482,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.both_leg_pxs.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.both_leg_pxs.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.both_leg_pxs.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.both_leg_pxs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.both_leg_pxs, range, value, display)
@@ -475,6 +496,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.both_leg_qtys = {}
 -- Size: Both Leg Qtys
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.both_leg_qtys.size = 2
 
+-- Parse: Both Leg Qtys
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.both_leg_qtys.parse = TvbRange.uint
+
 -- Display: Both Leg Qtys
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.both_leg_qtys.display = function(value)
   return "Both Leg Qtys: "..value
@@ -484,7 +508,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.both_leg_qtys.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.both_leg_qtys.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.both_leg_qtys.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.both_leg_qtys.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.both_leg_qtys, range, value, display)
@@ -497,6 +521,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.both_leg_sides = {}
 
 -- Size: Both Leg Sides
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.both_leg_sides.size = 1
+
+-- Parse: Both Leg Sides
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.both_leg_sides.parse = TvbRange.uint
 
 -- Display: Both Leg Sides
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.both_leg_sides.labels = {
@@ -513,7 +540,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.both_leg_sides.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.both_leg_sides.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.both_leg_sides.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.both_leg_sides.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.both_leg_sides, range, value, display)
@@ -526,6 +553,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.bulletin_req_id = {}
 
 -- Size: Bulletin Req Id
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.bulletin_req_id.size = 4
+
+-- Parse: Bulletin Req Id
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.bulletin_req_id.parse = TvbRange.uint
 
 -- Display: Bulletin Req Id
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.bulletin_req_id.labels = {
@@ -540,7 +570,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.bulletin_req_id.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.bulletin_req_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.bulletin_req_id.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.bulletin_req_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.bulletin_req_id, range, value, display)
@@ -554,6 +584,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.bulletin_seq = {}
 -- Size: Bulletin Seq
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.bulletin_seq.size = 4
 
+-- Parse: Bulletin Seq
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.bulletin_seq.parse = TvbRange.uint
+
 -- Display: Bulletin Seq
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.bulletin_seq.display = function(value)
   return "Bulletin Seq: "..value
@@ -563,7 +596,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.bulletin_seq.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.bulletin_seq.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.bulletin_seq.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.bulletin_seq.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.bulletin_seq, range, value, display)
@@ -576,6 +609,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.call_put_code = {}
 
 -- Size: Call Put Code
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.call_put_code.size = 1
+
+-- Parse: Call Put Code
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.call_put_code.parse = TvbRange.string
 
 -- Display: Call Put Code
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.call_put_code.labels = {
@@ -591,7 +627,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.call_put_code.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.call_put_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.call_put_code.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.call_put_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.call_put_code, range, value, display)
@@ -605,6 +641,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.cancel_order_sec = {}
 -- Size: Cancel Order Sec
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.cancel_order_sec.size = 1
 
+-- Parse: Cancel Order Sec
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.cancel_order_sec.parse = TvbRange.uint
+
 -- Display: Cancel Order Sec
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.cancel_order_sec.display = function(value)
   return "Cancel Order Sec: "..value
@@ -614,7 +653,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.cancel_order_sec.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.cancel_order_sec.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.cancel_order_sec.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.cancel_order_sec.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.cancel_order_sec, range, value, display)
@@ -628,6 +667,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.check_sum = {}
 -- Size: Check Sum
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.check_sum.size = 1
 
+-- Parse: Check Sum
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.check_sum.parse = TvbRange.uint
+
 -- Display: Check Sum
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.check_sum.display = function(value)
   return "Check Sum: "..value
@@ -637,7 +679,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.check_sum.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.check_sum.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.check_sum.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.check_sum.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.check_sum, range, value, display)
@@ -651,6 +693,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.cm_id = {}
 -- Size: Cm Id
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.cm_id.size = 2
 
+-- Parse: Cm Id
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.cm_id.parse = TvbRange.uint
+
 -- Display: Cm Id
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.cm_id.display = function(value)
   return "Cm Id: "..value
@@ -660,7 +705,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.cm_id.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.cm_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.cm_id.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.cm_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.cm_id, range, value, display)
@@ -673,6 +718,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.comb_op = {}
 
 -- Size: Comb Op
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.comb_op.size = 1
+
+-- Parse: Comb Op
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.comb_op.parse = TvbRange.uint
 
 -- Display: Comb Op
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.comb_op.labels = {
@@ -692,7 +740,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.comb_op.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.comb_op.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.comb_op.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.comb_op.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.comb_op, range, value, display)
@@ -733,6 +781,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.cum_qty = {}
 -- Size: Cum Qty
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.cum_qty.size = 2
 
+-- Parse: Cum Qty
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.cum_qty.parse = TvbRange.uint
+
 -- Display: Cum Qty
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.cum_qty.display = function(value)
   return "Cum Qty: "..value
@@ -742,7 +793,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.cum_qty.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.cum_qty.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.cum_qty.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.cum_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.cum_qty, range, value, display)
@@ -908,6 +959,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.encrypt_method = {}
 -- Size: Encrypt Method
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.encrypt_method.size = 1
 
+-- Parse: Encrypt Method
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.encrypt_method.parse = TvbRange.uint
+
 -- Display: Encrypt Method
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.encrypt_method.labels = {
   [0] = "Encrypt Method: Unencrypted (0)",
@@ -921,7 +975,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.encrypt_method.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.encrypt_method.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.encrypt_method.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.encrypt_method.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.encrypt_method, range, value, display)
@@ -935,6 +989,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.end_out_bound_num = {}
 -- Size: End Out Bound Num
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.end_out_bound_num.size = 4
 
+-- Parse: End Out Bound Num
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.end_out_bound_num.parse = TvbRange.uint
+
 -- Display: End Out Bound Num
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.end_out_bound_num.display = function(value)
   return "End Out Bound Num: "..value
@@ -944,7 +1001,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.end_out_bound_num.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.end_out_bound_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.end_out_bound_num.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.end_out_bound_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.end_out_bound_num, range, value, display)
@@ -957,6 +1014,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.exec_type = {}
 
 -- Size: Exec Type
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.exec_type.size = 1
+
+-- Parse: Exec Type
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.exec_type.parse = TvbRange.string
 
 -- Display: Exec Type
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.exec_type.labels = {
@@ -978,7 +1038,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.exec_type.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.exec_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.exec_type.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.exec_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.exec_type, range, value, display)
@@ -991,6 +1051,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.expiry_type = {}
 
 -- Size: Expiry Type
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.expiry_type.size = 1
+
+-- Parse: Expiry Type
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.expiry_type.parse = TvbRange.string
 
 -- Display: Expiry Type
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.expiry_type.labels = {
@@ -1005,7 +1068,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.expiry_type.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.expiry_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.expiry_type.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.expiry_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.expiry_type, range, value, display)
@@ -1019,6 +1082,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.fcm_id = {}
 -- Size: Fcm Id
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.fcm_id.size = 2
 
+-- Parse: Fcm Id
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.fcm_id.parse = TvbRange.uint
+
 -- Display: Fcm Id
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.fcm_id.display = function(value)
   return "Fcm Id: "..value
@@ -1028,7 +1094,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.fcm_id.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.fcm_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.fcm_id.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.fcm_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.fcm_id, range, value, display)
@@ -1042,6 +1108,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.fcm_req_id = {}
 -- Size: Fcm Req Id
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.fcm_req_id.size = 4
 
+-- Parse: Fcm Req Id
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.fcm_req_id.parse = TvbRange.uint
+
 -- Display: Fcm Req Id
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.fcm_req_id.display = function(value)
   return "Fcm Req Id: "..value
@@ -1051,7 +1120,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.fcm_req_id.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.fcm_req_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.fcm_req_id.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.fcm_req_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.fcm_req_id, range, value, display)
@@ -1065,6 +1134,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.file_size = {}
 -- Size: File Size
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.file_size.size = 4
 
+-- Parse: File Size
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.file_size.parse = TvbRange.uint
+
 -- Display: File Size
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.file_size.display = function(value)
   return "File Size: "..value
@@ -1074,7 +1146,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.file_size.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.file_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.file_size.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.file_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.file_size, range, value, display)
@@ -1088,6 +1160,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.flow_group_no = {}
 -- Size: Flow Group No
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.flow_group_no.size = 1
 
+-- Parse: Flow Group No
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.flow_group_no.parse = TvbRange.uint
+
 -- Display: Flow Group No
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.flow_group_no.display = function(value)
   return "Flow Group No: "..value
@@ -1097,7 +1172,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.flow_group_no.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.flow_group_no.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.flow_group_no.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.flow_group_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.flow_group_no, range, value, display)
@@ -1111,11 +1186,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.header_epoch_s = {}
 -- Size: Header Epoch S
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.header_epoch_s.size = 4
 
+-- Parse: Header Epoch S
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.header_epoch_s.parse = TvbRange.int
+
 -- Dissect: Header Epoch S
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.header_epoch_s.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.header_epoch_s.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.header_epoch_s.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.header_epoch_s
@@ -1134,6 +1212,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.header_ms = {}
 -- Size: Header Ms
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.header_ms.size = 2
 
+-- Parse: Header Ms
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.header_ms.parse = TvbRange.uint
+
 -- Display: Header Ms
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.header_ms.display = function(value)
   return "Header Ms: "..value
@@ -1143,7 +1224,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.header_ms.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.header_ms.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.header_ms.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.header_ms.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.header_ms, range, value, display)
@@ -1157,6 +1238,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.heart_bt_int = {}
 -- Size: Heart Bt Int
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.heart_bt_int.size = 1
 
+-- Parse: Heart Bt Int
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.heart_bt_int.parse = TvbRange.uint
+
 -- Display: Heart Bt Int
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.heart_bt_int.display = function(value)
   return "Heart Bt Int: "..value
@@ -1166,7 +1250,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.heart_bt_int.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.heart_bt_int.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.heart_bt_int.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.heart_bt_int.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.heart_bt_int, range, value, display)
@@ -1180,6 +1264,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.info_source = {}
 -- Size: Info Source
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.info_source.size = 3
 
+-- Parse: Info Source
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.info_source.parse = TvbRange.string
+
 -- Display: Info Source
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.info_source.display = function(value)
   return "Info Source: "..value
@@ -1189,7 +1276,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.info_source.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.info_source.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.info_source.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.info_source.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.info_source, range, value, display)
@@ -1203,6 +1290,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.investor_acno = {}
 -- Size: Investor Acno
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.investor_acno.size = 4
 
+-- Parse: Investor Acno
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.investor_acno.parse = TvbRange.uint
+
 -- Display: Investor Acno
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.investor_acno.display = function(value)
   return "Investor Acno: "..value
@@ -1212,7 +1302,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.investor_acno.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.investor_acno.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.investor_acno.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.investor_acno.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.investor_acno, range, value, display)
@@ -1226,6 +1316,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.investor_flag = {}
 -- Size: Investor Flag
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.investor_flag.size = 1
 
+-- Parse: Investor Flag
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.investor_flag.parse = TvbRange.string
+
 -- Display: Investor Flag
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.investor_flag.display = function(value)
   return "Investor Flag: "..value
@@ -1235,7 +1328,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.investor_flag.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.investor_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.investor_flag.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.investor_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.investor_flag, range, value, display)
@@ -1248,6 +1341,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.is_eof = {}
 
 -- Size: Is Eof
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.is_eof.size = 1
+
+-- Parse: Is Eof
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.is_eof.parse = TvbRange.uint
 
 -- Display: Is Eof
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.is_eof.labels = {
@@ -1263,7 +1359,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.is_eof.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.is_eof.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.is_eof.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.is_eof.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.is_eof, range, value, display)
@@ -1277,6 +1373,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.key_value = {}
 -- Size: Key Value
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.key_value.size = 1
 
+-- Parse: Key Value
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.key_value.parse = TvbRange.uint
+
 -- Display: Key Value
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.key_value.display = function(value)
   return "Key Value: "..value
@@ -1286,7 +1385,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.key_value.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.key_value.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.key_value.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.key_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.key_value, range, value, display)
@@ -1300,6 +1399,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.last_px = {}
 -- Size: Last Px
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.last_px.size = 4
 
+-- Parse: Last Px
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.last_px.parse = TvbRange.int
+
 -- Display: Last Px
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.last_px.display = function(value)
   return "Last Px: "..value
@@ -1309,7 +1411,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.last_px.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.last_px.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.last_px.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.last_px.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.last_px, range, value, display)
@@ -1323,6 +1425,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.last_qty = {}
 -- Size: Last Qty
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.last_qty.size = 2
 
+-- Parse: Last Qty
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.last_qty.parse = TvbRange.uint
+
 -- Display: Last Qty
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.last_qty.display = function(value)
   return "Last Qty: "..value
@@ -1332,7 +1437,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.last_qty.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.last_qty.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.last_qty.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.last_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.last_qty, range, value, display)
@@ -1346,6 +1451,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.leaves_qty = {}
 -- Size: Leaves Qty
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.leaves_qty.size = 2
 
+-- Parse: Leaves Qty
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.leaves_qty.parse = TvbRange.uint
+
 -- Display: Leaves Qty
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.leaves_qty.display = function(value)
   return "Leaves Qty: "..value
@@ -1355,7 +1463,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.leaves_qty.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.leaves_qty.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.leaves_qty.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.leaves_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.leaves_qty, range, value, display)
@@ -1369,6 +1477,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.leg_px = {}
 -- Size: Leg Px
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.leg_px.size = 4
 
+-- Parse: Leg Px
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.leg_px.parse = TvbRange.int
+
 -- Display: Leg Px
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.leg_px.display = function(value)
   return "Leg Px: "..value
@@ -1378,7 +1489,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.leg_px.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.leg_px.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.leg_px.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.leg_px.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.leg_px, range, value, display)
@@ -1392,6 +1503,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.leg_qty = {}
 -- Size: Leg Qty
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.leg_qty.size = 2
 
+-- Parse: Leg Qty
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.leg_qty.parse = TvbRange.uint
+
 -- Display: Leg Qty
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.leg_qty.display = function(value)
   return "Leg Qty: "..value
@@ -1401,7 +1515,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.leg_qty.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.leg_qty.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.leg_qty.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.leg_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.leg_qty, range, value, display)
@@ -1414,6 +1528,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.leg_side = {}
 
 -- Size: Leg Side
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.leg_side.size = 1
+
+-- Parse: Leg Side
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.leg_side.parse = TvbRange.uint
 
 -- Display: Leg Side
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.leg_side.labels = {
@@ -1430,7 +1547,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.leg_side.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.leg_side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.leg_side.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.leg_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.leg_side, range, value, display)
@@ -1444,6 +1561,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.long_symbol = {}
 -- Size: Long Symbol
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.long_symbol.size = 40
 
+-- Parse: Long Symbol
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.long_symbol.parse = TvbRange.string
+
 -- Display: Long Symbol
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.long_symbol.display = function(value)
   return "Long Symbol: "..value
@@ -1453,7 +1573,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.long_symbol.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.long_symbol.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.long_symbol.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.long_symbol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.long_symbol, range, value, display)
@@ -1467,6 +1587,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.max_flow_ctrl_cnt = {}
 -- Size: Max Flow Ctrl Cnt
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.max_flow_ctrl_cnt.size = 2
 
+-- Parse: Max Flow Ctrl Cnt
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.max_flow_ctrl_cnt.parse = TvbRange.uint
+
 -- Display: Max Flow Ctrl Cnt
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.max_flow_ctrl_cnt.display = function(value)
   return "Max Flow Ctrl Cnt: "..value
@@ -1476,7 +1599,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.max_flow_ctrl_cnt.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.max_flow_ctrl_cnt.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.max_flow_ctrl_cnt.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.max_flow_ctrl_cnt.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.max_flow_ctrl_cnt, range, value, display)
@@ -1489,6 +1612,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.message_type = {}
 
 -- Size: Message Type
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.message_type.size = 1
+
+-- Parse: Message Type
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.message_type.labels = {
@@ -1547,7 +1673,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.message_type.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.message_type.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.message_type, range, value, display)
@@ -1561,6 +1687,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.ms = {}
 -- Size: Ms
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.ms.size = 2
 
+-- Parse: Ms
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.ms.parse = TvbRange.uint
+
 -- Display: Ms
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.ms.display = function(value)
   return "Ms: "..value
@@ -1570,7 +1699,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.ms.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.ms.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.ms.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.ms.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.ms, range, value, display)
@@ -1584,6 +1713,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_length = {}
 -- Size: Msg Length
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_length.size = 2
 
+-- Parse: Msg Length
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_length.parse = TvbRange.uint
+
 -- Display: Msg Length
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_length.display = function(value)
   return "Msg Length: "..value
@@ -1593,7 +1725,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_length.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_length.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.msg_length, range, value, display)
@@ -1607,6 +1739,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_seq_num = {}
 -- Size: Msg Seq Num
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_seq_num.size = 4
 
+-- Parse: Msg Seq Num
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_seq_num.parse = TvbRange.uint
+
 -- Display: Msg Seq Num
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_seq_num.display = function(value)
   return "Msg Seq Num: "..value
@@ -1616,7 +1751,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_seq_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_seq_num.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.msg_seq_num, range, value, display)
@@ -1630,11 +1765,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_time_epoch_s = {}
 -- Size: Msg Time Epoch S
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_time_epoch_s.size = 4
 
+-- Parse: Msg Time Epoch S
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_time_epoch_s.parse = TvbRange.int
+
 -- Dissect: Msg Time Epoch S
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_time_epoch_s.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_time_epoch_s.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_time_epoch_s.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.msg_time_epoch_s
@@ -1653,6 +1791,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_time_ns = {}
 -- Size: Msg Time Ns
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_time_ns.size = 4
 
+-- Parse: Msg Time Ns
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_time_ns.parse = TvbRange.uint
+
 -- Display: Msg Time Ns
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_time_ns.display = function(value)
   return "Msg Time Ns: "..value
@@ -1662,7 +1803,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_time_ns.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_time_ns.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_time_ns.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_time_ns.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.msg_time_ns, range, value, display)
@@ -1676,11 +1817,14 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_time_x_epoch_s = {}
 -- Size: Msg Time X Epoch S
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_time_x_epoch_s.size = 4
 
+-- Parse: Msg Time X Epoch S
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_time_x_epoch_s.parse = TvbRange.uint
+
 -- Dissect: Msg Time X Epoch S
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_time_x_epoch_s.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_time_x_epoch_s.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_time_x_epoch_s.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.msg_time_x_epoch_s
@@ -1698,6 +1842,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_type_ext = {}
 
 -- Size: Msg Type Ext
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_type_ext.size = 1
+
+-- Parse: Msg Type Ext
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_type_ext.parse = TvbRange.uint
 
 -- Display: Msg Type Ext
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_type_ext.labels = {
@@ -1717,7 +1864,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_type_ext.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_type_ext.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_type_ext.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.msg_type_ext.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.msg_type_ext, range, value, display)
@@ -1731,6 +1878,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.nanosecond = {}
 -- Size: Nanosecond
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.nanosecond.size = 4
 
+-- Parse: Nanosecond
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.nanosecond.parse = TvbRange.uint
+
 -- Display: Nanosecond
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.nanosecond.display = function(value)
   return "Nanosecond: "..value
@@ -1740,7 +1890,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.nanosecond.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.nanosecond.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.nanosecond.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.nanosecond.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.nanosecond, range, value, display)
@@ -1754,6 +1904,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.no_leg = {}
 -- Size: No Leg
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.no_leg.size = 1
 
+-- Parse: No Leg
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.no_leg.parse = TvbRange.uint
+
 -- Display: No Leg
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.no_leg.display = function(value)
   return "No Leg: "..value
@@ -1763,7 +1916,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.no_leg.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.no_leg.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.no_leg.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.no_leg.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.no_leg, range, value, display)
@@ -1777,6 +1930,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.offer_px = {}
 -- Size: Offer Px
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.offer_px.size = 4
 
+-- Parse: Offer Px
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.offer_px.parse = TvbRange.int
+
 -- Display: Offer Px
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.offer_px.display = function(value)
   return "Offer Px: "..value
@@ -1786,7 +1942,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.offer_px.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.offer_px.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.offer_px.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.offer_px.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.offer_px, range, value, display)
@@ -1800,6 +1956,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.offer_size = {}
 -- Size: Offer Size
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.offer_size.size = 2
 
+-- Parse: Offer Size
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.offer_size.parse = TvbRange.uint
+
 -- Display: Offer Size
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.offer_size.display = function(value)
   return "Offer Size: "..value
@@ -1809,7 +1968,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.offer_size.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.offer_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.offer_size.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.offer_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.offer_size, range, value, display)
@@ -1823,6 +1982,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.ord_id = {}
 -- Size: Ord Id
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.ord_id.size = 4
 
+-- Parse: Ord Id
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.ord_id.parse = TvbRange.uint
+
 -- Display: Ord Id
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.ord_id.display = function(value)
   return "Ord Id: "..value
@@ -1832,7 +1994,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.ord_id.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.ord_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.ord_id.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.ord_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.ord_id, range, value, display)
@@ -1845,6 +2007,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.ord_type = {}
 
 -- Size: Ord Type
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.ord_type.size = 1
+
+-- Parse: Ord Type
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.ord_type.parse = TvbRange.uint
 
 -- Display: Ord Type
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.ord_type.labels = {
@@ -1861,7 +2026,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.ord_type.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.ord_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.ord_type.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.ord_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.ord_type, range, value, display)
@@ -1875,6 +2040,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.order_no = {}
 -- Size: Order No
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.order_no.size = 5
 
+-- Parse: Order No
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.order_no.parse = TvbRange.string
+
 -- Display: Order No
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.order_no.display = function(value)
   return "Order No: "..value
@@ -1884,7 +2052,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.order_no.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.order_no.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.order_no.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.order_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.order_no, range, value, display)
@@ -1897,6 +2065,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.order_source = {}
 
 -- Size: Order Source
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.order_source.size = 1
+
+-- Parse: Order Source
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.order_source.parse = TvbRange.string
 
 -- Display: Order Source
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.order_source.labels = {
@@ -1917,7 +2088,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.order_source.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.order_source.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.order_source.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.order_source.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.order_source, range, value, display)
@@ -1931,6 +2102,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.ori_message_type = {}
 -- Size: Ori Message Type
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.ori_message_type.size = 1
 
+-- Parse: Ori Message Type
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.ori_message_type.parse = TvbRange.uint
+
 -- Display: Ori Message Type
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.ori_message_type.display = function(value)
   return "Ori Message Type: "..value
@@ -1940,7 +2114,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.ori_message_type.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.ori_message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.ori_message_type.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.ori_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.ori_message_type, range, value, display)
@@ -1953,6 +2127,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.part_id = {}
 
 -- Size: Part Id
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.part_id.size = 1
+
+-- Parse: Part Id
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.part_id.parse = TvbRange.uint
 
 -- Display: Part Id
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.part_id.labels = {
@@ -1968,7 +2145,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.part_id.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.part_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.part_id.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.part_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.part_id, range, value, display)
@@ -1981,6 +2158,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.position_effect = {}
 
 -- Size: Position Effect
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.position_effect.size = 1
+
+-- Parse: Position Effect
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.position_effect.parse = TvbRange.string
 
 -- Display: Position Effect
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.position_effect.labels = {
@@ -2000,7 +2180,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.position_effect.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.position_effect.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.position_effect.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.position_effect.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.position_effect, range, value, display)
@@ -2014,6 +2194,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.preserve = {}
 -- Size: Preserve
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.preserve.size = 1
 
+-- Parse: Preserve
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.preserve.parse = TvbRange.uint
+
 -- Display: Preserve
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.preserve.display = function(value)
   return "Preserve: "..value
@@ -2023,7 +2206,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.preserve.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.preserve.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.preserve.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.preserve.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.preserve, range, value, display)
@@ -2037,6 +2220,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.price = {}
 -- Size: Price
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.price.size = 4
 
+-- Parse: Price
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.price.parse = TvbRange.int
+
 -- Display: Price
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.price.display = function(value)
   return "Price: "..value
@@ -2046,7 +2232,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.price.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.price.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.price, range, value, display)
@@ -2060,6 +2246,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.prod_id = {}
 -- Size: Prod Id
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.prod_id.size = 20
 
+-- Parse: Prod Id
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.prod_id.parse = TvbRange.string
+
 -- Display: Prod Id
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.prod_id.display = function(value)
   return "Prod Id: "..value
@@ -2069,7 +2258,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.prod_id.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.prod_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.prod_id.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.prod_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.prod_id, range, value, display)
@@ -2082,6 +2271,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.protocol_type = {}
 
 -- Size: Protocol Type
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.protocol_type.size = 1
+
+-- Parse: Protocol Type
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.protocol_type.parse = TvbRange.uint
 
 -- Display: Protocol Type
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.protocol_type.labels = {
@@ -2098,7 +2290,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.protocol_type.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.protocol_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.protocol_type.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.protocol_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.protocol_type, range, value, display)
@@ -2112,6 +2304,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.pseq = {}
 -- Size: Pseq
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.pseq.size = 4
 
+-- Parse: Pseq
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.pseq.parse = TvbRange.uint
+
 -- Display: Pseq
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.pseq.display = function(value)
   return "Pseq: "..value
@@ -2121,7 +2316,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.pseq.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.pseq.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.pseq.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.pseq.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.pseq, range, value, display)
@@ -2135,6 +2330,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.pseq_1 = {}
 -- Size: Pseq 1
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.pseq_1.size = 2
 
+-- Parse: Pseq 1
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.pseq_1.parse = TvbRange.uint
+
 -- Display: Pseq 1
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.pseq_1.display = function(value)
   return "Pseq 1: "..value
@@ -2144,7 +2342,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.pseq_1.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.pseq_1.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.pseq_1.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.pseq_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.pseq_1, range, value, display)
@@ -2158,6 +2356,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.pseq_2 = {}
 -- Size: Pseq 2
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.pseq_2.size = 2
 
+-- Parse: Pseq 2
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.pseq_2.parse = TvbRange.uint
+
 -- Display: Pseq 2
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.pseq_2.display = function(value)
   return "Pseq 2: "..value
@@ -2167,7 +2368,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.pseq_2.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.pseq_2.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.pseq_2.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.pseq_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.pseq_2, range, value, display)
@@ -2181,6 +2382,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.px_subtotal = {}
 -- Size: Px Subtotal
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.px_subtotal.size = 8
 
+-- Parse: Px Subtotal
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.px_subtotal.parse = TvbRange.int64
+
 -- Display: Px Subtotal
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.px_subtotal.display = function(value)
   return "Px Subtotal: "..value
@@ -2190,7 +2394,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.px_subtotal.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.px_subtotal.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.px_subtotal.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.px_subtotal.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.px_subtotal, range, value, display)
@@ -2204,6 +2408,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.qty = {}
 -- Size: Qty
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.qty.size = 2
 
+-- Parse: Qty
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.qty.parse = TvbRange.uint
+
 -- Display: Qty
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.qty.display = function(value)
   return "Qty: "..value
@@ -2213,7 +2420,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.qty.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.qty.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.qty.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.qty, range, value, display)
@@ -2227,6 +2434,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.request_start_seq = {}
 -- Size: Request Start Seq
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.request_start_seq.size = 4
 
+-- Parse: Request Start Seq
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.request_start_seq.parse = TvbRange.uint
+
 -- Display: Request Start Seq
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.request_start_seq.display = function(value)
   return "Request Start Seq: "..value
@@ -2236,7 +2446,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.request_start_seq.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.request_start_seq.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.request_start_seq.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.request_start_seq.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.request_start_seq, range, value, display)
@@ -2250,6 +2460,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_12 = {}
 -- Size: Reserved 12
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_12.size = 12
 
+-- Parse: Reserved 12
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_12.parse = TvbRange.bytes
+
 -- Display: Reserved 12
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_12.display = function(value)
   return "Reserved 12: "..value
@@ -2259,7 +2472,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_12.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_12.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_12.parse(range):tohex(false, " ")
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_12.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.reserved_12, range, range:raw(), display)
@@ -2273,6 +2486,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_13 = {}
 -- Size: Reserved 13
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_13.size = 13
 
+-- Parse: Reserved 13
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_13.parse = TvbRange.bytes
+
 -- Display: Reserved 13
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_13.display = function(value)
   return "Reserved 13: "..value
@@ -2282,7 +2498,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_13.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_13.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_13.parse(range):tohex(false, " ")
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_13.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.reserved_13, range, range:raw(), display)
@@ -2296,6 +2512,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_20 = {}
 -- Size: Reserved 20
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_20.size = 20
 
+-- Parse: Reserved 20
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_20.parse = TvbRange.bytes
+
 -- Display: Reserved 20
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_20.display = function(value)
   return "Reserved 20: "..value
@@ -2305,7 +2524,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_20.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_20.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_20.parse(range):tohex(false, " ")
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_20.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.reserved_20, range, range:raw(), display)
@@ -2319,6 +2538,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_33 = {}
 -- Size: Reserved 33
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_33.size = 33
 
+-- Parse: Reserved 33
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_33.parse = TvbRange.bytes
+
 -- Display: Reserved 33
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_33.display = function(value)
   return "Reserved 33: "..value
@@ -2328,7 +2550,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_33.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_33.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_33.parse(range):tohex(false, " ")
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_33.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.reserved_33, range, range:raw(), display)
@@ -2342,6 +2564,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_8 = {}
 -- Size: Reserved 8
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_8.size = 8
 
+-- Parse: Reserved 8
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_8.parse = TvbRange.bytes
+
 -- Display: Reserved 8
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_8.display = function(value)
   return "Reserved 8: "..value
@@ -2351,7 +2576,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_8.parse(range):tohex(false, " ")
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.reserved_8, range, range:raw(), display)
@@ -2365,6 +2590,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.root_symbol = {}
 -- Size: Root Symbol
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.root_symbol.size = 3
 
+-- Parse: Root Symbol
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.root_symbol.parse = TvbRange.string
+
 -- Display: Root Symbol
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.root_symbol.display = function(value)
   return "Root Symbol: "..value
@@ -2374,7 +2602,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.root_symbol.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.root_symbol.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.root_symbol.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.root_symbol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.root_symbol, range, value, display)
@@ -2388,6 +2616,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.rpt_seq = {}
 -- Size: Rpt Seq
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.rpt_seq.size = 4
 
+-- Parse: Rpt Seq
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.rpt_seq.parse = TvbRange.uint
+
 -- Display: Rpt Seq
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.rpt_seq.display = function(value)
   return "Rpt Seq: "..value
@@ -2397,7 +2628,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.rpt_seq.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.rpt_seq.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.rpt_seq.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.rpt_seq.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.rpt_seq, range, value, display)
@@ -2411,6 +2642,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.rpt_session_id = {}
 -- Size: Rpt Session Id
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.rpt_session_id.size = 2
 
+-- Parse: Rpt Session Id
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.rpt_session_id.parse = TvbRange.uint
+
 -- Display: Rpt Session Id
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.rpt_session_id.display = function(value)
   return "Rpt Session Id: "..value
@@ -2420,7 +2654,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.rpt_session_id.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.rpt_session_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.rpt_session_id.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.rpt_session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.rpt_session_id, range, value, display)
@@ -2434,6 +2668,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.rpt_session_seq = {}
 -- Size: Rpt Session Seq
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.rpt_session_seq.size = 4
 
+-- Parse: Rpt Session Seq
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.rpt_session_seq.parse = TvbRange.uint
+
 -- Display: Rpt Session Seq
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.rpt_session_seq.display = function(value)
   return "Rpt Session Seq: "..value
@@ -2443,7 +2680,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.rpt_session_seq.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.rpt_session_seq.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.rpt_session_seq.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.rpt_session_seq.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.rpt_session_seq, range, value, display)
@@ -2457,6 +2694,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.security_req_id = {}
 -- Size: Security Req Id
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.security_req_id.size = 4
 
+-- Parse: Security Req Id
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.security_req_id.parse = TvbRange.uint
+
 -- Display: Security Req Id
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.security_req_id.display = function(value)
   return "Security Req Id: "..value
@@ -2466,7 +2706,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.security_req_id.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.security_req_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.security_req_id.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.security_req_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.security_req_id, range, value, display)
@@ -2479,6 +2719,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.security_request_type = {}
 
 -- Size: Security Request Type
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.security_request_type.size = 1
+
+-- Parse: Security Request Type
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.security_request_type.parse = TvbRange.string
 
 -- Display: Security Request Type
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.security_request_type.labels = {
@@ -2494,7 +2737,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.security_request_type.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.security_request_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.security_request_type.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.security_request_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.security_request_type, range, value, display)
@@ -2508,6 +2751,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.session_id = {}
 -- Size: Session Id
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.session_id.size = 2
 
+-- Parse: Session Id
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.session_id.parse = TvbRange.uint
+
 -- Display: Session Id
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.session_id.display = function(value)
   return "Session Id: "..value
@@ -2517,7 +2763,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.session_id.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.session_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.session_id.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.session_id, range, value, display)
@@ -2530,6 +2776,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.side = {}
 
 -- Size: Side
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.side.size = 1
+
+-- Parse: Side
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.side.parse = TvbRange.uint
 
 -- Display: Side
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.side.labels = {
@@ -2545,7 +2794,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.side.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.side.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.side, range, value, display)
@@ -2559,6 +2808,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.start_in_bound_num = {}
 -- Size: Start In Bound Num
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.start_in_bound_num.size = 4
 
+-- Parse: Start In Bound Num
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.start_in_bound_num.parse = TvbRange.uint
+
 -- Display: Start In Bound Num
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.start_in_bound_num.display = function(value)
   return "Start In Bound Num: "..value
@@ -2568,7 +2820,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.start_in_bound_num.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.start_in_bound_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.start_in_bound_num.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.start_in_bound_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.start_in_bound_num, range, value, display)
@@ -2581,6 +2833,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.status_code = {}
 
 -- Size: Status Code
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.status_code.size = 1
+
+-- Parse: Status Code
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.status_code.parse = TvbRange.uint
 
 -- Display: Status Code
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.status_code.labels = {
@@ -2713,7 +2968,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.status_code.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.status_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.status_code.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.status_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.status_code, range, value, display)
@@ -2727,6 +2982,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.strike_price = {}
 -- Size: Strike Price
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.strike_price.size = 4
 
+-- Parse: Strike Price
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.strike_price.parse = TvbRange.uint
+
 -- Display: Strike Price
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.strike_price.display = function(value)
   return "Strike Price: "..value
@@ -2736,7 +2994,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.strike_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.strike_price.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.strike_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.strike_price, range, value, display)
@@ -2749,6 +3007,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.subscription_request_type = {}
 
 -- Size: Subscription Request Type
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.subscription_request_type.size = 1
+
+-- Parse: Subscription Request Type
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.subscription_request_type.parse = TvbRange.uint
 
 -- Display: Subscription Request Type
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.subscription_request_type.labels = {
@@ -2765,7 +3026,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.subscription_request_type.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.subscription_request_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.subscription_request_type.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.subscription_request_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.subscription_request_type, range, value, display)
@@ -2779,6 +3040,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.symbol = {}
 -- Size: Symbol
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.symbol.size = 20
 
+-- Parse: Symbol
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.symbol.parse = TvbRange.string
+
 -- Display: Symbol
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.symbol.display = function(value)
   return "Symbol: "..value
@@ -2788,7 +3052,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.symbol.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.symbol.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.symbol.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.symbol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.symbol, range, value, display)
@@ -2801,6 +3065,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.symbol_type = {}
 
 -- Size: Symbol Type
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.symbol_type.size = 1
+
+-- Parse: Symbol Type
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.symbol_type.parse = TvbRange.uint
 
 -- Display: Symbol Type
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.symbol_type.labels = {
@@ -2818,7 +3085,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.symbol_type.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.symbol_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.symbol_type.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.symbol_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.symbol_type, range, value, display)
@@ -2831,6 +3098,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.system_type = {}
 
 -- Size: System Type
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.system_type.size = 1
+
+-- Parse: System Type
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.system_type.parse = TvbRange.uint
 
 -- Display: System Type
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.system_type.labels = {
@@ -2848,7 +3118,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.system_type.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.system_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.system_type.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.system_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.system_type, range, value, display)
@@ -2861,6 +3131,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.target_id = {}
 
 -- Size: Target Id
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.target_id.size = 1
+
+-- Parse: Target Id
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.target_id.parse = TvbRange.uint
 
 -- Display: Target Id
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.target_id.labels = {
@@ -2884,7 +3157,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.target_id.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.target_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.target_id.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.target_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.target_id, range, value, display)
@@ -2897,6 +3170,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.time_in_force = {}
 
 -- Size: Time In Force
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.time_in_force.size = 1
+
+-- Parse: Time In Force
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.time_in_force.parse = TvbRange.uint
 
 -- Display: Time In Force
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.time_in_force.labels = {
@@ -2914,7 +3190,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.time_in_force.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.time_in_force.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.time_in_force.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.time_in_force.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.time_in_force, range, value, display)
@@ -2928,6 +3204,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.trade_req_id = {}
 -- Size: Trade Req Id
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.trade_req_id.size = 2
 
+-- Parse: Trade Req Id
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.trade_req_id.parse = TvbRange.uint
+
 -- Display: Trade Req Id
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.trade_req_id.display = function(value)
   return "Trade Req Id: "..value
@@ -2937,7 +3216,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.trade_req_id.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.trade_req_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.trade_req_id.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.trade_req_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.trade_req_id, range, value, display)
@@ -2950,6 +3229,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.trade_status = {}
 
 -- Size: Trade Status
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.trade_status.size = 1
+
+-- Parse: Trade Status
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.trade_status.parse = TvbRange.uint
 
 -- Display: Trade Status
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.trade_status.labels = {
@@ -2969,7 +3251,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.trade_status.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.trade_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.trade_status.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.trade_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.trade_status, range, value, display)
@@ -2982,6 +3264,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.type = {}
 
 -- Size: Type
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.type.size = 1
+
+-- Parse: Type
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.type.parse = TvbRange.string
 
 -- Display: Type
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.type.labels = {
@@ -2997,7 +3282,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.type.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.type.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.type, range, value, display)
@@ -3011,6 +3296,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.uniq_id = {}
 -- Size: Uniq Id
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.uniq_id.size = 4
 
+-- Parse: Uniq Id
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.uniq_id.parse = TvbRange.uint
+
 -- Display: Uniq Id
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.uniq_id.display = function(value)
   return "Uniq Id: "..value
@@ -3020,7 +3308,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.uniq_id.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.uniq_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.uniq_id.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.uniq_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.uniq_id, range, value, display)
@@ -3034,6 +3322,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.user_define = {}
 -- Size: User Define
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.user_define.size = 8
 
+-- Parse: User Define
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.user_define.parse = TvbRange.string
+
 -- Display: User Define
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.user_define.display = function(value)
   return "User Define: "..value
@@ -3043,7 +3334,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.user_define.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.user_define.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.user_define.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.user_define.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.user_define, range, value, display)
@@ -3056,6 +3347,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.version = {}
 
 -- Size: Version
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.version.size = 1
+
+-- Parse: Version
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.version.parse = TvbRange.uint
 
 -- Display: Version
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.version.labels = {
@@ -3071,7 +3365,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.version.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.version.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.version.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.version, range, value, display)
@@ -3084,6 +3378,9 @@ taifex_taifexderivatives_orderentry_tmp_v2_18_8.wide_status_code = {}
 
 -- Size: Wide Status Code
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.wide_status_code.size = 2
+
+-- Parse: Wide Status Code
+taifex_taifexderivatives_orderentry_tmp_v2_18_8.wide_status_code.parse = TvbRange.uint
 
 -- Display: Wide Status Code
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.wide_status_code.labels = {
@@ -3233,7 +3530,7 @@ end
 taifex_taifexderivatives_orderentry_tmp_v2_18_8.wide_status_code.dissect = function(buffer, offset, packet, parent)
   local length = taifex_taifexderivatives_orderentry_tmp_v2_18_8.wide_status_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = taifex_taifexderivatives_orderentry_tmp_v2_18_8.wide_status_code.parse(range)
   local display = taifex_taifexderivatives_orderentry_tmp_v2_18_8.wide_status_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_taifex_taifexderivatives_orderentry_tmp_v2_18_8.fields.wide_status_code, range, value, display)

@@ -142,9 +142,9 @@ omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.strategy_leg_index = Pro
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_miax_onyxfutures_expressinterface_fei_v1_0_c.experts.undecoded = ProtoExpert.new("omi.miax.onyxfutures.expressinterface.fei.v1.0.c.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_miax_onyxfutures_expressinterface_fei_v1_0_c.experts.trailing_bytes = ProtoExpert.new("omi.miax.onyxfutures.expressinterface.fei.v1.0.c.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_miax_onyxfutures_expressinterface_fei_v1_0_c.experts.sesm_packet_length_too_small = ProtoExpert.new("omi.miax.onyxfutures.expressinterface.fei.v1.0.c.sesmpacketlengthtoosmall", "Sesm Packet Length too small to reach the end of its Sesm Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_onyxfutures_expressinterface_fei_v1_0_c.experts.undecoded = ProtoExpert.new("miax.onyxfutures.expressinterface.fei.v1.0.c.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_onyxfutures_expressinterface_fei_v1_0_c.experts.trailing_bytes = ProtoExpert.new("miax.onyxfutures.expressinterface.fei.v1.0.c.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_miax_onyxfutures_expressinterface_fei_v1_0_c.experts.sesm_packet_length_too_small = ProtoExpert.new("miax.onyxfutures.expressinterface.fei.v1.0.c.sesmpacketlengthtoosmall", "Sesm Packet Length too small to reach the end of its Sesm Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Miax OnyxFutures ExpressInterface Fei 1.0.c Formatting
@@ -290,6 +290,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.action = {}
 -- Size: Action
 miax_onyxfutures_expressinterface_fei_v1_0_c.action.size = 1
 
+-- Parse: Action
+miax_onyxfutures_expressinterface_fei_v1_0_c.action.parse = TvbRange.string
+
 -- Display: Action
 miax_onyxfutures_expressinterface_fei_v1_0_c.action.labels = {
   ["B"] = "Action: Block Only (B)",
@@ -306,7 +309,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.action.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.action.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.action, range, value, display)
@@ -320,6 +323,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.application_protocol = {}
 -- Size: Application Protocol
 miax_onyxfutures_expressinterface_fei_v1_0_c.application_protocol.size = 8
 
+-- Parse: Application Protocol
+miax_onyxfutures_expressinterface_fei_v1_0_c.application_protocol.parse = TvbRange.string
+
 -- Display: Application Protocol
 miax_onyxfutures_expressinterface_fei_v1_0_c.application_protocol.display = function(value)
   return "Application Protocol: "..value
@@ -329,7 +335,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.application_protocol.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.application_protocol.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.application_protocol.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.application_protocol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.application_protocol, range, value, display)
@@ -342,6 +348,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.cancel_reason = {}
 
 -- Size: Cancel Reason
 miax_onyxfutures_expressinterface_fei_v1_0_c.cancel_reason.size = 1
+
+-- Parse: Cancel Reason
+miax_onyxfutures_expressinterface_fei_v1_0_c.cancel_reason.parse = TvbRange.string
 
 -- Display: Cancel Reason
 miax_onyxfutures_expressinterface_fei_v1_0_c.cancel_reason.labels = {
@@ -380,7 +389,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.cancel_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.cancel_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.cancel_reason.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.cancel_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.cancel_reason, range, value, display)
@@ -393,6 +402,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.cancel_status = {}
 
 -- Size: Cancel Status
 miax_onyxfutures_expressinterface_fei_v1_0_c.cancel_status.size = 1
+
+-- Parse: Cancel Status
+miax_onyxfutures_expressinterface_fei_v1_0_c.cancel_status.parse = TvbRange.string
 
 -- Display: Cancel Status
 miax_onyxfutures_expressinterface_fei_v1_0_c.cancel_status.display = function(value)
@@ -452,7 +464,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.cancel_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.cancel_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.cancel_status.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.cancel_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.cancel_status, range, value, display)
@@ -510,11 +522,14 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.client_send_time = {}
 -- Size: Client Send Time
 miax_onyxfutures_expressinterface_fei_v1_0_c.client_send_time.size = 8
 
+-- Parse: Client Send Time
+miax_onyxfutures_expressinterface_fei_v1_0_c.client_send_time.parse = TvbRange.le_uint64
+
 -- Dissect: Client Send Time
 miax_onyxfutures_expressinterface_fei_v1_0_c.client_send_time.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.client_send_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.client_send_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.client_send_time
@@ -533,6 +548,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.complex_trade_id = {}
 -- Size: Complex Trade Id
 miax_onyxfutures_expressinterface_fei_v1_0_c.complex_trade_id.size = 8
 
+-- Parse: Complex Trade Id
+miax_onyxfutures_expressinterface_fei_v1_0_c.complex_trade_id.parse = TvbRange.le_uint64
+
 -- Display: Complex Trade Id
 miax_onyxfutures_expressinterface_fei_v1_0_c.complex_trade_id.display = function(value)
   return "Complex Trade Id: "..value
@@ -542,7 +560,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.complex_trade_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.complex_trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.complex_trade_id.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.complex_trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.complex_trade_id, range, value, display)
@@ -579,6 +597,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.correction_number = {}
 -- Size: Correction Number
 miax_onyxfutures_expressinterface_fei_v1_0_c.correction_number.size = 1
 
+-- Parse: Correction Number
+miax_onyxfutures_expressinterface_fei_v1_0_c.correction_number.parse = TvbRange.uint
+
 -- Display: Correction Number
 miax_onyxfutures_expressinterface_fei_v1_0_c.correction_number.display = function(value)
   return "Correction Number: "..value
@@ -588,7 +609,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.correction_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.correction_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.correction_number.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.correction_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.correction_number, range, value, display)
@@ -601,6 +622,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.cti_code = {}
 
 -- Size: Cti Code
 miax_onyxfutures_expressinterface_fei_v1_0_c.cti_code.size = 1
+
+-- Parse: Cti Code
+miax_onyxfutures_expressinterface_fei_v1_0_c.cti_code.parse = TvbRange.string
 
 -- Display: Cti Code
 miax_onyxfutures_expressinterface_fei_v1_0_c.cti_code.labels = {
@@ -618,7 +642,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.cti_code.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.cti_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.cti_code.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.cti_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.cti_code, range, value, display)
@@ -631,6 +655,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.customer_order_handling_instruction
 
 -- Size: Customer Order Handling Instruction
 miax_onyxfutures_expressinterface_fei_v1_0_c.customer_order_handling_instruction.size = 1
+
+-- Parse: Customer Order Handling Instruction
+miax_onyxfutures_expressinterface_fei_v1_0_c.customer_order_handling_instruction.parse = TvbRange.string
 
 -- Display: Customer Order Handling Instruction
 miax_onyxfutures_expressinterface_fei_v1_0_c.customer_order_handling_instruction.labels = {
@@ -650,7 +677,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.customer_order_handling_instruction.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.customer_order_handling_instruction.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.customer_order_handling_instruction.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.customer_order_handling_instruction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.customer_order_handling_instruction, range, value, display)
@@ -664,6 +691,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.end_sequence_number = {}
 -- Size: End Sequence Number
 miax_onyxfutures_expressinterface_fei_v1_0_c.end_sequence_number.size = 8
 
+-- Parse: End Sequence Number
+miax_onyxfutures_expressinterface_fei_v1_0_c.end_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: End Sequence Number
 miax_onyxfutures_expressinterface_fei_v1_0_c.end_sequence_number.display = function(value)
   return "End Sequence Number: "..value
@@ -673,7 +703,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.end_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.end_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.end_sequence_number.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.end_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.end_sequence_number, range, value, display)
@@ -687,6 +717,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.execution_id = {}
 -- Size: Execution Id
 miax_onyxfutures_expressinterface_fei_v1_0_c.execution_id.size = 8
 
+-- Parse: Execution Id
+miax_onyxfutures_expressinterface_fei_v1_0_c.execution_id.parse = TvbRange.le_uint64
+
 -- Display: Execution Id
 miax_onyxfutures_expressinterface_fei_v1_0_c.execution_id.display = function(value)
   return "Execution Id: "..value
@@ -696,7 +729,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.execution_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.execution_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.execution_id.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.execution_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.execution_id, range, value, display)
@@ -710,6 +743,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.highest_sequence_number = {}
 -- Size: Highest Sequence Number
 miax_onyxfutures_expressinterface_fei_v1_0_c.highest_sequence_number.size = 8
 
+-- Parse: Highest Sequence Number
+miax_onyxfutures_expressinterface_fei_v1_0_c.highest_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Highest Sequence Number
 miax_onyxfutures_expressinterface_fei_v1_0_c.highest_sequence_number.display = function(value)
   return "Highest Sequence Number: "..value
@@ -719,7 +755,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.highest_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.highest_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.highest_sequence_number.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.highest_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.highest_sequence_number, range, value, display)
@@ -733,6 +769,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.instrument_id = {}
 -- Size: Instrument Id
 miax_onyxfutures_expressinterface_fei_v1_0_c.instrument_id.size = 4
 
+-- Parse: Instrument Id
+miax_onyxfutures_expressinterface_fei_v1_0_c.instrument_id.parse = TvbRange.le_uint
+
 -- Display: Instrument Id
 miax_onyxfutures_expressinterface_fei_v1_0_c.instrument_id.display = function(value)
   return "Instrument Id: "..value
@@ -742,7 +781,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.instrument_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.instrument_id.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.instrument_id, range, value, display)
@@ -755,6 +794,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.last_net_price = {}
 
 -- Size: Last Net Price
 miax_onyxfutures_expressinterface_fei_v1_0_c.last_net_price.size = 8
+
+-- Parse: Last Net Price
+miax_onyxfutures_expressinterface_fei_v1_0_c.last_net_price.parse = TvbRange.le_int64
 
 -- Display: Last Net Price
 miax_onyxfutures_expressinterface_fei_v1_0_c.last_net_price.display = function(value)
@@ -770,7 +812,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.last_net_price.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.last_net_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = miax_onyxfutures_expressinterface_fei_v1_0_c.last_net_price.parse(range)
   local value = miax_onyxfutures_expressinterface_fei_v1_0_c.last_net_price.translate(raw)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.last_net_price.display(value, buffer, offset, packet, parent)
 
@@ -784,6 +826,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.last_price = {}
 
 -- Size: Last Price
 miax_onyxfutures_expressinterface_fei_v1_0_c.last_price.size = 8
+
+-- Parse: Last Price
+miax_onyxfutures_expressinterface_fei_v1_0_c.last_price.parse = TvbRange.le_int64
 
 -- Display: Last Price
 miax_onyxfutures_expressinterface_fei_v1_0_c.last_price.display = function(value)
@@ -799,7 +844,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.last_price.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.last_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = miax_onyxfutures_expressinterface_fei_v1_0_c.last_price.parse(range)
   local value = miax_onyxfutures_expressinterface_fei_v1_0_c.last_price.translate(raw)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.last_price.display(value, buffer, offset, packet, parent)
 
@@ -814,6 +859,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.last_size = {}
 -- Size: Last Size
 miax_onyxfutures_expressinterface_fei_v1_0_c.last_size.size = 4
 
+-- Parse: Last Size
+miax_onyxfutures_expressinterface_fei_v1_0_c.last_size.parse = TvbRange.le_uint
+
 -- Display: Last Size
 miax_onyxfutures_expressinterface_fei_v1_0_c.last_size.display = function(value)
   return "Last Size: "..value
@@ -823,7 +871,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.last_size.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.last_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.last_size.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.last_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.last_size, range, value, display)
@@ -837,6 +885,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.leaves_qty = {}
 -- Size: Leaves Qty
 miax_onyxfutures_expressinterface_fei_v1_0_c.leaves_qty.size = 4
 
+-- Parse: Leaves Qty
+miax_onyxfutures_expressinterface_fei_v1_0_c.leaves_qty.parse = TvbRange.le_uint
+
 -- Display: Leaves Qty
 miax_onyxfutures_expressinterface_fei_v1_0_c.leaves_qty.display = function(value)
   return "Leaves Qty: "..value
@@ -846,7 +897,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.leaves_qty.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.leaves_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.leaves_qty.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.leaves_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.leaves_qty, range, value, display)
@@ -860,6 +911,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.leg_ratio = {}
 -- Size: Leg Ratio
 miax_onyxfutures_expressinterface_fei_v1_0_c.leg_ratio.size = 4
 
+-- Parse: Leg Ratio
+miax_onyxfutures_expressinterface_fei_v1_0_c.leg_ratio.parse = TvbRange.le_int
+
 -- Display: Leg Ratio
 miax_onyxfutures_expressinterface_fei_v1_0_c.leg_ratio.display = function(value)
   return "Leg Ratio: "..value
@@ -869,7 +923,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.leg_ratio.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.leg_ratio.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.leg_ratio.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.leg_ratio.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.leg_ratio, range, value, display)
@@ -927,6 +981,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.login_status = {}
 -- Size: Login Status
 miax_onyxfutures_expressinterface_fei_v1_0_c.login_status.size = 1
 
+-- Parse: Login Status
+miax_onyxfutures_expressinterface_fei_v1_0_c.login_status.parse = TvbRange.string
+
 -- Display: Login Status
 miax_onyxfutures_expressinterface_fei_v1_0_c.login_status.display = function(value)
   if value == " " then
@@ -958,7 +1015,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.login_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.login_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.login_status.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.login_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.login_status, range, value, display)
@@ -971,6 +1028,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.logout_reason = {}
 
 -- Size: Logout Reason
 miax_onyxfutures_expressinterface_fei_v1_0_c.logout_reason.size = 1
+
+-- Parse: Logout Reason
+miax_onyxfutures_expressinterface_fei_v1_0_c.logout_reason.parse = TvbRange.string
 
 -- Display: Logout Reason
 miax_onyxfutures_expressinterface_fei_v1_0_c.logout_reason.display = function(value)
@@ -994,7 +1054,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.logout_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.logout_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.logout_reason.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.logout_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.logout_reason, range, value, display)
@@ -1026,6 +1086,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.mass_cancel_status = {}
 
 -- Size: Mass Cancel Status
 miax_onyxfutures_expressinterface_fei_v1_0_c.mass_cancel_status.size = 1
+
+-- Parse: Mass Cancel Status
+miax_onyxfutures_expressinterface_fei_v1_0_c.mass_cancel_status.parse = TvbRange.string
 
 -- Display: Mass Cancel Status
 miax_onyxfutures_expressinterface_fei_v1_0_c.mass_cancel_status.display = function(value)
@@ -1076,7 +1139,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.mass_cancel_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.mass_cancel_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.mass_cancel_status.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.mass_cancel_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.mass_cancel_status, range, value, display)
@@ -1090,11 +1153,14 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.matching_engine_time = {}
 -- Size: Matching Engine Time
 miax_onyxfutures_expressinterface_fei_v1_0_c.matching_engine_time.size = 8
 
+-- Parse: Matching Engine Time
+miax_onyxfutures_expressinterface_fei_v1_0_c.matching_engine_time.parse = TvbRange.le_uint64
+
 -- Dissect: Matching Engine Time
 miax_onyxfutures_expressinterface_fei_v1_0_c.matching_engine_time.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.matching_engine_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.matching_engine_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.matching_engine_time
@@ -1113,6 +1179,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.min_qty = {}
 -- Size: Min Qty
 miax_onyxfutures_expressinterface_fei_v1_0_c.min_qty.size = 4
 
+-- Parse: Min Qty
+miax_onyxfutures_expressinterface_fei_v1_0_c.min_qty.parse = TvbRange.le_uint
+
 -- Display: Min Qty
 miax_onyxfutures_expressinterface_fei_v1_0_c.min_qty.display = function(value)
   return "Min Qty: "..value
@@ -1122,7 +1191,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.min_qty.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.min_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.min_qty.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.min_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.min_qty, range, value, display)
@@ -1135,6 +1204,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.modify_status = {}
 
 -- Size: Modify Status
 miax_onyxfutures_expressinterface_fei_v1_0_c.modify_status.size = 1
+
+-- Parse: Modify Status
+miax_onyxfutures_expressinterface_fei_v1_0_c.modify_status.parse = TvbRange.string
 
 -- Display: Modify Status
 miax_onyxfutures_expressinterface_fei_v1_0_c.modify_status.display = function(value)
@@ -1236,7 +1308,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.modify_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.modify_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.modify_status.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.modify_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.modify_status, range, value, display)
@@ -1273,6 +1345,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.number_of_legs = {}
 -- Size: Number Of Legs
 miax_onyxfutures_expressinterface_fei_v1_0_c.number_of_legs.size = 1
 
+-- Parse: Number Of Legs
+miax_onyxfutures_expressinterface_fei_v1_0_c.number_of_legs.parse = TvbRange.uint
+
 -- Display: Number Of Legs
 miax_onyxfutures_expressinterface_fei_v1_0_c.number_of_legs.display = function(value)
   return "Number Of Legs: "..value
@@ -1282,7 +1357,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.number_of_legs.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.number_of_legs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.number_of_legs.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.number_of_legs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.number_of_legs, range, value, display)
@@ -1384,6 +1459,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.order_expiry_date = {}
 -- Size: Order Expiry Date
 miax_onyxfutures_expressinterface_fei_v1_0_c.order_expiry_date.size = 2
 
+-- Parse: Order Expiry Date
+miax_onyxfutures_expressinterface_fei_v1_0_c.order_expiry_date.parse = TvbRange.le_uint
+
 -- Display: Order Expiry Date
 miax_onyxfutures_expressinterface_fei_v1_0_c.order_expiry_date.display = function(value)
   -- Check if field has value
@@ -1398,7 +1476,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.order_expiry_date.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.order_expiry_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.order_expiry_date.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.order_expiry_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.order_expiry_date, range, value, display)
@@ -1412,6 +1490,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.order_id = {}
 -- Size: Order Id
 miax_onyxfutures_expressinterface_fei_v1_0_c.order_id.size = 8
 
+-- Parse: Order Id
+miax_onyxfutures_expressinterface_fei_v1_0_c.order_id.parse = TvbRange.le_uint64
+
 -- Display: Order Id
 miax_onyxfutures_expressinterface_fei_v1_0_c.order_id.display = function(value)
   return "Order Id: "..value
@@ -1421,7 +1502,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.order_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.order_id.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.order_id, range, value, display)
@@ -1434,6 +1515,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.order_status = {}
 
 -- Size: Order Status
 miax_onyxfutures_expressinterface_fei_v1_0_c.order_status.size = 1
+
+-- Parse: Order Status
+miax_onyxfutures_expressinterface_fei_v1_0_c.order_status.parse = TvbRange.string
 
 -- Display: Order Status
 miax_onyxfutures_expressinterface_fei_v1_0_c.order_status.display = function(value)
@@ -1562,7 +1646,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.order_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.order_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.order_status.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.order_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.order_status, range, value, display)
@@ -1575,6 +1659,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.order_type = {}
 
 -- Size: Order Type
 miax_onyxfutures_expressinterface_fei_v1_0_c.order_type.size = 1
+
+-- Parse: Order Type
+miax_onyxfutures_expressinterface_fei_v1_0_c.order_type.parse = TvbRange.string
 
 -- Display: Order Type
 miax_onyxfutures_expressinterface_fei_v1_0_c.order_type.labels = {
@@ -1592,7 +1679,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.order_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.order_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.order_type.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.order_type, range, value, display)
@@ -1650,6 +1737,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.price = {}
 -- Size: Price
 miax_onyxfutures_expressinterface_fei_v1_0_c.price.size = 8
 
+-- Parse: Price
+miax_onyxfutures_expressinterface_fei_v1_0_c.price.parse = TvbRange.le_int64
+
 -- Display: Price
 miax_onyxfutures_expressinterface_fei_v1_0_c.price.display = function(value)
   return "Price: "..value
@@ -1664,7 +1754,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.price.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = miax_onyxfutures_expressinterface_fei_v1_0_c.price.parse(range)
   local value = miax_onyxfutures_expressinterface_fei_v1_0_c.price.translate(raw)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.price.display(value, buffer, offset, packet, parent)
 
@@ -1723,6 +1813,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.product_type = {}
 -- Size: Product Type
 miax_onyxfutures_expressinterface_fei_v1_0_c.product_type.size = 1
 
+-- Parse: Product Type
+miax_onyxfutures_expressinterface_fei_v1_0_c.product_type.parse = TvbRange.string
+
 -- Display: Product Type
 miax_onyxfutures_expressinterface_fei_v1_0_c.product_type.labels = {
   ["O"] = "Product Type: Outright Futures (O)",
@@ -1739,7 +1832,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.product_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.product_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.product_type.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.product_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.product_type, range, value, display)
@@ -1794,6 +1887,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.requested_sequence_number = {}
 -- Size: Requested Sequence Number
 miax_onyxfutures_expressinterface_fei_v1_0_c.requested_sequence_number.size = 8
 
+-- Parse: Requested Sequence Number
+miax_onyxfutures_expressinterface_fei_v1_0_c.requested_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Requested Sequence Number
 miax_onyxfutures_expressinterface_fei_v1_0_c.requested_sequence_number.display = function(value)
   return "Requested Sequence Number: "..value
@@ -1803,7 +1899,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.requested_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.requested_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.requested_sequence_number.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.requested_sequence_number, range, value, display)
@@ -1817,6 +1913,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.requested_session = {}
 -- Size: Requested Session
 miax_onyxfutures_expressinterface_fei_v1_0_c.requested_session.size = 1
 
+-- Parse: Requested Session
+miax_onyxfutures_expressinterface_fei_v1_0_c.requested_session.parse = TvbRange.uint
+
 -- Display: Requested Session
 miax_onyxfutures_expressinterface_fei_v1_0_c.requested_session.display = function(value)
   return "Requested Session: "..value
@@ -1826,7 +1925,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.requested_session.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.requested_session.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.requested_session.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.requested_session.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.requested_session, range, value, display)
@@ -1840,6 +1939,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_10 = {}
 -- Size: Reserved 10
 miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_10.size = 10
 
+-- Parse: Reserved 10
+miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_10.parse = TvbRange.bytes
+
 -- Display: Reserved 10
 miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_10.display = function(value)
   return "Reserved 10: "..value
@@ -1849,7 +1951,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_10.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_10.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_10.parse(range):tohex(false, " ")
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_10.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.reserved_10, range, range:raw(), display)
@@ -1863,6 +1965,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_16 = {}
 -- Size: Reserved 16
 miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_16.size = 16
 
+-- Parse: Reserved 16
+miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_16.parse = TvbRange.bytes
+
 -- Display: Reserved 16
 miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_16.display = function(value)
   return "Reserved 16: "..value
@@ -1872,7 +1977,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_16.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_16.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_16.parse(range):tohex(false, " ")
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_16.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.reserved_16, range, range:raw(), display)
@@ -1886,6 +1991,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_32 = {}
 -- Size: Reserved 32
 miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_32.size = 32
 
+-- Parse: Reserved 32
+miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_32.parse = TvbRange.bytes
+
 -- Display: Reserved 32
 miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_32.display = function(value)
   return "Reserved 32: "..value
@@ -1895,7 +2003,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_32.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_32.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_32.parse(range):tohex(false, " ")
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_32.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.reserved_32, range, range:raw(), display)
@@ -1909,6 +2017,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_8 = {}
 -- Size: Reserved 8
 miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_8.size = 8
 
+-- Parse: Reserved 8
+miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_8.parse = TvbRange.bytes
+
 -- Display: Reserved 8
 miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_8.display = function(value)
   return "Reserved 8: "..value
@@ -1918,7 +2029,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_8.parse(range):tohex(false, " ")
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.reserved_8, range, range:raw(), display)
@@ -1932,6 +2043,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_9 = {}
 -- Size: Reserved 9
 miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_9.size = 9
 
+-- Parse: Reserved 9
+miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_9.parse = TvbRange.bytes
+
 -- Display: Reserved 9
 miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_9.display = function(value)
   return "Reserved 9: "..value
@@ -1941,7 +2055,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_9.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_9.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_9.parse(range):tohex(false, " ")
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.reserved_9.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.reserved_9, range, range:raw(), display)
@@ -1954,6 +2068,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.scope = {}
 
 -- Size: Scope
 miax_onyxfutures_expressinterface_fei_v1_0_c.scope.size = 1
+
+-- Parse: Scope
+miax_onyxfutures_expressinterface_fei_v1_0_c.scope.parse = TvbRange.string
 
 -- Display: Scope
 miax_onyxfutures_expressinterface_fei_v1_0_c.scope.labels = {
@@ -1971,7 +2088,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.scope.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.scope.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.scope.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.scope.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.scope, range, value, display)
@@ -2029,6 +2146,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.sequence_number = {}
 -- Size: Sequence Number
 miax_onyxfutures_expressinterface_fei_v1_0_c.sequence_number.size = 8
 
+-- Parse: Sequence Number
+miax_onyxfutures_expressinterface_fei_v1_0_c.sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Sequence Number
 miax_onyxfutures_expressinterface_fei_v1_0_c.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -2038,7 +2158,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.sequence_number.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.sequence_number, range, value, display)
@@ -2051,6 +2171,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
 miax_onyxfutures_expressinterface_fei_v1_0_c.sequenced_message_type.size = 2
+
+-- Parse: Sequenced Message Type
+miax_onyxfutures_expressinterface_fei_v1_0_c.sequenced_message_type.parse = TvbRange.string
 
 -- Display: Sequenced Message Type
 miax_onyxfutures_expressinterface_fei_v1_0_c.sequenced_message_type.labels = {
@@ -2076,7 +2199,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.sequenced_message_type.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.sequenced_message_type, range, value, display)
@@ -2090,6 +2213,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.sesm_packet_length = {}
 -- Size: Sesm Packet Length
 miax_onyxfutures_expressinterface_fei_v1_0_c.sesm_packet_length.size = 2
 
+-- Parse: Sesm Packet Length
+miax_onyxfutures_expressinterface_fei_v1_0_c.sesm_packet_length.parse = TvbRange.le_uint
+
 -- Display: Sesm Packet Length
 miax_onyxfutures_expressinterface_fei_v1_0_c.sesm_packet_length.display = function(value)
   return "Sesm Packet Length: "..value
@@ -2099,7 +2225,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.sesm_packet_length.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.sesm_packet_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.sesm_packet_length.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.sesm_packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.sesm_packet_length, range, value, display)
@@ -2112,6 +2238,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.sesm_packet_type = {}
 
 -- Size: Sesm Packet Type
 miax_onyxfutures_expressinterface_fei_v1_0_c.sesm_packet_type.size = 1
+
+-- Parse: Sesm Packet Type
+miax_onyxfutures_expressinterface_fei_v1_0_c.sesm_packet_type.parse = TvbRange.string
 
 -- Display: Sesm Packet Type
 miax_onyxfutures_expressinterface_fei_v1_0_c.sesm_packet_type.labels = {
@@ -2136,7 +2265,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.sesm_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.sesm_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.sesm_packet_type.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.sesm_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.sesm_packet_type, range, value, display)
@@ -2173,6 +2302,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.session_id = {}
 -- Size: Session Id
 miax_onyxfutures_expressinterface_fei_v1_0_c.session_id.size = 1
 
+-- Parse: Session Id
+miax_onyxfutures_expressinterface_fei_v1_0_c.session_id.parse = TvbRange.uint
+
 -- Display: Session Id
 miax_onyxfutures_expressinterface_fei_v1_0_c.session_id.display = function(value)
   return "Session Id: "..value
@@ -2182,7 +2314,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.session_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.session_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.session_id.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.session_id, range, value, display)
@@ -2196,6 +2328,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.simple_trade_id = {}
 -- Size: Simple Trade Id
 miax_onyxfutures_expressinterface_fei_v1_0_c.simple_trade_id.size = 8
 
+-- Parse: Simple Trade Id
+miax_onyxfutures_expressinterface_fei_v1_0_c.simple_trade_id.parse = TvbRange.le_uint64
+
 -- Display: Simple Trade Id
 miax_onyxfutures_expressinterface_fei_v1_0_c.simple_trade_id.display = function(value)
   return "Simple Trade Id: "..value
@@ -2205,7 +2340,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.simple_trade_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.simple_trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.simple_trade_id.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.simple_trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.simple_trade_id, range, value, display)
@@ -2219,6 +2354,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.size_binary_s_4 = {}
 -- Size: Size Binary S 4
 miax_onyxfutures_expressinterface_fei_v1_0_c.size_binary_s_4.size = 4
 
+-- Parse: Size Binary S 4
+miax_onyxfutures_expressinterface_fei_v1_0_c.size_binary_s_4.parse = TvbRange.le_int
+
 -- Display: Size Binary S 4
 miax_onyxfutures_expressinterface_fei_v1_0_c.size_binary_s_4.display = function(value)
   return "Size Binary S 4: "..value
@@ -2228,7 +2366,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.size_binary_s_4.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.size_binary_s_4.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.size_binary_s_4.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.size_binary_s_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.size_binary_s_4, range, value, display)
@@ -2242,6 +2380,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.size_binary_u_4 = {}
 -- Size: Size Binary U 4
 miax_onyxfutures_expressinterface_fei_v1_0_c.size_binary_u_4.size = 4
 
+-- Parse: Size Binary U 4
+miax_onyxfutures_expressinterface_fei_v1_0_c.size_binary_u_4.parse = TvbRange.le_uint
+
 -- Display: Size Binary U 4
 miax_onyxfutures_expressinterface_fei_v1_0_c.size_binary_u_4.display = function(value)
   return "Size Binary U 4: "..value
@@ -2251,7 +2392,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.size_binary_u_4.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.size_binary_u_4.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.size_binary_u_4.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.size_binary_u_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.size_binary_u_4, range, value, display)
@@ -2265,6 +2406,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.start_sequence_number = {}
 -- Size: Start Sequence Number
 miax_onyxfutures_expressinterface_fei_v1_0_c.start_sequence_number.size = 8
 
+-- Parse: Start Sequence Number
+miax_onyxfutures_expressinterface_fei_v1_0_c.start_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Start Sequence Number
 miax_onyxfutures_expressinterface_fei_v1_0_c.start_sequence_number.display = function(value)
   return "Start Sequence Number: "..value
@@ -2274,7 +2418,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.start_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.start_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.start_sequence_number.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.start_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.start_sequence_number, range, value, display)
@@ -2287,6 +2431,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.stop_order_trigger_price = {}
 
 -- Size: Stop Order Trigger Price
 miax_onyxfutures_expressinterface_fei_v1_0_c.stop_order_trigger_price.size = 8
+
+-- Parse: Stop Order Trigger Price
+miax_onyxfutures_expressinterface_fei_v1_0_c.stop_order_trigger_price.parse = TvbRange.le_int64
 
 -- Display: Stop Order Trigger Price
 miax_onyxfutures_expressinterface_fei_v1_0_c.stop_order_trigger_price.display = function(value)
@@ -2302,7 +2449,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.stop_order_trigger_price.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.stop_order_trigger_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = miax_onyxfutures_expressinterface_fei_v1_0_c.stop_order_trigger_price.parse(range)
   local value = miax_onyxfutures_expressinterface_fei_v1_0_c.stop_order_trigger_price.translate(raw)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.stop_order_trigger_price.display(value, buffer, offset, packet, parent)
 
@@ -2316,6 +2463,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.strategy_creation_status = {}
 
 -- Size: Strategy Creation Status
 miax_onyxfutures_expressinterface_fei_v1_0_c.strategy_creation_status.size = 1
+
+-- Parse: Strategy Creation Status
+miax_onyxfutures_expressinterface_fei_v1_0_c.strategy_creation_status.parse = TvbRange.string
 
 -- Display: Strategy Creation Status
 miax_onyxfutures_expressinterface_fei_v1_0_c.strategy_creation_status.display = function(value)
@@ -2372,7 +2522,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.strategy_creation_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.strategy_creation_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.strategy_creation_status.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.strategy_creation_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.strategy_creation_status, range, value, display)
@@ -2385,6 +2535,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.system_status = {}
 
 -- Size: System Status
 miax_onyxfutures_expressinterface_fei_v1_0_c.system_status.size = 1
+
+-- Parse: System Status
+miax_onyxfutures_expressinterface_fei_v1_0_c.system_status.parse = TvbRange.string
 
 -- Display: System Status
 miax_onyxfutures_expressinterface_fei_v1_0_c.system_status.labels = {
@@ -2403,7 +2556,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.system_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.system_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.system_status.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.system_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.system_status, range, value, display)
@@ -2461,6 +2614,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.time_in_force = {}
 -- Size: Time In Force
 miax_onyxfutures_expressinterface_fei_v1_0_c.time_in_force.size = 1
 
+-- Parse: Time In Force
+miax_onyxfutures_expressinterface_fei_v1_0_c.time_in_force.parse = TvbRange.string
+
 -- Display: Time In Force
 miax_onyxfutures_expressinterface_fei_v1_0_c.time_in_force.labels = {
   ["I"] = "Time In Force: Ioc (I)",
@@ -2478,7 +2634,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.time_in_force.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.time_in_force.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.time_in_force.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.time_in_force.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.time_in_force, range, value, display)
@@ -2492,6 +2648,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.trade_date = {}
 -- Size: Trade Date
 miax_onyxfutures_expressinterface_fei_v1_0_c.trade_date.size = 2
 
+-- Parse: Trade Date
+miax_onyxfutures_expressinterface_fei_v1_0_c.trade_date.parse = TvbRange.le_uint
+
 -- Display: Trade Date
 miax_onyxfutures_expressinterface_fei_v1_0_c.trade_date.display = function(value)
   return string.format("Trade Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -2501,7 +2660,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.trade_date.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.trade_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.trade_date.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.trade_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.trade_date, range, value, display)
@@ -2514,6 +2673,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.trade_status = {}
 
 -- Size: Trade Status
 miax_onyxfutures_expressinterface_fei_v1_0_c.trade_status.size = 1
+
+-- Parse: Trade Status
+miax_onyxfutures_expressinterface_fei_v1_0_c.trade_status.parse = TvbRange.string
 
 -- Display: Trade Status
 miax_onyxfutures_expressinterface_fei_v1_0_c.trade_status.labels = {
@@ -2530,7 +2692,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.trade_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.trade_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.trade_status.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.trade_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.trade_status, range, value, display)
@@ -2543,6 +2705,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.trading_collar_dollar_value = {}
 
 -- Size: Trading Collar Dollar Value
 miax_onyxfutures_expressinterface_fei_v1_0_c.trading_collar_dollar_value.size = 8
+
+-- Parse: Trading Collar Dollar Value
+miax_onyxfutures_expressinterface_fei_v1_0_c.trading_collar_dollar_value.parse = TvbRange.le_int64
 
 -- Display: Trading Collar Dollar Value
 miax_onyxfutures_expressinterface_fei_v1_0_c.trading_collar_dollar_value.display = function(value)
@@ -2558,7 +2723,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.trading_collar_dollar_value.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.trading_collar_dollar_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = miax_onyxfutures_expressinterface_fei_v1_0_c.trading_collar_dollar_value.parse(range)
   local value = miax_onyxfutures_expressinterface_fei_v1_0_c.trading_collar_dollar_value.translate(raw)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.trading_collar_dollar_value.display(value, buffer, offset, packet, parent)
 
@@ -2572,6 +2737,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
 miax_onyxfutures_expressinterface_fei_v1_0_c.unsequenced_message_type.size = 2
+
+-- Parse: Unsequenced Message Type
+miax_onyxfutures_expressinterface_fei_v1_0_c.unsequenced_message_type.parse = TvbRange.string
 
 -- Display: Unsequenced Message Type
 miax_onyxfutures_expressinterface_fei_v1_0_c.unsequenced_message_type.labels = {
@@ -2595,7 +2763,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.unsequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.unsequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.unsequenced_message_type.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.unsequenced_message_type, range, value, display)
@@ -2608,6 +2776,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.update_status = {}
 
 -- Size: Update Status
 miax_onyxfutures_expressinterface_fei_v1_0_c.update_status.size = 1
+
+-- Parse: Update Status
+miax_onyxfutures_expressinterface_fei_v1_0_c.update_status.parse = TvbRange.string
 
 -- Display: Update Status
 miax_onyxfutures_expressinterface_fei_v1_0_c.update_status.labels = {
@@ -2622,7 +2793,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.update_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_expressinterface_fei_v1_0_c.update_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.update_status.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.update_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.update_status, range, value, display)
@@ -3609,6 +3780,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.additional_order_indicators = {}
 -- Size: Additional Order Indicators
 miax_onyxfutures_expressinterface_fei_v1_0_c.additional_order_indicators.size = 1
 
+-- Parse: Additional Order Indicators
+miax_onyxfutures_expressinterface_fei_v1_0_c.additional_order_indicators.parse = TvbRange.le_uint
+
 -- Display: Additional Order Indicators
 miax_onyxfutures_expressinterface_fei_v1_0_c.additional_order_indicators.display = function(range, value, packet, parent)
   local flags = {}
@@ -3649,7 +3823,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.additional_order_indicators.dissect = function(buffer, offset, packet, parent)
   local size = miax_onyxfutures_expressinterface_fei_v1_0_c.additional_order_indicators.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.additional_order_indicators.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.additional_order_indicators.display(range, value, packet, parent)
   local element = parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.additional_order_indicators, range, display)
 
@@ -3838,6 +4012,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.self_trade_protection = {}
 -- Size: Self Trade Protection
 miax_onyxfutures_expressinterface_fei_v1_0_c.self_trade_protection.size = 1
 
+-- Parse: Self Trade Protection
+miax_onyxfutures_expressinterface_fei_v1_0_c.self_trade_protection.parse = TvbRange.le_uint
+
 -- Display: Self Trade Protection
 miax_onyxfutures_expressinterface_fei_v1_0_c.self_trade_protection.display = function(range, value, packet, parent)
   local flags = {}
@@ -3867,7 +4044,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.self_trade_protection.dissect = function(buffer, offset, packet, parent)
   local size = miax_onyxfutures_expressinterface_fei_v1_0_c.self_trade_protection.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.self_trade_protection.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.self_trade_protection.display(range, value, packet, parent)
   local element = parent:add(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.self_trade_protection, range, display)
 
@@ -3883,6 +4060,9 @@ miax_onyxfutures_expressinterface_fei_v1_0_c.order_instructions = {}
 
 -- Size: Order Instructions
 miax_onyxfutures_expressinterface_fei_v1_0_c.order_instructions.size = 2
+
+-- Parse: Order Instructions
+miax_onyxfutures_expressinterface_fei_v1_0_c.order_instructions.parse = TvbRange.le_uint
 
 -- Display: Order Instructions
 miax_onyxfutures_expressinterface_fei_v1_0_c.order_instructions.display = function(range, value, packet, parent)
@@ -3910,7 +4090,7 @@ end
 miax_onyxfutures_expressinterface_fei_v1_0_c.order_instructions.dissect = function(buffer, offset, packet, parent)
   local size = miax_onyxfutures_expressinterface_fei_v1_0_c.order_instructions.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_expressinterface_fei_v1_0_c.order_instructions.parse(range)
   local display = miax_onyxfutures_expressinterface_fei_v1_0_c.order_instructions.display(range, value, packet, parent)
   local element = parent:add_le(omi_miax_onyxfutures_expressinterface_fei_v1_0_c.fields.order_instructions, range, display)
 

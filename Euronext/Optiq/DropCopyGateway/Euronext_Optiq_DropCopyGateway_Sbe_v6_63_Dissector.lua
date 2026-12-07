@@ -453,9 +453,9 @@ omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.trade_bust_notification_shor
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_euronext_optiq_dropcopygateway_sbe_v6_63.experts.undecoded = ProtoExpert.new("omi.euronext.optiq.dropcopygateway.sbe.v6.63.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_euronext_optiq_dropcopygateway_sbe_v6_63.experts.trailing_bytes = ProtoExpert.new("omi.euronext.optiq.dropcopygateway.sbe.v6.63.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_euronext_optiq_dropcopygateway_sbe_v6_63.experts.frame_too_small = ProtoExpert.new("omi.euronext.optiq.dropcopygateway.sbe.v6.63.frametoosmall", "Frame too small to reach the end of its Frame Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_euronext_optiq_dropcopygateway_sbe_v6_63.experts.undecoded = ProtoExpert.new("euronext.optiq.dropcopygateway.sbe.v6.63.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_euronext_optiq_dropcopygateway_sbe_v6_63.experts.trailing_bytes = ProtoExpert.new("euronext.optiq.dropcopygateway.sbe.v6.63.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_euronext_optiq_dropcopygateway_sbe_v6_63.experts.frame_too_small = ProtoExpert.new("euronext.optiq.dropcopygateway.sbe.v6.63.frametoosmall", "Frame too small to reach the end of its Frame Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Euronext Optiq DropCopyGateway Sbe 6.63 Formatting
@@ -541,6 +541,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.access_flag = {}
 -- Size: Access Flag
 euronext_optiq_dropcopygateway_sbe_v6_63.access_flag.size = 1
 
+-- Parse: Access Flag
+euronext_optiq_dropcopygateway_sbe_v6_63.access_flag.parse = TvbRange.uint
+
 -- Display: Access Flag
 euronext_optiq_dropcopygateway_sbe_v6_63.access_flag.display = function(value)
   -- Check if field has value
@@ -555,7 +558,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.access_flag.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.access_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.access_flag.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.access_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.access_flag, range, value, display)
@@ -613,6 +616,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.account_type = {}
 -- Size: Account Type
 euronext_optiq_dropcopygateway_sbe_v6_63.account_type.size = 1
 
+-- Parse: Account Type
+euronext_optiq_dropcopygateway_sbe_v6_63.account_type.parse = TvbRange.uint
+
 -- Display: Account Type
 euronext_optiq_dropcopygateway_sbe_v6_63.account_type.labels = {
   [1] = "Account Type: Client (1)",
@@ -634,7 +640,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.account_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.account_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.account_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.account_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.account_type, range, value, display)
@@ -647,6 +653,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.account_type_cross = {}
 
 -- Size: Account Type Cross
 euronext_optiq_dropcopygateway_sbe_v6_63.account_type_cross.size = 1
+
+-- Parse: Account Type Cross
+euronext_optiq_dropcopygateway_sbe_v6_63.account_type_cross.parse = TvbRange.uint
 
 -- Display: Account Type Cross
 euronext_optiq_dropcopygateway_sbe_v6_63.account_type_cross.display = function(value)
@@ -703,7 +712,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.account_type_cross.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.account_type_cross.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.account_type_cross.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.account_type_cross.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.account_type_cross, range, value, display)
@@ -716,6 +725,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.account_type_internal = {}
 
 -- Size: Account Type Internal
 euronext_optiq_dropcopygateway_sbe_v6_63.account_type_internal.size = 1
+
+-- Parse: Account Type Internal
+euronext_optiq_dropcopygateway_sbe_v6_63.account_type_internal.parse = TvbRange.uint
 
 -- Display: Account Type Internal
 euronext_optiq_dropcopygateway_sbe_v6_63.account_type_internal.labels = {
@@ -744,7 +756,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.account_type_internal.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.account_type_internal.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.account_type_internal.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.account_type_internal.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.account_type_internal, range, value, display)
@@ -757,6 +769,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.account_type_internal_optional = {}
 
 -- Size: Account Type Internal Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.account_type_internal_optional.size = 1
+
+-- Parse: Account Type Internal Optional
+euronext_optiq_dropcopygateway_sbe_v6_63.account_type_internal_optional.parse = TvbRange.uint
 
 -- Display: Account Type Internal Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.account_type_internal_optional.display = function(value)
@@ -816,7 +831,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.account_type_internal_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.account_type_internal_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.account_type_internal_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.account_type_internal_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.account_type_internal_optional, range, value, display)
@@ -829,6 +844,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.account_type_optional = {}
 
 -- Size: Account Type Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.account_type_optional.size = 1
+
+-- Parse: Account Type Optional
+euronext_optiq_dropcopygateway_sbe_v6_63.account_type_optional.parse = TvbRange.uint
 
 -- Display: Account Type Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.account_type_optional.display = function(value)
@@ -870,7 +888,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.account_type_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.account_type_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.account_type_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.account_type_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.account_type_optional, range, value, display)
@@ -883,6 +901,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.ack_phase = {}
 
 -- Size: Ack Phase
 euronext_optiq_dropcopygateway_sbe_v6_63.ack_phase.size = 1
+
+-- Parse: Ack Phase
+euronext_optiq_dropcopygateway_sbe_v6_63.ack_phase.parse = TvbRange.uint
 
 -- Display: Ack Phase
 euronext_optiq_dropcopygateway_sbe_v6_63.ack_phase.display = function(value)
@@ -924,7 +945,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.ack_phase.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.ack_phase.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.ack_phase.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.ack_phase.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.ack_phase, range, value, display)
@@ -937,6 +958,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.ack_type = {}
 
 -- Size: Ack Type
 euronext_optiq_dropcopygateway_sbe_v6_63.ack_type.size = 1
+
+-- Parse: Ack Type
+euronext_optiq_dropcopygateway_sbe_v6_63.ack_type.parse = TvbRange.uint
 
 -- Display: Ack Type
 euronext_optiq_dropcopygateway_sbe_v6_63.ack_type.display = function(value)
@@ -1029,7 +1053,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.ack_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.ack_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.ack_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.ack_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.ack_type, range, value, display)
@@ -1043,6 +1067,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.afq_indicator = {}
 -- Size: Afq Indicator
 euronext_optiq_dropcopygateway_sbe_v6_63.afq_indicator.size = 1
 
+-- Parse: Afq Indicator
+euronext_optiq_dropcopygateway_sbe_v6_63.afq_indicator.parse = TvbRange.uint
+
 -- Display: Afq Indicator
 euronext_optiq_dropcopygateway_sbe_v6_63.afq_indicator.display = function(value)
   return "Afq Indicator: "..value
@@ -1052,7 +1079,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.afq_indicator.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.afq_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.afq_indicator.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.afq_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.afq_indicator, range, value, display)
@@ -1065,6 +1092,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.afq_reason = {}
 
 -- Size: Afq Reason
 euronext_optiq_dropcopygateway_sbe_v6_63.afq_reason.size = 1
+
+-- Parse: Afq Reason
+euronext_optiq_dropcopygateway_sbe_v6_63.afq_reason.parse = TvbRange.uint
 
 -- Display: Afq Reason
 euronext_optiq_dropcopygateway_sbe_v6_63.afq_reason.display = function(value)
@@ -1094,7 +1124,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.afq_reason.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.afq_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.afq_reason.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.afq_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.afq_reason, range, value, display)
@@ -1107,6 +1137,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.bid_error_code = {}
 
 -- Size: Bid Error Code
 euronext_optiq_dropcopygateway_sbe_v6_63.bid_error_code.size = 2
+
+-- Parse: Bid Error Code
+euronext_optiq_dropcopygateway_sbe_v6_63.bid_error_code.parse = TvbRange.le_uint
 
 -- Display: Bid Error Code
 euronext_optiq_dropcopygateway_sbe_v6_63.bid_error_code.display = function(value)
@@ -1122,7 +1155,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.bid_error_code.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.bid_error_code.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.bid_error_code.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.bid_error_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.bid_error_code, range, value, display)
@@ -1135,6 +1168,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.bid_leaves_quantity = {}
 
 -- Size: Bid Leaves Quantity
 euronext_optiq_dropcopygateway_sbe_v6_63.bid_leaves_quantity.size = 8
+
+-- Parse: Bid Leaves Quantity
+euronext_optiq_dropcopygateway_sbe_v6_63.bid_leaves_quantity.parse = TvbRange.le_uint64
 
 -- Display: Bid Leaves Quantity
 euronext_optiq_dropcopygateway_sbe_v6_63.bid_leaves_quantity.display = function(value)
@@ -1150,7 +1186,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.bid_leaves_quantity.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.bid_leaves_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.bid_leaves_quantity.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.bid_leaves_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.bid_leaves_quantity, range, value, display)
@@ -1163,6 +1199,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.bid_oe_session_id = {}
 
 -- Size: Bid Oe Session Id
 euronext_optiq_dropcopygateway_sbe_v6_63.bid_oe_session_id.size = 8
+
+-- Parse: Bid Oe Session Id
+euronext_optiq_dropcopygateway_sbe_v6_63.bid_oe_session_id.parse = TvbRange.le_uint64
 
 -- Display: Bid Oe Session Id
 euronext_optiq_dropcopygateway_sbe_v6_63.bid_oe_session_id.display = function(value)
@@ -1178,7 +1217,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.bid_oe_session_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.bid_oe_session_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.bid_oe_session_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.bid_oe_session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.bid_oe_session_id, range, value, display)
@@ -1191,6 +1230,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.bid_order_id = {}
 
 -- Size: Bid Order Id
 euronext_optiq_dropcopygateway_sbe_v6_63.bid_order_id.size = 8
+
+-- Parse: Bid Order Id
+euronext_optiq_dropcopygateway_sbe_v6_63.bid_order_id.parse = TvbRange.le_uint64
 
 -- Display: Bid Order Id
 euronext_optiq_dropcopygateway_sbe_v6_63.bid_order_id.display = function(value)
@@ -1206,7 +1248,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.bid_order_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.bid_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.bid_order_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.bid_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.bid_order_id, range, value, display)
@@ -1219,6 +1261,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.bid_previous_px = {}
 
 -- Size: Bid Previous Px
 euronext_optiq_dropcopygateway_sbe_v6_63.bid_previous_px.size = 8
+
+-- Parse: Bid Previous Px
+euronext_optiq_dropcopygateway_sbe_v6_63.bid_previous_px.parse = TvbRange.le_int64
 
 -- Display: Bid Previous Px
 euronext_optiq_dropcopygateway_sbe_v6_63.bid_previous_px.display = function(value)
@@ -1234,7 +1279,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.bid_previous_px.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.bid_previous_px.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.bid_previous_px.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.bid_previous_px.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.bid_previous_px, range, value, display)
@@ -1247,6 +1292,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.bid_previous_size = {}
 
 -- Size: Bid Previous Size
 euronext_optiq_dropcopygateway_sbe_v6_63.bid_previous_size.size = 8
+
+-- Parse: Bid Previous Size
+euronext_optiq_dropcopygateway_sbe_v6_63.bid_previous_size.parse = TvbRange.le_uint64
 
 -- Display: Bid Previous Size
 euronext_optiq_dropcopygateway_sbe_v6_63.bid_previous_size.display = function(value)
@@ -1262,7 +1310,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.bid_previous_size.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.bid_previous_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.bid_previous_size.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.bid_previous_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.bid_previous_size, range, value, display)
@@ -1275,6 +1323,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.bid_px = {}
 
 -- Size: Bid Px
 euronext_optiq_dropcopygateway_sbe_v6_63.bid_px.size = 8
+
+-- Parse: Bid Px
+euronext_optiq_dropcopygateway_sbe_v6_63.bid_px.parse = TvbRange.le_int64
 
 -- Display: Bid Px
 euronext_optiq_dropcopygateway_sbe_v6_63.bid_px.display = function(value)
@@ -1290,7 +1341,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.bid_px.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.bid_px.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.bid_px.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.bid_px.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.bid_px, range, value, display)
@@ -1303,6 +1354,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.bid_quote_priority = {}
 
 -- Size: Bid Quote Priority
 euronext_optiq_dropcopygateway_sbe_v6_63.bid_quote_priority.size = 8
+
+-- Parse: Bid Quote Priority
+euronext_optiq_dropcopygateway_sbe_v6_63.bid_quote_priority.parse = TvbRange.le_uint64
 
 -- Display: Bid Quote Priority
 euronext_optiq_dropcopygateway_sbe_v6_63.bid_quote_priority.display = function(value)
@@ -1318,7 +1372,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.bid_quote_priority.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.bid_quote_priority.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.bid_quote_priority.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.bid_quote_priority.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.bid_quote_priority, range, value, display)
@@ -1331,6 +1385,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.bid_size = {}
 
 -- Size: Bid Size
 euronext_optiq_dropcopygateway_sbe_v6_63.bid_size.size = 8
+
+-- Parse: Bid Size
+euronext_optiq_dropcopygateway_sbe_v6_63.bid_size.parse = TvbRange.le_uint64
 
 -- Display: Bid Size
 euronext_optiq_dropcopygateway_sbe_v6_63.bid_size.display = function(value)
@@ -1346,7 +1403,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.bid_size.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.bid_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.bid_size.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.bid_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.bid_size, range, value, display)
@@ -1360,6 +1417,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.block_length = {}
 -- Size: Block Length
 euronext_optiq_dropcopygateway_sbe_v6_63.block_length.size = 2
 
+-- Parse: Block Length
+euronext_optiq_dropcopygateway_sbe_v6_63.block_length.parse = TvbRange.le_uint
+
 -- Display: Block Length
 euronext_optiq_dropcopygateway_sbe_v6_63.block_length.display = function(value)
   return "Block Length: "..value
@@ -1369,7 +1429,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.block_length.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.block_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.block_length.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.block_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.block_length, range, value, display)
@@ -1383,6 +1443,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.block_length_short = {}
 -- Size: Block Length Short
 euronext_optiq_dropcopygateway_sbe_v6_63.block_length_short.size = 1
 
+-- Parse: Block Length Short
+euronext_optiq_dropcopygateway_sbe_v6_63.block_length_short.parse = TvbRange.uint
+
 -- Display: Block Length Short
 euronext_optiq_dropcopygateway_sbe_v6_63.block_length_short.display = function(value)
   return "Block Length Short: "..value
@@ -1392,7 +1455,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.block_length_short.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.block_length_short.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.block_length_short.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.block_length_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.block_length_short, range, value, display)
@@ -1406,11 +1469,14 @@ euronext_optiq_dropcopygateway_sbe_v6_63.book_in = {}
 -- Size: Book In
 euronext_optiq_dropcopygateway_sbe_v6_63.book_in.size = 8
 
+-- Parse: Book In
+euronext_optiq_dropcopygateway_sbe_v6_63.book_in.parse = TvbRange.le_uint64
+
 -- Dissect: Book In
 euronext_optiq_dropcopygateway_sbe_v6_63.book_in.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.book_in.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.book_in.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.book_in
@@ -1429,11 +1495,14 @@ euronext_optiq_dropcopygateway_sbe_v6_63.book_in_optional = {}
 -- Size: Book In Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.book_in_optional.size = 8
 
+-- Parse: Book In Optional
+euronext_optiq_dropcopygateway_sbe_v6_63.book_in_optional.parse = TvbRange.le_uint64
+
 -- Dissect: Book In Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.book_in_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.book_in_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.book_in_optional.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.book_in_optional
@@ -1459,11 +1528,14 @@ euronext_optiq_dropcopygateway_sbe_v6_63.book_in_time = {}
 -- Size: Book In Time
 euronext_optiq_dropcopygateway_sbe_v6_63.book_in_time.size = 8
 
+-- Parse: Book In Time
+euronext_optiq_dropcopygateway_sbe_v6_63.book_in_time.parse = TvbRange.le_uint64
+
 -- Dissect: Book In Time
 euronext_optiq_dropcopygateway_sbe_v6_63.book_in_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.book_in_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.book_in_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.book_in_time
@@ -1482,11 +1554,14 @@ euronext_optiq_dropcopygateway_sbe_v6_63.book_out_time = {}
 -- Size: Book Out Time
 euronext_optiq_dropcopygateway_sbe_v6_63.book_out_time.size = 8
 
+-- Parse: Book Out Time
+euronext_optiq_dropcopygateway_sbe_v6_63.book_out_time.parse = TvbRange.le_uint64
+
 -- Dissect: Book Out Time
 euronext_optiq_dropcopygateway_sbe_v6_63.book_out_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.book_out_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.book_out_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.book_out_time
@@ -1505,11 +1580,14 @@ euronext_optiq_dropcopygateway_sbe_v6_63.book_out_time_optional = {}
 -- Size: Book Out Time Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.book_out_time_optional.size = 8
 
+-- Parse: Book Out Time Optional
+euronext_optiq_dropcopygateway_sbe_v6_63.book_out_time_optional.parse = TvbRange.le_uint64
+
 -- Dissect: Book Out Time Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.book_out_time_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.book_out_time_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.book_out_time_optional.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.book_out_time_optional
@@ -1535,6 +1613,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.book_state = {}
 -- Size: Book State
 euronext_optiq_dropcopygateway_sbe_v6_63.book_state.size = 1
 
+-- Parse: Book State
+euronext_optiq_dropcopygateway_sbe_v6_63.book_state.parse = TvbRange.uint
+
 -- Display: Book State
 euronext_optiq_dropcopygateway_sbe_v6_63.book_state.labels = {
   [1] = "Book State: Inaccessible (1)",
@@ -1557,7 +1638,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.book_state.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.book_state.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.book_state.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.book_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.book_state, range, value, display)
@@ -1570,6 +1651,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.breached_collar_price = {}
 
 -- Size: Breached Collar Price
 euronext_optiq_dropcopygateway_sbe_v6_63.breached_collar_price.size = 8
+
+-- Parse: Breached Collar Price
+euronext_optiq_dropcopygateway_sbe_v6_63.breached_collar_price.parse = TvbRange.le_int64
 
 -- Display: Breached Collar Price
 euronext_optiq_dropcopygateway_sbe_v6_63.breached_collar_price.display = function(value)
@@ -1585,7 +1669,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.breached_collar_price.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.breached_collar_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.breached_collar_price.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.breached_collar_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.breached_collar_price, range, value, display)
@@ -1598,6 +1682,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.buy_revision_flag = {}
 
 -- Size: Buy Revision Flag
 euronext_optiq_dropcopygateway_sbe_v6_63.buy_revision_flag.size = 1
+
+-- Parse: Buy Revision Flag
+euronext_optiq_dropcopygateway_sbe_v6_63.buy_revision_flag.parse = TvbRange.uint
 
 -- Display: Buy Revision Flag
 euronext_optiq_dropcopygateway_sbe_v6_63.buy_revision_flag.display = function(value)
@@ -1621,7 +1708,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.buy_revision_flag.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.buy_revision_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.buy_revision_flag.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.buy_revision_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.buy_revision_flag, range, value, display)
@@ -1634,6 +1721,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.change_type = {}
 
 -- Size: Change Type
 euronext_optiq_dropcopygateway_sbe_v6_63.change_type.size = 1
+
+-- Parse: Change Type
+euronext_optiq_dropcopygateway_sbe_v6_63.change_type.parse = TvbRange.uint
 
 -- Display: Change Type
 euronext_optiq_dropcopygateway_sbe_v6_63.change_type.labels = {
@@ -1650,7 +1740,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.change_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.change_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.change_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.change_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.change_type, range, value, display)
@@ -1663,6 +1753,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.clear_book_origin = {}
 
 -- Size: Clear Book Origin
 euronext_optiq_dropcopygateway_sbe_v6_63.clear_book_origin.size = 1
+
+-- Parse: Clear Book Origin
+euronext_optiq_dropcopygateway_sbe_v6_63.clear_book_origin.parse = TvbRange.uint
 
 -- Display: Clear Book Origin
 euronext_optiq_dropcopygateway_sbe_v6_63.clear_book_origin.display = function(value)
@@ -1683,7 +1776,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.clear_book_origin.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.clear_book_origin.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.clear_book_origin.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.clear_book_origin.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.clear_book_origin, range, value, display)
@@ -1824,6 +1917,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.clearing_instruction = {}
 -- Size: Clearing Instruction
 euronext_optiq_dropcopygateway_sbe_v6_63.clearing_instruction.size = 2
 
+-- Parse: Clearing Instruction
+euronext_optiq_dropcopygateway_sbe_v6_63.clearing_instruction.parse = TvbRange.le_uint
+
 -- Display: Clearing Instruction
 euronext_optiq_dropcopygateway_sbe_v6_63.clearing_instruction.labels = {
   [0] = "Clearing Instruction: Processnormallyformerly Systematicposting (0)",
@@ -1843,7 +1939,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.clearing_instruction.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.clearing_instruction.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.clearing_instruction.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.clearing_instruction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.clearing_instruction, range, value, display)
@@ -1856,6 +1952,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.clearing_instruction_optional = {}
 
 -- Size: Clearing Instruction Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.clearing_instruction_optional.size = 2
+
+-- Parse: Clearing Instruction Optional
+euronext_optiq_dropcopygateway_sbe_v6_63.clearing_instruction_optional.parse = TvbRange.le_uint
 
 -- Display: Clearing Instruction Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.clearing_instruction_optional.display = function(value)
@@ -1891,7 +1990,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.clearing_instruction_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.clearing_instruction_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.clearing_instruction_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.clearing_instruction_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.clearing_instruction_optional, range, value, display)
@@ -1949,6 +2048,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.client_order_id = {}
 -- Size: Client Order Id
 euronext_optiq_dropcopygateway_sbe_v6_63.client_order_id.size = 8
 
+-- Parse: Client Order Id
+euronext_optiq_dropcopygateway_sbe_v6_63.client_order_id.parse = TvbRange.le_int64
+
 -- Display: Client Order Id
 euronext_optiq_dropcopygateway_sbe_v6_63.client_order_id.display = function(value)
   return "Client Order Id: "..value
@@ -1958,7 +2060,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.client_order_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.client_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.client_order_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.client_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.client_order_id, range, value, display)
@@ -1971,6 +2073,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.client_order_id_optional = {}
 
 -- Size: Client Order Id Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.client_order_id_optional.size = 8
+
+-- Parse: Client Order Id Optional
+euronext_optiq_dropcopygateway_sbe_v6_63.client_order_id_optional.parse = TvbRange.le_int64
 
 -- Display: Client Order Id Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.client_order_id_optional.display = function(value)
@@ -1986,7 +2091,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.client_order_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.client_order_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.client_order_id_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.client_order_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.client_order_id_optional, range, value, display)
@@ -1999,6 +2104,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.collar_rej_type = {}
 
 -- Size: Collar Rej Type
 euronext_optiq_dropcopygateway_sbe_v6_63.collar_rej_type.size = 1
+
+-- Parse: Collar Rej Type
+euronext_optiq_dropcopygateway_sbe_v6_63.collar_rej_type.parse = TvbRange.uint
 
 -- Display: Collar Rej Type
 euronext_optiq_dropcopygateway_sbe_v6_63.collar_rej_type.display = function(value)
@@ -2025,7 +2133,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.collar_rej_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.collar_rej_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.collar_rej_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.collar_rej_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.collar_rej_type, range, value, display)
@@ -2039,11 +2147,14 @@ euronext_optiq_dropcopygateway_sbe_v6_63.consume_time = {}
 -- Size: Consume Time
 euronext_optiq_dropcopygateway_sbe_v6_63.consume_time.size = 8
 
+-- Parse: Consume Time
+euronext_optiq_dropcopygateway_sbe_v6_63.consume_time.parse = TvbRange.le_uint64
+
 -- Dissect: Consume Time
 euronext_optiq_dropcopygateway_sbe_v6_63.consume_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.consume_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.consume_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.consume_time
@@ -2062,6 +2173,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.contract_symbol_index = {}
 -- Size: Contract Symbol Index
 euronext_optiq_dropcopygateway_sbe_v6_63.contract_symbol_index.size = 4
 
+-- Parse: Contract Symbol Index
+euronext_optiq_dropcopygateway_sbe_v6_63.contract_symbol_index.parse = TvbRange.le_uint
+
 -- Display: Contract Symbol Index
 euronext_optiq_dropcopygateway_sbe_v6_63.contract_symbol_index.display = function(value)
   -- Check if field has value
@@ -2076,7 +2190,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.contract_symbol_index.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.contract_symbol_index.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.contract_symbol_index.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.contract_symbol_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.contract_symbol_index, range, value, display)
@@ -2134,6 +2248,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.counterparty_reason_type = {}
 -- Size: Counterparty Reason Type
 euronext_optiq_dropcopygateway_sbe_v6_63.counterparty_reason_type.size = 1
 
+-- Parse: Counterparty Reason Type
+euronext_optiq_dropcopygateway_sbe_v6_63.counterparty_reason_type.parse = TvbRange.uint
+
 -- Display: Counterparty Reason Type
 euronext_optiq_dropcopygateway_sbe_v6_63.counterparty_reason_type.display = function(value)
   if value == 1 then
@@ -2168,7 +2285,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.counterparty_reason_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.counterparty_reason_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.counterparty_reason_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.counterparty_reason_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.counterparty_reason_type, range, value, display)
@@ -2182,6 +2299,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.cross_order_indicator = {}
 -- Size: Cross Order Indicator
 euronext_optiq_dropcopygateway_sbe_v6_63.cross_order_indicator.size = 1
 
+-- Parse: Cross Order Indicator
+euronext_optiq_dropcopygateway_sbe_v6_63.cross_order_indicator.parse = TvbRange.uint
+
 -- Display: Cross Order Indicator
 euronext_optiq_dropcopygateway_sbe_v6_63.cross_order_indicator.display = function(value)
   return "Cross Order Indicator: "..value
@@ -2191,7 +2311,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.cross_order_indicator.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.cross_order_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.cross_order_indicator.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.cross_order_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.cross_order_indicator, range, value, display)
@@ -2204,6 +2324,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.cross_order_indicator_optional = {}
 
 -- Size: Cross Order Indicator Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.cross_order_indicator_optional.size = 1
+
+-- Parse: Cross Order Indicator Optional
+euronext_optiq_dropcopygateway_sbe_v6_63.cross_order_indicator_optional.parse = TvbRange.uint
 
 -- Display: Cross Order Indicator Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.cross_order_indicator_optional.display = function(value)
@@ -2219,7 +2342,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.cross_order_indicator_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.cross_order_indicator_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.cross_order_indicator_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.cross_order_indicator_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.cross_order_indicator_optional, range, value, display)
@@ -2232,6 +2355,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.declaration_event_type = {}
 
 -- Size: Declaration Event Type
 euronext_optiq_dropcopygateway_sbe_v6_63.declaration_event_type.size = 1
+
+-- Parse: Declaration Event Type
+euronext_optiq_dropcopygateway_sbe_v6_63.declaration_event_type.parse = TvbRange.uint
 
 -- Display: Declaration Event Type
 euronext_optiq_dropcopygateway_sbe_v6_63.declaration_event_type.labels = {
@@ -2255,7 +2381,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.declaration_event_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.declaration_event_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.declaration_event_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.declaration_event_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.declaration_event_type, range, value, display)
@@ -2269,6 +2395,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.declaration_id = {}
 -- Size: Declaration Id
 euronext_optiq_dropcopygateway_sbe_v6_63.declaration_id.size = 8
 
+-- Parse: Declaration Id
+euronext_optiq_dropcopygateway_sbe_v6_63.declaration_id.parse = TvbRange.le_uint64
+
 -- Display: Declaration Id
 euronext_optiq_dropcopygateway_sbe_v6_63.declaration_id.display = function(value)
   return "Declaration Id: "..value
@@ -2278,7 +2407,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.declaration_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.declaration_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.declaration_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.declaration_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.declaration_id, range, value, display)
@@ -2291,6 +2420,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.declaration_kill_reason = {}
 
 -- Size: Declaration Kill Reason
 euronext_optiq_dropcopygateway_sbe_v6_63.declaration_kill_reason.size = 1
+
+-- Parse: Declaration Kill Reason
+euronext_optiq_dropcopygateway_sbe_v6_63.declaration_kill_reason.parse = TvbRange.uint
 
 -- Display: Declaration Kill Reason
 euronext_optiq_dropcopygateway_sbe_v6_63.declaration_kill_reason.labels = {
@@ -2310,7 +2442,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.declaration_kill_reason.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.declaration_kill_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.declaration_kill_reason.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.declaration_kill_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.declaration_kill_reason, range, value, display)
@@ -2323,6 +2455,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.declaration_status = {}
 
 -- Size: Declaration Status
 euronext_optiq_dropcopygateway_sbe_v6_63.declaration_status.size = 1
+
+-- Parse: Declaration Status
+euronext_optiq_dropcopygateway_sbe_v6_63.declaration_status.parse = TvbRange.uint
 
 -- Display: Declaration Status
 euronext_optiq_dropcopygateway_sbe_v6_63.declaration_status.labels = {
@@ -2349,7 +2484,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.declaration_status.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.declaration_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.declaration_status.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.declaration_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.declaration_status, range, value, display)
@@ -2407,6 +2542,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.disclosed_qty = {}
 -- Size: Disclosed Qty
 euronext_optiq_dropcopygateway_sbe_v6_63.disclosed_qty.size = 8
 
+-- Parse: Disclosed Qty
+euronext_optiq_dropcopygateway_sbe_v6_63.disclosed_qty.parse = TvbRange.le_uint64
+
 -- Display: Disclosed Qty
 euronext_optiq_dropcopygateway_sbe_v6_63.disclosed_qty.display = function(value)
   -- Check if field has value
@@ -2421,7 +2559,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.disclosed_qty.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.disclosed_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.disclosed_qty.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.disclosed_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.disclosed_qty, range, value, display)
@@ -2434,6 +2572,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.displayed_qty = {}
 
 -- Size: Displayed Qty
 euronext_optiq_dropcopygateway_sbe_v6_63.displayed_qty.size = 8
+
+-- Parse: Displayed Qty
+euronext_optiq_dropcopygateway_sbe_v6_63.displayed_qty.parse = TvbRange.le_uint64
 
 -- Display: Displayed Qty
 euronext_optiq_dropcopygateway_sbe_v6_63.displayed_qty.display = function(value)
@@ -2449,7 +2590,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.displayed_qty.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.displayed_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.displayed_qty.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.displayed_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.displayed_qty, range, value, display)
@@ -2462,6 +2603,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.emm = {}
 
 -- Size: Emm
 euronext_optiq_dropcopygateway_sbe_v6_63.emm.size = 1
+
+-- Parse: Emm
+euronext_optiq_dropcopygateway_sbe_v6_63.emm.parse = TvbRange.uint
 
 -- Display: Emm
 euronext_optiq_dropcopygateway_sbe_v6_63.emm.labels = {
@@ -2487,7 +2631,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.emm.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.emm.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.emm.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.emm.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.emm, range, value, display)
@@ -2589,6 +2733,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.error_code = {}
 -- Size: Error Code
 euronext_optiq_dropcopygateway_sbe_v6_63.error_code.size = 2
 
+-- Parse: Error Code
+euronext_optiq_dropcopygateway_sbe_v6_63.error_code.parse = TvbRange.le_uint
+
 -- Display: Error Code
 euronext_optiq_dropcopygateway_sbe_v6_63.error_code.display = function(value)
   return "Error Code: "..value
@@ -2598,7 +2745,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.error_code.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.error_code.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.error_code.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.error_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.error_code, range, value, display)
@@ -2611,6 +2758,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.error_code_optional = {}
 
 -- Size: Error Code Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.error_code_optional.size = 2
+
+-- Parse: Error Code Optional
+euronext_optiq_dropcopygateway_sbe_v6_63.error_code_optional.parse = TvbRange.le_uint
 
 -- Display: Error Code Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.error_code_optional.display = function(value)
@@ -2626,7 +2776,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.error_code_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.error_code_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.error_code_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.error_code_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.error_code_optional, range, value, display)
@@ -2639,6 +2789,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.escb_membership = {}
 
 -- Size: Escb Membership
 euronext_optiq_dropcopygateway_sbe_v6_63.escb_membership.size = 1
+
+-- Parse: Escb Membership
+euronext_optiq_dropcopygateway_sbe_v6_63.escb_membership.parse = TvbRange.uint
 
 -- Display: Escb Membership
 euronext_optiq_dropcopygateway_sbe_v6_63.escb_membership.display = function(value)
@@ -2654,7 +2807,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.escb_membership.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.escb_membership.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.escb_membership.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.escb_membership.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.escb_membership, range, value, display)
@@ -2667,6 +2820,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.evaluated_price = {}
 
 -- Size: Evaluated Price
 euronext_optiq_dropcopygateway_sbe_v6_63.evaluated_price.size = 8
+
+-- Parse: Evaluated Price
+euronext_optiq_dropcopygateway_sbe_v6_63.evaluated_price.parse = TvbRange.le_int64
 
 -- Display: Evaluated Price
 euronext_optiq_dropcopygateway_sbe_v6_63.evaluated_price.display = function(value)
@@ -2682,7 +2838,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.evaluated_price.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.evaluated_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.evaluated_price.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.evaluated_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.evaluated_price, range, value, display)
@@ -2695,6 +2851,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.event_client_id_short_code = {}
 
 -- Size: Event Client Id Short Code
 euronext_optiq_dropcopygateway_sbe_v6_63.event_client_id_short_code.size = 4
+
+-- Parse: Event Client Id Short Code
+euronext_optiq_dropcopygateway_sbe_v6_63.event_client_id_short_code.parse = TvbRange.le_int
 
 -- Display: Event Client Id Short Code
 euronext_optiq_dropcopygateway_sbe_v6_63.event_client_id_short_code.display = function(value)
@@ -2710,7 +2869,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.event_client_id_short_code.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.event_client_id_short_code.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.event_client_id_short_code.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.event_client_id_short_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.event_client_id_short_code, range, value, display)
@@ -2723,6 +2882,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.event_exec_w_firm_short_code = {}
 
 -- Size: Event Exec W Firm Short Code
 euronext_optiq_dropcopygateway_sbe_v6_63.event_exec_w_firm_short_code.size = 4
+
+-- Parse: Event Exec W Firm Short Code
+euronext_optiq_dropcopygateway_sbe_v6_63.event_exec_w_firm_short_code.parse = TvbRange.le_int
 
 -- Display: Event Exec W Firm Short Code
 euronext_optiq_dropcopygateway_sbe_v6_63.event_exec_w_firm_short_code.display = function(value)
@@ -2738,7 +2900,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.event_exec_w_firm_short_code.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.event_exec_w_firm_short_code.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.event_exec_w_firm_short_code.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.event_exec_w_firm_short_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.event_exec_w_firm_short_code, range, value, display)
@@ -2752,6 +2914,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.event_id = {}
 -- Size: Event Id
 euronext_optiq_dropcopygateway_sbe_v6_63.event_id.size = 8
 
+-- Parse: Event Id
+euronext_optiq_dropcopygateway_sbe_v6_63.event_id.parse = TvbRange.le_uint64
+
 -- Display: Event Id
 euronext_optiq_dropcopygateway_sbe_v6_63.event_id.display = function(value)
   return "Event Id: "..value
@@ -2761,7 +2926,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.event_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.event_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.event_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.event_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.event_id, range, value, display)
@@ -2819,6 +2984,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.event_short_code_type = {}
 -- Size: Event Short Code Type
 euronext_optiq_dropcopygateway_sbe_v6_63.event_short_code_type.size = 1
 
+-- Parse: Event Short Code Type
+euronext_optiq_dropcopygateway_sbe_v6_63.event_short_code_type.parse = TvbRange.uint
+
 -- Display: Event Short Code Type
 euronext_optiq_dropcopygateway_sbe_v6_63.event_short_code_type.display = function(value)
   if value == 1 then
@@ -2838,7 +3006,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.event_short_code_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.event_short_code_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.event_short_code_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.event_short_code_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.event_short_code_type, range, value, display)
@@ -2852,11 +3020,14 @@ euronext_optiq_dropcopygateway_sbe_v6_63.event_time = {}
 -- Size: Event Time
 euronext_optiq_dropcopygateway_sbe_v6_63.event_time.size = 8
 
+-- Parse: Event Time
+euronext_optiq_dropcopygateway_sbe_v6_63.event_time.parse = TvbRange.le_uint64
+
 -- Dissect: Event Time
 euronext_optiq_dropcopygateway_sbe_v6_63.event_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.event_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.event_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.event_time
@@ -2874,6 +3045,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.exec_phase = {}
 
 -- Size: Exec Phase
 euronext_optiq_dropcopygateway_sbe_v6_63.exec_phase.size = 1
+
+-- Parse: Exec Phase
+euronext_optiq_dropcopygateway_sbe_v6_63.exec_phase.parse = TvbRange.uint
 
 -- Display: Exec Phase
 euronext_optiq_dropcopygateway_sbe_v6_63.exec_phase.display = function(value)
@@ -2903,7 +3077,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.exec_phase.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.exec_phase.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.exec_phase.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.exec_phase.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.exec_phase, range, value, display)
@@ -2917,6 +3091,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.execution_id = {}
 -- Size: Execution Id
 euronext_optiq_dropcopygateway_sbe_v6_63.execution_id.size = 4
 
+-- Parse: Execution Id
+euronext_optiq_dropcopygateway_sbe_v6_63.execution_id.parse = TvbRange.le_uint
+
 -- Display: Execution Id
 euronext_optiq_dropcopygateway_sbe_v6_63.execution_id.display = function(value)
   return "Execution Id: "..value
@@ -2926,7 +3103,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.execution_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.execution_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.execution_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.execution_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.execution_id, range, value, display)
@@ -2939,6 +3116,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.execution_id_optional = {}
 
 -- Size: Execution Id Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.execution_id_optional.size = 4
+
+-- Parse: Execution Id Optional
+euronext_optiq_dropcopygateway_sbe_v6_63.execution_id_optional.parse = TvbRange.le_uint
 
 -- Display: Execution Id Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.execution_id_optional.display = function(value)
@@ -2954,7 +3134,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.execution_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.execution_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.execution_id_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.execution_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.execution_id_optional, range, value, display)
@@ -2967,6 +3147,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.execution_phase = {}
 
 -- Size: Execution Phase
 euronext_optiq_dropcopygateway_sbe_v6_63.execution_phase.size = 1
+
+-- Parse: Execution Phase
+euronext_optiq_dropcopygateway_sbe_v6_63.execution_phase.parse = TvbRange.uint
 
 -- Display: Execution Phase
 euronext_optiq_dropcopygateway_sbe_v6_63.execution_phase.labels = {
@@ -2985,7 +3168,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.execution_phase.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.execution_phase.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.execution_phase.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.execution_phase.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.execution_phase, range, value, display)
@@ -2998,6 +3181,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.execution_phase_optional = {}
 
 -- Size: Execution Phase Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.execution_phase_optional.size = 1
+
+-- Parse: Execution Phase Optional
+euronext_optiq_dropcopygateway_sbe_v6_63.execution_phase_optional.parse = TvbRange.uint
 
 -- Display: Execution Phase Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.execution_phase_optional.display = function(value)
@@ -3027,7 +3213,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.execution_phase_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.execution_phase_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.execution_phase_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.execution_phase_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.execution_phase_optional, range, value, display)
@@ -3040,6 +3226,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.expiration_delay = {}
 
 -- Size: Expiration Delay
 euronext_optiq_dropcopygateway_sbe_v6_63.expiration_delay.size = 2
+
+-- Parse: Expiration Delay
+euronext_optiq_dropcopygateway_sbe_v6_63.expiration_delay.parse = TvbRange.le_uint
 
 -- Display: Expiration Delay
 euronext_optiq_dropcopygateway_sbe_v6_63.expiration_delay.display = function(value)
@@ -3055,7 +3244,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.expiration_delay.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.expiration_delay.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.expiration_delay.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.expiration_delay.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.expiration_delay, range, value, display)
@@ -3068,6 +3257,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.final_execution_id = {}
 
 -- Size: Final Execution Id
 euronext_optiq_dropcopygateway_sbe_v6_63.final_execution_id.size = 4
+
+-- Parse: Final Execution Id
+euronext_optiq_dropcopygateway_sbe_v6_63.final_execution_id.parse = TvbRange.le_uint
 
 -- Display: Final Execution Id
 euronext_optiq_dropcopygateway_sbe_v6_63.final_execution_id.display = function(value)
@@ -3083,7 +3275,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.final_execution_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.final_execution_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.final_execution_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.final_execution_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.final_execution_id, range, value, display)
@@ -3096,6 +3288,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.final_symbol_index = {}
 
 -- Size: Final Symbol Index
 euronext_optiq_dropcopygateway_sbe_v6_63.final_symbol_index.size = 4
+
+-- Parse: Final Symbol Index
+euronext_optiq_dropcopygateway_sbe_v6_63.final_symbol_index.parse = TvbRange.le_uint
 
 -- Display: Final Symbol Index
 euronext_optiq_dropcopygateway_sbe_v6_63.final_symbol_index.display = function(value)
@@ -3111,7 +3306,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.final_symbol_index.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.final_symbol_index.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.final_symbol_index.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.final_symbol_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.final_symbol_index, range, value, display)
@@ -3164,6 +3359,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.firm_id_publication = {}
 -- Size: Firm Id Publication
 euronext_optiq_dropcopygateway_sbe_v6_63.firm_id_publication.size = 1
 
+-- Parse: Firm Id Publication
+euronext_optiq_dropcopygateway_sbe_v6_63.firm_id_publication.parse = TvbRange.uint
+
 -- Display: Firm Id Publication
 euronext_optiq_dropcopygateway_sbe_v6_63.firm_id_publication.display = function(value)
   return "Firm Id Publication: "..value
@@ -3173,7 +3371,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.firm_id_publication.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.firm_id_publication.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.firm_id_publication.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.firm_id_publication.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.firm_id_publication, range, value, display)
@@ -3187,6 +3385,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.frame = {}
 -- Size: Frame
 euronext_optiq_dropcopygateway_sbe_v6_63.frame.size = 2
 
+-- Parse: Frame
+euronext_optiq_dropcopygateway_sbe_v6_63.frame.parse = TvbRange.le_uint
+
 -- Display: Frame
 euronext_optiq_dropcopygateway_sbe_v6_63.frame.display = function(value)
   return "Frame: "..value
@@ -3196,7 +3397,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.frame.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.frame.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.frame.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.frame.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.frame, range, value, display)
@@ -3254,6 +3455,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.guarantee_flag = {}
 -- Size: Guarantee Flag
 euronext_optiq_dropcopygateway_sbe_v6_63.guarantee_flag.size = 1
 
+-- Parse: Guarantee Flag
+euronext_optiq_dropcopygateway_sbe_v6_63.guarantee_flag.parse = TvbRange.uint
+
 -- Display: Guarantee Flag
 euronext_optiq_dropcopygateway_sbe_v6_63.guarantee_flag.labels = {
   [1] = "Guarantee Flag: Clearedbutnot Guaranteed (1)",
@@ -3268,7 +3472,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.guarantee_flag.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.guarantee_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.guarantee_flag.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.guarantee_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.guarantee_flag, range, value, display)
@@ -3281,6 +3485,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.guarantee_flag_optional = {}
 
 -- Size: Guarantee Flag Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.guarantee_flag_optional.size = 1
+
+-- Parse: Guarantee Flag Optional
+euronext_optiq_dropcopygateway_sbe_v6_63.guarantee_flag_optional.parse = TvbRange.uint
 
 -- Display: Guarantee Flag Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.guarantee_flag_optional.display = function(value)
@@ -3301,7 +3508,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.guarantee_flag_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.guarantee_flag_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.guarantee_flag_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.guarantee_flag_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.guarantee_flag_optional, range, value, display)
@@ -3314,6 +3521,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.imbalance_qty = {}
 
 -- Size: Imbalance Qty
 euronext_optiq_dropcopygateway_sbe_v6_63.imbalance_qty.size = 8
+
+-- Parse: Imbalance Qty
+euronext_optiq_dropcopygateway_sbe_v6_63.imbalance_qty.parse = TvbRange.le_uint64
 
 -- Display: Imbalance Qty
 euronext_optiq_dropcopygateway_sbe_v6_63.imbalance_qty.display = function(value)
@@ -3329,7 +3539,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.imbalance_qty.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.imbalance_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.imbalance_qty.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.imbalance_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.imbalance_qty, range, value, display)
@@ -3342,6 +3552,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.imbalance_qty_side = {}
 
 -- Size: Imbalance Qty Side
 euronext_optiq_dropcopygateway_sbe_v6_63.imbalance_qty_side.size = 1
+
+-- Parse: Imbalance Qty Side
+euronext_optiq_dropcopygateway_sbe_v6_63.imbalance_qty_side.parse = TvbRange.uint
 
 -- Display: Imbalance Qty Side
 euronext_optiq_dropcopygateway_sbe_v6_63.imbalance_qty_side.display = function(value)
@@ -3365,7 +3578,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.imbalance_qty_side.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.imbalance_qty_side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.imbalance_qty_side.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.imbalance_qty_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.imbalance_qty_side, range, value, display)
@@ -3378,6 +3591,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.indicative_auction_price = {}
 
 -- Size: Indicative Auction Price
 euronext_optiq_dropcopygateway_sbe_v6_63.indicative_auction_price.size = 8
+
+-- Parse: Indicative Auction Price
+euronext_optiq_dropcopygateway_sbe_v6_63.indicative_auction_price.parse = TvbRange.le_int64
 
 -- Display: Indicative Auction Price
 euronext_optiq_dropcopygateway_sbe_v6_63.indicative_auction_price.display = function(value)
@@ -3393,7 +3609,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.indicative_auction_price.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.indicative_auction_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.indicative_auction_price.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.indicative_auction_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.indicative_auction_price, range, value, display)
@@ -3406,6 +3622,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.indicative_auction_volume = {}
 
 -- Size: Indicative Auction Volume
 euronext_optiq_dropcopygateway_sbe_v6_63.indicative_auction_volume.size = 8
+
+-- Parse: Indicative Auction Volume
+euronext_optiq_dropcopygateway_sbe_v6_63.indicative_auction_volume.parse = TvbRange.le_uint64
 
 -- Display: Indicative Auction Volume
 euronext_optiq_dropcopygateway_sbe_v6_63.indicative_auction_volume.display = function(value)
@@ -3421,7 +3640,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.indicative_auction_volume.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.indicative_auction_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.indicative_auction_volume.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.indicative_auction_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.indicative_auction_volume, range, value, display)
@@ -3434,6 +3653,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.instrument_order_entry_qualifier = {}
 
 -- Size: Instrument Order Entry Qualifier
 euronext_optiq_dropcopygateway_sbe_v6_63.instrument_order_entry_qualifier.size = 1
+
+-- Parse: Instrument Order Entry Qualifier
+euronext_optiq_dropcopygateway_sbe_v6_63.instrument_order_entry_qualifier.parse = TvbRange.uint
 
 -- Display: Instrument Order Entry Qualifier
 euronext_optiq_dropcopygateway_sbe_v6_63.instrument_order_entry_qualifier.display = function(value)
@@ -3460,7 +3682,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.instrument_order_entry_qualifier.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.instrument_order_entry_qualifier.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.instrument_order_entry_qualifier.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.instrument_order_entry_qualifier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.instrument_order_entry_qualifier, range, value, display)
@@ -3473,6 +3695,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.instrument_state = {}
 
 -- Size: Instrument State
 euronext_optiq_dropcopygateway_sbe_v6_63.instrument_state.size = 1
+
+-- Parse: Instrument State
+euronext_optiq_dropcopygateway_sbe_v6_63.instrument_state.parse = TvbRange.uint
 
 -- Display: Instrument State
 euronext_optiq_dropcopygateway_sbe_v6_63.instrument_state.labels = {
@@ -3512,7 +3737,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.instrument_state.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.instrument_state.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.instrument_state.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.instrument_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.instrument_state, range, value, display)
@@ -3569,6 +3794,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.kill_reason = {}
 
 -- Size: Kill Reason
 euronext_optiq_dropcopygateway_sbe_v6_63.kill_reason.size = 2
+
+-- Parse: Kill Reason
+euronext_optiq_dropcopygateway_sbe_v6_63.kill_reason.parse = TvbRange.le_uint
 
 -- Display: Kill Reason
 euronext_optiq_dropcopygateway_sbe_v6_63.kill_reason.display = function(value)
@@ -3709,7 +3937,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.kill_reason.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.kill_reason.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.kill_reason.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.kill_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.kill_reason, range, value, display)
@@ -3723,6 +3951,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.last_shares = {}
 -- Size: Last Shares
 euronext_optiq_dropcopygateway_sbe_v6_63.last_shares.size = 8
 
+-- Parse: Last Shares
+euronext_optiq_dropcopygateway_sbe_v6_63.last_shares.parse = TvbRange.le_uint64
+
 -- Display: Last Shares
 euronext_optiq_dropcopygateway_sbe_v6_63.last_shares.display = function(value)
   return "Last Shares: "..value
@@ -3732,7 +3963,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.last_shares.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.last_shares.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.last_shares.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.last_shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.last_shares, range, value, display)
@@ -3745,6 +3976,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.last_shares_optional = {}
 
 -- Size: Last Shares Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.last_shares_optional.size = 8
+
+-- Parse: Last Shares Optional
+euronext_optiq_dropcopygateway_sbe_v6_63.last_shares_optional.parse = TvbRange.le_uint64
 
 -- Display: Last Shares Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.last_shares_optional.display = function(value)
@@ -3760,7 +3994,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.last_shares_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.last_shares_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.last_shares_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.last_shares_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.last_shares_optional, range, value, display)
@@ -3774,6 +4008,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.last_traded_px = {}
 -- Size: Last Traded Px
 euronext_optiq_dropcopygateway_sbe_v6_63.last_traded_px.size = 8
 
+-- Parse: Last Traded Px
+euronext_optiq_dropcopygateway_sbe_v6_63.last_traded_px.parse = TvbRange.le_int64
+
 -- Display: Last Traded Px
 euronext_optiq_dropcopygateway_sbe_v6_63.last_traded_px.display = function(value)
   return "Last Traded Px: "..value
@@ -3783,7 +4020,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.last_traded_px.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.last_traded_px.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.last_traded_px.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.last_traded_px.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.last_traded_px, range, value, display)
@@ -3796,6 +4033,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.last_traded_px_optional = {}
 
 -- Size: Last Traded Px Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.last_traded_px_optional.size = 8
+
+-- Parse: Last Traded Px Optional
+euronext_optiq_dropcopygateway_sbe_v6_63.last_traded_px_optional.parse = TvbRange.le_int64
 
 -- Display: Last Traded Px Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.last_traded_px_optional.display = function(value)
@@ -3811,7 +4051,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.last_traded_px_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.last_traded_px_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.last_traded_px_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.last_traded_px_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.last_traded_px_optional, range, value, display)
@@ -3825,6 +4065,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.leaves_qty = {}
 -- Size: Leaves Qty
 euronext_optiq_dropcopygateway_sbe_v6_63.leaves_qty.size = 8
 
+-- Parse: Leaves Qty
+euronext_optiq_dropcopygateway_sbe_v6_63.leaves_qty.parse = TvbRange.le_uint64
+
 -- Display: Leaves Qty
 euronext_optiq_dropcopygateway_sbe_v6_63.leaves_qty.display = function(value)
   return "Leaves Qty: "..value
@@ -3834,7 +4077,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.leaves_qty.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.leaves_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.leaves_qty.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.leaves_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.leaves_qty, range, value, display)
@@ -3847,6 +4090,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.leg_instrument_id = {}
 
 -- Size: Leg Instrument Id
 euronext_optiq_dropcopygateway_sbe_v6_63.leg_instrument_id.size = 4
+
+-- Parse: Leg Instrument Id
+euronext_optiq_dropcopygateway_sbe_v6_63.leg_instrument_id.parse = TvbRange.le_uint
 
 -- Display: Leg Instrument Id
 euronext_optiq_dropcopygateway_sbe_v6_63.leg_instrument_id.display = function(value)
@@ -3862,7 +4108,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.leg_instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.leg_instrument_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.leg_instrument_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.leg_instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.leg_instrument_id, range, value, display)
@@ -3875,6 +4121,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.leg_last_px = {}
 
 -- Size: Leg Last Px
 euronext_optiq_dropcopygateway_sbe_v6_63.leg_last_px.size = 8
+
+-- Parse: Leg Last Px
+euronext_optiq_dropcopygateway_sbe_v6_63.leg_last_px.parse = TvbRange.le_int64
 
 -- Display: Leg Last Px
 euronext_optiq_dropcopygateway_sbe_v6_63.leg_last_px.display = function(value)
@@ -3890,7 +4139,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.leg_last_px.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.leg_last_px.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.leg_last_px.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.leg_last_px.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.leg_last_px, range, value, display)
@@ -3903,6 +4152,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.leg_last_qty = {}
 
 -- Size: Leg Last Qty
 euronext_optiq_dropcopygateway_sbe_v6_63.leg_last_qty.size = 8
+
+-- Parse: Leg Last Qty
+euronext_optiq_dropcopygateway_sbe_v6_63.leg_last_qty.parse = TvbRange.le_uint64
 
 -- Display: Leg Last Qty
 euronext_optiq_dropcopygateway_sbe_v6_63.leg_last_qty.display = function(value)
@@ -3918,7 +4170,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.leg_last_qty.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.leg_last_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.leg_last_qty.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.leg_last_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.leg_last_qty, range, value, display)
@@ -3931,6 +4183,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.leg_side = {}
 
 -- Size: Leg Side
 euronext_optiq_dropcopygateway_sbe_v6_63.leg_side.size = 1
+
+-- Parse: Leg Side
+euronext_optiq_dropcopygateway_sbe_v6_63.leg_side.parse = TvbRange.uint
 
 -- Display: Leg Side
 euronext_optiq_dropcopygateway_sbe_v6_63.leg_side.display = function(value)
@@ -3951,7 +4206,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.leg_side.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.leg_side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.leg_side.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.leg_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.leg_side, range, value, display)
@@ -3964,6 +4219,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.limit_matching_price = {}
 
 -- Size: Limit Matching Price
 euronext_optiq_dropcopygateway_sbe_v6_63.limit_matching_price.size = 8
+
+-- Parse: Limit Matching Price
+euronext_optiq_dropcopygateway_sbe_v6_63.limit_matching_price.parse = TvbRange.le_int64
 
 -- Display: Limit Matching Price
 euronext_optiq_dropcopygateway_sbe_v6_63.limit_matching_price.display = function(value)
@@ -3979,7 +4237,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.limit_matching_price.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.limit_matching_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.limit_matching_price.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.limit_matching_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.limit_matching_price, range, value, display)
@@ -3992,6 +4250,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.lis_transaction_id = {}
 
 -- Size: Lis Transaction Id
 euronext_optiq_dropcopygateway_sbe_v6_63.lis_transaction_id.size = 4
+
+-- Parse: Lis Transaction Id
+euronext_optiq_dropcopygateway_sbe_v6_63.lis_transaction_id.parse = TvbRange.le_uint
 
 -- Display: Lis Transaction Id
 euronext_optiq_dropcopygateway_sbe_v6_63.lis_transaction_id.display = function(value)
@@ -4007,7 +4268,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.lis_transaction_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.lis_transaction_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.lis_transaction_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.lis_transaction_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.lis_transaction_id, range, value, display)
@@ -4021,6 +4282,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.logical_access_id = {}
 -- Size: Logical Access Id
 euronext_optiq_dropcopygateway_sbe_v6_63.logical_access_id.size = 4
 
+-- Parse: Logical Access Id
+euronext_optiq_dropcopygateway_sbe_v6_63.logical_access_id.parse = TvbRange.le_uint
+
 -- Display: Logical Access Id
 euronext_optiq_dropcopygateway_sbe_v6_63.logical_access_id.display = function(value)
   return "Logical Access Id: "..value
@@ -4030,7 +4294,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.logical_access_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.logical_access_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.logical_access_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.logical_access_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.logical_access_id, range, value, display)
@@ -4043,6 +4307,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.logical_access_id_optional = {}
 
 -- Size: Logical Access Id Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.logical_access_id_optional.size = 4
+
+-- Parse: Logical Access Id Optional
+euronext_optiq_dropcopygateway_sbe_v6_63.logical_access_id_optional.parse = TvbRange.le_uint
 
 -- Display: Logical Access Id Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.logical_access_id_optional.display = function(value)
@@ -4058,7 +4325,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.logical_access_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.logical_access_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.logical_access_id_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.logical_access_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.logical_access_id_optional, range, value, display)
@@ -4116,6 +4383,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.lp_role = {}
 -- Size: Lp Role
 euronext_optiq_dropcopygateway_sbe_v6_63.lp_role.size = 1
 
+-- Parse: Lp Role
+euronext_optiq_dropcopygateway_sbe_v6_63.lp_role.parse = TvbRange.uint
+
 -- Display: Lp Role
 euronext_optiq_dropcopygateway_sbe_v6_63.lp_role.labels = {
   [1] = "Lp Role: Liquidity Provideror Market Maker (1)",
@@ -4131,7 +4401,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.lp_role.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.lp_role.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.lp_role.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.lp_role.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.lp_role, range, value, display)
@@ -4144,6 +4414,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.lp_role_optional = {}
 
 -- Size: Lp Role Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.lp_role_optional.size = 1
+
+-- Parse: Lp Role Optional
+euronext_optiq_dropcopygateway_sbe_v6_63.lp_role_optional.parse = TvbRange.uint
 
 -- Display: Lp Role Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.lp_role_optional.display = function(value)
@@ -4167,7 +4440,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.lp_role_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.lp_role_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.lp_role_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.lp_role_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.lp_role_optional, range, value, display)
@@ -4180,6 +4453,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.margin_trading_flag = {}
 
 -- Size: Margin Trading Flag
 euronext_optiq_dropcopygateway_sbe_v6_63.margin_trading_flag.size = 1
+
+-- Parse: Margin Trading Flag
+euronext_optiq_dropcopygateway_sbe_v6_63.margin_trading_flag.parse = TvbRange.uint
 
 -- Display: Margin Trading Flag
 euronext_optiq_dropcopygateway_sbe_v6_63.margin_trading_flag.display = function(value)
@@ -4200,7 +4476,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.margin_trading_flag.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.margin_trading_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.margin_trading_flag.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.margin_trading_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.margin_trading_flag, range, value, display)
@@ -4213,6 +4489,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.market_phase_flag = {}
 
 -- Size: Market Phase Flag
 euronext_optiq_dropcopygateway_sbe_v6_63.market_phase_flag.size = 1
+
+-- Parse: Market Phase Flag
+euronext_optiq_dropcopygateway_sbe_v6_63.market_phase_flag.parse = TvbRange.uint
 
 -- Display: Market Phase Flag
 euronext_optiq_dropcopygateway_sbe_v6_63.market_phase_flag.display = function(value)
@@ -4236,7 +4515,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.market_phase_flag.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.market_phase_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.market_phase_flag.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.market_phase_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.market_phase_flag, range, value, display)
@@ -4249,6 +4528,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.message_price_notation = {}
 
 -- Size: Message Price Notation
 euronext_optiq_dropcopygateway_sbe_v6_63.message_price_notation.size = 1
+
+-- Parse: Message Price Notation
+euronext_optiq_dropcopygateway_sbe_v6_63.message_price_notation.parse = TvbRange.uint
 
 -- Display: Message Price Notation
 euronext_optiq_dropcopygateway_sbe_v6_63.message_price_notation.display = function(value)
@@ -4272,7 +4554,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.message_price_notation.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.message_price_notation.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.message_price_notation.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.message_price_notation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.message_price_notation, range, value, display)
@@ -4286,6 +4568,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.message_sending_time = {}
 -- Size: Message Sending Time
 euronext_optiq_dropcopygateway_sbe_v6_63.message_sending_time.size = 8
 
+-- Parse: Message Sending Time
+euronext_optiq_dropcopygateway_sbe_v6_63.message_sending_time.parse = TvbRange.le_uint64
+
 -- Display: Message Sending Time
 euronext_optiq_dropcopygateway_sbe_v6_63.message_sending_time.display = function(value)
   return "Message Sending Time: "..value
@@ -4295,7 +4580,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.message_sending_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.message_sending_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.message_sending_time.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.message_sending_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.message_sending_time, range, value, display)
@@ -4308,6 +4593,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.min_order_qty = {}
 
 -- Size: Min Order Qty
 euronext_optiq_dropcopygateway_sbe_v6_63.min_order_qty.size = 8
+
+-- Parse: Min Order Qty
+euronext_optiq_dropcopygateway_sbe_v6_63.min_order_qty.parse = TvbRange.le_uint64
 
 -- Display: Min Order Qty
 euronext_optiq_dropcopygateway_sbe_v6_63.min_order_qty.display = function(value)
@@ -4323,7 +4611,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.min_order_qty.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.min_order_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.min_order_qty.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.min_order_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.min_order_qty, range, value, display)
@@ -4336,6 +4624,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.minimum_number_of_l_ps = {}
 
 -- Size: Minimum Number Of L Ps
 euronext_optiq_dropcopygateway_sbe_v6_63.minimum_number_of_l_ps.size = 1
+
+-- Parse: Minimum Number Of L Ps
+euronext_optiq_dropcopygateway_sbe_v6_63.minimum_number_of_l_ps.parse = TvbRange.uint
 
 -- Display: Minimum Number Of L Ps
 euronext_optiq_dropcopygateway_sbe_v6_63.minimum_number_of_l_ps.display = function(value)
@@ -4351,7 +4642,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.minimum_number_of_l_ps.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.minimum_number_of_l_ps.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.minimum_number_of_l_ps.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.minimum_number_of_l_ps.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.minimum_number_of_l_ps, range, value, display)
@@ -4364,6 +4655,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.minimum_order_quantity = {}
 
 -- Size: Minimum Order Quantity
 euronext_optiq_dropcopygateway_sbe_v6_63.minimum_order_quantity.size = 8
+
+-- Parse: Minimum Order Quantity
+euronext_optiq_dropcopygateway_sbe_v6_63.minimum_order_quantity.parse = TvbRange.le_uint64
 
 -- Display: Minimum Order Quantity
 euronext_optiq_dropcopygateway_sbe_v6_63.minimum_order_quantity.display = function(value)
@@ -4379,7 +4673,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.minimum_order_quantity.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.minimum_order_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.minimum_order_quantity.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.minimum_order_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.minimum_order_quantity, range, value, display)
@@ -4393,6 +4687,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.msg_seq_num = {}
 -- Size: Msg Seq Num
 euronext_optiq_dropcopygateway_sbe_v6_63.msg_seq_num.size = 4
 
+-- Parse: Msg Seq Num
+euronext_optiq_dropcopygateway_sbe_v6_63.msg_seq_num.parse = TvbRange.le_uint
+
 -- Display: Msg Seq Num
 euronext_optiq_dropcopygateway_sbe_v6_63.msg_seq_num.display = function(value)
   return "Msg Seq Num: "..value
@@ -4402,7 +4699,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.msg_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.msg_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.msg_seq_num.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.msg_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.msg_seq_num, range, value, display)
@@ -4416,6 +4713,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.num_in_group = {}
 -- Size: Num In Group
 euronext_optiq_dropcopygateway_sbe_v6_63.num_in_group.size = 1
 
+-- Parse: Num In Group
+euronext_optiq_dropcopygateway_sbe_v6_63.num_in_group.parse = TvbRange.uint
+
 -- Display: Num In Group
 euronext_optiq_dropcopygateway_sbe_v6_63.num_in_group.display = function(value)
   return "Num In Group: "..value
@@ -4425,7 +4725,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.num_in_group.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.num_in_group.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.num_in_group.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.num_in_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.num_in_group, range, value, display)
@@ -4439,6 +4739,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.oe_partition_id = {}
 -- Size: Oe Partition Id
 euronext_optiq_dropcopygateway_sbe_v6_63.oe_partition_id.size = 2
 
+-- Parse: Oe Partition Id
+euronext_optiq_dropcopygateway_sbe_v6_63.oe_partition_id.parse = TvbRange.le_uint
+
 -- Display: Oe Partition Id
 euronext_optiq_dropcopygateway_sbe_v6_63.oe_partition_id.display = function(value)
   return "Oe Partition Id: "..value
@@ -4448,7 +4751,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.oe_partition_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.oe_partition_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.oe_partition_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.oe_partition_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.oe_partition_id, range, value, display)
@@ -4461,6 +4764,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.oe_partition_id_optional = {}
 
 -- Size: Oe Partition Id Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.oe_partition_id_optional.size = 2
+
+-- Parse: Oe Partition Id Optional
+euronext_optiq_dropcopygateway_sbe_v6_63.oe_partition_id_optional.parse = TvbRange.le_uint
 
 -- Display: Oe Partition Id Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.oe_partition_id_optional.display = function(value)
@@ -4476,7 +4782,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.oe_partition_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.oe_partition_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.oe_partition_id_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.oe_partition_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.oe_partition_id_optional, range, value, display)
@@ -4490,6 +4796,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.oe_session_id = {}
 -- Size: Oe Session Id
 euronext_optiq_dropcopygateway_sbe_v6_63.oe_session_id.size = 8
 
+-- Parse: Oe Session Id
+euronext_optiq_dropcopygateway_sbe_v6_63.oe_session_id.parse = TvbRange.le_uint64
+
 -- Display: Oe Session Id
 euronext_optiq_dropcopygateway_sbe_v6_63.oe_session_id.display = function(value)
   return "Oe Session Id: "..value
@@ -4499,7 +4808,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.oe_session_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.oe_session_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.oe_session_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.oe_session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.oe_session_id, range, value, display)
@@ -4512,6 +4821,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.oe_session_id_optional = {}
 
 -- Size: Oe Session Id Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.oe_session_id_optional.size = 8
+
+-- Parse: Oe Session Id Optional
+euronext_optiq_dropcopygateway_sbe_v6_63.oe_session_id_optional.parse = TvbRange.le_uint64
 
 -- Display: Oe Session Id Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.oe_session_id_optional.display = function(value)
@@ -4527,7 +4839,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.oe_session_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.oe_session_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.oe_session_id_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.oe_session_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.oe_session_id_optional, range, value, display)
@@ -4541,11 +4853,14 @@ euronext_optiq_dropcopygateway_sbe_v6_63.oegin_from_member = {}
 -- Size: Oegin From Member
 euronext_optiq_dropcopygateway_sbe_v6_63.oegin_from_member.size = 8
 
+-- Parse: Oegin From Member
+euronext_optiq_dropcopygateway_sbe_v6_63.oegin_from_member.parse = TvbRange.le_uint64
+
 -- Dissect: Oegin From Member
 euronext_optiq_dropcopygateway_sbe_v6_63.oegin_from_member.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.oegin_from_member.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.oegin_from_member.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.oegin_from_member
@@ -4564,11 +4879,14 @@ euronext_optiq_dropcopygateway_sbe_v6_63.oegin_from_member_optional = {}
 -- Size: Oegin From Member Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.oegin_from_member_optional.size = 8
 
+-- Parse: Oegin From Member Optional
+euronext_optiq_dropcopygateway_sbe_v6_63.oegin_from_member_optional.parse = TvbRange.le_uint64
+
 -- Dissect: Oegin From Member Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.oegin_from_member_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.oegin_from_member_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.oegin_from_member_optional.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.oegin_from_member_optional
@@ -4594,11 +4912,14 @@ euronext_optiq_dropcopygateway_sbe_v6_63.oegout_time_to_me = {}
 -- Size: Oegout Time To Me
 euronext_optiq_dropcopygateway_sbe_v6_63.oegout_time_to_me.size = 8
 
+-- Parse: Oegout Time To Me
+euronext_optiq_dropcopygateway_sbe_v6_63.oegout_time_to_me.parse = TvbRange.le_uint64
+
 -- Dissect: Oegout Time To Me
 euronext_optiq_dropcopygateway_sbe_v6_63.oegout_time_to_me.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.oegout_time_to_me.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.oegout_time_to_me.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.oegout_time_to_me
@@ -4617,11 +4938,14 @@ euronext_optiq_dropcopygateway_sbe_v6_63.oegout_time_to_me_optional = {}
 -- Size: Oegout Time To Me Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.oegout_time_to_me_optional.size = 8
 
+-- Parse: Oegout Time To Me Optional
+euronext_optiq_dropcopygateway_sbe_v6_63.oegout_time_to_me_optional.parse = TvbRange.le_uint64
+
 -- Dissect: Oegout Time To Me Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.oegout_time_to_me_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.oegout_time_to_me_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.oegout_time_to_me_optional.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.oegout_time_to_me_optional
@@ -4647,6 +4971,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.offer_error_code = {}
 -- Size: Offer Error Code
 euronext_optiq_dropcopygateway_sbe_v6_63.offer_error_code.size = 2
 
+-- Parse: Offer Error Code
+euronext_optiq_dropcopygateway_sbe_v6_63.offer_error_code.parse = TvbRange.le_uint
+
 -- Display: Offer Error Code
 euronext_optiq_dropcopygateway_sbe_v6_63.offer_error_code.display = function(value)
   -- Check if field has value
@@ -4661,7 +4988,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.offer_error_code.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.offer_error_code.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.offer_error_code.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.offer_error_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.offer_error_code, range, value, display)
@@ -4674,6 +5001,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.offer_leaves_quantity = {}
 
 -- Size: Offer Leaves Quantity
 euronext_optiq_dropcopygateway_sbe_v6_63.offer_leaves_quantity.size = 8
+
+-- Parse: Offer Leaves Quantity
+euronext_optiq_dropcopygateway_sbe_v6_63.offer_leaves_quantity.parse = TvbRange.le_uint64
 
 -- Display: Offer Leaves Quantity
 euronext_optiq_dropcopygateway_sbe_v6_63.offer_leaves_quantity.display = function(value)
@@ -4689,7 +5019,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.offer_leaves_quantity.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.offer_leaves_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.offer_leaves_quantity.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.offer_leaves_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.offer_leaves_quantity, range, value, display)
@@ -4702,6 +5032,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.offer_oe_session_id = {}
 
 -- Size: Offer Oe Session Id
 euronext_optiq_dropcopygateway_sbe_v6_63.offer_oe_session_id.size = 8
+
+-- Parse: Offer Oe Session Id
+euronext_optiq_dropcopygateway_sbe_v6_63.offer_oe_session_id.parse = TvbRange.le_uint64
 
 -- Display: Offer Oe Session Id
 euronext_optiq_dropcopygateway_sbe_v6_63.offer_oe_session_id.display = function(value)
@@ -4717,7 +5050,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.offer_oe_session_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.offer_oe_session_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.offer_oe_session_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.offer_oe_session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.offer_oe_session_id, range, value, display)
@@ -4730,6 +5063,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.offer_order_id = {}
 
 -- Size: Offer Order Id
 euronext_optiq_dropcopygateway_sbe_v6_63.offer_order_id.size = 8
+
+-- Parse: Offer Order Id
+euronext_optiq_dropcopygateway_sbe_v6_63.offer_order_id.parse = TvbRange.le_uint64
 
 -- Display: Offer Order Id
 euronext_optiq_dropcopygateway_sbe_v6_63.offer_order_id.display = function(value)
@@ -4745,7 +5081,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.offer_order_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.offer_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.offer_order_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.offer_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.offer_order_id, range, value, display)
@@ -4758,6 +5094,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.offer_previous_px = {}
 
 -- Size: Offer Previous Px
 euronext_optiq_dropcopygateway_sbe_v6_63.offer_previous_px.size = 8
+
+-- Parse: Offer Previous Px
+euronext_optiq_dropcopygateway_sbe_v6_63.offer_previous_px.parse = TvbRange.le_int64
 
 -- Display: Offer Previous Px
 euronext_optiq_dropcopygateway_sbe_v6_63.offer_previous_px.display = function(value)
@@ -4773,7 +5112,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.offer_previous_px.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.offer_previous_px.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.offer_previous_px.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.offer_previous_px.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.offer_previous_px, range, value, display)
@@ -4786,6 +5125,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.offer_previous_size = {}
 
 -- Size: Offer Previous Size
 euronext_optiq_dropcopygateway_sbe_v6_63.offer_previous_size.size = 8
+
+-- Parse: Offer Previous Size
+euronext_optiq_dropcopygateway_sbe_v6_63.offer_previous_size.parse = TvbRange.le_uint64
 
 -- Display: Offer Previous Size
 euronext_optiq_dropcopygateway_sbe_v6_63.offer_previous_size.display = function(value)
@@ -4801,7 +5143,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.offer_previous_size.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.offer_previous_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.offer_previous_size.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.offer_previous_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.offer_previous_size, range, value, display)
@@ -4814,6 +5156,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.offer_px = {}
 
 -- Size: Offer Px
 euronext_optiq_dropcopygateway_sbe_v6_63.offer_px.size = 8
+
+-- Parse: Offer Px
+euronext_optiq_dropcopygateway_sbe_v6_63.offer_px.parse = TvbRange.le_int64
 
 -- Display: Offer Px
 euronext_optiq_dropcopygateway_sbe_v6_63.offer_px.display = function(value)
@@ -4829,7 +5174,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.offer_px.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.offer_px.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.offer_px.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.offer_px.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.offer_px, range, value, display)
@@ -4842,6 +5187,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.offer_quote_priority = {}
 
 -- Size: Offer Quote Priority
 euronext_optiq_dropcopygateway_sbe_v6_63.offer_quote_priority.size = 8
+
+-- Parse: Offer Quote Priority
+euronext_optiq_dropcopygateway_sbe_v6_63.offer_quote_priority.parse = TvbRange.le_uint64
 
 -- Display: Offer Quote Priority
 euronext_optiq_dropcopygateway_sbe_v6_63.offer_quote_priority.display = function(value)
@@ -4857,7 +5205,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.offer_quote_priority.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.offer_quote_priority.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.offer_quote_priority.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.offer_quote_priority.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.offer_quote_priority, range, value, display)
@@ -4870,6 +5218,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.offer_size = {}
 
 -- Size: Offer Size
 euronext_optiq_dropcopygateway_sbe_v6_63.offer_size.size = 8
+
+-- Parse: Offer Size
+euronext_optiq_dropcopygateway_sbe_v6_63.offer_size.parse = TvbRange.le_uint64
 
 -- Display: Offer Size
 euronext_optiq_dropcopygateway_sbe_v6_63.offer_size.display = function(value)
@@ -4885,7 +5236,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.offer_size.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.offer_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.offer_size.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.offer_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.offer_size, range, value, display)
@@ -4898,6 +5249,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.operation_type = {}
 
 -- Size: Operation Type
 euronext_optiq_dropcopygateway_sbe_v6_63.operation_type.size = 1
+
+-- Parse: Operation Type
+euronext_optiq_dropcopygateway_sbe_v6_63.operation_type.parse = TvbRange.uint
 
 -- Display: Operation Type
 euronext_optiq_dropcopygateway_sbe_v6_63.operation_type.labels = {
@@ -4916,7 +5270,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.operation_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.operation_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.operation_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.operation_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.operation_type, range, value, display)
@@ -4929,6 +5283,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.order_entry_qualifier = {}
 
 -- Size: Order Entry Qualifier
 euronext_optiq_dropcopygateway_sbe_v6_63.order_entry_qualifier.size = 1
+
+-- Parse: Order Entry Qualifier
+euronext_optiq_dropcopygateway_sbe_v6_63.order_entry_qualifier.parse = TvbRange.uint
 
 -- Display: Order Entry Qualifier
 euronext_optiq_dropcopygateway_sbe_v6_63.order_entry_qualifier.display = function(value)
@@ -4955,7 +5312,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.order_entry_qualifier.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.order_entry_qualifier.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.order_entry_qualifier.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.order_entry_qualifier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.order_entry_qualifier, range, value, display)
@@ -4968,6 +5325,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.order_event_type = {}
 
 -- Size: Order Event Type
 euronext_optiq_dropcopygateway_sbe_v6_63.order_event_type.size = 1
+
+-- Parse: Order Event Type
+euronext_optiq_dropcopygateway_sbe_v6_63.order_event_type.parse = TvbRange.uint
 
 -- Display: Order Event Type
 euronext_optiq_dropcopygateway_sbe_v6_63.order_event_type.labels = {
@@ -5003,7 +5363,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.order_event_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.order_event_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.order_event_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.order_event_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.order_event_type, range, value, display)
@@ -5016,6 +5376,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.order_expiration_date = {}
 
 -- Size: Order Expiration Date
 euronext_optiq_dropcopygateway_sbe_v6_63.order_expiration_date.size = 2
+
+-- Parse: Order Expiration Date
+euronext_optiq_dropcopygateway_sbe_v6_63.order_expiration_date.parse = TvbRange.le_uint
 
 -- Display: Order Expiration Date
 euronext_optiq_dropcopygateway_sbe_v6_63.order_expiration_date.display = function(value)
@@ -5031,7 +5394,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.order_expiration_date.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.order_expiration_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.order_expiration_date.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.order_expiration_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.order_expiration_date, range, value, display)
@@ -5044,6 +5407,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.order_expiration_time = {}
 
 -- Size: Order Expiration Time
 euronext_optiq_dropcopygateway_sbe_v6_63.order_expiration_time.size = 4
+
+-- Parse: Order Expiration Time
+euronext_optiq_dropcopygateway_sbe_v6_63.order_expiration_time.parse = TvbRange.le_uint
 
 -- Display: Order Expiration Time
 euronext_optiq_dropcopygateway_sbe_v6_63.order_expiration_time.display = function(value)
@@ -5059,7 +5425,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.order_expiration_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.order_expiration_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.order_expiration_time.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.order_expiration_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.order_expiration_time, range, value, display)
@@ -5073,6 +5439,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.order_id = {}
 -- Size: Order Id
 euronext_optiq_dropcopygateway_sbe_v6_63.order_id.size = 8
 
+-- Parse: Order Id
+euronext_optiq_dropcopygateway_sbe_v6_63.order_id.parse = TvbRange.le_uint64
+
 -- Display: Order Id
 euronext_optiq_dropcopygateway_sbe_v6_63.order_id.display = function(value)
   return "Order Id: "..value
@@ -5082,7 +5451,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.order_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.order_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.order_id, range, value, display)
@@ -5095,6 +5464,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.order_priority = {}
 
 -- Size: Order Priority
 euronext_optiq_dropcopygateway_sbe_v6_63.order_priority.size = 8
+
+-- Parse: Order Priority
+euronext_optiq_dropcopygateway_sbe_v6_63.order_priority.parse = TvbRange.le_uint64
 
 -- Display: Order Priority
 euronext_optiq_dropcopygateway_sbe_v6_63.order_priority.display = function(value)
@@ -5110,7 +5482,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.order_priority.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.order_priority.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.order_priority.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.order_priority.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.order_priority, range, value, display)
@@ -5123,6 +5495,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.order_px = {}
 
 -- Size: Order Px
 euronext_optiq_dropcopygateway_sbe_v6_63.order_px.size = 8
+
+-- Parse: Order Px
+euronext_optiq_dropcopygateway_sbe_v6_63.order_px.parse = TvbRange.le_int64
 
 -- Display: Order Px
 euronext_optiq_dropcopygateway_sbe_v6_63.order_px.display = function(value)
@@ -5138,7 +5513,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.order_px.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.order_px.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.order_px.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.order_px.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.order_px, range, value, display)
@@ -5152,6 +5527,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.order_qty = {}
 -- Size: Order Qty
 euronext_optiq_dropcopygateway_sbe_v6_63.order_qty.size = 8
 
+-- Parse: Order Qty
+euronext_optiq_dropcopygateway_sbe_v6_63.order_qty.parse = TvbRange.le_uint64
+
 -- Display: Order Qty
 euronext_optiq_dropcopygateway_sbe_v6_63.order_qty.display = function(value)
   return "Order Qty: "..value
@@ -5161,7 +5539,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.order_qty.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.order_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.order_qty.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.order_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.order_qty, range, value, display)
@@ -5174,6 +5552,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.order_side = {}
 
 -- Size: Order Side
 euronext_optiq_dropcopygateway_sbe_v6_63.order_side.size = 1
+
+-- Parse: Order Side
+euronext_optiq_dropcopygateway_sbe_v6_63.order_side.parse = TvbRange.uint
 
 -- Display: Order Side
 euronext_optiq_dropcopygateway_sbe_v6_63.order_side.labels = {
@@ -5190,7 +5571,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.order_side.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.order_side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.order_side.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.order_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.order_side, range, value, display)
@@ -5203,6 +5584,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.order_side_optional = {}
 
 -- Size: Order Side Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.order_side_optional.size = 1
+
+-- Parse: Order Side Optional
+euronext_optiq_dropcopygateway_sbe_v6_63.order_side_optional.parse = TvbRange.uint
 
 -- Display: Order Side Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.order_side_optional.display = function(value)
@@ -5226,7 +5610,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.order_side_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.order_side_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.order_side_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.order_side_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.order_side_optional, range, value, display)
@@ -5239,6 +5623,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.order_sweep_reason = {}
 
 -- Size: Order Sweep Reason
 euronext_optiq_dropcopygateway_sbe_v6_63.order_sweep_reason.size = 1
+
+-- Parse: Order Sweep Reason
+euronext_optiq_dropcopygateway_sbe_v6_63.order_sweep_reason.parse = TvbRange.uint
 
 -- Display: Order Sweep Reason
 euronext_optiq_dropcopygateway_sbe_v6_63.order_sweep_reason.display = function(value)
@@ -5262,7 +5649,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.order_sweep_reason.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.order_sweep_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.order_sweep_reason.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.order_sweep_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.order_sweep_reason, range, value, display)
@@ -5275,6 +5662,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.order_tolerable_price = {}
 
 -- Size: Order Tolerable Price
 euronext_optiq_dropcopygateway_sbe_v6_63.order_tolerable_price.size = 8
+
+-- Parse: Order Tolerable Price
+euronext_optiq_dropcopygateway_sbe_v6_63.order_tolerable_price.parse = TvbRange.le_int64
 
 -- Display: Order Tolerable Price
 euronext_optiq_dropcopygateway_sbe_v6_63.order_tolerable_price.display = function(value)
@@ -5290,7 +5680,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.order_tolerable_price.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.order_tolerable_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.order_tolerable_price.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.order_tolerable_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.order_tolerable_price, range, value, display)
@@ -5303,6 +5693,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.order_type = {}
 
 -- Size: Order Type
 euronext_optiq_dropcopygateway_sbe_v6_63.order_type.size = 1
+
+-- Parse: Order Type
+euronext_optiq_dropcopygateway_sbe_v6_63.order_type.parse = TvbRange.uint
 
 -- Display: Order Type
 euronext_optiq_dropcopygateway_sbe_v6_63.order_type.labels = {
@@ -5329,7 +5722,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.order_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.order_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.order_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.order_type, range, value, display)
@@ -5343,6 +5736,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.orig_client_order_id = {}
 -- Size: Orig Client Order Id
 euronext_optiq_dropcopygateway_sbe_v6_63.orig_client_order_id.size = 8
 
+-- Parse: Orig Client Order Id
+euronext_optiq_dropcopygateway_sbe_v6_63.orig_client_order_id.parse = TvbRange.le_int64
+
 -- Display: Orig Client Order Id
 euronext_optiq_dropcopygateway_sbe_v6_63.orig_client_order_id.display = function(value)
   return "Orig Client Order Id: "..value
@@ -5352,7 +5748,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.orig_client_order_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.orig_client_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.orig_client_order_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.orig_client_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.orig_client_order_id, range, value, display)
@@ -5365,6 +5761,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.original_client_id_short_code = {}
 
 -- Size: Original Client Id Short Code
 euronext_optiq_dropcopygateway_sbe_v6_63.original_client_id_short_code.size = 4
+
+-- Parse: Original Client Id Short Code
+euronext_optiq_dropcopygateway_sbe_v6_63.original_client_id_short_code.parse = TvbRange.le_int
 
 -- Display: Original Client Id Short Code
 euronext_optiq_dropcopygateway_sbe_v6_63.original_client_id_short_code.display = function(value)
@@ -5380,7 +5779,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.original_client_id_short_code.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.original_client_id_short_code.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.original_client_id_short_code.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.original_client_id_short_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.original_client_id_short_code, range, value, display)
@@ -5393,6 +5792,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.original_exec_w_firm_short_code = {}
 
 -- Size: Original Exec W Firm Short Code
 euronext_optiq_dropcopygateway_sbe_v6_63.original_exec_w_firm_short_code.size = 4
+
+-- Parse: Original Exec W Firm Short Code
+euronext_optiq_dropcopygateway_sbe_v6_63.original_exec_w_firm_short_code.parse = TvbRange.le_int
 
 -- Display: Original Exec W Firm Short Code
 euronext_optiq_dropcopygateway_sbe_v6_63.original_exec_w_firm_short_code.display = function(value)
@@ -5408,7 +5810,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.original_exec_w_firm_short_code.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.original_exec_w_firm_short_code.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.original_exec_w_firm_short_code.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.original_exec_w_firm_short_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.original_exec_w_firm_short_code, range, value, display)
@@ -5421,6 +5823,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.original_invest_decis_w_firm_short_code
 
 -- Size: Original Invest Decis W Firm Short Code
 euronext_optiq_dropcopygateway_sbe_v6_63.original_invest_decis_w_firm_short_code.size = 4
+
+-- Parse: Original Invest Decis W Firm Short Code
+euronext_optiq_dropcopygateway_sbe_v6_63.original_invest_decis_w_firm_short_code.parse = TvbRange.le_int
 
 -- Display: Original Invest Decis W Firm Short Code
 euronext_optiq_dropcopygateway_sbe_v6_63.original_invest_decis_w_firm_short_code.display = function(value)
@@ -5436,7 +5841,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.original_invest_decis_w_firm_short_code.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.original_invest_decis_w_firm_short_code.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.original_invest_decis_w_firm_short_code.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.original_invest_decis_w_firm_short_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.original_invest_decis_w_firm_short_code, range, value, display)
@@ -5494,6 +5899,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.original_non_exec_broker_short_code = {
 -- Size: Original Non Exec Broker Short Code
 euronext_optiq_dropcopygateway_sbe_v6_63.original_non_exec_broker_short_code.size = 4
 
+-- Parse: Original Non Exec Broker Short Code
+euronext_optiq_dropcopygateway_sbe_v6_63.original_non_exec_broker_short_code.parse = TvbRange.le_int
+
 -- Display: Original Non Exec Broker Short Code
 euronext_optiq_dropcopygateway_sbe_v6_63.original_non_exec_broker_short_code.display = function(value)
   -- Check if field has value
@@ -5508,7 +5916,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.original_non_exec_broker_short_code.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.original_non_exec_broker_short_code.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.original_non_exec_broker_short_code.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.original_non_exec_broker_short_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.original_non_exec_broker_short_code, range, value, display)
@@ -5521,6 +5929,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.original_short_code_type = {}
 
 -- Size: Original Short Code Type
 euronext_optiq_dropcopygateway_sbe_v6_63.original_short_code_type.size = 1
+
+-- Parse: Original Short Code Type
+euronext_optiq_dropcopygateway_sbe_v6_63.original_short_code_type.parse = TvbRange.uint
 
 -- Display: Original Short Code Type
 euronext_optiq_dropcopygateway_sbe_v6_63.original_short_code_type.display = function(value)
@@ -5547,7 +5958,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.original_short_code_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.original_short_code_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.original_short_code_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.original_short_code_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.original_short_code_type, range, value, display)
@@ -5560,6 +5971,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.parent_exec_id = {}
 
 -- Size: Parent Exec Id
 euronext_optiq_dropcopygateway_sbe_v6_63.parent_exec_id.size = 4
+
+-- Parse: Parent Exec Id
+euronext_optiq_dropcopygateway_sbe_v6_63.parent_exec_id.parse = TvbRange.le_uint
 
 -- Display: Parent Exec Id
 euronext_optiq_dropcopygateway_sbe_v6_63.parent_exec_id.display = function(value)
@@ -5575,7 +5989,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.parent_exec_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.parent_exec_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.parent_exec_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.parent_exec_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.parent_exec_id, range, value, display)
@@ -5588,6 +6002,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.parent_symbol_index = {}
 
 -- Size: Parent Symbol Index
 euronext_optiq_dropcopygateway_sbe_v6_63.parent_symbol_index.size = 4
+
+-- Parse: Parent Symbol Index
+euronext_optiq_dropcopygateway_sbe_v6_63.parent_symbol_index.parse = TvbRange.le_uint
 
 -- Display: Parent Symbol Index
 euronext_optiq_dropcopygateway_sbe_v6_63.parent_symbol_index.display = function(value)
@@ -5603,7 +6020,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.parent_symbol_index.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.parent_symbol_index.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.parent_symbol_index.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.parent_symbol_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.parent_symbol_index, range, value, display)
@@ -5661,6 +6078,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.peg_offset = {}
 -- Size: Peg Offset
 euronext_optiq_dropcopygateway_sbe_v6_63.peg_offset.size = 1
 
+-- Parse: Peg Offset
+euronext_optiq_dropcopygateway_sbe_v6_63.peg_offset.parse = TvbRange.int
+
 -- Display: Peg Offset
 euronext_optiq_dropcopygateway_sbe_v6_63.peg_offset.display = function(value)
   -- Check if field has value
@@ -5675,7 +6095,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.peg_offset.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.peg_offset.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.peg_offset.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.peg_offset.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.peg_offset, range, value, display)
@@ -5688,6 +6108,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.phase_id = {}
 
 -- Size: Phase Id
 euronext_optiq_dropcopygateway_sbe_v6_63.phase_id.size = 1
+
+-- Parse: Phase Id
+euronext_optiq_dropcopygateway_sbe_v6_63.phase_id.parse = TvbRange.uint
 
 -- Display: Phase Id
 euronext_optiq_dropcopygateway_sbe_v6_63.phase_id.labels = {
@@ -5707,7 +6130,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.phase_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.phase_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.phase_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.phase_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.phase_id, range, value, display)
@@ -5720,6 +6143,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.phase_time = {}
 
 -- Size: Phase Time
 euronext_optiq_dropcopygateway_sbe_v6_63.phase_time.size = 8
+
+-- Parse: Phase Time
+euronext_optiq_dropcopygateway_sbe_v6_63.phase_time.parse = TvbRange.le_uint64
 
 -- Display: Phase Time
 euronext_optiq_dropcopygateway_sbe_v6_63.phase_time.display = function(value)
@@ -5740,7 +6166,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.phase_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.phase_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.phase_time.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.phase_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.phase_time, range, value, display)
@@ -5754,6 +6180,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.price = {}
 -- Size: Price
 euronext_optiq_dropcopygateway_sbe_v6_63.price.size = 8
 
+-- Parse: Price
+euronext_optiq_dropcopygateway_sbe_v6_63.price.parse = TvbRange.le_int64
+
 -- Display: Price
 euronext_optiq_dropcopygateway_sbe_v6_63.price.display = function(value)
   return "Price: "..value
@@ -5763,7 +6192,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.price.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.price.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.price, range, value, display)
@@ -5776,6 +6205,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.price_limit_style = {}
 
 -- Size: Price Limit Style
 euronext_optiq_dropcopygateway_sbe_v6_63.price_limit_style.size = 1
+
+-- Parse: Price Limit Style
+euronext_optiq_dropcopygateway_sbe_v6_63.price_limit_style.parse = TvbRange.uint
 
 -- Display: Price Limit Style
 euronext_optiq_dropcopygateway_sbe_v6_63.price_limit_style.display = function(value)
@@ -5802,7 +6234,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.price_limit_style.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.price_limit_style.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.price_limit_style.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.price_limit_style.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.price_limit_style, range, value, display)
@@ -5815,6 +6247,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.price_limits = {}
 
 -- Size: Price Limits
 euronext_optiq_dropcopygateway_sbe_v6_63.price_limits.size = 1
+
+-- Parse: Price Limits
+euronext_optiq_dropcopygateway_sbe_v6_63.price_limits.parse = TvbRange.uint
 
 -- Display: Price Limits
 euronext_optiq_dropcopygateway_sbe_v6_63.price_limits.display = function(value)
@@ -5841,7 +6276,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.price_limits.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.price_limits.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.price_limits.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.price_limits.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.price_limits, range, value, display)
@@ -5854,6 +6289,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.price_optional = {}
 
 -- Size: Price Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.price_optional.size = 8
+
+-- Parse: Price Optional
+euronext_optiq_dropcopygateway_sbe_v6_63.price_optional.parse = TvbRange.le_int64
 
 -- Display: Price Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.price_optional.display = function(value)
@@ -5869,7 +6307,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.price_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.price_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.price_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.price_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.price_optional, range, value, display)
@@ -5882,6 +6320,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.price_type = {}
 
 -- Size: Price Type
 euronext_optiq_dropcopygateway_sbe_v6_63.price_type.size = 1
+
+-- Parse: Price Type
+euronext_optiq_dropcopygateway_sbe_v6_63.price_type.parse = TvbRange.uint
 
 -- Display: Price Type
 euronext_optiq_dropcopygateway_sbe_v6_63.price_type.labels = {
@@ -5926,7 +6367,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.price_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.price_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.price_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.price_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.price_type, range, value, display)
@@ -5984,11 +6425,14 @@ euronext_optiq_dropcopygateway_sbe_v6_63.produce_time = {}
 -- Size: Produce Time
 euronext_optiq_dropcopygateway_sbe_v6_63.produce_time.size = 8
 
+-- Parse: Produce Time
+euronext_optiq_dropcopygateway_sbe_v6_63.produce_time.parse = TvbRange.le_uint64
+
 -- Dissect: Produce Time
 euronext_optiq_dropcopygateway_sbe_v6_63.produce_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.produce_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.produce_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.produce_time
@@ -6007,6 +6451,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.publication_time = {}
 -- Size: Publication Time
 euronext_optiq_dropcopygateway_sbe_v6_63.publication_time.size = 8
 
+-- Parse: Publication Time
+euronext_optiq_dropcopygateway_sbe_v6_63.publication_time.parse = TvbRange.le_uint64
+
 -- Display: Publication Time
 euronext_optiq_dropcopygateway_sbe_v6_63.publication_time.display = function(value)
   -- Check if field has value
@@ -6021,7 +6468,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.publication_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.publication_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.publication_time.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.publication_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.publication_time, range, value, display)
@@ -6035,6 +6482,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.quantity = {}
 -- Size: Quantity
 euronext_optiq_dropcopygateway_sbe_v6_63.quantity.size = 8
 
+-- Parse: Quantity
+euronext_optiq_dropcopygateway_sbe_v6_63.quantity.parse = TvbRange.le_uint64
+
 -- Display: Quantity
 euronext_optiq_dropcopygateway_sbe_v6_63.quantity.display = function(value)
   return "Quantity: "..value
@@ -6044,7 +6494,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.quantity.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.quantity.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.quantity, range, value, display)
@@ -6057,6 +6507,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.quantity_optional = {}
 
 -- Size: Quantity Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.quantity_optional.size = 8
+
+-- Parse: Quantity Optional
+euronext_optiq_dropcopygateway_sbe_v6_63.quantity_optional.parse = TvbRange.le_uint64
 
 -- Display: Quantity Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.quantity_optional.display = function(value)
@@ -6072,7 +6525,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.quantity_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.quantity_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.quantity_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.quantity_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.quantity_optional, range, value, display)
@@ -6086,6 +6539,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.quote_indicator = {}
 -- Size: Quote Indicator
 euronext_optiq_dropcopygateway_sbe_v6_63.quote_indicator.size = 1
 
+-- Parse: Quote Indicator
+euronext_optiq_dropcopygateway_sbe_v6_63.quote_indicator.parse = TvbRange.uint
+
 -- Display: Quote Indicator
 euronext_optiq_dropcopygateway_sbe_v6_63.quote_indicator.display = function(value)
   return "Quote Indicator: "..value
@@ -6095,7 +6551,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.quote_indicator.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.quote_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.quote_indicator.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.quote_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.quote_indicator, range, value, display)
@@ -6108,6 +6564,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.quote_spread_multiplier = {}
 
 -- Size: Quote Spread Multiplier
 euronext_optiq_dropcopygateway_sbe_v6_63.quote_spread_multiplier.size = 1
+
+-- Parse: Quote Spread Multiplier
+euronext_optiq_dropcopygateway_sbe_v6_63.quote_spread_multiplier.parse = TvbRange.uint
 
 -- Display: Quote Spread Multiplier
 euronext_optiq_dropcopygateway_sbe_v6_63.quote_spread_multiplier.display = function(value)
@@ -6131,7 +6590,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.quote_spread_multiplier.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.quote_spread_multiplier.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.quote_spread_multiplier.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.quote_spread_multiplier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.quote_spread_multiplier, range, value, display)
@@ -6144,6 +6603,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.rejected_message = {}
 
 -- Size: Rejected Message
 euronext_optiq_dropcopygateway_sbe_v6_63.rejected_message.size = 1
+
+-- Parse: Rejected Message
+euronext_optiq_dropcopygateway_sbe_v6_63.rejected_message.parse = TvbRange.uint
 
 -- Display: Rejected Message
 euronext_optiq_dropcopygateway_sbe_v6_63.rejected_message.display = function(value)
@@ -6159,7 +6621,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.rejected_message.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.rejected_message.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.rejected_message.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.rejected_message.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.rejected_message, range, value, display)
@@ -6173,6 +6635,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.rejected_message_id = {}
 -- Size: Rejected Message Id
 euronext_optiq_dropcopygateway_sbe_v6_63.rejected_message_id.size = 2
 
+-- Parse: Rejected Message Id
+euronext_optiq_dropcopygateway_sbe_v6_63.rejected_message_id.parse = TvbRange.le_uint
+
 -- Display: Rejected Message Id
 euronext_optiq_dropcopygateway_sbe_v6_63.rejected_message_id.display = function(value)
   return "Rejected Message Id: "..value
@@ -6182,7 +6647,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.rejected_message_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.rejected_message_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.rejected_message_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.rejected_message_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.rejected_message_id, range, value, display)
@@ -6196,6 +6661,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.rfe_answer = {}
 -- Size: Rfe Answer
 euronext_optiq_dropcopygateway_sbe_v6_63.rfe_answer.size = 1
 
+-- Parse: Rfe Answer
+euronext_optiq_dropcopygateway_sbe_v6_63.rfe_answer.parse = TvbRange.uint
+
 -- Display: Rfe Answer
 euronext_optiq_dropcopygateway_sbe_v6_63.rfe_answer.display = function(value)
   return "Rfe Answer: "..value
@@ -6205,7 +6673,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.rfe_answer.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.rfe_answer.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.rfe_answer.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.rfe_answer.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.rfe_answer, range, value, display)
@@ -6218,6 +6686,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.rfe_answer_optional = {}
 
 -- Size: Rfe Answer Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.rfe_answer_optional.size = 1
+
+-- Parse: Rfe Answer Optional
+euronext_optiq_dropcopygateway_sbe_v6_63.rfe_answer_optional.parse = TvbRange.uint
 
 -- Display: Rfe Answer Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.rfe_answer_optional.display = function(value)
@@ -6233,7 +6704,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.rfe_answer_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.rfe_answer_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.rfe_answer_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.rfe_answer_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.rfe_answer_optional, range, value, display)
@@ -6246,6 +6717,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.rfq_status = {}
 
 -- Size: Rfq Status
 euronext_optiq_dropcopygateway_sbe_v6_63.rfq_status.size = 1
+
+-- Parse: Rfq Status
+euronext_optiq_dropcopygateway_sbe_v6_63.rfq_status.parse = TvbRange.uint
 
 -- Display: Rfq Status
 euronext_optiq_dropcopygateway_sbe_v6_63.rfq_status.labels = {
@@ -6264,7 +6738,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.rfq_status.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.rfq_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.rfq_status.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.rfq_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.rfq_status, range, value, display)
@@ -6277,6 +6751,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.rfq_type = {}
 
 -- Size: Rfq Type
 euronext_optiq_dropcopygateway_sbe_v6_63.rfq_type.size = 1
+
+-- Parse: Rfq Type
+euronext_optiq_dropcopygateway_sbe_v6_63.rfq_type.parse = TvbRange.uint
 
 -- Display: Rfq Type
 euronext_optiq_dropcopygateway_sbe_v6_63.rfq_type.display = function(value)
@@ -6297,7 +6774,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.rfq_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.rfq_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.rfq_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.rfq_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.rfq_type, range, value, display)
@@ -6310,6 +6787,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.scheduled_event = {}
 
 -- Size: Scheduled Event
 euronext_optiq_dropcopygateway_sbe_v6_63.scheduled_event.size = 1
+
+-- Parse: Scheduled Event
+euronext_optiq_dropcopygateway_sbe_v6_63.scheduled_event.parse = TvbRange.uint
 
 -- Display: Scheduled Event
 euronext_optiq_dropcopygateway_sbe_v6_63.scheduled_event.display = function(value)
@@ -6384,7 +6864,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.scheduled_event.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.scheduled_event.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.scheduled_event.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.scheduled_event.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.scheduled_event, range, value, display)
@@ -6398,11 +6878,14 @@ euronext_optiq_dropcopygateway_sbe_v6_63.scheduled_event_time = {}
 -- Size: Scheduled Event Time
 euronext_optiq_dropcopygateway_sbe_v6_63.scheduled_event_time.size = 8
 
+-- Parse: Scheduled Event Time
+euronext_optiq_dropcopygateway_sbe_v6_63.scheduled_event_time.parse = TvbRange.le_uint64
+
 -- Dissect: Scheduled Event Time
 euronext_optiq_dropcopygateway_sbe_v6_63.scheduled_event_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.scheduled_event_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.scheduled_event_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.scheduled_event_time
@@ -6428,6 +6911,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.schema_id = {}
 -- Size: Schema Id
 euronext_optiq_dropcopygateway_sbe_v6_63.schema_id.size = 2
 
+-- Parse: Schema Id
+euronext_optiq_dropcopygateway_sbe_v6_63.schema_id.parse = TvbRange.le_uint
+
 -- Display: Schema Id
 euronext_optiq_dropcopygateway_sbe_v6_63.schema_id.display = function(value)
   if value == 0 then
@@ -6441,7 +6927,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.schema_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.schema_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.schema_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.schema_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.schema_id, range, value, display)
@@ -6454,6 +6940,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.sell_revision_flag = {}
 
 -- Size: Sell Revision Flag
 euronext_optiq_dropcopygateway_sbe_v6_63.sell_revision_flag.size = 1
+
+-- Parse: Sell Revision Flag
+euronext_optiq_dropcopygateway_sbe_v6_63.sell_revision_flag.parse = TvbRange.uint
 
 -- Display: Sell Revision Flag
 euronext_optiq_dropcopygateway_sbe_v6_63.sell_revision_flag.display = function(value)
@@ -6477,7 +6966,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.sell_revision_flag.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.sell_revision_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.sell_revision_flag.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.sell_revision_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.sell_revision_flag, range, value, display)
@@ -6535,6 +7024,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.sequence_time = {}
 -- Size: Sequence Time
 euronext_optiq_dropcopygateway_sbe_v6_63.sequence_time.size = 8
 
+-- Parse: Sequence Time
+euronext_optiq_dropcopygateway_sbe_v6_63.sequence_time.parse = TvbRange.le_uint64
+
 -- Display: Sequence Time
 euronext_optiq_dropcopygateway_sbe_v6_63.sequence_time.display = function(value)
   -- Check if field has value
@@ -6549,7 +7041,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.sequence_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.sequence_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.sequence_time.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.sequence_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.sequence_time, range, value, display)
@@ -6562,6 +7054,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.session = {}
 
 -- Size: Session
 euronext_optiq_dropcopygateway_sbe_v6_63.session.size = 1
+
+-- Parse: Session
+euronext_optiq_dropcopygateway_sbe_v6_63.session.parse = TvbRange.uint
 
 -- Display: Session
 euronext_optiq_dropcopygateway_sbe_v6_63.session.labels = {
@@ -6585,7 +7080,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.session.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.session.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.session.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.session.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.session, range, value, display)
@@ -6598,6 +7093,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.session_optional = {}
 
 -- Size: Session Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.session_optional.size = 1
+
+-- Parse: Session Optional
+euronext_optiq_dropcopygateway_sbe_v6_63.session_optional.parse = TvbRange.uint
 
 -- Display: Session Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.session_optional.display = function(value)
@@ -6642,7 +7140,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.session_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.session_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.session_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.session_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.session_optional, range, value, display)
@@ -6656,6 +7154,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.settlement_flag = {}
 -- Size: Settlement Flag
 euronext_optiq_dropcopygateway_sbe_v6_63.settlement_flag.size = 1
 
+-- Parse: Settlement Flag
+euronext_optiq_dropcopygateway_sbe_v6_63.settlement_flag.parse = TvbRange.uint
+
 -- Display: Settlement Flag
 euronext_optiq_dropcopygateway_sbe_v6_63.settlement_flag.display = function(value)
   return "Settlement Flag: "..value
@@ -6665,7 +7166,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.settlement_flag.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.settlement_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.settlement_flag.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.settlement_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.settlement_flag, range, value, display)
@@ -6678,6 +7179,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.settlement_flag_optional = {}
 
 -- Size: Settlement Flag Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.settlement_flag_optional.size = 1
+
+-- Parse: Settlement Flag Optional
+euronext_optiq_dropcopygateway_sbe_v6_63.settlement_flag_optional.parse = TvbRange.uint
 
 -- Display: Settlement Flag Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.settlement_flag_optional.display = function(value)
@@ -6693,7 +7197,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.settlement_flag_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.settlement_flag_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.settlement_flag_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.settlement_flag_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.settlement_flag_optional, range, value, display)
@@ -6707,6 +7211,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.settlement_period = {}
 -- Size: Settlement Period
 euronext_optiq_dropcopygateway_sbe_v6_63.settlement_period.size = 1
 
+-- Parse: Settlement Period
+euronext_optiq_dropcopygateway_sbe_v6_63.settlement_period.parse = TvbRange.uint
+
 -- Display: Settlement Period
 euronext_optiq_dropcopygateway_sbe_v6_63.settlement_period.display = function(value)
   return "Settlement Period: "..value
@@ -6716,7 +7223,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.settlement_period.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.settlement_period.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.settlement_period.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.settlement_period.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.settlement_period, range, value, display)
@@ -6729,6 +7236,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.settlement_period_optional = {}
 
 -- Size: Settlement Period Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.settlement_period_optional.size = 1
+
+-- Parse: Settlement Period Optional
+euronext_optiq_dropcopygateway_sbe_v6_63.settlement_period_optional.parse = TvbRange.uint
 
 -- Display: Settlement Period Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.settlement_period_optional.display = function(value)
@@ -6744,7 +7254,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.settlement_period_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.settlement_period_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.settlement_period_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.settlement_period_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.settlement_period_optional, range, value, display)
@@ -6757,6 +7267,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.short_code_role = {}
 
 -- Size: Short Code Role
 euronext_optiq_dropcopygateway_sbe_v6_63.short_code_role.size = 1
+
+-- Parse: Short Code Role
+euronext_optiq_dropcopygateway_sbe_v6_63.short_code_role.parse = TvbRange.uint
 
 -- Display: Short Code Role
 euronext_optiq_dropcopygateway_sbe_v6_63.short_code_role.display = function(value)
@@ -6789,7 +7302,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.short_code_role.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.short_code_role.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.short_code_role.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.short_code_role.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.short_code_role, range, value, display)
@@ -6802,6 +7315,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.short_code_role_qualifier = {}
 
 -- Size: Short Code Role Qualifier
 euronext_optiq_dropcopygateway_sbe_v6_63.short_code_role_qualifier.size = 1
+
+-- Parse: Short Code Role Qualifier
+euronext_optiq_dropcopygateway_sbe_v6_63.short_code_role_qualifier.parse = TvbRange.uint
 
 -- Display: Short Code Role Qualifier
 euronext_optiq_dropcopygateway_sbe_v6_63.short_code_role_qualifier.display = function(value)
@@ -6825,7 +7341,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.short_code_role_qualifier.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.short_code_role_qualifier.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.short_code_role_qualifier.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.short_code_role_qualifier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.short_code_role_qualifier, range, value, display)
@@ -6838,6 +7354,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.side = {}
 
 -- Size: Side
 euronext_optiq_dropcopygateway_sbe_v6_63.side.size = 1
+
+-- Parse: Side
+euronext_optiq_dropcopygateway_sbe_v6_63.side.parse = TvbRange.uint
 
 -- Display: Side
 euronext_optiq_dropcopygateway_sbe_v6_63.side.labels = {
@@ -6854,7 +7373,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.side.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.side.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.side, range, value, display)
@@ -6867,6 +7386,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.status_reason = {}
 
 -- Size: Status Reason
 euronext_optiq_dropcopygateway_sbe_v6_63.status_reason.size = 1
+
+-- Parse: Status Reason
+euronext_optiq_dropcopygateway_sbe_v6_63.status_reason.parse = TvbRange.uint
 
 -- Display: Status Reason
 euronext_optiq_dropcopygateway_sbe_v6_63.status_reason.labels = {
@@ -6895,7 +7417,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.status_reason.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.status_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.status_reason.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.status_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.status_reason, range, value, display)
@@ -6908,6 +7430,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.stop_px = {}
 
 -- Size: Stop Px
 euronext_optiq_dropcopygateway_sbe_v6_63.stop_px.size = 8
+
+-- Parse: Stop Px
+euronext_optiq_dropcopygateway_sbe_v6_63.stop_px.parse = TvbRange.le_int64
 
 -- Display: Stop Px
 euronext_optiq_dropcopygateway_sbe_v6_63.stop_px.display = function(value)
@@ -6923,7 +7448,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.stop_px.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.stop_px.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.stop_px.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.stop_px.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.stop_px, range, value, display)
@@ -6936,6 +7461,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.stop_queue_priority = {}
 
 -- Size: Stop Queue Priority
 euronext_optiq_dropcopygateway_sbe_v6_63.stop_queue_priority.size = 8
+
+-- Parse: Stop Queue Priority
+euronext_optiq_dropcopygateway_sbe_v6_63.stop_queue_priority.parse = TvbRange.le_uint64
 
 -- Display: Stop Queue Priority
 euronext_optiq_dropcopygateway_sbe_v6_63.stop_queue_priority.display = function(value)
@@ -6951,7 +7479,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.stop_queue_priority.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.stop_queue_priority.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.stop_queue_priority.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.stop_queue_priority.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.stop_queue_priority, range, value, display)
@@ -6964,6 +7492,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.stop_triggered_time_in_force = {}
 
 -- Size: Stop Triggered Time In Force
 euronext_optiq_dropcopygateway_sbe_v6_63.stop_triggered_time_in_force.size = 1
+
+-- Parse: Stop Triggered Time In Force
+euronext_optiq_dropcopygateway_sbe_v6_63.stop_triggered_time_in_force.parse = TvbRange.uint
 
 -- Display: Stop Triggered Time In Force
 euronext_optiq_dropcopygateway_sbe_v6_63.stop_triggered_time_in_force.display = function(value)
@@ -6993,7 +7524,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.stop_triggered_time_in_force.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.stop_triggered_time_in_force.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.stop_triggered_time_in_force.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.stop_triggered_time_in_force.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.stop_triggered_time_in_force, range, value, display)
@@ -7006,6 +7537,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.stpid = {}
 
 -- Size: Stpid
 euronext_optiq_dropcopygateway_sbe_v6_63.stpid.size = 2
+
+-- Parse: Stpid
+euronext_optiq_dropcopygateway_sbe_v6_63.stpid.parse = TvbRange.le_uint
 
 -- Display: Stpid
 euronext_optiq_dropcopygateway_sbe_v6_63.stpid.display = function(value)
@@ -7021,7 +7555,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.stpid.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.stpid.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.stpid.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.stpid.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.stpid, range, value, display)
@@ -7035,6 +7569,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.symbol_index = {}
 -- Size: Symbol Index
 euronext_optiq_dropcopygateway_sbe_v6_63.symbol_index.size = 4
 
+-- Parse: Symbol Index
+euronext_optiq_dropcopygateway_sbe_v6_63.symbol_index.parse = TvbRange.le_uint
+
 -- Display: Symbol Index
 euronext_optiq_dropcopygateway_sbe_v6_63.symbol_index.display = function(value)
   return "Symbol Index: "..value
@@ -7044,7 +7581,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.symbol_index.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.symbol_index.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.symbol_index.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.symbol_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.symbol_index, range, value, display)
@@ -7057,6 +7594,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.technical_origin = {}
 
 -- Size: Technical Origin
 euronext_optiq_dropcopygateway_sbe_v6_63.technical_origin.size = 1
+
+-- Parse: Technical Origin
+euronext_optiq_dropcopygateway_sbe_v6_63.technical_origin.parse = TvbRange.uint
 
 -- Display: Technical Origin
 euronext_optiq_dropcopygateway_sbe_v6_63.technical_origin.display = function(value)
@@ -7086,7 +7626,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.technical_origin.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.technical_origin.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.technical_origin.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.technical_origin.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.technical_origin, range, value, display)
@@ -7099,6 +7639,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.template_id = {}
 
 -- Size: Template Id
 euronext_optiq_dropcopygateway_sbe_v6_63.template_id.size = 2
+
+-- Parse: Template Id
+euronext_optiq_dropcopygateway_sbe_v6_63.template_id.parse = TvbRange.le_uint
 
 -- Display: Template Id
 euronext_optiq_dropcopygateway_sbe_v6_63.template_id.labels = {
@@ -7131,7 +7674,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.template_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.template_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.template_id.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.template_id, range, value, display)
@@ -7144,6 +7687,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.time_in_force = {}
 
 -- Size: Time In Force
 euronext_optiq_dropcopygateway_sbe_v6_63.time_in_force.size = 1
+
+-- Parse: Time In Force
+euronext_optiq_dropcopygateway_sbe_v6_63.time_in_force.parse = TvbRange.uint
 
 -- Display: Time In Force
 euronext_optiq_dropcopygateway_sbe_v6_63.time_in_force.labels = {
@@ -7167,7 +7713,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.time_in_force.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.time_in_force.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.time_in_force.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.time_in_force.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.time_in_force, range, value, display)
@@ -7180,6 +7726,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.time_in_force_optional = {}
 
 -- Size: Time In Force Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.time_in_force_optional.size = 1
+
+-- Parse: Time In Force Optional
+euronext_optiq_dropcopygateway_sbe_v6_63.time_in_force_optional.parse = TvbRange.uint
 
 -- Display: Time In Force Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.time_in_force_optional.display = function(value)
@@ -7224,7 +7773,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.time_in_force_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.time_in_force_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.time_in_force_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.time_in_force_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.time_in_force_optional, range, value, display)
@@ -7238,11 +7787,14 @@ euronext_optiq_dropcopygateway_sbe_v6_63.trade_time = {}
 -- Size: Trade Time
 euronext_optiq_dropcopygateway_sbe_v6_63.trade_time.size = 8
 
+-- Parse: Trade Time
+euronext_optiq_dropcopygateway_sbe_v6_63.trade_time.parse = TvbRange.le_uint64
+
 -- Dissect: Trade Time
 euronext_optiq_dropcopygateway_sbe_v6_63.trade_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.trade_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.trade_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.trade_time
@@ -7267,6 +7819,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.trade_type = {}
 
 -- Size: Trade Type
 euronext_optiq_dropcopygateway_sbe_v6_63.trade_type.size = 1
+
+-- Parse: Trade Type
+euronext_optiq_dropcopygateway_sbe_v6_63.trade_type.parse = TvbRange.uint
 
 -- Display: Trade Type
 euronext_optiq_dropcopygateway_sbe_v6_63.trade_type.display = function(value)
@@ -7446,7 +8001,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.trade_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.trade_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.trade_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.trade_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.trade_type, range, value, display)
@@ -7548,6 +8103,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.trading_capacity = {}
 -- Size: Trading Capacity
 euronext_optiq_dropcopygateway_sbe_v6_63.trading_capacity.size = 1
 
+-- Parse: Trading Capacity
+euronext_optiq_dropcopygateway_sbe_v6_63.trading_capacity.parse = TvbRange.uint
+
 -- Display: Trading Capacity
 euronext_optiq_dropcopygateway_sbe_v6_63.trading_capacity.labels = {
   [1] = "Trading Capacity: Dealingonownaccount (1)",
@@ -7563,7 +8121,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.trading_capacity.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.trading_capacity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.trading_capacity.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.trading_capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.trading_capacity, range, value, display)
@@ -7576,6 +8134,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.trading_capacity_optional = {}
 
 -- Size: Trading Capacity Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.trading_capacity_optional.size = 1
+
+-- Parse: Trading Capacity Optional
+euronext_optiq_dropcopygateway_sbe_v6_63.trading_capacity_optional.parse = TvbRange.uint
 
 -- Display: Trading Capacity Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.trading_capacity_optional.display = function(value)
@@ -7599,7 +8160,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.trading_capacity_optional.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.trading_capacity_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.trading_capacity_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.trading_capacity_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.trading_capacity_optional, range, value, display)
@@ -7612,6 +8173,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.trading_group_order_entry_qualifier = {
 
 -- Size: Trading Group Order Entry Qualifier
 euronext_optiq_dropcopygateway_sbe_v6_63.trading_group_order_entry_qualifier.size = 1
+
+-- Parse: Trading Group Order Entry Qualifier
+euronext_optiq_dropcopygateway_sbe_v6_63.trading_group_order_entry_qualifier.parse = TvbRange.uint
 
 -- Display: Trading Group Order Entry Qualifier
 euronext_optiq_dropcopygateway_sbe_v6_63.trading_group_order_entry_qualifier.display = function(value)
@@ -7638,7 +8202,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.trading_group_order_entry_qualifier.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.trading_group_order_entry_qualifier.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.trading_group_order_entry_qualifier.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.trading_group_order_entry_qualifier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.trading_group_order_entry_qualifier, range, value, display)
@@ -7651,6 +8215,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.trading_group_state = {}
 
 -- Size: Trading Group State
 euronext_optiq_dropcopygateway_sbe_v6_63.trading_group_state.size = 1
+
+-- Parse: Trading Group State
+euronext_optiq_dropcopygateway_sbe_v6_63.trading_group_state.parse = TvbRange.uint
 
 -- Display: Trading Group State
 euronext_optiq_dropcopygateway_sbe_v6_63.trading_group_state.labels = {
@@ -7666,7 +8233,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.trading_group_state.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.trading_group_state.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.trading_group_state.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.trading_group_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.trading_group_state, range, value, display)
@@ -7679,6 +8246,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.trading_period = {}
 
 -- Size: Trading Period
 euronext_optiq_dropcopygateway_sbe_v6_63.trading_period.size = 1
+
+-- Parse: Trading Period
+euronext_optiq_dropcopygateway_sbe_v6_63.trading_period.parse = TvbRange.uint
 
 -- Display: Trading Period
 euronext_optiq_dropcopygateway_sbe_v6_63.trading_period.display = function(value)
@@ -7702,7 +8272,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.trading_period.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.trading_period.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.trading_period.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.trading_period.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.trading_period, range, value, display)
@@ -7715,6 +8285,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.trading_side = {}
 
 -- Size: Trading Side
 euronext_optiq_dropcopygateway_sbe_v6_63.trading_side.size = 1
+
+-- Parse: Trading Side
+euronext_optiq_dropcopygateway_sbe_v6_63.trading_side.parse = TvbRange.uint
 
 -- Display: Trading Side
 euronext_optiq_dropcopygateway_sbe_v6_63.trading_side.display = function(value)
@@ -7741,7 +8314,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.trading_side.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.trading_side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.trading_side.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.trading_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.trading_side, range, value, display)
@@ -7754,6 +8327,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.transaction_price_type = {}
 
 -- Size: Transaction Price Type
 euronext_optiq_dropcopygateway_sbe_v6_63.transaction_price_type.size = 1
+
+-- Parse: Transaction Price Type
+euronext_optiq_dropcopygateway_sbe_v6_63.transaction_price_type.parse = TvbRange.uint
 
 -- Display: Transaction Price Type
 euronext_optiq_dropcopygateway_sbe_v6_63.transaction_price_type.display = function(value)
@@ -7780,7 +8356,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.transaction_price_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.transaction_price_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.transaction_price_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.transaction_price_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.transaction_price_type, range, value, display)
@@ -7793,6 +8369,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.transparency_indicator = {}
 
 -- Size: Transparency Indicator
 euronext_optiq_dropcopygateway_sbe_v6_63.transparency_indicator.size = 1
+
+-- Parse: Transparency Indicator
+euronext_optiq_dropcopygateway_sbe_v6_63.transparency_indicator.parse = TvbRange.uint
 
 -- Display: Transparency Indicator
 euronext_optiq_dropcopygateway_sbe_v6_63.transparency_indicator.display = function(value)
@@ -7816,7 +8395,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.transparency_indicator.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.transparency_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.transparency_indicator.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.transparency_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.transparency_indicator, range, value, display)
@@ -7829,6 +8408,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.undisclosed_iceberg_type = {}
 
 -- Size: Undisclosed Iceberg Type
 euronext_optiq_dropcopygateway_sbe_v6_63.undisclosed_iceberg_type.size = 1
+
+-- Parse: Undisclosed Iceberg Type
+euronext_optiq_dropcopygateway_sbe_v6_63.undisclosed_iceberg_type.parse = TvbRange.uint
 
 -- Display: Undisclosed Iceberg Type
 euronext_optiq_dropcopygateway_sbe_v6_63.undisclosed_iceberg_type.display = function(value)
@@ -7855,7 +8437,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.undisclosed_iceberg_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.undisclosed_iceberg_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.undisclosed_iceberg_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.undisclosed_iceberg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.undisclosed_iceberg_type, range, value, display)
@@ -7868,6 +8450,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.undisclosed_price = {}
 
 -- Size: Undisclosed Price
 euronext_optiq_dropcopygateway_sbe_v6_63.undisclosed_price.size = 8
+
+-- Parse: Undisclosed Price
+euronext_optiq_dropcopygateway_sbe_v6_63.undisclosed_price.parse = TvbRange.le_int64
 
 -- Display: Undisclosed Price
 euronext_optiq_dropcopygateway_sbe_v6_63.undisclosed_price.display = function(value)
@@ -7883,7 +8468,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.undisclosed_price.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.undisclosed_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.undisclosed_price.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.undisclosed_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.undisclosed_price, range, value, display)
@@ -7896,6 +8481,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.update_type = {}
 
 -- Size: Update Type
 euronext_optiq_dropcopygateway_sbe_v6_63.update_type.size = 1
+
+-- Parse: Update Type
+euronext_optiq_dropcopygateway_sbe_v6_63.update_type.parse = TvbRange.uint
 
 -- Display: Update Type
 euronext_optiq_dropcopygateway_sbe_v6_63.update_type.labels = {
@@ -8012,7 +8600,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.update_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.update_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.update_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.update_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.update_type, range, value, display)
@@ -8025,6 +8613,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.version = {}
 
 -- Size: Version
 euronext_optiq_dropcopygateway_sbe_v6_63.version.size = 2
+
+-- Parse: Version
+euronext_optiq_dropcopygateway_sbe_v6_63.version.parse = TvbRange.le_uint
 
 -- Display: Version
 euronext_optiq_dropcopygateway_sbe_v6_63.version.display = function(value)
@@ -8039,7 +8630,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.version.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.version.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.version.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.version, range, value, display)
@@ -8052,6 +8643,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.wholesale_trade_type = {}
 
 -- Size: Wholesale Trade Type
 euronext_optiq_dropcopygateway_sbe_v6_63.wholesale_trade_type.size = 1
+
+-- Parse: Wholesale Trade Type
+euronext_optiq_dropcopygateway_sbe_v6_63.wholesale_trade_type.parse = TvbRange.uint
 
 -- Display: Wholesale Trade Type
 euronext_optiq_dropcopygateway_sbe_v6_63.wholesale_trade_type.display = function(value)
@@ -8084,7 +8678,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.wholesale_trade_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_dropcopygateway_sbe_v6_63.wholesale_trade_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.wholesale_trade_type.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.wholesale_trade_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.wholesale_trade_type, range, value, display)
@@ -8548,6 +9142,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.dark_execution_instruction = {}
 -- Size: Dark Execution Instruction
 euronext_optiq_dropcopygateway_sbe_v6_63.dark_execution_instruction.size = 1
 
+-- Parse: Dark Execution Instruction
+euronext_optiq_dropcopygateway_sbe_v6_63.dark_execution_instruction.parse = TvbRange.le_uint
+
 -- Display: Dark Execution Instruction
 euronext_optiq_dropcopygateway_sbe_v6_63.dark_execution_instruction.display = function(range, value, packet, parent)
   local flags = {}
@@ -8616,7 +9213,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.dark_execution_instruction.dissect = function(buffer, offset, packet, parent)
   local size = euronext_optiq_dropcopygateway_sbe_v6_63.dark_execution_instruction.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.dark_execution_instruction.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.dark_execution_instruction.display(range, value, packet, parent)
   local element = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.dark_execution_instruction, range, display)
 
@@ -9150,6 +9747,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.trade_qualifier_optional = {}
 -- Size: Trade Qualifier Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.trade_qualifier_optional.size = 1
 
+-- Parse: Trade Qualifier Optional
+euronext_optiq_dropcopygateway_sbe_v6_63.trade_qualifier_optional.parse = TvbRange.le_uint
+
 -- Display: Trade Qualifier Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.trade_qualifier_optional.display = function(range, value, packet, parent)
   local flags = {}
@@ -9222,7 +9822,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.trade_qualifier_optional.dissect = function(buffer, offset, packet, parent)
   local size = euronext_optiq_dropcopygateway_sbe_v6_63.trade_qualifier_optional.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.trade_qualifier_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.trade_qualifier_optional.display(range, value, packet, parent)
   local element = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.trade_qualifier_optional, range, display)
 
@@ -9238,6 +9838,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.open_close = {}
 
 -- Size: Open Close
 euronext_optiq_dropcopygateway_sbe_v6_63.open_close.size = 2
+
+-- Parse: Open Close
+euronext_optiq_dropcopygateway_sbe_v6_63.open_close.parse = TvbRange.le_uint
 
 -- Display: Open Close
 euronext_optiq_dropcopygateway_sbe_v6_63.open_close.display = function(range, value, packet, parent)
@@ -9328,7 +9931,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.open_close.dissect = function(buffer, offset, packet, parent)
   local size = euronext_optiq_dropcopygateway_sbe_v6_63.open_close.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.open_close.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.open_close.display(range, value, packet, parent)
   local element = parent:add_le(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.open_close, range, display)
 
@@ -9536,6 +10139,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.trade_qualifier = {}
 -- Size: Trade Qualifier
 euronext_optiq_dropcopygateway_sbe_v6_63.trade_qualifier.size = 1
 
+-- Parse: Trade Qualifier
+euronext_optiq_dropcopygateway_sbe_v6_63.trade_qualifier.parse = TvbRange.le_uint
+
 -- Display: Trade Qualifier
 euronext_optiq_dropcopygateway_sbe_v6_63.trade_qualifier.display = function(range, value, packet, parent)
   local flags = {}
@@ -9608,7 +10214,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.trade_qualifier.dissect = function(buffer, offset, packet, parent)
   local size = euronext_optiq_dropcopygateway_sbe_v6_63.trade_qualifier.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.trade_qualifier.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.trade_qualifier.display(range, value, packet, parent)
   local element = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.trade_qualifier, range, display)
 
@@ -11381,6 +11987,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.execution_instruction_optional = {}
 -- Size: Execution Instruction Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.execution_instruction_optional.size = 1
 
+-- Parse: Execution Instruction Optional
+euronext_optiq_dropcopygateway_sbe_v6_63.execution_instruction_optional.parse = TvbRange.le_uint
+
 -- Display: Execution Instruction Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.execution_instruction_optional.display = function(range, value, packet, parent)
   local flags = {}
@@ -11453,7 +12062,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.execution_instruction_optional.dissect = function(buffer, offset, packet, parent)
   local size = euronext_optiq_dropcopygateway_sbe_v6_63.execution_instruction_optional.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.execution_instruction_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.execution_instruction_optional.display(range, value, packet, parent)
   local element = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.execution_instruction_optional, range, display)
 
@@ -11469,6 +12078,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.mi_fid_indicators = {}
 
 -- Size: Mi Fid Indicators
 euronext_optiq_dropcopygateway_sbe_v6_63.mi_fid_indicators.size = 1
+
+-- Parse: Mi Fid Indicators
+euronext_optiq_dropcopygateway_sbe_v6_63.mi_fid_indicators.parse = TvbRange.le_uint
 
 -- Display: Mi Fid Indicators
 euronext_optiq_dropcopygateway_sbe_v6_63.mi_fid_indicators.display = function(range, value, packet, parent)
@@ -11531,7 +12143,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.mi_fid_indicators.dissect = function(buffer, offset, packet, parent)
   local size = euronext_optiq_dropcopygateway_sbe_v6_63.mi_fid_indicators.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.mi_fid_indicators.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.mi_fid_indicators.display(range, value, packet, parent)
   local element = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.mi_fid_indicators, range, display)
 
@@ -12655,6 +13267,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.mi_fid_indicators_optional = {}
 -- Size: Mi Fid Indicators Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.mi_fid_indicators_optional.size = 1
 
+-- Parse: Mi Fid Indicators Optional
+euronext_optiq_dropcopygateway_sbe_v6_63.mi_fid_indicators_optional.parse = TvbRange.le_uint
+
 -- Display: Mi Fid Indicators Optional
 euronext_optiq_dropcopygateway_sbe_v6_63.mi_fid_indicators_optional.display = function(range, value, packet, parent)
   local flags = {}
@@ -12716,7 +13331,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.mi_fid_indicators_optional.dissect = function(buffer, offset, packet, parent)
   local size = euronext_optiq_dropcopygateway_sbe_v6_63.mi_fid_indicators_optional.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.mi_fid_indicators_optional.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.mi_fid_indicators_optional.display(range, value, packet, parent)
   local element = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.mi_fid_indicators_optional, range, display)
 
@@ -14344,6 +14959,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.trading_session = {}
 -- Size: Trading Session
 euronext_optiq_dropcopygateway_sbe_v6_63.trading_session.size = 1
 
+-- Parse: Trading Session
+euronext_optiq_dropcopygateway_sbe_v6_63.trading_session.parse = TvbRange.le_uint
+
 -- Display: Trading Session
 euronext_optiq_dropcopygateway_sbe_v6_63.trading_session.display = function(range, value, packet, parent)
   local flags = {}
@@ -14394,7 +15012,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.trading_session.dissect = function(buffer, offset, packet, parent)
   local size = euronext_optiq_dropcopygateway_sbe_v6_63.trading_session.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.trading_session.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.trading_session.display(range, value, packet, parent)
   local element = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.trading_session, range, display)
 
@@ -14649,6 +15267,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.execution_instruction = {}
 -- Size: Execution Instruction
 euronext_optiq_dropcopygateway_sbe_v6_63.execution_instruction.size = 1
 
+-- Parse: Execution Instruction
+euronext_optiq_dropcopygateway_sbe_v6_63.execution_instruction.parse = TvbRange.le_uint
+
 -- Display: Execution Instruction
 euronext_optiq_dropcopygateway_sbe_v6_63.execution_instruction.display = function(range, value, packet, parent)
   local flags = {}
@@ -14721,7 +15342,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.execution_instruction.dissect = function(buffer, offset, packet, parent)
   local size = euronext_optiq_dropcopygateway_sbe_v6_63.execution_instruction.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.execution_instruction.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.execution_instruction.display(range, value, packet, parent)
   local element = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.execution_instruction, range, display)
 
@@ -14737,6 +15358,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.ack_qualifiers = {}
 
 -- Size: Ack Qualifiers
 euronext_optiq_dropcopygateway_sbe_v6_63.ack_qualifiers.size = 1
+
+-- Parse: Ack Qualifiers
+euronext_optiq_dropcopygateway_sbe_v6_63.ack_qualifiers.parse = TvbRange.le_uint
 
 -- Display: Ack Qualifiers
 euronext_optiq_dropcopygateway_sbe_v6_63.ack_qualifiers.display = function(range, value, packet, parent)
@@ -14810,7 +15434,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.ack_qualifiers.dissect = function(buffer, offset, packet, parent)
   local size = euronext_optiq_dropcopygateway_sbe_v6_63.ack_qualifiers.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.ack_qualifiers.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.ack_qualifiers.display(range, value, packet, parent)
   local element = parent:add(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.ack_qualifiers, range, display)
 
@@ -15316,6 +15940,9 @@ euronext_optiq_dropcopygateway_sbe_v6_63.phase_qualifier = {}
 -- Size: Phase Qualifier
 euronext_optiq_dropcopygateway_sbe_v6_63.phase_qualifier.size = 2
 
+-- Parse: Phase Qualifier
+euronext_optiq_dropcopygateway_sbe_v6_63.phase_qualifier.parse = TvbRange.le_uint
+
 -- Display: Phase Qualifier
 euronext_optiq_dropcopygateway_sbe_v6_63.phase_qualifier.display = function(range, value, packet, parent)
   local flags = {}
@@ -15412,7 +16039,7 @@ end
 euronext_optiq_dropcopygateway_sbe_v6_63.phase_qualifier.dissect = function(buffer, offset, packet, parent)
   local size = euronext_optiq_dropcopygateway_sbe_v6_63.phase_qualifier.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = euronext_optiq_dropcopygateway_sbe_v6_63.phase_qualifier.parse(range)
   local display = euronext_optiq_dropcopygateway_sbe_v6_63.phase_qualifier.display(range, value, packet, parent)
   local element = parent:add_le(omi_euronext_optiq_dropcopygateway_sbe_v6_63.fields.phase_qualifier, range, display)
 

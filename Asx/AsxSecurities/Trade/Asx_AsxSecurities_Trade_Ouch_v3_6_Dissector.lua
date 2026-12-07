@@ -106,10 +106,10 @@ omi_asx_asxsecurities_trade_ouch_v3_6.fields.sequenced_data_packet_sequence_numb
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_asx_asxsecurities_trade_ouch_v3_6.experts.not_a_number = ProtoExpert.new("omi.asx.asxsecurities.trade.ouch.v3.6.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_asx_asxsecurities_trade_ouch_v3_6.experts.undecoded = ProtoExpert.new("omi.asx.asxsecurities.trade.ouch.v3.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_asx_asxsecurities_trade_ouch_v3_6.experts.trailing_bytes = ProtoExpert.new("omi.asx.asxsecurities.trade.ouch.v3.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_asx_asxsecurities_trade_ouch_v3_6.experts.packet_length_too_small = ProtoExpert.new("omi.asx.asxsecurities.trade.ouch.v3.6.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_asx_asxsecurities_trade_ouch_v3_6.experts.not_a_number = ProtoExpert.new("asx.asxsecurities.trade.ouch.v3.6.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_asx_asxsecurities_trade_ouch_v3_6.experts.undecoded = ProtoExpert.new("asx.asxsecurities.trade.ouch.v3.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_asx_asxsecurities_trade_ouch_v3_6.experts.trailing_bytes = ProtoExpert.new("asx.asxsecurities.trade.ouch.v3.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_asx_asxsecurities_trade_ouch_v3_6.experts.packet_length_too_small = ProtoExpert.new("asx.asxsecurities.trade.ouch.v3.6.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Asx AsxSecurities Trade Ouch 3.6 Formatting
@@ -342,6 +342,9 @@ asx_asxsecurities_trade_ouch_v3_6.capacity_of_participant = {}
 -- Size: Capacity Of Participant
 asx_asxsecurities_trade_ouch_v3_6.capacity_of_participant.size = 1
 
+-- Parse: Capacity Of Participant
+asx_asxsecurities_trade_ouch_v3_6.capacity_of_participant.parse = TvbRange.string
+
 -- Display: Capacity Of Participant
 asx_asxsecurities_trade_ouch_v3_6.capacity_of_participant.labels = {
   ["A"] = "Capacity Of Participant: Agency (A)",
@@ -357,7 +360,7 @@ end
 asx_asxsecurities_trade_ouch_v3_6.capacity_of_participant.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_trade_ouch_v3_6.capacity_of_participant.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = asx_asxsecurities_trade_ouch_v3_6.capacity_of_participant.parse(range, ENC_ISO_8859_1)
   local display = asx_asxsecurities_trade_ouch_v3_6.capacity_of_participant.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_trade_ouch_v3_6.fields.capacity_of_participant, range, value, display)
@@ -371,6 +374,9 @@ asx_asxsecurities_trade_ouch_v3_6.clearing_participant = {}
 -- Size: Clearing Participant
 asx_asxsecurities_trade_ouch_v3_6.clearing_participant.size = 1
 
+-- Parse: Clearing Participant
+asx_asxsecurities_trade_ouch_v3_6.clearing_participant.parse = TvbRange.string
+
 -- Display: Clearing Participant
 asx_asxsecurities_trade_ouch_v3_6.clearing_participant.display = function(value)
   return "Clearing Participant: "..value
@@ -380,7 +386,7 @@ end
 asx_asxsecurities_trade_ouch_v3_6.clearing_participant.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_trade_ouch_v3_6.clearing_participant.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = asx_asxsecurities_trade_ouch_v3_6.clearing_participant.parse(range, ENC_ISO_8859_1)
   local display = asx_asxsecurities_trade_ouch_v3_6.clearing_participant.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_trade_ouch_v3_6.fields.clearing_participant, range, value, display)
@@ -417,6 +423,9 @@ asx_asxsecurities_trade_ouch_v3_6.client_packet_type = {}
 -- Size: Client Packet Type
 asx_asxsecurities_trade_ouch_v3_6.client_packet_type.size = 1
 
+-- Parse: Client Packet Type
+asx_asxsecurities_trade_ouch_v3_6.client_packet_type.parse = TvbRange.string
+
 -- Display: Client Packet Type
 asx_asxsecurities_trade_ouch_v3_6.client_packet_type.labels = {
   ["+"] = "Packet Type: Debug Packet (+)",
@@ -434,7 +443,7 @@ end
 asx_asxsecurities_trade_ouch_v3_6.client_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_trade_ouch_v3_6.client_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = asx_asxsecurities_trade_ouch_v3_6.client_packet_type.parse(range)
   local display = asx_asxsecurities_trade_ouch_v3_6.client_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_trade_ouch_v3_6.fields.client_packet_type, range, value, display)
@@ -448,6 +457,9 @@ asx_asxsecurities_trade_ouch_v3_6.crossing_key = {}
 -- Size: Crossing Key
 asx_asxsecurities_trade_ouch_v3_6.crossing_key.size = 4
 
+-- Parse: Crossing Key
+asx_asxsecurities_trade_ouch_v3_6.crossing_key.parse = TvbRange.uint
+
 -- Display: Crossing Key
 asx_asxsecurities_trade_ouch_v3_6.crossing_key.display = function(value)
   return "Crossing Key: "..value
@@ -457,7 +469,7 @@ end
 asx_asxsecurities_trade_ouch_v3_6.crossing_key.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_trade_ouch_v3_6.crossing_key.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_trade_ouch_v3_6.crossing_key.parse(range)
   local display = asx_asxsecurities_trade_ouch_v3_6.crossing_key.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_trade_ouch_v3_6.fields.crossing_key, range, value, display)
@@ -494,6 +506,9 @@ asx_asxsecurities_trade_ouch_v3_6.deal_source = {}
 -- Size: Deal Source
 asx_asxsecurities_trade_ouch_v3_6.deal_source.size = 2
 
+-- Parse: Deal Source
+asx_asxsecurities_trade_ouch_v3_6.deal_source.parse = TvbRange.uint
+
 -- Display: Deal Source
 asx_asxsecurities_trade_ouch_v3_6.deal_source.labels = {
   [1] = "Deal Source: Continuous Auto Match (1)",
@@ -519,7 +534,7 @@ end
 asx_asxsecurities_trade_ouch_v3_6.deal_source.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_trade_ouch_v3_6.deal_source.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_trade_ouch_v3_6.deal_source.parse(range)
   local display = asx_asxsecurities_trade_ouch_v3_6.deal_source.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_trade_ouch_v3_6.fields.deal_source, range, value, display)
@@ -552,6 +567,9 @@ asx_asxsecurities_trade_ouch_v3_6.directed_wholesale = {}
 -- Size: Directed Wholesale
 asx_asxsecurities_trade_ouch_v3_6.directed_wholesale.size = 1
 
+-- Parse: Directed Wholesale
+asx_asxsecurities_trade_ouch_v3_6.directed_wholesale.parse = TvbRange.string
+
 -- Display: Directed Wholesale
 asx_asxsecurities_trade_ouch_v3_6.directed_wholesale.labels = {
   ["Y"] = "Directed Wholesale: True (Y)",
@@ -566,7 +584,7 @@ end
 asx_asxsecurities_trade_ouch_v3_6.directed_wholesale.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_trade_ouch_v3_6.directed_wholesale.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = asx_asxsecurities_trade_ouch_v3_6.directed_wholesale.parse(range, ENC_ISO_8859_1)
   local display = asx_asxsecurities_trade_ouch_v3_6.directed_wholesale.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_trade_ouch_v3_6.fields.directed_wholesale, range, value, display)
@@ -705,6 +723,9 @@ asx_asxsecurities_trade_ouch_v3_6.match_id = {}
 -- Size: Match Id
 asx_asxsecurities_trade_ouch_v3_6.match_id.size = 12
 
+-- Parse: Match Id
+asx_asxsecurities_trade_ouch_v3_6.match_id.parse = TvbRange.bytes
+
 -- Display: Match Id
 asx_asxsecurities_trade_ouch_v3_6.match_id.display = function(value)
   return "Match Id: "..value
@@ -714,7 +735,7 @@ end
 asx_asxsecurities_trade_ouch_v3_6.match_id.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_trade_ouch_v3_6.match_id.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = asx_asxsecurities_trade_ouch_v3_6.match_id.parse(range):tohex(false, " ")
   local display = asx_asxsecurities_trade_ouch_v3_6.match_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_trade_ouch_v3_6.fields.match_id, range, range:raw(), display)
@@ -728,6 +749,9 @@ asx_asxsecurities_trade_ouch_v3_6.minimum_acceptable_quantity = {}
 -- Size: Minimum Acceptable Quantity
 asx_asxsecurities_trade_ouch_v3_6.minimum_acceptable_quantity.size = 8
 
+-- Parse: Minimum Acceptable Quantity
+asx_asxsecurities_trade_ouch_v3_6.minimum_acceptable_quantity.parse = TvbRange.uint64
+
 -- Display: Minimum Acceptable Quantity
 asx_asxsecurities_trade_ouch_v3_6.minimum_acceptable_quantity.display = function(value)
   return "Minimum Acceptable Quantity: "..value
@@ -737,7 +761,7 @@ end
 asx_asxsecurities_trade_ouch_v3_6.minimum_acceptable_quantity.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_trade_ouch_v3_6.minimum_acceptable_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_trade_ouch_v3_6.minimum_acceptable_quantity.parse(range)
   local display = asx_asxsecurities_trade_ouch_v3_6.minimum_acceptable_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_trade_ouch_v3_6.fields.minimum_acceptable_quantity, range, value, display)
@@ -751,6 +775,9 @@ asx_asxsecurities_trade_ouch_v3_6.open_close = {}
 -- Size: Open Close
 asx_asxsecurities_trade_ouch_v3_6.open_close.size = 1
 
+-- Parse: Open Close
+asx_asxsecurities_trade_ouch_v3_6.open_close.parse = TvbRange.uint
+
 -- Display: Open Close
 asx_asxsecurities_trade_ouch_v3_6.open_close.display = function(value)
   return "Open Close: "..value
@@ -760,7 +787,7 @@ end
 asx_asxsecurities_trade_ouch_v3_6.open_close.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_trade_ouch_v3_6.open_close.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_trade_ouch_v3_6.open_close.parse(range)
   local display = asx_asxsecurities_trade_ouch_v3_6.open_close.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_trade_ouch_v3_6.fields.open_close, range, value, display)
@@ -774,6 +801,9 @@ asx_asxsecurities_trade_ouch_v3_6.order_book_id = {}
 -- Size: Order Book Id
 asx_asxsecurities_trade_ouch_v3_6.order_book_id.size = 4
 
+-- Parse: Order Book Id
+asx_asxsecurities_trade_ouch_v3_6.order_book_id.parse = TvbRange.uint
+
 -- Display: Order Book Id
 asx_asxsecurities_trade_ouch_v3_6.order_book_id.display = function(value)
   return "Order Book Id: "..value
@@ -783,7 +813,7 @@ end
 asx_asxsecurities_trade_ouch_v3_6.order_book_id.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_trade_ouch_v3_6.order_book_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_trade_ouch_v3_6.order_book_id.parse(range)
   local display = asx_asxsecurities_trade_ouch_v3_6.order_book_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_trade_ouch_v3_6.fields.order_book_id, range, value, display)
@@ -797,6 +827,9 @@ asx_asxsecurities_trade_ouch_v3_6.order_id = {}
 -- Size: Order Id
 asx_asxsecurities_trade_ouch_v3_6.order_id.size = 8
 
+-- Parse: Order Id
+asx_asxsecurities_trade_ouch_v3_6.order_id.parse = TvbRange.uint64
+
 -- Display: Order Id
 asx_asxsecurities_trade_ouch_v3_6.order_id.display = function(value)
   return "Order Id: "..value
@@ -806,7 +839,7 @@ end
 asx_asxsecurities_trade_ouch_v3_6.order_id.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_trade_ouch_v3_6.order_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_trade_ouch_v3_6.order_id.parse(range)
   local display = asx_asxsecurities_trade_ouch_v3_6.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_trade_ouch_v3_6.fields.order_id, range, value, display)
@@ -843,6 +876,9 @@ asx_asxsecurities_trade_ouch_v3_6.order_state = {}
 -- Size: Order State
 asx_asxsecurities_trade_ouch_v3_6.order_state.size = 1
 
+-- Parse: Order State
+asx_asxsecurities_trade_ouch_v3_6.order_state.parse = TvbRange.uint
+
 -- Display: Order State
 asx_asxsecurities_trade_ouch_v3_6.order_state.labels = {
   [1] = "Order State: On Book (1)",
@@ -857,7 +893,7 @@ end
 asx_asxsecurities_trade_ouch_v3_6.order_state.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_trade_ouch_v3_6.order_state.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_trade_ouch_v3_6.order_state.parse(range)
   local display = asx_asxsecurities_trade_ouch_v3_6.order_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_trade_ouch_v3_6.fields.order_state, range, value, display)
@@ -894,6 +930,9 @@ asx_asxsecurities_trade_ouch_v3_6.ouch_order_type = {}
 -- Size: Ouch Order Type
 asx_asxsecurities_trade_ouch_v3_6.ouch_order_type.size = 1
 
+-- Parse: Ouch Order Type
+asx_asxsecurities_trade_ouch_v3_6.ouch_order_type.parse = TvbRange.string
+
 -- Display: Ouch Order Type
 asx_asxsecurities_trade_ouch_v3_6.ouch_order_type.labels = {
   ["Y"] = "Ouch Order Type: Limit Order (Y)",
@@ -916,7 +955,7 @@ end
 asx_asxsecurities_trade_ouch_v3_6.ouch_order_type.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_trade_ouch_v3_6.ouch_order_type.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = asx_asxsecurities_trade_ouch_v3_6.ouch_order_type.parse(range, ENC_ISO_8859_1)
   local display = asx_asxsecurities_trade_ouch_v3_6.ouch_order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_trade_ouch_v3_6.fields.ouch_order_type, range, value, display)
@@ -930,6 +969,9 @@ asx_asxsecurities_trade_ouch_v3_6.packet_length = {}
 -- Size: Packet Length
 asx_asxsecurities_trade_ouch_v3_6.packet_length.size = 2
 
+-- Parse: Packet Length
+asx_asxsecurities_trade_ouch_v3_6.packet_length.parse = TvbRange.uint
+
 -- Display: Packet Length
 asx_asxsecurities_trade_ouch_v3_6.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -939,7 +981,7 @@ end
 asx_asxsecurities_trade_ouch_v3_6.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_trade_ouch_v3_6.packet_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_trade_ouch_v3_6.packet_length.parse(range)
   local display = asx_asxsecurities_trade_ouch_v3_6.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_trade_ouch_v3_6.fields.packet_length, range, value, display)
@@ -999,6 +1041,9 @@ asx_asxsecurities_trade_ouch_v3_6.price = {}
 -- Size: Price
 asx_asxsecurities_trade_ouch_v3_6.price.size = 4
 
+-- Parse: Price
+asx_asxsecurities_trade_ouch_v3_6.price.parse = TvbRange.int
+
 -- Display: Price
 asx_asxsecurities_trade_ouch_v3_6.price.display = function(value)
   return "Price: "..value
@@ -1013,7 +1058,7 @@ end
 asx_asxsecurities_trade_ouch_v3_6.price.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_trade_ouch_v3_6.price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = asx_asxsecurities_trade_ouch_v3_6.price.parse(range)
   local value = asx_asxsecurities_trade_ouch_v3_6.price.translate(raw)
   local display = asx_asxsecurities_trade_ouch_v3_6.price.display(value, buffer, offset, packet, parent)
 
@@ -1028,6 +1073,9 @@ asx_asxsecurities_trade_ouch_v3_6.quantity = {}
 -- Size: Quantity
 asx_asxsecurities_trade_ouch_v3_6.quantity.size = 8
 
+-- Parse: Quantity
+asx_asxsecurities_trade_ouch_v3_6.quantity.parse = TvbRange.uint64
+
 -- Display: Quantity
 asx_asxsecurities_trade_ouch_v3_6.quantity.display = function(value)
   return "Quantity: "..value
@@ -1037,7 +1085,7 @@ end
 asx_asxsecurities_trade_ouch_v3_6.quantity.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_trade_ouch_v3_6.quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_trade_ouch_v3_6.quantity.parse(range)
   local display = asx_asxsecurities_trade_ouch_v3_6.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_trade_ouch_v3_6.fields.quantity, range, value, display)
@@ -1050,6 +1098,9 @@ asx_asxsecurities_trade_ouch_v3_6.reason = {}
 
 -- Size: Reason
 asx_asxsecurities_trade_ouch_v3_6.reason.size = 1
+
+-- Parse: Reason
+asx_asxsecurities_trade_ouch_v3_6.reason.parse = TvbRange.uint
 
 -- Display: Reason
 asx_asxsecurities_trade_ouch_v3_6.reason.labels = {
@@ -1070,7 +1121,7 @@ end
 asx_asxsecurities_trade_ouch_v3_6.reason.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_trade_ouch_v3_6.reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_trade_ouch_v3_6.reason.parse(range)
   local display = asx_asxsecurities_trade_ouch_v3_6.reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_trade_ouch_v3_6.fields.reason, range, value, display)
@@ -1084,6 +1135,9 @@ asx_asxsecurities_trade_ouch_v3_6.reject_code = {}
 -- Size: Reject Code
 asx_asxsecurities_trade_ouch_v3_6.reject_code.size = 4
 
+-- Parse: Reject Code
+asx_asxsecurities_trade_ouch_v3_6.reject_code.parse = TvbRange.uint
+
 -- Display: Reject Code
 asx_asxsecurities_trade_ouch_v3_6.reject_code.display = function(value)
   return "Reject Code: "..value
@@ -1093,7 +1147,7 @@ end
 asx_asxsecurities_trade_ouch_v3_6.reject_code.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_trade_ouch_v3_6.reject_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_trade_ouch_v3_6.reject_code.parse(range)
   local display = asx_asxsecurities_trade_ouch_v3_6.reject_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_trade_ouch_v3_6.fields.reject_code, range, value, display)
@@ -1106,6 +1160,9 @@ asx_asxsecurities_trade_ouch_v3_6.reject_reason_code = {}
 
 -- Size: Reject Reason Code
 asx_asxsecurities_trade_ouch_v3_6.reject_reason_code.size = 1
+
+-- Parse: Reject Reason Code
+asx_asxsecurities_trade_ouch_v3_6.reject_reason_code.parse = TvbRange.string
 
 -- Display: Reject Reason Code
 asx_asxsecurities_trade_ouch_v3_6.reject_reason_code.labels = {
@@ -1121,7 +1178,7 @@ end
 asx_asxsecurities_trade_ouch_v3_6.reject_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_trade_ouch_v3_6.reject_reason_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = asx_asxsecurities_trade_ouch_v3_6.reject_reason_code.parse(range)
   local display = asx_asxsecurities_trade_ouch_v3_6.reject_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_trade_ouch_v3_6.fields.reject_reason_code, range, value, display)
@@ -1219,6 +1276,9 @@ asx_asxsecurities_trade_ouch_v3_6.sequenced_message_type = {}
 -- Size: Sequenced Message Type
 asx_asxsecurities_trade_ouch_v3_6.sequenced_message_type.size = 1
 
+-- Parse: Sequenced Message Type
+asx_asxsecurities_trade_ouch_v3_6.sequenced_message_type.parse = TvbRange.string
+
 -- Display: Sequenced Message Type
 asx_asxsecurities_trade_ouch_v3_6.sequenced_message_type.labels = {
   ["A"] = "Sequenced Message Type: Order Accepted Message (A)",
@@ -1236,7 +1296,7 @@ end
 asx_asxsecurities_trade_ouch_v3_6.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_trade_ouch_v3_6.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = asx_asxsecurities_trade_ouch_v3_6.sequenced_message_type.parse(range)
   local display = asx_asxsecurities_trade_ouch_v3_6.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_trade_ouch_v3_6.fields.sequenced_message_type, range, value, display)
@@ -1249,6 +1309,9 @@ asx_asxsecurities_trade_ouch_v3_6.server_packet_type = {}
 
 -- Size: Server Packet Type
 asx_asxsecurities_trade_ouch_v3_6.server_packet_type.size = 1
+
+-- Parse: Server Packet Type
+asx_asxsecurities_trade_ouch_v3_6.server_packet_type.parse = TvbRange.string
 
 -- Display: Server Packet Type
 asx_asxsecurities_trade_ouch_v3_6.server_packet_type.labels = {
@@ -1268,7 +1331,7 @@ end
 asx_asxsecurities_trade_ouch_v3_6.server_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_trade_ouch_v3_6.server_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = asx_asxsecurities_trade_ouch_v3_6.server_packet_type.parse(range)
   local display = asx_asxsecurities_trade_ouch_v3_6.server_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_trade_ouch_v3_6.fields.server_packet_type, range, value, display)
@@ -1282,6 +1345,9 @@ asx_asxsecurities_trade_ouch_v3_6.short_sell_quantity = {}
 -- Size: Short Sell Quantity
 asx_asxsecurities_trade_ouch_v3_6.short_sell_quantity.size = 8
 
+-- Parse: Short Sell Quantity
+asx_asxsecurities_trade_ouch_v3_6.short_sell_quantity.parse = TvbRange.uint64
+
 -- Display: Short Sell Quantity
 asx_asxsecurities_trade_ouch_v3_6.short_sell_quantity.display = function(value)
   return "Short Sell Quantity: "..value
@@ -1291,7 +1357,7 @@ end
 asx_asxsecurities_trade_ouch_v3_6.short_sell_quantity.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_trade_ouch_v3_6.short_sell_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_trade_ouch_v3_6.short_sell_quantity.parse(range)
   local display = asx_asxsecurities_trade_ouch_v3_6.short_sell_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_trade_ouch_v3_6.fields.short_sell_quantity, range, value, display)
@@ -1304,6 +1370,9 @@ asx_asxsecurities_trade_ouch_v3_6.side = {}
 
 -- Size: Side
 asx_asxsecurities_trade_ouch_v3_6.side.size = 1
+
+-- Parse: Side
+asx_asxsecurities_trade_ouch_v3_6.side.parse = TvbRange.string
 
 -- Display: Side
 asx_asxsecurities_trade_ouch_v3_6.side.labels = {
@@ -1321,7 +1390,7 @@ end
 asx_asxsecurities_trade_ouch_v3_6.side.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_trade_ouch_v3_6.side.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = asx_asxsecurities_trade_ouch_v3_6.side.parse(range, ENC_ISO_8859_1)
   local display = asx_asxsecurities_trade_ouch_v3_6.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_trade_ouch_v3_6.fields.side, range, value, display)
@@ -1334,6 +1403,9 @@ asx_asxsecurities_trade_ouch_v3_6.time_in_force = {}
 
 -- Size: Time In Force
 asx_asxsecurities_trade_ouch_v3_6.time_in_force.size = 1
+
+-- Parse: Time In Force
+asx_asxsecurities_trade_ouch_v3_6.time_in_force.parse = TvbRange.uint
 
 -- Display: Time In Force
 asx_asxsecurities_trade_ouch_v3_6.time_in_force.labels = {
@@ -1350,7 +1422,7 @@ end
 asx_asxsecurities_trade_ouch_v3_6.time_in_force.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_trade_ouch_v3_6.time_in_force.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_trade_ouch_v3_6.time_in_force.parse(range)
   local display = asx_asxsecurities_trade_ouch_v3_6.time_in_force.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_trade_ouch_v3_6.fields.time_in_force, range, value, display)
@@ -1364,11 +1436,14 @@ asx_asxsecurities_trade_ouch_v3_6.timestamp_nanoseconds = {}
 -- Size: Timestamp Nanoseconds
 asx_asxsecurities_trade_ouch_v3_6.timestamp_nanoseconds.size = 8
 
+-- Parse: Timestamp Nanoseconds
+asx_asxsecurities_trade_ouch_v3_6.timestamp_nanoseconds.parse = TvbRange.uint64
+
 -- Dissect: Timestamp Nanoseconds
 asx_asxsecurities_trade_ouch_v3_6.timestamp_nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_trade_ouch_v3_6.timestamp_nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_trade_ouch_v3_6.timestamp_nanoseconds.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_asx_asxsecurities_trade_ouch_v3_6.fields.timestamp_nanoseconds
@@ -1387,6 +1462,9 @@ asx_asxsecurities_trade_ouch_v3_6.trade_price = {}
 -- Size: Trade Price
 asx_asxsecurities_trade_ouch_v3_6.trade_price.size = 4
 
+-- Parse: Trade Price
+asx_asxsecurities_trade_ouch_v3_6.trade_price.parse = TvbRange.int
+
 -- Display: Trade Price
 asx_asxsecurities_trade_ouch_v3_6.trade_price.display = function(value)
   return "Trade Price: "..value
@@ -1401,7 +1479,7 @@ end
 asx_asxsecurities_trade_ouch_v3_6.trade_price.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_trade_ouch_v3_6.trade_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = asx_asxsecurities_trade_ouch_v3_6.trade_price.parse(range)
   local value = asx_asxsecurities_trade_ouch_v3_6.trade_price.translate(raw)
   local display = asx_asxsecurities_trade_ouch_v3_6.trade_price.display(value, buffer, offset, packet, parent)
 
@@ -1416,6 +1494,9 @@ asx_asxsecurities_trade_ouch_v3_6.traded_quantity = {}
 -- Size: Traded Quantity
 asx_asxsecurities_trade_ouch_v3_6.traded_quantity.size = 8
 
+-- Parse: Traded Quantity
+asx_asxsecurities_trade_ouch_v3_6.traded_quantity.parse = TvbRange.uint64
+
 -- Display: Traded Quantity
 asx_asxsecurities_trade_ouch_v3_6.traded_quantity.display = function(value)
   return "Traded Quantity: "..value
@@ -1425,7 +1506,7 @@ end
 asx_asxsecurities_trade_ouch_v3_6.traded_quantity.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_trade_ouch_v3_6.traded_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_trade_ouch_v3_6.traded_quantity.parse(range)
   local display = asx_asxsecurities_trade_ouch_v3_6.traded_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_trade_ouch_v3_6.fields.traded_quantity, range, value, display)
@@ -1438,6 +1519,9 @@ asx_asxsecurities_trade_ouch_v3_6.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
 asx_asxsecurities_trade_ouch_v3_6.unsequenced_message_type.size = 1
+
+-- Parse: Unsequenced Message Type
+asx_asxsecurities_trade_ouch_v3_6.unsequenced_message_type.parse = TvbRange.string
 
 -- Display: Unsequenced Message Type
 asx_asxsecurities_trade_ouch_v3_6.unsequenced_message_type.labels = {
@@ -1455,7 +1539,7 @@ end
 asx_asxsecurities_trade_ouch_v3_6.unsequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_trade_ouch_v3_6.unsequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = asx_asxsecurities_trade_ouch_v3_6.unsequenced_message_type.parse(range)
   local display = asx_asxsecurities_trade_ouch_v3_6.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_trade_ouch_v3_6.fields.unsequenced_message_type, range, value, display)
@@ -1531,6 +1615,9 @@ asx_asxsecurities_trade_ouch_v3_6.match_attributes = {}
 -- Size: Match Attributes
 asx_asxsecurities_trade_ouch_v3_6.match_attributes.size = 1
 
+-- Parse: Match Attributes
+asx_asxsecurities_trade_ouch_v3_6.match_attributes.parse = TvbRange.le_uint
+
 -- Display: Match Attributes
 asx_asxsecurities_trade_ouch_v3_6.match_attributes.display = function(range, value, packet, parent)
   local flags = {}
@@ -1560,7 +1647,7 @@ end
 asx_asxsecurities_trade_ouch_v3_6.match_attributes.dissect = function(buffer, offset, packet, parent)
   local size = asx_asxsecurities_trade_ouch_v3_6.match_attributes.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = asx_asxsecurities_trade_ouch_v3_6.match_attributes.parse(range)
   local display = asx_asxsecurities_trade_ouch_v3_6.match_attributes.display(range, value, packet, parent)
   local element = parent:add(omi_asx_asxsecurities_trade_ouch_v3_6.fields.match_attributes, range, display)
 

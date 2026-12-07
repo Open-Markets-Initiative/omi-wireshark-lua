@@ -92,8 +92,8 @@ omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.symbol_index_mapping_response
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nyse_amexequities_openbook_ultra_v2_1_b.experts.undecoded = ProtoExpert.new("omi.nyse.amexequities.openbook.ultra.v2.1.b.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nyse_amexequities_openbook_ultra_v2_1_b.experts.trailing_bytes = ProtoExpert.new("omi.nyse.amexequities.openbook.ultra.v2.1.b.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nyse_amexequities_openbook_ultra_v2_1_b.experts.undecoded = ProtoExpert.new("nyse.amexequities.openbook.ultra.v2.1.b.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nyse_amexequities_openbook_ultra_v2_1_b.experts.trailing_bytes = ProtoExpert.new("nyse.amexequities.openbook.ultra.v2.1.b.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nyse AmexEquities OpenBook Ultra 2.1.b Formatting
@@ -186,6 +186,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.begin_seq_num = {}
 -- Size: Begin Seq Num
 nyse_amexequities_openbook_ultra_v2_1_b.begin_seq_num.size = 4
 
+-- Parse: Begin Seq Num
+nyse_amexequities_openbook_ultra_v2_1_b.begin_seq_num.parse = TvbRange.int
+
 -- Display: Begin Seq Num
 nyse_amexequities_openbook_ultra_v2_1_b.begin_seq_num.display = function(value)
   return "Begin Seq Num: "..value
@@ -195,7 +198,7 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.begin_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_openbook_ultra_v2_1_b.begin_seq_num.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nyse_amexequities_openbook_ultra_v2_1_b.begin_seq_num.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.begin_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.begin_seq_num, range, value, display)
@@ -209,6 +212,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.chg_qty = {}
 -- Size: Chg Qty
 nyse_amexequities_openbook_ultra_v2_1_b.chg_qty.size = 4
 
+-- Parse: Chg Qty
+nyse_amexequities_openbook_ultra_v2_1_b.chg_qty.parse = TvbRange.int
+
 -- Display: Chg Qty
 nyse_amexequities_openbook_ultra_v2_1_b.chg_qty.display = function(value)
   return "Chg Qty: "..value
@@ -218,7 +224,7 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.chg_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_openbook_ultra_v2_1_b.chg_qty.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nyse_amexequities_openbook_ultra_v2_1_b.chg_qty.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.chg_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.chg_qty, range, value, display)
@@ -232,6 +238,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.delta_size = {}
 -- Size: Delta Size
 nyse_amexequities_openbook_ultra_v2_1_b.delta_size.size = 2
 
+-- Parse: Delta Size
+nyse_amexequities_openbook_ultra_v2_1_b.delta_size.parse = TvbRange.int
+
 -- Display: Delta Size
 nyse_amexequities_openbook_ultra_v2_1_b.delta_size.display = function(value)
   return "Delta Size: "..value
@@ -241,7 +250,7 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.delta_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_openbook_ultra_v2_1_b.delta_size.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nyse_amexequities_openbook_ultra_v2_1_b.delta_size.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.delta_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.delta_size, range, value, display)
@@ -255,6 +264,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.end_seq_num = {}
 -- Size: End Seq Num
 nyse_amexequities_openbook_ultra_v2_1_b.end_seq_num.size = 4
 
+-- Parse: End Seq Num
+nyse_amexequities_openbook_ultra_v2_1_b.end_seq_num.parse = TvbRange.int
+
 -- Display: End Seq Num
 nyse_amexequities_openbook_ultra_v2_1_b.end_seq_num.display = function(value)
   return "End Seq Num: "..value
@@ -264,7 +276,7 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.end_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_openbook_ultra_v2_1_b.end_seq_num.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nyse_amexequities_openbook_ultra_v2_1_b.end_seq_num.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.end_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.end_seq_num, range, value, display)
@@ -278,6 +290,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.filler_1 = {}
 -- Size: Filler 1
 nyse_amexequities_openbook_ultra_v2_1_b.filler_1.size = 1
 
+-- Parse: Filler 1
+nyse_amexequities_openbook_ultra_v2_1_b.filler_1.parse = TvbRange.bytes
+
 -- Display: Filler 1
 nyse_amexequities_openbook_ultra_v2_1_b.filler_1.display = function(value)
   return "Filler 1: "..value
@@ -287,7 +302,7 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.filler_1.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_openbook_ultra_v2_1_b.filler_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_amexequities_openbook_ultra_v2_1_b.filler_1.parse(range):tohex(false, " ")
   local display = nyse_amexequities_openbook_ultra_v2_1_b.filler_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.filler_1, range, range:raw(), display)
@@ -301,6 +316,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.filler_2 = {}
 -- Size: Filler 2
 nyse_amexequities_openbook_ultra_v2_1_b.filler_2.size = 2
 
+-- Parse: Filler 2
+nyse_amexequities_openbook_ultra_v2_1_b.filler_2.parse = TvbRange.bytes
+
 -- Display: Filler 2
 nyse_amexequities_openbook_ultra_v2_1_b.filler_2.display = function(value)
   return "Filler 2: "..value
@@ -310,7 +328,7 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.filler_2.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_openbook_ultra_v2_1_b.filler_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_amexequities_openbook_ultra_v2_1_b.filler_2.parse(range):tohex(false, " ")
   local display = nyse_amexequities_openbook_ultra_v2_1_b.filler_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.filler_2, range, range:raw(), display)
@@ -324,6 +342,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.link_flag = {}
 -- Size: Link Flag
 nyse_amexequities_openbook_ultra_v2_1_b.link_flag.size = 1
 
+-- Parse: Link Flag
+nyse_amexequities_openbook_ultra_v2_1_b.link_flag.parse = TvbRange.uint
+
 -- Display: Link Flag
 nyse_amexequities_openbook_ultra_v2_1_b.link_flag.display = function(value)
   return "Link Flag: "..value
@@ -333,7 +354,7 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.link_flag.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_openbook_ultra_v2_1_b.link_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexequities_openbook_ultra_v2_1_b.link_flag.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.link_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.link_flag, range, value, display)
@@ -347,6 +368,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.link_id_1 = {}
 -- Size: Link Id 1
 nyse_amexequities_openbook_ultra_v2_1_b.link_id_1.size = 4
 
+-- Parse: Link Id 1
+nyse_amexequities_openbook_ultra_v2_1_b.link_id_1.parse = TvbRange.int
+
 -- Display: Link Id 1
 nyse_amexequities_openbook_ultra_v2_1_b.link_id_1.display = function(value)
   return "Link Id 1: "..value
@@ -356,7 +380,7 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.link_id_1.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_openbook_ultra_v2_1_b.link_id_1.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nyse_amexequities_openbook_ultra_v2_1_b.link_id_1.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.link_id_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.link_id_1, range, value, display)
@@ -370,6 +394,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.link_id_2 = {}
 -- Size: Link Id 2
 nyse_amexequities_openbook_ultra_v2_1_b.link_id_2.size = 4
 
+-- Parse: Link Id 2
+nyse_amexequities_openbook_ultra_v2_1_b.link_id_2.parse = TvbRange.int
+
 -- Display: Link Id 2
 nyse_amexequities_openbook_ultra_v2_1_b.link_id_2.display = function(value)
   return "Link Id 2: "..value
@@ -379,7 +406,7 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.link_id_2.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_openbook_ultra_v2_1_b.link_id_2.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nyse_amexequities_openbook_ultra_v2_1_b.link_id_2.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.link_id_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.link_id_2, range, value, display)
@@ -393,6 +420,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.link_id_3 = {}
 -- Size: Link Id 3
 nyse_amexequities_openbook_ultra_v2_1_b.link_id_3.size = 4
 
+-- Parse: Link Id 3
+nyse_amexequities_openbook_ultra_v2_1_b.link_id_3.parse = TvbRange.int
+
 -- Display: Link Id 3
 nyse_amexequities_openbook_ultra_v2_1_b.link_id_3.display = function(value)
   return "Link Id 3: "..value
@@ -402,7 +432,7 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.link_id_3.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_openbook_ultra_v2_1_b.link_id_3.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nyse_amexequities_openbook_ultra_v2_1_b.link_id_3.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.link_id_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.link_id_3, range, value, display)
@@ -416,6 +446,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.message_count = {}
 -- Size: Message Count
 nyse_amexequities_openbook_ultra_v2_1_b.message_count.size = 1
 
+-- Parse: Message Count
+nyse_amexequities_openbook_ultra_v2_1_b.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 nyse_amexequities_openbook_ultra_v2_1_b.message_count.display = function(value)
   return "Message Count: "..value
@@ -425,7 +458,7 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.message_count.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_openbook_ultra_v2_1_b.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexequities_openbook_ultra_v2_1_b.message_count.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.message_count, range, value, display)
@@ -438,6 +471,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.message_type = {}
 
 -- Size: Message Type
 nyse_amexequities_openbook_ultra_v2_1_b.message_type.size = 2
+
+-- Parse: Message Type
+nyse_amexequities_openbook_ultra_v2_1_b.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 nyse_amexequities_openbook_ultra_v2_1_b.message_type.labels = {
@@ -464,7 +500,7 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_openbook_ultra_v2_1_b.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexequities_openbook_ultra_v2_1_b.message_type.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.message_type, range, value, display)
@@ -478,6 +514,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.mpv = {}
 -- Size: Mpv
 nyse_amexequities_openbook_ultra_v2_1_b.mpv.size = 2
 
+-- Parse: Mpv
+nyse_amexequities_openbook_ultra_v2_1_b.mpv.parse = TvbRange.int
+
 -- Display: Mpv
 nyse_amexequities_openbook_ultra_v2_1_b.mpv.display = function(value)
   return "Mpv: "..value
@@ -487,7 +526,7 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.mpv.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_openbook_ultra_v2_1_b.mpv.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nyse_amexequities_openbook_ultra_v2_1_b.mpv.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.mpv.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.mpv, range, value, display)
@@ -501,6 +540,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.msg_type = {}
 -- Size: Msg Type
 nyse_amexequities_openbook_ultra_v2_1_b.msg_type.size = 2
 
+-- Parse: Msg Type
+nyse_amexequities_openbook_ultra_v2_1_b.msg_type.parse = TvbRange.int
+
 -- Display: Msg Type
 nyse_amexequities_openbook_ultra_v2_1_b.msg_type.display = function(value)
   return "Msg Type: "..value
@@ -510,7 +552,7 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.msg_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_openbook_ultra_v2_1_b.msg_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nyse_amexequities_openbook_ultra_v2_1_b.msg_type.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.msg_type, range, value, display)
@@ -524,6 +566,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.next_sequence_number = {}
 -- Size: Next Sequence Number
 nyse_amexequities_openbook_ultra_v2_1_b.next_sequence_number.size = 4
 
+-- Parse: Next Sequence Number
+nyse_amexequities_openbook_ultra_v2_1_b.next_sequence_number.parse = TvbRange.int
+
 -- Display: Next Sequence Number
 nyse_amexequities_openbook_ultra_v2_1_b.next_sequence_number.display = function(value)
   return "Next Sequence Number: "..value
@@ -533,7 +578,7 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.next_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_openbook_ultra_v2_1_b.next_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nyse_amexequities_openbook_ultra_v2_1_b.next_sequence_number.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.next_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.next_sequence_number, range, value, display)
@@ -547,6 +592,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.num_orders = {}
 -- Size: Num Orders
 nyse_amexequities_openbook_ultra_v2_1_b.num_orders.size = 2
 
+-- Parse: Num Orders
+nyse_amexequities_openbook_ultra_v2_1_b.num_orders.parse = TvbRange.int
+
 -- Display: Num Orders
 nyse_amexequities_openbook_ultra_v2_1_b.num_orders.display = function(value)
   return "Num Orders: "..value
@@ -556,7 +604,7 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.num_orders.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_openbook_ultra_v2_1_b.num_orders.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nyse_amexequities_openbook_ultra_v2_1_b.num_orders.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.num_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.num_orders, range, value, display)
@@ -570,6 +618,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.packet_size = {}
 -- Size: Packet Size
 nyse_amexequities_openbook_ultra_v2_1_b.packet_size.size = 2
 
+-- Parse: Packet Size
+nyse_amexequities_openbook_ultra_v2_1_b.packet_size.parse = TvbRange.uint
+
 -- Display: Packet Size
 nyse_amexequities_openbook_ultra_v2_1_b.packet_size.display = function(value)
   return "Packet Size: "..value
@@ -579,7 +630,7 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.packet_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_openbook_ultra_v2_1_b.packet_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexequities_openbook_ultra_v2_1_b.packet_size.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.packet_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.packet_size, range, value, display)
@@ -593,6 +644,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.price_numerator = {}
 -- Size: Price Numerator
 nyse_amexequities_openbook_ultra_v2_1_b.price_numerator.size = 4
 
+-- Parse: Price Numerator
+nyse_amexequities_openbook_ultra_v2_1_b.price_numerator.parse = TvbRange.int
+
 -- Display: Price Numerator
 nyse_amexequities_openbook_ultra_v2_1_b.price_numerator.display = function(value)
   return "Price Numerator: "..value
@@ -602,7 +656,7 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.price_numerator.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_openbook_ultra_v2_1_b.price_numerator.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nyse_amexequities_openbook_ultra_v2_1_b.price_numerator.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.price_numerator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.price_numerator, range, value, display)
@@ -616,6 +670,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.price_scale_code = {}
 -- Size: Price Scale Code
 nyse_amexequities_openbook_ultra_v2_1_b.price_scale_code.size = 1
 
+-- Parse: Price Scale Code
+nyse_amexequities_openbook_ultra_v2_1_b.price_scale_code.parse = TvbRange.int
+
 -- Display: Price Scale Code
 nyse_amexequities_openbook_ultra_v2_1_b.price_scale_code.display = function(value)
   return "Price Scale Code: "..value
@@ -625,7 +682,7 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.price_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_openbook_ultra_v2_1_b.price_scale_code.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nyse_amexequities_openbook_ultra_v2_1_b.price_scale_code.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.price_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.price_scale_code, range, value, display)
@@ -638,6 +695,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.product_id = {}
 
 -- Size: Product Id
 nyse_amexequities_openbook_ultra_v2_1_b.product_id.size = 1
+
+-- Parse: Product Id
+nyse_amexequities_openbook_ultra_v2_1_b.product_id.parse = TvbRange.uint
 
 -- Display: Product Id
 nyse_amexequities_openbook_ultra_v2_1_b.product_id.display = function(value)
@@ -652,7 +712,7 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.product_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_openbook_ultra_v2_1_b.product_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexequities_openbook_ultra_v2_1_b.product_id.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.product_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.product_id, range, value, display)
@@ -816,6 +876,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.reserved_1 = {}
 -- Size: Reserved 1
 nyse_amexequities_openbook_ultra_v2_1_b.reserved_1.size = 1
 
+-- Parse: Reserved 1
+nyse_amexequities_openbook_ultra_v2_1_b.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 nyse_amexequities_openbook_ultra_v2_1_b.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -825,7 +888,7 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_openbook_ultra_v2_1_b.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_amexequities_openbook_ultra_v2_1_b.reserved_1.parse(range):tohex(false, " ")
   local display = nyse_amexequities_openbook_ultra_v2_1_b.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.reserved_1, range, range:raw(), display)
@@ -839,6 +902,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.retransmission_flag = {}
 -- Size: Retransmission Flag
 nyse_amexequities_openbook_ultra_v2_1_b.retransmission_flag.size = 1
 
+-- Parse: Retransmission Flag
+nyse_amexequities_openbook_ultra_v2_1_b.retransmission_flag.parse = TvbRange.uint
+
 -- Display: Retransmission Flag
 nyse_amexequities_openbook_ultra_v2_1_b.retransmission_flag.display = function(value)
   return "Retransmission Flag: "..value
@@ -848,7 +914,7 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.retransmission_flag.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_openbook_ultra_v2_1_b.retransmission_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexequities_openbook_ultra_v2_1_b.retransmission_flag.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.retransmission_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.retransmission_flag, range, value, display)
@@ -862,6 +928,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.sequence_number = {}
 -- Size: Sequence Number
 nyse_amexequities_openbook_ultra_v2_1_b.sequence_number.size = 4
 
+-- Parse: Sequence Number
+nyse_amexequities_openbook_ultra_v2_1_b.sequence_number.parse = TvbRange.uint
+
 -- Display: Sequence Number
 nyse_amexequities_openbook_ultra_v2_1_b.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -871,7 +940,7 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_openbook_ultra_v2_1_b.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexequities_openbook_ultra_v2_1_b.sequence_number.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.sequence_number, range, value, display)
@@ -967,6 +1036,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.source_seq_num = {}
 -- Size: Source Seq Num
 nyse_amexequities_openbook_ultra_v2_1_b.source_seq_num.size = 4
 
+-- Parse: Source Seq Num
+nyse_amexequities_openbook_ultra_v2_1_b.source_seq_num.parse = TvbRange.int
+
 -- Display: Source Seq Num
 nyse_amexequities_openbook_ultra_v2_1_b.source_seq_num.display = function(value)
   return "Source Seq Num: "..value
@@ -976,7 +1048,7 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.source_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_openbook_ultra_v2_1_b.source_seq_num.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nyse_amexequities_openbook_ultra_v2_1_b.source_seq_num.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.source_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.source_seq_num, range, value, display)
@@ -990,6 +1062,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.source_session_id = {}
 -- Size: Source Session Id
 nyse_amexequities_openbook_ultra_v2_1_b.source_session_id.size = 1
 
+-- Parse: Source Session Id
+nyse_amexequities_openbook_ultra_v2_1_b.source_session_id.parse = TvbRange.int
+
 -- Display: Source Session Id
 nyse_amexequities_openbook_ultra_v2_1_b.source_session_id.display = function(value)
   return "Source Session Id: "..value
@@ -999,7 +1074,7 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.source_session_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_openbook_ultra_v2_1_b.source_session_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nyse_amexequities_openbook_ultra_v2_1_b.source_session_id.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.source_session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.source_session_id, range, value, display)
@@ -1012,6 +1087,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.source_time = {}
 
 -- Size: Source Time
 nyse_amexequities_openbook_ultra_v2_1_b.source_time.size = 4
+
+-- Parse: Source Time
+nyse_amexequities_openbook_ultra_v2_1_b.source_time.parse = TvbRange.int
 
 -- Display: Source Time
 nyse_amexequities_openbook_ultra_v2_1_b.source_time.display = function(value, buffer, offset, packet, parent)
@@ -1046,7 +1124,7 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.source_time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_openbook_ultra_v2_1_b.source_time.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nyse_amexequities_openbook_ultra_v2_1_b.source_time.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.source_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.source_time, range, value, display)
@@ -1060,6 +1138,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.source_time_micro_secs = {}
 -- Size: Source Time Micro Secs
 nyse_amexequities_openbook_ultra_v2_1_b.source_time_micro_secs.size = 2
 
+-- Parse: Source Time Micro Secs
+nyse_amexequities_openbook_ultra_v2_1_b.source_time_micro_secs.parse = TvbRange.int
+
 -- Display: Source Time Micro Secs
 nyse_amexequities_openbook_ultra_v2_1_b.source_time_micro_secs.display = function(value)
   return "Source Time Micro Secs: "..value
@@ -1069,7 +1150,7 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.source_time_micro_secs.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_openbook_ultra_v2_1_b.source_time_micro_secs.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nyse_amexequities_openbook_ultra_v2_1_b.source_time_micro_secs.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.source_time_micro_secs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.source_time_micro_secs, range, value, display)
@@ -1204,6 +1285,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.symbol_index = {}
 -- Size: Symbol Index
 nyse_amexequities_openbook_ultra_v2_1_b.symbol_index.size = 4
 
+-- Parse: Symbol Index
+nyse_amexequities_openbook_ultra_v2_1_b.symbol_index.parse = TvbRange.int
+
 -- Display: Symbol Index
 nyse_amexequities_openbook_ultra_v2_1_b.symbol_index.display = function(value)
   return "Symbol Index: "..value
@@ -1213,7 +1297,7 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.symbol_index.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_openbook_ultra_v2_1_b.symbol_index.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nyse_amexequities_openbook_ultra_v2_1_b.symbol_index.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.symbol_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.symbol_index, range, value, display)
@@ -1227,6 +1311,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.symbol_seq_num = {}
 -- Size: Symbol Seq Num
 nyse_amexequities_openbook_ultra_v2_1_b.symbol_seq_num.size = 4
 
+-- Parse: Symbol Seq Num
+nyse_amexequities_openbook_ultra_v2_1_b.symbol_seq_num.parse = TvbRange.int
+
 -- Display: Symbol Seq Num
 nyse_amexequities_openbook_ultra_v2_1_b.symbol_seq_num.display = function(value)
   return "Symbol Seq Num: "..value
@@ -1236,7 +1323,7 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.symbol_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_openbook_ultra_v2_1_b.symbol_seq_num.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nyse_amexequities_openbook_ultra_v2_1_b.symbol_seq_num.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.symbol_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.symbol_seq_num, range, value, display)
@@ -1250,6 +1337,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.timestamp = {}
 -- Size: Timestamp
 nyse_amexequities_openbook_ultra_v2_1_b.timestamp.size = 4
 
+-- Parse: Timestamp
+nyse_amexequities_openbook_ultra_v2_1_b.timestamp.parse = TvbRange.uint
+
 -- Display: Timestamp
 nyse_amexequities_openbook_ultra_v2_1_b.timestamp.display = function(value)
   return "Timestamp: "..value
@@ -1259,7 +1349,7 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_openbook_ultra_v2_1_b.timestamp.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexequities_openbook_ultra_v2_1_b.timestamp.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.timestamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.timestamp, range, value, display)
@@ -1334,6 +1424,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.update_size = {}
 -- Size: Update Size
 nyse_amexequities_openbook_ultra_v2_1_b.update_size.size = 2
 
+-- Parse: Update Size
+nyse_amexequities_openbook_ultra_v2_1_b.update_size.parse = TvbRange.int
+
 -- Display: Update Size
 nyse_amexequities_openbook_ultra_v2_1_b.update_size.display = function(value)
   return "Update Size: "..value
@@ -1343,7 +1436,7 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.update_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_openbook_ultra_v2_1_b.update_size.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nyse_amexequities_openbook_ultra_v2_1_b.update_size.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.update_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.update_size, range, value, display)
@@ -1357,6 +1450,9 @@ nyse_amexequities_openbook_ultra_v2_1_b.volume = {}
 -- Size: Volume
 nyse_amexequities_openbook_ultra_v2_1_b.volume.size = 4
 
+-- Parse: Volume
+nyse_amexequities_openbook_ultra_v2_1_b.volume.parse = TvbRange.int
+
 -- Display: Volume
 nyse_amexequities_openbook_ultra_v2_1_b.volume.display = function(value)
   return "Volume: "..value
@@ -1366,7 +1462,7 @@ end
 nyse_amexequities_openbook_ultra_v2_1_b.volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexequities_openbook_ultra_v2_1_b.volume.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nyse_amexequities_openbook_ultra_v2_1_b.volume.parse(range)
   local display = nyse_amexequities_openbook_ultra_v2_1_b.volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexequities_openbook_ultra_v2_1_b.fields.volume, range, value, display)

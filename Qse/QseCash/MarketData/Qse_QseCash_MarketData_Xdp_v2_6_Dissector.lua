@@ -273,10 +273,10 @@ omi_qse_qsecash_marketdata_xdp_v2_6.fields.message_index = ProtoField.new("Messa
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_qse_qsecash_marketdata_xdp_v2_6.experts.undecoded = ProtoExpert.new("omi.qse.qsecash.marketdata.xdp.v2.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_qse_qsecash_marketdata_xdp_v2_6.experts.trailing_bytes = ProtoExpert.new("omi.qse.qsecash.marketdata.xdp.v2.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_qse_qsecash_marketdata_xdp_v2_6.experts.message_size_too_small = ProtoExpert.new("omi.qse.qsecash.marketdata.xdp.v2.6.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
-omi_qse_qsecash_marketdata_xdp_v2_6.experts.uncounted = ProtoExpert.new("omi.qse.qsecash.marketdata.xdp.v2.6.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
+omi_qse_qsecash_marketdata_xdp_v2_6.experts.undecoded = ProtoExpert.new("qse.qsecash.marketdata.xdp.v2.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_qse_qsecash_marketdata_xdp_v2_6.experts.trailing_bytes = ProtoExpert.new("qse.qsecash.marketdata.xdp.v2.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_qse_qsecash_marketdata_xdp_v2_6.experts.message_size_too_small = ProtoExpert.new("qse.qsecash.marketdata.xdp.v2.6.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_qse_qsecash_marketdata_xdp_v2_6.experts.uncounted = ProtoExpert.new("qse.qsecash.marketdata.xdp.v2.6.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Qse QseCash MarketData Xdp 2.6 Formatting
@@ -374,6 +374,9 @@ qse_qsecash_marketdata_xdp_v2_6.action_affecting_state = {}
 -- Size: Action Affecting State
 qse_qsecash_marketdata_xdp_v2_6.action_affecting_state.size = 1
 
+-- Parse: Action Affecting State
+qse_qsecash_marketdata_xdp_v2_6.action_affecting_state.parse = TvbRange.string
+
 -- Display: Action Affecting State
 qse_qsecash_marketdata_xdp_v2_6.action_affecting_state.labels = {
   ["0"] = "Action Affecting State: Not Applicable (0)",
@@ -394,7 +397,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.action_affecting_state.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.action_affecting_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = qse_qsecash_marketdata_xdp_v2_6.action_affecting_state.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.action_affecting_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.action_affecting_state, range, value, display)
@@ -407,6 +410,9 @@ qse_qsecash_marketdata_xdp_v2_6.action_type = {}
 
 -- Size: Action Type
 qse_qsecash_marketdata_xdp_v2_6.action_type.size = 1
+
+-- Parse: Action Type
+qse_qsecash_marketdata_xdp_v2_6.action_type.parse = TvbRange.string
 
 -- Display: Action Type
 qse_qsecash_marketdata_xdp_v2_6.action_type.labels = {
@@ -425,7 +431,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.action_type.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.action_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = qse_qsecash_marketdata_xdp_v2_6.action_type.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.action_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.action_type, range, value, display)
@@ -478,6 +484,9 @@ qse_qsecash_marketdata_xdp_v2_6.adjusted_closing_price = {}
 -- Size: Adjusted Closing Price
 qse_qsecash_marketdata_xdp_v2_6.adjusted_closing_price.size = 4
 
+-- Parse: Adjusted Closing Price
+qse_qsecash_marketdata_xdp_v2_6.adjusted_closing_price.parse = TvbRange.uint
+
 -- Display: Adjusted Closing Price
 qse_qsecash_marketdata_xdp_v2_6.adjusted_closing_price.display = function(value)
   return "Adjusted Closing Price: "..value
@@ -487,7 +496,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.adjusted_closing_price.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.adjusted_closing_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.adjusted_closing_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.adjusted_closing_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.adjusted_closing_price, range, value, display)
@@ -501,6 +510,9 @@ qse_qsecash_marketdata_xdp_v2_6.aggregated_volume = {}
 -- Size: Aggregated Volume
 qse_qsecash_marketdata_xdp_v2_6.aggregated_volume.size = 4
 
+-- Parse: Aggregated Volume
+qse_qsecash_marketdata_xdp_v2_6.aggregated_volume.parse = TvbRange.uint
+
 -- Display: Aggregated Volume
 qse_qsecash_marketdata_xdp_v2_6.aggregated_volume.display = function(value)
   return "Aggregated Volume: "..value
@@ -510,7 +522,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.aggregated_volume.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.aggregated_volume.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.aggregated_volume.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.aggregated_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.aggregated_volume, range, value, display)
@@ -523,6 +535,9 @@ qse_qsecash_marketdata_xdp_v2_6.algo = {}
 
 -- Size: Algo
 qse_qsecash_marketdata_xdp_v2_6.algo.size = 1
+
+-- Parse: Algo
+qse_qsecash_marketdata_xdp_v2_6.algo.parse = TvbRange.string
 
 -- Display: Algo
 qse_qsecash_marketdata_xdp_v2_6.algo.labels = {
@@ -538,7 +553,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.algo.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.algo.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = qse_qsecash_marketdata_xdp_v2_6.algo.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.algo.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.algo, range, value, display)
@@ -552,6 +567,9 @@ qse_qsecash_marketdata_xdp_v2_6.amount_traded = {}
 -- Size: Amount Traded
 qse_qsecash_marketdata_xdp_v2_6.amount_traded.size = 4
 
+-- Parse: Amount Traded
+qse_qsecash_marketdata_xdp_v2_6.amount_traded.parse = TvbRange.uint
+
 -- Display: Amount Traded
 qse_qsecash_marketdata_xdp_v2_6.amount_traded.display = function(value)
   return "Amount Traded: "..value
@@ -561,7 +579,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.amount_traded.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.amount_traded.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.amount_traded.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.amount_traded.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.amount_traded, range, value, display)
@@ -575,6 +593,9 @@ qse_qsecash_marketdata_xdp_v2_6.ask_price = {}
 -- Size: Ask Price
 qse_qsecash_marketdata_xdp_v2_6.ask_price.size = 4
 
+-- Parse: Ask Price
+qse_qsecash_marketdata_xdp_v2_6.ask_price.parse = TvbRange.uint
+
 -- Display: Ask Price
 qse_qsecash_marketdata_xdp_v2_6.ask_price.display = function(value)
   return "Ask Price: "..value
@@ -584,7 +605,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.ask_price.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.ask_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.ask_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.ask_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.ask_price, range, value, display)
@@ -598,6 +619,9 @@ qse_qsecash_marketdata_xdp_v2_6.ask_size = {}
 -- Size: Ask Size
 qse_qsecash_marketdata_xdp_v2_6.ask_size.size = 4
 
+-- Parse: Ask Size
+qse_qsecash_marketdata_xdp_v2_6.ask_size.parse = TvbRange.uint
+
 -- Display: Ask Size
 qse_qsecash_marketdata_xdp_v2_6.ask_size.display = function(value)
   return "Ask Size: "..value
@@ -607,7 +631,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.ask_size.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.ask_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.ask_size.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.ask_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.ask_size, range, value, display)
@@ -621,6 +645,9 @@ qse_qsecash_marketdata_xdp_v2_6.auth_shares = {}
 -- Size: Auth Shares
 qse_qsecash_marketdata_xdp_v2_6.auth_shares.size = 8
 
+-- Parse: Auth Shares
+qse_qsecash_marketdata_xdp_v2_6.auth_shares.parse = TvbRange.uint64
+
 -- Display: Auth Shares
 qse_qsecash_marketdata_xdp_v2_6.auth_shares.display = function(value)
   return "Auth Shares: "..value
@@ -630,7 +657,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.auth_shares.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.auth_shares.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = qse_qsecash_marketdata_xdp_v2_6.auth_shares.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.auth_shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.auth_shares, range, value, display)
@@ -683,6 +710,9 @@ qse_qsecash_marketdata_xdp_v2_6.bid_price = {}
 -- Size: Bid Price
 qse_qsecash_marketdata_xdp_v2_6.bid_price.size = 4
 
+-- Parse: Bid Price
+qse_qsecash_marketdata_xdp_v2_6.bid_price.parse = TvbRange.uint
+
 -- Display: Bid Price
 qse_qsecash_marketdata_xdp_v2_6.bid_price.display = function(value)
   return "Bid Price: "..value
@@ -692,7 +722,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.bid_price.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.bid_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.bid_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.bid_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.bid_price, range, value, display)
@@ -706,6 +736,9 @@ qse_qsecash_marketdata_xdp_v2_6.bid_size = {}
 -- Size: Bid Size
 qse_qsecash_marketdata_xdp_v2_6.bid_size.size = 4
 
+-- Parse: Bid Size
+qse_qsecash_marketdata_xdp_v2_6.bid_size.parse = TvbRange.uint
+
 -- Display: Bid Size
 qse_qsecash_marketdata_xdp_v2_6.bid_size.display = function(value)
   return "Bid Size: "..value
@@ -715,7 +748,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.bid_size.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.bid_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.bid_size.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.bid_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.bid_size, range, value, display)
@@ -814,6 +847,9 @@ qse_qsecash_marketdata_xdp_v2_6.clearing_level = {}
 -- Size: Clearing Level
 qse_qsecash_marketdata_xdp_v2_6.clearing_level.size = 4
 
+-- Parse: Clearing Level
+qse_qsecash_marketdata_xdp_v2_6.clearing_level.parse = TvbRange.uint
+
 -- Display: Clearing Level
 qse_qsecash_marketdata_xdp_v2_6.clearing_level.display = function(value)
   return "Clearing Level: "..value
@@ -823,7 +859,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.clearing_level.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.clearing_level.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.clearing_level.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.clearing_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.clearing_level, range, value, display)
@@ -836,6 +872,9 @@ qse_qsecash_marketdata_xdp_v2_6.clearing_time = {}
 
 -- Size: Clearing Time
 qse_qsecash_marketdata_xdp_v2_6.clearing_time.size = 4
+
+-- Parse: Clearing Time
+qse_qsecash_marketdata_xdp_v2_6.clearing_time.parse = TvbRange.uint
 
 -- Display: Clearing Time
 qse_qsecash_marketdata_xdp_v2_6.clearing_time.display = function(value, buffer, offset, packet, parent)
@@ -870,7 +909,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.clearing_time.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.clearing_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.clearing_time.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.clearing_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.clearing_time, range, value, display)
@@ -884,6 +923,9 @@ qse_qsecash_marketdata_xdp_v2_6.closing_price = {}
 -- Size: Closing Price
 qse_qsecash_marketdata_xdp_v2_6.closing_price.size = 4
 
+-- Parse: Closing Price
+qse_qsecash_marketdata_xdp_v2_6.closing_price.parse = TvbRange.uint
+
 -- Display: Closing Price
 qse_qsecash_marketdata_xdp_v2_6.closing_price.display = function(value)
   return "Closing Price: "..value
@@ -893,7 +935,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.closing_price.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.closing_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.closing_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.closing_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.closing_price, range, value, display)
@@ -907,6 +949,9 @@ qse_qsecash_marketdata_xdp_v2_6.closing_price_rule = {}
 -- Size: Closing Price Rule
 qse_qsecash_marketdata_xdp_v2_6.closing_price_rule.size = 2
 
+-- Parse: Closing Price Rule
+qse_qsecash_marketdata_xdp_v2_6.closing_price_rule.parse = TvbRange.uint
+
 -- Display: Closing Price Rule
 qse_qsecash_marketdata_xdp_v2_6.closing_price_rule.display = function(value)
   return "Closing Price Rule: "..value
@@ -916,7 +961,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.closing_price_rule.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.closing_price_rule.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.closing_price_rule.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.closing_price_rule.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.closing_price_rule, range, value, display)
@@ -930,6 +975,9 @@ qse_qsecash_marketdata_xdp_v2_6.closing_reference_level = {}
 -- Size: Closing Reference Level
 qse_qsecash_marketdata_xdp_v2_6.closing_reference_level.size = 4
 
+-- Parse: Closing Reference Level
+qse_qsecash_marketdata_xdp_v2_6.closing_reference_level.parse = TvbRange.uint
+
 -- Display: Closing Reference Level
 qse_qsecash_marketdata_xdp_v2_6.closing_reference_level.display = function(value)
   return "Closing Reference Level: "..value
@@ -939,7 +987,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.closing_reference_level.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.closing_reference_level.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.closing_reference_level.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.closing_reference_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.closing_reference_level, range, value, display)
@@ -952,6 +1000,9 @@ qse_qsecash_marketdata_xdp_v2_6.closing_reference_time = {}
 
 -- Size: Closing Reference Time
 qse_qsecash_marketdata_xdp_v2_6.closing_reference_time.size = 4
+
+-- Parse: Closing Reference Time
+qse_qsecash_marketdata_xdp_v2_6.closing_reference_time.parse = TvbRange.uint
 
 -- Display: Closing Reference Time
 qse_qsecash_marketdata_xdp_v2_6.closing_reference_time.display = function(value, buffer, offset, packet, parent)
@@ -986,7 +1037,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.closing_reference_time.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.closing_reference_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.closing_reference_time.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.closing_reference_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.closing_reference_time, range, value, display)
@@ -999,6 +1050,9 @@ qse_qsecash_marketdata_xdp_v2_6.collar_type = {}
 
 -- Size: Collar Type
 qse_qsecash_marketdata_xdp_v2_6.collar_type.size = 1
+
+-- Parse: Collar Type
+qse_qsecash_marketdata_xdp_v2_6.collar_type.parse = TvbRange.string
 
 -- Display: Collar Type
 qse_qsecash_marketdata_xdp_v2_6.collar_type.labels = {
@@ -1014,7 +1068,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.collar_type.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.collar_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = qse_qsecash_marketdata_xdp_v2_6.collar_type.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.collar_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.collar_type, range, value, display)
@@ -1028,6 +1082,9 @@ qse_qsecash_marketdata_xdp_v2_6.cumulative_quantity = {}
 -- Size: Cumulative Quantity
 qse_qsecash_marketdata_xdp_v2_6.cumulative_quantity.size = 4
 
+-- Parse: Cumulative Quantity
+qse_qsecash_marketdata_xdp_v2_6.cumulative_quantity.parse = TvbRange.uint
+
 -- Display: Cumulative Quantity
 qse_qsecash_marketdata_xdp_v2_6.cumulative_quantity.display = function(value)
   return "Cumulative Quantity: "..value
@@ -1037,7 +1094,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.cumulative_quantity.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.cumulative_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.cumulative_quantity.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.cumulative_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.cumulative_quantity, range, value, display)
@@ -1051,6 +1108,9 @@ qse_qsecash_marketdata_xdp_v2_6.currency_coef = {}
 -- Size: Currency Coef
 qse_qsecash_marketdata_xdp_v2_6.currency_coef.size = 4
 
+-- Parse: Currency Coef
+qse_qsecash_marketdata_xdp_v2_6.currency_coef.parse = TvbRange.uint
+
 -- Display: Currency Coef
 qse_qsecash_marketdata_xdp_v2_6.currency_coef.display = function(value)
   return "Currency Coef: "..value
@@ -1060,7 +1120,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.currency_coef.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.currency_coef.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.currency_coef.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.currency_coef.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.currency_coef, range, value, display)
@@ -1074,6 +1134,9 @@ qse_qsecash_marketdata_xdp_v2_6.currency_coef_scale_code = {}
 -- Size: Currency Coef Scale Code
 qse_qsecash_marketdata_xdp_v2_6.currency_coef_scale_code.size = 1
 
+-- Parse: Currency Coef Scale Code
+qse_qsecash_marketdata_xdp_v2_6.currency_coef_scale_code.parse = TvbRange.uint
+
 -- Display: Currency Coef Scale Code
 qse_qsecash_marketdata_xdp_v2_6.currency_coef_scale_code.display = function(value)
   return "Currency Coef Scale Code: "..value
@@ -1083,7 +1146,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.currency_coef_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.currency_coef_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.currency_coef_scale_code.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.currency_coef_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.currency_coef_scale_code, range, value, display)
@@ -1135,6 +1198,9 @@ qse_qsecash_marketdata_xdp_v2_6.delivery_flag = {}
 -- Size: Delivery Flag
 qse_qsecash_marketdata_xdp_v2_6.delivery_flag.size = 1
 
+-- Parse: Delivery Flag
+qse_qsecash_marketdata_xdp_v2_6.delivery_flag.parse = TvbRange.uint
+
 -- Display: Delivery Flag
 qse_qsecash_marketdata_xdp_v2_6.delivery_flag.labels = {
   [0] = "Delivery Flag: Real Time Message Uncompressed (0)",
@@ -1150,7 +1216,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.delivery_flag.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.delivery_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.delivery_flag.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.delivery_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.delivery_flag, range, value, display)
@@ -1217,6 +1283,9 @@ qse_qsecash_marketdata_xdp_v2_6.e_mail_msg_number = {}
 -- Size: E Mail Msg Number
 qse_qsecash_marketdata_xdp_v2_6.e_mail_msg_number.size = 2
 
+-- Parse: E Mail Msg Number
+qse_qsecash_marketdata_xdp_v2_6.e_mail_msg_number.parse = TvbRange.uint
+
 -- Display: E Mail Msg Number
 qse_qsecash_marketdata_xdp_v2_6.e_mail_msg_number.display = function(value)
   return "E Mail Msg Number: "..value
@@ -1226,7 +1295,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.e_mail_msg_number.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.e_mail_msg_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.e_mail_msg_number.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.e_mail_msg_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.e_mail_msg_number, range, value, display)
@@ -1318,6 +1387,9 @@ qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_1 = {}
 -- Size: Filler Ascii Str 1
 qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_1.size = 1
 
+-- Parse: Filler Ascii Str 1
+qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_1.parse = TvbRange.bytes
+
 -- Display: Filler Ascii Str 1
 qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_1.display = function(value)
   return "Filler Ascii Str 1: "..value
@@ -1327,7 +1399,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_1.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_1.parse(range):tohex(false, " ")
   local display = qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.filler_ascii_str_1, range, range:raw(), display)
@@ -1341,6 +1413,9 @@ qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_2 = {}
 -- Size: Filler Ascii Str 2
 qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_2.size = 2
 
+-- Parse: Filler Ascii Str 2
+qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_2.parse = TvbRange.bytes
+
 -- Display: Filler Ascii Str 2
 qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_2.display = function(value)
   return "Filler Ascii Str 2: "..value
@@ -1350,7 +1425,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_2.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_2.parse(range):tohex(false, " ")
   local display = qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.filler_ascii_str_2, range, range:raw(), display)
@@ -1364,6 +1439,9 @@ qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_3 = {}
 -- Size: Filler Ascii Str 3
 qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_3.size = 3
 
+-- Parse: Filler Ascii Str 3
+qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_3.parse = TvbRange.bytes
+
 -- Display: Filler Ascii Str 3
 qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_3.display = function(value)
   return "Filler Ascii Str 3: "..value
@@ -1373,7 +1451,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_3.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_3.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_3.parse(range):tohex(false, " ")
   local display = qse_qsecash_marketdata_xdp_v2_6.filler_ascii_str_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.filler_ascii_str_3, range, range:raw(), display)
@@ -1387,6 +1465,9 @@ qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_1 = {}
 -- Size: Filler Binary Int 1
 qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_1.size = 1
 
+-- Parse: Filler Binary Int 1
+qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_1.parse = TvbRange.bytes
+
 -- Display: Filler Binary Int 1
 qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_1.display = function(value)
   return "Filler Binary Int 1: "..value
@@ -1396,7 +1477,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_1.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_1.parse(range):tohex(false, " ")
   local display = qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.filler_binary_int_1, range, range:raw(), display)
@@ -1410,6 +1491,9 @@ qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_12 = {}
 -- Size: Filler Binary Int 12
 qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_12.size = 12
 
+-- Parse: Filler Binary Int 12
+qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_12.parse = TvbRange.bytes
+
 -- Display: Filler Binary Int 12
 qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_12.display = function(value)
   return "Filler Binary Int 12: "..value
@@ -1419,7 +1503,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_12.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_12.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_12.parse(range):tohex(false, " ")
   local display = qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_12.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.filler_binary_int_12, range, range:raw(), display)
@@ -1433,6 +1517,9 @@ qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_2 = {}
 -- Size: Filler Binary Int 2
 qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_2.size = 2
 
+-- Parse: Filler Binary Int 2
+qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_2.parse = TvbRange.bytes
+
 -- Display: Filler Binary Int 2
 qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_2.display = function(value)
   return "Filler Binary Int 2: "..value
@@ -1442,7 +1529,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_2.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_2.parse(range):tohex(false, " ")
   local display = qse_qsecash_marketdata_xdp_v2_6.filler_binary_int_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.filler_binary_int_2, range, range:raw(), display)
@@ -1495,6 +1582,9 @@ qse_qsecash_marketdata_xdp_v2_6.first_level = {}
 -- Size: First Level
 qse_qsecash_marketdata_xdp_v2_6.first_level.size = 4
 
+-- Parse: First Level
+qse_qsecash_marketdata_xdp_v2_6.first_level.parse = TvbRange.uint
+
 -- Display: First Level
 qse_qsecash_marketdata_xdp_v2_6.first_level.display = function(value)
   return "First Level: "..value
@@ -1504,7 +1594,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.first_level.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.first_level.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.first_level.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.first_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.first_level, range, value, display)
@@ -1518,6 +1608,9 @@ qse_qsecash_marketdata_xdp_v2_6.first_price = {}
 -- Size: First Price
 qse_qsecash_marketdata_xdp_v2_6.first_price.size = 4
 
+-- Parse: First Price
+qse_qsecash_marketdata_xdp_v2_6.first_price.parse = TvbRange.uint
+
 -- Display: First Price
 qse_qsecash_marketdata_xdp_v2_6.first_price.display = function(value)
   return "First Price: "..value
@@ -1527,7 +1620,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.first_price.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.first_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.first_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.first_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.first_price, range, value, display)
@@ -1589,6 +1682,9 @@ qse_qsecash_marketdata_xdp_v2_6.first_time = {}
 -- Size: First Time
 qse_qsecash_marketdata_xdp_v2_6.first_time.size = 4
 
+-- Parse: First Time
+qse_qsecash_marketdata_xdp_v2_6.first_time.parse = TvbRange.uint
+
 -- Display: First Time
 qse_qsecash_marketdata_xdp_v2_6.first_time.display = function(value, buffer, offset, packet, parent)
   -- Raw display mode
@@ -1622,7 +1718,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.first_time.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.first_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.first_time.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.first_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.first_time, range, value, display)
@@ -1636,6 +1732,9 @@ qse_qsecash_marketdata_xdp_v2_6.fix_price_tick = {}
 -- Size: Fix Price Tick
 qse_qsecash_marketdata_xdp_v2_6.fix_price_tick.size = 4
 
+-- Parse: Fix Price Tick
+qse_qsecash_marketdata_xdp_v2_6.fix_price_tick.parse = TvbRange.uint
+
 -- Display: Fix Price Tick
 qse_qsecash_marketdata_xdp_v2_6.fix_price_tick.display = function(value)
   return "Fix Price Tick: "..value
@@ -1645,7 +1744,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.fix_price_tick.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.fix_price_tick.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.fix_price_tick.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.fix_price_tick.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.fix_price_tick, range, value, display)
@@ -1659,6 +1758,9 @@ qse_qsecash_marketdata_xdp_v2_6.fix_price_tick_scale_code = {}
 -- Size: Fix Price Tick Scale Code
 qse_qsecash_marketdata_xdp_v2_6.fix_price_tick_scale_code.size = 1
 
+-- Parse: Fix Price Tick Scale Code
+qse_qsecash_marketdata_xdp_v2_6.fix_price_tick_scale_code.parse = TvbRange.uint
+
 -- Display: Fix Price Tick Scale Code
 qse_qsecash_marketdata_xdp_v2_6.fix_price_tick_scale_code.display = function(value)
   return "Fix Price Tick Scale Code: "..value
@@ -1668,7 +1770,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.fix_price_tick_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.fix_price_tick_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.fix_price_tick_scale_code.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.fix_price_tick_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.fix_price_tick_scale_code, range, value, display)
@@ -1682,6 +1784,9 @@ qse_qsecash_marketdata_xdp_v2_6.forerunner_level = {}
 -- Size: Forerunner Level
 qse_qsecash_marketdata_xdp_v2_6.forerunner_level.size = 4
 
+-- Parse: Forerunner Level
+qse_qsecash_marketdata_xdp_v2_6.forerunner_level.parse = TvbRange.int
+
 -- Display: Forerunner Level
 qse_qsecash_marketdata_xdp_v2_6.forerunner_level.display = function(value)
   return "Forerunner Level: "..value
@@ -1691,7 +1796,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.forerunner_level.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.forerunner_level.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = qse_qsecash_marketdata_xdp_v2_6.forerunner_level.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.forerunner_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.forerunner_level, range, value, display)
@@ -1704,6 +1809,9 @@ qse_qsecash_marketdata_xdp_v2_6.halt_reason = {}
 
 -- Size: Halt Reason
 qse_qsecash_marketdata_xdp_v2_6.halt_reason.size = 1
+
+-- Parse: Halt Reason
+qse_qsecash_marketdata_xdp_v2_6.halt_reason.parse = TvbRange.string
 
 -- Display: Halt Reason
 qse_qsecash_marketdata_xdp_v2_6.halt_reason.labels = {
@@ -1721,7 +1829,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.halt_reason.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.halt_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = qse_qsecash_marketdata_xdp_v2_6.halt_reason.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.halt_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.halt_reason, range, value, display)
@@ -1735,6 +1843,9 @@ qse_qsecash_marketdata_xdp_v2_6.heading_number = {}
 -- Size: Heading Number
 qse_qsecash_marketdata_xdp_v2_6.heading_number.size = 2
 
+-- Parse: Heading Number
+qse_qsecash_marketdata_xdp_v2_6.heading_number.parse = TvbRange.uint
+
 -- Display: Heading Number
 qse_qsecash_marketdata_xdp_v2_6.heading_number.display = function(value)
   return "Heading Number: "..value
@@ -1744,7 +1855,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.heading_number.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.heading_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.heading_number.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.heading_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.heading_number, range, value, display)
@@ -1758,6 +1869,9 @@ qse_qsecash_marketdata_xdp_v2_6.high_collar = {}
 -- Size: High Collar
 qse_qsecash_marketdata_xdp_v2_6.high_collar.size = 4
 
+-- Parse: High Collar
+qse_qsecash_marketdata_xdp_v2_6.high_collar.parse = TvbRange.uint
+
 -- Display: High Collar
 qse_qsecash_marketdata_xdp_v2_6.high_collar.display = function(value)
   return "High Collar: "..value
@@ -1767,7 +1881,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.high_collar.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.high_collar.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.high_collar.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.high_collar.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.high_collar, range, value, display)
@@ -1781,6 +1895,9 @@ qse_qsecash_marketdata_xdp_v2_6.high_level = {}
 -- Size: High Level
 qse_qsecash_marketdata_xdp_v2_6.high_level.size = 4
 
+-- Parse: High Level
+qse_qsecash_marketdata_xdp_v2_6.high_level.parse = TvbRange.uint
+
 -- Display: High Level
 qse_qsecash_marketdata_xdp_v2_6.high_level.display = function(value)
   return "High Level: "..value
@@ -1790,7 +1907,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.high_level.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.high_level.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.high_level.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.high_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.high_level, range, value, display)
@@ -1804,6 +1921,9 @@ qse_qsecash_marketdata_xdp_v2_6.high_scale_code = {}
 -- Size: High Scale Code
 qse_qsecash_marketdata_xdp_v2_6.high_scale_code.size = 1
 
+-- Parse: High Scale Code
+qse_qsecash_marketdata_xdp_v2_6.high_scale_code.parse = TvbRange.uint
+
 -- Display: High Scale Code
 qse_qsecash_marketdata_xdp_v2_6.high_scale_code.display = function(value)
   return "High Scale Code: "..value
@@ -1813,7 +1933,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.high_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.high_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.high_scale_code.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.high_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.high_scale_code, range, value, display)
@@ -1826,6 +1946,9 @@ qse_qsecash_marketdata_xdp_v2_6.high_time = {}
 
 -- Size: High Time
 qse_qsecash_marketdata_xdp_v2_6.high_time.size = 4
+
+-- Parse: High Time
+qse_qsecash_marketdata_xdp_v2_6.high_time.parse = TvbRange.uint
 
 -- Display: High Time
 qse_qsecash_marketdata_xdp_v2_6.high_time.display = function(value, buffer, offset, packet, parent)
@@ -1860,7 +1983,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.high_time.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.high_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.high_time.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.high_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.high_time, range, value, display)
@@ -1874,6 +1997,9 @@ qse_qsecash_marketdata_xdp_v2_6.highest_price = {}
 -- Size: Highest Price
 qse_qsecash_marketdata_xdp_v2_6.highest_price.size = 4
 
+-- Parse: Highest Price
+qse_qsecash_marketdata_xdp_v2_6.highest_price.parse = TvbRange.uint
+
 -- Display: Highest Price
 qse_qsecash_marketdata_xdp_v2_6.highest_price.display = function(value)
   return "Highest Price: "..value
@@ -1883,7 +2009,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.highest_price.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.highest_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.highest_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.highest_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.highest_price, range, value, display)
@@ -1936,6 +2062,9 @@ qse_qsecash_marketdata_xdp_v2_6.im_price = {}
 -- Size: Im Price
 qse_qsecash_marketdata_xdp_v2_6.im_price.size = 4
 
+-- Parse: Im Price
+qse_qsecash_marketdata_xdp_v2_6.im_price.parse = TvbRange.uint
+
 -- Display: Im Price
 qse_qsecash_marketdata_xdp_v2_6.im_price.display = function(value)
   return "Im Price: "..value
@@ -1945,7 +2074,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.im_price.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.im_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.im_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.im_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.im_price, range, value, display)
@@ -1959,6 +2088,9 @@ qse_qsecash_marketdata_xdp_v2_6.im_volume = {}
 -- Size: Im Volume
 qse_qsecash_marketdata_xdp_v2_6.im_volume.size = 4
 
+-- Parse: Im Volume
+qse_qsecash_marketdata_xdp_v2_6.im_volume.parse = TvbRange.uint
+
 -- Display: Im Volume
 qse_qsecash_marketdata_xdp_v2_6.im_volume.display = function(value)
   return "Im Volume: "..value
@@ -1968,7 +2100,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.im_volume.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.im_volume.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.im_volume.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.im_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.im_volume, range, value, display)
@@ -1982,6 +2114,9 @@ qse_qsecash_marketdata_xdp_v2_6.index_frequency = {}
 -- Size: Index Frequency
 qse_qsecash_marketdata_xdp_v2_6.index_frequency.size = 1
 
+-- Parse: Index Frequency
+qse_qsecash_marketdata_xdp_v2_6.index_frequency.parse = TvbRange.string
+
 -- Display: Index Frequency
 qse_qsecash_marketdata_xdp_v2_6.index_frequency.display = function(value)
   return "Index Frequency: "..value
@@ -1991,7 +2126,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.index_frequency.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.index_frequency.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = qse_qsecash_marketdata_xdp_v2_6.index_frequency.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.index_frequency.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.index_frequency, range, value, display)
@@ -2005,6 +2140,9 @@ qse_qsecash_marketdata_xdp_v2_6.index_level = {}
 -- Size: Index Level
 qse_qsecash_marketdata_xdp_v2_6.index_level.size = 4
 
+-- Parse: Index Level
+qse_qsecash_marketdata_xdp_v2_6.index_level.parse = TvbRange.uint
+
 -- Display: Index Level
 qse_qsecash_marketdata_xdp_v2_6.index_level.display = function(value)
   return "Index Level: "..value
@@ -2014,7 +2152,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.index_level.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.index_level.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.index_level.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.index_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.index_level, range, value, display)
@@ -2028,6 +2166,9 @@ qse_qsecash_marketdata_xdp_v2_6.index_level_code = {}
 -- Size: Index Level Code
 qse_qsecash_marketdata_xdp_v2_6.index_level_code.size = 1
 
+-- Parse: Index Level Code
+qse_qsecash_marketdata_xdp_v2_6.index_level_code.parse = TvbRange.string
+
 -- Display: Index Level Code
 qse_qsecash_marketdata_xdp_v2_6.index_level_code.display = function(value)
   return "Index Level Code: "..value
@@ -2037,7 +2178,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.index_level_code.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.index_level_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = qse_qsecash_marketdata_xdp_v2_6.index_level_code.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.index_level_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.index_level_code, range, value, display)
@@ -2090,6 +2231,9 @@ qse_qsecash_marketdata_xdp_v2_6.indicator = {}
 -- Size: Indicator
 qse_qsecash_marketdata_xdp_v2_6.indicator.size = 1
 
+-- Parse: Indicator
+qse_qsecash_marketdata_xdp_v2_6.indicator.parse = TvbRange.string
+
 -- Display: Indicator
 qse_qsecash_marketdata_xdp_v2_6.indicator.display = function(value)
   return "Indicator: "..value
@@ -2099,7 +2243,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.indicator.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = qse_qsecash_marketdata_xdp_v2_6.indicator.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.indicator, range, value, display)
@@ -2191,6 +2335,9 @@ qse_qsecash_marketdata_xdp_v2_6.instance_id = {}
 -- Size: Instance Id
 qse_qsecash_marketdata_xdp_v2_6.instance_id.size = 1
 
+-- Parse: Instance Id
+qse_qsecash_marketdata_xdp_v2_6.instance_id.parse = TvbRange.uint
+
 -- Display: Instance Id
 qse_qsecash_marketdata_xdp_v2_6.instance_id.display = function(value)
   return "Instance Id: "..value
@@ -2200,7 +2347,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.instance_id.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.instance_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.instance_id.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.instance_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.instance_id, range, value, display)
@@ -2213,6 +2360,9 @@ qse_qsecash_marketdata_xdp_v2_6.instrument_category = {}
 
 -- Size: Instrument Category
 qse_qsecash_marketdata_xdp_v2_6.instrument_category.size = 1
+
+-- Parse: Instrument Category
+qse_qsecash_marketdata_xdp_v2_6.instrument_category.parse = TvbRange.string
 
 -- Display: Instrument Category
 qse_qsecash_marketdata_xdp_v2_6.instrument_category.labels = {
@@ -2231,7 +2381,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.instrument_category.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.instrument_category.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = qse_qsecash_marketdata_xdp_v2_6.instrument_category.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.instrument_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.instrument_category, range, value, display)
@@ -2284,6 +2434,9 @@ qse_qsecash_marketdata_xdp_v2_6.instrument_factor = {}
 -- Size: Instrument Factor
 qse_qsecash_marketdata_xdp_v2_6.instrument_factor.size = 4
 
+-- Parse: Instrument Factor
+qse_qsecash_marketdata_xdp_v2_6.instrument_factor.parse = TvbRange.uint
+
 -- Display: Instrument Factor
 qse_qsecash_marketdata_xdp_v2_6.instrument_factor.display = function(value)
   return "Instrument Factor: "..value
@@ -2293,7 +2446,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.instrument_factor.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.instrument_factor.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.instrument_factor.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.instrument_factor.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.instrument_factor, range, value, display)
@@ -2346,6 +2499,9 @@ qse_qsecash_marketdata_xdp_v2_6.instrument_group_state = {}
 -- Size: Instrument Group State
 qse_qsecash_marketdata_xdp_v2_6.instrument_group_state.size = 1
 
+-- Parse: Instrument Group State
+qse_qsecash_marketdata_xdp_v2_6.instrument_group_state.parse = TvbRange.string
+
 -- Display: Instrument Group State
 qse_qsecash_marketdata_xdp_v2_6.instrument_group_state.labels = {
   ["P"] = "Instrument Group State: Pre Opening (P)",
@@ -2367,7 +2523,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.instrument_group_state.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.instrument_group_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = qse_qsecash_marketdata_xdp_v2_6.instrument_group_state.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.instrument_group_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.instrument_group_state, range, value, display)
@@ -2459,6 +2615,9 @@ qse_qsecash_marketdata_xdp_v2_6.instrument_state = {}
 -- Size: Instrument State
 qse_qsecash_marketdata_xdp_v2_6.instrument_state.size = 1
 
+-- Parse: Instrument State
+qse_qsecash_marketdata_xdp_v2_6.instrument_state.parse = TvbRange.string
+
 -- Display: Instrument State
 qse_qsecash_marketdata_xdp_v2_6.instrument_state.labels = {
   ["0"] = "Instrument State: Not Applicable (0)",
@@ -2475,7 +2634,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.instrument_state.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.instrument_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = qse_qsecash_marketdata_xdp_v2_6.instrument_state.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.instrument_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.instrument_state, range, value, display)
@@ -2571,6 +2730,9 @@ qse_qsecash_marketdata_xdp_v2_6.instrument_valuation_price = {}
 -- Size: Instrument Valuation Price
 qse_qsecash_marketdata_xdp_v2_6.instrument_valuation_price.size = 1
 
+-- Parse: Instrument Valuation Price
+qse_qsecash_marketdata_xdp_v2_6.instrument_valuation_price.parse = TvbRange.string
+
 -- Display: Instrument Valuation Price
 qse_qsecash_marketdata_xdp_v2_6.instrument_valuation_price.labels = {
   ["0"] = "Instrument Valuation Price: Not A Valuation Price (0)",
@@ -2585,7 +2747,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.instrument_valuation_price.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.instrument_valuation_price.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = qse_qsecash_marketdata_xdp_v2_6.instrument_valuation_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.instrument_valuation_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.instrument_valuation_price, range, value, display)
@@ -2599,6 +2761,9 @@ qse_qsecash_marketdata_xdp_v2_6.instrument_weight = {}
 -- Size: Instrument Weight
 qse_qsecash_marketdata_xdp_v2_6.instrument_weight.size = 4
 
+-- Parse: Instrument Weight
+qse_qsecash_marketdata_xdp_v2_6.instrument_weight.parse = TvbRange.uint
+
 -- Display: Instrument Weight
 qse_qsecash_marketdata_xdp_v2_6.instrument_weight.display = function(value)
   return "Instrument Weight: "..value
@@ -2608,7 +2773,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.instrument_weight.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.instrument_weight.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.instrument_weight.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.instrument_weight.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.instrument_weight, range, value, display)
@@ -2661,6 +2826,9 @@ qse_qsecash_marketdata_xdp_v2_6.last_adj_price = {}
 -- Size: Last Adj Price
 qse_qsecash_marketdata_xdp_v2_6.last_adj_price.size = 4
 
+-- Parse: Last Adj Price
+qse_qsecash_marketdata_xdp_v2_6.last_adj_price.parse = TvbRange.uint
+
 -- Display: Last Adj Price
 qse_qsecash_marketdata_xdp_v2_6.last_adj_price.display = function(value)
   return "Last Adj Price: "..value
@@ -2670,7 +2838,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.last_adj_price.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.last_adj_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.last_adj_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.last_adj_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.last_adj_price, range, value, display)
@@ -2684,6 +2852,9 @@ qse_qsecash_marketdata_xdp_v2_6.last_adj_price_scale_code = {}
 -- Size: Last Adj Price Scale Code
 qse_qsecash_marketdata_xdp_v2_6.last_adj_price_scale_code.size = 1
 
+-- Parse: Last Adj Price Scale Code
+qse_qsecash_marketdata_xdp_v2_6.last_adj_price_scale_code.parse = TvbRange.uint
+
 -- Display: Last Adj Price Scale Code
 qse_qsecash_marketdata_xdp_v2_6.last_adj_price_scale_code.display = function(value)
   return "Last Adj Price Scale Code: "..value
@@ -2693,7 +2864,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.last_adj_price_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.last_adj_price_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.last_adj_price_scale_code.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.last_adj_price_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.last_adj_price_scale_code, range, value, display)
@@ -2707,6 +2878,9 @@ qse_qsecash_marketdata_xdp_v2_6.last_price = {}
 -- Size: Last Price
 qse_qsecash_marketdata_xdp_v2_6.last_price.size = 4
 
+-- Parse: Last Price
+qse_qsecash_marketdata_xdp_v2_6.last_price.parse = TvbRange.uint
+
 -- Display: Last Price
 qse_qsecash_marketdata_xdp_v2_6.last_price.display = function(value)
   return "Last Price: "..value
@@ -2716,7 +2890,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.last_price.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.last_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.last_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.last_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.last_price, range, value, display)
@@ -2730,6 +2904,9 @@ qse_qsecash_marketdata_xdp_v2_6.last_seq_num = {}
 -- Size: Last Seq Num
 qse_qsecash_marketdata_xdp_v2_6.last_seq_num.size = 4
 
+-- Parse: Last Seq Num
+qse_qsecash_marketdata_xdp_v2_6.last_seq_num.parse = TvbRange.uint
+
 -- Display: Last Seq Num
 qse_qsecash_marketdata_xdp_v2_6.last_seq_num.display = function(value)
   return "Last Seq Num: "..value
@@ -2739,7 +2916,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.last_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.last_seq_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.last_seq_num.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.last_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.last_seq_num, range, value, display)
@@ -2753,6 +2930,9 @@ qse_qsecash_marketdata_xdp_v2_6.level_scale_code = {}
 -- Size: Level Scale Code
 qse_qsecash_marketdata_xdp_v2_6.level_scale_code.size = 1
 
+-- Parse: Level Scale Code
+qse_qsecash_marketdata_xdp_v2_6.level_scale_code.parse = TvbRange.uint
+
 -- Display: Level Scale Code
 qse_qsecash_marketdata_xdp_v2_6.level_scale_code.display = function(value)
   return "Level Scale Code: "..value
@@ -2762,7 +2942,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.level_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.level_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.level_scale_code.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.level_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.level_scale_code, range, value, display)
@@ -2776,6 +2956,9 @@ qse_qsecash_marketdata_xdp_v2_6.link_id = {}
 -- Size: Link Id
 qse_qsecash_marketdata_xdp_v2_6.link_id.size = 4
 
+-- Parse: Link Id
+qse_qsecash_marketdata_xdp_v2_6.link_id.parse = TvbRange.uint
+
 -- Display: Link Id
 qse_qsecash_marketdata_xdp_v2_6.link_id.display = function(value)
   return "Link Id: "..value
@@ -2785,7 +2968,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.link_id.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.link_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.link_id.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.link_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.link_id, range, value, display)
@@ -2799,6 +2982,9 @@ qse_qsecash_marketdata_xdp_v2_6.liquidation_level = {}
 -- Size: Liquidation Level
 qse_qsecash_marketdata_xdp_v2_6.liquidation_level.size = 4
 
+-- Parse: Liquidation Level
+qse_qsecash_marketdata_xdp_v2_6.liquidation_level.parse = TvbRange.uint
+
 -- Display: Liquidation Level
 qse_qsecash_marketdata_xdp_v2_6.liquidation_level.display = function(value)
   return "Liquidation Level: "..value
@@ -2808,7 +2994,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.liquidation_level.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.liquidation_level.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.liquidation_level.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.liquidation_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.liquidation_level, range, value, display)
@@ -2821,6 +3007,9 @@ qse_qsecash_marketdata_xdp_v2_6.liquidation_time = {}
 
 -- Size: Liquidation Time
 qse_qsecash_marketdata_xdp_v2_6.liquidation_time.size = 4
+
+-- Parse: Liquidation Time
+qse_qsecash_marketdata_xdp_v2_6.liquidation_time.parse = TvbRange.uint
 
 -- Display: Liquidation Time
 qse_qsecash_marketdata_xdp_v2_6.liquidation_time.display = function(value, buffer, offset, packet, parent)
@@ -2855,7 +3044,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.liquidation_time.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.liquidation_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.liquidation_time.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.liquidation_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.liquidation_time, range, value, display)
@@ -2908,6 +3097,9 @@ qse_qsecash_marketdata_xdp_v2_6.lot_size = {}
 -- Size: Lot Size
 qse_qsecash_marketdata_xdp_v2_6.lot_size.size = 8
 
+-- Parse: Lot Size
+qse_qsecash_marketdata_xdp_v2_6.lot_size.parse = TvbRange.uint64
+
 -- Display: Lot Size
 qse_qsecash_marketdata_xdp_v2_6.lot_size.display = function(value)
   return "Lot Size: "..value
@@ -2917,7 +3109,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.lot_size.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.lot_size.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = qse_qsecash_marketdata_xdp_v2_6.lot_size.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.lot_size, range, value, display)
@@ -2931,6 +3123,9 @@ qse_qsecash_marketdata_xdp_v2_6.lot_size_scale_code = {}
 -- Size: Lot Size Scale Code
 qse_qsecash_marketdata_xdp_v2_6.lot_size_scale_code.size = 1
 
+-- Parse: Lot Size Scale Code
+qse_qsecash_marketdata_xdp_v2_6.lot_size_scale_code.parse = TvbRange.uint
+
 -- Display: Lot Size Scale Code
 qse_qsecash_marketdata_xdp_v2_6.lot_size_scale_code.display = function(value)
   return "Lot Size Scale Code: "..value
@@ -2940,7 +3135,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.lot_size_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.lot_size_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.lot_size_scale_code.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.lot_size_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.lot_size_scale_code, range, value, display)
@@ -2954,6 +3149,9 @@ qse_qsecash_marketdata_xdp_v2_6.low_collar = {}
 -- Size: Low Collar
 qse_qsecash_marketdata_xdp_v2_6.low_collar.size = 4
 
+-- Parse: Low Collar
+qse_qsecash_marketdata_xdp_v2_6.low_collar.parse = TvbRange.uint
+
 -- Display: Low Collar
 qse_qsecash_marketdata_xdp_v2_6.low_collar.display = function(value)
   return "Low Collar: "..value
@@ -2963,7 +3161,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.low_collar.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.low_collar.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.low_collar.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.low_collar.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.low_collar, range, value, display)
@@ -2977,6 +3175,9 @@ qse_qsecash_marketdata_xdp_v2_6.low_level = {}
 -- Size: Low Level
 qse_qsecash_marketdata_xdp_v2_6.low_level.size = 4
 
+-- Parse: Low Level
+qse_qsecash_marketdata_xdp_v2_6.low_level.parse = TvbRange.uint
+
 -- Display: Low Level
 qse_qsecash_marketdata_xdp_v2_6.low_level.display = function(value)
   return "Low Level: "..value
@@ -2986,7 +3187,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.low_level.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.low_level.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.low_level.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.low_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.low_level, range, value, display)
@@ -3000,6 +3201,9 @@ qse_qsecash_marketdata_xdp_v2_6.low_scale_code = {}
 -- Size: Low Scale Code
 qse_qsecash_marketdata_xdp_v2_6.low_scale_code.size = 1
 
+-- Parse: Low Scale Code
+qse_qsecash_marketdata_xdp_v2_6.low_scale_code.parse = TvbRange.uint
+
 -- Display: Low Scale Code
 qse_qsecash_marketdata_xdp_v2_6.low_scale_code.display = function(value)
   return "Low Scale Code: "..value
@@ -3009,7 +3213,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.low_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.low_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.low_scale_code.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.low_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.low_scale_code, range, value, display)
@@ -3022,6 +3226,9 @@ qse_qsecash_marketdata_xdp_v2_6.low_time = {}
 
 -- Size: Low Time
 qse_qsecash_marketdata_xdp_v2_6.low_time.size = 4
+
+-- Parse: Low Time
+qse_qsecash_marketdata_xdp_v2_6.low_time.parse = TvbRange.uint
 
 -- Display: Low Time
 qse_qsecash_marketdata_xdp_v2_6.low_time.display = function(value, buffer, offset, packet, parent)
@@ -3056,7 +3263,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.low_time.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.low_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.low_time.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.low_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.low_time, range, value, display)
@@ -3070,6 +3277,9 @@ qse_qsecash_marketdata_xdp_v2_6.lowest_price = {}
 -- Size: Lowest Price
 qse_qsecash_marketdata_xdp_v2_6.lowest_price.size = 4
 
+-- Parse: Lowest Price
+qse_qsecash_marketdata_xdp_v2_6.lowest_price.parse = TvbRange.uint
+
 -- Display: Lowest Price
 qse_qsecash_marketdata_xdp_v2_6.lowest_price.display = function(value)
   return "Lowest Price: "..value
@@ -3079,7 +3289,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.lowest_price.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.lowest_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.lowest_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.lowest_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.lowest_price, range, value, display)
@@ -3171,6 +3381,9 @@ qse_qsecash_marketdata_xdp_v2_6.market_indicator = {}
 -- Size: Market Indicator
 qse_qsecash_marketdata_xdp_v2_6.market_indicator.size = 1
 
+-- Parse: Market Indicator
+qse_qsecash_marketdata_xdp_v2_6.market_indicator.parse = TvbRange.uint
+
 -- Display: Market Indicator
 qse_qsecash_marketdata_xdp_v2_6.market_indicator.labels = {
   [0] = "Market Indicator: Not Used (0)",
@@ -3186,7 +3399,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.market_indicator.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.market_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.market_indicator.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.market_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.market_indicator, range, value, display)
@@ -3239,6 +3452,9 @@ qse_qsecash_marketdata_xdp_v2_6.message_size = {}
 -- Size: Message Size
 qse_qsecash_marketdata_xdp_v2_6.message_size.size = 2
 
+-- Parse: Message Size
+qse_qsecash_marketdata_xdp_v2_6.message_size.parse = TvbRange.uint
+
 -- Display: Message Size
 qse_qsecash_marketdata_xdp_v2_6.message_size.display = function(value)
   return "Message Size: "..value
@@ -3248,7 +3464,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.message_size.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.message_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.message_size.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.message_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.message_size, range, value, display)
@@ -3261,6 +3477,9 @@ qse_qsecash_marketdata_xdp_v2_6.message_type = {}
 
 -- Size: Message Type
 qse_qsecash_marketdata_xdp_v2_6.message_type.size = 2
+
+-- Parse: Message Type
+qse_qsecash_marketdata_xdp_v2_6.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 qse_qsecash_marketdata_xdp_v2_6.message_type.labels = {
@@ -3298,7 +3517,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.message_type.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.message_type.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.message_type, range, value, display)
@@ -3429,6 +3648,9 @@ qse_qsecash_marketdata_xdp_v2_6.nb_trades = {}
 -- Size: Nb Trades
 qse_qsecash_marketdata_xdp_v2_6.nb_trades.size = 4
 
+-- Parse: Nb Trades
+qse_qsecash_marketdata_xdp_v2_6.nb_trades.parse = TvbRange.uint
+
 -- Display: Nb Trades
 qse_qsecash_marketdata_xdp_v2_6.nb_trades.display = function(value)
   return "Nb Trades: "..value
@@ -3438,7 +3660,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.nb_trades.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.nb_trades.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.nb_trades.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.nb_trades.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.nb_trades, range, value, display)
@@ -3452,6 +3674,9 @@ qse_qsecash_marketdata_xdp_v2_6.nom_mkdt_price_scale_code = {}
 -- Size: Nom Mkdt Price Scale Code
 qse_qsecash_marketdata_xdp_v2_6.nom_mkdt_price_scale_code.size = 1
 
+-- Parse: Nom Mkdt Price Scale Code
+qse_qsecash_marketdata_xdp_v2_6.nom_mkdt_price_scale_code.parse = TvbRange.uint
+
 -- Display: Nom Mkdt Price Scale Code
 qse_qsecash_marketdata_xdp_v2_6.nom_mkdt_price_scale_code.display = function(value)
   return "Nom Mkdt Price Scale Code: "..value
@@ -3461,7 +3686,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.nom_mkdt_price_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.nom_mkdt_price_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.nom_mkdt_price_scale_code.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.nom_mkdt_price_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.nom_mkdt_price_scale_code, range, value, display)
@@ -3475,6 +3700,9 @@ qse_qsecash_marketdata_xdp_v2_6.nom_mkt_price = {}
 -- Size: Nom Mkt Price
 qse_qsecash_marketdata_xdp_v2_6.nom_mkt_price.size = 8
 
+-- Parse: Nom Mkt Price
+qse_qsecash_marketdata_xdp_v2_6.nom_mkt_price.parse = TvbRange.uint64
+
 -- Display: Nom Mkt Price
 qse_qsecash_marketdata_xdp_v2_6.nom_mkt_price.display = function(value)
   return "Nom Mkt Price: "..value
@@ -3484,7 +3712,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.nom_mkt_price.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.nom_mkt_price.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = qse_qsecash_marketdata_xdp_v2_6.nom_mkt_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.nom_mkt_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.nom_mkt_price, range, value, display)
@@ -3498,6 +3726,9 @@ qse_qsecash_marketdata_xdp_v2_6.num_of_securities_quoted = {}
 -- Size: Num Of Securities Quoted
 qse_qsecash_marketdata_xdp_v2_6.num_of_securities_quoted.size = 2
 
+-- Parse: Num Of Securities Quoted
+qse_qsecash_marketdata_xdp_v2_6.num_of_securities_quoted.parse = TvbRange.uint
+
 -- Display: Num Of Securities Quoted
 qse_qsecash_marketdata_xdp_v2_6.num_of_securities_quoted.display = function(value)
   return "Num Of Securities Quoted: "..value
@@ -3507,7 +3738,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.num_of_securities_quoted.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.num_of_securities_quoted.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.num_of_securities_quoted.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.num_of_securities_quoted.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.num_of_securities_quoted, range, value, display)
@@ -3521,6 +3752,9 @@ qse_qsecash_marketdata_xdp_v2_6.number_ask_orders = {}
 -- Size: Number Ask Orders
 qse_qsecash_marketdata_xdp_v2_6.number_ask_orders.size = 2
 
+-- Parse: Number Ask Orders
+qse_qsecash_marketdata_xdp_v2_6.number_ask_orders.parse = TvbRange.uint
+
 -- Display: Number Ask Orders
 qse_qsecash_marketdata_xdp_v2_6.number_ask_orders.display = function(value)
   return "Number Ask Orders: "..value
@@ -3530,7 +3764,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.number_ask_orders.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.number_ask_orders.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.number_ask_orders.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.number_ask_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.number_ask_orders, range, value, display)
@@ -3544,6 +3778,9 @@ qse_qsecash_marketdata_xdp_v2_6.number_bid_orders = {}
 -- Size: Number Bid Orders
 qse_qsecash_marketdata_xdp_v2_6.number_bid_orders.size = 2
 
+-- Parse: Number Bid Orders
+qse_qsecash_marketdata_xdp_v2_6.number_bid_orders.parse = TvbRange.uint
+
 -- Display: Number Bid Orders
 qse_qsecash_marketdata_xdp_v2_6.number_bid_orders.display = function(value)
   return "Number Bid Orders: "..value
@@ -3553,7 +3790,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.number_bid_orders.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.number_bid_orders.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.number_bid_orders.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.number_bid_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.number_bid_orders, range, value, display)
@@ -3567,6 +3804,9 @@ qse_qsecash_marketdata_xdp_v2_6.number_instrument_circ = {}
 -- Size: Number Instrument Circ
 qse_qsecash_marketdata_xdp_v2_6.number_instrument_circ.size = 8
 
+-- Parse: Number Instrument Circ
+qse_qsecash_marketdata_xdp_v2_6.number_instrument_circ.parse = TvbRange.uint64
+
 -- Display: Number Instrument Circ
 qse_qsecash_marketdata_xdp_v2_6.number_instrument_circ.display = function(value)
   return "Number Instrument Circ: "..value
@@ -3576,7 +3816,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.number_instrument_circ.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.number_instrument_circ.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = qse_qsecash_marketdata_xdp_v2_6.number_instrument_circ.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.number_instrument_circ.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.number_instrument_circ, range, value, display)
@@ -3590,6 +3830,9 @@ qse_qsecash_marketdata_xdp_v2_6.number_msg_entries = {}
 -- Size: Number Msg Entries
 qse_qsecash_marketdata_xdp_v2_6.number_msg_entries.size = 1
 
+-- Parse: Number Msg Entries
+qse_qsecash_marketdata_xdp_v2_6.number_msg_entries.parse = TvbRange.uint
+
 -- Display: Number Msg Entries
 qse_qsecash_marketdata_xdp_v2_6.number_msg_entries.display = function(value)
   return "Number Msg Entries: "..value
@@ -3599,7 +3842,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.number_msg_entries.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.number_msg_entries.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.number_msg_entries.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.number_msg_entries.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.number_msg_entries, range, value, display)
@@ -3613,6 +3856,9 @@ qse_qsecash_marketdata_xdp_v2_6.number_of_conponents = {}
 -- Size: Number Of Conponents
 qse_qsecash_marketdata_xdp_v2_6.number_of_conponents.size = 2
 
+-- Parse: Number Of Conponents
+qse_qsecash_marketdata_xdp_v2_6.number_of_conponents.parse = TvbRange.uint
+
 -- Display: Number Of Conponents
 qse_qsecash_marketdata_xdp_v2_6.number_of_conponents.display = function(value)
   return "Number Of Conponents: "..value
@@ -3622,7 +3868,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.number_of_conponents.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.number_of_conponents.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.number_of_conponents.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.number_of_conponents.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.number_of_conponents, range, value, display)
@@ -3636,6 +3882,9 @@ qse_qsecash_marketdata_xdp_v2_6.number_of_message = {}
 -- Size: Number Of Message
 qse_qsecash_marketdata_xdp_v2_6.number_of_message.size = 2
 
+-- Parse: Number Of Message
+qse_qsecash_marketdata_xdp_v2_6.number_of_message.parse = TvbRange.uint
+
 -- Display: Number Of Message
 qse_qsecash_marketdata_xdp_v2_6.number_of_message.display = function(value)
   return "Number Of Message: "..value
@@ -3645,7 +3894,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.number_of_message.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.number_of_message.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.number_of_message.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.number_of_message.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.number_of_message, range, value, display)
@@ -3659,6 +3908,9 @@ qse_qsecash_marketdata_xdp_v2_6.number_orders = {}
 -- Size: Number Orders
 qse_qsecash_marketdata_xdp_v2_6.number_orders.size = 2
 
+-- Parse: Number Orders
+qse_qsecash_marketdata_xdp_v2_6.number_orders.parse = TvbRange.uint
+
 -- Display: Number Orders
 qse_qsecash_marketdata_xdp_v2_6.number_orders.display = function(value)
   return "Number Orders: "..value
@@ -3668,7 +3920,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.number_orders.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.number_orders.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.number_orders.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.number_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.number_orders, range, value, display)
@@ -3682,6 +3934,9 @@ qse_qsecash_marketdata_xdp_v2_6.opening_reference_level = {}
 -- Size: Opening Reference Level
 qse_qsecash_marketdata_xdp_v2_6.opening_reference_level.size = 4
 
+-- Parse: Opening Reference Level
+qse_qsecash_marketdata_xdp_v2_6.opening_reference_level.parse = TvbRange.uint
+
 -- Display: Opening Reference Level
 qse_qsecash_marketdata_xdp_v2_6.opening_reference_level.display = function(value)
   return "Opening Reference Level: "..value
@@ -3691,7 +3946,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.opening_reference_level.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.opening_reference_level.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.opening_reference_level.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.opening_reference_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.opening_reference_level, range, value, display)
@@ -3704,6 +3959,9 @@ qse_qsecash_marketdata_xdp_v2_6.opening_reference_time = {}
 
 -- Size: Opening Reference Time
 qse_qsecash_marketdata_xdp_v2_6.opening_reference_time.size = 4
+
+-- Parse: Opening Reference Time
+qse_qsecash_marketdata_xdp_v2_6.opening_reference_time.parse = TvbRange.uint
 
 -- Display: Opening Reference Time
 qse_qsecash_marketdata_xdp_v2_6.opening_reference_time.display = function(value, buffer, offset, packet, parent)
@@ -3738,7 +3996,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.opening_reference_time.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.opening_reference_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.opening_reference_time.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.opening_reference_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.opening_reference_time, range, value, display)
@@ -3751,6 +4009,9 @@ qse_qsecash_marketdata_xdp_v2_6.opening_trade_indicator = {}
 
 -- Size: Opening Trade Indicator
 qse_qsecash_marketdata_xdp_v2_6.opening_trade_indicator.size = 1
+
+-- Parse: Opening Trade Indicator
+qse_qsecash_marketdata_xdp_v2_6.opening_trade_indicator.parse = TvbRange.string
 
 -- Display: Opening Trade Indicator
 qse_qsecash_marketdata_xdp_v2_6.opening_trade_indicator.labels = {
@@ -3766,7 +4027,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.opening_trade_indicator.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.opening_trade_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = qse_qsecash_marketdata_xdp_v2_6.opening_trade_indicator.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.opening_trade_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.opening_trade_indicator, range, value, display)
@@ -3780,6 +4041,9 @@ qse_qsecash_marketdata_xdp_v2_6.order_date = {}
 -- Size: Order Date
 qse_qsecash_marketdata_xdp_v2_6.order_date.size = 4
 
+-- Parse: Order Date
+qse_qsecash_marketdata_xdp_v2_6.order_date.parse = TvbRange.uint
+
 -- Display: Order Date
 qse_qsecash_marketdata_xdp_v2_6.order_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -3792,7 +4056,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.order_date.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.order_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.order_date.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.order_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.order_date, range, value, display)
@@ -3848,6 +4112,9 @@ qse_qsecash_marketdata_xdp_v2_6.order_id = {}
 -- Size: Order Id
 qse_qsecash_marketdata_xdp_v2_6.order_id.size = 4
 
+-- Parse: Order Id
+qse_qsecash_marketdata_xdp_v2_6.order_id.parse = TvbRange.uint
+
 -- Display: Order Id
 qse_qsecash_marketdata_xdp_v2_6.order_id.display = function(value)
   return "Order Id: "..value
@@ -3857,7 +4124,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.order_id.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.order_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.order_id.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.order_id, range, value, display)
@@ -3871,6 +4138,9 @@ qse_qsecash_marketdata_xdp_v2_6.order_origin = {}
 -- Size: Order Origin
 qse_qsecash_marketdata_xdp_v2_6.order_origin.size = 1
 
+-- Parse: Order Origin
+qse_qsecash_marketdata_xdp_v2_6.order_origin.parse = TvbRange.string
+
 -- Display: Order Origin
 qse_qsecash_marketdata_xdp_v2_6.order_origin.display = function(value)
   return "Order Origin: "..value
@@ -3880,7 +4150,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.order_origin.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.order_origin.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = qse_qsecash_marketdata_xdp_v2_6.order_origin.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.order_origin.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.order_origin, range, value, display)
@@ -3894,6 +4164,9 @@ qse_qsecash_marketdata_xdp_v2_6.order_priority_date = {}
 -- Size: Order Priority Date
 qse_qsecash_marketdata_xdp_v2_6.order_priority_date.size = 4
 
+-- Parse: Order Priority Date
+qse_qsecash_marketdata_xdp_v2_6.order_priority_date.parse = TvbRange.uint
+
 -- Display: Order Priority Date
 qse_qsecash_marketdata_xdp_v2_6.order_priority_date.display = function(value)
   return "Order Priority Date: "..value
@@ -3903,7 +4176,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.order_priority_date.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.order_priority_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.order_priority_date.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.order_priority_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.order_priority_date, range, value, display)
@@ -3917,6 +4190,9 @@ qse_qsecash_marketdata_xdp_v2_6.order_priority_micro_secs = {}
 -- Size: Order Priority Micro Secs
 qse_qsecash_marketdata_xdp_v2_6.order_priority_micro_secs.size = 2
 
+-- Parse: Order Priority Micro Secs
+qse_qsecash_marketdata_xdp_v2_6.order_priority_micro_secs.parse = TvbRange.uint
+
 -- Display: Order Priority Micro Secs
 qse_qsecash_marketdata_xdp_v2_6.order_priority_micro_secs.display = function(value)
   return "Order Priority Micro Secs: "..value
@@ -3926,7 +4202,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.order_priority_micro_secs.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.order_priority_micro_secs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.order_priority_micro_secs.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.order_priority_micro_secs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.order_priority_micro_secs, range, value, display)
@@ -3939,6 +4215,9 @@ qse_qsecash_marketdata_xdp_v2_6.order_priority_time = {}
 
 -- Size: Order Priority Time
 qse_qsecash_marketdata_xdp_v2_6.order_priority_time.size = 4
+
+-- Parse: Order Priority Time
+qse_qsecash_marketdata_xdp_v2_6.order_priority_time.parse = TvbRange.uint
 
 -- Display: Order Priority Time
 qse_qsecash_marketdata_xdp_v2_6.order_priority_time.display = function(value)
@@ -3954,7 +4233,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.order_priority_time.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.order_priority_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.order_priority_time.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.order_priority_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.order_priority_time, range, value, display)
@@ -3967,6 +4246,9 @@ qse_qsecash_marketdata_xdp_v2_6.order_type = {}
 
 -- Size: Order Type
 qse_qsecash_marketdata_xdp_v2_6.order_type.size = 1
+
+-- Parse: Order Type
+qse_qsecash_marketdata_xdp_v2_6.order_type.parse = TvbRange.string
 
 -- Display: Order Type
 qse_qsecash_marketdata_xdp_v2_6.order_type.labels = {
@@ -3984,7 +4266,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.order_type.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.order_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = qse_qsecash_marketdata_xdp_v2_6.order_type.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.order_type, range, value, display)
@@ -3998,6 +4280,9 @@ qse_qsecash_marketdata_xdp_v2_6.original_trade_id_number = {}
 -- Size: Original Trade Id Number
 qse_qsecash_marketdata_xdp_v2_6.original_trade_id_number.size = 4
 
+-- Parse: Original Trade Id Number
+qse_qsecash_marketdata_xdp_v2_6.original_trade_id_number.parse = TvbRange.uint
+
 -- Display: Original Trade Id Number
 qse_qsecash_marketdata_xdp_v2_6.original_trade_id_number.display = function(value)
   return "Original Trade Id Number: "..value
@@ -4007,7 +4292,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.original_trade_id_number.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.original_trade_id_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.original_trade_id_number.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.original_trade_id_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.original_trade_id_number, range, value, display)
@@ -4021,6 +4306,9 @@ qse_qsecash_marketdata_xdp_v2_6.packet_length = {}
 -- Size: Packet Length
 qse_qsecash_marketdata_xdp_v2_6.packet_length.size = 2
 
+-- Parse: Packet Length
+qse_qsecash_marketdata_xdp_v2_6.packet_length.parse = TvbRange.uint
+
 -- Display: Packet Length
 qse_qsecash_marketdata_xdp_v2_6.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -4030,7 +4318,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.packet_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.packet_length.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.packet_length, range, value, display)
@@ -4044,6 +4332,9 @@ qse_qsecash_marketdata_xdp_v2_6.packet_sequence_number = {}
 -- Size: Packet Sequence Number
 qse_qsecash_marketdata_xdp_v2_6.packet_sequence_number.size = 4
 
+-- Parse: Packet Sequence Number
+qse_qsecash_marketdata_xdp_v2_6.packet_sequence_number.parse = TvbRange.uint
+
 -- Display: Packet Sequence Number
 qse_qsecash_marketdata_xdp_v2_6.packet_sequence_number.display = function(value)
   return "Packet Sequence Number: "..value
@@ -4053,7 +4344,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.packet_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.packet_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.packet_sequence_number.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.packet_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.packet_sequence_number, range, value, display)
@@ -4066,6 +4357,9 @@ qse_qsecash_marketdata_xdp_v2_6.packet_type = {}
 
 -- Size: Packet Type
 qse_qsecash_marketdata_xdp_v2_6.packet_type.size = 2
+
+-- Parse: Packet Type
+qse_qsecash_marketdata_xdp_v2_6.packet_type.parse = TvbRange.uint
 
 -- Display: Packet Type
 qse_qsecash_marketdata_xdp_v2_6.packet_type.labels = {
@@ -4085,7 +4379,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.packet_type.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.packet_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.packet_type.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.packet_type, range, value, display)
@@ -4099,6 +4393,9 @@ qse_qsecash_marketdata_xdp_v2_6.percent_variation_prev_clos = {}
 -- Size: Percent Variation Prev Clos
 qse_qsecash_marketdata_xdp_v2_6.percent_variation_prev_clos.size = 4
 
+-- Parse: Percent Variation Prev Clos
+qse_qsecash_marketdata_xdp_v2_6.percent_variation_prev_clos.parse = TvbRange.int
+
 -- Display: Percent Variation Prev Clos
 qse_qsecash_marketdata_xdp_v2_6.percent_variation_prev_clos.display = function(value)
   return "Percent Variation Prev Clos: "..value
@@ -4108,7 +4405,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.percent_variation_prev_clos.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.percent_variation_prev_clos.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = qse_qsecash_marketdata_xdp_v2_6.percent_variation_prev_clos.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.percent_variation_prev_clos.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.percent_variation_prev_clos, range, value, display)
@@ -4122,6 +4419,9 @@ qse_qsecash_marketdata_xdp_v2_6.percentage_of_capitalization = {}
 -- Size: Percentage Of Capitalization
 qse_qsecash_marketdata_xdp_v2_6.percentage_of_capitalization.size = 4
 
+-- Parse: Percentage Of Capitalization
+qse_qsecash_marketdata_xdp_v2_6.percentage_of_capitalization.parse = TvbRange.uint
+
 -- Display: Percentage Of Capitalization
 qse_qsecash_marketdata_xdp_v2_6.percentage_of_capitalization.display = function(value)
   return "Percentage Of Capitalization: "..value
@@ -4131,7 +4431,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.percentage_of_capitalization.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.percentage_of_capitalization.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.percentage_of_capitalization.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.percentage_of_capitalization.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.percentage_of_capitalization, range, value, display)
@@ -4145,6 +4445,9 @@ qse_qsecash_marketdata_xdp_v2_6.percentage_scale_code = {}
 -- Size: Percentage Scale Code
 qse_qsecash_marketdata_xdp_v2_6.percentage_scale_code.size = 1
 
+-- Parse: Percentage Scale Code
+qse_qsecash_marketdata_xdp_v2_6.percentage_scale_code.parse = TvbRange.uint
+
 -- Display: Percentage Scale Code
 qse_qsecash_marketdata_xdp_v2_6.percentage_scale_code.display = function(value)
   return "Percentage Scale Code: "..value
@@ -4154,7 +4457,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.percentage_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.percentage_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.percentage_scale_code.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.percentage_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.percentage_scale_code, range, value, display)
@@ -4167,6 +4470,9 @@ qse_qsecash_marketdata_xdp_v2_6.period_indicator = {}
 
 -- Size: Period Indicator
 qse_qsecash_marketdata_xdp_v2_6.period_indicator.size = 1
+
+-- Parse: Period Indicator
+qse_qsecash_marketdata_xdp_v2_6.period_indicator.parse = TvbRange.string
 
 -- Display: Period Indicator
 qse_qsecash_marketdata_xdp_v2_6.period_indicator.labels = {
@@ -4182,7 +4488,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.period_indicator.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.period_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = qse_qsecash_marketdata_xdp_v2_6.period_indicator.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.period_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.period_indicator, range, value, display)
@@ -4238,6 +4544,9 @@ qse_qsecash_marketdata_xdp_v2_6.preliminary_opening_level = {}
 -- Size: Preliminary Opening Level
 qse_qsecash_marketdata_xdp_v2_6.preliminary_opening_level.size = 4
 
+-- Parse: Preliminary Opening Level
+qse_qsecash_marketdata_xdp_v2_6.preliminary_opening_level.parse = TvbRange.uint
+
 -- Display: Preliminary Opening Level
 qse_qsecash_marketdata_xdp_v2_6.preliminary_opening_level.display = function(value)
   return "Preliminary Opening Level: "..value
@@ -4247,7 +4556,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.preliminary_opening_level.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.preliminary_opening_level.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.preliminary_opening_level.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.preliminary_opening_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.preliminary_opening_level, range, value, display)
@@ -4260,6 +4569,9 @@ qse_qsecash_marketdata_xdp_v2_6.preliminary_opening_time = {}
 
 -- Size: Preliminary Opening Time
 qse_qsecash_marketdata_xdp_v2_6.preliminary_opening_time.size = 4
+
+-- Parse: Preliminary Opening Time
+qse_qsecash_marketdata_xdp_v2_6.preliminary_opening_time.parse = TvbRange.uint
 
 -- Display: Preliminary Opening Time
 qse_qsecash_marketdata_xdp_v2_6.preliminary_opening_time.display = function(value, buffer, offset, packet, parent)
@@ -4294,7 +4606,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.preliminary_opening_time.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.preliminary_opening_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.preliminary_opening_time.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.preliminary_opening_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.preliminary_opening_time, range, value, display)
@@ -4308,6 +4620,9 @@ qse_qsecash_marketdata_xdp_v2_6.prev_day_capital_traded = {}
 -- Size: Prev Day Capital Traded
 qse_qsecash_marketdata_xdp_v2_6.prev_day_capital_traded.size = 8
 
+-- Parse: Prev Day Capital Traded
+qse_qsecash_marketdata_xdp_v2_6.prev_day_capital_traded.parse = TvbRange.uint64
+
 -- Display: Prev Day Capital Traded
 qse_qsecash_marketdata_xdp_v2_6.prev_day_capital_traded.display = function(value)
   return "Prev Day Capital Traded: "..value
@@ -4317,7 +4632,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.prev_day_capital_traded.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.prev_day_capital_traded.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = qse_qsecash_marketdata_xdp_v2_6.prev_day_capital_traded.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.prev_day_capital_traded.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.prev_day_capital_traded, range, value, display)
@@ -4331,6 +4646,9 @@ qse_qsecash_marketdata_xdp_v2_6.prev_day_capital_traded_scale_code = {}
 -- Size: Prev Day Capital Traded Scale Code
 qse_qsecash_marketdata_xdp_v2_6.prev_day_capital_traded_scale_code.size = 1
 
+-- Parse: Prev Day Capital Traded Scale Code
+qse_qsecash_marketdata_xdp_v2_6.prev_day_capital_traded_scale_code.parse = TvbRange.uint
+
 -- Display: Prev Day Capital Traded Scale Code
 qse_qsecash_marketdata_xdp_v2_6.prev_day_capital_traded_scale_code.display = function(value)
   return "Prev Day Capital Traded Scale Code: "..value
@@ -4340,7 +4658,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.prev_day_capital_traded_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.prev_day_capital_traded_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.prev_day_capital_traded_scale_code.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.prev_day_capital_traded_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.prev_day_capital_traded_scale_code, range, value, display)
@@ -4354,6 +4672,9 @@ qse_qsecash_marketdata_xdp_v2_6.prev_volume_traded = {}
 -- Size: Prev Volume Traded
 qse_qsecash_marketdata_xdp_v2_6.prev_volume_traded.size = 4
 
+-- Parse: Prev Volume Traded
+qse_qsecash_marketdata_xdp_v2_6.prev_volume_traded.parse = TvbRange.uint
+
 -- Display: Prev Volume Traded
 qse_qsecash_marketdata_xdp_v2_6.prev_volume_traded.display = function(value)
   return "Prev Volume Traded: "..value
@@ -4363,7 +4684,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.prev_volume_traded.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.prev_volume_traded.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.prev_volume_traded.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.prev_volume_traded.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.prev_volume_traded, range, value, display)
@@ -4377,6 +4698,9 @@ qse_qsecash_marketdata_xdp_v2_6.previous_close = {}
 -- Size: Previous Close
 qse_qsecash_marketdata_xdp_v2_6.previous_close.size = 4
 
+-- Parse: Previous Close
+qse_qsecash_marketdata_xdp_v2_6.previous_close.parse = TvbRange.uint
+
 -- Display: Previous Close
 qse_qsecash_marketdata_xdp_v2_6.previous_close.display = function(value)
   return "Previous Close: "..value
@@ -4386,7 +4710,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.previous_close.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.previous_close.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.previous_close.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.previous_close.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.previous_close, range, value, display)
@@ -4400,6 +4724,9 @@ qse_qsecash_marketdata_xdp_v2_6.price = {}
 -- Size: Price
 qse_qsecash_marketdata_xdp_v2_6.price.size = 4
 
+-- Parse: Price
+qse_qsecash_marketdata_xdp_v2_6.price.parse = TvbRange.uint
+
 -- Display: Price
 qse_qsecash_marketdata_xdp_v2_6.price.display = function(value)
   return "Price: "..value
@@ -4409,7 +4736,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.price.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.price, range, value, display)
@@ -4423,6 +4750,9 @@ qse_qsecash_marketdata_xdp_v2_6.price_scale_code = {}
 -- Size: Price Scale Code
 qse_qsecash_marketdata_xdp_v2_6.price_scale_code.size = 1
 
+-- Parse: Price Scale Code
+qse_qsecash_marketdata_xdp_v2_6.price_scale_code.parse = TvbRange.uint
+
 -- Display: Price Scale Code
 qse_qsecash_marketdata_xdp_v2_6.price_scale_code.display = function(value)
   return "Price Scale Code: "..value
@@ -4432,7 +4762,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.price_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.price_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.price_scale_code.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.price_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.price_scale_code, range, value, display)
@@ -4445,6 +4775,9 @@ qse_qsecash_marketdata_xdp_v2_6.priority_indicator = {}
 
 -- Size: Priority Indicator
 qse_qsecash_marketdata_xdp_v2_6.priority_indicator.size = 1
+
+-- Parse: Priority Indicator
+qse_qsecash_marketdata_xdp_v2_6.priority_indicator.parse = TvbRange.string
 
 -- Display: Priority Indicator
 qse_qsecash_marketdata_xdp_v2_6.priority_indicator.labels = {
@@ -4460,7 +4793,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.priority_indicator.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.priority_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = qse_qsecash_marketdata_xdp_v2_6.priority_indicator.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.priority_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.priority_indicator, range, value, display)
@@ -4473,6 +4806,9 @@ qse_qsecash_marketdata_xdp_v2_6.prog_opening_time = {}
 
 -- Size: Prog Opening Time
 qse_qsecash_marketdata_xdp_v2_6.prog_opening_time.size = 6
+
+-- Parse: Prog Opening Time
+qse_qsecash_marketdata_xdp_v2_6.prog_opening_time.parse = TvbRange.string
 
 -- Display: Prog Opening Time
 qse_qsecash_marketdata_xdp_v2_6.prog_opening_time.display = function(value)
@@ -4487,7 +4823,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.prog_opening_time.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.prog_opening_time.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = qse_qsecash_marketdata_xdp_v2_6.prog_opening_time.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.prog_opening_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.prog_opening_time, range, value, display)
@@ -4501,6 +4837,9 @@ qse_qsecash_marketdata_xdp_v2_6.qty_shares = {}
 -- Size: Qty Shares
 qse_qsecash_marketdata_xdp_v2_6.qty_shares.size = 4
 
+-- Parse: Qty Shares
+qse_qsecash_marketdata_xdp_v2_6.qty_shares.parse = TvbRange.uint
+
 -- Display: Qty Shares
 qse_qsecash_marketdata_xdp_v2_6.qty_shares.display = function(value)
   return "Qty Shares: "..value
@@ -4510,7 +4849,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.qty_shares.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.qty_shares.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.qty_shares.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.qty_shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.qty_shares, range, value, display)
@@ -4606,6 +4945,9 @@ qse_qsecash_marketdata_xdp_v2_6.quote_link_id = {}
 -- Size: Quote Link Id
 qse_qsecash_marketdata_xdp_v2_6.quote_link_id.size = 4
 
+-- Parse: Quote Link Id
+qse_qsecash_marketdata_xdp_v2_6.quote_link_id.parse = TvbRange.uint
+
 -- Display: Quote Link Id
 qse_qsecash_marketdata_xdp_v2_6.quote_link_id.display = function(value)
   return "Quote Link Id: "..value
@@ -4615,7 +4957,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.quote_link_id.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.quote_link_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.quote_link_id.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.quote_link_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.quote_link_id, range, value, display)
@@ -4629,6 +4971,9 @@ qse_qsecash_marketdata_xdp_v2_6.quote_number = {}
 -- Size: Quote Number
 qse_qsecash_marketdata_xdp_v2_6.quote_number.size = 1
 
+-- Parse: Quote Number
+qse_qsecash_marketdata_xdp_v2_6.quote_number.parse = TvbRange.uint
+
 -- Display: Quote Number
 qse_qsecash_marketdata_xdp_v2_6.quote_number.display = function(value)
   return "Quote Number: "..value
@@ -4638,7 +4983,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.quote_number.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.quote_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.quote_number.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.quote_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.quote_number, range, value, display)
@@ -4651,6 +4996,9 @@ qse_qsecash_marketdata_xdp_v2_6.rebroadcast_indicator = {}
 
 -- Size: Rebroadcast Indicator
 qse_qsecash_marketdata_xdp_v2_6.rebroadcast_indicator.size = 1
+
+-- Parse: Rebroadcast Indicator
+qse_qsecash_marketdata_xdp_v2_6.rebroadcast_indicator.parse = TvbRange.string
 
 -- Display: Rebroadcast Indicator
 qse_qsecash_marketdata_xdp_v2_6.rebroadcast_indicator.labels = {
@@ -4666,7 +5014,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.rebroadcast_indicator.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.rebroadcast_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = qse_qsecash_marketdata_xdp_v2_6.rebroadcast_indicator.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.rebroadcast_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.rebroadcast_indicator, range, value, display)
@@ -4719,6 +5067,9 @@ qse_qsecash_marketdata_xdp_v2_6.repo_indicator = {}
 -- Size: Repo Indicator
 qse_qsecash_marketdata_xdp_v2_6.repo_indicator.size = 1
 
+-- Parse: Repo Indicator
+qse_qsecash_marketdata_xdp_v2_6.repo_indicator.parse = TvbRange.string
+
 -- Display: Repo Indicator
 qse_qsecash_marketdata_xdp_v2_6.repo_indicator.labels = {
   ["0"] = "Repo Indicator: Instrument Neither Eligible For The Srd Nor Eligible For The Loan (0)",
@@ -4736,7 +5087,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.repo_indicator.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.repo_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = qse_qsecash_marketdata_xdp_v2_6.repo_indicator.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.repo_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.repo_indicator, range, value, display)
@@ -4750,6 +5101,9 @@ qse_qsecash_marketdata_xdp_v2_6.retransmission_indicator = {}
 -- Size: Retransmission Indicator
 qse_qsecash_marketdata_xdp_v2_6.retransmission_indicator.size = 1
 
+-- Parse: Retransmission Indicator
+qse_qsecash_marketdata_xdp_v2_6.retransmission_indicator.parse = TvbRange.string
+
 -- Display: Retransmission Indicator
 qse_qsecash_marketdata_xdp_v2_6.retransmission_indicator.display = function(value)
   return "Retransmission Indicator: "..value
@@ -4759,7 +5113,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.retransmission_indicator.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.retransmission_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = qse_qsecash_marketdata_xdp_v2_6.retransmission_indicator.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.retransmission_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.retransmission_indicator, range, value, display)
@@ -4773,6 +5127,9 @@ qse_qsecash_marketdata_xdp_v2_6.section_number = {}
 -- Size: Section Number
 qse_qsecash_marketdata_xdp_v2_6.section_number.size = 1
 
+-- Parse: Section Number
+qse_qsecash_marketdata_xdp_v2_6.section_number.parse = TvbRange.uint
+
 -- Display: Section Number
 qse_qsecash_marketdata_xdp_v2_6.section_number.display = function(value)
   return "Section Number: "..value
@@ -4782,7 +5139,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.section_number.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.section_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.section_number.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.section_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.section_number, range, value, display)
@@ -4796,6 +5153,9 @@ qse_qsecash_marketdata_xdp_v2_6.send_time = {}
 -- Size: Send Time
 qse_qsecash_marketdata_xdp_v2_6.send_time.size = 4
 
+-- Parse: Send Time
+qse_qsecash_marketdata_xdp_v2_6.send_time.parse = TvbRange.uint
+
 -- Display: Send Time
 qse_qsecash_marketdata_xdp_v2_6.send_time.display = function(value)
   return "Send Time: "..value
@@ -4805,7 +5165,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.send_time.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.send_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.send_time.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.send_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.send_time, range, value, display)
@@ -4819,6 +5179,9 @@ qse_qsecash_marketdata_xdp_v2_6.sending_indicator = {}
 -- Size: Sending Indicator
 qse_qsecash_marketdata_xdp_v2_6.sending_indicator.size = 2
 
+-- Parse: Sending Indicator
+qse_qsecash_marketdata_xdp_v2_6.sending_indicator.parse = TvbRange.uint
+
 -- Display: Sending Indicator
 qse_qsecash_marketdata_xdp_v2_6.sending_indicator.display = function(value)
   return "Sending Indicator: "..value
@@ -4828,7 +5191,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.sending_indicator.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.sending_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.sending_indicator.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.sending_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.sending_indicator, range, value, display)
@@ -4842,6 +5205,9 @@ qse_qsecash_marketdata_xdp_v2_6.sequence_number = {}
 -- Size: Sequence Number
 qse_qsecash_marketdata_xdp_v2_6.sequence_number.size = 2
 
+-- Parse: Sequence Number
+qse_qsecash_marketdata_xdp_v2_6.sequence_number.parse = TvbRange.uint
+
 -- Display: Sequence Number
 qse_qsecash_marketdata_xdp_v2_6.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -4851,7 +5217,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.sequence_number.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.sequence_number, range, value, display)
@@ -4865,6 +5231,9 @@ qse_qsecash_marketdata_xdp_v2_6.service_id = {}
 -- Size: Service Id
 qse_qsecash_marketdata_xdp_v2_6.service_id.size = 2
 
+-- Parse: Service Id
+qse_qsecash_marketdata_xdp_v2_6.service_id.parse = TvbRange.uint
+
 -- Display: Service Id
 qse_qsecash_marketdata_xdp_v2_6.service_id.display = function(value)
   return "Service Id: "..value
@@ -4874,7 +5243,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.service_id.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.service_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.service_id.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.service_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.service_id, range, value, display)
@@ -4888,6 +5257,9 @@ qse_qsecash_marketdata_xdp_v2_6.session_high = {}
 -- Size: Session High
 qse_qsecash_marketdata_xdp_v2_6.session_high.size = 4
 
+-- Parse: Session High
+qse_qsecash_marketdata_xdp_v2_6.session_high.parse = TvbRange.uint
+
 -- Display: Session High
 qse_qsecash_marketdata_xdp_v2_6.session_high.display = function(value)
   return "Session High: "..value
@@ -4897,7 +5269,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.session_high.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.session_high.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.session_high.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.session_high.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.session_high, range, value, display)
@@ -4911,6 +5283,9 @@ qse_qsecash_marketdata_xdp_v2_6.session_low = {}
 -- Size: Session Low
 qse_qsecash_marketdata_xdp_v2_6.session_low.size = 4
 
+-- Parse: Session Low
+qse_qsecash_marketdata_xdp_v2_6.session_low.parse = TvbRange.uint
+
 -- Display: Session Low
 qse_qsecash_marketdata_xdp_v2_6.session_low.display = function(value)
   return "Session Low: "..value
@@ -4920,7 +5295,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.session_low.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.session_low.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.session_low.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.session_low.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.session_low, range, value, display)
@@ -4933,6 +5308,9 @@ qse_qsecash_marketdata_xdp_v2_6.session_type = {}
 
 -- Size: Session Type
 qse_qsecash_marketdata_xdp_v2_6.session_type.size = 1
+
+-- Parse: Session Type
+qse_qsecash_marketdata_xdp_v2_6.session_type.parse = TvbRange.string
 
 -- Display: Session Type
 qse_qsecash_marketdata_xdp_v2_6.session_type.labels = {
@@ -4949,7 +5327,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.session_type.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.session_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = qse_qsecash_marketdata_xdp_v2_6.session_type.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.session_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.session_type, range, value, display)
@@ -4963,6 +5341,9 @@ qse_qsecash_marketdata_xdp_v2_6.shares_out = {}
 -- Size: Shares Out
 qse_qsecash_marketdata_xdp_v2_6.shares_out.size = 8
 
+-- Parse: Shares Out
+qse_qsecash_marketdata_xdp_v2_6.shares_out.parse = TvbRange.uint64
+
 -- Display: Shares Out
 qse_qsecash_marketdata_xdp_v2_6.shares_out.display = function(value)
   return "Shares Out: "..value
@@ -4972,7 +5353,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.shares_out.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.shares_out.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = qse_qsecash_marketdata_xdp_v2_6.shares_out.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.shares_out.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.shares_out, range, value, display)
@@ -5027,6 +5408,9 @@ qse_qsecash_marketdata_xdp_v2_6.small_trade = {}
 -- Size: Small Trade
 qse_qsecash_marketdata_xdp_v2_6.small_trade.size = 4
 
+-- Parse: Small Trade
+qse_qsecash_marketdata_xdp_v2_6.small_trade.parse = TvbRange.uint
+
 -- Display: Small Trade
 qse_qsecash_marketdata_xdp_v2_6.small_trade.display = function(value)
   return "Small Trade: "..value
@@ -5036,7 +5420,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.small_trade.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.small_trade.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.small_trade.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.small_trade.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.small_trade, range, value, display)
@@ -5091,6 +5475,9 @@ qse_qsecash_marketdata_xdp_v2_6.source_seq_num = {}
 -- Size: Source Seq Num
 qse_qsecash_marketdata_xdp_v2_6.source_seq_num.size = 4
 
+-- Parse: Source Seq Num
+qse_qsecash_marketdata_xdp_v2_6.source_seq_num.parse = TvbRange.uint
+
 -- Display: Source Seq Num
 qse_qsecash_marketdata_xdp_v2_6.source_seq_num.display = function(value)
   return "Source Seq Num: "..value
@@ -5100,7 +5487,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.source_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.source_seq_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.source_seq_num.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.source_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.source_seq_num, range, value, display)
@@ -5113,6 +5500,9 @@ qse_qsecash_marketdata_xdp_v2_6.source_time = {}
 
 -- Size: Source Time
 qse_qsecash_marketdata_xdp_v2_6.source_time.size = 4
+
+-- Parse: Source Time
+qse_qsecash_marketdata_xdp_v2_6.source_time.parse = TvbRange.uint
 
 -- Display: Source Time
 qse_qsecash_marketdata_xdp_v2_6.source_time.display = function(value, buffer, offset, packet, parent)
@@ -5147,7 +5537,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.source_time.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.source_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.source_time.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.source_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.source_time, range, value, display)
@@ -5161,6 +5551,9 @@ qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs = {}
 -- Size: Source Time Micro Secs
 qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs.size = 2
 
+-- Parse: Source Time Micro Secs
+qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs.parse = TvbRange.uint
+
 -- Display: Source Time Micro Secs
 qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs.display = function(value)
   return "Source Time Micro Secs: "..value
@@ -5170,7 +5563,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.source_time_micro_secs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.source_time_micro_secs, range, value, display)
@@ -5222,6 +5615,9 @@ qse_qsecash_marketdata_xdp_v2_6.start_time_halting = {}
 -- Size: Start Time Halting
 qse_qsecash_marketdata_xdp_v2_6.start_time_halting.size = 6
 
+-- Parse: Start Time Halting
+qse_qsecash_marketdata_xdp_v2_6.start_time_halting.parse = TvbRange.string
+
 -- Display: Start Time Halting
 qse_qsecash_marketdata_xdp_v2_6.start_time_halting.display = function(value)
   if #value < 6 then
@@ -5235,7 +5631,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.start_time_halting.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.start_time_halting.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = qse_qsecash_marketdata_xdp_v2_6.start_time_halting.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.start_time_halting.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.start_time_halting, range, value, display)
@@ -5249,6 +5645,9 @@ qse_qsecash_marketdata_xdp_v2_6.stock_exchange_code = {}
 -- Size: Stock Exchange Code
 qse_qsecash_marketdata_xdp_v2_6.stock_exchange_code.size = 2
 
+-- Parse: Stock Exchange Code
+qse_qsecash_marketdata_xdp_v2_6.stock_exchange_code.parse = TvbRange.uint
+
 -- Display: Stock Exchange Code
 qse_qsecash_marketdata_xdp_v2_6.stock_exchange_code.display = function(value)
   return "Stock Exchange Code: "..value
@@ -5258,7 +5657,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.stock_exchange_code.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.stock_exchange_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.stock_exchange_code.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.stock_exchange_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.stock_exchange_code, range, value, display)
@@ -5311,6 +5710,9 @@ qse_qsecash_marketdata_xdp_v2_6.strike_currency_indicator = {}
 -- Size: Strike Currency Indicator
 qse_qsecash_marketdata_xdp_v2_6.strike_currency_indicator.size = 1
 
+-- Parse: Strike Currency Indicator
+qse_qsecash_marketdata_xdp_v2_6.strike_currency_indicator.parse = TvbRange.uint
+
 -- Display: Strike Currency Indicator
 qse_qsecash_marketdata_xdp_v2_6.strike_currency_indicator.display = function(value)
   return "Strike Currency Indicator: "..value
@@ -5320,7 +5722,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.strike_currency_indicator.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.strike_currency_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.strike_currency_indicator.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.strike_currency_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.strike_currency_indicator, range, value, display)
@@ -5334,6 +5736,9 @@ qse_qsecash_marketdata_xdp_v2_6.strike_price = {}
 -- Size: Strike Price
 qse_qsecash_marketdata_xdp_v2_6.strike_price.size = 4
 
+-- Parse: Strike Price
+qse_qsecash_marketdata_xdp_v2_6.strike_price.parse = TvbRange.uint
+
 -- Display: Strike Price
 qse_qsecash_marketdata_xdp_v2_6.strike_price.display = function(value)
   return "Strike Price: "..value
@@ -5343,7 +5748,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.strike_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.strike_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.strike_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.strike_price, range, value, display)
@@ -5357,6 +5762,9 @@ qse_qsecash_marketdata_xdp_v2_6.strike_scale_code = {}
 -- Size: Strike Scale Code
 qse_qsecash_marketdata_xdp_v2_6.strike_scale_code.size = 1
 
+-- Parse: Strike Scale Code
+qse_qsecash_marketdata_xdp_v2_6.strike_scale_code.parse = TvbRange.uint
+
 -- Display: Strike Scale Code
 qse_qsecash_marketdata_xdp_v2_6.strike_scale_code.display = function(value)
   return "Strike Scale Code: "..value
@@ -5366,7 +5774,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.strike_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.strike_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.strike_scale_code.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.strike_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.strike_scale_code, range, value, display)
@@ -5380,6 +5788,9 @@ qse_qsecash_marketdata_xdp_v2_6.symbol_index = {}
 -- Size: Symbol Index
 qse_qsecash_marketdata_xdp_v2_6.symbol_index.size = 4
 
+-- Parse: Symbol Index
+qse_qsecash_marketdata_xdp_v2_6.symbol_index.parse = TvbRange.uint
+
 -- Display: Symbol Index
 qse_qsecash_marketdata_xdp_v2_6.symbol_index.display = function(value)
   return "Symbol Index: "..value
@@ -5389,7 +5800,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.symbol_index.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.symbol_index.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.symbol_index.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.symbol_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.symbol_index, range, value, display)
@@ -5403,6 +5814,9 @@ qse_qsecash_marketdata_xdp_v2_6.system_id = {}
 -- Size: System Id
 qse_qsecash_marketdata_xdp_v2_6.system_id.size = 4
 
+-- Parse: System Id
+qse_qsecash_marketdata_xdp_v2_6.system_id.parse = TvbRange.uint
+
 -- Display: System Id
 qse_qsecash_marketdata_xdp_v2_6.system_id.display = function(value)
   return "System Id: "..value
@@ -5412,7 +5826,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.system_id.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.system_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.system_id.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.system_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.system_id, range, value, display)
@@ -5425,6 +5839,9 @@ qse_qsecash_marketdata_xdp_v2_6.tax_code = {}
 
 -- Size: Tax Code
 qse_qsecash_marketdata_xdp_v2_6.tax_code.size = 1
+
+-- Parse: Tax Code
+qse_qsecash_marketdata_xdp_v2_6.tax_code.parse = TvbRange.uint
 
 -- Display: Tax Code
 qse_qsecash_marketdata_xdp_v2_6.tax_code.labels = {
@@ -5441,7 +5858,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.tax_code.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.tax_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.tax_code.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.tax_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.tax_code, range, value, display)
@@ -6004,6 +6421,9 @@ qse_qsecash_marketdata_xdp_v2_6.trad_cond_2 = {}
 -- Size: Trad Cond 2
 qse_qsecash_marketdata_xdp_v2_6.trad_cond_2.size = 1
 
+-- Parse: Trad Cond 2
+qse_qsecash_marketdata_xdp_v2_6.trad_cond_2.parse = TvbRange.string
+
 -- Display: Trad Cond 2
 qse_qsecash_marketdata_xdp_v2_6.trad_cond_2.labels = {
   ["0"] = "Trad Cond 2: Not Last Of A Series Of Trades At The Same Price (0)",
@@ -6018,7 +6438,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.trad_cond_2.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.trad_cond_2.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = qse_qsecash_marketdata_xdp_v2_6.trad_cond_2.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.trad_cond_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.trad_cond_2, range, value, display)
@@ -6031,6 +6451,9 @@ qse_qsecash_marketdata_xdp_v2_6.trad_cond_3 = {}
 
 -- Size: Trad Cond 3
 qse_qsecash_marketdata_xdp_v2_6.trad_cond_3.size = 1
+
+-- Parse: Trad Cond 3
+qse_qsecash_marketdata_xdp_v2_6.trad_cond_3.parse = TvbRange.string
 
 -- Display: Trad Cond 3
 qse_qsecash_marketdata_xdp_v2_6.trad_cond_3.labels = {
@@ -6047,7 +6470,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.trad_cond_3.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.trad_cond_3.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = qse_qsecash_marketdata_xdp_v2_6.trad_cond_3.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.trad_cond_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.trad_cond_3, range, value, display)
@@ -6061,6 +6484,9 @@ qse_qsecash_marketdata_xdp_v2_6.trade_id_number = {}
 -- Size: Trade Id Number
 qse_qsecash_marketdata_xdp_v2_6.trade_id_number.size = 4
 
+-- Parse: Trade Id Number
+qse_qsecash_marketdata_xdp_v2_6.trade_id_number.parse = TvbRange.uint
+
 -- Display: Trade Id Number
 qse_qsecash_marketdata_xdp_v2_6.trade_id_number.display = function(value)
   return "Trade Id Number: "..value
@@ -6070,7 +6496,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.trade_id_number.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.trade_id_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.trade_id_number.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.trade_id_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.trade_id_number, range, value, display)
@@ -6083,6 +6509,9 @@ qse_qsecash_marketdata_xdp_v2_6.trade_origin = {}
 
 -- Size: Trade Origin
 qse_qsecash_marketdata_xdp_v2_6.trade_origin.size = 1
+
+-- Parse: Trade Origin
+qse_qsecash_marketdata_xdp_v2_6.trade_origin.parse = TvbRange.string
 
 -- Display: Trade Origin
 qse_qsecash_marketdata_xdp_v2_6.trade_origin.labels = {
@@ -6098,7 +6527,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.trade_origin.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.trade_origin.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = qse_qsecash_marketdata_xdp_v2_6.trade_origin.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.trade_origin.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.trade_origin, range, value, display)
@@ -6190,6 +6619,9 @@ qse_qsecash_marketdata_xdp_v2_6.trading_currency_indicator = {}
 -- Size: Trading Currency Indicator
 qse_qsecash_marketdata_xdp_v2_6.trading_currency_indicator.size = 1
 
+-- Parse: Trading Currency Indicator
+qse_qsecash_marketdata_xdp_v2_6.trading_currency_indicator.parse = TvbRange.uint
+
 -- Display: Trading Currency Indicator
 qse_qsecash_marketdata_xdp_v2_6.trading_currency_indicator.display = function(value)
   return "Trading Currency Indicator: "..value
@@ -6199,7 +6631,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.trading_currency_indicator.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.trading_currency_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.trading_currency_indicator.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.trading_currency_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.trading_currency_indicator, range, value, display)
@@ -6252,6 +6684,9 @@ qse_qsecash_marketdata_xdp_v2_6.type_of_ask_price = {}
 -- Size: Type Of Ask Price
 qse_qsecash_marketdata_xdp_v2_6.type_of_ask_price.size = 1
 
+-- Parse: Type Of Ask Price
+qse_qsecash_marketdata_xdp_v2_6.type_of_ask_price.parse = TvbRange.uint
+
 -- Display: Type Of Ask Price
 qse_qsecash_marketdata_xdp_v2_6.type_of_ask_price.labels = {
   [0] = "Type Of Ask Price: Limit Order (0)",
@@ -6267,7 +6702,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.type_of_ask_price.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.type_of_ask_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.type_of_ask_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.type_of_ask_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.type_of_ask_price, range, value, display)
@@ -6280,6 +6715,9 @@ qse_qsecash_marketdata_xdp_v2_6.type_of_bid_price = {}
 
 -- Size: Type Of Bid Price
 qse_qsecash_marketdata_xdp_v2_6.type_of_bid_price.size = 1
+
+-- Parse: Type Of Bid Price
+qse_qsecash_marketdata_xdp_v2_6.type_of_bid_price.parse = TvbRange.uint
 
 -- Display: Type Of Bid Price
 qse_qsecash_marketdata_xdp_v2_6.type_of_bid_price.labels = {
@@ -6296,7 +6734,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.type_of_bid_price.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.type_of_bid_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.type_of_bid_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.type_of_bid_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.type_of_bid_price, range, value, display)
@@ -6364,6 +6802,9 @@ qse_qsecash_marketdata_xdp_v2_6.type_of_derivatives = {}
 -- Size: Type Of Derivatives
 qse_qsecash_marketdata_xdp_v2_6.type_of_derivatives.size = 1
 
+-- Parse: Type Of Derivatives
+qse_qsecash_marketdata_xdp_v2_6.type_of_derivatives.parse = TvbRange.string
+
 -- Display: Type Of Derivatives
 qse_qsecash_marketdata_xdp_v2_6.type_of_derivatives.labels = {
   ["1"] = "Type Of Derivatives: Inav Indicative Net Asset Value For Etf Exchange Traded (1)",
@@ -6380,7 +6821,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.type_of_derivatives.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.type_of_derivatives.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = qse_qsecash_marketdata_xdp_v2_6.type_of_derivatives.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.type_of_derivatives.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.type_of_derivatives, range, value, display)
@@ -6394,6 +6835,9 @@ qse_qsecash_marketdata_xdp_v2_6.type_of_instrument = {}
 -- Size: Type Of Instrument
 qse_qsecash_marketdata_xdp_v2_6.type_of_instrument.size = 2
 
+-- Parse: Type Of Instrument
+qse_qsecash_marketdata_xdp_v2_6.type_of_instrument.parse = TvbRange.uint
+
 -- Display: Type Of Instrument
 qse_qsecash_marketdata_xdp_v2_6.type_of_instrument.display = function(value)
   return "Type Of Instrument: "..value
@@ -6403,7 +6847,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.type_of_instrument.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.type_of_instrument.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.type_of_instrument.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.type_of_instrument.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.type_of_instrument, range, value, display)
@@ -6416,6 +6860,9 @@ qse_qsecash_marketdata_xdp_v2_6.type_of_last_price = {}
 
 -- Size: Type Of Last Price
 qse_qsecash_marketdata_xdp_v2_6.type_of_last_price.size = 2
+
+-- Parse: Type Of Last Price
+qse_qsecash_marketdata_xdp_v2_6.type_of_last_price.parse = TvbRange.uint
 
 -- Display: Type Of Last Price
 qse_qsecash_marketdata_xdp_v2_6.type_of_last_price.labels = {
@@ -6431,7 +6878,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.type_of_last_price.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.type_of_last_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.type_of_last_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.type_of_last_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.type_of_last_price, range, value, display)
@@ -6445,6 +6892,9 @@ qse_qsecash_marketdata_xdp_v2_6.type_of_level = {}
 -- Size: Type Of Level
 qse_qsecash_marketdata_xdp_v2_6.type_of_level.size = 1
 
+-- Parse: Type Of Level
+qse_qsecash_marketdata_xdp_v2_6.type_of_level.parse = TvbRange.string
+
 -- Display: Type Of Level
 qse_qsecash_marketdata_xdp_v2_6.type_of_level.display = function(value)
   return "Type Of Level: "..value
@@ -6454,7 +6904,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.type_of_level.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.type_of_level.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = qse_qsecash_marketdata_xdp_v2_6.type_of_level.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.type_of_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.type_of_level, range, value, display)
@@ -6468,6 +6918,9 @@ qse_qsecash_marketdata_xdp_v2_6.type_of_market_admission = {}
 -- Size: Type Of Market Admission
 qse_qsecash_marketdata_xdp_v2_6.type_of_market_admission.size = 1
 
+-- Parse: Type Of Market Admission
+qse_qsecash_marketdata_xdp_v2_6.type_of_market_admission.parse = TvbRange.string
+
 -- Display: Type Of Market Admission
 qse_qsecash_marketdata_xdp_v2_6.type_of_market_admission.display = function(value)
   return "Type Of Market Admission: "..value
@@ -6477,7 +6930,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.type_of_market_admission.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.type_of_market_admission.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = qse_qsecash_marketdata_xdp_v2_6.type_of_market_admission.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.type_of_market_admission.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.type_of_market_admission, range, value, display)
@@ -6490,6 +6943,9 @@ qse_qsecash_marketdata_xdp_v2_6.type_of_message = {}
 
 -- Size: Type Of Message
 qse_qsecash_marketdata_xdp_v2_6.type_of_message.size = 1
+
+-- Parse: Type Of Message
+qse_qsecash_marketdata_xdp_v2_6.type_of_message.parse = TvbRange.string
 
 -- Display: Type Of Message
 qse_qsecash_marketdata_xdp_v2_6.type_of_message.labels = {
@@ -6506,7 +6962,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.type_of_message.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.type_of_message.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = qse_qsecash_marketdata_xdp_v2_6.type_of_message.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.type_of_message.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.type_of_message, range, value, display)
@@ -6519,6 +6975,9 @@ qse_qsecash_marketdata_xdp_v2_6.type_of_price = {}
 
 -- Size: Type Of Price
 qse_qsecash_marketdata_xdp_v2_6.type_of_price.size = 2
+
+-- Parse: Type Of Price
+qse_qsecash_marketdata_xdp_v2_6.type_of_price.parse = TvbRange.uint
 
 -- Display: Type Of Price
 qse_qsecash_marketdata_xdp_v2_6.type_of_price.labels = {
@@ -6546,7 +7005,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.type_of_price.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.type_of_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.type_of_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.type_of_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.type_of_price, range, value, display)
@@ -6559,6 +7018,9 @@ qse_qsecash_marketdata_xdp_v2_6.type_of_unit_exp = {}
 
 -- Size: Type Of Unit Exp
 qse_qsecash_marketdata_xdp_v2_6.type_of_unit_exp.size = 1
+
+-- Parse: Type Of Unit Exp
+qse_qsecash_marketdata_xdp_v2_6.type_of_unit_exp.parse = TvbRange.uint
 
 -- Display: Type Of Unit Exp
 qse_qsecash_marketdata_xdp_v2_6.type_of_unit_exp.labels = {
@@ -6577,7 +7039,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.type_of_unit_exp.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.type_of_unit_exp.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.type_of_unit_exp.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.type_of_unit_exp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.type_of_unit_exp, range, value, display)
@@ -6708,6 +7170,9 @@ qse_qsecash_marketdata_xdp_v2_6.variation = {}
 -- Size: Variation
 qse_qsecash_marketdata_xdp_v2_6.variation.size = 4
 
+-- Parse: Variation
+qse_qsecash_marketdata_xdp_v2_6.variation.parse = TvbRange.int
+
 -- Display: Variation
 qse_qsecash_marketdata_xdp_v2_6.variation.display = function(value)
   return "Variation: "..value
@@ -6717,7 +7182,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.variation.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.variation.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = qse_qsecash_marketdata_xdp_v2_6.variation.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.variation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.variation, range, value, display)
@@ -6731,6 +7196,9 @@ qse_qsecash_marketdata_xdp_v2_6.variation_from_previous_days_price = {}
 -- Size: Variation From Previous Days Price
 qse_qsecash_marketdata_xdp_v2_6.variation_from_previous_days_price.size = 4
 
+-- Parse: Variation From Previous Days Price
+qse_qsecash_marketdata_xdp_v2_6.variation_from_previous_days_price.parse = TvbRange.int
+
 -- Display: Variation From Previous Days Price
 qse_qsecash_marketdata_xdp_v2_6.variation_from_previous_days_price.display = function(value)
   return "Variation From Previous Days Price: "..value
@@ -6740,7 +7208,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.variation_from_previous_days_price.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.variation_from_previous_days_price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = qse_qsecash_marketdata_xdp_v2_6.variation_from_previous_days_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.variation_from_previous_days_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.variation_from_previous_days_price, range, value, display)
@@ -6754,6 +7222,9 @@ qse_qsecash_marketdata_xdp_v2_6.variation_last_price = {}
 -- Size: Variation Last Price
 qse_qsecash_marketdata_xdp_v2_6.variation_last_price.size = 4
 
+-- Parse: Variation Last Price
+qse_qsecash_marketdata_xdp_v2_6.variation_last_price.parse = TvbRange.int
+
 -- Display: Variation Last Price
 qse_qsecash_marketdata_xdp_v2_6.variation_last_price.display = function(value)
   return "Variation Last Price: "..value
@@ -6763,7 +7234,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.variation_last_price.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.variation_last_price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = qse_qsecash_marketdata_xdp_v2_6.variation_last_price.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.variation_last_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.variation_last_price, range, value, display)
@@ -6777,6 +7248,9 @@ qse_qsecash_marketdata_xdp_v2_6.variation_scale_code = {}
 -- Size: Variation Scale Code
 qse_qsecash_marketdata_xdp_v2_6.variation_scale_code.size = 1
 
+-- Parse: Variation Scale Code
+qse_qsecash_marketdata_xdp_v2_6.variation_scale_code.parse = TvbRange.uint
+
 -- Display: Variation Scale Code
 qse_qsecash_marketdata_xdp_v2_6.variation_scale_code.display = function(value)
   return "Variation Scale Code: "..value
@@ -6786,7 +7260,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.variation_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.variation_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.variation_scale_code.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.variation_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.variation_scale_code, range, value, display)
@@ -6800,6 +7274,9 @@ qse_qsecash_marketdata_xdp_v2_6.volume = {}
 -- Size: Volume
 qse_qsecash_marketdata_xdp_v2_6.volume.size = 4
 
+-- Parse: Volume
+qse_qsecash_marketdata_xdp_v2_6.volume.parse = TvbRange.uint
+
 -- Display: Volume
 qse_qsecash_marketdata_xdp_v2_6.volume.display = function(value)
   return "Volume: "..value
@@ -6809,7 +7286,7 @@ end
 qse_qsecash_marketdata_xdp_v2_6.volume.dissect = function(buffer, offset, packet, parent)
   local length = qse_qsecash_marketdata_xdp_v2_6.volume.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = qse_qsecash_marketdata_xdp_v2_6.volume.parse(range)
   local display = qse_qsecash_marketdata_xdp_v2_6.volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_qse_qsecash_marketdata_xdp_v2_6.fields.volume, range, value, display)

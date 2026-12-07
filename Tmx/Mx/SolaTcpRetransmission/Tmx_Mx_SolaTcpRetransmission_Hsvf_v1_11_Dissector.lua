@@ -750,9 +750,9 @@ omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.scaled_trade_price = ProtoFie
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_tmx_mx_solatcpretransmission_hsvf_v1_11.experts.not_a_number = ProtoExpert.new("omi.tmx.mx.solatcpretransmission.hsvf.v1.11.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_tmx_mx_solatcpretransmission_hsvf_v1_11.experts.undecoded = ProtoExpert.new("omi.tmx.mx.solatcpretransmission.hsvf.v1.11.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_tmx_mx_solatcpretransmission_hsvf_v1_11.experts.trailing_bytes = ProtoExpert.new("omi.tmx.mx.solatcpretransmission.hsvf.v1.11.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_tmx_mx_solatcpretransmission_hsvf_v1_11.experts.not_a_number = ProtoExpert.new("tmx.mx.solatcpretransmission.hsvf.v1.11.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_tmx_mx_solatcpretransmission_hsvf_v1_11.experts.undecoded = ProtoExpert.new("tmx.mx.solatcpretransmission.hsvf.v1.11.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_tmx_mx_solatcpretransmission_hsvf_v1_11.experts.trailing_bytes = ProtoExpert.new("tmx.mx.solatcpretransmission.hsvf.v1.11.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Tmx Mx SolaTcpRetransmission Hsvf 1.11 Formatting
@@ -881,6 +881,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.ask_price_fraction_indicator = {}
 -- Size: Ask Price Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.ask_price_fraction_indicator.size = 1
 
+-- Parse: Ask Price Fraction Indicator
+tmx_mx_solatcpretransmission_hsvf_v1_11.ask_price_fraction_indicator.parse = TvbRange.string
+
 -- Display: Ask Price Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.ask_price_fraction_indicator.labels = {
   ["0"] = "Ask Price Fraction Indicator: Whole (0)",
@@ -910,7 +913,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.ask_price_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.ask_price_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.ask_price_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.ask_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.ask_price_fraction_indicator, range, value, display)
@@ -962,6 +965,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.ask_price_futures_depth_opening = {}
 -- Size: Ask Price Futures Depth Opening
 tmx_mx_solatcpretransmission_hsvf_v1_11.ask_price_futures_depth_opening.size = 6
 
+-- Parse: Ask Price Futures Depth Opening
+tmx_mx_solatcpretransmission_hsvf_v1_11.ask_price_futures_depth_opening.parse = TvbRange.string
+
 -- Display: Ask Price Futures Depth Opening
 tmx_mx_solatcpretransmission_hsvf_v1_11.ask_price_futures_depth_opening.display = function(value)
   return "Ask Price Futures Depth Opening: "..value
@@ -971,7 +977,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.ask_price_futures_depth_opening.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.ask_price_futures_depth_opening.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.ask_price_futures_depth_opening.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.ask_price_futures_depth_opening.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.ask_price_futures_depth_opening, range, value, display)
@@ -1023,6 +1029,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.ask_price_quote_opening = {}
 -- Size: Ask Price Quote Opening
 tmx_mx_solatcpretransmission_hsvf_v1_11.ask_price_quote_opening.size = 6
 
+-- Parse: Ask Price Quote Opening
+tmx_mx_solatcpretransmission_hsvf_v1_11.ask_price_quote_opening.parse = TvbRange.string
+
 -- Display: Ask Price Quote Opening
 tmx_mx_solatcpretransmission_hsvf_v1_11.ask_price_quote_opening.display = function(value)
   return "Ask Price Quote Opening: "..value
@@ -1032,7 +1041,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.ask_price_quote_opening.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.ask_price_quote_opening.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.ask_price_quote_opening.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.ask_price_quote_opening.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.ask_price_quote_opening, range, value, display)
@@ -1045,6 +1054,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.ask_price_sign = {}
 
 -- Size: Ask Price Sign
 tmx_mx_solatcpretransmission_hsvf_v1_11.ask_price_sign.size = 1
+
+-- Parse: Ask Price Sign
+tmx_mx_solatcpretransmission_hsvf_v1_11.ask_price_sign.parse = TvbRange.string
 
 -- Display: Ask Price Sign
 tmx_mx_solatcpretransmission_hsvf_v1_11.ask_price_sign.labels = {
@@ -1060,7 +1072,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.ask_price_sign.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.ask_price_sign.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.ask_price_sign.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.ask_price_sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.ask_price_sign, range, value, display)
@@ -1155,6 +1167,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.associated_product_delivery_month = {}
 -- Size: Associated Product Delivery Month
 tmx_mx_solatcpretransmission_hsvf_v1_11.associated_product_delivery_month.size = 1
 
+-- Parse: Associated Product Delivery Month
+tmx_mx_solatcpretransmission_hsvf_v1_11.associated_product_delivery_month.parse = TvbRange.string
+
 -- Display: Associated Product Delivery Month
 tmx_mx_solatcpretransmission_hsvf_v1_11.associated_product_delivery_month.labels = {
   ["F"] = "Associated Product Delivery Month: January (F)",
@@ -1179,7 +1194,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.associated_product_delivery_month.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.associated_product_delivery_month.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.associated_product_delivery_month.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.associated_product_delivery_month.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.associated_product_delivery_month, range, value, display)
@@ -1292,6 +1307,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.bid_price_fraction_indicator = {}
 -- Size: Bid Price Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.bid_price_fraction_indicator.size = 1
 
+-- Parse: Bid Price Fraction Indicator
+tmx_mx_solatcpretransmission_hsvf_v1_11.bid_price_fraction_indicator.parse = TvbRange.string
+
 -- Display: Bid Price Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.bid_price_fraction_indicator.labels = {
   ["0"] = "Bid Price Fraction Indicator: Whole (0)",
@@ -1321,7 +1339,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.bid_price_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.bid_price_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.bid_price_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.bid_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.bid_price_fraction_indicator, range, value, display)
@@ -1373,6 +1391,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.bid_price_quote_opening = {}
 -- Size: Bid Price Quote Opening
 tmx_mx_solatcpretransmission_hsvf_v1_11.bid_price_quote_opening.size = 6
 
+-- Parse: Bid Price Quote Opening
+tmx_mx_solatcpretransmission_hsvf_v1_11.bid_price_quote_opening.parse = TvbRange.string
+
 -- Display: Bid Price Quote Opening
 tmx_mx_solatcpretransmission_hsvf_v1_11.bid_price_quote_opening.display = function(value)
   return "Bid Price Quote Opening: "..value
@@ -1382,7 +1403,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.bid_price_quote_opening.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.bid_price_quote_opening.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.bid_price_quote_opening.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.bid_price_quote_opening.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.bid_price_quote_opening, range, value, display)
@@ -1395,6 +1416,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.bid_price_sign = {}
 
 -- Size: Bid Price Sign
 tmx_mx_solatcpretransmission_hsvf_v1_11.bid_price_sign.size = 1
+
+-- Parse: Bid Price Sign
+tmx_mx_solatcpretransmission_hsvf_v1_11.bid_price_sign.parse = TvbRange.string
 
 -- Display: Bid Price Sign
 tmx_mx_solatcpretransmission_hsvf_v1_11.bid_price_sign.labels = {
@@ -1410,7 +1434,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.bid_price_sign.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.bid_price_sign.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.bid_price_sign.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.bid_price_sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.bid_price_sign, range, value, display)
@@ -1505,6 +1529,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.bulletin_type = {}
 -- Size: Bulletin Type
 tmx_mx_solatcpretransmission_hsvf_v1_11.bulletin_type.size = 1
 
+-- Parse: Bulletin Type
+tmx_mx_solatcpretransmission_hsvf_v1_11.bulletin_type.parse = TvbRange.string
+
 -- Display: Bulletin Type
 tmx_mx_solatcpretransmission_hsvf_v1_11.bulletin_type.labels = {
   ["1"] = "Bulletin Type: Regular Text Bulletin (1)",
@@ -1519,7 +1546,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.bulletin_type.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.bulletin_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.bulletin_type.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.bulletin_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.bulletin_type, range, value, display)
@@ -1532,6 +1559,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.call_put_code = {}
 
 -- Size: Call Put Code
 tmx_mx_solatcpretransmission_hsvf_v1_11.call_put_code.size = 1
+
+-- Parse: Call Put Code
+tmx_mx_solatcpretransmission_hsvf_v1_11.call_put_code.parse = TvbRange.string
 
 -- Display: Call Put Code
 tmx_mx_solatcpretransmission_hsvf_v1_11.call_put_code.labels = {
@@ -1547,7 +1577,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.call_put_code.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.call_put_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.call_put_code.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.call_put_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.call_put_code, range, value, display)
@@ -1560,6 +1590,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.cash_flow_alignment_date = {}
 
 -- Size: Cash Flow Alignment Date
 tmx_mx_solatcpretransmission_hsvf_v1_11.cash_flow_alignment_date.size = 6
+
+-- Parse: Cash Flow Alignment Date
+tmx_mx_solatcpretransmission_hsvf_v1_11.cash_flow_alignment_date.parse = TvbRange.string
 
 -- Display: Cash Flow Alignment Date
 tmx_mx_solatcpretransmission_hsvf_v1_11.cash_flow_alignment_date.display = function(value)
@@ -1574,7 +1607,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.cash_flow_alignment_date.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.cash_flow_alignment_date.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.cash_flow_alignment_date.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.cash_flow_alignment_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.cash_flow_alignment_date, range, value, display)
@@ -1660,6 +1693,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.contract_month_code = {}
 -- Size: Contract Month Code
 tmx_mx_solatcpretransmission_hsvf_v1_11.contract_month_code.size = 1
 
+-- Parse: Contract Month Code
+tmx_mx_solatcpretransmission_hsvf_v1_11.contract_month_code.parse = TvbRange.string
+
 -- Display: Contract Month Code
 tmx_mx_solatcpretransmission_hsvf_v1_11.contract_month_code.labels = {
   ["F"] = "Contract Month Code: January (F)",
@@ -1684,7 +1720,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.contract_month_code.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.contract_month_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.contract_month_code.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.contract_month_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.contract_month_code, range, value, display)
@@ -1769,6 +1805,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.day_count_convention = {}
 -- Size: Day Count Convention
 tmx_mx_solatcpretransmission_hsvf_v1_11.day_count_convention.size = 1
 
+-- Parse: Day Count Convention
+tmx_mx_solatcpretransmission_hsvf_v1_11.day_count_convention.parse = TvbRange.string
+
 -- Display: Day Count Convention
 tmx_mx_solatcpretransmission_hsvf_v1_11.day_count_convention.labels = {
   ["A"] = "Day Count Convention: Act 365 (A)",
@@ -1784,7 +1823,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.day_count_convention.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.day_count_convention.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.day_count_convention.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.day_count_convention.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.day_count_convention, range, value, display)
@@ -1836,6 +1875,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.delivery_month = {}
 -- Size: Delivery Month
 tmx_mx_solatcpretransmission_hsvf_v1_11.delivery_month.size = 1
 
+-- Parse: Delivery Month
+tmx_mx_solatcpretransmission_hsvf_v1_11.delivery_month.parse = TvbRange.string
+
 -- Display: Delivery Month
 tmx_mx_solatcpretransmission_hsvf_v1_11.delivery_month.labels = {
   ["F"] = "Delivery Month: January (F)",
@@ -1860,7 +1902,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.delivery_month.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.delivery_month.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.delivery_month.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.delivery_month.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.delivery_month, range, value, display)
@@ -1874,6 +1916,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.delivery_month_strategy = {}
 -- Size: Delivery Month Strategy
 tmx_mx_solatcpretransmission_hsvf_v1_11.delivery_month_strategy.size = 1
 
+-- Parse: Delivery Month Strategy
+tmx_mx_solatcpretransmission_hsvf_v1_11.delivery_month_strategy.parse = TvbRange.string
+
 -- Display: Delivery Month Strategy
 tmx_mx_solatcpretransmission_hsvf_v1_11.delivery_month_strategy.display = function(value)
   return "Delivery Month Strategy: "..value
@@ -1883,7 +1928,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.delivery_month_strategy.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.delivery_month_strategy.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.delivery_month_strategy.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.delivery_month_strategy.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.delivery_month_strategy, range, value, display)
@@ -1896,6 +1941,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.delivery_type = {}
 
 -- Size: Delivery Type
 tmx_mx_solatcpretransmission_hsvf_v1_11.delivery_type.size = 1
+
+-- Parse: Delivery Type
+tmx_mx_solatcpretransmission_hsvf_v1_11.delivery_type.parse = TvbRange.string
 
 -- Display: Delivery Type
 tmx_mx_solatcpretransmission_hsvf_v1_11.delivery_type.labels = {
@@ -1911,7 +1959,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.delivery_type.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.delivery_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.delivery_type.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.delivery_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.delivery_type, range, value, display)
@@ -2001,6 +2049,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.effective_date = {}
 -- Size: Effective Date
 tmx_mx_solatcpretransmission_hsvf_v1_11.effective_date.size = 6
 
+-- Parse: Effective Date
+tmx_mx_solatcpretransmission_hsvf_v1_11.effective_date.parse = TvbRange.string
+
 -- Display: Effective Date
 tmx_mx_solatcpretransmission_hsvf_v1_11.effective_date.display = function(value)
   if #value < 6 then
@@ -2014,7 +2065,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.effective_date.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.effective_date.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.effective_date.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.effective_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.effective_date, range, value, display)
@@ -2119,6 +2170,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.error_msg = {}
 -- Size: Error Msg
 tmx_mx_solatcpretransmission_hsvf_v1_11.error_msg.size = 80
 
+-- Parse: Error Msg
+tmx_mx_solatcpretransmission_hsvf_v1_11.error_msg.parse = TvbRange.string
+
 -- Display: Error Msg
 tmx_mx_solatcpretransmission_hsvf_v1_11.error_msg.display = function(value)
   return "Error Msg: "..value
@@ -2128,7 +2182,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.error_msg.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.error_msg.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.error_msg.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.error_msg.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.error_msg, range, value, display)
@@ -2141,6 +2195,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.exchange_id = {}
 
 -- Size: Exchange Id
 tmx_mx_solatcpretransmission_hsvf_v1_11.exchange_id.size = 1
+
+-- Parse: Exchange Id
+tmx_mx_solatcpretransmission_hsvf_v1_11.exchange_id.parse = TvbRange.string
 
 -- Display: Exchange Id
 tmx_mx_solatcpretransmission_hsvf_v1_11.exchange_id.labels = {
@@ -2155,7 +2212,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.exchange_id.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.exchange_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.exchange_id.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.exchange_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.exchange_id, range, value, display)
@@ -2207,6 +2264,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.expiry_month = {}
 -- Size: Expiry Month
 tmx_mx_solatcpretransmission_hsvf_v1_11.expiry_month.size = 1
 
+-- Parse: Expiry Month
+tmx_mx_solatcpretransmission_hsvf_v1_11.expiry_month.parse = TvbRange.string
+
 -- Display: Expiry Month
 tmx_mx_solatcpretransmission_hsvf_v1_11.expiry_month.labels = {
   ["A"] = "Expiry Month: January Call (A)",
@@ -2243,7 +2303,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.expiry_month.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.expiry_month.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.expiry_month.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.expiry_month.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.expiry_month, range, value, display)
@@ -2256,6 +2316,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.expiry_month_swap_future = {}
 
 -- Size: Expiry Month Swap Future
 tmx_mx_solatcpretransmission_hsvf_v1_11.expiry_month_swap_future.size = 1
+
+-- Parse: Expiry Month Swap Future
+tmx_mx_solatcpretransmission_hsvf_v1_11.expiry_month_swap_future.parse = TvbRange.string
 
 -- Display: Expiry Month Swap Future
 tmx_mx_solatcpretransmission_hsvf_v1_11.expiry_month_swap_future.labels = {
@@ -2281,7 +2344,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.expiry_month_swap_future.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.expiry_month_swap_future.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.expiry_month_swap_future.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.expiry_month_swap_future.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.expiry_month_swap_future, range, value, display)
@@ -2371,6 +2434,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.external_price_fraction_indicator = {}
 -- Size: External Price Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.external_price_fraction_indicator.size = 1
 
+-- Parse: External Price Fraction Indicator
+tmx_mx_solatcpretransmission_hsvf_v1_11.external_price_fraction_indicator.parse = TvbRange.string
+
 -- Display: External Price Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.external_price_fraction_indicator.labels = {
   ["0"] = "External Price Fraction Indicator: Whole (0)",
@@ -2400,7 +2466,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.external_price_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.external_price_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.external_price_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.external_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.external_price_fraction_indicator, range, value, display)
@@ -2414,6 +2480,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.external_symbol = {}
 -- Size: External Symbol
 tmx_mx_solatcpretransmission_hsvf_v1_11.external_symbol.size = 30
 
+-- Parse: External Symbol
+tmx_mx_solatcpretransmission_hsvf_v1_11.external_symbol.parse = TvbRange.string
+
 -- Display: External Symbol
 tmx_mx_solatcpretransmission_hsvf_v1_11.external_symbol.display = function(value)
   return "External Symbol: "..value
@@ -2423,7 +2492,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.external_symbol.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.external_symbol.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.external_symbol.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.external_symbol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.external_symbol, range, value, display)
@@ -2437,6 +2506,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.filler_1 = {}
 -- Size: Filler 1
 tmx_mx_solatcpretransmission_hsvf_v1_11.filler_1.size = 1
 
+-- Parse: Filler 1
+tmx_mx_solatcpretransmission_hsvf_v1_11.filler_1.parse = TvbRange.bytes
+
 -- Display: Filler 1
 tmx_mx_solatcpretransmission_hsvf_v1_11.filler_1.display = function(value)
   return "Filler 1: "..value
@@ -2446,7 +2518,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.filler_1.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.filler_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.filler_1.parse(range):tohex(false, " ")
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.filler_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.filler_1, range, range:raw(), display)
@@ -2460,6 +2532,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.filler_2 = {}
 -- Size: Filler 2
 tmx_mx_solatcpretransmission_hsvf_v1_11.filler_2.size = 2
 
+-- Parse: Filler 2
+tmx_mx_solatcpretransmission_hsvf_v1_11.filler_2.parse = TvbRange.bytes
+
 -- Display: Filler 2
 tmx_mx_solatcpretransmission_hsvf_v1_11.filler_2.display = function(value)
   return "Filler 2: "..value
@@ -2469,7 +2544,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.filler_2.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.filler_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.filler_2.parse(range):tohex(false, " ")
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.filler_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.filler_2, range, range:raw(), display)
@@ -2483,6 +2558,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.filler_6 = {}
 -- Size: Filler 6
 tmx_mx_solatcpretransmission_hsvf_v1_11.filler_6.size = 6
 
+-- Parse: Filler 6
+tmx_mx_solatcpretransmission_hsvf_v1_11.filler_6.parse = TvbRange.bytes
+
 -- Display: Filler 6
 tmx_mx_solatcpretransmission_hsvf_v1_11.filler_6.display = function(value)
   return "Filler 6: "..value
@@ -2492,7 +2570,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.filler_6.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.filler_6.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.filler_6.parse(range):tohex(false, " ")
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.filler_6.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.filler_6, range, range:raw(), display)
@@ -2505,6 +2583,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.first_payment_date = {}
 
 -- Size: First Payment Date
 tmx_mx_solatcpretransmission_hsvf_v1_11.first_payment_date.size = 6
+
+-- Parse: First Payment Date
+tmx_mx_solatcpretransmission_hsvf_v1_11.first_payment_date.parse = TvbRange.string
 
 -- Display: First Payment Date
 tmx_mx_solatcpretransmission_hsvf_v1_11.first_payment_date.display = function(value)
@@ -2519,7 +2600,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.first_payment_date.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.first_payment_date.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.first_payment_date.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.first_payment_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.first_payment_date, range, value, display)
@@ -2532,6 +2613,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.first_reset_date = {}
 
 -- Size: First Reset Date
 tmx_mx_solatcpretransmission_hsvf_v1_11.first_reset_date.size = 6
+
+-- Parse: First Reset Date
+tmx_mx_solatcpretransmission_hsvf_v1_11.first_reset_date.parse = TvbRange.string
 
 -- Display: First Reset Date
 tmx_mx_solatcpretransmission_hsvf_v1_11.first_reset_date.display = function(value)
@@ -2546,7 +2630,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.first_reset_date.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.first_reset_date.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.first_reset_date.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.first_reset_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.first_reset_date, range, value, display)
@@ -2598,6 +2682,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.fixed_rate_fraction_indicator = {}
 -- Size: Fixed Rate Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.fixed_rate_fraction_indicator.size = 1
 
+-- Parse: Fixed Rate Fraction Indicator
+tmx_mx_solatcpretransmission_hsvf_v1_11.fixed_rate_fraction_indicator.parse = TvbRange.string
+
 -- Display: Fixed Rate Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.fixed_rate_fraction_indicator.labels = {
   ["0"] = "Fixed Rate Fraction Indicator: Whole (0)",
@@ -2627,7 +2714,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.fixed_rate_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.fixed_rate_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.fixed_rate_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.fixed_rate_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.fixed_rate_fraction_indicator, range, value, display)
@@ -2641,6 +2728,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.group_instrument = {}
 -- Size: Group Instrument
 tmx_mx_solatcpretransmission_hsvf_v1_11.group_instrument.size = 2
 
+-- Parse: Group Instrument
+tmx_mx_solatcpretransmission_hsvf_v1_11.group_instrument.parse = TvbRange.string
+
 -- Display: Group Instrument
 tmx_mx_solatcpretransmission_hsvf_v1_11.group_instrument.display = function(value)
   return "Group Instrument: "..value
@@ -2650,7 +2740,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.group_instrument.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.group_instrument.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.group_instrument.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.group_instrument.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.group_instrument, range, value, display)
@@ -2663,6 +2753,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.group_status = {}
 
 -- Size: Group Status
 tmx_mx_solatcpretransmission_hsvf_v1_11.group_status.size = 1
+
+-- Parse: Group Status
+tmx_mx_solatcpretransmission_hsvf_v1_11.group_status.parse = TvbRange.string
 
 -- Display: Group Status
 tmx_mx_solatcpretransmission_hsvf_v1_11.group_status.display = function(value)
@@ -2701,7 +2794,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.group_status.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.group_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.group_status.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.group_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.group_status, range, value, display)
@@ -2753,6 +2846,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.high_price_fraction_indicator = {}
 -- Size: High Price Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.high_price_fraction_indicator.size = 1
 
+-- Parse: High Price Fraction Indicator
+tmx_mx_solatcpretransmission_hsvf_v1_11.high_price_fraction_indicator.parse = TvbRange.string
+
 -- Display: High Price Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.high_price_fraction_indicator.labels = {
   ["0"] = "High Price Fraction Indicator: Whole (0)",
@@ -2782,7 +2878,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.high_price_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.high_price_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.high_price_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.high_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.high_price_fraction_indicator, range, value, display)
@@ -2795,6 +2891,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.high_price_sign = {}
 
 -- Size: High Price Sign
 tmx_mx_solatcpretransmission_hsvf_v1_11.high_price_sign.size = 1
+
+-- Parse: High Price Sign
+tmx_mx_solatcpretransmission_hsvf_v1_11.high_price_sign.parse = TvbRange.string
 
 -- Display: High Price Sign
 tmx_mx_solatcpretransmission_hsvf_v1_11.high_price_sign.labels = {
@@ -2810,7 +2909,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.high_price_sign.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.high_price_sign.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.high_price_sign.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.high_price_sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.high_price_sign, range, value, display)
@@ -2862,6 +2961,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.historical_coupon_fraction_indicator = {
 -- Size: Historical Coupon Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.historical_coupon_fraction_indicator.size = 1
 
+-- Parse: Historical Coupon Fraction Indicator
+tmx_mx_solatcpretransmission_hsvf_v1_11.historical_coupon_fraction_indicator.parse = TvbRange.string
+
 -- Display: Historical Coupon Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.historical_coupon_fraction_indicator.labels = {
   ["0"] = "Historical Coupon Fraction Indicator: Whole (0)",
@@ -2891,7 +2993,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.historical_coupon_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.historical_coupon_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.historical_coupon_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.historical_coupon_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.historical_coupon_fraction_indicator, range, value, display)
@@ -2904,6 +3006,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.initial_effective_date = {}
 
 -- Size: Initial Effective Date
 tmx_mx_solatcpretransmission_hsvf_v1_11.initial_effective_date.size = 6
+
+-- Parse: Initial Effective Date
+tmx_mx_solatcpretransmission_hsvf_v1_11.initial_effective_date.parse = TvbRange.string
 
 -- Display: Initial Effective Date
 tmx_mx_solatcpretransmission_hsvf_v1_11.initial_effective_date.display = function(value)
@@ -2918,7 +3023,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.initial_effective_date.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.initial_effective_date.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.initial_effective_date.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.initial_effective_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.initial_effective_date, range, value, display)
@@ -2932,6 +3037,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.instrument = {}
 -- Size: Instrument
 tmx_mx_solatcpretransmission_hsvf_v1_11.instrument.size = 4
 
+-- Parse: Instrument
+tmx_mx_solatcpretransmission_hsvf_v1_11.instrument.parse = TvbRange.string
+
 -- Display: Instrument
 tmx_mx_solatcpretransmission_hsvf_v1_11.instrument.display = function(value)
   return "Instrument: "..value
@@ -2941,7 +3049,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.instrument.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.instrument.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.instrument.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.instrument.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.instrument, range, value, display)
@@ -2978,6 +3086,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.instrument_id = {}
 -- Size: Instrument Id
 tmx_mx_solatcpretransmission_hsvf_v1_11.instrument_id.size = 4
 
+-- Parse: Instrument Id
+tmx_mx_solatcpretransmission_hsvf_v1_11.instrument_id.parse = TvbRange.string
+
 -- Display: Instrument Id
 tmx_mx_solatcpretransmission_hsvf_v1_11.instrument_id.display = function(value)
   return "Instrument Id: "..value
@@ -2987,7 +3098,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.instrument_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.instrument_id.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.instrument_id, range, value, display)
@@ -3000,6 +3111,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.instrument_status_marker = {}
 
 -- Size: Instrument Status Marker
 tmx_mx_solatcpretransmission_hsvf_v1_11.instrument_status_marker.size = 1
+
+-- Parse: Instrument Status Marker
+tmx_mx_solatcpretransmission_hsvf_v1_11.instrument_status_marker.parse = TvbRange.string
 
 -- Display: Instrument Status Marker
 tmx_mx_solatcpretransmission_hsvf_v1_11.instrument_status_marker.display = function(value)
@@ -3047,7 +3161,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.instrument_status_marker.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.instrument_status_marker.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.instrument_status_marker.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.instrument_status_marker.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.instrument_status_marker, range, value, display)
@@ -3099,6 +3213,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.last_price_fraction_indicator = {}
 -- Size: Last Price Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.last_price_fraction_indicator.size = 1
 
+-- Parse: Last Price Fraction Indicator
+tmx_mx_solatcpretransmission_hsvf_v1_11.last_price_fraction_indicator.parse = TvbRange.string
+
 -- Display: Last Price Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.last_price_fraction_indicator.labels = {
   ["0"] = "Last Price Fraction Indicator: Whole (0)",
@@ -3128,7 +3245,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.last_price_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.last_price_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.last_price_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.last_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.last_price_fraction_indicator, range, value, display)
@@ -3141,6 +3258,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.last_price_sign = {}
 
 -- Size: Last Price Sign
 tmx_mx_solatcpretransmission_hsvf_v1_11.last_price_sign.size = 1
+
+-- Parse: Last Price Sign
+tmx_mx_solatcpretransmission_hsvf_v1_11.last_price_sign.parse = TvbRange.string
 
 -- Display: Last Price Sign
 tmx_mx_solatcpretransmission_hsvf_v1_11.last_price_sign.labels = {
@@ -3156,7 +3276,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.last_price_sign.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.last_price_sign.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.last_price_sign.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.last_price_sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.last_price_sign, range, value, display)
@@ -3208,6 +3328,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.leg_ratio_sign = {}
 -- Size: Leg Ratio Sign
 tmx_mx_solatcpretransmission_hsvf_v1_11.leg_ratio_sign.size = 1
 
+-- Parse: Leg Ratio Sign
+tmx_mx_solatcpretransmission_hsvf_v1_11.leg_ratio_sign.parse = TvbRange.string
+
 -- Display: Leg Ratio Sign
 tmx_mx_solatcpretransmission_hsvf_v1_11.leg_ratio_sign.labels = {
   ["+"] = "Leg Ratio Sign: Buy Of The Underlying (+)",
@@ -3222,7 +3345,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.leg_ratio_sign.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.leg_ratio_sign.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.leg_ratio_sign.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.leg_ratio_sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.leg_ratio_sign, range, value, display)
@@ -3236,6 +3359,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.leg_symbol = {}
 -- Size: Leg Symbol
 tmx_mx_solatcpretransmission_hsvf_v1_11.leg_symbol.size = 30
 
+-- Parse: Leg Symbol
+tmx_mx_solatcpretransmission_hsvf_v1_11.leg_symbol.parse = TvbRange.string
+
 -- Display: Leg Symbol
 tmx_mx_solatcpretransmission_hsvf_v1_11.leg_symbol.display = function(value)
   return "Leg Symbol: "..value
@@ -3245,7 +3371,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.leg_symbol.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.leg_symbol.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.leg_symbol.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.leg_symbol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.leg_symbol, range, value, display)
@@ -3258,6 +3384,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.level = {}
 
 -- Size: Level
 tmx_mx_solatcpretransmission_hsvf_v1_11.level.size = 1
+
+-- Parse: Level
+tmx_mx_solatcpretransmission_hsvf_v1_11.level.parse = TvbRange.string
 
 -- Display: Level
 tmx_mx_solatcpretransmission_hsvf_v1_11.level.labels = {
@@ -3277,7 +3406,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.level.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.level.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.level.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.level, range, value, display)
@@ -3290,6 +3419,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.level_of_market_depth = {}
 
 -- Size: Level Of Market Depth
 tmx_mx_solatcpretransmission_hsvf_v1_11.level_of_market_depth.size = 1
+
+-- Parse: Level Of Market Depth
+tmx_mx_solatcpretransmission_hsvf_v1_11.level_of_market_depth.parse = TvbRange.string
 
 -- Display: Level Of Market Depth
 tmx_mx_solatcpretransmission_hsvf_v1_11.level_of_market_depth.labels = {
@@ -3309,7 +3441,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.level_of_market_depth.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.level_of_market_depth.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.level_of_market_depth.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.level_of_market_depth.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.level_of_market_depth, range, value, display)
@@ -3322,6 +3454,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.line = {}
 
 -- Size: Line
 tmx_mx_solatcpretransmission_hsvf_v1_11.line.size = 2
+
+-- Parse: Line
+tmx_mx_solatcpretransmission_hsvf_v1_11.line.parse = TvbRange.string
 
 -- Display: Line
 tmx_mx_solatcpretransmission_hsvf_v1_11.line.labels = {
@@ -3339,7 +3474,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.line.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.line.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.line.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.line.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.line, range, value, display)
@@ -3429,6 +3564,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.low_price_fraction_indicator = {}
 -- Size: Low Price Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.low_price_fraction_indicator.size = 1
 
+-- Parse: Low Price Fraction Indicator
+tmx_mx_solatcpretransmission_hsvf_v1_11.low_price_fraction_indicator.parse = TvbRange.string
+
 -- Display: Low Price Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.low_price_fraction_indicator.labels = {
   ["0"] = "Low Price Fraction Indicator: Whole (0)",
@@ -3458,7 +3596,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.low_price_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.low_price_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.low_price_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.low_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.low_price_fraction_indicator, range, value, display)
@@ -3471,6 +3609,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.low_price_sign = {}
 
 -- Size: Low Price Sign
 tmx_mx_solatcpretransmission_hsvf_v1_11.low_price_sign.size = 1
+
+-- Parse: Low Price Sign
+tmx_mx_solatcpretransmission_hsvf_v1_11.low_price_sign.parse = TvbRange.string
 
 -- Display: Low Price Sign
 tmx_mx_solatcpretransmission_hsvf_v1_11.low_price_sign.labels = {
@@ -3486,7 +3627,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.low_price_sign.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.low_price_sign.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.low_price_sign.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.low_price_sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.low_price_sign, range, value, display)
@@ -3500,6 +3641,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.market_flow = {}
 -- Size: Market Flow
 tmx_mx_solatcpretransmission_hsvf_v1_11.market_flow.size = 2
 
+-- Parse: Market Flow
+tmx_mx_solatcpretransmission_hsvf_v1_11.market_flow.parse = TvbRange.string
+
 -- Display: Market Flow
 tmx_mx_solatcpretransmission_hsvf_v1_11.market_flow.display = function(value)
   return "Market Flow: "..value
@@ -3509,7 +3653,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.market_flow.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.market_flow.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.market_flow.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.market_flow.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.market_flow, range, value, display)
@@ -3523,6 +3667,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.market_flow_indicator = {}
 -- Size: Market Flow Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.market_flow_indicator.size = 2
 
+-- Parse: Market Flow Indicator
+tmx_mx_solatcpretransmission_hsvf_v1_11.market_flow_indicator.parse = TvbRange.string
+
 -- Display: Market Flow Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.market_flow_indicator.display = function(value)
   return "Market Flow Indicator: "..value
@@ -3532,7 +3679,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.market_flow_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.market_flow_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.market_flow_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.market_flow_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.market_flow_indicator, range, value, display)
@@ -3545,6 +3692,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.market_price_indicator = {}
 
 -- Size: Market Price Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.market_price_indicator.size = 1
+
+-- Parse: Market Price Indicator
+tmx_mx_solatcpretransmission_hsvf_v1_11.market_price_indicator.parse = TvbRange.string
 
 -- Display: Market Price Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.market_price_indicator.display = function(value)
@@ -3625,7 +3775,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.market_price_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.market_price_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.market_price_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.market_price_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.market_price_indicator, range, value, display)
@@ -3682,6 +3832,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.maximum_threshold_price_fraction_indicat
 -- Size: Maximum Threshold Price Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.maximum_threshold_price_fraction_indicator.size = 1
 
+-- Parse: Maximum Threshold Price Fraction Indicator
+tmx_mx_solatcpretransmission_hsvf_v1_11.maximum_threshold_price_fraction_indicator.parse = TvbRange.string
+
 -- Display: Maximum Threshold Price Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.maximum_threshold_price_fraction_indicator.labels = {
   ["0"] = "Maximum Threshold Price Fraction Indicator: Whole (0)",
@@ -3711,7 +3864,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.maximum_threshold_price_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.maximum_threshold_price_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.maximum_threshold_price_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.maximum_threshold_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.maximum_threshold_price_fraction_indicator, range, value, display)
@@ -3929,6 +4082,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.min_price_fraction_indicator = {}
 -- Size: Min Price Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.min_price_fraction_indicator.size = 1
 
+-- Parse: Min Price Fraction Indicator
+tmx_mx_solatcpretransmission_hsvf_v1_11.min_price_fraction_indicator.parse = TvbRange.string
+
 -- Display: Min Price Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.min_price_fraction_indicator.labels = {
   ["0"] = "Min Price Fraction Indicator: Whole (0)",
@@ -3958,7 +4114,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.min_price_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.min_price_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.min_price_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.min_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.min_price_fraction_indicator, range, value, display)
@@ -4015,6 +4171,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.minimum_threshold_price_fraction_indicat
 -- Size: Minimum Threshold Price Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.minimum_threshold_price_fraction_indicator.size = 1
 
+-- Parse: Minimum Threshold Price Fraction Indicator
+tmx_mx_solatcpretransmission_hsvf_v1_11.minimum_threshold_price_fraction_indicator.parse = TvbRange.string
+
 -- Display: Minimum Threshold Price Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.minimum_threshold_price_fraction_indicator.labels = {
   ["0"] = "Minimum Threshold Price Fraction Indicator: Whole (0)",
@@ -4044,7 +4203,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.minimum_threshold_price_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.minimum_threshold_price_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.minimum_threshold_price_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.minimum_threshold_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.minimum_threshold_price_fraction_indicator, range, value, display)
@@ -4172,6 +4331,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.net_change_fraction_indicator = {}
 -- Size: Net Change Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.net_change_fraction_indicator.size = 1
 
+-- Parse: Net Change Fraction Indicator
+tmx_mx_solatcpretransmission_hsvf_v1_11.net_change_fraction_indicator.parse = TvbRange.string
+
 -- Display: Net Change Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.net_change_fraction_indicator.labels = {
   ["0"] = "Net Change Fraction Indicator: Whole (0)",
@@ -4201,7 +4363,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.net_change_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.net_change_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.net_change_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.net_change_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.net_change_fraction_indicator, range, value, display)
@@ -4214,6 +4376,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.net_change_sign = {}
 
 -- Size: Net Change Sign
 tmx_mx_solatcpretransmission_hsvf_v1_11.net_change_sign.size = 1
+
+-- Parse: Net Change Sign
+tmx_mx_solatcpretransmission_hsvf_v1_11.net_change_sign.parse = TvbRange.string
 
 -- Display: Net Change Sign
 tmx_mx_solatcpretransmission_hsvf_v1_11.net_change_sign.labels = {
@@ -4229,7 +4394,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.net_change_sign.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.net_change_sign.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.net_change_sign.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.net_change_sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.net_change_sign, range, value, display)
@@ -4281,6 +4446,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.net_present_value_fraction_indicator = {
 -- Size: Net Present Value Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.net_present_value_fraction_indicator.size = 1
 
+-- Parse: Net Present Value Fraction Indicator
+tmx_mx_solatcpretransmission_hsvf_v1_11.net_present_value_fraction_indicator.parse = TvbRange.string
+
 -- Display: Net Present Value Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.net_present_value_fraction_indicator.labels = {
   ["0"] = "Net Present Value Fraction Indicator: Whole (0)",
@@ -4310,7 +4478,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.net_present_value_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.net_present_value_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.net_present_value_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.net_present_value_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.net_present_value_fraction_indicator, range, value, display)
@@ -4323,6 +4491,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.next_payment_date = {}
 
 -- Size: Next Payment Date
 tmx_mx_solatcpretransmission_hsvf_v1_11.next_payment_date.size = 6
+
+-- Parse: Next Payment Date
+tmx_mx_solatcpretransmission_hsvf_v1_11.next_payment_date.parse = TvbRange.string
 
 -- Display: Next Payment Date
 tmx_mx_solatcpretransmission_hsvf_v1_11.next_payment_date.display = function(value)
@@ -4337,7 +4508,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.next_payment_date.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.next_payment_date.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.next_payment_date.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.next_payment_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.next_payment_date, range, value, display)
@@ -4350,6 +4521,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.next_reset_date = {}
 
 -- Size: Next Reset Date
 tmx_mx_solatcpretransmission_hsvf_v1_11.next_reset_date.size = 6
+
+-- Parse: Next Reset Date
+tmx_mx_solatcpretransmission_hsvf_v1_11.next_reset_date.parse = TvbRange.string
 
 -- Display: Next Reset Date
 tmx_mx_solatcpretransmission_hsvf_v1_11.next_reset_date.display = function(value)
@@ -4364,7 +4538,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.next_reset_date.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.next_reset_date.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.next_reset_date.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.next_reset_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.next_reset_date, range, value, display)
@@ -4416,6 +4590,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.notional_principal_amount_faction_indica
 -- Size: Notional Principal Amount Faction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.notional_principal_amount_faction_indicator.size = 1
 
+-- Parse: Notional Principal Amount Faction Indicator
+tmx_mx_solatcpretransmission_hsvf_v1_11.notional_principal_amount_faction_indicator.parse = TvbRange.string
+
 -- Display: Notional Principal Amount Faction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.notional_principal_amount_faction_indicator.labels = {
   ["0"] = "Notional Principal Amount Faction Indicator: Whole (0)",
@@ -4445,7 +4622,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.notional_principal_amount_faction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.notional_principal_amount_faction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.notional_principal_amount_faction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.notional_principal_amount_faction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.notional_principal_amount_faction_indicator, range, value, display)
@@ -4740,6 +4917,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.open_price_fraction_indicator = {}
 -- Size: Open Price Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.open_price_fraction_indicator.size = 1
 
+-- Parse: Open Price Fraction Indicator
+tmx_mx_solatcpretransmission_hsvf_v1_11.open_price_fraction_indicator.parse = TvbRange.string
+
 -- Display: Open Price Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.open_price_fraction_indicator.labels = {
   ["0"] = "Open Price Fraction Indicator: Whole (0)",
@@ -4769,7 +4949,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.open_price_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.open_price_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.open_price_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.open_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.open_price_fraction_indicator, range, value, display)
@@ -4782,6 +4962,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.open_price_sign = {}
 
 -- Size: Open Price Sign
 tmx_mx_solatcpretransmission_hsvf_v1_11.open_price_sign.size = 1
+
+-- Parse: Open Price Sign
+tmx_mx_solatcpretransmission_hsvf_v1_11.open_price_sign.parse = TvbRange.string
 
 -- Display: Open Price Sign
 tmx_mx_solatcpretransmission_hsvf_v1_11.open_price_sign.labels = {
@@ -4797,7 +4980,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.open_price_sign.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.open_price_sign.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.open_price_sign.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.open_price_sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.open_price_sign, range, value, display)
@@ -4849,6 +5032,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.opening_price_fraction_indicator = {}
 -- Size: Opening Price Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.opening_price_fraction_indicator.size = 1
 
+-- Parse: Opening Price Fraction Indicator
+tmx_mx_solatcpretransmission_hsvf_v1_11.opening_price_fraction_indicator.parse = TvbRange.string
+
 -- Display: Opening Price Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.opening_price_fraction_indicator.labels = {
   ["0"] = "Opening Price Fraction Indicator: Whole (0)",
@@ -4878,7 +5064,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.opening_price_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.opening_price_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.opening_price_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.opening_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.opening_price_fraction_indicator, range, value, display)
@@ -4928,6 +5114,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.option_type = {}
 -- Size: Option Type
 tmx_mx_solatcpretransmission_hsvf_v1_11.option_type.size = 1
 
+-- Parse: Option Type
+tmx_mx_solatcpretransmission_hsvf_v1_11.option_type.parse = TvbRange.string
+
 -- Display: Option Type
 tmx_mx_solatcpretransmission_hsvf_v1_11.option_type.labels = {
   ["A"] = "Option Type: American (A)",
@@ -4942,7 +5131,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.option_type.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.option_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.option_type.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.option_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.option_type, range, value, display)
@@ -4955,6 +5144,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.payment_frequency = {}
 
 -- Size: Payment Frequency
 tmx_mx_solatcpretransmission_hsvf_v1_11.payment_frequency.size = 2
+
+-- Parse: Payment Frequency
+tmx_mx_solatcpretransmission_hsvf_v1_11.payment_frequency.parse = TvbRange.string
 
 -- Display: Payment Frequency
 tmx_mx_solatcpretransmission_hsvf_v1_11.payment_frequency.labels = {
@@ -4973,7 +5165,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.payment_frequency.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.payment_frequency.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.payment_frequency.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.payment_frequency.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.payment_frequency, range, value, display)
@@ -4986,6 +5178,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.previous_reset_date = {}
 
 -- Size: Previous Reset Date
 tmx_mx_solatcpretransmission_hsvf_v1_11.previous_reset_date.size = 6
+
+-- Parse: Previous Reset Date
+tmx_mx_solatcpretransmission_hsvf_v1_11.previous_reset_date.parse = TvbRange.string
 
 -- Display: Previous Reset Date
 tmx_mx_solatcpretransmission_hsvf_v1_11.previous_reset_date.display = function(value)
@@ -5000,7 +5195,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.previous_reset_date.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.previous_reset_date.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.previous_reset_date.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.previous_reset_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.previous_reset_date, range, value, display)
@@ -5052,6 +5247,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.previous_reset_rate_fraction_indicator =
 -- Size: Previous Reset Rate Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.previous_reset_rate_fraction_indicator.size = 1
 
+-- Parse: Previous Reset Rate Fraction Indicator
+tmx_mx_solatcpretransmission_hsvf_v1_11.previous_reset_rate_fraction_indicator.parse = TvbRange.string
+
 -- Display: Previous Reset Rate Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.previous_reset_rate_fraction_indicator.labels = {
   ["0"] = "Previous Reset Rate Fraction Indicator: Whole (0)",
@@ -5081,7 +5279,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.previous_reset_rate_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.previous_reset_rate_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.previous_reset_rate_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.previous_reset_rate_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.previous_reset_rate_fraction_indicator, range, value, display)
@@ -5133,6 +5331,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.previous_settlement_fraction_indicator =
 -- Size: Previous Settlement Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.previous_settlement_fraction_indicator.size = 1
 
+-- Parse: Previous Settlement Fraction Indicator
+tmx_mx_solatcpretransmission_hsvf_v1_11.previous_settlement_fraction_indicator.parse = TvbRange.string
+
 -- Display: Previous Settlement Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.previous_settlement_fraction_indicator.labels = {
   ["0"] = "Previous Settlement Fraction Indicator: Whole (0)",
@@ -5162,7 +5363,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.previous_settlement_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.previous_settlement_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.previous_settlement_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.previous_settlement_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.previous_settlement_fraction_indicator, range, value, display)
@@ -5214,6 +5415,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.previous_settlement_price_fraction_indic
 -- Size: Previous Settlement Price Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.previous_settlement_price_fraction_indicator.size = 1
 
+-- Parse: Previous Settlement Price Fraction Indicator
+tmx_mx_solatcpretransmission_hsvf_v1_11.previous_settlement_price_fraction_indicator.parse = TvbRange.string
+
 -- Display: Previous Settlement Price Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.previous_settlement_price_fraction_indicator.labels = {
   ["0"] = "Previous Settlement Price Fraction Indicator: Whole (0)",
@@ -5243,7 +5447,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.previous_settlement_price_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.previous_settlement_price_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.previous_settlement_price_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.previous_settlement_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.previous_settlement_price_fraction_indicator, range, value, display)
@@ -5333,6 +5537,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.price_alignment_interest_fraction_indica
 -- Size: Price Alignment Interest Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.price_alignment_interest_fraction_indicator.size = 1
 
+-- Parse: Price Alignment Interest Fraction Indicator
+tmx_mx_solatcpretransmission_hsvf_v1_11.price_alignment_interest_fraction_indicator.parse = TvbRange.string
+
 -- Display: Price Alignment Interest Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.price_alignment_interest_fraction_indicator.labels = {
   ["0"] = "Price Alignment Interest Fraction Indicator: Whole (0)",
@@ -5362,7 +5569,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.price_alignment_interest_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.price_alignment_interest_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.price_alignment_interest_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.price_alignment_interest_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.price_alignment_interest_fraction_indicator, range, value, display)
@@ -5375,6 +5582,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.price_fraction_indicator = {}
 
 -- Size: Price Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.price_fraction_indicator.size = 1
+
+-- Parse: Price Fraction Indicator
+tmx_mx_solatcpretransmission_hsvf_v1_11.price_fraction_indicator.parse = TvbRange.string
 
 -- Display: Price Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.price_fraction_indicator.labels = {
@@ -5405,7 +5615,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.price_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.price_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.price_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.price_fraction_indicator, range, value, display)
@@ -5418,6 +5628,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.price_indicator_marker = {}
 
 -- Size: Price Indicator Marker
 tmx_mx_solatcpretransmission_hsvf_v1_11.price_indicator_marker.size = 1
+
+-- Parse: Price Indicator Marker
+tmx_mx_solatcpretransmission_hsvf_v1_11.price_indicator_marker.parse = TvbRange.string
 
 -- Display: Price Indicator Marker
 tmx_mx_solatcpretransmission_hsvf_v1_11.price_indicator_marker.display = function(value)
@@ -5498,7 +5711,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.price_indicator_marker.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.price_indicator_marker.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.price_indicator_marker.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.price_indicator_marker.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.price_indicator_marker, range, value, display)
@@ -5511,6 +5724,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.protocol = {}
 
 -- Size: Protocol
 tmx_mx_solatcpretransmission_hsvf_v1_11.protocol.size = 2
+
+-- Parse: Protocol
+tmx_mx_solatcpretransmission_hsvf_v1_11.protocol.parse = TvbRange.string
 
 -- Display: Protocol
 tmx_mx_solatcpretransmission_hsvf_v1_11.protocol.labels = {
@@ -5526,7 +5742,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.protocol.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.protocol.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.protocol.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.protocol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.protocol, range, value, display)
@@ -5540,6 +5756,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.pwd = {}
 -- Size: Pwd
 tmx_mx_solatcpretransmission_hsvf_v1_11.pwd.size = 16
 
+-- Parse: Pwd
+tmx_mx_solatcpretransmission_hsvf_v1_11.pwd.parse = TvbRange.string
+
 -- Display: Pwd
 tmx_mx_solatcpretransmission_hsvf_v1_11.pwd.display = function(value)
   return "Pwd: "..value
@@ -5549,7 +5768,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.pwd.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.pwd.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.pwd.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.pwd.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.pwd, range, value, display)
@@ -7311,6 +7530,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.reason = {}
 -- Size: Reason
 tmx_mx_solatcpretransmission_hsvf_v1_11.reason.size = 1
 
+-- Parse: Reason
+tmx_mx_solatcpretransmission_hsvf_v1_11.reason.parse = TvbRange.string
+
 -- Display: Reason
 tmx_mx_solatcpretransmission_hsvf_v1_11.reason.labels = {
   ["S"] = "Reason: Start Of Day (S)",
@@ -7327,7 +7549,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.reason.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.reason.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.reason, range, value, display)
@@ -7364,6 +7586,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.requested_market_side = {}
 -- Size: Requested Market Side
 tmx_mx_solatcpretransmission_hsvf_v1_11.requested_market_side.size = 1
 
+-- Parse: Requested Market Side
+tmx_mx_solatcpretransmission_hsvf_v1_11.requested_market_side.parse = TvbRange.string
+
 -- Display: Requested Market Side
 tmx_mx_solatcpretransmission_hsvf_v1_11.requested_market_side.labels = {
   ["B"] = "Requested Market Side: Buy (B)",
@@ -7379,7 +7604,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.requested_market_side.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.requested_market_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.requested_market_side.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.requested_market_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.requested_market_side, range, value, display)
@@ -7436,6 +7661,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.reserved = {}
 -- Size: Reserved
 tmx_mx_solatcpretransmission_hsvf_v1_11.reserved.size = 1
 
+-- Parse: Reserved
+tmx_mx_solatcpretransmission_hsvf_v1_11.reserved.parse = TvbRange.bytes
+
 -- Display: Reserved
 tmx_mx_solatcpretransmission_hsvf_v1_11.reserved.display = function(value)
   return "Reserved: "..value
@@ -7445,7 +7673,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.reserved.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.reserved.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.reserved.parse(range):tohex(false, " ")
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.reserved.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.reserved, range, range:raw(), display)
@@ -7458,6 +7686,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.reset_frequency = {}
 
 -- Size: Reset Frequency
 tmx_mx_solatcpretransmission_hsvf_v1_11.reset_frequency.size = 2
+
+-- Parse: Reset Frequency
+tmx_mx_solatcpretransmission_hsvf_v1_11.reset_frequency.parse = TvbRange.string
 
 -- Display: Reset Frequency
 tmx_mx_solatcpretransmission_hsvf_v1_11.reset_frequency.labels = {
@@ -7476,7 +7707,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.reset_frequency.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.reset_frequency.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.reset_frequency.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.reset_frequency.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.reset_frequency, range, value, display)
@@ -7513,6 +7744,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.root_symbol_group = {}
 -- Size: Root Symbol Group
 tmx_mx_solatcpretransmission_hsvf_v1_11.root_symbol_group.size = 6
 
+-- Parse: Root Symbol Group
+tmx_mx_solatcpretransmission_hsvf_v1_11.root_symbol_group.parse = TvbRange.string
+
 -- Display: Root Symbol Group
 tmx_mx_solatcpretransmission_hsvf_v1_11.root_symbol_group.display = function(value)
   return "Root Symbol Group: "..value
@@ -7522,7 +7756,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.root_symbol_group.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.root_symbol_group.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.root_symbol_group.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.root_symbol_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.root_symbol_group, range, value, display)
@@ -7536,6 +7770,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.root_symbol_swap_future = {}
 -- Size: Root Symbol Swap Future
 tmx_mx_solatcpretransmission_hsvf_v1_11.root_symbol_swap_future.size = 6
 
+-- Parse: Root Symbol Swap Future
+tmx_mx_solatcpretransmission_hsvf_v1_11.root_symbol_swap_future.parse = TvbRange.string
+
 -- Display: Root Symbol Swap Future
 tmx_mx_solatcpretransmission_hsvf_v1_11.root_symbol_swap_future.display = function(value)
   return "Root Symbol Swap Future: "..value
@@ -7545,7 +7782,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.root_symbol_swap_future.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.root_symbol_swap_future.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.root_symbol_swap_future.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.root_symbol_swap_future.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.root_symbol_swap_future, range, value, display)
@@ -7558,6 +7795,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.scheduled_status_change_time = {}
 
 -- Size: Scheduled Status Change Time
 tmx_mx_solatcpretransmission_hsvf_v1_11.scheduled_status_change_time.size = 6
+
+-- Parse: Scheduled Status Change Time
+tmx_mx_solatcpretransmission_hsvf_v1_11.scheduled_status_change_time.parse = TvbRange.string
 
 -- Display: Scheduled Status Change Time
 tmx_mx_solatcpretransmission_hsvf_v1_11.scheduled_status_change_time.display = function(value)
@@ -7572,7 +7812,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.scheduled_status_change_time.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.scheduled_status_change_time.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.scheduled_status_change_time.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.scheduled_status_change_time.display(value, buffer, offset, packet, parent)
 
   -- Blank digits hold no value
@@ -7591,6 +7831,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.second_filler_1 = {}
 -- Size: Second Filler 1
 tmx_mx_solatcpretransmission_hsvf_v1_11.second_filler_1.size = 1
 
+-- Parse: Second Filler 1
+tmx_mx_solatcpretransmission_hsvf_v1_11.second_filler_1.parse = TvbRange.bytes
+
 -- Display: Second Filler 1
 tmx_mx_solatcpretransmission_hsvf_v1_11.second_filler_1.display = function(value)
   return "Second Filler 1: "..value
@@ -7600,7 +7843,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.second_filler_1.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.second_filler_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.second_filler_1.parse(range):tohex(false, " ")
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.second_filler_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.second_filler_1, range, range:raw(), display)
@@ -7652,6 +7895,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.series_status = {}
 -- Size: Series Status
 tmx_mx_solatcpretransmission_hsvf_v1_11.series_status.size = 1
 
+-- Parse: Series Status
+tmx_mx_solatcpretransmission_hsvf_v1_11.series_status.parse = TvbRange.string
+
 -- Display: Series Status
 tmx_mx_solatcpretransmission_hsvf_v1_11.series_status.display = function(value)
   if value == "Y" then
@@ -7698,7 +7944,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.series_status.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.series_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.series_status.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.series_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.series_status, range, value, display)
@@ -7750,6 +7996,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.settlement_price_fraction_indicator = {}
 -- Size: Settlement Price Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.settlement_price_fraction_indicator.size = 1
 
+-- Parse: Settlement Price Fraction Indicator
+tmx_mx_solatcpretransmission_hsvf_v1_11.settlement_price_fraction_indicator.parse = TvbRange.string
+
 -- Display: Settlement Price Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.settlement_price_fraction_indicator.labels = {
   ["0"] = "Settlement Price Fraction Indicator: Whole (0)",
@@ -7779,7 +8028,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.settlement_price_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.settlement_price_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.settlement_price_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.settlement_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.settlement_price_fraction_indicator, range, value, display)
@@ -7792,6 +8041,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.sola_message_end = {}
 
 -- Size: Sola Message End
 tmx_mx_solatcpretransmission_hsvf_v1_11.sola_message_end.size = 1
+
+-- Parse: Sola Message End
+tmx_mx_solatcpretransmission_hsvf_v1_11.sola_message_end.parse = TvbRange.uint
 
 -- Display: Sola Message End
 tmx_mx_solatcpretransmission_hsvf_v1_11.sola_message_end.display = function(value)
@@ -7806,7 +8058,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.sola_message_end.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.sola_message_end.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.sola_message_end.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.sola_message_end.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.sola_message_end, range, value, display)
@@ -7819,6 +8071,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.sola_message_start = {}
 
 -- Size: Sola Message Start
 tmx_mx_solatcpretransmission_hsvf_v1_11.sola_message_start.size = 1
+
+-- Parse: Sola Message Start
+tmx_mx_solatcpretransmission_hsvf_v1_11.sola_message_start.parse = TvbRange.uint
 
 -- Display: Sola Message Start
 tmx_mx_solatcpretransmission_hsvf_v1_11.sola_message_start.display = function(value)
@@ -7833,7 +8088,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.sola_message_start.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.sola_message_start.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.sola_message_start.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.sola_message_start.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.sola_message_start, range, value, display)
@@ -7908,6 +8163,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.strategy_allow_implied = {}
 -- Size: Strategy Allow Implied
 tmx_mx_solatcpretransmission_hsvf_v1_11.strategy_allow_implied.size = 1
 
+-- Parse: Strategy Allow Implied
+tmx_mx_solatcpretransmission_hsvf_v1_11.strategy_allow_implied.parse = TvbRange.string
+
 -- Display: Strategy Allow Implied
 tmx_mx_solatcpretransmission_hsvf_v1_11.strategy_allow_implied.labels = {
   ["Y"] = "Strategy Allow Implied: Yes (Y)",
@@ -7922,7 +8180,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.strategy_allow_implied.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.strategy_allow_implied.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.strategy_allow_implied.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.strategy_allow_implied.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.strategy_allow_implied, range, value, display)
@@ -7992,6 +8250,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.strike_price_fraction_indicator = {}
 -- Size: Strike Price Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.strike_price_fraction_indicator.size = 1
 
+-- Parse: Strike Price Fraction Indicator
+tmx_mx_solatcpretransmission_hsvf_v1_11.strike_price_fraction_indicator.parse = TvbRange.string
+
 -- Display: Strike Price Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.strike_price_fraction_indicator.labels = {
   ["0"] = "Strike Price Fraction Indicator: Whole (0)",
@@ -8021,7 +8282,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.strike_price_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.strike_price_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.strike_price_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.strike_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.strike_price_fraction_indicator, range, value, display)
@@ -8172,6 +8433,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.tick = {}
 -- Size: Tick
 tmx_mx_solatcpretransmission_hsvf_v1_11.tick.size = 1
 
+-- Parse: Tick
+tmx_mx_solatcpretransmission_hsvf_v1_11.tick.parse = TvbRange.string
+
 -- Display: Tick
 tmx_mx_solatcpretransmission_hsvf_v1_11.tick.labels = {
   ["+"] = "Tick: Uptick (+)",
@@ -8186,7 +8450,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.tick.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.tick.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.tick.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.tick.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.tick, range, value, display)
@@ -8199,6 +8463,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.tick_increment_fraction_indicator = {}
 
 -- Size: Tick Increment Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.tick_increment_fraction_indicator.size = 1
+
+-- Parse: Tick Increment Fraction Indicator
+tmx_mx_solatcpretransmission_hsvf_v1_11.tick_increment_fraction_indicator.parse = TvbRange.string
 
 -- Display: Tick Increment Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.tick_increment_fraction_indicator.labels = {
@@ -8229,7 +8496,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.tick_increment_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.tick_increment_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.tick_increment_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.tick_increment_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.tick_increment_fraction_indicator, range, value, display)
@@ -8281,6 +8548,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.tick_increment_raw = {}
 -- Size: Tick Increment Raw
 tmx_mx_solatcpretransmission_hsvf_v1_11.tick_increment_raw.size = 6
 
+-- Parse: Tick Increment Raw
+tmx_mx_solatcpretransmission_hsvf_v1_11.tick_increment_raw.parse = TvbRange.string
+
 -- Display: Tick Increment Raw
 tmx_mx_solatcpretransmission_hsvf_v1_11.tick_increment_raw.display = function(value)
   return "Tick Increment Raw: "..value
@@ -8290,7 +8560,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.tick_increment_raw.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.tick_increment_raw.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.tick_increment_raw.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.tick_increment_raw.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.tick_increment_raw, range, value, display)
@@ -8342,6 +8612,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.tick_price_fraction_indicator = {}
 -- Size: Tick Price Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.tick_price_fraction_indicator.size = 1
 
+-- Parse: Tick Price Fraction Indicator
+tmx_mx_solatcpretransmission_hsvf_v1_11.tick_price_fraction_indicator.parse = TvbRange.string
+
 -- Display: Tick Price Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.tick_price_fraction_indicator.labels = {
   ["0"] = "Tick Price Fraction Indicator: Whole (0)",
@@ -8371,7 +8644,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.tick_price_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.tick_price_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.tick_price_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.tick_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.tick_price_fraction_indicator, range, value, display)
@@ -8385,6 +8658,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.tick_table_name = {}
 -- Size: Tick Table Name
 tmx_mx_solatcpretransmission_hsvf_v1_11.tick_table_name.size = 50
 
+-- Parse: Tick Table Name
+tmx_mx_solatcpretransmission_hsvf_v1_11.tick_table_name.parse = TvbRange.string
+
 -- Display: Tick Table Name
 tmx_mx_solatcpretransmission_hsvf_v1_11.tick_table_name.display = function(value)
   return "Tick Table Name: "..value
@@ -8394,7 +8670,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.tick_table_name.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.tick_table_name.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.tick_table_name.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.tick_table_name.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.tick_table_name, range, value, display)
@@ -8408,6 +8684,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.tick_table_short_name = {}
 -- Size: Tick Table Short Name
 tmx_mx_solatcpretransmission_hsvf_v1_11.tick_table_short_name.size = 2
 
+-- Parse: Tick Table Short Name
+tmx_mx_solatcpretransmission_hsvf_v1_11.tick_table_short_name.parse = TvbRange.string
+
 -- Display: Tick Table Short Name
 tmx_mx_solatcpretransmission_hsvf_v1_11.tick_table_short_name.display = function(value)
   return "Tick Table Short Name: "..value
@@ -8417,7 +8696,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.tick_table_short_name.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.tick_table_short_name.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.tick_table_short_name.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.tick_table_short_name.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.tick_table_short_name, range, value, display)
@@ -8469,6 +8748,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.tick_value_fraction_indicator = {}
 -- Size: Tick Value Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.tick_value_fraction_indicator.size = 1
 
+-- Parse: Tick Value Fraction Indicator
+tmx_mx_solatcpretransmission_hsvf_v1_11.tick_value_fraction_indicator.parse = TvbRange.string
+
 -- Display: Tick Value Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.tick_value_fraction_indicator.labels = {
   ["0"] = "Tick Value Fraction Indicator: Whole (0)",
@@ -8498,7 +8780,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.tick_value_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.tick_value_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.tick_value_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.tick_value_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.tick_value_fraction_indicator, range, value, display)
@@ -8511,6 +8793,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.time = {}
 
 -- Size: Time
 tmx_mx_solatcpretransmission_hsvf_v1_11.time.size = 6
+
+-- Parse: Time
+tmx_mx_solatcpretransmission_hsvf_v1_11.time.parse = TvbRange.string
 
 -- Display: Time
 tmx_mx_solatcpretransmission_hsvf_v1_11.time.display = function(value)
@@ -8525,7 +8810,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.time.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.time.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.time.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.time.display(value, buffer, offset, packet, parent)
 
   -- Blank digits hold no value
@@ -8544,6 +8829,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.time_with_milliseconds = {}
 -- Size: Time With Milliseconds
 tmx_mx_solatcpretransmission_hsvf_v1_11.time_with_milliseconds.size = 9
 
+-- Parse: Time With Milliseconds
+tmx_mx_solatcpretransmission_hsvf_v1_11.time_with_milliseconds.parse = TvbRange.string
+
 -- Display: Time With Milliseconds
 tmx_mx_solatcpretransmission_hsvf_v1_11.time_with_milliseconds.display = function(value)
   if #value < 9 then
@@ -8557,7 +8845,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.time_with_milliseconds.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.time_with_milliseconds.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.time_with_milliseconds.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.time_with_milliseconds.display(value, buffer, offset, packet, parent)
 
   -- Blank digits hold no value
@@ -8576,6 +8864,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.timestamp = {}
 -- Size: Timestamp
 tmx_mx_solatcpretransmission_hsvf_v1_11.timestamp.size = 9
 
+-- Parse: Timestamp
+tmx_mx_solatcpretransmission_hsvf_v1_11.timestamp.parse = TvbRange.string
+
 -- Display: Timestamp
 tmx_mx_solatcpretransmission_hsvf_v1_11.timestamp.display = function(value)
   if #value < 9 then
@@ -8589,7 +8880,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.timestamp.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.timestamp.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.timestamp.display(value, buffer, offset, packet, parent)
 
   -- Blank digits hold no value
@@ -8608,6 +8899,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.trade_number = {}
 -- Size: Trade Number
 tmx_mx_solatcpretransmission_hsvf_v1_11.trade_number.size = 8
 
+-- Parse: Trade Number
+tmx_mx_solatcpretransmission_hsvf_v1_11.trade_number.parse = TvbRange.string
+
 -- Display: Trade Number
 tmx_mx_solatcpretransmission_hsvf_v1_11.trade_number.display = function(value)
   return "Trade Number: "..value
@@ -8617,7 +8911,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.trade_number.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.trade_number.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.trade_number.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.trade_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.trade_number, range, value, display)
@@ -8669,6 +8963,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.trade_price_fraction_indicator = {}
 -- Size: Trade Price Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.trade_price_fraction_indicator.size = 1
 
+-- Parse: Trade Price Fraction Indicator
+tmx_mx_solatcpretransmission_hsvf_v1_11.trade_price_fraction_indicator.parse = TvbRange.string
+
 -- Display: Trade Price Fraction Indicator
 tmx_mx_solatcpretransmission_hsvf_v1_11.trade_price_fraction_indicator.labels = {
   ["0"] = "Trade Price Fraction Indicator: Whole (0)",
@@ -8698,7 +8995,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.trade_price_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.trade_price_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.trade_price_fraction_indicator.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.trade_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.trade_price_fraction_indicator, range, value, display)
@@ -8711,6 +9008,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.trade_price_sign = {}
 
 -- Size: Trade Price Sign
 tmx_mx_solatcpretransmission_hsvf_v1_11.trade_price_sign.size = 1
+
+-- Parse: Trade Price Sign
+tmx_mx_solatcpretransmission_hsvf_v1_11.trade_price_sign.parse = TvbRange.string
 
 -- Display: Trade Price Sign
 tmx_mx_solatcpretransmission_hsvf_v1_11.trade_price_sign.labels = {
@@ -8726,7 +9026,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.trade_price_sign.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.trade_price_sign.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.trade_price_sign.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.trade_price_sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.trade_price_sign, range, value, display)
@@ -8829,6 +9129,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.underlying_symbol_root_options = {}
 -- Size: Underlying Symbol Root Options
 tmx_mx_solatcpretransmission_hsvf_v1_11.underlying_symbol_root_options.size = 10
 
+-- Parse: Underlying Symbol Root Options
+tmx_mx_solatcpretransmission_hsvf_v1_11.underlying_symbol_root_options.parse = TvbRange.string
+
 -- Display: Underlying Symbol Root Options
 tmx_mx_solatcpretransmission_hsvf_v1_11.underlying_symbol_root_options.display = function(value)
   return "Underlying Symbol Root Options: "..value
@@ -8838,7 +9141,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.underlying_symbol_root_options.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.underlying_symbol_root_options.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.underlying_symbol_root_options.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.underlying_symbol_root_options.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.underlying_symbol_root_options, range, value, display)
@@ -8852,6 +9155,9 @@ tmx_mx_solatcpretransmission_hsvf_v1_11.user = {}
 -- Size: User
 tmx_mx_solatcpretransmission_hsvf_v1_11.user.size = 16
 
+-- Parse: User
+tmx_mx_solatcpretransmission_hsvf_v1_11.user.parse = TvbRange.string
+
 -- Display: User
 tmx_mx_solatcpretransmission_hsvf_v1_11.user.display = function(value)
   return "User: "..value
@@ -8861,7 +9167,7 @@ end
 tmx_mx_solatcpretransmission_hsvf_v1_11.user.dissect = function(buffer, offset, packet, parent)
   local length = tmx_mx_solatcpretransmission_hsvf_v1_11.user.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_mx_solatcpretransmission_hsvf_v1_11.user.parse(range)
   local display = tmx_mx_solatcpretransmission_hsvf_v1_11.user.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_mx_solatcpretransmission_hsvf_v1_11.fields.user, range, value, display)

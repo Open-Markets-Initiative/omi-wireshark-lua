@@ -69,10 +69,10 @@ omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.symbol_state_message = ProtoFiel
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_cixats_cixaspen_snapshot_tcpout_v1_1.experts.not_a_number = ProtoExpert.new("omi.cixats.cixaspen.snapshot.tcpout.v1.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_cixats_cixaspen_snapshot_tcpout_v1_1.experts.undecoded = ProtoExpert.new("omi.cixats.cixaspen.snapshot.tcpout.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cixats_cixaspen_snapshot_tcpout_v1_1.experts.trailing_bytes = ProtoExpert.new("omi.cixats.cixaspen.snapshot.tcpout.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_cixats_cixaspen_snapshot_tcpout_v1_1.experts.length_too_small = ProtoExpert.new("omi.cixats.cixaspen.snapshot.tcpout.v1.1.lengthtoosmall", "Length too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cixats_cixaspen_snapshot_tcpout_v1_1.experts.not_a_number = ProtoExpert.new("cixats.cixaspen.snapshot.tcpout.v1.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_cixats_cixaspen_snapshot_tcpout_v1_1.experts.undecoded = ProtoExpert.new("cixats.cixaspen.snapshot.tcpout.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cixats_cixaspen_snapshot_tcpout_v1_1.experts.trailing_bytes = ProtoExpert.new("cixats.cixaspen.snapshot.tcpout.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_cixats_cixaspen_snapshot_tcpout_v1_1.experts.length_too_small = ProtoExpert.new("cixats.cixaspen.snapshot.tcpout.v1.1.lengthtoosmall", "Length too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- CixAts CixAspen Snapshot TcpOut 1.1 Formatting
@@ -178,6 +178,9 @@ cixats_cixaspen_snapshot_tcpout_v1_1.board_lot_size = {}
 -- Size: Board Lot Size
 cixats_cixaspen_snapshot_tcpout_v1_1.board_lot_size.size = 4
 
+-- Parse: Board Lot Size
+cixats_cixaspen_snapshot_tcpout_v1_1.board_lot_size.parse = TvbRange.le_uint
+
 -- Display: Board Lot Size
 cixats_cixaspen_snapshot_tcpout_v1_1.board_lot_size.display = function(value)
   return "Board Lot Size: "..value
@@ -187,7 +190,7 @@ end
 cixats_cixaspen_snapshot_tcpout_v1_1.board_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_snapshot_tcpout_v1_1.board_lot_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cixats_cixaspen_snapshot_tcpout_v1_1.board_lot_size.parse(range)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.board_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.board_lot_size, range, value, display)
@@ -247,6 +250,9 @@ cixats_cixaspen_snapshot_tcpout_v1_1.event = {}
 -- Size: Event
 cixats_cixaspen_snapshot_tcpout_v1_1.event.size = 1
 
+-- Parse: Event
+cixats_cixaspen_snapshot_tcpout_v1_1.event.parse = TvbRange.string
+
 -- Display: Event
 cixats_cixaspen_snapshot_tcpout_v1_1.event.labels = {
   ["O"] = "Event: Start Of Session (O)",
@@ -264,7 +270,7 @@ end
 cixats_cixaspen_snapshot_tcpout_v1_1.event.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_snapshot_tcpout_v1_1.event.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cixats_cixaspen_snapshot_tcpout_v1_1.event.parse(range)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.event.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.event, range, value, display)
@@ -278,6 +284,9 @@ cixats_cixaspen_snapshot_tcpout_v1_1.execution_id = {}
 -- Size: Execution Id
 cixats_cixaspen_snapshot_tcpout_v1_1.execution_id.size = 8
 
+-- Parse: Execution Id
+cixats_cixaspen_snapshot_tcpout_v1_1.execution_id.parse = TvbRange.le_uint64
+
 -- Display: Execution Id
 cixats_cixaspen_snapshot_tcpout_v1_1.execution_id.display = function(value)
   return "Execution Id: "..value
@@ -287,7 +296,7 @@ end
 cixats_cixaspen_snapshot_tcpout_v1_1.execution_id.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_snapshot_tcpout_v1_1.execution_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cixats_cixaspen_snapshot_tcpout_v1_1.execution_id.parse(range)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.execution_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.execution_id, range, value, display)
@@ -300,6 +309,9 @@ cixats_cixaspen_snapshot_tcpout_v1_1.feed_identifier = {}
 
 -- Size: Feed Identifier
 cixats_cixaspen_snapshot_tcpout_v1_1.feed_identifier.size = 1
+
+-- Parse: Feed Identifier
+cixats_cixaspen_snapshot_tcpout_v1_1.feed_identifier.parse = TvbRange.string
 
 -- Display: Feed Identifier
 cixats_cixaspen_snapshot_tcpout_v1_1.feed_identifier.labels = {
@@ -319,7 +331,7 @@ end
 cixats_cixaspen_snapshot_tcpout_v1_1.feed_identifier.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_snapshot_tcpout_v1_1.feed_identifier.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cixats_cixaspen_snapshot_tcpout_v1_1.feed_identifier.parse(range)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.feed_identifier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.feed_identifier, range, value, display)
@@ -356,6 +368,9 @@ cixats_cixaspen_snapshot_tcpout_v1_1.length = {}
 -- Size: Length
 cixats_cixaspen_snapshot_tcpout_v1_1.length.size = 2
 
+-- Parse: Length
+cixats_cixaspen_snapshot_tcpout_v1_1.length.parse = TvbRange.le_uint
+
 -- Display: Length
 cixats_cixaspen_snapshot_tcpout_v1_1.length.display = function(value)
   return "Length: "..value
@@ -365,7 +380,7 @@ end
 cixats_cixaspen_snapshot_tcpout_v1_1.length.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_snapshot_tcpout_v1_1.length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cixats_cixaspen_snapshot_tcpout_v1_1.length.parse(range)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.length, range, value, display)
@@ -378,6 +393,9 @@ cixats_cixaspen_snapshot_tcpout_v1_1.listing_market = {}
 
 -- Size: Listing Market
 cixats_cixaspen_snapshot_tcpout_v1_1.listing_market.size = 1
+
+-- Parse: Listing Market
+cixats_cixaspen_snapshot_tcpout_v1_1.listing_market.parse = TvbRange.string
 
 -- Display: Listing Market
 cixats_cixaspen_snapshot_tcpout_v1_1.listing_market.labels = {
@@ -395,7 +413,7 @@ end
 cixats_cixaspen_snapshot_tcpout_v1_1.listing_market.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_snapshot_tcpout_v1_1.listing_market.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cixats_cixaspen_snapshot_tcpout_v1_1.listing_market.parse(range)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.listing_market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.listing_market, range, value, display)
@@ -447,6 +465,9 @@ cixats_cixaspen_snapshot_tcpout_v1_1.message_type = {}
 -- Size: Message Type
 cixats_cixaspen_snapshot_tcpout_v1_1.message_type.size = 1
 
+-- Parse: Message Type
+cixats_cixaspen_snapshot_tcpout_v1_1.message_type.parse = TvbRange.string
+
 -- Display: Message Type
 cixats_cixaspen_snapshot_tcpout_v1_1.message_type.labels = {
   ["A"] = "Message Type: Market Event Message (A)",
@@ -467,7 +488,7 @@ end
 cixats_cixaspen_snapshot_tcpout_v1_1.message_type.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_snapshot_tcpout_v1_1.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cixats_cixaspen_snapshot_tcpout_v1_1.message_type.parse(range)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.message_type, range, value, display)
@@ -519,6 +540,9 @@ cixats_cixaspen_snapshot_tcpout_v1_1.order_id = {}
 -- Size: Order Id
 cixats_cixaspen_snapshot_tcpout_v1_1.order_id.size = 8
 
+-- Parse: Order Id
+cixats_cixaspen_snapshot_tcpout_v1_1.order_id.parse = TvbRange.le_uint64
+
 -- Display: Order Id
 cixats_cixaspen_snapshot_tcpout_v1_1.order_id.display = function(value)
   return "Order Id: "..value
@@ -528,7 +552,7 @@ end
 cixats_cixaspen_snapshot_tcpout_v1_1.order_id.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_snapshot_tcpout_v1_1.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cixats_cixaspen_snapshot_tcpout_v1_1.order_id.parse(range)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.order_id, range, value, display)
@@ -541,6 +565,9 @@ cixats_cixaspen_snapshot_tcpout_v1_1.packet_type = {}
 
 -- Size: Packet Type
 cixats_cixaspen_snapshot_tcpout_v1_1.packet_type.size = 1
+
+-- Parse: Packet Type
+cixats_cixaspen_snapshot_tcpout_v1_1.packet_type.parse = TvbRange.string
 
 -- Display: Packet Type
 cixats_cixaspen_snapshot_tcpout_v1_1.packet_type.labels = {
@@ -560,7 +587,7 @@ end
 cixats_cixaspen_snapshot_tcpout_v1_1.packet_type.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_snapshot_tcpout_v1_1.packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cixats_cixaspen_snapshot_tcpout_v1_1.packet_type.parse(range)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.packet_type, range, value, display)
@@ -597,6 +624,9 @@ cixats_cixaspen_snapshot_tcpout_v1_1.price = {}
 -- Size: Price
 cixats_cixaspen_snapshot_tcpout_v1_1.price.size = 8
 
+-- Parse: Price
+cixats_cixaspen_snapshot_tcpout_v1_1.price.parse = TvbRange.le_uint64
+
 -- Display: Price
 cixats_cixaspen_snapshot_tcpout_v1_1.price.display = function(value)
   return "Price: "..value
@@ -611,7 +641,7 @@ end
 cixats_cixaspen_snapshot_tcpout_v1_1.price.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_snapshot_tcpout_v1_1.price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cixats_cixaspen_snapshot_tcpout_v1_1.price.parse(range)
   local value = cixats_cixaspen_snapshot_tcpout_v1_1.price.translate(raw)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.price.display(value, buffer, offset, packet, parent)
 
@@ -625,6 +655,9 @@ cixats_cixaspen_snapshot_tcpout_v1_1.quantity = {}
 
 -- Size: Quantity
 cixats_cixaspen_snapshot_tcpout_v1_1.quantity.size = 8
+
+-- Parse: Quantity
+cixats_cixaspen_snapshot_tcpout_v1_1.quantity.parse = TvbRange.le_uint64
 
 -- Display: Quantity
 cixats_cixaspen_snapshot_tcpout_v1_1.quantity.display = function(value)
@@ -640,7 +673,7 @@ end
 cixats_cixaspen_snapshot_tcpout_v1_1.quantity.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_snapshot_tcpout_v1_1.quantity.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cixats_cixaspen_snapshot_tcpout_v1_1.quantity.parse(range)
   local value = cixats_cixaspen_snapshot_tcpout_v1_1.quantity.translate(raw)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.quantity.display(value, buffer, offset, packet, parent)
 
@@ -654,6 +687,9 @@ cixats_cixaspen_snapshot_tcpout_v1_1.quantity_canceled = {}
 
 -- Size: Quantity Canceled
 cixats_cixaspen_snapshot_tcpout_v1_1.quantity_canceled.size = 8
+
+-- Parse: Quantity Canceled
+cixats_cixaspen_snapshot_tcpout_v1_1.quantity_canceled.parse = TvbRange.le_uint64
 
 -- Display: Quantity Canceled
 cixats_cixaspen_snapshot_tcpout_v1_1.quantity_canceled.display = function(value)
@@ -669,7 +705,7 @@ end
 cixats_cixaspen_snapshot_tcpout_v1_1.quantity_canceled.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_snapshot_tcpout_v1_1.quantity_canceled.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cixats_cixaspen_snapshot_tcpout_v1_1.quantity_canceled.parse(range)
   local value = cixats_cixaspen_snapshot_tcpout_v1_1.quantity_canceled.translate(raw)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.quantity_canceled.display(value, buffer, offset, packet, parent)
 
@@ -683,6 +719,9 @@ cixats_cixaspen_snapshot_tcpout_v1_1.reason_code = {}
 
 -- Size: Reason Code
 cixats_cixaspen_snapshot_tcpout_v1_1.reason_code.size = 1
+
+-- Parse: Reason Code
+cixats_cixaspen_snapshot_tcpout_v1_1.reason_code.parse = TvbRange.string
 
 -- Display: Reason Code
 cixats_cixaspen_snapshot_tcpout_v1_1.reason_code.labels = {
@@ -699,7 +738,7 @@ end
 cixats_cixaspen_snapshot_tcpout_v1_1.reason_code.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_snapshot_tcpout_v1_1.reason_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cixats_cixaspen_snapshot_tcpout_v1_1.reason_code.parse(range)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.reason_code, range, value, display)
@@ -751,6 +790,9 @@ cixats_cixaspen_snapshot_tcpout_v1_1.reserved_1 = {}
 -- Size: Reserved 1
 cixats_cixaspen_snapshot_tcpout_v1_1.reserved_1.size = 1
 
+-- Parse: Reserved 1
+cixats_cixaspen_snapshot_tcpout_v1_1.reserved_1.parse = TvbRange.string
+
 -- Display: Reserved 1
 cixats_cixaspen_snapshot_tcpout_v1_1.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -760,7 +802,7 @@ end
 cixats_cixaspen_snapshot_tcpout_v1_1.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_snapshot_tcpout_v1_1.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cixats_cixaspen_snapshot_tcpout_v1_1.reserved_1.parse(range)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.reserved_1, range, value, display)
@@ -797,6 +839,9 @@ cixats_cixaspen_snapshot_tcpout_v1_1.sequence = {}
 -- Size: Sequence
 cixats_cixaspen_snapshot_tcpout_v1_1.sequence.size = 8
 
+-- Parse: Sequence
+cixats_cixaspen_snapshot_tcpout_v1_1.sequence.parse = TvbRange.le_uint64
+
 -- Display: Sequence
 cixats_cixaspen_snapshot_tcpout_v1_1.sequence.display = function(value)
   return "Sequence: "..value
@@ -806,7 +851,7 @@ end
 cixats_cixaspen_snapshot_tcpout_v1_1.sequence.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_snapshot_tcpout_v1_1.sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cixats_cixaspen_snapshot_tcpout_v1_1.sequence.parse(range)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.sequence, range, value, display)
@@ -819,6 +864,9 @@ cixats_cixaspen_snapshot_tcpout_v1_1.side = {}
 
 -- Size: Side
 cixats_cixaspen_snapshot_tcpout_v1_1.side.size = 1
+
+-- Parse: Side
+cixats_cixaspen_snapshot_tcpout_v1_1.side.parse = TvbRange.string
 
 -- Display: Side
 cixats_cixaspen_snapshot_tcpout_v1_1.side.labels = {
@@ -834,7 +882,7 @@ end
 cixats_cixaspen_snapshot_tcpout_v1_1.side.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_snapshot_tcpout_v1_1.side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cixats_cixaspen_snapshot_tcpout_v1_1.side.parse(range)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.side, range, value, display)
@@ -847,6 +895,9 @@ cixats_cixaspen_snapshot_tcpout_v1_1.state = {}
 
 -- Size: State
 cixats_cixaspen_snapshot_tcpout_v1_1.state.size = 1
+
+-- Parse: State
+cixats_cixaspen_snapshot_tcpout_v1_1.state.parse = TvbRange.string
 
 -- Display: State
 cixats_cixaspen_snapshot_tcpout_v1_1.state.labels = {
@@ -862,7 +913,7 @@ end
 cixats_cixaspen_snapshot_tcpout_v1_1.state.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_snapshot_tcpout_v1_1.state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cixats_cixaspen_snapshot_tcpout_v1_1.state.parse(range)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.state, range, value, display)
@@ -899,6 +950,9 @@ cixats_cixaspen_snapshot_tcpout_v1_1.symbol_id = {}
 -- Size: Symbol Id
 cixats_cixaspen_snapshot_tcpout_v1_1.symbol_id.size = 2
 
+-- Parse: Symbol Id
+cixats_cixaspen_snapshot_tcpout_v1_1.symbol_id.parse = TvbRange.le_uint
+
 -- Display: Symbol Id
 cixats_cixaspen_snapshot_tcpout_v1_1.symbol_id.display = function(value)
   return "Symbol Id: "..value
@@ -908,7 +962,7 @@ end
 cixats_cixaspen_snapshot_tcpout_v1_1.symbol_id.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_snapshot_tcpout_v1_1.symbol_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cixats_cixaspen_snapshot_tcpout_v1_1.symbol_id.parse(range)
   local display = cixats_cixaspen_snapshot_tcpout_v1_1.symbol_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.symbol_id, range, value, display)
@@ -922,11 +976,14 @@ cixats_cixaspen_snapshot_tcpout_v1_1.timestamp = {}
 -- Size: Timestamp
 cixats_cixaspen_snapshot_tcpout_v1_1.timestamp.size = 8
 
+-- Parse: Timestamp
+cixats_cixaspen_snapshot_tcpout_v1_1.timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Timestamp
 cixats_cixaspen_snapshot_tcpout_v1_1.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_snapshot_tcpout_v1_1.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cixats_cixaspen_snapshot_tcpout_v1_1.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cixats_cixaspen_snapshot_tcpout_v1_1.fields.timestamp

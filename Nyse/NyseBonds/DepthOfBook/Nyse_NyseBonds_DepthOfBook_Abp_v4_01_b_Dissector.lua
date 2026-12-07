@@ -92,8 +92,8 @@ omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.scaled_price = ProtoField.new(
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nyse_nysebonds_depthofbook_abp_v4_01_b.experts.undecoded = ProtoExpert.new("omi.nyse.nysebonds.depthofbook.abp.v4.01.b.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nyse_nysebonds_depthofbook_abp_v4_01_b.experts.trailing_bytes = ProtoExpert.new("omi.nyse.nysebonds.depthofbook.abp.v4.01.b.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nyse_nysebonds_depthofbook_abp_v4_01_b.experts.undecoded = ProtoExpert.new("nyse.nysebonds.depthofbook.abp.v4.01.b.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nyse_nysebonds_depthofbook_abp_v4_01_b.experts.trailing_bytes = ProtoExpert.new("nyse.nysebonds.depthofbook.abp.v4.01.b.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nyse NyseBonds DepthOfBook Abp 4.01.b Formatting
@@ -193,6 +193,9 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.auction_time = {}
 -- Size: Auction Time
 nyse_nysebonds_depthofbook_abp_v4_01_b.auction_time.size = 4
 
+-- Parse: Auction Time
+nyse_nysebonds_depthofbook_abp_v4_01_b.auction_time.parse = TvbRange.string
+
 -- Display: Auction Time
 nyse_nysebonds_depthofbook_abp_v4_01_b.auction_time.display = function(value)
   if #value < 4 then
@@ -213,7 +216,7 @@ end
 nyse_nysebonds_depthofbook_abp_v4_01_b.auction_time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_depthofbook_abp_v4_01_b.auction_time.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nyse_nysebonds_depthofbook_abp_v4_01_b.auction_time.parse(range)
   local display = nyse_nysebonds_depthofbook_abp_v4_01_b.auction_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.auction_time, range, value, display)
@@ -276,6 +279,9 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.bond_subscription = {}
 -- Size: Bond Subscription
 nyse_nysebonds_depthofbook_abp_v4_01_b.bond_subscription.size = 1
 
+-- Parse: Bond Subscription
+nyse_nysebonds_depthofbook_abp_v4_01_b.bond_subscription.parse = TvbRange.string
+
 -- Display: Bond Subscription
 nyse_nysebonds_depthofbook_abp_v4_01_b.bond_subscription.display = function(value)
   return "Bond Subscription: "..value
@@ -285,7 +291,7 @@ end
 nyse_nysebonds_depthofbook_abp_v4_01_b.bond_subscription.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_depthofbook_abp_v4_01_b.bond_subscription.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nyse_nysebonds_depthofbook_abp_v4_01_b.bond_subscription.parse(range)
   local display = nyse_nysebonds_depthofbook_abp_v4_01_b.bond_subscription.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.bond_subscription, range, value, display)
@@ -342,6 +348,9 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.client_message_type = {}
 -- Size: Client Message Type
 nyse_nysebonds_depthofbook_abp_v4_01_b.client_message_type.size = 1
 
+-- Parse: Client Message Type
+nyse_nysebonds_depthofbook_abp_v4_01_b.client_message_type.parse = TvbRange.string
+
 -- Display: Client Message Type
 nyse_nysebonds_depthofbook_abp_v4_01_b.client_message_type.display = function(value)
   return "Client Message Type: "..value
@@ -351,7 +360,7 @@ end
 nyse_nysebonds_depthofbook_abp_v4_01_b.client_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_depthofbook_abp_v4_01_b.client_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nyse_nysebonds_depthofbook_abp_v4_01_b.client_message_type.parse(range)
   local display = nyse_nysebonds_depthofbook_abp_v4_01_b.client_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.client_message_type, range, value, display)
@@ -409,6 +418,9 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.etf_subscription = {}
 -- Size: Etf Subscription
 nyse_nysebonds_depthofbook_abp_v4_01_b.etf_subscription.size = 1
 
+-- Parse: Etf Subscription
+nyse_nysebonds_depthofbook_abp_v4_01_b.etf_subscription.parse = TvbRange.string
+
 -- Display: Etf Subscription
 nyse_nysebonds_depthofbook_abp_v4_01_b.etf_subscription.display = function(value)
   return "Etf Subscription: "..value
@@ -418,7 +430,7 @@ end
 nyse_nysebonds_depthofbook_abp_v4_01_b.etf_subscription.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_depthofbook_abp_v4_01_b.etf_subscription.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nyse_nysebonds_depthofbook_abp_v4_01_b.etf_subscription.parse(range)
   local display = nyse_nysebonds_depthofbook_abp_v4_01_b.etf_subscription.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.etf_subscription, range, value, display)
@@ -432,6 +444,9 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.etx = {}
 -- Size: Etx
 nyse_nysebonds_depthofbook_abp_v4_01_b.etx.size = 1
 
+-- Parse: Etx
+nyse_nysebonds_depthofbook_abp_v4_01_b.etx.parse = TvbRange.uint
+
 -- Display: Etx
 nyse_nysebonds_depthofbook_abp_v4_01_b.etx.display = function(value)
   return "Etx: "..value
@@ -441,7 +456,7 @@ end
 nyse_nysebonds_depthofbook_abp_v4_01_b.etx.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_depthofbook_abp_v4_01_b.etx.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_depthofbook_abp_v4_01_b.etx.parse(range)
   local display = nyse_nysebonds_depthofbook_abp_v4_01_b.etx.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.etx, range, value, display)
@@ -584,6 +599,9 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.global_otc_subscription = {}
 -- Size: Global Otc Subscription
 nyse_nysebonds_depthofbook_abp_v4_01_b.global_otc_subscription.size = 1
 
+-- Parse: Global Otc Subscription
+nyse_nysebonds_depthofbook_abp_v4_01_b.global_otc_subscription.parse = TvbRange.string
+
 -- Display: Global Otc Subscription
 nyse_nysebonds_depthofbook_abp_v4_01_b.global_otc_subscription.display = function(value)
   return "Global Otc Subscription: "..value
@@ -593,7 +611,7 @@ end
 nyse_nysebonds_depthofbook_abp_v4_01_b.global_otc_subscription.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_depthofbook_abp_v4_01_b.global_otc_subscription.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nyse_nysebonds_depthofbook_abp_v4_01_b.global_otc_subscription.parse(range)
   local display = nyse_nysebonds_depthofbook_abp_v4_01_b.global_otc_subscription.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.global_otc_subscription, range, value, display)
@@ -607,6 +625,9 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.listed_subscription = {}
 -- Size: Listed Subscription
 nyse_nysebonds_depthofbook_abp_v4_01_b.listed_subscription.size = 1
 
+-- Parse: Listed Subscription
+nyse_nysebonds_depthofbook_abp_v4_01_b.listed_subscription.parse = TvbRange.string
+
 -- Display: Listed Subscription
 nyse_nysebonds_depthofbook_abp_v4_01_b.listed_subscription.display = function(value)
   return "Listed Subscription: "..value
@@ -616,7 +637,7 @@ end
 nyse_nysebonds_depthofbook_abp_v4_01_b.listed_subscription.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_depthofbook_abp_v4_01_b.listed_subscription.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nyse_nysebonds_depthofbook_abp_v4_01_b.listed_subscription.parse(range)
   local display = nyse_nysebonds_depthofbook_abp_v4_01_b.listed_subscription.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.listed_subscription, range, value, display)
@@ -630,6 +651,9 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.login_sequence_number = {}
 -- Size: Login Sequence Number
 nyse_nysebonds_depthofbook_abp_v4_01_b.login_sequence_number.size = 10
 
+-- Parse: Login Sequence Number
+nyse_nysebonds_depthofbook_abp_v4_01_b.login_sequence_number.parse = TvbRange.string
+
 -- Display: Login Sequence Number
 nyse_nysebonds_depthofbook_abp_v4_01_b.login_sequence_number.display = function(value)
   return "Login Sequence Number: "..value
@@ -639,7 +663,7 @@ end
 nyse_nysebonds_depthofbook_abp_v4_01_b.login_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_depthofbook_abp_v4_01_b.login_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nyse_nysebonds_depthofbook_abp_v4_01_b.login_sequence_number.parse(range)
   local display = nyse_nysebonds_depthofbook_abp_v4_01_b.login_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.login_sequence_number, range, value, display)
@@ -653,6 +677,9 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.market_imbalance = {}
 -- Size: Market Imbalance
 nyse_nysebonds_depthofbook_abp_v4_01_b.market_imbalance.size = 4
 
+-- Parse: Market Imbalance
+nyse_nysebonds_depthofbook_abp_v4_01_b.market_imbalance.parse = TvbRange.uint
+
 -- Display: Market Imbalance
 nyse_nysebonds_depthofbook_abp_v4_01_b.market_imbalance.display = function(value)
   return "Market Imbalance: "..value
@@ -662,7 +689,7 @@ end
 nyse_nysebonds_depthofbook_abp_v4_01_b.market_imbalance.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_depthofbook_abp_v4_01_b.market_imbalance.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_depthofbook_abp_v4_01_b.market_imbalance.parse(range)
   local display = nyse_nysebonds_depthofbook_abp_v4_01_b.market_imbalance.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.market_imbalance, range, value, display)
@@ -676,6 +703,9 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.match_quantity = {}
 -- Size: Match Quantity
 nyse_nysebonds_depthofbook_abp_v4_01_b.match_quantity.size = 4
 
+-- Parse: Match Quantity
+nyse_nysebonds_depthofbook_abp_v4_01_b.match_quantity.parse = TvbRange.uint
+
 -- Display: Match Quantity
 nyse_nysebonds_depthofbook_abp_v4_01_b.match_quantity.display = function(value)
   return "Match Quantity: "..value
@@ -685,7 +715,7 @@ end
 nyse_nysebonds_depthofbook_abp_v4_01_b.match_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_depthofbook_abp_v4_01_b.match_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_depthofbook_abp_v4_01_b.match_quantity.parse(range)
   local display = nyse_nysebonds_depthofbook_abp_v4_01_b.match_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.match_quantity, range, value, display)
@@ -699,6 +729,9 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.message_body_length = {}
 -- Size: Message Body Length
 nyse_nysebonds_depthofbook_abp_v4_01_b.message_body_length.size = 2
 
+-- Parse: Message Body Length
+nyse_nysebonds_depthofbook_abp_v4_01_b.message_body_length.parse = TvbRange.uint
+
 -- Display: Message Body Length
 nyse_nysebonds_depthofbook_abp_v4_01_b.message_body_length.display = function(value)
   return "Message Body Length: "..value
@@ -708,7 +741,7 @@ end
 nyse_nysebonds_depthofbook_abp_v4_01_b.message_body_length.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_depthofbook_abp_v4_01_b.message_body_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_depthofbook_abp_v4_01_b.message_body_length.parse(range)
   local display = nyse_nysebonds_depthofbook_abp_v4_01_b.message_body_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.message_body_length, range, value, display)
@@ -721,6 +754,9 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.message_type = {}
 
 -- Size: Message Type
 nyse_nysebonds_depthofbook_abp_v4_01_b.message_type.size = 1
+
+-- Parse: Message Type
+nyse_nysebonds_depthofbook_abp_v4_01_b.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 nyse_nysebonds_depthofbook_abp_v4_01_b.message_type.labels = {
@@ -743,7 +779,7 @@ end
 nyse_nysebonds_depthofbook_abp_v4_01_b.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_depthofbook_abp_v4_01_b.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nyse_nysebonds_depthofbook_abp_v4_01_b.message_type.parse(range)
   local display = nyse_nysebonds_depthofbook_abp_v4_01_b.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.message_type, range, value, display)
@@ -757,6 +793,9 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.minimum_quantity = {}
 -- Size: Minimum Quantity
 nyse_nysebonds_depthofbook_abp_v4_01_b.minimum_quantity.size = 4
 
+-- Parse: Minimum Quantity
+nyse_nysebonds_depthofbook_abp_v4_01_b.minimum_quantity.parse = TvbRange.uint
+
 -- Display: Minimum Quantity
 nyse_nysebonds_depthofbook_abp_v4_01_b.minimum_quantity.display = function(value)
   return "Minimum Quantity: "..value
@@ -766,7 +805,7 @@ end
 nyse_nysebonds_depthofbook_abp_v4_01_b.minimum_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_depthofbook_abp_v4_01_b.minimum_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_depthofbook_abp_v4_01_b.minimum_quantity.parse(range)
   local display = nyse_nysebonds_depthofbook_abp_v4_01_b.minimum_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.minimum_quantity, range, value, display)
@@ -780,6 +819,9 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.next_expected_sequence_number = {}
 -- Size: Next Expected Sequence Number
 nyse_nysebonds_depthofbook_abp_v4_01_b.next_expected_sequence_number.size = 4
 
+-- Parse: Next Expected Sequence Number
+nyse_nysebonds_depthofbook_abp_v4_01_b.next_expected_sequence_number.parse = TvbRange.uint
+
 -- Display: Next Expected Sequence Number
 nyse_nysebonds_depthofbook_abp_v4_01_b.next_expected_sequence_number.display = function(value)
   return "Next Expected Sequence Number: "..value
@@ -789,7 +831,7 @@ end
 nyse_nysebonds_depthofbook_abp_v4_01_b.next_expected_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_depthofbook_abp_v4_01_b.next_expected_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_depthofbook_abp_v4_01_b.next_expected_sequence_number.parse(range)
   local display = nyse_nysebonds_depthofbook_abp_v4_01_b.next_expected_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.next_expected_sequence_number, range, value, display)
@@ -842,6 +884,9 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.order_reference_number = {}
 -- Size: Order Reference Number
 nyse_nysebonds_depthofbook_abp_v4_01_b.order_reference_number.size = 4
 
+-- Parse: Order Reference Number
+nyse_nysebonds_depthofbook_abp_v4_01_b.order_reference_number.parse = TvbRange.uint
+
 -- Display: Order Reference Number
 nyse_nysebonds_depthofbook_abp_v4_01_b.order_reference_number.display = function(value)
   return "Order Reference Number: "..value
@@ -851,7 +896,7 @@ end
 nyse_nysebonds_depthofbook_abp_v4_01_b.order_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_depthofbook_abp_v4_01_b.order_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_depthofbook_abp_v4_01_b.order_reference_number.parse(range)
   local display = nyse_nysebonds_depthofbook_abp_v4_01_b.order_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.order_reference_number, range, value, display)
@@ -864,6 +909,9 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.order_type = {}
 
 -- Size: Order Type
 nyse_nysebonds_depthofbook_abp_v4_01_b.order_type.size = 1
+
+-- Parse: Order Type
+nyse_nysebonds_depthofbook_abp_v4_01_b.order_type.parse = TvbRange.uint
 
 -- Display: Order Type
 nyse_nysebonds_depthofbook_abp_v4_01_b.order_type.labels = {
@@ -880,7 +928,7 @@ end
 nyse_nysebonds_depthofbook_abp_v4_01_b.order_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_depthofbook_abp_v4_01_b.order_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_depthofbook_abp_v4_01_b.order_type.parse(range)
   local display = nyse_nysebonds_depthofbook_abp_v4_01_b.order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.order_type, range, value, display)
@@ -894,6 +942,9 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.otc_subscription = {}
 -- Size: Otc Subscription
 nyse_nysebonds_depthofbook_abp_v4_01_b.otc_subscription.size = 1
 
+-- Parse: Otc Subscription
+nyse_nysebonds_depthofbook_abp_v4_01_b.otc_subscription.parse = TvbRange.string
+
 -- Display: Otc Subscription
 nyse_nysebonds_depthofbook_abp_v4_01_b.otc_subscription.display = function(value)
   return "Otc Subscription: "..value
@@ -903,7 +954,7 @@ end
 nyse_nysebonds_depthofbook_abp_v4_01_b.otc_subscription.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_depthofbook_abp_v4_01_b.otc_subscription.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nyse_nysebonds_depthofbook_abp_v4_01_b.otc_subscription.parse(range)
   local display = nyse_nysebonds_depthofbook_abp_v4_01_b.otc_subscription.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.otc_subscription, range, value, display)
@@ -917,6 +968,9 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.padding = {}
 -- Size: Padding
 nyse_nysebonds_depthofbook_abp_v4_01_b.padding.size = 1
 
+-- Parse: Padding
+nyse_nysebonds_depthofbook_abp_v4_01_b.padding.parse = TvbRange.string
+
 -- Display: Padding
 nyse_nysebonds_depthofbook_abp_v4_01_b.padding.display = function(value)
   return "Padding: "..value
@@ -926,7 +980,7 @@ end
 nyse_nysebonds_depthofbook_abp_v4_01_b.padding.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_depthofbook_abp_v4_01_b.padding.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nyse_nysebonds_depthofbook_abp_v4_01_b.padding.parse(range)
   local display = nyse_nysebonds_depthofbook_abp_v4_01_b.padding.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.padding, range, value, display)
@@ -1054,6 +1108,9 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.password = {}
 -- Size: Password
 nyse_nysebonds_depthofbook_abp_v4_01_b.password.size = 10
 
+-- Parse: Password
+nyse_nysebonds_depthofbook_abp_v4_01_b.password.parse = TvbRange.string
+
 -- Display: Password
 nyse_nysebonds_depthofbook_abp_v4_01_b.password.display = function(value)
   return "Password: "..value
@@ -1063,7 +1120,7 @@ end
 nyse_nysebonds_depthofbook_abp_v4_01_b.password.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_depthofbook_abp_v4_01_b.password.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nyse_nysebonds_depthofbook_abp_v4_01_b.password.parse(range)
   local display = nyse_nysebonds_depthofbook_abp_v4_01_b.password.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.password, range, value, display)
@@ -1077,6 +1134,9 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.price = {}
 -- Size: Price
 nyse_nysebonds_depthofbook_abp_v4_01_b.price.size = 4
 
+-- Parse: Price
+nyse_nysebonds_depthofbook_abp_v4_01_b.price.parse = TvbRange.uint
+
 -- Display: Price
 nyse_nysebonds_depthofbook_abp_v4_01_b.price.display = function(value)
   return "Price: "..value
@@ -1086,7 +1146,7 @@ end
 nyse_nysebonds_depthofbook_abp_v4_01_b.price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_depthofbook_abp_v4_01_b.price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_depthofbook_abp_v4_01_b.price.parse(range)
   local display = nyse_nysebonds_depthofbook_abp_v4_01_b.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.price, range, value, display)
@@ -1158,6 +1218,9 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.quantity = {}
 -- Size: Quantity
 nyse_nysebonds_depthofbook_abp_v4_01_b.quantity.size = 4
 
+-- Parse: Quantity
+nyse_nysebonds_depthofbook_abp_v4_01_b.quantity.parse = TvbRange.uint
+
 -- Display: Quantity
 nyse_nysebonds_depthofbook_abp_v4_01_b.quantity.display = function(value)
   return "Quantity: "..value
@@ -1167,7 +1230,7 @@ end
 nyse_nysebonds_depthofbook_abp_v4_01_b.quantity.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_depthofbook_abp_v4_01_b.quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_depthofbook_abp_v4_01_b.quantity.parse(range)
   local display = nyse_nysebonds_depthofbook_abp_v4_01_b.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.quantity, range, value, display)
@@ -1181,6 +1244,9 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.quote_condition = {}
 -- Size: Quote Condition
 nyse_nysebonds_depthofbook_abp_v4_01_b.quote_condition.size = 1
 
+-- Parse: Quote Condition
+nyse_nysebonds_depthofbook_abp_v4_01_b.quote_condition.parse = TvbRange.uint
+
 -- Display: Quote Condition
 nyse_nysebonds_depthofbook_abp_v4_01_b.quote_condition.display = function(value)
   return "Quote Condition: "..value
@@ -1190,7 +1256,7 @@ end
 nyse_nysebonds_depthofbook_abp_v4_01_b.quote_condition.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_depthofbook_abp_v4_01_b.quote_condition.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_depthofbook_abp_v4_01_b.quote_condition.parse(range)
   local display = nyse_nysebonds_depthofbook_abp_v4_01_b.quote_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.quote_condition, range, value, display)
@@ -1295,6 +1361,9 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.security_type = {}
 -- Size: Security Type
 nyse_nysebonds_depthofbook_abp_v4_01_b.security_type.size = 1
 
+-- Parse: Security Type
+nyse_nysebonds_depthofbook_abp_v4_01_b.security_type.parse = TvbRange.uint
+
 -- Display: Security Type
 nyse_nysebonds_depthofbook_abp_v4_01_b.security_type.labels = {
   [1] = "Security Type: Corporate Bonds (1)",
@@ -1308,7 +1377,7 @@ end
 nyse_nysebonds_depthofbook_abp_v4_01_b.security_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_depthofbook_abp_v4_01_b.security_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_depthofbook_abp_v4_01_b.security_type.parse(range)
   local display = nyse_nysebonds_depthofbook_abp_v4_01_b.security_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.security_type, range, value, display)
@@ -1322,6 +1391,9 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.sequence_number = {}
 -- Size: Sequence Number
 nyse_nysebonds_depthofbook_abp_v4_01_b.sequence_number.size = 4
 
+-- Parse: Sequence Number
+nyse_nysebonds_depthofbook_abp_v4_01_b.sequence_number.parse = TvbRange.uint
+
 -- Display: Sequence Number
 nyse_nysebonds_depthofbook_abp_v4_01_b.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1331,7 +1403,7 @@ end
 nyse_nysebonds_depthofbook_abp_v4_01_b.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_depthofbook_abp_v4_01_b.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_depthofbook_abp_v4_01_b.sequence_number.parse(range)
   local display = nyse_nysebonds_depthofbook_abp_v4_01_b.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.sequence_number, range, value, display)
@@ -1424,6 +1496,9 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.test_request_text = {}
 -- Size: Test Request Text
 nyse_nysebonds_depthofbook_abp_v4_01_b.test_request_text.size = 20
 
+-- Parse: Test Request Text
+nyse_nysebonds_depthofbook_abp_v4_01_b.test_request_text.parse = TvbRange.string
+
 -- Display: Test Request Text
 nyse_nysebonds_depthofbook_abp_v4_01_b.test_request_text.display = function(value)
   return "Test Request Text: "..value
@@ -1433,7 +1508,7 @@ end
 nyse_nysebonds_depthofbook_abp_v4_01_b.test_request_text.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_depthofbook_abp_v4_01_b.test_request_text.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nyse_nysebonds_depthofbook_abp_v4_01_b.test_request_text.parse(range)
   local display = nyse_nysebonds_depthofbook_abp_v4_01_b.test_request_text.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.test_request_text, range, value, display)
@@ -1446,6 +1521,9 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.time = {}
 
 -- Size: Time
 nyse_nysebonds_depthofbook_abp_v4_01_b.time.size = 4
+
+-- Parse: Time
+nyse_nysebonds_depthofbook_abp_v4_01_b.time.parse = TvbRange.uint
 
 -- Display: Time
 nyse_nysebonds_depthofbook_abp_v4_01_b.time.display = function(value, buffer, offset, packet, parent)
@@ -1480,7 +1558,7 @@ end
 nyse_nysebonds_depthofbook_abp_v4_01_b.time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_depthofbook_abp_v4_01_b.time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_depthofbook_abp_v4_01_b.time.parse(range)
   local display = nyse_nysebonds_depthofbook_abp_v4_01_b.time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.time, range, value, display)
@@ -1494,6 +1572,9 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.total_imbalance = {}
 -- Size: Total Imbalance
 nyse_nysebonds_depthofbook_abp_v4_01_b.total_imbalance.size = 4
 
+-- Parse: Total Imbalance
+nyse_nysebonds_depthofbook_abp_v4_01_b.total_imbalance.parse = TvbRange.uint
+
 -- Display: Total Imbalance
 nyse_nysebonds_depthofbook_abp_v4_01_b.total_imbalance.display = function(value)
   return "Total Imbalance: "..value
@@ -1503,7 +1584,7 @@ end
 nyse_nysebonds_depthofbook_abp_v4_01_b.total_imbalance.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_depthofbook_abp_v4_01_b.total_imbalance.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_depthofbook_abp_v4_01_b.total_imbalance.parse(range)
   local display = nyse_nysebonds_depthofbook_abp_v4_01_b.total_imbalance.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.total_imbalance, range, value, display)
@@ -1516,6 +1597,9 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.trading_action = {}
 
 -- Size: Trading Action
 nyse_nysebonds_depthofbook_abp_v4_01_b.trading_action.size = 1
+
+-- Parse: Trading Action
+nyse_nysebonds_depthofbook_abp_v4_01_b.trading_action.parse = TvbRange.uint
 
 -- Display: Trading Action
 nyse_nysebonds_depthofbook_abp_v4_01_b.trading_action.labels = {
@@ -1539,7 +1623,7 @@ end
 nyse_nysebonds_depthofbook_abp_v4_01_b.trading_action.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_depthofbook_abp_v4_01_b.trading_action.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_depthofbook_abp_v4_01_b.trading_action.parse(range)
   local display = nyse_nysebonds_depthofbook_abp_v4_01_b.trading_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.trading_action, range, value, display)
@@ -1553,6 +1637,9 @@ nyse_nysebonds_depthofbook_abp_v4_01_b.username = {}
 -- Size: Username
 nyse_nysebonds_depthofbook_abp_v4_01_b.username.size = 8
 
+-- Parse: Username
+nyse_nysebonds_depthofbook_abp_v4_01_b.username.parse = TvbRange.string
+
 -- Display: Username
 nyse_nysebonds_depthofbook_abp_v4_01_b.username.display = function(value)
   return "Username: "..value
@@ -1562,7 +1649,7 @@ end
 nyse_nysebonds_depthofbook_abp_v4_01_b.username.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_depthofbook_abp_v4_01_b.username.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nyse_nysebonds_depthofbook_abp_v4_01_b.username.parse(range)
   local display = nyse_nysebonds_depthofbook_abp_v4_01_b.username.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_depthofbook_abp_v4_01_b.fields.username, range, value, display)

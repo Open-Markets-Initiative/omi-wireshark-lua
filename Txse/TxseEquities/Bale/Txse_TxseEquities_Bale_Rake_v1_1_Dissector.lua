@@ -93,8 +93,8 @@ omi_txse_txseequities_bale_rake_v1_1.fields.udp_sequenced_message_index = ProtoF
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_txse_txseequities_bale_rake_v1_1.experts.undecoded = ProtoExpert.new("omi.txse.txseequities.bale.rake.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_txse_txseequities_bale_rake_v1_1.experts.trailing_bytes = ProtoExpert.new("omi.txse.txseequities.bale.rake.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_txse_txseequities_bale_rake_v1_1.experts.undecoded = ProtoExpert.new("txse.txseequities.bale.rake.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_txse_txseequities_bale_rake_v1_1.experts.trailing_bytes = ProtoExpert.new("txse.txseequities.bale.rake.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Txse TxseEquities Bale Rake 1.1 Formatting
@@ -186,6 +186,9 @@ txse_txseequities_bale_rake_v1_1.ask_price = {}
 -- Size: Ask Price
 txse_txseequities_bale_rake_v1_1.ask_price.size = 8
 
+-- Parse: Ask Price
+txse_txseequities_bale_rake_v1_1.ask_price.parse = TvbRange.le_int64
+
 -- Display: Ask Price
 txse_txseequities_bale_rake_v1_1.ask_price.display = function(value)
   return "Ask Price: "..value
@@ -200,7 +203,7 @@ end
 txse_txseequities_bale_rake_v1_1.ask_price.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.ask_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = txse_txseequities_bale_rake_v1_1.ask_price.parse(range)
   local value = txse_txseequities_bale_rake_v1_1.ask_price.translate(raw)
   local display = txse_txseequities_bale_rake_v1_1.ask_price.display(value, buffer, offset, packet, parent)
 
@@ -215,6 +218,9 @@ txse_txseequities_bale_rake_v1_1.ask_qty = {}
 -- Size: Ask Qty
 txse_txseequities_bale_rake_v1_1.ask_qty.size = 4
 
+-- Parse: Ask Qty
+txse_txseequities_bale_rake_v1_1.ask_qty.parse = TvbRange.le_int
+
 -- Display: Ask Qty
 txse_txseequities_bale_rake_v1_1.ask_qty.display = function(value)
   return "Ask Qty: "..value
@@ -224,7 +230,7 @@ end
 txse_txseequities_bale_rake_v1_1.ask_qty.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.ask_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_bale_rake_v1_1.ask_qty.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.ask_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.ask_qty, range, value, display)
@@ -237,6 +243,9 @@ txse_txseequities_bale_rake_v1_1.auction_price = {}
 
 -- Size: Auction Price
 txse_txseequities_bale_rake_v1_1.auction_price.size = 8
+
+-- Parse: Auction Price
+txse_txseequities_bale_rake_v1_1.auction_price.parse = TvbRange.le_int64
 
 -- Display: Auction Price
 txse_txseequities_bale_rake_v1_1.auction_price.display = function(value)
@@ -252,7 +261,7 @@ end
 txse_txseequities_bale_rake_v1_1.auction_price.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.auction_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = txse_txseequities_bale_rake_v1_1.auction_price.parse(range)
   local value = txse_txseequities_bale_rake_v1_1.auction_price.translate(raw)
   local display = txse_txseequities_bale_rake_v1_1.auction_price.display(value, buffer, offset, packet, parent)
 
@@ -267,11 +276,14 @@ txse_txseequities_bale_rake_v1_1.auction_start = {}
 -- Size: Auction Start
 txse_txseequities_bale_rake_v1_1.auction_start.size = 8
 
+-- Parse: Auction Start
+txse_txseequities_bale_rake_v1_1.auction_start.parse = TvbRange.le_int64
+
 -- Dissect: Auction Start
 txse_txseequities_bale_rake_v1_1.auction_start.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.auction_start.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_bale_rake_v1_1.auction_start.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_txse_txseequities_bale_rake_v1_1.fields.auction_start
@@ -290,6 +302,9 @@ txse_txseequities_bale_rake_v1_1.auction_type = {}
 -- Size: Auction Type
 txse_txseequities_bale_rake_v1_1.auction_type.size = 1
 
+-- Parse: Auction Type
+txse_txseequities_bale_rake_v1_1.auction_type.parse = TvbRange.int
+
 -- Display: Auction Type
 txse_txseequities_bale_rake_v1_1.auction_type.labels = {
   [1] = "Auction Type: Opening (1)",
@@ -306,7 +321,7 @@ end
 txse_txseequities_bale_rake_v1_1.auction_type.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.auction_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_bale_rake_v1_1.auction_type.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.auction_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.auction_type, range, value, display)
@@ -319,6 +334,9 @@ txse_txseequities_bale_rake_v1_1.bid_price = {}
 
 -- Size: Bid Price
 txse_txseequities_bale_rake_v1_1.bid_price.size = 8
+
+-- Parse: Bid Price
+txse_txseequities_bale_rake_v1_1.bid_price.parse = TvbRange.le_int64
 
 -- Display: Bid Price
 txse_txseequities_bale_rake_v1_1.bid_price.display = function(value)
@@ -334,7 +352,7 @@ end
 txse_txseequities_bale_rake_v1_1.bid_price.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.bid_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = txse_txseequities_bale_rake_v1_1.bid_price.parse(range)
   local value = txse_txseequities_bale_rake_v1_1.bid_price.translate(raw)
   local display = txse_txseequities_bale_rake_v1_1.bid_price.display(value, buffer, offset, packet, parent)
 
@@ -349,6 +367,9 @@ txse_txseequities_bale_rake_v1_1.bid_qty = {}
 -- Size: Bid Qty
 txse_txseequities_bale_rake_v1_1.bid_qty.size = 4
 
+-- Parse: Bid Qty
+txse_txseequities_bale_rake_v1_1.bid_qty.parse = TvbRange.le_int
+
 -- Display: Bid Qty
 txse_txseequities_bale_rake_v1_1.bid_qty.display = function(value)
   return "Bid Qty: "..value
@@ -358,7 +379,7 @@ end
 txse_txseequities_bale_rake_v1_1.bid_qty.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.bid_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_bale_rake_v1_1.bid_qty.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.bid_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.bid_qty, range, value, display)
@@ -372,6 +393,9 @@ txse_txseequities_bale_rake_v1_1.buy_shares_at_lower = {}
 -- Size: Buy Shares At Lower
 txse_txseequities_bale_rake_v1_1.buy_shares_at_lower.size = 4
 
+-- Parse: Buy Shares At Lower
+txse_txseequities_bale_rake_v1_1.buy_shares_at_lower.parse = TvbRange.le_int
+
 -- Display: Buy Shares At Lower
 txse_txseequities_bale_rake_v1_1.buy_shares_at_lower.display = function(value)
   return "Buy Shares At Lower: "..value
@@ -381,7 +405,7 @@ end
 txse_txseequities_bale_rake_v1_1.buy_shares_at_lower.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.buy_shares_at_lower.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_bale_rake_v1_1.buy_shares_at_lower.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.buy_shares_at_lower.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.buy_shares_at_lower, range, value, display)
@@ -395,6 +419,9 @@ txse_txseequities_bale_rake_v1_1.buy_shares_at_upper = {}
 -- Size: Buy Shares At Upper
 txse_txseequities_bale_rake_v1_1.buy_shares_at_upper.size = 4
 
+-- Parse: Buy Shares At Upper
+txse_txseequities_bale_rake_v1_1.buy_shares_at_upper.parse = TvbRange.le_int
+
 -- Display: Buy Shares At Upper
 txse_txseequities_bale_rake_v1_1.buy_shares_at_upper.display = function(value)
   return "Buy Shares At Upper: "..value
@@ -404,7 +431,7 @@ end
 txse_txseequities_bale_rake_v1_1.buy_shares_at_upper.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.buy_shares_at_upper.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_bale_rake_v1_1.buy_shares_at_upper.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.buy_shares_at_upper.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.buy_shares_at_upper, range, value, display)
@@ -417,6 +444,9 @@ txse_txseequities_bale_rake_v1_1.excess_auction_side = {}
 
 -- Size: Excess Auction Side
 txse_txseequities_bale_rake_v1_1.excess_auction_side.size = 1
+
+-- Parse: Excess Auction Side
+txse_txseequities_bale_rake_v1_1.excess_auction_side.parse = TvbRange.int
 
 -- Display: Excess Auction Side
 txse_txseequities_bale_rake_v1_1.excess_auction_side.labels = {
@@ -433,7 +463,7 @@ end
 txse_txseequities_bale_rake_v1_1.excess_auction_side.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.excess_auction_side.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_bale_rake_v1_1.excess_auction_side.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.excess_auction_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.excess_auction_side, range, value, display)
@@ -447,6 +477,9 @@ txse_txseequities_bale_rake_v1_1.exec_id = {}
 -- Size: Exec Id
 txse_txseequities_bale_rake_v1_1.exec_id.size = 8
 
+-- Parse: Exec Id
+txse_txseequities_bale_rake_v1_1.exec_id.parse = TvbRange.le_int64
+
 -- Display: Exec Id
 txse_txseequities_bale_rake_v1_1.exec_id.display = function(value)
   return "Exec Id: "..value
@@ -456,7 +489,7 @@ end
 txse_txseequities_bale_rake_v1_1.exec_id.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.exec_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_bale_rake_v1_1.exec_id.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.exec_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.exec_id, range, value, display)
@@ -470,6 +503,9 @@ txse_txseequities_bale_rake_v1_1.extension_cycle_count = {}
 -- Size: Extension Cycle Count
 txse_txseequities_bale_rake_v1_1.extension_cycle_count.size = 1
 
+-- Parse: Extension Cycle Count
+txse_txseequities_bale_rake_v1_1.extension_cycle_count.parse = TvbRange.int
+
 -- Display: Extension Cycle Count
 txse_txseequities_bale_rake_v1_1.extension_cycle_count.display = function(value)
   return "Extension Cycle Count: "..value
@@ -479,7 +515,7 @@ end
 txse_txseequities_bale_rake_v1_1.extension_cycle_count.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.extension_cycle_count.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_bale_rake_v1_1.extension_cycle_count.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.extension_cycle_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.extension_cycle_count, range, value, display)
@@ -493,6 +529,9 @@ txse_txseequities_bale_rake_v1_1.listing_market = {}
 -- Size: Listing Market
 txse_txseequities_bale_rake_v1_1.listing_market.size = 1
 
+-- Parse: Listing Market
+txse_txseequities_bale_rake_v1_1.listing_market.parse = TvbRange.int
+
 -- Display: Listing Market
 txse_txseequities_bale_rake_v1_1.listing_market.display = function(value)
   return "Listing Market: "..value
@@ -502,7 +541,7 @@ end
 txse_txseequities_bale_rake_v1_1.listing_market.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.listing_market.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_bale_rake_v1_1.listing_market.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.listing_market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.listing_market, range, value, display)
@@ -516,6 +555,9 @@ txse_txseequities_bale_rake_v1_1.lot_size = {}
 -- Size: Lot Size
 txse_txseequities_bale_rake_v1_1.lot_size.size = 4
 
+-- Parse: Lot Size
+txse_txseequities_bale_rake_v1_1.lot_size.parse = TvbRange.le_int
+
 -- Display: Lot Size
 txse_txseequities_bale_rake_v1_1.lot_size.display = function(value)
   return "Lot Size: "..value
@@ -525,7 +567,7 @@ end
 txse_txseequities_bale_rake_v1_1.lot_size.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.lot_size.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_bale_rake_v1_1.lot_size.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.lot_size, range, value, display)
@@ -538,6 +580,9 @@ txse_txseequities_bale_rake_v1_1.lower_participation_band = {}
 
 -- Size: Lower Participation Band
 txse_txseequities_bale_rake_v1_1.lower_participation_band.size = 8
+
+-- Parse: Lower Participation Band
+txse_txseequities_bale_rake_v1_1.lower_participation_band.parse = TvbRange.le_int64
 
 -- Display: Lower Participation Band
 txse_txseequities_bale_rake_v1_1.lower_participation_band.display = function(value)
@@ -553,7 +598,7 @@ end
 txse_txseequities_bale_rake_v1_1.lower_participation_band.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.lower_participation_band.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = txse_txseequities_bale_rake_v1_1.lower_participation_band.parse(range)
   local value = txse_txseequities_bale_rake_v1_1.lower_participation_band.translate(raw)
   local display = txse_txseequities_bale_rake_v1_1.lower_participation_band.display(value, buffer, offset, packet, parent)
 
@@ -567,6 +612,9 @@ txse_txseequities_bale_rake_v1_1.market_hours_state = {}
 
 -- Size: Market Hours State
 txse_txseequities_bale_rake_v1_1.market_hours_state.size = 1
+
+-- Parse: Market Hours State
+txse_txseequities_bale_rake_v1_1.market_hours_state.parse = TvbRange.int
 
 -- Display: Market Hours State
 txse_txseequities_bale_rake_v1_1.market_hours_state.labels = {
@@ -585,7 +633,7 @@ end
 txse_txseequities_bale_rake_v1_1.market_hours_state.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.market_hours_state.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_bale_rake_v1_1.market_hours_state.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.market_hours_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.market_hours_state, range, value, display)
@@ -599,6 +647,9 @@ txse_txseequities_bale_rake_v1_1.matched_shares = {}
 -- Size: Matched Shares
 txse_txseequities_bale_rake_v1_1.matched_shares.size = 4
 
+-- Parse: Matched Shares
+txse_txseequities_bale_rake_v1_1.matched_shares.parse = TvbRange.le_int
+
 -- Display: Matched Shares
 txse_txseequities_bale_rake_v1_1.matched_shares.display = function(value)
   return "Matched Shares: "..value
@@ -608,7 +659,7 @@ end
 txse_txseequities_bale_rake_v1_1.matched_shares.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.matched_shares.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_bale_rake_v1_1.matched_shares.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.matched_shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.matched_shares, range, value, display)
@@ -622,6 +673,9 @@ txse_txseequities_bale_rake_v1_1.matching_engine_id = {}
 -- Size: Matching Engine Id
 txse_txseequities_bale_rake_v1_1.matching_engine_id.size = 1
 
+-- Parse: Matching Engine Id
+txse_txseequities_bale_rake_v1_1.matching_engine_id.parse = TvbRange.int
+
 -- Display: Matching Engine Id
 txse_txseequities_bale_rake_v1_1.matching_engine_id.display = function(value)
   return "Matching Engine Id: "..value
@@ -631,7 +685,7 @@ end
 txse_txseequities_bale_rake_v1_1.matching_engine_id.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.matching_engine_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_bale_rake_v1_1.matching_engine_id.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.matching_engine_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.matching_engine_id, range, value, display)
@@ -645,6 +699,9 @@ txse_txseequities_bale_rake_v1_1.message_count = {}
 -- Size: Message Count
 txse_txseequities_bale_rake_v1_1.message_count.size = 2
 
+-- Parse: Message Count
+txse_txseequities_bale_rake_v1_1.message_count.parse = TvbRange.le_int
+
 -- Display: Message Count
 txse_txseequities_bale_rake_v1_1.message_count.display = function(value)
   return "Message Count: "..value
@@ -654,7 +711,7 @@ end
 txse_txseequities_bale_rake_v1_1.message_count.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.message_count.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_bale_rake_v1_1.message_count.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.message_count, range, value, display)
@@ -668,6 +725,9 @@ txse_txseequities_bale_rake_v1_1.message_length = {}
 -- Size: Message Length
 txse_txseequities_bale_rake_v1_1.message_length.size = 2
 
+-- Parse: Message Length
+txse_txseequities_bale_rake_v1_1.message_length.parse = TvbRange.le_int
+
 -- Display: Message Length
 txse_txseequities_bale_rake_v1_1.message_length.display = function(value)
   return "Message Length: "..value
@@ -677,7 +737,7 @@ end
 txse_txseequities_bale_rake_v1_1.message_length.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_bale_rake_v1_1.message_length.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.message_length, range, value, display)
@@ -690,6 +750,9 @@ txse_txseequities_bale_rake_v1_1.message_type = {}
 
 -- Size: Message Type
 txse_txseequities_bale_rake_v1_1.message_type.size = 1
+
+-- Parse: Message Type
+txse_txseequities_bale_rake_v1_1.message_type.parse = TvbRange.int
 
 -- Display: Message Type
 txse_txseequities_bale_rake_v1_1.message_type.labels = {
@@ -711,7 +774,7 @@ end
 txse_txseequities_bale_rake_v1_1.message_type.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.message_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_bale_rake_v1_1.message_type.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.message_type, range, value, display)
@@ -724,6 +787,9 @@ txse_txseequities_bale_rake_v1_1.packet_type = {}
 
 -- Size: Packet Type
 txse_txseequities_bale_rake_v1_1.packet_type.size = 1
+
+-- Parse: Packet Type
+txse_txseequities_bale_rake_v1_1.packet_type.parse = TvbRange.int
 
 -- Display: Packet Type
 txse_txseequities_bale_rake_v1_1.packet_type.labels = {
@@ -743,7 +809,7 @@ end
 txse_txseequities_bale_rake_v1_1.packet_type.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.packet_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_bale_rake_v1_1.packet_type.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.packet_type, range, value, display)
@@ -756,6 +822,9 @@ txse_txseequities_bale_rake_v1_1.price = {}
 
 -- Size: Price
 txse_txseequities_bale_rake_v1_1.price.size = 8
+
+-- Parse: Price
+txse_txseequities_bale_rake_v1_1.price.parse = TvbRange.le_int64
 
 -- Display: Price
 txse_txseequities_bale_rake_v1_1.price.display = function(value)
@@ -771,7 +840,7 @@ end
 txse_txseequities_bale_rake_v1_1.price.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = txse_txseequities_bale_rake_v1_1.price.parse(range)
   local value = txse_txseequities_bale_rake_v1_1.price.translate(raw)
   local display = txse_txseequities_bale_rake_v1_1.price.display(value, buffer, offset, packet, parent)
 
@@ -786,6 +855,9 @@ txse_txseequities_bale_rake_v1_1.qty = {}
 -- Size: Qty
 txse_txseequities_bale_rake_v1_1.qty.size = 4
 
+-- Parse: Qty
+txse_txseequities_bale_rake_v1_1.qty.parse = TvbRange.le_int
+
 -- Display: Qty
 txse_txseequities_bale_rake_v1_1.qty.display = function(value)
   return "Qty: "..value
@@ -795,7 +867,7 @@ end
 txse_txseequities_bale_rake_v1_1.qty.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_bale_rake_v1_1.qty.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.qty, range, value, display)
@@ -809,6 +881,9 @@ txse_txseequities_bale_rake_v1_1.reserved_8 = {}
 -- Size: Reserved 8
 txse_txseequities_bale_rake_v1_1.reserved_8.size = 8
 
+-- Parse: Reserved 8
+txse_txseequities_bale_rake_v1_1.reserved_8.parse = TvbRange.le_int64
+
 -- Display: Reserved 8
 txse_txseequities_bale_rake_v1_1.reserved_8.display = function(value)
   return "Reserved 8: "..value
@@ -818,7 +893,7 @@ end
 txse_txseequities_bale_rake_v1_1.reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.reserved_8.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_bale_rake_v1_1.reserved_8.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.reserved_8, range, value, display)
@@ -832,6 +907,9 @@ txse_txseequities_bale_rake_v1_1.sell_shares_at_lower = {}
 -- Size: Sell Shares At Lower
 txse_txseequities_bale_rake_v1_1.sell_shares_at_lower.size = 4
 
+-- Parse: Sell Shares At Lower
+txse_txseequities_bale_rake_v1_1.sell_shares_at_lower.parse = TvbRange.le_int
+
 -- Display: Sell Shares At Lower
 txse_txseequities_bale_rake_v1_1.sell_shares_at_lower.display = function(value)
   return "Sell Shares At Lower: "..value
@@ -841,7 +919,7 @@ end
 txse_txseequities_bale_rake_v1_1.sell_shares_at_lower.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.sell_shares_at_lower.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_bale_rake_v1_1.sell_shares_at_lower.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.sell_shares_at_lower.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.sell_shares_at_lower, range, value, display)
@@ -855,6 +933,9 @@ txse_txseequities_bale_rake_v1_1.sell_shares_at_upper = {}
 -- Size: Sell Shares At Upper
 txse_txseequities_bale_rake_v1_1.sell_shares_at_upper.size = 4
 
+-- Parse: Sell Shares At Upper
+txse_txseequities_bale_rake_v1_1.sell_shares_at_upper.parse = TvbRange.le_int
+
 -- Display: Sell Shares At Upper
 txse_txseequities_bale_rake_v1_1.sell_shares_at_upper.display = function(value)
   return "Sell Shares At Upper: "..value
@@ -864,7 +945,7 @@ end
 txse_txseequities_bale_rake_v1_1.sell_shares_at_upper.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.sell_shares_at_upper.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_bale_rake_v1_1.sell_shares_at_upper.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.sell_shares_at_upper.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.sell_shares_at_upper, range, value, display)
@@ -878,6 +959,9 @@ txse_txseequities_bale_rake_v1_1.sequence = {}
 -- Size: Sequence
 txse_txseequities_bale_rake_v1_1.sequence.size = 8
 
+-- Parse: Sequence
+txse_txseequities_bale_rake_v1_1.sequence.parse = TvbRange.le_int64
+
 -- Display: Sequence
 txse_txseequities_bale_rake_v1_1.sequence.display = function(value)
   return "Sequence: "..value
@@ -887,7 +971,7 @@ end
 txse_txseequities_bale_rake_v1_1.sequence.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.sequence.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_bale_rake_v1_1.sequence.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.sequence, range, value, display)
@@ -901,6 +985,9 @@ txse_txseequities_bale_rake_v1_1.session = {}
 -- Size: Session
 txse_txseequities_bale_rake_v1_1.session.size = 8
 
+-- Parse: Session
+txse_txseequities_bale_rake_v1_1.session.parse = TvbRange.le_int64
+
 -- Display: Session
 txse_txseequities_bale_rake_v1_1.session.display = function(value)
   return "Session: "..value
@@ -910,7 +997,7 @@ end
 txse_txseequities_bale_rake_v1_1.session.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.session.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_bale_rake_v1_1.session.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.session.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.session, range, value, display)
@@ -923,6 +1010,9 @@ txse_txseequities_bale_rake_v1_1.session_trading_state = {}
 
 -- Size: Session Trading State
 txse_txseequities_bale_rake_v1_1.session_trading_state.size = 1
+
+-- Parse: Session Trading State
+txse_txseequities_bale_rake_v1_1.session_trading_state.parse = TvbRange.int
 
 -- Display: Session Trading State
 txse_txseequities_bale_rake_v1_1.session_trading_state.labels = {
@@ -939,7 +1029,7 @@ end
 txse_txseequities_bale_rake_v1_1.session_trading_state.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.session_trading_state.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_bale_rake_v1_1.session_trading_state.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.session_trading_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.session_trading_state, range, value, display)
@@ -952,6 +1042,9 @@ txse_txseequities_bale_rake_v1_1.short_sale_restriction_state = {}
 
 -- Size: Short Sale Restriction State
 txse_txseequities_bale_rake_v1_1.short_sale_restriction_state.size = 1
+
+-- Parse: Short Sale Restriction State
+txse_txseequities_bale_rake_v1_1.short_sale_restriction_state.parse = TvbRange.int
 
 -- Display: Short Sale Restriction State
 txse_txseequities_bale_rake_v1_1.short_sale_restriction_state.labels = {
@@ -970,7 +1063,7 @@ end
 txse_txseequities_bale_rake_v1_1.short_sale_restriction_state.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.short_sale_restriction_state.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_bale_rake_v1_1.short_sale_restriction_state.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.short_sale_restriction_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.short_sale_restriction_state, range, value, display)
@@ -984,6 +1077,9 @@ txse_txseequities_bale_rake_v1_1.stream_id = {}
 -- Size: Stream Id
 txse_txseequities_bale_rake_v1_1.stream_id.size = 1
 
+-- Parse: Stream Id
+txse_txseequities_bale_rake_v1_1.stream_id.parse = TvbRange.int
+
 -- Display: Stream Id
 txse_txseequities_bale_rake_v1_1.stream_id.display = function(value)
   return "Stream Id: "..value
@@ -993,7 +1089,7 @@ end
 txse_txseequities_bale_rake_v1_1.stream_id.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.stream_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_bale_rake_v1_1.stream_id.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.stream_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.stream_id, range, value, display)
@@ -1053,6 +1149,9 @@ txse_txseequities_bale_rake_v1_1.symbol_id = {}
 -- Size: Symbol Id
 txse_txseequities_bale_rake_v1_1.symbol_id.size = 2
 
+-- Parse: Symbol Id
+txse_txseequities_bale_rake_v1_1.symbol_id.parse = TvbRange.le_int
+
 -- Display: Symbol Id
 txse_txseequities_bale_rake_v1_1.symbol_id.display = function(value)
   return "Symbol Id: "..value
@@ -1062,7 +1161,7 @@ end
 txse_txseequities_bale_rake_v1_1.symbol_id.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.symbol_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_bale_rake_v1_1.symbol_id.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.symbol_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.symbol_id, range, value, display)
@@ -1075,6 +1174,9 @@ txse_txseequities_bale_rake_v1_1.symbol_status_operational_halt_reason = {}
 
 -- Size: Symbol Status Operational Halt Reason
 txse_txseequities_bale_rake_v1_1.symbol_status_operational_halt_reason.size = 1
+
+-- Parse: Symbol Status Operational Halt Reason
+txse_txseequities_bale_rake_v1_1.symbol_status_operational_halt_reason.parse = TvbRange.int
 
 -- Display: Symbol Status Operational Halt Reason
 txse_txseequities_bale_rake_v1_1.symbol_status_operational_halt_reason.labels = {
@@ -1089,7 +1191,7 @@ end
 txse_txseequities_bale_rake_v1_1.symbol_status_operational_halt_reason.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.symbol_status_operational_halt_reason.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_bale_rake_v1_1.symbol_status_operational_halt_reason.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.symbol_status_operational_halt_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.symbol_status_operational_halt_reason, range, value, display)
@@ -1102,6 +1204,9 @@ txse_txseequities_bale_rake_v1_1.symbol_status_regulatory_halt_reason = {}
 
 -- Size: Symbol Status Regulatory Halt Reason
 txse_txseequities_bale_rake_v1_1.symbol_status_regulatory_halt_reason.size = 1
+
+-- Parse: Symbol Status Regulatory Halt Reason
+txse_txseequities_bale_rake_v1_1.symbol_status_regulatory_halt_reason.parse = TvbRange.int
 
 -- Display: Symbol Status Regulatory Halt Reason
 txse_txseequities_bale_rake_v1_1.symbol_status_regulatory_halt_reason.labels = {
@@ -1155,7 +1260,7 @@ end
 txse_txseequities_bale_rake_v1_1.symbol_status_regulatory_halt_reason.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.symbol_status_regulatory_halt_reason.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_bale_rake_v1_1.symbol_status_regulatory_halt_reason.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.symbol_status_regulatory_halt_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.symbol_status_regulatory_halt_reason, range, value, display)
@@ -1168,6 +1273,9 @@ txse_txseequities_bale_rake_v1_1.symbol_trading_state = {}
 
 -- Size: Symbol Trading State
 txse_txseequities_bale_rake_v1_1.symbol_trading_state.size = 1
+
+-- Parse: Symbol Trading State
+txse_txseequities_bale_rake_v1_1.symbol_trading_state.parse = TvbRange.int
 
 -- Display: Symbol Trading State
 txse_txseequities_bale_rake_v1_1.symbol_trading_state.labels = {
@@ -1184,7 +1292,7 @@ end
 txse_txseequities_bale_rake_v1_1.symbol_trading_state.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.symbol_trading_state.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_bale_rake_v1_1.symbol_trading_state.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.symbol_trading_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.symbol_trading_state, range, value, display)
@@ -1197,6 +1305,9 @@ txse_txseequities_bale_rake_v1_1.trade_through_exemption_reason = {}
 
 -- Size: Trade Through Exemption Reason
 txse_txseequities_bale_rake_v1_1.trade_through_exemption_reason.size = 1
+
+-- Parse: Trade Through Exemption Reason
+txse_txseequities_bale_rake_v1_1.trade_through_exemption_reason.parse = TvbRange.int
 
 -- Display: Trade Through Exemption Reason
 txse_txseequities_bale_rake_v1_1.trade_through_exemption_reason.labels = {
@@ -1212,7 +1323,7 @@ end
 txse_txseequities_bale_rake_v1_1.trade_through_exemption_reason.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.trade_through_exemption_reason.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_bale_rake_v1_1.trade_through_exemption_reason.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.trade_through_exemption_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.trade_through_exemption_reason, range, value, display)
@@ -1225,6 +1336,9 @@ txse_txseequities_bale_rake_v1_1.trading_session_status_operational_halt_reason 
 
 -- Size: Trading Session Status Operational Halt Reason
 txse_txseequities_bale_rake_v1_1.trading_session_status_operational_halt_reason.size = 1
+
+-- Parse: Trading Session Status Operational Halt Reason
+txse_txseequities_bale_rake_v1_1.trading_session_status_operational_halt_reason.parse = TvbRange.int
 
 -- Display: Trading Session Status Operational Halt Reason
 txse_txseequities_bale_rake_v1_1.trading_session_status_operational_halt_reason.labels = {
@@ -1239,7 +1353,7 @@ end
 txse_txseequities_bale_rake_v1_1.trading_session_status_operational_halt_reason.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.trading_session_status_operational_halt_reason.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_bale_rake_v1_1.trading_session_status_operational_halt_reason.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.trading_session_status_operational_halt_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.trading_session_status_operational_halt_reason, range, value, display)
@@ -1252,6 +1366,9 @@ txse_txseequities_bale_rake_v1_1.trading_session_status_regulatory_halt_reason =
 
 -- Size: Trading Session Status Regulatory Halt Reason
 txse_txseequities_bale_rake_v1_1.trading_session_status_regulatory_halt_reason.size = 1
+
+-- Parse: Trading Session Status Regulatory Halt Reason
+txse_txseequities_bale_rake_v1_1.trading_session_status_regulatory_halt_reason.parse = TvbRange.int
 
 -- Display: Trading Session Status Regulatory Halt Reason
 txse_txseequities_bale_rake_v1_1.trading_session_status_regulatory_halt_reason.labels = {
@@ -1305,7 +1422,7 @@ end
 txse_txseequities_bale_rake_v1_1.trading_session_status_regulatory_halt_reason.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.trading_session_status_regulatory_halt_reason.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_bale_rake_v1_1.trading_session_status_regulatory_halt_reason.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.trading_session_status_regulatory_halt_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.trading_session_status_regulatory_halt_reason, range, value, display)
@@ -1319,11 +1436,14 @@ txse_txseequities_bale_rake_v1_1.transact_time = {}
 -- Size: Transact Time
 txse_txseequities_bale_rake_v1_1.transact_time.size = 8
 
+-- Parse: Transact Time
+txse_txseequities_bale_rake_v1_1.transact_time.parse = TvbRange.le_int64
+
 -- Dissect: Transact Time
 txse_txseequities_bale_rake_v1_1.transact_time.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.transact_time.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_bale_rake_v1_1.transact_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_txse_txseequities_bale_rake_v1_1.fields.transact_time
@@ -1342,6 +1462,9 @@ txse_txseequities_bale_rake_v1_1.upper_participation_band = {}
 -- Size: Upper Participation Band
 txse_txseequities_bale_rake_v1_1.upper_participation_band.size = 8
 
+-- Parse: Upper Participation Band
+txse_txseequities_bale_rake_v1_1.upper_participation_band.parse = TvbRange.le_int64
+
 -- Display: Upper Participation Band
 txse_txseequities_bale_rake_v1_1.upper_participation_band.display = function(value)
   return "Upper Participation Band: "..value
@@ -1356,7 +1479,7 @@ end
 txse_txseequities_bale_rake_v1_1.upper_participation_band.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_bale_rake_v1_1.upper_participation_band.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = txse_txseequities_bale_rake_v1_1.upper_participation_band.parse(range)
   local value = txse_txseequities_bale_rake_v1_1.upper_participation_band.translate(raw)
   local display = txse_txseequities_bale_rake_v1_1.upper_participation_band.display(value, buffer, offset, packet, parent)
 
@@ -1700,6 +1823,9 @@ txse_txseequities_bale_rake_v1_1.symbol_status_presence_bits = {}
 -- Size: Symbol Status Presence Bits
 txse_txseequities_bale_rake_v1_1.symbol_status_presence_bits.size = 1
 
+-- Parse: Symbol Status Presence Bits
+txse_txseequities_bale_rake_v1_1.symbol_status_presence_bits.parse = TvbRange.le_uint
+
 -- Display: Symbol Status Presence Bits
 txse_txseequities_bale_rake_v1_1.symbol_status_presence_bits.display = function(range, value, packet, parent)
   local flags = {}
@@ -1733,7 +1859,7 @@ end
 txse_txseequities_bale_rake_v1_1.symbol_status_presence_bits.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_bale_rake_v1_1.symbol_status_presence_bits.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_bale_rake_v1_1.symbol_status_presence_bits.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.symbol_status_presence_bits.display(range, value, packet, parent)
   local element = parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.symbol_status_presence_bits, range, display)
 
@@ -1847,6 +1973,9 @@ txse_txseequities_bale_rake_v1_1.define_symbol_bit_fields = {}
 -- Size: Define Symbol Bit Fields
 txse_txseequities_bale_rake_v1_1.define_symbol_bit_fields.size = 1
 
+-- Parse: Define Symbol Bit Fields
+txse_txseequities_bale_rake_v1_1.define_symbol_bit_fields.parse = TvbRange.le_uint
+
 -- Display: Define Symbol Bit Fields
 txse_txseequities_bale_rake_v1_1.define_symbol_bit_fields.display = function(range, value, packet, parent)
   local flags = {}
@@ -1873,7 +2002,7 @@ end
 txse_txseequities_bale_rake_v1_1.define_symbol_bit_fields.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_bale_rake_v1_1.define_symbol_bit_fields.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_bale_rake_v1_1.define_symbol_bit_fields.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.define_symbol_bit_fields.display(range, value, packet, parent)
   local element = parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.define_symbol_bit_fields, range, display)
 
@@ -1958,6 +2087,9 @@ txse_txseequities_bale_rake_v1_1.trading_session_status_presence_bits = {}
 -- Size: Trading Session Status Presence Bits
 txse_txseequities_bale_rake_v1_1.trading_session_status_presence_bits.size = 1
 
+-- Parse: Trading Session Status Presence Bits
+txse_txseequities_bale_rake_v1_1.trading_session_status_presence_bits.parse = TvbRange.le_uint
+
 -- Display: Trading Session Status Presence Bits
 txse_txseequities_bale_rake_v1_1.trading_session_status_presence_bits.display = function(range, value, packet, parent)
   local flags = {}
@@ -1991,7 +2123,7 @@ end
 txse_txseequities_bale_rake_v1_1.trading_session_status_presence_bits.dissect = function(buffer, offset, packet, parent)
   local size = txse_txseequities_bale_rake_v1_1.trading_session_status_presence_bits.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = txse_txseequities_bale_rake_v1_1.trading_session_status_presence_bits.parse(range)
   local display = txse_txseequities_bale_rake_v1_1.trading_session_status_presence_bits.display(range, value, packet, parent)
   local element = parent:add(omi_txse_txseequities_bale_rake_v1_1.fields.trading_session_status_presence_bits, range, display)
 

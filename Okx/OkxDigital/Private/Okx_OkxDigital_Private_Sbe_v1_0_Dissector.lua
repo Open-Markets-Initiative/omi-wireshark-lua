@@ -130,6 +130,9 @@ okx_okxdigital_private_sbe_v1_0.acc_fill_sz_mantissa = {}
 -- Size: Acc Fill Sz Mantissa
 okx_okxdigital_private_sbe_v1_0.acc_fill_sz_mantissa.size = 8
 
+-- Parse: Acc Fill Sz Mantissa
+okx_okxdigital_private_sbe_v1_0.acc_fill_sz_mantissa.parse = TvbRange.le_int64
+
 -- Display: Acc Fill Sz Mantissa
 okx_okxdigital_private_sbe_v1_0.acc_fill_sz_mantissa.display = function(value)
   -- Check if field has value
@@ -144,7 +147,7 @@ end
 okx_okxdigital_private_sbe_v1_0.acc_fill_sz_mantissa.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.acc_fill_sz_mantissa.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = okx_okxdigital_private_sbe_v1_0.acc_fill_sz_mantissa.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.acc_fill_sz_mantissa.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.acc_fill_sz_mantissa, range, value, display)
@@ -157,6 +160,9 @@ okx_okxdigital_private_sbe_v1_0.amend_result = {}
 
 -- Size: Amend Result
 okx_okxdigital_private_sbe_v1_0.amend_result.size = 1
+
+-- Parse: Amend Result
+okx_okxdigital_private_sbe_v1_0.amend_result.parse = TvbRange.int
 
 -- Display: Amend Result
 okx_okxdigital_private_sbe_v1_0.amend_result.display = function(value)
@@ -183,7 +189,7 @@ end
 okx_okxdigital_private_sbe_v1_0.amend_result.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.amend_result.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = okx_okxdigital_private_sbe_v1_0.amend_result.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.amend_result.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.amend_result, range, value, display)
@@ -196,6 +202,9 @@ okx_okxdigital_private_sbe_v1_0.amend_source = {}
 
 -- Size: Amend Source
 okx_okxdigital_private_sbe_v1_0.amend_source.size = 1
+
+-- Parse: Amend Source
+okx_okxdigital_private_sbe_v1_0.amend_source.parse = TvbRange.int
 
 -- Display: Amend Source
 okx_okxdigital_private_sbe_v1_0.amend_source.display = function(value)
@@ -222,7 +231,7 @@ end
 okx_okxdigital_private_sbe_v1_0.amend_source.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.amend_source.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = okx_okxdigital_private_sbe_v1_0.amend_source.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.amend_source.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.amend_source, range, value, display)
@@ -236,6 +245,9 @@ okx_okxdigital_private_sbe_v1_0.block_length = {}
 -- Size: Block Length
 okx_okxdigital_private_sbe_v1_0.block_length.size = 2
 
+-- Parse: Block Length
+okx_okxdigital_private_sbe_v1_0.block_length.parse = TvbRange.le_uint
+
 -- Display: Block Length
 okx_okxdigital_private_sbe_v1_0.block_length.display = function(value)
   return "Block Length: "..value
@@ -245,7 +257,7 @@ end
 okx_okxdigital_private_sbe_v1_0.block_length.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.block_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = okx_okxdigital_private_sbe_v1_0.block_length.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.block_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.block_length, range, value, display)
@@ -259,11 +271,14 @@ okx_okxdigital_private_sbe_v1_0.c_time = {}
 -- Size: C Time
 okx_okxdigital_private_sbe_v1_0.c_time.size = 8
 
+-- Parse: C Time
+okx_okxdigital_private_sbe_v1_0.c_time.parse = TvbRange.le_int64
+
 -- Dissect: C Time
 okx_okxdigital_private_sbe_v1_0.c_time.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.c_time.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = okx_okxdigital_private_sbe_v1_0.c_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_okx_okxdigital_private_sbe_v1_0.fields.c_time
@@ -281,6 +296,9 @@ okx_okxdigital_private_sbe_v1_0.cancel_source = {}
 
 -- Size: Cancel Source
 okx_okxdigital_private_sbe_v1_0.cancel_source.size = 1
+
+-- Parse: Cancel Source
+okx_okxdigital_private_sbe_v1_0.cancel_source.parse = TvbRange.int
 
 -- Display: Cancel Source
 okx_okxdigital_private_sbe_v1_0.cancel_source.display = function(value)
@@ -385,7 +403,7 @@ end
 okx_okxdigital_private_sbe_v1_0.cancel_source.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.cancel_source.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = okx_okxdigital_private_sbe_v1_0.cancel_source.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.cancel_source.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.cancel_source, range, value, display)
@@ -398,6 +416,9 @@ okx_okxdigital_private_sbe_v1_0.category = {}
 
 -- Size: Category
 okx_okxdigital_private_sbe_v1_0.category.size = 1
+
+-- Parse: Category
+okx_okxdigital_private_sbe_v1_0.category.parse = TvbRange.int
 
 -- Display: Category
 okx_okxdigital_private_sbe_v1_0.category.display = function(value)
@@ -439,7 +460,7 @@ end
 okx_okxdigital_private_sbe_v1_0.category.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.category.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = okx_okxdigital_private_sbe_v1_0.category.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.category, range, value, display)
@@ -452,6 +473,9 @@ okx_okxdigital_private_sbe_v1_0.cl_ord_id = {}
 
 -- Size: Cl Ord Id
 okx_okxdigital_private_sbe_v1_0.cl_ord_id.size = 8
+
+-- Parse: Cl Ord Id
+okx_okxdigital_private_sbe_v1_0.cl_ord_id.parse = TvbRange.le_int64
 
 -- Display: Cl Ord Id
 okx_okxdigital_private_sbe_v1_0.cl_ord_id.display = function(value)
@@ -467,7 +491,7 @@ end
 okx_okxdigital_private_sbe_v1_0.cl_ord_id.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.cl_ord_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = okx_okxdigital_private_sbe_v1_0.cl_ord_id.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.cl_ord_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.cl_ord_id, range, value, display)
@@ -481,6 +505,9 @@ okx_okxdigital_private_sbe_v1_0.count = {}
 -- Size: Count
 okx_okxdigital_private_sbe_v1_0.count.size = 2
 
+-- Parse: Count
+okx_okxdigital_private_sbe_v1_0.count.parse = TvbRange.le_int
+
 -- Display: Count
 okx_okxdigital_private_sbe_v1_0.count.display = function(value)
   return "Count: "..value
@@ -490,7 +517,7 @@ end
 okx_okxdigital_private_sbe_v1_0.count.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.count.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = okx_okxdigital_private_sbe_v1_0.count.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.count, range, value, display)
@@ -503,6 +530,9 @@ okx_okxdigital_private_sbe_v1_0.exec_type = {}
 
 -- Size: Exec Type
 okx_okxdigital_private_sbe_v1_0.exec_type.size = 1
+
+-- Parse: Exec Type
+okx_okxdigital_private_sbe_v1_0.exec_type.parse = TvbRange.int
 
 -- Display: Exec Type
 okx_okxdigital_private_sbe_v1_0.exec_type.labels = {
@@ -518,7 +548,7 @@ end
 okx_okxdigital_private_sbe_v1_0.exec_type.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.exec_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = okx_okxdigital_private_sbe_v1_0.exec_type.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.exec_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.exec_type, range, value, display)
@@ -531,6 +561,9 @@ okx_okxdigital_private_sbe_v1_0.exec_type_optional = {}
 
 -- Size: Exec Type Optional
 okx_okxdigital_private_sbe_v1_0.exec_type_optional.size = 1
+
+-- Parse: Exec Type Optional
+okx_okxdigital_private_sbe_v1_0.exec_type_optional.parse = TvbRange.int
 
 -- Display: Exec Type Optional
 okx_okxdigital_private_sbe_v1_0.exec_type_optional.display = function(value)
@@ -551,7 +584,7 @@ end
 okx_okxdigital_private_sbe_v1_0.exec_type_optional.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.exec_type_optional.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = okx_okxdigital_private_sbe_v1_0.exec_type_optional.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.exec_type_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.exec_type_optional, range, value, display)
@@ -565,6 +598,9 @@ okx_okxdigital_private_sbe_v1_0.fee_exponent = {}
 -- Size: Fee Exponent
 okx_okxdigital_private_sbe_v1_0.fee_exponent.size = 1
 
+-- Parse: Fee Exponent
+okx_okxdigital_private_sbe_v1_0.fee_exponent.parse = TvbRange.int
+
 -- Display: Fee Exponent
 okx_okxdigital_private_sbe_v1_0.fee_exponent.display = function(value)
   return "Fee Exponent: "..value
@@ -574,7 +610,7 @@ end
 okx_okxdigital_private_sbe_v1_0.fee_exponent.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.fee_exponent.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = okx_okxdigital_private_sbe_v1_0.fee_exponent.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.fee_exponent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.fee_exponent, range, value, display)
@@ -587,6 +623,9 @@ okx_okxdigital_private_sbe_v1_0.fee_mantissa = {}
 
 -- Size: Fee Mantissa
 okx_okxdigital_private_sbe_v1_0.fee_mantissa.size = 8
+
+-- Parse: Fee Mantissa
+okx_okxdigital_private_sbe_v1_0.fee_mantissa.parse = TvbRange.le_int64
 
 -- Display: Fee Mantissa
 okx_okxdigital_private_sbe_v1_0.fee_mantissa.display = function(value)
@@ -602,7 +641,7 @@ end
 okx_okxdigital_private_sbe_v1_0.fee_mantissa.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.fee_mantissa.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = okx_okxdigital_private_sbe_v1_0.fee_mantissa.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.fee_mantissa.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.fee_mantissa, range, value, display)
@@ -615,6 +654,9 @@ okx_okxdigital_private_sbe_v1_0.fill_fee_mantissa = {}
 
 -- Size: Fill Fee Mantissa
 okx_okxdigital_private_sbe_v1_0.fill_fee_mantissa.size = 8
+
+-- Parse: Fill Fee Mantissa
+okx_okxdigital_private_sbe_v1_0.fill_fee_mantissa.parse = TvbRange.le_int64
 
 -- Display: Fill Fee Mantissa
 okx_okxdigital_private_sbe_v1_0.fill_fee_mantissa.display = function(value)
@@ -630,7 +672,7 @@ end
 okx_okxdigital_private_sbe_v1_0.fill_fee_mantissa.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.fill_fee_mantissa.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = okx_okxdigital_private_sbe_v1_0.fill_fee_mantissa.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.fill_fee_mantissa.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.fill_fee_mantissa, range, value, display)
@@ -644,6 +686,9 @@ okx_okxdigital_private_sbe_v1_0.fill_px_exponent = {}
 -- Size: Fill Px Exponent
 okx_okxdigital_private_sbe_v1_0.fill_px_exponent.size = 1
 
+-- Parse: Fill Px Exponent
+okx_okxdigital_private_sbe_v1_0.fill_px_exponent.parse = TvbRange.int
+
 -- Display: Fill Px Exponent
 okx_okxdigital_private_sbe_v1_0.fill_px_exponent.display = function(value)
   return "Fill Px Exponent: "..value
@@ -653,7 +698,7 @@ end
 okx_okxdigital_private_sbe_v1_0.fill_px_exponent.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.fill_px_exponent.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = okx_okxdigital_private_sbe_v1_0.fill_px_exponent.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.fill_px_exponent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.fill_px_exponent, range, value, display)
@@ -667,6 +712,9 @@ okx_okxdigital_private_sbe_v1_0.fill_px_mantissa = {}
 -- Size: Fill Px Mantissa
 okx_okxdigital_private_sbe_v1_0.fill_px_mantissa.size = 8
 
+-- Parse: Fill Px Mantissa
+okx_okxdigital_private_sbe_v1_0.fill_px_mantissa.parse = TvbRange.le_int64
+
 -- Display: Fill Px Mantissa
 okx_okxdigital_private_sbe_v1_0.fill_px_mantissa.display = function(value)
   return "Fill Px Mantissa: "..value
@@ -676,7 +724,7 @@ end
 okx_okxdigital_private_sbe_v1_0.fill_px_mantissa.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.fill_px_mantissa.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = okx_okxdigital_private_sbe_v1_0.fill_px_mantissa.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.fill_px_mantissa.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.fill_px_mantissa, range, value, display)
@@ -689,6 +737,9 @@ okx_okxdigital_private_sbe_v1_0.fill_px_mantissa_optional = {}
 
 -- Size: Fill Px Mantissa Optional
 okx_okxdigital_private_sbe_v1_0.fill_px_mantissa_optional.size = 8
+
+-- Parse: Fill Px Mantissa Optional
+okx_okxdigital_private_sbe_v1_0.fill_px_mantissa_optional.parse = TvbRange.le_int64
 
 -- Display: Fill Px Mantissa Optional
 okx_okxdigital_private_sbe_v1_0.fill_px_mantissa_optional.display = function(value)
@@ -704,7 +755,7 @@ end
 okx_okxdigital_private_sbe_v1_0.fill_px_mantissa_optional.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.fill_px_mantissa_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = okx_okxdigital_private_sbe_v1_0.fill_px_mantissa_optional.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.fill_px_mantissa_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.fill_px_mantissa_optional, range, value, display)
@@ -718,6 +769,9 @@ okx_okxdigital_private_sbe_v1_0.fill_sz_exponent = {}
 -- Size: Fill Sz Exponent
 okx_okxdigital_private_sbe_v1_0.fill_sz_exponent.size = 1
 
+-- Parse: Fill Sz Exponent
+okx_okxdigital_private_sbe_v1_0.fill_sz_exponent.parse = TvbRange.int
+
 -- Display: Fill Sz Exponent
 okx_okxdigital_private_sbe_v1_0.fill_sz_exponent.display = function(value)
   return "Fill Sz Exponent: "..value
@@ -727,7 +781,7 @@ end
 okx_okxdigital_private_sbe_v1_0.fill_sz_exponent.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.fill_sz_exponent.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = okx_okxdigital_private_sbe_v1_0.fill_sz_exponent.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.fill_sz_exponent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.fill_sz_exponent, range, value, display)
@@ -741,6 +795,9 @@ okx_okxdigital_private_sbe_v1_0.fill_sz_mantissa = {}
 -- Size: Fill Sz Mantissa
 okx_okxdigital_private_sbe_v1_0.fill_sz_mantissa.size = 8
 
+-- Parse: Fill Sz Mantissa
+okx_okxdigital_private_sbe_v1_0.fill_sz_mantissa.parse = TvbRange.le_int64
+
 -- Display: Fill Sz Mantissa
 okx_okxdigital_private_sbe_v1_0.fill_sz_mantissa.display = function(value)
   return "Fill Sz Mantissa: "..value
@@ -750,7 +807,7 @@ end
 okx_okxdigital_private_sbe_v1_0.fill_sz_mantissa.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.fill_sz_mantissa.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = okx_okxdigital_private_sbe_v1_0.fill_sz_mantissa.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.fill_sz_mantissa.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.fill_sz_mantissa, range, value, display)
@@ -763,6 +820,9 @@ okx_okxdigital_private_sbe_v1_0.fill_sz_mantissa_optional = {}
 
 -- Size: Fill Sz Mantissa Optional
 okx_okxdigital_private_sbe_v1_0.fill_sz_mantissa_optional.size = 8
+
+-- Parse: Fill Sz Mantissa Optional
+okx_okxdigital_private_sbe_v1_0.fill_sz_mantissa_optional.parse = TvbRange.le_int64
 
 -- Display: Fill Sz Mantissa Optional
 okx_okxdigital_private_sbe_v1_0.fill_sz_mantissa_optional.display = function(value)
@@ -778,7 +838,7 @@ end
 okx_okxdigital_private_sbe_v1_0.fill_sz_mantissa_optional.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.fill_sz_mantissa_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = okx_okxdigital_private_sbe_v1_0.fill_sz_mantissa_optional.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.fill_sz_mantissa_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.fill_sz_mantissa_optional, range, value, display)
@@ -792,11 +852,14 @@ okx_okxdigital_private_sbe_v1_0.fill_time = {}
 -- Size: Fill Time
 okx_okxdigital_private_sbe_v1_0.fill_time.size = 8
 
+-- Parse: Fill Time
+okx_okxdigital_private_sbe_v1_0.fill_time.parse = TvbRange.le_int64
+
 -- Dissect: Fill Time
 okx_okxdigital_private_sbe_v1_0.fill_time.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.fill_time.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = okx_okxdigital_private_sbe_v1_0.fill_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_okx_okxdigital_private_sbe_v1_0.fields.fill_time
@@ -822,6 +885,9 @@ okx_okxdigital_private_sbe_v1_0.inst_id_code = {}
 -- Size: Inst Id Code
 okx_okxdigital_private_sbe_v1_0.inst_id_code.size = 8
 
+-- Parse: Inst Id Code
+okx_okxdigital_private_sbe_v1_0.inst_id_code.parse = TvbRange.le_int64
+
 -- Display: Inst Id Code
 okx_okxdigital_private_sbe_v1_0.inst_id_code.display = function(value)
   return "Inst Id Code: "..value
@@ -831,7 +897,7 @@ end
 okx_okxdigital_private_sbe_v1_0.inst_id_code.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.inst_id_code.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = okx_okxdigital_private_sbe_v1_0.inst_id_code.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.inst_id_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.inst_id_code, range, value, display)
@@ -845,6 +911,9 @@ okx_okxdigital_private_sbe_v1_0.ord_id = {}
 -- Size: Ord Id
 okx_okxdigital_private_sbe_v1_0.ord_id.size = 8
 
+-- Parse: Ord Id
+okx_okxdigital_private_sbe_v1_0.ord_id.parse = TvbRange.le_int64
+
 -- Display: Ord Id
 okx_okxdigital_private_sbe_v1_0.ord_id.display = function(value)
   return "Ord Id: "..value
@@ -854,7 +923,7 @@ end
 okx_okxdigital_private_sbe_v1_0.ord_id.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.ord_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = okx_okxdigital_private_sbe_v1_0.ord_id.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.ord_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.ord_id, range, value, display)
@@ -868,6 +937,9 @@ okx_okxdigital_private_sbe_v1_0.px_exponent = {}
 -- Size: Px Exponent
 okx_okxdigital_private_sbe_v1_0.px_exponent.size = 1
 
+-- Parse: Px Exponent
+okx_okxdigital_private_sbe_v1_0.px_exponent.parse = TvbRange.int
+
 -- Display: Px Exponent
 okx_okxdigital_private_sbe_v1_0.px_exponent.display = function(value)
   return "Px Exponent: "..value
@@ -877,7 +949,7 @@ end
 okx_okxdigital_private_sbe_v1_0.px_exponent.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.px_exponent.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = okx_okxdigital_private_sbe_v1_0.px_exponent.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.px_exponent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.px_exponent, range, value, display)
@@ -890,6 +962,9 @@ okx_okxdigital_private_sbe_v1_0.px_mantissa = {}
 
 -- Size: Px Mantissa
 okx_okxdigital_private_sbe_v1_0.px_mantissa.size = 8
+
+-- Parse: Px Mantissa
+okx_okxdigital_private_sbe_v1_0.px_mantissa.parse = TvbRange.le_int64
 
 -- Display: Px Mantissa
 okx_okxdigital_private_sbe_v1_0.px_mantissa.display = function(value)
@@ -905,7 +980,7 @@ end
 okx_okxdigital_private_sbe_v1_0.px_mantissa.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.px_mantissa.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = okx_okxdigital_private_sbe_v1_0.px_mantissa.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.px_mantissa.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.px_mantissa, range, value, display)
@@ -918,6 +993,9 @@ okx_okxdigital_private_sbe_v1_0.req_id = {}
 
 -- Size: Req Id
 okx_okxdigital_private_sbe_v1_0.req_id.size = 8
+
+-- Parse: Req Id
+okx_okxdigital_private_sbe_v1_0.req_id.parse = TvbRange.le_int64
 
 -- Display: Req Id
 okx_okxdigital_private_sbe_v1_0.req_id.display = function(value)
@@ -933,7 +1011,7 @@ end
 okx_okxdigital_private_sbe_v1_0.req_id.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.req_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = okx_okxdigital_private_sbe_v1_0.req_id.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.req_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.req_id, range, value, display)
@@ -946,6 +1024,9 @@ okx_okxdigital_private_sbe_v1_0.risk_bypass_result = {}
 
 -- Size: Risk Bypass Result
 okx_okxdigital_private_sbe_v1_0.risk_bypass_result.size = 1
+
+-- Parse: Risk Bypass Result
+okx_okxdigital_private_sbe_v1_0.risk_bypass_result.parse = TvbRange.int
 
 -- Display: Risk Bypass Result
 okx_okxdigital_private_sbe_v1_0.risk_bypass_result.display = function(value)
@@ -993,7 +1074,7 @@ end
 okx_okxdigital_private_sbe_v1_0.risk_bypass_result.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.risk_bypass_result.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = okx_okxdigital_private_sbe_v1_0.risk_bypass_result.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.risk_bypass_result.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.risk_bypass_result, range, value, display)
@@ -1006,6 +1087,9 @@ okx_okxdigital_private_sbe_v1_0.schema_id = {}
 
 -- Size: Schema Id
 okx_okxdigital_private_sbe_v1_0.schema_id.size = 2
+
+-- Parse: Schema Id
+okx_okxdigital_private_sbe_v1_0.schema_id.parse = TvbRange.le_uint
 
 -- Display: Schema Id
 okx_okxdigital_private_sbe_v1_0.schema_id.display = function(value)
@@ -1020,7 +1104,7 @@ end
 okx_okxdigital_private_sbe_v1_0.schema_id.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.schema_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = okx_okxdigital_private_sbe_v1_0.schema_id.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.schema_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.schema_id, range, value, display)
@@ -1033,6 +1117,9 @@ okx_okxdigital_private_sbe_v1_0.side = {}
 
 -- Size: Side
 okx_okxdigital_private_sbe_v1_0.side.size = 1
+
+-- Parse: Side
+okx_okxdigital_private_sbe_v1_0.side.parse = TvbRange.int
 
 -- Display: Side
 okx_okxdigital_private_sbe_v1_0.side.labels = {
@@ -1048,7 +1135,7 @@ end
 okx_okxdigital_private_sbe_v1_0.side.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.side.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = okx_okxdigital_private_sbe_v1_0.side.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.side, range, value, display)
@@ -1061,6 +1148,9 @@ okx_okxdigital_private_sbe_v1_0.state = {}
 
 -- Size: State
 okx_okxdigital_private_sbe_v1_0.state.size = 1
+
+-- Parse: State
+okx_okxdigital_private_sbe_v1_0.state.parse = TvbRange.int
 
 -- Display: State
 okx_okxdigital_private_sbe_v1_0.state.labels = {
@@ -1079,7 +1169,7 @@ end
 okx_okxdigital_private_sbe_v1_0.state.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.state.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = okx_okxdigital_private_sbe_v1_0.state.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.state, range, value, display)
@@ -1093,6 +1183,9 @@ okx_okxdigital_private_sbe_v1_0.sz_exponent = {}
 -- Size: Sz Exponent
 okx_okxdigital_private_sbe_v1_0.sz_exponent.size = 1
 
+-- Parse: Sz Exponent
+okx_okxdigital_private_sbe_v1_0.sz_exponent.parse = TvbRange.int
+
 -- Display: Sz Exponent
 okx_okxdigital_private_sbe_v1_0.sz_exponent.display = function(value)
   return "Sz Exponent: "..value
@@ -1102,7 +1195,7 @@ end
 okx_okxdigital_private_sbe_v1_0.sz_exponent.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.sz_exponent.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = okx_okxdigital_private_sbe_v1_0.sz_exponent.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.sz_exponent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.sz_exponent, range, value, display)
@@ -1115,6 +1208,9 @@ okx_okxdigital_private_sbe_v1_0.sz_mantissa = {}
 
 -- Size: Sz Mantissa
 okx_okxdigital_private_sbe_v1_0.sz_mantissa.size = 8
+
+-- Parse: Sz Mantissa
+okx_okxdigital_private_sbe_v1_0.sz_mantissa.parse = TvbRange.le_int64
 
 -- Display: Sz Mantissa
 okx_okxdigital_private_sbe_v1_0.sz_mantissa.display = function(value)
@@ -1130,7 +1226,7 @@ end
 okx_okxdigital_private_sbe_v1_0.sz_mantissa.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.sz_mantissa.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = okx_okxdigital_private_sbe_v1_0.sz_mantissa.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.sz_mantissa.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.sz_mantissa, range, value, display)
@@ -1143,6 +1239,9 @@ okx_okxdigital_private_sbe_v1_0.tag = {}
 
 -- Size: Tag
 okx_okxdigital_private_sbe_v1_0.tag.size = 8
+
+-- Parse: Tag
+okx_okxdigital_private_sbe_v1_0.tag.parse = TvbRange.le_int64
 
 -- Display: Tag
 okx_okxdigital_private_sbe_v1_0.tag.display = function(value)
@@ -1158,7 +1257,7 @@ end
 okx_okxdigital_private_sbe_v1_0.tag.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.tag.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = okx_okxdigital_private_sbe_v1_0.tag.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.tag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.tag, range, value, display)
@@ -1171,6 +1270,9 @@ okx_okxdigital_private_sbe_v1_0.td_mode = {}
 
 -- Size: Td Mode
 okx_okxdigital_private_sbe_v1_0.td_mode.size = 1
+
+-- Parse: Td Mode
+okx_okxdigital_private_sbe_v1_0.td_mode.parse = TvbRange.int
 
 -- Display: Td Mode
 okx_okxdigital_private_sbe_v1_0.td_mode.labels = {
@@ -1188,7 +1290,7 @@ end
 okx_okxdigital_private_sbe_v1_0.td_mode.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.td_mode.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = okx_okxdigital_private_sbe_v1_0.td_mode.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.td_mode.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.td_mode, range, value, display)
@@ -1201,6 +1303,9 @@ okx_okxdigital_private_sbe_v1_0.template_id = {}
 
 -- Size: Template Id
 okx_okxdigital_private_sbe_v1_0.template_id.size = 2
+
+-- Parse: Template Id
+okx_okxdigital_private_sbe_v1_0.template_id.parse = TvbRange.le_uint
 
 -- Display: Template Id
 okx_okxdigital_private_sbe_v1_0.template_id.labels = {
@@ -1216,7 +1321,7 @@ end
 okx_okxdigital_private_sbe_v1_0.template_id.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.template_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = okx_okxdigital_private_sbe_v1_0.template_id.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.template_id, range, value, display)
@@ -1230,6 +1335,9 @@ okx_okxdigital_private_sbe_v1_0.trade_id = {}
 -- Size: Trade Id
 okx_okxdigital_private_sbe_v1_0.trade_id.size = 8
 
+-- Parse: Trade Id
+okx_okxdigital_private_sbe_v1_0.trade_id.parse = TvbRange.le_int64
+
 -- Display: Trade Id
 okx_okxdigital_private_sbe_v1_0.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -1239,7 +1347,7 @@ end
 okx_okxdigital_private_sbe_v1_0.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = okx_okxdigital_private_sbe_v1_0.trade_id.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.trade_id, range, value, display)
@@ -1252,6 +1360,9 @@ okx_okxdigital_private_sbe_v1_0.trade_id_optional = {}
 
 -- Size: Trade Id Optional
 okx_okxdigital_private_sbe_v1_0.trade_id_optional.size = 8
+
+-- Parse: Trade Id Optional
+okx_okxdigital_private_sbe_v1_0.trade_id_optional.parse = TvbRange.le_int64
 
 -- Display: Trade Id Optional
 okx_okxdigital_private_sbe_v1_0.trade_id_optional.display = function(value)
@@ -1267,7 +1378,7 @@ end
 okx_okxdigital_private_sbe_v1_0.trade_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.trade_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = okx_okxdigital_private_sbe_v1_0.trade_id_optional.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.trade_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.trade_id_optional, range, value, display)
@@ -1281,11 +1392,14 @@ okx_okxdigital_private_sbe_v1_0.ts = {}
 -- Size: Ts
 okx_okxdigital_private_sbe_v1_0.ts.size = 8
 
+-- Parse: Ts
+okx_okxdigital_private_sbe_v1_0.ts.parse = TvbRange.le_int64
+
 -- Dissect: Ts
 okx_okxdigital_private_sbe_v1_0.ts.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.ts.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = okx_okxdigital_private_sbe_v1_0.ts.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_okx_okxdigital_private_sbe_v1_0.fields.ts
@@ -1304,11 +1418,14 @@ okx_okxdigital_private_sbe_v1_0.u_time = {}
 -- Size: U Time
 okx_okxdigital_private_sbe_v1_0.u_time.size = 8
 
+-- Parse: U Time
+okx_okxdigital_private_sbe_v1_0.u_time.parse = TvbRange.le_int64
+
 -- Dissect: U Time
 okx_okxdigital_private_sbe_v1_0.u_time.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.u_time.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = okx_okxdigital_private_sbe_v1_0.u_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_okx_okxdigital_private_sbe_v1_0.fields.u_time
@@ -1327,6 +1444,9 @@ okx_okxdigital_private_sbe_v1_0.version = {}
 -- Size: Version
 okx_okxdigital_private_sbe_v1_0.version.size = 2
 
+-- Parse: Version
+okx_okxdigital_private_sbe_v1_0.version.parse = TvbRange.le_uint
+
 -- Display: Version
 okx_okxdigital_private_sbe_v1_0.version.display = function(value)
   if value == 0 then
@@ -1340,7 +1460,7 @@ end
 okx_okxdigital_private_sbe_v1_0.version.dissect = function(buffer, offset, packet, parent)
   local length = okx_okxdigital_private_sbe_v1_0.version.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = okx_okxdigital_private_sbe_v1_0.version.parse(range)
   local display = okx_okxdigital_private_sbe_v1_0.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_okx_okxdigital_private_sbe_v1_0.fields.version, range, value, display)

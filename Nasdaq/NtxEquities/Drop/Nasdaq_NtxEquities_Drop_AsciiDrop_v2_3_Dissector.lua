@@ -79,9 +79,9 @@ omi_nasdaq_ntxequities_drop_asciidrop_v2_3.fields.previous_execution_broken_mess
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nasdaq_ntxequities_drop_asciidrop_v2_3.experts.not_a_number = ProtoExpert.new("omi.nasdaq.ntxequities.drop.asciidrop.v2.3.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_nasdaq_ntxequities_drop_asciidrop_v2_3.experts.undecoded = ProtoExpert.new("omi.nasdaq.ntxequities.drop.asciidrop.v2.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nasdaq_ntxequities_drop_asciidrop_v2_3.experts.trailing_bytes = ProtoExpert.new("omi.nasdaq.ntxequities.drop.asciidrop.v2.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nasdaq_ntxequities_drop_asciidrop_v2_3.experts.not_a_number = ProtoExpert.new("nasdaq.ntxequities.drop.asciidrop.v2.3.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nasdaq_ntxequities_drop_asciidrop_v2_3.experts.undecoded = ProtoExpert.new("nasdaq.ntxequities.drop.asciidrop.v2.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_ntxequities_drop_asciidrop_v2_3.experts.trailing_bytes = ProtoExpert.new("nasdaq.ntxequities.drop.asciidrop.v2.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nasdaq NtxEquities Drop AsciiDrop 2.3 Formatting
@@ -301,6 +301,9 @@ nasdaq_ntxequities_drop_asciidrop_v2_3.bbo_weighting_indicator = {}
 -- Size: Bbo Weighting Indicator
 nasdaq_ntxequities_drop_asciidrop_v2_3.bbo_weighting_indicator.size = 1
 
+-- Parse: Bbo Weighting Indicator
+nasdaq_ntxequities_drop_asciidrop_v2_3.bbo_weighting_indicator.parse = TvbRange.string
+
 -- Display: Bbo Weighting Indicator
 nasdaq_ntxequities_drop_asciidrop_v2_3.bbo_weighting_indicator.labels = {
   ["0"] = "Bbo Weighting Indicator: Zero To Point Two Percent (0)",
@@ -317,7 +320,7 @@ end
 nasdaq_ntxequities_drop_asciidrop_v2_3.bbo_weighting_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxequities_drop_asciidrop_v2_3.bbo_weighting_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxequities_drop_asciidrop_v2_3.bbo_weighting_indicator.parse(range)
   local display = nasdaq_ntxequities_drop_asciidrop_v2_3.bbo_weighting_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.fields.bbo_weighting_indicator, range, value, display)
@@ -330,6 +333,9 @@ nasdaq_ntxequities_drop_asciidrop_v2_3.buy_sell = {}
 
 -- Size: Buy Sell
 nasdaq_ntxequities_drop_asciidrop_v2_3.buy_sell.size = 1
+
+-- Parse: Buy Sell
+nasdaq_ntxequities_drop_asciidrop_v2_3.buy_sell.parse = TvbRange.string
 
 -- Display: Buy Sell
 nasdaq_ntxequities_drop_asciidrop_v2_3.buy_sell.labels = {
@@ -347,7 +353,7 @@ end
 nasdaq_ntxequities_drop_asciidrop_v2_3.buy_sell.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxequities_drop_asciidrop_v2_3.buy_sell.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxequities_drop_asciidrop_v2_3.buy_sell.parse(range)
   local display = nasdaq_ntxequities_drop_asciidrop_v2_3.buy_sell.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.fields.buy_sell, range, value, display)
@@ -360,6 +366,9 @@ nasdaq_ntxequities_drop_asciidrop_v2_3.capacity = {}
 
 -- Size: Capacity
 nasdaq_ntxequities_drop_asciidrop_v2_3.capacity.size = 1
+
+-- Parse: Capacity
+nasdaq_ntxequities_drop_asciidrop_v2_3.capacity.parse = TvbRange.string
 
 -- Display: Capacity
 nasdaq_ntxequities_drop_asciidrop_v2_3.capacity.labels = {
@@ -376,7 +385,7 @@ end
 nasdaq_ntxequities_drop_asciidrop_v2_3.capacity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxequities_drop_asciidrop_v2_3.capacity.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxequities_drop_asciidrop_v2_3.capacity.parse(range)
   local display = nasdaq_ntxequities_drop_asciidrop_v2_3.capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.fields.capacity, range, value, display)
@@ -389,6 +398,9 @@ nasdaq_ntxequities_drop_asciidrop_v2_3.clearing_code = {}
 
 -- Size: Clearing Code
 nasdaq_ntxequities_drop_asciidrop_v2_3.clearing_code.size = 1
+
+-- Parse: Clearing Code
+nasdaq_ntxequities_drop_asciidrop_v2_3.clearing_code.parse = TvbRange.string
 
 -- Display: Clearing Code
 nasdaq_ntxequities_drop_asciidrop_v2_3.clearing_code.labels = {
@@ -403,7 +415,7 @@ end
 nasdaq_ntxequities_drop_asciidrop_v2_3.clearing_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxequities_drop_asciidrop_v2_3.clearing_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxequities_drop_asciidrop_v2_3.clearing_code.parse(range)
   local display = nasdaq_ntxequities_drop_asciidrop_v2_3.clearing_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.fields.clearing_code, range, value, display)
@@ -416,6 +428,9 @@ nasdaq_ntxequities_drop_asciidrop_v2_3.client_packet_type = {}
 
 -- Size: Client Packet Type
 nasdaq_ntxequities_drop_asciidrop_v2_3.client_packet_type.size = 1
+
+-- Parse: Client Packet Type
+nasdaq_ntxequities_drop_asciidrop_v2_3.client_packet_type.parse = TvbRange.string
 
 -- Display: Client Packet Type
 nasdaq_ntxequities_drop_asciidrop_v2_3.client_packet_type.labels = {
@@ -434,7 +449,7 @@ end
 nasdaq_ntxequities_drop_asciidrop_v2_3.client_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxequities_drop_asciidrop_v2_3.client_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxequities_drop_asciidrop_v2_3.client_packet_type.parse(range)
   local display = nasdaq_ntxequities_drop_asciidrop_v2_3.client_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.fields.client_packet_type, range, value, display)
@@ -448,6 +463,9 @@ nasdaq_ntxequities_drop_asciidrop_v2_3.comma = {}
 -- Size: Comma
 nasdaq_ntxequities_drop_asciidrop_v2_3.comma.size = 1
 
+-- Parse: Comma
+nasdaq_ntxequities_drop_asciidrop_v2_3.comma.parse = TvbRange.string
+
 -- Display: Comma
 nasdaq_ntxequities_drop_asciidrop_v2_3.comma.display = function(value)
   return "Comma: "..value
@@ -457,7 +475,7 @@ end
 nasdaq_ntxequities_drop_asciidrop_v2_3.comma.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxequities_drop_asciidrop_v2_3.comma.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxequities_drop_asciidrop_v2_3.comma.parse(range)
   local display = nasdaq_ntxequities_drop_asciidrop_v2_3.comma.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.fields.comma, range, value, display)
@@ -471,6 +489,9 @@ nasdaq_ntxequities_drop_asciidrop_v2_3.display = {}
 -- Size: Display
 nasdaq_ntxequities_drop_asciidrop_v2_3.display.size = 1
 
+-- Parse: Display
+nasdaq_ntxequities_drop_asciidrop_v2_3.display.parse = TvbRange.string
+
 -- Display: Display
 nasdaq_ntxequities_drop_asciidrop_v2_3.display.display = function(value)
   return "Display: "..value
@@ -480,7 +501,7 @@ end
 nasdaq_ntxequities_drop_asciidrop_v2_3.display.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxequities_drop_asciidrop_v2_3.display.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxequities_drop_asciidrop_v2_3.display.parse(range)
   local display = nasdaq_ntxequities_drop_asciidrop_v2_3.display.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.fields.display, range, value, display)
@@ -517,6 +538,9 @@ nasdaq_ntxequities_drop_asciidrop_v2_3.iso_flag = {}
 -- Size: Iso Flag
 nasdaq_ntxequities_drop_asciidrop_v2_3.iso_flag.size = 1
 
+-- Parse: Iso Flag
+nasdaq_ntxequities_drop_asciidrop_v2_3.iso_flag.parse = TvbRange.string
+
 -- Display: Iso Flag
 nasdaq_ntxequities_drop_asciidrop_v2_3.iso_flag.labels = {
   ["Y"] = "Iso Flag: Eligible (Y)",
@@ -531,7 +555,7 @@ end
 nasdaq_ntxequities_drop_asciidrop_v2_3.iso_flag.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxequities_drop_asciidrop_v2_3.iso_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxequities_drop_asciidrop_v2_3.iso_flag.parse(range)
   local display = nasdaq_ntxequities_drop_asciidrop_v2_3.iso_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.fields.iso_flag, range, value, display)
@@ -544,6 +568,9 @@ nasdaq_ntxequities_drop_asciidrop_v2_3.liquidity_code = {}
 
 -- Size: Liquidity Code
 nasdaq_ntxequities_drop_asciidrop_v2_3.liquidity_code.size = 1
+
+-- Parse: Liquidity Code
+nasdaq_ntxequities_drop_asciidrop_v2_3.liquidity_code.parse = TvbRange.string
 
 -- Display: Liquidity Code
 nasdaq_ntxequities_drop_asciidrop_v2_3.liquidity_code.labels = {
@@ -582,7 +609,7 @@ end
 nasdaq_ntxequities_drop_asciidrop_v2_3.liquidity_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxequities_drop_asciidrop_v2_3.liquidity_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxequities_drop_asciidrop_v2_3.liquidity_code.parse(range)
   local display = nasdaq_ntxequities_drop_asciidrop_v2_3.liquidity_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.fields.liquidity_code, range, value, display)
@@ -634,6 +661,9 @@ nasdaq_ntxequities_drop_asciidrop_v2_3.message_type = {}
 -- Size: Message Type
 nasdaq_ntxequities_drop_asciidrop_v2_3.message_type.size = 1
 
+-- Parse: Message Type
+nasdaq_ntxequities_drop_asciidrop_v2_3.message_type.parse = TvbRange.string
+
 -- Display: Message Type
 nasdaq_ntxequities_drop_asciidrop_v2_3.message_type.labels = {
   ["A"] = "Message Type: New Order Accepted Message (A)",
@@ -652,7 +682,7 @@ end
 nasdaq_ntxequities_drop_asciidrop_v2_3.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxequities_drop_asciidrop_v2_3.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxequities_drop_asciidrop_v2_3.message_type.parse(range)
   local display = nasdaq_ntxequities_drop_asciidrop_v2_3.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.fields.message_type, range, value, display)
@@ -803,6 +833,9 @@ nasdaq_ntxequities_drop_asciidrop_v2_3.reject_reason_code = {}
 -- Size: Reject Reason Code
 nasdaq_ntxequities_drop_asciidrop_v2_3.reject_reason_code.size = 1
 
+-- Parse: Reject Reason Code
+nasdaq_ntxequities_drop_asciidrop_v2_3.reject_reason_code.parse = TvbRange.string
+
 -- Display: Reject Reason Code
 nasdaq_ntxequities_drop_asciidrop_v2_3.reject_reason_code.display = function(value)
   return "Reject Reason Code: "..value
@@ -812,7 +845,7 @@ end
 nasdaq_ntxequities_drop_asciidrop_v2_3.reject_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxequities_drop_asciidrop_v2_3.reject_reason_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxequities_drop_asciidrop_v2_3.reject_reason_code.parse(range)
   local display = nasdaq_ntxequities_drop_asciidrop_v2_3.reject_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.fields.reject_reason_code, range, value, display)
@@ -910,6 +943,9 @@ nasdaq_ntxequities_drop_asciidrop_v2_3.server_packet_type = {}
 -- Size: Server Packet Type
 nasdaq_ntxequities_drop_asciidrop_v2_3.server_packet_type.size = 1
 
+-- Parse: Server Packet Type
+nasdaq_ntxequities_drop_asciidrop_v2_3.server_packet_type.parse = TvbRange.string
+
 -- Display: Server Packet Type
 nasdaq_ntxequities_drop_asciidrop_v2_3.server_packet_type.labels = {
   ["+"] = "Server Packet Type: Debug Packet (+)",
@@ -927,7 +963,7 @@ end
 nasdaq_ntxequities_drop_asciidrop_v2_3.server_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxequities_drop_asciidrop_v2_3.server_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxequities_drop_asciidrop_v2_3.server_packet_type.parse(range)
   local display = nasdaq_ntxequities_drop_asciidrop_v2_3.server_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.fields.server_packet_type, range, value, display)
@@ -979,6 +1015,9 @@ nasdaq_ntxequities_drop_asciidrop_v2_3.soup_lf = {}
 -- Size: Soup Lf
 nasdaq_ntxequities_drop_asciidrop_v2_3.soup_lf.size = 1
 
+-- Parse: Soup Lf
+nasdaq_ntxequities_drop_asciidrop_v2_3.soup_lf.parse = TvbRange.uint
+
 -- Display: Soup Lf
 nasdaq_ntxequities_drop_asciidrop_v2_3.soup_lf.display = function(value)
   if value == 10 then
@@ -992,7 +1031,7 @@ end
 nasdaq_ntxequities_drop_asciidrop_v2_3.soup_lf.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxequities_drop_asciidrop_v2_3.soup_lf.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxequities_drop_asciidrop_v2_3.soup_lf.parse(range)
   local display = nasdaq_ntxequities_drop_asciidrop_v2_3.soup_lf.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_3.fields.soup_lf, range, value, display)

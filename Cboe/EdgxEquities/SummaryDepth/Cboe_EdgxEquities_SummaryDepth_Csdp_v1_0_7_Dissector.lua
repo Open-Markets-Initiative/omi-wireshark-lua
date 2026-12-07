@@ -179,6 +179,9 @@ cboe_edgxequities_summarydepth_csdp_v1_0_7.adap_block_size = {}
 -- Size: Adap Block Size
 cboe_edgxequities_summarydepth_csdp_v1_0_7.adap_block_size.size = 1
 
+-- Parse: Adap Block Size
+cboe_edgxequities_summarydepth_csdp_v1_0_7.adap_block_size.parse = TvbRange.uint
+
 -- Display: Adap Block Size
 cboe_edgxequities_summarydepth_csdp_v1_0_7.adap_block_size.display = function(value)
   return "Adap Block Size: "..value
@@ -188,7 +191,7 @@ end
 cboe_edgxequities_summarydepth_csdp_v1_0_7.adap_block_size.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_summarydepth_csdp_v1_0_7.adap_block_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_edgxequities_summarydepth_csdp_v1_0_7.adap_block_size.parse(range)
   local display = cboe_edgxequities_summarydepth_csdp_v1_0_7.adap_block_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_summarydepth_csdp_v1_0_7.fields.adap_block_size, range, value, display)
@@ -202,6 +205,9 @@ cboe_edgxequities_summarydepth_csdp_v1_0_7.adap_blocks = {}
 -- Size: Adap Blocks
 cboe_edgxequities_summarydepth_csdp_v1_0_7.adap_blocks.size = 1
 
+-- Parse: Adap Blocks
+cboe_edgxequities_summarydepth_csdp_v1_0_7.adap_blocks.parse = TvbRange.uint
+
 -- Display: Adap Blocks
 cboe_edgxequities_summarydepth_csdp_v1_0_7.adap_blocks.display = function(value)
   return "Adap Blocks: "..value
@@ -211,7 +217,7 @@ end
 cboe_edgxequities_summarydepth_csdp_v1_0_7.adap_blocks.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_summarydepth_csdp_v1_0_7.adap_blocks.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_edgxequities_summarydepth_csdp_v1_0_7.adap_blocks.parse(range)
   local display = cboe_edgxequities_summarydepth_csdp_v1_0_7.adap_blocks.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_summarydepth_csdp_v1_0_7.fields.adap_blocks, range, value, display)
@@ -225,6 +231,9 @@ cboe_edgxequities_summarydepth_csdp_v1_0_7.cboe_cumulative_executed_volume = {}
 -- Size: Cboe Cumulative Executed Volume
 cboe_edgxequities_summarydepth_csdp_v1_0_7.cboe_cumulative_executed_volume.size = 8
 
+-- Parse: Cboe Cumulative Executed Volume
+cboe_edgxequities_summarydepth_csdp_v1_0_7.cboe_cumulative_executed_volume.parse = TvbRange.le_uint64
+
 -- Display: Cboe Cumulative Executed Volume
 cboe_edgxequities_summarydepth_csdp_v1_0_7.cboe_cumulative_executed_volume.display = function(value)
   return "Cboe Cumulative Executed Volume: "..value
@@ -234,7 +243,7 @@ end
 cboe_edgxequities_summarydepth_csdp_v1_0_7.cboe_cumulative_executed_volume.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_summarydepth_csdp_v1_0_7.cboe_cumulative_executed_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_edgxequities_summarydepth_csdp_v1_0_7.cboe_cumulative_executed_volume.parse(range)
   local display = cboe_edgxequities_summarydepth_csdp_v1_0_7.cboe_cumulative_executed_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_summarydepth_csdp_v1_0_7.fields.cboe_cumulative_executed_volume, range, value, display)
@@ -248,6 +257,9 @@ cboe_edgxequities_summarydepth_csdp_v1_0_7.execution_id = {}
 -- Size: Execution Id
 cboe_edgxequities_summarydepth_csdp_v1_0_7.execution_id.size = 8
 
+-- Parse: Execution Id
+cboe_edgxequities_summarydepth_csdp_v1_0_7.execution_id.parse = TvbRange.le_uint64
+
 -- Display: Execution Id
 cboe_edgxequities_summarydepth_csdp_v1_0_7.execution_id.display = function(value)
   return "Execution Id: "..value
@@ -257,7 +269,7 @@ end
 cboe_edgxequities_summarydepth_csdp_v1_0_7.execution_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_summarydepth_csdp_v1_0_7.execution_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_edgxequities_summarydepth_csdp_v1_0_7.execution_id.parse(range)
   local display = cboe_edgxequities_summarydepth_csdp_v1_0_7.execution_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_summarydepth_csdp_v1_0_7.fields.execution_id, range, value, display)
@@ -270,6 +282,9 @@ cboe_edgxequities_summarydepth_csdp_v1_0_7.halt_status = {}
 
 -- Size: Halt Status
 cboe_edgxequities_summarydepth_csdp_v1_0_7.halt_status.size = 1
+
+-- Parse: Halt Status
+cboe_edgxequities_summarydepth_csdp_v1_0_7.halt_status.parse = TvbRange.string
 
 -- Display: Halt Status
 cboe_edgxequities_summarydepth_csdp_v1_0_7.halt_status.labels = {
@@ -288,7 +303,7 @@ end
 cboe_edgxequities_summarydepth_csdp_v1_0_7.halt_status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_summarydepth_csdp_v1_0_7.halt_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxequities_summarydepth_csdp_v1_0_7.halt_status.parse(range)
   local display = cboe_edgxequities_summarydepth_csdp_v1_0_7.halt_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_summarydepth_csdp_v1_0_7.fields.halt_status, range, value, display)
@@ -301,6 +316,9 @@ cboe_edgxequities_summarydepth_csdp_v1_0_7.last_price = {}
 
 -- Size: Last Price
 cboe_edgxequities_summarydepth_csdp_v1_0_7.last_price.size = 8
+
+-- Parse: Last Price
+cboe_edgxequities_summarydepth_csdp_v1_0_7.last_price.parse = TvbRange.le_uint64
 
 -- Display: Last Price
 cboe_edgxequities_summarydepth_csdp_v1_0_7.last_price.display = function(value)
@@ -316,7 +334,7 @@ end
 cboe_edgxequities_summarydepth_csdp_v1_0_7.last_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_summarydepth_csdp_v1_0_7.last_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_edgxequities_summarydepth_csdp_v1_0_7.last_price.parse(range)
   local value = cboe_edgxequities_summarydepth_csdp_v1_0_7.last_price.translate(raw)
   local display = cboe_edgxequities_summarydepth_csdp_v1_0_7.last_price.display(value, buffer, offset, packet, parent)
 
@@ -331,6 +349,9 @@ cboe_edgxequities_summarydepth_csdp_v1_0_7.last_quantity = {}
 -- Size: Last Quantity
 cboe_edgxequities_summarydepth_csdp_v1_0_7.last_quantity.size = 8
 
+-- Parse: Last Quantity
+cboe_edgxequities_summarydepth_csdp_v1_0_7.last_quantity.parse = TvbRange.le_uint64
+
 -- Display: Last Quantity
 cboe_edgxequities_summarydepth_csdp_v1_0_7.last_quantity.display = function(value)
   return "Last Quantity: "..value
@@ -340,7 +361,7 @@ end
 cboe_edgxequities_summarydepth_csdp_v1_0_7.last_quantity.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_summarydepth_csdp_v1_0_7.last_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_edgxequities_summarydepth_csdp_v1_0_7.last_quantity.parse(range)
   local display = cboe_edgxequities_summarydepth_csdp_v1_0_7.last_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_summarydepth_csdp_v1_0_7.fields.last_quantity, range, value, display)
@@ -353,6 +374,9 @@ cboe_edgxequities_summarydepth_csdp_v1_0_7.last_update_timestamp = {}
 
 -- Size: Last Update Timestamp
 cboe_edgxequities_summarydepth_csdp_v1_0_7.last_update_timestamp.size = 8
+
+-- Parse: Last Update Timestamp
+cboe_edgxequities_summarydepth_csdp_v1_0_7.last_update_timestamp.parse = TvbRange.le_uint64
 
 -- Display: Last Update Timestamp
 cboe_edgxequities_summarydepth_csdp_v1_0_7.last_update_timestamp.display = function(value, buffer, offset, packet, parent)
@@ -394,7 +418,7 @@ end
 cboe_edgxequities_summarydepth_csdp_v1_0_7.last_update_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_summarydepth_csdp_v1_0_7.last_update_timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_edgxequities_summarydepth_csdp_v1_0_7.last_update_timestamp.parse(range)
   local display = cboe_edgxequities_summarydepth_csdp_v1_0_7.last_update_timestamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_summarydepth_csdp_v1_0_7.fields.last_update_timestamp, range, value, display)
@@ -408,6 +432,9 @@ cboe_edgxequities_summarydepth_csdp_v1_0_7.length = {}
 -- Size: Length
 cboe_edgxequities_summarydepth_csdp_v1_0_7.length.size = 2
 
+-- Parse: Length
+cboe_edgxequities_summarydepth_csdp_v1_0_7.length.parse = TvbRange.le_uint
+
 -- Display: Length
 cboe_edgxequities_summarydepth_csdp_v1_0_7.length.display = function(value)
   return "Length: "..value
@@ -417,7 +444,7 @@ end
 cboe_edgxequities_summarydepth_csdp_v1_0_7.length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_summarydepth_csdp_v1_0_7.length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_edgxequities_summarydepth_csdp_v1_0_7.length.parse(range)
   local display = cboe_edgxequities_summarydepth_csdp_v1_0_7.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_summarydepth_csdp_v1_0_7.fields.length, range, value, display)
@@ -430,6 +457,9 @@ cboe_edgxequities_summarydepth_csdp_v1_0_7.market_status = {}
 
 -- Size: Market Status
 cboe_edgxequities_summarydepth_csdp_v1_0_7.market_status.size = 1
+
+-- Parse: Market Status
+cboe_edgxequities_summarydepth_csdp_v1_0_7.market_status.parse = TvbRange.string
 
 -- Display: Market Status
 cboe_edgxequities_summarydepth_csdp_v1_0_7.market_status.labels = {
@@ -446,7 +476,7 @@ end
 cboe_edgxequities_summarydepth_csdp_v1_0_7.market_status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_summarydepth_csdp_v1_0_7.market_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxequities_summarydepth_csdp_v1_0_7.market_status.parse(range)
   local display = cboe_edgxequities_summarydepth_csdp_v1_0_7.market_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_summarydepth_csdp_v1_0_7.fields.market_status, range, value, display)
@@ -460,6 +490,9 @@ cboe_edgxequities_summarydepth_csdp_v1_0_7.message_count = {}
 -- Size: Message Count
 cboe_edgxequities_summarydepth_csdp_v1_0_7.message_count.size = 1
 
+-- Parse: Message Count
+cboe_edgxequities_summarydepth_csdp_v1_0_7.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 cboe_edgxequities_summarydepth_csdp_v1_0_7.message_count.display = function(value)
   return "Message Count: "..value
@@ -469,7 +502,7 @@ end
 cboe_edgxequities_summarydepth_csdp_v1_0_7.message_count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_summarydepth_csdp_v1_0_7.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_edgxequities_summarydepth_csdp_v1_0_7.message_count.parse(range)
   local display = cboe_edgxequities_summarydepth_csdp_v1_0_7.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_summarydepth_csdp_v1_0_7.fields.message_count, range, value, display)
@@ -483,6 +516,9 @@ cboe_edgxequities_summarydepth_csdp_v1_0_7.message_length = {}
 -- Size: Message Length
 cboe_edgxequities_summarydepth_csdp_v1_0_7.message_length.size = 1
 
+-- Parse: Message Length
+cboe_edgxequities_summarydepth_csdp_v1_0_7.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 cboe_edgxequities_summarydepth_csdp_v1_0_7.message_length.display = function(value)
   return "Message Length: "..value
@@ -492,7 +528,7 @@ end
 cboe_edgxequities_summarydepth_csdp_v1_0_7.message_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_summarydepth_csdp_v1_0_7.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_edgxequities_summarydepth_csdp_v1_0_7.message_length.parse(range)
   local display = cboe_edgxequities_summarydepth_csdp_v1_0_7.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_summarydepth_csdp_v1_0_7.fields.message_length, range, value, display)
@@ -505,6 +541,9 @@ cboe_edgxequities_summarydepth_csdp_v1_0_7.message_type = {}
 
 -- Size: Message Type
 cboe_edgxequities_summarydepth_csdp_v1_0_7.message_type.size = 1
+
+-- Parse: Message Type
+cboe_edgxequities_summarydepth_csdp_v1_0_7.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 cboe_edgxequities_summarydepth_csdp_v1_0_7.message_type.display = function(value)
@@ -537,7 +576,7 @@ end
 cboe_edgxequities_summarydepth_csdp_v1_0_7.message_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_summarydepth_csdp_v1_0_7.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_edgxequities_summarydepth_csdp_v1_0_7.message_type.parse(range)
   local display = cboe_edgxequities_summarydepth_csdp_v1_0_7.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_summarydepth_csdp_v1_0_7.fields.message_type, range, value, display)
@@ -550,6 +589,9 @@ cboe_edgxequities_summarydepth_csdp_v1_0_7.price_long = {}
 
 -- Size: Price Long
 cboe_edgxequities_summarydepth_csdp_v1_0_7.price_long.size = 8
+
+-- Parse: Price Long
+cboe_edgxequities_summarydepth_csdp_v1_0_7.price_long.parse = TvbRange.le_uint64
 
 -- Display: Price Long
 cboe_edgxequities_summarydepth_csdp_v1_0_7.price_long.display = function(value)
@@ -565,7 +607,7 @@ end
 cboe_edgxequities_summarydepth_csdp_v1_0_7.price_long.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_summarydepth_csdp_v1_0_7.price_long.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_edgxequities_summarydepth_csdp_v1_0_7.price_long.parse(range)
   local value = cboe_edgxequities_summarydepth_csdp_v1_0_7.price_long.translate(raw)
   local display = cboe_edgxequities_summarydepth_csdp_v1_0_7.price_long.display(value, buffer, offset, packet, parent)
 
@@ -579,6 +621,9 @@ cboe_edgxequities_summarydepth_csdp_v1_0_7.price_short = {}
 
 -- Size: Price Short
 cboe_edgxequities_summarydepth_csdp_v1_0_7.price_short.size = 4
+
+-- Parse: Price Short
+cboe_edgxequities_summarydepth_csdp_v1_0_7.price_short.parse = TvbRange.le_uint
 
 -- Display: Price Short
 cboe_edgxequities_summarydepth_csdp_v1_0_7.price_short.display = function(value)
@@ -594,7 +639,7 @@ end
 cboe_edgxequities_summarydepth_csdp_v1_0_7.price_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_summarydepth_csdp_v1_0_7.price_short.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = cboe_edgxequities_summarydepth_csdp_v1_0_7.price_short.parse(range)
   local value = cboe_edgxequities_summarydepth_csdp_v1_0_7.price_short.translate(raw)
   local display = cboe_edgxequities_summarydepth_csdp_v1_0_7.price_short.display(value, buffer, offset, packet, parent)
 
@@ -609,6 +654,9 @@ cboe_edgxequities_summarydepth_csdp_v1_0_7.quantity_long = {}
 -- Size: Quantity Long
 cboe_edgxequities_summarydepth_csdp_v1_0_7.quantity_long.size = 8
 
+-- Parse: Quantity Long
+cboe_edgxequities_summarydepth_csdp_v1_0_7.quantity_long.parse = TvbRange.le_uint64
+
 -- Display: Quantity Long
 cboe_edgxequities_summarydepth_csdp_v1_0_7.quantity_long.display = function(value)
   return "Quantity Long: "..value
@@ -618,7 +666,7 @@ end
 cboe_edgxequities_summarydepth_csdp_v1_0_7.quantity_long.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_summarydepth_csdp_v1_0_7.quantity_long.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_edgxequities_summarydepth_csdp_v1_0_7.quantity_long.parse(range)
   local display = cboe_edgxequities_summarydepth_csdp_v1_0_7.quantity_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_summarydepth_csdp_v1_0_7.fields.quantity_long, range, value, display)
@@ -632,6 +680,9 @@ cboe_edgxequities_summarydepth_csdp_v1_0_7.quantity_short = {}
 -- Size: Quantity Short
 cboe_edgxequities_summarydepth_csdp_v1_0_7.quantity_short.size = 4
 
+-- Parse: Quantity Short
+cboe_edgxequities_summarydepth_csdp_v1_0_7.quantity_short.parse = TvbRange.le_uint
+
 -- Display: Quantity Short
 cboe_edgxequities_summarydepth_csdp_v1_0_7.quantity_short.display = function(value)
   return "Quantity Short: "..value
@@ -641,7 +692,7 @@ end
 cboe_edgxequities_summarydepth_csdp_v1_0_7.quantity_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_summarydepth_csdp_v1_0_7.quantity_short.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_edgxequities_summarydepth_csdp_v1_0_7.quantity_short.parse(range)
   local display = cboe_edgxequities_summarydepth_csdp_v1_0_7.quantity_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_summarydepth_csdp_v1_0_7.fields.quantity_short, range, value, display)
@@ -654,6 +705,9 @@ cboe_edgxequities_summarydepth_csdp_v1_0_7.reg_sho_action = {}
 
 -- Size: Reg Sho Action
 cboe_edgxequities_summarydepth_csdp_v1_0_7.reg_sho_action.size = 1
+
+-- Parse: Reg Sho Action
+cboe_edgxequities_summarydepth_csdp_v1_0_7.reg_sho_action.parse = TvbRange.string
 
 -- Display: Reg Sho Action
 cboe_edgxequities_summarydepth_csdp_v1_0_7.reg_sho_action.labels = {
@@ -669,7 +723,7 @@ end
 cboe_edgxequities_summarydepth_csdp_v1_0_7.reg_sho_action.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_summarydepth_csdp_v1_0_7.reg_sho_action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxequities_summarydepth_csdp_v1_0_7.reg_sho_action.parse(range)
   local display = cboe_edgxequities_summarydepth_csdp_v1_0_7.reg_sho_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_summarydepth_csdp_v1_0_7.fields.reg_sho_action, range, value, display)
@@ -683,6 +737,9 @@ cboe_edgxequities_summarydepth_csdp_v1_0_7.reserved_1 = {}
 -- Size: Reserved 1
 cboe_edgxequities_summarydepth_csdp_v1_0_7.reserved_1.size = 1
 
+-- Parse: Reserved 1
+cboe_edgxequities_summarydepth_csdp_v1_0_7.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 cboe_edgxequities_summarydepth_csdp_v1_0_7.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -692,7 +749,7 @@ end
 cboe_edgxequities_summarydepth_csdp_v1_0_7.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_summarydepth_csdp_v1_0_7.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = cboe_edgxequities_summarydepth_csdp_v1_0_7.reserved_1.parse(range):tohex(false, " ")
   local display = cboe_edgxequities_summarydepth_csdp_v1_0_7.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_summarydepth_csdp_v1_0_7.fields.reserved_1, range, range:raw(), display)
@@ -706,6 +763,9 @@ cboe_edgxequities_summarydepth_csdp_v1_0_7.reserved_8 = {}
 -- Size: Reserved 8
 cboe_edgxequities_summarydepth_csdp_v1_0_7.reserved_8.size = 8
 
+-- Parse: Reserved 8
+cboe_edgxequities_summarydepth_csdp_v1_0_7.reserved_8.parse = TvbRange.bytes
+
 -- Display: Reserved 8
 cboe_edgxequities_summarydepth_csdp_v1_0_7.reserved_8.display = function(value)
   return "Reserved 8: "..value
@@ -715,7 +775,7 @@ end
 cboe_edgxequities_summarydepth_csdp_v1_0_7.reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_summarydepth_csdp_v1_0_7.reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = cboe_edgxequities_summarydepth_csdp_v1_0_7.reserved_8.parse(range):tohex(false, " ")
   local display = cboe_edgxequities_summarydepth_csdp_v1_0_7.reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_summarydepth_csdp_v1_0_7.fields.reserved_8, range, range:raw(), display)
@@ -728,6 +788,9 @@ cboe_edgxequities_summarydepth_csdp_v1_0_7.retail_price_improvement = {}
 
 -- Size: Retail Price Improvement
 cboe_edgxequities_summarydepth_csdp_v1_0_7.retail_price_improvement.size = 1
+
+-- Parse: Retail Price Improvement
+cboe_edgxequities_summarydepth_csdp_v1_0_7.retail_price_improvement.parse = TvbRange.string
 
 -- Display: Retail Price Improvement
 cboe_edgxequities_summarydepth_csdp_v1_0_7.retail_price_improvement.labels = {
@@ -745,7 +808,7 @@ end
 cboe_edgxequities_summarydepth_csdp_v1_0_7.retail_price_improvement.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_summarydepth_csdp_v1_0_7.retail_price_improvement.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxequities_summarydepth_csdp_v1_0_7.retail_price_improvement.parse(range)
   local display = cboe_edgxequities_summarydepth_csdp_v1_0_7.retail_price_improvement.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_summarydepth_csdp_v1_0_7.fields.retail_price_improvement, range, value, display)
@@ -759,6 +822,9 @@ cboe_edgxequities_summarydepth_csdp_v1_0_7.sequence = {}
 -- Size: Sequence
 cboe_edgxequities_summarydepth_csdp_v1_0_7.sequence.size = 4
 
+-- Parse: Sequence
+cboe_edgxequities_summarydepth_csdp_v1_0_7.sequence.parse = TvbRange.le_uint
+
 -- Display: Sequence
 cboe_edgxequities_summarydepth_csdp_v1_0_7.sequence.display = function(value)
   return "Sequence: "..value
@@ -768,7 +834,7 @@ end
 cboe_edgxequities_summarydepth_csdp_v1_0_7.sequence.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_summarydepth_csdp_v1_0_7.sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_edgxequities_summarydepth_csdp_v1_0_7.sequence.parse(range)
   local display = cboe_edgxequities_summarydepth_csdp_v1_0_7.sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_summarydepth_csdp_v1_0_7.fields.sequence, range, value, display)
@@ -781,6 +847,9 @@ cboe_edgxequities_summarydepth_csdp_v1_0_7.session_indicator = {}
 
 -- Size: Session Indicator
 cboe_edgxequities_summarydepth_csdp_v1_0_7.session_indicator.size = 1
+
+-- Parse: Session Indicator
+cboe_edgxequities_summarydepth_csdp_v1_0_7.session_indicator.parse = TvbRange.string
 
 -- Display: Session Indicator
 cboe_edgxequities_summarydepth_csdp_v1_0_7.session_indicator.labels = {
@@ -796,7 +865,7 @@ end
 cboe_edgxequities_summarydepth_csdp_v1_0_7.session_indicator.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_summarydepth_csdp_v1_0_7.session_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxequities_summarydepth_csdp_v1_0_7.session_indicator.parse(range)
   local display = cboe_edgxequities_summarydepth_csdp_v1_0_7.session_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_summarydepth_csdp_v1_0_7.fields.session_indicator, range, value, display)
@@ -809,6 +878,9 @@ cboe_edgxequities_summarydepth_csdp_v1_0_7.side = {}
 
 -- Size: Side
 cboe_edgxequities_summarydepth_csdp_v1_0_7.side.size = 1
+
+-- Parse: Side
+cboe_edgxequities_summarydepth_csdp_v1_0_7.side.parse = TvbRange.string
 
 -- Display: Side
 cboe_edgxequities_summarydepth_csdp_v1_0_7.side.labels = {
@@ -824,7 +896,7 @@ end
 cboe_edgxequities_summarydepth_csdp_v1_0_7.side.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_summarydepth_csdp_v1_0_7.side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxequities_summarydepth_csdp_v1_0_7.side.parse(range)
   local display = cboe_edgxequities_summarydepth_csdp_v1_0_7.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_summarydepth_csdp_v1_0_7.fields.side, range, value, display)
@@ -838,6 +910,9 @@ cboe_edgxequities_summarydepth_csdp_v1_0_7.spare_reserved_1 = {}
 -- Size: Spare Reserved 1
 cboe_edgxequities_summarydepth_csdp_v1_0_7.spare_reserved_1.size = 1
 
+-- Parse: Spare Reserved 1
+cboe_edgxequities_summarydepth_csdp_v1_0_7.spare_reserved_1.parse = TvbRange.bytes
+
 -- Display: Spare Reserved 1
 cboe_edgxequities_summarydepth_csdp_v1_0_7.spare_reserved_1.display = function(value)
   return "Spare Reserved 1: "..value
@@ -847,7 +922,7 @@ end
 cboe_edgxequities_summarydepth_csdp_v1_0_7.spare_reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_summarydepth_csdp_v1_0_7.spare_reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = cboe_edgxequities_summarydepth_csdp_v1_0_7.spare_reserved_1.parse(range):tohex(false, " ")
   local display = cboe_edgxequities_summarydepth_csdp_v1_0_7.spare_reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_summarydepth_csdp_v1_0_7.fields.spare_reserved_1, range, range:raw(), display)
@@ -883,6 +958,9 @@ cboe_edgxequities_summarydepth_csdp_v1_0_7.timestamp = {}
 
 -- Size: Timestamp
 cboe_edgxequities_summarydepth_csdp_v1_0_7.timestamp.size = 8
+
+-- Parse: Timestamp
+cboe_edgxequities_summarydepth_csdp_v1_0_7.timestamp.parse = TvbRange.le_uint64
 
 -- Display: Timestamp
 cboe_edgxequities_summarydepth_csdp_v1_0_7.timestamp.display = function(value, buffer, offset, packet, parent)
@@ -924,7 +1002,7 @@ end
 cboe_edgxequities_summarydepth_csdp_v1_0_7.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_summarydepth_csdp_v1_0_7.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_edgxequities_summarydepth_csdp_v1_0_7.timestamp.parse(range)
   local display = cboe_edgxequities_summarydepth_csdp_v1_0_7.timestamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_summarydepth_csdp_v1_0_7.fields.timestamp, range, value, display)
@@ -937,6 +1015,9 @@ cboe_edgxequities_summarydepth_csdp_v1_0_7.transaction_time = {}
 
 -- Size: Transaction Time
 cboe_edgxequities_summarydepth_csdp_v1_0_7.transaction_time.size = 8
+
+-- Parse: Transaction Time
+cboe_edgxequities_summarydepth_csdp_v1_0_7.transaction_time.parse = TvbRange.le_uint64
 
 -- Display: Transaction Time
 cboe_edgxequities_summarydepth_csdp_v1_0_7.transaction_time.display = function(value, buffer, offset, packet, parent)
@@ -978,7 +1059,7 @@ end
 cboe_edgxequities_summarydepth_csdp_v1_0_7.transaction_time.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_summarydepth_csdp_v1_0_7.transaction_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_edgxequities_summarydepth_csdp_v1_0_7.transaction_time.parse(range)
   local display = cboe_edgxequities_summarydepth_csdp_v1_0_7.transaction_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_summarydepth_csdp_v1_0_7.fields.transaction_time, range, value, display)
@@ -992,6 +1073,9 @@ cboe_edgxequities_summarydepth_csdp_v1_0_7.unit = {}
 -- Size: Unit
 cboe_edgxequities_summarydepth_csdp_v1_0_7.unit.size = 1
 
+-- Parse: Unit
+cboe_edgxequities_summarydepth_csdp_v1_0_7.unit.parse = TvbRange.uint
+
 -- Display: Unit
 cboe_edgxequities_summarydepth_csdp_v1_0_7.unit.display = function(value)
   return "Unit: "..value
@@ -1001,7 +1085,7 @@ end
 cboe_edgxequities_summarydepth_csdp_v1_0_7.unit.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_summarydepth_csdp_v1_0_7.unit.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_edgxequities_summarydepth_csdp_v1_0_7.unit.parse(range)
   local display = cboe_edgxequities_summarydepth_csdp_v1_0_7.unit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_summarydepth_csdp_v1_0_7.fields.unit, range, value, display)
@@ -1080,6 +1164,9 @@ cboe_edgxequities_summarydepth_csdp_v1_0_7.trade_break_flags = {}
 -- Size: Trade Break Flags
 cboe_edgxequities_summarydepth_csdp_v1_0_7.trade_break_flags.size = 1
 
+-- Parse: Trade Break Flags
+cboe_edgxequities_summarydepth_csdp_v1_0_7.trade_break_flags.parse = TvbRange.le_uint
+
 -- Display: Trade Break Flags
 cboe_edgxequities_summarydepth_csdp_v1_0_7.trade_break_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -1099,7 +1186,7 @@ end
 cboe_edgxequities_summarydepth_csdp_v1_0_7.trade_break_flags.dissect = function(buffer, offset, packet, parent)
   local size = cboe_edgxequities_summarydepth_csdp_v1_0_7.trade_break_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_edgxequities_summarydepth_csdp_v1_0_7.trade_break_flags.parse(range)
   local display = cboe_edgxequities_summarydepth_csdp_v1_0_7.trade_break_flags.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_edgxequities_summarydepth_csdp_v1_0_7.fields.trade_break_flags, range, display)
 
@@ -1188,6 +1275,9 @@ cboe_edgxequities_summarydepth_csdp_v1_0_7.trade_flags = {}
 -- Size: Trade Flags
 cboe_edgxequities_summarydepth_csdp_v1_0_7.trade_flags.size = 1
 
+-- Parse: Trade Flags
+cboe_edgxequities_summarydepth_csdp_v1_0_7.trade_flags.parse = TvbRange.le_uint
+
 -- Display: Trade Flags
 cboe_edgxequities_summarydepth_csdp_v1_0_7.trade_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -1217,7 +1307,7 @@ end
 cboe_edgxequities_summarydepth_csdp_v1_0_7.trade_flags.dissect = function(buffer, offset, packet, parent)
   local size = cboe_edgxequities_summarydepth_csdp_v1_0_7.trade_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_edgxequities_summarydepth_csdp_v1_0_7.trade_flags.parse(range)
   local display = cboe_edgxequities_summarydepth_csdp_v1_0_7.trade_flags.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_edgxequities_summarydepth_csdp_v1_0_7.fields.trade_flags, range, display)
 
@@ -1548,6 +1638,9 @@ cboe_edgxequities_summarydepth_csdp_v1_0_7.adap_flags = {}
 -- Size: Adap Flags
 cboe_edgxequities_summarydepth_csdp_v1_0_7.adap_flags.size = 1
 
+-- Parse: Adap Flags
+cboe_edgxequities_summarydepth_csdp_v1_0_7.adap_flags.parse = TvbRange.le_uint
+
 -- Display: Adap Flags
 cboe_edgxequities_summarydepth_csdp_v1_0_7.adap_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -1588,7 +1681,7 @@ end
 cboe_edgxequities_summarydepth_csdp_v1_0_7.adap_flags.dissect = function(buffer, offset, packet, parent)
   local size = cboe_edgxequities_summarydepth_csdp_v1_0_7.adap_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_edgxequities_summarydepth_csdp_v1_0_7.adap_flags.parse(range)
   local display = cboe_edgxequities_summarydepth_csdp_v1_0_7.adap_flags.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_edgxequities_summarydepth_csdp_v1_0_7.fields.adap_flags, range, display)
 

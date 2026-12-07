@@ -138,6 +138,9 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.filler = {}
 -- Size: Filler
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.filler.size = 1
 
+-- Parse: Filler
+lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.filler.parse = TvbRange.string
+
 -- Display: Filler
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.filler.display = function(value)
   return "Filler: "..value
@@ -147,7 +150,7 @@ end
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.filler.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.filler.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.filler.parse(range)
   local display = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.filler.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.fields.filler, range, value, display)
@@ -194,6 +197,9 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.last_seq_num = {}
 -- Size: Last Seq Num
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.last_seq_num.size = 4
 
+-- Parse: Last Seq Num
+lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.last_seq_num.parse = TvbRange.le_uint
+
 -- Display: Last Seq Num
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.last_seq_num.display = function(value)
   return "Last Seq Num: "..value
@@ -203,7 +209,7 @@ end
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.last_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.last_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.last_seq_num.parse(range)
   local display = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.last_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.fields.last_seq_num, range, value, display)
@@ -250,6 +256,9 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.msg_count = {}
 -- Size: Msg Count
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.msg_count.size = 1
 
+-- Parse: Msg Count
+lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.msg_count.parse = TvbRange.uint
+
 -- Display: Msg Count
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.msg_count.display = function(value)
   return "Msg Count: "..value
@@ -259,7 +268,7 @@ end
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.msg_count.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.msg_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.msg_count.parse(range)
   local display = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.msg_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.fields.msg_count, range, value, display)
@@ -273,6 +282,9 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.msg_size = {}
 -- Size: Msg Size
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.msg_size.size = 2
 
+-- Parse: Msg Size
+lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.msg_size.parse = TvbRange.le_uint
+
 -- Display: Msg Size
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.msg_size.display = function(value)
   return "Msg Size: "..value
@@ -282,7 +294,7 @@ end
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.msg_size.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.msg_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.msg_size.parse(range)
   local display = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.msg_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.fields.msg_size, range, value, display)
@@ -295,6 +307,9 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.msg_type = {}
 
 -- Size: Msg Type
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.msg_type.size = 2
+
+-- Parse: Msg Type
+lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.msg_type.parse = TvbRange.le_uint
 
 -- Display: Msg Type
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.msg_type.labels = {
@@ -311,7 +326,7 @@ end
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.msg_type.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.msg_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.msg_type.parse(range)
   local display = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.fields.msg_type, range, value, display)
@@ -325,6 +340,9 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.new_seq_no = {}
 -- Size: New Seq No
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.new_seq_no.size = 4
 
+-- Parse: New Seq No
+lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.new_seq_no.parse = TvbRange.le_uint
+
 -- Display: New Seq No
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.new_seq_no.display = function(value)
   return "New Seq No: "..value
@@ -334,7 +352,7 @@ end
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.new_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.new_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.new_seq_no.parse(range)
   local display = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.new_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.fields.new_seq_no, range, value, display)
@@ -348,6 +366,9 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.pkt_size = {}
 -- Size: Pkt Size
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.pkt_size.size = 2
 
+-- Parse: Pkt Size
+lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.pkt_size.parse = TvbRange.le_uint
+
 -- Display: Pkt Size
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.pkt_size.display = function(value)
   return "Pkt Size: "..value
@@ -357,7 +378,7 @@ end
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.pkt_size.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.pkt_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.pkt_size.parse(range)
   local display = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.pkt_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.fields.pkt_size, range, value, display)
@@ -394,6 +415,9 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.record_count = {}
 -- Size: Record Count
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.record_count.size = 2
 
+-- Parse: Record Count
+lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.record_count.parse = TvbRange.le_uint
+
 -- Display: Record Count
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.record_count.display = function(value)
   return "Record Count: "..value
@@ -403,7 +427,7 @@ end
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.record_count.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.record_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.record_count.parse(range)
   local display = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.record_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.fields.record_count, range, value, display)
@@ -417,6 +441,9 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.remaining_records = {}
 -- Size: Remaining Records
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.remaining_records.size = 2
 
+-- Parse: Remaining Records
+lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.remaining_records.parse = TvbRange.le_uint
+
 -- Display: Remaining Records
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.remaining_records.display = function(value)
   return "Remaining Records: "..value
@@ -426,7 +453,7 @@ end
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.remaining_records.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.remaining_records.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.remaining_records.parse(range)
   local display = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.remaining_records.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.fields.remaining_records, range, value, display)
@@ -440,6 +467,9 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.report_date = {}
 -- Size: Report Date
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.report_date.size = 4
 
+-- Parse: Report Date
+lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.report_date.parse = TvbRange.le_uint
+
 -- Display: Report Date
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.report_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -452,7 +482,7 @@ end
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.report_date.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.report_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.report_date.parse(range)
   local display = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.report_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.fields.report_date, range, value, display)
@@ -496,11 +526,14 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.send_time = {}
 -- Size: Send Time
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.send_time.size = 8
 
+-- Parse: Send Time
+lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.send_time.parse = TvbRange.le_uint64
+
 -- Dissect: Send Time
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.send_time.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.send_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.send_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.fields.send_time
@@ -519,6 +552,9 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.seq_num = {}
 -- Size: Seq Num
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.seq_num.size = 4
 
+-- Parse: Seq Num
+lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.seq_num.parse = TvbRange.le_uint
+
 -- Display: Seq Num
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.seq_num.display = function(value)
   return "Seq Num: "..value
@@ -528,7 +564,7 @@ end
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.seq_num.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.seq_num.parse(range)
   local display = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.fields.seq_num, range, value, display)
@@ -542,6 +578,9 @@ lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.stock_quantity = {}
 -- Size: Stock Quantity
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.stock_quantity.size = 4
 
+-- Parse: Stock Quantity
+lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.stock_quantity.parse = TvbRange.le_int
+
 -- Display: Stock Quantity
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.stock_quantity.display = function(value)
   return "Stock Quantity: "..value
@@ -551,7 +590,7 @@ end
 lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.stock_quantity.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.stock_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.stock_quantity.parse(range)
   local display = lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.stock_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_warehousestocksnapshot_lmesource_v4_18.fields.stock_quantity, range, value, display)

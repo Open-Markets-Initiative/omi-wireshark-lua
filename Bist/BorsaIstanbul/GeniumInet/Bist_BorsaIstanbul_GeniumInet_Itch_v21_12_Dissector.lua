@@ -260,6 +260,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.available_ask_quantity_at_equilibrium_
 -- Size: Available Ask Quantity At Equilibrium Price
 bist_borsaistanbul_geniuminet_itch_v21_12.available_ask_quantity_at_equilibrium_price.size = 8
 
+-- Parse: Available Ask Quantity At Equilibrium Price
+bist_borsaistanbul_geniuminet_itch_v21_12.available_ask_quantity_at_equilibrium_price.parse = TvbRange.uint64
+
 -- Display: Available Ask Quantity At Equilibrium Price
 bist_borsaistanbul_geniuminet_itch_v21_12.available_ask_quantity_at_equilibrium_price.display = function(value)
   return "Available Ask Quantity At Equilibrium Price: "..value
@@ -269,7 +272,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.available_ask_quantity_at_equilibrium_price.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.available_ask_quantity_at_equilibrium_price.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.available_ask_quantity_at_equilibrium_price.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.available_ask_quantity_at_equilibrium_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.available_ask_quantity_at_equilibrium_price, range, value, display)
@@ -283,6 +286,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.available_bid_quantity_at_equilibrium_
 -- Size: Available Bid Quantity At Equilibrium Price
 bist_borsaistanbul_geniuminet_itch_v21_12.available_bid_quantity_at_equilibrium_price.size = 8
 
+-- Parse: Available Bid Quantity At Equilibrium Price
+bist_borsaistanbul_geniuminet_itch_v21_12.available_bid_quantity_at_equilibrium_price.parse = TvbRange.uint64
+
 -- Display: Available Bid Quantity At Equilibrium Price
 bist_borsaistanbul_geniuminet_itch_v21_12.available_bid_quantity_at_equilibrium_price.display = function(value)
   return "Available Bid Quantity At Equilibrium Price: "..value
@@ -292,7 +298,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.available_bid_quantity_at_equilibrium_price.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.available_bid_quantity_at_equilibrium_price.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.available_bid_quantity_at_equilibrium_price.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.available_bid_quantity_at_equilibrium_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.available_bid_quantity_at_equilibrium_price, range, value, display)
@@ -305,6 +311,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.best_ask_price = {}
 
 -- Size: Best Ask Price
 bist_borsaistanbul_geniuminet_itch_v21_12.best_ask_price.size = 4
+
+-- Parse: Best Ask Price
+bist_borsaistanbul_geniuminet_itch_v21_12.best_ask_price.parse = TvbRange.int
 
 -- Display: Best Ask Price
 bist_borsaistanbul_geniuminet_itch_v21_12.best_ask_price.display = function(value)
@@ -320,7 +329,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.best_ask_price.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.best_ask_price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.best_ask_price.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.best_ask_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.best_ask_price, range, value, display)
@@ -334,6 +343,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.best_ask_quantity = {}
 -- Size: Best Ask Quantity
 bist_borsaistanbul_geniuminet_itch_v21_12.best_ask_quantity.size = 8
 
+-- Parse: Best Ask Quantity
+bist_borsaistanbul_geniuminet_itch_v21_12.best_ask_quantity.parse = TvbRange.uint64
+
 -- Display: Best Ask Quantity
 bist_borsaistanbul_geniuminet_itch_v21_12.best_ask_quantity.display = function(value)
   return "Best Ask Quantity: "..value
@@ -343,7 +355,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.best_ask_quantity.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.best_ask_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.best_ask_quantity.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.best_ask_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.best_ask_quantity, range, value, display)
@@ -356,6 +368,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.best_bid_price = {}
 
 -- Size: Best Bid Price
 bist_borsaistanbul_geniuminet_itch_v21_12.best_bid_price.size = 4
+
+-- Parse: Best Bid Price
+bist_borsaistanbul_geniuminet_itch_v21_12.best_bid_price.parse = TvbRange.int
 
 -- Display: Best Bid Price
 bist_borsaistanbul_geniuminet_itch_v21_12.best_bid_price.display = function(value)
@@ -371,7 +386,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.best_bid_price.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.best_bid_price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.best_bid_price.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.best_bid_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.best_bid_price, range, value, display)
@@ -385,6 +400,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.best_bid_quantity = {}
 -- Size: Best Bid Quantity
 bist_borsaistanbul_geniuminet_itch_v21_12.best_bid_quantity.size = 8
 
+-- Parse: Best Bid Quantity
+bist_borsaistanbul_geniuminet_itch_v21_12.best_bid_quantity.parse = TvbRange.uint64
+
 -- Display: Best Bid Quantity
 bist_borsaistanbul_geniuminet_itch_v21_12.best_bid_quantity.display = function(value)
   return "Best Bid Quantity: "..value
@@ -394,7 +412,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.best_bid_quantity.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.best_bid_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.best_bid_quantity.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.best_bid_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.best_bid_quantity, range, value, display)
@@ -408,6 +426,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.block_lot_size = {}
 -- Size: Block Lot Size
 bist_borsaistanbul_geniuminet_itch_v21_12.block_lot_size.size = 4
 
+-- Parse: Block Lot Size
+bist_borsaistanbul_geniuminet_itch_v21_12.block_lot_size.parse = TvbRange.uint
+
 -- Display: Block Lot Size
 bist_borsaistanbul_geniuminet_itch_v21_12.block_lot_size.display = function(value)
   return "Block Lot Size: "..value
@@ -417,7 +438,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.block_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.block_lot_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.block_lot_size.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.block_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.block_lot_size, range, value, display)
@@ -431,6 +452,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.combination_order_book_id = {}
 -- Size: Combination Order Book Id
 bist_borsaistanbul_geniuminet_itch_v21_12.combination_order_book_id.size = 4
 
+-- Parse: Combination Order Book Id
+bist_borsaistanbul_geniuminet_itch_v21_12.combination_order_book_id.parse = TvbRange.uint
+
 -- Display: Combination Order Book Id
 bist_borsaistanbul_geniuminet_itch_v21_12.combination_order_book_id.display = function(value)
   return "Combination Order Book Id: "..value
@@ -440,7 +464,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.combination_order_book_id.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.combination_order_book_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.combination_order_book_id.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.combination_order_book_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.combination_order_book_id, range, value, display)
@@ -454,6 +478,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.combo_group_id = {}
 -- Size: Combo Group Id
 bist_borsaistanbul_geniuminet_itch_v21_12.combo_group_id.size = 4
 
+-- Parse: Combo Group Id
+bist_borsaistanbul_geniuminet_itch_v21_12.combo_group_id.parse = TvbRange.uint
+
 -- Display: Combo Group Id
 bist_borsaistanbul_geniuminet_itch_v21_12.combo_group_id.display = function(value)
   return "Combo Group Id: "..value
@@ -463,7 +490,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.combo_group_id.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.combo_group_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.combo_group_id.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.combo_group_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.combo_group_id, range, value, display)
@@ -476,6 +503,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_nominal_value = {}
 
 -- Size: Decimals In Nominal Value
 bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_nominal_value.size = 2
+
+-- Parse: Decimals In Nominal Value
+bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_nominal_value.parse = TvbRange.uint
 
 -- Display: Decimals In Nominal Value
 bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_nominal_value.labels = {
@@ -499,7 +529,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_nominal_value.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_nominal_value.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_nominal_value.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_nominal_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.decimals_in_nominal_value, range, value, display)
@@ -513,6 +543,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_price = {}
 -- Size: Decimals In Price
 bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_price.size = 2
 
+-- Parse: Decimals In Price
+bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_price.parse = TvbRange.uint
+
 -- Display: Decimals In Price
 bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_price.display = function(value)
   return "Decimals In Price: "..value
@@ -522,7 +555,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_price.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_price.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.decimals_in_price, range, value, display)
@@ -535,6 +568,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_strike_price = {}
 
 -- Size: Decimals In Strike Price
 bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_strike_price.size = 2
+
+-- Parse: Decimals In Strike Price
+bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_strike_price.parse = TvbRange.uint
 
 -- Display: Decimals In Strike Price
 bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_strike_price.labels = {
@@ -558,7 +594,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_strike_price.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_strike_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_strike_price.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.decimals_in_strike_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.decimals_in_strike_price, range, value, display)
@@ -571,6 +607,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.equilibrium_price = {}
 
 -- Size: Equilibrium Price
 bist_borsaistanbul_geniuminet_itch_v21_12.equilibrium_price.size = 4
+
+-- Parse: Equilibrium Price
+bist_borsaistanbul_geniuminet_itch_v21_12.equilibrium_price.parse = TvbRange.int
 
 -- Display: Equilibrium Price
 bist_borsaistanbul_geniuminet_itch_v21_12.equilibrium_price.display = function(value)
@@ -586,7 +625,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.equilibrium_price.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.equilibrium_price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.equilibrium_price.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.equilibrium_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.equilibrium_price, range, value, display)
@@ -599,6 +638,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.event_code = {}
 
 -- Size: Event Code
 bist_borsaistanbul_geniuminet_itch_v21_12.event_code.size = 1
+
+-- Parse: Event Code
+bist_borsaistanbul_geniuminet_itch_v21_12.event_code.parse = TvbRange.string
 
 -- Display: Event Code
 bist_borsaistanbul_geniuminet_itch_v21_12.event_code.labels = {
@@ -614,7 +656,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.event_code.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.event_code.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.event_code.parse(range, ENC_ISO_8859_1)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.event_code, range, value, display)
@@ -628,6 +670,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.executed_quantity = {}
 -- Size: Executed Quantity
 bist_borsaistanbul_geniuminet_itch_v21_12.executed_quantity.size = 8
 
+-- Parse: Executed Quantity
+bist_borsaistanbul_geniuminet_itch_v21_12.executed_quantity.parse = TvbRange.uint64
+
 -- Display: Executed Quantity
 bist_borsaistanbul_geniuminet_itch_v21_12.executed_quantity.display = function(value)
   return "Executed Quantity: "..value
@@ -637,7 +682,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.executed_quantity.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.executed_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.executed_quantity.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.executed_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.executed_quantity, range, value, display)
@@ -651,6 +696,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.expiration_date = {}
 -- Size: Expiration Date
 bist_borsaistanbul_geniuminet_itch_v21_12.expiration_date.size = 4
 
+-- Parse: Expiration Date
+bist_borsaistanbul_geniuminet_itch_v21_12.expiration_date.parse = TvbRange.uint
+
 -- Display: Expiration Date
 bist_borsaistanbul_geniuminet_itch_v21_12.expiration_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -663,7 +711,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.expiration_date.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.expiration_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.expiration_date.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.expiration_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.expiration_date, range, value, display)
@@ -676,6 +724,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.financial_product = {}
 
 -- Size: Financial Product
 bist_borsaistanbul_geniuminet_itch_v21_12.financial_product.size = 1
+
+-- Parse: Financial Product
+bist_borsaistanbul_geniuminet_itch_v21_12.financial_product.parse = TvbRange.uint
 
 -- Display: Financial Product
 bist_borsaistanbul_geniuminet_itch_v21_12.financial_product.labels = {
@@ -705,7 +756,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.financial_product.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.financial_product.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.financial_product.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.financial_product.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.financial_product, range, value, display)
@@ -742,6 +793,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.leg_order_book_id = {}
 -- Size: Leg Order Book Id
 bist_borsaistanbul_geniuminet_itch_v21_12.leg_order_book_id.size = 4
 
+-- Parse: Leg Order Book Id
+bist_borsaistanbul_geniuminet_itch_v21_12.leg_order_book_id.parse = TvbRange.uint
+
 -- Display: Leg Order Book Id
 bist_borsaistanbul_geniuminet_itch_v21_12.leg_order_book_id.display = function(value)
   return "Leg Order Book Id: "..value
@@ -751,7 +805,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.leg_order_book_id.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.leg_order_book_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.leg_order_book_id.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.leg_order_book_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.leg_order_book_id, range, value, display)
@@ -765,6 +819,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.leg_ratio = {}
 -- Size: Leg Ratio
 bist_borsaistanbul_geniuminet_itch_v21_12.leg_ratio.size = 4
 
+-- Parse: Leg Ratio
+bist_borsaistanbul_geniuminet_itch_v21_12.leg_ratio.parse = TvbRange.uint
+
 -- Display: Leg Ratio
 bist_borsaistanbul_geniuminet_itch_v21_12.leg_ratio.display = function(value)
   return "Leg Ratio: "..value
@@ -774,7 +831,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.leg_ratio.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.leg_ratio.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.leg_ratio.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.leg_ratio.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.leg_ratio, range, value, display)
@@ -787,6 +844,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.leg_side = {}
 
 -- Size: Leg Side
 bist_borsaistanbul_geniuminet_itch_v21_12.leg_side.size = 1
+
+-- Parse: Leg Side
+bist_borsaistanbul_geniuminet_itch_v21_12.leg_side.parse = TvbRange.string
 
 -- Display: Leg Side
 bist_borsaistanbul_geniuminet_itch_v21_12.leg_side.labels = {
@@ -802,7 +862,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.leg_side.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.leg_side.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.leg_side.parse(range, ENC_ISO_8859_1)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.leg_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.leg_side, range, value, display)
@@ -839,6 +899,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.lot_type = {}
 -- Size: Lot Type
 bist_borsaistanbul_geniuminet_itch_v21_12.lot_type.size = 1
 
+-- Parse: Lot Type
+bist_borsaistanbul_geniuminet_itch_v21_12.lot_type.parse = TvbRange.uint
+
 -- Display: Lot Type
 bist_borsaistanbul_geniuminet_itch_v21_12.lot_type.labels = {
   [2] = "Lot Type: Round Lot (2)",
@@ -852,7 +915,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.lot_type.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.lot_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.lot_type.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.lot_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.lot_type, range, value, display)
@@ -866,6 +929,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.match_id = {}
 -- Size: Match Id
 bist_borsaistanbul_geniuminet_itch_v21_12.match_id.size = 8
 
+-- Parse: Match Id
+bist_borsaistanbul_geniuminet_itch_v21_12.match_id.parse = TvbRange.uint64
+
 -- Display: Match Id
 bist_borsaistanbul_geniuminet_itch_v21_12.match_id.display = function(value)
   return "Match Id: "..value
@@ -875,7 +941,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.match_id.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.match_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.match_id.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.match_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.match_id, range, value, display)
@@ -889,6 +955,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.message_count = {}
 -- Size: Message Count
 bist_borsaistanbul_geniuminet_itch_v21_12.message_count.size = 2
 
+-- Parse: Message Count
+bist_borsaistanbul_geniuminet_itch_v21_12.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 bist_borsaistanbul_geniuminet_itch_v21_12.message_count.display = function(value)
   return "Message Count: "..value
@@ -898,7 +967,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.message_count.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.message_count.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.message_count, range, value, display)
@@ -912,6 +981,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.message_length = {}
 -- Size: Message Length
 bist_borsaistanbul_geniuminet_itch_v21_12.message_length.size = 2
 
+-- Parse: Message Length
+bist_borsaistanbul_geniuminet_itch_v21_12.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 bist_borsaistanbul_geniuminet_itch_v21_12.message_length.display = function(value)
   return "Message Length: "..value
@@ -921,7 +993,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.message_length.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.message_length.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.message_length, range, value, display)
@@ -934,6 +1006,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.message_type = {}
 
 -- Size: Message Type
 bist_borsaistanbul_geniuminet_itch_v21_12.message_type.size = 1
+
+-- Parse: Message Type
+bist_borsaistanbul_geniuminet_itch_v21_12.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 bist_borsaistanbul_geniuminet_itch_v21_12.message_type.labels = {
@@ -963,7 +1038,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.message_type.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.message_type.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.message_type, range, value, display)
@@ -977,6 +1052,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.nanoseconds = {}
 -- Size: Nanoseconds
 bist_borsaistanbul_geniuminet_itch_v21_12.nanoseconds.size = 4
 
+-- Parse: Nanoseconds
+bist_borsaistanbul_geniuminet_itch_v21_12.nanoseconds.parse = TvbRange.uint
+
 -- Display: Nanoseconds
 bist_borsaistanbul_geniuminet_itch_v21_12.nanoseconds.display = function(value)
   return "Nanoseconds: "..value
@@ -986,7 +1064,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.nanoseconds.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.nanoseconds, range, value, display)
@@ -1000,6 +1078,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.new_order_book_position = {}
 -- Size: New Order Book Position
 bist_borsaistanbul_geniuminet_itch_v21_12.new_order_book_position.size = 4
 
+-- Parse: New Order Book Position
+bist_borsaistanbul_geniuminet_itch_v21_12.new_order_book_position.parse = TvbRange.uint
+
 -- Display: New Order Book Position
 bist_borsaistanbul_geniuminet_itch_v21_12.new_order_book_position.display = function(value)
   return "New Order Book Position: "..value
@@ -1009,7 +1090,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.new_order_book_position.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.new_order_book_position.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.new_order_book_position.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.new_order_book_position.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.new_order_book_position, range, value, display)
@@ -1023,6 +1104,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.nominal_value = {}
 -- Size: Nominal Value
 bist_borsaistanbul_geniuminet_itch_v21_12.nominal_value.size = 8
 
+-- Parse: Nominal Value
+bist_borsaistanbul_geniuminet_itch_v21_12.nominal_value.parse = TvbRange.uint64
+
 -- Display: Nominal Value
 bist_borsaistanbul_geniuminet_itch_v21_12.nominal_value.display = function(value)
   return "Nominal Value: "..value
@@ -1032,7 +1116,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.nominal_value.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.nominal_value.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.nominal_value.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.nominal_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.nominal_value, range, value, display)
@@ -1046,6 +1130,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.number_of_legs = {}
 -- Size: Number Of Legs
 bist_borsaistanbul_geniuminet_itch_v21_12.number_of_legs.size = 1
 
+-- Parse: Number Of Legs
+bist_borsaistanbul_geniuminet_itch_v21_12.number_of_legs.parse = TvbRange.uint
+
 -- Display: Number Of Legs
 bist_borsaistanbul_geniuminet_itch_v21_12.number_of_legs.display = function(value)
   return "Number Of Legs: "..value
@@ -1055,7 +1142,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.number_of_legs.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.number_of_legs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.number_of_legs.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.number_of_legs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.number_of_legs, range, value, display)
@@ -1068,6 +1155,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.occurred_at_cross = {}
 
 -- Size: Occurred At Cross
 bist_borsaistanbul_geniuminet_itch_v21_12.occurred_at_cross.size = 1
+
+-- Parse: Occurred At Cross
+bist_borsaistanbul_geniuminet_itch_v21_12.occurred_at_cross.parse = TvbRange.string
 
 -- Display: Occurred At Cross
 bist_borsaistanbul_geniuminet_itch_v21_12.occurred_at_cross.labels = {
@@ -1083,7 +1173,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.occurred_at_cross.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.occurred_at_cross.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.occurred_at_cross.parse(range, ENC_ISO_8859_1)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.occurred_at_cross.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.occurred_at_cross, range, value, display)
@@ -1097,6 +1187,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.odd_lot_size = {}
 -- Size: Odd Lot Size
 bist_borsaistanbul_geniuminet_itch_v21_12.odd_lot_size.size = 4
 
+-- Parse: Odd Lot Size
+bist_borsaistanbul_geniuminet_itch_v21_12.odd_lot_size.parse = TvbRange.uint
+
 -- Display: Odd Lot Size
 bist_borsaistanbul_geniuminet_itch_v21_12.odd_lot_size.display = function(value)
   return "Odd Lot Size: "..value
@@ -1106,7 +1199,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.odd_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.odd_lot_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.odd_lot_size.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.odd_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.odd_lot_size, range, value, display)
@@ -1120,11 +1213,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.order_book_id = {}
 -- Size: Order Book Id
 bist_borsaistanbul_geniuminet_itch_v21_12.order_book_id.size = 4
 
+-- Parse: Order Book Id
+bist_borsaistanbul_geniuminet_itch_v21_12.order_book_id.parse = TvbRange.uint
+
 -- Lookup: Order Book Id
 bist_borsaistanbul_geniuminet_itch_v21_12.order_book_id.lookup = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.order_book_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.order_book_id.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.order_book_id.display(value, buffer, offset, packet, parent)
 
   if not show.records then
@@ -1166,7 +1262,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.order_book_id.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.order_book_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.order_book_id.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.order_book_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.order_book_id, range, value, display)
@@ -1180,6 +1276,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.order_id = {}
 -- Size: Order Id
 bist_borsaistanbul_geniuminet_itch_v21_12.order_id.size = 8
 
+-- Parse: Order Id
+bist_borsaistanbul_geniuminet_itch_v21_12.order_id.parse = TvbRange.uint64
+
 -- Display: Order Id
 bist_borsaistanbul_geniuminet_itch_v21_12.order_id.display = function(value)
   return "Order Id: "..value
@@ -1189,7 +1288,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.order_id.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.order_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.order_id.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.order_id, range, value, display)
@@ -1226,6 +1325,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.price = {}
 -- Size: Price
 bist_borsaistanbul_geniuminet_itch_v21_12.price.size = 4
 
+-- Parse: Price
+bist_borsaistanbul_geniuminet_itch_v21_12.price.parse = TvbRange.int
+
 -- Display: Price
 bist_borsaistanbul_geniuminet_itch_v21_12.price.display = function(value)
   -- Check if field has value
@@ -1240,7 +1342,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.price.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.price.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.price, range, value, display)
@@ -1253,6 +1355,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.price_from = {}
 
 -- Size: Price From
 bist_borsaistanbul_geniuminet_itch_v21_12.price_from.size = 4
+
+-- Parse: Price From
+bist_borsaistanbul_geniuminet_itch_v21_12.price_from.parse = TvbRange.int
 
 -- Display: Price From
 bist_borsaistanbul_geniuminet_itch_v21_12.price_from.display = function(value)
@@ -1268,7 +1373,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.price_from.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.price_from.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.price_from.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.price_from.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.price_from, range, value, display)
@@ -1281,6 +1386,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.price_to = {}
 
 -- Size: Price To
 bist_borsaistanbul_geniuminet_itch_v21_12.price_to.size = 4
+
+-- Parse: Price To
+bist_borsaistanbul_geniuminet_itch_v21_12.price_to.parse = TvbRange.int
 
 -- Display: Price To
 bist_borsaistanbul_geniuminet_itch_v21_12.price_to.display = function(value)
@@ -1299,7 +1407,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.price_to.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.price_to.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.price_to.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.price_to.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.price_to, range, value, display)
@@ -1312,6 +1420,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.printable = {}
 
 -- Size: Printable
 bist_borsaistanbul_geniuminet_itch_v21_12.printable.size = 1
+
+-- Parse: Printable
+bist_borsaistanbul_geniuminet_itch_v21_12.printable.parse = TvbRange.string
 
 -- Display: Printable
 bist_borsaistanbul_geniuminet_itch_v21_12.printable.labels = {
@@ -1327,7 +1438,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.printable.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.printable.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.printable.parse(range, ENC_ISO_8859_1)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.printable.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.printable, range, value, display)
@@ -1340,6 +1451,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.put_or_call = {}
 
 -- Size: Put Or Call
 bist_borsaistanbul_geniuminet_itch_v21_12.put_or_call.size = 1
+
+-- Parse: Put Or Call
+bist_borsaistanbul_geniuminet_itch_v21_12.put_or_call.parse = TvbRange.uint
 
 -- Display: Put Or Call
 bist_borsaistanbul_geniuminet_itch_v21_12.put_or_call.labels = {
@@ -1356,7 +1470,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.put_or_call.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.put_or_call.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.put_or_call.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.put_or_call.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.put_or_call, range, value, display)
@@ -1370,6 +1484,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.quantity = {}
 -- Size: Quantity
 bist_borsaistanbul_geniuminet_itch_v21_12.quantity.size = 8
 
+-- Parse: Quantity
+bist_borsaistanbul_geniuminet_itch_v21_12.quantity.parse = TvbRange.uint64
+
 -- Display: Quantity
 bist_borsaistanbul_geniuminet_itch_v21_12.quantity.display = function(value)
   return "Quantity: "..value
@@ -1379,7 +1496,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.quantity.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.quantity.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.quantity, range, value, display)
@@ -1393,6 +1510,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.ranking_sequence_number = {}
 -- Size: Ranking Sequence Number
 bist_borsaistanbul_geniuminet_itch_v21_12.ranking_sequence_number.size = 4
 
+-- Parse: Ranking Sequence Number
+bist_borsaistanbul_geniuminet_itch_v21_12.ranking_sequence_number.parse = TvbRange.uint
+
 -- Display: Ranking Sequence Number
 bist_borsaistanbul_geniuminet_itch_v21_12.ranking_sequence_number.display = function(value)
   return "Ranking Sequence Number: "..value
@@ -1402,7 +1522,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.ranking_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.ranking_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.ranking_sequence_number.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.ranking_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.ranking_sequence_number, range, value, display)
@@ -1416,11 +1536,14 @@ bist_borsaistanbul_geniuminet_itch_v21_12.ranking_time = {}
 -- Size: Ranking Time
 bist_borsaistanbul_geniuminet_itch_v21_12.ranking_time.size = 8
 
+-- Parse: Ranking Time
+bist_borsaistanbul_geniuminet_itch_v21_12.ranking_time.parse = TvbRange.uint64
+
 -- Dissect: Ranking Time
 bist_borsaistanbul_geniuminet_itch_v21_12.ranking_time.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.ranking_time.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.ranking_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.ranking_time
@@ -1439,6 +1562,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.ranking_type = {}
 -- Size: Ranking Type
 bist_borsaistanbul_geniuminet_itch_v21_12.ranking_type.size = 1
 
+-- Parse: Ranking Type
+bist_borsaistanbul_geniuminet_itch_v21_12.ranking_type.parse = TvbRange.uint
+
 -- Display: Ranking Type
 bist_borsaistanbul_geniuminet_itch_v21_12.ranking_type.labels = {
   [1] = "Ranking Type: Price Time (1)",
@@ -1452,7 +1578,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.ranking_type.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.ranking_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.ranking_type.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.ranking_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.ranking_type, range, value, display)
@@ -1466,6 +1592,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.reserved_14 = {}
 -- Size: Reserved 14
 bist_borsaistanbul_geniuminet_itch_v21_12.reserved_14.size = 14
 
+-- Parse: Reserved 14
+bist_borsaistanbul_geniuminet_itch_v21_12.reserved_14.parse = TvbRange.bytes
+
 -- Display: Reserved 14
 bist_borsaistanbul_geniuminet_itch_v21_12.reserved_14.display = function(value)
   return "Reserved 14: "..value
@@ -1475,7 +1604,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.reserved_14.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.reserved_14.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.reserved_14.parse(range):tohex(false, " ")
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.reserved_14.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.reserved_14, range, range:raw(), display)
@@ -1489,6 +1618,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.reserved_4 = {}
 -- Size: Reserved 4
 bist_borsaistanbul_geniuminet_itch_v21_12.reserved_4.size = 4
 
+-- Parse: Reserved 4
+bist_borsaistanbul_geniuminet_itch_v21_12.reserved_4.parse = TvbRange.bytes
+
 -- Display: Reserved 4
 bist_borsaistanbul_geniuminet_itch_v21_12.reserved_4.display = function(value)
   return "Reserved 4: "..value
@@ -1498,7 +1630,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.reserved_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.reserved_4.parse(range):tohex(false, " ")
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.reserved_4, range, range:raw(), display)
@@ -1512,6 +1644,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.round_lot_size = {}
 -- Size: Round Lot Size
 bist_borsaistanbul_geniuminet_itch_v21_12.round_lot_size.size = 4
 
+-- Parse: Round Lot Size
+bist_borsaistanbul_geniuminet_itch_v21_12.round_lot_size.parse = TvbRange.uint
+
 -- Display: Round Lot Size
 bist_borsaistanbul_geniuminet_itch_v21_12.round_lot_size.display = function(value)
   return "Round Lot Size: "..value
@@ -1521,7 +1656,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.round_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.round_lot_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.round_lot_size.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.round_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.round_lot_size, range, value, display)
@@ -1534,6 +1669,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.second = {}
 
 -- Size: Second
 bist_borsaistanbul_geniuminet_itch_v21_12.second.size = 4
+
+-- Parse: Second
+bist_borsaistanbul_geniuminet_itch_v21_12.second.parse = TvbRange.uint
 
 -- Store: Second
 bist_borsaistanbul_geniuminet_itch_v21_12.second.current = nil
@@ -1551,7 +1689,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.second.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.second.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.second.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.second
@@ -1570,6 +1708,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.sequence_number = {}
 -- Size: Sequence Number
 bist_borsaistanbul_geniuminet_itch_v21_12.sequence_number.size = 8
 
+-- Parse: Sequence Number
+bist_borsaistanbul_geniuminet_itch_v21_12.sequence_number.parse = TvbRange.uint64
+
 -- Display: Sequence Number
 bist_borsaistanbul_geniuminet_itch_v21_12.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1579,7 +1720,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.sequence_number.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.sequence_number, range, value, display)
@@ -1632,6 +1773,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.short_sale_restriction = {}
 -- Size: Short Sale Restriction
 bist_borsaistanbul_geniuminet_itch_v21_12.short_sale_restriction.size = 1
 
+-- Parse: Short Sale Restriction
+bist_borsaistanbul_geniuminet_itch_v21_12.short_sale_restriction.parse = TvbRange.uint
+
 -- Display: Short Sale Restriction
 bist_borsaistanbul_geniuminet_itch_v21_12.short_sale_restriction.labels = {
   [0] = "Short Sale Restriction: No Restrictions (0)",
@@ -1647,7 +1791,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.short_sale_restriction.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.short_sale_restriction.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.short_sale_restriction.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.short_sale_restriction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.short_sale_restriction, range, value, display)
@@ -1660,6 +1804,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.side = {}
 
 -- Size: Side
 bist_borsaistanbul_geniuminet_itch_v21_12.side.size = 1
+
+-- Parse: Side
+bist_borsaistanbul_geniuminet_itch_v21_12.side.parse = TvbRange.string
 
 -- Display: Side
 bist_borsaistanbul_geniuminet_itch_v21_12.side.labels = {
@@ -1675,7 +1822,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.side.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.side.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.side.parse(range, ENC_ISO_8859_1)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.side, range, value, display)
@@ -1712,6 +1859,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.strike_price = {}
 -- Size: Strike Price
 bist_borsaistanbul_geniuminet_itch_v21_12.strike_price.size = 4
 
+-- Parse: Strike Price
+bist_borsaistanbul_geniuminet_itch_v21_12.strike_price.parse = TvbRange.int
+
 -- Display: Strike Price
 bist_borsaistanbul_geniuminet_itch_v21_12.strike_price.display = function(value)
   -- Check if field has value
@@ -1726,7 +1876,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.strike_price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.strike_price.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.strike_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.strike_price, range, value, display)
@@ -1763,6 +1913,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.tick_size = {}
 -- Size: Tick Size
 bist_borsaistanbul_geniuminet_itch_v21_12.tick_size.size = 8
 
+-- Parse: Tick Size
+bist_borsaistanbul_geniuminet_itch_v21_12.tick_size.parse = TvbRange.uint64
+
 -- Display: Tick Size
 bist_borsaistanbul_geniuminet_itch_v21_12.tick_size.display = function(value)
   return "Tick Size: "..value
@@ -1772,7 +1925,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.tick_size.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.tick_size.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.tick_size.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.tick_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.tick_size, range, value, display)
@@ -1785,6 +1938,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.trade_price = {}
 
 -- Size: Trade Price
 bist_borsaistanbul_geniuminet_itch_v21_12.trade_price.size = 4
+
+-- Parse: Trade Price
+bist_borsaistanbul_geniuminet_itch_v21_12.trade_price.parse = TvbRange.int
 
 -- Display: Trade Price
 bist_borsaistanbul_geniuminet_itch_v21_12.trade_price.display = function(value)
@@ -1800,7 +1956,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.trade_price.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.trade_price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.trade_price.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.trade_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.trade_price, range, value, display)
@@ -1837,6 +1993,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.underlying_order_book_id = {}
 -- Size: Underlying Order Book Id
 bist_borsaistanbul_geniuminet_itch_v21_12.underlying_order_book_id.size = 4
 
+-- Parse: Underlying Order Book Id
+bist_borsaistanbul_geniuminet_itch_v21_12.underlying_order_book_id.parse = TvbRange.uint
+
 -- Display: Underlying Order Book Id
 bist_borsaistanbul_geniuminet_itch_v21_12.underlying_order_book_id.display = function(value)
   return "Underlying Order Book Id: "..value
@@ -1846,7 +2005,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.underlying_order_book_id.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_itch_v21_12.underlying_order_book_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.underlying_order_book_id.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.underlying_order_book_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.underlying_order_book_id, range, value, display)
@@ -2820,6 +2979,9 @@ bist_borsaistanbul_geniuminet_itch_v21_12.order_attributes = {}
 -- Size: Order Attributes
 bist_borsaistanbul_geniuminet_itch_v21_12.order_attributes.size = 2
 
+-- Parse: Order Attributes
+bist_borsaistanbul_geniuminet_itch_v21_12.order_attributes.parse = TvbRange.uint
+
 -- Display: Order Attributes
 bist_borsaistanbul_geniuminet_itch_v21_12.order_attributes.display = function(range, value, packet, parent)
   local flags = {}
@@ -2849,7 +3011,7 @@ end
 bist_borsaistanbul_geniuminet_itch_v21_12.order_attributes.dissect = function(buffer, offset, packet, parent)
   local size = bist_borsaistanbul_geniuminet_itch_v21_12.order_attributes.size
   local range = buffer(offset, size)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_itch_v21_12.order_attributes.parse(range)
   local display = bist_borsaistanbul_geniuminet_itch_v21_12.order_attributes.display(range, value, packet, parent)
   local element = parent:add(omi_bist_borsaistanbul_geniuminet_itch_v21_12.fields.order_attributes, range, display)
 

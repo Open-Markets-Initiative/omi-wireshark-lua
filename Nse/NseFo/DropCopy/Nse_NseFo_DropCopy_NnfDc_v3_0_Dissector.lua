@@ -182,10 +182,10 @@ omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.heartbeat_message = ProtoField.new("Hea
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nse_nsefo_dropcopy_nnfdc_v3_0.experts.undecoded = ProtoExpert.new("omi.nse.nsefo.dropcopy.nnfdc.v3.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nse_nsefo_dropcopy_nnfdc_v3_0.experts.trailing_bytes = ProtoExpert.new("omi.nse.nsefo.dropcopy.nnfdc.v3.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_nse_nsefo_dropcopy_nnfdc_v3_0.experts.packet_length_too_small = ProtoExpert.new("omi.nse.nsefo.dropcopy.nnfdc.v3.0.packetlengthtoosmall", "Packet Length too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nse_nsefo_dropcopy_nnfdc_v3_0.experts.message_length_too_small = ProtoExpert.new("omi.nse.nsefo.dropcopy.nnfdc.v3.0.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nse_nsefo_dropcopy_nnfdc_v3_0.experts.undecoded = ProtoExpert.new("nse.nsefo.dropcopy.nnfdc.v3.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nse_nsefo_dropcopy_nnfdc_v3_0.experts.trailing_bytes = ProtoExpert.new("nse.nsefo.dropcopy.nnfdc.v3.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nse_nsefo_dropcopy_nnfdc_v3_0.experts.packet_length_too_small = ProtoExpert.new("nse.nsefo.dropcopy.nnfdc.v3.0.packetlengthtoosmall", "Packet Length too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nse_nsefo_dropcopy_nnfdc_v3_0.experts.message_length_too_small = ProtoExpert.new("nse.nsefo.dropcopy.nnfdc.v3.0.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Nse NseFo DropCopy NnfDc 3.0 Formatting
@@ -427,11 +427,14 @@ nse_nsefo_dropcopy_nnfdc_v3_0.activity_time_in_nanos = {}
 -- Size: Activity Time In Nanos
 nse_nsefo_dropcopy_nnfdc_v3_0.activity_time_in_nanos.size = 8
 
+-- Parse: Activity Time In Nanos
+nse_nsefo_dropcopy_nnfdc_v3_0.activity_time_in_nanos.parse = TvbRange.int64
+
 -- Dissect: Activity Time In Nanos
 nse_nsefo_dropcopy_nnfdc_v3_0.activity_time_in_nanos.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.activity_time_in_nanos.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.activity_time_in_nanos.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.activity_time_in_nanos
@@ -460,6 +463,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.algo_id = {}
 -- Size: Algo Id
 nse_nsefo_dropcopy_nnfdc_v3_0.algo_id.size = 4
 
+-- Parse: Algo Id
+nse_nsefo_dropcopy_nnfdc_v3_0.algo_id.parse = TvbRange.int
+
 -- Display: Algo Id
 nse_nsefo_dropcopy_nnfdc_v3_0.algo_id.display = function(value)
   return "Algo Id: "..value
@@ -469,7 +475,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.algo_id.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.algo_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.algo_id.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.algo_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.algo_id, range, value, display)
@@ -482,6 +488,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.book_type = {}
 
 -- Size: Book Type
 nse_nsefo_dropcopy_nnfdc_v3_0.book_type.size = 2
+
+-- Parse: Book Type
+nse_nsefo_dropcopy_nnfdc_v3_0.book_type.parse = TvbRange.int
 
 -- Display: Book Type
 nse_nsefo_dropcopy_nnfdc_v3_0.book_type.labels = {
@@ -504,7 +513,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.book_type.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.book_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.book_type.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.book_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.book_type, range, value, display)
@@ -517,6 +526,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.book_type_1 = {}
 
 -- Size: Book Type 1
 nse_nsefo_dropcopy_nnfdc_v3_0.book_type_1.size = 2
+
+-- Parse: Book Type 1
+nse_nsefo_dropcopy_nnfdc_v3_0.book_type_1.parse = TvbRange.int
 
 -- Display: Book Type 1
 nse_nsefo_dropcopy_nnfdc_v3_0.book_type_1.labels = {
@@ -532,7 +544,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.book_type_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.book_type_1.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.book_type_1.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.book_type_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.book_type_1, range, value, display)
@@ -569,6 +581,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.buy_sell = {}
 -- Size: Buy Sell
 nse_nsefo_dropcopy_nnfdc_v3_0.buy_sell.size = 2
 
+-- Parse: Buy Sell
+nse_nsefo_dropcopy_nnfdc_v3_0.buy_sell.parse = TvbRange.int
+
 -- Display: Buy Sell
 nse_nsefo_dropcopy_nnfdc_v3_0.buy_sell.labels = {
   [1] = "Buy Sell: Buy Order (1)",
@@ -583,7 +598,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.buy_sell.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.buy_sell.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.buy_sell.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.buy_sell.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.buy_sell, range, value, display)
@@ -596,6 +611,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.buy_sell_1 = {}
 
 -- Size: Buy Sell 1
 nse_nsefo_dropcopy_nnfdc_v3_0.buy_sell_1.size = 2
+
+-- Parse: Buy Sell 1
+nse_nsefo_dropcopy_nnfdc_v3_0.buy_sell_1.parse = TvbRange.int
 
 -- Display: Buy Sell 1
 nse_nsefo_dropcopy_nnfdc_v3_0.buy_sell_1.labels = {
@@ -611,7 +629,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.buy_sell_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.buy_sell_1.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.buy_sell_1.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.buy_sell_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.buy_sell_1, range, value, display)
@@ -624,6 +642,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.buy_sell_2 = {}
 
 -- Size: Buy Sell 2
 nse_nsefo_dropcopy_nnfdc_v3_0.buy_sell_2.size = 2
+
+-- Parse: Buy Sell 2
+nse_nsefo_dropcopy_nnfdc_v3_0.buy_sell_2.parse = TvbRange.int
 
 -- Display: Buy Sell 2
 nse_nsefo_dropcopy_nnfdc_v3_0.buy_sell_2.labels = {
@@ -639,7 +660,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.buy_sell_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.buy_sell_2.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.buy_sell_2.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.buy_sell_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.buy_sell_2, range, value, display)
@@ -653,6 +674,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.checksum = {}
 -- Size: Checksum
 nse_nsefo_dropcopy_nnfdc_v3_0.checksum.size = 16
 
+-- Parse: Checksum
+nse_nsefo_dropcopy_nnfdc_v3_0.checksum.parse = TvbRange.bytes
+
 -- Display: Checksum
 nse_nsefo_dropcopy_nnfdc_v3_0.checksum.display = function(value)
   return "Checksum: "..value
@@ -662,7 +686,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.checksum.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.checksum.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.checksum.parse(range):tohex(false, " ")
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.checksum.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.checksum, range, range:raw(), display)
@@ -675,6 +699,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.compression_indicator = {}
 
 -- Size: Compression Indicator
 nse_nsefo_dropcopy_nnfdc_v3_0.compression_indicator.size = 1
+
+-- Parse: Compression Indicator
+nse_nsefo_dropcopy_nnfdc_v3_0.compression_indicator.parse = TvbRange.string
 
 -- Display: Compression Indicator
 nse_nsefo_dropcopy_nnfdc_v3_0.compression_indicator.labels = {
@@ -690,7 +717,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.compression_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.compression_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.compression_indicator.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.compression_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.compression_indicator, range, value, display)
@@ -704,6 +731,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.concurrent_login_id = {}
 -- Size: Concurrent Login Id
 nse_nsefo_dropcopy_nnfdc_v3_0.concurrent_login_id.size = 2
 
+-- Parse: Concurrent Login Id
+nse_nsefo_dropcopy_nnfdc_v3_0.concurrent_login_id.parse = TvbRange.int
+
 -- Display: Concurrent Login Id
 nse_nsefo_dropcopy_nnfdc_v3_0.concurrent_login_id.display = function(value)
   return "Concurrent Login Id: "..value
@@ -713,7 +743,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.concurrent_login_id.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.concurrent_login_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.concurrent_login_id.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.concurrent_login_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.concurrent_login_id, range, value, display)
@@ -773,6 +803,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.disclosed_vol_remaining = {}
 -- Size: Disclosed Vol Remaining
 nse_nsefo_dropcopy_nnfdc_v3_0.disclosed_vol_remaining.size = 4
 
+-- Parse: Disclosed Vol Remaining
+nse_nsefo_dropcopy_nnfdc_v3_0.disclosed_vol_remaining.parse = TvbRange.int
+
 -- Display: Disclosed Vol Remaining
 nse_nsefo_dropcopy_nnfdc_v3_0.disclosed_vol_remaining.display = function(value)
   return "Disclosed Vol Remaining: "..value
@@ -782,7 +815,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.disclosed_vol_remaining.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.disclosed_vol_remaining.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.disclosed_vol_remaining.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.disclosed_vol_remaining.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.disclosed_vol_remaining, range, value, display)
@@ -796,6 +829,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.disclosed_volume = {}
 -- Size: Disclosed Volume
 nse_nsefo_dropcopy_nnfdc_v3_0.disclosed_volume.size = 4
 
+-- Parse: Disclosed Volume
+nse_nsefo_dropcopy_nnfdc_v3_0.disclosed_volume.parse = TvbRange.int
+
 -- Display: Disclosed Volume
 nse_nsefo_dropcopy_nnfdc_v3_0.disclosed_volume.display = function(value)
   return "Disclosed Volume: "..value
@@ -805,7 +841,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.disclosed_volume.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.disclosed_volume.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.disclosed_volume.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.disclosed_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.disclosed_volume, range, value, display)
@@ -819,6 +855,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.dynamic_cryptographic_iv = {}
 -- Size: Dynamic Cryptographic Iv
 nse_nsefo_dropcopy_nnfdc_v3_0.dynamic_cryptographic_iv.size = 8
 
+-- Parse: Dynamic Cryptographic Iv
+nse_nsefo_dropcopy_nnfdc_v3_0.dynamic_cryptographic_iv.parse = TvbRange.int64
+
 -- Display: Dynamic Cryptographic Iv
 nse_nsefo_dropcopy_nnfdc_v3_0.dynamic_cryptographic_iv.display = function(value)
   return "Dynamic Cryptographic Iv: "..value
@@ -828,7 +867,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.dynamic_cryptographic_iv.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.dynamic_cryptographic_iv.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.dynamic_cryptographic_iv.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.dynamic_cryptographic_iv.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.dynamic_cryptographic_iv, range, value, display)
@@ -841,6 +880,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.environment_type = {}
 
 -- Size: Environment Type
 nse_nsefo_dropcopy_nnfdc_v3_0.environment_type.size = 1
+
+-- Parse: Environment Type
+nse_nsefo_dropcopy_nnfdc_v3_0.environment_type.parse = TvbRange.string
 
 -- Display: Environment Type
 nse_nsefo_dropcopy_nnfdc_v3_0.environment_type.labels = {
@@ -857,7 +899,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.environment_type.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.environment_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.environment_type.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.environment_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.environment_type, range, value, display)
@@ -871,6 +913,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.error_code = {}
 -- Size: Error Code
 nse_nsefo_dropcopy_nnfdc_v3_0.error_code.size = 2
 
+-- Parse: Error Code
+nse_nsefo_dropcopy_nnfdc_v3_0.error_code.parse = TvbRange.int
+
 -- Display: Error Code
 nse_nsefo_dropcopy_nnfdc_v3_0.error_code.display = function(value)
   return "Error Code: "..value
@@ -880,7 +925,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.error_code.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.error_code.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.error_code.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.error_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.error_code, range, value, display)
@@ -917,6 +962,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.fill_number = {}
 -- Size: Fill Number
 nse_nsefo_dropcopy_nnfdc_v3_0.fill_number.size = 4
 
+-- Parse: Fill Number
+nse_nsefo_dropcopy_nnfdc_v3_0.fill_number.parse = TvbRange.int
+
 -- Display: Fill Number
 nse_nsefo_dropcopy_nnfdc_v3_0.fill_number.display = function(value)
   return "Fill Number: "..value
@@ -926,7 +974,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.fill_number.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.fill_number.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.fill_number.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.fill_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.fill_number, range, value, display)
@@ -939,6 +987,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.fill_price = {}
 
 -- Size: Fill Price
 nse_nsefo_dropcopy_nnfdc_v3_0.fill_price.size = 4
+
+-- Parse: Fill Price
+nse_nsefo_dropcopy_nnfdc_v3_0.fill_price.parse = TvbRange.int
 
 -- Display: Fill Price
 nse_nsefo_dropcopy_nnfdc_v3_0.fill_price.display = function(value)
@@ -954,7 +1005,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.fill_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.fill_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsefo_dropcopy_nnfdc_v3_0.fill_price.parse(range)
   local value = nse_nsefo_dropcopy_nnfdc_v3_0.fill_price.translate(raw)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.fill_price.display(value, buffer, offset, packet, parent)
 
@@ -969,6 +1020,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.fill_qty = {}
 -- Size: Fill Qty
 nse_nsefo_dropcopy_nnfdc_v3_0.fill_qty.size = 4
 
+-- Parse: Fill Qty
+nse_nsefo_dropcopy_nnfdc_v3_0.fill_qty.parse = TvbRange.int
+
 -- Display: Fill Qty
 nse_nsefo_dropcopy_nnfdc_v3_0.fill_qty.display = function(value)
   return "Fill Qty: "..value
@@ -978,7 +1032,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.fill_qty.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.fill_qty.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.fill_qty.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.fill_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.fill_qty, range, value, display)
@@ -992,6 +1046,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.filler = {}
 -- Size: Filler
 nse_nsefo_dropcopy_nnfdc_v3_0.filler.size = 1
 
+-- Parse: Filler
+nse_nsefo_dropcopy_nnfdc_v3_0.filler.parse = TvbRange.bytes
+
 -- Display: Filler
 nse_nsefo_dropcopy_nnfdc_v3_0.filler.display = function(value)
   return "Filler: "..value
@@ -1001,7 +1058,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.filler.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.filler.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.filler.parse(range):tohex(false, " ")
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.filler.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.filler, range, range:raw(), display)
@@ -1015,6 +1072,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.func_indc = {}
 -- Size: Func Indc
 nse_nsefo_dropcopy_nnfdc_v3_0.func_indc.size = 1
 
+-- Parse: Func Indc
+nse_nsefo_dropcopy_nnfdc_v3_0.func_indc.parse = TvbRange.string
+
 -- Display: Func Indc
 nse_nsefo_dropcopy_nnfdc_v3_0.func_indc.display = function(value)
   return "Func Indc: "..value
@@ -1024,7 +1084,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.func_indc.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.func_indc.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.func_indc.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.func_indc.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.func_indc, range, value, display)
@@ -1101,6 +1161,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.message_indicator = {}
 -- Size: Message Indicator
 nse_nsefo_dropcopy_nnfdc_v3_0.message_indicator.size = 2
 
+-- Parse: Message Indicator
+nse_nsefo_dropcopy_nnfdc_v3_0.message_indicator.parse = TvbRange.int
+
 -- Display: Message Indicator
 nse_nsefo_dropcopy_nnfdc_v3_0.message_indicator.labels = {
   [0] = "Message Indicator: Interim Message (0)",
@@ -1115,7 +1178,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.message_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.message_indicator.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.message_indicator.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.message_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.message_indicator, range, value, display)
@@ -1129,6 +1192,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.message_length = {}
 -- Size: Message Length
 nse_nsefo_dropcopy_nnfdc_v3_0.message_length.size = 2
 
+-- Parse: Message Length
+nse_nsefo_dropcopy_nnfdc_v3_0.message_length.parse = TvbRange.int
+
 -- Display: Message Length
 nse_nsefo_dropcopy_nnfdc_v3_0.message_length.display = function(value)
   return "Message Length: "..value
@@ -1138,7 +1204,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.message_length.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.message_length.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.message_length.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.message_length, range, value, display)
@@ -1152,6 +1218,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.nnf_field = {}
 -- Size: Nnf Field
 nse_nsefo_dropcopy_nnfdc_v3_0.nnf_field.size = 8
 
+-- Parse: Nnf Field
+nse_nsefo_dropcopy_nnfdc_v3_0.nnf_field.parse = TvbRange.float
+
 -- Display: Nnf Field
 nse_nsefo_dropcopy_nnfdc_v3_0.nnf_field.display = function(value)
   return "Nnf Field: "..string.format("%.0f", value)
@@ -1161,7 +1230,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.nnf_field.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.nnf_field.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.nnf_field.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.nnf_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.nnf_field, range, value, display)
@@ -1174,6 +1243,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.open_close = {}
 
 -- Size: Open Close
 nse_nsefo_dropcopy_nnfdc_v3_0.open_close.size = 1
+
+-- Parse: Open Close
+nse_nsefo_dropcopy_nnfdc_v3_0.open_close.parse = TvbRange.string
 
 -- Display: Open Close
 nse_nsefo_dropcopy_nnfdc_v3_0.open_close.labels = {
@@ -1189,7 +1261,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.open_close.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.open_close.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.open_close.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.open_close.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.open_close, range, value, display)
@@ -1202,6 +1274,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.open_close_1 = {}
 
 -- Size: Open Close 1
 nse_nsefo_dropcopy_nnfdc_v3_0.open_close_1.size = 1
+
+-- Parse: Open Close 1
+nse_nsefo_dropcopy_nnfdc_v3_0.open_close_1.parse = TvbRange.string
 
 -- Display: Open Close 1
 nse_nsefo_dropcopy_nnfdc_v3_0.open_close_1.labels = {
@@ -1217,7 +1292,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.open_close_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.open_close_1.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.open_close_1.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.open_close_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.open_close_1, range, value, display)
@@ -1230,6 +1305,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.open_close_2 = {}
 
 -- Size: Open Close 2
 nse_nsefo_dropcopy_nnfdc_v3_0.open_close_2.size = 1
+
+-- Parse: Open Close 2
+nse_nsefo_dropcopy_nnfdc_v3_0.open_close_2.parse = TvbRange.string
 
 -- Display: Open Close 2
 nse_nsefo_dropcopy_nnfdc_v3_0.open_close_2.labels = {
@@ -1245,7 +1323,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.open_close_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.open_close_2.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.open_close_2.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.open_close_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.open_close_2, range, value, display)
@@ -1259,6 +1337,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.order_number = {}
 -- Size: Order Number
 nse_nsefo_dropcopy_nnfdc_v3_0.order_number.size = 8
 
+-- Parse: Order Number
+nse_nsefo_dropcopy_nnfdc_v3_0.order_number.parse = TvbRange.float
+
 -- Display: Order Number
 nse_nsefo_dropcopy_nnfdc_v3_0.order_number.display = function(value)
   return "Order Number: "..string.format("%.0f", value)
@@ -1268,7 +1349,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.order_number.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.order_number.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.order_number.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.order_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.order_number, range, value, display)
@@ -1282,6 +1363,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.order_number_1 = {}
 -- Size: Order Number 1
 nse_nsefo_dropcopy_nnfdc_v3_0.order_number_1.size = 8
 
+-- Parse: Order Number 1
+nse_nsefo_dropcopy_nnfdc_v3_0.order_number_1.parse = TvbRange.float
+
 -- Display: Order Number 1
 nse_nsefo_dropcopy_nnfdc_v3_0.order_number_1.display = function(value)
   return "Order Number 1: "..string.format("%.0f", value)
@@ -1291,7 +1375,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.order_number_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.order_number_1.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.order_number_1.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.order_number_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.order_number_1, range, value, display)
@@ -1305,6 +1389,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.original_volume = {}
 -- Size: Original Volume
 nse_nsefo_dropcopy_nnfdc_v3_0.original_volume.size = 4
 
+-- Parse: Original Volume
+nse_nsefo_dropcopy_nnfdc_v3_0.original_volume.parse = TvbRange.int
+
 -- Display: Original Volume
 nse_nsefo_dropcopy_nnfdc_v3_0.original_volume.display = function(value)
   return "Original Volume: "..value
@@ -1314,7 +1401,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.original_volume.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.original_volume.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.original_volume.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.original_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.original_volume, range, value, display)
@@ -1328,6 +1415,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.packet_length = {}
 -- Size: Packet Length
 nse_nsefo_dropcopy_nnfdc_v3_0.packet_length.size = 2
 
+-- Parse: Packet Length
+nse_nsefo_dropcopy_nnfdc_v3_0.packet_length.parse = TvbRange.uint
+
 -- Display: Packet Length
 nse_nsefo_dropcopy_nnfdc_v3_0.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -1337,7 +1427,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.packet_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.packet_length.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.packet_length, range, value, display)
@@ -1351,6 +1441,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.packet_sequence_number = {}
 -- Size: Packet Sequence Number
 nse_nsefo_dropcopy_nnfdc_v3_0.packet_sequence_number.size = 4
 
+-- Parse: Packet Sequence Number
+nse_nsefo_dropcopy_nnfdc_v3_0.packet_sequence_number.parse = TvbRange.uint
+
 -- Display: Packet Sequence Number
 nse_nsefo_dropcopy_nnfdc_v3_0.packet_sequence_number.display = function(value)
   return "Packet Sequence Number: "..value
@@ -1360,7 +1453,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.packet_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.packet_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.packet_sequence_number.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.packet_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.packet_sequence_number, range, value, display)
@@ -1420,6 +1513,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.participant_type = {}
 -- Size: Participant Type
 nse_nsefo_dropcopy_nnfdc_v3_0.participant_type.size = 1
 
+-- Parse: Participant Type
+nse_nsefo_dropcopy_nnfdc_v3_0.participant_type.parse = TvbRange.string
+
 -- Display: Participant Type
 nse_nsefo_dropcopy_nnfdc_v3_0.participant_type.labels = {
   ["I"] = "Participant Type: Initiator (I)",
@@ -1435,7 +1531,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.participant_type.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.participant_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.participant_type.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.participant_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.participant_type, range, value, display)
@@ -1449,6 +1545,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.partition_count = {}
 -- Size: Partition Count
 nse_nsefo_dropcopy_nnfdc_v3_0.partition_count.size = 2
 
+-- Parse: Partition Count
+nse_nsefo_dropcopy_nnfdc_v3_0.partition_count.parse = TvbRange.int
+
 -- Display: Partition Count
 nse_nsefo_dropcopy_nnfdc_v3_0.partition_count.display = function(value)
   return "Partition Count: "..value
@@ -1458,7 +1557,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.partition_count.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.partition_count.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.partition_count.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.partition_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.partition_count, range, value, display)
@@ -1518,6 +1617,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.port = {}
 -- Size: Port
 nse_nsefo_dropcopy_nnfdc_v3_0.port.size = 4
 
+-- Parse: Port
+nse_nsefo_dropcopy_nnfdc_v3_0.port.parse = TvbRange.int
+
 -- Display: Port
 nse_nsefo_dropcopy_nnfdc_v3_0.port.display = function(value)
   return "Port: "..value
@@ -1527,7 +1629,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.port.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.port.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.port.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.port.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.port, range, value, display)
@@ -1540,6 +1642,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.price = {}
 
 -- Size: Price
 nse_nsefo_dropcopy_nnfdc_v3_0.price.size = 4
+
+-- Parse: Price
+nse_nsefo_dropcopy_nnfdc_v3_0.price.parse = TvbRange.int
 
 -- Display: Price
 nse_nsefo_dropcopy_nnfdc_v3_0.price.display = function(value)
@@ -1555,7 +1660,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsefo_dropcopy_nnfdc_v3_0.price.parse(range)
   local value = nse_nsefo_dropcopy_nnfdc_v3_0.price.translate(raw)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.price.display(value, buffer, offset, packet, parent)
 
@@ -1569,6 +1674,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.price_diff = {}
 
 -- Size: Price Diff
 nse_nsefo_dropcopy_nnfdc_v3_0.price_diff.size = 4
+
+-- Parse: Price Diff
+nse_nsefo_dropcopy_nnfdc_v3_0.price_diff.parse = TvbRange.int
 
 -- Display: Price Diff
 nse_nsefo_dropcopy_nnfdc_v3_0.price_diff.display = function(value)
@@ -1584,7 +1692,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.price_diff.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.price_diff.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsefo_dropcopy_nnfdc_v3_0.price_diff.parse(range)
   local value = nse_nsefo_dropcopy_nnfdc_v3_0.price_diff.translate(raw)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.price_diff.display(value, buffer, offset, packet, parent)
 
@@ -1598,6 +1706,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.pro_client = {}
 
 -- Size: Pro Client
 nse_nsefo_dropcopy_nnfdc_v3_0.pro_client.size = 2
+
+-- Parse: Pro Client
+nse_nsefo_dropcopy_nnfdc_v3_0.pro_client.parse = TvbRange.int
 
 -- Display: Pro Client
 nse_nsefo_dropcopy_nnfdc_v3_0.pro_client.labels = {
@@ -1614,7 +1725,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.pro_client.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.pro_client.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.pro_client.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.pro_client.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.pro_client, range, value, display)
@@ -1628,6 +1739,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.pro_client_1 = {}
 -- Size: Pro Client 1
 nse_nsefo_dropcopy_nnfdc_v3_0.pro_client_1.size = 1
 
+-- Parse: Pro Client 1
+nse_nsefo_dropcopy_nnfdc_v3_0.pro_client_1.parse = TvbRange.string
+
 -- Display: Pro Client 1
 nse_nsefo_dropcopy_nnfdc_v3_0.pro_client_1.display = function(value)
   return "Pro Client 1: "..value
@@ -1637,7 +1751,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.pro_client_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.pro_client_1.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.pro_client_1.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.pro_client_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.pro_client_1, range, value, display)
@@ -1651,6 +1765,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.pro_client_char = {}
 -- Size: Pro Client Char
 nse_nsefo_dropcopy_nnfdc_v3_0.pro_client_char.size = 1
 
+-- Parse: Pro Client Char
+nse_nsefo_dropcopy_nnfdc_v3_0.pro_client_char.parse = TvbRange.string
+
 -- Display: Pro Client Char
 nse_nsefo_dropcopy_nnfdc_v3_0.pro_client_char.display = function(value)
   return "Pro Client Char: "..value
@@ -1660,7 +1777,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.pro_client_char.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.pro_client_char.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.pro_client_char.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.pro_client_char.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.pro_client_char, range, value, display)
@@ -1674,6 +1791,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.reason_code = {}
 -- Size: Reason Code
 nse_nsefo_dropcopy_nnfdc_v3_0.reason_code.size = 2
 
+-- Parse: Reason Code
+nse_nsefo_dropcopy_nnfdc_v3_0.reason_code.parse = TvbRange.int
+
 -- Display: Reason Code
 nse_nsefo_dropcopy_nnfdc_v3_0.reason_code.display = function(value)
   return "Reason Code: "..value
@@ -1683,7 +1803,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.reason_code.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.reason_code.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.reason_code.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.reason_code, range, value, display)
@@ -1697,6 +1817,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.reference_id = {}
 -- Size: Reference Id
 nse_nsefo_dropcopy_nnfdc_v3_0.reference_id.size = 4
 
+-- Parse: Reference Id
+nse_nsefo_dropcopy_nnfdc_v3_0.reference_id.parse = TvbRange.int
+
 -- Display: Reference Id
 nse_nsefo_dropcopy_nnfdc_v3_0.reference_id.display = function(value)
   return "Reference Id: "..value
@@ -1706,7 +1829,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.reference_id.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.reference_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.reference_id.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.reference_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.reference_id, range, value, display)
@@ -1720,6 +1843,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.remaining_volume = {}
 -- Size: Remaining Volume
 nse_nsefo_dropcopy_nnfdc_v3_0.remaining_volume.size = 4
 
+-- Parse: Remaining Volume
+nse_nsefo_dropcopy_nnfdc_v3_0.remaining_volume.parse = TvbRange.int
+
 -- Display: Remaining Volume
 nse_nsefo_dropcopy_nnfdc_v3_0.remaining_volume.display = function(value)
   return "Remaining Volume: "..value
@@ -1729,7 +1855,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.remaining_volume.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.remaining_volume.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.remaining_volume.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.remaining_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.remaining_volume, range, value, display)
@@ -1743,6 +1869,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.request_sequence_number = {}
 -- Size: Request Sequence Number
 nse_nsefo_dropcopy_nnfdc_v3_0.request_sequence_number.size = 8
 
+-- Parse: Request Sequence Number
+nse_nsefo_dropcopy_nnfdc_v3_0.request_sequence_number.parse = TvbRange.int64
+
 -- Display: Request Sequence Number
 nse_nsefo_dropcopy_nnfdc_v3_0.request_sequence_number.display = function(value)
   return "Request Sequence Number: "..value
@@ -1752,7 +1881,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.request_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.request_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.request_sequence_number.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.request_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.request_sequence_number, range, value, display)
@@ -1766,6 +1895,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.reserve = {}
 -- Size: Reserve
 nse_nsefo_dropcopy_nnfdc_v3_0.reserve.size = 1
 
+-- Parse: Reserve
+nse_nsefo_dropcopy_nnfdc_v3_0.reserve.parse = TvbRange.bytes
+
 -- Display: Reserve
 nse_nsefo_dropcopy_nnfdc_v3_0.reserve.display = function(value)
   return "Reserve: "..value
@@ -1775,7 +1907,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.reserve.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.reserve.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.reserve.parse(range):tohex(false, " ")
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.reserve.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.reserve, range, range:raw(), display)
@@ -1789,6 +1921,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.reserved_1 = {}
 -- Size: Reserved 1
 nse_nsefo_dropcopy_nnfdc_v3_0.reserved_1.size = 1
 
+-- Parse: Reserved 1
+nse_nsefo_dropcopy_nnfdc_v3_0.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 nse_nsefo_dropcopy_nnfdc_v3_0.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -1798,7 +1933,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.reserved_1.parse(range):tohex(false, " ")
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.reserved_1, range, range:raw(), display)
@@ -1812,6 +1947,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.reserved_2 = {}
 -- Size: Reserved 2
 nse_nsefo_dropcopy_nnfdc_v3_0.reserved_2.size = 2
 
+-- Parse: Reserved 2
+nse_nsefo_dropcopy_nnfdc_v3_0.reserved_2.parse = TvbRange.bytes
+
 -- Display: Reserved 2
 nse_nsefo_dropcopy_nnfdc_v3_0.reserved_2.display = function(value)
   return "Reserved 2: "..value
@@ -1821,7 +1959,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.reserved_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.reserved_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.reserved_2.parse(range):tohex(false, " ")
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.reserved_2, range, range:raw(), display)
@@ -1835,6 +1973,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.second_reserved_2 = {}
 -- Size: Second Reserved 2
 nse_nsefo_dropcopy_nnfdc_v3_0.second_reserved_2.size = 2
 
+-- Parse: Second Reserved 2
+nse_nsefo_dropcopy_nnfdc_v3_0.second_reserved_2.parse = TvbRange.bytes
+
 -- Display: Second Reserved 2
 nse_nsefo_dropcopy_nnfdc_v3_0.second_reserved_2.display = function(value)
   return "Second Reserved 2: "..value
@@ -1844,7 +1985,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.second_reserved_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.second_reserved_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.second_reserved_2.parse(range):tohex(false, " ")
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.second_reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.second_reserved_2, range, range:raw(), display)
@@ -1857,6 +1998,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.segment = {}
 
 -- Size: Segment
 nse_nsefo_dropcopy_nnfdc_v3_0.segment.size = 2
+
+-- Parse: Segment
+nse_nsefo_dropcopy_nnfdc_v3_0.segment.parse = TvbRange.int
 
 -- Display: Segment
 nse_nsefo_dropcopy_nnfdc_v3_0.segment.labels = {
@@ -1875,7 +2019,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.segment.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.segment.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.segment.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.segment.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.segment, range, value, display)
@@ -1889,6 +2033,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.segment_char = {}
 -- Size: Segment Char
 nse_nsefo_dropcopy_nnfdc_v3_0.segment_char.size = 1
 
+-- Parse: Segment Char
+nse_nsefo_dropcopy_nnfdc_v3_0.segment_char.parse = TvbRange.string
+
 -- Display: Segment Char
 nse_nsefo_dropcopy_nnfdc_v3_0.segment_char.display = function(value)
   return "Segment Char: "..value
@@ -1898,7 +2045,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.segment_char.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.segment_char.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.segment_char.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.segment_char.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.segment_char, range, value, display)
@@ -1912,6 +2059,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.sequence_number = {}
 -- Size: Sequence Number
 nse_nsefo_dropcopy_nnfdc_v3_0.sequence_number.size = 8
 
+-- Parse: Sequence Number
+nse_nsefo_dropcopy_nnfdc_v3_0.sequence_number.parse = TvbRange.int64
+
 -- Display: Sequence Number
 nse_nsefo_dropcopy_nnfdc_v3_0.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1921,7 +2071,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.sequence_number.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.sequence_number, range, value, display)
@@ -2037,6 +2187,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.suspended = {}
 -- Size: Suspended
 nse_nsefo_dropcopy_nnfdc_v3_0.suspended.size = 1
 
+-- Parse: Suspended
+nse_nsefo_dropcopy_nnfdc_v3_0.suspended.parse = TvbRange.string
+
 -- Display: Suspended
 nse_nsefo_dropcopy_nnfdc_v3_0.suspended.display = function(value)
   return "Suspended: "..value
@@ -2046,7 +2199,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.suspended.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.suspended.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.suspended.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.suspended.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.suspended, range, value, display)
@@ -2060,6 +2213,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.third_reserved_2 = {}
 -- Size: Third Reserved 2
 nse_nsefo_dropcopy_nnfdc_v3_0.third_reserved_2.size = 2
 
+-- Parse: Third Reserved 2
+nse_nsefo_dropcopy_nnfdc_v3_0.third_reserved_2.parse = TvbRange.bytes
+
 -- Display: Third Reserved 2
 nse_nsefo_dropcopy_nnfdc_v3_0.third_reserved_2.display = function(value)
   return "Third Reserved 2: "..value
@@ -2069,7 +2225,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.third_reserved_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.third_reserved_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.third_reserved_2.parse(range):tohex(false, " ")
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.third_reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.third_reserved_2, range, range:raw(), display)
@@ -2083,6 +2239,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.token = {}
 -- Size: Token
 nse_nsefo_dropcopy_nnfdc_v3_0.token.size = 4
 
+-- Parse: Token
+nse_nsefo_dropcopy_nnfdc_v3_0.token.parse = TvbRange.int
+
 -- Display: Token
 nse_nsefo_dropcopy_nnfdc_v3_0.token.display = function(value)
   return "Token: "..value
@@ -2092,7 +2251,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.token.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.token.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.token.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.token.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.token, range, value, display)
@@ -2106,6 +2265,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.token_1 = {}
 -- Size: Token 1
 nse_nsefo_dropcopy_nnfdc_v3_0.token_1.size = 4
 
+-- Parse: Token 1
+nse_nsefo_dropcopy_nnfdc_v3_0.token_1.parse = TvbRange.int
+
 -- Display: Token 1
 nse_nsefo_dropcopy_nnfdc_v3_0.token_1.display = function(value)
   return "Token 1: "..value
@@ -2115,7 +2277,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.token_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.token_1.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.token_1.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.token_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.token_1, range, value, display)
@@ -2129,6 +2291,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.token_2 = {}
 -- Size: Token 2
 nse_nsefo_dropcopy_nnfdc_v3_0.token_2.size = 4
 
+-- Parse: Token 2
+nse_nsefo_dropcopy_nnfdc_v3_0.token_2.parse = TvbRange.int
+
 -- Display: Token 2
 nse_nsefo_dropcopy_nnfdc_v3_0.token_2.display = function(value)
   return "Token 2: "..value
@@ -2138,7 +2303,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.token_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.token_2.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.token_2.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.token_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.token_2, range, value, display)
@@ -2152,6 +2317,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.total_vol_remaining = {}
 -- Size: Total Vol Remaining
 nse_nsefo_dropcopy_nnfdc_v3_0.total_vol_remaining.size = 4
 
+-- Parse: Total Vol Remaining
+nse_nsefo_dropcopy_nnfdc_v3_0.total_vol_remaining.parse = TvbRange.int
+
 -- Display: Total Vol Remaining
 nse_nsefo_dropcopy_nnfdc_v3_0.total_vol_remaining.display = function(value)
   return "Total Vol Remaining: "..value
@@ -2161,7 +2329,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.total_vol_remaining.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.total_vol_remaining.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.total_vol_remaining.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.total_vol_remaining.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.total_vol_remaining, range, value, display)
@@ -2175,6 +2343,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.total_vol_remaining_1 = {}
 -- Size: Total Vol Remaining 1
 nse_nsefo_dropcopy_nnfdc_v3_0.total_vol_remaining_1.size = 4
 
+-- Parse: Total Vol Remaining 1
+nse_nsefo_dropcopy_nnfdc_v3_0.total_vol_remaining_1.parse = TvbRange.int
+
 -- Display: Total Vol Remaining 1
 nse_nsefo_dropcopy_nnfdc_v3_0.total_vol_remaining_1.display = function(value)
   return "Total Vol Remaining 1: "..value
@@ -2184,7 +2355,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.total_vol_remaining_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.total_vol_remaining_1.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.total_vol_remaining_1.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.total_vol_remaining_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.total_vol_remaining_1, range, value, display)
@@ -2198,6 +2369,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.total_vol_remaining_2 = {}
 -- Size: Total Vol Remaining 2
 nse_nsefo_dropcopy_nnfdc_v3_0.total_vol_remaining_2.size = 4
 
+-- Parse: Total Vol Remaining 2
+nse_nsefo_dropcopy_nnfdc_v3_0.total_vol_remaining_2.parse = TvbRange.int
+
 -- Display: Total Vol Remaining 2
 nse_nsefo_dropcopy_nnfdc_v3_0.total_vol_remaining_2.display = function(value)
   return "Total Vol Remaining 2: "..value
@@ -2207,7 +2381,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.total_vol_remaining_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.total_vol_remaining_2.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.total_vol_remaining_2.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.total_vol_remaining_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.total_vol_remaining_2, range, value, display)
@@ -2221,6 +2395,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.trader_id = {}
 -- Size: Trader Id
 nse_nsefo_dropcopy_nnfdc_v3_0.trader_id.size = 4
 
+-- Parse: Trader Id
+nse_nsefo_dropcopy_nnfdc_v3_0.trader_id.parse = TvbRange.int
+
 -- Display: Trader Id
 nse_nsefo_dropcopy_nnfdc_v3_0.trader_id.display = function(value)
   return "Trader Id: "..value
@@ -2230,7 +2407,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.trader_id.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.trader_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.trader_id.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.trader_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.trader_id, range, value, display)
@@ -2244,6 +2421,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.trader_id_1 = {}
 -- Size: Trader Id 1
 nse_nsefo_dropcopy_nnfdc_v3_0.trader_id_1.size = 4
 
+-- Parse: Trader Id 1
+nse_nsefo_dropcopy_nnfdc_v3_0.trader_id_1.parse = TvbRange.int
+
 -- Display: Trader Id 1
 nse_nsefo_dropcopy_nnfdc_v3_0.trader_id_1.display = function(value)
   return "Trader Id 1: "..value
@@ -2253,7 +2433,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.trader_id_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.trader_id_1.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.trader_id_1.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.trader_id_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.trader_id_1, range, value, display)
@@ -2267,6 +2447,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.trader_number = {}
 -- Size: Trader Number
 nse_nsefo_dropcopy_nnfdc_v3_0.trader_number.size = 4
 
+-- Parse: Trader Number
+nse_nsefo_dropcopy_nnfdc_v3_0.trader_number.parse = TvbRange.int
+
 -- Display: Trader Number
 nse_nsefo_dropcopy_nnfdc_v3_0.trader_number.display = function(value)
   return "Trader Number: "..value
@@ -2276,7 +2459,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.trader_number.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.trader_number.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.trader_number.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.trader_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.trader_number, range, value, display)
@@ -2289,6 +2472,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.transaction_code = {}
 
 -- Size: Transaction Code
 nse_nsefo_dropcopy_nnfdc_v3_0.transaction_code.size = 2
+
+-- Parse: Transaction Code
+nse_nsefo_dropcopy_nnfdc_v3_0.transaction_code.parse = TvbRange.int
 
 -- Display: Transaction Code
 nse_nsefo_dropcopy_nnfdc_v3_0.transaction_code.labels = {
@@ -2344,7 +2530,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.transaction_code.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.transaction_code.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.transaction_code.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.transaction_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.transaction_code, range, value, display)
@@ -2357,6 +2543,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.trigger_price = {}
 
 -- Size: Trigger Price
 nse_nsefo_dropcopy_nnfdc_v3_0.trigger_price.size = 4
+
+-- Parse: Trigger Price
+nse_nsefo_dropcopy_nnfdc_v3_0.trigger_price.parse = TvbRange.int
 
 -- Display: Trigger Price
 nse_nsefo_dropcopy_nnfdc_v3_0.trigger_price.display = function(value)
@@ -2372,7 +2561,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.trigger_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.trigger_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsefo_dropcopy_nnfdc_v3_0.trigger_price.parse(range)
   local value = nse_nsefo_dropcopy_nnfdc_v3_0.trigger_price.translate(raw)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.trigger_price.display(value, buffer, offset, packet, parent)
 
@@ -2387,6 +2576,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.user_id = {}
 -- Size: User Id
 nse_nsefo_dropcopy_nnfdc_v3_0.user_id.size = 4
 
+-- Parse: User Id
+nse_nsefo_dropcopy_nnfdc_v3_0.user_id.parse = TvbRange.int
+
 -- Display: User Id
 nse_nsefo_dropcopy_nnfdc_v3_0.user_id.display = function(value)
   return "User Id: "..value
@@ -2396,7 +2588,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.user_id.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.user_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.user_id.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.user_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.user_id, range, value, display)
@@ -2410,6 +2602,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.volume = {}
 -- Size: Volume
 nse_nsefo_dropcopy_nnfdc_v3_0.volume.size = 4
 
+-- Parse: Volume
+nse_nsefo_dropcopy_nnfdc_v3_0.volume.parse = TvbRange.int
+
 -- Display: Volume
 nse_nsefo_dropcopy_nnfdc_v3_0.volume.display = function(value)
   return "Volume: "..value
@@ -2419,7 +2614,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.volume.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.volume.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.volume.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.volume, range, value, display)
@@ -2433,6 +2628,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.volume_1 = {}
 -- Size: Volume 1
 nse_nsefo_dropcopy_nnfdc_v3_0.volume_1.size = 4
 
+-- Parse: Volume 1
+nse_nsefo_dropcopy_nnfdc_v3_0.volume_1.parse = TvbRange.int
+
 -- Display: Volume 1
 nse_nsefo_dropcopy_nnfdc_v3_0.volume_1.display = function(value)
   return "Volume 1: "..value
@@ -2442,7 +2640,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.volume_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.volume_1.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.volume_1.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.volume_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.volume_1, range, value, display)
@@ -2456,6 +2654,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.volume_2 = {}
 -- Size: Volume 2
 nse_nsefo_dropcopy_nnfdc_v3_0.volume_2.size = 4
 
+-- Parse: Volume 2
+nse_nsefo_dropcopy_nnfdc_v3_0.volume_2.parse = TvbRange.int
+
 -- Display: Volume 2
 nse_nsefo_dropcopy_nnfdc_v3_0.volume_2.display = function(value)
   return "Volume 2: "..value
@@ -2465,7 +2666,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.volume_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsefo_dropcopy_nnfdc_v3_0.volume_2.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.volume_2.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.volume_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.volume_2, range, value, display)
@@ -2483,6 +2684,9 @@ nse_nsefo_dropcopy_nnfdc_v3_0.st_order_flags = {}
 
 -- Size: St Order Flags
 nse_nsefo_dropcopy_nnfdc_v3_0.st_order_flags.size = 2
+
+-- Parse: St Order Flags
+nse_nsefo_dropcopy_nnfdc_v3_0.st_order_flags.parse = TvbRange.uint
 
 -- Display: St Order Flags
 nse_nsefo_dropcopy_nnfdc_v3_0.st_order_flags.display = function(range, value, packet, parent)
@@ -2608,7 +2812,7 @@ end
 nse_nsefo_dropcopy_nnfdc_v3_0.st_order_flags.dissect = function(buffer, offset, packet, parent)
   local size = nse_nsefo_dropcopy_nnfdc_v3_0.st_order_flags.size
   local range = buffer(offset, size)
-  local value = range:uint()
+  local value = nse_nsefo_dropcopy_nnfdc_v3_0.st_order_flags.parse(range)
   local display = nse_nsefo_dropcopy_nnfdc_v3_0.st_order_flags.display(range, value, packet, parent)
   local element = parent:add(omi_nse_nsefo_dropcopy_nnfdc_v3_0.fields.st_order_flags, range, display)
 

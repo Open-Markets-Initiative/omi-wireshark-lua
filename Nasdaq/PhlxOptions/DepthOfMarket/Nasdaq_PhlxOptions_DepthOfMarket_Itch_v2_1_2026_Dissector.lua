@@ -146,10 +146,10 @@ omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.sequenced_data_packet
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.experts.not_a_number = ProtoExpert.new("omi.nasdaq.phlxoptions.depthofmarket.itch.v2.1.2026.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.experts.undecoded = ProtoExpert.new("omi.nasdaq.phlxoptions.depthofmarket.itch.v2.1.2026.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.experts.trailing_bytes = ProtoExpert.new("omi.nasdaq.phlxoptions.depthofmarket.itch.v2.1.2026.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.experts.packet_length_too_small = ProtoExpert.new("omi.nasdaq.phlxoptions.depthofmarket.itch.v2.1.2026.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.experts.not_a_number = ProtoExpert.new("nasdaq.phlxoptions.depthofmarket.itch.v2.1.2026.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.experts.undecoded = ProtoExpert.new("nasdaq.phlxoptions.depthofmarket.itch.v2.1.2026.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.experts.trailing_bytes = ProtoExpert.new("nasdaq.phlxoptions.depthofmarket.itch.v2.1.2026.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.experts.packet_length_too_small = ProtoExpert.new("nasdaq.phlxoptions.depthofmarket.itch.v2.1.2026.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Nasdaq PhlxOptions DepthOfMarket Itch 2.1.2026 Formatting
@@ -395,6 +395,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_price_long = {}
 -- Size: Ask Price Long
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_price_long.size = 4
 
+-- Parse: Ask Price Long
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_price_long.parse = TvbRange.int
+
 -- Display: Ask Price Long
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_price_long.display = function(value)
   return "Ask Price Long: "..value
@@ -409,7 +412,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_price_long.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_price_long.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_price_long.parse(range)
   local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_price_long.translate(raw)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_price_long.display(value, buffer, offset, packet, parent)
 
@@ -423,6 +426,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_price_short = {}
 
 -- Size: Ask Price Short
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_price_short.size = 2
+
+-- Parse: Ask Price Short
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_price_short.parse = TvbRange.uint
 
 -- Display: Ask Price Short
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_price_short.display = function(value)
@@ -438,7 +444,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_price_short.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_price_short.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_price_short.parse(range)
   local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_price_short.translate(raw)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_price_short.display(value, buffer, offset, packet, parent)
 
@@ -453,6 +459,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_reference_number = {}
 -- Size: Ask Reference Number
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_reference_number.size = 8
 
+-- Parse: Ask Reference Number
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_reference_number.parse = TvbRange.uint64
+
 -- Display: Ask Reference Number
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_reference_number.display = function(value)
   return "Ask Reference Number: "..value
@@ -462,7 +471,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_reference_number.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.ask_reference_number, range, value, display)
@@ -476,6 +485,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_size_long = {}
 -- Size: Ask Size Long
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_size_long.size = 4
 
+-- Parse: Ask Size Long
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_size_long.parse = TvbRange.uint
+
 -- Display: Ask Size Long
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_size_long.display = function(value)
   return "Ask Size Long: "..value
@@ -485,7 +497,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_size_long.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_size_long.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_size_long.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_size_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.ask_size_long, range, value, display)
@@ -499,6 +511,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_size_short = {}
 -- Size: Ask Size Short
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_size_short.size = 2
 
+-- Parse: Ask Size Short
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_size_short.parse = TvbRange.uint
+
 -- Display: Ask Size Short
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_size_short.display = function(value)
   return "Ask Size Short: "..value
@@ -508,7 +523,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_size_short.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_size_short.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_size_short.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.ask_size_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.ask_size_short, range, value, display)
@@ -522,6 +537,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.auction_id = {}
 -- Size: Auction Id
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.auction_id.size = 4
 
+-- Parse: Auction Id
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.auction_id.parse = TvbRange.uint
+
 -- Display: Auction Id
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.auction_id.display = function(value)
   return "Auction Id: "..value
@@ -531,7 +549,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.auction_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.auction_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.auction_id.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.auction_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.auction_id, range, value, display)
@@ -544,6 +562,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.auction_type = {}
 
 -- Size: Auction Type
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.auction_type.size = 1
+
+-- Parse: Auction Type
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.auction_type.parse = TvbRange.string
 
 -- Display: Auction Type
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.auction_type.labels = {
@@ -559,7 +580,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.auction_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.auction_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.auction_type.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.auction_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.auction_type, range, value, display)
@@ -572,6 +593,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_price_long = {}
 
 -- Size: Bid Price Long
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_price_long.size = 4
+
+-- Parse: Bid Price Long
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_price_long.parse = TvbRange.int
 
 -- Display: Bid Price Long
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_price_long.display = function(value)
@@ -587,7 +611,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_price_long.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_price_long.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_price_long.parse(range)
   local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_price_long.translate(raw)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_price_long.display(value, buffer, offset, packet, parent)
 
@@ -601,6 +625,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_price_short = {}
 
 -- Size: Bid Price Short
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_price_short.size = 2
+
+-- Parse: Bid Price Short
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_price_short.parse = TvbRange.uint
 
 -- Display: Bid Price Short
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_price_short.display = function(value)
@@ -616,7 +643,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_price_short.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_price_short.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_price_short.parse(range)
   local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_price_short.translate(raw)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_price_short.display(value, buffer, offset, packet, parent)
 
@@ -631,6 +658,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_reference_number = {}
 -- Size: Bid Reference Number
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_reference_number.size = 8
 
+-- Parse: Bid Reference Number
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_reference_number.parse = TvbRange.uint64
+
 -- Display: Bid Reference Number
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_reference_number.display = function(value)
   return "Bid Reference Number: "..value
@@ -640,7 +670,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_reference_number.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.bid_reference_number, range, value, display)
@@ -654,6 +684,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_size_long = {}
 -- Size: Bid Size Long
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_size_long.size = 4
 
+-- Parse: Bid Size Long
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_size_long.parse = TvbRange.uint
+
 -- Display: Bid Size Long
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_size_long.display = function(value)
   return "Bid Size Long: "..value
@@ -663,7 +696,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_size_long.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_size_long.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_size_long.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_size_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.bid_size_long, range, value, display)
@@ -677,6 +710,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_size_short = {}
 -- Size: Bid Size Short
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_size_short.size = 2
 
+-- Parse: Bid Size Short
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_size_short.parse = TvbRange.uint
+
 -- Display: Bid Size Short
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_size_short.display = function(value)
   return "Bid Size Short: "..value
@@ -686,7 +722,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_size_short.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_size_short.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_size_short.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.bid_size_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.bid_size_short, range, value, display)
@@ -700,6 +736,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.cancelled_volume = {}
 -- Size: Cancelled Volume
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.cancelled_volume.size = 4
 
+-- Parse: Cancelled Volume
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.cancelled_volume.parse = TvbRange.uint
+
 -- Display: Cancelled Volume
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.cancelled_volume.display = function(value)
   return "Cancelled Volume: "..value
@@ -709,7 +748,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.cancelled_volume.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.cancelled_volume.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.cancelled_volume.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.cancelled_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.cancelled_volume, range, value, display)
@@ -722,6 +761,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.change_reason = {}
 
 -- Size: Change Reason
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.change_reason.size = 1
+
+-- Parse: Change Reason
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.change_reason.parse = TvbRange.string
 
 -- Display: Change Reason
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.change_reason.labels = {
@@ -738,7 +780,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.change_reason.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.change_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.change_reason.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.change_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.change_reason, range, value, display)
@@ -751,6 +793,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.client_packet_type = {}
 
 -- Size: Client Packet Type
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.client_packet_type.size = 1
+
+-- Parse: Client Packet Type
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.client_packet_type.parse = TvbRange.string
 
 -- Display: Client Packet Type
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.client_packet_type.labels = {
@@ -769,7 +814,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.client_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.client_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.client_packet_type.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.client_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.client_packet_type, range, value, display)
@@ -782,6 +827,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.closing_type = {}
 
 -- Size: Closing Type
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.closing_type.size = 1
+
+-- Parse: Closing Type
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.closing_type.parse = TvbRange.string
 
 -- Display: Closing Type
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.closing_type.labels = {
@@ -798,7 +846,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.closing_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.closing_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.closing_type.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.closing_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.closing_type, range, value, display)
@@ -812,6 +860,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.cross_number = {}
 -- Size: Cross Number
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.cross_number.size = 4
 
+-- Parse: Cross Number
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.cross_number.parse = TvbRange.uint
+
 -- Display: Cross Number
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.cross_number.display = function(value)
   return "Cross Number: "..value
@@ -821,7 +872,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.cross_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.cross_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.cross_number.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.cross_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.cross_number, range, value, display)
@@ -834,6 +885,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.cross_type = {}
 
 -- Size: Cross Type
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.cross_type.size = 1
+
+-- Parse: Cross Type
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.cross_type.parse = TvbRange.string
 
 -- Display: Cross Type
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.cross_type.labels = {
@@ -856,7 +910,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.cross_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.cross_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.cross_type.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.cross_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.cross_type, range, value, display)
@@ -869,6 +923,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.current_trading_state = {}
 
 -- Size: Current Trading State
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.current_trading_state.size = 1
+
+-- Parse: Current Trading State
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.current_trading_state.parse = TvbRange.string
 
 -- Display: Current Trading State
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.current_trading_state.labels = {
@@ -890,7 +947,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.current_trading_state.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.current_trading_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.current_trading_state.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.current_trading_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.current_trading_state, range, value, display)
@@ -946,6 +1003,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.event_code = {}
 -- Size: Event Code
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.event_code.size = 1
 
+-- Parse: Event Code
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.event_code.parse = TvbRange.string
+
 -- Display: Event Code
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.event_code.labels = {
   ["O"] = "Event Code: Start Of Messages (O)",
@@ -966,7 +1026,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.event_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.event_code.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.event_code, range, value, display)
@@ -980,6 +1040,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.executed_volume = {}
 -- Size: Executed Volume
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.executed_volume.size = 4
 
+-- Parse: Executed Volume
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.executed_volume.parse = TvbRange.uint
+
 -- Display: Executed Volume
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.executed_volume.display = function(value)
   return "Executed Volume: "..value
@@ -989,7 +1052,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.executed_volume.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.executed_volume.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.executed_volume.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.executed_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.executed_volume, range, value, display)
@@ -1003,6 +1066,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.expiration_day = {}
 -- Size: Expiration Day
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.expiration_day.size = 1
 
+-- Parse: Expiration Day
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.expiration_day.parse = TvbRange.uint
+
 -- Display: Expiration Day
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.expiration_day.display = function(value)
   return "Expiration Day: "..value
@@ -1012,7 +1078,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.expiration_day.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.expiration_day.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.expiration_day.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.expiration_day.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.expiration_day, range, value, display)
@@ -1026,6 +1092,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.expiration_month = {}
 -- Size: Expiration Month
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.expiration_month.size = 1
 
+-- Parse: Expiration Month
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.expiration_month.parse = TvbRange.uint
+
 -- Display: Expiration Month
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.expiration_month.display = function(value)
   return "Expiration Month: "..value
@@ -1035,7 +1104,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.expiration_month.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.expiration_month.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.expiration_month.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.expiration_month.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.expiration_month, range, value, display)
@@ -1049,6 +1118,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.expiration_year = {}
 -- Size: Expiration Year
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.expiration_year.size = 1
 
+-- Parse: Expiration Year
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.expiration_year.parse = TvbRange.uint
+
 -- Display: Expiration Year
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.expiration_year.display = function(value)
   return "Expiration Year: "..value
@@ -1058,7 +1130,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.expiration_year.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.expiration_year.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.expiration_year.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.expiration_year.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.expiration_year, range, value, display)
@@ -1071,6 +1143,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.explicit_strike_price = {}
 
 -- Size: Explicit Strike Price
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.explicit_strike_price.size = 4
+
+-- Parse: Explicit Strike Price
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.explicit_strike_price.parse = TvbRange.int
 
 -- Display: Explicit Strike Price
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.explicit_strike_price.display = function(value)
@@ -1086,7 +1161,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.explicit_strike_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.explicit_strike_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.explicit_strike_price.parse(range)
   local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.explicit_strike_price.translate(raw)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.explicit_strike_price.display(value, buffer, offset, packet, parent)
 
@@ -1101,6 +1176,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.imbalance_volume = {}
 -- Size: Imbalance Volume
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.imbalance_volume.size = 4
 
+-- Parse: Imbalance Volume
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.imbalance_volume.parse = TvbRange.uint
+
 -- Display: Imbalance Volume
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.imbalance_volume.display = function(value)
   return "Imbalance Volume: "..value
@@ -1110,7 +1188,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.imbalance_volume.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.imbalance_volume.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.imbalance_volume.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.imbalance_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.imbalance_volume, range, value, display)
@@ -1124,6 +1202,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.instrument_id = {}
 -- Size: Instrument Id
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.instrument_id.size = 4
 
+-- Parse: Instrument Id
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.instrument_id.parse = TvbRange.uint
+
 -- Display: Instrument Id
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.instrument_id.display = function(value)
   return "Instrument Id: "..value
@@ -1133,7 +1214,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.instrument_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.instrument_id.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.instrument_id, range, value, display)
@@ -1147,6 +1228,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.match_number = {}
 -- Size: Match Number
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.match_number.size = 4
 
+-- Parse: Match Number
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.match_number.parse = TvbRange.uint
+
 -- Display: Match Number
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.match_number.display = function(value)
   return "Match Number: "..value
@@ -1156,7 +1240,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.match_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.match_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.match_number.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.match_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.match_number, range, value, display)
@@ -1170,6 +1254,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.message_count = {}
 -- Size: Message Count
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.message_count.size = 2
 
+-- Parse: Message Count
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.message_count.display = function(value)
   return "Message Count: "..value
@@ -1179,7 +1266,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.message_count.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.message_count.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.message_count, range, value, display)
@@ -1193,6 +1280,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.message_length = {}
 -- Size: Message Length
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.message_length.size = 2
 
+-- Parse: Message Length
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.message_length.display = function(value)
   return "Message Length: "..value
@@ -1202,7 +1292,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.message_length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.message_length.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.message_length, range, value, display)
@@ -1215,6 +1305,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.message_type = {}
 
 -- Size: Message Type
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.message_type.size = 1
+
+-- Parse: Message Type
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.message_type.labels = {
@@ -1247,7 +1340,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.message_type.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.message_type, range, value, display)
@@ -1260,6 +1353,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.mpv = {}
 
 -- Size: Mpv
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.mpv.size = 1
+
+-- Parse: Mpv
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.mpv.parse = TvbRange.string
 
 -- Display: Mpv
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.mpv.labels = {
@@ -1276,7 +1372,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.mpv.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.mpv.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.mpv.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.mpv.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.mpv, range, value, display)
@@ -1290,6 +1386,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.new_reference_number = {}
 -- Size: New Reference Number
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.new_reference_number.size = 8
 
+-- Parse: New Reference Number
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.new_reference_number.parse = TvbRange.uint64
+
 -- Display: New Reference Number
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.new_reference_number.display = function(value)
   return "New Reference Number: "..value
@@ -1299,7 +1398,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.new_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.new_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.new_reference_number.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.new_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.new_reference_number, range, value, display)
@@ -1312,6 +1411,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.option_type = {}
 
 -- Size: Option Type
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.option_type.size = 1
+
+-- Parse: Option Type
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.option_type.parse = TvbRange.string
 
 -- Display: Option Type
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.option_type.labels = {
@@ -1328,7 +1430,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.option_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.option_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.option_type.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.option_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.option_type, range, value, display)
@@ -1341,6 +1443,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.order_capacity = {}
 
 -- Size: Order Capacity
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.order_capacity.size = 1
+
+-- Parse: Order Capacity
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.order_capacity.parse = TvbRange.string
 
 -- Display: Order Capacity
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.order_capacity.display = function(value)
@@ -1376,7 +1481,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.order_capacity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.order_capacity.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.order_capacity.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.order_capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.order_capacity, range, value, display)
@@ -1390,6 +1495,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.order_reference_number = {}
 -- Size: Order Reference Number
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.order_reference_number.size = 8
 
+-- Parse: Order Reference Number
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.order_reference_number.parse = TvbRange.uint64
+
 -- Display: Order Reference Number
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.order_reference_number.display = function(value)
   return "Order Reference Number: "..value
@@ -1399,7 +1507,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.order_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.order_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.order_reference_number.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.order_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.order_reference_number, range, value, display)
@@ -1413,6 +1521,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.original_ask_reference_number = 
 -- Size: Original Ask Reference Number
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.original_ask_reference_number.size = 8
 
+-- Parse: Original Ask Reference Number
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.original_ask_reference_number.parse = TvbRange.uint64
+
 -- Display: Original Ask Reference Number
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.original_ask_reference_number.display = function(value)
   return "Original Ask Reference Number: "..value
@@ -1422,7 +1533,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.original_ask_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.original_ask_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.original_ask_reference_number.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.original_ask_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.original_ask_reference_number, range, value, display)
@@ -1436,6 +1547,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.original_bid_reference_number = 
 -- Size: Original Bid Reference Number
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.original_bid_reference_number.size = 8
 
+-- Parse: Original Bid Reference Number
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.original_bid_reference_number.parse = TvbRange.uint64
+
 -- Display: Original Bid Reference Number
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.original_bid_reference_number.display = function(value)
   return "Original Bid Reference Number: "..value
@@ -1445,7 +1559,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.original_bid_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.original_bid_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.original_bid_reference_number.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.original_bid_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.original_bid_reference_number, range, value, display)
@@ -1459,6 +1573,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.packet_length = {}
 -- Size: Packet Length
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.packet_length.size = 2
 
+-- Parse: Packet Length
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.packet_length.parse = TvbRange.uint
+
 -- Display: Packet Length
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -1468,7 +1585,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.packet_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.packet_length.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.packet_length, range, value, display)
@@ -1482,6 +1599,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.paired_quantity = {}
 -- Size: Paired Quantity
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.paired_quantity.size = 4
 
+-- Parse: Paired Quantity
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.paired_quantity.parse = TvbRange.uint
+
 -- Display: Paired Quantity
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.paired_quantity.display = function(value)
   return "Paired Quantity: "..value
@@ -1491,7 +1611,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.paired_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.paired_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.paired_quantity.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.paired_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.paired_quantity, range, value, display)
@@ -1528,6 +1648,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.price_imbalance_price = {}
 -- Size: Price Imbalance Price
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.price_imbalance_price.size = 4
 
+-- Parse: Price Imbalance Price
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.price_imbalance_price.parse = TvbRange.int
+
 -- Display: Price Imbalance Price
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.price_imbalance_price.display = function(value)
   return "Price Imbalance Price: "..value
@@ -1542,7 +1665,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.price_imbalance_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.price_imbalance_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.price_imbalance_price.parse(range)
   local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.price_imbalance_price.translate(raw)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.price_imbalance_price.display(value, buffer, offset, packet, parent)
 
@@ -1556,6 +1679,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.price_long = {}
 
 -- Size: Price Long
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.price_long.size = 4
+
+-- Parse: Price Long
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.price_long.parse = TvbRange.int
 
 -- Display: Price Long
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.price_long.display = function(value)
@@ -1571,7 +1697,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.price_long.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.price_long.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.price_long.parse(range)
   local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.price_long.translate(raw)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.price_long.display(value, buffer, offset, packet, parent)
 
@@ -1585,6 +1711,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.price_short = {}
 
 -- Size: Price Short
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.price_short.size = 2
+
+-- Parse: Price Short
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.price_short.parse = TvbRange.uint
 
 -- Display: Price Short
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.price_short.display = function(value)
@@ -1600,7 +1729,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.price_short.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.price_short.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.price_short.parse(range)
   local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.price_short.translate(raw)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.price_short.display(value, buffer, offset, packet, parent)
 
@@ -1614,6 +1743,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.printable = {}
 
 -- Size: Printable
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.printable.size = 1
+
+-- Parse: Printable
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.printable.parse = TvbRange.string
 
 -- Display: Printable
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.printable.labels = {
@@ -1629,7 +1761,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.printable.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.printable.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.printable.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.printable.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.printable, range, value, display)
@@ -1642,6 +1774,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.reject_reason_code = {}
 
 -- Size: Reject Reason Code
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.reject_reason_code.size = 1
+
+-- Parse: Reject Reason Code
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.reject_reason_code.parse = TvbRange.string
 
 -- Display: Reject Reason Code
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.reject_reason_code.labels = {
@@ -1657,7 +1792,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.reject_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.reject_reason_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.reject_reason_code.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.reject_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.reject_reason_code, range, value, display)
@@ -1732,6 +1867,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.reserved_16 = {}
 -- Size: Reserved 16
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.reserved_16.size = 16
 
+-- Parse: Reserved 16
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.reserved_16.parse = TvbRange.bytes
+
 -- Display: Reserved 16
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.reserved_16.display = function(value)
   return "Reserved 16: "..value
@@ -1741,7 +1879,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.reserved_16.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.reserved_16.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.reserved_16.parse(range):tohex(false, " ")
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.reserved_16.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.reserved_16, range, range:raw(), display)
@@ -1755,6 +1893,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.reserved_4 = {}
 -- Size: Reserved 4
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.reserved_4.size = 4
 
+-- Parse: Reserved 4
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.reserved_4.parse = TvbRange.bytes
+
 -- Display: Reserved 4
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.reserved_4.display = function(value)
   return "Reserved 4: "..value
@@ -1764,7 +1905,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.reserved_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.reserved_4.parse(range):tohex(false, " ")
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.reserved_4, range, range:raw(), display)
@@ -1801,6 +1942,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.sequence_number = {}
 -- Size: Sequence Number
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.sequence_number.size = 8
 
+-- Parse: Sequence Number
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.sequence_number.parse = TvbRange.uint64
+
 -- Display: Sequence Number
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1810,7 +1954,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.sequence_number.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.sequence_number, range, value, display)
@@ -1823,6 +1967,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.sequenced_message_type.size = 1
+
+-- Parse: Sequenced Message Type
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.sequenced_message_type.parse = TvbRange.string
 
 -- Display: Sequenced Message Type
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.sequenced_message_type.labels = {
@@ -1856,7 +2003,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.sequenced_message_type.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.sequenced_message_type, range, value, display)
@@ -1869,6 +2016,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.server_packet_type = {}
 
 -- Size: Server Packet Type
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.server_packet_type.size = 1
+
+-- Parse: Server Packet Type
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.server_packet_type.parse = TvbRange.string
 
 -- Display: Server Packet Type
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.server_packet_type.labels = {
@@ -1888,7 +2038,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.server_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.server_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.server_packet_type.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.server_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.server_packet_type, range, value, display)
@@ -1941,6 +2091,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.side = {}
 -- Size: Side
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.side.size = 1
 
+-- Parse: Side
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.side.parse = TvbRange.string
+
 -- Display: Side
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.side.labels = {
   ["B"] = "Side: Buy (B)",
@@ -1957,7 +2110,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.side.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.side.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.side, range, value, display)
@@ -1970,6 +2123,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.side_imbalance_direction = {}
 
 -- Size: Side Imbalance Direction
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.side_imbalance_direction.size = 1
+
+-- Parse: Side Imbalance Direction
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.side_imbalance_direction.parse = TvbRange.string
 
 -- Display: Side Imbalance Direction
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.side_imbalance_direction.labels = {
@@ -1985,7 +2141,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.side_imbalance_direction.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.side_imbalance_direction.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.side_imbalance_direction.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.side_imbalance_direction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.side_imbalance_direction, range, value, display)
@@ -1999,6 +2155,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.strategy_id = {}
 -- Size: Strategy Id
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.strategy_id.size = 4
 
+-- Parse: Strategy Id
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.strategy_id.parse = TvbRange.uint
+
 -- Display: Strategy Id
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.strategy_id.display = function(value)
   return "Strategy Id: "..value
@@ -2008,7 +2167,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.strategy_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.strategy_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.strategy_id.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.strategy_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.strategy_id, range, value, display)
@@ -2021,6 +2180,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.timestamp = {}
 
 -- Size: Timestamp
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.timestamp.size = 8
+
+-- Parse: Timestamp
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.timestamp.parse = TvbRange.uint64
 
 -- Display: Timestamp
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.timestamp.display = function(value, buffer, offset, packet, parent)
@@ -2062,7 +2224,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.timestamp.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.timestamp.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.timestamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.timestamp, range, value, display)
@@ -2076,6 +2238,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.tracking_number = {}
 -- Size: Tracking Number
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.tracking_number.size = 2
 
+-- Parse: Tracking Number
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.tracking_number.parse = TvbRange.uint
+
 -- Display: Tracking Number
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.tracking_number.display = function(value)
   return "Tracking Number: "..value
@@ -2085,7 +2250,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.tracking_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.tracking_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.tracking_number.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.tracking_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.tracking_number, range, value, display)
@@ -2098,6 +2263,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.tradable = {}
 
 -- Size: Tradable
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.tradable.size = 1
+
+-- Parse: Tradable
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.tradable.parse = TvbRange.string
 
 -- Display: Tradable
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.tradable.labels = {
@@ -2113,7 +2281,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.tradable.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.tradable.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.tradable.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.tradable.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.tradable, range, value, display)
@@ -2127,6 +2295,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.trade_condition = {}
 -- Size: Trade Condition
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.trade_condition.size = 1
 
+-- Parse: Trade Condition
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.trade_condition.parse = TvbRange.string
+
 -- Display: Trade Condition
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.trade_condition.display = function(value)
   return "Trade Condition: "..value
@@ -2136,7 +2307,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.trade_condition.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.trade_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.trade_condition.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.trade_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.trade_condition, range, value, display)
@@ -2149,6 +2320,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.trade_type = {}
 
 -- Size: Trade Type
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.trade_type.size = 1
+
+-- Parse: Trade Type
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.trade_type.parse = TvbRange.string
 
 -- Display: Trade Type
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.trade_type.labels = {
@@ -2163,7 +2337,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.trade_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.trade_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.trade_type.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.trade_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.trade_type, range, value, display)
@@ -2219,6 +2393,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.unsequenced_message_type = {}
 -- Size: Unsequenced Message Type
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.unsequenced_message_type.size = 1
 
+-- Parse: Unsequenced Message Type
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.unsequenced_message_type.parse = TvbRange.string
+
 -- Display: Unsequenced Message Type
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.unsequenced_message_type.display = function(value)
   return "Unsequenced Message Type: "..value
@@ -2228,7 +2405,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.unsequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.unsequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.unsequenced_message_type.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.unsequenced_message_type, range, value, display)
@@ -2265,6 +2442,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.volume_long = {}
 -- Size: Volume Long
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.volume_long.size = 4
 
+-- Parse: Volume Long
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.volume_long.parse = TvbRange.uint
+
 -- Display: Volume Long
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.volume_long.display = function(value)
   return "Volume Long: "..value
@@ -2274,7 +2454,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.volume_long.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.volume_long.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.volume_long.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.volume_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.volume_long, range, value, display)
@@ -2288,6 +2468,9 @@ nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.volume_short = {}
 -- Size: Volume Short
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.volume_short.size = 2
 
+-- Parse: Volume Short
+nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.volume_short.parse = TvbRange.uint
+
 -- Display: Volume Short
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.volume_short.display = function(value)
   return "Volume Short: "..value
@@ -2297,7 +2480,7 @@ end
 nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.volume_short.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.volume_short.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.volume_short.parse(range)
   local display = nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.volume_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_depthofmarket_itch_v2_1_2026.fields.volume_short, range, value, display)

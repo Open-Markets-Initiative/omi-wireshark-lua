@@ -53,8 +53,8 @@ omi_cboe_c1options_index_csm_v1_3_3.fields.message_index = ProtoField.new("Messa
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_cboe_c1options_index_csm_v1_3_3.experts.undecoded = ProtoExpert.new("omi.cboe.c1options.index.csm.v1.3.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cboe_c1options_index_csm_v1_3_3.experts.trailing_bytes = ProtoExpert.new("omi.cboe.c1options.index.csm.v1.3.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_cboe_c1options_index_csm_v1_3_3.experts.undecoded = ProtoExpert.new("cboe.c1options.index.csm.v1.3.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cboe_c1options_index_csm_v1_3_3.experts.trailing_bytes = ProtoExpert.new("cboe.c1options.index.csm.v1.3.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Cboe C1Options Index Csm 1.3.3 Formatting
@@ -140,6 +140,9 @@ cboe_c1options_index_csm_v1_3_3.first_msg_seq_num = {}
 -- Size: First Msg Seq Num
 cboe_c1options_index_csm_v1_3_3.first_msg_seq_num.size = 4
 
+-- Parse: First Msg Seq Num
+cboe_c1options_index_csm_v1_3_3.first_msg_seq_num.parse = TvbRange.uint
+
 -- Display: First Msg Seq Num
 cboe_c1options_index_csm_v1_3_3.first_msg_seq_num.display = function(value)
   return "First Msg Seq Num: "..value
@@ -149,7 +152,7 @@ end
 cboe_c1options_index_csm_v1_3_3.first_msg_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_index_csm_v1_3_3.first_msg_seq_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_index_csm_v1_3_3.first_msg_seq_num.parse(range)
   local display = cboe_c1options_index_csm_v1_3_3.first_msg_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.first_msg_seq_num, range, value, display)
@@ -163,6 +166,9 @@ cboe_c1options_index_csm_v1_3_3.md_entry_px_exponent = {}
 -- Size: Md Entry Px Exponent
 cboe_c1options_index_csm_v1_3_3.md_entry_px_exponent.size = 1
 
+-- Parse: Md Entry Px Exponent
+cboe_c1options_index_csm_v1_3_3.md_entry_px_exponent.parse = TvbRange.int
+
 -- Display: Md Entry Px Exponent
 cboe_c1options_index_csm_v1_3_3.md_entry_px_exponent.display = function(value)
   return "Md Entry Px Exponent: "..value
@@ -172,7 +178,7 @@ end
 cboe_c1options_index_csm_v1_3_3.md_entry_px_exponent.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_index_csm_v1_3_3.md_entry_px_exponent.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cboe_c1options_index_csm_v1_3_3.md_entry_px_exponent.parse(range)
   local display = cboe_c1options_index_csm_v1_3_3.md_entry_px_exponent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.md_entry_px_exponent, range, value, display)
@@ -186,6 +192,9 @@ cboe_c1options_index_csm_v1_3_3.md_entry_px_mantissa = {}
 -- Size: Md Entry Px Mantissa
 cboe_c1options_index_csm_v1_3_3.md_entry_px_mantissa.size = 4
 
+-- Parse: Md Entry Px Mantissa
+cboe_c1options_index_csm_v1_3_3.md_entry_px_mantissa.parse = TvbRange.int
+
 -- Display: Md Entry Px Mantissa
 cboe_c1options_index_csm_v1_3_3.md_entry_px_mantissa.display = function(value)
   return "Md Entry Px Mantissa: "..value
@@ -195,7 +204,7 @@ end
 cboe_c1options_index_csm_v1_3_3.md_entry_px_mantissa.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_index_csm_v1_3_3.md_entry_px_mantissa.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cboe_c1options_index_csm_v1_3_3.md_entry_px_mantissa.parse(range)
   local display = cboe_c1options_index_csm_v1_3_3.md_entry_px_mantissa.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.md_entry_px_mantissa, range, value, display)
@@ -208,6 +217,9 @@ cboe_c1options_index_csm_v1_3_3.md_entry_type = {}
 
 -- Size: Md Entry Type
 cboe_c1options_index_csm_v1_3_3.md_entry_type.size = 1
+
+-- Parse: Md Entry Type
+cboe_c1options_index_csm_v1_3_3.md_entry_type.parse = TvbRange.string
 
 -- Display: Md Entry Type
 cboe_c1options_index_csm_v1_3_3.md_entry_type.labels = {
@@ -224,7 +236,7 @@ end
 cboe_c1options_index_csm_v1_3_3.md_entry_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_index_csm_v1_3_3.md_entry_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_c1options_index_csm_v1_3_3.md_entry_type.parse(range)
   local display = cboe_c1options_index_csm_v1_3_3.md_entry_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.md_entry_type, range, value, display)
@@ -238,6 +250,9 @@ cboe_c1options_index_csm_v1_3_3.message_count = {}
 -- Size: Message Count
 cboe_c1options_index_csm_v1_3_3.message_count.size = 1
 
+-- Parse: Message Count
+cboe_c1options_index_csm_v1_3_3.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 cboe_c1options_index_csm_v1_3_3.message_count.display = function(value)
   return "Message Count: "..value
@@ -247,7 +262,7 @@ end
 cboe_c1options_index_csm_v1_3_3.message_count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_index_csm_v1_3_3.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_index_csm_v1_3_3.message_count.parse(range)
   local display = cboe_c1options_index_csm_v1_3_3.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.message_count, range, value, display)
@@ -261,6 +276,9 @@ cboe_c1options_index_csm_v1_3_3.message_length = {}
 -- Size: Message Length
 cboe_c1options_index_csm_v1_3_3.message_length.size = 2
 
+-- Parse: Message Length
+cboe_c1options_index_csm_v1_3_3.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 cboe_c1options_index_csm_v1_3_3.message_length.display = function(value)
   return "Message Length: "..value
@@ -270,7 +288,7 @@ end
 cboe_c1options_index_csm_v1_3_3.message_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_index_csm_v1_3_3.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_index_csm_v1_3_3.message_length.parse(range)
   local display = cboe_c1options_index_csm_v1_3_3.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.message_length, range, value, display)
@@ -284,6 +302,9 @@ cboe_c1options_index_csm_v1_3_3.message_type = {}
 -- Size: Message Type
 cboe_c1options_index_csm_v1_3_3.message_type.size = 1
 
+-- Parse: Message Type
+cboe_c1options_index_csm_v1_3_3.message_type.parse = TvbRange.string
+
 -- Display: Message Type
 cboe_c1options_index_csm_v1_3_3.message_type.display = function(value)
   return "Message Type: "..value
@@ -293,7 +314,7 @@ end
 cboe_c1options_index_csm_v1_3_3.message_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_index_csm_v1_3_3.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_c1options_index_csm_v1_3_3.message_type.parse(range)
   local display = cboe_c1options_index_csm_v1_3_3.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.message_type, range, value, display)
@@ -307,6 +328,9 @@ cboe_c1options_index_csm_v1_3_3.msg_seq_num = {}
 -- Size: Msg Seq Num
 cboe_c1options_index_csm_v1_3_3.msg_seq_num.size = 4
 
+-- Parse: Msg Seq Num
+cboe_c1options_index_csm_v1_3_3.msg_seq_num.parse = TvbRange.uint
+
 -- Display: Msg Seq Num
 cboe_c1options_index_csm_v1_3_3.msg_seq_num.display = function(value)
   return "Msg Seq Num: "..value
@@ -316,7 +340,7 @@ end
 cboe_c1options_index_csm_v1_3_3.msg_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_index_csm_v1_3_3.msg_seq_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_index_csm_v1_3_3.msg_seq_num.parse(range)
   local display = cboe_c1options_index_csm_v1_3_3.msg_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.msg_seq_num, range, value, display)
@@ -330,6 +354,9 @@ cboe_c1options_index_csm_v1_3_3.no_md_entries = {}
 -- Size: No Md Entries
 cboe_c1options_index_csm_v1_3_3.no_md_entries.size = 1
 
+-- Parse: No Md Entries
+cboe_c1options_index_csm_v1_3_3.no_md_entries.parse = TvbRange.uint
+
 -- Display: No Md Entries
 cboe_c1options_index_csm_v1_3_3.no_md_entries.display = function(value)
   return "No Md Entries: "..value
@@ -339,7 +366,7 @@ end
 cboe_c1options_index_csm_v1_3_3.no_md_entries.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_index_csm_v1_3_3.no_md_entries.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_index_csm_v1_3_3.no_md_entries.parse(range)
   local display = cboe_c1options_index_csm_v1_3_3.no_md_entries.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.no_md_entries, range, value, display)
@@ -353,6 +380,9 @@ cboe_c1options_index_csm_v1_3_3.packet_length = {}
 -- Size: Packet Length
 cboe_c1options_index_csm_v1_3_3.packet_length.size = 2
 
+-- Parse: Packet Length
+cboe_c1options_index_csm_v1_3_3.packet_length.parse = TvbRange.uint
+
 -- Display: Packet Length
 cboe_c1options_index_csm_v1_3_3.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -362,7 +392,7 @@ end
 cboe_c1options_index_csm_v1_3_3.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_index_csm_v1_3_3.packet_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_index_csm_v1_3_3.packet_length.parse(range)
   local display = cboe_c1options_index_csm_v1_3_3.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.packet_length, range, value, display)
@@ -376,11 +406,14 @@ cboe_c1options_index_csm_v1_3_3.sending_time = {}
 -- Size: Sending Time
 cboe_c1options_index_csm_v1_3_3.sending_time.size = 8
 
+-- Parse: Sending Time
+cboe_c1options_index_csm_v1_3_3.sending_time.parse = TvbRange.uint64
+
 -- Dissect: Sending Time
 cboe_c1options_index_csm_v1_3_3.sending_time.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_index_csm_v1_3_3.sending_time.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = cboe_c1options_index_csm_v1_3_3.sending_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cboe_c1options_index_csm_v1_3_3.fields.sending_time
@@ -399,6 +432,9 @@ cboe_c1options_index_csm_v1_3_3.symbol_length = {}
 -- Size: Symbol Length
 cboe_c1options_index_csm_v1_3_3.symbol_length.size = 1
 
+-- Parse: Symbol Length
+cboe_c1options_index_csm_v1_3_3.symbol_length.parse = TvbRange.uint
+
 -- Display: Symbol Length
 cboe_c1options_index_csm_v1_3_3.symbol_length.display = function(value)
   return "Symbol Length: "..value
@@ -408,7 +444,7 @@ end
 cboe_c1options_index_csm_v1_3_3.symbol_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_index_csm_v1_3_3.symbol_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_index_csm_v1_3_3.symbol_length.parse(range)
   local display = cboe_c1options_index_csm_v1_3_3.symbol_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.symbol_length, range, value, display)
@@ -441,6 +477,9 @@ cboe_c1options_index_csm_v1_3_3.template_id = {}
 -- Size: Template Id
 cboe_c1options_index_csm_v1_3_3.template_id.size = 1
 
+-- Parse: Template Id
+cboe_c1options_index_csm_v1_3_3.template_id.parse = TvbRange.uint
+
 -- Display: Template Id
 cboe_c1options_index_csm_v1_3_3.template_id.labels = {
   [22] = "Template Id: Index Value Message (22)",
@@ -455,7 +494,7 @@ end
 cboe_c1options_index_csm_v1_3_3.template_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_index_csm_v1_3_3.template_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_index_csm_v1_3_3.template_id.parse(range)
   local display = cboe_c1options_index_csm_v1_3_3.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.template_id, range, value, display)
@@ -469,6 +508,9 @@ cboe_c1options_index_csm_v1_3_3.version = {}
 -- Size: Version
 cboe_c1options_index_csm_v1_3_3.version.size = 1
 
+-- Parse: Version
+cboe_c1options_index_csm_v1_3_3.version.parse = TvbRange.uint
+
 -- Display: Version
 cboe_c1options_index_csm_v1_3_3.version.display = function(value)
   return "Version: "..value
@@ -478,7 +520,7 @@ end
 cboe_c1options_index_csm_v1_3_3.version.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_index_csm_v1_3_3.version.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_index_csm_v1_3_3.version.parse(range)
   local display = cboe_c1options_index_csm_v1_3_3.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_index_csm_v1_3_3.fields.version, range, value, display)

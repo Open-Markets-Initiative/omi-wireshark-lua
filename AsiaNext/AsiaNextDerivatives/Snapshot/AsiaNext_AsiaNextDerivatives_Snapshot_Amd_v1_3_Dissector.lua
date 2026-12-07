@@ -101,8 +101,8 @@ omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.message_index = ProtoF
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_asianext_asianextderivatives_snapshot_amd_v1_3.experts.undecoded = ProtoExpert.new("omi.asianext.asianextderivatives.snapshot.amd.v1.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_asianext_asianextderivatives_snapshot_amd_v1_3.experts.trailing_bytes = ProtoExpert.new("omi.asianext.asianextderivatives.snapshot.amd.v1.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_asianext_asianextderivatives_snapshot_amd_v1_3.experts.undecoded = ProtoExpert.new("asianext.asianextderivatives.snapshot.amd.v1.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_asianext_asianextderivatives_snapshot_amd_v1_3.experts.trailing_bytes = ProtoExpert.new("asianext.asianextderivatives.snapshot.amd.v1.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- AsiaNext AsiaNextDerivatives Snapshot Amd 1.3 Formatting
@@ -183,6 +183,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.closing_buy_qty = {}
 -- Size: Closing Buy Qty
 asianext_asianextderivatives_snapshot_amd_v1_3.closing_buy_qty.size = 8
 
+-- Parse: Closing Buy Qty
+asianext_asianextderivatives_snapshot_amd_v1_3.closing_buy_qty.parse = TvbRange.le_uint64
+
 -- Display: Closing Buy Qty
 asianext_asianextderivatives_snapshot_amd_v1_3.closing_buy_qty.display = function(value)
   return "Closing Buy Qty: "..value
@@ -192,7 +195,7 @@ end
 asianext_asianextderivatives_snapshot_amd_v1_3.closing_buy_qty.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_snapshot_amd_v1_3.closing_buy_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = asianext_asianextderivatives_snapshot_amd_v1_3.closing_buy_qty.parse(range)
   local display = asianext_asianextderivatives_snapshot_amd_v1_3.closing_buy_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.closing_buy_qty, range, value, display)
@@ -206,6 +209,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.closing_sell_qty = {}
 -- Size: Closing Sell Qty
 asianext_asianextderivatives_snapshot_amd_v1_3.closing_sell_qty.size = 8
 
+-- Parse: Closing Sell Qty
+asianext_asianextderivatives_snapshot_amd_v1_3.closing_sell_qty.parse = TvbRange.le_uint64
+
 -- Display: Closing Sell Qty
 asianext_asianextderivatives_snapshot_amd_v1_3.closing_sell_qty.display = function(value)
   return "Closing Sell Qty: "..value
@@ -215,7 +221,7 @@ end
 asianext_asianextderivatives_snapshot_amd_v1_3.closing_sell_qty.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_snapshot_amd_v1_3.closing_sell_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = asianext_asianextderivatives_snapshot_amd_v1_3.closing_sell_qty.parse(range)
   local display = asianext_asianextderivatives_snapshot_amd_v1_3.closing_sell_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.closing_sell_qty, range, value, display)
@@ -229,6 +235,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.contract_size = {}
 -- Size: Contract Size
 asianext_asianextderivatives_snapshot_amd_v1_3.contract_size.size = 8
 
+-- Parse: Contract Size
+asianext_asianextderivatives_snapshot_amd_v1_3.contract_size.parse = TvbRange.le_uint64
+
 -- Display: Contract Size
 asianext_asianextderivatives_snapshot_amd_v1_3.contract_size.display = function(value)
   return "Contract Size: "..value
@@ -238,7 +247,7 @@ end
 asianext_asianextderivatives_snapshot_amd_v1_3.contract_size.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_snapshot_amd_v1_3.contract_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = asianext_asianextderivatives_snapshot_amd_v1_3.contract_size.parse(range)
   local display = asianext_asianextderivatives_snapshot_amd_v1_3.contract_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.contract_size, range, value, display)
@@ -252,6 +261,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.contract_size_decimals = {}
 -- Size: Contract Size Decimals
 asianext_asianextderivatives_snapshot_amd_v1_3.contract_size_decimals.size = 1
 
+-- Parse: Contract Size Decimals
+asianext_asianextderivatives_snapshot_amd_v1_3.contract_size_decimals.parse = TvbRange.uint
+
 -- Display: Contract Size Decimals
 asianext_asianextderivatives_snapshot_amd_v1_3.contract_size_decimals.display = function(value)
   return "Contract Size Decimals: "..value
@@ -261,7 +273,7 @@ end
 asianext_asianextderivatives_snapshot_amd_v1_3.contract_size_decimals.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_snapshot_amd_v1_3.contract_size_decimals.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asianext_asianextderivatives_snapshot_amd_v1_3.contract_size_decimals.parse(range)
   local display = asianext_asianextderivatives_snapshot_amd_v1_3.contract_size_decimals.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.contract_size_decimals, range, value, display)
@@ -314,6 +326,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.entries = {}
 -- Size: Entries
 asianext_asianextderivatives_snapshot_amd_v1_3.entries.size = 2
 
+-- Parse: Entries
+asianext_asianextderivatives_snapshot_amd_v1_3.entries.parse = TvbRange.le_uint
+
 -- Display: Entries
 asianext_asianextderivatives_snapshot_amd_v1_3.entries.display = function(value)
   return "Entries: "..value
@@ -323,7 +338,7 @@ end
 asianext_asianextderivatives_snapshot_amd_v1_3.entries.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_snapshot_amd_v1_3.entries.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_snapshot_amd_v1_3.entries.parse(range)
   local display = asianext_asianextderivatives_snapshot_amd_v1_3.entries.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.entries, range, value, display)
@@ -376,6 +391,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.exercise_style = {}
 -- Size: Exercise Style
 asianext_asianextderivatives_snapshot_amd_v1_3.exercise_style.size = 1
 
+-- Parse: Exercise Style
+asianext_asianextderivatives_snapshot_amd_v1_3.exercise_style.parse = TvbRange.uint
+
 -- Display: Exercise Style
 asianext_asianextderivatives_snapshot_amd_v1_3.exercise_style.labels = {
   [1] = "Exercise Style: American (1)",
@@ -392,7 +410,7 @@ end
 asianext_asianextderivatives_snapshot_amd_v1_3.exercise_style.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_snapshot_amd_v1_3.exercise_style.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asianext_asianextderivatives_snapshot_amd_v1_3.exercise_style.parse(range)
   local display = asianext_asianextderivatives_snapshot_amd_v1_3.exercise_style.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.exercise_style, range, value, display)
@@ -405,6 +423,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.indicative_price = {}
 
 -- Size: Indicative Price
 asianext_asianextderivatives_snapshot_amd_v1_3.indicative_price.size = 8
+
+-- Parse: Indicative Price
+asianext_asianextderivatives_snapshot_amd_v1_3.indicative_price.parse = TvbRange.le_uint64
 
 -- Display: Indicative Price
 asianext_asianextderivatives_snapshot_amd_v1_3.indicative_price.display = function(value)
@@ -420,7 +441,7 @@ end
 asianext_asianextderivatives_snapshot_amd_v1_3.indicative_price.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_snapshot_amd_v1_3.indicative_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = asianext_asianextderivatives_snapshot_amd_v1_3.indicative_price.parse(range)
   local value = asianext_asianextderivatives_snapshot_amd_v1_3.indicative_price.translate(raw)
   local display = asianext_asianextderivatives_snapshot_amd_v1_3.indicative_price.display(value, buffer, offset, packet, parent)
 
@@ -474,6 +495,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.lot_size = {}
 -- Size: Lot Size
 asianext_asianextderivatives_snapshot_amd_v1_3.lot_size.size = 8
 
+-- Parse: Lot Size
+asianext_asianextderivatives_snapshot_amd_v1_3.lot_size.parse = TvbRange.le_uint64
+
 -- Display: Lot Size
 asianext_asianextderivatives_snapshot_amd_v1_3.lot_size.display = function(value)
   return "Lot Size: "..value
@@ -483,7 +507,7 @@ end
 asianext_asianextderivatives_snapshot_amd_v1_3.lot_size.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_snapshot_amd_v1_3.lot_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = asianext_asianextderivatives_snapshot_amd_v1_3.lot_size.parse(range)
   local display = asianext_asianextderivatives_snapshot_amd_v1_3.lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.lot_size, range, value, display)
@@ -497,6 +521,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.lot_size_decimal = {}
 -- Size: Lot Size Decimal
 asianext_asianextderivatives_snapshot_amd_v1_3.lot_size_decimal.size = 1
 
+-- Parse: Lot Size Decimal
+asianext_asianextderivatives_snapshot_amd_v1_3.lot_size_decimal.parse = TvbRange.uint
+
 -- Display: Lot Size Decimal
 asianext_asianextderivatives_snapshot_amd_v1_3.lot_size_decimal.display = function(value)
   return "Lot Size Decimal: "..value
@@ -506,7 +533,7 @@ end
 asianext_asianextderivatives_snapshot_amd_v1_3.lot_size_decimal.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_snapshot_amd_v1_3.lot_size_decimal.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asianext_asianextderivatives_snapshot_amd_v1_3.lot_size_decimal.parse(range)
   local display = asianext_asianextderivatives_snapshot_amd_v1_3.lot_size_decimal.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.lot_size_decimal, range, value, display)
@@ -520,11 +547,14 @@ asianext_asianextderivatives_snapshot_amd_v1_3.maturity_date = {}
 -- Size: Maturity Date
 asianext_asianextderivatives_snapshot_amd_v1_3.maturity_date.size = 8
 
+-- Parse: Maturity Date
+asianext_asianextderivatives_snapshot_amd_v1_3.maturity_date.parse = TvbRange.le_uint64
+
 -- Dissect: Maturity Date
 asianext_asianextderivatives_snapshot_amd_v1_3.maturity_date.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_snapshot_amd_v1_3.maturity_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = asianext_asianextderivatives_snapshot_amd_v1_3.maturity_date.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.maturity_date
@@ -543,6 +573,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.message_count = {}
 -- Size: Message Count
 asianext_asianextderivatives_snapshot_amd_v1_3.message_count.size = 1
 
+-- Parse: Message Count
+asianext_asianextderivatives_snapshot_amd_v1_3.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 asianext_asianextderivatives_snapshot_amd_v1_3.message_count.display = function(value)
   return "Message Count: "..value
@@ -552,7 +585,7 @@ end
 asianext_asianextderivatives_snapshot_amd_v1_3.message_count.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_snapshot_amd_v1_3.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asianext_asianextderivatives_snapshot_amd_v1_3.message_count.parse(range)
   local display = asianext_asianextderivatives_snapshot_amd_v1_3.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.message_count, range, value, display)
@@ -605,6 +638,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.msg_length = {}
 -- Size: Msg Length
 asianext_asianextderivatives_snapshot_amd_v1_3.msg_length.size = 1
 
+-- Parse: Msg Length
+asianext_asianextderivatives_snapshot_amd_v1_3.msg_length.parse = TvbRange.uint
+
 -- Display: Msg Length
 asianext_asianextderivatives_snapshot_amd_v1_3.msg_length.display = function(value)
   return "Msg Length: "..value
@@ -614,7 +650,7 @@ end
 asianext_asianextderivatives_snapshot_amd_v1_3.msg_length.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_snapshot_amd_v1_3.msg_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asianext_asianextderivatives_snapshot_amd_v1_3.msg_length.parse(range)
   local display = asianext_asianextderivatives_snapshot_amd_v1_3.msg_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.msg_length, range, value, display)
@@ -627,6 +663,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.msg_type = {}
 
 -- Size: Msg Type
 asianext_asianextderivatives_snapshot_amd_v1_3.msg_type.size = 1
+
+-- Parse: Msg Type
+asianext_asianextderivatives_snapshot_amd_v1_3.msg_type.parse = TvbRange.uint
 
 -- Display: Msg Type
 asianext_asianextderivatives_snapshot_amd_v1_3.msg_type.labels = {
@@ -649,7 +688,7 @@ end
 asianext_asianextderivatives_snapshot_amd_v1_3.msg_type.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_snapshot_amd_v1_3.msg_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asianext_asianextderivatives_snapshot_amd_v1_3.msg_type.parse(range)
   local display = asianext_asianextderivatives_snapshot_amd_v1_3.msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.msg_type, range, value, display)
@@ -702,6 +741,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.next_seq_no = {}
 -- Size: Next Seq No
 asianext_asianextderivatives_snapshot_amd_v1_3.next_seq_no.size = 4
 
+-- Parse: Next Seq No
+asianext_asianextderivatives_snapshot_amd_v1_3.next_seq_no.parse = TvbRange.le_uint
+
 -- Display: Next Seq No
 asianext_asianextderivatives_snapshot_amd_v1_3.next_seq_no.display = function(value)
   return "Next Seq No: "..value
@@ -711,7 +753,7 @@ end
 asianext_asianextderivatives_snapshot_amd_v1_3.next_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_snapshot_amd_v1_3.next_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_snapshot_amd_v1_3.next_seq_no.parse(range)
   local display = asianext_asianextderivatives_snapshot_amd_v1_3.next_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.next_seq_no, range, value, display)
@@ -724,6 +766,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.option_type = {}
 
 -- Size: Option Type
 asianext_asianextderivatives_snapshot_amd_v1_3.option_type.size = 1
+
+-- Parse: Option Type
+asianext_asianextderivatives_snapshot_amd_v1_3.option_type.parse = TvbRange.uint
 
 -- Display: Option Type
 asianext_asianextderivatives_snapshot_amd_v1_3.option_type.labels = {
@@ -739,7 +784,7 @@ end
 asianext_asianextderivatives_snapshot_amd_v1_3.option_type.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_snapshot_amd_v1_3.option_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asianext_asianextderivatives_snapshot_amd_v1_3.option_type.parse(range)
   local display = asianext_asianextderivatives_snapshot_amd_v1_3.option_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.option_type, range, value, display)
@@ -753,6 +798,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.order_ref = {}
 -- Size: Order Ref
 asianext_asianextderivatives_snapshot_amd_v1_3.order_ref.size = 8
 
+-- Parse: Order Ref
+asianext_asianextderivatives_snapshot_amd_v1_3.order_ref.parse = TvbRange.le_uint64
+
 -- Display: Order Ref
 asianext_asianextderivatives_snapshot_amd_v1_3.order_ref.display = function(value)
   return "Order Ref: "..value
@@ -762,7 +810,7 @@ end
 asianext_asianextderivatives_snapshot_amd_v1_3.order_ref.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_snapshot_amd_v1_3.order_ref.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = asianext_asianextderivatives_snapshot_amd_v1_3.order_ref.parse(range)
   local display = asianext_asianextderivatives_snapshot_amd_v1_3.order_ref.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.order_ref, range, value, display)
@@ -775,6 +823,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.price = {}
 
 -- Size: Price
 asianext_asianextderivatives_snapshot_amd_v1_3.price.size = 8
+
+-- Parse: Price
+asianext_asianextderivatives_snapshot_amd_v1_3.price.parse = TvbRange.le_uint64
 
 -- Display: Price
 asianext_asianextderivatives_snapshot_amd_v1_3.price.display = function(value)
@@ -790,7 +841,7 @@ end
 asianext_asianextderivatives_snapshot_amd_v1_3.price.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_snapshot_amd_v1_3.price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = asianext_asianextderivatives_snapshot_amd_v1_3.price.parse(range)
   local value = asianext_asianextderivatives_snapshot_amd_v1_3.price.translate(raw)
   local display = asianext_asianextderivatives_snapshot_amd_v1_3.price.display(value, buffer, offset, packet, parent)
 
@@ -805,6 +856,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.quantity = {}
 -- Size: Quantity
 asianext_asianextderivatives_snapshot_amd_v1_3.quantity.size = 8
 
+-- Parse: Quantity
+asianext_asianextderivatives_snapshot_amd_v1_3.quantity.parse = TvbRange.le_uint64
+
 -- Display: Quantity
 asianext_asianextderivatives_snapshot_amd_v1_3.quantity.display = function(value)
   return "Quantity: "..value
@@ -814,7 +868,7 @@ end
 asianext_asianextderivatives_snapshot_amd_v1_3.quantity.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_snapshot_amd_v1_3.quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = asianext_asianextderivatives_snapshot_amd_v1_3.quantity.parse(range)
   local display = asianext_asianextderivatives_snapshot_amd_v1_3.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.quantity, range, value, display)
@@ -828,6 +882,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.security_count = {}
 -- Size: Security Count
 asianext_asianextderivatives_snapshot_amd_v1_3.security_count.size = 4
 
+-- Parse: Security Count
+asianext_asianextderivatives_snapshot_amd_v1_3.security_count.parse = TvbRange.le_uint
+
 -- Display: Security Count
 asianext_asianextderivatives_snapshot_amd_v1_3.security_count.display = function(value)
   return "Security Count: "..value
@@ -837,7 +894,7 @@ end
 asianext_asianextderivatives_snapshot_amd_v1_3.security_count.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_snapshot_amd_v1_3.security_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_snapshot_amd_v1_3.security_count.parse(range)
   local display = asianext_asianextderivatives_snapshot_amd_v1_3.security_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.security_count, range, value, display)
@@ -851,6 +908,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.security_id = {}
 -- Size: Security Id
 asianext_asianextderivatives_snapshot_amd_v1_3.security_id.size = 4
 
+-- Parse: Security Id
+asianext_asianextderivatives_snapshot_amd_v1_3.security_id.parse = TvbRange.le_uint
+
 -- Display: Security Id
 asianext_asianextderivatives_snapshot_amd_v1_3.security_id.display = function(value)
   return "Security Id: "..value
@@ -860,7 +920,7 @@ end
 asianext_asianextderivatives_snapshot_amd_v1_3.security_id.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_snapshot_amd_v1_3.security_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_snapshot_amd_v1_3.security_id.parse(range)
   local display = asianext_asianextderivatives_snapshot_amd_v1_3.security_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.security_id, range, value, display)
@@ -874,6 +934,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.seq_no = {}
 -- Size: Seq No
 asianext_asianextderivatives_snapshot_amd_v1_3.seq_no.size = 4
 
+-- Parse: Seq No
+asianext_asianextderivatives_snapshot_amd_v1_3.seq_no.parse = TvbRange.le_uint
+
 -- Display: Seq No
 asianext_asianextderivatives_snapshot_amd_v1_3.seq_no.display = function(value)
   return "Seq No: "..value
@@ -883,7 +946,7 @@ end
 asianext_asianextderivatives_snapshot_amd_v1_3.seq_no.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_snapshot_amd_v1_3.seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_snapshot_amd_v1_3.seq_no.parse(range)
   local display = asianext_asianextderivatives_snapshot_amd_v1_3.seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.seq_no, range, value, display)
@@ -896,6 +959,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.settlement_type = {}
 
 -- Size: Settlement Type
 asianext_asianextderivatives_snapshot_amd_v1_3.settlement_type.size = 1
+
+-- Parse: Settlement Type
+asianext_asianextderivatives_snapshot_amd_v1_3.settlement_type.parse = TvbRange.uint
 
 -- Display: Settlement Type
 asianext_asianextderivatives_snapshot_amd_v1_3.settlement_type.labels = {
@@ -911,7 +977,7 @@ end
 asianext_asianextderivatives_snapshot_amd_v1_3.settlement_type.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_snapshot_amd_v1_3.settlement_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asianext_asianextderivatives_snapshot_amd_v1_3.settlement_type.parse(range)
   local display = asianext_asianextderivatives_snapshot_amd_v1_3.settlement_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.settlement_type, range, value, display)
@@ -924,6 +990,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.side = {}
 
 -- Size: Side
 asianext_asianextderivatives_snapshot_amd_v1_3.side.size = 1
+
+-- Parse: Side
+asianext_asianextderivatives_snapshot_amd_v1_3.side.parse = TvbRange.uint
 
 -- Display: Side
 asianext_asianextderivatives_snapshot_amd_v1_3.side.labels = {
@@ -939,7 +1008,7 @@ end
 asianext_asianextderivatives_snapshot_amd_v1_3.side.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_snapshot_amd_v1_3.side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asianext_asianextderivatives_snapshot_amd_v1_3.side.parse(range)
   local display = asianext_asianextderivatives_snapshot_amd_v1_3.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.side, range, value, display)
@@ -953,6 +1022,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.stream_seq_no = {}
 -- Size: Stream Seq No
 asianext_asianextderivatives_snapshot_amd_v1_3.stream_seq_no.size = 4
 
+-- Parse: Stream Seq No
+asianext_asianextderivatives_snapshot_amd_v1_3.stream_seq_no.parse = TvbRange.le_uint
+
 -- Display: Stream Seq No
 asianext_asianextderivatives_snapshot_amd_v1_3.stream_seq_no.display = function(value)
   return "Stream Seq No: "..value
@@ -962,7 +1034,7 @@ end
 asianext_asianextderivatives_snapshot_amd_v1_3.stream_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_snapshot_amd_v1_3.stream_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_snapshot_amd_v1_3.stream_seq_no.parse(range)
   local display = asianext_asianextderivatives_snapshot_amd_v1_3.stream_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.stream_seq_no, range, value, display)
@@ -976,6 +1048,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.strike_price = {}
 -- Size: Strike Price
 asianext_asianextderivatives_snapshot_amd_v1_3.strike_price.size = 8
 
+-- Parse: Strike Price
+asianext_asianextderivatives_snapshot_amd_v1_3.strike_price.parse = TvbRange.le_uint64
+
 -- Display: Strike Price
 asianext_asianextderivatives_snapshot_amd_v1_3.strike_price.display = function(value)
   return "Strike Price: "..value
@@ -985,7 +1060,7 @@ end
 asianext_asianextderivatives_snapshot_amd_v1_3.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_snapshot_amd_v1_3.strike_price.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = asianext_asianextderivatives_snapshot_amd_v1_3.strike_price.parse(range)
   local display = asianext_asianextderivatives_snapshot_amd_v1_3.strike_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.strike_price, range, value, display)
@@ -998,6 +1073,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.threshold = {}
 
 -- Size: Threshold
 asianext_asianextderivatives_snapshot_amd_v1_3.threshold.size = 8
+
+-- Parse: Threshold
+asianext_asianextderivatives_snapshot_amd_v1_3.threshold.parse = TvbRange.le_uint64
 
 -- Display: Threshold
 asianext_asianextderivatives_snapshot_amd_v1_3.threshold.display = function(value)
@@ -1013,7 +1091,7 @@ end
 asianext_asianextderivatives_snapshot_amd_v1_3.threshold.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_snapshot_amd_v1_3.threshold.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = asianext_asianextderivatives_snapshot_amd_v1_3.threshold.parse(range)
   local value = asianext_asianextderivatives_snapshot_amd_v1_3.threshold.translate(raw)
   local display = asianext_asianextderivatives_snapshot_amd_v1_3.threshold.display(value, buffer, offset, packet, parent)
 
@@ -1027,6 +1105,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.tick_size = {}
 
 -- Size: Tick Size
 asianext_asianextderivatives_snapshot_amd_v1_3.tick_size.size = 8
+
+-- Parse: Tick Size
+asianext_asianextderivatives_snapshot_amd_v1_3.tick_size.parse = TvbRange.le_uint64
 
 -- Display: Tick Size
 asianext_asianextderivatives_snapshot_amd_v1_3.tick_size.display = function(value)
@@ -1042,7 +1123,7 @@ end
 asianext_asianextderivatives_snapshot_amd_v1_3.tick_size.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_snapshot_amd_v1_3.tick_size.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = asianext_asianextderivatives_snapshot_amd_v1_3.tick_size.parse(range)
   local value = asianext_asianextderivatives_snapshot_amd_v1_3.tick_size.translate(raw)
   local display = asianext_asianextderivatives_snapshot_amd_v1_3.tick_size.display(value, buffer, offset, packet, parent)
 
@@ -1057,6 +1138,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.tick_table_id = {}
 -- Size: Tick Table Id
 asianext_asianextderivatives_snapshot_amd_v1_3.tick_table_id.size = 1
 
+-- Parse: Tick Table Id
+asianext_asianextderivatives_snapshot_amd_v1_3.tick_table_id.parse = TvbRange.uint
+
 -- Display: Tick Table Id
 asianext_asianextderivatives_snapshot_amd_v1_3.tick_table_id.display = function(value)
   return "Tick Table Id: "..value
@@ -1066,7 +1150,7 @@ end
 asianext_asianextderivatives_snapshot_amd_v1_3.tick_table_id.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_snapshot_amd_v1_3.tick_table_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asianext_asianextderivatives_snapshot_amd_v1_3.tick_table_id.parse(range)
   local display = asianext_asianextderivatives_snapshot_amd_v1_3.tick_table_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.tick_table_id, range, value, display)
@@ -1080,11 +1164,14 @@ asianext_asianextderivatives_snapshot_amd_v1_3.timestamp = {}
 -- Size: Timestamp
 asianext_asianextderivatives_snapshot_amd_v1_3.timestamp.size = 8
 
+-- Parse: Timestamp
+asianext_asianextderivatives_snapshot_amd_v1_3.timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Timestamp
 asianext_asianextderivatives_snapshot_amd_v1_3.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_snapshot_amd_v1_3.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = asianext_asianextderivatives_snapshot_amd_v1_3.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.timestamp
@@ -1103,6 +1190,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.trading_phase = {}
 -- Size: Trading Phase
 asianext_asianextderivatives_snapshot_amd_v1_3.trading_phase.size = 1
 
+-- Parse: Trading Phase
+asianext_asianextderivatives_snapshot_amd_v1_3.trading_phase.parse = TvbRange.uint
+
 -- Display: Trading Phase
 asianext_asianextderivatives_snapshot_amd_v1_3.trading_phase.labels = {
   [1] = "Trading Phase: Continuous Trading (1)",
@@ -1116,7 +1206,7 @@ end
 asianext_asianextderivatives_snapshot_amd_v1_3.trading_phase.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_snapshot_amd_v1_3.trading_phase.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asianext_asianextderivatives_snapshot_amd_v1_3.trading_phase.parse(range)
   local display = asianext_asianextderivatives_snapshot_amd_v1_3.trading_phase.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.trading_phase, range, value, display)
@@ -1129,6 +1219,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.trading_status = {}
 
 -- Size: Trading Status
 asianext_asianextderivatives_snapshot_amd_v1_3.trading_status.size = 1
+
+-- Parse: Trading Status
+asianext_asianextderivatives_snapshot_amd_v1_3.trading_status.parse = TvbRange.uint
 
 -- Display: Trading Status
 asianext_asianextderivatives_snapshot_amd_v1_3.trading_status.labels = {
@@ -1145,7 +1238,7 @@ end
 asianext_asianextderivatives_snapshot_amd_v1_3.trading_status.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_snapshot_amd_v1_3.trading_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asianext_asianextderivatives_snapshot_amd_v1_3.trading_status.parse(range)
   local display = asianext_asianextderivatives_snapshot_amd_v1_3.trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.trading_status, range, value, display)
@@ -1282,6 +1375,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.market_flags = {}
 -- Size: Market Flags
 asianext_asianextderivatives_snapshot_amd_v1_3.market_flags.size = 1
 
+-- Parse: Market Flags
+asianext_asianextderivatives_snapshot_amd_v1_3.market_flags.parse = TvbRange.le_uint
+
 -- Display: Market Flags
 asianext_asianextderivatives_snapshot_amd_v1_3.market_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -1322,7 +1418,7 @@ end
 asianext_asianextderivatives_snapshot_amd_v1_3.market_flags.dissect = function(buffer, offset, packet, parent)
   local size = asianext_asianextderivatives_snapshot_amd_v1_3.market_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_snapshot_amd_v1_3.market_flags.parse(range)
   local display = asianext_asianextderivatives_snapshot_amd_v1_3.market_flags.display(range, value, packet, parent)
   local element = parent:add(omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.market_flags, range, display)
 
@@ -1497,6 +1593,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.options_flags = {}
 -- Size: Options Flags
 asianext_asianextderivatives_snapshot_amd_v1_3.options_flags.size = 2
 
+-- Parse: Options Flags
+asianext_asianextderivatives_snapshot_amd_v1_3.options_flags.parse = TvbRange.le_uint
+
 -- Display: Options Flags
 asianext_asianextderivatives_snapshot_amd_v1_3.options_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -1557,7 +1656,7 @@ end
 asianext_asianextderivatives_snapshot_amd_v1_3.options_flags.dissect = function(buffer, offset, packet, parent)
   local size = asianext_asianextderivatives_snapshot_amd_v1_3.options_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_snapshot_amd_v1_3.options_flags.parse(range)
   local display = asianext_asianextderivatives_snapshot_amd_v1_3.options_flags.display(range, value, packet, parent)
   local element = parent:add_le(omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.options_flags, range, display)
 
@@ -1674,6 +1773,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.futures_flags = {}
 -- Size: Futures Flags
 asianext_asianextderivatives_snapshot_amd_v1_3.futures_flags.size = 2
 
+-- Parse: Futures Flags
+asianext_asianextderivatives_snapshot_amd_v1_3.futures_flags.parse = TvbRange.le_uint
+
 -- Display: Futures Flags
 asianext_asianextderivatives_snapshot_amd_v1_3.futures_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -1738,7 +1840,7 @@ end
 asianext_asianextderivatives_snapshot_amd_v1_3.futures_flags.dissect = function(buffer, offset, packet, parent)
   local size = asianext_asianextderivatives_snapshot_amd_v1_3.futures_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_snapshot_amd_v1_3.futures_flags.parse(range)
   local display = asianext_asianextderivatives_snapshot_amd_v1_3.futures_flags.display(range, value, packet, parent)
   local element = parent:add_le(omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.futures_flags, range, display)
 
@@ -1843,6 +1945,9 @@ asianext_asianextderivatives_snapshot_amd_v1_3.flags = {}
 -- Size: Flags
 asianext_asianextderivatives_snapshot_amd_v1_3.flags.size = 2
 
+-- Parse: Flags
+asianext_asianextderivatives_snapshot_amd_v1_3.flags.parse = TvbRange.le_uint
+
 -- Display: Flags
 asianext_asianextderivatives_snapshot_amd_v1_3.flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -1897,7 +2002,7 @@ end
 asianext_asianextderivatives_snapshot_amd_v1_3.flags.dissect = function(buffer, offset, packet, parent)
   local size = asianext_asianextderivatives_snapshot_amd_v1_3.flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_snapshot_amd_v1_3.flags.parse(range)
   local display = asianext_asianextderivatives_snapshot_amd_v1_3.flags.display(range, value, packet, parent)
   local element = parent:add_le(omi_asianext_asianextderivatives_snapshot_amd_v1_3.fields.flags, range, display)
 

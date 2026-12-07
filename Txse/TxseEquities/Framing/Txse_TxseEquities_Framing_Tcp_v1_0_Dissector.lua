@@ -47,9 +47,9 @@ omi_txse_txseequities_framing_tcp_v1_0.fields.server_rake_tcp_message = ProtoFie
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_txse_txseequities_framing_tcp_v1_0.experts.undecoded = ProtoExpert.new("omi.txse.txseequities.framing.tcp.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_txse_txseequities_framing_tcp_v1_0.experts.trailing_bytes = ProtoExpert.new("omi.txse.txseequities.framing.tcp.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_txse_txseequities_framing_tcp_v1_0.experts.message_length_too_small = ProtoExpert.new("omi.txse.txseequities.framing.tcp.v1.0.messagelengthtoosmall", "Message Length too small to reach the end of its Rake Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_txse_txseequities_framing_tcp_v1_0.experts.undecoded = ProtoExpert.new("txse.txseequities.framing.tcp.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_txse_txseequities_framing_tcp_v1_0.experts.trailing_bytes = ProtoExpert.new("txse.txseequities.framing.tcp.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_txse_txseequities_framing_tcp_v1_0.experts.message_length_too_small = ProtoExpert.new("txse.txseequities.framing.tcp.v1.0.messagelengthtoosmall", "Message Length too small to reach the end of its Rake Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Txse TxseEquities Framing Tcp 1.0 Formatting
@@ -127,6 +127,9 @@ txse_txseequities_framing_tcp_v1_0.highest_known_sequence_number = {}
 -- Size: Highest Known Sequence Number
 txse_txseequities_framing_tcp_v1_0.highest_known_sequence_number.size = 8
 
+-- Parse: Highest Known Sequence Number
+txse_txseequities_framing_tcp_v1_0.highest_known_sequence_number.parse = TvbRange.le_int64
+
 -- Display: Highest Known Sequence Number
 txse_txseequities_framing_tcp_v1_0.highest_known_sequence_number.display = function(value)
   return "Highest Known Sequence Number: "..value
@@ -136,7 +139,7 @@ end
 txse_txseequities_framing_tcp_v1_0.highest_known_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_framing_tcp_v1_0.highest_known_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_framing_tcp_v1_0.highest_known_sequence_number.parse(range)
   local display = txse_txseequities_framing_tcp_v1_0.highest_known_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.highest_known_sequence_number, range, value, display)
@@ -150,6 +153,9 @@ txse_txseequities_framing_tcp_v1_0.instance = {}
 -- Size: Instance
 txse_txseequities_framing_tcp_v1_0.instance.size = 4
 
+-- Parse: Instance
+txse_txseequities_framing_tcp_v1_0.instance.parse = TvbRange.le_int
+
 -- Display: Instance
 txse_txseequities_framing_tcp_v1_0.instance.display = function(value)
   return "Instance: "..value
@@ -159,7 +165,7 @@ end
 txse_txseequities_framing_tcp_v1_0.instance.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_framing_tcp_v1_0.instance.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_framing_tcp_v1_0.instance.parse(range)
   local display = txse_txseequities_framing_tcp_v1_0.instance.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.instance, range, value, display)
@@ -172,6 +178,9 @@ txse_txseequities_framing_tcp_v1_0.logon_response_code = {}
 
 -- Size: Logon Response Code
 txse_txseequities_framing_tcp_v1_0.logon_response_code.size = 1
+
+-- Parse: Logon Response Code
+txse_txseequities_framing_tcp_v1_0.logon_response_code.parse = TvbRange.int
 
 -- Display: Logon Response Code
 txse_txseequities_framing_tcp_v1_0.logon_response_code.labels = {
@@ -191,7 +200,7 @@ end
 txse_txseequities_framing_tcp_v1_0.logon_response_code.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_framing_tcp_v1_0.logon_response_code.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_framing_tcp_v1_0.logon_response_code.parse(range)
   local display = txse_txseequities_framing_tcp_v1_0.logon_response_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.logon_response_code, range, value, display)
@@ -205,6 +214,9 @@ txse_txseequities_framing_tcp_v1_0.message_length = {}
 -- Size: Message Length
 txse_txseequities_framing_tcp_v1_0.message_length.size = 2
 
+-- Parse: Message Length
+txse_txseequities_framing_tcp_v1_0.message_length.parse = TvbRange.le_int
+
 -- Display: Message Length
 txse_txseequities_framing_tcp_v1_0.message_length.display = function(value)
   return "Message Length: "..value
@@ -214,7 +226,7 @@ end
 txse_txseequities_framing_tcp_v1_0.message_length.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_framing_tcp_v1_0.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_framing_tcp_v1_0.message_length.parse(range)
   local display = txse_txseequities_framing_tcp_v1_0.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.message_length, range, value, display)
@@ -228,6 +240,9 @@ txse_txseequities_framing_tcp_v1_0.message_type = {}
 -- Size: Message Type
 txse_txseequities_framing_tcp_v1_0.message_type.size = 1
 
+-- Parse: Message Type
+txse_txseequities_framing_tcp_v1_0.message_type.parse = TvbRange.int
+
 -- Display: Message Type
 txse_txseequities_framing_tcp_v1_0.message_type.display = function(value)
   return "Message Type: "..value
@@ -237,7 +252,7 @@ end
 txse_txseequities_framing_tcp_v1_0.message_type.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_framing_tcp_v1_0.message_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_framing_tcp_v1_0.message_type.parse(range)
   local display = txse_txseequities_framing_tcp_v1_0.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.message_type, range, value, display)
@@ -251,6 +266,9 @@ txse_txseequities_framing_tcp_v1_0.next_sequence_number = {}
 -- Size: Next Sequence Number
 txse_txseequities_framing_tcp_v1_0.next_sequence_number.size = 8
 
+-- Parse: Next Sequence Number
+txse_txseequities_framing_tcp_v1_0.next_sequence_number.parse = TvbRange.le_int64
+
 -- Display: Next Sequence Number
 txse_txseequities_framing_tcp_v1_0.next_sequence_number.display = function(value)
   return "Next Sequence Number: "..value
@@ -260,7 +278,7 @@ end
 txse_txseequities_framing_tcp_v1_0.next_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_framing_tcp_v1_0.next_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_framing_tcp_v1_0.next_sequence_number.parse(range)
   local display = txse_txseequities_framing_tcp_v1_0.next_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.next_sequence_number, range, value, display)
@@ -274,6 +292,9 @@ txse_txseequities_framing_tcp_v1_0.number_stream_ids = {}
 -- Size: Number Stream Ids
 txse_txseequities_framing_tcp_v1_0.number_stream_ids.size = 1
 
+-- Parse: Number Stream Ids
+txse_txseequities_framing_tcp_v1_0.number_stream_ids.parse = TvbRange.int
+
 -- Display: Number Stream Ids
 txse_txseequities_framing_tcp_v1_0.number_stream_ids.display = function(value)
   return "Number Stream Ids: "..value
@@ -283,7 +304,7 @@ end
 txse_txseequities_framing_tcp_v1_0.number_stream_ids.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_framing_tcp_v1_0.number_stream_ids.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_framing_tcp_v1_0.number_stream_ids.parse(range)
   local display = txse_txseequities_framing_tcp_v1_0.number_stream_ids.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.number_stream_ids, range, value, display)
@@ -296,6 +317,9 @@ txse_txseequities_framing_tcp_v1_0.packet_type = {}
 
 -- Size: Packet Type
 txse_txseequities_framing_tcp_v1_0.packet_type.size = 1
+
+-- Parse: Packet Type
+txse_txseequities_framing_tcp_v1_0.packet_type.parse = TvbRange.int
 
 -- Display: Packet Type
 txse_txseequities_framing_tcp_v1_0.packet_type.labels = {
@@ -317,7 +341,7 @@ end
 txse_txseequities_framing_tcp_v1_0.packet_type.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_framing_tcp_v1_0.packet_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_framing_tcp_v1_0.packet_type.parse(range)
   local display = txse_txseequities_framing_tcp_v1_0.packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.packet_type, range, value, display)
@@ -373,6 +397,9 @@ txse_txseequities_framing_tcp_v1_0.session = {}
 -- Size: Session
 txse_txseequities_framing_tcp_v1_0.session.size = 8
 
+-- Parse: Session
+txse_txseequities_framing_tcp_v1_0.session.parse = TvbRange.le_int64
+
 -- Display: Session
 txse_txseequities_framing_tcp_v1_0.session.display = function(value)
   return "Session: "..value
@@ -382,7 +409,7 @@ end
 txse_txseequities_framing_tcp_v1_0.session.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_framing_tcp_v1_0.session.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_framing_tcp_v1_0.session.parse(range)
   local display = txse_txseequities_framing_tcp_v1_0.session.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.session, range, value, display)
@@ -396,6 +423,9 @@ txse_txseequities_framing_tcp_v1_0.stream_id = {}
 -- Size: Stream Id
 txse_txseequities_framing_tcp_v1_0.stream_id.size = 1
 
+-- Parse: Stream Id
+txse_txseequities_framing_tcp_v1_0.stream_id.parse = TvbRange.int
+
 -- Display: Stream Id
 txse_txseequities_framing_tcp_v1_0.stream_id.display = function(value)
   return "Stream Id: "..value
@@ -405,7 +435,7 @@ end
 txse_txseequities_framing_tcp_v1_0.stream_id.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_framing_tcp_v1_0.stream_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_framing_tcp_v1_0.stream_id.parse(range)
   local display = txse_txseequities_framing_tcp_v1_0.stream_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_framing_tcp_v1_0.fields.stream_id, range, value, display)

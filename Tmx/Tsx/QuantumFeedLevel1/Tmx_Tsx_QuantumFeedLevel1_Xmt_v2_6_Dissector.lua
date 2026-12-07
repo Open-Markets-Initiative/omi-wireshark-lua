@@ -111,9 +111,9 @@ omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.body_index = ProtoField.new("Body 
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.experts.not_a_number = ProtoExpert.new("omi.tmx.tsx.quantumfeedlevel1.xmt.v2.6.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.experts.undecoded = ProtoExpert.new("omi.tmx.tsx.quantumfeedlevel1.xmt.v2.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.experts.trailing_bytes = ProtoExpert.new("omi.tmx.tsx.quantumfeedlevel1.xmt.v2.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.experts.not_a_number = ProtoExpert.new("tmx.tsx.quantumfeedlevel1.xmt.v2.6.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.experts.undecoded = ProtoExpert.new("tmx.tsx.quantumfeedlevel1.xmt.v2.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.experts.trailing_bytes = ProtoExpert.new("tmx.tsx.quantumfeedlevel1.xmt.v2.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Tmx Tsx QuantumFeedLevel1 Xmt 2.6 Formatting
@@ -210,6 +210,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.ack_required_poss_dup = {}
 -- Size: Ack Required Poss Dup
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.ack_required_poss_dup.size = 1
 
+-- Parse: Ack Required Poss Dup
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.ack_required_poss_dup.parse = TvbRange.string
+
 -- Display: Ack Required Poss Dup
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.ack_required_poss_dup.labels = {
   ["0"] = "Ack Required Poss Dup: Unused (0)",
@@ -225,7 +228,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.ack_required_poss_dup.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.ack_required_poss_dup.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.ack_required_poss_dup.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.ack_required_poss_dup.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.ack_required_poss_dup, range, value, display)
@@ -239,6 +242,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.admin_id = {}
 -- Size: Admin Id
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.admin_id.size = 1
 
+-- Parse: Admin Id
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.admin_id.parse = TvbRange.uint
+
 -- Display: Admin Id
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.admin_id.display = function(value)
   return "Admin Id: "..value
@@ -248,7 +254,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.admin_id.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.admin_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.admin_id.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.admin_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.admin_id, range, value, display)
@@ -261,6 +267,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.ask_price = {}
 
 -- Size: Ask Price
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.ask_price.size = 8
+
+-- Parse: Ask Price
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.ask_price.parse = TvbRange.le_uint64
 
 -- Display: Ask Price
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.ask_price.display = function(raw, value)
@@ -286,7 +295,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.ask_price.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.ask_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = tmx_tsx_quantumfeedlevel1_xmt_v2_6.ask_price.parse(range)
   local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.ask_price.translate(raw)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.ask_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -300,6 +309,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.ask_size = {}
 
 -- Size: Ask Size
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.ask_size.size = 4
+
+-- Parse: Ask Size
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.ask_size.parse = TvbRange.le_uint
 
 -- Display: Ask Size
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.ask_size.display = function(value)
@@ -315,7 +327,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.ask_size.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.ask_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.ask_size.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.ask_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.ask_size, range, value, display)
@@ -328,6 +340,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.bid_price = {}
 
 -- Size: Bid Price
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.bid_price.size = 8
+
+-- Parse: Bid Price
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.bid_price.parse = TvbRange.le_uint64
 
 -- Display: Bid Price
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.bid_price.display = function(raw, value)
@@ -353,7 +368,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.bid_price.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.bid_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = tmx_tsx_quantumfeedlevel1_xmt_v2_6.bid_price.parse(range)
   local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.bid_price.translate(raw)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.bid_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -367,6 +382,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.bid_size = {}
 
 -- Size: Bid Size
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.bid_size.size = 4
+
+-- Parse: Bid Size
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.bid_size.parse = TvbRange.le_uint
 
 -- Display: Bid Size
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.bid_size.display = function(value)
@@ -382,7 +400,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.bid_size.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.bid_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.bid_size.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.bid_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.bid_size, range, value, display)
@@ -395,6 +413,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.board_lot = {}
 
 -- Size: Board Lot
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.board_lot.size = 2
+
+-- Parse: Board Lot
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.board_lot.parse = TvbRange.le_uint
 
 -- Display: Board Lot
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.board_lot.display = function(value)
@@ -410,7 +431,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.board_lot.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.board_lot.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.board_lot.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.board_lot.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.board_lot, range, value, display)
@@ -423,6 +444,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.buy_broker_number = {}
 
 -- Size: Buy Broker Number
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.buy_broker_number.size = 2
+
+-- Parse: Buy Broker Number
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.buy_broker_number.parse = TvbRange.le_uint
 
 -- Display: Buy Broker Number
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.buy_broker_number.display = function(value)
@@ -438,7 +462,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.buy_broker_number.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.buy_broker_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.buy_broker_number.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.buy_broker_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.buy_broker_number, range, value, display)
@@ -451,6 +475,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.buy_maximum_quantity = {}
 
 -- Size: Buy Maximum Quantity
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.buy_maximum_quantity.size = 4
+
+-- Parse: Buy Maximum Quantity
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.buy_maximum_quantity.parse = TvbRange.le_uint
 
 -- Display: Buy Maximum Quantity
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.buy_maximum_quantity.display = function(value)
@@ -466,7 +493,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.buy_maximum_quantity.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.buy_maximum_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.buy_maximum_quantity.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.buy_maximum_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.buy_maximum_quantity, range, value, display)
@@ -479,6 +506,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.buy_minimum_quantity = {}
 
 -- Size: Buy Minimum Quantity
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.buy_minimum_quantity.size = 4
+
+-- Parse: Buy Minimum Quantity
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.buy_minimum_quantity.parse = TvbRange.le_uint
 
 -- Display: Buy Minimum Quantity
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.buy_minimum_quantity.display = function(value)
@@ -494,7 +524,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.buy_minimum_quantity.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.buy_minimum_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.buy_minimum_quantity.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.buy_minimum_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.buy_minimum_quantity, range, value, display)
@@ -507,6 +537,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.bypass = {}
 
 -- Size: Bypass
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.bypass.size = 1
+
+-- Parse: Bypass
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.bypass.parse = TvbRange.string
 
 -- Display: Bypass
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.bypass.labels = {
@@ -522,7 +555,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.bypass.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.bypass.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.bypass.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.bypass.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.bypass, range, value, display)
@@ -535,6 +568,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.calculated_closing_price = {}
 
 -- Size: Calculated Closing Price
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.calculated_closing_price.size = 8
+
+-- Parse: Calculated Closing Price
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.calculated_closing_price.parse = TvbRange.le_uint64
 
 -- Display: Calculated Closing Price
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.calculated_closing_price.display = function(raw, value)
@@ -560,7 +596,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.calculated_closing_price.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.calculated_closing_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = tmx_tsx_quantumfeedlevel1_xmt_v2_6.calculated_closing_price.parse(range)
   local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.calculated_closing_price.translate(raw)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.calculated_closing_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -598,6 +634,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.cross_type = {}
 -- Size: Cross Type
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.cross_type.size = 1
 
+-- Parse: Cross Type
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.cross_type.parse = TvbRange.string
+
 -- Display: Cross Type
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.cross_type.display = function(value)
   if value == "I" then
@@ -632,7 +671,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.cross_type.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.cross_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.cross_type.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.cross_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.cross_type, range, value, display)
@@ -645,6 +684,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.currency = {}
 
 -- Size: Currency
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.currency.size = 1
+
+-- Parse: Currency
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.currency.parse = TvbRange.string
 
 -- Display: Currency
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.currency.labels = {
@@ -660,7 +702,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.currency.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.currency.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.currency.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.currency.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.currency, range, value, display)
@@ -697,6 +739,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.face_value = {}
 -- Size: Face Value
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.face_value.size = 8
 
+-- Parse: Face Value
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.face_value.parse = TvbRange.le_uint64
+
 -- Display: Face Value
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.face_value.display = function(raw, value)
   -- Check null sentinel value
@@ -721,7 +766,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.face_value.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.face_value.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = tmx_tsx_quantumfeedlevel1_xmt_v2_6.face_value.parse(range)
   local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.face_value.translate(raw)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.face_value.display(raw, value, buffer, offset, packet, parent)
 
@@ -735,6 +780,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.far_indicative_closing_price = {}
 
 -- Size: Far Indicative Closing Price
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.far_indicative_closing_price.size = 8
+
+-- Parse: Far Indicative Closing Price
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.far_indicative_closing_price.parse = TvbRange.le_uint64
 
 -- Display: Far Indicative Closing Price
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.far_indicative_closing_price.display = function(raw, value)
@@ -760,7 +808,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.far_indicative_closing_price.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.far_indicative_closing_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = tmx_tsx_quantumfeedlevel1_xmt_v2_6.far_indicative_closing_price.parse(range)
   local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.far_indicative_closing_price.translate(raw)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.far_indicative_closing_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -775,6 +823,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.hb_interval = {}
 -- Size: Hb Interval
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.hb_interval.size = 2
 
+-- Parse: Hb Interval
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.hb_interval.parse = TvbRange.le_uint
+
 -- Display: Hb Interval
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.hb_interval.display = function(value)
   return "Hb Interval: "..value
@@ -784,7 +835,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.hb_interval.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.hb_interval.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.hb_interval.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.hb_interval.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.hb_interval, range, value, display)
@@ -797,6 +848,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.imbalance_reference_price = {}
 
 -- Size: Imbalance Reference Price
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.imbalance_reference_price.size = 8
+
+-- Parse: Imbalance Reference Price
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.imbalance_reference_price.parse = TvbRange.le_uint64
 
 -- Display: Imbalance Reference Price
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.imbalance_reference_price.display = function(raw, value)
@@ -822,7 +876,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.imbalance_reference_price.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.imbalance_reference_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = tmx_tsx_quantumfeedlevel1_xmt_v2_6.imbalance_reference_price.parse(range)
   local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.imbalance_reference_price.translate(raw)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.imbalance_reference_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -836,6 +890,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.imbalance_side = {}
 
 -- Size: Imbalance Side
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.imbalance_side.size = 1
+
+-- Parse: Imbalance Side
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.imbalance_side.parse = TvbRange.string
 
 -- Display: Imbalance Side
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.imbalance_side.display = function(value)
@@ -856,7 +913,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.imbalance_side.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.imbalance_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.imbalance_side.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.imbalance_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.imbalance_side, range, value, display)
@@ -869,6 +926,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.imbalance_volume = {}
 
 -- Size: Imbalance Volume
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.imbalance_volume.size = 4
+
+-- Parse: Imbalance Volume
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.imbalance_volume.parse = TvbRange.le_uint
 
 -- Display: Imbalance Volume
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.imbalance_volume.display = function(value)
@@ -884,7 +944,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.imbalance_volume.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.imbalance_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.imbalance_volume.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.imbalance_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.imbalance_volume, range, value, display)
@@ -897,6 +957,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.is_conditional = {}
 
 -- Size: Is Conditional
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.is_conditional.size = 1
+
+-- Parse: Is Conditional
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.is_conditional.parse = TvbRange.string
 
 -- Display: Is Conditional
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.is_conditional.labels = {
@@ -912,7 +975,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.is_conditional.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.is_conditional.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.is_conditional.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.is_conditional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.is_conditional, range, value, display)
@@ -925,6 +988,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.is_dark = {}
 
 -- Size: Is Dark
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.is_dark.size = 1
+
+-- Parse: Is Dark
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.is_dark.parse = TvbRange.string
 
 -- Display: Is Dark
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.is_dark.labels = {
@@ -940,7 +1006,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.is_dark.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.is_dark.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.is_dark.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.is_dark.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.is_dark, range, value, display)
@@ -953,6 +1019,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.is_mid_only = {}
 
 -- Size: Is Mid Only
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.is_mid_only.size = 1
+
+-- Parse: Is Mid Only
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.is_mid_only.parse = TvbRange.string
 
 -- Display: Is Mid Only
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.is_mid_only.labels = {
@@ -968,7 +1037,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.is_mid_only.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.is_mid_only.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.is_mid_only.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.is_mid_only.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.is_mid_only, range, value, display)
@@ -981,6 +1050,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.last_sale_price = {}
 
 -- Size: Last Sale Price
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.last_sale_price.size = 8
+
+-- Parse: Last Sale Price
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.last_sale_price.parse = TvbRange.le_uint64
 
 -- Display: Last Sale Price
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.last_sale_price.display = function(raw, value)
@@ -1006,7 +1078,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.last_sale_price.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.last_sale_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = tmx_tsx_quantumfeedlevel1_xmt_v2_6.last_sale_price.parse(range)
   local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.last_sale_price.translate(raw)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.last_sale_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -1020,6 +1092,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.listing_market = {}
 
 -- Size: Listing Market
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.listing_market.size = 1
+
+-- Parse: Listing Market
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.listing_market.parse = TvbRange.string
 
 -- Display: Listing Market
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.listing_market.labels = {
@@ -1040,7 +1115,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.listing_market.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.listing_market.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.listing_market.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.listing_market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.listing_market, range, value, display)
@@ -1053,6 +1128,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.market_order_imbalance_side = {}
 
 -- Size: Market Order Imbalance Side
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.market_order_imbalance_side.size = 1
+
+-- Parse: Market Order Imbalance Side
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.market_order_imbalance_side.parse = TvbRange.string
 
 -- Display: Market Order Imbalance Side
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.market_order_imbalance_side.display = function(value)
@@ -1073,7 +1151,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.market_order_imbalance_side.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.market_order_imbalance_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.market_order_imbalance_side.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.market_order_imbalance_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.market_order_imbalance_side, range, value, display)
@@ -1086,6 +1164,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.market_order_imbalance_volume = {}
 
 -- Size: Market Order Imbalance Volume
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.market_order_imbalance_volume.size = 4
+
+-- Parse: Market Order Imbalance Volume
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.market_order_imbalance_volume.parse = TvbRange.le_uint
 
 -- Display: Market Order Imbalance Volume
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.market_order_imbalance_volume.display = function(value)
@@ -1101,7 +1182,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.market_order_imbalance_volume.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.market_order_imbalance_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.market_order_imbalance_volume.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.market_order_imbalance_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.market_order_imbalance_volume, range, value, display)
@@ -1115,6 +1196,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.message_length = {}
 -- Size: Message Length
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.message_length.size = 2
 
+-- Parse: Message Length
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.message_length.parse = TvbRange.le_uint
+
 -- Display: Message Length
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.message_length.display = function(value)
   return "Message Length: "..value
@@ -1124,7 +1208,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.message_length.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.message_length.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.message_length, range, value, display)
@@ -1137,6 +1221,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.moc_eligible = {}
 
 -- Size: Moc Eligible
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.moc_eligible.size = 1
+
+-- Parse: Moc Eligible
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.moc_eligible.parse = TvbRange.string
 
 -- Display: Moc Eligible
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.moc_eligible.labels = {
@@ -1152,7 +1239,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.moc_eligible.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.moc_eligible.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.moc_eligible.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.moc_eligible.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.moc_eligible, range, value, display)
@@ -1166,6 +1253,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.msg_length = {}
 -- Size: Msg Length
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.msg_length.size = 2
 
+-- Parse: Msg Length
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.msg_length.parse = TvbRange.le_uint
+
 -- Display: Msg Length
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.msg_length.display = function(value)
   return "Msg Length: "..value
@@ -1175,7 +1265,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.msg_length.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.msg_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.msg_length.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.msg_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.msg_length, range, value, display)
@@ -1188,6 +1278,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.msg_type = {}
 
 -- Size: Msg Type
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.msg_type.size = 1
+
+-- Parse: Msg Type
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.msg_type.parse = TvbRange.string
 
 -- Display: Msg Type
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.msg_type.labels = {
@@ -1208,7 +1301,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.msg_type.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.msg_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.msg_type.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.msg_type, range, value, display)
@@ -1222,6 +1315,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.msg_version = {}
 -- Size: Msg Version
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.msg_version.size = 1
 
+-- Parse: Msg Version
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.msg_version.parse = TvbRange.uint
+
 -- Display: Msg Version
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.msg_version.display = function(value)
   return "Msg Version: "..value
@@ -1231,7 +1327,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.msg_version.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.msg_version.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.msg_version.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.msg_version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.msg_version, range, value, display)
@@ -1244,6 +1340,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.near_indicative_closing_price = {}
 
 -- Size: Near Indicative Closing Price
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.near_indicative_closing_price.size = 8
+
+-- Parse: Near Indicative Closing Price
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.near_indicative_closing_price.parse = TvbRange.le_uint64
 
 -- Display: Near Indicative Closing Price
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.near_indicative_closing_price.display = function(raw, value)
@@ -1269,7 +1368,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.near_indicative_closing_price.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.near_indicative_closing_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = tmx_tsx_quantumfeedlevel1_xmt_v2_6.near_indicative_closing_price.parse(range)
   local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.near_indicative_closing_price.translate(raw)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.near_indicative_closing_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -1284,6 +1383,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.num_body = {}
 -- Size: Num Body
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.num_body.size = 1
 
+-- Parse: Num Body
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.num_body.parse = TvbRange.uint
+
 -- Display: Num Body
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.num_body.display = function(value)
   return "Num Body: "..value
@@ -1293,7 +1395,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.num_body.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.num_body.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.num_body.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.num_body.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.num_body, range, value, display)
@@ -1306,6 +1408,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.opening_trade = {}
 
 -- Size: Opening Trade
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.opening_trade.size = 1
+
+-- Parse: Opening Trade
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.opening_trade.parse = TvbRange.string
 
 -- Display: Opening Trade
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.opening_trade.labels = {
@@ -1321,7 +1426,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.opening_trade.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.opening_trade.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.opening_trade.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.opening_trade.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.opening_trade, range, value, display)
@@ -1334,6 +1439,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.paired_volume = {}
 
 -- Size: Paired Volume
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.paired_volume.size = 4
+
+-- Parse: Paired Volume
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.paired_volume.parse = TvbRange.le_uint
 
 -- Display: Paired Volume
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.paired_volume.display = function(value)
@@ -1349,7 +1457,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.paired_volume.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.paired_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.paired_volume.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.paired_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.paired_volume, range, value, display)
@@ -1362,6 +1470,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.price = {}
 
 -- Size: Price
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.price.size = 8
+
+-- Parse: Price
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.price.parse = TvbRange.le_uint64
 
 -- Display: Price
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.price.display = function(raw, value)
@@ -1387,7 +1498,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.price.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = tmx_tsx_quantumfeedlevel1_xmt_v2_6.price.parse(range)
   local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.price.translate(raw)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.price.display(raw, value, buffer, offset, packet, parent)
 
@@ -1401,6 +1512,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.price_variation = {}
 
 -- Size: Price Variation
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.price_variation.size = 4
+
+-- Parse: Price Variation
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.price_variation.parse = TvbRange.le_uint
 
 -- Display: Price Variation
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.price_variation.display = function(raw, value)
@@ -1426,7 +1540,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.price_variation.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.price_variation.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = tmx_tsx_quantumfeedlevel1_xmt_v2_6.price_variation.parse(range)
   local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.price_variation.translate(raw)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.price_variation.display(raw, value, buffer, offset, packet, parent)
 
@@ -1440,6 +1554,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.product_type = {}
 
 -- Size: Product Type
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.product_type.size = 1
+
+-- Parse: Product Type
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.product_type.parse = TvbRange.string
 
 -- Display: Product Type
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.product_type.labels = {
@@ -1459,7 +1576,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.product_type.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.product_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.product_type.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.product_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.product_type, range, value, display)
@@ -1472,6 +1589,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.protocol_name = {}
 
 -- Size: Protocol Name
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.protocol_name.size = 1
+
+-- Parse: Protocol Name
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.protocol_name.parse = TvbRange.string
 
 -- Display: Protocol Name
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.protocol_name.display = function(value)
@@ -1486,7 +1606,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.protocol_name.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.protocol_name.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.protocol_name.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.protocol_name.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.protocol_name, range, value, display)
@@ -1538,6 +1658,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.resume_trade_time = {}
 -- Size: Resume Trade Time
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.resume_trade_time.size = 4
 
+-- Parse: Resume Trade Time
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.resume_trade_time.parse = TvbRange.le_uint
+
 -- Display: Resume Trade Time
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.resume_trade_time.display = function(value)
   -- Check if field has value
@@ -1557,7 +1680,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.resume_trade_time.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.resume_trade_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.resume_trade_time.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.resume_trade_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.resume_trade_time, range, value, display)
@@ -1570,6 +1693,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.sell_broker_number = {}
 
 -- Size: Sell Broker Number
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.sell_broker_number.size = 2
+
+-- Parse: Sell Broker Number
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.sell_broker_number.parse = TvbRange.le_uint
 
 -- Display: Sell Broker Number
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.sell_broker_number.display = function(value)
@@ -1585,7 +1711,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.sell_broker_number.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.sell_broker_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.sell_broker_number.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.sell_broker_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.sell_broker_number, range, value, display)
@@ -1598,6 +1724,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.sell_maximum_quantity = {}
 
 -- Size: Sell Maximum Quantity
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.sell_maximum_quantity.size = 4
+
+-- Parse: Sell Maximum Quantity
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.sell_maximum_quantity.parse = TvbRange.le_uint
 
 -- Display: Sell Maximum Quantity
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.sell_maximum_quantity.display = function(value)
@@ -1613,7 +1742,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.sell_maximum_quantity.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.sell_maximum_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.sell_maximum_quantity.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.sell_maximum_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.sell_maximum_quantity, range, value, display)
@@ -1626,6 +1755,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.sell_minimum_quantity = {}
 
 -- Size: Sell Minimum Quantity
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.sell_minimum_quantity.size = 4
+
+-- Parse: Sell Minimum Quantity
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.sell_minimum_quantity.parse = TvbRange.le_uint
 
 -- Display: Sell Minimum Quantity
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.sell_minimum_quantity.display = function(value)
@@ -1641,7 +1773,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.sell_minimum_quantity.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.sell_minimum_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.sell_minimum_quantity.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.sell_minimum_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.sell_minimum_quantity, range, value, display)
@@ -1654,6 +1786,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.sequence_0 = {}
 
 -- Size: Sequence 0
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.sequence_0.size = 1
+
+-- Parse: Sequence 0
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.sequence_0.parse = TvbRange.uint
 
 -- Display: Sequence 0
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.sequence_0.display = function(value)
@@ -1668,7 +1803,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.sequence_0.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.sequence_0.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.sequence_0.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.sequence_0.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.sequence_0, range, value, display)
@@ -1682,6 +1817,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.sequence_1 = {}
 -- Size: Sequence 1
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.sequence_1.size = 4
 
+-- Parse: Sequence 1
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.sequence_1.parse = TvbRange.le_uint
+
 -- Display: Sequence 1
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.sequence_1.display = function(value)
   return "Sequence 1: "..value
@@ -1691,7 +1829,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.sequence_1.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.sequence_1.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.sequence_1.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.sequence_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.sequence_1, range, value, display)
@@ -1705,6 +1843,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.session_id = {}
 -- Size: Session Id
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.session_id.size = 4
 
+-- Parse: Session Id
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.session_id.parse = TvbRange.le_uint
+
 -- Display: Session Id
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.session_id.display = function(value)
   return "Session Id: "..value
@@ -1714,7 +1855,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.session_id.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.session_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.session_id.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.session_id, range, value, display)
@@ -1727,6 +1868,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.settlement_terms = {}
 
 -- Size: Settlement Terms
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.settlement_terms.size = 1
+
+-- Parse: Settlement Terms
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.settlement_terms.parse = TvbRange.string
 
 -- Display: Settlement Terms
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.settlement_terms.display = function(value)
@@ -1756,7 +1900,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.settlement_terms.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.settlement_terms.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.settlement_terms.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.settlement_terms.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.settlement_terms, range, value, display)
@@ -1769,6 +1913,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.source_id = {}
 
 -- Size: Source Id
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.source_id.size = 1
+
+-- Parse: Source Id
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.source_id.parse = TvbRange.string
 
 -- Display: Source Id
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.source_id.labels = {
@@ -1786,7 +1933,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.source_id.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.source_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.source_id.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.source_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.source_id, range, value, display)
@@ -1799,6 +1946,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.start_of_frame = {}
 
 -- Size: Start Of Frame
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.start_of_frame.size = 1
+
+-- Parse: Start Of Frame
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.start_of_frame.parse = TvbRange.uint
 
 -- Display: Start Of Frame
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.start_of_frame.display = function(value)
@@ -1813,7 +1963,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.start_of_frame.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.start_of_frame.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.start_of_frame.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.start_of_frame.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.start_of_frame, range, value, display)
@@ -1826,6 +1976,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.stock_group = {}
 
 -- Size: Stock Group
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.stock_group.size = 1
+
+-- Parse: Stock Group
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.stock_group.parse = TvbRange.uint
 
 -- Display: Stock Group
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.stock_group.display = function(value)
@@ -1841,7 +1994,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.stock_group.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.stock_group.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.stock_group.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.stock_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.stock_group, range, value, display)
@@ -1889,6 +2042,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.stream_id = {}
 -- Size: Stream Id
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.stream_id.size = 2
 
+-- Parse: Stream Id
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.stream_id.parse = TvbRange.le_uint
+
 -- Display: Stream Id
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.stream_id.display = function(value)
   return "Stream Id: "..value
@@ -1898,7 +2054,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.stream_id.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.stream_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.stream_id.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.stream_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.stream_id, range, value, display)
@@ -1935,6 +2091,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.test_symbol = {}
 -- Size: Test Symbol
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.test_symbol.size = 1
 
+-- Parse: Test Symbol
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.test_symbol.parse = TvbRange.string
+
 -- Display: Test Symbol
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.test_symbol.labels = {
   ["Y"] = "Test Symbol: Yes (Y)",
@@ -1949,7 +2108,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.test_symbol.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.test_symbol.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.test_symbol.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.test_symbol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.test_symbol, range, value, display)
@@ -1962,6 +2121,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.trade_date = {}
 
 -- Size: Trade Date
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.trade_date.size = 4
+
+-- Parse: Trade Date
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.trade_date.parse = TvbRange.le_uint
 
 -- Display: Trade Date
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.trade_date.display = function(value)
@@ -1980,7 +2142,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.trade_date.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.trade_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.trade_date.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.trade_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.trade_date, range, value, display)
@@ -1993,6 +2155,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.trade_number = {}
 
 -- Size: Trade Number
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.trade_number.size = 4
+
+-- Parse: Trade Number
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.trade_number.parse = TvbRange.le_uint
 
 -- Display: Trade Number
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.trade_number.display = function(value)
@@ -2008,7 +2173,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.trade_number.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.trade_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.trade_number.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.trade_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.trade_number, range, value, display)
@@ -2021,6 +2186,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.trade_time_stamp = {}
 
 -- Size: Trade Time Stamp
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.trade_time_stamp.size = 4
+
+-- Parse: Trade Time Stamp
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.trade_time_stamp.parse = TvbRange.le_uint
 
 -- Display: Trade Time Stamp
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.trade_time_stamp.display = function(value)
@@ -2040,7 +2208,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.trade_time_stamp.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.trade_time_stamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.trade_time_stamp.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.trade_time_stamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.trade_time_stamp, range, value, display)
@@ -2054,11 +2222,14 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.trading_system_time_stamp = {}
 -- Size: Trading System Time Stamp
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.trading_system_time_stamp.size = 8
 
+-- Parse: Trading System Time Stamp
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.trading_system_time_stamp.parse = TvbRange.le_uint64
+
 -- Dissect: Trading System Time Stamp
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.trading_system_time_stamp.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.trading_system_time_stamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.trading_system_time_stamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.trading_system_time_stamp
@@ -2084,6 +2255,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.volume = {}
 -- Size: Volume
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.volume.size = 4
 
+-- Parse: Volume
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.volume.parse = TvbRange.le_uint
+
 -- Display: Volume
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.volume.display = function(value)
   -- Check if field has value
@@ -2098,7 +2272,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.volume.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.volume.parse(range)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_quantumfeedlevel1_xmt_v2_6.fields.volume, range, value, display)
@@ -2111,6 +2285,9 @@ tmx_tsx_quantumfeedlevel1_xmt_v2_6.vwap = {}
 
 -- Size: Vwap
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.vwap.size = 8
+
+-- Parse: Vwap
+tmx_tsx_quantumfeedlevel1_xmt_v2_6.vwap.parse = TvbRange.le_uint64
 
 -- Display: Vwap
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.vwap.display = function(raw, value)
@@ -2136,7 +2313,7 @@ end
 tmx_tsx_quantumfeedlevel1_xmt_v2_6.vwap.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_quantumfeedlevel1_xmt_v2_6.vwap.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = tmx_tsx_quantumfeedlevel1_xmt_v2_6.vwap.parse(range)
   local value = tmx_tsx_quantumfeedlevel1_xmt_v2_6.vwap.translate(raw)
   local display = tmx_tsx_quantumfeedlevel1_xmt_v2_6.vwap.display(raw, value, buffer, offset, packet, parent)
 

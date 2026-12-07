@@ -155,6 +155,9 @@ bruceats_bruceequities_depthofbook_itch_v1_0.authenticity = {}
 -- Size: Authenticity
 bruceats_bruceequities_depthofbook_itch_v1_0.authenticity.size = 1
 
+-- Parse: Authenticity
+bruceats_bruceequities_depthofbook_itch_v1_0.authenticity.parse = TvbRange.string
+
 -- Display: Authenticity
 bruceats_bruceequities_depthofbook_itch_v1_0.authenticity.labels = {
   ["P"] = "Authenticity: Live Production (P)",
@@ -169,7 +172,7 @@ end
 bruceats_bruceequities_depthofbook_itch_v1_0.authenticity.dissect = function(buffer, offset, packet, parent)
   local length = bruceats_bruceequities_depthofbook_itch_v1_0.authenticity.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bruceats_bruceequities_depthofbook_itch_v1_0.authenticity.parse(range)
   local display = bruceats_bruceequities_depthofbook_itch_v1_0.authenticity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.authenticity, range, value, display)
@@ -182,6 +185,9 @@ bruceats_bruceequities_depthofbook_itch_v1_0.buy_sell_indicator = {}
 
 -- Size: Buy Sell Indicator
 bruceats_bruceequities_depthofbook_itch_v1_0.buy_sell_indicator.size = 1
+
+-- Parse: Buy Sell Indicator
+bruceats_bruceequities_depthofbook_itch_v1_0.buy_sell_indicator.parse = TvbRange.string
 
 -- Display: Buy Sell Indicator
 bruceats_bruceequities_depthofbook_itch_v1_0.buy_sell_indicator.labels = {
@@ -197,7 +203,7 @@ end
 bruceats_bruceequities_depthofbook_itch_v1_0.buy_sell_indicator.dissect = function(buffer, offset, packet, parent)
   local length = bruceats_bruceequities_depthofbook_itch_v1_0.buy_sell_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bruceats_bruceequities_depthofbook_itch_v1_0.buy_sell_indicator.parse(range)
   local display = bruceats_bruceequities_depthofbook_itch_v1_0.buy_sell_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.buy_sell_indicator, range, value, display)
@@ -211,6 +217,9 @@ bruceats_bruceequities_depthofbook_itch_v1_0.cancelled_shares = {}
 -- Size: Cancelled Shares
 bruceats_bruceequities_depthofbook_itch_v1_0.cancelled_shares.size = 4
 
+-- Parse: Cancelled Shares
+bruceats_bruceequities_depthofbook_itch_v1_0.cancelled_shares.parse = TvbRange.uint
+
 -- Display: Cancelled Shares
 bruceats_bruceequities_depthofbook_itch_v1_0.cancelled_shares.display = function(value)
   return "Cancelled Shares: "..value
@@ -220,7 +229,7 @@ end
 bruceats_bruceequities_depthofbook_itch_v1_0.cancelled_shares.dissect = function(buffer, offset, packet, parent)
   local length = bruceats_bruceequities_depthofbook_itch_v1_0.cancelled_shares.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bruceats_bruceequities_depthofbook_itch_v1_0.cancelled_shares.parse(range)
   local display = bruceats_bruceequities_depthofbook_itch_v1_0.cancelled_shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.cancelled_shares, range, value, display)
@@ -233,6 +242,9 @@ bruceats_bruceequities_depthofbook_itch_v1_0.event_code = {}
 
 -- Size: Event Code
 bruceats_bruceequities_depthofbook_itch_v1_0.event_code.size = 1
+
+-- Parse: Event Code
+bruceats_bruceequities_depthofbook_itch_v1_0.event_code.parse = TvbRange.string
 
 -- Display: Event Code
 bruceats_bruceequities_depthofbook_itch_v1_0.event_code.labels = {
@@ -252,7 +264,7 @@ end
 bruceats_bruceequities_depthofbook_itch_v1_0.event_code.dissect = function(buffer, offset, packet, parent)
   local length = bruceats_bruceequities_depthofbook_itch_v1_0.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bruceats_bruceequities_depthofbook_itch_v1_0.event_code.parse(range)
   local display = bruceats_bruceequities_depthofbook_itch_v1_0.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.event_code, range, value, display)
@@ -266,6 +278,9 @@ bruceats_bruceequities_depthofbook_itch_v1_0.executed_shares = {}
 -- Size: Executed Shares
 bruceats_bruceequities_depthofbook_itch_v1_0.executed_shares.size = 4
 
+-- Parse: Executed Shares
+bruceats_bruceequities_depthofbook_itch_v1_0.executed_shares.parse = TvbRange.uint
+
 -- Display: Executed Shares
 bruceats_bruceequities_depthofbook_itch_v1_0.executed_shares.display = function(value)
   return "Executed Shares: "..value
@@ -275,7 +290,7 @@ end
 bruceats_bruceequities_depthofbook_itch_v1_0.executed_shares.dissect = function(buffer, offset, packet, parent)
   local length = bruceats_bruceequities_depthofbook_itch_v1_0.executed_shares.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bruceats_bruceequities_depthofbook_itch_v1_0.executed_shares.parse(range)
   local display = bruceats_bruceequities_depthofbook_itch_v1_0.executed_shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.executed_shares, range, value, display)
@@ -288,6 +303,9 @@ bruceats_bruceequities_depthofbook_itch_v1_0.market_category = {}
 
 -- Size: Market Category
 bruceats_bruceequities_depthofbook_itch_v1_0.market_category.size = 1
+
+-- Parse: Market Category
+bruceats_bruceequities_depthofbook_itch_v1_0.market_category.parse = TvbRange.string
 
 -- Display: Market Category
 bruceats_bruceequities_depthofbook_itch_v1_0.market_category.display = function(value)
@@ -320,7 +338,7 @@ end
 bruceats_bruceequities_depthofbook_itch_v1_0.market_category.dissect = function(buffer, offset, packet, parent)
   local length = bruceats_bruceequities_depthofbook_itch_v1_0.market_category.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bruceats_bruceequities_depthofbook_itch_v1_0.market_category.parse(range)
   local display = bruceats_bruceequities_depthofbook_itch_v1_0.market_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.market_category, range, value, display)
@@ -334,6 +352,9 @@ bruceats_bruceequities_depthofbook_itch_v1_0.match_number = {}
 -- Size: Match Number
 bruceats_bruceequities_depthofbook_itch_v1_0.match_number.size = 8
 
+-- Parse: Match Number
+bruceats_bruceequities_depthofbook_itch_v1_0.match_number.parse = TvbRange.uint64
+
 -- Display: Match Number
 bruceats_bruceequities_depthofbook_itch_v1_0.match_number.display = function(value)
   return "Match Number: "..value
@@ -343,7 +364,7 @@ end
 bruceats_bruceequities_depthofbook_itch_v1_0.match_number.dissect = function(buffer, offset, packet, parent)
   local length = bruceats_bruceequities_depthofbook_itch_v1_0.match_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = bruceats_bruceequities_depthofbook_itch_v1_0.match_number.parse(range)
   local display = bruceats_bruceequities_depthofbook_itch_v1_0.match_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.match_number, range, value, display)
@@ -357,6 +378,9 @@ bruceats_bruceequities_depthofbook_itch_v1_0.message_count = {}
 -- Size: Message Count
 bruceats_bruceequities_depthofbook_itch_v1_0.message_count.size = 2
 
+-- Parse: Message Count
+bruceats_bruceequities_depthofbook_itch_v1_0.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 bruceats_bruceequities_depthofbook_itch_v1_0.message_count.display = function(value)
   return "Message Count: "..value
@@ -366,7 +390,7 @@ end
 bruceats_bruceequities_depthofbook_itch_v1_0.message_count.dissect = function(buffer, offset, packet, parent)
   local length = bruceats_bruceequities_depthofbook_itch_v1_0.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bruceats_bruceequities_depthofbook_itch_v1_0.message_count.parse(range)
   local display = bruceats_bruceequities_depthofbook_itch_v1_0.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.message_count, range, value, display)
@@ -380,6 +404,9 @@ bruceats_bruceequities_depthofbook_itch_v1_0.message_length = {}
 -- Size: Message Length
 bruceats_bruceequities_depthofbook_itch_v1_0.message_length.size = 2
 
+-- Parse: Message Length
+bruceats_bruceequities_depthofbook_itch_v1_0.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 bruceats_bruceequities_depthofbook_itch_v1_0.message_length.display = function(value)
   return "Message Length: "..value
@@ -389,7 +416,7 @@ end
 bruceats_bruceequities_depthofbook_itch_v1_0.message_length.dissect = function(buffer, offset, packet, parent)
   local length = bruceats_bruceequities_depthofbook_itch_v1_0.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bruceats_bruceequities_depthofbook_itch_v1_0.message_length.parse(range)
   local display = bruceats_bruceequities_depthofbook_itch_v1_0.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.message_length, range, value, display)
@@ -402,6 +429,9 @@ bruceats_bruceequities_depthofbook_itch_v1_0.message_type = {}
 
 -- Size: Message Type
 bruceats_bruceequities_depthofbook_itch_v1_0.message_type.size = 1
+
+-- Parse: Message Type
+bruceats_bruceequities_depthofbook_itch_v1_0.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 bruceats_bruceequities_depthofbook_itch_v1_0.message_type.labels = {
@@ -426,7 +456,7 @@ end
 bruceats_bruceequities_depthofbook_itch_v1_0.message_type.dissect = function(buffer, offset, packet, parent)
   local length = bruceats_bruceequities_depthofbook_itch_v1_0.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bruceats_bruceequities_depthofbook_itch_v1_0.message_type.parse(range)
   local display = bruceats_bruceequities_depthofbook_itch_v1_0.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.message_type, range, value, display)
@@ -440,6 +470,9 @@ bruceats_bruceequities_depthofbook_itch_v1_0.new_match_number = {}
 -- Size: New Match Number
 bruceats_bruceequities_depthofbook_itch_v1_0.new_match_number.size = 8
 
+-- Parse: New Match Number
+bruceats_bruceequities_depthofbook_itch_v1_0.new_match_number.parse = TvbRange.uint64
+
 -- Display: New Match Number
 bruceats_bruceequities_depthofbook_itch_v1_0.new_match_number.display = function(value)
   return "New Match Number: "..value
@@ -449,7 +482,7 @@ end
 bruceats_bruceequities_depthofbook_itch_v1_0.new_match_number.dissect = function(buffer, offset, packet, parent)
   local length = bruceats_bruceequities_depthofbook_itch_v1_0.new_match_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = bruceats_bruceequities_depthofbook_itch_v1_0.new_match_number.parse(range)
   local display = bruceats_bruceequities_depthofbook_itch_v1_0.new_match_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.new_match_number, range, value, display)
@@ -463,6 +496,9 @@ bruceats_bruceequities_depthofbook_itch_v1_0.new_order_reference_number = {}
 -- Size: New Order Reference Number
 bruceats_bruceequities_depthofbook_itch_v1_0.new_order_reference_number.size = 8
 
+-- Parse: New Order Reference Number
+bruceats_bruceequities_depthofbook_itch_v1_0.new_order_reference_number.parse = TvbRange.uint64
+
 -- Display: New Order Reference Number
 bruceats_bruceequities_depthofbook_itch_v1_0.new_order_reference_number.display = function(value)
   return "New Order Reference Number: "..value
@@ -472,7 +508,7 @@ end
 bruceats_bruceequities_depthofbook_itch_v1_0.new_order_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = bruceats_bruceequities_depthofbook_itch_v1_0.new_order_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = bruceats_bruceequities_depthofbook_itch_v1_0.new_order_reference_number.parse(range)
   local display = bruceats_bruceequities_depthofbook_itch_v1_0.new_order_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.new_order_reference_number, range, value, display)
@@ -486,6 +522,9 @@ bruceats_bruceequities_depthofbook_itch_v1_0.order_reference_number = {}
 -- Size: Order Reference Number
 bruceats_bruceequities_depthofbook_itch_v1_0.order_reference_number.size = 8
 
+-- Parse: Order Reference Number
+bruceats_bruceequities_depthofbook_itch_v1_0.order_reference_number.parse = TvbRange.uint64
+
 -- Display: Order Reference Number
 bruceats_bruceequities_depthofbook_itch_v1_0.order_reference_number.display = function(value)
   return "Order Reference Number: "..value
@@ -495,7 +534,7 @@ end
 bruceats_bruceequities_depthofbook_itch_v1_0.order_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = bruceats_bruceequities_depthofbook_itch_v1_0.order_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = bruceats_bruceequities_depthofbook_itch_v1_0.order_reference_number.parse(range)
   local display = bruceats_bruceequities_depthofbook_itch_v1_0.order_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.order_reference_number, range, value, display)
@@ -509,6 +548,9 @@ bruceats_bruceequities_depthofbook_itch_v1_0.original_order_reference_number = {
 -- Size: Original Order Reference Number
 bruceats_bruceequities_depthofbook_itch_v1_0.original_order_reference_number.size = 8
 
+-- Parse: Original Order Reference Number
+bruceats_bruceequities_depthofbook_itch_v1_0.original_order_reference_number.parse = TvbRange.uint64
+
 -- Display: Original Order Reference Number
 bruceats_bruceequities_depthofbook_itch_v1_0.original_order_reference_number.display = function(value)
   return "Original Order Reference Number: "..value
@@ -518,7 +560,7 @@ end
 bruceats_bruceequities_depthofbook_itch_v1_0.original_order_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = bruceats_bruceequities_depthofbook_itch_v1_0.original_order_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = bruceats_bruceequities_depthofbook_itch_v1_0.original_order_reference_number.parse(range)
   local display = bruceats_bruceequities_depthofbook_itch_v1_0.original_order_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.original_order_reference_number, range, value, display)
@@ -531,6 +573,9 @@ bruceats_bruceequities_depthofbook_itch_v1_0.price = {}
 
 -- Size: Price
 bruceats_bruceequities_depthofbook_itch_v1_0.price.size = 8
+
+-- Parse: Price
+bruceats_bruceequities_depthofbook_itch_v1_0.price.parse = TvbRange.uint64
 
 -- Display: Price
 bruceats_bruceequities_depthofbook_itch_v1_0.price.display = function(value)
@@ -546,7 +591,7 @@ end
 bruceats_bruceequities_depthofbook_itch_v1_0.price.dissect = function(buffer, offset, packet, parent)
   local length = bruceats_bruceequities_depthofbook_itch_v1_0.price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = bruceats_bruceequities_depthofbook_itch_v1_0.price.parse(range)
   local value = bruceats_bruceequities_depthofbook_itch_v1_0.price.translate(raw)
   local display = bruceats_bruceequities_depthofbook_itch_v1_0.price.display(value, buffer, offset, packet, parent)
 
@@ -560,6 +605,9 @@ bruceats_bruceequities_depthofbook_itch_v1_0.reg_sho_action = {}
 
 -- Size: Reg Sho Action
 bruceats_bruceequities_depthofbook_itch_v1_0.reg_sho_action.size = 1
+
+-- Parse: Reg Sho Action
+bruceats_bruceequities_depthofbook_itch_v1_0.reg_sho_action.parse = TvbRange.string
 
 -- Display: Reg Sho Action
 bruceats_bruceequities_depthofbook_itch_v1_0.reg_sho_action.labels = {
@@ -576,7 +624,7 @@ end
 bruceats_bruceequities_depthofbook_itch_v1_0.reg_sho_action.dissect = function(buffer, offset, packet, parent)
   local length = bruceats_bruceequities_depthofbook_itch_v1_0.reg_sho_action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bruceats_bruceequities_depthofbook_itch_v1_0.reg_sho_action.parse(range)
   local display = bruceats_bruceequities_depthofbook_itch_v1_0.reg_sho_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.reg_sho_action, range, value, display)
@@ -590,6 +638,9 @@ bruceats_bruceequities_depthofbook_itch_v1_0.round_lot_size = {}
 -- Size: Round Lot Size
 bruceats_bruceequities_depthofbook_itch_v1_0.round_lot_size.size = 4
 
+-- Parse: Round Lot Size
+bruceats_bruceequities_depthofbook_itch_v1_0.round_lot_size.parse = TvbRange.uint
+
 -- Display: Round Lot Size
 bruceats_bruceequities_depthofbook_itch_v1_0.round_lot_size.display = function(value)
   return "Round Lot Size: "..value
@@ -599,7 +650,7 @@ end
 bruceats_bruceequities_depthofbook_itch_v1_0.round_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = bruceats_bruceequities_depthofbook_itch_v1_0.round_lot_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bruceats_bruceequities_depthofbook_itch_v1_0.round_lot_size.parse(range)
   local display = bruceats_bruceequities_depthofbook_itch_v1_0.round_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.round_lot_size, range, value, display)
@@ -613,6 +664,9 @@ bruceats_bruceequities_depthofbook_itch_v1_0.sequence_number = {}
 -- Size: Sequence Number
 bruceats_bruceequities_depthofbook_itch_v1_0.sequence_number.size = 8
 
+-- Parse: Sequence Number
+bruceats_bruceequities_depthofbook_itch_v1_0.sequence_number.parse = TvbRange.uint64
+
 -- Display: Sequence Number
 bruceats_bruceequities_depthofbook_itch_v1_0.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -622,7 +676,7 @@ end
 bruceats_bruceequities_depthofbook_itch_v1_0.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = bruceats_bruceequities_depthofbook_itch_v1_0.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = bruceats_bruceequities_depthofbook_itch_v1_0.sequence_number.parse(range)
   local display = bruceats_bruceequities_depthofbook_itch_v1_0.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.sequence_number, range, value, display)
@@ -675,6 +729,9 @@ bruceats_bruceequities_depthofbook_itch_v1_0.shares = {}
 -- Size: Shares
 bruceats_bruceequities_depthofbook_itch_v1_0.shares.size = 4
 
+-- Parse: Shares
+bruceats_bruceequities_depthofbook_itch_v1_0.shares.parse = TvbRange.uint
+
 -- Display: Shares
 bruceats_bruceequities_depthofbook_itch_v1_0.shares.display = function(value)
   return "Shares: "..value
@@ -684,7 +741,7 @@ end
 bruceats_bruceequities_depthofbook_itch_v1_0.shares.dissect = function(buffer, offset, packet, parent)
   local length = bruceats_bruceequities_depthofbook_itch_v1_0.shares.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bruceats_bruceequities_depthofbook_itch_v1_0.shares.parse(range)
   local display = bruceats_bruceequities_depthofbook_itch_v1_0.shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.shares, range, value, display)
@@ -721,6 +778,9 @@ bruceats_bruceequities_depthofbook_itch_v1_0.stock_locate = {}
 -- Size: Stock Locate
 bruceats_bruceequities_depthofbook_itch_v1_0.stock_locate.size = 2
 
+-- Parse: Stock Locate
+bruceats_bruceequities_depthofbook_itch_v1_0.stock_locate.parse = TvbRange.uint
+
 -- Display: Stock Locate
 bruceats_bruceequities_depthofbook_itch_v1_0.stock_locate.display = function(value)
   return "Stock Locate: "..value
@@ -730,7 +790,7 @@ end
 bruceats_bruceequities_depthofbook_itch_v1_0.stock_locate.dissect = function(buffer, offset, packet, parent)
   local length = bruceats_bruceequities_depthofbook_itch_v1_0.stock_locate.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bruceats_bruceequities_depthofbook_itch_v1_0.stock_locate.parse(range)
   local display = bruceats_bruceequities_depthofbook_itch_v1_0.stock_locate.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.stock_locate, range, value, display)
@@ -744,11 +804,14 @@ bruceats_bruceequities_depthofbook_itch_v1_0.timestamp = {}
 -- Size: Timestamp
 bruceats_bruceequities_depthofbook_itch_v1_0.timestamp.size = 8
 
+-- Parse: Timestamp
+bruceats_bruceequities_depthofbook_itch_v1_0.timestamp.parse = TvbRange.uint64
+
 -- Dissect: Timestamp
 bruceats_bruceequities_depthofbook_itch_v1_0.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = bruceats_bruceequities_depthofbook_itch_v1_0.timestamp.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = bruceats_bruceequities_depthofbook_itch_v1_0.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.timestamp
@@ -767,6 +830,9 @@ bruceats_bruceequities_depthofbook_itch_v1_0.trading_state = {}
 -- Size: Trading State
 bruceats_bruceequities_depthofbook_itch_v1_0.trading_state.size = 1
 
+-- Parse: Trading State
+bruceats_bruceequities_depthofbook_itch_v1_0.trading_state.parse = TvbRange.string
+
 -- Display: Trading State
 bruceats_bruceequities_depthofbook_itch_v1_0.trading_state.labels = {
   ["H"] = "Trading State: Halted (H)",
@@ -781,7 +847,7 @@ end
 bruceats_bruceequities_depthofbook_itch_v1_0.trading_state.dissect = function(buffer, offset, packet, parent)
   local length = bruceats_bruceequities_depthofbook_itch_v1_0.trading_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bruceats_bruceequities_depthofbook_itch_v1_0.trading_state.parse(range)
   local display = bruceats_bruceequities_depthofbook_itch_v1_0.trading_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bruceats_bruceequities_depthofbook_itch_v1_0.fields.trading_state, range, value, display)

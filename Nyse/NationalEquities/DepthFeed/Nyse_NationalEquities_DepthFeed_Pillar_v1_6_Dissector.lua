@@ -242,6 +242,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.auction_interest_clearing_price = {}
 -- Size: Auction Interest Clearing Price
 nyse_nationalequities_depthfeed_pillar_v1_6.auction_interest_clearing_price.size = 4
 
+-- Parse: Auction Interest Clearing Price
+nyse_nationalequities_depthfeed_pillar_v1_6.auction_interest_clearing_price.parse = TvbRange.le_int
+
 -- Display: Auction Interest Clearing Price
 nyse_nationalequities_depthfeed_pillar_v1_6.auction_interest_clearing_price.display = function(value)
   return "Auction Interest Clearing Price: "..value
@@ -251,7 +254,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.auction_interest_clearing_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.auction_interest_clearing_price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.auction_interest_clearing_price.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.auction_interest_clearing_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.auction_interest_clearing_price, range, value, display)
@@ -264,6 +267,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.auction_status = {}
 
 -- Size: Auction Status
 nyse_nationalequities_depthfeed_pillar_v1_6.auction_status.size = 1
+
+-- Parse: Auction Status
+nyse_nationalequities_depthfeed_pillar_v1_6.auction_status.parse = TvbRange.uint
 
 -- Display: Auction Status
 nyse_nationalequities_depthfeed_pillar_v1_6.auction_status.labels = {
@@ -281,7 +287,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.auction_status.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.auction_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.auction_status.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.auction_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.auction_status, range, value, display)
@@ -295,6 +301,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.auction_time = {}
 -- Size: Auction Time
 nyse_nationalequities_depthfeed_pillar_v1_6.auction_time.size = 2
 
+-- Parse: Auction Time
+nyse_nationalequities_depthfeed_pillar_v1_6.auction_time.parse = TvbRange.le_uint
+
 -- Display: Auction Time
 nyse_nationalequities_depthfeed_pillar_v1_6.auction_time.display = function(value)
   local hour = math.floor(value / 100)
@@ -307,7 +316,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.auction_time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.auction_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.auction_time.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.auction_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.auction_time, range, value, display)
@@ -376,6 +385,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.channel_id = {}
 -- Size: Channel Id
 nyse_nationalequities_depthfeed_pillar_v1_6.channel_id.size = 1
 
+-- Parse: Channel Id
+nyse_nationalequities_depthfeed_pillar_v1_6.channel_id.parse = TvbRange.uint
+
 -- Display: Channel Id
 nyse_nationalequities_depthfeed_pillar_v1_6.channel_id.display = function(value)
   return "Channel Id: "..value
@@ -385,7 +397,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.channel_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.channel_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.channel_id.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.channel_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.channel_id, range, value, display)
@@ -399,6 +411,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.continuous_book_clearing_price = {}
 -- Size: Continuous Book Clearing Price
 nyse_nationalequities_depthfeed_pillar_v1_6.continuous_book_clearing_price.size = 4
 
+-- Parse: Continuous Book Clearing Price
+nyse_nationalequities_depthfeed_pillar_v1_6.continuous_book_clearing_price.parse = TvbRange.le_int
+
 -- Display: Continuous Book Clearing Price
 nyse_nationalequities_depthfeed_pillar_v1_6.continuous_book_clearing_price.display = function(value)
   return "Continuous Book Clearing Price: "..value
@@ -408,7 +423,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.continuous_book_clearing_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.continuous_book_clearing_price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.continuous_book_clearing_price.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.continuous_book_clearing_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.continuous_book_clearing_price, range, value, display)
@@ -421,6 +436,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.delivery_flag = {}
 
 -- Size: Delivery Flag
 nyse_nationalequities_depthfeed_pillar_v1_6.delivery_flag.size = 1
+
+-- Parse: Delivery Flag
+nyse_nationalequities_depthfeed_pillar_v1_6.delivery_flag.parse = TvbRange.uint
 
 -- Display: Delivery Flag
 nyse_nationalequities_depthfeed_pillar_v1_6.delivery_flag.labels = {
@@ -445,7 +463,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.delivery_flag.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.delivery_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.delivery_flag.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.delivery_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.delivery_flag, range, value, display)
@@ -520,6 +538,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.freeze_status = {}
 -- Size: Freeze Status
 nyse_nationalequities_depthfeed_pillar_v1_6.freeze_status.size = 1
 
+-- Parse: Freeze Status
+nyse_nationalequities_depthfeed_pillar_v1_6.freeze_status.parse = TvbRange.uint
+
 -- Display: Freeze Status
 nyse_nationalequities_depthfeed_pillar_v1_6.freeze_status.labels = {
   [0] = "Freeze Status: Imbalance Freeze Not In Effect (0)",
@@ -534,7 +555,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.freeze_status.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.freeze_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.freeze_status.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.freeze_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.freeze_status, range, value, display)
@@ -682,6 +703,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.indicative_match_price = {}
 -- Size: Indicative Match Price
 nyse_nationalequities_depthfeed_pillar_v1_6.indicative_match_price.size = 4
 
+-- Parse: Indicative Match Price
+nyse_nationalequities_depthfeed_pillar_v1_6.indicative_match_price.parse = TvbRange.le_int
+
 -- Display: Indicative Match Price
 nyse_nationalequities_depthfeed_pillar_v1_6.indicative_match_price.display = function(value)
   return "Indicative Match Price: "..value
@@ -691,7 +715,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.indicative_match_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.indicative_match_price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.indicative_match_price.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.indicative_match_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.indicative_match_price, range, value, display)
@@ -705,6 +729,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.lot_size = {}
 -- Size: Lot Size
 nyse_nationalequities_depthfeed_pillar_v1_6.lot_size.size = 2
 
+-- Parse: Lot Size
+nyse_nationalequities_depthfeed_pillar_v1_6.lot_size.parse = TvbRange.le_uint
+
 -- Display: Lot Size
 nyse_nationalequities_depthfeed_pillar_v1_6.lot_size.display = function(value)
   return "Lot Size: "..value
@@ -714,7 +741,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.lot_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.lot_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.lot_size.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.lot_size, range, value, display)
@@ -728,6 +755,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.lower_collar = {}
 -- Size: Lower Collar
 nyse_nationalequities_depthfeed_pillar_v1_6.lower_collar.size = 4
 
+-- Parse: Lower Collar
+nyse_nationalequities_depthfeed_pillar_v1_6.lower_collar.parse = TvbRange.le_int
+
 -- Display: Lower Collar
 nyse_nationalequities_depthfeed_pillar_v1_6.lower_collar.display = function(value)
   return "Lower Collar: "..value
@@ -737,7 +767,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.lower_collar.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.lower_collar.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.lower_collar.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.lower_collar.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.lower_collar, range, value, display)
@@ -750,6 +780,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.market_id = {}
 
 -- Size: Market Id
 nyse_nationalequities_depthfeed_pillar_v1_6.market_id.size = 2
+
+-- Parse: Market Id
+nyse_nationalequities_depthfeed_pillar_v1_6.market_id.parse = TvbRange.le_uint
 
 -- Display: Market Id
 nyse_nationalequities_depthfeed_pillar_v1_6.market_id.labels = {
@@ -771,7 +804,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.market_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.market_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.market_id.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.market_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.market_id, range, value, display)
@@ -785,6 +818,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.market_imbalance_qty = {}
 -- Size: Market Imbalance Qty
 nyse_nationalequities_depthfeed_pillar_v1_6.market_imbalance_qty.size = 4
 
+-- Parse: Market Imbalance Qty
+nyse_nationalequities_depthfeed_pillar_v1_6.market_imbalance_qty.parse = TvbRange.le_uint
+
 -- Display: Market Imbalance Qty
 nyse_nationalequities_depthfeed_pillar_v1_6.market_imbalance_qty.display = function(value)
   return "Market Imbalance Qty: "..value
@@ -794,7 +830,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.market_imbalance_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.market_imbalance_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.market_imbalance_qty.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.market_imbalance_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.market_imbalance_qty, range, value, display)
@@ -860,6 +896,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.message_size = {}
 -- Size: Message Size
 nyse_nationalequities_depthfeed_pillar_v1_6.message_size.size = 2
 
+-- Parse: Message Size
+nyse_nationalequities_depthfeed_pillar_v1_6.message_size.parse = TvbRange.le_uint
+
 -- Display: Message Size
 nyse_nationalequities_depthfeed_pillar_v1_6.message_size.display = function(value)
   return "Message Size: "..value
@@ -869,7 +908,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.message_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.message_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.message_size.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.message_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.message_size, range, value, display)
@@ -882,6 +921,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.message_type = {}
 
 -- Size: Message Type
 nyse_nationalequities_depthfeed_pillar_v1_6.message_type.size = 2
+
+-- Parse: Message Type
+nyse_nationalequities_depthfeed_pillar_v1_6.message_type.parse = TvbRange.le_uint
 
 -- Display: Message Type
 nyse_nationalequities_depthfeed_pillar_v1_6.message_type.labels = {
@@ -901,7 +943,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.message_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.message_type.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.message_type, range, value, display)
@@ -915,6 +957,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.mpv = {}
 -- Size: Mpv
 nyse_nationalequities_depthfeed_pillar_v1_6.mpv.size = 2
 
+-- Parse: Mpv
+nyse_nationalequities_depthfeed_pillar_v1_6.mpv.parse = TvbRange.le_uint
+
 -- Display: Mpv
 nyse_nationalequities_depthfeed_pillar_v1_6.mpv.display = function(value)
   return "Mpv: "..value
@@ -924,7 +969,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.mpv.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.mpv.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.mpv.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.mpv.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.mpv, range, value, display)
@@ -938,6 +983,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.nanoseconds = {}
 -- Size: Nanoseconds
 nyse_nationalequities_depthfeed_pillar_v1_6.nanoseconds.size = 4
 
+-- Parse: Nanoseconds
+nyse_nationalequities_depthfeed_pillar_v1_6.nanoseconds.parse = TvbRange.le_uint
+
 -- Display: Nanoseconds
 nyse_nationalequities_depthfeed_pillar_v1_6.nanoseconds.display = function(value)
   return "Nanoseconds: "..value
@@ -947,7 +995,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.nanoseconds.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.nanoseconds, range, value, display)
@@ -961,6 +1009,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.next_source_seq_num = {}
 -- Size: Next Source Seq Num
 nyse_nationalequities_depthfeed_pillar_v1_6.next_source_seq_num.size = 4
 
+-- Parse: Next Source Seq Num
+nyse_nationalequities_depthfeed_pillar_v1_6.next_source_seq_num.parse = TvbRange.le_uint
+
 -- Display: Next Source Seq Num
 nyse_nationalequities_depthfeed_pillar_v1_6.next_source_seq_num.display = function(value)
   return "Next Source Seq Num: "..value
@@ -970,7 +1021,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.next_source_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.next_source_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.next_source_seq_num.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.next_source_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.next_source_seq_num, range, value, display)
@@ -984,6 +1035,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.num_extensions = {}
 -- Size: Num Extensions
 nyse_nationalequities_depthfeed_pillar_v1_6.num_extensions.size = 1
 
+-- Parse: Num Extensions
+nyse_nationalequities_depthfeed_pillar_v1_6.num_extensions.parse = TvbRange.uint
+
 -- Display: Num Extensions
 nyse_nationalequities_depthfeed_pillar_v1_6.num_extensions.display = function(value)
   return "Num Extensions: "..value
@@ -993,7 +1047,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.num_extensions.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.num_extensions.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.num_extensions.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.num_extensions.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.num_extensions, range, value, display)
@@ -1007,6 +1061,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.number_msgs = {}
 -- Size: Number Msgs
 nyse_nationalequities_depthfeed_pillar_v1_6.number_msgs.size = 1
 
+-- Parse: Number Msgs
+nyse_nationalequities_depthfeed_pillar_v1_6.number_msgs.parse = TvbRange.uint
+
 -- Display: Number Msgs
 nyse_nationalequities_depthfeed_pillar_v1_6.number_msgs.display = function(value)
   return "Number Msgs: "..value
@@ -1016,7 +1073,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.number_msgs.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.number_msgs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.number_msgs.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.number_msgs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.number_msgs, range, value, display)
@@ -1030,6 +1087,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.number_of_orders = {}
 -- Size: Number Of Orders
 nyse_nationalequities_depthfeed_pillar_v1_6.number_of_orders.size = 2
 
+-- Parse: Number Of Orders
+nyse_nationalequities_depthfeed_pillar_v1_6.number_of_orders.parse = TvbRange.le_uint
+
 -- Display: Number Of Orders
 nyse_nationalequities_depthfeed_pillar_v1_6.number_of_orders.display = function(value)
   return "Number Of Orders: "..value
@@ -1039,7 +1099,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.number_of_orders.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.number_of_orders.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.number_of_orders.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.number_of_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.number_of_orders, range, value, display)
@@ -1053,6 +1113,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.paired_qty = {}
 -- Size: Paired Qty
 nyse_nationalequities_depthfeed_pillar_v1_6.paired_qty.size = 4
 
+-- Parse: Paired Qty
+nyse_nationalequities_depthfeed_pillar_v1_6.paired_qty.parse = TvbRange.le_uint
+
 -- Display: Paired Qty
 nyse_nationalequities_depthfeed_pillar_v1_6.paired_qty.display = function(value)
   return "Paired Qty: "..value
@@ -1062,7 +1125,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.paired_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.paired_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.paired_qty.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.paired_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.paired_qty, range, value, display)
@@ -1076,6 +1139,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.participants = {}
 -- Size: Participants
 nyse_nationalequities_depthfeed_pillar_v1_6.participants.size = 1
 
+-- Parse: Participants
+nyse_nationalequities_depthfeed_pillar_v1_6.participants.parse = TvbRange.uint
+
 -- Display: Participants
 nyse_nationalequities_depthfeed_pillar_v1_6.participants.display = function(value)
   return "Participants: "..value
@@ -1085,7 +1151,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.participants.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.participants.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.participants.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.participants.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.participants, range, value, display)
@@ -1099,6 +1165,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.pkt_size = {}
 -- Size: Pkt Size
 nyse_nationalequities_depthfeed_pillar_v1_6.pkt_size.size = 2
 
+-- Parse: Pkt Size
+nyse_nationalequities_depthfeed_pillar_v1_6.pkt_size.parse = TvbRange.le_uint
+
 -- Display: Pkt Size
 nyse_nationalequities_depthfeed_pillar_v1_6.pkt_size.display = function(value)
   return "Pkt Size: "..value
@@ -1108,7 +1177,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.pkt_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.pkt_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.pkt_size.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.pkt_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.pkt_size, range, value, display)
@@ -1122,6 +1191,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.prev_close_price = {}
 -- Size: Prev Close Price
 nyse_nationalequities_depthfeed_pillar_v1_6.prev_close_price.size = 4
 
+-- Parse: Prev Close Price
+nyse_nationalequities_depthfeed_pillar_v1_6.prev_close_price.parse = TvbRange.le_uint
+
 -- Display: Prev Close Price
 nyse_nationalequities_depthfeed_pillar_v1_6.prev_close_price.display = function(value)
   return "Prev Close Price: "..value
@@ -1131,7 +1203,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.prev_close_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.prev_close_price.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.prev_close_price.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.prev_close_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.prev_close_price, range, value, display)
@@ -1145,6 +1217,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.prev_close_volume = {}
 -- Size: Prev Close Volume
 nyse_nationalequities_depthfeed_pillar_v1_6.prev_close_volume.size = 4
 
+-- Parse: Prev Close Volume
+nyse_nationalequities_depthfeed_pillar_v1_6.prev_close_volume.parse = TvbRange.le_uint
+
 -- Display: Prev Close Volume
 nyse_nationalequities_depthfeed_pillar_v1_6.prev_close_volume.display = function(value)
   return "Prev Close Volume: "..value
@@ -1154,7 +1229,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.prev_close_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.prev_close_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.prev_close_volume.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.prev_close_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.prev_close_volume, range, value, display)
@@ -1168,6 +1243,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.price = {}
 -- Size: Price
 nyse_nationalequities_depthfeed_pillar_v1_6.price.size = 4
 
+-- Parse: Price
+nyse_nationalequities_depthfeed_pillar_v1_6.price.parse = TvbRange.le_int
+
 -- Display: Price
 nyse_nationalequities_depthfeed_pillar_v1_6.price.display = function(value)
   return "Price: "..value
@@ -1177,7 +1255,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.price.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.price, range, value, display)
@@ -1191,6 +1269,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.price_1 = {}
 -- Size: Price 1
 nyse_nationalequities_depthfeed_pillar_v1_6.price_1.size = 4
 
+-- Parse: Price 1
+nyse_nationalequities_depthfeed_pillar_v1_6.price_1.parse = TvbRange.le_uint
+
 -- Display: Price 1
 nyse_nationalequities_depthfeed_pillar_v1_6.price_1.display = function(value)
   return "Price 1: "..value
@@ -1200,7 +1281,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.price_1.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.price_1.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.price_1.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.price_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.price_1, range, value, display)
@@ -1214,6 +1295,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.price_2 = {}
 -- Size: Price 2
 nyse_nationalequities_depthfeed_pillar_v1_6.price_2.size = 4
 
+-- Parse: Price 2
+nyse_nationalequities_depthfeed_pillar_v1_6.price_2.parse = TvbRange.le_uint
+
 -- Display: Price 2
 nyse_nationalequities_depthfeed_pillar_v1_6.price_2.display = function(value)
   return "Price 2: "..value
@@ -1223,7 +1307,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.price_2.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.price_2.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.price_2.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.price_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.price_2, range, value, display)
@@ -1236,6 +1320,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.price_resolution = {}
 
 -- Size: Price Resolution
 nyse_nationalequities_depthfeed_pillar_v1_6.price_resolution.size = 1
+
+-- Parse: Price Resolution
+nyse_nationalequities_depthfeed_pillar_v1_6.price_resolution.parse = TvbRange.uint
 
 -- Display: Price Resolution
 nyse_nationalequities_depthfeed_pillar_v1_6.price_resolution.labels = {
@@ -1252,7 +1339,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.price_resolution.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.price_resolution.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.price_resolution.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.price_resolution.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.price_resolution, range, value, display)
@@ -1266,6 +1353,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.price_scale_code = {}
 -- Size: Price Scale Code
 nyse_nationalequities_depthfeed_pillar_v1_6.price_scale_code.size = 1
 
+-- Parse: Price Scale Code
+nyse_nationalequities_depthfeed_pillar_v1_6.price_scale_code.parse = TvbRange.uint
+
 -- Display: Price Scale Code
 nyse_nationalequities_depthfeed_pillar_v1_6.price_scale_code.display = function(value)
   return "Price Scale Code: "..value
@@ -1275,7 +1365,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.price_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.price_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.price_scale_code.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.price_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.price_scale_code, range, value, display)
@@ -1289,6 +1379,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.product_id = {}
 -- Size: Product Id
 nyse_nationalequities_depthfeed_pillar_v1_6.product_id.size = 1
 
+-- Parse: Product Id
+nyse_nationalequities_depthfeed_pillar_v1_6.product_id.parse = TvbRange.uint
+
 -- Display: Product Id
 nyse_nationalequities_depthfeed_pillar_v1_6.product_id.display = function(value)
   return "Product Id: "..value
@@ -1298,7 +1391,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.product_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.product_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.product_id.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.product_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.product_id, range, value, display)
@@ -1312,6 +1405,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.reference_price = {}
 -- Size: Reference Price
 nyse_nationalequities_depthfeed_pillar_v1_6.reference_price.size = 4
 
+-- Parse: Reference Price
+nyse_nationalequities_depthfeed_pillar_v1_6.reference_price.parse = TvbRange.le_int
+
 -- Display: Reference Price
 nyse_nationalequities_depthfeed_pillar_v1_6.reference_price.display = function(value)
   return "Reference Price: "..value
@@ -1321,7 +1417,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.reference_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.reference_price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.reference_price.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.reference_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.reference_price, range, value, display)
@@ -1335,6 +1431,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.reserved_1 = {}
 -- Size: Reserved 1
 nyse_nationalequities_depthfeed_pillar_v1_6.reserved_1.size = 1
 
+-- Parse: Reserved 1
+nyse_nationalequities_depthfeed_pillar_v1_6.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 nyse_nationalequities_depthfeed_pillar_v1_6.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -1344,7 +1443,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.reserved_1.parse(range):tohex(false, " ")
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.reserved_1, range, range:raw(), display)
@@ -1358,6 +1457,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.reserved_2 = {}
 -- Size: Reserved 2
 nyse_nationalequities_depthfeed_pillar_v1_6.reserved_2.size = 2
 
+-- Parse: Reserved 2
+nyse_nationalequities_depthfeed_pillar_v1_6.reserved_2.parse = TvbRange.bytes
+
 -- Display: Reserved 2
 nyse_nationalequities_depthfeed_pillar_v1_6.reserved_2.display = function(value)
   return "Reserved 2: "..value
@@ -1367,7 +1469,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.reserved_2.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.reserved_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.reserved_2.parse(range):tohex(false, " ")
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.reserved_2, range, range:raw(), display)
@@ -1424,11 +1526,14 @@ nyse_nationalequities_depthfeed_pillar_v1_6.seconds = {}
 -- Size: Seconds
 nyse_nationalequities_depthfeed_pillar_v1_6.seconds.size = 4
 
+-- Parse: Seconds
+nyse_nationalequities_depthfeed_pillar_v1_6.seconds.parse = TvbRange.le_uint
+
 -- Dissect: Seconds
 nyse_nationalequities_depthfeed_pillar_v1_6.seconds.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.seconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.seconds.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.seconds
@@ -1611,6 +1716,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.seq_num = {}
 -- Size: Seq Num
 nyse_nationalequities_depthfeed_pillar_v1_6.seq_num.size = 4
 
+-- Parse: Seq Num
+nyse_nationalequities_depthfeed_pillar_v1_6.seq_num.parse = TvbRange.le_uint
+
 -- Display: Seq Num
 nyse_nationalequities_depthfeed_pillar_v1_6.seq_num.display = function(value)
   return "Seq Num: "..value
@@ -1620,7 +1728,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.seq_num.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.seq_num, range, value, display)
@@ -1718,6 +1826,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.source_time = {}
 -- Size: Source Time
 nyse_nationalequities_depthfeed_pillar_v1_6.source_time.size = 4
 
+-- Parse: Source Time
+nyse_nationalequities_depthfeed_pillar_v1_6.source_time.parse = TvbRange.le_uint
+
 -- Store: Source Time
 nyse_nationalequities_depthfeed_pillar_v1_6.source_time.current = nil
 
@@ -1734,7 +1845,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.source_time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.source_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.source_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.source_time
@@ -1753,6 +1864,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.source_time_ns = {}
 -- Size: Source Time Ns
 nyse_nationalequities_depthfeed_pillar_v1_6.source_time_ns.size = 4
 
+-- Parse: Source Time Ns
+nyse_nationalequities_depthfeed_pillar_v1_6.source_time_ns.parse = TvbRange.le_uint
+
 -- Display: Source Time Ns
 nyse_nationalequities_depthfeed_pillar_v1_6.source_time_ns.display = function(value)
   return "Source Time Ns: "..value
@@ -1762,7 +1876,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.source_time_ns.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.source_time_ns.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.source_time_ns.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.source_time_ns.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.source_time_ns, range, value, display)
@@ -1776,6 +1890,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.ssr_filing_price = {}
 -- Size: Ssr Filing Price
 nyse_nationalequities_depthfeed_pillar_v1_6.ssr_filing_price.size = 4
 
+-- Parse: Ssr Filing Price
+nyse_nationalequities_depthfeed_pillar_v1_6.ssr_filing_price.parse = TvbRange.le_int
+
 -- Display: Ssr Filing Price
 nyse_nationalequities_depthfeed_pillar_v1_6.ssr_filing_price.display = function(value)
   return "Ssr Filing Price: "..value
@@ -1785,7 +1902,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.ssr_filing_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.ssr_filing_price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.ssr_filing_price.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.ssr_filing_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.ssr_filing_price, range, value, display)
@@ -1945,6 +2062,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.ssr_triggering_volume = {}
 -- Size: Ssr Triggering Volume
 nyse_nationalequities_depthfeed_pillar_v1_6.ssr_triggering_volume.size = 4
 
+-- Parse: Ssr Triggering Volume
+nyse_nationalequities_depthfeed_pillar_v1_6.ssr_triggering_volume.parse = TvbRange.le_uint
+
 -- Display: Ssr Triggering Volume
 nyse_nationalequities_depthfeed_pillar_v1_6.ssr_triggering_volume.display = function(value)
   return "Ssr Triggering Volume: "..value
@@ -1954,7 +2074,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.ssr_triggering_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.ssr_triggering_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.ssr_triggering_volume.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.ssr_triggering_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.ssr_triggering_volume, range, value, display)
@@ -2007,11 +2127,14 @@ nyse_nationalequities_depthfeed_pillar_v1_6.symbol_index = {}
 -- Size: Symbol Index
 nyse_nationalequities_depthfeed_pillar_v1_6.symbol_index.size = 4
 
+-- Parse: Symbol Index
+nyse_nationalequities_depthfeed_pillar_v1_6.symbol_index.parse = TvbRange.le_uint
+
 -- Lookup: Symbol Index
 nyse_nationalequities_depthfeed_pillar_v1_6.symbol_index.lookup = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.symbol_index.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.symbol_index.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.symbol_index.display(value, buffer, offset, packet, parent)
 
   if not show.records then
@@ -2060,7 +2183,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.symbol_index.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.symbol_index.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.symbol_index.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.symbol_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.symbol_index, range, value, display)
@@ -2074,6 +2197,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.symbol_seq_num = {}
 -- Size: Symbol Seq Num
 nyse_nationalequities_depthfeed_pillar_v1_6.symbol_seq_num.size = 4
 
+-- Parse: Symbol Seq Num
+nyse_nationalequities_depthfeed_pillar_v1_6.symbol_seq_num.parse = TvbRange.le_uint
+
 -- Display: Symbol Seq Num
 nyse_nationalequities_depthfeed_pillar_v1_6.symbol_seq_num.display = function(value)
   return "Symbol Seq Num: "..value
@@ -2083,7 +2209,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.symbol_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.symbol_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.symbol_seq_num.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.symbol_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.symbol_seq_num, range, value, display)
@@ -2097,6 +2223,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.system_id = {}
 -- Size: System Id
 nyse_nationalequities_depthfeed_pillar_v1_6.system_id.size = 1
 
+-- Parse: System Id
+nyse_nationalequities_depthfeed_pillar_v1_6.system_id.parse = TvbRange.uint
+
 -- Display: System Id
 nyse_nationalequities_depthfeed_pillar_v1_6.system_id.display = function(value)
   return "System Id: "..value
@@ -2106,7 +2235,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.system_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.system_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.system_id.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.system_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.system_id, range, value, display)
@@ -2119,6 +2248,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.time = {}
 
 -- Size: Time
 nyse_nationalequities_depthfeed_pillar_v1_6.time.size = 4
+
+-- Parse: Time
+nyse_nationalequities_depthfeed_pillar_v1_6.time.parse = TvbRange.le_uint
 
 -- Display: Time
 nyse_nationalequities_depthfeed_pillar_v1_6.time.display = function(value)
@@ -2139,7 +2271,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.time.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.time, range, value, display)
@@ -2153,6 +2285,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.total_imbalance_qty = {}
 -- Size: Total Imbalance Qty
 nyse_nationalequities_depthfeed_pillar_v1_6.total_imbalance_qty.size = 4
 
+-- Parse: Total Imbalance Qty
+nyse_nationalequities_depthfeed_pillar_v1_6.total_imbalance_qty.parse = TvbRange.le_uint
+
 -- Display: Total Imbalance Qty
 nyse_nationalequities_depthfeed_pillar_v1_6.total_imbalance_qty.display = function(value)
   return "Total Imbalance Qty: "..value
@@ -2162,7 +2297,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.total_imbalance_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.total_imbalance_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.total_imbalance_qty.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.total_imbalance_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.total_imbalance_qty, range, value, display)
@@ -2176,6 +2311,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.unit_of_trade = {}
 -- Size: Unit Of Trade
 nyse_nationalequities_depthfeed_pillar_v1_6.unit_of_trade.size = 2
 
+-- Parse: Unit Of Trade
+nyse_nationalequities_depthfeed_pillar_v1_6.unit_of_trade.parse = TvbRange.le_uint
+
 -- Display: Unit Of Trade
 nyse_nationalequities_depthfeed_pillar_v1_6.unit_of_trade.display = function(value)
   return "Unit Of Trade: "..value
@@ -2185,7 +2323,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.unit_of_trade.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.unit_of_trade.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.unit_of_trade.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.unit_of_trade.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.unit_of_trade, range, value, display)
@@ -2199,6 +2337,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.unpaired_qty = {}
 -- Size: Unpaired Qty
 nyse_nationalequities_depthfeed_pillar_v1_6.unpaired_qty.size = 4
 
+-- Parse: Unpaired Qty
+nyse_nationalequities_depthfeed_pillar_v1_6.unpaired_qty.parse = TvbRange.le_uint
+
 -- Display: Unpaired Qty
 nyse_nationalequities_depthfeed_pillar_v1_6.unpaired_qty.display = function(value)
   return "Unpaired Qty: "..value
@@ -2208,7 +2349,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.unpaired_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.unpaired_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.unpaired_qty.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.unpaired_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.unpaired_qty, range, value, display)
@@ -2268,6 +2409,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.update_count = {}
 -- Size: Update Count
 nyse_nationalequities_depthfeed_pillar_v1_6.update_count.size = 1
 
+-- Parse: Update Count
+nyse_nationalequities_depthfeed_pillar_v1_6.update_count.parse = TvbRange.uint
+
 -- Display: Update Count
 nyse_nationalequities_depthfeed_pillar_v1_6.update_count.display = function(value)
   return "Update Count: "..value
@@ -2277,7 +2421,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.update_count.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.update_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.update_count.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.update_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.update_count, range, value, display)
@@ -2291,6 +2435,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.upper_collar = {}
 -- Size: Upper Collar
 nyse_nationalequities_depthfeed_pillar_v1_6.upper_collar.size = 4
 
+-- Parse: Upper Collar
+nyse_nationalequities_depthfeed_pillar_v1_6.upper_collar.parse = TvbRange.le_int
+
 -- Display: Upper Collar
 nyse_nationalequities_depthfeed_pillar_v1_6.upper_collar.display = function(value)
   return "Upper Collar: "..value
@@ -2300,7 +2447,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.upper_collar.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.upper_collar.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.upper_collar.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.upper_collar.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.upper_collar, range, value, display)
@@ -2314,6 +2461,9 @@ nyse_nationalequities_depthfeed_pillar_v1_6.volume = {}
 -- Size: Volume
 nyse_nationalequities_depthfeed_pillar_v1_6.volume.size = 4
 
+-- Parse: Volume
+nyse_nationalequities_depthfeed_pillar_v1_6.volume.parse = TvbRange.le_uint
+
 -- Display: Volume
 nyse_nationalequities_depthfeed_pillar_v1_6.volume.display = function(value)
   return "Volume: "..value
@@ -2323,7 +2473,7 @@ end
 nyse_nationalequities_depthfeed_pillar_v1_6.volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_depthfeed_pillar_v1_6.volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_depthfeed_pillar_v1_6.volume.parse(range)
   local display = nyse_nationalequities_depthfeed_pillar_v1_6.volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_depthfeed_pillar_v1_6.fields.volume, range, value, display)

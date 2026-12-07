@@ -145,8 +145,8 @@ omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.ticker_md_entry_index = Prot
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_cboe_c1options_marketdatafeed_csm_v1_4_2.experts.undecoded = ProtoExpert.new("omi.cboe.c1options.marketdatafeed.csm.v1.4.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cboe_c1options_marketdatafeed_csm_v1_4_2.experts.trailing_bytes = ProtoExpert.new("omi.cboe.c1options.marketdatafeed.csm.v1.4.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_cboe_c1options_marketdatafeed_csm_v1_4_2.experts.undecoded = ProtoExpert.new("cboe.c1options.marketdatafeed.csm.v1.4.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cboe_c1options_marketdatafeed_csm_v1_4_2.experts.trailing_bytes = ProtoExpert.new("cboe.c1options.marketdatafeed.csm.v1.4.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Cboe C1Options MarketDataFeed Csm 1.4.2 Formatting
@@ -232,6 +232,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.appl_seq_num = {}
 -- Size: Appl Seq Num
 cboe_c1options_marketdatafeed_csm_v1_4_2.appl_seq_num.size = 4
 
+-- Parse: Appl Seq Num
+cboe_c1options_marketdatafeed_csm_v1_4_2.appl_seq_num.parse = TvbRange.uint
+
 -- Display: Appl Seq Num
 cboe_c1options_marketdatafeed_csm_v1_4_2.appl_seq_num.display = function(value)
   return "Appl Seq Num: "..value
@@ -241,7 +244,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.appl_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.appl_seq_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.appl_seq_num.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.appl_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.appl_seq_num, range, value, display)
@@ -255,6 +258,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.class_key = {}
 -- Size: Class Key
 cboe_c1options_marketdatafeed_csm_v1_4_2.class_key.size = 4
 
+-- Parse: Class Key
+cboe_c1options_marketdatafeed_csm_v1_4_2.class_key.parse = TvbRange.uint
+
 -- Display: Class Key
 cboe_c1options_marketdatafeed_csm_v1_4_2.class_key.display = function(value)
   return "Class Key: "..value
@@ -264,7 +270,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.class_key.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.class_key.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.class_key.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.class_key.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.class_key, range, value, display)
@@ -278,6 +284,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.contract_size = {}
 -- Size: Contract Size
 cboe_c1options_marketdatafeed_csm_v1_4_2.contract_size.size = 4
 
+-- Parse: Contract Size
+cboe_c1options_marketdatafeed_csm_v1_4_2.contract_size.parse = TvbRange.uint
+
 -- Display: Contract Size
 cboe_c1options_marketdatafeed_csm_v1_4_2.contract_size.display = function(value)
   return "Contract Size: "..value
@@ -287,7 +296,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.contract_size.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.contract_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.contract_size.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.contract_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.contract_size, range, value, display)
@@ -301,6 +310,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.currency_code_length = {}
 -- Size: Currency Code Length
 cboe_c1options_marketdatafeed_csm_v1_4_2.currency_code_length.size = 1
 
+-- Parse: Currency Code Length
+cboe_c1options_marketdatafeed_csm_v1_4_2.currency_code_length.parse = TvbRange.uint
+
 -- Display: Currency Code Length
 cboe_c1options_marketdatafeed_csm_v1_4_2.currency_code_length.display = function(value)
   return "Currency Code Length: "..value
@@ -310,7 +322,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.currency_code_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.currency_code_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.currency_code_length.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.currency_code_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.currency_code_length, range, value, display)
@@ -343,6 +355,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.eop_exponent = {}
 -- Size: Eop Exponent
 cboe_c1options_marketdatafeed_csm_v1_4_2.eop_exponent.size = 1
 
+-- Parse: Eop Exponent
+cboe_c1options_marketdatafeed_csm_v1_4_2.eop_exponent.parse = TvbRange.int
+
 -- Display: Eop Exponent
 cboe_c1options_marketdatafeed_csm_v1_4_2.eop_exponent.display = function(value)
   return "Eop Exponent: "..value
@@ -352,7 +367,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.eop_exponent.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.eop_exponent.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.eop_exponent.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.eop_exponent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.eop_exponent, range, value, display)
@@ -366,6 +381,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.eop_mantissa = {}
 -- Size: Eop Mantissa
 cboe_c1options_marketdatafeed_csm_v1_4_2.eop_mantissa.size = 4
 
+-- Parse: Eop Mantissa
+cboe_c1options_marketdatafeed_csm_v1_4_2.eop_mantissa.parse = TvbRange.int
+
 -- Display: Eop Mantissa
 cboe_c1options_marketdatafeed_csm_v1_4_2.eop_mantissa.display = function(value)
   return "Eop Mantissa: "..value
@@ -375,7 +393,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.eop_mantissa.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.eop_mantissa.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.eop_mantissa.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.eop_mantissa.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.eop_mantissa, range, value, display)
@@ -388,6 +406,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.eop_type = {}
 
 -- Size: Eop Type
 cboe_c1options_marketdatafeed_csm_v1_4_2.eop_type.size = 1
+
+-- Parse: Eop Type
+cboe_c1options_marketdatafeed_csm_v1_4_2.eop_type.parse = TvbRange.uint
 
 -- Display: Eop Type
 cboe_c1options_marketdatafeed_csm_v1_4_2.eop_type.labels = {
@@ -412,7 +433,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.eop_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.eop_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.eop_type.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.eop_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.eop_type, range, value, display)
@@ -426,6 +447,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.eos = {}
 -- Size: Eos
 cboe_c1options_marketdatafeed_csm_v1_4_2.eos.size = 4
 
+-- Parse: Eos
+cboe_c1options_marketdatafeed_csm_v1_4_2.eos.parse = TvbRange.uint
+
 -- Display: Eos
 cboe_c1options_marketdatafeed_csm_v1_4_2.eos.display = function(value)
   return "Eos: "..value
@@ -435,7 +459,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.eos.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.eos.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.eos.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.eos.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.eos, range, value, display)
@@ -448,6 +472,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.exercise_style = {}
 
 -- Size: Exercise Style
 cboe_c1options_marketdatafeed_csm_v1_4_2.exercise_style.size = 1
+
+-- Parse: Exercise Style
+cboe_c1options_marketdatafeed_csm_v1_4_2.exercise_style.parse = TvbRange.uint
 
 -- Display: Exercise Style
 cboe_c1options_marketdatafeed_csm_v1_4_2.exercise_style.labels = {
@@ -463,7 +490,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.exercise_style.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.exercise_style.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.exercise_style.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.exercise_style.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.exercise_style, range, value, display)
@@ -477,6 +504,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.first_msg_seq_num = {}
 -- Size: First Msg Seq Num
 cboe_c1options_marketdatafeed_csm_v1_4_2.first_msg_seq_num.size = 4
 
+-- Parse: First Msg Seq Num
+cboe_c1options_marketdatafeed_csm_v1_4_2.first_msg_seq_num.parse = TvbRange.uint
+
 -- Display: First Msg Seq Num
 cboe_c1options_marketdatafeed_csm_v1_4_2.first_msg_seq_num.display = function(value)
   return "First Msg Seq Num: "..value
@@ -486,7 +516,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.first_msg_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.first_msg_seq_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.first_msg_seq_num.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.first_msg_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.first_msg_seq_num, range, value, display)
@@ -500,6 +530,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.leg_ratio_qty = {}
 -- Size: Leg Ratio Qty
 cboe_c1options_marketdatafeed_csm_v1_4_2.leg_ratio_qty.size = 4
 
+-- Parse: Leg Ratio Qty
+cboe_c1options_marketdatafeed_csm_v1_4_2.leg_ratio_qty.parse = TvbRange.uint
+
 -- Display: Leg Ratio Qty
 cboe_c1options_marketdatafeed_csm_v1_4_2.leg_ratio_qty.display = function(value)
   return "Leg Ratio Qty: "..value
@@ -509,7 +542,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.leg_ratio_qty.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.leg_ratio_qty.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.leg_ratio_qty.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.leg_ratio_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.leg_ratio_qty, range, value, display)
@@ -523,6 +556,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.leg_security_id = {}
 -- Size: Leg Security Id
 cboe_c1options_marketdatafeed_csm_v1_4_2.leg_security_id.size = 4
 
+-- Parse: Leg Security Id
+cboe_c1options_marketdatafeed_csm_v1_4_2.leg_security_id.parse = TvbRange.uint
+
 -- Display: Leg Security Id
 cboe_c1options_marketdatafeed_csm_v1_4_2.leg_security_id.display = function(value)
   return "Leg Security Id: "..value
@@ -532,7 +568,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.leg_security_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.leg_security_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.leg_security_id.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.leg_security_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.leg_security_id, range, value, display)
@@ -545,6 +581,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.leg_side = {}
 
 -- Size: Leg Side
 cboe_c1options_marketdatafeed_csm_v1_4_2.leg_side.size = 1
+
+-- Parse: Leg Side
+cboe_c1options_marketdatafeed_csm_v1_4_2.leg_side.parse = TvbRange.string
 
 -- Display: Leg Side
 cboe_c1options_marketdatafeed_csm_v1_4_2.leg_side.labels = {
@@ -560,7 +599,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.leg_side.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.leg_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.leg_side.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.leg_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.leg_side, range, value, display)
@@ -573,6 +612,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.legal_market = {}
 
 -- Size: Legal Market
 cboe_c1options_marketdatafeed_csm_v1_4_2.legal_market.size = 1
+
+-- Parse: Legal Market
+cboe_c1options_marketdatafeed_csm_v1_4_2.legal_market.parse = TvbRange.uint
 
 -- Display: Legal Market
 cboe_c1options_marketdatafeed_csm_v1_4_2.legal_market.labels = {
@@ -588,7 +630,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.legal_market.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.legal_market.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.legal_market.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.legal_market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.legal_market, range, value, display)
@@ -601,6 +643,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.maturity_date = {}
 
 -- Size: Maturity Date
 cboe_c1options_marketdatafeed_csm_v1_4_2.maturity_date.size = 8
+
+-- Parse: Maturity Date
+cboe_c1options_marketdatafeed_csm_v1_4_2.maturity_date.parse = TvbRange.uint64
 
 -- Display: Maturity Date
 cboe_c1options_marketdatafeed_csm_v1_4_2.maturity_date.display = function(value)
@@ -615,7 +660,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.maturity_date.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.maturity_date.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.maturity_date.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.maturity_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.maturity_date, range, value, display)
@@ -629,6 +674,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.max_strike_price_exponent = {}
 -- Size: Max Strike Price Exponent
 cboe_c1options_marketdatafeed_csm_v1_4_2.max_strike_price_exponent.size = 1
 
+-- Parse: Max Strike Price Exponent
+cboe_c1options_marketdatafeed_csm_v1_4_2.max_strike_price_exponent.parse = TvbRange.int
+
 -- Display: Max Strike Price Exponent
 cboe_c1options_marketdatafeed_csm_v1_4_2.max_strike_price_exponent.display = function(value)
   return "Max Strike Price Exponent: "..value
@@ -638,7 +686,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.max_strike_price_exponent.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.max_strike_price_exponent.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.max_strike_price_exponent.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.max_strike_price_exponent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.max_strike_price_exponent, range, value, display)
@@ -652,6 +700,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.max_strike_price_mantissa = {}
 -- Size: Max Strike Price Mantissa
 cboe_c1options_marketdatafeed_csm_v1_4_2.max_strike_price_mantissa.size = 4
 
+-- Parse: Max Strike Price Mantissa
+cboe_c1options_marketdatafeed_csm_v1_4_2.max_strike_price_mantissa.parse = TvbRange.int
+
 -- Display: Max Strike Price Mantissa
 cboe_c1options_marketdatafeed_csm_v1_4_2.max_strike_price_mantissa.display = function(value)
   return "Max Strike Price Mantissa: "..value
@@ -661,7 +712,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.max_strike_price_mantissa.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.max_strike_price_mantissa.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.max_strike_price_mantissa.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.max_strike_price_mantissa.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.max_strike_price_mantissa, range, value, display)
@@ -674,6 +725,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.md_control_type = {}
 
 -- Size: Md Control Type
 cboe_c1options_marketdatafeed_csm_v1_4_2.md_control_type.size = 1
+
+-- Parse: Md Control Type
+cboe_c1options_marketdatafeed_csm_v1_4_2.md_control_type.parse = TvbRange.uint
 
 -- Display: Md Control Type
 cboe_c1options_marketdatafeed_csm_v1_4_2.md_control_type.labels = {
@@ -691,7 +745,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.md_control_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.md_control_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.md_control_type.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.md_control_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.md_control_type, range, value, display)
@@ -705,6 +759,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.md_entry_px_exponent = {}
 -- Size: Md Entry Px Exponent
 cboe_c1options_marketdatafeed_csm_v1_4_2.md_entry_px_exponent.size = 1
 
+-- Parse: Md Entry Px Exponent
+cboe_c1options_marketdatafeed_csm_v1_4_2.md_entry_px_exponent.parse = TvbRange.int
+
 -- Display: Md Entry Px Exponent
 cboe_c1options_marketdatafeed_csm_v1_4_2.md_entry_px_exponent.display = function(value)
   return "Md Entry Px Exponent: "..value
@@ -714,7 +771,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.md_entry_px_exponent.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.md_entry_px_exponent.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.md_entry_px_exponent.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.md_entry_px_exponent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.md_entry_px_exponent, range, value, display)
@@ -728,6 +785,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.md_entry_px_mantissa = {}
 -- Size: Md Entry Px Mantissa
 cboe_c1options_marketdatafeed_csm_v1_4_2.md_entry_px_mantissa.size = 4
 
+-- Parse: Md Entry Px Mantissa
+cboe_c1options_marketdatafeed_csm_v1_4_2.md_entry_px_mantissa.parse = TvbRange.int
+
 -- Display: Md Entry Px Mantissa
 cboe_c1options_marketdatafeed_csm_v1_4_2.md_entry_px_mantissa.display = function(value)
   return "Md Entry Px Mantissa: "..value
@@ -737,7 +797,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.md_entry_px_mantissa.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.md_entry_px_mantissa.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.md_entry_px_mantissa.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.md_entry_px_mantissa.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.md_entry_px_mantissa, range, value, display)
@@ -751,6 +811,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.md_entry_size = {}
 -- Size: Md Entry Size
 cboe_c1options_marketdatafeed_csm_v1_4_2.md_entry_size.size = 4
 
+-- Parse: Md Entry Size
+cboe_c1options_marketdatafeed_csm_v1_4_2.md_entry_size.parse = TvbRange.uint
+
 -- Display: Md Entry Size
 cboe_c1options_marketdatafeed_csm_v1_4_2.md_entry_size.display = function(value)
   return "Md Entry Size: "..value
@@ -760,7 +823,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.md_entry_size.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.md_entry_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.md_entry_size.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.md_entry_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.md_entry_size, range, value, display)
@@ -773,6 +836,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.md_entry_type = {}
 
 -- Size: Md Entry Type
 cboe_c1options_marketdatafeed_csm_v1_4_2.md_entry_type.size = 1
+
+-- Parse: Md Entry Type
+cboe_c1options_marketdatafeed_csm_v1_4_2.md_entry_type.parse = TvbRange.string
 
 -- Display: Md Entry Type
 cboe_c1options_marketdatafeed_csm_v1_4_2.md_entry_type.labels = {
@@ -794,7 +860,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.md_entry_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.md_entry_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.md_entry_type.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.md_entry_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.md_entry_type, range, value, display)
@@ -807,6 +873,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.md_volume_type = {}
 
 -- Size: Md Volume Type
 cboe_c1options_marketdatafeed_csm_v1_4_2.md_volume_type.size = 1
+
+-- Parse: Md Volume Type
+cboe_c1options_marketdatafeed_csm_v1_4_2.md_volume_type.parse = TvbRange.uint
 
 -- Display: Md Volume Type
 cboe_c1options_marketdatafeed_csm_v1_4_2.md_volume_type.labels = {
@@ -824,7 +893,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.md_volume_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.md_volume_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.md_volume_type.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.md_volume_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.md_volume_type, range, value, display)
@@ -838,6 +907,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.message_count = {}
 -- Size: Message Count
 cboe_c1options_marketdatafeed_csm_v1_4_2.message_count.size = 1
 
+-- Parse: Message Count
+cboe_c1options_marketdatafeed_csm_v1_4_2.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 cboe_c1options_marketdatafeed_csm_v1_4_2.message_count.display = function(value)
   return "Message Count: "..value
@@ -847,7 +919,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.message_count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.message_count.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.message_count, range, value, display)
@@ -861,6 +933,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.message_length = {}
 -- Size: Message Length
 cboe_c1options_marketdatafeed_csm_v1_4_2.message_length.size = 2
 
+-- Parse: Message Length
+cboe_c1options_marketdatafeed_csm_v1_4_2.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 cboe_c1options_marketdatafeed_csm_v1_4_2.message_length.display = function(value)
   return "Message Length: "..value
@@ -870,7 +945,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.message_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.message_length.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.message_length, range, value, display)
@@ -884,6 +959,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.message_type = {}
 -- Size: Message Type
 cboe_c1options_marketdatafeed_csm_v1_4_2.message_type.size = 1
 
+-- Parse: Message Type
+cboe_c1options_marketdatafeed_csm_v1_4_2.message_type.parse = TvbRange.string
+
 -- Display: Message Type
 cboe_c1options_marketdatafeed_csm_v1_4_2.message_type.display = function(value)
   return "Message Type: "..value
@@ -893,7 +971,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.message_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.message_type.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.message_type, range, value, display)
@@ -907,6 +985,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_above_premium_fraction_exponent
 -- Size: Minimum Above Premium Fraction Exponent
 cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_above_premium_fraction_exponent.size = 1
 
+-- Parse: Minimum Above Premium Fraction Exponent
+cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_above_premium_fraction_exponent.parse = TvbRange.int
+
 -- Display: Minimum Above Premium Fraction Exponent
 cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_above_premium_fraction_exponent.display = function(value)
   return "Minimum Above Premium Fraction Exponent: "..value
@@ -916,7 +997,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_above_premium_fraction_exponent.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_above_premium_fraction_exponent.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_above_premium_fraction_exponent.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_above_premium_fraction_exponent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.minimum_above_premium_fraction_exponent, range, value, display)
@@ -930,6 +1011,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_above_premium_fraction_mantissa
 -- Size: Minimum Above Premium Fraction Mantissa
 cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_above_premium_fraction_mantissa.size = 4
 
+-- Parse: Minimum Above Premium Fraction Mantissa
+cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_above_premium_fraction_mantissa.parse = TvbRange.int
+
 -- Display: Minimum Above Premium Fraction Mantissa
 cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_above_premium_fraction_mantissa.display = function(value)
   return "Minimum Above Premium Fraction Mantissa: "..value
@@ -939,7 +1023,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_above_premium_fraction_mantissa.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_above_premium_fraction_mantissa.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_above_premium_fraction_mantissa.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_above_premium_fraction_mantissa.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.minimum_above_premium_fraction_mantissa, range, value, display)
@@ -953,6 +1037,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_below_premium_fraction_exponent
 -- Size: Minimum Below Premium Fraction Exponent
 cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_below_premium_fraction_exponent.size = 1
 
+-- Parse: Minimum Below Premium Fraction Exponent
+cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_below_premium_fraction_exponent.parse = TvbRange.int
+
 -- Display: Minimum Below Premium Fraction Exponent
 cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_below_premium_fraction_exponent.display = function(value)
   return "Minimum Below Premium Fraction Exponent: "..value
@@ -962,7 +1049,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_below_premium_fraction_exponent.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_below_premium_fraction_exponent.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_below_premium_fraction_exponent.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_below_premium_fraction_exponent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.minimum_below_premium_fraction_exponent, range, value, display)
@@ -976,6 +1063,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_below_premium_fraction_mantissa
 -- Size: Minimum Below Premium Fraction Mantissa
 cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_below_premium_fraction_mantissa.size = 4
 
+-- Parse: Minimum Below Premium Fraction Mantissa
+cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_below_premium_fraction_mantissa.parse = TvbRange.int
+
 -- Display: Minimum Below Premium Fraction Mantissa
 cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_below_premium_fraction_mantissa.display = function(value)
   return "Minimum Below Premium Fraction Mantissa: "..value
@@ -985,7 +1075,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_below_premium_fraction_mantissa.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_below_premium_fraction_mantissa.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_below_premium_fraction_mantissa.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_below_premium_fraction_mantissa.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.minimum_below_premium_fraction_mantissa, range, value, display)
@@ -999,6 +1089,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_strike_price_fraction_exponent 
 -- Size: Minimum Strike Price Fraction Exponent
 cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_strike_price_fraction_exponent.size = 1
 
+-- Parse: Minimum Strike Price Fraction Exponent
+cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_strike_price_fraction_exponent.parse = TvbRange.int
+
 -- Display: Minimum Strike Price Fraction Exponent
 cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_strike_price_fraction_exponent.display = function(value)
   return "Minimum Strike Price Fraction Exponent: "..value
@@ -1008,7 +1101,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_strike_price_fraction_exponent.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_strike_price_fraction_exponent.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_strike_price_fraction_exponent.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_strike_price_fraction_exponent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.minimum_strike_price_fraction_exponent, range, value, display)
@@ -1022,6 +1115,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_strike_price_fraction_mantissa 
 -- Size: Minimum Strike Price Fraction Mantissa
 cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_strike_price_fraction_mantissa.size = 4
 
+-- Parse: Minimum Strike Price Fraction Mantissa
+cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_strike_price_fraction_mantissa.parse = TvbRange.int
+
 -- Display: Minimum Strike Price Fraction Mantissa
 cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_strike_price_fraction_mantissa.display = function(value)
   return "Minimum Strike Price Fraction Mantissa: "..value
@@ -1031,7 +1127,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_strike_price_fraction_mantissa.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_strike_price_fraction_mantissa.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_strike_price_fraction_mantissa.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.minimum_strike_price_fraction_mantissa.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.minimum_strike_price_fraction_mantissa, range, value, display)
@@ -1045,6 +1141,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.msg_seq_num = {}
 -- Size: Msg Seq Num
 cboe_c1options_marketdatafeed_csm_v1_4_2.msg_seq_num.size = 4
 
+-- Parse: Msg Seq Num
+cboe_c1options_marketdatafeed_csm_v1_4_2.msg_seq_num.parse = TvbRange.uint
+
 -- Display: Msg Seq Num
 cboe_c1options_marketdatafeed_csm_v1_4_2.msg_seq_num.display = function(value)
   return "Msg Seq Num: "..value
@@ -1054,7 +1153,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.msg_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.msg_seq_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.msg_seq_num.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.msg_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.msg_seq_num, range, value, display)
@@ -1068,6 +1167,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.net_chg_prev_day_exponent = {}
 -- Size: Net Chg Prev Day Exponent
 cboe_c1options_marketdatafeed_csm_v1_4_2.net_chg_prev_day_exponent.size = 1
 
+-- Parse: Net Chg Prev Day Exponent
+cboe_c1options_marketdatafeed_csm_v1_4_2.net_chg_prev_day_exponent.parse = TvbRange.int
+
 -- Display: Net Chg Prev Day Exponent
 cboe_c1options_marketdatafeed_csm_v1_4_2.net_chg_prev_day_exponent.display = function(value)
   return "Net Chg Prev Day Exponent: "..value
@@ -1077,7 +1179,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.net_chg_prev_day_exponent.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.net_chg_prev_day_exponent.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.net_chg_prev_day_exponent.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.net_chg_prev_day_exponent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.net_chg_prev_day_exponent, range, value, display)
@@ -1091,6 +1193,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.net_chg_prev_day_mantissa = {}
 -- Size: Net Chg Prev Day Mantissa
 cboe_c1options_marketdatafeed_csm_v1_4_2.net_chg_prev_day_mantissa.size = 4
 
+-- Parse: Net Chg Prev Day Mantissa
+cboe_c1options_marketdatafeed_csm_v1_4_2.net_chg_prev_day_mantissa.parse = TvbRange.int
+
 -- Display: Net Chg Prev Day Mantissa
 cboe_c1options_marketdatafeed_csm_v1_4_2.net_chg_prev_day_mantissa.display = function(value)
   return "Net Chg Prev Day Mantissa: "..value
@@ -1100,7 +1205,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.net_chg_prev_day_mantissa.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.net_chg_prev_day_mantissa.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.net_chg_prev_day_mantissa.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.net_chg_prev_day_mantissa.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.net_chg_prev_day_mantissa, range, value, display)
@@ -1114,6 +1219,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.no_entries = {}
 -- Size: No Entries
 cboe_c1options_marketdatafeed_csm_v1_4_2.no_entries.size = 1
 
+-- Parse: No Entries
+cboe_c1options_marketdatafeed_csm_v1_4_2.no_entries.parse = TvbRange.uint
+
 -- Display: No Entries
 cboe_c1options_marketdatafeed_csm_v1_4_2.no_entries.display = function(value)
   return "No Entries: "..value
@@ -1123,7 +1231,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.no_entries.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.no_entries.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.no_entries.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.no_entries.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.no_entries, range, value, display)
@@ -1137,6 +1245,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.no_legs = {}
 -- Size: No Legs
 cboe_c1options_marketdatafeed_csm_v1_4_2.no_legs.size = 1
 
+-- Parse: No Legs
+cboe_c1options_marketdatafeed_csm_v1_4_2.no_legs.parse = TvbRange.uint
+
 -- Display: No Legs
 cboe_c1options_marketdatafeed_csm_v1_4_2.no_legs.display = function(value)
   return "No Legs: "..value
@@ -1146,7 +1257,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.no_legs.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.no_legs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.no_legs.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.no_legs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.no_legs, range, value, display)
@@ -1160,6 +1271,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.open_interest = {}
 -- Size: Open Interest
 cboe_c1options_marketdatafeed_csm_v1_4_2.open_interest.size = 4
 
+-- Parse: Open Interest
+cboe_c1options_marketdatafeed_csm_v1_4_2.open_interest.parse = TvbRange.uint
+
 -- Display: Open Interest
 cboe_c1options_marketdatafeed_csm_v1_4_2.open_interest.display = function(value)
   return "Open Interest: "..value
@@ -1169,7 +1283,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.open_interest.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.open_interest.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.open_interest.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.open_interest.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.open_interest, range, value, display)
@@ -1183,6 +1297,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.packet_length = {}
 -- Size: Packet Length
 cboe_c1options_marketdatafeed_csm_v1_4_2.packet_length.size = 2
 
+-- Parse: Packet Length
+cboe_c1options_marketdatafeed_csm_v1_4_2.packet_length.parse = TvbRange.uint
+
 -- Display: Packet Length
 cboe_c1options_marketdatafeed_csm_v1_4_2.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -1192,7 +1309,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.packet_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.packet_length.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.packet_length, range, value, display)
@@ -1206,6 +1323,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.premium_break_point_exponent = {}
 -- Size: Premium Break Point Exponent
 cboe_c1options_marketdatafeed_csm_v1_4_2.premium_break_point_exponent.size = 1
 
+-- Parse: Premium Break Point Exponent
+cboe_c1options_marketdatafeed_csm_v1_4_2.premium_break_point_exponent.parse = TvbRange.int
+
 -- Display: Premium Break Point Exponent
 cboe_c1options_marketdatafeed_csm_v1_4_2.premium_break_point_exponent.display = function(value)
   return "Premium Break Point Exponent: "..value
@@ -1215,7 +1335,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.premium_break_point_exponent.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.premium_break_point_exponent.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.premium_break_point_exponent.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.premium_break_point_exponent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.premium_break_point_exponent, range, value, display)
@@ -1229,6 +1349,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.premium_break_point_mantissa = {}
 -- Size: Premium Break Point Mantissa
 cboe_c1options_marketdatafeed_csm_v1_4_2.premium_break_point_mantissa.size = 4
 
+-- Parse: Premium Break Point Mantissa
+cboe_c1options_marketdatafeed_csm_v1_4_2.premium_break_point_mantissa.parse = TvbRange.int
+
 -- Display: Premium Break Point Mantissa
 cboe_c1options_marketdatafeed_csm_v1_4_2.premium_break_point_mantissa.display = function(value)
   return "Premium Break Point Mantissa: "..value
@@ -1238,7 +1361,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.premium_break_point_mantissa.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.premium_break_point_mantissa.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.premium_break_point_mantissa.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.premium_break_point_mantissa.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.premium_break_point_mantissa, range, value, display)
@@ -1252,6 +1375,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.prev_close_px_exponent = {}
 -- Size: Prev Close Px Exponent
 cboe_c1options_marketdatafeed_csm_v1_4_2.prev_close_px_exponent.size = 1
 
+-- Parse: Prev Close Px Exponent
+cboe_c1options_marketdatafeed_csm_v1_4_2.prev_close_px_exponent.parse = TvbRange.int
+
 -- Display: Prev Close Px Exponent
 cboe_c1options_marketdatafeed_csm_v1_4_2.prev_close_px_exponent.display = function(value)
   return "Prev Close Px Exponent: "..value
@@ -1261,7 +1387,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.prev_close_px_exponent.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.prev_close_px_exponent.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.prev_close_px_exponent.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.prev_close_px_exponent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.prev_close_px_exponent, range, value, display)
@@ -1275,6 +1401,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.prev_close_px_mantissa = {}
 -- Size: Prev Close Px Mantissa
 cboe_c1options_marketdatafeed_csm_v1_4_2.prev_close_px_mantissa.size = 4
 
+-- Parse: Prev Close Px Mantissa
+cboe_c1options_marketdatafeed_csm_v1_4_2.prev_close_px_mantissa.parse = TvbRange.int
+
 -- Display: Prev Close Px Mantissa
 cboe_c1options_marketdatafeed_csm_v1_4_2.prev_close_px_mantissa.display = function(value)
   return "Prev Close Px Mantissa: "..value
@@ -1284,7 +1413,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.prev_close_px_mantissa.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.prev_close_px_mantissa.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.prev_close_px_mantissa.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.prev_close_px_mantissa.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.prev_close_px_mantissa, range, value, display)
@@ -1298,6 +1427,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.price_type = {}
 -- Size: Price Type
 cboe_c1options_marketdatafeed_csm_v1_4_2.price_type.size = 1
 
+-- Parse: Price Type
+cboe_c1options_marketdatafeed_csm_v1_4_2.price_type.parse = TvbRange.uint
+
 -- Display: Price Type
 cboe_c1options_marketdatafeed_csm_v1_4_2.price_type.display = function(value)
   return "Price Type: "..value
@@ -1307,7 +1439,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.price_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.price_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.price_type.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.price_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.price_type, range, value, display)
@@ -1320,6 +1452,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.put_or_call = {}
 
 -- Size: Put Or Call
 cboe_c1options_marketdatafeed_csm_v1_4_2.put_or_call.size = 1
+
+-- Parse: Put Or Call
+cboe_c1options_marketdatafeed_csm_v1_4_2.put_or_call.parse = TvbRange.uint
 
 -- Display: Put Or Call
 cboe_c1options_marketdatafeed_csm_v1_4_2.put_or_call.labels = {
@@ -1335,7 +1470,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.put_or_call.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.put_or_call.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.put_or_call.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.put_or_call.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.put_or_call, range, value, display)
@@ -1348,6 +1483,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.security_exchange = {}
 
 -- Size: Security Exchange
 cboe_c1options_marketdatafeed_csm_v1_4_2.security_exchange.size = 1
+
+-- Parse: Security Exchange
+cboe_c1options_marketdatafeed_csm_v1_4_2.security_exchange.parse = TvbRange.string
 
 -- Display: Security Exchange
 cboe_c1options_marketdatafeed_csm_v1_4_2.security_exchange.labels = {
@@ -1366,7 +1504,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.security_exchange.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.security_exchange.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.security_exchange.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.security_exchange.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.security_exchange, range, value, display)
@@ -1380,6 +1518,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.security_id = {}
 -- Size: Security Id
 cboe_c1options_marketdatafeed_csm_v1_4_2.security_id.size = 4
 
+-- Parse: Security Id
+cboe_c1options_marketdatafeed_csm_v1_4_2.security_id.parse = TvbRange.uint
+
 -- Display: Security Id
 cboe_c1options_marketdatafeed_csm_v1_4_2.security_id.display = function(value)
   return "Security Id: "..value
@@ -1389,7 +1530,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.security_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.security_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.security_id.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.security_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.security_id, range, value, display)
@@ -1402,6 +1543,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.security_trading_status = {}
 
 -- Size: Security Trading Status
 cboe_c1options_marketdatafeed_csm_v1_4_2.security_trading_status.size = 1
+
+-- Parse: Security Trading Status
+cboe_c1options_marketdatafeed_csm_v1_4_2.security_trading_status.parse = TvbRange.uint
 
 -- Display: Security Trading Status
 cboe_c1options_marketdatafeed_csm_v1_4_2.security_trading_status.labels = {
@@ -1424,7 +1568,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.security_trading_status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.security_trading_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.security_trading_status.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.security_trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.security_trading_status, range, value, display)
@@ -1438,6 +1582,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.security_type_length = {}
 -- Size: Security Type Length
 cboe_c1options_marketdatafeed_csm_v1_4_2.security_type_length.size = 1
 
+-- Parse: Security Type Length
+cboe_c1options_marketdatafeed_csm_v1_4_2.security_type_length.parse = TvbRange.uint
+
 -- Display: Security Type Length
 cboe_c1options_marketdatafeed_csm_v1_4_2.security_type_length.display = function(value)
   return "Security Type Length: "..value
@@ -1447,7 +1594,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.security_type_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.security_type_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.security_type_length.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.security_type_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.security_type_length, range, value, display)
@@ -1480,11 +1627,14 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.sending_time = {}
 -- Size: Sending Time
 cboe_c1options_marketdatafeed_csm_v1_4_2.sending_time.size = 8
 
+-- Parse: Sending Time
+cboe_c1options_marketdatafeed_csm_v1_4_2.sending_time.parse = TvbRange.uint64
+
 -- Dissect: Sending Time
 cboe_c1options_marketdatafeed_csm_v1_4_2.sending_time.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.sending_time.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.sending_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.sending_time
@@ -1503,6 +1653,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.strike_price_exponent = {}
 -- Size: Strike Price Exponent
 cboe_c1options_marketdatafeed_csm_v1_4_2.strike_price_exponent.size = 1
 
+-- Parse: Strike Price Exponent
+cboe_c1options_marketdatafeed_csm_v1_4_2.strike_price_exponent.parse = TvbRange.int
+
 -- Display: Strike Price Exponent
 cboe_c1options_marketdatafeed_csm_v1_4_2.strike_price_exponent.display = function(value)
   return "Strike Price Exponent: "..value
@@ -1512,7 +1665,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.strike_price_exponent.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.strike_price_exponent.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.strike_price_exponent.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.strike_price_exponent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.strike_price_exponent, range, value, display)
@@ -1526,6 +1679,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.strike_price_mantissa = {}
 -- Size: Strike Price Mantissa
 cboe_c1options_marketdatafeed_csm_v1_4_2.strike_price_mantissa.size = 4
 
+-- Parse: Strike Price Mantissa
+cboe_c1options_marketdatafeed_csm_v1_4_2.strike_price_mantissa.parse = TvbRange.int
+
 -- Display: Strike Price Mantissa
 cboe_c1options_marketdatafeed_csm_v1_4_2.strike_price_mantissa.display = function(value)
   return "Strike Price Mantissa: "..value
@@ -1535,7 +1691,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.strike_price_mantissa.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.strike_price_mantissa.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.strike_price_mantissa.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.strike_price_mantissa.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.strike_price_mantissa, range, value, display)
@@ -1549,6 +1705,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.symbol_length = {}
 -- Size: Symbol Length
 cboe_c1options_marketdatafeed_csm_v1_4_2.symbol_length.size = 1
 
+-- Parse: Symbol Length
+cboe_c1options_marketdatafeed_csm_v1_4_2.symbol_length.parse = TvbRange.uint
+
 -- Display: Symbol Length
 cboe_c1options_marketdatafeed_csm_v1_4_2.symbol_length.display = function(value)
   return "Symbol Length: "..value
@@ -1558,7 +1717,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.symbol_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.symbol_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.symbol_length.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.symbol_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.symbol_length, range, value, display)
@@ -1591,6 +1750,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.target_location_id_length = {}
 -- Size: Target Location Id Length
 cboe_c1options_marketdatafeed_csm_v1_4_2.target_location_id_length.size = 1
 
+-- Parse: Target Location Id Length
+cboe_c1options_marketdatafeed_csm_v1_4_2.target_location_id_length.parse = TvbRange.uint
+
 -- Display: Target Location Id Length
 cboe_c1options_marketdatafeed_csm_v1_4_2.target_location_id_length.display = function(value)
   return "Target Location Id Length: "..value
@@ -1600,7 +1762,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.target_location_id_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.target_location_id_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.target_location_id_length.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.target_location_id_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.target_location_id_length, range, value, display)
@@ -1633,6 +1795,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.template_id = {}
 -- Size: Template Id
 cboe_c1options_marketdatafeed_csm_v1_4_2.template_id.size = 1
 
+-- Parse: Template Id
+cboe_c1options_marketdatafeed_csm_v1_4_2.template_id.parse = TvbRange.uint
+
 -- Display: Template Id
 cboe_c1options_marketdatafeed_csm_v1_4_2.template_id.labels = {
   [13] = "Template Id: Security Definition Message (13)",
@@ -1657,7 +1822,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.template_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.template_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.template_id.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.template_id, range, value, display)
@@ -1671,6 +1836,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.trade_condition_length = {}
 -- Size: Trade Condition Length
 cboe_c1options_marketdatafeed_csm_v1_4_2.trade_condition_length.size = 1
 
+-- Parse: Trade Condition Length
+cboe_c1options_marketdatafeed_csm_v1_4_2.trade_condition_length.parse = TvbRange.uint
+
 -- Display: Trade Condition Length
 cboe_c1options_marketdatafeed_csm_v1_4_2.trade_condition_length.display = function(value)
   return "Trade Condition Length: "..value
@@ -1680,7 +1848,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.trade_condition_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.trade_condition_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.trade_condition_length.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.trade_condition_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.trade_condition_length, range, value, display)
@@ -1713,6 +1881,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.trade_volume = {}
 -- Size: Trade Volume
 cboe_c1options_marketdatafeed_csm_v1_4_2.trade_volume.size = 4
 
+-- Parse: Trade Volume
+cboe_c1options_marketdatafeed_csm_v1_4_2.trade_volume.parse = TvbRange.uint
+
 -- Display: Trade Volume
 cboe_c1options_marketdatafeed_csm_v1_4_2.trade_volume.display = function(value)
   return "Trade Volume: "..value
@@ -1722,7 +1893,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.trade_volume.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.trade_volume.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.trade_volume.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.trade_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.trade_volume, range, value, display)
@@ -1736,6 +1907,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.underlying_px_exponent = {}
 -- Size: Underlying Px Exponent
 cboe_c1options_marketdatafeed_csm_v1_4_2.underlying_px_exponent.size = 1
 
+-- Parse: Underlying Px Exponent
+cboe_c1options_marketdatafeed_csm_v1_4_2.underlying_px_exponent.parse = TvbRange.int
+
 -- Display: Underlying Px Exponent
 cboe_c1options_marketdatafeed_csm_v1_4_2.underlying_px_exponent.display = function(value)
   return "Underlying Px Exponent: "..value
@@ -1745,7 +1919,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.underlying_px_exponent.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.underlying_px_exponent.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.underlying_px_exponent.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.underlying_px_exponent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.underlying_px_exponent, range, value, display)
@@ -1759,6 +1933,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.underlying_px_mantissa = {}
 -- Size: Underlying Px Mantissa
 cboe_c1options_marketdatafeed_csm_v1_4_2.underlying_px_mantissa.size = 4
 
+-- Parse: Underlying Px Mantissa
+cboe_c1options_marketdatafeed_csm_v1_4_2.underlying_px_mantissa.parse = TvbRange.int
+
 -- Display: Underlying Px Mantissa
 cboe_c1options_marketdatafeed_csm_v1_4_2.underlying_px_mantissa.display = function(value)
   return "Underlying Px Mantissa: "..value
@@ -1768,7 +1945,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.underlying_px_mantissa.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.underlying_px_mantissa.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.underlying_px_mantissa.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.underlying_px_mantissa.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.underlying_px_mantissa, range, value, display)
@@ -1782,6 +1959,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.underlying_symbol_length = {}
 -- Size: Underlying Symbol Length
 cboe_c1options_marketdatafeed_csm_v1_4_2.underlying_symbol_length.size = 1
 
+-- Parse: Underlying Symbol Length
+cboe_c1options_marketdatafeed_csm_v1_4_2.underlying_symbol_length.parse = TvbRange.uint
+
 -- Display: Underlying Symbol Length
 cboe_c1options_marketdatafeed_csm_v1_4_2.underlying_symbol_length.display = function(value)
   return "Underlying Symbol Length: "..value
@@ -1791,7 +1971,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.underlying_symbol_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.underlying_symbol_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.underlying_symbol_length.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.underlying_symbol_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.underlying_symbol_length, range, value, display)
@@ -1824,6 +2004,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.underlying_type_length = {}
 -- Size: Underlying Type Length
 cboe_c1options_marketdatafeed_csm_v1_4_2.underlying_type_length.size = 1
 
+-- Parse: Underlying Type Length
+cboe_c1options_marketdatafeed_csm_v1_4_2.underlying_type_length.parse = TvbRange.uint
+
 -- Display: Underlying Type Length
 cboe_c1options_marketdatafeed_csm_v1_4_2.underlying_type_length.display = function(value)
   return "Underlying Type Length: "..value
@@ -1833,7 +2016,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.underlying_type_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.underlying_type_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.underlying_type_length.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.underlying_type_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.underlying_type_length, range, value, display)
@@ -1866,6 +2049,9 @@ cboe_c1options_marketdatafeed_csm_v1_4_2.version = {}
 -- Size: Version
 cboe_c1options_marketdatafeed_csm_v1_4_2.version.size = 1
 
+-- Parse: Version
+cboe_c1options_marketdatafeed_csm_v1_4_2.version.parse = TvbRange.uint
+
 -- Display: Version
 cboe_c1options_marketdatafeed_csm_v1_4_2.version.display = function(value)
   return "Version: "..value
@@ -1875,7 +2061,7 @@ end
 cboe_c1options_marketdatafeed_csm_v1_4_2.version.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_marketdatafeed_csm_v1_4_2.version.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_marketdatafeed_csm_v1_4_2.version.parse(range)
   local display = cboe_c1options_marketdatafeed_csm_v1_4_2.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_marketdatafeed_csm_v1_4_2.fields.version, range, value, display)

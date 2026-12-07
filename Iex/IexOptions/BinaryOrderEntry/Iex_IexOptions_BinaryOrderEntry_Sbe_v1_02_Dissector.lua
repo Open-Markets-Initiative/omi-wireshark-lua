@@ -235,9 +235,9 @@ omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.sub_sessions_group_index = 
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_iex_iexoptions_binaryorderentry_sbe_v1_02.experts.undecoded = ProtoExpert.new("omi.iex.iexoptions.binaryorderentry.sbe.v1.02.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_iex_iexoptions_binaryorderentry_sbe_v1_02.experts.trailing_bytes = ProtoExpert.new("omi.iex.iexoptions.binaryorderentry.sbe.v1.02.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_iex_iexoptions_binaryorderentry_sbe_v1_02.experts.packet_length_too_small = ProtoExpert.new("omi.iex.iexoptions.binaryorderentry.sbe.v1.02.packetlengthtoosmall", "Packet Length too small to cover itself", expert.group.MALFORMED, expert.severity.ERROR)
+omi_iex_iexoptions_binaryorderentry_sbe_v1_02.experts.undecoded = ProtoExpert.new("iex.iexoptions.binaryorderentry.sbe.v1.02.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_iex_iexoptions_binaryorderentry_sbe_v1_02.experts.trailing_bytes = ProtoExpert.new("iex.iexoptions.binaryorderentry.sbe.v1.02.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_iex_iexoptions_binaryorderentry_sbe_v1_02.experts.packet_length_too_small = ProtoExpert.new("iex.iexoptions.binaryorderentry.sbe.v1.02.packetlengthtoosmall", "Packet Length too small to cover itself", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Iex IexOptions BinaryOrderEntry Sbe 1.02 Formatting
@@ -416,6 +416,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.ack_style_mass_cancel_ack_style = {}
 -- Size: Ack Style Mass Cancel Ack Style
 iex_iexoptions_binaryorderentry_sbe_v1_02.ack_style_mass_cancel_ack_style.size = 1
 
+-- Parse: Ack Style Mass Cancel Ack Style
+iex_iexoptions_binaryorderentry_sbe_v1_02.ack_style_mass_cancel_ack_style.parse = TvbRange.uint
+
 -- Display: Ack Style Mass Cancel Ack Style
 iex_iexoptions_binaryorderentry_sbe_v1_02.ack_style_mass_cancel_ack_style.labels = {
   [0] = "Ack Style Mass Cancel Ack Style: Single Ack (0)",
@@ -430,7 +433,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.ack_style_mass_cancel_ack_style.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.ack_style_mass_cancel_ack_style.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.ack_style_mass_cancel_ack_style.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.ack_style_mass_cancel_ack_style.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.ack_style_mass_cancel_ack_style, range, value, display)
@@ -443,6 +446,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.ack_style_purge_request_ack_style = {}
 
 -- Size: Ack Style Purge Request Ack Style
 iex_iexoptions_binaryorderentry_sbe_v1_02.ack_style_purge_request_ack_style.size = 1
+
+-- Parse: Ack Style Purge Request Ack Style
+iex_iexoptions_binaryorderentry_sbe_v1_02.ack_style_purge_request_ack_style.parse = TvbRange.uint
 
 -- Display: Ack Style Purge Request Ack Style
 iex_iexoptions_binaryorderentry_sbe_v1_02.ack_style_purge_request_ack_style.labels = {
@@ -458,7 +464,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.ack_style_purge_request_ack_style.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.ack_style_purge_request_ack_style.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.ack_style_purge_request_ack_style.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.ack_style_purge_request_ack_style.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.ack_style_purge_request_ack_style, range, value, display)
@@ -471,6 +477,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.ack_type = {}
 
 -- Size: Ack Type
 iex_iexoptions_binaryorderentry_sbe_v1_02.ack_type.size = 1
+
+-- Parse: Ack Type
+iex_iexoptions_binaryorderentry_sbe_v1_02.ack_type.parse = TvbRange.int
 
 -- Display: Ack Type
 iex_iexoptions_binaryorderentry_sbe_v1_02.ack_type.labels = {
@@ -494,7 +503,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.ack_type.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.ack_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.ack_type.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.ack_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.ack_type, range, value, display)
@@ -591,6 +600,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.allow_iso_day = {}
 -- Size: Allow Iso Day
 iex_iexoptions_binaryorderentry_sbe_v1_02.allow_iso_day.size = 1
 
+-- Parse: Allow Iso Day
+iex_iexoptions_binaryorderentry_sbe_v1_02.allow_iso_day.parse = TvbRange.uint
+
 -- Display: Allow Iso Day
 iex_iexoptions_binaryorderentry_sbe_v1_02.allow_iso_day.display = function(value)
   if value == 0 then
@@ -610,7 +622,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.allow_iso_day.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.allow_iso_day.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.allow_iso_day.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.allow_iso_day.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.allow_iso_day, range, value, display)
@@ -623,6 +635,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.allow_isoioc = {}
 
 -- Size: Allow Isoioc
 iex_iexoptions_binaryorderentry_sbe_v1_02.allow_isoioc.size = 1
+
+-- Parse: Allow Isoioc
+iex_iexoptions_binaryorderentry_sbe_v1_02.allow_isoioc.parse = TvbRange.uint
 
 -- Display: Allow Isoioc
 iex_iexoptions_binaryorderentry_sbe_v1_02.allow_isoioc.display = function(value)
@@ -643,7 +658,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.allow_isoioc.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.allow_isoioc.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.allow_isoioc.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.allow_isoioc.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.allow_isoioc, range, value, display)
@@ -656,6 +671,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.allow_market_orders = {}
 
 -- Size: Allow Market Orders
 iex_iexoptions_binaryorderentry_sbe_v1_02.allow_market_orders.size = 1
+
+-- Parse: Allow Market Orders
+iex_iexoptions_binaryorderentry_sbe_v1_02.allow_market_orders.parse = TvbRange.uint
 
 -- Display: Allow Market Orders
 iex_iexoptions_binaryorderentry_sbe_v1_02.allow_market_orders.display = function(value)
@@ -676,7 +694,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.allow_market_orders.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.allow_market_orders.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.allow_market_orders.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.allow_market_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.allow_market_orders, range, value, display)
@@ -689,6 +707,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.appointment_status = {}
 
 -- Size: Appointment Status
 iex_iexoptions_binaryorderentry_sbe_v1_02.appointment_status.size = 1
+
+-- Parse: Appointment Status
+iex_iexoptions_binaryorderentry_sbe_v1_02.appointment_status.parse = TvbRange.int
 
 -- Display: Appointment Status
 iex_iexoptions_binaryorderentry_sbe_v1_02.appointment_status.labels = {
@@ -704,7 +725,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.appointment_status.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.appointment_status.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.appointment_status.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.appointment_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.appointment_status, range, value, display)
@@ -717,6 +738,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.appointment_type = {}
 
 -- Size: Appointment Type
 iex_iexoptions_binaryorderentry_sbe_v1_02.appointment_type.size = 1
+
+-- Parse: Appointment Type
+iex_iexoptions_binaryorderentry_sbe_v1_02.appointment_type.parse = TvbRange.int
 
 -- Display: Appointment Type
 iex_iexoptions_binaryorderentry_sbe_v1_02.appointment_type.labels = {
@@ -733,7 +757,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.appointment_type.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.appointment_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.appointment_type.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.appointment_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.appointment_type, range, value, display)
@@ -746,6 +770,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.attributed_quote = {}
 
 -- Size: Attributed Quote
 iex_iexoptions_binaryorderentry_sbe_v1_02.attributed_quote.size = 1
+
+-- Parse: Attributed Quote
+iex_iexoptions_binaryorderentry_sbe_v1_02.attributed_quote.parse = TvbRange.int
 
 -- Display: Attributed Quote
 iex_iexoptions_binaryorderentry_sbe_v1_02.attributed_quote.labels = {
@@ -764,7 +791,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.attributed_quote.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.attributed_quote.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.attributed_quote.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.attributed_quote.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.attributed_quote, range, value, display)
@@ -778,6 +805,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.auction_id = {}
 -- Size: Auction Id
 iex_iexoptions_binaryorderentry_sbe_v1_02.auction_id.size = 4
 
+-- Parse: Auction Id
+iex_iexoptions_binaryorderentry_sbe_v1_02.auction_id.parse = TvbRange.le_uint
+
 -- Display: Auction Id
 iex_iexoptions_binaryorderentry_sbe_v1_02.auction_id.display = function(value)
   return "Auction Id: "..value
@@ -787,7 +817,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.auction_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.auction_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.auction_id.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.auction_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.auction_id, range, value, display)
@@ -801,6 +831,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.block_length = {}
 -- Size: Block Length
 iex_iexoptions_binaryorderentry_sbe_v1_02.block_length.size = 2
 
+-- Parse: Block Length
+iex_iexoptions_binaryorderentry_sbe_v1_02.block_length.parse = TvbRange.le_uint
+
 -- Display: Block Length
 iex_iexoptions_binaryorderentry_sbe_v1_02.block_length.display = function(value)
   return "Block Length: "..value
@@ -810,7 +843,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.block_length.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.block_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.block_length.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.block_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.block_length, range, value, display)
@@ -824,6 +857,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.block_length_short = {}
 -- Size: Block Length Short
 iex_iexoptions_binaryorderentry_sbe_v1_02.block_length_short.size = 1
 
+-- Parse: Block Length Short
+iex_iexoptions_binaryorderentry_sbe_v1_02.block_length_short.parse = TvbRange.uint
+
 -- Display: Block Length Short
 iex_iexoptions_binaryorderentry_sbe_v1_02.block_length_short.display = function(value)
   return "Block Length Short: "..value
@@ -833,7 +869,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.block_length_short.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.block_length_short.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.block_length_short.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.block_length_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.block_length_short, range, value, display)
@@ -846,6 +882,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.blocked_by_breach_indicator = {}
 
 -- Size: Blocked By Breach Indicator
 iex_iexoptions_binaryorderentry_sbe_v1_02.blocked_by_breach_indicator.size = 1
+
+-- Parse: Blocked By Breach Indicator
+iex_iexoptions_binaryorderentry_sbe_v1_02.blocked_by_breach_indicator.parse = TvbRange.int
 
 -- Display: Blocked By Breach Indicator
 iex_iexoptions_binaryorderentry_sbe_v1_02.blocked_by_breach_indicator.display = function(value)
@@ -866,7 +905,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.blocked_by_breach_indicator.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.blocked_by_breach_indicator.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.blocked_by_breach_indicator.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.blocked_by_breach_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.blocked_by_breach_indicator, range, value, display)
@@ -879,6 +918,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.bulk_action = {}
 
 -- Size: Bulk Action
 iex_iexoptions_binaryorderentry_sbe_v1_02.bulk_action.size = 1
+
+-- Parse: Bulk Action
+iex_iexoptions_binaryorderentry_sbe_v1_02.bulk_action.parse = TvbRange.uint
 
 -- Display: Bulk Action
 iex_iexoptions_binaryorderentry_sbe_v1_02.bulk_action.labels = {
@@ -895,7 +937,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.bulk_action.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.bulk_action.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.bulk_action.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.bulk_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.bulk_action, range, value, display)
@@ -908,6 +950,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.bust_or_correction = {}
 
 -- Size: Bust Or Correction
 iex_iexoptions_binaryorderentry_sbe_v1_02.bust_or_correction.size = 1
+
+-- Parse: Bust Or Correction
+iex_iexoptions_binaryorderentry_sbe_v1_02.bust_or_correction.parse = TvbRange.int
 
 -- Display: Bust Or Correction
 iex_iexoptions_binaryorderentry_sbe_v1_02.bust_or_correction.labels = {
@@ -923,7 +968,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.bust_or_correction.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.bust_or_correction.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.bust_or_correction.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.bust_or_correction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.bust_or_correction, range, value, display)
@@ -937,6 +982,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.cancel_count = {}
 -- Size: Cancel Count
 iex_iexoptions_binaryorderentry_sbe_v1_02.cancel_count.size = 4
 
+-- Parse: Cancel Count
+iex_iexoptions_binaryorderentry_sbe_v1_02.cancel_count.parse = TvbRange.le_uint
+
 -- Display: Cancel Count
 iex_iexoptions_binaryorderentry_sbe_v1_02.cancel_count.display = function(value)
   return "Cancel Count: "..value
@@ -946,7 +994,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.cancel_count.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.cancel_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.cancel_count.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.cancel_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.cancel_count, range, value, display)
@@ -959,6 +1007,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.cancel_instead_of_slide = {}
 
 -- Size: Cancel Instead Of Slide
 iex_iexoptions_binaryorderentry_sbe_v1_02.cancel_instead_of_slide.size = 1
+
+-- Parse: Cancel Instead Of Slide
+iex_iexoptions_binaryorderentry_sbe_v1_02.cancel_instead_of_slide.parse = TvbRange.int
 
 -- Display: Cancel Instead Of Slide
 iex_iexoptions_binaryorderentry_sbe_v1_02.cancel_instead_of_slide.labels = {
@@ -974,7 +1025,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.cancel_instead_of_slide.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.cancel_instead_of_slide.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.cancel_instead_of_slide.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.cancel_instead_of_slide.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.cancel_instead_of_slide, range, value, display)
@@ -987,6 +1038,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.cancel_instead_of_slide_optional = {}
 
 -- Size: Cancel Instead Of Slide Optional
 iex_iexoptions_binaryorderentry_sbe_v1_02.cancel_instead_of_slide_optional.size = 1
+
+-- Parse: Cancel Instead Of Slide Optional
+iex_iexoptions_binaryorderentry_sbe_v1_02.cancel_instead_of_slide_optional.parse = TvbRange.int
 
 -- Display: Cancel Instead Of Slide Optional
 iex_iexoptions_binaryorderentry_sbe_v1_02.cancel_instead_of_slide_optional.display = function(value)
@@ -1007,7 +1061,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.cancel_instead_of_slide_optional.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.cancel_instead_of_slide_optional.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.cancel_instead_of_slide_optional.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.cancel_instead_of_slide_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.cancel_instead_of_slide_optional, range, value, display)
@@ -1020,6 +1074,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.cancel_on_disconnect = {}
 
 -- Size: Cancel On Disconnect
 iex_iexoptions_binaryorderentry_sbe_v1_02.cancel_on_disconnect.size = 1
+
+-- Parse: Cancel On Disconnect
+iex_iexoptions_binaryorderentry_sbe_v1_02.cancel_on_disconnect.parse = TvbRange.int
 
 -- Display: Cancel On Disconnect
 iex_iexoptions_binaryorderentry_sbe_v1_02.cancel_on_disconnect.display = function(value)
@@ -1040,7 +1097,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.cancel_on_disconnect.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.cancel_on_disconnect.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.cancel_on_disconnect.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.cancel_on_disconnect.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.cancel_on_disconnect, range, value, display)
@@ -1054,6 +1111,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.cl_ord_id = {}
 -- Size: Cl Ord Id
 iex_iexoptions_binaryorderentry_sbe_v1_02.cl_ord_id.size = 8
 
+-- Parse: Cl Ord Id
+iex_iexoptions_binaryorderentry_sbe_v1_02.cl_ord_id.parse = TvbRange.le_uint64
+
 -- Display: Cl Ord Id
 iex_iexoptions_binaryorderentry_sbe_v1_02.cl_ord_id.display = function(value)
   return "Cl Ord Id: "..value
@@ -1063,7 +1123,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.cl_ord_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.cl_ord_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.cl_ord_id.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.cl_ord_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.cl_ord_id, range, value, display)
@@ -1116,6 +1176,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.clearing_firm = {}
 -- Size: Clearing Firm
 iex_iexoptions_binaryorderentry_sbe_v1_02.clearing_firm.size = 4
 
+-- Parse: Clearing Firm
+iex_iexoptions_binaryorderentry_sbe_v1_02.clearing_firm.parse = TvbRange.le_uint
+
 -- Display: Clearing Firm
 iex_iexoptions_binaryorderentry_sbe_v1_02.clearing_firm.display = function(value)
   return "Clearing Firm: "..value
@@ -1125,7 +1188,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.clearing_firm.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.clearing_firm.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.clearing_firm.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.clearing_firm.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.clearing_firm, range, value, display)
@@ -1138,6 +1201,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.closing_only = {}
 
 -- Size: Closing Only
 iex_iexoptions_binaryorderentry_sbe_v1_02.closing_only.size = 1
+
+-- Parse: Closing Only
+iex_iexoptions_binaryorderentry_sbe_v1_02.closing_only.parse = TvbRange.uint
 
 -- Display: Closing Only
 iex_iexoptions_binaryorderentry_sbe_v1_02.closing_only.labels = {
@@ -1153,7 +1219,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.closing_only.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.closing_only.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.closing_only.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.closing_only.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.closing_only, range, value, display)
@@ -1206,6 +1272,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.contra_clearing_firm = {}
 -- Size: Contra Clearing Firm
 iex_iexoptions_binaryorderentry_sbe_v1_02.contra_clearing_firm.size = 4
 
+-- Parse: Contra Clearing Firm
+iex_iexoptions_binaryorderentry_sbe_v1_02.contra_clearing_firm.parse = TvbRange.le_uint
+
 -- Display: Contra Clearing Firm
 iex_iexoptions_binaryorderentry_sbe_v1_02.contra_clearing_firm.display = function(value)
   return "Contra Clearing Firm: "..value
@@ -1215,7 +1284,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.contra_clearing_firm.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.contra_clearing_firm.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.contra_clearing_firm.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.contra_clearing_firm.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.contra_clearing_firm, range, value, display)
@@ -1228,6 +1297,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.contra_customer_or_firm = {}
 
 -- Size: Contra Customer Or Firm
 iex_iexoptions_binaryorderentry_sbe_v1_02.contra_customer_or_firm.size = 1
+
+-- Parse: Contra Customer Or Firm
+iex_iexoptions_binaryorderentry_sbe_v1_02.contra_customer_or_firm.parse = TvbRange.int
 
 -- Display: Contra Customer Or Firm
 iex_iexoptions_binaryorderentry_sbe_v1_02.contra_customer_or_firm.labels = {
@@ -1247,7 +1319,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.contra_customer_or_firm.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.contra_customer_or_firm.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.contra_customer_or_firm.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.contra_customer_or_firm.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.contra_customer_or_firm, range, value, display)
@@ -1339,6 +1411,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.contra_open_close = {}
 -- Size: Contra Open Close
 iex_iexoptions_binaryorderentry_sbe_v1_02.contra_open_close.size = 1
 
+-- Parse: Contra Open Close
+iex_iexoptions_binaryorderentry_sbe_v1_02.contra_open_close.parse = TvbRange.int
+
 -- Display: Contra Open Close
 iex_iexoptions_binaryorderentry_sbe_v1_02.contra_open_close.labels = {
   [0] = "Contra Open Close: Open (0)",
@@ -1354,7 +1429,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.contra_open_close.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.contra_open_close.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.contra_open_close.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.contra_open_close.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.contra_open_close, range, value, display)
@@ -1367,6 +1442,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.count_limit = {}
 
 -- Size: Count Limit
 iex_iexoptions_binaryorderentry_sbe_v1_02.count_limit.size = 4
+
+-- Parse: Count Limit
+iex_iexoptions_binaryorderentry_sbe_v1_02.count_limit.parse = TvbRange.le_uint
 
 -- Display: Count Limit
 iex_iexoptions_binaryorderentry_sbe_v1_02.count_limit.display = function(value)
@@ -1382,7 +1460,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.count_limit.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.count_limit.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.count_limit.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.count_limit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.count_limit, range, value, display)
@@ -1396,6 +1474,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.cum_qty = {}
 -- Size: Cum Qty
 iex_iexoptions_binaryorderentry_sbe_v1_02.cum_qty.size = 4
 
+-- Parse: Cum Qty
+iex_iexoptions_binaryorderentry_sbe_v1_02.cum_qty.parse = TvbRange.le_uint
+
 -- Display: Cum Qty
 iex_iexoptions_binaryorderentry_sbe_v1_02.cum_qty.display = function(value)
   return "Cum Qty: "..value
@@ -1405,7 +1486,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.cum_qty.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.cum_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.cum_qty.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.cum_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.cum_qty, range, value, display)
@@ -1419,6 +1500,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.cust_capacity_weight = {}
 -- Size: Cust Capacity Weight
 iex_iexoptions_binaryorderentry_sbe_v1_02.cust_capacity_weight.size = 1
 
+-- Parse: Cust Capacity Weight
+iex_iexoptions_binaryorderentry_sbe_v1_02.cust_capacity_weight.parse = TvbRange.uint
+
 -- Display: Cust Capacity Weight
 iex_iexoptions_binaryorderentry_sbe_v1_02.cust_capacity_weight.display = function(value)
   return "Cust Capacity Weight: "..value
@@ -1428,7 +1512,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.cust_capacity_weight.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.cust_capacity_weight.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.cust_capacity_weight.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.cust_capacity_weight.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.cust_capacity_weight, range, value, display)
@@ -1441,6 +1525,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.cust_capacity_weight_optional = {}
 
 -- Size: Cust Capacity Weight Optional
 iex_iexoptions_binaryorderentry_sbe_v1_02.cust_capacity_weight_optional.size = 1
+
+-- Parse: Cust Capacity Weight Optional
+iex_iexoptions_binaryorderentry_sbe_v1_02.cust_capacity_weight_optional.parse = TvbRange.uint
 
 -- Display: Cust Capacity Weight Optional
 iex_iexoptions_binaryorderentry_sbe_v1_02.cust_capacity_weight_optional.display = function(value)
@@ -1456,7 +1543,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.cust_capacity_weight_optional.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.cust_capacity_weight_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.cust_capacity_weight_optional.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.cust_capacity_weight_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.cust_capacity_weight_optional, range, value, display)
@@ -1470,6 +1557,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_id = {}
 -- Size: Custom Group Id
 iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_id.size = 2
 
+-- Parse: Custom Group Id
+iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_id.parse = TvbRange.le_uint
+
 -- Display: Custom Group Id
 iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_id.display = function(value)
   return "Custom Group Id: "..value
@@ -1479,7 +1569,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_id.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.custom_group_id, range, value, display)
@@ -1492,6 +1582,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_id_optional = {}
 
 -- Size: Custom Group Id Optional
 iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_id_optional.size = 2
+
+-- Parse: Custom Group Id Optional
+iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_id_optional.parse = TvbRange.le_uint
 
 -- Display: Custom Group Id Optional
 iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_id_optional.display = function(value)
@@ -1507,7 +1600,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_id_optional.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.custom_group_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.custom_group_id_optional, range, value, display)
@@ -1520,6 +1613,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.customer_or_firm = {}
 
 -- Size: Customer Or Firm
 iex_iexoptions_binaryorderentry_sbe_v1_02.customer_or_firm.size = 1
+
+-- Parse: Customer Or Firm
+iex_iexoptions_binaryorderentry_sbe_v1_02.customer_or_firm.parse = TvbRange.int
 
 -- Display: Customer Or Firm
 iex_iexoptions_binaryorderentry_sbe_v1_02.customer_or_firm.labels = {
@@ -1539,7 +1635,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.customer_or_firm.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.customer_or_firm.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.customer_or_firm.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.customer_or_firm.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.customer_or_firm, range, value, display)
@@ -1597,6 +1693,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.default_attributed_quote = {}
 -- Size: Default Attributed Quote
 iex_iexoptions_binaryorderentry_sbe_v1_02.default_attributed_quote.size = 1
 
+-- Parse: Default Attributed Quote
+iex_iexoptions_binaryorderentry_sbe_v1_02.default_attributed_quote.parse = TvbRange.int
+
 -- Display: Default Attributed Quote
 iex_iexoptions_binaryorderentry_sbe_v1_02.default_attributed_quote.display = function(value)
   if value == 1 then
@@ -1625,7 +1724,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.default_attributed_quote.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.default_attributed_quote.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.default_attributed_quote.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.default_attributed_quote.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.default_attributed_quote, range, value, display)
@@ -1638,6 +1737,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.default_cancel_instead_of_slide = {}
 
 -- Size: Default Cancel Instead Of Slide
 iex_iexoptions_binaryorderentry_sbe_v1_02.default_cancel_instead_of_slide.size = 1
+
+-- Parse: Default Cancel Instead Of Slide
+iex_iexoptions_binaryorderentry_sbe_v1_02.default_cancel_instead_of_slide.parse = TvbRange.uint
 
 -- Display: Default Cancel Instead Of Slide
 iex_iexoptions_binaryorderentry_sbe_v1_02.default_cancel_instead_of_slide.display = function(value)
@@ -1658,7 +1760,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.default_cancel_instead_of_slide.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.default_cancel_instead_of_slide.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.default_cancel_instead_of_slide.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.default_cancel_instead_of_slide.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.default_cancel_instead_of_slide, range, value, display)
@@ -1804,6 +1906,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.delta = {}
 -- Size: Delta
 iex_iexoptions_binaryorderentry_sbe_v1_02.delta.size = 4
 
+-- Parse: Delta
+iex_iexoptions_binaryorderentry_sbe_v1_02.delta.parse = TvbRange.le_float
+
 -- Display: Delta
 iex_iexoptions_binaryorderentry_sbe_v1_02.delta.display = function(value)
   return "Delta: "..value
@@ -1813,7 +1918,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.delta.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.delta.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.delta.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.delta.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.delta, range, value, display)
@@ -1826,6 +1931,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.display_inst = {}
 
 -- Size: Display Inst
 iex_iexoptions_binaryorderentry_sbe_v1_02.display_inst.size = 1
+
+-- Parse: Display Inst
+iex_iexoptions_binaryorderentry_sbe_v1_02.display_inst.parse = TvbRange.int
 
 -- Display: Display Inst
 iex_iexoptions_binaryorderentry_sbe_v1_02.display_inst.labels = {
@@ -1840,7 +1948,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.display_inst.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.display_inst.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.display_inst.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.display_inst.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.display_inst, range, value, display)
@@ -1853,6 +1961,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.display_price = {}
 
 -- Size: Display Price
 iex_iexoptions_binaryorderentry_sbe_v1_02.display_price.size = 8
+
+-- Parse: Display Price
+iex_iexoptions_binaryorderentry_sbe_v1_02.display_price.parse = TvbRange.le_int64
 
 -- Display: Display Price
 iex_iexoptions_binaryorderentry_sbe_v1_02.display_price.display = function(raw, value)
@@ -1878,7 +1989,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.display_price.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.display_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = iex_iexoptions_binaryorderentry_sbe_v1_02.display_price.parse(range)
   local value = iex_iexoptions_binaryorderentry_sbe_v1_02.display_price.translate(raw)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.display_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -1892,6 +2003,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.effective_limit_price = {}
 
 -- Size: Effective Limit Price
 iex_iexoptions_binaryorderentry_sbe_v1_02.effective_limit_price.size = 8
+
+-- Parse: Effective Limit Price
+iex_iexoptions_binaryorderentry_sbe_v1_02.effective_limit_price.parse = TvbRange.le_int64
 
 -- Display: Effective Limit Price
 iex_iexoptions_binaryorderentry_sbe_v1_02.effective_limit_price.display = function(raw, value)
@@ -1917,7 +2031,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.effective_limit_price.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.effective_limit_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = iex_iexoptions_binaryorderentry_sbe_v1_02.effective_limit_price.parse(range)
   local value = iex_iexoptions_binaryorderentry_sbe_v1_02.effective_limit_price.translate(raw)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.effective_limit_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -1932,6 +2046,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.end_sequence = {}
 -- Size: End Sequence
 iex_iexoptions_binaryorderentry_sbe_v1_02.end_sequence.size = 4
 
+-- Parse: End Sequence
+iex_iexoptions_binaryorderentry_sbe_v1_02.end_sequence.parse = TvbRange.le_uint
+
 -- Display: End Sequence
 iex_iexoptions_binaryorderentry_sbe_v1_02.end_sequence.display = function(value)
   return "End Sequence: "..value
@@ -1941,7 +2058,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.end_sequence.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.end_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.end_sequence.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.end_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.end_sequence, range, value, display)
@@ -1955,6 +2072,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.exec_id = {}
 -- Size: Exec Id
 iex_iexoptions_binaryorderentry_sbe_v1_02.exec_id.size = 8
 
+-- Parse: Exec Id
+iex_iexoptions_binaryorderentry_sbe_v1_02.exec_id.parse = TvbRange.le_uint64
+
 -- Display: Exec Id
 iex_iexoptions_binaryorderentry_sbe_v1_02.exec_id.display = function(value)
   return "Exec Id: "..value
@@ -1964,7 +2084,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.exec_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.exec_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.exec_id.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.exec_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.exec_id, range, value, display)
@@ -1977,6 +2097,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.exec_inst = {}
 
 -- Size: Exec Inst
 iex_iexoptions_binaryorderentry_sbe_v1_02.exec_inst.size = 1
+
+-- Parse: Exec Inst
+iex_iexoptions_binaryorderentry_sbe_v1_02.exec_inst.parse = TvbRange.int
 
 -- Display: Exec Inst
 iex_iexoptions_binaryorderentry_sbe_v1_02.exec_inst.labels = {
@@ -1992,7 +2115,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.exec_inst.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.exec_inst.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.exec_inst.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.exec_inst.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.exec_inst, range, value, display)
@@ -2045,6 +2168,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.instrument_id = {}
 -- Size: Instrument Id
 iex_iexoptions_binaryorderentry_sbe_v1_02.instrument_id.size = 4
 
+-- Parse: Instrument Id
+iex_iexoptions_binaryorderentry_sbe_v1_02.instrument_id.parse = TvbRange.le_uint
+
 -- Display: Instrument Id
 iex_iexoptions_binaryorderentry_sbe_v1_02.instrument_id.display = function(value)
   return "Instrument Id: "..value
@@ -2054,7 +2180,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.instrument_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.instrument_id.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.instrument_id, range, value, display)
@@ -2067,6 +2193,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.ioc_attribution = {}
 
 -- Size: Ioc Attribution
 iex_iexoptions_binaryorderentry_sbe_v1_02.ioc_attribution.size = 1
+
+-- Parse: Ioc Attribution
+iex_iexoptions_binaryorderentry_sbe_v1_02.ioc_attribution.parse = TvbRange.int
 
 -- Display: Ioc Attribution
 iex_iexoptions_binaryorderentry_sbe_v1_02.ioc_attribution.display = function(value)
@@ -2087,7 +2216,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.ioc_attribution.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.ioc_attribution.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.ioc_attribution.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.ioc_attribution.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.ioc_attribution, range, value, display)
@@ -2100,6 +2229,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.joined = {}
 
 -- Size: Joined
 iex_iexoptions_binaryorderentry_sbe_v1_02.joined.size = 1
+
+-- Parse: Joined
+iex_iexoptions_binaryorderentry_sbe_v1_02.joined.parse = TvbRange.uint
 
 -- Display: Joined
 iex_iexoptions_binaryorderentry_sbe_v1_02.joined.labels = {
@@ -2115,7 +2247,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.joined.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.joined.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.joined.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.joined.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.joined, range, value, display)
@@ -2128,6 +2260,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.keep_alive = {}
 
 -- Size: Keep Alive
 iex_iexoptions_binaryorderentry_sbe_v1_02.keep_alive.size = 1
+
+-- Parse: Keep Alive
+iex_iexoptions_binaryorderentry_sbe_v1_02.keep_alive.parse = TvbRange.uint
 
 -- Display: Keep Alive
 iex_iexoptions_binaryorderentry_sbe_v1_02.keep_alive.labels = {
@@ -2143,7 +2278,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.keep_alive.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.keep_alive.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.keep_alive.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.keep_alive.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.keep_alive, range, value, display)
@@ -2156,6 +2291,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.last_px = {}
 
 -- Size: Last Px
 iex_iexoptions_binaryorderentry_sbe_v1_02.last_px.size = 8
+
+-- Parse: Last Px
+iex_iexoptions_binaryorderentry_sbe_v1_02.last_px.parse = TvbRange.le_int64
 
 -- Display: Last Px
 iex_iexoptions_binaryorderentry_sbe_v1_02.last_px.display = function(value)
@@ -2171,7 +2309,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.last_px.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.last_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = iex_iexoptions_binaryorderentry_sbe_v1_02.last_px.parse(range)
   local value = iex_iexoptions_binaryorderentry_sbe_v1_02.last_px.translate(raw)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.last_px.display(value, buffer, offset, packet, parent)
 
@@ -2186,6 +2324,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.last_qty = {}
 -- Size: Last Qty
 iex_iexoptions_binaryorderentry_sbe_v1_02.last_qty.size = 4
 
+-- Parse: Last Qty
+iex_iexoptions_binaryorderentry_sbe_v1_02.last_qty.parse = TvbRange.le_uint
+
 -- Display: Last Qty
 iex_iexoptions_binaryorderentry_sbe_v1_02.last_qty.display = function(value)
   return "Last Qty: "..value
@@ -2195,7 +2336,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.last_qty.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.last_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.last_qty.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.last_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.last_qty, range, value, display)
@@ -2209,6 +2350,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.leaves_qty = {}
 -- Size: Leaves Qty
 iex_iexoptions_binaryorderentry_sbe_v1_02.leaves_qty.size = 4
 
+-- Parse: Leaves Qty
+iex_iexoptions_binaryorderentry_sbe_v1_02.leaves_qty.parse = TvbRange.le_uint
+
 -- Display: Leaves Qty
 iex_iexoptions_binaryorderentry_sbe_v1_02.leaves_qty.display = function(value)
   return "Leaves Qty: "..value
@@ -2218,7 +2362,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.leaves_qty.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.leaves_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.leaves_qty.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.leaves_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.leaves_qty, range, value, display)
@@ -2310,6 +2454,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.matching_unit = {}
 -- Size: Matching Unit
 iex_iexoptions_binaryorderentry_sbe_v1_02.matching_unit.size = 2
 
+-- Parse: Matching Unit
+iex_iexoptions_binaryorderentry_sbe_v1_02.matching_unit.parse = TvbRange.le_int
+
 -- Display: Matching Unit
 iex_iexoptions_binaryorderentry_sbe_v1_02.matching_unit.display = function(value)
   return "Matching Unit: "..value
@@ -2319,7 +2466,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.matching_unit.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.matching_unit.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.matching_unit.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.matching_unit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.matching_unit, range, value, display)
@@ -2372,6 +2519,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.max_allowable_width = {}
 -- Size: Max Allowable Width
 iex_iexoptions_binaryorderentry_sbe_v1_02.max_allowable_width.size = 4
 
+-- Parse: Max Allowable Width
+iex_iexoptions_binaryorderentry_sbe_v1_02.max_allowable_width.parse = TvbRange.le_uint
+
 -- Display: Max Allowable Width
 iex_iexoptions_binaryorderentry_sbe_v1_02.max_allowable_width.display = function(value)
   -- Check if field has value
@@ -2386,7 +2536,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.max_allowable_width.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.max_allowable_width.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.max_allowable_width.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.max_allowable_width.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.max_allowable_width, range, value, display)
@@ -2399,6 +2549,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.max_duplicative = {}
 
 -- Size: Max Duplicative
 iex_iexoptions_binaryorderentry_sbe_v1_02.max_duplicative.size = 4
+
+-- Parse: Max Duplicative
+iex_iexoptions_binaryorderentry_sbe_v1_02.max_duplicative.parse = TvbRange.le_uint
 
 -- Display: Max Duplicative
 iex_iexoptions_binaryorderentry_sbe_v1_02.max_duplicative.display = function(value)
@@ -2414,7 +2567,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.max_duplicative.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.max_duplicative.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.max_duplicative.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.max_duplicative.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.max_duplicative, range, value, display)
@@ -2427,6 +2580,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.max_notional = {}
 
 -- Size: Max Notional
 iex_iexoptions_binaryorderentry_sbe_v1_02.max_notional.size = 8
+
+-- Parse: Max Notional
+iex_iexoptions_binaryorderentry_sbe_v1_02.max_notional.parse = TvbRange.le_int64
 
 -- Display: Max Notional
 iex_iexoptions_binaryorderentry_sbe_v1_02.max_notional.display = function(raw, value)
@@ -2452,7 +2608,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.max_notional.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.max_notional.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = iex_iexoptions_binaryorderentry_sbe_v1_02.max_notional.parse(range)
   local value = iex_iexoptions_binaryorderentry_sbe_v1_02.max_notional.translate(raw)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.max_notional.display(raw, value, buffer, offset, packet, parent)
 
@@ -2466,6 +2622,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.max_qty = {}
 
 -- Size: Max Qty
 iex_iexoptions_binaryorderentry_sbe_v1_02.max_qty.size = 4
+
+-- Parse: Max Qty
+iex_iexoptions_binaryorderentry_sbe_v1_02.max_qty.parse = TvbRange.le_uint
 
 -- Display: Max Qty
 iex_iexoptions_binaryorderentry_sbe_v1_02.max_qty.display = function(value)
@@ -2481,7 +2640,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.max_qty.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.max_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.max_qty.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.max_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.max_qty, range, value, display)
@@ -2573,6 +2732,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.mpid_filter = {}
 -- Size: Mpid Filter
 iex_iexoptions_binaryorderentry_sbe_v1_02.mpid_filter.size = 1
 
+-- Parse: Mpid Filter
+iex_iexoptions_binaryorderentry_sbe_v1_02.mpid_filter.parse = TvbRange.uint
+
 -- Display: Mpid Filter
 iex_iexoptions_binaryorderentry_sbe_v1_02.mpid_filter.labels = {
   [0] = "Mpid Filter: Explicit Mpid (0)",
@@ -2587,7 +2749,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.mpid_filter.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.mpid_filter.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.mpid_filter.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.mpid_filter.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.mpid_filter, range, value, display)
@@ -2600,6 +2762,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.mpid_status = {}
 
 -- Size: Mpid Status
 iex_iexoptions_binaryorderentry_sbe_v1_02.mpid_status.size = 1
+
+-- Parse: Mpid Status
+iex_iexoptions_binaryorderentry_sbe_v1_02.mpid_status.parse = TvbRange.int
 
 -- Display: Mpid Status
 iex_iexoptions_binaryorderentry_sbe_v1_02.mpid_status.labels = {
@@ -2615,7 +2780,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.mpid_status.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.mpid_status.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.mpid_status.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.mpid_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.mpid_status, range, value, display)
@@ -2628,6 +2793,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.mpv_group = {}
 
 -- Size: Mpv Group
 iex_iexoptions_binaryorderentry_sbe_v1_02.mpv_group.size = 1
+
+-- Parse: Mpv Group
+iex_iexoptions_binaryorderentry_sbe_v1_02.mpv_group.parse = TvbRange.int
 
 -- Display: Mpv Group
 iex_iexoptions_binaryorderentry_sbe_v1_02.mpv_group.labels = {
@@ -2644,7 +2812,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.mpv_group.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.mpv_group.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.mpv_group.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.mpv_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.mpv_group, range, value, display)
@@ -2658,6 +2826,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.next_seq_no = {}
 -- Size: Next Seq No
 iex_iexoptions_binaryorderentry_sbe_v1_02.next_seq_no.size = 4
 
+-- Parse: Next Seq No
+iex_iexoptions_binaryorderentry_sbe_v1_02.next_seq_no.parse = TvbRange.le_uint
+
 -- Display: Next Seq No
 iex_iexoptions_binaryorderentry_sbe_v1_02.next_seq_no.display = function(value)
   return "Next Seq No: "..value
@@ -2667,7 +2838,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.next_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.next_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.next_seq_no.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.next_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.next_seq_no, range, value, display)
@@ -2680,6 +2851,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.notification_reason = {}
 
 -- Size: Notification Reason
 iex_iexoptions_binaryorderentry_sbe_v1_02.notification_reason.size = 1
+
+-- Parse: Notification Reason
+iex_iexoptions_binaryorderentry_sbe_v1_02.notification_reason.parse = TvbRange.int
 
 -- Display: Notification Reason
 iex_iexoptions_binaryorderentry_sbe_v1_02.notification_reason.labels = {
@@ -2695,7 +2869,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.notification_reason.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.notification_reason.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.notification_reason.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.notification_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.notification_reason, range, value, display)
@@ -2709,6 +2883,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.num_in_group = {}
 -- Size: Num In Group
 iex_iexoptions_binaryorderentry_sbe_v1_02.num_in_group.size = 1
 
+-- Parse: Num In Group
+iex_iexoptions_binaryorderentry_sbe_v1_02.num_in_group.parse = TvbRange.uint
+
 -- Display: Num In Group
 iex_iexoptions_binaryorderentry_sbe_v1_02.num_in_group.display = function(value)
   return "Num In Group: "..value
@@ -2718,7 +2895,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.num_in_group.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.num_in_group.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.num_in_group.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.num_in_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.num_in_group, range, value, display)
@@ -2771,6 +2948,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.open_close = {}
 -- Size: Open Close
 iex_iexoptions_binaryorderentry_sbe_v1_02.open_close.size = 1
 
+-- Parse: Open Close
+iex_iexoptions_binaryorderentry_sbe_v1_02.open_close.parse = TvbRange.int
+
 -- Display: Open Close
 iex_iexoptions_binaryorderentry_sbe_v1_02.open_close.labels = {
   [0] = "Open Close: Open (0)",
@@ -2786,7 +2966,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.open_close.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.open_close.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.open_close.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.open_close.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.open_close, range, value, display)
@@ -2799,6 +2979,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.option_type = {}
 
 -- Size: Option Type
 iex_iexoptions_binaryorderentry_sbe_v1_02.option_type.size = 1
+
+-- Parse: Option Type
+iex_iexoptions_binaryorderentry_sbe_v1_02.option_type.parse = TvbRange.int
 
 -- Display: Option Type
 iex_iexoptions_binaryorderentry_sbe_v1_02.option_type.labels = {
@@ -2814,7 +2997,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.option_type.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.option_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.option_type.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.option_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.option_type, range, value, display)
@@ -2867,6 +3050,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.ord_type = {}
 -- Size: Ord Type
 iex_iexoptions_binaryorderentry_sbe_v1_02.ord_type.size = 1
 
+-- Parse: Ord Type
+iex_iexoptions_binaryorderentry_sbe_v1_02.ord_type.parse = TvbRange.int
+
 -- Display: Ord Type
 iex_iexoptions_binaryorderentry_sbe_v1_02.ord_type.labels = {
   [1] = "Ord Type: Market (1)",
@@ -2881,7 +3067,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.ord_type.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.ord_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.ord_type.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.ord_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.ord_type, range, value, display)
@@ -2895,6 +3081,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.order_id = {}
 -- Size: Order Id
 iex_iexoptions_binaryorderentry_sbe_v1_02.order_id.size = 8
 
+-- Parse: Order Id
+iex_iexoptions_binaryorderentry_sbe_v1_02.order_id.parse = TvbRange.le_uint64
+
 -- Display: Order Id
 iex_iexoptions_binaryorderentry_sbe_v1_02.order_id.display = function(value)
   return "Order Id: "..value
@@ -2904,7 +3093,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.order_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.order_id.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.order_id, range, value, display)
@@ -2918,6 +3107,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.order_qty = {}
 -- Size: Order Qty
 iex_iexoptions_binaryorderentry_sbe_v1_02.order_qty.size = 4
 
+-- Parse: Order Qty
+iex_iexoptions_binaryorderentry_sbe_v1_02.order_qty.parse = TvbRange.le_uint
+
 -- Display: Order Qty
 iex_iexoptions_binaryorderentry_sbe_v1_02.order_qty.display = function(value)
   return "Order Qty: "..value
@@ -2927,7 +3119,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.order_qty.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.order_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.order_qty.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.order_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.order_qty, range, value, display)
@@ -2940,6 +3132,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.order_qty_optional = {}
 
 -- Size: Order Qty Optional
 iex_iexoptions_binaryorderentry_sbe_v1_02.order_qty_optional.size = 4
+
+-- Parse: Order Qty Optional
+iex_iexoptions_binaryorderentry_sbe_v1_02.order_qty_optional.parse = TvbRange.le_uint
 
 -- Display: Order Qty Optional
 iex_iexoptions_binaryorderentry_sbe_v1_02.order_qty_optional.display = function(value)
@@ -2955,7 +3150,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.order_qty_optional.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.order_qty_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.order_qty_optional.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.order_qty_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.order_qty_optional, range, value, display)
@@ -2968,6 +3163,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.order_unsolicited_ack_subscription = {
 
 -- Size: Order Unsolicited Ack Subscription
 iex_iexoptions_binaryorderentry_sbe_v1_02.order_unsolicited_ack_subscription.size = 1
+
+-- Parse: Order Unsolicited Ack Subscription
+iex_iexoptions_binaryorderentry_sbe_v1_02.order_unsolicited_ack_subscription.parse = TvbRange.uint
 
 -- Display: Order Unsolicited Ack Subscription
 iex_iexoptions_binaryorderentry_sbe_v1_02.order_unsolicited_ack_subscription.labels = {
@@ -2983,7 +3181,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.order_unsolicited_ack_subscription.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.order_unsolicited_ack_subscription.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.order_unsolicited_ack_subscription.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.order_unsolicited_ack_subscription.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.order_unsolicited_ack_subscription, range, value, display)
@@ -2997,6 +3195,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.orig_cl_ord_id = {}
 -- Size: Orig Cl Ord Id
 iex_iexoptions_binaryorderentry_sbe_v1_02.orig_cl_ord_id.size = 8
 
+-- Parse: Orig Cl Ord Id
+iex_iexoptions_binaryorderentry_sbe_v1_02.orig_cl_ord_id.parse = TvbRange.le_uint64
+
 -- Display: Orig Cl Ord Id
 iex_iexoptions_binaryorderentry_sbe_v1_02.orig_cl_ord_id.display = function(value)
   return "Orig Cl Ord Id: "..value
@@ -3006,7 +3207,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.orig_cl_ord_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.orig_cl_ord_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.orig_cl_ord_id.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.orig_cl_ord_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.orig_cl_ord_id, range, value, display)
@@ -3019,6 +3220,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.orp_enabled = {}
 
 -- Size: Orp Enabled
 iex_iexoptions_binaryorderentry_sbe_v1_02.orp_enabled.size = 1
+
+-- Parse: Orp Enabled
+iex_iexoptions_binaryorderentry_sbe_v1_02.orp_enabled.parse = TvbRange.uint
 
 -- Display: Orp Enabled
 iex_iexoptions_binaryorderentry_sbe_v1_02.orp_enabled.labels = {
@@ -3034,7 +3238,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.orp_enabled.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.orp_enabled.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.orp_enabled.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.orp_enabled.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.orp_enabled, range, value, display)
@@ -3087,6 +3291,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.packet_length = {}
 -- Size: Packet Length
 iex_iexoptions_binaryorderentry_sbe_v1_02.packet_length.size = 2
 
+-- Parse: Packet Length
+iex_iexoptions_binaryorderentry_sbe_v1_02.packet_length.parse = TvbRange.le_uint
+
 -- Display: Packet Length
 iex_iexoptions_binaryorderentry_sbe_v1_02.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -3096,7 +3303,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.packet_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.packet_length.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.packet_length, range, value, display)
@@ -3109,6 +3316,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.percentage_limit = {}
 
 -- Size: Percentage Limit
 iex_iexoptions_binaryorderentry_sbe_v1_02.percentage_limit.size = 4
+
+-- Parse: Percentage Limit
+iex_iexoptions_binaryorderentry_sbe_v1_02.percentage_limit.parse = TvbRange.le_uint
 
 -- Display: Percentage Limit
 iex_iexoptions_binaryorderentry_sbe_v1_02.percentage_limit.display = function(value)
@@ -3124,7 +3334,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.percentage_limit.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.percentage_limit.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.percentage_limit.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.percentage_limit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.percentage_limit, range, value, display)
@@ -3137,6 +3347,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.price_price_4 = {}
 
 -- Size: Price Price 4
 iex_iexoptions_binaryorderentry_sbe_v1_02.price_price_4.size = 4
+
+-- Parse: Price Price 4
+iex_iexoptions_binaryorderentry_sbe_v1_02.price_price_4.parse = TvbRange.le_int
 
 -- Display: Price Price 4
 iex_iexoptions_binaryorderentry_sbe_v1_02.price_price_4.display = function(value)
@@ -3152,7 +3365,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.price_price_4.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.price_price_4.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = iex_iexoptions_binaryorderentry_sbe_v1_02.price_price_4.parse(range)
   local value = iex_iexoptions_binaryorderentry_sbe_v1_02.price_price_4.translate(raw)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.price_price_4.display(value, buffer, offset, packet, parent)
 
@@ -3166,6 +3379,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.price_price_4_optional = {}
 
 -- Size: Price Price 4 Optional
 iex_iexoptions_binaryorderentry_sbe_v1_02.price_price_4_optional.size = 4
+
+-- Parse: Price Price 4 Optional
+iex_iexoptions_binaryorderentry_sbe_v1_02.price_price_4_optional.parse = TvbRange.le_int
 
 -- Display: Price Price 4 Optional
 iex_iexoptions_binaryorderentry_sbe_v1_02.price_price_4_optional.display = function(raw, value)
@@ -3191,7 +3407,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.price_price_4_optional.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.price_price_4_optional.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = iex_iexoptions_binaryorderentry_sbe_v1_02.price_price_4_optional.parse(range)
   local value = iex_iexoptions_binaryorderentry_sbe_v1_02.price_price_4_optional.translate(raw)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.price_price_4_optional.display(raw, value, buffer, offset, packet, parent)
 
@@ -3205,6 +3421,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.price_price_8 = {}
 
 -- Size: Price Price 8
 iex_iexoptions_binaryorderentry_sbe_v1_02.price_price_8.size = 8
+
+-- Parse: Price Price 8
+iex_iexoptions_binaryorderentry_sbe_v1_02.price_price_8.parse = TvbRange.le_int64
 
 -- Display: Price Price 8
 iex_iexoptions_binaryorderentry_sbe_v1_02.price_price_8.display = function(value)
@@ -3220,7 +3439,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.price_price_8.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.price_price_8.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = iex_iexoptions_binaryorderentry_sbe_v1_02.price_price_8.parse(range)
   local value = iex_iexoptions_binaryorderentry_sbe_v1_02.price_price_8.translate(raw)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.price_price_8.display(value, buffer, offset, packet, parent)
 
@@ -3234,6 +3453,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.quote_relief_mult = {}
 
 -- Size: Quote Relief Mult
 iex_iexoptions_binaryorderentry_sbe_v1_02.quote_relief_mult.size = 4
+
+-- Parse: Quote Relief Mult
+iex_iexoptions_binaryorderentry_sbe_v1_02.quote_relief_mult.parse = TvbRange.le_uint
 
 -- Display: Quote Relief Mult
 iex_iexoptions_binaryorderentry_sbe_v1_02.quote_relief_mult.display = function(value)
@@ -3249,7 +3471,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.quote_relief_mult.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.quote_relief_mult.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.quote_relief_mult.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.quote_relief_mult.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.quote_relief_mult, range, value, display)
@@ -3262,6 +3484,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.quote_type = {}
 
 -- Size: Quote Type
 iex_iexoptions_binaryorderentry_sbe_v1_02.quote_type.size = 1
+
+-- Parse: Quote Type
+iex_iexoptions_binaryorderentry_sbe_v1_02.quote_type.parse = TvbRange.int
 
 -- Display: Quote Type
 iex_iexoptions_binaryorderentry_sbe_v1_02.quote_type.labels = {
@@ -3278,7 +3503,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.quote_type.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.quote_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.quote_type.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.quote_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.quote_type, range, value, display)
@@ -3291,6 +3516,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.quote_unsolicited_ack_subscription = {
 
 -- Size: Quote Unsolicited Ack Subscription
 iex_iexoptions_binaryorderentry_sbe_v1_02.quote_unsolicited_ack_subscription.size = 1
+
+-- Parse: Quote Unsolicited Ack Subscription
+iex_iexoptions_binaryorderentry_sbe_v1_02.quote_unsolicited_ack_subscription.parse = TvbRange.uint
 
 -- Display: Quote Unsolicited Ack Subscription
 iex_iexoptions_binaryorderentry_sbe_v1_02.quote_unsolicited_ack_subscription.labels = {
@@ -3306,7 +3534,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.quote_unsolicited_ack_subscription.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.quote_unsolicited_ack_subscription.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.quote_unsolicited_ack_subscription.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.quote_unsolicited_ack_subscription.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.quote_unsolicited_ack_subscription, range, value, display)
@@ -3319,6 +3547,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.reason = {}
 
 -- Size: Reason
 iex_iexoptions_binaryorderentry_sbe_v1_02.reason.size = 1
+
+-- Parse: Reason
+iex_iexoptions_binaryorderentry_sbe_v1_02.reason.parse = TvbRange.uint
 
 -- Display: Reason
 iex_iexoptions_binaryorderentry_sbe_v1_02.reason.labels = {
@@ -3350,7 +3581,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.reason.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.reason.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.reason, range, value, display)
@@ -3363,6 +3594,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.reason_code = {}
 
 -- Size: Reason Code
 iex_iexoptions_binaryorderentry_sbe_v1_02.reason_code.size = 1
+
+-- Parse: Reason Code
+iex_iexoptions_binaryorderentry_sbe_v1_02.reason_code.parse = TvbRange.uint
 
 -- Display: Reason Code
 iex_iexoptions_binaryorderentry_sbe_v1_02.reason_code.labels = {
@@ -3485,7 +3719,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.reason_code.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.reason_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.reason_code.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.reason_code, range, value, display)
@@ -3498,6 +3732,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.reject_type = {}
 
 -- Size: Reject Type
 iex_iexoptions_binaryorderentry_sbe_v1_02.reject_type.size = 1
+
+-- Parse: Reject Type
+iex_iexoptions_binaryorderentry_sbe_v1_02.reject_type.parse = TvbRange.int
 
 -- Display: Reject Type
 iex_iexoptions_binaryorderentry_sbe_v1_02.reject_type.labels = {
@@ -3520,7 +3757,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.reject_type.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.reject_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.reject_type.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.reject_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.reject_type, range, value, display)
@@ -3534,6 +3771,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.reserved = {}
 -- Size: Reserved
 iex_iexoptions_binaryorderentry_sbe_v1_02.reserved.size = 1
 
+-- Parse: Reserved
+iex_iexoptions_binaryorderentry_sbe_v1_02.reserved.parse = TvbRange.int
+
 -- Display: Reserved
 iex_iexoptions_binaryorderentry_sbe_v1_02.reserved.display = function(value)
   return "Reserved: "..value
@@ -3543,7 +3783,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.reserved.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.reserved.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.reserved.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.reserved.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.reserved, range, value, display)
@@ -3556,6 +3796,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.restatement_reason = {}
 
 -- Size: Restatement Reason
 iex_iexoptions_binaryorderentry_sbe_v1_02.restatement_reason.size = 1
+
+-- Parse: Restatement Reason
+iex_iexoptions_binaryorderentry_sbe_v1_02.restatement_reason.parse = TvbRange.int
 
 -- Display: Restatement Reason
 iex_iexoptions_binaryorderentry_sbe_v1_02.restatement_reason.labels = {
@@ -3574,7 +3817,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.restatement_reason.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.restatement_reason.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.restatement_reason.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.restatement_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.restatement_reason, range, value, display)
@@ -3587,6 +3830,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.risk_ack_type = {}
 
 -- Size: Risk Ack Type
 iex_iexoptions_binaryorderentry_sbe_v1_02.risk_ack_type.size = 1
+
+-- Parse: Risk Ack Type
+iex_iexoptions_binaryorderentry_sbe_v1_02.risk_ack_type.parse = TvbRange.int
 
 -- Display: Risk Ack Type
 iex_iexoptions_binaryorderentry_sbe_v1_02.risk_ack_type.labels = {
@@ -3602,7 +3848,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.risk_ack_type.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.risk_ack_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.risk_ack_type.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.risk_ack_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.risk_ack_type, range, value, display)
@@ -3615,6 +3861,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.risk_action = {}
 
 -- Size: Risk Action
 iex_iexoptions_binaryorderentry_sbe_v1_02.risk_action.size = 1
+
+-- Parse: Risk Action
+iex_iexoptions_binaryorderentry_sbe_v1_02.risk_action.parse = TvbRange.int
 
 -- Display: Risk Action
 iex_iexoptions_binaryorderentry_sbe_v1_02.risk_action.labels = {
@@ -3630,7 +3879,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.risk_action.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.risk_action.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.risk_action.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.risk_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.risk_action, range, value, display)
@@ -3643,6 +3892,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.risk_control = {}
 
 -- Size: Risk Control
 iex_iexoptions_binaryorderentry_sbe_v1_02.risk_control.size = 1
+
+-- Parse: Risk Control
+iex_iexoptions_binaryorderentry_sbe_v1_02.risk_control.parse = TvbRange.int
 
 -- Display: Risk Control
 iex_iexoptions_binaryorderentry_sbe_v1_02.risk_control.labels = {
@@ -3662,7 +3914,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.risk_control.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.risk_control.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.risk_control.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.risk_control.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.risk_control, range, value, display)
@@ -3675,6 +3927,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.risk_control_optional = {}
 
 -- Size: Risk Control Optional
 iex_iexoptions_binaryorderentry_sbe_v1_02.risk_control_optional.size = 1
+
+-- Parse: Risk Control Optional
+iex_iexoptions_binaryorderentry_sbe_v1_02.risk_control_optional.parse = TvbRange.int
 
 -- Display: Risk Control Optional
 iex_iexoptions_binaryorderentry_sbe_v1_02.risk_control_optional.display = function(value)
@@ -3707,7 +3962,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.risk_control_optional.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.risk_control_optional.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.risk_control_optional.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.risk_control_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.risk_control_optional, range, value, display)
@@ -3720,6 +3975,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.risk_control_status = {}
 
 -- Size: Risk Control Status
 iex_iexoptions_binaryorderentry_sbe_v1_02.risk_control_status.size = 1
+
+-- Parse: Risk Control Status
+iex_iexoptions_binaryorderentry_sbe_v1_02.risk_control_status.parse = TvbRange.int
 
 -- Display: Risk Control Status
 iex_iexoptions_binaryorderentry_sbe_v1_02.risk_control_status.labels = {
@@ -3735,7 +3993,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.risk_control_status.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.risk_control_status.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.risk_control_status.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.risk_control_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.risk_control_status, range, value, display)
@@ -3748,6 +4006,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.risk_control_status_optional = {}
 
 -- Size: Risk Control Status Optional
 iex_iexoptions_binaryorderentry_sbe_v1_02.risk_control_status_optional.size = 1
+
+-- Parse: Risk Control Status Optional
+iex_iexoptions_binaryorderentry_sbe_v1_02.risk_control_status_optional.parse = TvbRange.int
 
 -- Display: Risk Control Status Optional
 iex_iexoptions_binaryorderentry_sbe_v1_02.risk_control_status_optional.display = function(value)
@@ -3768,7 +4029,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.risk_control_status_optional.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.risk_control_status_optional.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.risk_control_status_optional.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.risk_control_status_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.risk_control_status_optional, range, value, display)
@@ -3821,6 +4082,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.schema_id = {}
 -- Size: Schema Id
 iex_iexoptions_binaryorderentry_sbe_v1_02.schema_id.size = 2
 
+-- Parse: Schema Id
+iex_iexoptions_binaryorderentry_sbe_v1_02.schema_id.parse = TvbRange.le_uint
+
 -- Display: Schema Id
 iex_iexoptions_binaryorderentry_sbe_v1_02.schema_id.labels = {
   [20000] = "Schema Id: Session (20000)",
@@ -3835,7 +4099,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.schema_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.schema_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.schema_id.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.schema_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.schema_id, range, value, display)
@@ -3849,11 +4113,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.send_time = {}
 -- Size: Send Time
 iex_iexoptions_binaryorderentry_sbe_v1_02.send_time.size = 8
 
+-- Parse: Send Time
+iex_iexoptions_binaryorderentry_sbe_v1_02.send_time.parse = TvbRange.le_uint64
+
 -- Dissect: Send Time
 iex_iexoptions_binaryorderentry_sbe_v1_02.send_time.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.send_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.send_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.send_time
@@ -3872,6 +4139,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.sequence = {}
 -- Size: Sequence
 iex_iexoptions_binaryorderentry_sbe_v1_02.sequence.size = 4
 
+-- Parse: Sequence
+iex_iexoptions_binaryorderentry_sbe_v1_02.sequence.parse = TvbRange.le_uint
+
 -- Display: Sequence
 iex_iexoptions_binaryorderentry_sbe_v1_02.sequence.display = function(value)
   return "Sequence: "..value
@@ -3881,7 +4151,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.sequence.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.sequence.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.sequence, range, value, display)
@@ -3894,6 +4164,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.side = {}
 
 -- Size: Side
 iex_iexoptions_binaryorderentry_sbe_v1_02.side.size = 1
+
+-- Parse: Side
+iex_iexoptions_binaryorderentry_sbe_v1_02.side.parse = TvbRange.int
 
 -- Display: Side
 iex_iexoptions_binaryorderentry_sbe_v1_02.side.labels = {
@@ -3909,7 +4182,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.side.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.side.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.side.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.side, range, value, display)
@@ -3923,6 +4196,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.start_sequence = {}
 -- Size: Start Sequence
 iex_iexoptions_binaryorderentry_sbe_v1_02.start_sequence.size = 4
 
+-- Parse: Start Sequence
+iex_iexoptions_binaryorderentry_sbe_v1_02.start_sequence.parse = TvbRange.le_uint
+
 -- Display: Start Sequence
 iex_iexoptions_binaryorderentry_sbe_v1_02.start_sequence.display = function(value)
   return "Start Sequence: "..value
@@ -3932,7 +4208,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.start_sequence.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.start_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.start_sequence.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.start_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.start_sequence, range, value, display)
@@ -3945,6 +4221,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.status = {}
 
 -- Size: Status
 iex_iexoptions_binaryorderentry_sbe_v1_02.status.size = 1
+
+-- Parse: Status
+iex_iexoptions_binaryorderentry_sbe_v1_02.status.parse = TvbRange.uint
 
 -- Display: Status
 iex_iexoptions_binaryorderentry_sbe_v1_02.status.labels = {
@@ -3976,7 +4255,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.status.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.status.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.status, range, value, display)
@@ -3989,6 +4268,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.strike_price = {}
 
 -- Size: Strike Price
 iex_iexoptions_binaryorderentry_sbe_v1_02.strike_price.size = 8
+
+-- Parse: Strike Price
+iex_iexoptions_binaryorderentry_sbe_v1_02.strike_price.parse = TvbRange.le_int64
 
 -- Display: Strike Price
 iex_iexoptions_binaryorderentry_sbe_v1_02.strike_price.display = function(value)
@@ -4004,7 +4286,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = iex_iexoptions_binaryorderentry_sbe_v1_02.strike_price.parse(range)
   local value = iex_iexoptions_binaryorderentry_sbe_v1_02.strike_price.translate(raw)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.strike_price.display(value, buffer, offset, packet, parent)
 
@@ -4019,6 +4301,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.subsession_id = {}
 -- Size: Subsession Id
 iex_iexoptions_binaryorderentry_sbe_v1_02.subsession_id.size = 8
 
+-- Parse: Subsession Id
+iex_iexoptions_binaryorderentry_sbe_v1_02.subsession_id.parse = TvbRange.le_uint64
+
 -- Display: Subsession Id
 iex_iexoptions_binaryorderentry_sbe_v1_02.subsession_id.display = function(value)
   return "Subsession Id: "..value
@@ -4028,7 +4313,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.subsession_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.subsession_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.subsession_id.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.subsession_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.subsession_id, range, value, display)
@@ -4041,6 +4326,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.subsession_type = {}
 
 -- Size: Subsession Type
 iex_iexoptions_binaryorderentry_sbe_v1_02.subsession_type.size = 1
+
+-- Parse: Subsession Type
+iex_iexoptions_binaryorderentry_sbe_v1_02.subsession_type.parse = TvbRange.int
 
 -- Display: Subsession Type
 iex_iexoptions_binaryorderentry_sbe_v1_02.subsession_type.labels = {
@@ -4057,7 +4345,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.subsession_type.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.subsession_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.subsession_type.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.subsession_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.subsession_type, range, value, display)
@@ -4110,6 +4398,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.template_id = {}
 -- Size: Template Id
 iex_iexoptions_binaryorderentry_sbe_v1_02.template_id.size = 2
 
+-- Parse: Template Id
+iex_iexoptions_binaryorderentry_sbe_v1_02.template_id.parse = TvbRange.le_uint
+
 -- Display: Template Id
 iex_iexoptions_binaryorderentry_sbe_v1_02.template_id.labels = {
   [1] = "Template Id: Login Request Message (1)",
@@ -4160,7 +4451,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.template_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.template_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.template_id.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.template_id, range, value, display)
@@ -4173,6 +4464,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.throttle_indicator = {}
 
 -- Size: Throttle Indicator
 iex_iexoptions_binaryorderentry_sbe_v1_02.throttle_indicator.size = 1
+
+-- Parse: Throttle Indicator
+iex_iexoptions_binaryorderentry_sbe_v1_02.throttle_indicator.parse = TvbRange.int
 
 -- Display: Throttle Indicator
 iex_iexoptions_binaryorderentry_sbe_v1_02.throttle_indicator.labels = {
@@ -4188,7 +4482,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.throttle_indicator.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.throttle_indicator.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.throttle_indicator.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.throttle_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.throttle_indicator, range, value, display)
@@ -4201,6 +4495,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.time_in_force = {}
 
 -- Size: Time In Force
 iex_iexoptions_binaryorderentry_sbe_v1_02.time_in_force.size = 1
+
+-- Parse: Time In Force
+iex_iexoptions_binaryorderentry_sbe_v1_02.time_in_force.parse = TvbRange.int
 
 -- Display: Time In Force
 iex_iexoptions_binaryorderentry_sbe_v1_02.time_in_force.labels = {
@@ -4216,7 +4513,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.time_in_force.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.time_in_force.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.time_in_force.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.time_in_force.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.time_in_force, range, value, display)
@@ -4229,6 +4526,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.time_limit = {}
 
 -- Size: Time Limit
 iex_iexoptions_binaryorderentry_sbe_v1_02.time_limit.size = 8
+
+-- Parse: Time Limit
+iex_iexoptions_binaryorderentry_sbe_v1_02.time_limit.parse = TvbRange.le_uint64
 
 -- Display: Time Limit
 iex_iexoptions_binaryorderentry_sbe_v1_02.time_limit.display = function(value)
@@ -4244,7 +4544,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.time_limit.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.time_limit.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.time_limit.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.time_limit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.time_limit, range, value, display)
@@ -4258,11 +4558,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.timestamp = {}
 -- Size: Timestamp
 iex_iexoptions_binaryorderentry_sbe_v1_02.timestamp.size = 8
 
+-- Parse: Timestamp
+iex_iexoptions_binaryorderentry_sbe_v1_02.timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Timestamp
 iex_iexoptions_binaryorderentry_sbe_v1_02.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.timestamp
@@ -4320,6 +4623,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.trade_id = {}
 -- Size: Trade Id
 iex_iexoptions_binaryorderentry_sbe_v1_02.trade_id.size = 8
 
+-- Parse: Trade Id
+iex_iexoptions_binaryorderentry_sbe_v1_02.trade_id.parse = TvbRange.le_uint64
+
 -- Display: Trade Id
 iex_iexoptions_binaryorderentry_sbe_v1_02.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -4329,7 +4635,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.trade_id.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.trade_id, range, value, display)
@@ -4342,6 +4648,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.trade_liquidity_indicator = {}
 
 -- Size: Trade Liquidity Indicator
 iex_iexoptions_binaryorderentry_sbe_v1_02.trade_liquidity_indicator.size = 1
+
+-- Parse: Trade Liquidity Indicator
+iex_iexoptions_binaryorderentry_sbe_v1_02.trade_liquidity_indicator.parse = TvbRange.int
 
 -- Display: Trade Liquidity Indicator
 iex_iexoptions_binaryorderentry_sbe_v1_02.trade_liquidity_indicator.labels = {
@@ -4363,7 +4672,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.trade_liquidity_indicator.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.trade_liquidity_indicator.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.trade_liquidity_indicator.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.trade_liquidity_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.trade_liquidity_indicator, range, value, display)
@@ -4377,6 +4686,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.trade_ref_id = {}
 -- Size: Trade Ref Id
 iex_iexoptions_binaryorderentry_sbe_v1_02.trade_ref_id.size = 8
 
+-- Parse: Trade Ref Id
+iex_iexoptions_binaryorderentry_sbe_v1_02.trade_ref_id.parse = TvbRange.le_uint64
+
 -- Display: Trade Ref Id
 iex_iexoptions_binaryorderentry_sbe_v1_02.trade_ref_id.display = function(value)
   return "Trade Ref Id: "..value
@@ -4386,7 +4698,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.trade_ref_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.trade_ref_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.trade_ref_id.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.trade_ref_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.trade_ref_id, range, value, display)
@@ -4400,6 +4712,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.trading_ring = {}
 -- Size: Trading Ring
 iex_iexoptions_binaryorderentry_sbe_v1_02.trading_ring.size = 1
 
+-- Parse: Trading Ring
+iex_iexoptions_binaryorderentry_sbe_v1_02.trading_ring.parse = TvbRange.int
+
 -- Display: Trading Ring
 iex_iexoptions_binaryorderentry_sbe_v1_02.trading_ring.display = function(value)
   return "Trading Ring: "..value
@@ -4409,7 +4724,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.trading_ring.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.trading_ring.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.trading_ring.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.trading_ring.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.trading_ring, range, value, display)
@@ -4423,11 +4738,14 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.transact_time = {}
 -- Size: Transact Time
 iex_iexoptions_binaryorderentry_sbe_v1_02.transact_time.size = 8
 
+-- Parse: Transact Time
+iex_iexoptions_binaryorderentry_sbe_v1_02.transact_time.parse = TvbRange.le_uint64
+
 -- Dissect: Transact Time
 iex_iexoptions_binaryorderentry_sbe_v1_02.transact_time.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.transact_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.transact_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.transact_time
@@ -4446,6 +4764,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.underlying_id = {}
 -- Size: Underlying Id
 iex_iexoptions_binaryorderentry_sbe_v1_02.underlying_id.size = 4
 
+-- Parse: Underlying Id
+iex_iexoptions_binaryorderentry_sbe_v1_02.underlying_id.parse = TvbRange.le_uint
+
 -- Display: Underlying Id
 iex_iexoptions_binaryorderentry_sbe_v1_02.underlying_id.display = function(value)
   return "Underlying Id: "..value
@@ -4455,7 +4776,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.underlying_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.underlying_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.underlying_id.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.underlying_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.underlying_id, range, value, display)
@@ -4468,6 +4789,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.underlying_id_optional = {}
 
 -- Size: Underlying Id Optional
 iex_iexoptions_binaryorderentry_sbe_v1_02.underlying_id_optional.size = 4
+
+-- Parse: Underlying Id Optional
+iex_iexoptions_binaryorderentry_sbe_v1_02.underlying_id_optional.parse = TvbRange.le_uint
 
 -- Display: Underlying Id Optional
 iex_iexoptions_binaryorderentry_sbe_v1_02.underlying_id_optional.display = function(value)
@@ -4483,7 +4807,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.underlying_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.underlying_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.underlying_id_optional.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.underlying_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.underlying_id_optional, range, value, display)
@@ -4536,6 +4860,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.user_session_status = {}
 -- Size: User Session Status
 iex_iexoptions_binaryorderentry_sbe_v1_02.user_session_status.size = 1
 
+-- Parse: User Session Status
+iex_iexoptions_binaryorderentry_sbe_v1_02.user_session_status.parse = TvbRange.int
+
 -- Display: User Session Status
 iex_iexoptions_binaryorderentry_sbe_v1_02.user_session_status.labels = {
   [1] = "User Session Status: Active (1)",
@@ -4550,7 +4877,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.user_session_status.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.user_session_status.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.user_session_status.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.user_session_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.user_session_status, range, value, display)
@@ -4563,6 +4890,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.user_session_type = {}
 
 -- Size: User Session Type
 iex_iexoptions_binaryorderentry_sbe_v1_02.user_session_type.size = 1
+
+-- Parse: User Session Type
+iex_iexoptions_binaryorderentry_sbe_v1_02.user_session_type.parse = TvbRange.int
 
 -- Display: User Session Type
 iex_iexoptions_binaryorderentry_sbe_v1_02.user_session_type.labels = {
@@ -4579,7 +4909,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.user_session_type.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.user_session_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.user_session_type.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.user_session_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.user_session_type, range, value, display)
@@ -4592,6 +4922,9 @@ iex_iexoptions_binaryorderentry_sbe_v1_02.version = {}
 
 -- Size: Version
 iex_iexoptions_binaryorderentry_sbe_v1_02.version.size = 2
+
+-- Parse: Version
+iex_iexoptions_binaryorderentry_sbe_v1_02.version.parse = TvbRange.le_uint
 
 -- Display: Version
 iex_iexoptions_binaryorderentry_sbe_v1_02.version.display = function(value)
@@ -4606,7 +4939,7 @@ end
 iex_iexoptions_binaryorderentry_sbe_v1_02.version.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_binaryorderentry_sbe_v1_02.version.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_binaryorderentry_sbe_v1_02.version.parse(range)
   local display = iex_iexoptions_binaryorderentry_sbe_v1_02.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_binaryorderentry_sbe_v1_02.fields.version, range, value, display)

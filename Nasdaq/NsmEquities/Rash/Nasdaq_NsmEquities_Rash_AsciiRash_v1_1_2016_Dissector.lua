@@ -108,10 +108,10 @@ omi_nasdaq_nsmequities_rash_asciirash_v1_1_2016.fields.sequenced_data_packet_seq
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nasdaq_nsmequities_rash_asciirash_v1_1_2016.experts.not_a_number = ProtoExpert.new("omi.nasdaq.nsmequities.rash.asciirash.v1.1.2016.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_nasdaq_nsmequities_rash_asciirash_v1_1_2016.experts.undecoded = ProtoExpert.new("omi.nasdaq.nsmequities.rash.asciirash.v1.1.2016.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nasdaq_nsmequities_rash_asciirash_v1_1_2016.experts.trailing_bytes = ProtoExpert.new("omi.nasdaq.nsmequities.rash.asciirash.v1.1.2016.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_nasdaq_nsmequities_rash_asciirash_v1_1_2016.experts.packet_length_too_small = ProtoExpert.new("omi.nasdaq.nsmequities.rash.asciirash.v1.1.2016.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_nsmequities_rash_asciirash_v1_1_2016.experts.not_a_number = ProtoExpert.new("nasdaq.nsmequities.rash.asciirash.v1.1.2016.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nasdaq_nsmequities_rash_asciirash_v1_1_2016.experts.undecoded = ProtoExpert.new("nasdaq.nsmequities.rash.asciirash.v1.1.2016.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_nsmequities_rash_asciirash_v1_1_2016.experts.trailing_bytes = ProtoExpert.new("nasdaq.nsmequities.rash.asciirash.v1.1.2016.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nasdaq_nsmequities_rash_asciirash_v1_1_2016.experts.packet_length_too_small = ProtoExpert.new("nasdaq.nsmequities.rash.asciirash.v1.1.2016.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Nasdaq NsmEquities Rash AsciiRash 1.1.2016 Formatting
@@ -399,6 +399,9 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.broken_trade_reason = {}
 -- Size: Broken Trade Reason
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.broken_trade_reason.size = 1
 
+-- Parse: Broken Trade Reason
+nasdaq_nsmequities_rash_asciirash_v1_1_2016.broken_trade_reason.parse = TvbRange.string
+
 -- Display: Broken Trade Reason
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.broken_trade_reason.labels = {
   ["E"] = "Broken Trade Reason: Erroneous (E)",
@@ -415,7 +418,7 @@ end
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.broken_trade_reason.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_rash_asciirash_v1_1_2016.broken_trade_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_rash_asciirash_v1_1_2016.broken_trade_reason.parse(range)
   local display = nasdaq_nsmequities_rash_asciirash_v1_1_2016.broken_trade_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_rash_asciirash_v1_1_2016.fields.broken_trade_reason, range, value, display)
@@ -428,6 +431,9 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.cancel_reason = {}
 
 -- Size: Cancel Reason
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.cancel_reason.size = 1
+
+-- Parse: Cancel Reason
+nasdaq_nsmequities_rash_asciirash_v1_1_2016.cancel_reason.parse = TvbRange.string
 
 -- Display: Cancel Reason
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.cancel_reason.labels = {
@@ -450,7 +456,7 @@ end
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.cancel_reason.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_rash_asciirash_v1_1_2016.cancel_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_rash_asciirash_v1_1_2016.cancel_reason.parse(range)
   local display = nasdaq_nsmequities_rash_asciirash_v1_1_2016.cancel_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_rash_asciirash_v1_1_2016.fields.cancel_reason, range, value, display)
@@ -464,6 +470,9 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.capacity_rule_80_a_indicator = {}
 -- Size: Capacity Rule 80 A Indicator
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.capacity_rule_80_a_indicator.size = 1
 
+-- Parse: Capacity Rule 80 A Indicator
+nasdaq_nsmequities_rash_asciirash_v1_1_2016.capacity_rule_80_a_indicator.parse = TvbRange.string
+
 -- Display: Capacity Rule 80 A Indicator
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.capacity_rule_80_a_indicator.display = function(value)
   return "Capacity Rule 80 A Indicator: "..value
@@ -473,7 +482,7 @@ end
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.capacity_rule_80_a_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_rash_asciirash_v1_1_2016.capacity_rule_80_a_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_rash_asciirash_v1_1_2016.capacity_rule_80_a_indicator.parse(range)
   local display = nasdaq_nsmequities_rash_asciirash_v1_1_2016.capacity_rule_80_a_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_rash_asciirash_v1_1_2016.fields.capacity_rule_80_a_indicator, range, value, display)
@@ -486,6 +495,9 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.client_packet_type = {}
 
 -- Size: Client Packet Type
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.client_packet_type.size = 1
+
+-- Parse: Client Packet Type
+nasdaq_nsmequities_rash_asciirash_v1_1_2016.client_packet_type.parse = TvbRange.string
 
 -- Display: Client Packet Type
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.client_packet_type.labels = {
@@ -504,7 +516,7 @@ end
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.client_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_rash_asciirash_v1_1_2016.client_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_rash_asciirash_v1_1_2016.client_packet_type.parse(range)
   local display = nasdaq_nsmequities_rash_asciirash_v1_1_2016.client_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_rash_asciirash_v1_1_2016.fields.client_packet_type, range, value, display)
@@ -517,6 +529,9 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.cross_type = {}
 
 -- Size: Cross Type
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.cross_type.size = 1
+
+-- Parse: Cross Type
+nasdaq_nsmequities_rash_asciirash_v1_1_2016.cross_type.parse = TvbRange.string
 
 -- Display: Cross Type
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.cross_type.labels = {
@@ -535,7 +550,7 @@ end
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.cross_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_rash_asciirash_v1_1_2016.cross_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_rash_asciirash_v1_1_2016.cross_type.parse(range)
   local display = nasdaq_nsmequities_rash_asciirash_v1_1_2016.cross_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_rash_asciirash_v1_1_2016.fields.cross_type, range, value, display)
@@ -572,6 +587,9 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.customer_type = {}
 -- Size: Customer Type
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.customer_type.size = 1
 
+-- Parse: Customer Type
+nasdaq_nsmequities_rash_asciirash_v1_1_2016.customer_type.parse = TvbRange.string
+
 -- Display: Customer Type
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.customer_type.labels = {
   ["R"] = "Customer Type: Retail Designated Order (R)",
@@ -586,7 +604,7 @@ end
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.customer_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_rash_asciirash_v1_1_2016.customer_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_rash_asciirash_v1_1_2016.customer_type.parse(range)
   local display = nasdaq_nsmequities_rash_asciirash_v1_1_2016.customer_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_rash_asciirash_v1_1_2016.fields.customer_type, range, value, display)
@@ -664,6 +682,9 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.discretion_peg_difference_sign = {}
 -- Size: Discretion Peg Difference Sign
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.discretion_peg_difference_sign.size = 1
 
+-- Parse: Discretion Peg Difference Sign
+nasdaq_nsmequities_rash_asciirash_v1_1_2016.discretion_peg_difference_sign.parse = TvbRange.string
+
 -- Display: Discretion Peg Difference Sign
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.discretion_peg_difference_sign.labels = {
   ["+"] = "Discretion Peg Difference Sign: Plus (+)",
@@ -678,7 +699,7 @@ end
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.discretion_peg_difference_sign.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_rash_asciirash_v1_1_2016.discretion_peg_difference_sign.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_rash_asciirash_v1_1_2016.discretion_peg_difference_sign.parse(range)
   local display = nasdaq_nsmequities_rash_asciirash_v1_1_2016.discretion_peg_difference_sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_rash_asciirash_v1_1_2016.fields.discretion_peg_difference_sign, range, value, display)
@@ -691,6 +712,9 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.discretion_peg_type = {}
 
 -- Size: Discretion Peg Type
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.discretion_peg_type.size = 1
+
+-- Parse: Discretion Peg Type
+nasdaq_nsmequities_rash_asciirash_v1_1_2016.discretion_peg_type.parse = TvbRange.string
 
 -- Display: Discretion Peg Type
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.discretion_peg_type.labels = {
@@ -709,7 +733,7 @@ end
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.discretion_peg_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_rash_asciirash_v1_1_2016.discretion_peg_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_rash_asciirash_v1_1_2016.discretion_peg_type.parse(range)
   local display = nasdaq_nsmequities_rash_asciirash_v1_1_2016.discretion_peg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_rash_asciirash_v1_1_2016.fields.discretion_peg_type, range, value, display)
@@ -768,6 +792,9 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.display = {}
 -- Size: Display
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.display.size = 1
 
+-- Parse: Display
+nasdaq_nsmequities_rash_asciirash_v1_1_2016.display.parse = TvbRange.string
+
 -- Display: Display
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.display.labels = {
   ["Y"] = "Display: Anonymous Price To Comply (Y)",
@@ -791,7 +818,7 @@ end
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.display.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_rash_asciirash_v1_1_2016.display.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_rash_asciirash_v1_1_2016.display.parse(range)
   local display = nasdaq_nsmequities_rash_asciirash_v1_1_2016.display.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_rash_asciirash_v1_1_2016.fields.display, range, value, display)
@@ -804,6 +831,9 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.event_code = {}
 
 -- Size: Event Code
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.event_code.size = 1
+
+-- Parse: Event Code
+nasdaq_nsmequities_rash_asciirash_v1_1_2016.event_code.parse = TvbRange.string
 
 -- Display: Event Code
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.event_code.labels = {
@@ -819,7 +849,7 @@ end
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.event_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_rash_asciirash_v1_1_2016.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_rash_asciirash_v1_1_2016.event_code.parse(range)
   local display = nasdaq_nsmequities_rash_asciirash_v1_1_2016.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_rash_asciirash_v1_1_2016.fields.event_code, range, value, display)
@@ -856,6 +886,9 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.inter_market_sweep_eligibility = {}
 -- Size: Inter Market Sweep Eligibility
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.inter_market_sweep_eligibility.size = 1
 
+-- Parse: Inter Market Sweep Eligibility
+nasdaq_nsmequities_rash_asciirash_v1_1_2016.inter_market_sweep_eligibility.parse = TvbRange.string
+
 -- Display: Inter Market Sweep Eligibility
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.inter_market_sweep_eligibility.labels = {
   ["Y"] = "Inter Market Sweep Eligibility: Eligible (Y)",
@@ -870,7 +903,7 @@ end
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.inter_market_sweep_eligibility.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_rash_asciirash_v1_1_2016.inter_market_sweep_eligibility.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_rash_asciirash_v1_1_2016.inter_market_sweep_eligibility.parse(range)
   local display = nasdaq_nsmequities_rash_asciirash_v1_1_2016.inter_market_sweep_eligibility.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_rash_asciirash_v1_1_2016.fields.inter_market_sweep_eligibility, range, value, display)
@@ -883,6 +916,9 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.liquidity = {}
 
 -- Size: Liquidity
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.liquidity.size = 1
+
+-- Parse: Liquidity
+nasdaq_nsmequities_rash_asciirash_v1_1_2016.liquidity.parse = TvbRange.string
 
 -- Display: Liquidity
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.liquidity.labels = {
@@ -933,7 +969,7 @@ end
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.liquidity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_rash_asciirash_v1_1_2016.liquidity.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_rash_asciirash_v1_1_2016.liquidity.parse(range)
   local display = nasdaq_nsmequities_rash_asciirash_v1_1_2016.liquidity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_rash_asciirash_v1_1_2016.fields.liquidity, range, value, display)
@@ -1145,6 +1181,9 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.packet_length = {}
 -- Size: Packet Length
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.packet_length.size = 2
 
+-- Parse: Packet Length
+nasdaq_nsmequities_rash_asciirash_v1_1_2016.packet_length.parse = TvbRange.uint
+
 -- Display: Packet Length
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -1154,7 +1193,7 @@ end
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_rash_asciirash_v1_1_2016.packet_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nsmequities_rash_asciirash_v1_1_2016.packet_length.parse(range)
   local display = nasdaq_nsmequities_rash_asciirash_v1_1_2016.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_rash_asciirash_v1_1_2016.fields.packet_length, range, value, display)
@@ -1236,6 +1275,9 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.peg_difference_sign = {}
 -- Size: Peg Difference Sign
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.peg_difference_sign.size = 1
 
+-- Parse: Peg Difference Sign
+nasdaq_nsmequities_rash_asciirash_v1_1_2016.peg_difference_sign.parse = TvbRange.string
+
 -- Display: Peg Difference Sign
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.peg_difference_sign.labels = {
   ["+"] = "Peg Difference Sign: Plus (+)",
@@ -1250,7 +1292,7 @@ end
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.peg_difference_sign.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_rash_asciirash_v1_1_2016.peg_difference_sign.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_rash_asciirash_v1_1_2016.peg_difference_sign.parse(range)
   local display = nasdaq_nsmequities_rash_asciirash_v1_1_2016.peg_difference_sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_rash_asciirash_v1_1_2016.fields.peg_difference_sign, range, value, display)
@@ -1263,6 +1305,9 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.peg_type = {}
 
 -- Size: Peg Type
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.peg_type.size = 1
+
+-- Parse: Peg Type
+nasdaq_nsmequities_rash_asciirash_v1_1_2016.peg_type.parse = TvbRange.string
 
 -- Display: Peg Type
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.peg_type.labels = {
@@ -1282,7 +1327,7 @@ end
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.peg_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_rash_asciirash_v1_1_2016.peg_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_rash_asciirash_v1_1_2016.peg_type.parse(range)
   local display = nasdaq_nsmequities_rash_asciirash_v1_1_2016.peg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_rash_asciirash_v1_1_2016.fields.peg_type, range, value, display)
@@ -1424,6 +1469,9 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.reference_price_type = {}
 -- Size: Reference Price Type
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.reference_price_type.size = 1
 
+-- Parse: Reference Price Type
+nasdaq_nsmequities_rash_asciirash_v1_1_2016.reference_price_type.parse = TvbRange.string
+
 -- Display: Reference Price Type
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.reference_price_type.labels = {
   ["I"] = "Reference Price Type: Intraday Indicative Value (I)",
@@ -1437,7 +1485,7 @@ end
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.reference_price_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_rash_asciirash_v1_1_2016.reference_price_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_rash_asciirash_v1_1_2016.reference_price_type.parse(range)
   local display = nasdaq_nsmequities_rash_asciirash_v1_1_2016.reference_price_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_rash_asciirash_v1_1_2016.fields.reference_price_type, range, value, display)
@@ -1450,6 +1498,9 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.reject_reason = {}
 
 -- Size: Reject Reason
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.reject_reason.size = 1
+
+-- Parse: Reject Reason
+nasdaq_nsmequities_rash_asciirash_v1_1_2016.reject_reason.parse = TvbRange.string
 
 -- Display: Reject Reason
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.reject_reason.labels = {
@@ -1511,7 +1562,7 @@ end
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.reject_reason.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_rash_asciirash_v1_1_2016.reject_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_rash_asciirash_v1_1_2016.reject_reason.parse(range)
   local display = nasdaq_nsmequities_rash_asciirash_v1_1_2016.reject_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_rash_asciirash_v1_1_2016.fields.reject_reason, range, value, display)
@@ -1524,6 +1575,9 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.reject_reason_code = {}
 
 -- Size: Reject Reason Code
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.reject_reason_code.size = 1
+
+-- Parse: Reject Reason Code
+nasdaq_nsmequities_rash_asciirash_v1_1_2016.reject_reason_code.parse = TvbRange.string
 
 -- Display: Reject Reason Code
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.reject_reason_code.labels = {
@@ -1539,7 +1593,7 @@ end
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.reject_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_rash_asciirash_v1_1_2016.reject_reason_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_rash_asciirash_v1_1_2016.reject_reason_code.parse(range)
   local display = nasdaq_nsmequities_rash_asciirash_v1_1_2016.reject_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_rash_asciirash_v1_1_2016.fields.reject_reason_code, range, value, display)
@@ -1684,6 +1738,9 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.sequenced_message_type = {}
 -- Size: Sequenced Message Type
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.sequenced_message_type.size = 1
 
+-- Parse: Sequenced Message Type
+nasdaq_nsmequities_rash_asciirash_v1_1_2016.sequenced_message_type.parse = TvbRange.string
+
 -- Display: Sequenced Message Type
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.sequenced_message_type.labels = {
   ["S"] = "Sequenced Message Type: System Event Message (S)",
@@ -1705,7 +1762,7 @@ end
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_rash_asciirash_v1_1_2016.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_rash_asciirash_v1_1_2016.sequenced_message_type.parse(range)
   local display = nasdaq_nsmequities_rash_asciirash_v1_1_2016.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_rash_asciirash_v1_1_2016.fields.sequenced_message_type, range, value, display)
@@ -1718,6 +1775,9 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.server_packet_type = {}
 
 -- Size: Server Packet Type
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.server_packet_type.size = 1
+
+-- Parse: Server Packet Type
+nasdaq_nsmequities_rash_asciirash_v1_1_2016.server_packet_type.parse = TvbRange.string
 
 -- Display: Server Packet Type
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.server_packet_type.labels = {
@@ -1737,7 +1797,7 @@ end
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.server_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_rash_asciirash_v1_1_2016.server_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_rash_asciirash_v1_1_2016.server_packet_type.parse(range)
   local display = nasdaq_nsmequities_rash_asciirash_v1_1_2016.server_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_rash_asciirash_v1_1_2016.fields.server_packet_type, range, value, display)
@@ -1827,6 +1887,9 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.side = {}
 -- Size: Side
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.side.size = 1
 
+-- Parse: Side
+nasdaq_nsmequities_rash_asciirash_v1_1_2016.side.parse = TvbRange.string
+
 -- Display: Side
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.side.labels = {
   ["B"] = "Side: Buy (B)",
@@ -1843,7 +1906,7 @@ end
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.side.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_rash_asciirash_v1_1_2016.side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_rash_asciirash_v1_1_2016.side.parse(range)
   local display = nasdaq_nsmequities_rash_asciirash_v1_1_2016.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_rash_asciirash_v1_1_2016.fields.side, range, value, display)
@@ -1994,6 +2057,9 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.trade_correction_reason = {}
 -- Size: Trade Correction Reason
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.trade_correction_reason.size = 1
 
+-- Parse: Trade Correction Reason
+nasdaq_nsmequities_rash_asciirash_v1_1_2016.trade_correction_reason.parse = TvbRange.string
+
 -- Display: Trade Correction Reason
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.trade_correction_reason.labels = {
   ["N"] = "Trade Correction Reason: Adjusted To Nav (N)",
@@ -2007,7 +2073,7 @@ end
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.trade_correction_reason.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_rash_asciirash_v1_1_2016.trade_correction_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_rash_asciirash_v1_1_2016.trade_correction_reason.parse(range)
   local display = nasdaq_nsmequities_rash_asciirash_v1_1_2016.trade_correction_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_rash_asciirash_v1_1_2016.fields.trade_correction_reason, range, value, display)
@@ -2020,6 +2086,9 @@ nasdaq_nsmequities_rash_asciirash_v1_1_2016.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.unsequenced_message_type.size = 1
+
+-- Parse: Unsequenced Message Type
+nasdaq_nsmequities_rash_asciirash_v1_1_2016.unsequenced_message_type.parse = TvbRange.string
 
 -- Display: Unsequenced Message Type
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.unsequenced_message_type.labels = {
@@ -2036,7 +2105,7 @@ end
 nasdaq_nsmequities_rash_asciirash_v1_1_2016.unsequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_rash_asciirash_v1_1_2016.unsequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_rash_asciirash_v1_1_2016.unsequenced_message_type.parse(range)
   local display = nasdaq_nsmequities_rash_asciirash_v1_1_2016.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_rash_asciirash_v1_1_2016.fields.unsequenced_message_type, range, value, display)

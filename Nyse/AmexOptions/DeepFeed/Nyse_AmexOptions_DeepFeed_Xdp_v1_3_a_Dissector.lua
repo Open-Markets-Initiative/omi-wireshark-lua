@@ -96,10 +96,10 @@ omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.timestamp = ProtoField.new("Time
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.experts.undecoded = ProtoExpert.new("omi.nyse.amexoptions.deepfeed.xdp.v1.3.a.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.experts.trailing_bytes = ProtoExpert.new("omi.nyse.amexoptions.deepfeed.xdp.v1.3.a.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.experts.message_size_too_small = ProtoExpert.new("omi.nyse.amexoptions.deepfeed.xdp.v1.3.a.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.experts.uncounted = ProtoExpert.new("omi.nyse.amexoptions.deepfeed.xdp.v1.3.a.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.experts.undecoded = ProtoExpert.new("nyse.amexoptions.deepfeed.xdp.v1.3.a.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.experts.trailing_bytes = ProtoExpert.new("nyse.amexoptions.deepfeed.xdp.v1.3.a.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.experts.message_size_too_small = ProtoExpert.new("nyse.amexoptions.deepfeed.xdp.v1.3.a.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.experts.uncounted = ProtoExpert.new("nyse.amexoptions.deepfeed.xdp.v1.3.a.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nyse AmexOptions DeepFeed Xdp 1.3.a Formatting
@@ -216,6 +216,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.channel_id = {}
 -- Size: Channel Id
 nyse_amexoptions_deepfeed_xdp_v1_3_a.channel_id.size = 1
 
+-- Parse: Channel Id
+nyse_amexoptions_deepfeed_xdp_v1_3_a.channel_id.parse = TvbRange.uint
+
 -- Display: Channel Id
 nyse_amexoptions_deepfeed_xdp_v1_3_a.channel_id.display = function(value)
   return "Channel Id: "..value
@@ -225,7 +228,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.channel_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.channel_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.channel_id.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.channel_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.channel_id, range, value, display)
@@ -239,6 +242,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.contract_multiplier = {}
 -- Size: Contract Multiplier
 nyse_amexoptions_deepfeed_xdp_v1_3_a.contract_multiplier.size = 2
 
+-- Parse: Contract Multiplier
+nyse_amexoptions_deepfeed_xdp_v1_3_a.contract_multiplier.parse = TvbRange.le_uint
+
 -- Display: Contract Multiplier
 nyse_amexoptions_deepfeed_xdp_v1_3_a.contract_multiplier.display = function(value)
   return "Contract Multiplier: "..value
@@ -248,7 +254,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.contract_multiplier.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.contract_multiplier.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.contract_multiplier.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.contract_multiplier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.contract_multiplier, range, value, display)
@@ -261,6 +267,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.delivery_flag = {}
 
 -- Size: Delivery Flag
 nyse_amexoptions_deepfeed_xdp_v1_3_a.delivery_flag.size = 1
+
+-- Parse: Delivery Flag
+nyse_amexoptions_deepfeed_xdp_v1_3_a.delivery_flag.parse = TvbRange.uint
 
 -- Display: Delivery Flag
 nyse_amexoptions_deepfeed_xdp_v1_3_a.delivery_flag.labels = {
@@ -280,7 +289,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.delivery_flag.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.delivery_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.delivery_flag.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.delivery_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.delivery_flag, range, value, display)
@@ -349,6 +358,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.first_level_customer_volume = {}
 -- Size: First Level Customer Volume
 nyse_amexoptions_deepfeed_xdp_v1_3_a.first_level_customer_volume.size = 2
 
+-- Parse: First Level Customer Volume
+nyse_amexoptions_deepfeed_xdp_v1_3_a.first_level_customer_volume.parse = TvbRange.le_uint
+
 -- Display: First Level Customer Volume
 nyse_amexoptions_deepfeed_xdp_v1_3_a.first_level_customer_volume.display = function(value)
   return "First Level Customer Volume: "..value
@@ -358,7 +370,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.first_level_customer_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.first_level_customer_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.first_level_customer_volume.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.first_level_customer_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.first_level_customer_volume, range, value, display)
@@ -372,6 +384,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.first_level_price = {}
 -- Size: First Level Price
 nyse_amexoptions_deepfeed_xdp_v1_3_a.first_level_price.size = 4
 
+-- Parse: First Level Price
+nyse_amexoptions_deepfeed_xdp_v1_3_a.first_level_price.parse = TvbRange.le_int
+
 -- Display: First Level Price
 nyse_amexoptions_deepfeed_xdp_v1_3_a.first_level_price.display = function(value)
   return "First Level Price: "..value
@@ -381,7 +396,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.first_level_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.first_level_price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.first_level_price.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.first_level_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.first_level_price, range, value, display)
@@ -395,6 +410,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.first_level_volume = {}
 -- Size: First Level Volume
 nyse_amexoptions_deepfeed_xdp_v1_3_a.first_level_volume.size = 2
 
+-- Parse: First Level Volume
+nyse_amexoptions_deepfeed_xdp_v1_3_a.first_level_volume.parse = TvbRange.le_uint
+
 -- Display: First Level Volume
 nyse_amexoptions_deepfeed_xdp_v1_3_a.first_level_volume.display = function(value)
   return "First Level Volume: "..value
@@ -404,7 +422,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.first_level_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.first_level_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.first_level_volume.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.first_level_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.first_level_volume, range, value, display)
@@ -418,6 +436,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.first_volume = {}
 -- Size: First Volume
 nyse_amexoptions_deepfeed_xdp_v1_3_a.first_volume.size = 2
 
+-- Parse: First Volume
+nyse_amexoptions_deepfeed_xdp_v1_3_a.first_volume.parse = TvbRange.le_uint
+
 -- Display: First Volume
 nyse_amexoptions_deepfeed_xdp_v1_3_a.first_volume.display = function(value)
   return "First Volume: "..value
@@ -427,7 +448,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.first_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.first_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.first_volume.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.first_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.first_volume, range, value, display)
@@ -441,6 +462,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.group_id = {}
 -- Size: Group Id
 nyse_amexoptions_deepfeed_xdp_v1_3_a.group_id.size = 4
 
+-- Parse: Group Id
+nyse_amexoptions_deepfeed_xdp_v1_3_a.group_id.parse = TvbRange.le_uint
+
 -- Display: Group Id
 nyse_amexoptions_deepfeed_xdp_v1_3_a.group_id.display = function(value)
   return "Group Id: "..value
@@ -450,7 +474,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.group_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.group_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.group_id.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.group_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.group_id, range, value, display)
@@ -500,6 +524,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.market_id = {}
 -- Size: Market Id
 nyse_amexoptions_deepfeed_xdp_v1_3_a.market_id.size = 2
 
+-- Parse: Market Id
+nyse_amexoptions_deepfeed_xdp_v1_3_a.market_id.parse = TvbRange.le_uint
+
 -- Display: Market Id
 nyse_amexoptions_deepfeed_xdp_v1_3_a.market_id.labels = {
   [1] = "Market Id: Nyse Cash (1)",
@@ -521,7 +548,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.market_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.market_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.market_id.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.market_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.market_id, range, value, display)
@@ -574,6 +601,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.message_count = {}
 -- Size: Message Count
 nyse_amexoptions_deepfeed_xdp_v1_3_a.message_count.size = 1
 
+-- Parse: Message Count
+nyse_amexoptions_deepfeed_xdp_v1_3_a.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 nyse_amexoptions_deepfeed_xdp_v1_3_a.message_count.display = function(value)
   return "Message Count: "..value
@@ -583,7 +613,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.message_count.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.message_count.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.message_count, range, value, display)
@@ -597,6 +627,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.message_size = {}
 -- Size: Message Size
 nyse_amexoptions_deepfeed_xdp_v1_3_a.message_size.size = 2
 
+-- Parse: Message Size
+nyse_amexoptions_deepfeed_xdp_v1_3_a.message_size.parse = TvbRange.le_uint
+
 -- Display: Message Size
 nyse_amexoptions_deepfeed_xdp_v1_3_a.message_size.display = function(value)
   return "Message Size: "..value
@@ -606,7 +639,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.message_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.message_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.message_size.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.message_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.message_size, range, value, display)
@@ -619,6 +652,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.message_type = {}
 
 -- Size: Message Type
 nyse_amexoptions_deepfeed_xdp_v1_3_a.message_type.size = 2
+
+-- Parse: Message Type
+nyse_amexoptions_deepfeed_xdp_v1_3_a.message_type.parse = TvbRange.le_uint
 
 -- Display: Message Type
 nyse_amexoptions_deepfeed_xdp_v1_3_a.message_type.labels = {
@@ -642,7 +678,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.message_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.message_type.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.message_type, range, value, display)
@@ -656,6 +692,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.nanoseconds = {}
 -- Size: Nanoseconds
 nyse_amexoptions_deepfeed_xdp_v1_3_a.nanoseconds.size = 4
 
+-- Parse: Nanoseconds
+nyse_amexoptions_deepfeed_xdp_v1_3_a.nanoseconds.parse = TvbRange.le_uint
+
 -- Display: Nanoseconds
 nyse_amexoptions_deepfeed_xdp_v1_3_a.nanoseconds.display = function(value)
   return "Nanoseconds: "..value
@@ -665,7 +704,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.nanoseconds.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.nanoseconds, range, value, display)
@@ -718,6 +757,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.packet_size = {}
 -- Size: Packet Size
 nyse_amexoptions_deepfeed_xdp_v1_3_a.packet_size.size = 2
 
+-- Parse: Packet Size
+nyse_amexoptions_deepfeed_xdp_v1_3_a.packet_size.parse = TvbRange.le_uint
+
 -- Display: Packet Size
 nyse_amexoptions_deepfeed_xdp_v1_3_a.packet_size.display = function(value)
   return "Packet Size: "..value
@@ -727,7 +769,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.packet_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.packet_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.packet_size.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.packet_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.packet_size, range, value, display)
@@ -740,6 +782,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.price_resolution = {}
 
 -- Size: Price Resolution
 nyse_amexoptions_deepfeed_xdp_v1_3_a.price_resolution.size = 1
+
+-- Parse: Price Resolution
+nyse_amexoptions_deepfeed_xdp_v1_3_a.price_resolution.parse = TvbRange.uint
 
 -- Display: Price Resolution
 nyse_amexoptions_deepfeed_xdp_v1_3_a.price_resolution.labels = {
@@ -756,7 +801,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.price_resolution.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.price_resolution.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.price_resolution.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.price_resolution.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.price_resolution, range, value, display)
@@ -770,6 +815,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.price_scale_code = {}
 -- Size: Price Scale Code
 nyse_amexoptions_deepfeed_xdp_v1_3_a.price_scale_code.size = 1
 
+-- Parse: Price Scale Code
+nyse_amexoptions_deepfeed_xdp_v1_3_a.price_scale_code.parse = TvbRange.uint
+
 -- Display: Price Scale Code
 nyse_amexoptions_deepfeed_xdp_v1_3_a.price_scale_code.display = function(value)
   return "Price Scale Code: "..value
@@ -779,7 +827,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.price_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.price_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.price_scale_code.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.price_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.price_scale_code, range, value, display)
@@ -793,6 +841,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.product_id = {}
 -- Size: Product Id
 nyse_amexoptions_deepfeed_xdp_v1_3_a.product_id.size = 1
 
+-- Parse: Product Id
+nyse_amexoptions_deepfeed_xdp_v1_3_a.product_id.parse = TvbRange.uint
+
 -- Display: Product Id
 nyse_amexoptions_deepfeed_xdp_v1_3_a.product_id.display = function(value)
   return "Product Id: "..value
@@ -802,7 +853,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.product_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.product_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.product_id.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.product_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.product_id, range, value, display)
@@ -815,6 +866,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.put_or_call = {}
 
 -- Size: Put Or Call
 nyse_amexoptions_deepfeed_xdp_v1_3_a.put_or_call.size = 1
+
+-- Parse: Put Or Call
+nyse_amexoptions_deepfeed_xdp_v1_3_a.put_or_call.parse = TvbRange.uint
 
 -- Display: Put Or Call
 nyse_amexoptions_deepfeed_xdp_v1_3_a.put_or_call.labels = {
@@ -830,7 +884,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.put_or_call.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.put_or_call.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.put_or_call.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.put_or_call.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.put_or_call, range, value, display)
@@ -896,6 +950,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_1 = {}
 -- Size: Reserved 1
 nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_1.size = 1
 
+-- Parse: Reserved 1
+nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -905,7 +962,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_1.parse(range):tohex(false, " ")
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.reserved_1, range, range:raw(), display)
@@ -919,6 +976,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_2 = {}
 -- Size: Reserved 2
 nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_2.size = 2
 
+-- Parse: Reserved 2
+nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_2.parse = TvbRange.bytes
+
 -- Display: Reserved 2
 nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_2.display = function(value)
   return "Reserved 2: "..value
@@ -928,7 +988,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_2.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_2.parse(range):tohex(false, " ")
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.reserved_2, range, range:raw(), display)
@@ -942,6 +1002,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_a_1 = {}
 -- Size: Reserved A 1
 nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_a_1.size = 1
 
+-- Parse: Reserved A 1
+nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_a_1.parse = TvbRange.bytes
+
 -- Display: Reserved A 1
 nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_a_1.display = function(value)
   return "Reserved A 1: "..value
@@ -951,7 +1014,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_a_1.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_a_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_a_1.parse(range):tohex(false, " ")
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_a_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.reserved_a_1, range, range:raw(), display)
@@ -965,6 +1028,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_b_1 = {}
 -- Size: Reserved B 1
 nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_b_1.size = 1
 
+-- Parse: Reserved B 1
+nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_b_1.parse = TvbRange.bytes
+
 -- Display: Reserved B 1
 nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_b_1.display = function(value)
   return "Reserved B 1: "..value
@@ -974,7 +1040,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_b_1.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_b_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_b_1.parse(range):tohex(false, " ")
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.reserved_b_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.reserved_b_1, range, range:raw(), display)
@@ -988,6 +1054,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.second_level_customer_volume = {}
 -- Size: Second Level Customer Volume
 nyse_amexoptions_deepfeed_xdp_v1_3_a.second_level_customer_volume.size = 2
 
+-- Parse: Second Level Customer Volume
+nyse_amexoptions_deepfeed_xdp_v1_3_a.second_level_customer_volume.parse = TvbRange.le_uint
+
 -- Display: Second Level Customer Volume
 nyse_amexoptions_deepfeed_xdp_v1_3_a.second_level_customer_volume.display = function(value)
   return "Second Level Customer Volume: "..value
@@ -997,7 +1066,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.second_level_customer_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.second_level_customer_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.second_level_customer_volume.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.second_level_customer_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.second_level_customer_volume, range, value, display)
@@ -1011,6 +1080,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.second_level_price = {}
 -- Size: Second Level Price
 nyse_amexoptions_deepfeed_xdp_v1_3_a.second_level_price.size = 4
 
+-- Parse: Second Level Price
+nyse_amexoptions_deepfeed_xdp_v1_3_a.second_level_price.parse = TvbRange.le_int
+
 -- Display: Second Level Price
 nyse_amexoptions_deepfeed_xdp_v1_3_a.second_level_price.display = function(value)
   return "Second Level Price: "..value
@@ -1020,7 +1092,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.second_level_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.second_level_price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.second_level_price.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.second_level_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.second_level_price, range, value, display)
@@ -1034,6 +1106,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.second_level_volume = {}
 -- Size: Second Level Volume
 nyse_amexoptions_deepfeed_xdp_v1_3_a.second_level_volume.size = 2
 
+-- Parse: Second Level Volume
+nyse_amexoptions_deepfeed_xdp_v1_3_a.second_level_volume.parse = TvbRange.le_uint
+
 -- Display: Second Level Volume
 nyse_amexoptions_deepfeed_xdp_v1_3_a.second_level_volume.display = function(value)
   return "Second Level Volume: "..value
@@ -1043,7 +1118,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.second_level_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.second_level_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.second_level_volume.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.second_level_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.second_level_volume, range, value, display)
@@ -1057,6 +1132,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.second_volume = {}
 -- Size: Second Volume
 nyse_amexoptions_deepfeed_xdp_v1_3_a.second_volume.size = 2
 
+-- Parse: Second Volume
+nyse_amexoptions_deepfeed_xdp_v1_3_a.second_volume.parse = TvbRange.le_uint
+
 -- Display: Second Volume
 nyse_amexoptions_deepfeed_xdp_v1_3_a.second_volume.display = function(value)
   return "Second Volume: "..value
@@ -1066,7 +1144,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.second_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.second_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.second_volume.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.second_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.second_volume, range, value, display)
@@ -1080,11 +1158,14 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.seconds = {}
 -- Size: Seconds
 nyse_amexoptions_deepfeed_xdp_v1_3_a.seconds.size = 4
 
+-- Parse: Seconds
+nyse_amexoptions_deepfeed_xdp_v1_3_a.seconds.parse = TvbRange.le_uint
+
 -- Dissect: Seconds
 nyse_amexoptions_deepfeed_xdp_v1_3_a.seconds.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.seconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.seconds.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.seconds
@@ -1249,6 +1330,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.sequence_number = {}
 -- Size: Sequence Number
 nyse_amexoptions_deepfeed_xdp_v1_3_a.sequence_number.size = 4
 
+-- Parse: Sequence Number
+nyse_amexoptions_deepfeed_xdp_v1_3_a.sequence_number.parse = TvbRange.le_uint
+
 -- Display: Sequence Number
 nyse_amexoptions_deepfeed_xdp_v1_3_a.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1258,7 +1342,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.sequence_number.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.sequence_number, range, value, display)
@@ -1272,6 +1356,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.series_index = {}
 -- Size: Series Index
 nyse_amexoptions_deepfeed_xdp_v1_3_a.series_index.size = 4
 
+-- Parse: Series Index
+nyse_amexoptions_deepfeed_xdp_v1_3_a.series_index.parse = TvbRange.le_uint
+
 -- Display: Series Index
 nyse_amexoptions_deepfeed_xdp_v1_3_a.series_index.display = function(value)
   return "Series Index: "..value
@@ -1281,7 +1368,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.series_index.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.series_index.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.series_index.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.series_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.series_index, range, value, display)
@@ -1295,6 +1382,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.source_ns = {}
 -- Size: Source Ns
 nyse_amexoptions_deepfeed_xdp_v1_3_a.source_ns.size = 4
 
+-- Parse: Source Ns
+nyse_amexoptions_deepfeed_xdp_v1_3_a.source_ns.parse = TvbRange.le_uint
+
 -- Display: Source Ns
 nyse_amexoptions_deepfeed_xdp_v1_3_a.source_ns.display = function(value)
   return "Source Ns: "..value
@@ -1304,7 +1394,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.source_ns.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.source_ns.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.source_ns.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.source_ns.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.source_ns, range, value, display)
@@ -1317,6 +1407,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.source_time = {}
 
 -- Size: Source Time
 nyse_amexoptions_deepfeed_xdp_v1_3_a.source_time.size = 4
+
+-- Parse: Source Time
+nyse_amexoptions_deepfeed_xdp_v1_3_a.source_time.parse = TvbRange.le_uint
 
 -- Store: Source Time
 nyse_amexoptions_deepfeed_xdp_v1_3_a.source_time.current = nil
@@ -1334,7 +1427,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.source_time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.source_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.source_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.source_time
@@ -1353,6 +1446,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.source_time_ns = {}
 -- Size: Source Time Ns
 nyse_amexoptions_deepfeed_xdp_v1_3_a.source_time_ns.size = 4
 
+-- Parse: Source Time Ns
+nyse_amexoptions_deepfeed_xdp_v1_3_a.source_time_ns.parse = TvbRange.le_uint
+
 -- Display: Source Time Ns
 nyse_amexoptions_deepfeed_xdp_v1_3_a.source_time_ns.display = function(value)
   return "Source Time Ns: "..value
@@ -1362,7 +1458,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.source_time_ns.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.source_time_ns.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.source_time_ns.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.source_time_ns.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.source_time_ns, range, value, display)
@@ -1376,6 +1472,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.stream_id = {}
 -- Size: Stream Id
 nyse_amexoptions_deepfeed_xdp_v1_3_a.stream_id.size = 2
 
+-- Parse: Stream Id
+nyse_amexoptions_deepfeed_xdp_v1_3_a.stream_id.parse = TvbRange.le_uint
+
 -- Display: Stream Id
 nyse_amexoptions_deepfeed_xdp_v1_3_a.stream_id.display = function(value)
   return "Stream Id: "..value
@@ -1385,7 +1484,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.stream_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.stream_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.stream_id.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.stream_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.stream_id, range, value, display)
@@ -1438,6 +1537,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.symbol_seq_num = {}
 -- Size: Symbol Seq Num
 nyse_amexoptions_deepfeed_xdp_v1_3_a.symbol_seq_num.size = 4
 
+-- Parse: Symbol Seq Num
+nyse_amexoptions_deepfeed_xdp_v1_3_a.symbol_seq_num.parse = TvbRange.le_uint
+
 -- Display: Symbol Seq Num
 nyse_amexoptions_deepfeed_xdp_v1_3_a.symbol_seq_num.display = function(value)
   return "Symbol Seq Num: "..value
@@ -1447,7 +1549,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.symbol_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.symbol_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.symbol_seq_num.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.symbol_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.symbol_seq_num, range, value, display)
@@ -1461,6 +1563,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.system_id = {}
 -- Size: System Id
 nyse_amexoptions_deepfeed_xdp_v1_3_a.system_id.size = 1
 
+-- Parse: System Id
+nyse_amexoptions_deepfeed_xdp_v1_3_a.system_id.parse = TvbRange.uint
+
 -- Display: System Id
 nyse_amexoptions_deepfeed_xdp_v1_3_a.system_id.display = function(value)
   return "System Id: "..value
@@ -1470,7 +1575,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.system_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.system_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.system_id.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.system_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.system_id, range, value, display)
@@ -1484,6 +1589,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.third_level_customer_volume = {}
 -- Size: Third Level Customer Volume
 nyse_amexoptions_deepfeed_xdp_v1_3_a.third_level_customer_volume.size = 2
 
+-- Parse: Third Level Customer Volume
+nyse_amexoptions_deepfeed_xdp_v1_3_a.third_level_customer_volume.parse = TvbRange.le_uint
+
 -- Display: Third Level Customer Volume
 nyse_amexoptions_deepfeed_xdp_v1_3_a.third_level_customer_volume.display = function(value)
   return "Third Level Customer Volume: "..value
@@ -1493,7 +1601,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.third_level_customer_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.third_level_customer_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.third_level_customer_volume.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.third_level_customer_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.third_level_customer_volume, range, value, display)
@@ -1507,6 +1615,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.third_level_price = {}
 -- Size: Third Level Price
 nyse_amexoptions_deepfeed_xdp_v1_3_a.third_level_price.size = 4
 
+-- Parse: Third Level Price
+nyse_amexoptions_deepfeed_xdp_v1_3_a.third_level_price.parse = TvbRange.le_int
+
 -- Display: Third Level Price
 nyse_amexoptions_deepfeed_xdp_v1_3_a.third_level_price.display = function(value)
   return "Third Level Price: "..value
@@ -1516,7 +1627,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.third_level_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.third_level_price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.third_level_price.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.third_level_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.third_level_price, range, value, display)
@@ -1530,6 +1641,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.third_level_volume = {}
 -- Size: Third Level Volume
 nyse_amexoptions_deepfeed_xdp_v1_3_a.third_level_volume.size = 2
 
+-- Parse: Third Level Volume
+nyse_amexoptions_deepfeed_xdp_v1_3_a.third_level_volume.parse = TvbRange.le_uint
+
 -- Display: Third Level Volume
 nyse_amexoptions_deepfeed_xdp_v1_3_a.third_level_volume.display = function(value)
   return "Third Level Volume: "..value
@@ -1539,7 +1653,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.third_level_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.third_level_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.third_level_volume.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.third_level_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.third_level_volume, range, value, display)
@@ -1553,6 +1667,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.third_volume = {}
 -- Size: Third Volume
 nyse_amexoptions_deepfeed_xdp_v1_3_a.third_volume.size = 2
 
+-- Parse: Third Volume
+nyse_amexoptions_deepfeed_xdp_v1_3_a.third_volume.parse = TvbRange.le_uint
+
 -- Display: Third Volume
 nyse_amexoptions_deepfeed_xdp_v1_3_a.third_volume.display = function(value)
   return "Third Volume: "..value
@@ -1562,7 +1679,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.third_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.third_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.third_volume.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.third_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.third_volume, range, value, display)
@@ -1576,6 +1693,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.underlying_index = {}
 -- Size: Underlying Index
 nyse_amexoptions_deepfeed_xdp_v1_3_a.underlying_index.size = 4
 
+-- Parse: Underlying Index
+nyse_amexoptions_deepfeed_xdp_v1_3_a.underlying_index.parse = TvbRange.le_uint
+
 -- Display: Underlying Index
 nyse_amexoptions_deepfeed_xdp_v1_3_a.underlying_index.display = function(value)
   return "Underlying Index: "..value
@@ -1585,7 +1705,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.underlying_index.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.underlying_index.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.underlying_index.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.underlying_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.underlying_index, range, value, display)
@@ -1599,6 +1719,9 @@ nyse_amexoptions_deepfeed_xdp_v1_3_a.underlying_seq_num = {}
 -- Size: Underlying Seq Num
 nyse_amexoptions_deepfeed_xdp_v1_3_a.underlying_seq_num.size = 4
 
+-- Parse: Underlying Seq Num
+nyse_amexoptions_deepfeed_xdp_v1_3_a.underlying_seq_num.parse = TvbRange.le_uint
+
 -- Display: Underlying Seq Num
 nyse_amexoptions_deepfeed_xdp_v1_3_a.underlying_seq_num.display = function(value)
   return "Underlying Seq Num: "..value
@@ -1608,7 +1731,7 @@ end
 nyse_amexoptions_deepfeed_xdp_v1_3_a.underlying_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_deepfeed_xdp_v1_3_a.underlying_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_deepfeed_xdp_v1_3_a.underlying_seq_num.parse(range)
   local display = nyse_amexoptions_deepfeed_xdp_v1_3_a.underlying_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_deepfeed_xdp_v1_3_a.fields.underlying_seq_num, range, value, display)

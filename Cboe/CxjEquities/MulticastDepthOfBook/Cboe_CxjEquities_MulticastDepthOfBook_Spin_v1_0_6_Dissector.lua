@@ -64,7 +64,7 @@ omi_cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.fields.message_index = Pro
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.experts.length_too_small = ProtoExpert.new("omi.cboe.cxjequities.multicastdepthofbook.spin.v1.0.6.lengthtoosmall", "Length too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.experts.length_too_small = ProtoExpert.new("cboe.cxjequities.multicastdepthofbook.spin.v1.0.6.lengthtoosmall", "Length too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Cboe CxjEquities MulticastDepthOfBook Spin 1.0.6 Formatting
@@ -171,6 +171,9 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.length = {}
 -- Size: Length
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.length.size = 2
 
+-- Parse: Length
+cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.length.parse = TvbRange.le_uint
+
 -- Display: Length
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.length.display = function(value)
   return "Length: "..value
@@ -180,7 +183,7 @@ end
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.length.parse(range)
   local display = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.fields.length, range, value, display)
@@ -193,6 +196,9 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.login_response_status = {}
 
 -- Size: Login Response Status
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.login_response_status.size = 1
+
+-- Parse: Login Response Status
+cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.login_response_status.parse = TvbRange.string
 
 -- Display: Login Response Status
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.login_response_status.labels = {
@@ -210,7 +216,7 @@ end
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.login_response_status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.login_response_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.login_response_status.parse(range)
   local display = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.login_response_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.fields.login_response_status, range, value, display)
@@ -224,6 +230,9 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.message_count = {}
 -- Size: Message Count
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.message_count.size = 1
 
+-- Parse: Message Count
+cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.message_count.display = function(value)
   return "Message Count: "..value
@@ -233,7 +242,7 @@ end
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.message_count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.message_count.parse(range)
   local display = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.fields.message_count, range, value, display)
@@ -247,6 +256,9 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.message_length = {}
 -- Size: Message Length
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.message_length.size = 1
 
+-- Parse: Message Length
+cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.message_length.display = function(value)
   return "Message Length: "..value
@@ -256,7 +268,7 @@ end
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.message_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.message_length.parse(range)
   local display = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.fields.message_length, range, value, display)
@@ -269,6 +281,9 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.message_type = {}
 
 -- Size: Message Type
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.message_type.size = 1
+
+-- Parse: Message Type
+cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.message_type.display = function(value)
@@ -304,7 +319,7 @@ end
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.message_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.message_type.parse(range)
   local display = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.fields.message_type, range, value, display)
@@ -318,6 +333,9 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.order_count = {}
 -- Size: Order Count
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.order_count.size = 4
 
+-- Parse: Order Count
+cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.order_count.parse = TvbRange.le_uint
+
 -- Display: Order Count
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.order_count.display = function(value)
   return "Order Count: "..value
@@ -327,7 +345,7 @@ end
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.order_count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.order_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.order_count.parse(range)
   local display = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.order_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.fields.order_count, range, value, display)
@@ -341,6 +359,9 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.order_id = {}
 -- Size: Order Id
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.order_id.size = 8
 
+-- Parse: Order Id
+cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.order_id.parse = TvbRange.le_uint64
+
 -- Display: Order Id
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.order_id.display = function(value)
   return "Order Id: "..value
@@ -350,7 +371,7 @@ end
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.order_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.order_id.parse(range)
   local display = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.fields.order_id, range, value, display)
@@ -387,6 +408,9 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.price = {}
 -- Size: Price
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.price.size = 8
 
+-- Parse: Price
+cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.price.parse = TvbRange.le_uint64
+
 -- Display: Price
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.price.display = function(value)
   return "Price: "..value
@@ -401,7 +425,7 @@ end
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.price.parse(range)
   local value = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.price.translate(raw)
   local display = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.price.display(value, buffer, offset, packet, parent)
 
@@ -416,6 +440,9 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.quantity = {}
 -- Size: Quantity
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.quantity.size = 4
 
+-- Parse: Quantity
+cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.quantity.parse = TvbRange.le_uint
+
 -- Display: Quantity
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.quantity.display = function(value)
   return "Quantity: "..value
@@ -425,7 +452,7 @@ end
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.quantity.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.quantity.parse(range)
   local display = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.fields.quantity, range, value, display)
@@ -439,6 +466,9 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.reserved_1 = {}
 -- Size: Reserved 1
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.reserved_1.size = 1
 
+-- Parse: Reserved 1
+cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.reserved_1.parse = TvbRange.uint
+
 -- Display: Reserved 1
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -448,7 +478,7 @@ end
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.reserved_1.parse(range)
   local display = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.fields.reserved_1, range, value, display)
@@ -462,6 +492,9 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.sequence = {}
 -- Size: Sequence
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.sequence.size = 4
 
+-- Parse: Sequence
+cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.sequence.parse = TvbRange.le_uint
+
 -- Display: Sequence
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.sequence.display = function(value)
   return "Sequence: "..value
@@ -471,7 +504,7 @@ end
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.sequence.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.sequence.parse(range)
   local display = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.fields.sequence, range, value, display)
@@ -508,6 +541,9 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.side_indicator = {}
 -- Size: Side Indicator
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.side_indicator.size = 1
 
+-- Parse: Side Indicator
+cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.side_indicator.parse = TvbRange.string
+
 -- Display: Side Indicator
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.side_indicator.labels = {
   ["B"] = "Side Indicator: Buy Order (B)",
@@ -522,7 +558,7 @@ end
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.side_indicator.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.side_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.side_indicator.parse(range)
   local display = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.side_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.fields.side_indicator, range, value, display)
@@ -535,6 +571,9 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.spin_response_status = {}
 
 -- Size: Spin Response Status
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.spin_response_status.size = 1
+
+-- Parse: Spin Response Status
+cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.spin_response_status.parse = TvbRange.string
 
 -- Display: Spin Response Status
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.spin_response_status.labels = {
@@ -551,7 +590,7 @@ end
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.spin_response_status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.spin_response_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.spin_response_status.parse(range)
   local display = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.spin_response_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.fields.spin_response_status, range, value, display)
@@ -588,11 +627,14 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.timestamp = {}
 -- Size: Timestamp
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.timestamp.size = 8
 
+-- Parse: Timestamp
+cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Timestamp
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.fields.timestamp
@@ -611,6 +653,9 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.trading_status = {}
 -- Size: Trading Status
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.trading_status.size = 1
 
+-- Parse: Trading Status
+cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.trading_status.parse = TvbRange.string
+
 -- Display: Trading Status
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.trading_status.labels = {
   ["C"] = "Trading Status: Closed (C)",
@@ -627,7 +672,7 @@ end
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.trading_status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.trading_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.trading_status.parse(range)
   local display = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.fields.trading_status, range, value, display)
@@ -641,6 +686,9 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.unit = {}
 -- Size: Unit
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.unit.size = 1
 
+-- Parse: Unit
+cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.unit.parse = TvbRange.uint
+
 -- Display: Unit
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.unit.display = function(value)
   return "Unit: "..value
@@ -650,7 +698,7 @@ end
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.unit.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.unit.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.unit.parse(range)
   local display = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.unit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.fields.unit, range, value, display)
@@ -756,6 +804,9 @@ cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.trading_status_flags = {}
 -- Size: Trading Status Flags
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.trading_status_flags.size = 1
 
+-- Parse: Trading Status Flags
+cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.trading_status_flags.parse = TvbRange.le_uint
+
 -- Display: Trading Status Flags
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.trading_status_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -782,7 +833,7 @@ end
 cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.trading_status_flags.dissect = function(buffer, offset, packet, parent)
   local size = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.trading_status_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.trading_status_flags.parse(range)
   local display = cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.trading_status_flags.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_cxjequities_multicastdepthofbook_spin_v1_0_6.fields.trading_status_flags, range, display)
 

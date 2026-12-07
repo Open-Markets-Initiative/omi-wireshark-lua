@@ -303,9 +303,9 @@ omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.sides_group_index = ProtoF
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.experts.undecoded = ProtoExpert.new("omi.b3.b3derivatives.binaryentrypoint.sbe.v7.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.experts.trailing_bytes = ProtoExpert.new("omi.b3.b3derivatives.binaryentrypoint.sbe.v7.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.experts.message_length_too_small = ProtoExpert.new("omi.b3.b3derivatives.binaryentrypoint.sbe.v7.1.messagelengthtoosmall", "Message Length too small to reach the end of its Simple Open Framing Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.experts.undecoded = ProtoExpert.new("b3.b3derivatives.binaryentrypoint.sbe.v7.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.experts.trailing_bytes = ProtoExpert.new("b3.b3derivatives.binaryentrypoint.sbe.v7.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.experts.message_length_too_small = ProtoExpert.new("b3.b3derivatives.binaryentrypoint.sbe.v7.1.messagelengthtoosmall", "Message Length too small to reach the end of its Simple Open Framing Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- B3 B3Derivatives BinaryEntryPoint Sbe 7.1 Formatting
@@ -396,6 +396,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.account = {}
 -- Size: Account
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.account.size = 4
 
+-- Parse: Account
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.account.parse = TvbRange.le_uint
+
 -- Display: Account
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.account.display = function(value)
   -- Check if field has value
@@ -410,7 +413,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.account.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.account.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.account.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.account.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.account, range, value, display)
@@ -423,6 +426,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.account_type = {}
 
 -- Size: Account Type
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.account_type.size = 1
+
+-- Parse: Account Type
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.account_type.parse = TvbRange.uint
 
 -- Display: Account Type
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.account_type.display = function(value)
@@ -443,7 +449,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.account_type.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.account_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.account_type.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.account_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.account_type, range, value, display)
@@ -456,6 +462,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.action_requested_from_session_id = {}
 
 -- Size: Action Requested From Session Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.action_requested_from_session_id.size = 4
+
+-- Parse: Action Requested From Session Id
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.action_requested_from_session_id.parse = TvbRange.le_uint
 
 -- Display: Action Requested From Session Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.action_requested_from_session_id.display = function(value)
@@ -471,7 +480,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.action_requested_from_session_id.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.action_requested_from_session_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.action_requested_from_session_id.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.action_requested_from_session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.action_requested_from_session_id, range, value, display)
@@ -484,6 +493,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.action_target_group_id = {}
 
 -- Size: Action Target Group Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.action_target_group_id.size = 4
+
+-- Parse: Action Target Group Id
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.action_target_group_id.parse = TvbRange.le_uint
 
 -- Display: Action Target Group Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.action_target_group_id.display = function(value)
@@ -499,7 +511,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.action_target_group_id.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.action_target_group_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.action_target_group_id.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.action_target_group_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.action_target_group_id, range, value, display)
@@ -512,6 +524,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.action_target_session_id = {}
 
 -- Size: Action Target Session Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.action_target_session_id.size = 4
+
+-- Parse: Action Target Session Id
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.action_target_session_id.parse = TvbRange.le_uint
 
 -- Display: Action Target Session Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.action_target_session_id.display = function(value)
@@ -527,7 +542,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.action_target_session_id.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.action_target_session_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.action_target_session_id.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.action_target_session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.action_target_session_id, range, value, display)
@@ -540,6 +555,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.aggressor_indicator = {}
 
 -- Size: Aggressor Indicator
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.aggressor_indicator.size = 1
+
+-- Parse: Aggressor Indicator
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.aggressor_indicator.parse = TvbRange.uint
 
 -- Display: Aggressor Indicator
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.aggressor_indicator.labels = {
@@ -555,7 +573,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.aggressor_indicator.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.aggressor_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.aggressor_indicator.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.aggressor_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.aggressor_indicator, range, value, display)
@@ -569,6 +587,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_account = {}
 -- Size: Alloc Account
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_account.size = 4
 
+-- Parse: Alloc Account
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_account.parse = TvbRange.le_uint
+
 -- Display: Alloc Account
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_account.display = function(value)
   return "Alloc Account: "..value
@@ -578,7 +599,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_account.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_account.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_account.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_account.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.alloc_account, range, value, display)
@@ -592,6 +613,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_id = {}
 -- Size: Alloc Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_id.size = 8
 
+-- Parse: Alloc Id
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_id.parse = TvbRange.le_uint64
+
 -- Display: Alloc Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_id.display = function(value)
   return "Alloc Id: "..value
@@ -601,7 +625,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_id.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_id.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.alloc_id, range, value, display)
@@ -655,6 +679,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_qty = {}
 -- Size: Alloc Qty
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_qty.size = 8
 
+-- Parse: Alloc Qty
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_qty.parse = TvbRange.le_uint64
+
 -- Display: Alloc Qty
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_qty.display = function(value)
   return "Alloc Qty: "..value
@@ -664,7 +691,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_qty.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_qty.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.alloc_qty, range, value, display)
@@ -677,6 +704,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_rej_code = {}
 
 -- Size: Alloc Rej Code
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_rej_code.size = 4
+
+-- Parse: Alloc Rej Code
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_rej_code.parse = TvbRange.le_uint
 
 -- Display: Alloc Rej Code
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_rej_code.display = function(value)
@@ -692,7 +722,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_rej_code.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_rej_code.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_rej_code.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_rej_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.alloc_rej_code, range, value, display)
@@ -706,6 +736,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_report_id = {}
 -- Size: Alloc Report Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_report_id.size = 8
 
+-- Parse: Alloc Report Id
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_report_id.parse = TvbRange.le_uint64
+
 -- Display: Alloc Report Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_report_id.display = function(value)
   return "Alloc Report Id: "..value
@@ -715,7 +748,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_report_id.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_report_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_report_id.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.alloc_report_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.alloc_report_id, range, value, display)
@@ -939,6 +972,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.block_length = {}
 -- Size: Block Length
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.block_length.size = 2
 
+-- Parse: Block Length
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.block_length.parse = TvbRange.le_uint
+
 -- Display: Block Length
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.block_length.display = function(value)
   return "Block Length: "..value
@@ -948,7 +984,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.block_length.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.block_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.block_length.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.block_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.block_length, range, value, display)
@@ -962,6 +998,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.business_reject_reason = {}
 -- Size: Business Reject Reason
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.business_reject_reason.size = 4
 
+-- Parse: Business Reject Reason
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.business_reject_reason.parse = TvbRange.le_uint
+
 -- Display: Business Reject Reason
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.business_reject_reason.display = function(value)
   return "Business Reject Reason: "..value
@@ -971,7 +1010,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.business_reject_reason.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.business_reject_reason.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.business_reject_reason.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.business_reject_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.business_reject_reason, range, value, display)
@@ -984,6 +1023,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.business_reject_ref_id = {}
 
 -- Size: Business Reject Ref Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.business_reject_ref_id.size = 8
+
+-- Parse: Business Reject Ref Id
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.business_reject_ref_id.parse = TvbRange.le_uint64
 
 -- Display: Business Reject Ref Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.business_reject_ref_id.display = function(value)
@@ -999,7 +1041,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.business_reject_ref_id.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.business_reject_ref_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.business_reject_ref_id.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.business_reject_ref_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.business_reject_ref_id, range, value, display)
@@ -1012,6 +1054,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.cancel_on_disconnect_type = {}
 
 -- Size: Cancel On Disconnect Type
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.cancel_on_disconnect_type.size = 1
+
+-- Parse: Cancel On Disconnect Type
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.cancel_on_disconnect_type.parse = TvbRange.uint
 
 -- Display: Cancel On Disconnect Type
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.cancel_on_disconnect_type.labels = {
@@ -1029,7 +1074,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.cancel_on_disconnect_type.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.cancel_on_disconnect_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.cancel_on_disconnect_type.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.cancel_on_disconnect_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.cancel_on_disconnect_type, range, value, display)
@@ -1043,6 +1088,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.cl_ord_id = {}
 -- Size: Cl Ord Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.cl_ord_id.size = 8
 
+-- Parse: Cl Ord Id
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.cl_ord_id.parse = TvbRange.le_uint64
+
 -- Display: Cl Ord Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.cl_ord_id.display = function(value)
   return "ClOrdId: "..value
@@ -1052,7 +1100,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.cl_ord_id.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.cl_ord_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.cl_ord_id.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.cl_ord_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.cl_ord_id, range, value, display)
@@ -1065,6 +1113,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.cl_ord_id_optional = {}
 
 -- Size: Cl Ord Id Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.cl_ord_id_optional.size = 8
+
+-- Parse: Cl Ord Id Optional
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.cl_ord_id_optional.parse = TvbRange.le_uint64
 
 -- Display: Cl Ord Id Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.cl_ord_id_optional.display = function(value)
@@ -1080,7 +1131,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.cl_ord_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.cl_ord_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.cl_ord_id_optional.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.cl_ord_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.cl_ord_id_optional, range, value, display)
@@ -1094,6 +1145,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.clearing_business_date = {}
 -- Size: Clearing Business Date
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.clearing_business_date.size = 2
 
+-- Parse: Clearing Business Date
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.clearing_business_date.parse = TvbRange.le_uint
+
 -- Display: Clearing Business Date
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.clearing_business_date.display = function(value)
   return string.format("Clearing Business Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -1103,7 +1157,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.clearing_business_date.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.clearing_business_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.clearing_business_date.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.clearing_business_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.clearing_business_date, range, value, display)
@@ -1136,6 +1190,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.client_app_name_length = {}
 -- Size: Client App Name Length
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.client_app_name_length.size = 1
 
+-- Parse: Client App Name Length
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.client_app_name_length.parse = TvbRange.uint
+
 -- Display: Client App Name Length
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.client_app_name_length.display = function(value)
   return "Client App Name Length: "..value
@@ -1145,7 +1202,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.client_app_name_length.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.client_app_name_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.client_app_name_length.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.client_app_name_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.client_app_name_length, range, value, display)
@@ -1178,6 +1235,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.client_app_version_length = {}
 -- Size: Client App Version Length
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.client_app_version_length.size = 1
 
+-- Parse: Client App Version Length
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.client_app_version_length.parse = TvbRange.uint
+
 -- Display: Client App Version Length
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.client_app_version_length.display = function(value)
   return "Client App Version Length: "..value
@@ -1187,7 +1247,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.client_app_version_length.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.client_app_version_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.client_app_version_length.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.client_app_version_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.client_app_version_length, range, value, display)
@@ -1220,6 +1280,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.client_ip_length = {}
 -- Size: Client Ip Length
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.client_ip_length.size = 1
 
+-- Parse: Client Ip Length
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.client_ip_length.parse = TvbRange.uint
+
 -- Display: Client Ip Length
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.client_ip_length.display = function(value)
   return "Client Ip Length: "..value
@@ -1229,7 +1292,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.client_ip_length.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.client_ip_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.client_ip_length.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.client_ip_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.client_ip_length, range, value, display)
@@ -1243,6 +1306,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.cod_timeout_window = {}
 -- Size: Cod Timeout Window
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.cod_timeout_window.size = 8
 
+-- Parse: Cod Timeout Window
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.cod_timeout_window.parse = TvbRange.le_uint64
+
 -- Display: Cod Timeout Window
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.cod_timeout_window.display = function(value)
   return "Cod Timeout Window: "..value
@@ -1252,7 +1318,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.cod_timeout_window.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.cod_timeout_window.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.cod_timeout_window.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.cod_timeout_window.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.cod_timeout_window, range, value, display)
@@ -1266,6 +1332,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.contra_broker = {}
 -- Size: Contra Broker
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.contra_broker.size = 4
 
+-- Parse: Contra Broker
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.contra_broker.parse = TvbRange.le_uint
+
 -- Display: Contra Broker
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.contra_broker.display = function(value)
   return "Contra Broker: "..value
@@ -1275,7 +1344,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.contra_broker.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.contra_broker.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.contra_broker.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.contra_broker.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.contra_broker, range, value, display)
@@ -1288,6 +1357,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.contrary_instruction_indicator = {}
 
 -- Size: Contrary Instruction Indicator
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.contrary_instruction_indicator.size = 1
+
+-- Parse: Contrary Instruction Indicator
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.contrary_instruction_indicator.parse = TvbRange.uint
 
 -- Display: Contrary Instruction Indicator
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.contrary_instruction_indicator.labels = {
@@ -1303,7 +1375,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.contrary_instruction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.contrary_instruction_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.contrary_instruction_indicator.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.contrary_instruction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.contrary_instruction_indicator, range, value, display)
@@ -1317,6 +1389,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.count = {}
 -- Size: Count
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.count.size = 4
 
+-- Parse: Count
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.count.parse = TvbRange.le_uint
+
 -- Display: Count
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.count.display = function(value)
   return "Count: "..value
@@ -1326,7 +1401,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.count.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.count.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.count, range, value, display)
@@ -1359,6 +1434,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.credentials_length = {}
 -- Size: Credentials Length
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.credentials_length.size = 1
 
+-- Parse: Credentials Length
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.credentials_length.parse = TvbRange.uint
+
 -- Display: Credentials Length
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.credentials_length.display = function(value)
   return "Credentials Length: "..value
@@ -1368,7 +1446,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.credentials_length.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.credentials_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.credentials_length.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.credentials_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.credentials_length, range, value, display)
@@ -1382,6 +1460,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.cross_id = {}
 -- Size: Cross Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.cross_id.size = 8
 
+-- Parse: Cross Id
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.cross_id.parse = TvbRange.le_uint64
+
 -- Display: Cross Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.cross_id.display = function(value)
   return "CrossId: "..value
@@ -1391,7 +1472,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.cross_id.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.cross_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.cross_id.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.cross_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.cross_id, range, value, display)
@@ -1404,6 +1485,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.cross_id_optional = {}
 
 -- Size: Cross Id Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.cross_id_optional.size = 8
+
+-- Parse: Cross Id Optional
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.cross_id_optional.parse = TvbRange.le_uint64
 
 -- Display: Cross Id Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.cross_id_optional.display = function(value)
@@ -1419,7 +1503,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.cross_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.cross_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.cross_id_optional.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.cross_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.cross_id_optional, range, value, display)
@@ -1432,6 +1516,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.crossed_indicator = {}
 
 -- Size: Crossed Indicator
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.crossed_indicator.size = 2
+
+-- Parse: Crossed Indicator
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.crossed_indicator.parse = TvbRange.le_uint
 
 -- Display: Crossed Indicator
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.crossed_indicator.display = function(value)
@@ -1455,7 +1542,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.crossed_indicator.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.crossed_indicator.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.crossed_indicator.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.crossed_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.crossed_indicator, range, value, display)
@@ -1469,6 +1556,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.cum_qty = {}
 -- Size: Cum Qty
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.cum_qty.size = 8
 
+-- Parse: Cum Qty
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.cum_qty.parse = TvbRange.le_uint64
+
 -- Display: Cum Qty
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.cum_qty.display = function(value)
   return "Cum Qty: "..value
@@ -1478,7 +1568,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.cum_qty.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.cum_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.cum_qty.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.cum_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.cum_qty, range, value, display)
@@ -1491,6 +1581,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.current_session_ver_id = {}
 
 -- Size: Current Session Ver Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.current_session_ver_id.size = 8
+
+-- Parse: Current Session Ver Id
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.current_session_ver_id.parse = TvbRange.le_uint64
 
 -- Display: Current Session Ver Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.current_session_ver_id.display = function(value)
@@ -1506,7 +1599,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.current_session_ver_id.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.current_session_ver_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.current_session_ver_id.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.current_session_ver_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.current_session_ver_id, range, value, display)
@@ -1519,6 +1612,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.custodian = {}
 
 -- Size: Custodian
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.custodian.size = 4
+
+-- Parse: Custodian
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.custodian.parse = TvbRange.le_uint
 
 -- Display: Custodian
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.custodian.display = function(value)
@@ -1534,7 +1630,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.custodian.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.custodian.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.custodian.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.custodian.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.custodian, range, value, display)
@@ -1547,6 +1643,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.custody_account = {}
 
 -- Size: Custody Account
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.custody_account.size = 4
+
+-- Parse: Custody Account
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.custody_account.parse = TvbRange.le_uint
 
 -- Display: Custody Account
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.custody_account.display = function(value)
@@ -1562,7 +1661,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.custody_account.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.custody_account.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.custody_account.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.custody_account.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.custody_account, range, value, display)
@@ -1575,6 +1674,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.custody_allocation_type = {}
 
 -- Size: Custody Allocation Type
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.custody_allocation_type.size = 4
+
+-- Parse: Custody Allocation Type
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.custody_allocation_type.parse = TvbRange.le_uint
 
 -- Display: Custody Allocation Type
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.custody_allocation_type.display = function(value)
@@ -1590,7 +1692,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.custody_allocation_type.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.custody_allocation_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.custody_allocation_type.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.custody_allocation_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.custody_allocation_type, range, value, display)
@@ -1603,6 +1705,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.cxl_rej_response_to = {}
 
 -- Size: Cxl Rej Response To
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.cxl_rej_response_to.size = 1
+
+-- Parse: Cxl Rej Response To
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.cxl_rej_response_to.parse = TvbRange.uint
 
 -- Display: Cxl Rej Response To
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.cxl_rej_response_to.labels = {
@@ -1619,7 +1724,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.cxl_rej_response_to.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.cxl_rej_response_to.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.cxl_rej_response_to.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.cxl_rej_response_to.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.cxl_rej_response_to, range, value, display)
@@ -1633,6 +1738,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.days_to_settlement = {}
 -- Size: Days To Settlement
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.days_to_settlement.size = 2
 
+-- Parse: Days To Settlement
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.days_to_settlement.parse = TvbRange.le_uint
+
 -- Display: Days To Settlement
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.days_to_settlement.display = function(value)
   return "Days To Settlement: "..value
@@ -1642,7 +1750,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.days_to_settlement.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.days_to_settlement.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.days_to_settlement.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.days_to_settlement.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.days_to_settlement, range, value, display)
@@ -1655,6 +1763,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.days_to_settlement_optional = {}
 
 -- Size: Days To Settlement Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.days_to_settlement_optional.size = 2
+
+-- Parse: Days To Settlement Optional
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.days_to_settlement_optional.parse = TvbRange.le_uint
 
 -- Display: Days To Settlement Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.days_to_settlement_optional.display = function(value)
@@ -1670,7 +1781,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.days_to_settlement_optional.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.days_to_settlement_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.days_to_settlement_optional.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.days_to_settlement_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.days_to_settlement_optional, range, value, display)
@@ -1703,6 +1814,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.deprecated_investor_id_length = {}
 -- Size: Deprecated Investor Id Length
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.deprecated_investor_id_length.size = 1
 
+-- Parse: Deprecated Investor Id Length
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.deprecated_investor_id_length.parse = TvbRange.uint
+
 -- Display: Deprecated Investor Id Length
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.deprecated_investor_id_length.display = function(value)
   return "Deprecated Investor Id Length: "..value
@@ -1712,7 +1826,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.deprecated_investor_id_length.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.deprecated_investor_id_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.deprecated_investor_id_length.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.deprecated_investor_id_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.deprecated_investor_id_length, range, value, display)
@@ -1745,6 +1859,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.desk_id_length = {}
 -- Size: Desk Id Length
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.desk_id_length.size = 1
 
+-- Parse: Desk Id Length
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.desk_id_length.parse = TvbRange.uint
+
 -- Display: Desk Id Length
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.desk_id_length.display = function(value)
   return "Desk Id Length: "..value
@@ -1754,7 +1871,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.desk_id_length.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.desk_id_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.desk_id_length.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.desk_id_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.desk_id_length, range, value, display)
@@ -1767,6 +1884,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.document = {}
 
 -- Size: Document
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.document.size = 4
+
+-- Parse: Document
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.document.parse = TvbRange.le_uint
 
 -- Display: Document
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.document.display = function(value)
@@ -1782,7 +1902,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.document.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.document.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.document.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.document.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.document, range, value, display)
@@ -1795,6 +1915,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.encoding_type = {}
 
 -- Size: Encoding Type
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.encoding_type.size = 2
+
+-- Parse: Encoding Type
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.encoding_type.parse = TvbRange.le_uint
 
 -- Display: Encoding Type
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.encoding_type.display = function(value)
@@ -1809,7 +1932,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.encoding_type.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.encoding_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.encoding_type.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.encoding_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.encoding_type, range, value, display)
@@ -1823,6 +1946,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.entering_firm = {}
 -- Size: Entering Firm
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.entering_firm.size = 4
 
+-- Parse: Entering Firm
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.entering_firm.parse = TvbRange.le_uint
+
 -- Display: Entering Firm
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.entering_firm.display = function(value)
   return "Entering Firm: "..value
@@ -1832,7 +1958,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.entering_firm.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.entering_firm.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.entering_firm.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.entering_firm.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.entering_firm, range, value, display)
@@ -1845,6 +1971,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.entering_firm_optional = {}
 
 -- Size: Entering Firm Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.entering_firm_optional.size = 4
+
+-- Parse: Entering Firm Optional
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.entering_firm_optional.parse = TvbRange.le_uint
 
 -- Display: Entering Firm Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.entering_firm_optional.display = function(value)
@@ -1860,7 +1989,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.entering_firm_optional.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.entering_firm_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.entering_firm_optional.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.entering_firm_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.entering_firm_optional, range, value, display)
@@ -1913,6 +2042,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.establishment_reject_code = {}
 -- Size: Establishment Reject Code
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.establishment_reject_code.size = 1
 
+-- Parse: Establishment Reject Code
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.establishment_reject_code.parse = TvbRange.uint
+
 -- Display: Establishment Reject Code
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.establishment_reject_code.labels = {
   [0] = "Establishment Reject Code: Unspecified (0)",
@@ -1939,7 +2071,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.establishment_reject_code.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.establishment_reject_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.establishment_reject_code.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.establishment_reject_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.establishment_reject_code, range, value, display)
@@ -1953,6 +2085,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.exec_id = {}
 -- Size: Exec Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.exec_id.size = 8
 
+-- Parse: Exec Id
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.exec_id.parse = TvbRange.le_uint64
+
 -- Display: Exec Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.exec_id.display = function(value)
   return "Exec Id: "..value
@@ -1962,7 +2097,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.exec_id.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.exec_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.exec_id.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.exec_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.exec_id, range, value, display)
@@ -1975,6 +2110,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.exec_ref_id = {}
 
 -- Size: Exec Ref Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.exec_ref_id.size = 8
+
+-- Parse: Exec Ref Id
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.exec_ref_id.parse = TvbRange.le_uint64
 
 -- Display: Exec Ref Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.exec_ref_id.display = function(value)
@@ -1990,7 +2128,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.exec_ref_id.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.exec_ref_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.exec_ref_id.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.exec_ref_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.exec_ref_id, range, value, display)
@@ -2003,6 +2141,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.exec_restatement_reason = {}
 
 -- Size: Exec Restatement Reason
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.exec_restatement_reason.size = 1
+
+-- Parse: Exec Restatement Reason
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.exec_restatement_reason.parse = TvbRange.uint
 
 -- Display: Exec Restatement Reason
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.exec_restatement_reason.display = function(value)
@@ -2068,7 +2209,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.exec_restatement_reason.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.exec_restatement_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.exec_restatement_reason.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.exec_restatement_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.exec_restatement_reason, range, value, display)
@@ -2259,6 +2400,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.expire_date = {}
 -- Size: Expire Date
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.expire_date.size = 2
 
+-- Parse: Expire Date
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.expire_date.parse = TvbRange.le_uint
+
 -- Display: Expire Date
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.expire_date.display = function(value)
   -- Check if field has value
@@ -2273,7 +2417,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.expire_date.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.expire_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.expire_date.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.expire_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.expire_date, range, value, display)
@@ -2286,6 +2430,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.fixed_rate = {}
 
 -- Size: Fixed Rate
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.fixed_rate.size = 8
+
+-- Parse: Fixed Rate
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.fixed_rate.parse = TvbRange.le_int64
 
 -- Display: Fixed Rate
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.fixed_rate.display = function(value)
@@ -2301,7 +2448,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.fixed_rate.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.fixed_rate.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = b3_b3derivatives_binaryentrypoint_sbe_v7_1.fixed_rate.parse(range)
   local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.fixed_rate.translate(raw)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.fixed_rate.display(value, buffer, offset, packet, parent)
 
@@ -2315,6 +2462,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.fixed_rate_optional = {}
 
 -- Size: Fixed Rate Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.fixed_rate_optional.size = 8
+
+-- Parse: Fixed Rate Optional
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.fixed_rate_optional.parse = TvbRange.le_int64
 
 -- Display: Fixed Rate Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.fixed_rate_optional.display = function(raw, value)
@@ -2340,7 +2490,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.fixed_rate_optional.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.fixed_rate_optional.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = b3_b3derivatives_binaryentrypoint_sbe_v7_1.fixed_rate_optional.parse(range)
   local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.fixed_rate_optional.translate(raw)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.fixed_rate_optional.display(raw, value, buffer, offset, packet, parent)
 
@@ -2355,6 +2505,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.from_seq_no = {}
 -- Size: From Seq No
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.from_seq_no.size = 4
 
+-- Parse: From Seq No
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.from_seq_no.parse = TvbRange.le_uint
+
 -- Display: From Seq No
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.from_seq_no.display = function(value)
   return "From Seq No: "..value
@@ -2364,7 +2517,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.from_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.from_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.from_seq_no.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.from_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.from_seq_no, range, value, display)
@@ -2378,6 +2531,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.individual_alloc_id = {}
 -- Size: Individual Alloc Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.individual_alloc_id.size = 8
 
+-- Parse: Individual Alloc Id
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.individual_alloc_id.parse = TvbRange.le_uint64
+
 -- Display: Individual Alloc Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.individual_alloc_id.display = function(value)
   return "Individual Alloc Id: "..value
@@ -2387,7 +2543,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.individual_alloc_id.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.individual_alloc_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.individual_alloc_id.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.individual_alloc_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.individual_alloc_id, range, value, display)
@@ -2401,6 +2557,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.keep_alive_interval = {}
 -- Size: Keep Alive Interval
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.keep_alive_interval.size = 8
 
+-- Parse: Keep Alive Interval
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.keep_alive_interval.parse = TvbRange.le_uint64
+
 -- Display: Keep Alive Interval
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.keep_alive_interval.display = function(value)
   return "Keep Alive Interval: "..value
@@ -2410,7 +2569,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.keep_alive_interval.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.keep_alive_interval.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.keep_alive_interval.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.keep_alive_interval.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.keep_alive_interval, range, value, display)
@@ -2424,6 +2583,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.last_incoming_seq_no = {}
 -- Size: Last Incoming Seq No
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.last_incoming_seq_no.size = 4
 
+-- Parse: Last Incoming Seq No
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.last_incoming_seq_no.parse = TvbRange.le_uint
+
 -- Display: Last Incoming Seq No
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.last_incoming_seq_no.display = function(value)
   return "Last Incoming Seq No: "..value
@@ -2433,7 +2595,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.last_incoming_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.last_incoming_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.last_incoming_seq_no.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.last_incoming_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.last_incoming_seq_no, range, value, display)
@@ -2446,6 +2608,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.last_incoming_seq_no_optional = {}
 
 -- Size: Last Incoming Seq No Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.last_incoming_seq_no_optional.size = 4
+
+-- Parse: Last Incoming Seq No Optional
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.last_incoming_seq_no_optional.parse = TvbRange.le_uint
 
 -- Display: Last Incoming Seq No Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.last_incoming_seq_no_optional.display = function(value)
@@ -2461,7 +2626,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.last_incoming_seq_no_optional.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.last_incoming_seq_no_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.last_incoming_seq_no_optional.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.last_incoming_seq_no_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.last_incoming_seq_no_optional, range, value, display)
@@ -2474,6 +2639,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.last_px = {}
 
 -- Size: Last Px
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.last_px.size = 8
+
+-- Parse: Last Px
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.last_px.parse = TvbRange.le_int64
 
 -- Display: Last Px
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.last_px.display = function(value)
@@ -2489,7 +2657,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.last_px.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.last_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = b3_b3derivatives_binaryentrypoint_sbe_v7_1.last_px.parse(range)
   local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.last_px.translate(raw)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.last_px.display(value, buffer, offset, packet, parent)
 
@@ -2504,6 +2672,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.last_qty = {}
 -- Size: Last Qty
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.last_qty.size = 8
 
+-- Parse: Last Qty
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.last_qty.parse = TvbRange.le_uint64
+
 -- Display: Last Qty
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.last_qty.display = function(value)
   return "Last Qty: "..value
@@ -2513,7 +2684,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.last_qty.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.last_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.last_qty.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.last_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.last_qty, range, value, display)
@@ -2527,6 +2698,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.leaves_qty = {}
 -- Size: Leaves Qty
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.leaves_qty.size = 8
 
+-- Parse: Leaves Qty
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.leaves_qty.parse = TvbRange.le_uint64
+
 -- Display: Leaves Qty
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.leaves_qty.display = function(value)
   return "Leaves Qty: "..value
@@ -2536,7 +2710,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.leaves_qty.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.leaves_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.leaves_qty.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.leaves_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.leaves_qty, range, value, display)
@@ -2549,6 +2723,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.leg_ratio_qty = {}
 
 -- Size: Leg Ratio Qty
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.leg_ratio_qty.size = 8
+
+-- Parse: Leg Ratio Qty
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.leg_ratio_qty.parse = TvbRange.le_int64
 
 -- Display: Leg Ratio Qty
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.leg_ratio_qty.display = function(value)
@@ -2564,7 +2741,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.leg_ratio_qty.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.leg_ratio_qty.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = b3_b3derivatives_binaryentrypoint_sbe_v7_1.leg_ratio_qty.parse(range)
   local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.leg_ratio_qty.translate(raw)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.leg_ratio_qty.display(value, buffer, offset, packet, parent)
 
@@ -2669,6 +2846,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.long_qty = {}
 -- Size: Long Qty
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.long_qty.size = 8
 
+-- Parse: Long Qty
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.long_qty.parse = TvbRange.le_uint64
+
 -- Display: Long Qty
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.long_qty.display = function(value)
   return "Long Qty: "..value
@@ -2678,7 +2858,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.long_qty.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.long_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.long_qty.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.long_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.long_qty, range, value, display)
@@ -2691,6 +2871,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.long_qty_optional = {}
 
 -- Size: Long Qty Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.long_qty_optional.size = 8
+
+-- Parse: Long Qty Optional
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.long_qty_optional.parse = TvbRange.le_uint64
 
 -- Display: Long Qty Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.long_qty_optional.display = function(value)
@@ -2706,7 +2889,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.long_qty_optional.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.long_qty_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.long_qty_optional.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.long_qty_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.long_qty_optional, range, value, display)
@@ -2720,6 +2903,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.market_segment_id = {}
 -- Size: Market Segment Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.market_segment_id.size = 1
 
+-- Parse: Market Segment Id
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.market_segment_id.parse = TvbRange.uint
+
 -- Display: Market Segment Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.market_segment_id.display = function(value)
   return "Market Segment Id: "..value
@@ -2729,7 +2915,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.market_segment_id.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.market_segment_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.market_segment_id.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.market_segment_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.market_segment_id, range, value, display)
@@ -2742,6 +2928,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.market_segment_id_optional = {}
 
 -- Size: Market Segment Id Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.market_segment_id_optional.size = 1
+
+-- Parse: Market Segment Id Optional
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.market_segment_id_optional.parse = TvbRange.uint
 
 -- Display: Market Segment Id Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.market_segment_id_optional.display = function(value)
@@ -2757,7 +2946,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.market_segment_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.market_segment_id_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.market_segment_id_optional.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.market_segment_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.market_segment_id_optional, range, value, display)
@@ -2771,11 +2960,14 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.market_segment_received_time = {}
 -- Size: Market Segment Received Time
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.market_segment_received_time.size = 8
 
+-- Parse: Market Segment Received Time
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.market_segment_received_time.parse = TvbRange.le_uint64
+
 -- Dissect: Market Segment Received Time
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.market_segment_received_time.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.market_segment_received_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.market_segment_received_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.market_segment_received_time
@@ -2801,6 +2993,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_reject_reason = {}
 -- Size: Mass Action Reject Reason
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_reject_reason.size = 1
 
+-- Parse: Mass Action Reject Reason
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_reject_reason.parse = TvbRange.uint
+
 -- Display: Mass Action Reject Reason
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_reject_reason.display = function(value)
   if value == 0 then
@@ -2823,7 +3018,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_reject_reason.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_reject_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_reject_reason.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_reject_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.mass_action_reject_reason, range, value, display)
@@ -2837,6 +3032,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_report_id = {}
 -- Size: Mass Action Report Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_report_id.size = 8
 
+-- Parse: Mass Action Report Id
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_report_id.parse = TvbRange.le_uint64
+
 -- Display: Mass Action Report Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_report_id.display = function(value)
   return "Mass Action Report Id: "..value
@@ -2846,7 +3044,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_report_id.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_report_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_report_id.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_report_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.mass_action_report_id, range, value, display)
@@ -2859,6 +3057,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_report_id_optional = {}
 
 -- Size: Mass Action Report Id Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_report_id_optional.size = 8
+
+-- Parse: Mass Action Report Id Optional
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_report_id_optional.parse = TvbRange.le_uint64
 
 -- Display: Mass Action Report Id Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_report_id_optional.display = function(value)
@@ -2874,7 +3075,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_report_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_report_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_report_id_optional.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_report_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.mass_action_report_id_optional, range, value, display)
@@ -2931,6 +3132,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_scope = {}
 -- Size: Mass Action Scope
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_scope.size = 1
 
+-- Parse: Mass Action Scope
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_scope.parse = TvbRange.uint
+
 -- Display: Mass Action Scope
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_scope.display = function(value)
   if value == 6 then
@@ -2947,7 +3151,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_scope.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_scope.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_scope.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_scope.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.mass_action_scope, range, value, display)
@@ -2960,6 +3164,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_type = {}
 
 -- Size: Mass Action Type
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_type.size = 1
+
+-- Parse: Mass Action Type
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_type.parse = TvbRange.uint
 
 -- Display: Mass Action Type
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_type.labels = {
@@ -2977,7 +3184,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_type.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_type.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_action_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.mass_action_type, range, value, display)
@@ -2990,6 +3197,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_cancel_restatement_reason = {}
 
 -- Size: Mass Cancel Restatement Reason
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_cancel_restatement_reason.size = 1
+
+-- Parse: Mass Cancel Restatement Reason
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_cancel_restatement_reason.parse = TvbRange.uint
 
 -- Display: Mass Cancel Restatement Reason
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_cancel_restatement_reason.display = function(value)
@@ -3010,7 +3220,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_cancel_restatement_reason.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_cancel_restatement_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_cancel_restatement_reason.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.mass_cancel_restatement_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.mass_cancel_restatement_reason, range, value, display)
@@ -3023,6 +3233,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.max_floor = {}
 
 -- Size: Max Floor
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.max_floor.size = 8
+
+-- Parse: Max Floor
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.max_floor.parse = TvbRange.le_uint64
 
 -- Display: Max Floor
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.max_floor.display = function(value)
@@ -3038,7 +3251,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.max_floor.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.max_floor.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.max_floor.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.max_floor.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.max_floor, range, value, display)
@@ -3071,6 +3284,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.memo_length = {}
 -- Size: Memo Length
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.memo_length.size = 1
 
+-- Parse: Memo Length
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.memo_length.parse = TvbRange.uint
+
 -- Display: Memo Length
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.memo_length.display = function(value)
   return "Memo Length: "..value
@@ -3080,7 +3296,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.memo_length.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.memo_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.memo_length.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.memo_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.memo_length, range, value, display)
@@ -3094,6 +3310,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.message_length = {}
 -- Size: Message Length
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.message_length.size = 2
 
+-- Parse: Message Length
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.message_length.parse = TvbRange.le_uint
+
 -- Display: Message Length
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.message_length.display = function(value)
   return "Message Length: "..value
@@ -3103,7 +3322,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.message_length.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.message_length.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.message_length, range, value, display)
@@ -3116,6 +3335,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.min_qty = {}
 
 -- Size: Min Qty
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.min_qty.size = 8
+
+-- Parse: Min Qty
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.min_qty.parse = TvbRange.le_uint64
 
 -- Display: Min Qty
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.min_qty.display = function(value)
@@ -3131,7 +3353,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.min_qty.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.min_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.min_qty.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.min_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.min_qty, range, value, display)
@@ -3144,6 +3366,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.mm_protection_reset = {}
 
 -- Size: Mm Protection Reset
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.mm_protection_reset.size = 1
+
+-- Parse: Mm Protection Reset
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.mm_protection_reset.parse = TvbRange.uint
 
 -- Display: Mm Protection Reset
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.mm_protection_reset.labels = {
@@ -3159,7 +3384,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.mm_protection_reset.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.mm_protection_reset.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.mm_protection_reset.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.mm_protection_reset.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.mm_protection_reset, range, value, display)
@@ -3173,6 +3398,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.msg_seq_num = {}
 -- Size: Msg Seq Num
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.msg_seq_num.size = 4
 
+-- Parse: Msg Seq Num
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.msg_seq_num.parse = TvbRange.le_uint
+
 -- Display: Msg Seq Num
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.msg_seq_num.display = function(value)
   return "Msg Seq Num: "..value
@@ -3182,7 +3410,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.msg_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.msg_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.msg_seq_num.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.msg_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.msg_seq_num, range, value, display)
@@ -3250,6 +3478,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.negotiation_reject_code = {}
 -- Size: Negotiation Reject Code
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.negotiation_reject_code.size = 1
 
+-- Parse: Negotiation Reject Code
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.negotiation_reject_code.parse = TvbRange.uint
+
 -- Display: Negotiation Reject Code
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.negotiation_reject_code.labels = {
   [0] = "Negotiation Reject Code: Unspecified (0)",
@@ -3274,7 +3505,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.negotiation_reject_code.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.negotiation_reject_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.negotiation_reject_code.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.negotiation_reject_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.negotiation_reject_code, range, value, display)
@@ -3288,6 +3519,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.next_seq_no = {}
 -- Size: Next Seq No
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.next_seq_no.size = 4
 
+-- Parse: Next Seq No
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.next_seq_no.parse = TvbRange.le_uint
+
 -- Display: Next Seq No
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.next_seq_no.display = function(value)
   return "Next Seq No: "..value
@@ -3297,7 +3531,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.next_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.next_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.next_seq_no.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.next_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.next_seq_no, range, value, display)
@@ -3311,6 +3545,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.num_in_group = {}
 -- Size: Num In Group
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.num_in_group.size = 1
 
+-- Parse: Num In Group
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.num_in_group.parse = TvbRange.uint
+
 -- Display: Num In Group
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.num_in_group.display = function(value)
   return "Num In Group: "..value
@@ -3320,7 +3557,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.num_in_group.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.num_in_group.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.num_in_group.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.num_in_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.num_in_group, range, value, display)
@@ -3334,6 +3571,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_1_padding_1 = {}
 -- Size: Offset 1 Padding 1
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_1_padding_1.size = 1
 
+-- Parse: Offset 1 Padding 1
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_1_padding_1.parse = TvbRange.bytes
+
 -- Display: Offset 1 Padding 1
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_1_padding_1.display = function(value)
   return "Offset 1 Padding 1: "..value
@@ -3343,7 +3583,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_1_padding_1.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_1_padding_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_1_padding_1.parse(range):tohex(false, " ")
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_1_padding_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.offset_1_padding_1, range, range:raw(), display)
@@ -3357,6 +3597,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_118_padding_2 = {}
 -- Size: Offset 118 Padding 2
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_118_padding_2.size = 2
 
+-- Parse: Offset 118 Padding 2
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_118_padding_2.parse = TvbRange.bytes
+
 -- Display: Offset 118 Padding 2
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_118_padding_2.display = function(value)
   return "Offset 118 Padding 2: "..value
@@ -3366,7 +3609,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_118_padding_2.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_118_padding_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_118_padding_2.parse(range):tohex(false, " ")
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_118_padding_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.offset_118_padding_2, range, range:raw(), display)
@@ -3380,6 +3623,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_119_padding_1 = {}
 -- Size: Offset 119 Padding 1
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_119_padding_1.size = 1
 
+-- Parse: Offset 119 Padding 1
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_119_padding_1.parse = TvbRange.bytes
+
 -- Display: Offset 119 Padding 1
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_119_padding_1.display = function(value)
   return "Offset 119 Padding 1: "..value
@@ -3389,7 +3635,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_119_padding_1.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_119_padding_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_119_padding_1.parse(range):tohex(false, " ")
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_119_padding_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.offset_119_padding_1, range, range:raw(), display)
@@ -3403,6 +3649,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_18_padding_2 = {}
 -- Size: Offset 18 Padding 2
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_18_padding_2.size = 2
 
+-- Parse: Offset 18 Padding 2
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_18_padding_2.parse = TvbRange.bytes
+
 -- Display: Offset 18 Padding 2
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_18_padding_2.display = function(value)
   return "Offset 18 Padding 2: "..value
@@ -3412,7 +3661,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_18_padding_2.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_18_padding_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_18_padding_2.parse(range):tohex(false, " ")
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_18_padding_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.offset_18_padding_2, range, range:raw(), display)
@@ -3426,6 +3675,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_19_padding_1 = {}
 -- Size: Offset 19 Padding 1
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_19_padding_1.size = 1
 
+-- Parse: Offset 19 Padding 1
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_19_padding_1.parse = TvbRange.bytes
+
 -- Display: Offset 19 Padding 1
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_19_padding_1.display = function(value)
   return "Offset 19 Padding 1: "..value
@@ -3435,7 +3687,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_19_padding_1.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_19_padding_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_19_padding_1.parse(range):tohex(false, " ")
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_19_padding_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.offset_19_padding_1, range, range:raw(), display)
@@ -3449,6 +3701,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_2_padding_2 = {}
 -- Size: Offset 2 Padding 2
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_2_padding_2.size = 2
 
+-- Parse: Offset 2 Padding 2
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_2_padding_2.parse = TvbRange.bytes
+
 -- Display: Offset 2 Padding 2
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_2_padding_2.display = function(value)
   return "Offset 2 Padding 2: "..value
@@ -3458,7 +3713,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_2_padding_2.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_2_padding_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_2_padding_2.parse(range):tohex(false, " ")
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_2_padding_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.offset_2_padding_2, range, range:raw(), display)
@@ -3472,6 +3727,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_21_padding_1 = {}
 -- Size: Offset 21 Padding 1
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_21_padding_1.size = 1
 
+-- Parse: Offset 21 Padding 1
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_21_padding_1.parse = TvbRange.bytes
+
 -- Display: Offset 21 Padding 1
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_21_padding_1.display = function(value)
   return "Offset 21 Padding 1: "..value
@@ -3481,7 +3739,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_21_padding_1.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_21_padding_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_21_padding_1.parse(range):tohex(false, " ")
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_21_padding_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.offset_21_padding_1, range, range:raw(), display)
@@ -3495,6 +3753,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_25_padding_3 = {}
 -- Size: Offset 25 Padding 3
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_25_padding_3.size = 3
 
+-- Parse: Offset 25 Padding 3
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_25_padding_3.parse = TvbRange.bytes
+
 -- Display: Offset 25 Padding 3
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_25_padding_3.display = function(value)
   return "Offset 25 Padding 3: "..value
@@ -3504,7 +3765,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_25_padding_3.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_25_padding_3.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_25_padding_3.parse(range):tohex(false, " ")
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_25_padding_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.offset_25_padding_3, range, range:raw(), display)
@@ -3518,6 +3779,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_31_padding_1 = {}
 -- Size: Offset 31 Padding 1
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_31_padding_1.size = 1
 
+-- Parse: Offset 31 Padding 1
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_31_padding_1.parse = TvbRange.bytes
+
 -- Display: Offset 31 Padding 1
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_31_padding_1.display = function(value)
   return "Offset 31 Padding 1: "..value
@@ -3527,7 +3791,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_31_padding_1.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_31_padding_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_31_padding_1.parse(range):tohex(false, " ")
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_31_padding_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.offset_31_padding_1, range, range:raw(), display)
@@ -3541,6 +3805,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_33_padding_1 = {}
 -- Size: Offset 33 Padding 1
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_33_padding_1.size = 1
 
+-- Parse: Offset 33 Padding 1
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_33_padding_1.parse = TvbRange.bytes
+
 -- Display: Offset 33 Padding 1
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_33_padding_1.display = function(value)
   return "Offset 33 Padding 1: "..value
@@ -3550,7 +3817,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_33_padding_1.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_33_padding_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_33_padding_1.parse(range):tohex(false, " ")
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_33_padding_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.offset_33_padding_1, range, range:raw(), display)
@@ -3564,6 +3831,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_49_padding_1 = {}
 -- Size: Offset 49 Padding 1
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_49_padding_1.size = 1
 
+-- Parse: Offset 49 Padding 1
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_49_padding_1.parse = TvbRange.bytes
+
 -- Display: Offset 49 Padding 1
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_49_padding_1.display = function(value)
   return "Offset 49 Padding 1: "..value
@@ -3573,7 +3843,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_49_padding_1.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_49_padding_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_49_padding_1.parse(range):tohex(false, " ")
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_49_padding_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.offset_49_padding_1, range, range:raw(), display)
@@ -3587,6 +3857,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_54_padding_2 = {}
 -- Size: Offset 54 Padding 2
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_54_padding_2.size = 2
 
+-- Parse: Offset 54 Padding 2
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_54_padding_2.parse = TvbRange.bytes
+
 -- Display: Offset 54 Padding 2
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_54_padding_2.display = function(value)
   return "Offset 54 Padding 2: "..value
@@ -3596,7 +3869,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_54_padding_2.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_54_padding_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_54_padding_2.parse(range):tohex(false, " ")
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_54_padding_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.offset_54_padding_2, range, range:raw(), display)
@@ -3610,6 +3883,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_59_padding_1 = {}
 -- Size: Offset 59 Padding 1
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_59_padding_1.size = 1
 
+-- Parse: Offset 59 Padding 1
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_59_padding_1.parse = TvbRange.bytes
+
 -- Display: Offset 59 Padding 1
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_59_padding_1.display = function(value)
   return "Offset 59 Padding 1: "..value
@@ -3619,7 +3895,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_59_padding_1.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_59_padding_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_59_padding_1.parse(range):tohex(false, " ")
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.offset_59_padding_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.offset_59_padding_1, range, range:raw(), display)
@@ -3632,6 +3908,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.onbehalf_firm = {}
 
 -- Size: Onbehalf Firm
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.onbehalf_firm.size = 4
+
+-- Parse: Onbehalf Firm
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.onbehalf_firm.parse = TvbRange.le_uint
 
 -- Display: Onbehalf Firm
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.onbehalf_firm.display = function(value)
@@ -3647,7 +3926,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.onbehalf_firm.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.onbehalf_firm.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.onbehalf_firm.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.onbehalf_firm.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.onbehalf_firm, range, value, display)
@@ -3660,6 +3939,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.ord_rej_reason = {}
 
 -- Size: Ord Rej Reason
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.ord_rej_reason.size = 4
+
+-- Parse: Ord Rej Reason
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.ord_rej_reason.parse = TvbRange.le_uint
 
 -- Display: Ord Rej Reason
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.ord_rej_reason.labels = {
@@ -4159,7 +4441,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.ord_rej_reason.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.ord_rej_reason.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.ord_rej_reason.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.ord_rej_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.ord_rej_reason, range, value, display)
@@ -4303,6 +4585,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.order_id = {}
 -- Size: Order Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.order_id.size = 8
 
+-- Parse: Order Id
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.order_id.parse = TvbRange.le_uint64
+
 -- Display: Order Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.order_id.display = function(value)
   return "Order Id: "..value
@@ -4312,7 +4597,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.order_id.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.order_id.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.order_id, range, value, display)
@@ -4325,6 +4610,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.order_id_optional = {}
 
 -- Size: Order Id Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.order_id_optional.size = 8
+
+-- Parse: Order Id Optional
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.order_id_optional.parse = TvbRange.le_uint64
 
 -- Display: Order Id Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.order_id_optional.display = function(value)
@@ -4340,7 +4628,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.order_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.order_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.order_id_optional.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.order_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.order_id_optional, range, value, display)
@@ -4354,6 +4642,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.order_qty = {}
 -- Size: Order Qty
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.order_qty.size = 8
 
+-- Parse: Order Qty
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.order_qty.parse = TvbRange.le_uint64
+
 -- Display: Order Qty
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.order_qty.display = function(value)
   return "Order Qty: "..value
@@ -4363,7 +4654,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.order_qty.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.order_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.order_qty.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.order_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.order_qty, range, value, display)
@@ -4376,6 +4667,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.order_qty_optional = {}
 
 -- Size: Order Qty Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.order_qty_optional.size = 8
+
+-- Parse: Order Qty Optional
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.order_qty_optional.parse = TvbRange.le_uint64
 
 -- Display: Order Qty Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.order_qty_optional.display = function(value)
@@ -4391,7 +4685,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.order_qty_optional.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.order_qty_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.order_qty_optional.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.order_qty_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.order_qty_optional, range, value, display)
@@ -4404,6 +4698,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.ordtagid = {}
 
 -- Size: OrdTagId
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.ordtagid.size = 1
+
+-- Parse: OrdTagId
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.ordtagid.parse = TvbRange.uint
 
 -- Display: OrdTagId
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.ordtagid.display = function(value)
@@ -4419,7 +4716,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.ordtagid.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.ordtagid.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.ordtagid.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.ordtagid.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.ordtagid, range, value, display)
@@ -4491,6 +4788,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.orig_pos_req_ref_id = {}
 -- Size: Orig Pos Req Ref Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.orig_pos_req_ref_id.size = 8
 
+-- Parse: Orig Pos Req Ref Id
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.orig_pos_req_ref_id.parse = TvbRange.le_uint64
+
 -- Display: Orig Pos Req Ref Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.orig_pos_req_ref_id.display = function(value)
   -- Check if field has value
@@ -4505,7 +4805,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.orig_pos_req_ref_id.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.orig_pos_req_ref_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.orig_pos_req_ref_id.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.orig_pos_req_ref_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.orig_pos_req_ref_id, range, value, display)
@@ -4518,6 +4818,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.origclordid = {}
 
 -- Size: OrigClOrdId
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.origclordid.size = 8
+
+-- Parse: OrigClOrdId
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.origclordid.parse = TvbRange.le_uint64
 
 -- Display: OrigClOrdId
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.origclordid.display = function(value)
@@ -4533,7 +4836,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.origclordid.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.origclordid.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.origclordid.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.origclordid.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.origclordid, range, value, display)
@@ -4583,6 +4886,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.padding_1 = {}
 -- Size: Padding 1
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.padding_1.size = 1
 
+-- Parse: Padding 1
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.padding_1.parse = TvbRange.bytes
+
 -- Display: Padding 1
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.padding_1.display = function(value)
   return "Padding 1: "..value
@@ -4592,7 +4898,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.padding_1.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.padding_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.padding_1.parse(range):tohex(false, " ")
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.padding_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.padding_1, range, range:raw(), display)
@@ -4688,6 +4994,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_maint_result = {}
 -- Size: Pos Maint Result
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_maint_result.size = 4
 
+-- Parse: Pos Maint Result
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_maint_result.parse = TvbRange.le_uint
+
 -- Display: Pos Maint Result
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_maint_result.display = function(value)
   -- Check if field has value
@@ -4702,7 +5011,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_maint_result.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_maint_result.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_maint_result.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_maint_result.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.pos_maint_result, range, value, display)
@@ -4716,6 +5025,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_maint_rpt_id = {}
 -- Size: Pos Maint Rpt Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_maint_rpt_id.size = 8
 
+-- Parse: Pos Maint Rpt Id
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_maint_rpt_id.parse = TvbRange.le_uint64
+
 -- Display: Pos Maint Rpt Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_maint_rpt_id.display = function(value)
   return "Pos Maint Rpt Id: "..value
@@ -4725,7 +5037,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_maint_rpt_id.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_maint_rpt_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_maint_rpt_id.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_maint_rpt_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.pos_maint_rpt_id, range, value, display)
@@ -4738,6 +5050,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_maint_rpt_ref_id = {}
 
 -- Size: Pos Maint Rpt Ref Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_maint_rpt_ref_id.size = 8
+
+-- Parse: Pos Maint Rpt Ref Id
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_maint_rpt_ref_id.parse = TvbRange.le_uint64
 
 -- Display: Pos Maint Rpt Ref Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_maint_rpt_ref_id.display = function(value)
@@ -4753,7 +5068,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_maint_rpt_ref_id.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_maint_rpt_ref_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_maint_rpt_ref_id.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_maint_rpt_ref_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.pos_maint_rpt_ref_id, range, value, display)
@@ -4816,6 +5131,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_req_id = {}
 -- Size: Pos Req Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_req_id.size = 8
 
+-- Parse: Pos Req Id
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_req_id.parse = TvbRange.le_uint64
+
 -- Display: Pos Req Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_req_id.display = function(value)
   return "Pos Req Id: "..value
@@ -4825,7 +5143,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_req_id.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_req_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_req_id.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_req_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.pos_req_id, range, value, display)
@@ -4838,6 +5156,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_req_id_optional = {}
 
 -- Size: Pos Req Id Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_req_id_optional.size = 8
+
+-- Parse: Pos Req Id Optional
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_req_id_optional.parse = TvbRange.le_uint64
 
 -- Display: Pos Req Id Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_req_id_optional.display = function(value)
@@ -4853,7 +5174,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_req_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_req_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_req_id_optional.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_req_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.pos_req_id_optional, range, value, display)
@@ -4866,6 +5187,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_trans_type = {}
 
 -- Size: Pos Trans Type
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_trans_type.size = 1
+
+-- Parse: Pos Trans Type
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_trans_type.parse = TvbRange.uint
 
 -- Display: Pos Trans Type
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_trans_type.labels = {
@@ -4882,7 +5206,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_trans_type.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_trans_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_trans_type.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.pos_trans_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.pos_trans_type, range, value, display)
@@ -4951,6 +5275,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.poss_resend = {}
 -- Size: Poss Resend
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.poss_resend.size = 1
 
+-- Parse: Poss Resend
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.poss_resend.parse = TvbRange.uint
+
 -- Display: Poss Resend
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.poss_resend.display = function(value)
   return "Poss Resend: "..value
@@ -4960,7 +5287,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.poss_resend.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.poss_resend.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.poss_resend.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.poss_resend.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.poss_resend, range, value, display)
@@ -4973,6 +5300,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.prefix = {}
 
 -- Size: Prefix
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.prefix.size = 2
+
+-- Parse: Prefix
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.prefix.parse = TvbRange.le_uint
 
 -- Display: Prefix
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.prefix.display = function(value)
@@ -4988,7 +5318,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.prefix.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.prefix.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.prefix.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.prefix.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.prefix, range, value, display)
@@ -5001,6 +5331,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.price = {}
 
 -- Size: Price
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.price.size = 8
+
+-- Parse: Price
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.price.parse = TvbRange.le_int64
 
 -- Display: Price
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.price.display = function(value)
@@ -5016,7 +5349,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.price.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = b3_b3derivatives_binaryentrypoint_sbe_v7_1.price.parse(range)
   local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.price.translate(raw)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.price.display(value, buffer, offset, packet, parent)
 
@@ -5030,6 +5363,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.price_optional = {}
 
 -- Size: Price Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.price_optional.size = 8
+
+-- Parse: Price Optional
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.price_optional.parse = TvbRange.le_int64
 
 -- Display: Price Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.price_optional.display = function(raw, value)
@@ -5055,7 +5391,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.price_optional.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.price_optional.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = b3_b3derivatives_binaryentrypoint_sbe_v7_1.price_optional.parse(range)
   local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.price_optional.translate(raw)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.price_optional.display(raw, value, buffer, offset, packet, parent)
 
@@ -5069,6 +5405,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.protection_price = {}
 
 -- Size: Protection Price
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.protection_price.size = 8
+
+-- Parse: Protection Price
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.protection_price.parse = TvbRange.le_int64
 
 -- Display: Protection Price
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.protection_price.display = function(raw, value)
@@ -5094,7 +5433,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.protection_price.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.protection_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = b3_b3derivatives_binaryentrypoint_sbe_v7_1.protection_price.parse(range)
   local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.protection_price.translate(raw)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.protection_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -5109,6 +5448,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.quantity = {}
 -- Size: Quantity
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.quantity.size = 8
 
+-- Parse: Quantity
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.quantity.parse = TvbRange.le_uint64
+
 -- Display: Quantity
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.quantity.display = function(value)
   return "Quantity: "..value
@@ -5118,7 +5460,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.quantity.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.quantity.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.quantity, range, value, display)
@@ -5132,6 +5474,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_id = {}
 -- Size: Quote Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_id.size = 8
 
+-- Parse: Quote Id
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_id.parse = TvbRange.le_uint64
+
 -- Display: Quote Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_id.display = function(value)
   return "Quote Id: "..value
@@ -5141,7 +5486,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_id.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_id.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.quote_id, range, value, display)
@@ -5154,6 +5499,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_id_optional = {}
 
 -- Size: Quote Id Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_id_optional.size = 8
+
+-- Parse: Quote Id Optional
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_id_optional.parse = TvbRange.le_uint64
 
 -- Display: Quote Id Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_id_optional.display = function(value)
@@ -5169,7 +5517,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_id_optional.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.quote_id_optional, range, value, display)
@@ -5182,6 +5530,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_reject_reason = {}
 
 -- Size: Quote Reject Reason
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_reject_reason.size = 4
+
+-- Parse: Quote Reject Reason
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_reject_reason.parse = TvbRange.le_uint
 
 -- Display: Quote Reject Reason
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_reject_reason.display = function(value)
@@ -5283,7 +5634,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_reject_reason.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_reject_reason.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_reject_reason.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_reject_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.quote_reject_reason, range, value, display)
@@ -5316,6 +5667,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_req_id_length = {}
 -- Size: Quote Req Id Length
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_req_id_length.size = 1
 
+-- Parse: Quote Req Id Length
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_req_id_length.parse = TvbRange.uint
+
 -- Display: Quote Req Id Length
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_req_id_length.display = function(value)
   return "Quote Req Id Length: "..value
@@ -5325,7 +5679,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_req_id_length.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_req_id_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_req_id_length.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_req_id_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.quote_req_id_length, range, value, display)
@@ -5338,6 +5692,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_request_reject_reason = {}
 
 -- Size: Quote Request Reject Reason
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_request_reject_reason.size = 4
+
+-- Parse: Quote Request Reject Reason
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_request_reject_reason.parse = TvbRange.le_uint
 
 -- Display: Quote Request Reject Reason
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_request_reject_reason.display = function(value)
@@ -5353,7 +5710,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_request_reject_reason.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_request_reject_reason.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_request_reject_reason.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_request_reject_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.quote_request_reject_reason, range, value, display)
@@ -5366,6 +5723,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_status = {}
 
 -- Size: Quote Status
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_status.size = 1
+
+-- Parse: Quote Status
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_status.parse = TvbRange.uint
 
 -- Display: Quote Status
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_status.labels = {
@@ -5386,7 +5746,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_status.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_status.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.quote_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.quote_status, range, value, display)
@@ -5457,6 +5817,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.ref_comp_id = {}
 -- Size: Ref Comp Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.ref_comp_id.size = 4
 
+-- Parse: Ref Comp Id
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.ref_comp_id.parse = TvbRange.le_uint
+
 -- Display: Ref Comp Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.ref_comp_id.display = function(value)
   return "Ref Comp Id: "..value
@@ -5466,7 +5829,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.ref_comp_id.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.ref_comp_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.ref_comp_id.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.ref_comp_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.ref_comp_id, range, value, display)
@@ -5479,6 +5842,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.ref_msg_type = {}
 
 -- Size: Ref Msg Type
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.ref_msg_type.size = 1
+
+-- Parse: Ref Msg Type
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.ref_msg_type.parse = TvbRange.uint
 
 -- Display: Ref Msg Type
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.ref_msg_type.labels = {
@@ -5531,7 +5897,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.ref_msg_type.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.ref_msg_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.ref_msg_type.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.ref_msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.ref_msg_type, range, value, display)
@@ -5545,6 +5911,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.ref_seq_num = {}
 -- Size: Ref Seq Num
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.ref_seq_num.size = 4
 
+-- Parse: Ref Seq Num
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.ref_seq_num.parse = TvbRange.le_uint
+
 -- Display: Ref Seq Num
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.ref_seq_num.display = function(value)
   return "Ref Seq Num: "..value
@@ -5554,7 +5923,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.ref_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.ref_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.ref_seq_num.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.ref_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.ref_seq_num, range, value, display)
@@ -5568,11 +5937,14 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.request_timestamp = {}
 -- Size: Request Timestamp
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.request_timestamp.size = 8
 
+-- Parse: Request Timestamp
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.request_timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Request Timestamp
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.request_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.request_timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.request_timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.request_timestamp
@@ -5590,6 +5962,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.retransmit_reject_code = {}
 
 -- Size: Retransmit Reject Code
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.retransmit_reject_code.size = 1
+
+-- Parse: Retransmit Reject Code
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.retransmit_reject_code.parse = TvbRange.uint
 
 -- Display: Retransmit Reject Code
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.retransmit_reject_code.labels = {
@@ -5611,7 +5986,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.retransmit_reject_code.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.retransmit_reject_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.retransmit_reject_code.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.retransmit_reject_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.retransmit_reject_code, range, value, display)
@@ -5624,6 +5999,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.routing_instruction = {}
 
 -- Size: Routing Instruction
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.routing_instruction.size = 1
+
+-- Parse: Routing Instruction
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.routing_instruction.parse = TvbRange.uint
 
 -- Display: Routing Instruction
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.routing_instruction.display = function(value)
@@ -5650,7 +6028,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.routing_instruction.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.routing_instruction.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.routing_instruction.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.routing_instruction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.routing_instruction, range, value, display)
@@ -5663,6 +6041,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.schema_id = {}
 
 -- Size: Schema Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.schema_id.size = 2
+
+-- Parse: Schema Id
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.schema_id.parse = TvbRange.le_uint
 
 -- Display: Schema Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.schema_id.display = function(value)
@@ -5677,7 +6058,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.schema_id.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.schema_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.schema_id.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.schema_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.schema_id, range, value, display)
@@ -5690,6 +6071,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.secondary_exec_id = {}
 
 -- Size: Secondary Exec Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.secondary_exec_id.size = 8
+
+-- Parse: Secondary Exec Id
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.secondary_exec_id.parse = TvbRange.le_uint64
 
 -- Display: Secondary Exec Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.secondary_exec_id.display = function(value)
@@ -5705,7 +6089,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.secondary_exec_id.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.secondary_exec_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.secondary_exec_id.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.secondary_exec_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.secondary_exec_id, range, value, display)
@@ -5719,6 +6103,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.secondary_order_id = {}
 -- Size: Secondary Order Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.secondary_order_id.size = 8
 
+-- Parse: Secondary Order Id
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.secondary_order_id.parse = TvbRange.le_uint64
+
 -- Display: Secondary Order Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.secondary_order_id.display = function(value)
   return "Secondary Order Id: "..value
@@ -5728,7 +6115,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.secondary_order_id.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.secondary_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.secondary_order_id.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.secondary_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.secondary_order_id, range, value, display)
@@ -5741,6 +6128,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.secondary_order_id_optional = {}
 
 -- Size: Secondary Order Id Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.secondary_order_id_optional.size = 8
+
+-- Parse: Secondary Order Id Optional
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.secondary_order_id_optional.parse = TvbRange.le_uint64
 
 -- Display: Secondary Order Id Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.secondary_order_id_optional.display = function(value)
@@ -5756,7 +6146,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.secondary_order_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.secondary_order_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.secondary_order_id_optional.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.secondary_order_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.secondary_order_id_optional, range, value, display)
@@ -5770,6 +6160,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_id = {}
 -- Size: Security Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_id.size = 8
 
+-- Parse: Security Id
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_id.parse = TvbRange.le_uint64
+
 -- Display: Security Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_id.display = function(value)
   return "Security Id: "..value
@@ -5779,7 +6172,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_id.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_id.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.security_id, range, value, display)
@@ -5792,6 +6185,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_id_optional = {}
 
 -- Size: Security Id Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_id_optional.size = 8
+
+-- Parse: Security Id Optional
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_id_optional.parse = TvbRange.le_uint64
 
 -- Display: Security Id Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_id_optional.display = function(value)
@@ -5807,7 +6203,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_id_optional.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.security_id_optional, range, value, display)
@@ -5821,6 +6217,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_req_id = {}
 -- Size: Security Req Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_req_id.size = 8
 
+-- Parse: Security Req Id
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_req_id.parse = TvbRange.le_uint64
+
 -- Display: Security Req Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_req_id.display = function(value)
   return "Security Req Id: "..value
@@ -5830,7 +6229,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_req_id.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_req_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_req_id.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_req_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.security_req_id, range, value, display)
@@ -5844,6 +6243,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_response_id = {}
 -- Size: Security Response Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_response_id.size = 8
 
+-- Parse: Security Response Id
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_response_id.parse = TvbRange.le_uint64
+
 -- Display: Security Response Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_response_id.display = function(value)
   return "Security Response Id: "..value
@@ -5853,7 +6255,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_response_id.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_response_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_response_id.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_response_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.security_response_id, range, value, display)
@@ -5866,6 +6268,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_response_type = {}
 
 -- Size: Security Response Type
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_response_type.size = 1
+
+-- Parse: Security Response Type
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_response_type.parse = TvbRange.uint
 
 -- Display: Security Response Type
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_response_type.labels = {
@@ -5882,7 +6287,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_response_type.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_response_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_response_type.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.security_response_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.security_response_type, range, value, display)
@@ -5940,6 +6345,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.self_trade_prevention_instruction = {
 -- Size: Self Trade Prevention Instruction
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.self_trade_prevention_instruction.size = 1
 
+-- Parse: Self Trade Prevention Instruction
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.self_trade_prevention_instruction.parse = TvbRange.uint
+
 -- Display: Self Trade Prevention Instruction
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.self_trade_prevention_instruction.display = function(value)
   if value == 1 then
@@ -5962,7 +6370,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.self_trade_prevention_instruction.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.self_trade_prevention_instruction.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.self_trade_prevention_instruction.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.self_trade_prevention_instruction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.self_trade_prevention_instruction, range, value, display)
@@ -6015,11 +6423,14 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.sending_time = {}
 -- Size: Sending Time
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.sending_time.size = 8
 
+-- Parse: Sending Time
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.sending_time.parse = TvbRange.le_uint64
+
 -- Dissect: Sending Time
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.sending_time.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.sending_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.sending_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.sending_time
@@ -6045,6 +6456,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.session_id = {}
 -- Size: Session Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.session_id.size = 4
 
+-- Parse: Session Id
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.session_id.parse = TvbRange.le_uint
+
 -- Display: Session Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.session_id.display = function(value)
   return "Session Id: "..value
@@ -6054,7 +6468,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.session_id.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.session_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.session_id.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.session_id, range, value, display)
@@ -6068,6 +6482,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.session_ver_id = {}
 -- Size: Session Ver Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.session_ver_id.size = 8
 
+-- Parse: Session Ver Id
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.session_ver_id.parse = TvbRange.le_uint64
+
 -- Display: Session Ver Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.session_ver_id.display = function(value)
   return "Session Ver Id: "..value
@@ -6077,7 +6494,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.session_ver_id.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.session_ver_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.session_ver_id.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.session_ver_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.session_ver_id, range, value, display)
@@ -6191,6 +6608,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.short_qty = {}
 -- Size: Short Qty
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.short_qty.size = 8
 
+-- Parse: Short Qty
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.short_qty.parse = TvbRange.le_uint64
+
 -- Display: Short Qty
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.short_qty.display = function(value)
   -- Check if field has value
@@ -6205,7 +6625,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.short_qty.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.short_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.short_qty.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.short_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.short_qty, range, value, display)
@@ -6356,6 +6776,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.single_cancel_restatement_reason = {}
 -- Size: Single Cancel Restatement Reason
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.single_cancel_restatement_reason.size = 1
 
+-- Parse: Single Cancel Restatement Reason
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.single_cancel_restatement_reason.parse = TvbRange.uint
+
 -- Display: Single Cancel Restatement Reason
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.single_cancel_restatement_reason.display = function(value)
   if value == 203 then
@@ -6372,7 +6795,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.single_cancel_restatement_reason.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.single_cancel_restatement_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.single_cancel_restatement_reason.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.single_cancel_restatement_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.single_cancel_restatement_reason, range, value, display)
@@ -6385,6 +6808,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.stop_px = {}
 
 -- Size: Stop Px
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.stop_px.size = 8
+
+-- Parse: Stop Px
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.stop_px.parse = TvbRange.le_int64
 
 -- Display: Stop Px
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.stop_px.display = function(raw, value)
@@ -6410,7 +6836,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.stop_px.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.stop_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = b3_b3derivatives_binaryentrypoint_sbe_v7_1.stop_px.parse(range)
   local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.stop_px.translate(raw)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.stop_px.display(raw, value, buffer, offset, packet, parent)
 
@@ -6464,6 +6890,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.template_id = {}
 -- Size: Template Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.template_id.size = 2
 
+-- Parse: Template Id
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.template_id.parse = TvbRange.le_uint
+
 -- Display: Template Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.template_id.labels = {
   [1] = "Template Id: Negotiate Message (1)",
@@ -6515,7 +6944,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.template_id.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.template_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.template_id.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.template_id, range, value, display)
@@ -6528,6 +6957,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.termination_code = {}
 
 -- Size: Termination Code
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.termination_code.size = 1
+
+-- Parse: Termination Code
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.termination_code.parse = TvbRange.uint
 
 -- Display: Termination Code
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.termination_code.labels = {
@@ -6559,7 +6991,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.termination_code.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.termination_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.termination_code.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.termination_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.termination_code, range, value, display)
@@ -6592,6 +7024,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.text_length = {}
 -- Size: Text Length
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.text_length.size = 1
 
+-- Parse: Text Length
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.text_length.parse = TvbRange.uint
+
 -- Display: Text Length
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.text_length.display = function(value)
   return "Text Length: "..value
@@ -6601,7 +7036,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.text_length.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.text_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.text_length.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.text_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.text_length, range, value, display)
@@ -6614,6 +7049,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.threshold_amount = {}
 
 -- Size: Threshold Amount
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.threshold_amount.size = 8
+
+-- Parse: Threshold Amount
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.threshold_amount.parse = TvbRange.le_int64
 
 -- Display: Threshold Amount
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.threshold_amount.display = function(raw, value)
@@ -6639,7 +7077,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.threshold_amount.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.threshold_amount.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = b3_b3derivatives_binaryentrypoint_sbe_v7_1.threshold_amount.parse(range)
   local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.threshold_amount.translate(raw)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.threshold_amount.display(raw, value, buffer, offset, packet, parent)
 
@@ -6824,11 +7262,14 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.timestamp = {}
 -- Size: Timestamp
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.timestamp.size = 8
 
+-- Parse: Timestamp
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Timestamp
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.timestamp
@@ -6847,6 +7288,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.tot_no_related_sym = {}
 -- Size: Tot No Related Sym
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.tot_no_related_sym.size = 1
 
+-- Parse: Tot No Related Sym
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.tot_no_related_sym.parse = TvbRange.uint
+
 -- Display: Tot No Related Sym
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.tot_no_related_sym.display = function(value)
   -- Check if field has value
@@ -6861,7 +7305,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.tot_no_related_sym.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.tot_no_related_sym.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.tot_no_related_sym.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.tot_no_related_sym.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.tot_no_related_sym, range, value, display)
@@ -6875,6 +7319,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.trade_date = {}
 -- Size: Trade Date
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.trade_date.size = 2
 
+-- Parse: Trade Date
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.trade_date.parse = TvbRange.le_uint
+
 -- Display: Trade Date
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.trade_date.display = function(value)
   return string.format("Trade Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -6884,7 +7331,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.trade_date.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.trade_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.trade_date.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.trade_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.trade_date, range, value, display)
@@ -6897,6 +7344,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.trade_date_optional = {}
 
 -- Size: Trade Date Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.trade_date_optional.size = 2
+
+-- Parse: Trade Date Optional
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.trade_date_optional.parse = TvbRange.le_uint
 
 -- Display: Trade Date Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.trade_date_optional.display = function(value)
@@ -6912,7 +7362,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.trade_date_optional.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.trade_date_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.trade_date_optional.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.trade_date_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.trade_date_optional, range, value, display)
@@ -6926,6 +7376,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.trade_id = {}
 -- Size: Trade Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.trade_id.size = 4
 
+-- Parse: Trade Id
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.trade_id.parse = TvbRange.le_uint
+
 -- Display: Trade Id
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -6935,7 +7388,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.trade_id.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.trade_id, range, value, display)
@@ -6948,6 +7401,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.trade_id_optional = {}
 
 -- Size: Trade Id Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.trade_id_optional.size = 4
+
+-- Parse: Trade Id Optional
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.trade_id_optional.parse = TvbRange.le_uint
 
 -- Display: Trade Id Optional
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.trade_id_optional.display = function(value)
@@ -6963,7 +7419,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.trade_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.trade_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.trade_id_optional.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.trade_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.trade_id_optional, range, value, display)
@@ -6977,11 +7433,14 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.transact_time = {}
 -- Size: Transact Time
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.transact_time.size = 8
 
+-- Parse: Transact Time
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.transact_time.parse = TvbRange.le_uint64
+
 -- Dissect: Transact Time
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.transact_time.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.transact_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.transact_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.transact_time
@@ -7000,6 +7459,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.version = {}
 -- Size: Version
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.version.size = 2
 
+-- Parse: Version
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.version.parse = TvbRange.le_uint
+
 -- Display: Version
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.version.display = function(value)
   if value == 1 then
@@ -7013,7 +7475,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.version.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.version.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.version.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.version, range, value, display)
@@ -7026,6 +7488,9 @@ b3_b3derivatives_binaryentrypoint_sbe_v7_1.working_indicator = {}
 
 -- Size: Working Indicator
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.working_indicator.size = 1
+
+-- Parse: Working Indicator
+b3_b3derivatives_binaryentrypoint_sbe_v7_1.working_indicator.parse = TvbRange.uint
 
 -- Display: Working Indicator
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.working_indicator.labels = {
@@ -7041,7 +7506,7 @@ end
 b3_b3derivatives_binaryentrypoint_sbe_v7_1.working_indicator.dissect = function(buffer, offset, packet, parent)
   local length = b3_b3derivatives_binaryentrypoint_sbe_v7_1.working_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = b3_b3derivatives_binaryentrypoint_sbe_v7_1.working_indicator.parse(range)
   local display = b3_b3derivatives_binaryentrypoint_sbe_v7_1.working_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_b3_b3derivatives_binaryentrypoint_sbe_v7_1.fields.working_indicator, range, value, display)

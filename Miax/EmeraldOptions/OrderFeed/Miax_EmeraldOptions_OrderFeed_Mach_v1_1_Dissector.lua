@@ -137,10 +137,10 @@ omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.timestamp = ProtoField.new("T
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_miax_emeraldoptions_orderfeed_mach_v1_1.experts.undecoded = ProtoExpert.new("omi.miax.emeraldoptions.orderfeed.mach.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_miax_emeraldoptions_orderfeed_mach_v1_1.experts.trailing_bytes = ProtoExpert.new("omi.miax.emeraldoptions.orderfeed.mach.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_miax_emeraldoptions_orderfeed_mach_v1_1.experts.packet_length_too_small = ProtoExpert.new("omi.miax.emeraldoptions.orderfeed.mach.v1.1.packetlengthtoosmall", "Packet Length too small to reach the end of its Mach Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
-omi_miax_emeraldoptions_orderfeed_mach_v1_1.experts.sesm_packet_length_too_small = ProtoExpert.new("omi.miax.emeraldoptions.orderfeed.mach.v1.1.sesmpacketlengthtoosmall", "Sesm Packet Length too small to reach the end of its Sesm Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_emeraldoptions_orderfeed_mach_v1_1.experts.undecoded = ProtoExpert.new("miax.emeraldoptions.orderfeed.mach.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_emeraldoptions_orderfeed_mach_v1_1.experts.trailing_bytes = ProtoExpert.new("miax.emeraldoptions.orderfeed.mach.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_miax_emeraldoptions_orderfeed_mach_v1_1.experts.packet_length_too_small = ProtoExpert.new("miax.emeraldoptions.orderfeed.mach.v1.1.packetlengthtoosmall", "Packet Length too small to reach the end of its Mach Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_emeraldoptions_orderfeed_mach_v1_1.experts.sesm_packet_length_too_small = ProtoExpert.new("miax.emeraldoptions.orderfeed.mach.v1.1.sesmpacketlengthtoosmall", "Sesm Packet Length too small to reach the end of its Sesm Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Miax EmeraldOptions OrderFeed Mach 1.1 Formatting
@@ -273,6 +273,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.action = {}
 -- Size: Action
 miax_emeraldoptions_orderfeed_mach_v1_1.action.size = 1
 
+-- Parse: Action
+miax_emeraldoptions_orderfeed_mach_v1_1.action.parse = TvbRange.string
+
 -- Display: Action
 miax_emeraldoptions_orderfeed_mach_v1_1.action.labels = {
   ["O"] = "Action: Open (O)",
@@ -286,7 +289,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.action.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.action.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.action, range, value, display)
@@ -299,6 +302,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.active_on_emerald = {}
 
 -- Size: Active On Emerald
 miax_emeraldoptions_orderfeed_mach_v1_1.active_on_emerald.size = 1
+
+-- Parse: Active On Emerald
+miax_emeraldoptions_orderfeed_mach_v1_1.active_on_emerald.parse = TvbRange.string
 
 -- Display: Active On Emerald
 miax_emeraldoptions_orderfeed_mach_v1_1.active_on_emerald.labels = {
@@ -314,7 +320,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.active_on_emerald.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.active_on_emerald.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.active_on_emerald.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.active_on_emerald.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.active_on_emerald, range, value, display)
@@ -384,6 +390,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.call_or_put = {}
 -- Size: Call Or Put
 miax_emeraldoptions_orderfeed_mach_v1_1.call_or_put.size = 1
 
+-- Parse: Call Or Put
+miax_emeraldoptions_orderfeed_mach_v1_1.call_or_put.parse = TvbRange.string
+
 -- Display: Call Or Put
 miax_emeraldoptions_orderfeed_mach_v1_1.call_or_put.labels = {
   ["C"] = "Call Or Put: Call (C)",
@@ -398,7 +407,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.call_or_put.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.call_or_put.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.call_or_put.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.call_or_put.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.call_or_put, range, value, display)
@@ -458,6 +467,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.emerald_bbo_posting_increment_indicator 
 -- Size: Emerald Bbo Posting Increment Indicator
 miax_emeraldoptions_orderfeed_mach_v1_1.emerald_bbo_posting_increment_indicator.size = 1
 
+-- Parse: Emerald Bbo Posting Increment Indicator
+miax_emeraldoptions_orderfeed_mach_v1_1.emerald_bbo_posting_increment_indicator.parse = TvbRange.string
+
 -- Display: Emerald Bbo Posting Increment Indicator
 miax_emeraldoptions_orderfeed_mach_v1_1.emerald_bbo_posting_increment_indicator.labels = {
   ["P"] = "Emerald Bbo Posting Increment Indicator: Penny (P)",
@@ -473,7 +485,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.emerald_bbo_posting_increment_indicator.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.emerald_bbo_posting_increment_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.emerald_bbo_posting_increment_indicator.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.emerald_bbo_posting_increment_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.emerald_bbo_posting_increment_indicator, range, value, display)
@@ -487,6 +499,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.end_sequence_number = {}
 -- Size: End Sequence Number
 miax_emeraldoptions_orderfeed_mach_v1_1.end_sequence_number.size = 8
 
+-- Parse: End Sequence Number
+miax_emeraldoptions_orderfeed_mach_v1_1.end_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: End Sequence Number
 miax_emeraldoptions_orderfeed_mach_v1_1.end_sequence_number.display = function(value)
   return "End Sequence Number: "..value
@@ -496,7 +511,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.end_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.end_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.end_sequence_number.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.end_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.end_sequence_number, range, value, display)
@@ -509,6 +524,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.event_reason = {}
 
 -- Size: Event Reason
 miax_emeraldoptions_orderfeed_mach_v1_1.event_reason.size = 1
+
+-- Parse: Event Reason
+miax_emeraldoptions_orderfeed_mach_v1_1.event_reason.parse = TvbRange.string
 
 -- Display: Event Reason
 miax_emeraldoptions_orderfeed_mach_v1_1.event_reason.labels = {
@@ -524,7 +542,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.event_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.event_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.event_reason.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.event_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.event_reason, range, value, display)
@@ -538,6 +556,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.expected_event_time_nano_seconds_part = 
 -- Size: Expected Event Time Nano Seconds Part
 miax_emeraldoptions_orderfeed_mach_v1_1.expected_event_time_nano_seconds_part.size = 4
 
+-- Parse: Expected Event Time Nano Seconds Part
+miax_emeraldoptions_orderfeed_mach_v1_1.expected_event_time_nano_seconds_part.parse = TvbRange.le_uint
+
 -- Display: Expected Event Time Nano Seconds Part
 miax_emeraldoptions_orderfeed_mach_v1_1.expected_event_time_nano_seconds_part.display = function(value)
   return "Expected Event Time Nano Seconds Part: "..value
@@ -547,7 +568,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.expected_event_time_nano_seconds_part.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.expected_event_time_nano_seconds_part.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.expected_event_time_nano_seconds_part.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.expected_event_time_nano_seconds_part.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.expected_event_time_nano_seconds_part, range, value, display)
@@ -561,11 +582,14 @@ miax_emeraldoptions_orderfeed_mach_v1_1.expected_event_time_seconds_part = {}
 -- Size: Expected Event Time Seconds Part
 miax_emeraldoptions_orderfeed_mach_v1_1.expected_event_time_seconds_part.size = 4
 
+-- Parse: Expected Event Time Seconds Part
+miax_emeraldoptions_orderfeed_mach_v1_1.expected_event_time_seconds_part.parse = TvbRange.le_uint
+
 -- Dissect: Expected Event Time Seconds Part
 miax_emeraldoptions_orderfeed_mach_v1_1.expected_event_time_seconds_part.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.expected_event_time_seconds_part.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.expected_event_time_seconds_part.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.expected_event_time_seconds_part
@@ -618,6 +642,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.highest_sequence_number = {}
 -- Size: Highest Sequence Number
 miax_emeraldoptions_orderfeed_mach_v1_1.highest_sequence_number.size = 8
 
+-- Parse: Highest Sequence Number
+miax_emeraldoptions_orderfeed_mach_v1_1.highest_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Highest Sequence Number
 miax_emeraldoptions_orderfeed_mach_v1_1.highest_sequence_number.display = function(value)
   return "Highest Sequence Number: "..value
@@ -627,7 +654,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.highest_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.highest_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.highest_sequence_number.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.highest_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.highest_sequence_number, range, value, display)
@@ -641,6 +668,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.leg_ratio_qty = {}
 -- Size: Leg Ratio Qty
 miax_emeraldoptions_orderfeed_mach_v1_1.leg_ratio_qty.size = 2
 
+-- Parse: Leg Ratio Qty
+miax_emeraldoptions_orderfeed_mach_v1_1.leg_ratio_qty.parse = TvbRange.le_uint
+
 -- Display: Leg Ratio Qty
 miax_emeraldoptions_orderfeed_mach_v1_1.leg_ratio_qty.display = function(value)
   return "Leg Ratio Qty: "..value
@@ -650,7 +680,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.leg_ratio_qty.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.leg_ratio_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.leg_ratio_qty.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.leg_ratio_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.leg_ratio_qty, range, value, display)
@@ -663,6 +693,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.leg_side = {}
 
 -- Size: Leg Side
 miax_emeraldoptions_orderfeed_mach_v1_1.leg_side.size = 1
+
+-- Parse: Leg Side
+miax_emeraldoptions_orderfeed_mach_v1_1.leg_side.parse = TvbRange.string
 
 -- Display: Leg Side
 miax_emeraldoptions_orderfeed_mach_v1_1.leg_side.labels = {
@@ -678,7 +711,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.leg_side.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.leg_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.leg_side.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.leg_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.leg_side, range, value, display)
@@ -691,6 +724,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.liquidity_acceptance_increment_indicator
 
 -- Size: Liquidity Acceptance Increment Indicator
 miax_emeraldoptions_orderfeed_mach_v1_1.liquidity_acceptance_increment_indicator.size = 1
+
+-- Parse: Liquidity Acceptance Increment Indicator
+miax_emeraldoptions_orderfeed_mach_v1_1.liquidity_acceptance_increment_indicator.parse = TvbRange.string
 
 -- Display: Liquidity Acceptance Increment Indicator
 miax_emeraldoptions_orderfeed_mach_v1_1.liquidity_acceptance_increment_indicator.labels = {
@@ -707,7 +743,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.liquidity_acceptance_increment_indicator.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.liquidity_acceptance_increment_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.liquidity_acceptance_increment_indicator.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.liquidity_acceptance_increment_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.liquidity_acceptance_increment_indicator, range, value, display)
@@ -720,6 +756,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.login_status = {}
 
 -- Size: Login Status
 miax_emeraldoptions_orderfeed_mach_v1_1.login_status.size = 1
+
+-- Parse: Login Status
+miax_emeraldoptions_orderfeed_mach_v1_1.login_status.parse = TvbRange.string
 
 -- Display: Login Status
 miax_emeraldoptions_orderfeed_mach_v1_1.login_status.display = function(value)
@@ -755,7 +794,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.login_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.login_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.login_status.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.login_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.login_status, range, value, display)
@@ -768,6 +807,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.logout_reason = {}
 
 -- Size: Logout Reason
 miax_emeraldoptions_orderfeed_mach_v1_1.logout_reason.size = 1
+
+-- Parse: Logout Reason
+miax_emeraldoptions_orderfeed_mach_v1_1.logout_reason.parse = TvbRange.string
 
 -- Display: Logout Reason
 miax_emeraldoptions_orderfeed_mach_v1_1.logout_reason.display = function(value)
@@ -791,7 +833,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.logout_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.logout_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.logout_reason.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.logout_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.logout_reason, range, value, display)
@@ -824,6 +866,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.long_term_option = {}
 -- Size: Long Term Option
 miax_emeraldoptions_orderfeed_mach_v1_1.long_term_option.size = 1
 
+-- Parse: Long Term Option
+miax_emeraldoptions_orderfeed_mach_v1_1.long_term_option.parse = TvbRange.string
+
 -- Display: Long Term Option
 miax_emeraldoptions_orderfeed_mach_v1_1.long_term_option.labels = {
   ["Y"] = "Long Term Option: Yes (Y)",
@@ -838,7 +883,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.long_term_option.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.long_term_option.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.long_term_option.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.long_term_option.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.long_term_option, range, value, display)
@@ -852,6 +897,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.matching_engine_id = {}
 -- Size: Matching Engine Id
 miax_emeraldoptions_orderfeed_mach_v1_1.matching_engine_id.size = 1
 
+-- Parse: Matching Engine Id
+miax_emeraldoptions_orderfeed_mach_v1_1.matching_engine_id.parse = TvbRange.uint
+
 -- Display: Matching Engine Id
 miax_emeraldoptions_orderfeed_mach_v1_1.matching_engine_id.display = function(value)
   return "Matching Engine Id: "..value
@@ -861,7 +909,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.matching_engine_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.matching_engine_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.matching_engine_id.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.matching_engine_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.matching_engine_id, range, value, display)
@@ -874,6 +922,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.message_type = {}
 
 -- Size: Message Type
 miax_emeraldoptions_orderfeed_mach_v1_1.message_type.size = 1
+
+-- Parse: Message Type
+miax_emeraldoptions_orderfeed_mach_v1_1.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 miax_emeraldoptions_orderfeed_mach_v1_1.message_type.labels = {
@@ -895,7 +946,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.message_type.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.message_type, range, value, display)
@@ -932,6 +983,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.nanoseconds = {}
 -- Size: Nanoseconds
 miax_emeraldoptions_orderfeed_mach_v1_1.nanoseconds.size = 4
 
+-- Parse: Nanoseconds
+miax_emeraldoptions_orderfeed_mach_v1_1.nanoseconds.parse = TvbRange.le_uint
+
 -- Display: Nanoseconds
 miax_emeraldoptions_orderfeed_mach_v1_1.nanoseconds.display = function(value)
   return "Nanoseconds: "..value
@@ -941,7 +995,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.nanoseconds.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.nanoseconds, range, value, display)
@@ -955,6 +1009,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.number_of_legs = {}
 -- Size: Number Of Legs
 miax_emeraldoptions_orderfeed_mach_v1_1.number_of_legs.size = 1
 
+-- Parse: Number Of Legs
+miax_emeraldoptions_orderfeed_mach_v1_1.number_of_legs.parse = TvbRange.uint
+
 -- Display: Number Of Legs
 miax_emeraldoptions_orderfeed_mach_v1_1.number_of_legs.display = function(value)
   return "Number Of Legs: "..value
@@ -964,7 +1021,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.number_of_legs.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.number_of_legs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.number_of_legs.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.number_of_legs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.number_of_legs, range, value, display)
@@ -978,6 +1035,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.number_of_matching_engines = {}
 -- Size: Number Of Matching Engines
 miax_emeraldoptions_orderfeed_mach_v1_1.number_of_matching_engines.size = 1
 
+-- Parse: Number Of Matching Engines
+miax_emeraldoptions_orderfeed_mach_v1_1.number_of_matching_engines.parse = TvbRange.uint
+
 -- Display: Number Of Matching Engines
 miax_emeraldoptions_orderfeed_mach_v1_1.number_of_matching_engines.display = function(value)
   return "Number Of Matching Engines: "..value
@@ -987,7 +1047,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.number_of_matching_engines.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.number_of_matching_engines.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.number_of_matching_engines.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.number_of_matching_engines.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.number_of_matching_engines, range, value, display)
@@ -1000,6 +1060,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.openclose_indicator = {}
 
 -- Size: Openclose Indicator
 miax_emeraldoptions_orderfeed_mach_v1_1.openclose_indicator.size = 1
+
+-- Parse: Openclose Indicator
+miax_emeraldoptions_orderfeed_mach_v1_1.openclose_indicator.parse = TvbRange.string
 
 -- Display: Openclose Indicator
 miax_emeraldoptions_orderfeed_mach_v1_1.openclose_indicator.display = function(value)
@@ -1020,7 +1083,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.openclose_indicator.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.openclose_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.openclose_indicator.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.openclose_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.openclose_indicator, range, value, display)
@@ -1057,6 +1120,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.opening_underlying_market_code = {}
 -- Size: Opening Underlying Market Code
 miax_emeraldoptions_orderfeed_mach_v1_1.opening_underlying_market_code.size = 1
 
+-- Parse: Opening Underlying Market Code
+miax_emeraldoptions_orderfeed_mach_v1_1.opening_underlying_market_code.parse = TvbRange.string
+
 -- Display: Opening Underlying Market Code
 miax_emeraldoptions_orderfeed_mach_v1_1.opening_underlying_market_code.labels = {
   ["A"] = "Opening Underlying Market Code: Nyse Amex (A)",
@@ -1090,7 +1156,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.opening_underlying_market_code.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.opening_underlying_market_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.opening_underlying_market_code.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.opening_underlying_market_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.opening_underlying_market_code, range, value, display)
@@ -1104,6 +1170,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.order_id = {}
 -- Size: Order Id
 miax_emeraldoptions_orderfeed_mach_v1_1.order_id.size = 8
 
+-- Parse: Order Id
+miax_emeraldoptions_orderfeed_mach_v1_1.order_id.parse = TvbRange.le_uint64
+
 -- Display: Order Id
 miax_emeraldoptions_orderfeed_mach_v1_1.order_id.display = function(value)
   return "Order Id: "..value
@@ -1113,7 +1182,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.order_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.order_id.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.order_id, range, value, display)
@@ -1127,6 +1196,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.order_original_volume = {}
 -- Size: Order Original Volume
 miax_emeraldoptions_orderfeed_mach_v1_1.order_original_volume.size = 4
 
+-- Parse: Order Original Volume
+miax_emeraldoptions_orderfeed_mach_v1_1.order_original_volume.parse = TvbRange.le_uint
+
 -- Display: Order Original Volume
 miax_emeraldoptions_orderfeed_mach_v1_1.order_original_volume.display = function(value)
   return "Order Original Volume: "..value
@@ -1136,7 +1208,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.order_original_volume.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.order_original_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.order_original_volume.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.order_original_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.order_original_volume, range, value, display)
@@ -1149,6 +1221,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.order_price_long = {}
 
 -- Size: Order Price Long
 miax_emeraldoptions_orderfeed_mach_v1_1.order_price_long.size = 8
+
+-- Parse: Order Price Long
+miax_emeraldoptions_orderfeed_mach_v1_1.order_price_long.parse = TvbRange.le_int64
 
 -- Display: Order Price Long
 miax_emeraldoptions_orderfeed_mach_v1_1.order_price_long.display = function(value)
@@ -1164,7 +1239,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.order_price_long.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.order_price_long.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = miax_emeraldoptions_orderfeed_mach_v1_1.order_price_long.parse(range)
   local value = miax_emeraldoptions_orderfeed_mach_v1_1.order_price_long.translate(raw)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.order_price_long.display(value, buffer, offset, packet, parent)
 
@@ -1178,6 +1253,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.order_price_short = {}
 
 -- Size: Order Price Short
 miax_emeraldoptions_orderfeed_mach_v1_1.order_price_short.size = 4
+
+-- Parse: Order Price Short
+miax_emeraldoptions_orderfeed_mach_v1_1.order_price_short.parse = TvbRange.le_uint
 
 -- Display: Order Price Short
 miax_emeraldoptions_orderfeed_mach_v1_1.order_price_short.display = function(value)
@@ -1193,7 +1271,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.order_price_short.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.order_price_short.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = miax_emeraldoptions_orderfeed_mach_v1_1.order_price_short.parse(range)
   local value = miax_emeraldoptions_orderfeed_mach_v1_1.order_price_short.translate(raw)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.order_price_short.display(value, buffer, offset, packet, parent)
 
@@ -1207,6 +1285,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.order_side = {}
 
 -- Size: Order Side
 miax_emeraldoptions_orderfeed_mach_v1_1.order_side.size = 1
+
+-- Parse: Order Side
+miax_emeraldoptions_orderfeed_mach_v1_1.order_side.parse = TvbRange.string
 
 -- Display: Order Side
 miax_emeraldoptions_orderfeed_mach_v1_1.order_side.labels = {
@@ -1222,7 +1303,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.order_side.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.order_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.order_side.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.order_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.order_side, range, value, display)
@@ -1235,6 +1316,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.order_type = {}
 
 -- Size: Order Type
 miax_emeraldoptions_orderfeed_mach_v1_1.order_type.size = 1
+
+-- Parse: Order Type
+miax_emeraldoptions_orderfeed_mach_v1_1.order_type.parse = TvbRange.string
 
 -- Display: Order Type
 miax_emeraldoptions_orderfeed_mach_v1_1.order_type.labels = {
@@ -1250,7 +1334,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.order_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.order_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.order_type.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.order_type, range, value, display)
@@ -1263,6 +1347,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.origin = {}
 
 -- Size: Origin
 miax_emeraldoptions_orderfeed_mach_v1_1.origin.size = 1
+
+-- Parse: Origin
+miax_emeraldoptions_orderfeed_mach_v1_1.origin.parse = TvbRange.string
 
 -- Display: Origin
 miax_emeraldoptions_orderfeed_mach_v1_1.origin.display = function(value)
@@ -1295,7 +1382,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.origin.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.origin.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.origin.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.origin.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.origin, range, value, display)
@@ -1309,6 +1396,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.packet_length = {}
 -- Size: Packet Length
 miax_emeraldoptions_orderfeed_mach_v1_1.packet_length.size = 2
 
+-- Parse: Packet Length
+miax_emeraldoptions_orderfeed_mach_v1_1.packet_length.parse = TvbRange.le_uint
+
 -- Display: Packet Length
 miax_emeraldoptions_orderfeed_mach_v1_1.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -1318,7 +1408,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.packet_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.packet_length.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.packet_length, range, value, display)
@@ -1331,6 +1421,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.packet_type = {}
 
 -- Size: Packet Type
 miax_emeraldoptions_orderfeed_mach_v1_1.packet_type.size = 1
+
+-- Parse: Packet Type
+miax_emeraldoptions_orderfeed_mach_v1_1.packet_type.parse = TvbRange.uint
 
 -- Display: Packet Type
 miax_emeraldoptions_orderfeed_mach_v1_1.packet_type.labels = {
@@ -1348,7 +1441,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.packet_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.packet_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.packet_type.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.packet_type, range, value, display)
@@ -1362,6 +1455,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.priority_customer_volume = {}
 -- Size: Priority Customer Volume
 miax_emeraldoptions_orderfeed_mach_v1_1.priority_customer_volume.size = 4
 
+-- Parse: Priority Customer Volume
+miax_emeraldoptions_orderfeed_mach_v1_1.priority_customer_volume.parse = TvbRange.le_uint
+
 -- Display: Priority Customer Volume
 miax_emeraldoptions_orderfeed_mach_v1_1.priority_customer_volume.display = function(value)
   return "Priority Customer Volume: "..value
@@ -1371,7 +1467,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.priority_customer_volume.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.priority_customer_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.priority_customer_volume.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.priority_customer_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.priority_customer_volume, range, value, display)
@@ -1384,6 +1480,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.priority_quote_width = {}
 
 -- Size: Priority Quote Width
 miax_emeraldoptions_orderfeed_mach_v1_1.priority_quote_width.size = 4
+
+-- Parse: Priority Quote Width
+miax_emeraldoptions_orderfeed_mach_v1_1.priority_quote_width.parse = TvbRange.le_uint
 
 -- Display: Priority Quote Width
 miax_emeraldoptions_orderfeed_mach_v1_1.priority_quote_width.display = function(value)
@@ -1399,7 +1498,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.priority_quote_width.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.priority_quote_width.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = miax_emeraldoptions_orderfeed_mach_v1_1.priority_quote_width.parse(range)
   local value = miax_emeraldoptions_orderfeed_mach_v1_1.priority_quote_width.translate(raw)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.priority_quote_width.display(value, buffer, offset, packet, parent)
 
@@ -1414,6 +1513,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.product_id = {}
 -- Size: Product Id
 miax_emeraldoptions_orderfeed_mach_v1_1.product_id.size = 4
 
+-- Parse: Product Id
+miax_emeraldoptions_orderfeed_mach_v1_1.product_id.parse = TvbRange.le_uint
+
 -- Display: Product Id
 miax_emeraldoptions_orderfeed_mach_v1_1.product_id.display = function(value)
   return "Product Id: "..value
@@ -1423,7 +1525,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.product_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.product_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.product_id.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.product_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.product_id, range, value, display)
@@ -1436,6 +1538,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.refresh_message_type = {}
 
 -- Size: Refresh Message Type
 miax_emeraldoptions_orderfeed_mach_v1_1.refresh_message_type.size = 1
+
+-- Parse: Refresh Message Type
+miax_emeraldoptions_orderfeed_mach_v1_1.refresh_message_type.parse = TvbRange.string
 
 -- Display: Refresh Message Type
 miax_emeraldoptions_orderfeed_mach_v1_1.refresh_message_type.labels = {
@@ -1453,7 +1558,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.refresh_message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.refresh_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.refresh_message_type.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.refresh_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.refresh_message_type, range, value, display)
@@ -1467,6 +1572,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.remaining_volume_open = {}
 -- Size: Remaining Volume Open
 miax_emeraldoptions_orderfeed_mach_v1_1.remaining_volume_open.size = 4
 
+-- Parse: Remaining Volume Open
+miax_emeraldoptions_orderfeed_mach_v1_1.remaining_volume_open.parse = TvbRange.le_uint
+
 -- Display: Remaining Volume Open
 miax_emeraldoptions_orderfeed_mach_v1_1.remaining_volume_open.display = function(value)
   return "Remaining Volume Open: "..value
@@ -1476,7 +1584,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.remaining_volume_open.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.remaining_volume_open.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.remaining_volume_open.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.remaining_volume_open.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.remaining_volume_open, range, value, display)
@@ -1490,6 +1598,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.requested_sequence_number = {}
 -- Size: Requested Sequence Number
 miax_emeraldoptions_orderfeed_mach_v1_1.requested_sequence_number.size = 8
 
+-- Parse: Requested Sequence Number
+miax_emeraldoptions_orderfeed_mach_v1_1.requested_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Requested Sequence Number
 miax_emeraldoptions_orderfeed_mach_v1_1.requested_sequence_number.display = function(value)
   return "Requested Sequence Number: "..value
@@ -1499,7 +1610,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.requested_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.requested_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.requested_sequence_number.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.requested_sequence_number, range, value, display)
@@ -1513,6 +1624,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.requested_trading_session_id = {}
 -- Size: Requested Trading Session Id
 miax_emeraldoptions_orderfeed_mach_v1_1.requested_trading_session_id.size = 1
 
+-- Parse: Requested Trading Session Id
+miax_emeraldoptions_orderfeed_mach_v1_1.requested_trading_session_id.parse = TvbRange.uint
+
 -- Display: Requested Trading Session Id
 miax_emeraldoptions_orderfeed_mach_v1_1.requested_trading_session_id.display = function(value)
   return "Requested Trading Session Id: "..value
@@ -1522,7 +1636,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.requested_trading_session_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.requested_trading_session_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.requested_trading_session_id.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.requested_trading_session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.requested_trading_session_id, range, value, display)
@@ -1536,6 +1650,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.reserved_1 = {}
 -- Size: Reserved 1
 miax_emeraldoptions_orderfeed_mach_v1_1.reserved_1.size = 1
 
+-- Parse: Reserved 1
+miax_emeraldoptions_orderfeed_mach_v1_1.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 miax_emeraldoptions_orderfeed_mach_v1_1.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -1545,7 +1662,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.reserved_1.parse(range):tohex(false, " ")
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.reserved_1, range, range:raw(), display)
@@ -1559,6 +1676,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.reserved_10 = {}
 -- Size: Reserved 10
 miax_emeraldoptions_orderfeed_mach_v1_1.reserved_10.size = 10
 
+-- Parse: Reserved 10
+miax_emeraldoptions_orderfeed_mach_v1_1.reserved_10.parse = TvbRange.bytes
+
 -- Display: Reserved 10
 miax_emeraldoptions_orderfeed_mach_v1_1.reserved_10.display = function(value)
   return "Reserved 10: "..value
@@ -1568,7 +1688,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.reserved_10.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.reserved_10.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.reserved_10.parse(range):tohex(false, " ")
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.reserved_10.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.reserved_10, range, range:raw(), display)
@@ -1582,6 +1702,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.reserved_28 = {}
 -- Size: Reserved 28
 miax_emeraldoptions_orderfeed_mach_v1_1.reserved_28.size = 28
 
+-- Parse: Reserved 28
+miax_emeraldoptions_orderfeed_mach_v1_1.reserved_28.parse = TvbRange.bytes
+
 -- Display: Reserved 28
 miax_emeraldoptions_orderfeed_mach_v1_1.reserved_28.display = function(value)
   return "Reserved 28: "..value
@@ -1591,7 +1714,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.reserved_28.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.reserved_28.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.reserved_28.parse(range):tohex(false, " ")
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.reserved_28.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.reserved_28, range, range:raw(), display)
@@ -1605,6 +1728,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.reserved_8 = {}
 -- Size: Reserved 8
 miax_emeraldoptions_orderfeed_mach_v1_1.reserved_8.size = 8
 
+-- Parse: Reserved 8
+miax_emeraldoptions_orderfeed_mach_v1_1.reserved_8.parse = TvbRange.bytes
+
 -- Display: Reserved 8
 miax_emeraldoptions_orderfeed_mach_v1_1.reserved_8.display = function(value)
   return "Reserved 8: "..value
@@ -1614,7 +1740,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.reserved_8.parse(range):tohex(false, " ")
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.reserved_8, range, range:raw(), display)
@@ -1627,6 +1753,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.restricted_option = {}
 
 -- Size: Restricted Option
 miax_emeraldoptions_orderfeed_mach_v1_1.restricted_option.size = 1
+
+-- Parse: Restricted Option
+miax_emeraldoptions_orderfeed_mach_v1_1.restricted_option.parse = TvbRange.string
 
 -- Display: Restricted Option
 miax_emeraldoptions_orderfeed_mach_v1_1.restricted_option.labels = {
@@ -1642,7 +1771,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.restricted_option.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.restricted_option.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.restricted_option.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.restricted_option.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.restricted_option, range, value, display)
@@ -1655,6 +1784,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.route_instruction = {}
 
 -- Size: Route Instruction
 miax_emeraldoptions_orderfeed_mach_v1_1.route_instruction.size = 1
+
+-- Parse: Route Instruction
+miax_emeraldoptions_orderfeed_mach_v1_1.route_instruction.parse = TvbRange.string
 
 -- Display: Route Instruction
 miax_emeraldoptions_orderfeed_mach_v1_1.route_instruction.labels = {
@@ -1671,7 +1803,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.route_instruction.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.route_instruction.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.route_instruction.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.route_instruction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.route_instruction, range, value, display)
@@ -1684,6 +1816,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.seconds = {}
 
 -- Size: Seconds
 miax_emeraldoptions_orderfeed_mach_v1_1.seconds.size = 4
+
+-- Parse: Seconds
+miax_emeraldoptions_orderfeed_mach_v1_1.seconds.parse = TvbRange.le_uint
 
 -- Store: Seconds
 miax_emeraldoptions_orderfeed_mach_v1_1.seconds.current = nil
@@ -1701,7 +1836,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.seconds.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.seconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.seconds.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.seconds
@@ -1743,6 +1878,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.sequence_number = {}
 -- Size: Sequence Number
 miax_emeraldoptions_orderfeed_mach_v1_1.sequence_number.size = 8
 
+-- Parse: Sequence Number
+miax_emeraldoptions_orderfeed_mach_v1_1.sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Sequence Number
 miax_emeraldoptions_orderfeed_mach_v1_1.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1752,7 +1890,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.sequence_number.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.sequence_number, range, value, display)
@@ -1766,6 +1904,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.sequenced_message_type = {}
 -- Size: Sequenced Message Type
 miax_emeraldoptions_orderfeed_mach_v1_1.sequenced_message_type.size = 1
 
+-- Parse: Sequenced Message Type
+miax_emeraldoptions_orderfeed_mach_v1_1.sequenced_message_type.parse = TvbRange.string
+
 -- Display: Sequenced Message Type
 miax_emeraldoptions_orderfeed_mach_v1_1.sequenced_message_type.display = function(value)
   return "Sequenced Message Type: "..value
@@ -1775,7 +1916,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.sequenced_message_type.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.sequenced_message_type, range, value, display)
@@ -1789,6 +1930,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.sesm_packet_length = {}
 -- Size: Sesm Packet Length
 miax_emeraldoptions_orderfeed_mach_v1_1.sesm_packet_length.size = 2
 
+-- Parse: Sesm Packet Length
+miax_emeraldoptions_orderfeed_mach_v1_1.sesm_packet_length.parse = TvbRange.le_uint
+
 -- Display: Sesm Packet Length
 miax_emeraldoptions_orderfeed_mach_v1_1.sesm_packet_length.display = function(value)
   return "Sesm Packet Length: "..value
@@ -1798,7 +1942,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.sesm_packet_length.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.sesm_packet_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.sesm_packet_length.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.sesm_packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.sesm_packet_length, range, value, display)
@@ -1811,6 +1955,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.sesm_packet_type = {}
 
 -- Size: Sesm Packet Type
 miax_emeraldoptions_orderfeed_mach_v1_1.sesm_packet_type.size = 1
+
+-- Parse: Sesm Packet Type
+miax_emeraldoptions_orderfeed_mach_v1_1.sesm_packet_type.parse = TvbRange.string
 
 -- Display: Sesm Packet Type
 miax_emeraldoptions_orderfeed_mach_v1_1.sesm_packet_type.labels = {
@@ -1836,7 +1983,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.sesm_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.sesm_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.sesm_packet_type.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.sesm_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.sesm_packet_type, range, value, display)
@@ -1873,6 +2020,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.session_id = {}
 -- Size: Session Id
 miax_emeraldoptions_orderfeed_mach_v1_1.session_id.size = 4
 
+-- Parse: Session Id
+miax_emeraldoptions_orderfeed_mach_v1_1.session_id.parse = TvbRange.le_uint
+
 -- Display: Session Id
 miax_emeraldoptions_orderfeed_mach_v1_1.session_id.display = function(value)
   return "Session Id: "..value
@@ -1882,7 +2032,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.session_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.session_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.session_id.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.session_id, range, value, display)
@@ -1896,6 +2046,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.session_number = {}
 -- Size: Session Number
 miax_emeraldoptions_orderfeed_mach_v1_1.session_number.size = 1
 
+-- Parse: Session Number
+miax_emeraldoptions_orderfeed_mach_v1_1.session_number.parse = TvbRange.uint
+
 -- Display: Session Number
 miax_emeraldoptions_orderfeed_mach_v1_1.session_number.display = function(value)
   return "Session Number: "..value
@@ -1905,7 +2058,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.session_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.session_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.session_number.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.session_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.session_number, range, value, display)
@@ -1918,6 +2071,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.simple_or_complex_order = {}
 
 -- Size: Simple Or Complex Order
 miax_emeraldoptions_orderfeed_mach_v1_1.simple_or_complex_order.size = 1
+
+-- Parse: Simple Or Complex Order
+miax_emeraldoptions_orderfeed_mach_v1_1.simple_or_complex_order.parse = TvbRange.string
 
 -- Display: Simple Or Complex Order
 miax_emeraldoptions_orderfeed_mach_v1_1.simple_or_complex_order.labels = {
@@ -1933,7 +2089,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.simple_or_complex_order.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.simple_or_complex_order.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.simple_or_complex_order.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.simple_or_complex_order.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.simple_or_complex_order, range, value, display)
@@ -1947,6 +2103,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.start_sequence_number = {}
 -- Size: Start Sequence Number
 miax_emeraldoptions_orderfeed_mach_v1_1.start_sequence_number.size = 8
 
+-- Parse: Start Sequence Number
+miax_emeraldoptions_orderfeed_mach_v1_1.start_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Start Sequence Number
 miax_emeraldoptions_orderfeed_mach_v1_1.start_sequence_number.display = function(value)
   return "Start Sequence Number: "..value
@@ -1956,7 +2115,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.start_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.start_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.start_sequence_number.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.start_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.start_sequence_number, range, value, display)
@@ -1970,6 +2129,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.strategy_id = {}
 -- Size: Strategy Id
 miax_emeraldoptions_orderfeed_mach_v1_1.strategy_id.size = 4
 
+-- Parse: Strategy Id
+miax_emeraldoptions_orderfeed_mach_v1_1.strategy_id.parse = TvbRange.le_uint
+
 -- Display: Strategy Id
 miax_emeraldoptions_orderfeed_mach_v1_1.strategy_id.display = function(value)
   return "Strategy Id: "..value
@@ -1979,7 +2141,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.strategy_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.strategy_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.strategy_id.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.strategy_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.strategy_id, range, value, display)
@@ -1992,6 +2154,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.strike_price = {}
 
 -- Size: Strike Price
 miax_emeraldoptions_orderfeed_mach_v1_1.strike_price.size = 4
+
+-- Parse: Strike Price
+miax_emeraldoptions_orderfeed_mach_v1_1.strike_price.parse = TvbRange.le_uint
 
 -- Display: Strike Price
 miax_emeraldoptions_orderfeed_mach_v1_1.strike_price.display = function(value)
@@ -2007,7 +2172,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = miax_emeraldoptions_orderfeed_mach_v1_1.strike_price.parse(range)
   local value = miax_emeraldoptions_orderfeed_mach_v1_1.strike_price.translate(raw)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.strike_price.display(value, buffer, offset, packet, parent)
 
@@ -2021,6 +2186,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.system_status = {}
 
 -- Size: System Status
 miax_emeraldoptions_orderfeed_mach_v1_1.system_status.size = 1
+
+-- Parse: System Status
+miax_emeraldoptions_orderfeed_mach_v1_1.system_status.parse = TvbRange.string
 
 -- Display: System Status
 miax_emeraldoptions_orderfeed_mach_v1_1.system_status.labels = {
@@ -2038,7 +2206,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.system_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.system_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.system_status.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.system_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.system_status, range, value, display)
@@ -2071,6 +2239,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.time_in_force_tif = {}
 -- Size: Time In Force Tif
 miax_emeraldoptions_orderfeed_mach_v1_1.time_in_force_tif.size = 1
 
+-- Parse: Time In Force Tif
+miax_emeraldoptions_orderfeed_mach_v1_1.time_in_force_tif.parse = TvbRange.string
+
 -- Display: Time In Force Tif
 miax_emeraldoptions_orderfeed_mach_v1_1.time_in_force_tif.labels = {
   ["A"] = "Time In Force Tif: Aoc (A)",
@@ -2088,7 +2259,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.time_in_force_tif.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.time_in_force_tif.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.time_in_force_tif.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.time_in_force_tif.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.time_in_force_tif, range, value, display)
@@ -2102,6 +2273,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.trading_session_id = {}
 -- Size: Trading Session Id
 miax_emeraldoptions_orderfeed_mach_v1_1.trading_session_id.size = 1
 
+-- Parse: Trading Session Id
+miax_emeraldoptions_orderfeed_mach_v1_1.trading_session_id.parse = TvbRange.uint
+
 -- Display: Trading Session Id
 miax_emeraldoptions_orderfeed_mach_v1_1.trading_session_id.display = function(value)
   return "Trading Session Id: "..value
@@ -2111,7 +2285,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.trading_session_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.trading_session_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.trading_session_id.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.trading_session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.trading_session_id, range, value, display)
@@ -2124,6 +2298,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.trading_status = {}
 
 -- Size: Trading Status
 miax_emeraldoptions_orderfeed_mach_v1_1.trading_status.size = 1
+
+-- Parse: Trading Status
+miax_emeraldoptions_orderfeed_mach_v1_1.trading_status.parse = TvbRange.string
 
 -- Display: Trading Status
 miax_emeraldoptions_orderfeed_mach_v1_1.trading_status.labels = {
@@ -2140,7 +2317,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.trading_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.trading_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.trading_status.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.trading_status, range, value, display)
@@ -2177,6 +2354,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.unsequenced_message_type = {}
 -- Size: Unsequenced Message Type
 miax_emeraldoptions_orderfeed_mach_v1_1.unsequenced_message_type.size = 1
 
+-- Parse: Unsequenced Message Type
+miax_emeraldoptions_orderfeed_mach_v1_1.unsequenced_message_type.parse = TvbRange.string
+
 -- Display: Unsequenced Message Type
 miax_emeraldoptions_orderfeed_mach_v1_1.unsequenced_message_type.labels = {
   ["R"] = "Unsequenced Message Type: Refresh Request Message (R)",
@@ -2192,7 +2372,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.unsequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.unsequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.unsequenced_message_type.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.unsequenced_message_type, range, value, display)
@@ -2205,6 +2385,9 @@ miax_emeraldoptions_orderfeed_mach_v1_1.update_reason = {}
 
 -- Size: Update Reason
 miax_emeraldoptions_orderfeed_mach_v1_1.update_reason.size = 1
+
+-- Parse: Update Reason
+miax_emeraldoptions_orderfeed_mach_v1_1.update_reason.parse = TvbRange.string
 
 -- Display: Update Reason
 miax_emeraldoptions_orderfeed_mach_v1_1.update_reason.labels = {
@@ -2220,7 +2403,7 @@ end
 miax_emeraldoptions_orderfeed_mach_v1_1.update_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_emeraldoptions_orderfeed_mach_v1_1.update_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_emeraldoptions_orderfeed_mach_v1_1.update_reason.parse(range)
   local display = miax_emeraldoptions_orderfeed_mach_v1_1.update_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_emeraldoptions_orderfeed_mach_v1_1.fields.update_reason, range, value, display)

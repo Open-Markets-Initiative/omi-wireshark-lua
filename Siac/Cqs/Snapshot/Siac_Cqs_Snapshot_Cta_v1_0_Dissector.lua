@@ -100,9 +100,9 @@ omi_siac_cqs_snapshot_cta_v1_0.fields.message_index = ProtoField.new("Message In
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_siac_cqs_snapshot_cta_v1_0.experts.undecoded = ProtoExpert.new("omi.siac.cqs.snapshot.cta.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_siac_cqs_snapshot_cta_v1_0.experts.trailing_bytes = ProtoExpert.new("omi.siac.cqs.snapshot.cta.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_siac_cqs_snapshot_cta_v1_0.experts.block_checksum_incorrect = ProtoExpert.new("omi.siac.cqs.snapshot.cta.v1.0.blockchecksumincorrect", "Block Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
+omi_siac_cqs_snapshot_cta_v1_0.experts.undecoded = ProtoExpert.new("siac.cqs.snapshot.cta.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_siac_cqs_snapshot_cta_v1_0.experts.trailing_bytes = ProtoExpert.new("siac.cqs.snapshot.cta.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_siac_cqs_snapshot_cta_v1_0.experts.block_checksum_incorrect = ProtoExpert.new("siac.cqs.snapshot.cta.v1.0.blockchecksumincorrect", "Block Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Siac Cqs Snapshot Cta 1.0 Formatting
@@ -220,6 +220,9 @@ siac_cqs_snapshot_cta_v1_0.auction_collar_lower_threshold_price = {}
 -- Size: Auction Collar Lower Threshold Price
 siac_cqs_snapshot_cta_v1_0.auction_collar_lower_threshold_price.size = 8
 
+-- Parse: Auction Collar Lower Threshold Price
+siac_cqs_snapshot_cta_v1_0.auction_collar_lower_threshold_price.parse = TvbRange.uint64
+
 -- Display: Auction Collar Lower Threshold Price
 siac_cqs_snapshot_cta_v1_0.auction_collar_lower_threshold_price.display = function(value)
   return "Auction Collar Lower Threshold Price: "..value
@@ -234,7 +237,7 @@ end
 siac_cqs_snapshot_cta_v1_0.auction_collar_lower_threshold_price.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.auction_collar_lower_threshold_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = siac_cqs_snapshot_cta_v1_0.auction_collar_lower_threshold_price.parse(range)
   local value = siac_cqs_snapshot_cta_v1_0.auction_collar_lower_threshold_price.translate(raw)
   local display = siac_cqs_snapshot_cta_v1_0.auction_collar_lower_threshold_price.display(value, buffer, offset, packet, parent)
 
@@ -248,6 +251,9 @@ siac_cqs_snapshot_cta_v1_0.auction_collar_reference_price = {}
 
 -- Size: Auction Collar Reference Price
 siac_cqs_snapshot_cta_v1_0.auction_collar_reference_price.size = 8
+
+-- Parse: Auction Collar Reference Price
+siac_cqs_snapshot_cta_v1_0.auction_collar_reference_price.parse = TvbRange.uint64
 
 -- Display: Auction Collar Reference Price
 siac_cqs_snapshot_cta_v1_0.auction_collar_reference_price.display = function(value)
@@ -263,7 +269,7 @@ end
 siac_cqs_snapshot_cta_v1_0.auction_collar_reference_price.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.auction_collar_reference_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = siac_cqs_snapshot_cta_v1_0.auction_collar_reference_price.parse(range)
   local value = siac_cqs_snapshot_cta_v1_0.auction_collar_reference_price.translate(raw)
   local display = siac_cqs_snapshot_cta_v1_0.auction_collar_reference_price.display(value, buffer, offset, packet, parent)
 
@@ -277,6 +283,9 @@ siac_cqs_snapshot_cta_v1_0.auction_collar_upper_threshold_price = {}
 
 -- Size: Auction Collar Upper Threshold Price
 siac_cqs_snapshot_cta_v1_0.auction_collar_upper_threshold_price.size = 8
+
+-- Parse: Auction Collar Upper Threshold Price
+siac_cqs_snapshot_cta_v1_0.auction_collar_upper_threshold_price.parse = TvbRange.uint64
 
 -- Display: Auction Collar Upper Threshold Price
 siac_cqs_snapshot_cta_v1_0.auction_collar_upper_threshold_price.display = function(value)
@@ -292,7 +301,7 @@ end
 siac_cqs_snapshot_cta_v1_0.auction_collar_upper_threshold_price.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.auction_collar_upper_threshold_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = siac_cqs_snapshot_cta_v1_0.auction_collar_upper_threshold_price.parse(range)
   local value = siac_cqs_snapshot_cta_v1_0.auction_collar_upper_threshold_price.translate(raw)
   local display = siac_cqs_snapshot_cta_v1_0.auction_collar_upper_threshold_price.display(value, buffer, offset, packet, parent)
 
@@ -306,6 +315,9 @@ siac_cqs_snapshot_cta_v1_0.bid_price = {}
 
 -- Size: Bid Price
 siac_cqs_snapshot_cta_v1_0.bid_price.size = 8
+
+-- Parse: Bid Price
+siac_cqs_snapshot_cta_v1_0.bid_price.parse = TvbRange.uint64
 
 -- Display: Bid Price
 siac_cqs_snapshot_cta_v1_0.bid_price.display = function(value)
@@ -321,7 +333,7 @@ end
 siac_cqs_snapshot_cta_v1_0.bid_price.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.bid_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = siac_cqs_snapshot_cta_v1_0.bid_price.parse(range)
   local value = siac_cqs_snapshot_cta_v1_0.bid_price.translate(raw)
   local display = siac_cqs_snapshot_cta_v1_0.bid_price.display(value, buffer, offset, packet, parent)
 
@@ -336,6 +348,9 @@ siac_cqs_snapshot_cta_v1_0.bid_size = {}
 -- Size: Bid Size
 siac_cqs_snapshot_cta_v1_0.bid_size.size = 4
 
+-- Parse: Bid Size
+siac_cqs_snapshot_cta_v1_0.bid_size.parse = TvbRange.uint
+
 -- Display: Bid Size
 siac_cqs_snapshot_cta_v1_0.bid_size.display = function(value)
   return "Bid Size: "..value
@@ -345,7 +360,7 @@ end
 siac_cqs_snapshot_cta_v1_0.bid_size.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.bid_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_cqs_snapshot_cta_v1_0.bid_size.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.bid_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.bid_size, range, value, display)
@@ -359,6 +374,9 @@ siac_cqs_snapshot_cta_v1_0.block_checksum = {}
 -- Size: Block Checksum
 siac_cqs_snapshot_cta_v1_0.block_checksum.size = 2
 
+-- Parse: Block Checksum
+siac_cqs_snapshot_cta_v1_0.block_checksum.parse = TvbRange.uint
+
 -- Display: Block Checksum
 siac_cqs_snapshot_cta_v1_0.block_checksum.display = function(value)
   return "Block Checksum: "..value
@@ -368,7 +386,7 @@ end
 siac_cqs_snapshot_cta_v1_0.block_checksum.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.block_checksum.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_cqs_snapshot_cta_v1_0.block_checksum.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.block_checksum.display(value, buffer, offset, packet, parent)
 
   local item = parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.block_checksum, range, value, display)
@@ -399,6 +417,9 @@ siac_cqs_snapshot_cta_v1_0.block_pad_byte = {}
 -- Size: Block Pad Byte
 siac_cqs_snapshot_cta_v1_0.block_pad_byte.size = 1
 
+-- Parse: Block Pad Byte
+siac_cqs_snapshot_cta_v1_0.block_pad_byte.parse = TvbRange.uint
+
 -- Display: Block Pad Byte
 siac_cqs_snapshot_cta_v1_0.block_pad_byte.display = function(value)
   return "Block Pad Byte: "..value
@@ -408,7 +429,7 @@ end
 siac_cqs_snapshot_cta_v1_0.block_pad_byte.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.block_pad_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_cqs_snapshot_cta_v1_0.block_pad_byte.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.block_pad_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.block_pad_byte, range, value, display)
@@ -422,6 +443,9 @@ siac_cqs_snapshot_cta_v1_0.block_sequence_number = {}
 -- Size: Block Sequence Number
 siac_cqs_snapshot_cta_v1_0.block_sequence_number.size = 4
 
+-- Parse: Block Sequence Number
+siac_cqs_snapshot_cta_v1_0.block_sequence_number.parse = TvbRange.uint
+
 -- Display: Block Sequence Number
 siac_cqs_snapshot_cta_v1_0.block_sequence_number.display = function(value)
   return "Block Sequence Number: "..value
@@ -431,7 +455,7 @@ end
 siac_cqs_snapshot_cta_v1_0.block_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.block_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_cqs_snapshot_cta_v1_0.block_sequence_number.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.block_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.block_sequence_number, range, value, display)
@@ -445,6 +469,9 @@ siac_cqs_snapshot_cta_v1_0.block_size = {}
 -- Size: Block Size
 siac_cqs_snapshot_cta_v1_0.block_size.size = 2
 
+-- Parse: Block Size
+siac_cqs_snapshot_cta_v1_0.block_size.parse = TvbRange.uint
+
 -- Display: Block Size
 siac_cqs_snapshot_cta_v1_0.block_size.display = function(value)
   return "Block Size: "..value
@@ -454,7 +481,7 @@ end
 siac_cqs_snapshot_cta_v1_0.block_size.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.block_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_cqs_snapshot_cta_v1_0.block_size.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.block_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.block_size, range, value, display)
@@ -467,6 +494,9 @@ siac_cqs_snapshot_cta_v1_0.deliveryflag = {}
 
 -- Size: Deliveryflag
 siac_cqs_snapshot_cta_v1_0.deliveryflag.size = 1
+
+-- Parse: Deliveryflag
+siac_cqs_snapshot_cta_v1_0.deliveryflag.parse = TvbRange.uint
 
 -- Display: Deliveryflag
 siac_cqs_snapshot_cta_v1_0.deliveryflag.labels = {
@@ -484,7 +514,7 @@ end
 siac_cqs_snapshot_cta_v1_0.deliveryflag.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.deliveryflag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_cqs_snapshot_cta_v1_0.deliveryflag.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.deliveryflag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.deliveryflag, range, value, display)
@@ -497,6 +527,9 @@ siac_cqs_snapshot_cta_v1_0.financial_status_indicator = {}
 
 -- Size: Financial Status Indicator
 siac_cqs_snapshot_cta_v1_0.financial_status_indicator.size = 1
+
+-- Parse: Financial Status Indicator
+siac_cqs_snapshot_cta_v1_0.financial_status_indicator.parse = TvbRange.string
 
 -- Display: Financial Status Indicator
 siac_cqs_snapshot_cta_v1_0.financial_status_indicator.labels = {
@@ -521,7 +554,7 @@ end
 siac_cqs_snapshot_cta_v1_0.financial_status_indicator.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.financial_status_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_cqs_snapshot_cta_v1_0.financial_status_indicator.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.financial_status_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.financial_status_indicator, range, value, display)
@@ -534,6 +567,9 @@ siac_cqs_snapshot_cta_v1_0.finra_bbo_luld_indicator = {}
 
 -- Size: Finra Bbo Luld Indicator
 siac_cqs_snapshot_cta_v1_0.finra_bbo_luld_indicator.size = 1
+
+-- Parse: Finra Bbo Luld Indicator
+siac_cqs_snapshot_cta_v1_0.finra_bbo_luld_indicator.parse = TvbRange.string
 
 -- Display: Finra Bbo Luld Indicator
 siac_cqs_snapshot_cta_v1_0.finra_bbo_luld_indicator.display = function(value)
@@ -560,7 +596,7 @@ end
 siac_cqs_snapshot_cta_v1_0.finra_bbo_luld_indicator.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.finra_bbo_luld_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_cqs_snapshot_cta_v1_0.finra_bbo_luld_indicator.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.finra_bbo_luld_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.finra_bbo_luld_indicator, range, value, display)
@@ -597,6 +633,9 @@ siac_cqs_snapshot_cta_v1_0.finra_best_bid_price = {}
 -- Size: Finra Best Bid Price
 siac_cqs_snapshot_cta_v1_0.finra_best_bid_price.size = 8
 
+-- Parse: Finra Best Bid Price
+siac_cqs_snapshot_cta_v1_0.finra_best_bid_price.parse = TvbRange.uint64
+
 -- Display: Finra Best Bid Price
 siac_cqs_snapshot_cta_v1_0.finra_best_bid_price.display = function(value)
   return "Finra Best Bid Price: "..value
@@ -611,7 +650,7 @@ end
 siac_cqs_snapshot_cta_v1_0.finra_best_bid_price.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.finra_best_bid_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = siac_cqs_snapshot_cta_v1_0.finra_best_bid_price.parse(range)
   local value = siac_cqs_snapshot_cta_v1_0.finra_best_bid_price.translate(raw)
   local display = siac_cqs_snapshot_cta_v1_0.finra_best_bid_price.display(value, buffer, offset, packet, parent)
 
@@ -625,6 +664,9 @@ siac_cqs_snapshot_cta_v1_0.finra_best_bid_quote_condition = {}
 
 -- Size: Finra Best Bid Quote Condition
 siac_cqs_snapshot_cta_v1_0.finra_best_bid_quote_condition.size = 1
+
+-- Parse: Finra Best Bid Quote Condition
+siac_cqs_snapshot_cta_v1_0.finra_best_bid_quote_condition.parse = TvbRange.string
 
 -- Display: Finra Best Bid Quote Condition
 siac_cqs_snapshot_cta_v1_0.finra_best_bid_quote_condition.display = function(value)
@@ -678,7 +720,7 @@ end
 siac_cqs_snapshot_cta_v1_0.finra_best_bid_quote_condition.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.finra_best_bid_quote_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_cqs_snapshot_cta_v1_0.finra_best_bid_quote_condition.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.finra_best_bid_quote_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.finra_best_bid_quote_condition, range, value, display)
@@ -692,6 +734,9 @@ siac_cqs_snapshot_cta_v1_0.finra_best_bid_size = {}
 -- Size: Finra Best Bid Size
 siac_cqs_snapshot_cta_v1_0.finra_best_bid_size.size = 4
 
+-- Parse: Finra Best Bid Size
+siac_cqs_snapshot_cta_v1_0.finra_best_bid_size.parse = TvbRange.uint
+
 -- Display: Finra Best Bid Size
 siac_cqs_snapshot_cta_v1_0.finra_best_bid_size.display = function(value)
   return "Finra Best Bid Size: "..value
@@ -701,7 +746,7 @@ end
 siac_cqs_snapshot_cta_v1_0.finra_best_bid_size.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.finra_best_bid_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_cqs_snapshot_cta_v1_0.finra_best_bid_size.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.finra_best_bid_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.finra_best_bid_size, range, value, display)
@@ -738,6 +783,9 @@ siac_cqs_snapshot_cta_v1_0.finra_best_offer_price = {}
 -- Size: Finra Best Offer Price
 siac_cqs_snapshot_cta_v1_0.finra_best_offer_price.size = 8
 
+-- Parse: Finra Best Offer Price
+siac_cqs_snapshot_cta_v1_0.finra_best_offer_price.parse = TvbRange.uint64
+
 -- Display: Finra Best Offer Price
 siac_cqs_snapshot_cta_v1_0.finra_best_offer_price.display = function(value)
   return "Finra Best Offer Price: "..value
@@ -752,7 +800,7 @@ end
 siac_cqs_snapshot_cta_v1_0.finra_best_offer_price.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.finra_best_offer_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = siac_cqs_snapshot_cta_v1_0.finra_best_offer_price.parse(range)
   local value = siac_cqs_snapshot_cta_v1_0.finra_best_offer_price.translate(raw)
   local display = siac_cqs_snapshot_cta_v1_0.finra_best_offer_price.display(value, buffer, offset, packet, parent)
 
@@ -766,6 +814,9 @@ siac_cqs_snapshot_cta_v1_0.finra_best_offer_quote_condition = {}
 
 -- Size: Finra Best Offer Quote Condition
 siac_cqs_snapshot_cta_v1_0.finra_best_offer_quote_condition.size = 1
+
+-- Parse: Finra Best Offer Quote Condition
+siac_cqs_snapshot_cta_v1_0.finra_best_offer_quote_condition.parse = TvbRange.string
 
 -- Display: Finra Best Offer Quote Condition
 siac_cqs_snapshot_cta_v1_0.finra_best_offer_quote_condition.display = function(value)
@@ -819,7 +870,7 @@ end
 siac_cqs_snapshot_cta_v1_0.finra_best_offer_quote_condition.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.finra_best_offer_quote_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_cqs_snapshot_cta_v1_0.finra_best_offer_quote_condition.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.finra_best_offer_quote_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.finra_best_offer_quote_condition, range, value, display)
@@ -833,6 +884,9 @@ siac_cqs_snapshot_cta_v1_0.finra_best_offer_size = {}
 -- Size: Finra Best Offer Size
 siac_cqs_snapshot_cta_v1_0.finra_best_offer_size.size = 4
 
+-- Parse: Finra Best Offer Size
+siac_cqs_snapshot_cta_v1_0.finra_best_offer_size.parse = TvbRange.uint
+
 -- Display: Finra Best Offer Size
 siac_cqs_snapshot_cta_v1_0.finra_best_offer_size.display = function(value)
   return "Finra Best Offer Size: "..value
@@ -842,7 +896,7 @@ end
 siac_cqs_snapshot_cta_v1_0.finra_best_offer_size.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.finra_best_offer_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_cqs_snapshot_cta_v1_0.finra_best_offer_size.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.finra_best_offer_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.finra_best_offer_size, range, value, display)
@@ -856,6 +910,9 @@ siac_cqs_snapshot_cta_v1_0.future = {}
 -- Size: Future
 siac_cqs_snapshot_cta_v1_0.future.size = 1
 
+-- Parse: Future
+siac_cqs_snapshot_cta_v1_0.future.parse = TvbRange.string
+
 -- Display: Future
 siac_cqs_snapshot_cta_v1_0.future.display = function(value)
   return "Future: "..value
@@ -865,7 +922,7 @@ end
 siac_cqs_snapshot_cta_v1_0.future.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.future.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_cqs_snapshot_cta_v1_0.future.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.future.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.future, range, value, display)
@@ -878,6 +935,9 @@ siac_cqs_snapshot_cta_v1_0.halt_reason = {}
 
 -- Size: Halt Reason
 siac_cqs_snapshot_cta_v1_0.halt_reason.size = 1
+
+-- Parse: Halt Reason
+siac_cqs_snapshot_cta_v1_0.halt_reason.parse = TvbRange.string
 
 -- Display: Halt Reason
 siac_cqs_snapshot_cta_v1_0.halt_reason.display = function(value)
@@ -940,7 +1000,7 @@ end
 siac_cqs_snapshot_cta_v1_0.halt_reason.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.halt_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_cqs_snapshot_cta_v1_0.halt_reason.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.halt_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.halt_reason, range, value, display)
@@ -953,6 +1013,9 @@ siac_cqs_snapshot_cta_v1_0.high_indication_price = {}
 
 -- Size: High Indication Price
 siac_cqs_snapshot_cta_v1_0.high_indication_price.size = 8
+
+-- Parse: High Indication Price
+siac_cqs_snapshot_cta_v1_0.high_indication_price.parse = TvbRange.uint64
 
 -- Display: High Indication Price
 siac_cqs_snapshot_cta_v1_0.high_indication_price.display = function(value)
@@ -968,7 +1031,7 @@ end
 siac_cqs_snapshot_cta_v1_0.high_indication_price.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.high_indication_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = siac_cqs_snapshot_cta_v1_0.high_indication_price.parse(range)
   local value = siac_cqs_snapshot_cta_v1_0.high_indication_price.translate(raw)
   local display = siac_cqs_snapshot_cta_v1_0.high_indication_price.display(value, buffer, offset, packet, parent)
 
@@ -982,6 +1045,9 @@ siac_cqs_snapshot_cta_v1_0.instrument_type = {}
 
 -- Size: Instrument Type
 siac_cqs_snapshot_cta_v1_0.instrument_type.size = 1
+
+-- Parse: Instrument Type
+siac_cqs_snapshot_cta_v1_0.instrument_type.parse = TvbRange.string
 
 -- Display: Instrument Type
 siac_cqs_snapshot_cta_v1_0.instrument_type.labels = {
@@ -999,7 +1065,7 @@ end
 siac_cqs_snapshot_cta_v1_0.instrument_type.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.instrument_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_cqs_snapshot_cta_v1_0.instrument_type.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.instrument_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.instrument_type, range, value, display)
@@ -1013,6 +1079,9 @@ siac_cqs_snapshot_cta_v1_0.lastseqnum = {}
 -- Size: Lastseqnum
 siac_cqs_snapshot_cta_v1_0.lastseqnum.size = 4
 
+-- Parse: Lastseqnum
+siac_cqs_snapshot_cta_v1_0.lastseqnum.parse = TvbRange.uint
+
 -- Display: Lastseqnum
 siac_cqs_snapshot_cta_v1_0.lastseqnum.display = function(value)
   return "Lastseqnum: "..value
@@ -1022,7 +1091,7 @@ end
 siac_cqs_snapshot_cta_v1_0.lastseqnum.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.lastseqnum.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_cqs_snapshot_cta_v1_0.lastseqnum.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.lastseqnum.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.lastseqnum, range, value, display)
@@ -1035,6 +1104,9 @@ siac_cqs_snapshot_cta_v1_0.low_indication_price = {}
 
 -- Size: Low Indication Price
 siac_cqs_snapshot_cta_v1_0.low_indication_price.size = 8
+
+-- Parse: Low Indication Price
+siac_cqs_snapshot_cta_v1_0.low_indication_price.parse = TvbRange.uint64
 
 -- Display: Low Indication Price
 siac_cqs_snapshot_cta_v1_0.low_indication_price.display = function(value)
@@ -1050,7 +1122,7 @@ end
 siac_cqs_snapshot_cta_v1_0.low_indication_price.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.low_indication_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = siac_cqs_snapshot_cta_v1_0.low_indication_price.parse(range)
   local value = siac_cqs_snapshot_cta_v1_0.low_indication_price.translate(raw)
   local display = siac_cqs_snapshot_cta_v1_0.low_indication_price.display(value, buffer, offset, packet, parent)
 
@@ -1064,6 +1136,9 @@ siac_cqs_snapshot_cta_v1_0.lower_limit_price_band = {}
 
 -- Size: Lower Limit Price Band
 siac_cqs_snapshot_cta_v1_0.lower_limit_price_band.size = 8
+
+-- Parse: Lower Limit Price Band
+siac_cqs_snapshot_cta_v1_0.lower_limit_price_band.parse = TvbRange.uint64
 
 -- Display: Lower Limit Price Band
 siac_cqs_snapshot_cta_v1_0.lower_limit_price_band.display = function(value)
@@ -1079,7 +1154,7 @@ end
 siac_cqs_snapshot_cta_v1_0.lower_limit_price_band.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.lower_limit_price_band.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = siac_cqs_snapshot_cta_v1_0.lower_limit_price_band.parse(range)
   local value = siac_cqs_snapshot_cta_v1_0.lower_limit_price_band.translate(raw)
   local display = siac_cqs_snapshot_cta_v1_0.lower_limit_price_band.display(value, buffer, offset, packet, parent)
 
@@ -1093,6 +1168,9 @@ siac_cqs_snapshot_cta_v1_0.luld_indicator = {}
 
 -- Size: Luld Indicator
 siac_cqs_snapshot_cta_v1_0.luld_indicator.size = 1
+
+-- Parse: Luld Indicator
+siac_cqs_snapshot_cta_v1_0.luld_indicator.parse = TvbRange.string
 
 -- Display: Luld Indicator
 siac_cqs_snapshot_cta_v1_0.luld_indicator.display = function(value)
@@ -1113,7 +1191,7 @@ end
 siac_cqs_snapshot_cta_v1_0.luld_indicator.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.luld_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_cqs_snapshot_cta_v1_0.luld_indicator.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.luld_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.luld_indicator, range, value, display)
@@ -1126,6 +1204,9 @@ siac_cqs_snapshot_cta_v1_0.market_condition = {}
 
 -- Size: Market Condition
 siac_cqs_snapshot_cta_v1_0.market_condition.size = 1
+
+-- Parse: Market Condition
+siac_cqs_snapshot_cta_v1_0.market_condition.parse = TvbRange.string
 
 -- Display: Market Condition
 siac_cqs_snapshot_cta_v1_0.market_condition.display = function(value)
@@ -1146,7 +1227,7 @@ end
 siac_cqs_snapshot_cta_v1_0.market_condition.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.market_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_cqs_snapshot_cta_v1_0.market_condition.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.market_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.market_condition, range, value, display)
@@ -1159,6 +1240,9 @@ siac_cqs_snapshot_cta_v1_0.message_category = {}
 
 -- Size: Message Category
 siac_cqs_snapshot_cta_v1_0.message_category.size = 1
+
+-- Parse: Message Category
+siac_cqs_snapshot_cta_v1_0.message_category.parse = TvbRange.string
 
 -- Display: Message Category
 siac_cqs_snapshot_cta_v1_0.message_category.labels = {
@@ -1173,7 +1257,7 @@ end
 siac_cqs_snapshot_cta_v1_0.message_category.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.message_category.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_cqs_snapshot_cta_v1_0.message_category.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.message_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.message_category, range, value, display)
@@ -1187,6 +1271,9 @@ siac_cqs_snapshot_cta_v1_0.message_length = {}
 -- Size: Message Length
 siac_cqs_snapshot_cta_v1_0.message_length.size = 2
 
+-- Parse: Message Length
+siac_cqs_snapshot_cta_v1_0.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 siac_cqs_snapshot_cta_v1_0.message_length.display = function(value)
   return "Message Length: "..value
@@ -1196,7 +1283,7 @@ end
 siac_cqs_snapshot_cta_v1_0.message_length.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_cqs_snapshot_cta_v1_0.message_length.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.message_length, range, value, display)
@@ -1210,6 +1297,9 @@ siac_cqs_snapshot_cta_v1_0.messages_in_block = {}
 -- Size: Messages In Block
 siac_cqs_snapshot_cta_v1_0.messages_in_block.size = 1
 
+-- Parse: Messages In Block
+siac_cqs_snapshot_cta_v1_0.messages_in_block.parse = TvbRange.uint
+
 -- Display: Messages In Block
 siac_cqs_snapshot_cta_v1_0.messages_in_block.display = function(value)
   return "Messages In Block: "..value
@@ -1219,7 +1309,7 @@ end
 siac_cqs_snapshot_cta_v1_0.messages_in_block.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.messages_in_block.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_cqs_snapshot_cta_v1_0.messages_in_block.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.messages_in_block.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.messages_in_block, range, value, display)
@@ -1232,6 +1322,9 @@ siac_cqs_snapshot_cta_v1_0.mwcb_level_1 = {}
 
 -- Size: Mwcb Level 1
 siac_cqs_snapshot_cta_v1_0.mwcb_level_1.size = 8
+
+-- Parse: Mwcb Level 1
+siac_cqs_snapshot_cta_v1_0.mwcb_level_1.parse = TvbRange.int64
 
 -- Display: Mwcb Level 1
 siac_cqs_snapshot_cta_v1_0.mwcb_level_1.display = function(value)
@@ -1247,7 +1340,7 @@ end
 siac_cqs_snapshot_cta_v1_0.mwcb_level_1.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.mwcb_level_1.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = siac_cqs_snapshot_cta_v1_0.mwcb_level_1.parse(range)
   local value = siac_cqs_snapshot_cta_v1_0.mwcb_level_1.translate(raw)
   local display = siac_cqs_snapshot_cta_v1_0.mwcb_level_1.display(value, buffer, offset, packet, parent)
 
@@ -1261,6 +1354,9 @@ siac_cqs_snapshot_cta_v1_0.mwcb_level_2 = {}
 
 -- Size: Mwcb Level 2
 siac_cqs_snapshot_cta_v1_0.mwcb_level_2.size = 8
+
+-- Parse: Mwcb Level 2
+siac_cqs_snapshot_cta_v1_0.mwcb_level_2.parse = TvbRange.int64
 
 -- Display: Mwcb Level 2
 siac_cqs_snapshot_cta_v1_0.mwcb_level_2.display = function(value)
@@ -1276,7 +1372,7 @@ end
 siac_cqs_snapshot_cta_v1_0.mwcb_level_2.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.mwcb_level_2.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = siac_cqs_snapshot_cta_v1_0.mwcb_level_2.parse(range)
   local value = siac_cqs_snapshot_cta_v1_0.mwcb_level_2.translate(raw)
   local display = siac_cqs_snapshot_cta_v1_0.mwcb_level_2.display(value, buffer, offset, packet, parent)
 
@@ -1290,6 +1386,9 @@ siac_cqs_snapshot_cta_v1_0.mwcb_level_3 = {}
 
 -- Size: Mwcb Level 3
 siac_cqs_snapshot_cta_v1_0.mwcb_level_3.size = 8
+
+-- Parse: Mwcb Level 3
+siac_cqs_snapshot_cta_v1_0.mwcb_level_3.parse = TvbRange.int64
 
 -- Display: Mwcb Level 3
 siac_cqs_snapshot_cta_v1_0.mwcb_level_3.display = function(value)
@@ -1305,7 +1404,7 @@ end
 siac_cqs_snapshot_cta_v1_0.mwcb_level_3.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.mwcb_level_3.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = siac_cqs_snapshot_cta_v1_0.mwcb_level_3.parse(range)
   local value = siac_cqs_snapshot_cta_v1_0.mwcb_level_3.translate(raw)
   local display = siac_cqs_snapshot_cta_v1_0.mwcb_level_3.display(value, buffer, offset, packet, parent)
 
@@ -1320,6 +1419,9 @@ siac_cqs_snapshot_cta_v1_0.nanoseconds = {}
 -- Size: Nanoseconds
 siac_cqs_snapshot_cta_v1_0.nanoseconds.size = 4
 
+-- Parse: Nanoseconds
+siac_cqs_snapshot_cta_v1_0.nanoseconds.parse = TvbRange.uint
+
 -- Display: Nanoseconds
 siac_cqs_snapshot_cta_v1_0.nanoseconds.display = function(value)
   return "Nanoseconds: "..value
@@ -1329,7 +1431,7 @@ end
 siac_cqs_snapshot_cta_v1_0.nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_cqs_snapshot_cta_v1_0.nanoseconds.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.nanoseconds, range, value, display)
@@ -1342,6 +1444,9 @@ siac_cqs_snapshot_cta_v1_0.national_bbo_luld_indicator = {}
 
 -- Size: National Bbo Luld Indicator
 siac_cqs_snapshot_cta_v1_0.national_bbo_luld_indicator.size = 1
+
+-- Parse: National Bbo Luld Indicator
+siac_cqs_snapshot_cta_v1_0.national_bbo_luld_indicator.parse = TvbRange.string
 
 -- Display: National Bbo Luld Indicator
 siac_cqs_snapshot_cta_v1_0.national_bbo_luld_indicator.display = function(value)
@@ -1383,7 +1488,7 @@ end
 siac_cqs_snapshot_cta_v1_0.national_bbo_luld_indicator.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.national_bbo_luld_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_cqs_snapshot_cta_v1_0.national_bbo_luld_indicator.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.national_bbo_luld_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.national_bbo_luld_indicator, range, value, display)
@@ -1396,6 +1501,9 @@ siac_cqs_snapshot_cta_v1_0.national_best_bid_participant_id = {}
 
 -- Size: National Best Bid Participant Id
 siac_cqs_snapshot_cta_v1_0.national_best_bid_participant_id.size = 1
+
+-- Parse: National Best Bid Participant Id
+siac_cqs_snapshot_cta_v1_0.national_best_bid_participant_id.parse = TvbRange.string
 
 -- Display: National Best Bid Participant Id
 siac_cqs_snapshot_cta_v1_0.national_best_bid_participant_id.labels = {
@@ -1429,7 +1537,7 @@ end
 siac_cqs_snapshot_cta_v1_0.national_best_bid_participant_id.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.national_best_bid_participant_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_cqs_snapshot_cta_v1_0.national_best_bid_participant_id.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.national_best_bid_participant_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.national_best_bid_participant_id, range, value, display)
@@ -1442,6 +1550,9 @@ siac_cqs_snapshot_cta_v1_0.national_best_bid_price = {}
 
 -- Size: National Best Bid Price
 siac_cqs_snapshot_cta_v1_0.national_best_bid_price.size = 8
+
+-- Parse: National Best Bid Price
+siac_cqs_snapshot_cta_v1_0.national_best_bid_price.parse = TvbRange.uint64
 
 -- Display: National Best Bid Price
 siac_cqs_snapshot_cta_v1_0.national_best_bid_price.display = function(value)
@@ -1457,7 +1568,7 @@ end
 siac_cqs_snapshot_cta_v1_0.national_best_bid_price.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.national_best_bid_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = siac_cqs_snapshot_cta_v1_0.national_best_bid_price.parse(range)
   local value = siac_cqs_snapshot_cta_v1_0.national_best_bid_price.translate(raw)
   local display = siac_cqs_snapshot_cta_v1_0.national_best_bid_price.display(value, buffer, offset, packet, parent)
 
@@ -1471,6 +1582,9 @@ siac_cqs_snapshot_cta_v1_0.national_best_bid_quote_condition = {}
 
 -- Size: National Best Bid Quote Condition
 siac_cqs_snapshot_cta_v1_0.national_best_bid_quote_condition.size = 1
+
+-- Parse: National Best Bid Quote Condition
+siac_cqs_snapshot_cta_v1_0.national_best_bid_quote_condition.parse = TvbRange.string
 
 -- Display: National Best Bid Quote Condition
 siac_cqs_snapshot_cta_v1_0.national_best_bid_quote_condition.display = function(value)
@@ -1524,7 +1638,7 @@ end
 siac_cqs_snapshot_cta_v1_0.national_best_bid_quote_condition.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.national_best_bid_quote_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_cqs_snapshot_cta_v1_0.national_best_bid_quote_condition.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.national_best_bid_quote_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.national_best_bid_quote_condition, range, value, display)
@@ -1538,6 +1652,9 @@ siac_cqs_snapshot_cta_v1_0.national_best_bid_size = {}
 -- Size: National Best Bid Size
 siac_cqs_snapshot_cta_v1_0.national_best_bid_size.size = 4
 
+-- Parse: National Best Bid Size
+siac_cqs_snapshot_cta_v1_0.national_best_bid_size.parse = TvbRange.uint
+
 -- Display: National Best Bid Size
 siac_cqs_snapshot_cta_v1_0.national_best_bid_size.display = function(value)
   return "National Best Bid Size: "..value
@@ -1547,7 +1664,7 @@ end
 siac_cqs_snapshot_cta_v1_0.national_best_bid_size.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.national_best_bid_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_cqs_snapshot_cta_v1_0.national_best_bid_size.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.national_best_bid_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.national_best_bid_size, range, value, display)
@@ -1560,6 +1677,9 @@ siac_cqs_snapshot_cta_v1_0.national_best_offer_participant_id = {}
 
 -- Size: National Best Offer Participant Id
 siac_cqs_snapshot_cta_v1_0.national_best_offer_participant_id.size = 1
+
+-- Parse: National Best Offer Participant Id
+siac_cqs_snapshot_cta_v1_0.national_best_offer_participant_id.parse = TvbRange.string
 
 -- Display: National Best Offer Participant Id
 siac_cqs_snapshot_cta_v1_0.national_best_offer_participant_id.labels = {
@@ -1593,7 +1713,7 @@ end
 siac_cqs_snapshot_cta_v1_0.national_best_offer_participant_id.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.national_best_offer_participant_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_cqs_snapshot_cta_v1_0.national_best_offer_participant_id.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.national_best_offer_participant_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.national_best_offer_participant_id, range, value, display)
@@ -1606,6 +1726,9 @@ siac_cqs_snapshot_cta_v1_0.national_best_offer_price = {}
 
 -- Size: National Best Offer Price
 siac_cqs_snapshot_cta_v1_0.national_best_offer_price.size = 8
+
+-- Parse: National Best Offer Price
+siac_cqs_snapshot_cta_v1_0.national_best_offer_price.parse = TvbRange.uint64
 
 -- Display: National Best Offer Price
 siac_cqs_snapshot_cta_v1_0.national_best_offer_price.display = function(value)
@@ -1621,7 +1744,7 @@ end
 siac_cqs_snapshot_cta_v1_0.national_best_offer_price.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.national_best_offer_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = siac_cqs_snapshot_cta_v1_0.national_best_offer_price.parse(range)
   local value = siac_cqs_snapshot_cta_v1_0.national_best_offer_price.translate(raw)
   local display = siac_cqs_snapshot_cta_v1_0.national_best_offer_price.display(value, buffer, offset, packet, parent)
 
@@ -1635,6 +1758,9 @@ siac_cqs_snapshot_cta_v1_0.national_best_offer_quote_condition = {}
 
 -- Size: National Best Offer Quote Condition
 siac_cqs_snapshot_cta_v1_0.national_best_offer_quote_condition.size = 1
+
+-- Parse: National Best Offer Quote Condition
+siac_cqs_snapshot_cta_v1_0.national_best_offer_quote_condition.parse = TvbRange.string
 
 -- Display: National Best Offer Quote Condition
 siac_cqs_snapshot_cta_v1_0.national_best_offer_quote_condition.display = function(value)
@@ -1688,7 +1814,7 @@ end
 siac_cqs_snapshot_cta_v1_0.national_best_offer_quote_condition.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.national_best_offer_quote_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_cqs_snapshot_cta_v1_0.national_best_offer_quote_condition.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.national_best_offer_quote_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.national_best_offer_quote_condition, range, value, display)
@@ -1702,6 +1828,9 @@ siac_cqs_snapshot_cta_v1_0.national_best_offer_size = {}
 -- Size: National Best Offer Size
 siac_cqs_snapshot_cta_v1_0.national_best_offer_size.size = 4
 
+-- Parse: National Best Offer Size
+siac_cqs_snapshot_cta_v1_0.national_best_offer_size.parse = TvbRange.uint
+
 -- Display: National Best Offer Size
 siac_cqs_snapshot_cta_v1_0.national_best_offer_size.display = function(value)
   return "National Best Offer Size: "..value
@@ -1711,7 +1840,7 @@ end
 siac_cqs_snapshot_cta_v1_0.national_best_offer_size.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.national_best_offer_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_cqs_snapshot_cta_v1_0.national_best_offer_size.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.national_best_offer_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.national_best_offer_size, range, value, display)
@@ -1725,6 +1854,9 @@ siac_cqs_snapshot_cta_v1_0.number_of_extensions = {}
 -- Size: Number Of Extensions
 siac_cqs_snapshot_cta_v1_0.number_of_extensions.size = 1
 
+-- Parse: Number Of Extensions
+siac_cqs_snapshot_cta_v1_0.number_of_extensions.parse = TvbRange.uint
+
 -- Display: Number Of Extensions
 siac_cqs_snapshot_cta_v1_0.number_of_extensions.display = function(value)
   return "Number Of Extensions: "..value
@@ -1734,7 +1866,7 @@ end
 siac_cqs_snapshot_cta_v1_0.number_of_extensions.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.number_of_extensions.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_cqs_snapshot_cta_v1_0.number_of_extensions.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.number_of_extensions.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.number_of_extensions, range, value, display)
@@ -1747,6 +1879,9 @@ siac_cqs_snapshot_cta_v1_0.offer_price = {}
 
 -- Size: Offer Price
 siac_cqs_snapshot_cta_v1_0.offer_price.size = 8
+
+-- Parse: Offer Price
+siac_cqs_snapshot_cta_v1_0.offer_price.parse = TvbRange.uint64
 
 -- Display: Offer Price
 siac_cqs_snapshot_cta_v1_0.offer_price.display = function(value)
@@ -1762,7 +1897,7 @@ end
 siac_cqs_snapshot_cta_v1_0.offer_price.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.offer_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = siac_cqs_snapshot_cta_v1_0.offer_price.parse(range)
   local value = siac_cqs_snapshot_cta_v1_0.offer_price.translate(raw)
   local display = siac_cqs_snapshot_cta_v1_0.offer_price.display(value, buffer, offset, packet, parent)
 
@@ -1777,6 +1912,9 @@ siac_cqs_snapshot_cta_v1_0.offer_size = {}
 -- Size: Offer Size
 siac_cqs_snapshot_cta_v1_0.offer_size.size = 4
 
+-- Parse: Offer Size
+siac_cqs_snapshot_cta_v1_0.offer_size.parse = TvbRange.uint
+
 -- Display: Offer Size
 siac_cqs_snapshot_cta_v1_0.offer_size.display = function(value)
   return "Offer Size: "..value
@@ -1786,7 +1924,7 @@ end
 siac_cqs_snapshot_cta_v1_0.offer_size.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.offer_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_cqs_snapshot_cta_v1_0.offer_size.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.offer_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.offer_size, range, value, display)
@@ -1799,6 +1937,9 @@ siac_cqs_snapshot_cta_v1_0.participant_id = {}
 
 -- Size: Participant Id
 siac_cqs_snapshot_cta_v1_0.participant_id.size = 1
+
+-- Parse: Participant Id
+siac_cqs_snapshot_cta_v1_0.participant_id.parse = TvbRange.string
 
 -- Display: Participant Id
 siac_cqs_snapshot_cta_v1_0.participant_id.labels = {
@@ -1832,7 +1973,7 @@ end
 siac_cqs_snapshot_cta_v1_0.participant_id.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.participant_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_cqs_snapshot_cta_v1_0.participant_id.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.participant_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.participant_id, range, value, display)
@@ -1845,6 +1986,9 @@ siac_cqs_snapshot_cta_v1_0.primary_listing_market_participant_id = {}
 
 -- Size: Primary Listing Market Participant Id
 siac_cqs_snapshot_cta_v1_0.primary_listing_market_participant_id.size = 1
+
+-- Parse: Primary Listing Market Participant Id
+siac_cqs_snapshot_cta_v1_0.primary_listing_market_participant_id.parse = TvbRange.string
 
 -- Display: Primary Listing Market Participant Id
 siac_cqs_snapshot_cta_v1_0.primary_listing_market_participant_id.display = function(value)
@@ -1916,7 +2060,7 @@ end
 siac_cqs_snapshot_cta_v1_0.primary_listing_market_participant_id.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.primary_listing_market_participant_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_cqs_snapshot_cta_v1_0.primary_listing_market_participant_id.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.primary_listing_market_participant_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.primary_listing_market_participant_id, range, value, display)
@@ -1929,6 +2073,9 @@ siac_cqs_snapshot_cta_v1_0.quote_condition = {}
 
 -- Size: Quote Condition
 siac_cqs_snapshot_cta_v1_0.quote_condition.size = 1
+
+-- Parse: Quote Condition
+siac_cqs_snapshot_cta_v1_0.quote_condition.parse = TvbRange.string
 
 -- Display: Quote Condition
 siac_cqs_snapshot_cta_v1_0.quote_condition.display = function(value)
@@ -1982,7 +2129,7 @@ end
 siac_cqs_snapshot_cta_v1_0.quote_condition.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.quote_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_cqs_snapshot_cta_v1_0.quote_condition.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.quote_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.quote_condition, range, value, display)
@@ -1996,6 +2143,9 @@ siac_cqs_snapshot_cta_v1_0.reserved = {}
 -- Size: Reserved
 siac_cqs_snapshot_cta_v1_0.reserved.size = 1
 
+-- Parse: Reserved
+siac_cqs_snapshot_cta_v1_0.reserved.parse = TvbRange.bytes
+
 -- Display: Reserved
 siac_cqs_snapshot_cta_v1_0.reserved.display = function(value)
   return "Reserved: "..value
@@ -2005,7 +2155,7 @@ end
 siac_cqs_snapshot_cta_v1_0.reserved.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.reserved.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = siac_cqs_snapshot_cta_v1_0.reserved.parse(range):tohex(false, " ")
   local display = siac_cqs_snapshot_cta_v1_0.reserved.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.reserved, range, range:raw(), display)
@@ -2018,6 +2168,9 @@ siac_cqs_snapshot_cta_v1_0.retail_interest_indicator = {}
 
 -- Size: Retail Interest Indicator
 siac_cqs_snapshot_cta_v1_0.retail_interest_indicator.size = 1
+
+-- Parse: Retail Interest Indicator
+siac_cqs_snapshot_cta_v1_0.retail_interest_indicator.parse = TvbRange.string
 
 -- Display: Retail Interest Indicator
 siac_cqs_snapshot_cta_v1_0.retail_interest_indicator.display = function(value)
@@ -2041,7 +2194,7 @@ end
 siac_cqs_snapshot_cta_v1_0.retail_interest_indicator.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.retail_interest_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_cqs_snapshot_cta_v1_0.retail_interest_indicator.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.retail_interest_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.retail_interest_indicator, range, value, display)
@@ -2055,11 +2208,14 @@ siac_cqs_snapshot_cta_v1_0.seconds = {}
 -- Size: Seconds
 siac_cqs_snapshot_cta_v1_0.seconds.size = 4
 
+-- Parse: Seconds
+siac_cqs_snapshot_cta_v1_0.seconds.parse = TvbRange.uint
+
 -- Dissect: Seconds
 siac_cqs_snapshot_cta_v1_0.seconds.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.seconds.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_cqs_snapshot_cta_v1_0.seconds.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_siac_cqs_snapshot_cta_v1_0.fields.seconds
@@ -2101,6 +2257,9 @@ siac_cqs_snapshot_cta_v1_0.settlement_condition = {}
 -- Size: Settlement Condition
 siac_cqs_snapshot_cta_v1_0.settlement_condition.size = 1
 
+-- Parse: Settlement Condition
+siac_cqs_snapshot_cta_v1_0.settlement_condition.parse = TvbRange.string
+
 -- Display: Settlement Condition
 siac_cqs_snapshot_cta_v1_0.settlement_condition.display = function(value)
   if value == " " then
@@ -2120,7 +2279,7 @@ end
 siac_cqs_snapshot_cta_v1_0.settlement_condition.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.settlement_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_cqs_snapshot_cta_v1_0.settlement_condition.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.settlement_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.settlement_condition, range, value, display)
@@ -2133,6 +2292,9 @@ siac_cqs_snapshot_cta_v1_0.short_sale_restriction_indicator = {}
 
 -- Size: Short Sale Restriction Indicator
 siac_cqs_snapshot_cta_v1_0.short_sale_restriction_indicator.size = 1
+
+-- Parse: Short Sale Restriction Indicator
+siac_cqs_snapshot_cta_v1_0.short_sale_restriction_indicator.parse = TvbRange.string
 
 -- Display: Short Sale Restriction Indicator
 siac_cqs_snapshot_cta_v1_0.short_sale_restriction_indicator.display = function(value)
@@ -2159,7 +2321,7 @@ end
 siac_cqs_snapshot_cta_v1_0.short_sale_restriction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.short_sale_restriction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_cqs_snapshot_cta_v1_0.short_sale_restriction_indicator.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.short_sale_restriction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.short_sale_restriction_indicator, range, value, display)
@@ -2172,6 +2334,9 @@ siac_cqs_snapshot_cta_v1_0.snapshot_message_type = {}
 
 -- Size: Snapshot Message Type
 siac_cqs_snapshot_cta_v1_0.snapshot_message_type.size = 1
+
+-- Parse: Snapshot Message Type
+siac_cqs_snapshot_cta_v1_0.snapshot_message_type.parse = TvbRange.string
 
 -- Display: Snapshot Message Type
 siac_cqs_snapshot_cta_v1_0.snapshot_message_type.labels = {
@@ -2190,7 +2355,7 @@ end
 siac_cqs_snapshot_cta_v1_0.snapshot_message_type.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.snapshot_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_cqs_snapshot_cta_v1_0.snapshot_message_type.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.snapshot_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.snapshot_message_type, range, value, display)
@@ -2204,6 +2369,9 @@ siac_cqs_snapshot_cta_v1_0.totpubseqrollover = {}
 -- Size: Totpubseqrollover
 siac_cqs_snapshot_cta_v1_0.totpubseqrollover.size = 1
 
+-- Parse: Totpubseqrollover
+siac_cqs_snapshot_cta_v1_0.totpubseqrollover.parse = TvbRange.uint
+
 -- Display: Totpubseqrollover
 siac_cqs_snapshot_cta_v1_0.totpubseqrollover.display = function(value)
   return "Totpubseqrollover: "..value
@@ -2213,7 +2381,7 @@ end
 siac_cqs_snapshot_cta_v1_0.totpubseqrollover.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.totpubseqrollover.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_cqs_snapshot_cta_v1_0.totpubseqrollover.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.totpubseqrollover.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.totpubseqrollover, range, value, display)
@@ -2226,6 +2394,9 @@ siac_cqs_snapshot_cta_v1_0.upper_limit_price_band = {}
 
 -- Size: Upper Limit Price Band
 siac_cqs_snapshot_cta_v1_0.upper_limit_price_band.size = 8
+
+-- Parse: Upper Limit Price Band
+siac_cqs_snapshot_cta_v1_0.upper_limit_price_band.parse = TvbRange.uint64
 
 -- Display: Upper Limit Price Band
 siac_cqs_snapshot_cta_v1_0.upper_limit_price_band.display = function(value)
@@ -2241,7 +2412,7 @@ end
 siac_cqs_snapshot_cta_v1_0.upper_limit_price_band.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.upper_limit_price_band.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = siac_cqs_snapshot_cta_v1_0.upper_limit_price_band.parse(range)
   local value = siac_cqs_snapshot_cta_v1_0.upper_limit_price_band.translate(raw)
   local display = siac_cqs_snapshot_cta_v1_0.upper_limit_price_band.display(value, buffer, offset, packet, parent)
 
@@ -2256,6 +2427,9 @@ siac_cqs_snapshot_cta_v1_0.version = {}
 -- Size: Version
 siac_cqs_snapshot_cta_v1_0.version.size = 1
 
+-- Parse: Version
+siac_cqs_snapshot_cta_v1_0.version.parse = TvbRange.uint
+
 -- Display: Version
 siac_cqs_snapshot_cta_v1_0.version.display = function(value)
   return "Version: "..value
@@ -2265,7 +2439,7 @@ end
 siac_cqs_snapshot_cta_v1_0.version.dissect = function(buffer, offset, packet, parent)
   local length = siac_cqs_snapshot_cta_v1_0.version.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_cqs_snapshot_cta_v1_0.version.parse(range)
   local display = siac_cqs_snapshot_cta_v1_0.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_cqs_snapshot_cta_v1_0.fields.version, range, value, display)

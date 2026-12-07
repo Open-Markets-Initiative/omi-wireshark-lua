@@ -83,7 +83,7 @@ omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.trading_tier_status_message = ProtoFie
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_tmx_tsxalpha_level1_qrtmd_v2_1.experts.not_a_number = ProtoExpert.new("omi.tmx.tsxalpha.level1.qrtmd.v2.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_tmx_tsxalpha_level1_qrtmd_v2_1.experts.not_a_number = ProtoExpert.new("tmx.tsxalpha.level1.qrtmd.v2.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -410,6 +410,9 @@ tmx_tsxalpha_level1_qrtmd_v2_1.bulletin_indicator = {}
 -- Size: Bulletin Indicator
 tmx_tsxalpha_level1_qrtmd_v2_1.bulletin_indicator.size = 1
 
+-- Parse: Bulletin Indicator
+tmx_tsxalpha_level1_qrtmd_v2_1.bulletin_indicator.parse = TvbRange.string
+
 -- Display: Bulletin Indicator
 tmx_tsxalpha_level1_qrtmd_v2_1.bulletin_indicator.labels = {
   ["Y"] = "Bulletin Indicator: Yes (Y)",
@@ -424,7 +427,7 @@ end
 tmx_tsxalpha_level1_qrtmd_v2_1.bulletin_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_level1_qrtmd_v2_1.bulletin_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsxalpha_level1_qrtmd_v2_1.bulletin_indicator.parse(range)
   local display = tmx_tsxalpha_level1_qrtmd_v2_1.bulletin_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.bulletin_indicator, range, value, display)
@@ -476,6 +479,9 @@ tmx_tsxalpha_level1_qrtmd_v2_1.bypass = {}
 -- Size: Bypass
 tmx_tsxalpha_level1_qrtmd_v2_1.bypass.size = 1
 
+-- Parse: Bypass
+tmx_tsxalpha_level1_qrtmd_v2_1.bypass.parse = TvbRange.string
+
 -- Display: Bypass
 tmx_tsxalpha_level1_qrtmd_v2_1.bypass.labels = {
   ["Y"] = "Bypass: Yes (Y)",
@@ -490,7 +496,7 @@ end
 tmx_tsxalpha_level1_qrtmd_v2_1.bypass.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_level1_qrtmd_v2_1.bypass.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsxalpha_level1_qrtmd_v2_1.bypass.parse(range)
   local display = tmx_tsxalpha_level1_qrtmd_v2_1.bypass.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.bypass, range, value, display)
@@ -527,6 +533,9 @@ tmx_tsxalpha_level1_qrtmd_v2_1.continuation_identifier = {}
 -- Size: Continuation Identifier
 tmx_tsxalpha_level1_qrtmd_v2_1.continuation_identifier.size = 1
 
+-- Parse: Continuation Identifier
+tmx_tsxalpha_level1_qrtmd_v2_1.continuation_identifier.parse = TvbRange.string
+
 -- Display: Continuation Identifier
 tmx_tsxalpha_level1_qrtmd_v2_1.continuation_identifier.labels = {
   ["0"] = "Continuation Identifier: Stand Alone Message (0)",
@@ -540,7 +549,7 @@ end
 tmx_tsxalpha_level1_qrtmd_v2_1.continuation_identifier.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_level1_qrtmd_v2_1.continuation_identifier.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsxalpha_level1_qrtmd_v2_1.continuation_identifier.parse(range)
   local display = tmx_tsxalpha_level1_qrtmd_v2_1.continuation_identifier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.continuation_identifier, range, value, display)
@@ -553,6 +562,9 @@ tmx_tsxalpha_level1_qrtmd_v2_1.cross_type = {}
 
 -- Size: Cross Type
 tmx_tsxalpha_level1_qrtmd_v2_1.cross_type.size = 1
+
+-- Parse: Cross Type
+tmx_tsxalpha_level1_qrtmd_v2_1.cross_type.parse = TvbRange.string
 
 -- Display: Cross Type
 tmx_tsxalpha_level1_qrtmd_v2_1.cross_type.display = function(value)
@@ -585,7 +597,7 @@ end
 tmx_tsxalpha_level1_qrtmd_v2_1.cross_type.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_level1_qrtmd_v2_1.cross_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsxalpha_level1_qrtmd_v2_1.cross_type.parse(range)
   local display = tmx_tsxalpha_level1_qrtmd_v2_1.cross_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.cross_type, range, value, display)
@@ -599,6 +611,9 @@ tmx_tsxalpha_level1_qrtmd_v2_1.currency = {}
 -- Size: Currency
 tmx_tsxalpha_level1_qrtmd_v2_1.currency.size = 1
 
+-- Parse: Currency
+tmx_tsxalpha_level1_qrtmd_v2_1.currency.parse = TvbRange.string
+
 -- Display: Currency
 tmx_tsxalpha_level1_qrtmd_v2_1.currency.display = function(value)
   return "Currency: "..value
@@ -608,7 +623,7 @@ end
 tmx_tsxalpha_level1_qrtmd_v2_1.currency.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_level1_qrtmd_v2_1.currency.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsxalpha_level1_qrtmd_v2_1.currency.parse(range)
   local display = tmx_tsxalpha_level1_qrtmd_v2_1.currency.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.currency, range, value, display)
@@ -742,6 +757,9 @@ tmx_tsxalpha_level1_qrtmd_v2_1.is_dark = {}
 -- Size: Is Dark
 tmx_tsxalpha_level1_qrtmd_v2_1.is_dark.size = 1
 
+-- Parse: Is Dark
+tmx_tsxalpha_level1_qrtmd_v2_1.is_dark.parse = TvbRange.string
+
 -- Display: Is Dark
 tmx_tsxalpha_level1_qrtmd_v2_1.is_dark.labels = {
   ["N"] = "Is Dark: No (N)",
@@ -755,7 +773,7 @@ end
 tmx_tsxalpha_level1_qrtmd_v2_1.is_dark.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_level1_qrtmd_v2_1.is_dark.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsxalpha_level1_qrtmd_v2_1.is_dark.parse(range)
   local display = tmx_tsxalpha_level1_qrtmd_v2_1.is_dark.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.is_dark, range, value, display)
@@ -814,6 +832,9 @@ tmx_tsxalpha_level1_qrtmd_v2_1.listing_market = {}
 -- Size: Listing Market
 tmx_tsxalpha_level1_qrtmd_v2_1.listing_market.size = 1
 
+-- Parse: Listing Market
+tmx_tsxalpha_level1_qrtmd_v2_1.listing_market.parse = TvbRange.string
+
 -- Display: Listing Market
 tmx_tsxalpha_level1_qrtmd_v2_1.listing_market.labels = {
   ["T"] = "Listing Market: Tsx (T)",
@@ -828,7 +849,7 @@ end
 tmx_tsxalpha_level1_qrtmd_v2_1.listing_market.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_level1_qrtmd_v2_1.listing_market.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsxalpha_level1_qrtmd_v2_1.listing_market.parse(range)
   local display = tmx_tsxalpha_level1_qrtmd_v2_1.listing_market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.listing_market, range, value, display)
@@ -841,6 +862,9 @@ tmx_tsxalpha_level1_qrtmd_v2_1.market_state = {}
 
 -- Size: Market State
 tmx_tsxalpha_level1_qrtmd_v2_1.market_state.size = 1
+
+-- Parse: Market State
+tmx_tsxalpha_level1_qrtmd_v2_1.market_state.parse = TvbRange.string
 
 -- Display: Market State
 tmx_tsxalpha_level1_qrtmd_v2_1.market_state.labels = {
@@ -860,7 +884,7 @@ end
 tmx_tsxalpha_level1_qrtmd_v2_1.market_state.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_level1_qrtmd_v2_1.market_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsxalpha_level1_qrtmd_v2_1.market_state.parse(range)
   local display = tmx_tsxalpha_level1_qrtmd_v2_1.market_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.market_state, range, value, display)
@@ -1008,6 +1032,9 @@ tmx_tsxalpha_level1_qrtmd_v2_1.opening_time = {}
 -- Size: Opening Time
 tmx_tsxalpha_level1_qrtmd_v2_1.opening_time.size = 6
 
+-- Parse: Opening Time
+tmx_tsxalpha_level1_qrtmd_v2_1.opening_time.parse = TvbRange.string
+
 -- Display: Opening Time
 tmx_tsxalpha_level1_qrtmd_v2_1.opening_time.display = function(value)
   if #value < 6 then
@@ -1021,7 +1048,7 @@ end
 tmx_tsxalpha_level1_qrtmd_v2_1.opening_time.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_level1_qrtmd_v2_1.opening_time.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsxalpha_level1_qrtmd_v2_1.opening_time.parse(range)
   local display = tmx_tsxalpha_level1_qrtmd_v2_1.opening_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.opening_time, range, value, display)
@@ -1034,6 +1061,9 @@ tmx_tsxalpha_level1_qrtmd_v2_1.opening_trade = {}
 
 -- Size: Opening Trade
 tmx_tsxalpha_level1_qrtmd_v2_1.opening_trade.size = 1
+
+-- Parse: Opening Trade
+tmx_tsxalpha_level1_qrtmd_v2_1.opening_trade.parse = TvbRange.string
 
 -- Display: Opening Trade
 tmx_tsxalpha_level1_qrtmd_v2_1.opening_trade.labels = {
@@ -1049,7 +1079,7 @@ end
 tmx_tsxalpha_level1_qrtmd_v2_1.opening_trade.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_level1_qrtmd_v2_1.opening_trade.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsxalpha_level1_qrtmd_v2_1.opening_trade.parse(range)
   local display = tmx_tsxalpha_level1_qrtmd_v2_1.opening_trade.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.opening_trade, range, value, display)
@@ -1101,6 +1131,9 @@ tmx_tsxalpha_level1_qrtmd_v2_1.product_type = {}
 -- Size: Product Type
 tmx_tsxalpha_level1_qrtmd_v2_1.product_type.size = 1
 
+-- Parse: Product Type
+tmx_tsxalpha_level1_qrtmd_v2_1.product_type.parse = TvbRange.string
+
 -- Display: Product Type
 tmx_tsxalpha_level1_qrtmd_v2_1.product_type.labels = {
   ["B"] = "Product Type: Debenture (B)",
@@ -1117,7 +1150,7 @@ end
 tmx_tsxalpha_level1_qrtmd_v2_1.product_type.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_level1_qrtmd_v2_1.product_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsxalpha_level1_qrtmd_v2_1.product_type.parse(range)
   local display = tmx_tsxalpha_level1_qrtmd_v2_1.product_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.product_type, range, value, display)
@@ -1131,6 +1164,9 @@ tmx_tsxalpha_level1_qrtmd_v2_1.qrtmd_etx = {}
 -- Size: Qrtmd Etx
 tmx_tsxalpha_level1_qrtmd_v2_1.qrtmd_etx.size = 1
 
+-- Parse: Qrtmd Etx
+tmx_tsxalpha_level1_qrtmd_v2_1.qrtmd_etx.parse = TvbRange.uint
+
 -- Display: Qrtmd Etx
 tmx_tsxalpha_level1_qrtmd_v2_1.qrtmd_etx.display = function(value)
   return "Qrtmd Etx: "..value
@@ -1140,7 +1176,7 @@ end
 tmx_tsxalpha_level1_qrtmd_v2_1.qrtmd_etx.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_level1_qrtmd_v2_1.qrtmd_etx.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tmx_tsxalpha_level1_qrtmd_v2_1.qrtmd_etx.parse(range)
   local display = tmx_tsxalpha_level1_qrtmd_v2_1.qrtmd_etx.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.qrtmd_etx, range, value, display)
@@ -1153,6 +1189,9 @@ tmx_tsxalpha_level1_qrtmd_v2_1.qrtmd_stx = {}
 
 -- Size: Qrtmd Stx
 tmx_tsxalpha_level1_qrtmd_v2_1.qrtmd_stx.size = 1
+
+-- Parse: Qrtmd Stx
+tmx_tsxalpha_level1_qrtmd_v2_1.qrtmd_stx.parse = TvbRange.uint
 
 -- Display: Qrtmd Stx
 tmx_tsxalpha_level1_qrtmd_v2_1.qrtmd_stx.display = function(value)
@@ -1167,7 +1206,7 @@ end
 tmx_tsxalpha_level1_qrtmd_v2_1.qrtmd_stx.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_level1_qrtmd_v2_1.qrtmd_stx.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tmx_tsxalpha_level1_qrtmd_v2_1.qrtmd_stx.parse(range)
   local display = tmx_tsxalpha_level1_qrtmd_v2_1.qrtmd_stx.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.qrtmd_stx, range, value, display)
@@ -1180,6 +1219,9 @@ tmx_tsxalpha_level1_qrtmd_v2_1.retransmission_identifier = {}
 
 -- Size: Retransmission Identifier
 tmx_tsxalpha_level1_qrtmd_v2_1.retransmission_identifier.size = 1
+
+-- Parse: Retransmission Identifier
+tmx_tsxalpha_level1_qrtmd_v2_1.retransmission_identifier.parse = TvbRange.string
 
 -- Display: Retransmission Identifier
 tmx_tsxalpha_level1_qrtmd_v2_1.retransmission_identifier.labels = {
@@ -1194,7 +1236,7 @@ end
 tmx_tsxalpha_level1_qrtmd_v2_1.retransmission_identifier.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_level1_qrtmd_v2_1.retransmission_identifier.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsxalpha_level1_qrtmd_v2_1.retransmission_identifier.parse(range)
   local display = tmx_tsxalpha_level1_qrtmd_v2_1.retransmission_identifier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.retransmission_identifier, range, value, display)
@@ -1319,6 +1361,9 @@ tmx_tsxalpha_level1_qrtmd_v2_1.settlement_terms = {}
 -- Size: Settlement Terms
 tmx_tsxalpha_level1_qrtmd_v2_1.settlement_terms.size = 1
 
+-- Parse: Settlement Terms
+tmx_tsxalpha_level1_qrtmd_v2_1.settlement_terms.parse = TvbRange.string
+
 -- Display: Settlement Terms
 tmx_tsxalpha_level1_qrtmd_v2_1.settlement_terms.display = function(value)
   if value == " " then
@@ -1347,7 +1392,7 @@ end
 tmx_tsxalpha_level1_qrtmd_v2_1.settlement_terms.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_level1_qrtmd_v2_1.settlement_terms.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsxalpha_level1_qrtmd_v2_1.settlement_terms.parse(range)
   local display = tmx_tsxalpha_level1_qrtmd_v2_1.settlement_terms.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.settlement_terms, range, value, display)
@@ -1475,6 +1520,9 @@ tmx_tsxalpha_level1_qrtmd_v2_1.test_symbol = {}
 -- Size: Test Symbol
 tmx_tsxalpha_level1_qrtmd_v2_1.test_symbol.size = 1
 
+-- Parse: Test Symbol
+tmx_tsxalpha_level1_qrtmd_v2_1.test_symbol.parse = TvbRange.string
+
 -- Display: Test Symbol
 tmx_tsxalpha_level1_qrtmd_v2_1.test_symbol.labels = {
   ["Y"] = "Test Symbol: Yes (Y)",
@@ -1489,7 +1537,7 @@ end
 tmx_tsxalpha_level1_qrtmd_v2_1.test_symbol.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_level1_qrtmd_v2_1.test_symbol.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsxalpha_level1_qrtmd_v2_1.test_symbol.parse(range)
   local display = tmx_tsxalpha_level1_qrtmd_v2_1.test_symbol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.test_symbol, range, value, display)
@@ -1662,6 +1710,9 @@ tmx_tsxalpha_level1_qrtmd_v2_1.trade_time_stamp = {}
 -- Size: Trade Time Stamp
 tmx_tsxalpha_level1_qrtmd_v2_1.trade_time_stamp.size = 6
 
+-- Parse: Trade Time Stamp
+tmx_tsxalpha_level1_qrtmd_v2_1.trade_time_stamp.parse = TvbRange.string
+
 -- Display: Trade Time Stamp
 tmx_tsxalpha_level1_qrtmd_v2_1.trade_time_stamp.display = function(value)
   if #value < 6 then
@@ -1675,7 +1726,7 @@ end
 tmx_tsxalpha_level1_qrtmd_v2_1.trade_time_stamp.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_level1_qrtmd_v2_1.trade_time_stamp.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsxalpha_level1_qrtmd_v2_1.trade_time_stamp.parse(range)
   local display = tmx_tsxalpha_level1_qrtmd_v2_1.trade_time_stamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_level1_qrtmd_v2_1.fields.trade_time_stamp, range, value, display)

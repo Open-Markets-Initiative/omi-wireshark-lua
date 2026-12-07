@@ -205,6 +205,9 @@ currenex_currenexforex_now_cbp_v10.amount = {}
 -- Size: Amount
 currenex_currenexforex_now_cbp_v10.amount.size = 8
 
+-- Parse: Amount
+currenex_currenexforex_now_cbp_v10.amount.parse = TvbRange.int64
+
 -- Display: Amount
 currenex_currenexforex_now_cbp_v10.amount.display = function(value)
   return "Amount: "..value
@@ -219,7 +222,7 @@ end
 currenex_currenexforex_now_cbp_v10.amount.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_now_cbp_v10.amount.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = currenex_currenexforex_now_cbp_v10.amount.parse(range)
   local value = currenex_currenexforex_now_cbp_v10.amount.translate(raw)
   local display = currenex_currenexforex_now_cbp_v10.amount.display(value, buffer, offset, packet, parent)
 
@@ -233,6 +236,9 @@ currenex_currenexforex_now_cbp_v10.bid_price = {}
 
 -- Size: Bid Price
 currenex_currenexforex_now_cbp_v10.bid_price.size = 4
+
+-- Parse: Bid Price
+currenex_currenexforex_now_cbp_v10.bid_price.parse = TvbRange.int
 
 -- Display: Bid Price
 currenex_currenexforex_now_cbp_v10.bid_price.display = function(value)
@@ -248,7 +254,7 @@ end
 currenex_currenexforex_now_cbp_v10.bid_price.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_now_cbp_v10.bid_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = currenex_currenexforex_now_cbp_v10.bid_price.parse(range)
   local value = currenex_currenexforex_now_cbp_v10.bid_price.translate(raw)
   local display = currenex_currenexforex_now_cbp_v10.bid_price.display(value, buffer, offset, packet, parent)
 
@@ -263,11 +269,14 @@ currenex_currenexforex_now_cbp_v10.calculation_timestamp = {}
 -- Size: Calculation Timestamp
 currenex_currenexforex_now_cbp_v10.calculation_timestamp.size = 8
 
+-- Parse: Calculation Timestamp
+currenex_currenexforex_now_cbp_v10.calculation_timestamp.parse = TvbRange.int64
+
 -- Dissect: Calculation Timestamp
 currenex_currenexforex_now_cbp_v10.calculation_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_now_cbp_v10.calculation_timestamp.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = currenex_currenexforex_now_cbp_v10.calculation_timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_currenex_currenexforex_now_cbp_v10.fields.calculation_timestamp
@@ -309,6 +318,9 @@ currenex_currenexforex_now_cbp_v10.instrument_index = {}
 -- Size: Instrument Index
 currenex_currenexforex_now_cbp_v10.instrument_index.size = 2
 
+-- Parse: Instrument Index
+currenex_currenexforex_now_cbp_v10.instrument_index.parse = TvbRange.int
+
 -- Display: Instrument Index
 currenex_currenexforex_now_cbp_v10.instrument_index.display = function(value)
   return "Instrument Index: "..value
@@ -318,7 +330,7 @@ end
 currenex_currenexforex_now_cbp_v10.instrument_index.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_now_cbp_v10.instrument_index.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = currenex_currenexforex_now_cbp_v10.instrument_index.parse(range)
   local display = currenex_currenexforex_now_cbp_v10.instrument_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.instrument_index, range, value, display)
@@ -375,6 +387,9 @@ currenex_currenexforex_now_cbp_v10.itch_message_end = {}
 -- Size: Itch Message End
 currenex_currenexforex_now_cbp_v10.itch_message_end.size = 1
 
+-- Parse: Itch Message End
+currenex_currenexforex_now_cbp_v10.itch_message_end.parse = TvbRange.uint
+
 -- Display: Itch Message End
 currenex_currenexforex_now_cbp_v10.itch_message_end.display = function(value)
   return "Itch Message End: "..value
@@ -384,7 +399,7 @@ end
 currenex_currenexforex_now_cbp_v10.itch_message_end.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_now_cbp_v10.itch_message_end.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = currenex_currenexforex_now_cbp_v10.itch_message_end.parse(range)
   local display = currenex_currenexforex_now_cbp_v10.itch_message_end.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.itch_message_end, range, value, display)
@@ -397,6 +412,9 @@ currenex_currenexforex_now_cbp_v10.itch_message_start = {}
 
 -- Size: Itch Message Start
 currenex_currenexforex_now_cbp_v10.itch_message_start.size = 1
+
+-- Parse: Itch Message Start
+currenex_currenexforex_now_cbp_v10.itch_message_start.parse = TvbRange.uint
 
 -- Display: Itch Message Start
 currenex_currenexforex_now_cbp_v10.itch_message_start.display = function(value)
@@ -411,7 +429,7 @@ end
 currenex_currenexforex_now_cbp_v10.itch_message_start.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_now_cbp_v10.itch_message_start.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = currenex_currenexforex_now_cbp_v10.itch_message_start.parse(range)
   local display = currenex_currenexforex_now_cbp_v10.itch_message_start.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.itch_message_start, range, value, display)
@@ -424,6 +442,9 @@ currenex_currenexforex_now_cbp_v10.message_type = {}
 
 -- Size: Message Type
 currenex_currenexforex_now_cbp_v10.message_type.size = 1
+
+-- Parse: Message Type
+currenex_currenexforex_now_cbp_v10.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 currenex_currenexforex_now_cbp_v10.message_type.labels = {
@@ -451,7 +472,7 @@ end
 currenex_currenexforex_now_cbp_v10.message_type.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_now_cbp_v10.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = currenex_currenexforex_now_cbp_v10.message_type.parse(range)
   local display = currenex_currenexforex_now_cbp_v10.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.message_type, range, value, display)
@@ -464,6 +485,9 @@ currenex_currenexforex_now_cbp_v10.offer_price = {}
 
 -- Size: Offer Price
 currenex_currenexforex_now_cbp_v10.offer_price.size = 4
+
+-- Parse: Offer Price
+currenex_currenexforex_now_cbp_v10.offer_price.parse = TvbRange.int
 
 -- Display: Offer Price
 currenex_currenexforex_now_cbp_v10.offer_price.display = function(value)
@@ -479,7 +503,7 @@ end
 currenex_currenexforex_now_cbp_v10.offer_price.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_now_cbp_v10.offer_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = currenex_currenexforex_now_cbp_v10.offer_price.parse(range)
   local value = currenex_currenexforex_now_cbp_v10.offer_price.translate(raw)
   local display = currenex_currenexforex_now_cbp_v10.offer_price.display(value, buffer, offset, packet, parent)
 
@@ -553,6 +577,9 @@ currenex_currenexforex_now_cbp_v10.price = {}
 -- Size: Price
 currenex_currenexforex_now_cbp_v10.price.size = 4
 
+-- Parse: Price
+currenex_currenexforex_now_cbp_v10.price.parse = TvbRange.int
+
 -- Display: Price
 currenex_currenexforex_now_cbp_v10.price.display = function(value)
   return "Price: "..value
@@ -567,7 +594,7 @@ end
 currenex_currenexforex_now_cbp_v10.price.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_now_cbp_v10.price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = currenex_currenexforex_now_cbp_v10.price.parse(range)
   local value = currenex_currenexforex_now_cbp_v10.price.translate(raw)
   local display = currenex_currenexforex_now_cbp_v10.price.display(value, buffer, offset, packet, parent)
 
@@ -581,6 +608,9 @@ currenex_currenexforex_now_cbp_v10.rate = {}
 
 -- Size: Rate
 currenex_currenexforex_now_cbp_v10.rate.size = 4
+
+-- Parse: Rate
+currenex_currenexforex_now_cbp_v10.rate.parse = TvbRange.int
 
 -- Display: Rate
 currenex_currenexforex_now_cbp_v10.rate.display = function(value)
@@ -596,7 +626,7 @@ end
 currenex_currenexforex_now_cbp_v10.rate.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_now_cbp_v10.rate.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = currenex_currenexforex_now_cbp_v10.rate.parse(range)
   local value = currenex_currenexforex_now_cbp_v10.rate.translate(raw)
   local display = currenex_currenexforex_now_cbp_v10.rate.display(value, buffer, offset, packet, parent)
 
@@ -693,6 +723,9 @@ currenex_currenexforex_now_cbp_v10.sequence_number = {}
 -- Size: Sequence Number
 currenex_currenexforex_now_cbp_v10.sequence_number.size = 4
 
+-- Parse: Sequence Number
+currenex_currenexforex_now_cbp_v10.sequence_number.parse = TvbRange.uint
+
 -- Display: Sequence Number
 currenex_currenexforex_now_cbp_v10.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -702,7 +735,7 @@ end
 currenex_currenexforex_now_cbp_v10.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_now_cbp_v10.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = currenex_currenexforex_now_cbp_v10.sequence_number.parse(range)
   local display = currenex_currenexforex_now_cbp_v10.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.sequence_number, range, value, display)
@@ -716,6 +749,9 @@ currenex_currenexforex_now_cbp_v10.session_id = {}
 -- Size: Session Id
 currenex_currenexforex_now_cbp_v10.session_id.size = 4
 
+-- Parse: Session Id
+currenex_currenexforex_now_cbp_v10.session_id.parse = TvbRange.int
+
 -- Display: Session Id
 currenex_currenexforex_now_cbp_v10.session_id.display = function(value)
   return "Session Id: "..value
@@ -725,7 +761,7 @@ end
 currenex_currenexforex_now_cbp_v10.session_id.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_now_cbp_v10.session_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = currenex_currenexforex_now_cbp_v10.session_id.parse(range)
   local display = currenex_currenexforex_now_cbp_v10.session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.session_id, range, value, display)
@@ -739,11 +775,14 @@ currenex_currenexforex_now_cbp_v10.settlement_date = {}
 -- Size: Settlement Date
 currenex_currenexforex_now_cbp_v10.settlement_date.size = 8
 
+-- Parse: Settlement Date
+currenex_currenexforex_now_cbp_v10.settlement_date.parse = TvbRange.int64
+
 -- Dissect: Settlement Date
 currenex_currenexforex_now_cbp_v10.settlement_date.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_now_cbp_v10.settlement_date.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = currenex_currenexforex_now_cbp_v10.settlement_date.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_currenex_currenexforex_now_cbp_v10.fields.settlement_date
@@ -877,6 +916,9 @@ currenex_currenexforex_now_cbp_v10.subscribe_to_now_paid_given_with_bucketed_siz
 -- Size: Subscribe To Now Paid Given With Bucketed Size
 currenex_currenexforex_now_cbp_v10.subscribe_to_now_paid_given_with_bucketed_size.size = 0
 
+-- Parse: Subscribe To Now Paid Given With Bucketed Size
+currenex_currenexforex_now_cbp_v10.subscribe_to_now_paid_given_with_bucketed_size.parse = TvbRange.string
+
 -- Display: Subscribe To Now Paid Given With Bucketed Size
 currenex_currenexforex_now_cbp_v10.subscribe_to_now_paid_given_with_bucketed_size.display = function(value)
   return "Subscribe To Now Paid Given With Bucketed Size: "..value
@@ -886,7 +928,7 @@ end
 currenex_currenexforex_now_cbp_v10.subscribe_to_now_paid_given_with_bucketed_size.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_now_cbp_v10.subscribe_to_now_paid_given_with_bucketed_size.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = currenex_currenexforex_now_cbp_v10.subscribe_to_now_paid_given_with_bucketed_size.parse(range)
   local display = currenex_currenexforex_now_cbp_v10.subscribe_to_now_paid_given_with_bucketed_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.subscribe_to_now_paid_given_with_bucketed_size, range, value, display)
@@ -982,6 +1024,9 @@ currenex_currenexforex_now_cbp_v10.timestamp = {}
 -- Size: Timestamp
 currenex_currenexforex_now_cbp_v10.timestamp.size = 4
 
+-- Parse: Timestamp
+currenex_currenexforex_now_cbp_v10.timestamp.parse = TvbRange.int
+
 -- Display: Timestamp
 currenex_currenexforex_now_cbp_v10.timestamp.display = function(value, buffer, offset, packet, parent)
   -- Raw display mode
@@ -1015,7 +1060,7 @@ end
 currenex_currenexforex_now_cbp_v10.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_now_cbp_v10.timestamp.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = currenex_currenexforex_now_cbp_v10.timestamp.parse(range)
   local display = currenex_currenexforex_now_cbp_v10.timestamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_currenex_currenexforex_now_cbp_v10.fields.timestamp, range, value, display)
@@ -1029,11 +1074,14 @@ currenex_currenexforex_now_cbp_v10.transact_time = {}
 -- Size: Transact Time
 currenex_currenexforex_now_cbp_v10.transact_time.size = 8
 
+-- Parse: Transact Time
+currenex_currenexforex_now_cbp_v10.transact_time.parse = TvbRange.int64
+
 -- Dissect: Transact Time
 currenex_currenexforex_now_cbp_v10.transact_time.dissect = function(buffer, offset, packet, parent)
   local length = currenex_currenexforex_now_cbp_v10.transact_time.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = currenex_currenexforex_now_cbp_v10.transact_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_currenex_currenexforex_now_cbp_v10.fields.transact_time

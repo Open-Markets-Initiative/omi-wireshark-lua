@@ -318,6 +318,9 @@ memx_memxoptions_memo_sbe_v1_9.alloc_canc_replace_reason = {}
 -- Size: Alloc Canc Replace Reason
 memx_memxoptions_memo_sbe_v1_9.alloc_canc_replace_reason.size = 2
 
+-- Parse: Alloc Canc Replace Reason
+memx_memxoptions_memo_sbe_v1_9.alloc_canc_replace_reason.parse = TvbRange.uint
+
 -- Display: Alloc Canc Replace Reason
 memx_memxoptions_memo_sbe_v1_9.alloc_canc_replace_reason.display = function(value)
   if value == 2 then
@@ -337,7 +340,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.alloc_canc_replace_reason.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.alloc_canc_replace_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.alloc_canc_replace_reason.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.alloc_canc_replace_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.alloc_canc_replace_reason, range, value, display)
@@ -433,6 +436,9 @@ memx_memxoptions_memo_sbe_v1_9.alloc_qty = {}
 -- Size: Alloc Qty
 memx_memxoptions_memo_sbe_v1_9.alloc_qty.size = 4
 
+-- Parse: Alloc Qty
+memx_memxoptions_memo_sbe_v1_9.alloc_qty.parse = TvbRange.uint
+
 -- Display: Alloc Qty
 memx_memxoptions_memo_sbe_v1_9.alloc_qty.display = function(value)
   return "Alloc Qty: "..value
@@ -442,7 +448,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.alloc_qty.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.alloc_qty.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.alloc_qty.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.alloc_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.alloc_qty, range, value, display)
@@ -455,6 +461,9 @@ memx_memxoptions_memo_sbe_v1_9.alloc_rej_code = {}
 
 -- Size: Alloc Rej Code
 memx_memxoptions_memo_sbe_v1_9.alloc_rej_code.size = 2
+
+-- Parse: Alloc Rej Code
+memx_memxoptions_memo_sbe_v1_9.alloc_rej_code.parse = TvbRange.uint
 
 -- Display: Alloc Rej Code
 memx_memxoptions_memo_sbe_v1_9.alloc_rej_code.display = function(value)
@@ -517,7 +526,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.alloc_rej_code.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.alloc_rej_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.alloc_rej_code.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.alloc_rej_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.alloc_rej_code, range, value, display)
@@ -530,6 +539,9 @@ memx_memxoptions_memo_sbe_v1_9.alloc_status = {}
 
 -- Size: Alloc Status
 memx_memxoptions_memo_sbe_v1_9.alloc_status.size = 1
+
+-- Parse: Alloc Status
+memx_memxoptions_memo_sbe_v1_9.alloc_status.parse = TvbRange.uint
 
 -- Display: Alloc Status
 memx_memxoptions_memo_sbe_v1_9.alloc_status.labels = {
@@ -547,7 +559,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.alloc_status.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.alloc_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.alloc_status.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.alloc_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.alloc_status, range, value, display)
@@ -560,6 +572,9 @@ memx_memxoptions_memo_sbe_v1_9.alloc_trans_type = {}
 
 -- Size: Alloc Trans Type
 memx_memxoptions_memo_sbe_v1_9.alloc_trans_type.size = 1
+
+-- Parse: Alloc Trans Type
+memx_memxoptions_memo_sbe_v1_9.alloc_trans_type.parse = TvbRange.uint
 
 -- Display: Alloc Trans Type
 memx_memxoptions_memo_sbe_v1_9.alloc_trans_type.labels = {
@@ -577,7 +592,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.alloc_trans_type.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.alloc_trans_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.alloc_trans_type.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.alloc_trans_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.alloc_trans_type, range, value, display)
@@ -590,6 +605,9 @@ memx_memxoptions_memo_sbe_v1_9.alloc_type = {}
 
 -- Size: Alloc Type
 memx_memxoptions_memo_sbe_v1_9.alloc_type.size = 1
+
+-- Parse: Alloc Type
+memx_memxoptions_memo_sbe_v1_9.alloc_type.parse = TvbRange.uint
 
 -- Display: Alloc Type
 memx_memxoptions_memo_sbe_v1_9.alloc_type.labels = {
@@ -605,7 +623,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.alloc_type.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.alloc_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.alloc_type.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.alloc_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.alloc_type, range, value, display)
@@ -618,6 +636,9 @@ memx_memxoptions_memo_sbe_v1_9.bid_px = {}
 
 -- Size: Bid Px
 memx_memxoptions_memo_sbe_v1_9.bid_px.size = 2
+
+-- Parse: Bid Px
+memx_memxoptions_memo_sbe_v1_9.bid_px.parse = TvbRange.uint
 
 -- Display: Bid Px
 memx_memxoptions_memo_sbe_v1_9.bid_px.display = function(value)
@@ -633,7 +654,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.bid_px.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.bid_px.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = memx_memxoptions_memo_sbe_v1_9.bid_px.parse(range)
   local value = memx_memxoptions_memo_sbe_v1_9.bid_px.translate(raw)
   local display = memx_memxoptions_memo_sbe_v1_9.bid_px.display(value, buffer, offset, packet, parent)
 
@@ -647,6 +668,9 @@ memx_memxoptions_memo_sbe_v1_9.bid_px_price_type = {}
 
 -- Size: Bid Px Price Type
 memx_memxoptions_memo_sbe_v1_9.bid_px_price_type.size = 8
+
+-- Parse: Bid Px Price Type
+memx_memxoptions_memo_sbe_v1_9.bid_px_price_type.parse = TvbRange.uint64
 
 -- Display: Bid Px Price Type
 memx_memxoptions_memo_sbe_v1_9.bid_px_price_type.display = function(value)
@@ -662,7 +686,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.bid_px_price_type.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.bid_px_price_type.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = memx_memxoptions_memo_sbe_v1_9.bid_px_price_type.parse(range)
   local value = memx_memxoptions_memo_sbe_v1_9.bid_px_price_type.translate(raw)
   local display = memx_memxoptions_memo_sbe_v1_9.bid_px_price_type.display(value, buffer, offset, packet, parent)
 
@@ -677,6 +701,9 @@ memx_memxoptions_memo_sbe_v1_9.bid_size = {}
 -- Size: Bid Size
 memx_memxoptions_memo_sbe_v1_9.bid_size.size = 2
 
+-- Parse: Bid Size
+memx_memxoptions_memo_sbe_v1_9.bid_size.parse = TvbRange.uint
+
 -- Display: Bid Size
 memx_memxoptions_memo_sbe_v1_9.bid_size.display = function(value)
   return "Bid Size: "..value
@@ -686,7 +713,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.bid_size.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.bid_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.bid_size.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.bid_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.bid_size, range, value, display)
@@ -700,6 +727,9 @@ memx_memxoptions_memo_sbe_v1_9.bid_size_uint_32 = {}
 -- Size: Bid Size Uint 32
 memx_memxoptions_memo_sbe_v1_9.bid_size_uint_32.size = 4
 
+-- Parse: Bid Size Uint 32
+memx_memxoptions_memo_sbe_v1_9.bid_size_uint_32.parse = TvbRange.uint
+
 -- Display: Bid Size Uint 32
 memx_memxoptions_memo_sbe_v1_9.bid_size_uint_32.display = function(value)
   return "Bid Size Uint 32: "..value
@@ -709,7 +739,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.bid_size_uint_32.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.bid_size_uint_32.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.bid_size_uint_32.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.bid_size_uint_32.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.bid_size_uint_32, range, value, display)
@@ -723,6 +753,9 @@ memx_memxoptions_memo_sbe_v1_9.block_length = {}
 -- Size: Block Length
 memx_memxoptions_memo_sbe_v1_9.block_length.size = 2
 
+-- Parse: Block Length
+memx_memxoptions_memo_sbe_v1_9.block_length.parse = TvbRange.uint
+
 -- Display: Block Length
 memx_memxoptions_memo_sbe_v1_9.block_length.display = function(value)
   return "Block Length: "..value
@@ -732,7 +765,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.block_length.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.block_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.block_length.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.block_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.block_length, range, value, display)
@@ -746,6 +779,9 @@ memx_memxoptions_memo_sbe_v1_9.block_length_short = {}
 -- Size: Block Length Short
 memx_memxoptions_memo_sbe_v1_9.block_length_short.size = 1
 
+-- Parse: Block Length Short
+memx_memxoptions_memo_sbe_v1_9.block_length_short.parse = TvbRange.uint
+
 -- Display: Block Length Short
 memx_memxoptions_memo_sbe_v1_9.block_length_short.display = function(value)
   return "Block Length Short: "..value
@@ -755,7 +791,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.block_length_short.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.block_length_short.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.block_length_short.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.block_length_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.block_length_short, range, value, display)
@@ -768,6 +804,9 @@ memx_memxoptions_memo_sbe_v1_9.cancel_group_id = {}
 
 -- Size: Cancel Group Id
 memx_memxoptions_memo_sbe_v1_9.cancel_group_id.size = 2
+
+-- Parse: Cancel Group Id
+memx_memxoptions_memo_sbe_v1_9.cancel_group_id.parse = TvbRange.uint
 
 -- Display: Cancel Group Id
 memx_memxoptions_memo_sbe_v1_9.cancel_group_id.display = function(value)
@@ -783,7 +822,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.cancel_group_id.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.cancel_group_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.cancel_group_id.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.cancel_group_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.cancel_group_id, range, value, display)
@@ -796,6 +835,9 @@ memx_memxoptions_memo_sbe_v1_9.cancel_reason = {}
 
 -- Size: Cancel Reason
 memx_memxoptions_memo_sbe_v1_9.cancel_reason.size = 1
+
+-- Parse: Cancel Reason
+memx_memxoptions_memo_sbe_v1_9.cancel_reason.parse = TvbRange.uint
 
 -- Display: Cancel Reason
 memx_memxoptions_memo_sbe_v1_9.cancel_reason.labels = {
@@ -843,7 +885,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.cancel_reason.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.cancel_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.cancel_reason.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.cancel_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.cancel_reason, range, value, display)
@@ -896,6 +938,9 @@ memx_memxoptions_memo_sbe_v1_9.contra_trading_capacity = {}
 -- Size: Contra Trading Capacity
 memx_memxoptions_memo_sbe_v1_9.contra_trading_capacity.size = 1
 
+-- Parse: Contra Trading Capacity
+memx_memxoptions_memo_sbe_v1_9.contra_trading_capacity.parse = TvbRange.uint
+
 -- Display: Contra Trading Capacity
 memx_memxoptions_memo_sbe_v1_9.contra_trading_capacity.labels = {
   [1] = "Contra Trading Capacity: Customer (1)",
@@ -916,7 +961,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.contra_trading_capacity.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.contra_trading_capacity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.contra_trading_capacity.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.contra_trading_capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.contra_trading_capacity, range, value, display)
@@ -930,6 +975,9 @@ memx_memxoptions_memo_sbe_v1_9.count = {}
 -- Size: Count
 memx_memxoptions_memo_sbe_v1_9.count.size = 4
 
+-- Parse: Count
+memx_memxoptions_memo_sbe_v1_9.count.parse = TvbRange.uint
+
 -- Display: Count
 memx_memxoptions_memo_sbe_v1_9.count.display = function(value)
   return "Count: "..value
@@ -939,7 +987,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.count.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.count.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.count, range, value, display)
@@ -953,6 +1001,9 @@ memx_memxoptions_memo_sbe_v1_9.cum_qty = {}
 -- Size: Cum Qty
 memx_memxoptions_memo_sbe_v1_9.cum_qty.size = 4
 
+-- Parse: Cum Qty
+memx_memxoptions_memo_sbe_v1_9.cum_qty.parse = TvbRange.uint
+
 -- Display: Cum Qty
 memx_memxoptions_memo_sbe_v1_9.cum_qty.display = function(value)
   return "Cum Qty: "..value
@@ -962,7 +1013,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.cum_qty.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.cum_qty.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.cum_qty.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.cum_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.cum_qty, range, value, display)
@@ -975,6 +1026,9 @@ memx_memxoptions_memo_sbe_v1_9.cxl_rej_reason = {}
 
 -- Size: Cxl Rej Reason
 memx_memxoptions_memo_sbe_v1_9.cxl_rej_reason.size = 2
+
+-- Parse: Cxl Rej Reason
+memx_memxoptions_memo_sbe_v1_9.cxl_rej_reason.parse = TvbRange.uint
 
 -- Display: Cxl Rej Reason
 memx_memxoptions_memo_sbe_v1_9.cxl_rej_reason.labels = {
@@ -1054,7 +1108,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.cxl_rej_reason.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.cxl_rej_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.cxl_rej_reason.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.cxl_rej_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.cxl_rej_reason, range, value, display)
@@ -1155,6 +1209,9 @@ memx_memxoptions_memo_sbe_v1_9.exec_id = {}
 -- Size: Exec Id
 memx_memxoptions_memo_sbe_v1_9.exec_id.size = 8
 
+-- Parse: Exec Id
+memx_memxoptions_memo_sbe_v1_9.exec_id.parse = TvbRange.uint64
+
 -- Display: Exec Id
 memx_memxoptions_memo_sbe_v1_9.exec_id.display = function(value)
   return "Exec Id: "..value
@@ -1164,7 +1221,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.exec_id.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.exec_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = memx_memxoptions_memo_sbe_v1_9.exec_id.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.exec_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.exec_id, range, value, display)
@@ -1178,6 +1235,9 @@ memx_memxoptions_memo_sbe_v1_9.exec_ref_id = {}
 -- Size: Exec Ref Id
 memx_memxoptions_memo_sbe_v1_9.exec_ref_id.size = 8
 
+-- Parse: Exec Ref Id
+memx_memxoptions_memo_sbe_v1_9.exec_ref_id.parse = TvbRange.uint64
+
 -- Display: Exec Ref Id
 memx_memxoptions_memo_sbe_v1_9.exec_ref_id.display = function(value)
   return "Exec Ref Id: "..value
@@ -1187,7 +1247,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.exec_ref_id.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.exec_ref_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = memx_memxoptions_memo_sbe_v1_9.exec_ref_id.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.exec_ref_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.exec_ref_id, range, value, display)
@@ -1200,6 +1260,9 @@ memx_memxoptions_memo_sbe_v1_9.exec_restatement_reason = {}
 
 -- Size: Exec Restatement Reason
 memx_memxoptions_memo_sbe_v1_9.exec_restatement_reason.size = 1
+
+-- Parse: Exec Restatement Reason
+memx_memxoptions_memo_sbe_v1_9.exec_restatement_reason.parse = TvbRange.uint
 
 -- Display: Exec Restatement Reason
 memx_memxoptions_memo_sbe_v1_9.exec_restatement_reason.labels = {
@@ -1217,7 +1280,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.exec_restatement_reason.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.exec_restatement_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.exec_restatement_reason.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.exec_restatement_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.exec_restatement_reason, range, value, display)
@@ -1230,6 +1293,9 @@ memx_memxoptions_memo_sbe_v1_9.extended_restatement_reason = {}
 
 -- Size: Extended Restatement Reason
 memx_memxoptions_memo_sbe_v1_9.extended_restatement_reason.size = 1
+
+-- Parse: Extended Restatement Reason
+memx_memxoptions_memo_sbe_v1_9.extended_restatement_reason.parse = TvbRange.uint
 
 -- Display: Extended Restatement Reason
 memx_memxoptions_memo_sbe_v1_9.extended_restatement_reason.display = function(value)
@@ -1259,7 +1325,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.extended_restatement_reason.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.extended_restatement_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.extended_restatement_reason.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.extended_restatement_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.extended_restatement_reason, range, value, display)
@@ -1272,6 +1338,9 @@ memx_memxoptions_memo_sbe_v1_9.last_liquidity_ind = {}
 
 -- Size: Last Liquidity Ind
 memx_memxoptions_memo_sbe_v1_9.last_liquidity_ind.size = 1
+
+-- Parse: Last Liquidity Ind
+memx_memxoptions_memo_sbe_v1_9.last_liquidity_ind.parse = TvbRange.uint
 
 -- Display: Last Liquidity Ind
 memx_memxoptions_memo_sbe_v1_9.last_liquidity_ind.labels = {
@@ -1288,7 +1357,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.last_liquidity_ind.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.last_liquidity_ind.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.last_liquidity_ind.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.last_liquidity_ind.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.last_liquidity_ind, range, value, display)
@@ -1341,6 +1410,9 @@ memx_memxoptions_memo_sbe_v1_9.last_px = {}
 -- Size: Last Px
 memx_memxoptions_memo_sbe_v1_9.last_px.size = 8
 
+-- Parse: Last Px
+memx_memxoptions_memo_sbe_v1_9.last_px.parse = TvbRange.uint64
+
 -- Display: Last Px
 memx_memxoptions_memo_sbe_v1_9.last_px.display = function(value)
   return "Last Px: "..value
@@ -1355,7 +1427,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.last_px.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.last_px.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = memx_memxoptions_memo_sbe_v1_9.last_px.parse(range)
   local value = memx_memxoptions_memo_sbe_v1_9.last_px.translate(raw)
   local display = memx_memxoptions_memo_sbe_v1_9.last_px.display(value, buffer, offset, packet, parent)
 
@@ -1370,6 +1442,9 @@ memx_memxoptions_memo_sbe_v1_9.last_qty = {}
 -- Size: Last Qty
 memx_memxoptions_memo_sbe_v1_9.last_qty.size = 4
 
+-- Parse: Last Qty
+memx_memxoptions_memo_sbe_v1_9.last_qty.parse = TvbRange.uint
+
 -- Display: Last Qty
 memx_memxoptions_memo_sbe_v1_9.last_qty.display = function(value)
   return "Last Qty: "..value
@@ -1379,7 +1454,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.last_qty.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.last_qty.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.last_qty.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.last_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.last_qty, range, value, display)
@@ -1392,6 +1467,9 @@ memx_memxoptions_memo_sbe_v1_9.last_qty_optional = {}
 
 -- Size: Last Qty Optional
 memx_memxoptions_memo_sbe_v1_9.last_qty_optional.size = 4
+
+-- Parse: Last Qty Optional
+memx_memxoptions_memo_sbe_v1_9.last_qty_optional.parse = TvbRange.uint
 
 -- Display: Last Qty Optional
 memx_memxoptions_memo_sbe_v1_9.last_qty_optional.display = function(value)
@@ -1407,7 +1485,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.last_qty_optional.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.last_qty_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.last_qty_optional.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.last_qty_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.last_qty_optional, range, value, display)
@@ -1421,6 +1499,9 @@ memx_memxoptions_memo_sbe_v1_9.leaves_qty = {}
 -- Size: Leaves Qty
 memx_memxoptions_memo_sbe_v1_9.leaves_qty.size = 4
 
+-- Parse: Leaves Qty
+memx_memxoptions_memo_sbe_v1_9.leaves_qty.parse = TvbRange.uint
+
 -- Display: Leaves Qty
 memx_memxoptions_memo_sbe_v1_9.leaves_qty.display = function(value)
   return "Leaves Qty: "..value
@@ -1430,7 +1511,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.leaves_qty.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.leaves_qty.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.leaves_qty.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.leaves_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.leaves_qty, range, value, display)
@@ -1444,6 +1525,9 @@ memx_memxoptions_memo_sbe_v1_9.list_seq_no = {}
 -- Size: List Seq No
 memx_memxoptions_memo_sbe_v1_9.list_seq_no.size = 1
 
+-- Parse: List Seq No
+memx_memxoptions_memo_sbe_v1_9.list_seq_no.parse = TvbRange.uint
+
 -- Display: List Seq No
 memx_memxoptions_memo_sbe_v1_9.list_seq_no.display = function(value)
   return "List Seq No: "..value
@@ -1453,7 +1537,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.list_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.list_seq_no.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.list_seq_no.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.list_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.list_seq_no, range, value, display)
@@ -1467,6 +1551,9 @@ memx_memxoptions_memo_sbe_v1_9.lockout_id = {}
 -- Size: Lockout Id
 memx_memxoptions_memo_sbe_v1_9.lockout_id.size = 8
 
+-- Parse: Lockout Id
+memx_memxoptions_memo_sbe_v1_9.lockout_id.parse = TvbRange.uint64
+
 -- Display: Lockout Id
 memx_memxoptions_memo_sbe_v1_9.lockout_id.display = function(value)
   return "Lockout Id: "..value
@@ -1476,7 +1563,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.lockout_id.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.lockout_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = memx_memxoptions_memo_sbe_v1_9.lockout_id.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.lockout_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.lockout_id, range, value, display)
@@ -1489,6 +1576,9 @@ memx_memxoptions_memo_sbe_v1_9.lockout_id_optional = {}
 
 -- Size: Lockout Id Optional
 memx_memxoptions_memo_sbe_v1_9.lockout_id_optional.size = 8
+
+-- Parse: Lockout Id Optional
+memx_memxoptions_memo_sbe_v1_9.lockout_id_optional.parse = TvbRange.uint64
 
 -- Display: Lockout Id Optional
 memx_memxoptions_memo_sbe_v1_9.lockout_id_optional.display = function(value)
@@ -1504,7 +1594,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.lockout_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.lockout_id_optional.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = memx_memxoptions_memo_sbe_v1_9.lockout_id_optional.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.lockout_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.lockout_id_optional, range, value, display)
@@ -1517,6 +1607,9 @@ memx_memxoptions_memo_sbe_v1_9.login_reject_code = {}
 
 -- Size: Login Reject Code
 memx_memxoptions_memo_sbe_v1_9.login_reject_code.size = 1
+
+-- Parse: Login Reject Code
+memx_memxoptions_memo_sbe_v1_9.login_reject_code.parse = TvbRange.string
 
 -- Display: Login Reject Code
 memx_memxoptions_memo_sbe_v1_9.login_reject_code.labels = {
@@ -1534,7 +1627,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.login_reject_code.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.login_reject_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = memx_memxoptions_memo_sbe_v1_9.login_reject_code.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.login_reject_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.login_reject_code, range, value, display)
@@ -1547,6 +1640,9 @@ memx_memxoptions_memo_sbe_v1_9.mass_cancel_reject_reason = {}
 
 -- Size: Mass Cancel Reject Reason
 memx_memxoptions_memo_sbe_v1_9.mass_cancel_reject_reason.size = 2
+
+-- Parse: Mass Cancel Reject Reason
+memx_memxoptions_memo_sbe_v1_9.mass_cancel_reject_reason.parse = TvbRange.uint
 
 -- Display: Mass Cancel Reject Reason
 memx_memxoptions_memo_sbe_v1_9.mass_cancel_reject_reason.labels = {
@@ -1581,7 +1677,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.mass_cancel_reject_reason.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.mass_cancel_reject_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.mass_cancel_reject_reason.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.mass_cancel_reject_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.mass_cancel_reject_reason, range, value, display)
@@ -1594,6 +1690,9 @@ memx_memxoptions_memo_sbe_v1_9.match_trade_prevention = {}
 
 -- Size: Match Trade Prevention
 memx_memxoptions_memo_sbe_v1_9.match_trade_prevention.size = 1
+
+-- Parse: Match Trade Prevention
+memx_memxoptions_memo_sbe_v1_9.match_trade_prevention.parse = TvbRange.uint
 
 -- Display: Match Trade Prevention
 memx_memxoptions_memo_sbe_v1_9.match_trade_prevention.display = function(value)
@@ -1620,7 +1719,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.match_trade_prevention.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.match_trade_prevention.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.match_trade_prevention.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.match_trade_prevention.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.match_trade_prevention, range, value, display)
@@ -1634,6 +1733,9 @@ memx_memxoptions_memo_sbe_v1_9.max_sequence_number = {}
 -- Size: Max Sequence Number
 memx_memxoptions_memo_sbe_v1_9.max_sequence_number.size = 8
 
+-- Parse: Max Sequence Number
+memx_memxoptions_memo_sbe_v1_9.max_sequence_number.parse = TvbRange.uint64
+
 -- Display: Max Sequence Number
 memx_memxoptions_memo_sbe_v1_9.max_sequence_number.display = function(value)
   return "Max Sequence Number: "..value
@@ -1643,7 +1745,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.max_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.max_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = memx_memxoptions_memo_sbe_v1_9.max_sequence_number.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.max_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.max_sequence_number, range, value, display)
@@ -1657,6 +1759,9 @@ memx_memxoptions_memo_sbe_v1_9.message_count = {}
 -- Size: Message Count
 memx_memxoptions_memo_sbe_v1_9.message_count.size = 8
 
+-- Parse: Message Count
+memx_memxoptions_memo_sbe_v1_9.message_count.parse = TvbRange.uint64
+
 -- Display: Message Count
 memx_memxoptions_memo_sbe_v1_9.message_count.display = function(value)
   return "Message Count: "..value
@@ -1666,7 +1771,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.message_count.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = memx_memxoptions_memo_sbe_v1_9.message_count.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.message_count, range, value, display)
@@ -1680,6 +1785,9 @@ memx_memxoptions_memo_sbe_v1_9.message_length = {}
 -- Size: Message Length
 memx_memxoptions_memo_sbe_v1_9.message_length.size = 2
 
+-- Parse: Message Length
+memx_memxoptions_memo_sbe_v1_9.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 memx_memxoptions_memo_sbe_v1_9.message_length.display = function(value)
   return "Message Length: "..value
@@ -1689,7 +1797,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.message_length.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.message_length.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.message_length, range, value, display)
@@ -1702,6 +1810,9 @@ memx_memxoptions_memo_sbe_v1_9.message_type = {}
 
 -- Size: Message Type
 memx_memxoptions_memo_sbe_v1_9.message_type.size = 1
+
+-- Parse: Message Type
+memx_memxoptions_memo_sbe_v1_9.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 memx_memxoptions_memo_sbe_v1_9.message_type.labels = {
@@ -1732,7 +1843,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.message_type.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.message_type.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.message_type, range, value, display)
@@ -1745,6 +1856,9 @@ memx_memxoptions_memo_sbe_v1_9.mtp_group_id = {}
 
 -- Size: Mtp Group Id
 memx_memxoptions_memo_sbe_v1_9.mtp_group_id.size = 2
+
+-- Parse: Mtp Group Id
+memx_memxoptions_memo_sbe_v1_9.mtp_group_id.parse = TvbRange.uint
 
 -- Display: Mtp Group Id
 memx_memxoptions_memo_sbe_v1_9.mtp_group_id.display = function(value)
@@ -1760,7 +1874,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.mtp_group_id.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.mtp_group_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.mtp_group_id.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.mtp_group_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.mtp_group_id, range, value, display)
@@ -1849,6 +1963,9 @@ memx_memxoptions_memo_sbe_v1_9.nested_party_role = {}
 -- Size: Nested Party Role
 memx_memxoptions_memo_sbe_v1_9.nested_party_role.size = 1
 
+-- Parse: Nested Party Role
+memx_memxoptions_memo_sbe_v1_9.nested_party_role.parse = TvbRange.uint
+
 -- Display: Nested Party Role
 memx_memxoptions_memo_sbe_v1_9.nested_party_role.labels = {
   [1] = "Nested Party Role: Executing Firm Id (1)",
@@ -1872,7 +1989,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.nested_party_role.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.nested_party_role.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.nested_party_role.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.nested_party_role.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.nested_party_role, range, value, display)
@@ -1886,6 +2003,9 @@ memx_memxoptions_memo_sbe_v1_9.next_sequence_number = {}
 -- Size: Next Sequence Number
 memx_memxoptions_memo_sbe_v1_9.next_sequence_number.size = 8
 
+-- Parse: Next Sequence Number
+memx_memxoptions_memo_sbe_v1_9.next_sequence_number.parse = TvbRange.uint64
+
 -- Display: Next Sequence Number
 memx_memxoptions_memo_sbe_v1_9.next_sequence_number.display = function(value)
   return "Next Sequence Number: "..value
@@ -1895,7 +2015,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.next_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.next_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = memx_memxoptions_memo_sbe_v1_9.next_sequence_number.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.next_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.next_sequence_number, range, value, display)
@@ -1909,6 +2029,9 @@ memx_memxoptions_memo_sbe_v1_9.num_groups = {}
 -- Size: Num Groups
 memx_memxoptions_memo_sbe_v1_9.num_groups.size = 1
 
+-- Parse: Num Groups
+memx_memxoptions_memo_sbe_v1_9.num_groups.parse = TvbRange.uint
+
 -- Display: Num Groups
 memx_memxoptions_memo_sbe_v1_9.num_groups.display = function(value)
   return "Num Groups: "..value
@@ -1918,7 +2041,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.num_groups.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.num_groups.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.num_groups.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.num_groups.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.num_groups, range, value, display)
@@ -1932,6 +2055,9 @@ memx_memxoptions_memo_sbe_v1_9.num_in_group = {}
 -- Size: Num In Group
 memx_memxoptions_memo_sbe_v1_9.num_in_group.size = 1
 
+-- Parse: Num In Group
+memx_memxoptions_memo_sbe_v1_9.num_in_group.parse = TvbRange.uint
+
 -- Display: Num In Group
 memx_memxoptions_memo_sbe_v1_9.num_in_group.display = function(value)
   return "Num In Group: "..value
@@ -1941,7 +2067,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.num_in_group.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.num_in_group.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.num_in_group.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.num_in_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.num_in_group, range, value, display)
@@ -1955,6 +2081,9 @@ memx_memxoptions_memo_sbe_v1_9.number_of_orders = {}
 -- Size: Number Of Orders
 memx_memxoptions_memo_sbe_v1_9.number_of_orders.size = 1
 
+-- Parse: Number Of Orders
+memx_memxoptions_memo_sbe_v1_9.number_of_orders.parse = TvbRange.uint
+
 -- Display: Number Of Orders
 memx_memxoptions_memo_sbe_v1_9.number_of_orders.display = function(value)
   return "Number Of Orders: "..value
@@ -1964,7 +2093,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.number_of_orders.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.number_of_orders.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.number_of_orders.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.number_of_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.number_of_orders, range, value, display)
@@ -1977,6 +2106,9 @@ memx_memxoptions_memo_sbe_v1_9.offer_px = {}
 
 -- Size: Offer Px
 memx_memxoptions_memo_sbe_v1_9.offer_px.size = 2
+
+-- Parse: Offer Px
+memx_memxoptions_memo_sbe_v1_9.offer_px.parse = TvbRange.uint
 
 -- Display: Offer Px
 memx_memxoptions_memo_sbe_v1_9.offer_px.display = function(value)
@@ -1992,7 +2124,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.offer_px.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.offer_px.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = memx_memxoptions_memo_sbe_v1_9.offer_px.parse(range)
   local value = memx_memxoptions_memo_sbe_v1_9.offer_px.translate(raw)
   local display = memx_memxoptions_memo_sbe_v1_9.offer_px.display(value, buffer, offset, packet, parent)
 
@@ -2006,6 +2138,9 @@ memx_memxoptions_memo_sbe_v1_9.offer_px_price_type = {}
 
 -- Size: Offer Px Price Type
 memx_memxoptions_memo_sbe_v1_9.offer_px_price_type.size = 8
+
+-- Parse: Offer Px Price Type
+memx_memxoptions_memo_sbe_v1_9.offer_px_price_type.parse = TvbRange.uint64
 
 -- Display: Offer Px Price Type
 memx_memxoptions_memo_sbe_v1_9.offer_px_price_type.display = function(value)
@@ -2021,7 +2156,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.offer_px_price_type.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.offer_px_price_type.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = memx_memxoptions_memo_sbe_v1_9.offer_px_price_type.parse(range)
   local value = memx_memxoptions_memo_sbe_v1_9.offer_px_price_type.translate(raw)
   local display = memx_memxoptions_memo_sbe_v1_9.offer_px_price_type.display(value, buffer, offset, packet, parent)
 
@@ -2036,6 +2171,9 @@ memx_memxoptions_memo_sbe_v1_9.offer_size = {}
 -- Size: Offer Size
 memx_memxoptions_memo_sbe_v1_9.offer_size.size = 2
 
+-- Parse: Offer Size
+memx_memxoptions_memo_sbe_v1_9.offer_size.parse = TvbRange.uint
+
 -- Display: Offer Size
 memx_memxoptions_memo_sbe_v1_9.offer_size.display = function(value)
   return "Offer Size: "..value
@@ -2045,7 +2183,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.offer_size.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.offer_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.offer_size.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.offer_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.offer_size, range, value, display)
@@ -2059,6 +2197,9 @@ memx_memxoptions_memo_sbe_v1_9.offer_size_uint_32 = {}
 -- Size: Offer Size Uint 32
 memx_memxoptions_memo_sbe_v1_9.offer_size_uint_32.size = 4
 
+-- Parse: Offer Size Uint 32
+memx_memxoptions_memo_sbe_v1_9.offer_size_uint_32.parse = TvbRange.uint
+
 -- Display: Offer Size Uint 32
 memx_memxoptions_memo_sbe_v1_9.offer_size_uint_32.display = function(value)
   return "Offer Size Uint 32: "..value
@@ -2068,7 +2209,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.offer_size_uint_32.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.offer_size_uint_32.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.offer_size_uint_32.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.offer_size_uint_32.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.offer_size_uint_32, range, value, display)
@@ -2308,6 +2449,9 @@ memx_memxoptions_memo_sbe_v1_9.order_id = {}
 -- Size: Order Id
 memx_memxoptions_memo_sbe_v1_9.order_id.size = 8
 
+-- Parse: Order Id
+memx_memxoptions_memo_sbe_v1_9.order_id.parse = TvbRange.uint64
+
 -- Display: Order Id
 memx_memxoptions_memo_sbe_v1_9.order_id.display = function(value)
   return "Order Id: "..value
@@ -2317,7 +2461,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.order_id.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.order_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = memx_memxoptions_memo_sbe_v1_9.order_id.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.order_id, range, value, display)
@@ -2330,6 +2474,9 @@ memx_memxoptions_memo_sbe_v1_9.order_id_optional = {}
 
 -- Size: Order Id Optional
 memx_memxoptions_memo_sbe_v1_9.order_id_optional.size = 8
+
+-- Parse: Order Id Optional
+memx_memxoptions_memo_sbe_v1_9.order_id_optional.parse = TvbRange.uint64
 
 -- Display: Order Id Optional
 memx_memxoptions_memo_sbe_v1_9.order_id_optional.display = function(value)
@@ -2345,7 +2492,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.order_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.order_id_optional.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = memx_memxoptions_memo_sbe_v1_9.order_id_optional.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.order_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.order_id_optional, range, value, display)
@@ -2359,6 +2506,9 @@ memx_memxoptions_memo_sbe_v1_9.order_qty = {}
 -- Size: Order Qty
 memx_memxoptions_memo_sbe_v1_9.order_qty.size = 4
 
+-- Parse: Order Qty
+memx_memxoptions_memo_sbe_v1_9.order_qty.parse = TvbRange.uint
+
 -- Display: Order Qty
 memx_memxoptions_memo_sbe_v1_9.order_qty.display = function(value)
   return "Order Qty: "..value
@@ -2368,7 +2518,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.order_qty.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.order_qty.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.order_qty.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.order_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.order_qty, range, value, display)
@@ -2381,6 +2531,9 @@ memx_memxoptions_memo_sbe_v1_9.order_reject_reason = {}
 
 -- Size: Order Reject Reason
 memx_memxoptions_memo_sbe_v1_9.order_reject_reason.size = 2
+
+-- Parse: Order Reject Reason
+memx_memxoptions_memo_sbe_v1_9.order_reject_reason.parse = TvbRange.uint
 
 -- Display: Order Reject Reason
 memx_memxoptions_memo_sbe_v1_9.order_reject_reason.labels = {
@@ -2500,7 +2653,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.order_reject_reason.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.order_reject_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.order_reject_reason.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.order_reject_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.order_reject_reason, range, value, display)
@@ -2514,6 +2667,9 @@ memx_memxoptions_memo_sbe_v1_9.orig_list_seq_no = {}
 -- Size: Orig List Seq No
 memx_memxoptions_memo_sbe_v1_9.orig_list_seq_no.size = 1
 
+-- Parse: Orig List Seq No
+memx_memxoptions_memo_sbe_v1_9.orig_list_seq_no.parse = TvbRange.uint
+
 -- Display: Orig List Seq No
 memx_memxoptions_memo_sbe_v1_9.orig_list_seq_no.display = function(value)
   return "Orig List Seq No: "..value
@@ -2523,7 +2679,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.orig_list_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.orig_list_seq_no.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.orig_list_seq_no.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.orig_list_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.orig_list_seq_no, range, value, display)
@@ -2695,6 +2851,9 @@ memx_memxoptions_memo_sbe_v1_9.party_role = {}
 -- Size: Party Role
 memx_memxoptions_memo_sbe_v1_9.party_role.size = 1
 
+-- Parse: Party Role
+memx_memxoptions_memo_sbe_v1_9.party_role.parse = TvbRange.uint
+
 -- Display: Party Role
 memx_memxoptions_memo_sbe_v1_9.party_role.labels = {
   [1] = "Party Role: Executing Firm Id (1)",
@@ -2718,7 +2877,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.party_role.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.party_role.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.party_role.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.party_role.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.party_role, range, value, display)
@@ -2732,6 +2891,9 @@ memx_memxoptions_memo_sbe_v1_9.pending_message_count = {}
 -- Size: Pending Message Count
 memx_memxoptions_memo_sbe_v1_9.pending_message_count.size = 4
 
+-- Parse: Pending Message Count
+memx_memxoptions_memo_sbe_v1_9.pending_message_count.parse = TvbRange.uint
+
 -- Display: Pending Message Count
 memx_memxoptions_memo_sbe_v1_9.pending_message_count.display = function(value)
   return "Pending Message Count: "..value
@@ -2741,7 +2903,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.pending_message_count.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.pending_message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.pending_message_count.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.pending_message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.pending_message_count, range, value, display)
@@ -2849,6 +3011,9 @@ memx_memxoptions_memo_sbe_v1_9.price = {}
 -- Size: Price
 memx_memxoptions_memo_sbe_v1_9.price.size = 8
 
+-- Parse: Price
+memx_memxoptions_memo_sbe_v1_9.price.parse = TvbRange.uint64
+
 -- Display: Price
 memx_memxoptions_memo_sbe_v1_9.price.display = function(value)
   return "Price: "..value
@@ -2863,7 +3028,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.price.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = memx_memxoptions_memo_sbe_v1_9.price.parse(range)
   local value = memx_memxoptions_memo_sbe_v1_9.price.translate(raw)
   local display = memx_memxoptions_memo_sbe_v1_9.price.display(value, buffer, offset, packet, parent)
 
@@ -2877,6 +3042,9 @@ memx_memxoptions_memo_sbe_v1_9.price_optional = {}
 
 -- Size: Price Optional
 memx_memxoptions_memo_sbe_v1_9.price_optional.size = 8
+
+-- Parse: Price Optional
+memx_memxoptions_memo_sbe_v1_9.price_optional.parse = TvbRange.uint64
 
 -- Display: Price Optional
 memx_memxoptions_memo_sbe_v1_9.price_optional.display = function(raw, value)
@@ -2902,7 +3070,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.price_optional.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.price_optional.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = memx_memxoptions_memo_sbe_v1_9.price_optional.parse(range)
   local value = memx_memxoptions_memo_sbe_v1_9.price_optional.translate(raw)
   local display = memx_memxoptions_memo_sbe_v1_9.price_optional.display(raw, value, buffer, offset, packet, parent)
 
@@ -2916,6 +3084,9 @@ memx_memxoptions_memo_sbe_v1_9.price_short = {}
 
 -- Size: Price Short
 memx_memxoptions_memo_sbe_v1_9.price_short.size = 2
+
+-- Parse: Price Short
+memx_memxoptions_memo_sbe_v1_9.price_short.parse = TvbRange.uint
 
 -- Display: Price Short
 memx_memxoptions_memo_sbe_v1_9.price_short.display = function(value)
@@ -2931,7 +3102,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.price_short.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.price_short.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = memx_memxoptions_memo_sbe_v1_9.price_short.parse(range)
   local value = memx_memxoptions_memo_sbe_v1_9.price_short.translate(raw)
   local display = memx_memxoptions_memo_sbe_v1_9.price_short.display(value, buffer, offset, packet, parent)
 
@@ -2946,6 +3117,9 @@ memx_memxoptions_memo_sbe_v1_9.quantity = {}
 -- Size: Quantity
 memx_memxoptions_memo_sbe_v1_9.quantity.size = 2
 
+-- Parse: Quantity
+memx_memxoptions_memo_sbe_v1_9.quantity.parse = TvbRange.uint
+
 -- Display: Quantity
 memx_memxoptions_memo_sbe_v1_9.quantity.display = function(value)
   return "Quantity: "..value
@@ -2955,7 +3129,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.quantity.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.quantity.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.quantity, range, value, display)
@@ -2969,6 +3143,9 @@ memx_memxoptions_memo_sbe_v1_9.quantity_long = {}
 -- Size: Quantity Long
 memx_memxoptions_memo_sbe_v1_9.quantity_long.size = 4
 
+-- Parse: Quantity Long
+memx_memxoptions_memo_sbe_v1_9.quantity_long.parse = TvbRange.uint
+
 -- Display: Quantity Long
 memx_memxoptions_memo_sbe_v1_9.quantity_long.display = function(value)
   return "Quantity Long: "..value
@@ -2978,7 +3155,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.quantity_long.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.quantity_long.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.quantity_long.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.quantity_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.quantity_long, range, value, display)
@@ -3036,6 +3213,9 @@ memx_memxoptions_memo_sbe_v1_9.rej_reason = {}
 -- Size: Rej Reason
 memx_memxoptions_memo_sbe_v1_9.rej_reason.size = 2
 
+-- Parse: Rej Reason
+memx_memxoptions_memo_sbe_v1_9.rej_reason.parse = TvbRange.uint
+
 -- Display: Rej Reason
 memx_memxoptions_memo_sbe_v1_9.rej_reason.labels = {
   [0] = "Rej Reason: Other (0)",
@@ -3062,7 +3242,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.rej_reason.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.rej_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.rej_reason.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.rej_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.rej_reason, range, value, display)
@@ -3075,6 +3255,9 @@ memx_memxoptions_memo_sbe_v1_9.replay_reject_code = {}
 
 -- Size: Replay Reject Code
 memx_memxoptions_memo_sbe_v1_9.replay_reject_code.size = 1
+
+-- Parse: Replay Reject Code
+memx_memxoptions_memo_sbe_v1_9.replay_reject_code.parse = TvbRange.string
 
 -- Display: Replay Reject Code
 memx_memxoptions_memo_sbe_v1_9.replay_reject_code.labels = {
@@ -3092,7 +3275,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.replay_reject_code.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.replay_reject_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = memx_memxoptions_memo_sbe_v1_9.replay_reject_code.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.replay_reject_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.replay_reject_code, range, value, display)
@@ -3105,6 +3288,9 @@ memx_memxoptions_memo_sbe_v1_9.reprice_behavior = {}
 
 -- Size: Reprice Behavior
 memx_memxoptions_memo_sbe_v1_9.reprice_behavior.size = 1
+
+-- Parse: Reprice Behavior
+memx_memxoptions_memo_sbe_v1_9.reprice_behavior.parse = TvbRange.uint
 
 -- Display: Reprice Behavior
 memx_memxoptions_memo_sbe_v1_9.reprice_behavior.display = function(value)
@@ -3128,7 +3314,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.reprice_behavior.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.reprice_behavior.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.reprice_behavior.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.reprice_behavior.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.reprice_behavior, range, value, display)
@@ -3141,6 +3327,9 @@ memx_memxoptions_memo_sbe_v1_9.reprice_frequency = {}
 
 -- Size: Reprice Frequency
 memx_memxoptions_memo_sbe_v1_9.reprice_frequency.size = 1
+
+-- Parse: Reprice Frequency
+memx_memxoptions_memo_sbe_v1_9.reprice_frequency.parse = TvbRange.uint
 
 -- Display: Reprice Frequency
 memx_memxoptions_memo_sbe_v1_9.reprice_frequency.display = function(value)
@@ -3167,7 +3356,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.reprice_frequency.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.reprice_frequency.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.reprice_frequency.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.reprice_frequency.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.reprice_frequency, range, value, display)
@@ -3180,6 +3369,9 @@ memx_memxoptions_memo_sbe_v1_9.risk_group_id = {}
 
 -- Size: Risk Group Id
 memx_memxoptions_memo_sbe_v1_9.risk_group_id.size = 2
+
+-- Parse: Risk Group Id
+memx_memxoptions_memo_sbe_v1_9.risk_group_id.parse = TvbRange.uint
 
 -- Display: Risk Group Id
 memx_memxoptions_memo_sbe_v1_9.risk_group_id.display = function(value)
@@ -3195,7 +3387,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.risk_group_id.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.risk_group_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.risk_group_id.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.risk_group_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.risk_group_id, range, value, display)
@@ -3208,6 +3400,9 @@ memx_memxoptions_memo_sbe_v1_9.schema_id = {}
 
 -- Size: Schema Id
 memx_memxoptions_memo_sbe_v1_9.schema_id.size = 1
+
+-- Parse: Schema Id
+memx_memxoptions_memo_sbe_v1_9.schema_id.parse = TvbRange.uint
 
 -- Display: Schema Id
 memx_memxoptions_memo_sbe_v1_9.schema_id.display = function(value)
@@ -3222,7 +3417,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.schema_id.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.schema_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.schema_id.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.schema_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.schema_id, range, value, display)
@@ -3314,11 +3509,14 @@ memx_memxoptions_memo_sbe_v1_9.sending_time = {}
 -- Size: Sending Time
 memx_memxoptions_memo_sbe_v1_9.sending_time.size = 8
 
+-- Parse: Sending Time
+memx_memxoptions_memo_sbe_v1_9.sending_time.parse = TvbRange.uint64
+
 -- Dissect: Sending Time
 memx_memxoptions_memo_sbe_v1_9.sending_time.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.sending_time.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = memx_memxoptions_memo_sbe_v1_9.sending_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_memx_memxoptions_memo_sbe_v1_9.fields.sending_time
@@ -3337,6 +3535,9 @@ memx_memxoptions_memo_sbe_v1_9.session_id = {}
 -- Size: Session Id
 memx_memxoptions_memo_sbe_v1_9.session_id.size = 8
 
+-- Parse: Session Id
+memx_memxoptions_memo_sbe_v1_9.session_id.parse = TvbRange.uint64
+
 -- Display: Session Id
 memx_memxoptions_memo_sbe_v1_9.session_id.display = function(value)
   return "Session Id: "..value
@@ -3346,7 +3547,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.session_id.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.session_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = memx_memxoptions_memo_sbe_v1_9.session_id.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.session_id, range, value, display)
@@ -3460,6 +3661,9 @@ memx_memxoptions_memo_sbe_v1_9.stream_reject_code = {}
 -- Size: Stream Reject Code
 memx_memxoptions_memo_sbe_v1_9.stream_reject_code.size = 1
 
+-- Parse: Stream Reject Code
+memx_memxoptions_memo_sbe_v1_9.stream_reject_code.parse = TvbRange.string
+
 -- Display: Stream Reject Code
 memx_memxoptions_memo_sbe_v1_9.stream_reject_code.labels = {
   ["R"] = "Stream Reject Code: Stream Requests Are Not Allowed (R)",
@@ -3475,7 +3679,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.stream_reject_code.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.stream_reject_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = memx_memxoptions_memo_sbe_v1_9.stream_reject_code.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.stream_reject_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.stream_reject_code, range, value, display)
@@ -3488,6 +3692,9 @@ memx_memxoptions_memo_sbe_v1_9.supported_request_mode = {}
 
 -- Size: Supported Request Mode
 memx_memxoptions_memo_sbe_v1_9.supported_request_mode.size = 1
+
+-- Parse: Supported Request Mode
+memx_memxoptions_memo_sbe_v1_9.supported_request_mode.parse = TvbRange.string
 
 -- Display: Supported Request Mode
 memx_memxoptions_memo_sbe_v1_9.supported_request_mode.labels = {
@@ -3504,7 +3711,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.supported_request_mode.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.supported_request_mode.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = memx_memxoptions_memo_sbe_v1_9.supported_request_mode.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.supported_request_mode.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.supported_request_mode, range, value, display)
@@ -3557,6 +3764,9 @@ memx_memxoptions_memo_sbe_v1_9.template_id = {}
 -- Size: Template Id
 memx_memxoptions_memo_sbe_v1_9.template_id.size = 1
 
+-- Parse: Template Id
+memx_memxoptions_memo_sbe_v1_9.template_id.parse = TvbRange.uint
+
 -- Display: Template Id
 memx_memxoptions_memo_sbe_v1_9.template_id.labels = {
   [1] = "Template Id: New Order Single Message (1)",
@@ -3604,7 +3814,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.template_id.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.template_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.template_id.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.template_id, range, value, display)
@@ -3661,6 +3871,9 @@ memx_memxoptions_memo_sbe_v1_9.token = {}
 -- Size: Token
 memx_memxoptions_memo_sbe_v1_9.token.size = 1
 
+-- Parse: Token
+memx_memxoptions_memo_sbe_v1_9.token.parse = TvbRange.string
+
 -- Display: Token
 memx_memxoptions_memo_sbe_v1_9.token.display = function(value)
   return "Token: "..value
@@ -3670,7 +3883,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.token.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.token.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = memx_memxoptions_memo_sbe_v1_9.token.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.token.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.token, range, value, display)
@@ -3684,6 +3897,9 @@ memx_memxoptions_memo_sbe_v1_9.token_type = {}
 -- Size: Token Type
 memx_memxoptions_memo_sbe_v1_9.token_type.size = 1
 
+-- Parse: Token Type
+memx_memxoptions_memo_sbe_v1_9.token_type.parse = TvbRange.string
+
 -- Display: Token Type
 memx_memxoptions_memo_sbe_v1_9.token_type.display = function(value)
   return "Token Type: "..value
@@ -3693,7 +3909,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.token_type.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.token_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = memx_memxoptions_memo_sbe_v1_9.token_type.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.token_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.token_type, range, value, display)
@@ -3707,6 +3923,9 @@ memx_memxoptions_memo_sbe_v1_9.total_affected_orders = {}
 -- Size: Total Affected Orders
 memx_memxoptions_memo_sbe_v1_9.total_affected_orders.size = 4
 
+-- Parse: Total Affected Orders
+memx_memxoptions_memo_sbe_v1_9.total_affected_orders.parse = TvbRange.uint
+
 -- Display: Total Affected Orders
 memx_memxoptions_memo_sbe_v1_9.total_affected_orders.display = function(value)
   return "Total Affected Orders: "..value
@@ -3716,7 +3935,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.total_affected_orders.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.total_affected_orders.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.total_affected_orders.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.total_affected_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.total_affected_orders, range, value, display)
@@ -3730,6 +3949,9 @@ memx_memxoptions_memo_sbe_v1_9.total_sequence_count = {}
 -- Size: Total Sequence Count
 memx_memxoptions_memo_sbe_v1_9.total_sequence_count.size = 8
 
+-- Parse: Total Sequence Count
+memx_memxoptions_memo_sbe_v1_9.total_sequence_count.parse = TvbRange.uint64
+
 -- Display: Total Sequence Count
 memx_memxoptions_memo_sbe_v1_9.total_sequence_count.display = function(value)
   return "Total Sequence Count: "..value
@@ -3739,7 +3961,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.total_sequence_count.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.total_sequence_count.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = memx_memxoptions_memo_sbe_v1_9.total_sequence_count.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.total_sequence_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.total_sequence_count, range, value, display)
@@ -3792,6 +4014,9 @@ memx_memxoptions_memo_sbe_v1_9.trade_id = {}
 -- Size: Trade Id
 memx_memxoptions_memo_sbe_v1_9.trade_id.size = 8
 
+-- Parse: Trade Id
+memx_memxoptions_memo_sbe_v1_9.trade_id.parse = TvbRange.uint64
+
 -- Display: Trade Id
 memx_memxoptions_memo_sbe_v1_9.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -3801,7 +4026,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.trade_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = memx_memxoptions_memo_sbe_v1_9.trade_id.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.trade_id, range, value, display)
@@ -3814,6 +4039,9 @@ memx_memxoptions_memo_sbe_v1_9.trading_capacity = {}
 
 -- Size: Trading Capacity
 memx_memxoptions_memo_sbe_v1_9.trading_capacity.size = 1
+
+-- Parse: Trading Capacity
+memx_memxoptions_memo_sbe_v1_9.trading_capacity.parse = TvbRange.uint
 
 -- Display: Trading Capacity
 memx_memxoptions_memo_sbe_v1_9.trading_capacity.labels = {
@@ -3835,7 +4063,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.trading_capacity.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.trading_capacity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.trading_capacity.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.trading_capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.trading_capacity, range, value, display)
@@ -3848,6 +4076,9 @@ memx_memxoptions_memo_sbe_v1_9.trading_capacity_optional = {}
 
 -- Size: Trading Capacity Optional
 memx_memxoptions_memo_sbe_v1_9.trading_capacity_optional.size = 1
+
+-- Parse: Trading Capacity Optional
+memx_memxoptions_memo_sbe_v1_9.trading_capacity_optional.parse = TvbRange.uint
 
 -- Display: Trading Capacity Optional
 memx_memxoptions_memo_sbe_v1_9.trading_capacity_optional.display = function(value)
@@ -3886,7 +4117,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.trading_capacity_optional.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.trading_capacity_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.trading_capacity_optional.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.trading_capacity_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.trading_capacity_optional, range, value, display)
@@ -3900,11 +4131,14 @@ memx_memxoptions_memo_sbe_v1_9.transact_time = {}
 -- Size: Transact Time
 memx_memxoptions_memo_sbe_v1_9.transact_time.size = 8
 
+-- Parse: Transact Time
+memx_memxoptions_memo_sbe_v1_9.transact_time.parse = TvbRange.uint64
+
 -- Dissect: Transact Time
 memx_memxoptions_memo_sbe_v1_9.transact_time.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.transact_time.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = memx_memxoptions_memo_sbe_v1_9.transact_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_memx_memxoptions_memo_sbe_v1_9.fields.transact_time
@@ -3923,6 +4157,9 @@ memx_memxoptions_memo_sbe_v1_9.trd_match_id = {}
 -- Size: Trd Match Id
 memx_memxoptions_memo_sbe_v1_9.trd_match_id.size = 8
 
+-- Parse: Trd Match Id
+memx_memxoptions_memo_sbe_v1_9.trd_match_id.parse = TvbRange.uint64
+
 -- Display: Trd Match Id
 memx_memxoptions_memo_sbe_v1_9.trd_match_id.display = function(value)
   return "Trd Match Id: "..value
@@ -3932,7 +4169,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.trd_match_id.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.trd_match_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = memx_memxoptions_memo_sbe_v1_9.trd_match_id.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.trd_match_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.trd_match_id, range, value, display)
@@ -4029,6 +4266,9 @@ memx_memxoptions_memo_sbe_v1_9.underlying_or_series = {}
 -- Size: Underlying Or Series
 memx_memxoptions_memo_sbe_v1_9.underlying_or_series.size = 1
 
+-- Parse: Underlying Or Series
+memx_memxoptions_memo_sbe_v1_9.underlying_or_series.parse = TvbRange.uint
+
 -- Display: Underlying Or Series
 memx_memxoptions_memo_sbe_v1_9.underlying_or_series.labels = {
   [0] = "Underlying Or Series: Cancel All On Underlying (0)",
@@ -4044,7 +4284,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.underlying_or_series.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.underlying_or_series.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.underlying_or_series.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.underlying_or_series.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.underlying_or_series, range, value, display)
@@ -4057,6 +4297,9 @@ memx_memxoptions_memo_sbe_v1_9.underlying_or_series_optional = {}
 
 -- Size: Underlying Or Series Optional
 memx_memxoptions_memo_sbe_v1_9.underlying_or_series_optional.size = 1
+
+-- Parse: Underlying Or Series Optional
+memx_memxoptions_memo_sbe_v1_9.underlying_or_series_optional.parse = TvbRange.uint
 
 -- Display: Underlying Or Series Optional
 memx_memxoptions_memo_sbe_v1_9.underlying_or_series_optional.display = function(value)
@@ -4080,7 +4323,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.underlying_or_series_optional.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.underlying_or_series_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.underlying_or_series_optional.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.underlying_or_series_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.underlying_or_series_optional, range, value, display)
@@ -4093,6 +4336,9 @@ memx_memxoptions_memo_sbe_v1_9.user_status = {}
 
 -- Size: User Status
 memx_memxoptions_memo_sbe_v1_9.user_status.size = 1
+
+-- Parse: User Status
+memx_memxoptions_memo_sbe_v1_9.user_status.parse = TvbRange.uint
 
 -- Display: User Status
 memx_memxoptions_memo_sbe_v1_9.user_status.labels = {
@@ -4109,7 +4355,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.user_status.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.user_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.user_status.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.user_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.user_status, range, value, display)
@@ -4122,6 +4368,9 @@ memx_memxoptions_memo_sbe_v1_9.version = {}
 
 -- Size: Version
 memx_memxoptions_memo_sbe_v1_9.version.size = 2
+
+-- Parse: Version
+memx_memxoptions_memo_sbe_v1_9.version.parse = TvbRange.uint
 
 -- Display: Version
 memx_memxoptions_memo_sbe_v1_9.version.display = function(value)
@@ -4136,7 +4385,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.version.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memo_sbe_v1_9.version.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.version.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.version, range, value, display)
@@ -5094,6 +5343,9 @@ memx_memxoptions_memo_sbe_v1_9.mass_cancel_inst = {}
 -- Size: Mass Cancel Inst
 memx_memxoptions_memo_sbe_v1_9.mass_cancel_inst.size = 1
 
+-- Parse: Mass Cancel Inst
+memx_memxoptions_memo_sbe_v1_9.mass_cancel_inst.parse = TvbRange.le_uint
+
 -- Display: Mass Cancel Inst
 memx_memxoptions_memo_sbe_v1_9.mass_cancel_inst.display = function(range, value, packet, parent)
   local flags = {}
@@ -5134,7 +5386,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.mass_cancel_inst.dissect = function(buffer, offset, packet, parent)
   local size = memx_memxoptions_memo_sbe_v1_9.mass_cancel_inst.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.mass_cancel_inst.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.mass_cancel_inst.display(range, value, packet, parent)
   local element = parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.mass_cancel_inst, range, display)
 
@@ -6342,6 +6594,9 @@ memx_memxoptions_memo_sbe_v1_9.exec_inst = {}
 -- Size: Exec Inst
 memx_memxoptions_memo_sbe_v1_9.exec_inst.size = 2
 
+-- Parse: Exec Inst
+memx_memxoptions_memo_sbe_v1_9.exec_inst.parse = TvbRange.uint
+
 -- Display: Exec Inst
 memx_memxoptions_memo_sbe_v1_9.exec_inst.display = function(range, value, packet, parent)
   local flags = {}
@@ -6382,7 +6637,7 @@ end
 memx_memxoptions_memo_sbe_v1_9.exec_inst.dissect = function(buffer, offset, packet, parent)
   local size = memx_memxoptions_memo_sbe_v1_9.exec_inst.size
   local range = buffer(offset, size)
-  local value = range:uint()
+  local value = memx_memxoptions_memo_sbe_v1_9.exec_inst.parse(range)
   local display = memx_memxoptions_memo_sbe_v1_9.exec_inst.display(range, value, packet, parent)
   local element = parent:add(omi_memx_memxoptions_memo_sbe_v1_9.fields.exec_inst, range, display)
 

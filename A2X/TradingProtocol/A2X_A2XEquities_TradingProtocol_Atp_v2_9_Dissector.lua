@@ -113,9 +113,9 @@ omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.trade_message = ProtoField.n
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_a2x_a2xequities_tradingprotocol_atp_v2_9.experts.undecoded = ProtoExpert.new("omi.a2x.a2xequities.tradingprotocol.atp.v2.9.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_a2x_a2xequities_tradingprotocol_atp_v2_9.experts.trailing_bytes = ProtoExpert.new("omi.a2x.a2xequities.tradingprotocol.atp.v2.9.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_a2x_a2xequities_tradingprotocol_atp_v2_9.experts.length_too_small = ProtoExpert.new("omi.a2x.a2xequities.tradingprotocol.atp.v2.9.lengthtoosmall", "Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_a2x_a2xequities_tradingprotocol_atp_v2_9.experts.undecoded = ProtoExpert.new("a2x.a2xequities.tradingprotocol.atp.v2.9.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_a2x_a2xequities_tradingprotocol_atp_v2_9.experts.trailing_bytes = ProtoExpert.new("a2x.a2xequities.tradingprotocol.atp.v2.9.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_a2x_a2xequities_tradingprotocol_atp_v2_9.experts.length_too_small = ProtoExpert.new("a2x.a2xequities.tradingprotocol.atp.v2.9.lengthtoosmall", "Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- A2X A2XEquities TradingProtocol Atp 2.9 Formatting
@@ -196,6 +196,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.account = {}
 -- Size: Account
 a2x_a2xequities_tradingprotocol_atp_v2_9.account.size = 2
 
+-- Parse: Account
+a2x_a2xequities_tradingprotocol_atp_v2_9.account.parse = TvbRange.le_uint
+
 -- Display: Account
 a2x_a2xequities_tradingprotocol_atp_v2_9.account.display = function(value)
   return "Account: "..value
@@ -205,7 +208,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.account.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.account.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.account.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.account.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.account, range, value, display)
@@ -219,6 +222,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.atp_seq_no = {}
 -- Size: Atp Seq No
 a2x_a2xequities_tradingprotocol_atp_v2_9.atp_seq_no.size = 4
 
+-- Parse: Atp Seq No
+a2x_a2xequities_tradingprotocol_atp_v2_9.atp_seq_no.parse = TvbRange.le_uint
+
 -- Display: Atp Seq No
 a2x_a2xequities_tradingprotocol_atp_v2_9.atp_seq_no.display = function(value)
   return "Atp Seq No: "..value
@@ -228,7 +234,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.atp_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.atp_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.atp_seq_no.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.atp_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.atp_seq_no, range, value, display)
@@ -242,11 +248,14 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.bust_timestamp = {}
 -- Size: Bust Timestamp
 a2x_a2xequities_tradingprotocol_atp_v2_9.bust_timestamp.size = 8
 
+-- Parse: Bust Timestamp
+a2x_a2xequities_tradingprotocol_atp_v2_9.bust_timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Bust Timestamp
 a2x_a2xequities_tradingprotocol_atp_v2_9.bust_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.bust_timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.bust_timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.bust_timestamp
@@ -265,6 +274,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.buy_account = {}
 -- Size: Buy Account
 a2x_a2xequities_tradingprotocol_atp_v2_9.buy_account.size = 2
 
+-- Parse: Buy Account
+a2x_a2xequities_tradingprotocol_atp_v2_9.buy_account.parse = TvbRange.le_uint
+
 -- Display: Buy Account
 a2x_a2xequities_tradingprotocol_atp_v2_9.buy_account.display = function(value)
   return "Buy Account: "..value
@@ -274,7 +286,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.buy_account.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.buy_account.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.buy_account.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.buy_account.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.buy_account, range, value, display)
@@ -287,6 +299,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.buy_order_capacity = {}
 
 -- Size: Buy Order Capacity
 a2x_a2xequities_tradingprotocol_atp_v2_9.buy_order_capacity.size = 1
+
+-- Parse: Buy Order Capacity
+a2x_a2xequities_tradingprotocol_atp_v2_9.buy_order_capacity.parse = TvbRange.uint
 
 -- Display: Buy Order Capacity
 a2x_a2xequities_tradingprotocol_atp_v2_9.buy_order_capacity.labels = {
@@ -302,7 +317,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.buy_order_capacity.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.buy_order_capacity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.buy_order_capacity.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.buy_order_capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.buy_order_capacity, range, value, display)
@@ -316,11 +331,14 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.cancellation_timestamp = {}
 -- Size: Cancellation Timestamp
 a2x_a2xequities_tradingprotocol_atp_v2_9.cancellation_timestamp.size = 8
 
+-- Parse: Cancellation Timestamp
+a2x_a2xequities_tradingprotocol_atp_v2_9.cancellation_timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Cancellation Timestamp
 a2x_a2xequities_tradingprotocol_atp_v2_9.cancellation_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.cancellation_timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.cancellation_timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.cancellation_timestamp
@@ -339,6 +357,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.ccp_code = {}
 -- Size: Ccp Code
 a2x_a2xequities_tradingprotocol_atp_v2_9.ccp_code.size = 1
 
+-- Parse: Ccp Code
+a2x_a2xequities_tradingprotocol_atp_v2_9.ccp_code.parse = TvbRange.uint
+
 -- Display: Ccp Code
 a2x_a2xequities_tradingprotocol_atp_v2_9.ccp_code.labels = {
   [1] = "Ccp Code: Self Clearing (1)",
@@ -353,7 +374,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.ccp_code.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.ccp_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.ccp_code.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.ccp_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.ccp_code, range, value, display)
@@ -367,6 +388,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.client_seq_no = {}
 -- Size: Client Seq No
 a2x_a2xequities_tradingprotocol_atp_v2_9.client_seq_no.size = 4
 
+-- Parse: Client Seq No
+a2x_a2xequities_tradingprotocol_atp_v2_9.client_seq_no.parse = TvbRange.le_uint
+
 -- Display: Client Seq No
 a2x_a2xequities_tradingprotocol_atp_v2_9.client_seq_no.display = function(value)
   return "Client Seq No: "..value
@@ -376,7 +400,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.client_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.client_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.client_seq_no.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.client_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.client_seq_no, range, value, display)
@@ -389,6 +413,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.display_quantity = {}
 
 -- Size: Display Quantity
 a2x_a2xequities_tradingprotocol_atp_v2_9.display_quantity.size = 4
+
+-- Parse: Display Quantity
+a2x_a2xequities_tradingprotocol_atp_v2_9.display_quantity.parse = TvbRange.le_uint
 
 -- Display: Display Quantity
 a2x_a2xequities_tradingprotocol_atp_v2_9.display_quantity.display = function(value)
@@ -404,7 +431,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.display_quantity.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.display_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.display_quantity.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.display_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.display_quantity, range, value, display)
@@ -418,6 +445,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.inactivity_timeout = {}
 -- Size: Inactivity Timeout
 a2x_a2xequities_tradingprotocol_atp_v2_9.inactivity_timeout.size = 2
 
+-- Parse: Inactivity Timeout
+a2x_a2xequities_tradingprotocol_atp_v2_9.inactivity_timeout.parse = TvbRange.le_uint
+
 -- Display: Inactivity Timeout
 a2x_a2xequities_tradingprotocol_atp_v2_9.inactivity_timeout.display = function(value)
   return "Inactivity Timeout: "..value
@@ -427,7 +457,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.inactivity_timeout.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.inactivity_timeout.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.inactivity_timeout.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.inactivity_timeout.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.inactivity_timeout, range, value, display)
@@ -441,6 +471,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.length = {}
 -- Size: Length
 a2x_a2xequities_tradingprotocol_atp_v2_9.length.size = 2
 
+-- Parse: Length
+a2x_a2xequities_tradingprotocol_atp_v2_9.length.parse = TvbRange.le_uint
+
 -- Display: Length
 a2x_a2xequities_tradingprotocol_atp_v2_9.length.display = function(value)
   return "Length: "..value
@@ -450,7 +483,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.length.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.length.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.length, range, value, display)
@@ -463,6 +496,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.liq_indicator = {}
 
 -- Size: Liq Indicator
 a2x_a2xequities_tradingprotocol_atp_v2_9.liq_indicator.size = 1
+
+-- Parse: Liq Indicator
+a2x_a2xequities_tradingprotocol_atp_v2_9.liq_indicator.parse = TvbRange.uint
 
 -- Display: Liq Indicator
 a2x_a2xequities_tradingprotocol_atp_v2_9.liq_indicator.labels = {
@@ -479,7 +515,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.liq_indicator.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.liq_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.liq_indicator.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.liq_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.liq_indicator, range, value, display)
@@ -492,6 +528,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.logout_reason_code = {}
 
 -- Size: Logout Reason Code
 a2x_a2xequities_tradingprotocol_atp_v2_9.logout_reason_code.size = 1
+
+-- Parse: Logout Reason Code
+a2x_a2xequities_tradingprotocol_atp_v2_9.logout_reason_code.parse = TvbRange.uint
 
 -- Display: Logout Reason Code
 a2x_a2xequities_tradingprotocol_atp_v2_9.logout_reason_code.labels = {
@@ -512,7 +551,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.logout_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.logout_reason_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.logout_reason_code.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.logout_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.logout_reason_code, range, value, display)
@@ -525,6 +564,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.market_data_id = {}
 
 -- Size: Market Data Id
 a2x_a2xequities_tradingprotocol_atp_v2_9.market_data_id.size = 4
+
+-- Parse: Market Data Id
+a2x_a2xequities_tradingprotocol_atp_v2_9.market_data_id.parse = TvbRange.le_uint
 
 -- Display: Market Data Id
 a2x_a2xequities_tradingprotocol_atp_v2_9.market_data_id.display = function(value)
@@ -540,7 +582,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.market_data_id.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.market_data_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.market_data_id.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.market_data_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.market_data_id, range, value, display)
@@ -554,6 +596,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.min_qty = {}
 -- Size: Min Qty
 a2x_a2xequities_tradingprotocol_atp_v2_9.min_qty.size = 4
 
+-- Parse: Min Qty
+a2x_a2xequities_tradingprotocol_atp_v2_9.min_qty.parse = TvbRange.le_uint
+
 -- Display: Min Qty
 a2x_a2xequities_tradingprotocol_atp_v2_9.min_qty.display = function(value)
   return "Min Qty: "..value
@@ -563,7 +608,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.min_qty.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.min_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.min_qty.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.min_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.min_qty, range, value, display)
@@ -577,11 +622,14 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.modification_timestamp = {}
 -- Size: Modification Timestamp
 a2x_a2xequities_tradingprotocol_atp_v2_9.modification_timestamp.size = 8
 
+-- Parse: Modification Timestamp
+a2x_a2xequities_tradingprotocol_atp_v2_9.modification_timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Modification Timestamp
 a2x_a2xequities_tradingprotocol_atp_v2_9.modification_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.modification_timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.modification_timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.modification_timestamp
@@ -600,6 +648,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.msg_seq_no = {}
 -- Size: Msg Seq No
 a2x_a2xequities_tradingprotocol_atp_v2_9.msg_seq_no.size = 4
 
+-- Parse: Msg Seq No
+a2x_a2xequities_tradingprotocol_atp_v2_9.msg_seq_no.parse = TvbRange.le_uint
+
 -- Display: Msg Seq No
 a2x_a2xequities_tradingprotocol_atp_v2_9.msg_seq_no.display = function(value)
   return "Msg Seq No: "..value
@@ -609,7 +660,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.msg_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.msg_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.msg_seq_no.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.msg_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.msg_seq_no, range, value, display)
@@ -622,6 +673,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.msg_type = {}
 
 -- Size: Msg Type
 a2x_a2xequities_tradingprotocol_atp_v2_9.msg_type.size = 1
+
+-- Parse: Msg Type
+a2x_a2xequities_tradingprotocol_atp_v2_9.msg_type.parse = TvbRange.uint
 
 -- Display: Msg Type
 a2x_a2xequities_tradingprotocol_atp_v2_9.msg_type.labels = {
@@ -653,7 +707,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.msg_type.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.msg_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.msg_type.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.msg_type, range, value, display)
@@ -667,6 +721,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.new_a2x_ord_id = {}
 -- Size: New A2X Ord Id
 a2x_a2xequities_tradingprotocol_atp_v2_9.new_a2x_ord_id.size = 4
 
+-- Parse: New A2X Ord Id
+a2x_a2xequities_tradingprotocol_atp_v2_9.new_a2x_ord_id.parse = TvbRange.le_uint
+
 -- Display: New A2X Ord Id
 a2x_a2xequities_tradingprotocol_atp_v2_9.new_a2x_ord_id.display = function(value)
   return "New A2X Ord Id: "..value
@@ -676,7 +733,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.new_a2x_ord_id.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.new_a2x_ord_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.new_a2x_ord_id.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.new_a2x_ord_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.new_a2x_ord_id, range, value, display)
@@ -689,6 +746,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.order_capacity = {}
 
 -- Size: Order Capacity
 a2x_a2xequities_tradingprotocol_atp_v2_9.order_capacity.size = 1
+
+-- Parse: Order Capacity
+a2x_a2xequities_tradingprotocol_atp_v2_9.order_capacity.parse = TvbRange.uint
 
 -- Display: Order Capacity
 a2x_a2xequities_tradingprotocol_atp_v2_9.order_capacity.labels = {
@@ -704,7 +764,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.order_capacity.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.order_capacity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.order_capacity.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.order_capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.order_capacity, range, value, display)
@@ -718,6 +778,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.order_ref = {}
 -- Size: Order Ref
 a2x_a2xequities_tradingprotocol_atp_v2_9.order_ref.size = 4
 
+-- Parse: Order Ref
+a2x_a2xequities_tradingprotocol_atp_v2_9.order_ref.parse = TvbRange.le_uint
+
 -- Display: Order Ref
 a2x_a2xequities_tradingprotocol_atp_v2_9.order_ref.display = function(value)
   return "Order Ref: "..value
@@ -727,7 +790,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.order_ref.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.order_ref.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.order_ref.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.order_ref.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.order_ref, range, value, display)
@@ -740,6 +803,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.order_type = {}
 
 -- Size: Order Type
 a2x_a2xequities_tradingprotocol_atp_v2_9.order_type.size = 1
+
+-- Parse: Order Type
+a2x_a2xequities_tradingprotocol_atp_v2_9.order_type.parse = TvbRange.uint
 
 -- Display: Order Type
 a2x_a2xequities_tradingprotocol_atp_v2_9.order_type.labels = {
@@ -759,7 +825,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.order_type.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.order_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.order_type.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.order_type, range, value, display)
@@ -773,6 +839,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.orig_a2x_ord_id = {}
 -- Size: Orig A2X Ord Id
 a2x_a2xequities_tradingprotocol_atp_v2_9.orig_a2x_ord_id.size = 4
 
+-- Parse: Orig A2X Ord Id
+a2x_a2xequities_tradingprotocol_atp_v2_9.orig_a2x_ord_id.parse = TvbRange.le_uint
+
 -- Display: Orig A2X Ord Id
 a2x_a2xequities_tradingprotocol_atp_v2_9.orig_a2x_ord_id.display = function(value)
   return "Orig A2X Ord Id: "..value
@@ -782,7 +851,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.orig_a2x_ord_id.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.orig_a2x_ord_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.orig_a2x_ord_id.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.orig_a2x_ord_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.orig_a2x_ord_id, range, value, display)
@@ -835,6 +904,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.price = {}
 -- Size: Price
 a2x_a2xequities_tradingprotocol_atp_v2_9.price.size = 8
 
+-- Parse: Price
+a2x_a2xequities_tradingprotocol_atp_v2_9.price.parse = TvbRange.le_uint64
+
 -- Display: Price
 a2x_a2xequities_tradingprotocol_atp_v2_9.price.display = function(raw, value)
   -- Check null sentinel value
@@ -859,7 +931,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.price.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = a2x_a2xequities_tradingprotocol_atp_v2_9.price.parse(range)
   local value = a2x_a2xequities_tradingprotocol_atp_v2_9.price.translate(raw)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.price.display(raw, value, buffer, offset, packet, parent)
 
@@ -874,6 +946,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.protocol_version = {}
 -- Size: Protocol Version
 a2x_a2xequities_tradingprotocol_atp_v2_9.protocol_version.size = 2
 
+-- Parse: Protocol Version
+a2x_a2xequities_tradingprotocol_atp_v2_9.protocol_version.parse = TvbRange.le_uint
+
 -- Display: Protocol Version
 a2x_a2xequities_tradingprotocol_atp_v2_9.protocol_version.display = function(value)
   return "Protocol Version: "..value
@@ -883,7 +958,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.protocol_version.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.protocol_version.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.protocol_version.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.protocol_version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.protocol_version, range, value, display)
@@ -897,6 +972,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.quantity = {}
 -- Size: Quantity
 a2x_a2xequities_tradingprotocol_atp_v2_9.quantity.size = 4
 
+-- Parse: Quantity
+a2x_a2xequities_tradingprotocol_atp_v2_9.quantity.parse = TvbRange.le_uint
+
 -- Display: Quantity
 a2x_a2xequities_tradingprotocol_atp_v2_9.quantity.display = function(value)
   return "Quantity: "..value
@@ -906,7 +984,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.quantity.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.quantity.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.quantity, range, value, display)
@@ -959,6 +1037,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.request_ref = {}
 -- Size: Request Ref
 a2x_a2xequities_tradingprotocol_atp_v2_9.request_ref.size = 4
 
+-- Parse: Request Ref
+a2x_a2xequities_tradingprotocol_atp_v2_9.request_ref.parse = TvbRange.le_uint
+
 -- Display: Request Ref
 a2x_a2xequities_tradingprotocol_atp_v2_9.request_ref.display = function(value)
   -- Check if field has value
@@ -973,7 +1054,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.request_ref.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.request_ref.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.request_ref.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.request_ref.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.request_ref, range, value, display)
@@ -987,6 +1068,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_1 = {}
 -- Size: Reserved 1
 a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_1.size = 1
 
+-- Parse: Reserved 1
+a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -996,7 +1080,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_1.parse(range):tohex(false, " ")
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.reserved_1, range, range:raw(), display)
@@ -1010,6 +1094,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_4 = {}
 -- Size: Reserved 4
 a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_4.size = 4
 
+-- Parse: Reserved 4
+a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_4.parse = TvbRange.bytes
+
 -- Display: Reserved 4
 a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_4.display = function(value)
   return "Reserved 4: "..value
@@ -1019,7 +1106,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_4.parse(range):tohex(false, " ")
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.reserved_4, range, range:raw(), display)
@@ -1033,6 +1120,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_8 = {}
 -- Size: Reserved 8
 a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_8.size = 8
 
+-- Parse: Reserved 8
+a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_8.parse = TvbRange.bytes
+
 -- Display: Reserved 8
 a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_8.display = function(value)
   return "Reserved 8: "..value
@@ -1042,7 +1132,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_8.parse(range):tohex(false, " ")
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.reserved_8, range, range:raw(), display)
@@ -1056,6 +1146,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_byte_2 = {}
 -- Size: Reserved Byte 2
 a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_byte_2.size = 1
 
+-- Parse: Reserved Byte 2
+a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_byte_2.parse = TvbRange.bytes
+
 -- Display: Reserved Byte 2
 a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_byte_2.display = function(value)
   return "Reserved: "..value
@@ -1065,7 +1158,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_byte_2.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_byte_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_byte_2.parse(range):tohex(false, " ")
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_byte_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.reserved_byte_2, range, range:raw(), display)
@@ -1079,6 +1172,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_byte_3 = {}
 -- Size: Reserved Byte 3
 a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_byte_3.size = 1
 
+-- Parse: Reserved Byte 3
+a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_byte_3.parse = TvbRange.bytes
+
 -- Display: Reserved Byte 3
 a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_byte_3.display = function(value)
   return "Reserved: "..value
@@ -1088,7 +1184,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_byte_3.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_byte_3.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_byte_3.parse(range):tohex(false, " ")
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_byte_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.reserved_byte_3, range, range:raw(), display)
@@ -1102,6 +1198,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_byte_4 = {}
 -- Size: Reserved Byte 4
 a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_byte_4.size = 1
 
+-- Parse: Reserved Byte 4
+a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_byte_4.parse = TvbRange.bytes
+
 -- Display: Reserved Byte 4
 a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_byte_4.display = function(value)
   return "Reserved: "..value
@@ -1111,7 +1210,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_byte_4.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_byte_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_byte_4.parse(range):tohex(false, " ")
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_byte_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.reserved_byte_4, range, range:raw(), display)
@@ -1125,6 +1224,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_byte_5 = {}
 -- Size: Reserved Byte 5
 a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_byte_5.size = 1
 
+-- Parse: Reserved Byte 5
+a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_byte_5.parse = TvbRange.bytes
+
 -- Display: Reserved Byte 5
 a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_byte_5.display = function(value)
   return "Reserved: "..value
@@ -1134,7 +1236,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_byte_5.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_byte_5.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_byte_5.parse(range):tohex(false, " ")
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_byte_5.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.reserved_byte_5, range, range:raw(), display)
@@ -1148,6 +1250,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_int_2 = {}
 -- Size: Reserved Int 2
 a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_int_2.size = 4
 
+-- Parse: Reserved Int 2
+a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_int_2.parse = TvbRange.bytes
+
 -- Display: Reserved Int 2
 a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_int_2.display = function(value)
   return "Reserved: "..value
@@ -1157,7 +1262,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_int_2.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_int_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_int_2.parse(range):tohex(false, " ")
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_int_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.reserved_int_2, range, range:raw(), display)
@@ -1171,6 +1276,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_int_3 = {}
 -- Size: Reserved Int 3
 a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_int_3.size = 4
 
+-- Parse: Reserved Int 3
+a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_int_3.parse = TvbRange.bytes
+
 -- Display: Reserved Int 3
 a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_int_3.display = function(value)
   return "Reserved: "..value
@@ -1180,7 +1288,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_int_3.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_int_3.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_int_3.parse(range):tohex(false, " ")
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_int_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.reserved_int_3, range, range:raw(), display)
@@ -1194,6 +1302,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_int_4 = {}
 -- Size: Reserved Int 4
 a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_int_4.size = 4
 
+-- Parse: Reserved Int 4
+a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_int_4.parse = TvbRange.bytes
+
 -- Display: Reserved Int 4
 a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_int_4.display = function(value)
   return "Reserved: "..value
@@ -1203,7 +1314,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_int_4.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_int_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_int_4.parse(range):tohex(false, " ")
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_int_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.reserved_int_4, range, range:raw(), display)
@@ -1217,6 +1328,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_long_2 = {}
 -- Size: Reserved Long 2
 a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_long_2.size = 8
 
+-- Parse: Reserved Long 2
+a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_long_2.parse = TvbRange.bytes
+
 -- Display: Reserved Long 2
 a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_long_2.display = function(value)
   return "Reserved: "..value
@@ -1226,7 +1340,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_long_2.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_long_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_long_2.parse(range):tohex(false, " ")
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.reserved_long_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.reserved_long_2, range, range:raw(), display)
@@ -1239,6 +1353,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.result_code = {}
 
 -- Size: Result Code
 a2x_a2xequities_tradingprotocol_atp_v2_9.result_code.size = 1
+
+-- Parse: Result Code
+a2x_a2xequities_tradingprotocol_atp_v2_9.result_code.parse = TvbRange.uint
 
 -- Display: Result Code
 a2x_a2xequities_tradingprotocol_atp_v2_9.result_code.labels = {
@@ -1258,7 +1375,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.result_code.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.result_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.result_code.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.result_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.result_code, range, value, display)
@@ -1272,6 +1389,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.security_id_long = {}
 -- Size: Security Id Long
 a2x_a2xequities_tradingprotocol_atp_v2_9.security_id_long.size = 4
 
+-- Parse: Security Id Long
+a2x_a2xequities_tradingprotocol_atp_v2_9.security_id_long.parse = TvbRange.le_uint
+
 -- Display: Security Id Long
 a2x_a2xequities_tradingprotocol_atp_v2_9.security_id_long.display = function(value)
   return "Security Id: "..value
@@ -1281,7 +1401,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.security_id_long.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.security_id_long.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.security_id_long.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.security_id_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.security_id_long, range, value, display)
@@ -1295,6 +1415,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.security_id_short = {}
 -- Size: Security Id Short
 a2x_a2xequities_tradingprotocol_atp_v2_9.security_id_short.size = 2
 
+-- Parse: Security Id Short
+a2x_a2xequities_tradingprotocol_atp_v2_9.security_id_short.parse = TvbRange.le_uint
+
 -- Display: Security Id Short
 a2x_a2xequities_tradingprotocol_atp_v2_9.security_id_short.display = function(value)
   return "Security Id: "..value
@@ -1304,7 +1427,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.security_id_short.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.security_id_short.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.security_id_short.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.security_id_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.security_id_short, range, value, display)
@@ -1318,6 +1441,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.sell_account = {}
 -- Size: Sell Account
 a2x_a2xequities_tradingprotocol_atp_v2_9.sell_account.size = 2
 
+-- Parse: Sell Account
+a2x_a2xequities_tradingprotocol_atp_v2_9.sell_account.parse = TvbRange.le_uint
+
 -- Display: Sell Account
 a2x_a2xequities_tradingprotocol_atp_v2_9.sell_account.display = function(value)
   return "Sell Account: "..value
@@ -1327,7 +1453,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.sell_account.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.sell_account.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.sell_account.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.sell_account.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.sell_account, range, value, display)
@@ -1340,6 +1466,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.sell_order_capacity = {}
 
 -- Size: Sell Order Capacity
 a2x_a2xequities_tradingprotocol_atp_v2_9.sell_order_capacity.size = 1
+
+-- Parse: Sell Order Capacity
+a2x_a2xequities_tradingprotocol_atp_v2_9.sell_order_capacity.parse = TvbRange.uint
 
 -- Display: Sell Order Capacity
 a2x_a2xequities_tradingprotocol_atp_v2_9.sell_order_capacity.labels = {
@@ -1355,7 +1484,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.sell_order_capacity.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.sell_order_capacity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.sell_order_capacity.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.sell_order_capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.sell_order_capacity, range, value, display)
@@ -1408,6 +1537,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.side = {}
 -- Size: Side
 a2x_a2xequities_tradingprotocol_atp_v2_9.side.size = 1
 
+-- Parse: Side
+a2x_a2xequities_tradingprotocol_atp_v2_9.side.parse = TvbRange.uint
+
 -- Display: Side
 a2x_a2xequities_tradingprotocol_atp_v2_9.side.labels = {
   [1] = "Side: Buy Order (1)",
@@ -1422,7 +1554,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.side.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.side.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.side, range, value, display)
@@ -1435,6 +1567,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.time_in_force = {}
 
 -- Size: Time In Force
 a2x_a2xequities_tradingprotocol_atp_v2_9.time_in_force.size = 1
+
+-- Parse: Time In Force
+a2x_a2xequities_tradingprotocol_atp_v2_9.time_in_force.parse = TvbRange.uint
 
 -- Display: Time In Force
 a2x_a2xequities_tradingprotocol_atp_v2_9.time_in_force.labels = {
@@ -1452,7 +1587,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.time_in_force.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.time_in_force.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.time_in_force.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.time_in_force.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.time_in_force, range, value, display)
@@ -1466,11 +1601,14 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.timestamp = {}
 -- Size: Timestamp
 a2x_a2xequities_tradingprotocol_atp_v2_9.timestamp.size = 8
 
+-- Parse: Timestamp
+a2x_a2xequities_tradingprotocol_atp_v2_9.timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Timestamp
 a2x_a2xequities_tradingprotocol_atp_v2_9.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.timestamp
@@ -1489,6 +1627,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.trade_capture_type = {}
 -- Size: Trade Capture Type
 a2x_a2xequities_tradingprotocol_atp_v2_9.trade_capture_type.size = 1
 
+-- Parse: Trade Capture Type
+a2x_a2xequities_tradingprotocol_atp_v2_9.trade_capture_type.parse = TvbRange.uint
+
 -- Display: Trade Capture Type
 a2x_a2xequities_tradingprotocol_atp_v2_9.trade_capture_type.labels = {
   [1] = "Trade Capture Type: Large In Scale (1)",
@@ -1504,7 +1645,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.trade_capture_type.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.trade_capture_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.trade_capture_type.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.trade_capture_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.trade_capture_type, range, value, display)
@@ -1517,6 +1658,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.trade_ref = {}
 
 -- Size: Trade Ref
 a2x_a2xequities_tradingprotocol_atp_v2_9.trade_ref.size = 4
+
+-- Parse: Trade Ref
+a2x_a2xequities_tradingprotocol_atp_v2_9.trade_ref.parse = TvbRange.le_uint
 
 -- Display: Trade Ref
 a2x_a2xequities_tradingprotocol_atp_v2_9.trade_ref.display = function(value)
@@ -1532,7 +1676,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.trade_ref.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.trade_ref.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.trade_ref.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.trade_ref.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.trade_ref, range, value, display)
@@ -1546,11 +1690,14 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.trade_timestamp = {}
 -- Size: Trade Timestamp
 a2x_a2xequities_tradingprotocol_atp_v2_9.trade_timestamp.size = 8
 
+-- Parse: Trade Timestamp
+a2x_a2xequities_tradingprotocol_atp_v2_9.trade_timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Trade Timestamp
 a2x_a2xequities_tradingprotocol_atp_v2_9.trade_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.trade_timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.trade_timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.trade_timestamp
@@ -1569,6 +1716,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.traded_quantity = {}
 -- Size: Traded Quantity
 a2x_a2xequities_tradingprotocol_atp_v2_9.traded_quantity.size = 4
 
+-- Parse: Traded Quantity
+a2x_a2xequities_tradingprotocol_atp_v2_9.traded_quantity.parse = TvbRange.le_uint
+
 -- Display: Traded Quantity
 a2x_a2xequities_tradingprotocol_atp_v2_9.traded_quantity.display = function(value)
   return "Traded Quantity: "..value
@@ -1578,7 +1728,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.traded_quantity.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.traded_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.traded_quantity.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.traded_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.traded_quantity, range, value, display)
@@ -1592,6 +1742,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.user_tag = {}
 -- Size: User Tag
 a2x_a2xequities_tradingprotocol_atp_v2_9.user_tag.size = 8
 
+-- Parse: User Tag
+a2x_a2xequities_tradingprotocol_atp_v2_9.user_tag.parse = TvbRange.le_uint64
+
 -- Display: User Tag
 a2x_a2xequities_tradingprotocol_atp_v2_9.user_tag.display = function(value)
   return "User Tag: "..value
@@ -1601,7 +1754,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.user_tag.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_tradingprotocol_atp_v2_9.user_tag.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.user_tag.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.user_tag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.user_tag, range, value, display)
@@ -1764,6 +1917,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.status = {}
 -- Size: Status
 a2x_a2xequities_tradingprotocol_atp_v2_9.status.size = 1
 
+-- Parse: Status
+a2x_a2xequities_tradingprotocol_atp_v2_9.status.parse = TvbRange.le_uint
+
 -- Display: Status
 a2x_a2xequities_tradingprotocol_atp_v2_9.status.display = function(range, value, packet, parent)
   local flags = {}
@@ -1790,7 +1946,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.status.dissect = function(buffer, offset, packet, parent)
   local size = a2x_a2xequities_tradingprotocol_atp_v2_9.status.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.status.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.status.display(range, value, packet, parent)
   local element = parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.status, range, display)
 
@@ -2007,6 +2163,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.status_modification_reason = {}
 -- Size: Status Modification Reason
 a2x_a2xequities_tradingprotocol_atp_v2_9.status_modification_reason.size = 1
 
+-- Parse: Status Modification Reason
+a2x_a2xequities_tradingprotocol_atp_v2_9.status_modification_reason.parse = TvbRange.le_uint
+
 -- Display: Status Modification Reason
 a2x_a2xequities_tradingprotocol_atp_v2_9.status_modification_reason.display = function(range, value, packet, parent)
   local flags = {}
@@ -2033,7 +2192,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.status_modification_reason.dissect = function(buffer, offset, packet, parent)
   local size = a2x_a2xequities_tradingprotocol_atp_v2_9.status_modification_reason.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.status_modification_reason.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.status_modification_reason.display(range, value, packet, parent)
   local element = parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.status_modification_reason, range, display)
 
@@ -2049,6 +2208,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.status_reject_reason = {}
 
 -- Size: Status Reject Reason
 a2x_a2xequities_tradingprotocol_atp_v2_9.status_reject_reason.size = 1
+
+-- Parse: Status Reject Reason
+a2x_a2xequities_tradingprotocol_atp_v2_9.status_reject_reason.parse = TvbRange.le_uint
 
 -- Display: Status Reject Reason
 a2x_a2xequities_tradingprotocol_atp_v2_9.status_reject_reason.display = function(range, value, packet, parent)
@@ -2076,7 +2238,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.status_reject_reason.dissect = function(buffer, offset, packet, parent)
   local size = a2x_a2xequities_tradingprotocol_atp_v2_9.status_reject_reason.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.status_reject_reason.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.status_reject_reason.display(range, value, packet, parent)
   local element = parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.status_reject_reason, range, display)
 
@@ -2180,6 +2342,9 @@ a2x_a2xequities_tradingprotocol_atp_v2_9.status_cancel_reason = {}
 -- Size: Status Cancel Reason
 a2x_a2xequities_tradingprotocol_atp_v2_9.status_cancel_reason.size = 1
 
+-- Parse: Status Cancel Reason
+a2x_a2xequities_tradingprotocol_atp_v2_9.status_cancel_reason.parse = TvbRange.le_uint
+
 -- Display: Status Cancel Reason
 a2x_a2xequities_tradingprotocol_atp_v2_9.status_cancel_reason.display = function(range, value, packet, parent)
   local flags = {}
@@ -2206,7 +2371,7 @@ end
 a2x_a2xequities_tradingprotocol_atp_v2_9.status_cancel_reason.dissect = function(buffer, offset, packet, parent)
   local size = a2x_a2xequities_tradingprotocol_atp_v2_9.status_cancel_reason.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_tradingprotocol_atp_v2_9.status_cancel_reason.parse(range)
   local display = a2x_a2xequities_tradingprotocol_atp_v2_9.status_cancel_reason.display(range, value, packet, parent)
   local element = parent:add(omi_a2x_a2xequities_tradingprotocol_atp_v2_9.fields.status_cancel_reason, range, display)
 

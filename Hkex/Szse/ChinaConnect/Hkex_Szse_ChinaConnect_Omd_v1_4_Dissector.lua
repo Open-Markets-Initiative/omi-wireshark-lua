@@ -83,8 +83,8 @@ omi_hkex_szse_chinaconnect_omd_v1_4.fields.message_index = ProtoField.new("Messa
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_hkex_szse_chinaconnect_omd_v1_4.experts.undecoded = ProtoExpert.new("omi.hkex.szse.chinaconnect.omd.v1.4.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_hkex_szse_chinaconnect_omd_v1_4.experts.trailing_bytes = ProtoExpert.new("omi.hkex.szse.chinaconnect.omd.v1.4.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_hkex_szse_chinaconnect_omd_v1_4.experts.undecoded = ProtoExpert.new("hkex.szse.chinaconnect.omd.v1.4.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_hkex_szse_chinaconnect_omd_v1_4.experts.trailing_bytes = ProtoExpert.new("hkex.szse.chinaconnect.omd.v1.4.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Hkex Szse ChinaConnect Omd 1.4 Formatting
@@ -181,6 +181,9 @@ hkex_szse_chinaconnect_omd_v1_4.aggregate_ask_quantity = {}
 -- Size: Aggregate Ask Quantity
 hkex_szse_chinaconnect_omd_v1_4.aggregate_ask_quantity.size = 8
 
+-- Parse: Aggregate Ask Quantity
+hkex_szse_chinaconnect_omd_v1_4.aggregate_ask_quantity.parse = TvbRange.le_uint64
+
 -- Display: Aggregate Ask Quantity
 hkex_szse_chinaconnect_omd_v1_4.aggregate_ask_quantity.display = function(value)
   return "Aggregate Ask Quantity: "..value
@@ -190,7 +193,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.aggregate_ask_quantity.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.aggregate_ask_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = hkex_szse_chinaconnect_omd_v1_4.aggregate_ask_quantity.parse(range)
   local display = hkex_szse_chinaconnect_omd_v1_4.aggregate_ask_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.aggregate_ask_quantity, range, value, display)
@@ -204,6 +207,9 @@ hkex_szse_chinaconnect_omd_v1_4.aggregate_bid_quantity = {}
 -- Size: Aggregate Bid Quantity
 hkex_szse_chinaconnect_omd_v1_4.aggregate_bid_quantity.size = 8
 
+-- Parse: Aggregate Bid Quantity
+hkex_szse_chinaconnect_omd_v1_4.aggregate_bid_quantity.parse = TvbRange.le_uint64
+
 -- Display: Aggregate Bid Quantity
 hkex_szse_chinaconnect_omd_v1_4.aggregate_bid_quantity.display = function(value)
   return "Aggregate Bid Quantity: "..value
@@ -213,7 +219,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.aggregate_bid_quantity.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.aggregate_bid_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = hkex_szse_chinaconnect_omd_v1_4.aggregate_bid_quantity.parse(range)
   local display = hkex_szse_chinaconnect_omd_v1_4.aggregate_bid_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.aggregate_bid_quantity, range, value, display)
@@ -226,6 +232,9 @@ hkex_szse_chinaconnect_omd_v1_4.ask_price = {}
 
 -- Size: Ask Price
 hkex_szse_chinaconnect_omd_v1_4.ask_price.size = 4
+
+-- Parse: Ask Price
+hkex_szse_chinaconnect_omd_v1_4.ask_price.parse = TvbRange.le_int
 
 -- Display: Ask Price
 hkex_szse_chinaconnect_omd_v1_4.ask_price.display = function(value)
@@ -241,7 +250,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.ask_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.ask_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = hkex_szse_chinaconnect_omd_v1_4.ask_price.parse(range)
   local value = hkex_szse_chinaconnect_omd_v1_4.ask_price.translate(raw)
   local display = hkex_szse_chinaconnect_omd_v1_4.ask_price.display(value, buffer, offset, packet, parent)
 
@@ -255,6 +264,9 @@ hkex_szse_chinaconnect_omd_v1_4.bid_price = {}
 
 -- Size: Bid Price
 hkex_szse_chinaconnect_omd_v1_4.bid_price.size = 4
+
+-- Parse: Bid Price
+hkex_szse_chinaconnect_omd_v1_4.bid_price.parse = TvbRange.le_int
 
 -- Display: Bid Price
 hkex_szse_chinaconnect_omd_v1_4.bid_price.display = function(value)
@@ -270,7 +282,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.bid_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.bid_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = hkex_szse_chinaconnect_omd_v1_4.bid_price.parse(range)
   local value = hkex_szse_chinaconnect_omd_v1_4.bid_price.translate(raw)
   local display = hkex_szse_chinaconnect_omd_v1_4.bid_price.display(value, buffer, offset, packet, parent)
 
@@ -308,6 +320,9 @@ hkex_szse_chinaconnect_omd_v1_4.dr_status = {}
 -- Size: Dr Status
 hkex_szse_chinaconnect_omd_v1_4.dr_status.size = 4
 
+-- Parse: Dr Status
+hkex_szse_chinaconnect_omd_v1_4.dr_status.parse = TvbRange.le_uint
+
 -- Display: Dr Status
 hkex_szse_chinaconnect_omd_v1_4.dr_status.labels = {
   [1] = "Dr Status: Dr In Progress (1)",
@@ -322,7 +337,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.dr_status.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.dr_status.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_szse_chinaconnect_omd_v1_4.dr_status.parse(range)
   local display = hkex_szse_chinaconnect_omd_v1_4.dr_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.dr_status, range, value, display)
@@ -336,6 +351,9 @@ hkex_szse_chinaconnect_omd_v1_4.filler = {}
 -- Size: Filler
 hkex_szse_chinaconnect_omd_v1_4.filler.size = 1
 
+-- Parse: Filler
+hkex_szse_chinaconnect_omd_v1_4.filler.parse = TvbRange.bytes
+
 -- Display: Filler
 hkex_szse_chinaconnect_omd_v1_4.filler.display = function(value)
   return "Filler: "..value
@@ -345,7 +363,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.filler.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.filler.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_szse_chinaconnect_omd_v1_4.filler.parse(range):tohex(false, " ")
   local display = hkex_szse_chinaconnect_omd_v1_4.filler.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.filler, range, range:raw(), display)
@@ -359,6 +377,9 @@ hkex_szse_chinaconnect_omd_v1_4.filler_1 = {}
 -- Size: Filler 1
 hkex_szse_chinaconnect_omd_v1_4.filler_1.size = 1
 
+-- Parse: Filler 1
+hkex_szse_chinaconnect_omd_v1_4.filler_1.parse = TvbRange.bytes
+
 -- Display: Filler 1
 hkex_szse_chinaconnect_omd_v1_4.filler_1.display = function(value)
   return "Filler 1: "..value
@@ -368,7 +389,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.filler_1.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.filler_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_szse_chinaconnect_omd_v1_4.filler_1.parse(range):tohex(false, " ")
   local display = hkex_szse_chinaconnect_omd_v1_4.filler_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.filler_1, range, range:raw(), display)
@@ -382,6 +403,9 @@ hkex_szse_chinaconnect_omd_v1_4.filler_12 = {}
 -- Size: Filler 12
 hkex_szse_chinaconnect_omd_v1_4.filler_12.size = 12
 
+-- Parse: Filler 12
+hkex_szse_chinaconnect_omd_v1_4.filler_12.parse = TvbRange.bytes
+
 -- Display: Filler 12
 hkex_szse_chinaconnect_omd_v1_4.filler_12.display = function(value)
   return "Filler 12: "..value
@@ -391,7 +415,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.filler_12.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.filler_12.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_szse_chinaconnect_omd_v1_4.filler_12.parse(range):tohex(false, " ")
   local display = hkex_szse_chinaconnect_omd_v1_4.filler_12.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.filler_12, range, range:raw(), display)
@@ -405,6 +429,9 @@ hkex_szse_chinaconnect_omd_v1_4.filler_2 = {}
 -- Size: Filler 2
 hkex_szse_chinaconnect_omd_v1_4.filler_2.size = 2
 
+-- Parse: Filler 2
+hkex_szse_chinaconnect_omd_v1_4.filler_2.parse = TvbRange.bytes
+
 -- Display: Filler 2
 hkex_szse_chinaconnect_omd_v1_4.filler_2.display = function(value)
   return "Filler 2: "..value
@@ -414,7 +441,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.filler_2.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.filler_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_szse_chinaconnect_omd_v1_4.filler_2.parse(range):tohex(false, " ")
   local display = hkex_szse_chinaconnect_omd_v1_4.filler_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.filler_2, range, range:raw(), display)
@@ -428,6 +455,9 @@ hkex_szse_chinaconnect_omd_v1_4.filler_3 = {}
 -- Size: Filler 3
 hkex_szse_chinaconnect_omd_v1_4.filler_3.size = 3
 
+-- Parse: Filler 3
+hkex_szse_chinaconnect_omd_v1_4.filler_3.parse = TvbRange.bytes
+
 -- Display: Filler 3
 hkex_szse_chinaconnect_omd_v1_4.filler_3.display = function(value)
   return "Filler 3: "..value
@@ -437,7 +467,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.filler_3.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.filler_3.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_szse_chinaconnect_omd_v1_4.filler_3.parse(range):tohex(false, " ")
   local display = hkex_szse_chinaconnect_omd_v1_4.filler_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.filler_3, range, range:raw(), display)
@@ -451,6 +481,9 @@ hkex_szse_chinaconnect_omd_v1_4.filler_6 = {}
 -- Size: Filler 6
 hkex_szse_chinaconnect_omd_v1_4.filler_6.size = 6
 
+-- Parse: Filler 6
+hkex_szse_chinaconnect_omd_v1_4.filler_6.parse = TvbRange.bytes
+
 -- Display: Filler 6
 hkex_szse_chinaconnect_omd_v1_4.filler_6.display = function(value)
   return "Filler 6: "..value
@@ -460,7 +493,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.filler_6.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.filler_6.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_szse_chinaconnect_omd_v1_4.filler_6.parse(range):tohex(false, " ")
   local display = hkex_szse_chinaconnect_omd_v1_4.filler_6.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.filler_6, range, range:raw(), display)
@@ -474,6 +507,9 @@ hkex_szse_chinaconnect_omd_v1_4.filler_60 = {}
 -- Size: Filler 60
 hkex_szse_chinaconnect_omd_v1_4.filler_60.size = 60
 
+-- Parse: Filler 60
+hkex_szse_chinaconnect_omd_v1_4.filler_60.parse = TvbRange.bytes
+
 -- Display: Filler 60
 hkex_szse_chinaconnect_omd_v1_4.filler_60.display = function(value)
   return "Filler 60: "..value
@@ -483,7 +519,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.filler_60.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.filler_60.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_szse_chinaconnect_omd_v1_4.filler_60.parse(range):tohex(false, " ")
   local display = hkex_szse_chinaconnect_omd_v1_4.filler_60.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.filler_60, range, range:raw(), display)
@@ -497,6 +533,9 @@ hkex_szse_chinaconnect_omd_v1_4.filler_7 = {}
 -- Size: Filler 7
 hkex_szse_chinaconnect_omd_v1_4.filler_7.size = 7
 
+-- Parse: Filler 7
+hkex_szse_chinaconnect_omd_v1_4.filler_7.parse = TvbRange.bytes
+
 -- Display: Filler 7
 hkex_szse_chinaconnect_omd_v1_4.filler_7.display = function(value)
   return "Filler 7: "..value
@@ -506,7 +545,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.filler_7.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.filler_7.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_szse_chinaconnect_omd_v1_4.filler_7.parse(range):tohex(false, " ")
   local display = hkex_szse_chinaconnect_omd_v1_4.filler_7.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.filler_7, range, range:raw(), display)
@@ -520,6 +559,9 @@ hkex_szse_chinaconnect_omd_v1_4.filler_8 = {}
 -- Size: Filler 8
 hkex_szse_chinaconnect_omd_v1_4.filler_8.size = 8
 
+-- Parse: Filler 8
+hkex_szse_chinaconnect_omd_v1_4.filler_8.parse = TvbRange.bytes
+
 -- Display: Filler 8
 hkex_szse_chinaconnect_omd_v1_4.filler_8.display = function(value)
   return "Filler 8: "..value
@@ -529,7 +571,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.filler_8.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.filler_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_szse_chinaconnect_omd_v1_4.filler_8.parse(range):tohex(false, " ")
   local display = hkex_szse_chinaconnect_omd_v1_4.filler_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.filler_8, range, range:raw(), display)
@@ -542,6 +584,9 @@ hkex_szse_chinaconnect_omd_v1_4.high_price = {}
 
 -- Size: High Price
 hkex_szse_chinaconnect_omd_v1_4.high_price.size = 4
+
+-- Parse: High Price
+hkex_szse_chinaconnect_omd_v1_4.high_price.parse = TvbRange.le_int
 
 -- Display: High Price
 hkex_szse_chinaconnect_omd_v1_4.high_price.display = function(value)
@@ -557,7 +602,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.high_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.high_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = hkex_szse_chinaconnect_omd_v1_4.high_price.parse(range)
   local value = hkex_szse_chinaconnect_omd_v1_4.high_price.translate(raw)
   local display = hkex_szse_chinaconnect_omd_v1_4.high_price.display(value, buffer, offset, packet, parent)
 
@@ -623,6 +668,9 @@ hkex_szse_chinaconnect_omd_v1_4.last_price = {}
 -- Size: Last Price
 hkex_szse_chinaconnect_omd_v1_4.last_price.size = 4
 
+-- Parse: Last Price
+hkex_szse_chinaconnect_omd_v1_4.last_price.parse = TvbRange.le_int
+
 -- Display: Last Price
 hkex_szse_chinaconnect_omd_v1_4.last_price.display = function(value)
   return "Last Price: "..value
@@ -637,7 +685,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.last_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.last_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = hkex_szse_chinaconnect_omd_v1_4.last_price.parse(range)
   local value = hkex_szse_chinaconnect_omd_v1_4.last_price.translate(raw)
   local display = hkex_szse_chinaconnect_omd_v1_4.last_price.display(value, buffer, offset, packet, parent)
 
@@ -652,6 +700,9 @@ hkex_szse_chinaconnect_omd_v1_4.last_seq_num = {}
 -- Size: Last Seq Num
 hkex_szse_chinaconnect_omd_v1_4.last_seq_num.size = 4
 
+-- Parse: Last Seq Num
+hkex_szse_chinaconnect_omd_v1_4.last_seq_num.parse = TvbRange.le_uint
+
 -- Display: Last Seq Num
 hkex_szse_chinaconnect_omd_v1_4.last_seq_num.display = function(value)
   return "Last Seq Num: "..value
@@ -661,7 +712,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.last_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.last_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_szse_chinaconnect_omd_v1_4.last_seq_num.parse(range)
   local display = hkex_szse_chinaconnect_omd_v1_4.last_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.last_seq_num, range, value, display)
@@ -675,6 +726,9 @@ hkex_szse_chinaconnect_omd_v1_4.listing_date = {}
 -- Size: Listing Date
 hkex_szse_chinaconnect_omd_v1_4.listing_date.size = 4
 
+-- Parse: Listing Date
+hkex_szse_chinaconnect_omd_v1_4.listing_date.parse = TvbRange.le_uint
+
 -- Display: Listing Date
 hkex_szse_chinaconnect_omd_v1_4.listing_date.display = function(value)
   return "Listing Date: "..value
@@ -684,7 +738,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.listing_date.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.listing_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_szse_chinaconnect_omd_v1_4.listing_date.parse(range)
   local display = hkex_szse_chinaconnect_omd_v1_4.listing_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.listing_date, range, value, display)
@@ -698,6 +752,9 @@ hkex_szse_chinaconnect_omd_v1_4.lot_size = {}
 -- Size: Lot Size
 hkex_szse_chinaconnect_omd_v1_4.lot_size.size = 4
 
+-- Parse: Lot Size
+hkex_szse_chinaconnect_omd_v1_4.lot_size.parse = TvbRange.le_uint
+
 -- Display: Lot Size
 hkex_szse_chinaconnect_omd_v1_4.lot_size.display = function(value)
   return "Lot Size: "..value
@@ -707,7 +764,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.lot_size.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.lot_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_szse_chinaconnect_omd_v1_4.lot_size.parse(range)
   local display = hkex_szse_chinaconnect_omd_v1_4.lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.lot_size, range, value, display)
@@ -720,6 +777,9 @@ hkex_szse_chinaconnect_omd_v1_4.low_price = {}
 
 -- Size: Low Price
 hkex_szse_chinaconnect_omd_v1_4.low_price.size = 4
+
+-- Parse: Low Price
+hkex_szse_chinaconnect_omd_v1_4.low_price.parse = TvbRange.le_int
 
 -- Display: Low Price
 hkex_szse_chinaconnect_omd_v1_4.low_price.display = function(value)
@@ -735,7 +795,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.low_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.low_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = hkex_szse_chinaconnect_omd_v1_4.low_price.parse(range)
   local value = hkex_szse_chinaconnect_omd_v1_4.low_price.translate(raw)
   local display = hkex_szse_chinaconnect_omd_v1_4.low_price.display(value, buffer, offset, packet, parent)
 
@@ -801,6 +861,9 @@ hkex_szse_chinaconnect_omd_v1_4.msg_count = {}
 -- Size: Msg Count
 hkex_szse_chinaconnect_omd_v1_4.msg_count.size = 1
 
+-- Parse: Msg Count
+hkex_szse_chinaconnect_omd_v1_4.msg_count.parse = TvbRange.uint
+
 -- Display: Msg Count
 hkex_szse_chinaconnect_omd_v1_4.msg_count.display = function(value)
   return "Msg Count: "..value
@@ -810,7 +873,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.msg_count.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.msg_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_szse_chinaconnect_omd_v1_4.msg_count.parse(range)
   local display = hkex_szse_chinaconnect_omd_v1_4.msg_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.msg_count, range, value, display)
@@ -824,6 +887,9 @@ hkex_szse_chinaconnect_omd_v1_4.msg_size = {}
 -- Size: Msg Size
 hkex_szse_chinaconnect_omd_v1_4.msg_size.size = 2
 
+-- Parse: Msg Size
+hkex_szse_chinaconnect_omd_v1_4.msg_size.parse = TvbRange.le_uint
+
 -- Display: Msg Size
 hkex_szse_chinaconnect_omd_v1_4.msg_size.display = function(value)
   return "Msg Size: "..value
@@ -833,7 +899,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.msg_size.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.msg_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_szse_chinaconnect_omd_v1_4.msg_size.parse(range)
   local display = hkex_szse_chinaconnect_omd_v1_4.msg_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.msg_size, range, value, display)
@@ -846,6 +912,9 @@ hkex_szse_chinaconnect_omd_v1_4.msg_type = {}
 
 -- Size: Msg Type
 hkex_szse_chinaconnect_omd_v1_4.msg_type.size = 2
+
+-- Parse: Msg Type
+hkex_szse_chinaconnect_omd_v1_4.msg_type.parse = TvbRange.le_uint
 
 -- Display: Msg Type
 hkex_szse_chinaconnect_omd_v1_4.msg_type.labels = {
@@ -867,7 +936,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.msg_type.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.msg_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_szse_chinaconnect_omd_v1_4.msg_type.parse(range)
   local display = hkex_szse_chinaconnect_omd_v1_4.msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.msg_type, range, value, display)
@@ -881,6 +950,9 @@ hkex_szse_chinaconnect_omd_v1_4.new_seq_no = {}
 -- Size: New Seq No
 hkex_szse_chinaconnect_omd_v1_4.new_seq_no.size = 4
 
+-- Parse: New Seq No
+hkex_szse_chinaconnect_omd_v1_4.new_seq_no.parse = TvbRange.le_uint
+
 -- Display: New Seq No
 hkex_szse_chinaconnect_omd_v1_4.new_seq_no.display = function(value)
   return "New Seq No: "..value
@@ -890,7 +962,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.new_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.new_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_szse_chinaconnect_omd_v1_4.new_seq_no.parse(range)
   local display = hkex_szse_chinaconnect_omd_v1_4.new_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.new_seq_no, range, value, display)
@@ -904,6 +976,9 @@ hkex_szse_chinaconnect_omd_v1_4.number_of_securities = {}
 -- Size: Number Of Securities
 hkex_szse_chinaconnect_omd_v1_4.number_of_securities.size = 4
 
+-- Parse: Number Of Securities
+hkex_szse_chinaconnect_omd_v1_4.number_of_securities.parse = TvbRange.le_uint
+
 -- Display: Number Of Securities
 hkex_szse_chinaconnect_omd_v1_4.number_of_securities.display = function(value)
   return "Number Of Securities: "..value
@@ -913,7 +988,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.number_of_securities.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.number_of_securities.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_szse_chinaconnect_omd_v1_4.number_of_securities.parse(range)
   local display = hkex_szse_chinaconnect_omd_v1_4.number_of_securities.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.number_of_securities, range, value, display)
@@ -926,6 +1001,9 @@ hkex_szse_chinaconnect_omd_v1_4.opening_price = {}
 
 -- Size: Opening Price
 hkex_szse_chinaconnect_omd_v1_4.opening_price.size = 4
+
+-- Parse: Opening Price
+hkex_szse_chinaconnect_omd_v1_4.opening_price.parse = TvbRange.le_int
 
 -- Display: Opening Price
 hkex_szse_chinaconnect_omd_v1_4.opening_price.display = function(value)
@@ -941,7 +1019,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.opening_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.opening_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = hkex_szse_chinaconnect_omd_v1_4.opening_price.parse(range)
   local value = hkex_szse_chinaconnect_omd_v1_4.opening_price.translate(raw)
   local display = hkex_szse_chinaconnect_omd_v1_4.opening_price.display(value, buffer, offset, packet, parent)
 
@@ -956,6 +1034,9 @@ hkex_szse_chinaconnect_omd_v1_4.pkt_size = {}
 -- Size: Pkt Size
 hkex_szse_chinaconnect_omd_v1_4.pkt_size.size = 2
 
+-- Parse: Pkt Size
+hkex_szse_chinaconnect_omd_v1_4.pkt_size.parse = TvbRange.le_uint
+
 -- Display: Pkt Size
 hkex_szse_chinaconnect_omd_v1_4.pkt_size.display = function(value)
   return "Pkt Size: "..value
@@ -965,7 +1046,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.pkt_size.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.pkt_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_szse_chinaconnect_omd_v1_4.pkt_size.parse(range)
   local display = hkex_szse_chinaconnect_omd_v1_4.pkt_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.pkt_size, range, value, display)
@@ -978,6 +1059,9 @@ hkex_szse_chinaconnect_omd_v1_4.previous_closing_price = {}
 
 -- Size: Previous Closing Price
 hkex_szse_chinaconnect_omd_v1_4.previous_closing_price.size = 4
+
+-- Parse: Previous Closing Price
+hkex_szse_chinaconnect_omd_v1_4.previous_closing_price.parse = TvbRange.le_int
 
 -- Display: Previous Closing Price
 hkex_szse_chinaconnect_omd_v1_4.previous_closing_price.display = function(value)
@@ -993,7 +1077,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.previous_closing_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.previous_closing_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = hkex_szse_chinaconnect_omd_v1_4.previous_closing_price.parse(range)
   local value = hkex_szse_chinaconnect_omd_v1_4.previous_closing_price.translate(raw)
   local display = hkex_szse_chinaconnect_omd_v1_4.previous_closing_price.display(value, buffer, offset, packet, parent)
 
@@ -1008,6 +1092,9 @@ hkex_szse_chinaconnect_omd_v1_4.security_code = {}
 -- Size: Security Code
 hkex_szse_chinaconnect_omd_v1_4.security_code.size = 4
 
+-- Parse: Security Code
+hkex_szse_chinaconnect_omd_v1_4.security_code.parse = TvbRange.le_uint
+
 -- Display: Security Code
 hkex_szse_chinaconnect_omd_v1_4.security_code.display = function(value)
   return "Security Code: "..value
@@ -1017,7 +1104,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.security_code.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.security_code.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_szse_chinaconnect_omd_v1_4.security_code.parse(range)
   local display = hkex_szse_chinaconnect_omd_v1_4.security_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.security_code, range, value, display)
@@ -1031,6 +1118,9 @@ hkex_szse_chinaconnect_omd_v1_4.security_name_gb = {}
 -- Size: Security Name Gb
 hkex_szse_chinaconnect_omd_v1_4.security_name_gb.size = 60
 
+-- Parse: Security Name Gb
+hkex_szse_chinaconnect_omd_v1_4.security_name_gb.parse = TvbRange.string
+
 -- Display: Security Name Gb
 hkex_szse_chinaconnect_omd_v1_4.security_name_gb.display = function(value)
   return "Security Name Gb: "..value
@@ -1040,7 +1130,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.security_name_gb.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.security_name_gb.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_UTF_16 + ENC_LITTLE_ENDIAN)
+  local value = hkex_szse_chinaconnect_omd_v1_4.security_name_gb.parse(range, ENC_UTF_16 + ENC_LITTLE_ENDIAN)
   local display = hkex_szse_chinaconnect_omd_v1_4.security_name_gb.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.security_name_gb, range, range:raw(), display)
@@ -1077,6 +1167,9 @@ hkex_szse_chinaconnect_omd_v1_4.security_trading_status = {}
 -- Size: Security Trading Status
 hkex_szse_chinaconnect_omd_v1_4.security_trading_status.size = 1
 
+-- Parse: Security Trading Status
+hkex_szse_chinaconnect_omd_v1_4.security_trading_status.parse = TvbRange.uint
+
 -- Display: Security Trading Status
 hkex_szse_chinaconnect_omd_v1_4.security_trading_status.labels = {
   [2] = "Security Trading Status: Trading Halt (2)",
@@ -1091,7 +1184,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.security_trading_status.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.security_trading_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_szse_chinaconnect_omd_v1_4.security_trading_status.parse(range)
   local display = hkex_szse_chinaconnect_omd_v1_4.security_trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.security_trading_status, range, value, display)
@@ -1105,11 +1198,14 @@ hkex_szse_chinaconnect_omd_v1_4.send_time = {}
 -- Size: Send Time
 hkex_szse_chinaconnect_omd_v1_4.send_time.size = 8
 
+-- Parse: Send Time
+hkex_szse_chinaconnect_omd_v1_4.send_time.parse = TvbRange.le_uint64
+
 -- Dissect: Send Time
 hkex_szse_chinaconnect_omd_v1_4.send_time.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.send_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = hkex_szse_chinaconnect_omd_v1_4.send_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_hkex_szse_chinaconnect_omd_v1_4.fields.send_time
@@ -1128,6 +1224,9 @@ hkex_szse_chinaconnect_omd_v1_4.seq_num = {}
 -- Size: Seq Num
 hkex_szse_chinaconnect_omd_v1_4.seq_num.size = 4
 
+-- Parse: Seq Num
+hkex_szse_chinaconnect_omd_v1_4.seq_num.parse = TvbRange.le_uint
+
 -- Display: Seq Num
 hkex_szse_chinaconnect_omd_v1_4.seq_num.display = function(value)
   return "Seq Num: "..value
@@ -1137,7 +1236,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.seq_num.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_szse_chinaconnect_omd_v1_4.seq_num.parse(range)
   local display = hkex_szse_chinaconnect_omd_v1_4.seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.seq_num, range, value, display)
@@ -1151,6 +1250,9 @@ hkex_szse_chinaconnect_omd_v1_4.shares_traded = {}
 -- Size: Shares Traded
 hkex_szse_chinaconnect_omd_v1_4.shares_traded.size = 8
 
+-- Parse: Shares Traded
+hkex_szse_chinaconnect_omd_v1_4.shares_traded.parse = TvbRange.le_uint64
+
 -- Display: Shares Traded
 hkex_szse_chinaconnect_omd_v1_4.shares_traded.display = function(value)
   return "Shares Traded: "..value
@@ -1160,7 +1262,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.shares_traded.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.shares_traded.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = hkex_szse_chinaconnect_omd_v1_4.shares_traded.parse(range)
   local display = hkex_szse_chinaconnect_omd_v1_4.shares_traded.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.shares_traded, range, value, display)
@@ -1173,6 +1275,9 @@ hkex_szse_chinaconnect_omd_v1_4.shortsell_flag = {}
 
 -- Size: Shortsell Flag
 hkex_szse_chinaconnect_omd_v1_4.shortsell_flag.size = 1
+
+-- Parse: Shortsell Flag
+hkex_szse_chinaconnect_omd_v1_4.shortsell_flag.parse = TvbRange.string
 
 -- Display: Shortsell Flag
 hkex_szse_chinaconnect_omd_v1_4.shortsell_flag.labels = {
@@ -1188,7 +1293,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.shortsell_flag.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.shortsell_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = hkex_szse_chinaconnect_omd_v1_4.shortsell_flag.parse(range)
   local display = hkex_szse_chinaconnect_omd_v1_4.shortsell_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_szse_chinaconnect_omd_v1_4.fields.shortsell_flag, range, value, display)
@@ -1225,6 +1330,9 @@ hkex_szse_chinaconnect_omd_v1_4.turnover = {}
 -- Size: Turnover
 hkex_szse_chinaconnect_omd_v1_4.turnover.size = 8
 
+-- Parse: Turnover
+hkex_szse_chinaconnect_omd_v1_4.turnover.parse = TvbRange.le_int64
+
 -- Display: Turnover
 hkex_szse_chinaconnect_omd_v1_4.turnover.display = function(value)
   return "Turnover: "..value
@@ -1239,7 +1347,7 @@ end
 hkex_szse_chinaconnect_omd_v1_4.turnover.dissect = function(buffer, offset, packet, parent)
   local length = hkex_szse_chinaconnect_omd_v1_4.turnover.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = hkex_szse_chinaconnect_omd_v1_4.turnover.parse(range)
   local value = hkex_szse_chinaconnect_omd_v1_4.turnover.translate(raw)
   local display = hkex_szse_chinaconnect_omd_v1_4.turnover.display(value, buffer, offset, packet, parent)
 

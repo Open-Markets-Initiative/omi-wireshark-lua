@@ -36,8 +36,8 @@ omi_txse_txseequities_framing_udp_v1_0.fields.udp_sequenced_message_index = Prot
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_txse_txseequities_framing_udp_v1_0.experts.undecoded = ProtoExpert.new("omi.txse.txseequities.framing.udp.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_txse_txseequities_framing_udp_v1_0.experts.trailing_bytes = ProtoExpert.new("omi.txse.txseequities.framing.udp.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_txse_txseequities_framing_udp_v1_0.experts.undecoded = ProtoExpert.new("txse.txseequities.framing.udp.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_txse_txseequities_framing_udp_v1_0.experts.trailing_bytes = ProtoExpert.new("txse.txseequities.framing.udp.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -94,6 +94,9 @@ txse_txseequities_framing_udp_v1_0.message_count = {}
 -- Size: Message Count
 txse_txseequities_framing_udp_v1_0.message_count.size = 2
 
+-- Parse: Message Count
+txse_txseequities_framing_udp_v1_0.message_count.parse = TvbRange.le_int
+
 -- Display: Message Count
 txse_txseequities_framing_udp_v1_0.message_count.display = function(value)
   return "Message Count: "..value
@@ -103,7 +106,7 @@ end
 txse_txseequities_framing_udp_v1_0.message_count.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_framing_udp_v1_0.message_count.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_framing_udp_v1_0.message_count.parse(range)
   local display = txse_txseequities_framing_udp_v1_0.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_framing_udp_v1_0.fields.message_count, range, value, display)
@@ -117,6 +120,9 @@ txse_txseequities_framing_udp_v1_0.message_length = {}
 -- Size: Message Length
 txse_txseequities_framing_udp_v1_0.message_length.size = 2
 
+-- Parse: Message Length
+txse_txseequities_framing_udp_v1_0.message_length.parse = TvbRange.le_int
+
 -- Display: Message Length
 txse_txseequities_framing_udp_v1_0.message_length.display = function(value)
   return "Message Length: "..value
@@ -126,7 +132,7 @@ end
 txse_txseequities_framing_udp_v1_0.message_length.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_framing_udp_v1_0.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = txse_txseequities_framing_udp_v1_0.message_length.parse(range)
   local display = txse_txseequities_framing_udp_v1_0.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_framing_udp_v1_0.fields.message_length, range, value, display)
@@ -140,6 +146,9 @@ txse_txseequities_framing_udp_v1_0.message_type = {}
 -- Size: Message Type
 txse_txseequities_framing_udp_v1_0.message_type.size = 1
 
+-- Parse: Message Type
+txse_txseequities_framing_udp_v1_0.message_type.parse = TvbRange.int
+
 -- Display: Message Type
 txse_txseequities_framing_udp_v1_0.message_type.display = function(value)
   return "Message Type: "..value
@@ -149,7 +158,7 @@ end
 txse_txseequities_framing_udp_v1_0.message_type.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_framing_udp_v1_0.message_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_framing_udp_v1_0.message_type.parse(range)
   local display = txse_txseequities_framing_udp_v1_0.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_framing_udp_v1_0.fields.message_type, range, value, display)
@@ -162,6 +171,9 @@ txse_txseequities_framing_udp_v1_0.packet_type = {}
 
 -- Size: Packet Type
 txse_txseequities_framing_udp_v1_0.packet_type.size = 1
+
+-- Parse: Packet Type
+txse_txseequities_framing_udp_v1_0.packet_type.parse = TvbRange.int
 
 -- Display: Packet Type
 txse_txseequities_framing_udp_v1_0.packet_type.labels = {
@@ -181,7 +193,7 @@ end
 txse_txseequities_framing_udp_v1_0.packet_type.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_framing_udp_v1_0.packet_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_framing_udp_v1_0.packet_type.parse(range)
   local display = txse_txseequities_framing_udp_v1_0.packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_framing_udp_v1_0.fields.packet_type, range, value, display)
@@ -214,6 +226,9 @@ txse_txseequities_framing_udp_v1_0.sequence = {}
 -- Size: Sequence
 txse_txseequities_framing_udp_v1_0.sequence.size = 8
 
+-- Parse: Sequence
+txse_txseequities_framing_udp_v1_0.sequence.parse = TvbRange.le_int64
+
 -- Display: Sequence
 txse_txseequities_framing_udp_v1_0.sequence.display = function(value)
   return "Sequence: "..value
@@ -223,7 +238,7 @@ end
 txse_txseequities_framing_udp_v1_0.sequence.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_framing_udp_v1_0.sequence.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_framing_udp_v1_0.sequence.parse(range)
   local display = txse_txseequities_framing_udp_v1_0.sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_framing_udp_v1_0.fields.sequence, range, value, display)
@@ -237,6 +252,9 @@ txse_txseequities_framing_udp_v1_0.session = {}
 -- Size: Session
 txse_txseequities_framing_udp_v1_0.session.size = 8
 
+-- Parse: Session
+txse_txseequities_framing_udp_v1_0.session.parse = TvbRange.le_int64
+
 -- Display: Session
 txse_txseequities_framing_udp_v1_0.session.display = function(value)
   return "Session: "..value
@@ -246,7 +264,7 @@ end
 txse_txseequities_framing_udp_v1_0.session.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_framing_udp_v1_0.session.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = txse_txseequities_framing_udp_v1_0.session.parse(range)
   local display = txse_txseequities_framing_udp_v1_0.session.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_framing_udp_v1_0.fields.session, range, value, display)
@@ -260,6 +278,9 @@ txse_txseequities_framing_udp_v1_0.stream_id = {}
 -- Size: Stream Id
 txse_txseequities_framing_udp_v1_0.stream_id.size = 1
 
+-- Parse: Stream Id
+txse_txseequities_framing_udp_v1_0.stream_id.parse = TvbRange.int
+
 -- Display: Stream Id
 txse_txseequities_framing_udp_v1_0.stream_id.display = function(value)
   return "Stream Id: "..value
@@ -269,7 +290,7 @@ end
 txse_txseequities_framing_udp_v1_0.stream_id.dissect = function(buffer, offset, packet, parent)
   local length = txse_txseequities_framing_udp_v1_0.stream_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = txse_txseequities_framing_udp_v1_0.stream_id.parse(range)
   local display = txse_txseequities_framing_udp_v1_0.stream_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_txse_txseequities_framing_udp_v1_0.fields.stream_id, range, value, display)

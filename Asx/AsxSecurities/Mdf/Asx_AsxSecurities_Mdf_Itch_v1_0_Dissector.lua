@@ -355,6 +355,9 @@ asx_asxsecurities_mdf_itch_v1_0.accrued_interest_rounding = {}
 -- Size: Accrued Interest Rounding
 asx_asxsecurities_mdf_itch_v1_0.accrued_interest_rounding.size = 4
 
+-- Parse: Accrued Interest Rounding
+asx_asxsecurities_mdf_itch_v1_0.accrued_interest_rounding.parse = TvbRange.uint
+
 -- Display: Accrued Interest Rounding
 asx_asxsecurities_mdf_itch_v1_0.accrued_interest_rounding.display = function(value)
   return "Accrued Interest Rounding: "..value
@@ -364,7 +367,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.accrued_interest_rounding.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.accrued_interest_rounding.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.accrued_interest_rounding.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.accrued_interest_rounding.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.accrued_interest_rounding, range, value, display)
@@ -377,6 +380,9 @@ asx_asxsecurities_mdf_itch_v1_0.accrued_interest_updown = {}
 
 -- Size: Accrued Interest Updown
 asx_asxsecurities_mdf_itch_v1_0.accrued_interest_updown.size = 1
+
+-- Parse: Accrued Interest Updown
+asx_asxsecurities_mdf_itch_v1_0.accrued_interest_updown.parse = TvbRange.uint
 
 -- Display: Accrued Interest Updown
 asx_asxsecurities_mdf_itch_v1_0.accrued_interest_updown.labels = {
@@ -393,7 +399,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.accrued_interest_updown.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.accrued_interest_updown.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.accrued_interest_updown.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.accrued_interest_updown.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.accrued_interest_updown, range, value, display)
@@ -406,6 +412,9 @@ asx_asxsecurities_mdf_itch_v1_0.action = {}
 
 -- Size: Action
 asx_asxsecurities_mdf_itch_v1_0.action.size = 1
+
+-- Parse: Action
+asx_asxsecurities_mdf_itch_v1_0.action.parse = TvbRange.uint
 
 -- Display: Action
 asx_asxsecurities_mdf_itch_v1_0.action.labels = {
@@ -422,7 +431,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.action.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.action.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.action.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.action, range, value, display)
@@ -435,6 +444,9 @@ asx_asxsecurities_mdf_itch_v1_0.aggressor = {}
 
 -- Size: Aggressor
 asx_asxsecurities_mdf_itch_v1_0.aggressor.size = 1
+
+-- Parse: Aggressor
+asx_asxsecurities_mdf_itch_v1_0.aggressor.parse = TvbRange.string
 
 -- Display: Aggressor
 asx_asxsecurities_mdf_itch_v1_0.aggressor.labels = {
@@ -450,7 +462,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.aggressor.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.aggressor.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = asx_asxsecurities_mdf_itch_v1_0.aggressor.parse(range, ENC_ISO_8859_1)
   local display = asx_asxsecurities_mdf_itch_v1_0.aggressor.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.aggressor, range, value, display)
@@ -487,6 +499,9 @@ asx_asxsecurities_mdf_itch_v1_0.as_of_date = {}
 -- Size: As Of Date
 asx_asxsecurities_mdf_itch_v1_0.as_of_date.size = 4
 
+-- Parse: As Of Date
+asx_asxsecurities_mdf_itch_v1_0.as_of_date.parse = TvbRange.uint
+
 -- Display: As Of Date
 asx_asxsecurities_mdf_itch_v1_0.as_of_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -499,7 +514,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.as_of_date.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.as_of_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.as_of_date.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.as_of_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.as_of_date, range, value, display)
@@ -536,6 +551,9 @@ asx_asxsecurities_mdf_itch_v1_0.available_ask_quantity_at_equilibrium_price = {}
 -- Size: Available Ask Quantity At Equilibrium Price
 asx_asxsecurities_mdf_itch_v1_0.available_ask_quantity_at_equilibrium_price.size = 8
 
+-- Parse: Available Ask Quantity At Equilibrium Price
+asx_asxsecurities_mdf_itch_v1_0.available_ask_quantity_at_equilibrium_price.parse = TvbRange.uint64
+
 -- Display: Available Ask Quantity At Equilibrium Price
 asx_asxsecurities_mdf_itch_v1_0.available_ask_quantity_at_equilibrium_price.display = function(value)
   return "Available Ask Quantity At Equilibrium Price: "..value
@@ -545,7 +563,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.available_ask_quantity_at_equilibrium_price.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.available_ask_quantity_at_equilibrium_price.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_mdf_itch_v1_0.available_ask_quantity_at_equilibrium_price.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.available_ask_quantity_at_equilibrium_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.available_ask_quantity_at_equilibrium_price, range, value, display)
@@ -559,6 +577,9 @@ asx_asxsecurities_mdf_itch_v1_0.available_bid_quantity_at_equilibrium_price = {}
 -- Size: Available Bid Quantity At Equilibrium Price
 asx_asxsecurities_mdf_itch_v1_0.available_bid_quantity_at_equilibrium_price.size = 8
 
+-- Parse: Available Bid Quantity At Equilibrium Price
+asx_asxsecurities_mdf_itch_v1_0.available_bid_quantity_at_equilibrium_price.parse = TvbRange.uint64
+
 -- Display: Available Bid Quantity At Equilibrium Price
 asx_asxsecurities_mdf_itch_v1_0.available_bid_quantity_at_equilibrium_price.display = function(value)
   return "Available Bid Quantity At Equilibrium Price: "..value
@@ -568,7 +589,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.available_bid_quantity_at_equilibrium_price.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.available_bid_quantity_at_equilibrium_price.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_mdf_itch_v1_0.available_bid_quantity_at_equilibrium_price.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.available_bid_quantity_at_equilibrium_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.available_bid_quantity_at_equilibrium_price, range, value, display)
@@ -581,6 +602,9 @@ asx_asxsecurities_mdf_itch_v1_0.best_ask_price = {}
 
 -- Size: Best Ask Price
 asx_asxsecurities_mdf_itch_v1_0.best_ask_price.size = 8
+
+-- Parse: Best Ask Price
+asx_asxsecurities_mdf_itch_v1_0.best_ask_price.parse = TvbRange.int64
 
 -- Display: Best Ask Price
 asx_asxsecurities_mdf_itch_v1_0.best_ask_price.display = function(value)
@@ -596,7 +620,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.best_ask_price.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.best_ask_price.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = asx_asxsecurities_mdf_itch_v1_0.best_ask_price.parse(range)
   local value = asx_asxsecurities_mdf_itch_v1_0.best_ask_price.translate(raw)
   local display = asx_asxsecurities_mdf_itch_v1_0.best_ask_price.display(value, buffer, offset, packet, parent)
 
@@ -611,6 +635,9 @@ asx_asxsecurities_mdf_itch_v1_0.best_ask_quantity = {}
 -- Size: Best Ask Quantity
 asx_asxsecurities_mdf_itch_v1_0.best_ask_quantity.size = 8
 
+-- Parse: Best Ask Quantity
+asx_asxsecurities_mdf_itch_v1_0.best_ask_quantity.parse = TvbRange.uint64
+
 -- Display: Best Ask Quantity
 asx_asxsecurities_mdf_itch_v1_0.best_ask_quantity.display = function(value)
   return "Best Ask Quantity: "..value
@@ -620,7 +647,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.best_ask_quantity.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.best_ask_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_mdf_itch_v1_0.best_ask_quantity.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.best_ask_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.best_ask_quantity, range, value, display)
@@ -633,6 +660,9 @@ asx_asxsecurities_mdf_itch_v1_0.best_bid_price = {}
 
 -- Size: Best Bid Price
 asx_asxsecurities_mdf_itch_v1_0.best_bid_price.size = 8
+
+-- Parse: Best Bid Price
+asx_asxsecurities_mdf_itch_v1_0.best_bid_price.parse = TvbRange.int64
 
 -- Display: Best Bid Price
 asx_asxsecurities_mdf_itch_v1_0.best_bid_price.display = function(value)
@@ -648,7 +678,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.best_bid_price.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.best_bid_price.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = asx_asxsecurities_mdf_itch_v1_0.best_bid_price.parse(range)
   local value = asx_asxsecurities_mdf_itch_v1_0.best_bid_price.translate(raw)
   local display = asx_asxsecurities_mdf_itch_v1_0.best_bid_price.display(value, buffer, offset, packet, parent)
 
@@ -663,6 +693,9 @@ asx_asxsecurities_mdf_itch_v1_0.best_bid_quantity = {}
 -- Size: Best Bid Quantity
 asx_asxsecurities_mdf_itch_v1_0.best_bid_quantity.size = 8
 
+-- Parse: Best Bid Quantity
+asx_asxsecurities_mdf_itch_v1_0.best_bid_quantity.parse = TvbRange.uint64
+
 -- Display: Best Bid Quantity
 asx_asxsecurities_mdf_itch_v1_0.best_bid_quantity.display = function(value)
   return "Best Bid Quantity: "..value
@@ -672,7 +705,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.best_bid_quantity.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.best_bid_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_mdf_itch_v1_0.best_bid_quantity.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.best_bid_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.best_bid_quantity, range, value, display)
@@ -709,6 +742,9 @@ asx_asxsecurities_mdf_itch_v1_0.business_date = {}
 -- Size: Business Date
 asx_asxsecurities_mdf_itch_v1_0.business_date.size = 4
 
+-- Parse: Business Date
+asx_asxsecurities_mdf_itch_v1_0.business_date.parse = TvbRange.uint
+
 -- Display: Business Date
 asx_asxsecurities_mdf_itch_v1_0.business_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -721,7 +757,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.business_date.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.business_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.business_date.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.business_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.business_date, range, value, display)
@@ -734,6 +770,9 @@ asx_asxsecurities_mdf_itch_v1_0.calculation_convention = {}
 
 -- Size: Calculation Convention
 asx_asxsecurities_mdf_itch_v1_0.calculation_convention.size = 1
+
+-- Parse: Calculation Convention
+asx_asxsecurities_mdf_itch_v1_0.calculation_convention.parse = TvbRange.uint
 
 -- Display: Calculation Convention
 asx_asxsecurities_mdf_itch_v1_0.calculation_convention.labels = {
@@ -754,7 +793,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.calculation_convention.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.calculation_convention.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.calculation_convention.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.calculation_convention.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.calculation_convention, range, value, display)
@@ -767,6 +806,9 @@ asx_asxsecurities_mdf_itch_v1_0.category = {}
 
 -- Size: Category
 asx_asxsecurities_mdf_itch_v1_0.category.size = 1
+
+-- Parse: Category
+asx_asxsecurities_mdf_itch_v1_0.category.parse = TvbRange.uint
 
 -- Display: Category
 asx_asxsecurities_mdf_itch_v1_0.category.labels = {
@@ -782,7 +824,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.category.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.category.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.category.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.category, range, value, display)
@@ -829,6 +871,9 @@ asx_asxsecurities_mdf_itch_v1_0.change_previous = {}
 -- Size: Change Previous
 asx_asxsecurities_mdf_itch_v1_0.change_previous.size = 4
 
+-- Parse: Change Previous
+asx_asxsecurities_mdf_itch_v1_0.change_previous.parse = TvbRange.uint
+
 -- Display: Change Previous
 asx_asxsecurities_mdf_itch_v1_0.change_previous.display = function(value)
   return "Change Previous: "..value
@@ -838,7 +883,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.change_previous.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.change_previous.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.change_previous.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.change_previous.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.change_previous, range, value, display)
@@ -852,6 +897,9 @@ asx_asxsecurities_mdf_itch_v1_0.change_yesterday = {}
 -- Size: Change Yesterday
 asx_asxsecurities_mdf_itch_v1_0.change_yesterday.size = 4
 
+-- Parse: Change Yesterday
+asx_asxsecurities_mdf_itch_v1_0.change_yesterday.parse = TvbRange.uint
+
 -- Display: Change Yesterday
 asx_asxsecurities_mdf_itch_v1_0.change_yesterday.display = function(value)
   return "Change Yesterday: "..value
@@ -861,7 +909,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.change_yesterday.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.change_yesterday.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.change_yesterday.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.change_yesterday.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.change_yesterday, range, value, display)
@@ -875,6 +923,9 @@ asx_asxsecurities_mdf_itch_v1_0.clean_price_rounding = {}
 -- Size: Clean Price Rounding
 asx_asxsecurities_mdf_itch_v1_0.clean_price_rounding.size = 4
 
+-- Parse: Clean Price Rounding
+asx_asxsecurities_mdf_itch_v1_0.clean_price_rounding.parse = TvbRange.uint
+
 -- Display: Clean Price Rounding
 asx_asxsecurities_mdf_itch_v1_0.clean_price_rounding.display = function(value)
   return "Clean Price Rounding: "..value
@@ -884,7 +935,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.clean_price_rounding.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.clean_price_rounding.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.clean_price_rounding.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.clean_price_rounding.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.clean_price_rounding, range, value, display)
@@ -897,6 +948,9 @@ asx_asxsecurities_mdf_itch_v1_0.clean_price_updown = {}
 
 -- Size: Clean Price Updown
 asx_asxsecurities_mdf_itch_v1_0.clean_price_updown.size = 1
+
+-- Parse: Clean Price Updown
+asx_asxsecurities_mdf_itch_v1_0.clean_price_updown.parse = TvbRange.uint
 
 -- Display: Clean Price Updown
 asx_asxsecurities_mdf_itch_v1_0.clean_price_updown.labels = {
@@ -913,7 +967,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.clean_price_updown.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.clean_price_updown.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.clean_price_updown.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.clean_price_updown.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.clean_price_updown, range, value, display)
@@ -927,6 +981,9 @@ asx_asxsecurities_mdf_itch_v1_0.combination_order_book_id = {}
 -- Size: Combination Order Book Id
 asx_asxsecurities_mdf_itch_v1_0.combination_order_book_id.size = 4
 
+-- Parse: Combination Order Book Id
+asx_asxsecurities_mdf_itch_v1_0.combination_order_book_id.parse = TvbRange.uint
+
 -- Display: Combination Order Book Id
 asx_asxsecurities_mdf_itch_v1_0.combination_order_book_id.display = function(value)
   return "Combination Order Book Id: "..value
@@ -936,7 +993,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.combination_order_book_id.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.combination_order_book_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.combination_order_book_id.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.combination_order_book_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.combination_order_book_id, range, value, display)
@@ -950,6 +1007,9 @@ asx_asxsecurities_mdf_itch_v1_0.commodity_code = {}
 -- Size: Commodity Code
 asx_asxsecurities_mdf_itch_v1_0.commodity_code.size = 4
 
+-- Parse: Commodity Code
+asx_asxsecurities_mdf_itch_v1_0.commodity_code.parse = TvbRange.uint
+
 -- Display: Commodity Code
 asx_asxsecurities_mdf_itch_v1_0.commodity_code.display = function(value)
   return "Commodity Code: "..value
@@ -959,7 +1019,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.commodity_code.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.commodity_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.commodity_code.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.commodity_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.commodity_code, range, value, display)
@@ -973,6 +1033,9 @@ asx_asxsecurities_mdf_itch_v1_0.contract_multiplier = {}
 -- Size: Contract Multiplier
 asx_asxsecurities_mdf_itch_v1_0.contract_multiplier.size = 8
 
+-- Parse: Contract Multiplier
+asx_asxsecurities_mdf_itch_v1_0.contract_multiplier.parse = TvbRange.uint64
+
 -- Display: Contract Multiplier
 asx_asxsecurities_mdf_itch_v1_0.contract_multiplier.display = function(value)
   return "Contract Multiplier: "..value
@@ -982,7 +1045,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.contract_multiplier.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.contract_multiplier.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_mdf_itch_v1_0.contract_multiplier.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.contract_multiplier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.contract_multiplier, range, value, display)
@@ -1060,6 +1123,9 @@ asx_asxsecurities_mdf_itch_v1_0.corporate_action_id = {}
 -- Size: Corporate Action Id
 asx_asxsecurities_mdf_itch_v1_0.corporate_action_id.size = 4
 
+-- Parse: Corporate Action Id
+asx_asxsecurities_mdf_itch_v1_0.corporate_action_id.parse = TvbRange.uint
+
 -- Display: Corporate Action Id
 asx_asxsecurities_mdf_itch_v1_0.corporate_action_id.display = function(value)
   return "Corporate Action Id: "..value
@@ -1069,7 +1135,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.corporate_action_id.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.corporate_action_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.corporate_action_id.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.corporate_action_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.corporate_action_id, range, value, display)
@@ -1082,6 +1148,9 @@ asx_asxsecurities_mdf_itch_v1_0.corporate_action_status = {}
 
 -- Size: Corporate Action Status
 asx_asxsecurities_mdf_itch_v1_0.corporate_action_status.size = 1
+
+-- Parse: Corporate Action Status
+asx_asxsecurities_mdf_itch_v1_0.corporate_action_status.parse = TvbRange.uint
 
 -- Display: Corporate Action Status
 asx_asxsecurities_mdf_itch_v1_0.corporate_action_status.labels = {
@@ -1097,7 +1166,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.corporate_action_status.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.corporate_action_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.corporate_action_status.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.corporate_action_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.corporate_action_status, range, value, display)
@@ -1110,6 +1179,9 @@ asx_asxsecurities_mdf_itch_v1_0.corporate_action_type = {}
 
 -- Size: Corporate Action Type
 asx_asxsecurities_mdf_itch_v1_0.corporate_action_type.size = 1
+
+-- Parse: Corporate Action Type
+asx_asxsecurities_mdf_itch_v1_0.corporate_action_type.parse = TvbRange.string
 
 -- Display: Corporate Action Type
 asx_asxsecurities_mdf_itch_v1_0.corporate_action_type.labels = {
@@ -1125,7 +1197,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.corporate_action_type.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.corporate_action_type.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = asx_asxsecurities_mdf_itch_v1_0.corporate_action_type.parse(range, ENC_ISO_8859_1)
   local display = asx_asxsecurities_mdf_itch_v1_0.corporate_action_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.corporate_action_type, range, value, display)
@@ -1139,6 +1211,9 @@ asx_asxsecurities_mdf_itch_v1_0.coupon_div_date = {}
 -- Size: Coupon Div Date
 asx_asxsecurities_mdf_itch_v1_0.coupon_div_date.size = 4
 
+-- Parse: Coupon Div Date
+asx_asxsecurities_mdf_itch_v1_0.coupon_div_date.parse = TvbRange.uint
+
 -- Display: Coupon Div Date
 asx_asxsecurities_mdf_itch_v1_0.coupon_div_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -1151,7 +1226,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.coupon_div_date.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.coupon_div_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.coupon_div_date.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.coupon_div_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.coupon_div_date, range, value, display)
@@ -1165,6 +1240,9 @@ asx_asxsecurities_mdf_itch_v1_0.coupon_frequency = {}
 -- Size: Coupon Frequency
 asx_asxsecurities_mdf_itch_v1_0.coupon_frequency.size = 4
 
+-- Parse: Coupon Frequency
+asx_asxsecurities_mdf_itch_v1_0.coupon_frequency.parse = TvbRange.uint
+
 -- Display: Coupon Frequency
 asx_asxsecurities_mdf_itch_v1_0.coupon_frequency.display = function(value)
   return "Coupon Frequency: "..value
@@ -1174,7 +1252,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.coupon_frequency.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.coupon_frequency.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.coupon_frequency.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.coupon_frequency.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.coupon_frequency, range, value, display)
@@ -1188,6 +1266,9 @@ asx_asxsecurities_mdf_itch_v1_0.coupon_from_date = {}
 -- Size: Coupon From Date
 asx_asxsecurities_mdf_itch_v1_0.coupon_from_date.size = 4
 
+-- Parse: Coupon From Date
+asx_asxsecurities_mdf_itch_v1_0.coupon_from_date.parse = TvbRange.uint
+
 -- Display: Coupon From Date
 asx_asxsecurities_mdf_itch_v1_0.coupon_from_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -1200,7 +1281,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.coupon_from_date.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.coupon_from_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.coupon_from_date.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.coupon_from_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.coupon_from_date, range, value, display)
@@ -1214,6 +1295,9 @@ asx_asxsecurities_mdf_itch_v1_0.coupon_interest = {}
 -- Size: Coupon Interest
 asx_asxsecurities_mdf_itch_v1_0.coupon_interest.size = 8
 
+-- Parse: Coupon Interest
+asx_asxsecurities_mdf_itch_v1_0.coupon_interest.parse = TvbRange.uint64
+
 -- Display: Coupon Interest
 asx_asxsecurities_mdf_itch_v1_0.coupon_interest.display = function(value)
   return "Coupon Interest: "..value
@@ -1223,7 +1307,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.coupon_interest.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.coupon_interest.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_mdf_itch_v1_0.coupon_interest.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.coupon_interest.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.coupon_interest, range, value, display)
@@ -1237,6 +1321,9 @@ asx_asxsecurities_mdf_itch_v1_0.date_books_close = {}
 -- Size: Date Books Close
 asx_asxsecurities_mdf_itch_v1_0.date_books_close.size = 4
 
+-- Parse: Date Books Close
+asx_asxsecurities_mdf_itch_v1_0.date_books_close.parse = TvbRange.uint
+
 -- Display: Date Books Close
 asx_asxsecurities_mdf_itch_v1_0.date_books_close.display = function(value)
   local year = math.floor(value / 10000)
@@ -1249,7 +1336,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.date_books_close.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.date_books_close.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.date_books_close.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.date_books_close.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.date_books_close, range, value, display)
@@ -1262,6 +1349,9 @@ asx_asxsecurities_mdf_itch_v1_0.day_calculation_rule = {}
 
 -- Size: Day Calculation Rule
 asx_asxsecurities_mdf_itch_v1_0.day_calculation_rule.size = 1
+
+-- Parse: Day Calculation Rule
+asx_asxsecurities_mdf_itch_v1_0.day_calculation_rule.parse = TvbRange.uint
 
 -- Display: Day Calculation Rule
 asx_asxsecurities_mdf_itch_v1_0.day_calculation_rule.labels = {
@@ -1282,7 +1372,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.day_calculation_rule.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.day_calculation_rule.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.day_calculation_rule.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.day_calculation_rule.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.day_calculation_rule, range, value, display)
@@ -1295,6 +1385,9 @@ asx_asxsecurities_mdf_itch_v1_0.day_count_convention = {}
 
 -- Size: Day Count Convention
 asx_asxsecurities_mdf_itch_v1_0.day_count_convention.size = 1
+
+-- Parse: Day Count Convention
+asx_asxsecurities_mdf_itch_v1_0.day_count_convention.parse = TvbRange.uint
 
 -- Display: Day Count Convention
 asx_asxsecurities_mdf_itch_v1_0.day_count_convention.labels = {
@@ -1315,7 +1408,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.day_count_convention.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.day_count_convention.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.day_count_convention.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.day_count_convention.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.day_count_convention, range, value, display)
@@ -1329,6 +1422,9 @@ asx_asxsecurities_mdf_itch_v1_0.deal_id = {}
 -- Size: Deal Id
 asx_asxsecurities_mdf_itch_v1_0.deal_id.size = 8
 
+-- Parse: Deal Id
+asx_asxsecurities_mdf_itch_v1_0.deal_id.parse = TvbRange.uint64
+
 -- Display: Deal Id
 asx_asxsecurities_mdf_itch_v1_0.deal_id.display = function(value)
   return "Deal Id: "..value
@@ -1338,7 +1434,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.deal_id.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.deal_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_mdf_itch_v1_0.deal_id.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.deal_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.deal_id, range, value, display)
@@ -1351,6 +1447,9 @@ asx_asxsecurities_mdf_itch_v1_0.deal_source = {}
 
 -- Size: Deal Source
 asx_asxsecurities_mdf_itch_v1_0.deal_source.size = 1
+
+-- Parse: Deal Source
+asx_asxsecurities_mdf_itch_v1_0.deal_source.parse = TvbRange.uint
 
 -- Display: Deal Source
 asx_asxsecurities_mdf_itch_v1_0.deal_source.labels = {
@@ -1380,7 +1479,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.deal_source.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.deal_source.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.deal_source.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.deal_source.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.deal_source, range, value, display)
@@ -1394,11 +1493,14 @@ asx_asxsecurities_mdf_itch_v1_0.deal_time = {}
 -- Size: Deal Time
 asx_asxsecurities_mdf_itch_v1_0.deal_time.size = 8
 
+-- Parse: Deal Time
+asx_asxsecurities_mdf_itch_v1_0.deal_time.parse = TvbRange.uint64
+
 -- Dissect: Deal Time
 asx_asxsecurities_mdf_itch_v1_0.deal_time.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.deal_time.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_mdf_itch_v1_0.deal_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_asx_asxsecurities_mdf_itch_v1_0.fields.deal_time
@@ -1417,6 +1519,9 @@ asx_asxsecurities_mdf_itch_v1_0.decimals_in_multiplier = {}
 -- Size: Decimals In Multiplier
 asx_asxsecurities_mdf_itch_v1_0.decimals_in_multiplier.size = 2
 
+-- Parse: Decimals In Multiplier
+asx_asxsecurities_mdf_itch_v1_0.decimals_in_multiplier.parse = TvbRange.uint
+
 -- Display: Decimals In Multiplier
 asx_asxsecurities_mdf_itch_v1_0.decimals_in_multiplier.display = function(value)
   return "Decimals In Multiplier: "..value
@@ -1426,7 +1531,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.decimals_in_multiplier.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.decimals_in_multiplier.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.decimals_in_multiplier.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.decimals_in_multiplier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.decimals_in_multiplier, range, value, display)
@@ -1439,6 +1544,9 @@ asx_asxsecurities_mdf_itch_v1_0.deliverable = {}
 
 -- Size: Deliverable
 asx_asxsecurities_mdf_itch_v1_0.deliverable.size = 1
+
+-- Parse: Deliverable
+asx_asxsecurities_mdf_itch_v1_0.deliverable.parse = TvbRange.uint
 
 -- Display: Deliverable
 asx_asxsecurities_mdf_itch_v1_0.deliverable.labels = {
@@ -1454,7 +1562,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.deliverable.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.deliverable.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.deliverable.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.deliverable.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.deliverable, range, value, display)
@@ -1491,6 +1599,9 @@ asx_asxsecurities_mdf_itch_v1_0.dividend = {}
 -- Size: Dividend
 asx_asxsecurities_mdf_itch_v1_0.dividend.size = 8
 
+-- Parse: Dividend
+asx_asxsecurities_mdf_itch_v1_0.dividend.parse = TvbRange.uint64
+
 -- Display: Dividend
 asx_asxsecurities_mdf_itch_v1_0.dividend.display = function(value)
   return "Dividend: "..value
@@ -1500,7 +1611,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.dividend.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.dividend.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_mdf_itch_v1_0.dividend.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.dividend.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.dividend, range, value, display)
@@ -1537,6 +1648,9 @@ asx_asxsecurities_mdf_itch_v1_0.effective_expiration_date = {}
 -- Size: Effective Expiration Date
 asx_asxsecurities_mdf_itch_v1_0.effective_expiration_date.size = 4
 
+-- Parse: Effective Expiration Date
+asx_asxsecurities_mdf_itch_v1_0.effective_expiration_date.parse = TvbRange.uint
+
 -- Display: Effective Expiration Date
 asx_asxsecurities_mdf_itch_v1_0.effective_expiration_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -1549,7 +1663,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.effective_expiration_date.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.effective_expiration_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.effective_expiration_date.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.effective_expiration_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.effective_expiration_date, range, value, display)
@@ -1563,6 +1677,9 @@ asx_asxsecurities_mdf_itch_v1_0.end_date = {}
 -- Size: End Date
 asx_asxsecurities_mdf_itch_v1_0.end_date.size = 4
 
+-- Parse: End Date
+asx_asxsecurities_mdf_itch_v1_0.end_date.parse = TvbRange.uint
+
 -- Display: End Date
 asx_asxsecurities_mdf_itch_v1_0.end_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -1575,7 +1692,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.end_date.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.end_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.end_date.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.end_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.end_date, range, value, display)
@@ -1588,6 +1705,9 @@ asx_asxsecurities_mdf_itch_v1_0.end_of_month_count_convention = {}
 
 -- Size: End Of Month Count Convention
 asx_asxsecurities_mdf_itch_v1_0.end_of_month_count_convention.size = 4
+
+-- Parse: End Of Month Count Convention
+asx_asxsecurities_mdf_itch_v1_0.end_of_month_count_convention.parse = TvbRange.uint
 
 -- Display: End Of Month Count Convention
 asx_asxsecurities_mdf_itch_v1_0.end_of_month_count_convention.labels = {
@@ -1605,7 +1725,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.end_of_month_count_convention.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.end_of_month_count_convention.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.end_of_month_count_convention.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.end_of_month_count_convention.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.end_of_month_count_convention, range, value, display)
@@ -1618,6 +1738,9 @@ asx_asxsecurities_mdf_itch_v1_0.equilibrium_price = {}
 
 -- Size: Equilibrium Price
 asx_asxsecurities_mdf_itch_v1_0.equilibrium_price.size = 8
+
+-- Parse: Equilibrium Price
+asx_asxsecurities_mdf_itch_v1_0.equilibrium_price.parse = TvbRange.int64
 
 -- Display: Equilibrium Price
 asx_asxsecurities_mdf_itch_v1_0.equilibrium_price.display = function(value)
@@ -1633,7 +1756,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.equilibrium_price.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.equilibrium_price.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = asx_asxsecurities_mdf_itch_v1_0.equilibrium_price.parse(range)
   local value = asx_asxsecurities_mdf_itch_v1_0.equilibrium_price.translate(raw)
   local display = asx_asxsecurities_mdf_itch_v1_0.equilibrium_price.display(value, buffer, offset, packet, parent)
 
@@ -1648,6 +1771,9 @@ asx_asxsecurities_mdf_itch_v1_0.equilibrium_quantity = {}
 -- Size: Equilibrium Quantity
 asx_asxsecurities_mdf_itch_v1_0.equilibrium_quantity.size = 8
 
+-- Parse: Equilibrium Quantity
+asx_asxsecurities_mdf_itch_v1_0.equilibrium_quantity.parse = TvbRange.uint64
+
 -- Display: Equilibrium Quantity
 asx_asxsecurities_mdf_itch_v1_0.equilibrium_quantity.display = function(value)
   return "Equilibrium Quantity: "..value
@@ -1657,7 +1783,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.equilibrium_quantity.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.equilibrium_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_mdf_itch_v1_0.equilibrium_quantity.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.equilibrium_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.equilibrium_quantity, range, value, display)
@@ -1670,6 +1796,9 @@ asx_asxsecurities_mdf_itch_v1_0.event_code = {}
 
 -- Size: Event Code
 asx_asxsecurities_mdf_itch_v1_0.event_code.size = 1
+
+-- Parse: Event Code
+asx_asxsecurities_mdf_itch_v1_0.event_code.parse = TvbRange.string
 
 -- Display: Event Code
 asx_asxsecurities_mdf_itch_v1_0.event_code.labels = {
@@ -1686,7 +1815,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.event_code.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.event_code.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = asx_asxsecurities_mdf_itch_v1_0.event_code.parse(range, ENC_ISO_8859_1)
   local display = asx_asxsecurities_mdf_itch_v1_0.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.event_code, range, value, display)
@@ -1700,6 +1829,9 @@ asx_asxsecurities_mdf_itch_v1_0.ex_coupon_period = {}
 -- Size: Ex Coupon Period
 asx_asxsecurities_mdf_itch_v1_0.ex_coupon_period.size = 4
 
+-- Parse: Ex Coupon Period
+asx_asxsecurities_mdf_itch_v1_0.ex_coupon_period.parse = TvbRange.uint
+
 -- Display: Ex Coupon Period
 asx_asxsecurities_mdf_itch_v1_0.ex_coupon_period.display = function(value)
   local year = math.floor(value / 10000)
@@ -1712,7 +1844,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.ex_coupon_period.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.ex_coupon_period.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.ex_coupon_period.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.ex_coupon_period.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.ex_coupon_period, range, value, display)
@@ -1726,6 +1858,9 @@ asx_asxsecurities_mdf_itch_v1_0.exchange_id = {}
 -- Size: Exchange Id
 asx_asxsecurities_mdf_itch_v1_0.exchange_id.size = 4
 
+-- Parse: Exchange Id
+asx_asxsecurities_mdf_itch_v1_0.exchange_id.parse = TvbRange.uint
+
 -- Display: Exchange Id
 asx_asxsecurities_mdf_itch_v1_0.exchange_id.display = function(value)
   return "Exchange Id: "..value
@@ -1735,7 +1870,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.exchange_id.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.exchange_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.exchange_id.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.exchange_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.exchange_id, range, value, display)
@@ -1772,6 +1907,9 @@ asx_asxsecurities_mdf_itch_v1_0.exchange_order_type = {}
 -- Size: Exchange Order Type
 asx_asxsecurities_mdf_itch_v1_0.exchange_order_type.size = 4
 
+-- Parse: Exchange Order Type
+asx_asxsecurities_mdf_itch_v1_0.exchange_order_type.parse = TvbRange.uint
+
 -- Display: Exchange Order Type
 asx_asxsecurities_mdf_itch_v1_0.exchange_order_type.labels = {
   [0] = "Exchange Order Type: Undefined (0)",
@@ -1787,7 +1925,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.exchange_order_type.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.exchange_order_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.exchange_order_type.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.exchange_order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.exchange_order_type, range, value, display)
@@ -1801,6 +1939,9 @@ asx_asxsecurities_mdf_itch_v1_0.expiration_date = {}
 -- Size: Expiration Date
 asx_asxsecurities_mdf_itch_v1_0.expiration_date.size = 4
 
+-- Parse: Expiration Date
+asx_asxsecurities_mdf_itch_v1_0.expiration_date.parse = TvbRange.uint
+
 -- Display: Expiration Date
 asx_asxsecurities_mdf_itch_v1_0.expiration_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -1813,7 +1954,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.expiration_date.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.expiration_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.expiration_date.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.expiration_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.expiration_date, range, value, display)
@@ -1826,6 +1967,9 @@ asx_asxsecurities_mdf_itch_v1_0.externally_price_sourced = {}
 
 -- Size: Externally Price Sourced
 asx_asxsecurities_mdf_itch_v1_0.externally_price_sourced.size = 1
+
+-- Parse: Externally Price Sourced
+asx_asxsecurities_mdf_itch_v1_0.externally_price_sourced.parse = TvbRange.uint
 
 -- Display: Externally Price Sourced
 asx_asxsecurities_mdf_itch_v1_0.externally_price_sourced.labels = {
@@ -1841,7 +1985,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.externally_price_sourced.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.externally_price_sourced.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.externally_price_sourced.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.externally_price_sourced.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.externally_price_sourced, range, value, display)
@@ -1854,6 +1998,9 @@ asx_asxsecurities_mdf_itch_v1_0.financial_product = {}
 
 -- Size: Financial Product
 asx_asxsecurities_mdf_itch_v1_0.financial_product.size = 1
+
+-- Parse: Financial Product
+asx_asxsecurities_mdf_itch_v1_0.financial_product.parse = TvbRange.uint
 
 -- Display: Financial Product
 asx_asxsecurities_mdf_itch_v1_0.financial_product.labels = {
@@ -1883,7 +2030,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.financial_product.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.financial_product.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.financial_product.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.financial_product.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.financial_product, range, value, display)
@@ -1897,6 +2044,9 @@ asx_asxsecurities_mdf_itch_v1_0.first_settlement_date = {}
 -- Size: First Settlement Date
 asx_asxsecurities_mdf_itch_v1_0.first_settlement_date.size = 4
 
+-- Parse: First Settlement Date
+asx_asxsecurities_mdf_itch_v1_0.first_settlement_date.parse = TvbRange.uint
+
 -- Display: First Settlement Date
 asx_asxsecurities_mdf_itch_v1_0.first_settlement_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -1909,7 +2059,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.first_settlement_date.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.first_settlement_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.first_settlement_date.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.first_settlement_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.first_settlement_date, range, value, display)
@@ -1922,6 +2072,9 @@ asx_asxsecurities_mdf_itch_v1_0.fixed_income_type = {}
 
 -- Size: Fixed Income Type
 asx_asxsecurities_mdf_itch_v1_0.fixed_income_type.size = 1
+
+-- Parse: Fixed Income Type
+asx_asxsecurities_mdf_itch_v1_0.fixed_income_type.parse = TvbRange.uint
 
 -- Display: Fixed Income Type
 asx_asxsecurities_mdf_itch_v1_0.fixed_income_type.labels = {
@@ -1945,7 +2098,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.fixed_income_type.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.fixed_income_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.fixed_income_type.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.fixed_income_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.fixed_income_type, range, value, display)
@@ -1958,6 +2111,9 @@ asx_asxsecurities_mdf_itch_v1_0.foreign_ownership_restriction = {}
 
 -- Size: Foreign Ownership Restriction
 asx_asxsecurities_mdf_itch_v1_0.foreign_ownership_restriction.size = 1
+
+-- Parse: Foreign Ownership Restriction
+asx_asxsecurities_mdf_itch_v1_0.foreign_ownership_restriction.parse = TvbRange.uint
 
 -- Display: Foreign Ownership Restriction
 asx_asxsecurities_mdf_itch_v1_0.foreign_ownership_restriction.labels = {
@@ -1973,7 +2129,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.foreign_ownership_restriction.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.foreign_ownership_restriction.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.foreign_ownership_restriction.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.foreign_ownership_restriction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.foreign_ownership_restriction, range, value, display)
@@ -2010,6 +2166,9 @@ asx_asxsecurities_mdf_itch_v1_0.high_price = {}
 -- Size: High Price
 asx_asxsecurities_mdf_itch_v1_0.high_price.size = 8
 
+-- Parse: High Price
+asx_asxsecurities_mdf_itch_v1_0.high_price.parse = TvbRange.int64
+
 -- Display: High Price
 asx_asxsecurities_mdf_itch_v1_0.high_price.display = function(value)
   return "High Price: "..value
@@ -2024,7 +2183,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.high_price.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.high_price.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = asx_asxsecurities_mdf_itch_v1_0.high_price.parse(range)
   local value = asx_asxsecurities_mdf_itch_v1_0.high_price.translate(raw)
   local display = asx_asxsecurities_mdf_itch_v1_0.high_price.display(value, buffer, offset, packet, parent)
 
@@ -2038,6 +2197,9 @@ asx_asxsecurities_mdf_itch_v1_0.index_market = {}
 
 -- Size: Index Market
 asx_asxsecurities_mdf_itch_v1_0.index_market.size = 1
+
+-- Parse: Index Market
+asx_asxsecurities_mdf_itch_v1_0.index_market.parse = TvbRange.uint
 
 -- Display: Index Market
 asx_asxsecurities_mdf_itch_v1_0.index_market.labels = {
@@ -2053,7 +2215,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.index_market.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.index_market.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.index_market.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.index_market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.index_market, range, value, display)
@@ -2066,6 +2228,9 @@ asx_asxsecurities_mdf_itch_v1_0.instrument_state_level = {}
 
 -- Size: Instrument State Level
 asx_asxsecurities_mdf_itch_v1_0.instrument_state_level.size = 1
+
+-- Parse: Instrument State Level
+asx_asxsecurities_mdf_itch_v1_0.instrument_state_level.parse = TvbRange.uint
 
 -- Display: Instrument State Level
 asx_asxsecurities_mdf_itch_v1_0.instrument_state_level.labels = {
@@ -2083,7 +2248,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.instrument_state_level.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.instrument_state_level.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.instrument_state_level.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.instrument_state_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.instrument_state_level, range, value, display)
@@ -2143,6 +2308,9 @@ asx_asxsecurities_mdf_itch_v1_0.issue_date = {}
 -- Size: Issue Date
 asx_asxsecurities_mdf_itch_v1_0.issue_date.size = 4
 
+-- Parse: Issue Date
+asx_asxsecurities_mdf_itch_v1_0.issue_date.parse = TvbRange.uint
+
 -- Display: Issue Date
 asx_asxsecurities_mdf_itch_v1_0.issue_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -2155,7 +2323,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.issue_date.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.issue_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.issue_date.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.issue_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.issue_date, range, value, display)
@@ -2192,6 +2360,9 @@ asx_asxsecurities_mdf_itch_v1_0.items_url = {}
 -- Size: Items Url
 asx_asxsecurities_mdf_itch_v1_0.items_url.size = 1
 
+-- Parse: Items Url
+asx_asxsecurities_mdf_itch_v1_0.items_url.parse = TvbRange.uint
+
 -- Display: Items Url
 asx_asxsecurities_mdf_itch_v1_0.items_url.display = function(value)
   return "Items Url: "..value
@@ -2201,7 +2372,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.items_url.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.items_url.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.items_url.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.items_url.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.items_url, range, value, display)
@@ -2214,6 +2385,9 @@ asx_asxsecurities_mdf_itch_v1_0.last_auction_price = {}
 
 -- Size: Last Auction Price
 asx_asxsecurities_mdf_itch_v1_0.last_auction_price.size = 8
+
+-- Parse: Last Auction Price
+asx_asxsecurities_mdf_itch_v1_0.last_auction_price.parse = TvbRange.int64
 
 -- Display: Last Auction Price
 asx_asxsecurities_mdf_itch_v1_0.last_auction_price.display = function(value)
@@ -2229,7 +2403,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.last_auction_price.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.last_auction_price.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = asx_asxsecurities_mdf_itch_v1_0.last_auction_price.parse(range)
   local value = asx_asxsecurities_mdf_itch_v1_0.last_auction_price.translate(raw)
   local display = asx_asxsecurities_mdf_itch_v1_0.last_auction_price.display(value, buffer, offset, packet, parent)
 
@@ -2243,6 +2417,9 @@ asx_asxsecurities_mdf_itch_v1_0.last_price = {}
 
 -- Size: Last Price
 asx_asxsecurities_mdf_itch_v1_0.last_price.size = 8
+
+-- Parse: Last Price
+asx_asxsecurities_mdf_itch_v1_0.last_price.parse = TvbRange.int64
 
 -- Display: Last Price
 asx_asxsecurities_mdf_itch_v1_0.last_price.display = function(value)
@@ -2258,7 +2435,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.last_price.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.last_price.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = asx_asxsecurities_mdf_itch_v1_0.last_price.parse(range)
   local value = asx_asxsecurities_mdf_itch_v1_0.last_price.translate(raw)
   local display = asx_asxsecurities_mdf_itch_v1_0.last_price.display(value, buffer, offset, packet, parent)
 
@@ -2273,6 +2450,9 @@ asx_asxsecurities_mdf_itch_v1_0.last_quantity = {}
 -- Size: Last Quantity
 asx_asxsecurities_mdf_itch_v1_0.last_quantity.size = 8
 
+-- Parse: Last Quantity
+asx_asxsecurities_mdf_itch_v1_0.last_quantity.parse = TvbRange.uint64
+
 -- Display: Last Quantity
 asx_asxsecurities_mdf_itch_v1_0.last_quantity.display = function(value)
   return "Last Quantity: "..value
@@ -2282,7 +2462,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.last_quantity.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.last_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_mdf_itch_v1_0.last_quantity.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.last_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.last_quantity, range, value, display)
@@ -2296,6 +2476,9 @@ asx_asxsecurities_mdf_itch_v1_0.last_traded_date = {}
 -- Size: Last Traded Date
 asx_asxsecurities_mdf_itch_v1_0.last_traded_date.size = 4
 
+-- Parse: Last Traded Date
+asx_asxsecurities_mdf_itch_v1_0.last_traded_date.parse = TvbRange.uint
+
 -- Display: Last Traded Date
 asx_asxsecurities_mdf_itch_v1_0.last_traded_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -2308,7 +2491,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.last_traded_date.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.last_traded_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.last_traded_date.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.last_traded_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.last_traded_date, range, value, display)
@@ -2345,6 +2528,9 @@ asx_asxsecurities_mdf_itch_v1_0.leg_order_book_id = {}
 -- Size: Leg Order Book Id
 asx_asxsecurities_mdf_itch_v1_0.leg_order_book_id.size = 4
 
+-- Parse: Leg Order Book Id
+asx_asxsecurities_mdf_itch_v1_0.leg_order_book_id.parse = TvbRange.uint
+
 -- Display: Leg Order Book Id
 asx_asxsecurities_mdf_itch_v1_0.leg_order_book_id.display = function(value)
   return "Leg Order Book Id: "..value
@@ -2354,7 +2540,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.leg_order_book_id.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.leg_order_book_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.leg_order_book_id.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.leg_order_book_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.leg_order_book_id, range, value, display)
@@ -2368,6 +2554,9 @@ asx_asxsecurities_mdf_itch_v1_0.leg_ratio = {}
 -- Size: Leg Ratio
 asx_asxsecurities_mdf_itch_v1_0.leg_ratio.size = 4
 
+-- Parse: Leg Ratio
+asx_asxsecurities_mdf_itch_v1_0.leg_ratio.parse = TvbRange.uint
+
 -- Display: Leg Ratio
 asx_asxsecurities_mdf_itch_v1_0.leg_ratio.display = function(value)
   return "Leg Ratio: "..value
@@ -2377,7 +2566,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.leg_ratio.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.leg_ratio.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.leg_ratio.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.leg_ratio.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.leg_ratio, range, value, display)
@@ -2390,6 +2579,9 @@ asx_asxsecurities_mdf_itch_v1_0.leg_side = {}
 
 -- Size: Leg Side
 asx_asxsecurities_mdf_itch_v1_0.leg_side.size = 1
+
+-- Parse: Leg Side
+asx_asxsecurities_mdf_itch_v1_0.leg_side.parse = TvbRange.string
 
 -- Display: Leg Side
 asx_asxsecurities_mdf_itch_v1_0.leg_side.labels = {
@@ -2405,7 +2597,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.leg_side.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.leg_side.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = asx_asxsecurities_mdf_itch_v1_0.leg_side.parse(range, ENC_ISO_8859_1)
   local display = asx_asxsecurities_mdf_itch_v1_0.leg_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.leg_side, range, value, display)
@@ -2419,6 +2611,9 @@ asx_asxsecurities_mdf_itch_v1_0.level = {}
 -- Size: Level
 asx_asxsecurities_mdf_itch_v1_0.level.size = 1
 
+-- Parse: Level
+asx_asxsecurities_mdf_itch_v1_0.level.parse = TvbRange.uint
+
 -- Display: Level
 asx_asxsecurities_mdf_itch_v1_0.level.display = function(value)
   return "Level: "..value
@@ -2428,7 +2623,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.level.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.level.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.level.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.level, range, value, display)
@@ -2441,6 +2636,9 @@ asx_asxsecurities_mdf_itch_v1_0.level_update_action = {}
 
 -- Size: Level Update Action
 asx_asxsecurities_mdf_itch_v1_0.level_update_action.size = 1
+
+-- Parse: Level Update Action
+asx_asxsecurities_mdf_itch_v1_0.level_update_action.parse = TvbRange.string
 
 -- Display: Level Update Action
 asx_asxsecurities_mdf_itch_v1_0.level_update_action.labels = {
@@ -2457,7 +2655,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.level_update_action.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.level_update_action.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = asx_asxsecurities_mdf_itch_v1_0.level_update_action.parse(range, ENC_ISO_8859_1)
   local display = asx_asxsecurities_mdf_itch_v1_0.level_update_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.level_update_action, range, value, display)
@@ -2494,6 +2692,9 @@ asx_asxsecurities_mdf_itch_v1_0.low_price = {}
 -- Size: Low Price
 asx_asxsecurities_mdf_itch_v1_0.low_price.size = 8
 
+-- Parse: Low Price
+asx_asxsecurities_mdf_itch_v1_0.low_price.parse = TvbRange.int64
+
 -- Display: Low Price
 asx_asxsecurities_mdf_itch_v1_0.low_price.display = function(value)
   return "Low Price: "..value
@@ -2508,7 +2709,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.low_price.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.low_price.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = asx_asxsecurities_mdf_itch_v1_0.low_price.parse(range)
   local value = asx_asxsecurities_mdf_itch_v1_0.low_price.translate(raw)
   local display = asx_asxsecurities_mdf_itch_v1_0.low_price.display(value, buffer, offset, packet, parent)
 
@@ -2522,6 +2723,9 @@ asx_asxsecurities_mdf_itch_v1_0.lower_limit = {}
 
 -- Size: Lower Limit
 asx_asxsecurities_mdf_itch_v1_0.lower_limit.size = 8
+
+-- Parse: Lower Limit
+asx_asxsecurities_mdf_itch_v1_0.lower_limit.parse = TvbRange.int64
 
 -- Display: Lower Limit
 asx_asxsecurities_mdf_itch_v1_0.lower_limit.display = function(value)
@@ -2537,7 +2741,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.lower_limit.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.lower_limit.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = asx_asxsecurities_mdf_itch_v1_0.lower_limit.parse(range)
   local value = asx_asxsecurities_mdf_itch_v1_0.lower_limit.translate(raw)
   local display = asx_asxsecurities_mdf_itch_v1_0.lower_limit.display(value, buffer, offset, packet, parent)
 
@@ -2552,6 +2756,9 @@ asx_asxsecurities_mdf_itch_v1_0.market_id = {}
 -- Size: Market Id
 asx_asxsecurities_mdf_itch_v1_0.market_id.size = 4
 
+-- Parse: Market Id
+asx_asxsecurities_mdf_itch_v1_0.market_id.parse = TvbRange.uint
+
 -- Display: Market Id
 asx_asxsecurities_mdf_itch_v1_0.market_id.display = function(value)
   return "Market Id: "..value
@@ -2561,7 +2768,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.market_id.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.market_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.market_id.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.market_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.market_id, range, value, display)
@@ -2598,6 +2805,9 @@ asx_asxsecurities_mdf_itch_v1_0.market_type = {}
 -- Size: Market Type
 asx_asxsecurities_mdf_itch_v1_0.market_type.size = 1
 
+-- Parse: Market Type
+asx_asxsecurities_mdf_itch_v1_0.market_type.parse = TvbRange.uint
+
 -- Display: Market Type
 asx_asxsecurities_mdf_itch_v1_0.market_type.labels = {
   [1] = "Market Type: Stock (1)",
@@ -2618,7 +2828,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.market_type.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.market_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.market_type.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.market_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.market_type, range, value, display)
@@ -2632,6 +2842,9 @@ asx_asxsecurities_mdf_itch_v1_0.maturity_date = {}
 -- Size: Maturity Date
 asx_asxsecurities_mdf_itch_v1_0.maturity_date.size = 4
 
+-- Parse: Maturity Date
+asx_asxsecurities_mdf_itch_v1_0.maturity_date.parse = TvbRange.uint
+
 -- Display: Maturity Date
 asx_asxsecurities_mdf_itch_v1_0.maturity_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -2644,7 +2857,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.maturity_date.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.maturity_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.maturity_date.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.maturity_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.maturity_date, range, value, display)
@@ -2658,6 +2871,9 @@ asx_asxsecurities_mdf_itch_v1_0.max_order_quantity = {}
 -- Size: Max Order Quantity
 asx_asxsecurities_mdf_itch_v1_0.max_order_quantity.size = 8
 
+-- Parse: Max Order Quantity
+asx_asxsecurities_mdf_itch_v1_0.max_order_quantity.parse = TvbRange.uint64
+
 -- Display: Max Order Quantity
 asx_asxsecurities_mdf_itch_v1_0.max_order_quantity.display = function(value)
   return "Max Order Quantity: "..value
@@ -2667,7 +2883,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.max_order_quantity.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.max_order_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_mdf_itch_v1_0.max_order_quantity.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.max_order_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.max_order_quantity, range, value, display)
@@ -2681,6 +2897,9 @@ asx_asxsecurities_mdf_itch_v1_0.maximum_level = {}
 -- Size: Maximum Level
 asx_asxsecurities_mdf_itch_v1_0.maximum_level.size = 1
 
+-- Parse: Maximum Level
+asx_asxsecurities_mdf_itch_v1_0.maximum_level.parse = TvbRange.uint
+
 -- Display: Maximum Level
 asx_asxsecurities_mdf_itch_v1_0.maximum_level.display = function(value)
   return "Maximum Level: "..value
@@ -2690,7 +2909,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.maximum_level.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.maximum_level.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.maximum_level.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.maximum_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.maximum_level, range, value, display)
@@ -2704,6 +2923,9 @@ asx_asxsecurities_mdf_itch_v1_0.message_count = {}
 -- Size: Message Count
 asx_asxsecurities_mdf_itch_v1_0.message_count.size = 2
 
+-- Parse: Message Count
+asx_asxsecurities_mdf_itch_v1_0.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 asx_asxsecurities_mdf_itch_v1_0.message_count.display = function(value)
   return "Message Count: "..value
@@ -2713,7 +2935,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.message_count.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.message_count.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.message_count, range, value, display)
@@ -2726,6 +2948,9 @@ asx_asxsecurities_mdf_itch_v1_0.message_information_type = {}
 
 -- Size: Message Information Type
 asx_asxsecurities_mdf_itch_v1_0.message_information_type.size = 1
+
+-- Parse: Message Information Type
+asx_asxsecurities_mdf_itch_v1_0.message_information_type.parse = TvbRange.uint
 
 -- Display: Message Information Type
 asx_asxsecurities_mdf_itch_v1_0.message_information_type.labels = {
@@ -2743,7 +2968,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.message_information_type.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.message_information_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.message_information_type.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.message_information_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.message_information_type, range, value, display)
@@ -2780,6 +3005,9 @@ asx_asxsecurities_mdf_itch_v1_0.message_length = {}
 -- Size: Message Length
 asx_asxsecurities_mdf_itch_v1_0.message_length.size = 2
 
+-- Parse: Message Length
+asx_asxsecurities_mdf_itch_v1_0.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 asx_asxsecurities_mdf_itch_v1_0.message_length.display = function(value)
   return "Message Length: "..value
@@ -2789,7 +3017,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.message_length.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.message_length.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.message_length, range, value, display)
@@ -2802,6 +3030,9 @@ asx_asxsecurities_mdf_itch_v1_0.message_priority = {}
 
 -- Size: Message Priority
 asx_asxsecurities_mdf_itch_v1_0.message_priority.size = 1
+
+-- Parse: Message Priority
+asx_asxsecurities_mdf_itch_v1_0.message_priority.parse = TvbRange.uint
 
 -- Display: Message Priority
 asx_asxsecurities_mdf_itch_v1_0.message_priority.labels = {
@@ -2819,7 +3050,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.message_priority.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.message_priority.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.message_priority.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.message_priority.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.message_priority, range, value, display)
@@ -2856,6 +3087,9 @@ asx_asxsecurities_mdf_itch_v1_0.message_type = {}
 -- Size: Message Type
 asx_asxsecurities_mdf_itch_v1_0.message_type.size = 1
 
+-- Parse: Message Type
+asx_asxsecurities_mdf_itch_v1_0.message_type.parse = TvbRange.string
+
 -- Display: Message Type
 asx_asxsecurities_mdf_itch_v1_0.message_type.labels = {
   ["T"] = "Message Type: Seconds Message (T)",
@@ -2891,7 +3125,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.message_type.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = asx_asxsecurities_mdf_itch_v1_0.message_type.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.message_type, range, value, display)
@@ -2905,6 +3139,9 @@ asx_asxsecurities_mdf_itch_v1_0.min_order_quantity = {}
 -- Size: Min Order Quantity
 asx_asxsecurities_mdf_itch_v1_0.min_order_quantity.size = 8
 
+-- Parse: Min Order Quantity
+asx_asxsecurities_mdf_itch_v1_0.min_order_quantity.parse = TvbRange.uint64
+
 -- Display: Min Order Quantity
 asx_asxsecurities_mdf_itch_v1_0.min_order_quantity.display = function(value)
   return "Min Order Quantity: "..value
@@ -2914,7 +3151,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.min_order_quantity.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.min_order_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_mdf_itch_v1_0.min_order_quantity.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.min_order_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.min_order_quantity, range, value, display)
@@ -2928,6 +3165,9 @@ asx_asxsecurities_mdf_itch_v1_0.minimum_value_for_initial_trade_report = {}
 -- Size: Minimum Value For Initial Trade Report
 asx_asxsecurities_mdf_itch_v1_0.minimum_value_for_initial_trade_report.size = 8
 
+-- Parse: Minimum Value For Initial Trade Report
+asx_asxsecurities_mdf_itch_v1_0.minimum_value_for_initial_trade_report.parse = TvbRange.uint64
+
 -- Display: Minimum Value For Initial Trade Report
 asx_asxsecurities_mdf_itch_v1_0.minimum_value_for_initial_trade_report.display = function(value)
   return "Minimum Value For Initial Trade Report: "..value
@@ -2937,7 +3177,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.minimum_value_for_initial_trade_report.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.minimum_value_for_initial_trade_report.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_mdf_itch_v1_0.minimum_value_for_initial_trade_report.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.minimum_value_for_initial_trade_report.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.minimum_value_for_initial_trade_report, range, value, display)
@@ -2951,6 +3191,9 @@ asx_asxsecurities_mdf_itch_v1_0.multiplier = {}
 -- Size: Multiplier
 asx_asxsecurities_mdf_itch_v1_0.multiplier.size = 8
 
+-- Parse: Multiplier
+asx_asxsecurities_mdf_itch_v1_0.multiplier.parse = TvbRange.uint64
+
 -- Display: Multiplier
 asx_asxsecurities_mdf_itch_v1_0.multiplier.display = function(value)
   return "Multiplier: "..value
@@ -2960,7 +3203,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.multiplier.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.multiplier.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_mdf_itch_v1_0.multiplier.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.multiplier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.multiplier, range, value, display)
@@ -2997,6 +3240,9 @@ asx_asxsecurities_mdf_itch_v1_0.nominal_value = {}
 -- Size: Nominal Value
 asx_asxsecurities_mdf_itch_v1_0.nominal_value.size = 8
 
+-- Parse: Nominal Value
+asx_asxsecurities_mdf_itch_v1_0.nominal_value.parse = TvbRange.uint64
+
 -- Display: Nominal Value
 asx_asxsecurities_mdf_itch_v1_0.nominal_value.display = function(value)
   return "Nominal Value: "..value
@@ -3006,7 +3252,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.nominal_value.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.nominal_value.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_mdf_itch_v1_0.nominal_value.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.nominal_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.nominal_value, range, value, display)
@@ -3020,6 +3266,9 @@ asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in = {}
 -- Size: Number Of Decimals In
 asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in.size = 2
 
+-- Parse: Number Of Decimals In
+asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in.parse = TvbRange.uint
+
 -- Display: Number Of Decimals In
 asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in.display = function(value)
   return "Number Of Decimals In: "..value
@@ -3029,7 +3278,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.number_of_decimals_in, range, value, display)
@@ -3043,6 +3292,9 @@ asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in_nominal_value = {}
 -- Size: Number Of Decimals In Nominal Value
 asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in_nominal_value.size = 2
 
+-- Parse: Number Of Decimals In Nominal Value
+asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in_nominal_value.parse = TvbRange.uint
+
 -- Display: Number Of Decimals In Nominal Value
 asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in_nominal_value.display = function(value)
   return "Number Of Decimals In Nominal Value: "..value
@@ -3052,7 +3304,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in_nominal_value.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in_nominal_value.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in_nominal_value.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in_nominal_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.number_of_decimals_in_nominal_value, range, value, display)
@@ -3066,6 +3318,9 @@ asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in_price = {}
 -- Size: Number Of Decimals In Price
 asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in_price.size = 2
 
+-- Parse: Number Of Decimals In Price
+asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in_price.parse = TvbRange.uint
+
 -- Display: Number Of Decimals In Price
 asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in_price.display = function(value)
   return "Number Of Decimals In Price: "..value
@@ -3075,7 +3330,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in_price.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in_price.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.number_of_decimals_in_price, range, value, display)
@@ -3089,6 +3344,9 @@ asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in_strike_price = {}
 -- Size: Number Of Decimals In Strike Price
 asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in_strike_price.size = 2
 
+-- Parse: Number Of Decimals In Strike Price
+asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in_strike_price.parse = TvbRange.uint
+
 -- Display: Number Of Decimals In Strike Price
 asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in_strike_price.display = function(value)
   return "Number Of Decimals In Strike Price: "..value
@@ -3098,7 +3356,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in_strike_price.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in_strike_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in_strike_price.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.number_of_decimals_in_strike_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.number_of_decimals_in_strike_price, range, value, display)
@@ -3112,6 +3370,9 @@ asx_asxsecurities_mdf_itch_v1_0.number_of_deletes = {}
 -- Size: Number Of Deletes
 asx_asxsecurities_mdf_itch_v1_0.number_of_deletes.size = 1
 
+-- Parse: Number Of Deletes
+asx_asxsecurities_mdf_itch_v1_0.number_of_deletes.parse = TvbRange.uint
+
 -- Display: Number Of Deletes
 asx_asxsecurities_mdf_itch_v1_0.number_of_deletes.display = function(value)
   return "Number Of Deletes: "..value
@@ -3121,7 +3382,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.number_of_deletes.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.number_of_deletes.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.number_of_deletes.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.number_of_deletes.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.number_of_deletes, range, value, display)
@@ -3135,6 +3396,9 @@ asx_asxsecurities_mdf_itch_v1_0.number_of_legs = {}
 -- Size: Number Of Legs
 asx_asxsecurities_mdf_itch_v1_0.number_of_legs.size = 1
 
+-- Parse: Number Of Legs
+asx_asxsecurities_mdf_itch_v1_0.number_of_legs.parse = TvbRange.uint
+
 -- Display: Number Of Legs
 asx_asxsecurities_mdf_itch_v1_0.number_of_legs.display = function(value)
   return "Number Of Legs: "..value
@@ -3144,7 +3408,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.number_of_legs.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.number_of_legs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.number_of_legs.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.number_of_legs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.number_of_legs, range, value, display)
@@ -3158,6 +3422,9 @@ asx_asxsecurities_mdf_itch_v1_0.number_of_level_items = {}
 -- Size: Number Of Level Items
 asx_asxsecurities_mdf_itch_v1_0.number_of_level_items.size = 1
 
+-- Parse: Number Of Level Items
+asx_asxsecurities_mdf_itch_v1_0.number_of_level_items.parse = TvbRange.uint
+
 -- Display: Number Of Level Items
 asx_asxsecurities_mdf_itch_v1_0.number_of_level_items.display = function(value)
   return "Number Of Level Items: "..value
@@ -3167,7 +3434,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.number_of_level_items.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.number_of_level_items.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.number_of_level_items.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.number_of_level_items.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.number_of_level_items, range, value, display)
@@ -3181,6 +3448,9 @@ asx_asxsecurities_mdf_itch_v1_0.number_of_message_items = {}
 -- Size: Number Of Message Items
 asx_asxsecurities_mdf_itch_v1_0.number_of_message_items.size = 1
 
+-- Parse: Number Of Message Items
+asx_asxsecurities_mdf_itch_v1_0.number_of_message_items.parse = TvbRange.uint
+
 -- Display: Number Of Message Items
 asx_asxsecurities_mdf_itch_v1_0.number_of_message_items.display = function(value)
   return "Number Of Message Items: "..value
@@ -3190,7 +3460,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.number_of_message_items.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.number_of_message_items.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.number_of_message_items.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.number_of_message_items.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.number_of_message_items, range, value, display)
@@ -3204,6 +3474,9 @@ asx_asxsecurities_mdf_itch_v1_0.number_of_messages_items = {}
 -- Size: Number Of Messages Items
 asx_asxsecurities_mdf_itch_v1_0.number_of_messages_items.size = 1
 
+-- Parse: Number Of Messages Items
+asx_asxsecurities_mdf_itch_v1_0.number_of_messages_items.parse = TvbRange.uint
+
 -- Display: Number Of Messages Items
 asx_asxsecurities_mdf_itch_v1_0.number_of_messages_items.display = function(value)
   return "Number Of Messages Items: "..value
@@ -3213,7 +3486,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.number_of_messages_items.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.number_of_messages_items.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.number_of_messages_items.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.number_of_messages_items.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.number_of_messages_items, range, value, display)
@@ -3227,6 +3500,9 @@ asx_asxsecurities_mdf_itch_v1_0.number_of_orders = {}
 -- Size: Number Of Orders
 asx_asxsecurities_mdf_itch_v1_0.number_of_orders.size = 8
 
+-- Parse: Number Of Orders
+asx_asxsecurities_mdf_itch_v1_0.number_of_orders.parse = TvbRange.uint64
+
 -- Display: Number Of Orders
 asx_asxsecurities_mdf_itch_v1_0.number_of_orders.display = function(value)
   return "Number Of Orders: "..value
@@ -3236,7 +3512,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.number_of_orders.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.number_of_orders.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_mdf_itch_v1_0.number_of_orders.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.number_of_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.number_of_orders, range, value, display)
@@ -3250,6 +3526,9 @@ asx_asxsecurities_mdf_itch_v1_0.number_of_outstanding_equities = {}
 -- Size: Number Of Outstanding Equities
 asx_asxsecurities_mdf_itch_v1_0.number_of_outstanding_equities.size = 8
 
+-- Parse: Number Of Outstanding Equities
+asx_asxsecurities_mdf_itch_v1_0.number_of_outstanding_equities.parse = TvbRange.uint64
+
 -- Display: Number Of Outstanding Equities
 asx_asxsecurities_mdf_itch_v1_0.number_of_outstanding_equities.display = function(value)
   return "Number Of Outstanding Equities: "..value
@@ -3259,7 +3538,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.number_of_outstanding_equities.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.number_of_outstanding_equities.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_mdf_itch_v1_0.number_of_outstanding_equities.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.number_of_outstanding_equities.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.number_of_outstanding_equities, range, value, display)
@@ -3273,6 +3552,9 @@ asx_asxsecurities_mdf_itch_v1_0.number_of_settlement_days = {}
 -- Size: Number Of Settlement Days
 asx_asxsecurities_mdf_itch_v1_0.number_of_settlement_days.size = 4
 
+-- Parse: Number Of Settlement Days
+asx_asxsecurities_mdf_itch_v1_0.number_of_settlement_days.parse = TvbRange.uint
+
 -- Display: Number Of Settlement Days
 asx_asxsecurities_mdf_itch_v1_0.number_of_settlement_days.display = function(value)
   return "Number Of Settlement Days: "..value
@@ -3282,7 +3564,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.number_of_settlement_days.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.number_of_settlement_days.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.number_of_settlement_days.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.number_of_settlement_days.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.number_of_settlement_days, range, value, display)
@@ -3296,6 +3578,9 @@ asx_asxsecurities_mdf_itch_v1_0.number_of_tradable_equities = {}
 -- Size: Number Of Tradable Equities
 asx_asxsecurities_mdf_itch_v1_0.number_of_tradable_equities.size = 8
 
+-- Parse: Number Of Tradable Equities
+asx_asxsecurities_mdf_itch_v1_0.number_of_tradable_equities.parse = TvbRange.uint64
+
 -- Display: Number Of Tradable Equities
 asx_asxsecurities_mdf_itch_v1_0.number_of_tradable_equities.display = function(value)
   return "Number Of Tradable Equities: "..value
@@ -3305,7 +3590,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.number_of_tradable_equities.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.number_of_tradable_equities.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_mdf_itch_v1_0.number_of_tradable_equities.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.number_of_tradable_equities.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.number_of_tradable_equities, range, value, display)
@@ -3319,6 +3604,9 @@ asx_asxsecurities_mdf_itch_v1_0.number_of_trades = {}
 -- Size: Number Of Trades
 asx_asxsecurities_mdf_itch_v1_0.number_of_trades.size = 8
 
+-- Parse: Number Of Trades
+asx_asxsecurities_mdf_itch_v1_0.number_of_trades.parse = TvbRange.uint64
+
 -- Display: Number Of Trades
 asx_asxsecurities_mdf_itch_v1_0.number_of_trades.display = function(value)
   return "Number Of Trades: "..value
@@ -3328,7 +3616,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.number_of_trades.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.number_of_trades.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_mdf_itch_v1_0.number_of_trades.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.number_of_trades.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.number_of_trades, range, value, display)
@@ -3342,6 +3630,9 @@ asx_asxsecurities_mdf_itch_v1_0.open_interest = {}
 -- Size: Open Interest
 asx_asxsecurities_mdf_itch_v1_0.open_interest.size = 8
 
+-- Parse: Open Interest
+asx_asxsecurities_mdf_itch_v1_0.open_interest.parse = TvbRange.uint64
+
 -- Display: Open Interest
 asx_asxsecurities_mdf_itch_v1_0.open_interest.display = function(value)
   return "Open Interest: "..value
@@ -3351,7 +3642,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.open_interest.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.open_interest.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_mdf_itch_v1_0.open_interest.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.open_interest.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.open_interest, range, value, display)
@@ -3364,6 +3655,9 @@ asx_asxsecurities_mdf_itch_v1_0.open_price = {}
 
 -- Size: Open Price
 asx_asxsecurities_mdf_itch_v1_0.open_price.size = 8
+
+-- Parse: Open Price
+asx_asxsecurities_mdf_itch_v1_0.open_price.parse = TvbRange.int64
 
 -- Display: Open Price
 asx_asxsecurities_mdf_itch_v1_0.open_price.display = function(value)
@@ -3379,7 +3673,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.open_price.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.open_price.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = asx_asxsecurities_mdf_itch_v1_0.open_price.parse(range)
   local value = asx_asxsecurities_mdf_itch_v1_0.open_price.translate(raw)
   local display = asx_asxsecurities_mdf_itch_v1_0.open_price.display(value, buffer, offset, packet, parent)
 
@@ -3393,6 +3687,9 @@ asx_asxsecurities_mdf_itch_v1_0.option_style = {}
 
 -- Size: Option Style
 asx_asxsecurities_mdf_itch_v1_0.option_style.size = 1
+
+-- Parse: Option Style
+asx_asxsecurities_mdf_itch_v1_0.option_style.parse = TvbRange.uint
 
 -- Display: Option Style
 asx_asxsecurities_mdf_itch_v1_0.option_style.labels = {
@@ -3410,7 +3707,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.option_style.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.option_style.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.option_style.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.option_style.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.option_style, range, value, display)
@@ -3423,6 +3720,9 @@ asx_asxsecurities_mdf_itch_v1_0.option_type = {}
 
 -- Size: Option Type
 asx_asxsecurities_mdf_itch_v1_0.option_type.size = 1
+
+-- Parse: Option Type
+asx_asxsecurities_mdf_itch_v1_0.option_type.parse = TvbRange.uint
 
 -- Display: Option Type
 asx_asxsecurities_mdf_itch_v1_0.option_type.labels = {
@@ -3439,7 +3739,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.option_type.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.option_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.option_type.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.option_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.option_type, range, value, display)
@@ -3453,6 +3753,9 @@ asx_asxsecurities_mdf_itch_v1_0.order_book_id = {}
 -- Size: Order Book Id
 asx_asxsecurities_mdf_itch_v1_0.order_book_id.size = 4
 
+-- Parse: Order Book Id
+asx_asxsecurities_mdf_itch_v1_0.order_book_id.parse = TvbRange.uint
+
 -- Display: Order Book Id
 asx_asxsecurities_mdf_itch_v1_0.order_book_id.display = function(value)
   return "Order Book Id: "..value
@@ -3462,7 +3765,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.order_book_id.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.order_book_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.order_book_id.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.order_book_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.order_book_id, range, value, display)
@@ -3476,6 +3779,9 @@ asx_asxsecurities_mdf_itch_v1_0.order_id_buy = {}
 -- Size: Order Id Buy
 asx_asxsecurities_mdf_itch_v1_0.order_id_buy.size = 8
 
+-- Parse: Order Id Buy
+asx_asxsecurities_mdf_itch_v1_0.order_id_buy.parse = TvbRange.uint64
+
 -- Display: Order Id Buy
 asx_asxsecurities_mdf_itch_v1_0.order_id_buy.display = function(value)
   return "Order Id Buy: "..value
@@ -3485,7 +3791,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.order_id_buy.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.order_id_buy.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_mdf_itch_v1_0.order_id_buy.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.order_id_buy.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.order_id_buy, range, value, display)
@@ -3499,6 +3805,9 @@ asx_asxsecurities_mdf_itch_v1_0.order_id_sell = {}
 -- Size: Order Id Sell
 asx_asxsecurities_mdf_itch_v1_0.order_id_sell.size = 8
 
+-- Parse: Order Id Sell
+asx_asxsecurities_mdf_itch_v1_0.order_id_sell.parse = TvbRange.uint64
+
 -- Display: Order Id Sell
 asx_asxsecurities_mdf_itch_v1_0.order_id_sell.display = function(value)
   return "Order Id Sell: "..value
@@ -3508,7 +3817,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.order_id_sell.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.order_id_sell.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_mdf_itch_v1_0.order_id_sell.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.order_id_sell.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.order_id_sell, range, value, display)
@@ -3568,6 +3877,9 @@ asx_asxsecurities_mdf_itch_v1_0.partition_id = {}
 -- Size: Partition Id
 asx_asxsecurities_mdf_itch_v1_0.partition_id.size = 1
 
+-- Parse: Partition Id
+asx_asxsecurities_mdf_itch_v1_0.partition_id.parse = TvbRange.uint
+
 -- Display: Partition Id
 asx_asxsecurities_mdf_itch_v1_0.partition_id.display = function(value)
   return "Partition Id: "..value
@@ -3577,7 +3889,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.partition_id.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.partition_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.partition_id.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.partition_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.partition_id, range, value, display)
@@ -3591,6 +3903,9 @@ asx_asxsecurities_mdf_itch_v1_0.point_of_movement = {}
 -- Size: Point Of Movement
 asx_asxsecurities_mdf_itch_v1_0.point_of_movement.size = 4
 
+-- Parse: Point Of Movement
+asx_asxsecurities_mdf_itch_v1_0.point_of_movement.parse = TvbRange.uint
+
 -- Display: Point Of Movement
 asx_asxsecurities_mdf_itch_v1_0.point_of_movement.display = function(value)
   return "Point Of Movement: "..value
@@ -3600,7 +3915,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.point_of_movement.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.point_of_movement.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.point_of_movement.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.point_of_movement.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.point_of_movement, range, value, display)
@@ -3613,6 +3928,9 @@ asx_asxsecurities_mdf_itch_v1_0.price = {}
 
 -- Size: Price
 asx_asxsecurities_mdf_itch_v1_0.price.size = 8
+
+-- Parse: Price
+asx_asxsecurities_mdf_itch_v1_0.price.parse = TvbRange.int64
 
 -- Display: Price
 asx_asxsecurities_mdf_itch_v1_0.price.display = function(value)
@@ -3628,7 +3946,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.price.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.price.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = asx_asxsecurities_mdf_itch_v1_0.price.parse(range)
   local value = asx_asxsecurities_mdf_itch_v1_0.price.translate(raw)
   local display = asx_asxsecurities_mdf_itch_v1_0.price.display(value, buffer, offset, packet, parent)
 
@@ -3643,6 +3961,9 @@ asx_asxsecurities_mdf_itch_v1_0.price_date = {}
 -- Size: Price Date
 asx_asxsecurities_mdf_itch_v1_0.price_date.size = 4
 
+-- Parse: Price Date
+asx_asxsecurities_mdf_itch_v1_0.price_date.parse = TvbRange.uint
+
 -- Display: Price Date
 asx_asxsecurities_mdf_itch_v1_0.price_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -3655,7 +3976,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.price_date.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.price_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.price_date.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.price_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.price_date, range, value, display)
@@ -3668,6 +3989,9 @@ asx_asxsecurities_mdf_itch_v1_0.price_from = {}
 
 -- Size: Price From
 asx_asxsecurities_mdf_itch_v1_0.price_from.size = 8
+
+-- Parse: Price From
+asx_asxsecurities_mdf_itch_v1_0.price_from.parse = TvbRange.int64
 
 -- Display: Price From
 asx_asxsecurities_mdf_itch_v1_0.price_from.display = function(value)
@@ -3683,7 +4007,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.price_from.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.price_from.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = asx_asxsecurities_mdf_itch_v1_0.price_from.parse(range)
   local value = asx_asxsecurities_mdf_itch_v1_0.price_from.translate(raw)
   local display = asx_asxsecurities_mdf_itch_v1_0.price_from.display(value, buffer, offset, packet, parent)
 
@@ -3697,6 +4021,9 @@ asx_asxsecurities_mdf_itch_v1_0.price_to = {}
 
 -- Size: Price To
 asx_asxsecurities_mdf_itch_v1_0.price_to.size = 8
+
+-- Parse: Price To
+asx_asxsecurities_mdf_itch_v1_0.price_to.parse = TvbRange.int64
 
 -- Display: Price To
 asx_asxsecurities_mdf_itch_v1_0.price_to.display = function(value)
@@ -3712,7 +4039,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.price_to.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.price_to.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = asx_asxsecurities_mdf_itch_v1_0.price_to.parse(range)
   local value = asx_asxsecurities_mdf_itch_v1_0.price_to.translate(raw)
   local display = asx_asxsecurities_mdf_itch_v1_0.price_to.display(value, buffer, offset, packet, parent)
 
@@ -3726,6 +4053,9 @@ asx_asxsecurities_mdf_itch_v1_0.price_type = {}
 
 -- Size: Price Type
 asx_asxsecurities_mdf_itch_v1_0.price_type.size = 1
+
+-- Parse: Price Type
+asx_asxsecurities_mdf_itch_v1_0.price_type.parse = TvbRange.uint
 
 -- Display: Price Type
 asx_asxsecurities_mdf_itch_v1_0.price_type.labels = {
@@ -3743,7 +4073,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.price_type.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.price_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.price_type.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.price_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.price_type, range, value, display)
@@ -3756,6 +4086,9 @@ asx_asxsecurities_mdf_itch_v1_0.price_unit = {}
 
 -- Size: Price Unit
 asx_asxsecurities_mdf_itch_v1_0.price_unit.size = 1
+
+-- Parse: Price Unit
+asx_asxsecurities_mdf_itch_v1_0.price_unit.parse = TvbRange.uint
 
 -- Display: Price Unit
 asx_asxsecurities_mdf_itch_v1_0.price_unit.labels = {
@@ -3778,7 +4111,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.price_unit.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.price_unit.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.price_unit.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.price_unit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.price_unit, range, value, display)
@@ -3791,6 +4124,9 @@ asx_asxsecurities_mdf_itch_v1_0.primary = {}
 
 -- Size: Primary
 asx_asxsecurities_mdf_itch_v1_0.primary.size = 1
+
+-- Parse: Primary
+asx_asxsecurities_mdf_itch_v1_0.primary.parse = TvbRange.uint
 
 -- Display: Primary
 asx_asxsecurities_mdf_itch_v1_0.primary.labels = {
@@ -3806,7 +4142,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.primary.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.primary.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.primary.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.primary.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.primary, range, value, display)
@@ -3819,6 +4155,9 @@ asx_asxsecurities_mdf_itch_v1_0.printable = {}
 
 -- Size: Printable
 asx_asxsecurities_mdf_itch_v1_0.printable.size = 1
+
+-- Parse: Printable
+asx_asxsecurities_mdf_itch_v1_0.printable.parse = TvbRange.uint
 
 -- Display: Printable
 asx_asxsecurities_mdf_itch_v1_0.printable.labels = {
@@ -3834,7 +4173,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.printable.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.printable.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.printable.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.printable.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.printable, range, value, display)
@@ -3848,6 +4187,9 @@ asx_asxsecurities_mdf_itch_v1_0.proceed_date = {}
 -- Size: Proceed Date
 asx_asxsecurities_mdf_itch_v1_0.proceed_date.size = 4
 
+-- Parse: Proceed Date
+asx_asxsecurities_mdf_itch_v1_0.proceed_date.parse = TvbRange.uint
+
 -- Display: Proceed Date
 asx_asxsecurities_mdf_itch_v1_0.proceed_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -3860,7 +4202,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.proceed_date.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.proceed_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.proceed_date.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.proceed_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.proceed_date, range, value, display)
@@ -3874,6 +4216,9 @@ asx_asxsecurities_mdf_itch_v1_0.quantity = {}
 -- Size: Quantity
 asx_asxsecurities_mdf_itch_v1_0.quantity.size = 8
 
+-- Parse: Quantity
+asx_asxsecurities_mdf_itch_v1_0.quantity.parse = TvbRange.uint64
+
 -- Display: Quantity
 asx_asxsecurities_mdf_itch_v1_0.quantity.display = function(value)
   return "Quantity: "..value
@@ -3883,7 +4228,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.quantity.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_mdf_itch_v1_0.quantity.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.quantity, range, value, display)
@@ -3897,6 +4242,9 @@ asx_asxsecurities_mdf_itch_v1_0.rate_determination_days = {}
 -- Size: Rate Determination Days
 asx_asxsecurities_mdf_itch_v1_0.rate_determination_days.size = 4
 
+-- Parse: Rate Determination Days
+asx_asxsecurities_mdf_itch_v1_0.rate_determination_days.parse = TvbRange.uint
+
 -- Display: Rate Determination Days
 asx_asxsecurities_mdf_itch_v1_0.rate_determination_days.display = function(value)
   return "Rate Determination Days: "..value
@@ -3906,7 +4254,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.rate_determination_days.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.rate_determination_days.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.rate_determination_days.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.rate_determination_days.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.rate_determination_days, range, value, display)
@@ -3920,6 +4268,9 @@ asx_asxsecurities_mdf_itch_v1_0.record_date = {}
 -- Size: Record Date
 asx_asxsecurities_mdf_itch_v1_0.record_date.size = 4
 
+-- Parse: Record Date
+asx_asxsecurities_mdf_itch_v1_0.record_date.parse = TvbRange.uint
+
 -- Display: Record Date
 asx_asxsecurities_mdf_itch_v1_0.record_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -3932,7 +4283,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.record_date.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.record_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.record_date.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.record_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.record_date, range, value, display)
@@ -3945,6 +4296,9 @@ asx_asxsecurities_mdf_itch_v1_0.reference_price = {}
 
 -- Size: Reference Price
 asx_asxsecurities_mdf_itch_v1_0.reference_price.size = 8
+
+-- Parse: Reference Price
+asx_asxsecurities_mdf_itch_v1_0.reference_price.parse = TvbRange.int64
 
 -- Display: Reference Price
 asx_asxsecurities_mdf_itch_v1_0.reference_price.display = function(value)
@@ -3960,7 +4314,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.reference_price.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.reference_price.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = asx_asxsecurities_mdf_itch_v1_0.reference_price.parse(range)
   local value = asx_asxsecurities_mdf_itch_v1_0.reference_price.translate(raw)
   local display = asx_asxsecurities_mdf_itch_v1_0.reference_price.display(value, buffer, offset, packet, parent)
 
@@ -3975,6 +4329,9 @@ asx_asxsecurities_mdf_itch_v1_0.reported_trades_turnover_quantity = {}
 -- Size: Reported Trades Turnover Quantity
 asx_asxsecurities_mdf_itch_v1_0.reported_trades_turnover_quantity.size = 8
 
+-- Parse: Reported Trades Turnover Quantity
+asx_asxsecurities_mdf_itch_v1_0.reported_trades_turnover_quantity.parse = TvbRange.uint64
+
 -- Display: Reported Trades Turnover Quantity
 asx_asxsecurities_mdf_itch_v1_0.reported_trades_turnover_quantity.display = function(value)
   return "Reported Trades Turnover Quantity: "..value
@@ -3984,7 +4341,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.reported_trades_turnover_quantity.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.reported_trades_turnover_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_mdf_itch_v1_0.reported_trades_turnover_quantity.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.reported_trades_turnover_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.reported_trades_turnover_quantity, range, value, display)
@@ -3998,6 +4355,9 @@ asx_asxsecurities_mdf_itch_v1_0.round_lot_size = {}
 -- Size: Round Lot Size
 asx_asxsecurities_mdf_itch_v1_0.round_lot_size.size = 4
 
+-- Parse: Round Lot Size
+asx_asxsecurities_mdf_itch_v1_0.round_lot_size.parse = TvbRange.uint
+
 -- Display: Round Lot Size
 asx_asxsecurities_mdf_itch_v1_0.round_lot_size.display = function(value)
   return "Round Lot Size: "..value
@@ -4007,7 +4367,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.round_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.round_lot_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.round_lot_size.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.round_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.round_lot_size, range, value, display)
@@ -4020,6 +4380,9 @@ asx_asxsecurities_mdf_itch_v1_0.second = {}
 
 -- Size: Second
 asx_asxsecurities_mdf_itch_v1_0.second.size = 4
+
+-- Parse: Second
+asx_asxsecurities_mdf_itch_v1_0.second.parse = TvbRange.uint
 
 -- Store: Second
 asx_asxsecurities_mdf_itch_v1_0.second.current = nil
@@ -4037,7 +4400,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.second.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.second.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.second.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_asx_asxsecurities_mdf_itch_v1_0.fields.second
@@ -4079,6 +4442,9 @@ asx_asxsecurities_mdf_itch_v1_0.sequence_number = {}
 -- Size: Sequence Number
 asx_asxsecurities_mdf_itch_v1_0.sequence_number.size = 8
 
+-- Parse: Sequence Number
+asx_asxsecurities_mdf_itch_v1_0.sequence_number.parse = TvbRange.uint64
+
 -- Display: Sequence Number
 asx_asxsecurities_mdf_itch_v1_0.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -4088,7 +4454,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_mdf_itch_v1_0.sequence_number.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.sequence_number, range, value, display)
@@ -4141,6 +4507,9 @@ asx_asxsecurities_mdf_itch_v1_0.set_end_consideration = {}
 -- Size: Set End Consideration
 asx_asxsecurities_mdf_itch_v1_0.set_end_consideration.size = 1
 
+-- Parse: Set End Consideration
+asx_asxsecurities_mdf_itch_v1_0.set_end_consideration.parse = TvbRange.uint
+
 -- Display: Set End Consideration
 asx_asxsecurities_mdf_itch_v1_0.set_end_consideration.labels = {
   [1] = "Set End Consideration: Yes (1)",
@@ -4155,7 +4524,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.set_end_consideration.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.set_end_consideration.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.set_end_consideration.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.set_end_consideration.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.set_end_consideration, range, value, display)
@@ -4168,6 +4537,9 @@ asx_asxsecurities_mdf_itch_v1_0.set_start_consideration = {}
 
 -- Size: Set Start Consideration
 asx_asxsecurities_mdf_itch_v1_0.set_start_consideration.size = 1
+
+-- Parse: Set Start Consideration
+asx_asxsecurities_mdf_itch_v1_0.set_start_consideration.parse = TvbRange.uint
 
 -- Display: Set Start Consideration
 asx_asxsecurities_mdf_itch_v1_0.set_start_consideration.labels = {
@@ -4183,7 +4555,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.set_start_consideration.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.set_start_consideration.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.set_start_consideration.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.set_start_consideration.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.set_start_consideration, range, value, display)
@@ -4197,6 +4569,9 @@ asx_asxsecurities_mdf_itch_v1_0.settlement_date = {}
 -- Size: Settlement Date
 asx_asxsecurities_mdf_itch_v1_0.settlement_date.size = 4
 
+-- Parse: Settlement Date
+asx_asxsecurities_mdf_itch_v1_0.settlement_date.parse = TvbRange.uint
+
 -- Display: Settlement Date
 asx_asxsecurities_mdf_itch_v1_0.settlement_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -4209,7 +4584,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.settlement_date.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.settlement_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.settlement_date.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.settlement_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.settlement_date, range, value, display)
@@ -4222,6 +4597,9 @@ asx_asxsecurities_mdf_itch_v1_0.side = {}
 
 -- Size: Side
 asx_asxsecurities_mdf_itch_v1_0.side.size = 1
+
+-- Parse: Side
+asx_asxsecurities_mdf_itch_v1_0.side.parse = TvbRange.string
 
 -- Display: Side
 asx_asxsecurities_mdf_itch_v1_0.side.labels = {
@@ -4237,7 +4615,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.side.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.side.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = asx_asxsecurities_mdf_itch_v1_0.side.parse(range, ENC_ISO_8859_1)
   local display = asx_asxsecurities_mdf_itch_v1_0.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.side, range, value, display)
@@ -4274,6 +4652,9 @@ asx_asxsecurities_mdf_itch_v1_0.start_date = {}
 -- Size: Start Date
 asx_asxsecurities_mdf_itch_v1_0.start_date.size = 4
 
+-- Parse: Start Date
+asx_asxsecurities_mdf_itch_v1_0.start_date.parse = TvbRange.uint
+
 -- Display: Start Date
 asx_asxsecurities_mdf_itch_v1_0.start_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -4286,7 +4667,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.start_date.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.start_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.start_date.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.start_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.start_date, range, value, display)
@@ -4299,6 +4680,9 @@ asx_asxsecurities_mdf_itch_v1_0.start_time = {}
 
 -- Size: Start Time
 asx_asxsecurities_mdf_itch_v1_0.start_time.size = 4
+
+-- Parse: Start Time
+asx_asxsecurities_mdf_itch_v1_0.start_time.parse = TvbRange.uint
 
 -- Display: Start Time
 asx_asxsecurities_mdf_itch_v1_0.start_time.display = function(value)
@@ -4313,7 +4697,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.start_time.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.start_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.start_time.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.start_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.start_time, range, value, display)
@@ -4350,6 +4734,9 @@ asx_asxsecurities_mdf_itch_v1_0.status = {}
 -- Size: Status
 asx_asxsecurities_mdf_itch_v1_0.status.size = 1
 
+-- Parse: Status
+asx_asxsecurities_mdf_itch_v1_0.status.parse = TvbRange.string
+
 -- Display: Status
 asx_asxsecurities_mdf_itch_v1_0.status.labels = {
   ["A"] = "Status: Active (A)",
@@ -4365,7 +4752,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.status.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.status.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = asx_asxsecurities_mdf_itch_v1_0.status.parse(range, ENC_ISO_8859_1)
   local display = asx_asxsecurities_mdf_itch_v1_0.status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.status, range, value, display)
@@ -4378,6 +4765,9 @@ asx_asxsecurities_mdf_itch_v1_0.strike_price = {}
 
 -- Size: Strike Price
 asx_asxsecurities_mdf_itch_v1_0.strike_price.size = 8
+
+-- Parse: Strike Price
+asx_asxsecurities_mdf_itch_v1_0.strike_price.parse = TvbRange.int64
 
 -- Display: Strike Price
 asx_asxsecurities_mdf_itch_v1_0.strike_price.display = function(value)
@@ -4393,7 +4783,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = asx_asxsecurities_mdf_itch_v1_0.strike_price.parse(range)
   local value = asx_asxsecurities_mdf_itch_v1_0.strike_price.translate(raw)
   local display = asx_asxsecurities_mdf_itch_v1_0.strike_price.display(value, buffer, offset, packet, parent)
 
@@ -4431,6 +4821,9 @@ asx_asxsecurities_mdf_itch_v1_0.test_order_book = {}
 -- Size: Test Order Book
 asx_asxsecurities_mdf_itch_v1_0.test_order_book.size = 1
 
+-- Parse: Test Order Book
+asx_asxsecurities_mdf_itch_v1_0.test_order_book.parse = TvbRange.uint
+
 -- Display: Test Order Book
 asx_asxsecurities_mdf_itch_v1_0.test_order_book.labels = {
   [1] = "Test Order Book: Yes (1)",
@@ -4445,7 +4838,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.test_order_book.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.test_order_book.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.test_order_book.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.test_order_book.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.test_order_book, range, value, display)
@@ -4459,6 +4852,9 @@ asx_asxsecurities_mdf_itch_v1_0.tick_size = {}
 -- Size: Tick Size
 asx_asxsecurities_mdf_itch_v1_0.tick_size.size = 8
 
+-- Parse: Tick Size
+asx_asxsecurities_mdf_itch_v1_0.tick_size.parse = TvbRange.uint64
+
 -- Display: Tick Size
 asx_asxsecurities_mdf_itch_v1_0.tick_size.display = function(value)
   return "Tick Size: "..value
@@ -4468,7 +4864,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.tick_size.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.tick_size.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_mdf_itch_v1_0.tick_size.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.tick_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.tick_size, range, value, display)
@@ -4482,11 +4878,14 @@ asx_asxsecurities_mdf_itch_v1_0.timestamp = {}
 -- Size: Timestamp
 asx_asxsecurities_mdf_itch_v1_0.timestamp.size = 8
 
+-- Parse: Timestamp
+asx_asxsecurities_mdf_itch_v1_0.timestamp.parse = TvbRange.uint64
+
 -- Dissect: Timestamp
 asx_asxsecurities_mdf_itch_v1_0.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.timestamp.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_mdf_itch_v1_0.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_asx_asxsecurities_mdf_itch_v1_0.fields.timestamp
@@ -4505,6 +4904,9 @@ asx_asxsecurities_mdf_itch_v1_0.timestamp_nanoseconds = {}
 -- Size: Timestamp Nanoseconds
 asx_asxsecurities_mdf_itch_v1_0.timestamp_nanoseconds.size = 4
 
+-- Parse: Timestamp Nanoseconds
+asx_asxsecurities_mdf_itch_v1_0.timestamp_nanoseconds.parse = TvbRange.uint
+
 -- Display: Timestamp Nanoseconds
 asx_asxsecurities_mdf_itch_v1_0.timestamp_nanoseconds.display = function(value)
   return "Timestamp Nanoseconds: "..value
@@ -4514,7 +4916,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.timestamp_nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.timestamp_nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.timestamp_nanoseconds.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.timestamp_nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.timestamp_nanoseconds, range, value, display)
@@ -4527,6 +4929,9 @@ asx_asxsecurities_mdf_itch_v1_0.tradable = {}
 
 -- Size: Tradable
 asx_asxsecurities_mdf_itch_v1_0.tradable.size = 1
+
+-- Parse: Tradable
+asx_asxsecurities_mdf_itch_v1_0.tradable.parse = TvbRange.uint
 
 -- Display: Tradable
 asx_asxsecurities_mdf_itch_v1_0.tradable.labels = {
@@ -4542,7 +4947,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.tradable.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.tradable.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.tradable.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.tradable.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.tradable, range, value, display)
@@ -4555,6 +4960,9 @@ asx_asxsecurities_mdf_itch_v1_0.trade_condition = {}
 
 -- Size: Trade Condition
 asx_asxsecurities_mdf_itch_v1_0.trade_condition.size = 1
+
+-- Parse: Trade Condition
+asx_asxsecurities_mdf_itch_v1_0.trade_condition.parse = TvbRange.uint
 
 -- Display: Trade Condition
 asx_asxsecurities_mdf_itch_v1_0.trade_condition.labels = {
@@ -4572,7 +4980,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.trade_condition.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.trade_condition.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.trade_condition.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.trade_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.trade_condition, range, value, display)
@@ -4586,6 +4994,9 @@ asx_asxsecurities_mdf_itch_v1_0.trade_report_type = {}
 -- Size: Trade Report Type
 asx_asxsecurities_mdf_itch_v1_0.trade_report_type.size = 2
 
+-- Parse: Trade Report Type
+asx_asxsecurities_mdf_itch_v1_0.trade_report_type.parse = TvbRange.uint
+
 -- Display: Trade Report Type
 asx_asxsecurities_mdf_itch_v1_0.trade_report_type.display = function(value)
   return "Trade Report Type: "..value
@@ -4595,7 +5006,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.trade_report_type.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.trade_report_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.trade_report_type.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.trade_report_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.trade_report_type, range, value, display)
@@ -4609,6 +5020,9 @@ asx_asxsecurities_mdf_itch_v1_0.trade_slip_number = {}
 -- Size: Trade Slip Number
 asx_asxsecurities_mdf_itch_v1_0.trade_slip_number.size = 4
 
+-- Parse: Trade Slip Number
+asx_asxsecurities_mdf_itch_v1_0.trade_slip_number.parse = TvbRange.uint
+
 -- Display: Trade Slip Number
 asx_asxsecurities_mdf_itch_v1_0.trade_slip_number.display = function(value)
   return "Trade Slip Number: "..value
@@ -4618,7 +5032,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.trade_slip_number.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.trade_slip_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.trade_slip_number.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.trade_slip_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.trade_slip_number, range, value, display)
@@ -4678,6 +5092,9 @@ asx_asxsecurities_mdf_itch_v1_0.transact_time = {}
 -- Size: Transact Time
 asx_asxsecurities_mdf_itch_v1_0.transact_time.size = 8
 
+-- Parse: Transact Time
+asx_asxsecurities_mdf_itch_v1_0.transact_time.parse = TvbRange.uint64
+
 -- Display: Transact Time
 asx_asxsecurities_mdf_itch_v1_0.transact_time.display = function(value)
   return "Transact Time: "..value
@@ -4687,7 +5104,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.transact_time.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.transact_time.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_mdf_itch_v1_0.transact_time.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.transact_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.transact_time, range, value, display)
@@ -4700,6 +5117,9 @@ asx_asxsecurities_mdf_itch_v1_0.trend_indicator = {}
 
 -- Size: Trend Indicator
 asx_asxsecurities_mdf_itch_v1_0.trend_indicator.size = 1
+
+-- Parse: Trend Indicator
+asx_asxsecurities_mdf_itch_v1_0.trend_indicator.parse = TvbRange.string
 
 -- Display: Trend Indicator
 asx_asxsecurities_mdf_itch_v1_0.trend_indicator.display = function(value)
@@ -4723,7 +5143,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.trend_indicator.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.trend_indicator.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = asx_asxsecurities_mdf_itch_v1_0.trend_indicator.parse(range, ENC_ISO_8859_1)
   local display = asx_asxsecurities_mdf_itch_v1_0.trend_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.trend_indicator, range, value, display)
@@ -4737,6 +5157,9 @@ asx_asxsecurities_mdf_itch_v1_0.turnover_quantity = {}
 -- Size: Turnover Quantity
 asx_asxsecurities_mdf_itch_v1_0.turnover_quantity.size = 8
 
+-- Parse: Turnover Quantity
+asx_asxsecurities_mdf_itch_v1_0.turnover_quantity.parse = TvbRange.uint64
+
 -- Display: Turnover Quantity
 asx_asxsecurities_mdf_itch_v1_0.turnover_quantity.display = function(value)
   return "Turnover Quantity: "..value
@@ -4746,7 +5169,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.turnover_quantity.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.turnover_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_mdf_itch_v1_0.turnover_quantity.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.turnover_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.turnover_quantity, range, value, display)
@@ -4760,6 +5183,9 @@ asx_asxsecurities_mdf_itch_v1_0.turnover_value = {}
 -- Size: Turnover Value
 asx_asxsecurities_mdf_itch_v1_0.turnover_value.size = 8
 
+-- Parse: Turnover Value
+asx_asxsecurities_mdf_itch_v1_0.turnover_value.parse = TvbRange.uint64
+
 -- Display: Turnover Value
 asx_asxsecurities_mdf_itch_v1_0.turnover_value.display = function(value)
   return "Turnover Value: "..value
@@ -4769,7 +5195,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.turnover_value.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.turnover_value.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = asx_asxsecurities_mdf_itch_v1_0.turnover_value.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.turnover_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.turnover_value, range, value, display)
@@ -4782,6 +5208,9 @@ asx_asxsecurities_mdf_itch_v1_0.type = {}
 
 -- Size: Type
 asx_asxsecurities_mdf_itch_v1_0.type.size = 1
+
+-- Parse: Type
+asx_asxsecurities_mdf_itch_v1_0.type.parse = TvbRange.uint
 
 -- Display: Type
 asx_asxsecurities_mdf_itch_v1_0.type.labels = {
@@ -4797,7 +5226,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.type.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.type.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.type, range, value, display)
@@ -4834,6 +5263,9 @@ asx_asxsecurities_mdf_itch_v1_0.upper_limit = {}
 -- Size: Upper Limit
 asx_asxsecurities_mdf_itch_v1_0.upper_limit.size = 8
 
+-- Parse: Upper Limit
+asx_asxsecurities_mdf_itch_v1_0.upper_limit.parse = TvbRange.int64
+
 -- Display: Upper Limit
 asx_asxsecurities_mdf_itch_v1_0.upper_limit.display = function(value)
   return "Upper Limit: "..value
@@ -4848,7 +5280,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.upper_limit.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.upper_limit.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = asx_asxsecurities_mdf_itch_v1_0.upper_limit.parse(range)
   local value = asx_asxsecurities_mdf_itch_v1_0.upper_limit.translate(raw)
   local display = asx_asxsecurities_mdf_itch_v1_0.upper_limit.display(value, buffer, offset, packet, parent)
 
@@ -4863,6 +5295,9 @@ asx_asxsecurities_mdf_itch_v1_0.upper_series_level_order_book_id = {}
 -- Size: Upper Series Level Order Book Id
 asx_asxsecurities_mdf_itch_v1_0.upper_series_level_order_book_id.size = 4
 
+-- Parse: Upper Series Level Order Book Id
+asx_asxsecurities_mdf_itch_v1_0.upper_series_level_order_book_id.parse = TvbRange.uint
+
 -- Display: Upper Series Level Order Book Id
 asx_asxsecurities_mdf_itch_v1_0.upper_series_level_order_book_id.display = function(value)
   return "Upper Series Level Order Book Id: "..value
@@ -4872,7 +5307,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.upper_series_level_order_book_id.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.upper_series_level_order_book_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.upper_series_level_order_book_id.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.upper_series_level_order_book_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.upper_series_level_order_book_id, range, value, display)
@@ -4886,6 +5321,9 @@ asx_asxsecurities_mdf_itch_v1_0.yield_convention = {}
 -- Size: Yield Convention
 asx_asxsecurities_mdf_itch_v1_0.yield_convention.size = 4
 
+-- Parse: Yield Convention
+asx_asxsecurities_mdf_itch_v1_0.yield_convention.parse = TvbRange.uint
+
 -- Display: Yield Convention
 asx_asxsecurities_mdf_itch_v1_0.yield_convention.display = function(value)
   return "Yield Convention: "..value
@@ -4895,7 +5333,7 @@ end
 asx_asxsecurities_mdf_itch_v1_0.yield_convention.dissect = function(buffer, offset, packet, parent)
   local length = asx_asxsecurities_mdf_itch_v1_0.yield_convention.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asx_asxsecurities_mdf_itch_v1_0.yield_convention.parse(range)
   local display = asx_asxsecurities_mdf_itch_v1_0.yield_convention.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asx_asxsecurities_mdf_itch_v1_0.fields.yield_convention, range, value, display)

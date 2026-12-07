@@ -37,9 +37,9 @@ omi_miax_onyxfutures_headeronly_mach_v1_0.fields.start_of_session = ProtoField.n
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_miax_onyxfutures_headeronly_mach_v1_0.experts.undecoded = ProtoExpert.new("omi.miax.onyxfutures.headeronly.mach.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_miax_onyxfutures_headeronly_mach_v1_0.experts.trailing_bytes = ProtoExpert.new("omi.miax.onyxfutures.headeronly.mach.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_miax_onyxfutures_headeronly_mach_v1_0.experts.packet_length_too_small = ProtoExpert.new("omi.miax.onyxfutures.headeronly.mach.v1.0.packetlengthtoosmall", "Packet Length too small to reach the end of its Mach Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_onyxfutures_headeronly_mach_v1_0.experts.undecoded = ProtoExpert.new("miax.onyxfutures.headeronly.mach.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_onyxfutures_headeronly_mach_v1_0.experts.trailing_bytes = ProtoExpert.new("miax.onyxfutures.headeronly.mach.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_miax_onyxfutures_headeronly_mach_v1_0.experts.packet_length_too_small = ProtoExpert.new("miax.onyxfutures.headeronly.mach.v1.0.packetlengthtoosmall", "Packet Length too small to reach the end of its Mach Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -110,6 +110,9 @@ miax_onyxfutures_headeronly_mach_v1_0.message_type = {}
 -- Size: Message Type
 miax_onyxfutures_headeronly_mach_v1_0.message_type.size = 1
 
+-- Parse: Message Type
+miax_onyxfutures_headeronly_mach_v1_0.message_type.parse = TvbRange.uint
+
 -- Display: Message Type
 miax_onyxfutures_headeronly_mach_v1_0.message_type.display = function(value)
   return "Message Type: "..value
@@ -119,7 +122,7 @@ end
 miax_onyxfutures_headeronly_mach_v1_0.message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_headeronly_mach_v1_0.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_onyxfutures_headeronly_mach_v1_0.message_type.parse(range)
   local display = miax_onyxfutures_headeronly_mach_v1_0.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_headeronly_mach_v1_0.fields.message_type, range, value, display)
@@ -133,6 +136,9 @@ miax_onyxfutures_headeronly_mach_v1_0.packet_length = {}
 -- Size: Packet Length
 miax_onyxfutures_headeronly_mach_v1_0.packet_length.size = 2
 
+-- Parse: Packet Length
+miax_onyxfutures_headeronly_mach_v1_0.packet_length.parse = TvbRange.le_uint
+
 -- Display: Packet Length
 miax_onyxfutures_headeronly_mach_v1_0.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -142,7 +148,7 @@ end
 miax_onyxfutures_headeronly_mach_v1_0.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_headeronly_mach_v1_0.packet_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_headeronly_mach_v1_0.packet_length.parse(range)
   local display = miax_onyxfutures_headeronly_mach_v1_0.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_headeronly_mach_v1_0.fields.packet_length, range, value, display)
@@ -155,6 +161,9 @@ miax_onyxfutures_headeronly_mach_v1_0.packet_type = {}
 
 -- Size: Packet Type
 miax_onyxfutures_headeronly_mach_v1_0.packet_type.size = 1
+
+-- Parse: Packet Type
+miax_onyxfutures_headeronly_mach_v1_0.packet_type.parse = TvbRange.uint
 
 -- Display: Packet Type
 miax_onyxfutures_headeronly_mach_v1_0.packet_type.labels = {
@@ -172,7 +181,7 @@ end
 miax_onyxfutures_headeronly_mach_v1_0.packet_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_headeronly_mach_v1_0.packet_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_onyxfutures_headeronly_mach_v1_0.packet_type.parse(range)
   local display = miax_onyxfutures_headeronly_mach_v1_0.packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_headeronly_mach_v1_0.fields.packet_type, range, value, display)
@@ -186,6 +195,9 @@ miax_onyxfutures_headeronly_mach_v1_0.sequence_number = {}
 -- Size: Sequence Number
 miax_onyxfutures_headeronly_mach_v1_0.sequence_number.size = 8
 
+-- Parse: Sequence Number
+miax_onyxfutures_headeronly_mach_v1_0.sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Sequence Number
 miax_onyxfutures_headeronly_mach_v1_0.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -195,7 +207,7 @@ end
 miax_onyxfutures_headeronly_mach_v1_0.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_headeronly_mach_v1_0.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_onyxfutures_headeronly_mach_v1_0.sequence_number.parse(range)
   local display = miax_onyxfutures_headeronly_mach_v1_0.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_headeronly_mach_v1_0.fields.sequence_number, range, value, display)
@@ -209,6 +221,9 @@ miax_onyxfutures_headeronly_mach_v1_0.session_number = {}
 -- Size: Session Number
 miax_onyxfutures_headeronly_mach_v1_0.session_number.size = 1
 
+-- Parse: Session Number
+miax_onyxfutures_headeronly_mach_v1_0.session_number.parse = TvbRange.uint
+
 -- Display: Session Number
 miax_onyxfutures_headeronly_mach_v1_0.session_number.display = function(value)
   return "Session Number: "..value
@@ -218,7 +233,7 @@ end
 miax_onyxfutures_headeronly_mach_v1_0.session_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_headeronly_mach_v1_0.session_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_onyxfutures_headeronly_mach_v1_0.session_number.parse(range)
   local display = miax_onyxfutures_headeronly_mach_v1_0.session_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_headeronly_mach_v1_0.fields.session_number, range, value, display)

@@ -116,6 +116,9 @@ athex_oasis_controlchannel_iocp_v5_1.channel = {}
 -- Size: Channel
 athex_oasis_controlchannel_iocp_v5_1.channel.size = 1
 
+-- Parse: Channel
+athex_oasis_controlchannel_iocp_v5_1.channel.parse = TvbRange.string
+
 -- Display: Channel
 athex_oasis_controlchannel_iocp_v5_1.channel.labels = {
   ["C"] = "Channel: Control (C)",
@@ -130,7 +133,7 @@ end
 athex_oasis_controlchannel_iocp_v5_1.channel.dissect = function(buffer, offset, packet, parent)
   local length = athex_oasis_controlchannel_iocp_v5_1.channel.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_oasis_controlchannel_iocp_v5_1.channel.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.channel.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.channel, range, value, display)
@@ -143,6 +146,9 @@ athex_oasis_controlchannel_iocp_v5_1.client_message_type = {}
 
 -- Size: Client Message Type
 athex_oasis_controlchannel_iocp_v5_1.client_message_type.size = 2
+
+-- Parse: Client Message Type
+athex_oasis_controlchannel_iocp_v5_1.client_message_type.parse = TvbRange.string
 
 -- Display: Client Message Type
 athex_oasis_controlchannel_iocp_v5_1.client_message_type.labels = {
@@ -161,7 +167,7 @@ end
 athex_oasis_controlchannel_iocp_v5_1.client_message_type.dissect = function(buffer, offset, packet, parent)
   local length = athex_oasis_controlchannel_iocp_v5_1.client_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_oasis_controlchannel_iocp_v5_1.client_message_type.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.client_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.client_message_type, range, value, display)
@@ -174,6 +180,9 @@ athex_oasis_controlchannel_iocp_v5_1.dtype = {}
 
 -- Size: Dtype
 athex_oasis_controlchannel_iocp_v5_1.dtype.size = 1
+
+-- Parse: Dtype
+athex_oasis_controlchannel_iocp_v5_1.dtype.parse = TvbRange.string
 
 -- Display: Dtype
 athex_oasis_controlchannel_iocp_v5_1.dtype.labels = {
@@ -189,7 +198,7 @@ end
 athex_oasis_controlchannel_iocp_v5_1.dtype.dissect = function(buffer, offset, packet, parent)
   local length = athex_oasis_controlchannel_iocp_v5_1.dtype.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_oasis_controlchannel_iocp_v5_1.dtype.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.dtype.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.dtype, range, value, display)
@@ -202,6 +211,9 @@ athex_oasis_controlchannel_iocp_v5_1.errorid = {}
 
 -- Size: Errorid
 athex_oasis_controlchannel_iocp_v5_1.errorid.size = 2
+
+-- Parse: Errorid
+athex_oasis_controlchannel_iocp_v5_1.errorid.parse = TvbRange.le_int
 
 -- Display: Errorid
 athex_oasis_controlchannel_iocp_v5_1.errorid.labels = {
@@ -220,7 +232,7 @@ end
 athex_oasis_controlchannel_iocp_v5_1.errorid.dissect = function(buffer, offset, packet, parent)
   local length = athex_oasis_controlchannel_iocp_v5_1.errorid.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = athex_oasis_controlchannel_iocp_v5_1.errorid.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.errorid.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.errorid, range, value, display)
@@ -233,6 +245,9 @@ athex_oasis_controlchannel_iocp_v5_1.errortype = {}
 
 -- Size: Errortype
 athex_oasis_controlchannel_iocp_v5_1.errortype.size = 1
+
+-- Parse: Errortype
+athex_oasis_controlchannel_iocp_v5_1.errortype.parse = TvbRange.string
 
 -- Display: Errortype
 athex_oasis_controlchannel_iocp_v5_1.errortype.labels = {
@@ -248,7 +263,7 @@ end
 athex_oasis_controlchannel_iocp_v5_1.errortype.dissect = function(buffer, offset, packet, parent)
   local length = athex_oasis_controlchannel_iocp_v5_1.errortype.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_oasis_controlchannel_iocp_v5_1.errortype.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.errortype.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.errortype, range, value, display)
@@ -261,6 +276,9 @@ athex_oasis_controlchannel_iocp_v5_1.itype = {}
 
 -- Size: Itype
 athex_oasis_controlchannel_iocp_v5_1.itype.size = 1
+
+-- Parse: Itype
+athex_oasis_controlchannel_iocp_v5_1.itype.parse = TvbRange.string
 
 -- Display: Itype
 athex_oasis_controlchannel_iocp_v5_1.itype.labels = {
@@ -276,7 +294,7 @@ end
 athex_oasis_controlchannel_iocp_v5_1.itype.dissect = function(buffer, offset, packet, parent)
   local length = athex_oasis_controlchannel_iocp_v5_1.itype.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_oasis_controlchannel_iocp_v5_1.itype.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.itype.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.itype, range, value, display)
@@ -290,6 +308,9 @@ athex_oasis_controlchannel_iocp_v5_1.lstpacksent = {}
 -- Size: Lstpacksent
 athex_oasis_controlchannel_iocp_v5_1.lstpacksent.size = 4
 
+-- Parse: Lstpacksent
+athex_oasis_controlchannel_iocp_v5_1.lstpacksent.parse = TvbRange.le_int
+
 -- Display: Lstpacksent
 athex_oasis_controlchannel_iocp_v5_1.lstpacksent.display = function(value)
   return "Lstpacksent: "..value
@@ -299,7 +320,7 @@ end
 athex_oasis_controlchannel_iocp_v5_1.lstpacksent.dissect = function(buffer, offset, packet, parent)
   local length = athex_oasis_controlchannel_iocp_v5_1.lstpacksent.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = athex_oasis_controlchannel_iocp_v5_1.lstpacksent.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.lstpacksent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.lstpacksent, range, value, display)
@@ -312,6 +333,9 @@ athex_oasis_controlchannel_iocp_v5_1.notifid = {}
 
 -- Size: Notifid
 athex_oasis_controlchannel_iocp_v5_1.notifid.size = 2
+
+-- Parse: Notifid
+athex_oasis_controlchannel_iocp_v5_1.notifid.parse = TvbRange.le_int
 
 -- Display: Notifid
 athex_oasis_controlchannel_iocp_v5_1.notifid.labels = {
@@ -326,7 +350,7 @@ end
 athex_oasis_controlchannel_iocp_v5_1.notifid.dissect = function(buffer, offset, packet, parent)
   local length = athex_oasis_controlchannel_iocp_v5_1.notifid.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = athex_oasis_controlchannel_iocp_v5_1.notifid.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.notifid.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.notifid, range, value, display)
@@ -339,6 +363,9 @@ athex_oasis_controlchannel_iocp_v5_1.notiftype = {}
 
 -- Size: Notiftype
 athex_oasis_controlchannel_iocp_v5_1.notiftype.size = 1
+
+-- Parse: Notiftype
+athex_oasis_controlchannel_iocp_v5_1.notiftype.parse = TvbRange.string
 
 -- Display: Notiftype
 athex_oasis_controlchannel_iocp_v5_1.notiftype.labels = {
@@ -354,7 +381,7 @@ end
 athex_oasis_controlchannel_iocp_v5_1.notiftype.dissect = function(buffer, offset, packet, parent)
   local length = athex_oasis_controlchannel_iocp_v5_1.notiftype.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_oasis_controlchannel_iocp_v5_1.notiftype.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.notiftype.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.notiftype, range, value, display)
@@ -368,6 +395,9 @@ athex_oasis_controlchannel_iocp_v5_1.randnum = {}
 -- Size: Randnum
 athex_oasis_controlchannel_iocp_v5_1.randnum.size = 4
 
+-- Parse: Randnum
+athex_oasis_controlchannel_iocp_v5_1.randnum.parse = TvbRange.le_int
+
 -- Display: Randnum
 athex_oasis_controlchannel_iocp_v5_1.randnum.display = function(value)
   return "Randnum: "..value
@@ -377,7 +407,7 @@ end
 athex_oasis_controlchannel_iocp_v5_1.randnum.dissect = function(buffer, offset, packet, parent)
   local length = athex_oasis_controlchannel_iocp_v5_1.randnum.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = athex_oasis_controlchannel_iocp_v5_1.randnum.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.randnum.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.randnum, range, value, display)
@@ -391,6 +421,9 @@ athex_oasis_controlchannel_iocp_v5_1.randomnum = {}
 -- Size: Randomnum
 athex_oasis_controlchannel_iocp_v5_1.randomnum.size = 4
 
+-- Parse: Randomnum
+athex_oasis_controlchannel_iocp_v5_1.randomnum.parse = TvbRange.le_uint
+
 -- Display: Randomnum
 athex_oasis_controlchannel_iocp_v5_1.randomnum.display = function(value)
   return "Randomnum: "..value
@@ -400,7 +433,7 @@ end
 athex_oasis_controlchannel_iocp_v5_1.randomnum.dissect = function(buffer, offset, packet, parent)
   local length = athex_oasis_controlchannel_iocp_v5_1.randomnum.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = athex_oasis_controlchannel_iocp_v5_1.randomnum.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.randomnum.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.randomnum, range, value, display)
@@ -413,6 +446,9 @@ athex_oasis_controlchannel_iocp_v5_1.rcateg = {}
 
 -- Size: Rcateg
 athex_oasis_controlchannel_iocp_v5_1.rcateg.size = 1
+
+-- Parse: Rcateg
+athex_oasis_controlchannel_iocp_v5_1.rcateg.parse = TvbRange.string
 
 -- Display: Rcateg
 athex_oasis_controlchannel_iocp_v5_1.rcateg.labels = {
@@ -428,7 +464,7 @@ end
 athex_oasis_controlchannel_iocp_v5_1.rcateg.dissect = function(buffer, offset, packet, parent)
   local length = athex_oasis_controlchannel_iocp_v5_1.rcateg.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_oasis_controlchannel_iocp_v5_1.rcateg.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.rcateg.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.rcateg, range, value, display)
@@ -441,6 +477,9 @@ athex_oasis_controlchannel_iocp_v5_1.result = {}
 
 -- Size: Result
 athex_oasis_controlchannel_iocp_v5_1.result.size = 2
+
+-- Parse: Result
+athex_oasis_controlchannel_iocp_v5_1.result.parse = TvbRange.le_int
 
 -- Display: Result
 athex_oasis_controlchannel_iocp_v5_1.result.labels = {
@@ -476,7 +515,7 @@ end
 athex_oasis_controlchannel_iocp_v5_1.result.dissect = function(buffer, offset, packet, parent)
   local length = athex_oasis_controlchannel_iocp_v5_1.result.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = athex_oasis_controlchannel_iocp_v5_1.result.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.result.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.result, range, value, display)
@@ -490,6 +529,9 @@ athex_oasis_controlchannel_iocp_v5_1.retrid = {}
 -- Size: Retrid
 athex_oasis_controlchannel_iocp_v5_1.retrid.size = 4
 
+-- Parse: Retrid
+athex_oasis_controlchannel_iocp_v5_1.retrid.parse = TvbRange.le_int
+
 -- Display: Retrid
 athex_oasis_controlchannel_iocp_v5_1.retrid.display = function(value)
   return "Retrid: "..value
@@ -499,7 +541,7 @@ end
 athex_oasis_controlchannel_iocp_v5_1.retrid.dissect = function(buffer, offset, packet, parent)
   local length = athex_oasis_controlchannel_iocp_v5_1.retrid.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = athex_oasis_controlchannel_iocp_v5_1.retrid.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.retrid.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.retrid, range, value, display)
@@ -513,6 +555,9 @@ athex_oasis_controlchannel_iocp_v5_1.rid = {}
 -- Size: Rid
 athex_oasis_controlchannel_iocp_v5_1.rid.size = 4
 
+-- Parse: Rid
+athex_oasis_controlchannel_iocp_v5_1.rid.parse = TvbRange.le_int
+
 -- Display: Rid
 athex_oasis_controlchannel_iocp_v5_1.rid.display = function(value)
   return "Rid: "..value
@@ -522,7 +567,7 @@ end
 athex_oasis_controlchannel_iocp_v5_1.rid.dissect = function(buffer, offset, packet, parent)
   local length = athex_oasis_controlchannel_iocp_v5_1.rid.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = athex_oasis_controlchannel_iocp_v5_1.rid.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.rid.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.rid, range, value, display)
@@ -536,6 +581,9 @@ athex_oasis_controlchannel_iocp_v5_1.rrangeb = {}
 -- Size: Rrangeb
 athex_oasis_controlchannel_iocp_v5_1.rrangeb.size = 4
 
+-- Parse: Rrangeb
+athex_oasis_controlchannel_iocp_v5_1.rrangeb.parse = TvbRange.le_int
+
 -- Display: Rrangeb
 athex_oasis_controlchannel_iocp_v5_1.rrangeb.display = function(value)
   return "Rrangeb: "..value
@@ -545,7 +593,7 @@ end
 athex_oasis_controlchannel_iocp_v5_1.rrangeb.dissect = function(buffer, offset, packet, parent)
   local length = athex_oasis_controlchannel_iocp_v5_1.rrangeb.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = athex_oasis_controlchannel_iocp_v5_1.rrangeb.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.rrangeb.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.rrangeb, range, value, display)
@@ -559,6 +607,9 @@ athex_oasis_controlchannel_iocp_v5_1.rrangee = {}
 -- Size: Rrangee
 athex_oasis_controlchannel_iocp_v5_1.rrangee.size = 4
 
+-- Parse: Rrangee
+athex_oasis_controlchannel_iocp_v5_1.rrangee.parse = TvbRange.le_int
+
 -- Display: Rrangee
 athex_oasis_controlchannel_iocp_v5_1.rrangee.display = function(value)
   return "Rrangee: "..value
@@ -568,7 +619,7 @@ end
 athex_oasis_controlchannel_iocp_v5_1.rrangee.dissect = function(buffer, offset, packet, parent)
   local length = athex_oasis_controlchannel_iocp_v5_1.rrangee.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = athex_oasis_controlchannel_iocp_v5_1.rrangee.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.rrangee.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.rrangee, range, value, display)
@@ -581,6 +632,9 @@ athex_oasis_controlchannel_iocp_v5_1.server_message_type = {}
 
 -- Size: Server Message Type
 athex_oasis_controlchannel_iocp_v5_1.server_message_type.size = 2
+
+-- Parse: Server Message Type
+athex_oasis_controlchannel_iocp_v5_1.server_message_type.parse = TvbRange.string
 
 -- Display: Server Message Type
 athex_oasis_controlchannel_iocp_v5_1.server_message_type.labels = {
@@ -602,7 +656,7 @@ end
 athex_oasis_controlchannel_iocp_v5_1.server_message_type.dissect = function(buffer, offset, packet, parent)
   local length = athex_oasis_controlchannel_iocp_v5_1.server_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_oasis_controlchannel_iocp_v5_1.server_message_type.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.server_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.server_message_type, range, value, display)
@@ -616,6 +670,9 @@ athex_oasis_controlchannel_iocp_v5_1.snum = {}
 -- Size: Snum
 athex_oasis_controlchannel_iocp_v5_1.snum.size = 4
 
+-- Parse: Snum
+athex_oasis_controlchannel_iocp_v5_1.snum.parse = TvbRange.le_int
+
 -- Display: Snum
 athex_oasis_controlchannel_iocp_v5_1.snum.display = function(value)
   return "Snum: "..value
@@ -625,7 +682,7 @@ end
 athex_oasis_controlchannel_iocp_v5_1.snum.dissect = function(buffer, offset, packet, parent)
   local length = athex_oasis_controlchannel_iocp_v5_1.snum.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = athex_oasis_controlchannel_iocp_v5_1.snum.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.snum.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.snum, range, value, display)
@@ -638,6 +695,9 @@ athex_oasis_controlchannel_iocp_v5_1.state = {}
 
 -- Size: State
 athex_oasis_controlchannel_iocp_v5_1.state.size = 1
+
+-- Parse: State
+athex_oasis_controlchannel_iocp_v5_1.state.parse = TvbRange.string
 
 -- Display: State
 athex_oasis_controlchannel_iocp_v5_1.state.labels = {
@@ -653,7 +713,7 @@ end
 athex_oasis_controlchannel_iocp_v5_1.state.dissect = function(buffer, offset, packet, parent)
   local length = athex_oasis_controlchannel_iocp_v5_1.state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_oasis_controlchannel_iocp_v5_1.state.parse(range)
   local display = athex_oasis_controlchannel_iocp_v5_1.state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.state, range, value, display)
@@ -667,6 +727,9 @@ athex_oasis_controlchannel_iocp_v5_1.usernamehash = {}
 -- Size: Usernamehash
 athex_oasis_controlchannel_iocp_v5_1.usernamehash.size = 21
 
+-- Parse: Usernamehash
+athex_oasis_controlchannel_iocp_v5_1.usernamehash.parse = TvbRange.bytes
+
 -- Display: Usernamehash
 athex_oasis_controlchannel_iocp_v5_1.usernamehash.display = function(value)
   return "Usernamehash: "..value
@@ -676,7 +739,7 @@ end
 athex_oasis_controlchannel_iocp_v5_1.usernamehash.dissect = function(buffer, offset, packet, parent)
   local length = athex_oasis_controlchannel_iocp_v5_1.usernamehash.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = athex_oasis_controlchannel_iocp_v5_1.usernamehash.parse(range):tohex(false, " ")
   local display = athex_oasis_controlchannel_iocp_v5_1.usernamehash.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.usernamehash, range, range:raw(), display)
@@ -690,6 +753,9 @@ athex_oasis_controlchannel_iocp_v5_1.userpasswordhash = {}
 -- Size: Userpasswordhash
 athex_oasis_controlchannel_iocp_v5_1.userpasswordhash.size = 21
 
+-- Parse: Userpasswordhash
+athex_oasis_controlchannel_iocp_v5_1.userpasswordhash.parse = TvbRange.bytes
+
 -- Display: Userpasswordhash
 athex_oasis_controlchannel_iocp_v5_1.userpasswordhash.display = function(value)
   return "Userpasswordhash: "..value
@@ -699,7 +765,7 @@ end
 athex_oasis_controlchannel_iocp_v5_1.userpasswordhash.dissect = function(buffer, offset, packet, parent)
   local length = athex_oasis_controlchannel_iocp_v5_1.userpasswordhash.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = athex_oasis_controlchannel_iocp_v5_1.userpasswordhash.parse(range):tohex(false, " ")
   local display = athex_oasis_controlchannel_iocp_v5_1.userpasswordhash.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_oasis_controlchannel_iocp_v5_1.fields.userpasswordhash, range, range:raw(), display)

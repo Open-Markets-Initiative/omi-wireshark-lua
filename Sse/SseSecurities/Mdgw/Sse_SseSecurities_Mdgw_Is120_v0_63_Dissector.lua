@@ -122,8 +122,8 @@ omi_sse_ssesecurities_mdgw_is120_v0_63.fields.market_data_snapshot_entries_index
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_sse_ssesecurities_mdgw_is120_v0_63.experts.undecoded = ProtoExpert.new("omi.sse.ssesecurities.mdgw.is120.v0.63.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_sse_ssesecurities_mdgw_is120_v0_63.experts.trailing_bytes = ProtoExpert.new("omi.sse.ssesecurities.mdgw.is120.v0.63.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_sse_ssesecurities_mdgw_is120_v0_63.experts.undecoded = ProtoExpert.new("sse.ssesecurities.mdgw.is120.v0.63.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_sse_ssesecurities_mdgw_is120_v0_63.experts.trailing_bytes = ProtoExpert.new("sse.ssesecurities.mdgw.is120.v0.63.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Sse SseSecurities Mdgw Is120 0.63 Formatting
@@ -228,6 +228,9 @@ sse_ssesecurities_mdgw_is120_v0_63.applbegseqnum = {}
 -- Size: ApplBegSeqNum
 sse_ssesecurities_mdgw_is120_v0_63.applbegseqnum.size = 8
 
+-- Parse: ApplBegSeqNum
+sse_ssesecurities_mdgw_is120_v0_63.applbegseqnum.parse = TvbRange.uint64
+
 -- Display: ApplBegSeqNum
 sse_ssesecurities_mdgw_is120_v0_63.applbegseqnum.display = function(value)
   return "ApplBegSeqNum: "..value
@@ -237,7 +240,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.applbegseqnum.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.applbegseqnum.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.applbegseqnum.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.applbegseqnum.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.applbegseqnum, range, value, display)
@@ -251,6 +254,9 @@ sse_ssesecurities_mdgw_is120_v0_63.applendseqnum = {}
 -- Size: ApplEndSeqNum
 sse_ssesecurities_mdgw_is120_v0_63.applendseqnum.size = 8
 
+-- Parse: ApplEndSeqNum
+sse_ssesecurities_mdgw_is120_v0_63.applendseqnum.parse = TvbRange.uint64
+
 -- Display: ApplEndSeqNum
 sse_ssesecurities_mdgw_is120_v0_63.applendseqnum.display = function(value)
   return "ApplEndSeqNum: "..value
@@ -260,7 +266,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.applendseqnum.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.applendseqnum.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.applendseqnum.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.applendseqnum.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.applendseqnum, range, value, display)
@@ -274,6 +280,9 @@ sse_ssesecurities_mdgw_is120_v0_63.appllastseqnum = {}
 -- Size: ApplLastSeqNum
 sse_ssesecurities_mdgw_is120_v0_63.appllastseqnum.size = 8
 
+-- Parse: ApplLastSeqNum
+sse_ssesecurities_mdgw_is120_v0_63.appllastseqnum.parse = TvbRange.uint64
+
 -- Display: ApplLastSeqNum
 sse_ssesecurities_mdgw_is120_v0_63.appllastseqnum.display = function(value)
   return "ApplLastSeqNum: "..value
@@ -283,7 +292,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.appllastseqnum.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.appllastseqnum.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.appllastseqnum.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.appllastseqnum.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.appllastseqnum, range, value, display)
@@ -297,6 +306,9 @@ sse_ssesecurities_mdgw_is120_v0_63.applseqnum = {}
 -- Size: ApplSeqNum
 sse_ssesecurities_mdgw_is120_v0_63.applseqnum.size = 8
 
+-- Parse: ApplSeqNum
+sse_ssesecurities_mdgw_is120_v0_63.applseqnum.parse = TvbRange.uint64
+
 -- Display: ApplSeqNum
 sse_ssesecurities_mdgw_is120_v0_63.applseqnum.display = function(value)
   return "ApplSeqNum: "..value
@@ -306,7 +318,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.applseqnum.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.applseqnum.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.applseqnum.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.applseqnum.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.applseqnum, range, value, display)
@@ -389,6 +401,9 @@ sse_ssesecurities_mdgw_is120_v0_63.bidexecinsttype = {}
 -- Size: BidExecInstType
 sse_ssesecurities_mdgw_is120_v0_63.bidexecinsttype.size = 1
 
+-- Parse: BidExecInstType
+sse_ssesecurities_mdgw_is120_v0_63.bidexecinsttype.parse = TvbRange.uint
+
 -- Display: BidExecInstType
 sse_ssesecurities_mdgw_is120_v0_63.bidexecinsttype.labels = {
   [1] = "BidExecInstType: Single winning entity (1)",
@@ -404,7 +419,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.bidexecinsttype.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.bidexecinsttype.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.bidexecinsttype.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.bidexecinsttype.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.bidexecinsttype, range, value, display)
@@ -417,6 +432,9 @@ sse_ssesecurities_mdgw_is120_v0_63.bidtranstype = {}
 
 -- Size: BidTransType
 sse_ssesecurities_mdgw_is120_v0_63.bidtranstype.size = 1
+
+-- Parse: BidTransType
+sse_ssesecurities_mdgw_is120_v0_63.bidtranstype.parse = TvbRange.uint
 
 -- Display: BidTransType
 sse_ssesecurities_mdgw_is120_v0_63.bidtranstype.labels = {
@@ -433,7 +451,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.bidtranstype.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.bidtranstype.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.bidtranstype.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.bidtranstype.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.bidtranstype, range, value, display)
@@ -447,6 +465,9 @@ sse_ssesecurities_mdgw_is120_v0_63.bodylength = {}
 -- Size: BodyLength
 sse_ssesecurities_mdgw_is120_v0_63.bodylength.size = 4
 
+-- Parse: BodyLength
+sse_ssesecurities_mdgw_is120_v0_63.bodylength.parse = TvbRange.uint
+
 -- Display: BodyLength
 sse_ssesecurities_mdgw_is120_v0_63.bodylength.display = function(value)
   return "BodyLength: "..value
@@ -456,7 +477,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.bodylength.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.bodylength.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.bodylength.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.bodylength.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.bodylength, range, value, display)
@@ -469,6 +490,9 @@ sse_ssesecurities_mdgw_is120_v0_63.channel_heartbeat_channelno = {}
 
 -- Size: Channel Heartbeat ChannelNO
 sse_ssesecurities_mdgw_is120_v0_63.channel_heartbeat_channelno.size = 2
+
+-- Parse: Channel Heartbeat ChannelNO
+sse_ssesecurities_mdgw_is120_v0_63.channel_heartbeat_channelno.parse = TvbRange.uint
 
 -- Display: Channel Heartbeat ChannelNO
 sse_ssesecurities_mdgw_is120_v0_63.channel_heartbeat_channelno.labels = {
@@ -483,7 +507,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.channel_heartbeat_channelno.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.channel_heartbeat_channelno.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.channel_heartbeat_channelno.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.channel_heartbeat_channelno.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.channel_heartbeat_channelno, range, value, display)
@@ -496,6 +520,9 @@ sse_ssesecurities_mdgw_is120_v0_63.channel_heartbeat_securitytype = {}
 
 -- Size: Channel Heartbeat SecurityType
 sse_ssesecurities_mdgw_is120_v0_63.channel_heartbeat_securitytype.size = 1
+
+-- Parse: Channel Heartbeat SecurityType
+sse_ssesecurities_mdgw_is120_v0_63.channel_heartbeat_securitytype.parse = TvbRange.uint
 
 -- Display: Channel Heartbeat SecurityType
 sse_ssesecurities_mdgw_is120_v0_63.channel_heartbeat_securitytype.labels = {
@@ -510,7 +537,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.channel_heartbeat_securitytype.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.channel_heartbeat_securitytype.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.channel_heartbeat_securitytype.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.channel_heartbeat_securitytype.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.channel_heartbeat_securitytype, range, value, display)
@@ -524,6 +551,9 @@ sse_ssesecurities_mdgw_is120_v0_63.checksum = {}
 -- Size: CheckSum
 sse_ssesecurities_mdgw_is120_v0_63.checksum.size = 4
 
+-- Parse: CheckSum
+sse_ssesecurities_mdgw_is120_v0_63.checksum.parse = TvbRange.uint
+
 -- Display: CheckSum
 sse_ssesecurities_mdgw_is120_v0_63.checksum.display = function(value)
   return "CheckSum: "..value
@@ -533,7 +563,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.checksum.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.checksum.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.checksum.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.checksum.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.checksum, range, value, display)
@@ -546,6 +576,9 @@ sse_ssesecurities_mdgw_is120_v0_63.contractmultiplier = {}
 
 -- Size: ContractMultiplier
 sse_ssesecurities_mdgw_is120_v0_63.contractmultiplier.size = 4
+
+-- Parse: ContractMultiplier
+sse_ssesecurities_mdgw_is120_v0_63.contractmultiplier.parse = TvbRange.uint
 
 -- Display: ContractMultiplier
 sse_ssesecurities_mdgw_is120_v0_63.contractmultiplier.display = function(value)
@@ -561,7 +594,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.contractmultiplier.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.contractmultiplier.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = sse_ssesecurities_mdgw_is120_v0_63.contractmultiplier.parse(range)
   local value = sse_ssesecurities_mdgw_is120_v0_63.contractmultiplier.translate(raw)
   local display = sse_ssesecurities_mdgw_is120_v0_63.contractmultiplier.display(value, buffer, offset, packet, parent)
 
@@ -575,6 +608,9 @@ sse_ssesecurities_mdgw_is120_v0_63.endofchannel = {}
 
 -- Size: EndOfChannel
 sse_ssesecurities_mdgw_is120_v0_63.endofchannel.size = 1
+
+-- Parse: EndOfChannel
+sse_ssesecurities_mdgw_is120_v0_63.endofchannel.parse = TvbRange.string
 
 -- Display: EndOfChannel
 sse_ssesecurities_mdgw_is120_v0_63.endofchannel.labels = {
@@ -590,7 +626,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.endofchannel.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.endofchannel.size
   local range = buffer(offset, length)
-  local value = range:string(sse_ssesecurities_mdgw_is120_v0_63.text_encoding)
+  local value = sse_ssesecurities_mdgw_is120_v0_63.endofchannel.parse(range, sse_ssesecurities_mdgw_is120_v0_63.text_encoding)
   local display = sse_ssesecurities_mdgw_is120_v0_63.endofchannel.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.endofchannel, range, value, display)
@@ -603,6 +639,9 @@ sse_ssesecurities_mdgw_is120_v0_63.exectype = {}
 
 -- Size: ExecType
 sse_ssesecurities_mdgw_is120_v0_63.exectype.size = 1
+
+-- Parse: ExecType
+sse_ssesecurities_mdgw_is120_v0_63.exectype.parse = TvbRange.string
 
 -- Display: ExecType
 sse_ssesecurities_mdgw_is120_v0_63.exectype.labels = {
@@ -619,7 +658,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.exectype.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.exectype.size
   local range = buffer(offset, length)
-  local value = range:string(sse_ssesecurities_mdgw_is120_v0_63.text_encoding)
+  local value = sse_ssesecurities_mdgw_is120_v0_63.exectype.parse(range, sse_ssesecurities_mdgw_is120_v0_63.text_encoding)
   local display = sse_ssesecurities_mdgw_is120_v0_63.exectype.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.exectype, range, value, display)
@@ -633,6 +672,9 @@ sse_ssesecurities_mdgw_is120_v0_63.expirationdays = {}
 -- Size: ExpirationDays
 sse_ssesecurities_mdgw_is120_v0_63.expirationdays.size = 2
 
+-- Parse: ExpirationDays
+sse_ssesecurities_mdgw_is120_v0_63.expirationdays.parse = TvbRange.uint
+
 -- Display: ExpirationDays
 sse_ssesecurities_mdgw_is120_v0_63.expirationdays.display = function(value)
   return "ExpirationDays: "..value
@@ -642,7 +684,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.expirationdays.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.expirationdays.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.expirationdays.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.expirationdays.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.expirationdays, range, value, display)
@@ -656,6 +698,9 @@ sse_ssesecurities_mdgw_is120_v0_63.expiredate = {}
 -- Size: ExpireDate
 sse_ssesecurities_mdgw_is120_v0_63.expiredate.size = 4
 
+-- Parse: ExpireDate
+sse_ssesecurities_mdgw_is120_v0_63.expiredate.parse = TvbRange.uint
+
 -- Display: ExpireDate
 sse_ssesecurities_mdgw_is120_v0_63.expiredate.display = function(value)
   local year = math.floor(value / 10000)
@@ -668,7 +713,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.expiredate.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.expiredate.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.expiredate.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.expiredate.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.expiredate, range, value, display)
@@ -681,6 +726,9 @@ sse_ssesecurities_mdgw_is120_v0_63.fullamounttrade = {}
 
 -- Size: FullAmountTrade
 sse_ssesecurities_mdgw_is120_v0_63.fullamounttrade.size = 1
+
+-- Parse: FullAmountTrade
+sse_ssesecurities_mdgw_is120_v0_63.fullamounttrade.parse = TvbRange.uint
 
 -- Display: FullAmountTrade
 sse_ssesecurities_mdgw_is120_v0_63.fullamounttrade.labels = {
@@ -696,7 +744,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.fullamounttrade.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.fullamounttrade.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.fullamounttrade.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.fullamounttrade.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.fullamounttrade, range, value, display)
@@ -710,6 +758,9 @@ sse_ssesecurities_mdgw_is120_v0_63.heartbtint = {}
 -- Size: HeartBtInt
 sse_ssesecurities_mdgw_is120_v0_63.heartbtint.size = 2
 
+-- Parse: HeartBtInt
+sse_ssesecurities_mdgw_is120_v0_63.heartbtint.parse = TvbRange.uint
+
 -- Display: HeartBtInt
 sse_ssesecurities_mdgw_is120_v0_63.heartbtint.display = function(value)
   return "HeartBtInt: "..value
@@ -719,7 +770,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.heartbtint.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.heartbtint.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.heartbtint.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.heartbtint.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.heartbtint, range, value, display)
@@ -732,6 +783,9 @@ sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_entries_mdentrypx 
 
 -- Size: Index Market Data Snapshot Entries MDEntryPx
 sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_entries_mdentrypx.size = 8
+
+-- Parse: Index Market Data Snapshot Entries MDEntryPx
+sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_entries_mdentrypx.parse = TvbRange.uint64
 
 -- Display: Index Market Data Snapshot Entries MDEntryPx
 sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_entries_mdentrypx.display = function(value)
@@ -747,7 +801,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_entries_mdentrypx.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_entries_mdentrypx.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_entries_mdentrypx.parse(range)
   local value = sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_entries_mdentrypx.translate(raw)
   local display = sse_ssesecurities_mdgw_is120_v0_63.index_market_data_snapshot_entries_mdentrypx.display(value, buffer, offset, packet, parent)
 
@@ -816,6 +870,9 @@ sse_ssesecurities_mdgw_is120_v0_63.lastupdatetime = {}
 -- Size: LastUpdateTime
 sse_ssesecurities_mdgw_is120_v0_63.lastupdatetime.size = 4
 
+-- Parse: LastUpdateTime
+sse_ssesecurities_mdgw_is120_v0_63.lastupdatetime.parse = TvbRange.uint
+
 -- Display: LastUpdateTime
 sse_ssesecurities_mdgw_is120_v0_63.lastupdatetime.display = function(value)
   local hour = math.floor(value / 10000000)
@@ -830,7 +887,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.lastupdatetime.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.lastupdatetime.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.lastupdatetime.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.lastupdatetime.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.lastupdatetime, range, value, display)
@@ -843,6 +900,9 @@ sse_ssesecurities_mdgw_is120_v0_63.marginprice = {}
 
 -- Size: MarginPrice
 sse_ssesecurities_mdgw_is120_v0_63.marginprice.size = 8
+
+-- Parse: MarginPrice
+sse_ssesecurities_mdgw_is120_v0_63.marginprice.parse = TvbRange.uint64
 
 -- Display: MarginPrice
 sse_ssesecurities_mdgw_is120_v0_63.marginprice.display = function(value)
@@ -858,7 +918,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.marginprice.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.marginprice.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = sse_ssesecurities_mdgw_is120_v0_63.marginprice.parse(range)
   local value = sse_ssesecurities_mdgw_is120_v0_63.marginprice.translate(raw)
   local display = sse_ssesecurities_mdgw_is120_v0_63.marginprice.display(value, buffer, offset, packet, parent)
 
@@ -872,6 +932,9 @@ sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_entries_mdentrypx = {}
 
 -- Size: Market Data Snapshot Entries MDEntryPx
 sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_entries_mdentrypx.size = 8
+
+-- Parse: Market Data Snapshot Entries MDEntryPx
+sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_entries_mdentrypx.parse = TvbRange.uint64
 
 -- Display: Market Data Snapshot Entries MDEntryPx
 sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_entries_mdentrypx.display = function(value)
@@ -887,7 +950,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_entries_mdentrypx.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_entries_mdentrypx.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_entries_mdentrypx.parse(range)
   local value = sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_entries_mdentrypx.translate(raw)
   local display = sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_entries_mdentrypx.display(value, buffer, offset, packet, parent)
 
@@ -943,6 +1006,9 @@ sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message_securitytype = {
 -- Size: Market Data Snapshot Message SecurityType
 sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message_securitytype.size = 1
 
+-- Parse: Market Data Snapshot Message SecurityType
+sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message_securitytype.parse = TvbRange.uint
+
 -- Display: Market Data Snapshot Message SecurityType
 sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message_securitytype.labels = {
   [1] = "Market Data Snapshot Message SecurityType: Stocks, funds, indices and bond distribution (1)",
@@ -961,7 +1027,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message_securitytype.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message_securitytype.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message_securitytype.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message_securitytype.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.market_data_snapshot_message_securitytype, range, value, display)
@@ -974,6 +1040,9 @@ sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message_totalvaluetraded
 
 -- Size: Market Data Snapshot Message TotalValueTraded
 sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message_totalvaluetraded.size = 8
+
+-- Parse: Market Data Snapshot Message TotalValueTraded
+sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message_totalvaluetraded.parse = TvbRange.uint64
 
 -- Display: Market Data Snapshot Message TotalValueTraded
 sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message_totalvaluetraded.display = function(value)
@@ -989,7 +1058,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message_totalvaluetraded.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message_totalvaluetraded.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message_totalvaluetraded.parse(range)
   local value = sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message_totalvaluetraded.translate(raw)
   local display = sse_ssesecurities_mdgw_is120_v0_63.market_data_snapshot_message_totalvaluetraded.display(value, buffer, offset, packet, parent)
 
@@ -1003,6 +1072,9 @@ sse_ssesecurities_mdgw_is120_v0_63.market_status_message_securitytype = {}
 
 -- Size: Market Status Message SecurityType
 sse_ssesecurities_mdgw_is120_v0_63.market_status_message_securitytype.size = 1
+
+-- Parse: Market Status Message SecurityType
+sse_ssesecurities_mdgw_is120_v0_63.market_status_message_securitytype.parse = TvbRange.uint
 
 -- Display: Market Status Message SecurityType
 sse_ssesecurities_mdgw_is120_v0_63.market_status_message_securitytype.labels = {
@@ -1022,7 +1094,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.market_status_message_securitytype.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.market_status_message_securitytype.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.market_status_message_securitytype.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.market_status_message_securitytype.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.market_status_message_securitytype, range, value, display)
@@ -1036,6 +1108,9 @@ sse_ssesecurities_mdgw_is120_v0_63.mdentrypositionno = {}
 -- Size: MDEntryPositionNo
 sse_ssesecurities_mdgw_is120_v0_63.mdentrypositionno.size = 1
 
+-- Parse: MDEntryPositionNo
+sse_ssesecurities_mdgw_is120_v0_63.mdentrypositionno.parse = TvbRange.uint
+
 -- Display: MDEntryPositionNo
 sse_ssesecurities_mdgw_is120_v0_63.mdentrypositionno.display = function(value)
   return "MDEntryPositionNo: "..value
@@ -1045,7 +1120,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.mdentrypositionno.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.mdentrypositionno.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.mdentrypositionno.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.mdentrypositionno.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.mdentrypositionno, range, value, display)
@@ -1059,6 +1134,9 @@ sse_ssesecurities_mdgw_is120_v0_63.mdentrysize = {}
 -- Size: MDEntrySize
 sse_ssesecurities_mdgw_is120_v0_63.mdentrysize.size = 8
 
+-- Parse: MDEntrySize
+sse_ssesecurities_mdgw_is120_v0_63.mdentrysize.parse = TvbRange.uint64
+
 -- Display: MDEntrySize
 sse_ssesecurities_mdgw_is120_v0_63.mdentrysize.display = function(value)
   return "MDEntrySize: "..value
@@ -1068,7 +1146,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.mdentrysize.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.mdentrysize.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.mdentrysize.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.mdentrysize.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.mdentrysize, range, value, display)
@@ -1148,6 +1226,9 @@ sse_ssesecurities_mdgw_is120_v0_63.minqty = {}
 -- Size: MinQty
 sse_ssesecurities_mdgw_is120_v0_63.minqty.size = 8
 
+-- Parse: MinQty
+sse_ssesecurities_mdgw_is120_v0_63.minqty.parse = TvbRange.uint64
+
 -- Display: MinQty
 sse_ssesecurities_mdgw_is120_v0_63.minqty.display = function(value)
   return "MinQty: "..value
@@ -1157,7 +1238,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.minqty.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.minqty.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.minqty.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.minqty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.minqty, range, value, display)
@@ -1171,6 +1252,9 @@ sse_ssesecurities_mdgw_is120_v0_63.msgseqnum = {}
 -- Size: MsgSeqNum
 sse_ssesecurities_mdgw_is120_v0_63.msgseqnum.size = 8
 
+-- Parse: MsgSeqNum
+sse_ssesecurities_mdgw_is120_v0_63.msgseqnum.parse = TvbRange.uint64
+
 -- Display: MsgSeqNum
 sse_ssesecurities_mdgw_is120_v0_63.msgseqnum.display = function(value)
   return "MsgSeqNum: "..value
@@ -1180,7 +1264,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.msgseqnum.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.msgseqnum.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.msgseqnum.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.msgseqnum.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.msgseqnum, range, value, display)
@@ -1228,6 +1312,9 @@ sse_ssesecurities_mdgw_is120_v0_63.nomdentries = {}
 -- Size: NoMDEntries
 sse_ssesecurities_mdgw_is120_v0_63.nomdentries.size = 2
 
+-- Parse: NoMDEntries
+sse_ssesecurities_mdgw_is120_v0_63.nomdentries.parse = TvbRange.uint
+
 -- Display: NoMDEntries
 sse_ssesecurities_mdgw_is120_v0_63.nomdentries.display = function(value)
   return "NoMDEntries: "..value
@@ -1237,7 +1324,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.nomdentries.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.nomdentries.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.nomdentries.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.nomdentries.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.nomdentries, range, value, display)
@@ -1251,6 +1338,9 @@ sse_ssesecurities_mdgw_is120_v0_63.numtrades = {}
 -- Size: NumTrades
 sse_ssesecurities_mdgw_is120_v0_63.numtrades.size = 8
 
+-- Parse: NumTrades
+sse_ssesecurities_mdgw_is120_v0_63.numtrades.parse = TvbRange.uint64
+
 -- Display: NumTrades
 sse_ssesecurities_mdgw_is120_v0_63.numtrades.display = function(value)
   return "NumTrades: "..value
@@ -1260,7 +1350,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.numtrades.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.numtrades.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.numtrades.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.numtrades.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.numtrades, range, value, display)
@@ -1297,6 +1387,9 @@ sse_ssesecurities_mdgw_is120_v0_63.orderqty = {}
 -- Size: OrderQty
 sse_ssesecurities_mdgw_is120_v0_63.orderqty.size = 8
 
+-- Parse: OrderQty
+sse_ssesecurities_mdgw_is120_v0_63.orderqty.parse = TvbRange.uint64
+
 -- Display: OrderQty
 sse_ssesecurities_mdgw_is120_v0_63.orderqty.display = function(value)
   return "OrderQty: "..value
@@ -1311,7 +1404,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.orderqty.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.orderqty.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = sse_ssesecurities_mdgw_is120_v0_63.orderqty.parse(range)
   local value = sse_ssesecurities_mdgw_is120_v0_63.orderqty.translate(raw)
   local display = sse_ssesecurities_mdgw_is120_v0_63.orderqty.display(value, buffer, offset, packet, parent)
 
@@ -1325,6 +1418,9 @@ sse_ssesecurities_mdgw_is120_v0_63.preclosepx = {}
 
 -- Size: PreClosePx
 sse_ssesecurities_mdgw_is120_v0_63.preclosepx.size = 8
+
+-- Parse: PreClosePx
+sse_ssesecurities_mdgw_is120_v0_63.preclosepx.parse = TvbRange.uint64
 
 -- Display: PreClosePx
 sse_ssesecurities_mdgw_is120_v0_63.preclosepx.display = function(value)
@@ -1340,7 +1436,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.preclosepx.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.preclosepx.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = sse_ssesecurities_mdgw_is120_v0_63.preclosepx.parse(range)
   local value = sse_ssesecurities_mdgw_is120_v0_63.preclosepx.translate(raw)
   local display = sse_ssesecurities_mdgw_is120_v0_63.preclosepx.display(value, buffer, offset, packet, parent)
 
@@ -1354,6 +1450,9 @@ sse_ssesecurities_mdgw_is120_v0_63.price = {}
 
 -- Size: Price
 sse_ssesecurities_mdgw_is120_v0_63.price.size = 8
+
+-- Parse: Price
+sse_ssesecurities_mdgw_is120_v0_63.price.parse = TvbRange.uint64
 
 -- Display: Price
 sse_ssesecurities_mdgw_is120_v0_63.price.display = function(value)
@@ -1369,7 +1468,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.price.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = sse_ssesecurities_mdgw_is120_v0_63.price.parse(range)
   local value = sse_ssesecurities_mdgw_is120_v0_63.price.translate(raw)
   local display = sse_ssesecurities_mdgw_is120_v0_63.price.display(value, buffer, offset, packet, parent)
 
@@ -1430,6 +1529,9 @@ sse_ssesecurities_mdgw_is120_v0_63.resendstatus = {}
 -- Size: ResendStatus
 sse_ssesecurities_mdgw_is120_v0_63.resendstatus.size = 1
 
+-- Parse: ResendStatus
+sse_ssesecurities_mdgw_is120_v0_63.resendstatus.parse = TvbRange.uint
+
 -- Display: ResendStatus
 sse_ssesecurities_mdgw_is120_v0_63.resendstatus.labels = {
   [1] = "ResendStatus: All complete (1)",
@@ -1448,7 +1550,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.resendstatus.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.resendstatus.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.resendstatus.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.resendstatus.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.resendstatus, range, value, display)
@@ -1461,6 +1563,9 @@ sse_ssesecurities_mdgw_is120_v0_63.resendtype = {}
 
 -- Size: ResendType
 sse_ssesecurities_mdgw_is120_v0_63.resendtype.size = 1
+
+-- Parse: ResendType
+sse_ssesecurities_mdgw_is120_v0_63.resendtype.parse = TvbRange.uint
 
 -- Display: ResendType
 sse_ssesecurities_mdgw_is120_v0_63.resendtype.labels = {
@@ -1475,7 +1580,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.resendtype.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.resendtype.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.resendtype.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.resendtype.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.resendtype, range, value, display)
@@ -1488,6 +1593,9 @@ sse_ssesecurities_mdgw_is120_v0_63.retransmission_message_channelno = {}
 
 -- Size: Retransmission Message ChannelNO
 sse_ssesecurities_mdgw_is120_v0_63.retransmission_message_channelno.size = 2
+
+-- Parse: Retransmission Message ChannelNO
+sse_ssesecurities_mdgw_is120_v0_63.retransmission_message_channelno.parse = TvbRange.uint
 
 -- Display: Retransmission Message ChannelNO
 sse_ssesecurities_mdgw_is120_v0_63.retransmission_message_channelno.labels = {
@@ -1502,7 +1610,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.retransmission_message_channelno.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.retransmission_message_channelno.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.retransmission_message_channelno.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.retransmission_message_channelno.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.retransmission_message_channelno, range, value, display)
@@ -1585,11 +1693,14 @@ sse_ssesecurities_mdgw_is120_v0_63.sendingtime = {}
 -- Size: SendingTime
 sse_ssesecurities_mdgw_is120_v0_63.sendingtime.size = 8
 
+-- Parse: SendingTime
+sse_ssesecurities_mdgw_is120_v0_63.sendingtime.parse = TvbRange.uint64
+
 -- Dissect: SendingTime
 sse_ssesecurities_mdgw_is120_v0_63.sendingtime.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.sendingtime.size
   local range = buffer(offset, length)
-  local packed = range:uint64()
+  local packed = sse_ssesecurities_mdgw_is120_v0_63.sendingtime.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_sse_ssesecurities_mdgw_is120_v0_63.fields.sendingtime_utc
@@ -1631,6 +1742,9 @@ sse_ssesecurities_mdgw_is120_v0_63.sessionstatus = {}
 -- Size: SessionStatus
 sse_ssesecurities_mdgw_is120_v0_63.sessionstatus.size = 4
 
+-- Parse: SessionStatus
+sse_ssesecurities_mdgw_is120_v0_63.sessionstatus.parse = TvbRange.uint
+
 -- Display: SessionStatus
 sse_ssesecurities_mdgw_is120_v0_63.sessionstatus.labels = {
   [0] = "SessionStatus: Normal logout (0)",
@@ -1644,7 +1758,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.sessionstatus.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.sessionstatus.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.sessionstatus.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.sessionstatus.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.sessionstatus, range, value, display)
@@ -1657,6 +1771,9 @@ sse_ssesecurities_mdgw_is120_v0_63.settltype = {}
 
 -- Size: SettlType
 sse_ssesecurities_mdgw_is120_v0_63.settltype.size = 1
+
+-- Parse: SettlType
+sse_ssesecurities_mdgw_is120_v0_63.settltype.parse = TvbRange.uint
 
 -- Display: SettlType
 sse_ssesecurities_mdgw_is120_v0_63.settltype.labels = {
@@ -1672,7 +1789,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.settltype.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.settltype.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.settltype.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.settltype.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.settltype, range, value, display)
@@ -1685,6 +1802,9 @@ sse_ssesecurities_mdgw_is120_v0_63.side = {}
 
 -- Size: Side
 sse_ssesecurities_mdgw_is120_v0_63.side.size = 1
+
+-- Parse: Side
+sse_ssesecurities_mdgw_is120_v0_63.side.parse = TvbRange.string
 
 -- Display: Side
 sse_ssesecurities_mdgw_is120_v0_63.side.labels = {
@@ -1700,7 +1820,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.side.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.side.size
   local range = buffer(offset, length)
-  local value = range:string(sse_ssesecurities_mdgw_is120_v0_63.text_encoding)
+  local value = sse_ssesecurities_mdgw_is120_v0_63.side.parse(range, sse_ssesecurities_mdgw_is120_v0_63.text_encoding)
   local display = sse_ssesecurities_mdgw_is120_v0_63.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.side, range, value, display)
@@ -1783,6 +1903,9 @@ sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message_channelno = {}
 -- Size: Tick-by-Tick Market Data Message ChannelNO
 sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message_channelno.size = 2
 
+-- Parse: Tick-by-Tick Market Data Message ChannelNO
+sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message_channelno.parse = TvbRange.uint
+
 -- Display: Tick-by-Tick Market Data Message ChannelNO
 sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message_channelno.display = function(value)
   return "Tick-by-Tick Market Data Message ChannelNO: "..value
@@ -1792,7 +1915,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message_channelno.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message_channelno.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message_channelno.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message_channelno.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.tickbytick_market_data_message_channelno, range, value, display)
@@ -1805,6 +1928,9 @@ sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message_securitytype =
 
 -- Size: Tick-by-Tick Market Data Message SecurityType
 sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message_securitytype.size = 1
+
+-- Parse: Tick-by-Tick Market Data Message SecurityType
+sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message_securitytype.parse = TvbRange.uint
 
 -- Display: Tick-by-Tick Market Data Message SecurityType
 sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message_securitytype.labels = {
@@ -1819,7 +1945,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message_securitytype.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message_securitytype.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message_securitytype.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.tickbytick_market_data_message_securitytype.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.tickbytick_market_data_message_securitytype, range, value, display)
@@ -1832,6 +1958,9 @@ sse_ssesecurities_mdgw_is120_v0_63.tickbytick_order_market_data_extension_fields
 
 -- Size: Tick-by-Tick Order Market Data Extension Fields TotalValueTraded
 sse_ssesecurities_mdgw_is120_v0_63.tickbytick_order_market_data_extension_fields_totalvaluetraded.size = 8
+
+-- Parse: Tick-by-Tick Order Market Data Extension Fields TotalValueTraded
+sse_ssesecurities_mdgw_is120_v0_63.tickbytick_order_market_data_extension_fields_totalvaluetraded.parse = TvbRange.uint64
 
 -- Display: Tick-by-Tick Order Market Data Extension Fields TotalValueTraded
 sse_ssesecurities_mdgw_is120_v0_63.tickbytick_order_market_data_extension_fields_totalvaluetraded.display = function(value)
@@ -1847,7 +1976,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.tickbytick_order_market_data_extension_fields_totalvaluetraded.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.tickbytick_order_market_data_extension_fields_totalvaluetraded.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = sse_ssesecurities_mdgw_is120_v0_63.tickbytick_order_market_data_extension_fields_totalvaluetraded.parse(range)
   local value = sse_ssesecurities_mdgw_is120_v0_63.tickbytick_order_market_data_extension_fields_totalvaluetraded.translate(raw)
   local display = sse_ssesecurities_mdgw_is120_v0_63.tickbytick_order_market_data_extension_fields_totalvaluetraded.display(value, buffer, offset, packet, parent)
 
@@ -1861,6 +1990,9 @@ sse_ssesecurities_mdgw_is120_v0_63.tickbytick_trade_market_data_extension_fields
 
 -- Size: Tick-by-Tick Trade Market Data Extension Fields TotalValueTraded
 sse_ssesecurities_mdgw_is120_v0_63.tickbytick_trade_market_data_extension_fields_totalvaluetraded.size = 8
+
+-- Parse: Tick-by-Tick Trade Market Data Extension Fields TotalValueTraded
+sse_ssesecurities_mdgw_is120_v0_63.tickbytick_trade_market_data_extension_fields_totalvaluetraded.parse = TvbRange.uint64
 
 -- Display: Tick-by-Tick Trade Market Data Extension Fields TotalValueTraded
 sse_ssesecurities_mdgw_is120_v0_63.tickbytick_trade_market_data_extension_fields_totalvaluetraded.display = function(value)
@@ -1876,7 +2008,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.tickbytick_trade_market_data_extension_fields_totalvaluetraded.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.tickbytick_trade_market_data_extension_fields_totalvaluetraded.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = sse_ssesecurities_mdgw_is120_v0_63.tickbytick_trade_market_data_extension_fields_totalvaluetraded.parse(range)
   local value = sse_ssesecurities_mdgw_is120_v0_63.tickbytick_trade_market_data_extension_fields_totalvaluetraded.translate(raw)
   local display = sse_ssesecurities_mdgw_is120_v0_63.tickbytick_trade_market_data_extension_fields_totalvaluetraded.display(value, buffer, offset, packet, parent)
 
@@ -1891,6 +2023,9 @@ sse_ssesecurities_mdgw_is120_v0_63.totalvolumetraded = {}
 -- Size: TotalVolumeTraded
 sse_ssesecurities_mdgw_is120_v0_63.totalvolumetraded.size = 8
 
+-- Parse: TotalVolumeTraded
+sse_ssesecurities_mdgw_is120_v0_63.totalvolumetraded.parse = TvbRange.uint64
+
 -- Display: TotalVolumeTraded
 sse_ssesecurities_mdgw_is120_v0_63.totalvolumetraded.display = function(value)
   return "TotalVolumeTraded: "..value
@@ -1900,7 +2035,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.totalvolumetraded.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.totalvolumetraded.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.totalvolumetraded.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.totalvolumetraded.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.totalvolumetraded, range, value, display)
@@ -1914,6 +2049,9 @@ sse_ssesecurities_mdgw_is120_v0_63.totnorelatedsym = {}
 -- Size: TotNoRelatedSym
 sse_ssesecurities_mdgw_is120_v0_63.totnorelatedsym.size = 4
 
+-- Parse: TotNoRelatedSym
+sse_ssesecurities_mdgw_is120_v0_63.totnorelatedsym.parse = TvbRange.uint
+
 -- Display: TotNoRelatedSym
 sse_ssesecurities_mdgw_is120_v0_63.totnorelatedsym.display = function(value)
   return "TotNoRelatedSym: "..value
@@ -1923,7 +2061,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.totnorelatedsym.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.totnorelatedsym.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.totnorelatedsym.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.totnorelatedsym.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.totnorelatedsym, range, value, display)
@@ -1937,6 +2075,9 @@ sse_ssesecurities_mdgw_is120_v0_63.tradedate = {}
 -- Size: TradeDate
 sse_ssesecurities_mdgw_is120_v0_63.tradedate.size = 4
 
+-- Parse: TradeDate
+sse_ssesecurities_mdgw_is120_v0_63.tradedate.parse = TvbRange.uint
+
 -- Display: TradeDate
 sse_ssesecurities_mdgw_is120_v0_63.tradedate.display = function(value)
   local year = math.floor(value / 10000)
@@ -1949,7 +2090,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.tradedate.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.tradedate.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.tradedate.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.tradedate.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.tradedate, range, value, display)
@@ -1962,6 +2103,9 @@ sse_ssesecurities_mdgw_is120_v0_63.trademethod = {}
 
 -- Size: TradeMethod
 sse_ssesecurities_mdgw_is120_v0_63.trademethod.size = 1
+
+-- Parse: TradeMethod
+sse_ssesecurities_mdgw_is120_v0_63.trademethod.parse = TvbRange.uint
 
 -- Display: TradeMethod
 sse_ssesecurities_mdgw_is120_v0_63.trademethod.labels = {
@@ -1983,7 +2127,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.trademethod.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.trademethod.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.trademethod.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.trademethod.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.trademethod, range, value, display)
@@ -2066,6 +2210,9 @@ sse_ssesecurities_mdgw_is120_v0_63.tradsesmode = {}
 -- Size: TradSesMode
 sse_ssesecurities_mdgw_is120_v0_63.tradsesmode.size = 1
 
+-- Parse: TradSesMode
+sse_ssesecurities_mdgw_is120_v0_63.tradsesmode.parse = TvbRange.uint
+
 -- Display: TradSesMode
 sse_ssesecurities_mdgw_is120_v0_63.tradsesmode.labels = {
   [1] = "TradSesMode: System test (1)",
@@ -2081,7 +2228,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.tradsesmode.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.tradsesmode.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.tradsesmode.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.tradsesmode.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.tradsesmode, range, value, display)
@@ -2094,6 +2241,9 @@ sse_ssesecurities_mdgw_is120_v0_63.transacttime = {}
 
 -- Size: TransactTime
 sse_ssesecurities_mdgw_is120_v0_63.transacttime.size = 4
+
+-- Parse: TransactTime
+sse_ssesecurities_mdgw_is120_v0_63.transacttime.parse = TvbRange.uint
 
 -- Display: TransactTime
 sse_ssesecurities_mdgw_is120_v0_63.transacttime.display = function(value)
@@ -2109,7 +2259,7 @@ end
 sse_ssesecurities_mdgw_is120_v0_63.transacttime.dissect = function(buffer, offset, packet, parent)
   local length = sse_ssesecurities_mdgw_is120_v0_63.transacttime.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = sse_ssesecurities_mdgw_is120_v0_63.transacttime.parse(range)
   local display = sse_ssesecurities_mdgw_is120_v0_63.transacttime.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_sse_ssesecurities_mdgw_is120_v0_63.fields.transacttime, range, value, display)

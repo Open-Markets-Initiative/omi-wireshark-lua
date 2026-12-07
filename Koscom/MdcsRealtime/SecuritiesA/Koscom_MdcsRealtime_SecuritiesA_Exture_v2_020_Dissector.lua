@@ -620,7 +620,7 @@ omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ten_levels_with_lp_inde
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number = ProtoExpert.new("omi.koscom.mdcsrealtime.securitiesa.exture.v2.020.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.experts.not_a_number = ProtoExpert.new("koscom.mdcsrealtime.securitiesa.exture.v2.020.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Koscom MdcsRealtime SecuritiesA Exture 2.020 Formatting
@@ -980,6 +980,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.abnormal_rise = {}
 -- Size: Abnormal Rise
 koscom_mdcsrealtime_securitiesa_exture_v2_020.abnormal_rise.size = 1
 
+-- Parse: Abnormal Rise
+koscom_mdcsrealtime_securitiesa_exture_v2_020.abnormal_rise.parse = TvbRange.string
+
 -- Display: Abnormal Rise
 koscom_mdcsrealtime_securitiesa_exture_v2_020.abnormal_rise.display = function(value)
   return "Abnormal Rise: "..value
@@ -989,7 +992,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.abnormal_rise.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.abnormal_rise.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.abnormal_rise.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.abnormal_rise.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.abnormal_rise, range, value, display)
@@ -1335,6 +1338,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.after_market_possibility = {}
 -- Size: After Market Possibility
 koscom_mdcsrealtime_securitiesa_exture_v2_020.after_market_possibility.size = 1
 
+-- Parse: After Market Possibility
+koscom_mdcsrealtime_securitiesa_exture_v2_020.after_market_possibility.parse = TvbRange.string
+
 -- Display: After Market Possibility
 koscom_mdcsrealtime_securitiesa_exture_v2_020.after_market_possibility.display = function(value)
   return "After Market Possibility: "..value
@@ -1344,7 +1350,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.after_market_possibility.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.after_market_possibility.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.after_market_possibility.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.after_market_possibility.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.after_market_possibility, range, value, display)
@@ -1358,6 +1364,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.allocation_type_code = {}
 -- Size: Allocation Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.allocation_type_code.size = 1
 
+-- Parse: Allocation Type Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.allocation_type_code.parse = TvbRange.string
+
 -- Display: Allocation Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.allocation_type_code.display = function(value)
   return "Allocation Type Code: "..value
@@ -1367,7 +1376,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.allocation_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.allocation_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.allocation_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.allocation_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.allocation_type_code, range, value, display)
@@ -1381,6 +1390,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.amortization_type_code = {}
 -- Size: Amortization Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.amortization_type_code.size = 1
 
+-- Parse: Amortization Type Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.amortization_type_code.parse = TvbRange.string
+
 -- Display: Amortization Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.amortization_type_code.display = function(value)
   return "Amortization Type Code: "..value
@@ -1390,7 +1402,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.amortization_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.amortization_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.amortization_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.amortization_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.amortization_type_code, range, value, display)
@@ -1404,6 +1416,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.ampm_type_code = {}
 -- Size: Ampm Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.ampm_type_code.size = 1
 
+-- Parse: Ampm Type Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.ampm_type_code.parse = TvbRange.string
+
 -- Display: Ampm Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.ampm_type_code.display = function(value)
   return "Ampm Type Code: "..value
@@ -1413,7 +1428,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.ampm_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.ampm_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.ampm_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.ampm_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ampm_type_code, range, value, display)
@@ -1450,6 +1465,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.an_issue_of_which_base_price_is_se
 -- Size: An Issue Of Which Base Price Is Settled With A Todays Single Price
 koscom_mdcsrealtime_securitiesa_exture_v2_020.an_issue_of_which_base_price_is_settled_with_a_todays_single_price.size = 1
 
+-- Parse: An Issue Of Which Base Price Is Settled With A Todays Single Price
+koscom_mdcsrealtime_securitiesa_exture_v2_020.an_issue_of_which_base_price_is_settled_with_a_todays_single_price.parse = TvbRange.string
+
 -- Display: An Issue Of Which Base Price Is Settled With A Todays Single Price
 koscom_mdcsrealtime_securitiesa_exture_v2_020.an_issue_of_which_base_price_is_settled_with_a_todays_single_price.display = function(value)
   return "An Issue Of Which Base Price Is Settled With A Todays Single Price: "..value
@@ -1459,7 +1477,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.an_issue_of_which_base_price_is_settled_with_a_todays_single_price.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.an_issue_of_which_base_price_is_settled_with_a_todays_single_price.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.an_issue_of_which_base_price_is_settled_with_a_todays_single_price.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.an_issue_of_which_base_price_is_settled_with_a_todays_single_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.an_issue_of_which_base_price_is_settled_with_a_todays_single_price, range, value, display)
@@ -1511,6 +1529,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.announcement_of_estimated_trading_
 -- Size: Announcement Of Estimated Trading Price
 koscom_mdcsrealtime_securitiesa_exture_v2_020.announcement_of_estimated_trading_price.size = 1
 
+-- Parse: Announcement Of Estimated Trading Price
+koscom_mdcsrealtime_securitiesa_exture_v2_020.announcement_of_estimated_trading_price.parse = TvbRange.string
+
 -- Display: Announcement Of Estimated Trading Price
 koscom_mdcsrealtime_securitiesa_exture_v2_020.announcement_of_estimated_trading_price.display = function(value)
   return "Announcement Of Estimated Trading Price: "..value
@@ -1520,7 +1541,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.announcement_of_estimated_trading_price.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.announcement_of_estimated_trading_price.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.announcement_of_estimated_trading_price.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.announcement_of_estimated_trading_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.announcement_of_estimated_trading_price, range, value, display)
@@ -1949,6 +1970,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_bid_type_code = {}
 -- Size: Ask Bid Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_bid_type_code.size = 1
 
+-- Parse: Ask Bid Type Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_bid_type_code.parse = TvbRange.string
+
 -- Display: Ask Bid Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_bid_type_code.display = function(value)
   return "Ask Bid Type Code: "..value
@@ -1958,7 +1982,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_bid_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_bid_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_bid_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.ask_bid_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.ask_bid_type_code, range, value, display)
@@ -2877,6 +2901,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.average_spread_sign = {}
 -- Size: Average Spread Sign
 koscom_mdcsrealtime_securitiesa_exture_v2_020.average_spread_sign.size = 1
 
+-- Parse: Average Spread Sign
+koscom_mdcsrealtime_securitiesa_exture_v2_020.average_spread_sign.parse = TvbRange.string
+
 -- Display: Average Spread Sign
 koscom_mdcsrealtime_securitiesa_exture_v2_020.average_spread_sign.display = function(value)
   if value == "+" then
@@ -2896,7 +2923,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.average_spread_sign.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.average_spread_sign.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.average_spread_sign.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.average_spread_sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.average_spread_sign, range, value, display)
@@ -3023,6 +3050,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.back_door_listing = {}
 -- Size: Back Door Listing
 koscom_mdcsrealtime_securitiesa_exture_v2_020.back_door_listing.size = 1
 
+-- Parse: Back Door Listing
+koscom_mdcsrealtime_securitiesa_exture_v2_020.back_door_listing.parse = TvbRange.string
+
 -- Display: Back Door Listing
 koscom_mdcsrealtime_securitiesa_exture_v2_020.back_door_listing.display = function(value)
   return "Back Door Listing: "..value
@@ -3032,7 +3062,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.back_door_listing.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.back_door_listing.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.back_door_listing.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.back_door_listing.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.back_door_listing, range, value, display)
@@ -3111,6 +3141,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.base_price_change = {}
 -- Size: Base Price Change
 koscom_mdcsrealtime_securitiesa_exture_v2_020.base_price_change.size = 1
 
+-- Parse: Base Price Change
+koscom_mdcsrealtime_securitiesa_exture_v2_020.base_price_change.parse = TvbRange.string
+
 -- Display: Base Price Change
 koscom_mdcsrealtime_securitiesa_exture_v2_020.base_price_change.display = function(value)
   return "Base Price Change: "..value
@@ -3120,7 +3153,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.base_price_change.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.base_price_change.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.base_price_change.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.base_price_change.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.base_price_change, range, value, display)
@@ -3224,6 +3257,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.base_time = {}
 -- Size: Base Time
 koscom_mdcsrealtime_securitiesa_exture_v2_020.base_time.size = 6
 
+-- Parse: Base Time
+koscom_mdcsrealtime_securitiesa_exture_v2_020.base_time.parse = TvbRange.string
+
 -- Display: Base Time
 koscom_mdcsrealtime_securitiesa_exture_v2_020.base_time.display = function(value)
   if #value < 6 then
@@ -3237,7 +3273,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.base_time.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.base_time.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.base_time.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.base_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.base_time, range, value, display)
@@ -3296,6 +3332,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.basket_trading_in_the_pre_opening_
 -- Size: Basket Trading In The Pre Opening Market
 koscom_mdcsrealtime_securitiesa_exture_v2_020.basket_trading_in_the_pre_opening_market.size = 1
 
+-- Parse: Basket Trading In The Pre Opening Market
+koscom_mdcsrealtime_securitiesa_exture_v2_020.basket_trading_in_the_pre_opening_market.parse = TvbRange.string
+
 -- Display: Basket Trading In The Pre Opening Market
 koscom_mdcsrealtime_securitiesa_exture_v2_020.basket_trading_in_the_pre_opening_market.display = function(value)
   return "Basket Trading In The Pre Opening Market: "..value
@@ -3305,7 +3344,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.basket_trading_in_the_pre_opening_market.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.basket_trading_in_the_pre_opening_market.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.basket_trading_in_the_pre_opening_market.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.basket_trading_in_the_pre_opening_market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.basket_trading_in_the_pre_opening_market, range, value, display)
@@ -3357,6 +3396,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_ask_spread_unit_code = {}
 -- Size: Bid Ask Spread Unit Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_ask_spread_unit_code.size = 1
 
+-- Parse: Bid Ask Spread Unit Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_ask_spread_unit_code.parse = TvbRange.string
+
 -- Display: Bid Ask Spread Unit Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_ask_spread_unit_code.display = function(value)
   return "Bid Ask Spread Unit Code: "..value
@@ -3366,7 +3408,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_ask_spread_unit_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_ask_spread_unit_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_ask_spread_unit_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.bid_ask_spread_unit_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bid_ask_spread_unit_code, range, value, display)
@@ -3970,6 +4012,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.block_trading_in_the_pre_opening_m
 -- Size: Block Trading In The Pre Opening Market
 koscom_mdcsrealtime_securitiesa_exture_v2_020.block_trading_in_the_pre_opening_market.size = 1
 
+-- Parse: Block Trading In The Pre Opening Market
+koscom_mdcsrealtime_securitiesa_exture_v2_020.block_trading_in_the_pre_opening_market.parse = TvbRange.string
+
 -- Display: Block Trading In The Pre Opening Market
 koscom_mdcsrealtime_securitiesa_exture_v2_020.block_trading_in_the_pre_opening_market.display = function(value)
   return "Block Trading In The Pre Opening Market: "..value
@@ -3979,7 +4024,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.block_trading_in_the_pre_opening_market.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.block_trading_in_the_pre_opening_market.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.block_trading_in_the_pre_opening_market.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.block_trading_in_the_pre_opening_market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.block_trading_in_the_pre_opening_market, range, value, display)
@@ -4227,6 +4272,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_listing_type_code = {}
 -- Size: Bond Listing Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_listing_type_code.size = 1
 
+-- Parse: Bond Listing Type Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_listing_type_code.parse = TvbRange.string
+
 -- Display: Bond Listing Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_listing_type_code.display = function(value)
   return "Bond Listing Type Code: "..value
@@ -4236,7 +4284,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_listing_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_listing_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_listing_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.bond_listing_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bond_listing_type_code, range, value, display)
@@ -4295,6 +4343,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.bps_calculation = {}
 -- Size: Bps Calculation
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bps_calculation.size = 1
 
+-- Parse: Bps Calculation
+koscom_mdcsrealtime_securitiesa_exture_v2_020.bps_calculation.parse = TvbRange.string
+
 -- Display: Bps Calculation
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bps_calculation.display = function(value)
   return "Bps Calculation: "..value
@@ -4304,7 +4355,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.bps_calculation.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.bps_calculation.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.bps_calculation.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.bps_calculation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.bps_calculation, range, value, display)
@@ -4345,6 +4396,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_in_type_code = {}
 -- Size: Buy In Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_in_type_code.size = 1
 
+-- Parse: Buy In Type Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_in_type_code.parse = TvbRange.string
+
 -- Display: Buy In Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_in_type_code.display = function(value)
   return "Buy In Type Code: "..value
@@ -4354,7 +4408,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_in_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_in_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_in_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.buy_in_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.buy_in_type_code, range, value, display)
@@ -4961,6 +5015,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.calculation_time = {}
 -- Size: Calculation Time
 koscom_mdcsrealtime_securitiesa_exture_v2_020.calculation_time.size = 6
 
+-- Parse: Calculation Time
+koscom_mdcsrealtime_securitiesa_exture_v2_020.calculation_time.parse = TvbRange.string
+
 -- Display: Calculation Time
 koscom_mdcsrealtime_securitiesa_exture_v2_020.calculation_time.display = function(value)
   if #value < 6 then
@@ -4974,7 +5031,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.calculation_time.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.calculation_time.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.calculation_time.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.calculation_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.calculation_time, range, value, display)
@@ -5553,6 +5610,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_trading_in_the_pre_o
 -- Size: Closing Price Trading In The Pre Opening Market
 koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_trading_in_the_pre_opening_market.size = 1
 
+-- Parse: Closing Price Trading In The Pre Opening Market
+koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_trading_in_the_pre_opening_market.parse = TvbRange.string
+
 -- Display: Closing Price Trading In The Pre Opening Market
 koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_trading_in_the_pre_opening_market.display = function(value)
   return "Closing Price Trading In The Pre Opening Market: "..value
@@ -5562,7 +5622,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_trading_in_the_pre_opening_market.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_trading_in_the_pre_opening_market.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_trading_in_the_pre_opening_market.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_trading_in_the_pre_opening_market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.closing_price_trading_in_the_pre_opening_market, range, value, display)
@@ -5576,6 +5636,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_trading_possibility_
 -- Size: Closing Price Trading Possibility In The After Hours
 koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_trading_possibility_in_the_after_hours.size = 1
 
+-- Parse: Closing Price Trading Possibility In The After Hours
+koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_trading_possibility_in_the_after_hours.parse = TvbRange.string
+
 -- Display: Closing Price Trading Possibility In The After Hours
 koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_trading_possibility_in_the_after_hours.display = function(value)
   return "Closing Price Trading Possibility In The After Hours: "..value
@@ -5585,7 +5648,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_trading_possibility_in_the_after_hours.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_trading_possibility_in_the_after_hours.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_trading_possibility_in_the_after_hours.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.closing_price_trading_possibility_in_the_after_hours.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.closing_price_trading_possibility_in_the_after_hours, range, value, display)
@@ -6083,6 +6146,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.credit_order_possibillity = {}
 -- Size: Credit Order Possibillity
 koscom_mdcsrealtime_securitiesa_exture_v2_020.credit_order_possibillity.size = 1
 
+-- Parse: Credit Order Possibillity
+koscom_mdcsrealtime_securitiesa_exture_v2_020.credit_order_possibillity.parse = TvbRange.string
+
 -- Display: Credit Order Possibillity
 koscom_mdcsrealtime_securitiesa_exture_v2_020.credit_order_possibillity.display = function(value)
   return "Credit Order Possibillity: "..value
@@ -6092,7 +6158,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.credit_order_possibillity.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.credit_order_possibillity.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.credit_order_possibillity.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.credit_order_possibillity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.credit_order_possibillity, range, value, display)
@@ -6201,6 +6267,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.current_time = {}
 -- Size: Current Time
 koscom_mdcsrealtime_securitiesa_exture_v2_020.current_time.size = 4
 
+-- Parse: Current Time
+koscom_mdcsrealtime_securitiesa_exture_v2_020.current_time.parse = TvbRange.string
+
 -- Display: Current Time
 koscom_mdcsrealtime_securitiesa_exture_v2_020.current_time.display = function(value)
   if #value < 4 then
@@ -6221,7 +6290,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.current_time.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.current_time.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.current_time.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.current_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.current_time, range, value, display)
@@ -6340,6 +6409,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.designation = {}
 -- Size: Designation
 koscom_mdcsrealtime_securitiesa_exture_v2_020.designation.size = 1
 
+-- Parse: Designation
+koscom_mdcsrealtime_securitiesa_exture_v2_020.designation.parse = TvbRange.string
+
 -- Display: Designation
 koscom_mdcsrealtime_securitiesa_exture_v2_020.designation.display = function(value)
   return "Designation: "..value
@@ -6349,7 +6421,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.designation.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.designation.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.designation.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.designation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.designation, range, value, display)
@@ -6432,6 +6504,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.discrete_time_trading = {}
 -- Size: Discrete Time Trading
 koscom_mdcsrealtime_securitiesa_exture_v2_020.discrete_time_trading.size = 1
 
+-- Parse: Discrete Time Trading
+koscom_mdcsrealtime_securitiesa_exture_v2_020.discrete_time_trading.parse = TvbRange.string
+
 -- Display: Discrete Time Trading
 koscom_mdcsrealtime_securitiesa_exture_v2_020.discrete_time_trading.display = function(value)
   return "Discrete Time Trading: "..value
@@ -6441,7 +6516,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.discrete_time_trading.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.discrete_time_trading.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.discrete_time_trading.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.discrete_time_trading.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.discrete_time_trading, range, value, display)
@@ -6658,6 +6733,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.dps_calculation = {}
 -- Size: Dps Calculation
 koscom_mdcsrealtime_securitiesa_exture_v2_020.dps_calculation.size = 1
 
+-- Parse: Dps Calculation
+koscom_mdcsrealtime_securitiesa_exture_v2_020.dps_calculation.parse = TvbRange.string
+
 -- Display: Dps Calculation
 koscom_mdcsrealtime_securitiesa_exture_v2_020.dps_calculation.display = function(value)
   return "Dps Calculation: "..value
@@ -6667,7 +6745,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.dps_calculation.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.dps_calculation.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.dps_calculation.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.dps_calculation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.dps_calculation, range, value, display)
@@ -6839,6 +6917,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.early_redemption_criteria_code = {
 -- Size: Early Redemption Criteria Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.early_redemption_criteria_code.size = 1
 
+-- Parse: Early Redemption Criteria Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.early_redemption_criteria_code.parse = TvbRange.string
+
 -- Display: Early Redemption Criteria Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.early_redemption_criteria_code.display = function(value)
   return "Early Redemption Criteria Code: "..value
@@ -6848,7 +6929,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.early_redemption_criteria_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.early_redemption_criteria_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.early_redemption_criteria_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.early_redemption_criteria_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.early_redemption_criteria_code, range, value, display)
@@ -7194,6 +7275,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.elw_rights_type_code = {}
 -- Size: Elw Rights Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.elw_rights_type_code.size = 1
 
+-- Parse: Elw Rights Type Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.elw_rights_type_code.parse = TvbRange.string
+
 -- Display: Elw Rights Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.elw_rights_type_code.display = function(value)
   return "Elw Rights Type Code: "..value
@@ -7203,7 +7287,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.elw_rights_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.elw_rights_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.elw_rights_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.elw_rights_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.elw_rights_type_code, range, value, display)
@@ -7216,6 +7300,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.end_keyword = {}
 
 -- Size: End Keyword
 koscom_mdcsrealtime_securitiesa_exture_v2_020.end_keyword.size = 1
+
+-- Parse: End Keyword
+koscom_mdcsrealtime_securitiesa_exture_v2_020.end_keyword.parse = TvbRange.uint
 
 -- Display: End Keyword
 koscom_mdcsrealtime_securitiesa_exture_v2_020.end_keyword.labels = {
@@ -7230,7 +7317,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.end_keyword.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.end_keyword.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.end_keyword.parse(range)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.end_keyword.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.end_keyword, range, value, display)
@@ -7312,6 +7399,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.eps_calculation = {}
 -- Size: Eps Calculation
 koscom_mdcsrealtime_securitiesa_exture_v2_020.eps_calculation.size = 1
 
+-- Parse: Eps Calculation
+koscom_mdcsrealtime_securitiesa_exture_v2_020.eps_calculation.parse = TvbRange.string
+
 -- Display: Eps Calculation
 koscom_mdcsrealtime_securitiesa_exture_v2_020.eps_calculation.display = function(value)
   return "Eps Calculation: "..value
@@ -7321,7 +7411,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.eps_calculation.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.eps_calculation.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.eps_calculation.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.eps_calculation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.eps_calculation, range, value, display)
@@ -7411,6 +7501,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.etf_replication_methods_type_code 
 -- Size: Etf Replication Methods Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.etf_replication_methods_type_code.size = 1
 
+-- Parse: Etf Replication Methods Type Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.etf_replication_methods_type_code.parse = TvbRange.string
+
 -- Display: Etf Replication Methods Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.etf_replication_methods_type_code.display = function(value)
   return "Etf Replication Methods Type Code: "..value
@@ -7420,7 +7513,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.etf_replication_methods_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.etf_replication_methods_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.etf_replication_methods_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.etf_replication_methods_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.etf_replication_methods_type_code, range, value, display)
@@ -7502,6 +7595,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.etn_early_redemption_possibility =
 -- Size: Etn Early Redemption Possibility
 koscom_mdcsrealtime_securitiesa_exture_v2_020.etn_early_redemption_possibility.size = 1
 
+-- Parse: Etn Early Redemption Possibility
+koscom_mdcsrealtime_securitiesa_exture_v2_020.etn_early_redemption_possibility.parse = TvbRange.string
+
 -- Display: Etn Early Redemption Possibility
 koscom_mdcsrealtime_securitiesa_exture_v2_020.etn_early_redemption_possibility.display = function(value)
   return "Etn Early Redemption Possibility: "..value
@@ -7511,7 +7607,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.etn_early_redemption_possibility.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.etn_early_redemption_possibility.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.etn_early_redemption_possibility.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.etn_early_redemption_possibility.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.etn_early_redemption_possibility, range, value, display)
@@ -7662,6 +7758,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.etp_product_type_code = {}
 -- Size: Etp Product Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.etp_product_type_code.size = 1
 
+-- Parse: Etp Product Type Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.etp_product_type_code.parse = TvbRange.string
+
 -- Display: Etp Product Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.etp_product_type_code.display = function(value)
   return "Etp Product Type Code: "..value
@@ -7671,7 +7770,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.etp_product_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.etp_product_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.etp_product_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.etp_product_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.etp_product_type_code, range, value, display)
@@ -7963,6 +8062,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_1 = {}
 -- Size: Filler 1
 koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_1.size = 1
 
+-- Parse: Filler 1
+koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_1.parse = TvbRange.bytes
+
 -- Display: Filler 1
 koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_1.display = function(value)
   return "Filler 1: "..value
@@ -7972,7 +8074,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_1.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_1.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.filler_1, range, range:raw(), display)
@@ -7986,6 +8088,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_11 = {}
 -- Size: Filler 11
 koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_11.size = 11
 
+-- Parse: Filler 11
+koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_11.parse = TvbRange.bytes
+
 -- Display: Filler 11
 koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_11.display = function(value)
   return "Filler 11: "..value
@@ -7995,7 +8100,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_11.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_11.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_11.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_11.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.filler_11, range, range:raw(), display)
@@ -8009,6 +8114,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_3 = {}
 -- Size: Filler 3
 koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_3.size = 3
 
+-- Parse: Filler 3
+koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_3.parse = TvbRange.bytes
+
 -- Display: Filler 3
 koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_3.display = function(value)
   return "Filler 3: "..value
@@ -8018,7 +8126,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_3.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_3.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_3.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.filler_3, range, range:raw(), display)
@@ -8032,6 +8140,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_4 = {}
 -- Size: Filler 4
 koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_4.size = 4
 
+-- Parse: Filler 4
+koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_4.parse = TvbRange.bytes
+
 -- Display: Filler 4
 koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_4.display = function(value)
   return "Filler 4: "..value
@@ -8041,7 +8152,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_4.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_4.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.filler_4, range, range:raw(), display)
@@ -8055,6 +8166,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_8 = {}
 -- Size: Filler 8
 koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_8.size = 8
 
+-- Parse: Filler 8
+koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_8.parse = TvbRange.bytes
+
 -- Display: Filler 8
 koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_8.display = function(value)
   return "Filler 8: "..value
@@ -8064,7 +8178,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_8.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_8.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.filler_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.filler_8, range, range:raw(), display)
@@ -8077,6 +8191,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.final_ask_bid_type_code = {}
 
 -- Size: Final Ask Bid Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.final_ask_bid_type_code.size = 1
+
+-- Parse: Final Ask Bid Type Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.final_ask_bid_type_code.parse = TvbRange.string
 
 -- Display: Final Ask Bid Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.final_ask_bid_type_code.display = function(value)
@@ -8100,7 +8217,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.final_ask_bid_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.final_ask_bid_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.final_ask_bid_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.final_ask_bid_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.final_ask_bid_type_code, range, value, display)
@@ -8478,6 +8595,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.index_change_sign_against_the_prev
 -- Size: Index Change Sign Against The Previous Day
 koscom_mdcsrealtime_securitiesa_exture_v2_020.index_change_sign_against_the_previous_day.size = 1
 
+-- Parse: Index Change Sign Against The Previous Day
+koscom_mdcsrealtime_securitiesa_exture_v2_020.index_change_sign_against_the_previous_day.parse = TvbRange.string
+
 -- Display: Index Change Sign Against The Previous Day
 koscom_mdcsrealtime_securitiesa_exture_v2_020.index_change_sign_against_the_previous_day.display = function(value)
   if value == "+" then
@@ -8497,7 +8617,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.index_change_sign_against_the_previous_day.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.index_change_sign_against_the_previous_day.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.index_change_sign_against_the_previous_day.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.index_change_sign_against_the_previous_day.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_change_sign_against_the_previous_day, range, value, display)
@@ -8580,6 +8700,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.index_constituent = {}
 -- Size: Index Constituent
 koscom_mdcsrealtime_securitiesa_exture_v2_020.index_constituent.size = 1
 
+-- Parse: Index Constituent
+koscom_mdcsrealtime_securitiesa_exture_v2_020.index_constituent.parse = TvbRange.string
+
 -- Display: Index Constituent
 koscom_mdcsrealtime_securitiesa_exture_v2_020.index_constituent.labels = {
   ["0"] = "Index Constituent: Included In Etf Not In Index (0)",
@@ -8594,7 +8717,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.index_constituent.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.index_constituent.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.index_constituent.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.index_constituent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.index_constituent, range, value, display)
@@ -8950,6 +9073,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_caution_bond_type_code 
 -- Size: Investment Caution Bond Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_caution_bond_type_code.size = 1
 
+-- Parse: Investment Caution Bond Type Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_caution_bond_type_code.parse = TvbRange.string
+
 -- Display: Investment Caution Bond Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_caution_bond_type_code.display = function(value)
   return "Investment Caution Bond Type Code: "..value
@@ -8959,7 +9085,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_caution_bond_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_caution_bond_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_caution_bond_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_caution_bond_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.investment_caution_bond_type_code, range, value, display)
@@ -8973,6 +9099,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_caution_issue = {}
 -- Size: Investment Caution Issue
 koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_caution_issue.size = 1
 
+-- Parse: Investment Caution Issue
+koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_caution_issue.parse = TvbRange.string
+
 -- Display: Investment Caution Issue
 koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_caution_issue.display = function(value)
   return "Investment Caution Issue: "..value
@@ -8982,7 +9111,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_caution_issue.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_caution_issue.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_caution_issue.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_caution_issue.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.investment_caution_issue, range, value, display)
@@ -8996,6 +9125,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_institution_type_code =
 -- Size: Investment Institution Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_institution_type_code.size = 1
 
+-- Parse: Investment Institution Type Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_institution_type_code.parse = TvbRange.string
+
 -- Display: Investment Institution Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_institution_type_code.display = function(value)
   return "Investment Institution Type Code: "..value
@@ -9005,7 +9137,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_institution_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_institution_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_institution_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_institution_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.investment_institution_type_code, range, value, display)
@@ -9019,6 +9151,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_precaution_issue = {}
 -- Size: Investment Precaution Issue
 koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_precaution_issue.size = 1
 
+-- Parse: Investment Precaution Issue
+koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_precaution_issue.parse = TvbRange.string
+
 -- Display: Investment Precaution Issue
 koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_precaution_issue.display = function(value)
   return "Investment Precaution Issue: "..value
@@ -9028,7 +9163,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_precaution_issue.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_precaution_issue.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_precaution_issue.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.investment_precaution_issue.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.investment_precaution_issue, range, value, display)
@@ -9157,6 +9292,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.isin_on_a_current_page = {}
 -- Size: Isin On A Current Page
 koscom_mdcsrealtime_securitiesa_exture_v2_020.isin_on_a_current_page.size = 1
 
+-- Parse: Isin On A Current Page
+koscom_mdcsrealtime_securitiesa_exture_v2_020.isin_on_a_current_page.parse = TvbRange.string
+
 -- Display: Isin On A Current Page
 koscom_mdcsrealtime_securitiesa_exture_v2_020.isin_on_a_current_page.display = function(value)
   return "Isin On A Current Page: "..value
@@ -9166,7 +9304,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.isin_on_a_current_page.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.isin_on_a_current_page.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.isin_on_a_current_page.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.isin_on_a_current_page.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.isin_on_a_current_page, range, value, display)
@@ -9203,6 +9341,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.issue_for_administration = {}
 -- Size: Issue For Administration
 koscom_mdcsrealtime_securitiesa_exture_v2_020.issue_for_administration.size = 1
 
+-- Parse: Issue For Administration
+koscom_mdcsrealtime_securitiesa_exture_v2_020.issue_for_administration.parse = TvbRange.string
+
 -- Display: Issue For Administration
 koscom_mdcsrealtime_securitiesa_exture_v2_020.issue_for_administration.display = function(value)
   return "Issue For Administration: "..value
@@ -9212,7 +9353,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.issue_for_administration.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.issue_for_administration.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.issue_for_administration.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.issue_for_administration.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.issue_for_administration, range, value, display)
@@ -9461,6 +9602,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.knock_out_elw_type_code = {}
 -- Size: Knock Out Elw Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.knock_out_elw_type_code.size = 1
 
+-- Parse: Knock Out Elw Type Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.knock_out_elw_type_code.parse = TvbRange.string
+
 -- Display: Knock Out Elw Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.knock_out_elw_type_code.display = function(value)
   return "Knock Out Elw Type Code: "..value
@@ -9470,7 +9614,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.knock_out_elw_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.knock_out_elw_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.knock_out_elw_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.knock_out_elw_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.knock_out_elw_type_code, range, value, display)
@@ -9484,6 +9628,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.korea_corporate_governance_stock_p
 -- Size: Korea Corporate Governance Stock Price Index Kogi
 koscom_mdcsrealtime_securitiesa_exture_v2_020.korea_corporate_governance_stock_price_index_kogi.size = 1
 
+-- Parse: Korea Corporate Governance Stock Price Index Kogi
+koscom_mdcsrealtime_securitiesa_exture_v2_020.korea_corporate_governance_stock_price_index_kogi.parse = TvbRange.string
+
 -- Display: Korea Corporate Governance Stock Price Index Kogi
 koscom_mdcsrealtime_securitiesa_exture_v2_020.korea_corporate_governance_stock_price_index_kogi.display = function(value)
   return "Korea Corporate Governance Stock Price Index Kogi: "..value
@@ -9493,7 +9640,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.korea_corporate_governance_stock_price_index_kogi.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.korea_corporate_governance_stock_price_index_kogi.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.korea_corporate_governance_stock_price_index_kogi.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.korea_corporate_governance_stock_price_index_kogi.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.korea_corporate_governance_stock_price_index_kogi, range, value, display)
@@ -9507,6 +9654,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.korea_value_up_index = {}
 -- Size: Korea Value Up Index
 koscom_mdcsrealtime_securitiesa_exture_v2_020.korea_value_up_index.size = 1
 
+-- Parse: Korea Value Up Index
+koscom_mdcsrealtime_securitiesa_exture_v2_020.korea_value_up_index.parse = TvbRange.string
+
 -- Display: Korea Value Up Index
 koscom_mdcsrealtime_securitiesa_exture_v2_020.korea_value_up_index.display = function(value)
   return "Korea Value Up Index: "..value
@@ -9516,7 +9666,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.korea_value_up_index.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.korea_value_up_index.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.korea_value_up_index.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.korea_value_up_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.korea_value_up_index, range, value, display)
@@ -9530,6 +9680,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.kosdaq = {}
 -- Size: Kosdaq
 koscom_mdcsrealtime_securitiesa_exture_v2_020.kosdaq.size = 1
 
+-- Parse: Kosdaq
+koscom_mdcsrealtime_securitiesa_exture_v2_020.kosdaq.parse = TvbRange.string
+
 -- Display: Kosdaq
 koscom_mdcsrealtime_securitiesa_exture_v2_020.kosdaq.display = function(value)
   return "Kosdaq: "..value
@@ -9539,7 +9692,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.kosdaq.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.kosdaq.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.kosdaq.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.kosdaq.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.kosdaq, range, value, display)
@@ -9553,6 +9706,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.kosdaq_150 = {}
 -- Size: Kosdaq 150
 koscom_mdcsrealtime_securitiesa_exture_v2_020.kosdaq_150.size = 1
 
+-- Parse: Kosdaq 150
+koscom_mdcsrealtime_securitiesa_exture_v2_020.kosdaq_150.parse = TvbRange.string
+
 -- Display: Kosdaq 150
 koscom_mdcsrealtime_securitiesa_exture_v2_020.kosdaq_150.display = function(value)
   return "Kosdaq 150: "..value
@@ -9562,7 +9718,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.kosdaq_150.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.kosdaq_150.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.kosdaq_150.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.kosdaq_150.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.kosdaq_150, range, value, display)
@@ -9576,6 +9732,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi = {}
 -- Size: Kospi
 koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi.size = 1
 
+-- Parse: Kospi
+koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi.parse = TvbRange.string
+
 -- Display: Kospi
 koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi.display = function(value)
   return "Kospi: "..value
@@ -9585,7 +9744,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.kospi, range, value, display)
@@ -9599,6 +9758,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_100 = {}
 -- Size: Kospi 100
 koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_100.size = 1
 
+-- Parse: Kospi 100
+koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_100.parse = TvbRange.string
+
 -- Display: Kospi 100
 koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_100.display = function(value)
   return "Kospi 100: "..value
@@ -9608,7 +9770,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_100.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_100.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_100.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_100.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.kospi_100, range, value, display)
@@ -9622,6 +9784,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_high_dividend_yield_inde
 -- Size: Kospi 200 High Dividend Yield Index
 koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_high_dividend_yield_index.size = 1
 
+-- Parse: Kospi 200 High Dividend Yield Index
+koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_high_dividend_yield_index.parse = TvbRange.string
+
 -- Display: Kospi 200 High Dividend Yield Index
 koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_high_dividend_yield_index.display = function(value)
   return "Kospi 200 High Dividend Yield Index: "..value
@@ -9631,7 +9796,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_high_dividend_yield_index.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_high_dividend_yield_index.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_high_dividend_yield_index.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_high_dividend_yield_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.kospi_200_high_dividend_yield_index, range, value, display)
@@ -9645,6 +9810,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_sector_code_1 = {}
 -- Size: Kospi 200 Sector Code 1
 koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_sector_code_1.size = 1
 
+-- Parse: Kospi 200 Sector Code 1
+koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_sector_code_1.parse = TvbRange.string
+
 -- Display: Kospi 200 Sector Code 1
 koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_sector_code_1.display = function(value)
   return "Kospi 200 Sector Code 1: "..value
@@ -9654,7 +9822,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_sector_code_1.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_sector_code_1.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_sector_code_1.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_sector_code_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.kospi_200_sector_code_1, range, value, display)
@@ -9668,6 +9836,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_sector_code_2 = {}
 -- Size: Kospi 200 Sector Code 2
 koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_sector_code_2.size = 1
 
+-- Parse: Kospi 200 Sector Code 2
+koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_sector_code_2.parse = TvbRange.string
+
 -- Display: Kospi 200 Sector Code 2
 koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_sector_code_2.display = function(value)
   return "Kospi 200 Sector Code 2: "..value
@@ -9677,7 +9848,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_sector_code_2.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_sector_code_2.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_sector_code_2.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_200_sector_code_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.kospi_200_sector_code_2, range, value, display)
@@ -9691,6 +9862,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_50 = {}
 -- Size: Kospi 50
 koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_50.size = 1
 
+-- Parse: Kospi 50
+koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_50.parse = TvbRange.string
+
 -- Display: Kospi 50
 koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_50.display = function(value)
   return "Kospi 50: "..value
@@ -9700,7 +9874,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_50.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_50.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_50.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.kospi_50.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.kospi_50, range, value, display)
@@ -9714,6 +9888,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_100 = {}
 -- Size: Krx 100
 koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_100.size = 1
 
+-- Parse: Krx 100
+koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_100.parse = TvbRange.string
+
 -- Display: Krx 100
 koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_100.display = function(value)
   return "Krx 100: "..value
@@ -9723,7 +9900,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_100.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_100.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_100.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_100.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.krx_100, range, value, display)
@@ -9737,6 +9914,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_300 = {}
 -- Size: Krx 300
 koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_300.size = 1
 
+-- Parse: Krx 300
+koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_300.parse = TvbRange.string
+
 -- Display: Krx 300
 koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_300.display = function(value)
   return "Krx 300: "..value
@@ -9746,7 +9926,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_300.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_300.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_300.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_300.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.krx_300, range, value, display)
@@ -9760,6 +9940,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_bbig_index = {}
 -- Size: Krx Bbig Index
 koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_bbig_index.size = 1
 
+-- Parse: Krx Bbig Index
+koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_bbig_index.parse = TvbRange.string
+
 -- Display: Krx Bbig Index
 koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_bbig_index.display = function(value)
   return "Krx Bbig Index: "..value
@@ -9769,7 +9952,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_bbig_index.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_bbig_index.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_bbig_index.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_bbig_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.krx_bbig_index, range, value, display)
@@ -9783,6 +9966,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_bio_top_10_index = {}
 -- Size: Krx Bio Top 10 Index
 koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_bio_top_10_index.size = 1
 
+-- Parse: Krx Bio Top 10 Index
+koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_bio_top_10_index.parse = TvbRange.string
+
 -- Display: Krx Bio Top 10 Index
 koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_bio_top_10_index.display = function(value)
   return "Krx Bio Top 10 Index: "..value
@@ -9792,7 +9978,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_bio_top_10_index.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_bio_top_10_index.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_bio_top_10_index.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_bio_top_10_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.krx_bio_top_10_index, range, value, display)
@@ -9806,6 +9992,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_secondary_battery_top_10_index
 -- Size: Krx Secondary Battery Top 10 Index
 koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_secondary_battery_top_10_index.size = 1
 
+-- Parse: Krx Secondary Battery Top 10 Index
+koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_secondary_battery_top_10_index.parse = TvbRange.string
+
 -- Display: Krx Secondary Battery Top 10 Index
 koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_secondary_battery_top_10_index.display = function(value)
   return "Krx Secondary Battery Top 10 Index: "..value
@@ -9815,7 +10004,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_secondary_battery_top_10_index.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_secondary_battery_top_10_index.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_secondary_battery_top_10_index.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.krx_secondary_battery_top_10_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.krx_secondary_battery_top_10_index, range, value, display)
@@ -9894,6 +10083,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.liquidation_trade = {}
 -- Size: Liquidation Trade
 koscom_mdcsrealtime_securitiesa_exture_v2_020.liquidation_trade.size = 1
 
+-- Parse: Liquidation Trade
+koscom_mdcsrealtime_securitiesa_exture_v2_020.liquidation_trade.parse = TvbRange.string
+
 -- Display: Liquidation Trade
 koscom_mdcsrealtime_securitiesa_exture_v2_020.liquidation_trade.display = function(value)
   return "Liquidation Trade: "..value
@@ -9903,7 +10095,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.liquidation_trade.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.liquidation_trade.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.liquidation_trade.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.liquidation_trade.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.liquidation_trade, range, value, display)
@@ -9985,6 +10177,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.loss_category = {}
 -- Size: Loss Category
 koscom_mdcsrealtime_securitiesa_exture_v2_020.loss_category.size = 1
 
+-- Parse: Loss Category
+koscom_mdcsrealtime_securitiesa_exture_v2_020.loss_category.parse = TvbRange.string
+
 -- Display: Loss Category
 koscom_mdcsrealtime_securitiesa_exture_v2_020.loss_category.display = function(value)
   return "Loss Category: "..value
@@ -9994,7 +10189,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.loss_category.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.loss_category.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.loss_category.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.loss_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.loss_category, range, value, display)
@@ -10107,6 +10302,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.low_liquidity = {}
 -- Size: Low Liquidity
 koscom_mdcsrealtime_securitiesa_exture_v2_020.low_liquidity.size = 1
 
+-- Parse: Low Liquidity
+koscom_mdcsrealtime_securitiesa_exture_v2_020.low_liquidity.parse = TvbRange.string
+
 -- Display: Low Liquidity
 koscom_mdcsrealtime_securitiesa_exture_v2_020.low_liquidity.display = function(value)
   return "Low Liquidity: "..value
@@ -10116,7 +10314,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.low_liquidity.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.low_liquidity.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.low_liquidity.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.low_liquidity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.low_liquidity, range, value, display)
@@ -10381,6 +10579,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.lp_order = {}
 -- Size: Lp Order
 koscom_mdcsrealtime_securitiesa_exture_v2_020.lp_order.size = 1
 
+-- Parse: Lp Order
+koscom_mdcsrealtime_securitiesa_exture_v2_020.lp_order.parse = TvbRange.string
+
 -- Display: Lp Order
 koscom_mdcsrealtime_securitiesa_exture_v2_020.lp_order.display = function(value)
   return "Lp Order: "..value
@@ -10390,7 +10591,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.lp_order.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.lp_order.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.lp_order.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.lp_order.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.lp_order, range, value, display)
@@ -10427,6 +10628,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.market_alert = {}
 -- Size: Market Alert
 koscom_mdcsrealtime_securitiesa_exture_v2_020.market_alert.size = 1
 
+-- Parse: Market Alert
+koscom_mdcsrealtime_securitiesa_exture_v2_020.market_alert.parse = TvbRange.string
+
 -- Display: Market Alert
 koscom_mdcsrealtime_securitiesa_exture_v2_020.market_alert.display = function(value)
   return "Market Alert: "..value
@@ -10436,7 +10640,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.market_alert.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_alert.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_alert.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_alert.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_alert, range, value, display)
@@ -10473,6 +10677,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.market_capitalization_type_code = 
 -- Size: Market Capitalization Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.market_capitalization_type_code.size = 1
 
+-- Parse: Market Capitalization Type Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.market_capitalization_type_code.parse = TvbRange.string
+
 -- Display: Market Capitalization Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.market_capitalization_type_code.display = function(value)
   return "Market Capitalization Type Code: "..value
@@ -10482,7 +10689,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.market_capitalization_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_capitalization_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_capitalization_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_capitalization_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_capitalization_type_code, range, value, display)
@@ -10679,6 +10886,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.market_making_lp_type_code = {}
 -- Size: Market Making Lp Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.market_making_lp_type_code.size = 1
 
+-- Parse: Market Making Lp Type Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.market_making_lp_type_code.parse = TvbRange.string
+
 -- Display: Market Making Lp Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.market_making_lp_type_code.display = function(value)
   return "Market Making Lp Type Code: "..value
@@ -10688,7 +10898,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.market_making_lp_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_making_lp_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_making_lp_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_making_lp_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_making_lp_type_code, range, value, display)
@@ -10702,6 +10912,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.market_making_possibility = {}
 -- Size: Market Making Possibility
 koscom_mdcsrealtime_securitiesa_exture_v2_020.market_making_possibility.size = 1
 
+-- Parse: Market Making Possibility
+koscom_mdcsrealtime_securitiesa_exture_v2_020.market_making_possibility.parse = TvbRange.string
+
 -- Display: Market Making Possibility
 koscom_mdcsrealtime_securitiesa_exture_v2_020.market_making_possibility.display = function(value)
   return "Market Making Possibility: "..value
@@ -10711,7 +10924,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.market_making_possibility.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_making_possibility.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_making_possibility.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.market_making_possibility.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.market_making_possibility, range, value, display)
@@ -11814,6 +12027,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.national_stock = {}
 -- Size: National Stock
 koscom_mdcsrealtime_securitiesa_exture_v2_020.national_stock.size = 1
 
+-- Parse: National Stock
+koscom_mdcsrealtime_securitiesa_exture_v2_020.national_stock.parse = TvbRange.string
+
 -- Display: National Stock
 koscom_mdcsrealtime_securitiesa_exture_v2_020.national_stock.display = function(value)
   return "National Stock: "..value
@@ -11823,7 +12039,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.national_stock.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.national_stock.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.national_stock.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.national_stock.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.national_stock, range, value, display)
@@ -12785,6 +13001,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.option_rights_type_code = {}
 -- Size: Option Rights Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.option_rights_type_code.size = 1
 
+-- Parse: Option Rights Type Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.option_rights_type_code.parse = TvbRange.string
+
 -- Display: Option Rights Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.option_rights_type_code.display = function(value)
   return "Option Rights Type Code: "..value
@@ -12794,7 +13013,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.option_rights_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.option_rights_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.option_rights_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.option_rights_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.option_rights_type_code, range, value, display)
@@ -12808,6 +13027,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.other_stock_type_code = {}
 -- Size: Other Stock Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.other_stock_type_code.size = 1
 
+-- Parse: Other Stock Type Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.other_stock_type_code.parse = TvbRange.string
+
 -- Display: Other Stock Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.other_stock_type_code.display = function(value)
   return "Other Stock Type Code: "..value
@@ -12817,7 +13039,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.other_stock_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.other_stock_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.other_stock_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.other_stock_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.other_stock_type_code, range, value, display)
@@ -12899,6 +13121,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.payment_methods = {}
 -- Size: Payment Methods
 koscom_mdcsrealtime_securitiesa_exture_v2_020.payment_methods.size = 1
 
+-- Parse: Payment Methods
+koscom_mdcsrealtime_securitiesa_exture_v2_020.payment_methods.parse = TvbRange.string
+
 -- Display: Payment Methods
 koscom_mdcsrealtime_securitiesa_exture_v2_020.payment_methods.display = function(value)
   return "Payment Methods: "..value
@@ -12908,7 +13133,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.payment_methods.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.payment_methods.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.payment_methods.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.payment_methods.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.payment_methods, range, value, display)
@@ -13012,6 +13237,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.perpetual_bond_maturity_structure_
 -- Size: Perpetual Bond Maturity Structure Status
 koscom_mdcsrealtime_securitiesa_exture_v2_020.perpetual_bond_maturity_structure_status.size = 1
 
+-- Parse: Perpetual Bond Maturity Structure Status
+koscom_mdcsrealtime_securitiesa_exture_v2_020.perpetual_bond_maturity_structure_status.parse = TvbRange.string
+
 -- Display: Perpetual Bond Maturity Structure Status
 koscom_mdcsrealtime_securitiesa_exture_v2_020.perpetual_bond_maturity_structure_status.display = function(value)
   return "Perpetual Bond Maturity Structure Status: "..value
@@ -13021,7 +13249,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.perpetual_bond_maturity_structure_status.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.perpetual_bond_maturity_structure_status.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.perpetual_bond_maturity_structure_status.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.perpetual_bond_maturity_structure_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.perpetual_bond_maturity_structure_status, range, value, display)
@@ -13071,6 +13299,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_market_possibility = {}
 -- Size: Pre Market Possibility
 koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_market_possibility.size = 1
 
+-- Parse: Pre Market Possibility
+koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_market_possibility.parse = TvbRange.string
+
 -- Display: Pre Market Possibility
 koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_market_possibility.display = function(value)
   return "Pre Market Possibility: "..value
@@ -13080,7 +13311,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_market_possibility.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_market_possibility.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_market_possibility.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.pre_market_possibility.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.pre_market_possibility, range, value, display)
@@ -13094,6 +13325,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.preferred_stocks_with_lesser_share
 -- Size: Preferred Stocks With Lesser Shares
 koscom_mdcsrealtime_securitiesa_exture_v2_020.preferred_stocks_with_lesser_shares.size = 1
 
+-- Parse: Preferred Stocks With Lesser Shares
+koscom_mdcsrealtime_securitiesa_exture_v2_020.preferred_stocks_with_lesser_shares.parse = TvbRange.string
+
 -- Display: Preferred Stocks With Lesser Shares
 koscom_mdcsrealtime_securitiesa_exture_v2_020.preferred_stocks_with_lesser_shares.display = function(value)
   return "Preferred Stocks With Lesser Shares: "..value
@@ -13103,7 +13337,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.preferred_stocks_with_lesser_shares.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.preferred_stocks_with_lesser_shares.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.preferred_stocks_with_lesser_shares.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.preferred_stocks_with_lesser_shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.preferred_stocks_with_lesser_shares, range, value, display)
@@ -13117,6 +13351,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.price_change_against_previous_day 
 -- Size: Price Change Against Previous Day
 koscom_mdcsrealtime_securitiesa_exture_v2_020.price_change_against_previous_day.size = 1
 
+-- Parse: Price Change Against Previous Day
+koscom_mdcsrealtime_securitiesa_exture_v2_020.price_change_against_previous_day.parse = TvbRange.string
+
 -- Display: Price Change Against Previous Day
 koscom_mdcsrealtime_securitiesa_exture_v2_020.price_change_against_previous_day.display = function(value)
   return "Price Change Against Previous Day: "..value
@@ -13126,7 +13363,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.price_change_against_previous_day.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.price_change_against_previous_day.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.price_change_against_previous_day.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.price_change_against_previous_day.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.price_change_against_previous_day, range, value, display)
@@ -13140,6 +13377,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.price_limit_range_expansion_for_ba
 -- Size: Price Limit Range Expansion For Base Issue Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.price_limit_range_expansion_for_base_issue_type_code.size = 1
 
+-- Parse: Price Limit Range Expansion For Base Issue Type Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.price_limit_range_expansion_for_base_issue_type_code.parse = TvbRange.string
+
 -- Display: Price Limit Range Expansion For Base Issue Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.price_limit_range_expansion_for_base_issue_type_code.display = function(value)
   return "Price Limit Range Expansion For Base Issue Type Code: "..value
@@ -13149,7 +13389,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.price_limit_range_expansion_for_base_issue_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.price_limit_range_expansion_for_base_issue_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.price_limit_range_expansion_for_base_issue_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.price_limit_range_expansion_for_base_issue_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.price_limit_range_expansion_for_base_issue_type_code, range, value, display)
@@ -13186,6 +13426,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.processing_time_of_trading_system 
 -- Size: Processing Time Of Trading System
 koscom_mdcsrealtime_securitiesa_exture_v2_020.processing_time_of_trading_system.size = 12
 
+-- Parse: Processing Time Of Trading System
+koscom_mdcsrealtime_securitiesa_exture_v2_020.processing_time_of_trading_system.parse = TvbRange.string
+
 -- Display: Processing Time Of Trading System
 koscom_mdcsrealtime_securitiesa_exture_v2_020.processing_time_of_trading_system.display = function(value)
   if #value < 12 then
@@ -13199,7 +13442,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.processing_time_of_trading_system.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.processing_time_of_trading_system.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.processing_time_of_trading_system.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.processing_time_of_trading_system.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.processing_time_of_trading_system, range, value, display)
@@ -13297,6 +13540,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_including_isin
 -- Size: Public Announcement Including Isin
 koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_including_isin.size = 1
 
+-- Parse: Public Announcement Including Isin
+koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_including_isin.parse = TvbRange.string
+
 -- Display: Public Announcement Including Isin
 koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_including_isin.display = function(value)
   return "Public Announcement Including Isin: "..value
@@ -13306,7 +13552,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_including_isin.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_including_isin.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_including_isin.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_including_isin.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_including_isin, range, value, display)
@@ -13319,6 +13565,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_language_type_
 
 -- Size: Public Announcement Language Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_language_type_code.size = 1
+
+-- Parse: Public Announcement Language Type Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_language_type_code.parse = TvbRange.string
 
 -- Display: Public Announcement Language Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_language_type_code.labels = {
@@ -13334,7 +13583,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_language_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_language_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_language_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_language_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_language_type_code, range, value, display)
@@ -13347,6 +13596,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_market_code = 
 
 -- Size: Public Announcement Market Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_market_code.size = 1
+
+-- Parse: Public Announcement Market Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_market_code.parse = TvbRange.string
 
 -- Display: Public Announcement Market Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_market_code.labels = {
@@ -13365,7 +13617,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_market_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_market_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_market_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_market_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_market_code, range, value, display)
@@ -13378,6 +13630,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_process_code =
 
 -- Size: Public Announcement Process Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_process_code.size = 1
+
+-- Parse: Public Announcement Process Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_process_code.parse = TvbRange.string
 
 -- Display: Public Announcement Process Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_process_code.labels = {
@@ -13393,7 +13648,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_process_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_process_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_process_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.public_announcement_process_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.public_announcement_process_code, range, value, display)
@@ -13552,6 +13807,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.random_end_trigger_code = {}
 -- Size: Random End Trigger Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.random_end_trigger_code.size = 1
 
+-- Parse: Random End Trigger Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.random_end_trigger_code.parse = TvbRange.string
+
 -- Display: Random End Trigger Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.random_end_trigger_code.display = function(value)
   return "Random End Trigger Code: "..value
@@ -13561,7 +13819,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.random_end_trigger_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.random_end_trigger_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.random_end_trigger_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.random_end_trigger_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.random_end_trigger_code, range, value, display)
@@ -13575,6 +13833,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.record_date_of_dividend_payout = {
 -- Size: Record Date Of Dividend Payout
 koscom_mdcsrealtime_securitiesa_exture_v2_020.record_date_of_dividend_payout.size = 1
 
+-- Parse: Record Date Of Dividend Payout
+koscom_mdcsrealtime_securitiesa_exture_v2_020.record_date_of_dividend_payout.parse = TvbRange.string
+
 -- Display: Record Date Of Dividend Payout
 koscom_mdcsrealtime_securitiesa_exture_v2_020.record_date_of_dividend_payout.display = function(value)
   return "Record Date Of Dividend Payout: "..value
@@ -13584,7 +13845,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.record_date_of_dividend_payout.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.record_date_of_dividend_payout.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.record_date_of_dividend_payout.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.record_date_of_dividend_payout.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.record_date_of_dividend_payout, range, value, display)
@@ -13712,6 +13973,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.regs = {}
 -- Size: Regs
 koscom_mdcsrealtime_securitiesa_exture_v2_020.regs.size = 1
 
+-- Parse: Regs
+koscom_mdcsrealtime_securitiesa_exture_v2_020.regs.parse = TvbRange.string
+
 -- Display: Regs
 koscom_mdcsrealtime_securitiesa_exture_v2_020.regs.display = function(value)
   return "Regs: "..value
@@ -13721,7 +13985,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.regs.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.regs.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.regs.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.regs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.regs, range, value, display)
@@ -13735,6 +13999,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.rei_ts_type_code = {}
 -- Size: Rei Ts Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.rei_ts_type_code.size = 1
 
+-- Parse: Rei Ts Type Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.rei_ts_type_code.parse = TvbRange.string
+
 -- Display: Rei Ts Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.rei_ts_type_code.display = function(value)
   return "Rei Ts Type Code: "..value
@@ -13744,7 +14011,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.rei_ts_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.rei_ts_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.rei_ts_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.rei_ts_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.rei_ts_type_code, range, value, display)
@@ -14275,6 +14542,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.retail_bond_generated_quotes = {}
 -- Size: Retail Bond Generated Quotes
 koscom_mdcsrealtime_securitiesa_exture_v2_020.retail_bond_generated_quotes.size = 1
 
+-- Parse: Retail Bond Generated Quotes
+koscom_mdcsrealtime_securitiesa_exture_v2_020.retail_bond_generated_quotes.parse = TvbRange.string
+
 -- Display: Retail Bond Generated Quotes
 koscom_mdcsrealtime_securitiesa_exture_v2_020.retail_bond_generated_quotes.display = function(value)
   return "Retail Bond Generated Quotes: "..value
@@ -14284,7 +14554,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.retail_bond_generated_quotes.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.retail_bond_generated_quotes.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.retail_bond_generated_quotes.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.retail_bond_generated_quotes.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.retail_bond_generated_quotes, range, value, display)
@@ -14321,6 +14591,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.rights_execution_type_code = {}
 -- Size: Rights Execution Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.rights_execution_type_code.size = 1
 
+-- Parse: Rights Execution Type Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.rights_execution_type_code.parse = TvbRange.string
+
 -- Display: Rights Execution Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.rights_execution_type_code.display = function(value)
   return "Rights Execution Type Code: "..value
@@ -14330,7 +14603,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.rights_execution_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.rights_execution_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.rights_execution_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.rights_execution_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.rights_execution_type_code, range, value, display)
@@ -14395,6 +14668,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.second_filler_11 = {}
 -- Size: Second Filler 11
 koscom_mdcsrealtime_securitiesa_exture_v2_020.second_filler_11.size = 11
 
+-- Parse: Second Filler 11
+koscom_mdcsrealtime_securitiesa_exture_v2_020.second_filler_11.parse = TvbRange.bytes
+
 -- Display: Second Filler 11
 koscom_mdcsrealtime_securitiesa_exture_v2_020.second_filler_11.display = function(value)
   return "Second Filler 11: "..value
@@ -14404,7 +14680,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.second_filler_11.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.second_filler_11.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.second_filler_11.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.second_filler_11.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.second_filler_11, range, range:raw(), display)
@@ -14418,6 +14694,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.section_type_code = {}
 -- Size: Section Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.section_type_code.size = 1
 
+-- Parse: Section Type Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.section_type_code.parse = TvbRange.string
+
 -- Display: Section Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.section_type_code.display = function(value)
   return "Section Type Code: "..value
@@ -14427,7 +14706,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.section_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.section_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.section_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.section_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.section_type_code, range, value, display)
@@ -14464,6 +14743,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.segment_type_code = {}
 -- Size: Segment Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.segment_type_code.size = 1
 
+-- Parse: Segment Type Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.segment_type_code.parse = TvbRange.string
+
 -- Display: Segment Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.segment_type_code.display = function(value)
   return "Segment Type Code: "..value
@@ -14473,7 +14755,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.segment_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.segment_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.segment_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.segment_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.segment_type_code, range, value, display)
@@ -14851,6 +15133,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.short_selling = {}
 -- Size: Short Selling
 koscom_mdcsrealtime_securitiesa_exture_v2_020.short_selling.size = 1
 
+-- Parse: Short Selling
+koscom_mdcsrealtime_securitiesa_exture_v2_020.short_selling.parse = TvbRange.string
+
 -- Display: Short Selling
 koscom_mdcsrealtime_securitiesa_exture_v2_020.short_selling.display = function(value)
   return "Short Selling: "..value
@@ -14860,7 +15145,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.short_selling.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.short_selling.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.short_selling.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.short_selling.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.short_selling, range, value, display)
@@ -14874,6 +15159,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.short_term_overheat_issue_type_cod
 -- Size: Short Term Overheat Issue Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.short_term_overheat_issue_type_code.size = 1
 
+-- Parse: Short Term Overheat Issue Type Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.short_term_overheat_issue_type_code.parse = TvbRange.string
+
 -- Display: Short Term Overheat Issue Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.short_term_overheat_issue_type_code.display = function(value)
   return "Short Term Overheat Issue Type Code: "..value
@@ -14883,7 +15171,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.short_term_overheat_issue_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.short_term_overheat_issue_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.short_term_overheat_issue_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.short_term_overheat_issue_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.short_term_overheat_issue_type_code, range, value, display)
@@ -14897,6 +15185,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.small_medium_sized_business = {}
 -- Size: Small Medium Sized Business
 koscom_mdcsrealtime_securitiesa_exture_v2_020.small_medium_sized_business.size = 1
 
+-- Parse: Small Medium Sized Business
+koscom_mdcsrealtime_securitiesa_exture_v2_020.small_medium_sized_business.parse = TvbRange.string
+
 -- Display: Small Medium Sized Business
 koscom_mdcsrealtime_securitiesa_exture_v2_020.small_medium_sized_business.display = function(value)
   return "Small Medium Sized Business: "..value
@@ -14906,7 +15197,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.small_medium_sized_business.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.small_medium_sized_business.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.small_medium_sized_business.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.small_medium_sized_business.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.small_medium_sized_business, range, value, display)
@@ -14920,6 +15211,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.spac = {}
 -- Size: Spac
 koscom_mdcsrealtime_securitiesa_exture_v2_020.spac.size = 1
 
+-- Parse: Spac
+koscom_mdcsrealtime_securitiesa_exture_v2_020.spac.parse = TvbRange.string
+
 -- Display: Spac
 koscom_mdcsrealtime_securitiesa_exture_v2_020.spac.display = function(value)
   return "Spac: "..value
@@ -14929,7 +15223,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.spac.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.spac.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.spac.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.spac.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.spac, range, value, display)
@@ -14943,6 +15237,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.spac_merger = {}
 -- Size: Spac Merger
 koscom_mdcsrealtime_securitiesa_exture_v2_020.spac_merger.size = 1
 
+-- Parse: Spac Merger
+koscom_mdcsrealtime_securitiesa_exture_v2_020.spac_merger.parse = TvbRange.string
+
 -- Display: Spac Merger
 koscom_mdcsrealtime_securitiesa_exture_v2_020.spac_merger.display = function(value)
   return "Spac Merger: "..value
@@ -14952,7 +15249,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.spac_merger.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.spac_merger.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.spac_merger.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.spac_merger.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.spac_merger, range, value, display)
@@ -15004,6 +15301,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.start_end_of_allocation = {}
 -- Size: Start End Of Allocation
 koscom_mdcsrealtime_securitiesa_exture_v2_020.start_end_of_allocation.size = 1
 
+-- Parse: Start End Of Allocation
+koscom_mdcsrealtime_securitiesa_exture_v2_020.start_end_of_allocation.parse = TvbRange.string
+
 -- Display: Start End Of Allocation
 koscom_mdcsrealtime_securitiesa_exture_v2_020.start_end_of_allocation.display = function(value)
   return "Start End Of Allocation: "..value
@@ -15013,7 +15313,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.start_end_of_allocation.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.start_end_of_allocation.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.start_end_of_allocation.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.start_end_of_allocation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.start_end_of_allocation, range, value, display)
@@ -15223,6 +15523,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.tax_type_code = {}
 -- Size: Tax Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.tax_type_code.size = 1
 
+-- Parse: Tax Type Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.tax_type_code.parse = TvbRange.string
+
 -- Display: Tax Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.tax_type_code.display = function(value)
   return "Tax Type Code: "..value
@@ -15232,7 +15535,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.tax_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.tax_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.tax_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.tax_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.tax_type_code, range, value, display)
@@ -16150,6 +16453,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_halt = {}
 -- Size: Trading Halt
 koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_halt.size = 1
 
+-- Parse: Trading Halt
+koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_halt.parse = TvbRange.string
+
 -- Display: Trading Halt
 koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_halt.display = function(value)
   return "Trading Halt: "..value
@@ -16159,7 +16465,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_halt.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_halt.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_halt.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_halt.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.trading_halt, range, value, display)
@@ -16196,6 +16502,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_halt_type_code = {}
 -- Size: Trading Halt Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_halt_type_code.size = 1
 
+-- Parse: Trading Halt Type Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_halt_type_code.parse = TvbRange.string
+
 -- Display: Trading Halt Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_halt_type_code.display = function(value)
   return "Trading Halt Type Code: "..value
@@ -16205,7 +16514,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_halt_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_halt_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_halt_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.trading_halt_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.trading_halt_type_code, range, value, display)
@@ -16318,6 +16627,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.transmission_time = {}
 -- Size: Transmission Time
 koscom_mdcsrealtime_securitiesa_exture_v2_020.transmission_time.size = 8
 
+-- Parse: Transmission Time
+koscom_mdcsrealtime_securitiesa_exture_v2_020.transmission_time.parse = TvbRange.string
+
 -- Display: Transmission Time
 koscom_mdcsrealtime_securitiesa_exture_v2_020.transmission_time.display = function(value)
   if #value < 8 then
@@ -16331,7 +16643,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.transmission_time.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.transmission_time.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.transmission_time.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.transmission_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.transmission_time, range, value, display)
@@ -16345,6 +16657,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.trearsury_stock_trading_method_typ
 -- Size: Trearsury Stock Trading Method Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.trearsury_stock_trading_method_type_code.size = 1
 
+-- Parse: Trearsury Stock Trading Method Type Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.trearsury_stock_trading_method_type_code.parse = TvbRange.string
+
 -- Display: Trearsury Stock Trading Method Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.trearsury_stock_trading_method_type_code.display = function(value)
   return "Trearsury Stock Trading Method Type Code: "..value
@@ -16354,7 +16669,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.trearsury_stock_trading_method_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.trearsury_stock_trading_method_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.trearsury_stock_trading_method_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.trearsury_stock_trading_method_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.trearsury_stock_trading_method_type_code, range, value, display)
@@ -16391,6 +16706,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.treasury_stock_ask_bid_type_code =
 -- Size: Treasury Stock Ask Bid Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.treasury_stock_ask_bid_type_code.size = 1
 
+-- Parse: Treasury Stock Ask Bid Type Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.treasury_stock_ask_bid_type_code.parse = TvbRange.string
+
 -- Display: Treasury Stock Ask Bid Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.treasury_stock_ask_bid_type_code.display = function(value)
   return "Treasury Stock Ask Bid Type Code: "..value
@@ -16400,7 +16718,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.treasury_stock_ask_bid_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.treasury_stock_ask_bid_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.treasury_stock_ask_bid_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.treasury_stock_ask_bid_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.treasury_stock_ask_bid_type_code, range, value, display)
@@ -16483,6 +16801,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.type_code_for_an_issue_of_which_ba
 -- Size: Type Code For An Issue Of Which Base Price Is Settled With A Todays Single Price
 koscom_mdcsrealtime_securitiesa_exture_v2_020.type_code_for_an_issue_of_which_base_price_is_settled_with_a_todays_single_price.size = 1
 
+-- Parse: Type Code For An Issue Of Which Base Price Is Settled With A Todays Single Price
+koscom_mdcsrealtime_securitiesa_exture_v2_020.type_code_for_an_issue_of_which_base_price_is_settled_with_a_todays_single_price.parse = TvbRange.string
+
 -- Display: Type Code For An Issue Of Which Base Price Is Settled With A Todays Single Price
 koscom_mdcsrealtime_securitiesa_exture_v2_020.type_code_for_an_issue_of_which_base_price_is_settled_with_a_todays_single_price.display = function(value)
   return "Type Code For An Issue Of Which Base Price Is Settled With A Todays Single Price: "..value
@@ -16492,7 +16813,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.type_code_for_an_issue_of_which_base_price_is_settled_with_a_todays_single_price.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.type_code_for_an_issue_of_which_base_price_is_settled_with_a_todays_single_price.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.type_code_for_an_issue_of_which_base_price_is_settled_with_a_todays_single_price.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.type_code_for_an_issue_of_which_base_price_is_settled_with_a_todays_single_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.type_code_for_an_issue_of_which_base_price_is_settled_with_a_todays_single_price, range, value, display)
@@ -16959,6 +17280,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.unfaithful_disclosure = {}
 -- Size: Unfaithful Disclosure
 koscom_mdcsrealtime_securitiesa_exture_v2_020.unfaithful_disclosure.size = 1
 
+-- Parse: Unfaithful Disclosure
+koscom_mdcsrealtime_securitiesa_exture_v2_020.unfaithful_disclosure.parse = TvbRange.string
+
 -- Display: Unfaithful Disclosure
 koscom_mdcsrealtime_securitiesa_exture_v2_020.unfaithful_disclosure.display = function(value)
   return "Unfaithful Disclosure: "..value
@@ -16968,7 +17292,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.unfaithful_disclosure.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.unfaithful_disclosure.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.unfaithful_disclosure.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.unfaithful_disclosure.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.unfaithful_disclosure, range, value, display)
@@ -17352,6 +17676,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.vi_status_code = {}
 -- Size: Vi Status Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.vi_status_code.size = 1
 
+-- Parse: Vi Status Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.vi_status_code.parse = TvbRange.string
+
 -- Display: Vi Status Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.vi_status_code.display = function(value)
   return "Vi Status Code: "..value
@@ -17361,7 +17688,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.vi_status_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.vi_status_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.vi_status_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.vi_status_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.vi_status_code, range, value, display)
@@ -17413,6 +17740,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.vi_type_code = {}
 -- Size: Vi Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.vi_type_code.size = 1
 
+-- Parse: Vi Type Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.vi_type_code.parse = TvbRange.string
+
 -- Display: Vi Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.vi_type_code.display = function(value)
   return "Vi Type Code: "..value
@@ -17422,7 +17752,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.vi_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.vi_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.vi_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.vi_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.vi_type_code, range, value, display)
@@ -17737,6 +18067,9 @@ koscom_mdcsrealtime_securitiesa_exture_v2_020.yesterdays_closing_price_type_code
 -- Size: Yesterdays Closing Price Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.yesterdays_closing_price_type_code.size = 1
 
+-- Parse: Yesterdays Closing Price Type Code
+koscom_mdcsrealtime_securitiesa_exture_v2_020.yesterdays_closing_price_type_code.parse = TvbRange.string
+
 -- Display: Yesterdays Closing Price Type Code
 koscom_mdcsrealtime_securitiesa_exture_v2_020.yesterdays_closing_price_type_code.display = function(value)
   return "Yesterdays Closing Price Type Code: "..value
@@ -17746,7 +18079,7 @@ end
 koscom_mdcsrealtime_securitiesa_exture_v2_020.yesterdays_closing_price_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_securitiesa_exture_v2_020.yesterdays_closing_price_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
+  local value = koscom_mdcsrealtime_securitiesa_exture_v2_020.yesterdays_closing_price_type_code.parse(range, koscom_mdcsrealtime_securitiesa_exture_v2_020.text_encoding)
   local display = koscom_mdcsrealtime_securitiesa_exture_v2_020.yesterdays_closing_price_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_securitiesa_exture_v2_020.fields.yesterdays_closing_price_type_code, range, value, display)

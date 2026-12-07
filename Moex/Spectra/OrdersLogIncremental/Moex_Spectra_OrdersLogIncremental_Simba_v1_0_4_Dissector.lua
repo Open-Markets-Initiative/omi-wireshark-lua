@@ -176,6 +176,9 @@ moex_spectra_orderslogincremental_simba_v1_0_4.block_length = {}
 -- Size: Block Length
 moex_spectra_orderslogincremental_simba_v1_0_4.block_length.size = 2
 
+-- Parse: Block Length
+moex_spectra_orderslogincremental_simba_v1_0_4.block_length.parse = TvbRange.le_uint
+
 -- Display: Block Length
 moex_spectra_orderslogincremental_simba_v1_0_4.block_length.display = function(value)
   return "Block Length: "..value
@@ -185,7 +188,7 @@ end
 moex_spectra_orderslogincremental_simba_v1_0_4.block_length.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderslogincremental_simba_v1_0_4.block_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_spectra_orderslogincremental_simba_v1_0_4.block_length.parse(range)
   local display = moex_spectra_orderslogincremental_simba_v1_0_4.block_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderslogincremental_simba_v1_0_4.fields.block_length, range, value, display)
@@ -198,6 +201,9 @@ moex_spectra_orderslogincremental_simba_v1_0_4.exchange_trading_session_id_optio
 
 -- Size: Exchange Trading Session Id Optional
 moex_spectra_orderslogincremental_simba_v1_0_4.exchange_trading_session_id_optional.size = 4
+
+-- Parse: Exchange Trading Session Id Optional
+moex_spectra_orderslogincremental_simba_v1_0_4.exchange_trading_session_id_optional.parse = TvbRange.le_uint
 
 -- Display: Exchange Trading Session Id Optional
 moex_spectra_orderslogincremental_simba_v1_0_4.exchange_trading_session_id_optional.display = function(value)
@@ -213,7 +219,7 @@ end
 moex_spectra_orderslogincremental_simba_v1_0_4.exchange_trading_session_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderslogincremental_simba_v1_0_4.exchange_trading_session_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_spectra_orderslogincremental_simba_v1_0_4.exchange_trading_session_id_optional.parse(range)
   local display = moex_spectra_orderslogincremental_simba_v1_0_4.exchange_trading_session_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderslogincremental_simba_v1_0_4.fields.exchange_trading_session_id_optional, range, value, display)
@@ -226,6 +232,9 @@ moex_spectra_orderslogincremental_simba_v1_0_4.last_msg_seq_num_processed_option
 
 -- Size: Last Msg Seq Num Processed Optional
 moex_spectra_orderslogincremental_simba_v1_0_4.last_msg_seq_num_processed_optional.size = 4
+
+-- Parse: Last Msg Seq Num Processed Optional
+moex_spectra_orderslogincremental_simba_v1_0_4.last_msg_seq_num_processed_optional.parse = TvbRange.le_uint
 
 -- Display: Last Msg Seq Num Processed Optional
 moex_spectra_orderslogincremental_simba_v1_0_4.last_msg_seq_num_processed_optional.display = function(value)
@@ -241,7 +250,7 @@ end
 moex_spectra_orderslogincremental_simba_v1_0_4.last_msg_seq_num_processed_optional.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderslogincremental_simba_v1_0_4.last_msg_seq_num_processed_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_spectra_orderslogincremental_simba_v1_0_4.last_msg_seq_num_processed_optional.parse(range)
   local display = moex_spectra_orderslogincremental_simba_v1_0_4.last_msg_seq_num_processed_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderslogincremental_simba_v1_0_4.fields.last_msg_seq_num_processed_optional, range, value, display)
@@ -254,6 +263,9 @@ moex_spectra_orderslogincremental_simba_v1_0_4.last_px = {}
 
 -- Size: Last Px
 moex_spectra_orderslogincremental_simba_v1_0_4.last_px.size = 8
+
+-- Parse: Last Px
+moex_spectra_orderslogincremental_simba_v1_0_4.last_px.parse = TvbRange.le_int64
 
 -- Display: Last Px
 moex_spectra_orderslogincremental_simba_v1_0_4.last_px.display = function(value)
@@ -269,7 +281,7 @@ end
 moex_spectra_orderslogincremental_simba_v1_0_4.last_px.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderslogincremental_simba_v1_0_4.last_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = moex_spectra_orderslogincremental_simba_v1_0_4.last_px.parse(range)
   local value = moex_spectra_orderslogincremental_simba_v1_0_4.last_px.translate(raw)
   local display = moex_spectra_orderslogincremental_simba_v1_0_4.last_px.display(value, buffer, offset, packet, parent)
 
@@ -284,6 +296,9 @@ moex_spectra_orderslogincremental_simba_v1_0_4.last_qty = {}
 -- Size: Last Qty
 moex_spectra_orderslogincremental_simba_v1_0_4.last_qty.size = 8
 
+-- Parse: Last Qty
+moex_spectra_orderslogincremental_simba_v1_0_4.last_qty.parse = TvbRange.le_int64
+
 -- Display: Last Qty
 moex_spectra_orderslogincremental_simba_v1_0_4.last_qty.display = function(value)
   return "Last Qty: "..value
@@ -293,7 +308,7 @@ end
 moex_spectra_orderslogincremental_simba_v1_0_4.last_qty.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderslogincremental_simba_v1_0_4.last_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = moex_spectra_orderslogincremental_simba_v1_0_4.last_qty.parse(range)
   local display = moex_spectra_orderslogincremental_simba_v1_0_4.last_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderslogincremental_simba_v1_0_4.fields.last_qty, range, value, display)
@@ -307,6 +322,9 @@ moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_id = {}
 -- Size: Md Entry Id
 moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_id.size = 8
 
+-- Parse: Md Entry Id
+moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_id.parse = TvbRange.le_int64
+
 -- Display: Md Entry Id
 moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_id.display = function(value)
   return "Md Entry Id: "..value
@@ -316,7 +334,7 @@ end
 moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_id.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_id.parse(range)
   local display = moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderslogincremental_simba_v1_0_4.fields.md_entry_id, range, value, display)
@@ -329,6 +347,9 @@ moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_px = {}
 
 -- Size: Md Entry Px
 moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_px.size = 8
+
+-- Parse: Md Entry Px
+moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_px.parse = TvbRange.le_int64
 
 -- Display: Md Entry Px
 moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_px.display = function(value)
@@ -344,7 +365,7 @@ end
 moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_px.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_px.parse(range)
   local value = moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_px.translate(raw)
   local display = moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_px.display(value, buffer, offset, packet, parent)
 
@@ -358,6 +379,9 @@ moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_px_optional = {}
 
 -- Size: Md Entry Px Optional
 moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_px_optional.size = 8
+
+-- Parse: Md Entry Px Optional
+moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_px_optional.parse = TvbRange.le_int64
 
 -- Display: Md Entry Px Optional
 moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_px_optional.display = function(raw, value)
@@ -383,7 +407,7 @@ end
 moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_px_optional.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_px_optional.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_px_optional.parse(range)
   local value = moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_px_optional.translate(raw)
   local display = moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_px_optional.display(raw, value, buffer, offset, packet, parent)
 
@@ -398,6 +422,9 @@ moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_size = {}
 -- Size: Md Entry Size
 moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_size.size = 8
 
+-- Parse: Md Entry Size
+moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_size.parse = TvbRange.le_int64
+
 -- Display: Md Entry Size
 moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_size.display = function(value)
   return "Md Entry Size: "..value
@@ -407,7 +434,7 @@ end
 moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_size.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_size.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_size.parse(range)
   local display = moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderslogincremental_simba_v1_0_4.fields.md_entry_size, range, value, display)
@@ -420,6 +447,9 @@ moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_size_optional = {}
 
 -- Size: Md Entry Size Optional
 moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_size_optional.size = 8
+
+-- Parse: Md Entry Size Optional
+moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_size_optional.parse = TvbRange.le_int64
 
 -- Display: Md Entry Size Optional
 moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_size_optional.display = function(value)
@@ -435,7 +465,7 @@ end
 moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_size_optional.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_size_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_size_optional.parse(range)
   local display = moex_spectra_orderslogincremental_simba_v1_0_4.md_entry_size_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderslogincremental_simba_v1_0_4.fields.md_entry_size_optional, range, value, display)
@@ -495,6 +525,9 @@ moex_spectra_orderslogincremental_simba_v1_0_4.md_update_action = {}
 -- Size: Md Update Action
 moex_spectra_orderslogincremental_simba_v1_0_4.md_update_action.size = 1
 
+-- Parse: Md Update Action
+moex_spectra_orderslogincremental_simba_v1_0_4.md_update_action.parse = TvbRange.uint
+
 -- Display: Md Update Action
 moex_spectra_orderslogincremental_simba_v1_0_4.md_update_action.labels = {
   [0] = "Md Update Action: New (0)",
@@ -510,7 +543,7 @@ end
 moex_spectra_orderslogincremental_simba_v1_0_4.md_update_action.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderslogincremental_simba_v1_0_4.md_update_action.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = moex_spectra_orderslogincremental_simba_v1_0_4.md_update_action.parse(range)
   local display = moex_spectra_orderslogincremental_simba_v1_0_4.md_update_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderslogincremental_simba_v1_0_4.fields.md_update_action, range, value, display)
@@ -523,6 +556,9 @@ moex_spectra_orderslogincremental_simba_v1_0_4.mkt_bid_px = {}
 
 -- Size: Mkt Bid Px
 moex_spectra_orderslogincremental_simba_v1_0_4.mkt_bid_px.size = 8
+
+-- Parse: Mkt Bid Px
+moex_spectra_orderslogincremental_simba_v1_0_4.mkt_bid_px.parse = TvbRange.le_int64
 
 -- Display: Mkt Bid Px
 moex_spectra_orderslogincremental_simba_v1_0_4.mkt_bid_px.display = function(raw, value)
@@ -548,7 +584,7 @@ end
 moex_spectra_orderslogincremental_simba_v1_0_4.mkt_bid_px.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderslogincremental_simba_v1_0_4.mkt_bid_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = moex_spectra_orderslogincremental_simba_v1_0_4.mkt_bid_px.parse(range)
   local value = moex_spectra_orderslogincremental_simba_v1_0_4.mkt_bid_px.translate(raw)
   local display = moex_spectra_orderslogincremental_simba_v1_0_4.mkt_bid_px.display(raw, value, buffer, offset, packet, parent)
 
@@ -562,6 +598,9 @@ moex_spectra_orderslogincremental_simba_v1_0_4.mkt_offer_px = {}
 
 -- Size: Mkt Offer Px
 moex_spectra_orderslogincremental_simba_v1_0_4.mkt_offer_px.size = 8
+
+-- Parse: Mkt Offer Px
+moex_spectra_orderslogincremental_simba_v1_0_4.mkt_offer_px.parse = TvbRange.le_int64
 
 -- Display: Mkt Offer Px
 moex_spectra_orderslogincremental_simba_v1_0_4.mkt_offer_px.display = function(raw, value)
@@ -587,7 +626,7 @@ end
 moex_spectra_orderslogincremental_simba_v1_0_4.mkt_offer_px.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderslogincremental_simba_v1_0_4.mkt_offer_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = moex_spectra_orderslogincremental_simba_v1_0_4.mkt_offer_px.parse(range)
   local value = moex_spectra_orderslogincremental_simba_v1_0_4.mkt_offer_px.translate(raw)
   local display = moex_spectra_orderslogincremental_simba_v1_0_4.mkt_offer_px.display(raw, value, buffer, offset, packet, parent)
 
@@ -602,6 +641,9 @@ moex_spectra_orderslogincremental_simba_v1_0_4.msg_seq_num = {}
 -- Size: Msg Seq Num
 moex_spectra_orderslogincremental_simba_v1_0_4.msg_seq_num.size = 4
 
+-- Parse: Msg Seq Num
+moex_spectra_orderslogincremental_simba_v1_0_4.msg_seq_num.parse = TvbRange.le_uint
+
 -- Display: Msg Seq Num
 moex_spectra_orderslogincremental_simba_v1_0_4.msg_seq_num.display = function(value)
   return "Msg Seq Num: "..value
@@ -611,7 +653,7 @@ end
 moex_spectra_orderslogincremental_simba_v1_0_4.msg_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderslogincremental_simba_v1_0_4.msg_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_spectra_orderslogincremental_simba_v1_0_4.msg_seq_num.parse(range)
   local display = moex_spectra_orderslogincremental_simba_v1_0_4.msg_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderslogincremental_simba_v1_0_4.fields.msg_seq_num, range, value, display)
@@ -625,6 +667,9 @@ moex_spectra_orderslogincremental_simba_v1_0_4.msg_size = {}
 -- Size: Msg Size
 moex_spectra_orderslogincremental_simba_v1_0_4.msg_size.size = 2
 
+-- Parse: Msg Size
+moex_spectra_orderslogincremental_simba_v1_0_4.msg_size.parse = TvbRange.le_uint
+
 -- Display: Msg Size
 moex_spectra_orderslogincremental_simba_v1_0_4.msg_size.display = function(value)
   return "Msg Size: "..value
@@ -634,7 +679,7 @@ end
 moex_spectra_orderslogincremental_simba_v1_0_4.msg_size.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderslogincremental_simba_v1_0_4.msg_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_spectra_orderslogincremental_simba_v1_0_4.msg_size.parse(range)
   local display = moex_spectra_orderslogincremental_simba_v1_0_4.msg_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderslogincremental_simba_v1_0_4.fields.msg_size, range, value, display)
@@ -648,6 +693,9 @@ moex_spectra_orderslogincremental_simba_v1_0_4.new_seq_no = {}
 -- Size: New Seq No
 moex_spectra_orderslogincremental_simba_v1_0_4.new_seq_no.size = 4
 
+-- Parse: New Seq No
+moex_spectra_orderslogincremental_simba_v1_0_4.new_seq_no.parse = TvbRange.le_uint
+
 -- Display: New Seq No
 moex_spectra_orderslogincremental_simba_v1_0_4.new_seq_no.display = function(value)
   return "New Seq No: "..value
@@ -657,7 +705,7 @@ end
 moex_spectra_orderslogincremental_simba_v1_0_4.new_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderslogincremental_simba_v1_0_4.new_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_spectra_orderslogincremental_simba_v1_0_4.new_seq_no.parse(range)
   local display = moex_spectra_orderslogincremental_simba_v1_0_4.new_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderslogincremental_simba_v1_0_4.fields.new_seq_no, range, value, display)
@@ -671,6 +719,9 @@ moex_spectra_orderslogincremental_simba_v1_0_4.num_in_group = {}
 -- Size: Num In Group
 moex_spectra_orderslogincremental_simba_v1_0_4.num_in_group.size = 1
 
+-- Parse: Num In Group
+moex_spectra_orderslogincremental_simba_v1_0_4.num_in_group.parse = TvbRange.uint
+
 -- Display: Num In Group
 moex_spectra_orderslogincremental_simba_v1_0_4.num_in_group.display = function(value)
   return "Num In Group: "..value
@@ -680,7 +731,7 @@ end
 moex_spectra_orderslogincremental_simba_v1_0_4.num_in_group.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderslogincremental_simba_v1_0_4.num_in_group.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = moex_spectra_orderslogincremental_simba_v1_0_4.num_in_group.parse(range)
   local display = moex_spectra_orderslogincremental_simba_v1_0_4.num_in_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderslogincremental_simba_v1_0_4.fields.num_in_group, range, value, display)
@@ -694,6 +745,9 @@ moex_spectra_orderslogincremental_simba_v1_0_4.rpt_seq = {}
 -- Size: Rpt Seq
 moex_spectra_orderslogincremental_simba_v1_0_4.rpt_seq.size = 4
 
+-- Parse: Rpt Seq
+moex_spectra_orderslogincremental_simba_v1_0_4.rpt_seq.parse = TvbRange.le_uint
+
 -- Display: Rpt Seq
 moex_spectra_orderslogincremental_simba_v1_0_4.rpt_seq.display = function(value)
   return "Rpt Seq: "..value
@@ -703,7 +757,7 @@ end
 moex_spectra_orderslogincremental_simba_v1_0_4.rpt_seq.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderslogincremental_simba_v1_0_4.rpt_seq.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_spectra_orderslogincremental_simba_v1_0_4.rpt_seq.parse(range)
   local display = moex_spectra_orderslogincremental_simba_v1_0_4.rpt_seq.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderslogincremental_simba_v1_0_4.fields.rpt_seq, range, value, display)
@@ -716,6 +770,9 @@ moex_spectra_orderslogincremental_simba_v1_0_4.schema_id = {}
 
 -- Size: Schema Id
 moex_spectra_orderslogincremental_simba_v1_0_4.schema_id.size = 2
+
+-- Parse: Schema Id
+moex_spectra_orderslogincremental_simba_v1_0_4.schema_id.parse = TvbRange.le_uint
 
 -- Display: Schema Id
 moex_spectra_orderslogincremental_simba_v1_0_4.schema_id.display = function(value)
@@ -730,7 +787,7 @@ end
 moex_spectra_orderslogincremental_simba_v1_0_4.schema_id.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderslogincremental_simba_v1_0_4.schema_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_spectra_orderslogincremental_simba_v1_0_4.schema_id.parse(range)
   local display = moex_spectra_orderslogincremental_simba_v1_0_4.schema_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderslogincremental_simba_v1_0_4.fields.schema_id, range, value, display)
@@ -744,6 +801,9 @@ moex_spectra_orderslogincremental_simba_v1_0_4.security_id = {}
 -- Size: Security Id
 moex_spectra_orderslogincremental_simba_v1_0_4.security_id.size = 4
 
+-- Parse: Security Id
+moex_spectra_orderslogincremental_simba_v1_0_4.security_id.parse = TvbRange.le_int
+
 -- Display: Security Id
 moex_spectra_orderslogincremental_simba_v1_0_4.security_id.display = function(value)
   return "Security Id: "..value
@@ -753,7 +813,7 @@ end
 moex_spectra_orderslogincremental_simba_v1_0_4.security_id.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderslogincremental_simba_v1_0_4.security_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = moex_spectra_orderslogincremental_simba_v1_0_4.security_id.parse(range)
   local display = moex_spectra_orderslogincremental_simba_v1_0_4.security_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderslogincremental_simba_v1_0_4.fields.security_id, range, value, display)
@@ -767,11 +827,14 @@ moex_spectra_orderslogincremental_simba_v1_0_4.sending_time = {}
 -- Size: Sending Time
 moex_spectra_orderslogincremental_simba_v1_0_4.sending_time.size = 8
 
+-- Parse: Sending Time
+moex_spectra_orderslogincremental_simba_v1_0_4.sending_time.parse = TvbRange.le_uint64
+
 -- Dissect: Sending Time
 moex_spectra_orderslogincremental_simba_v1_0_4.sending_time.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderslogincremental_simba_v1_0_4.sending_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = moex_spectra_orderslogincremental_simba_v1_0_4.sending_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_moex_spectra_orderslogincremental_simba_v1_0_4.fields.sending_time
@@ -789,6 +852,9 @@ moex_spectra_orderslogincremental_simba_v1_0_4.template_id = {}
 
 -- Size: Template Id
 moex_spectra_orderslogincremental_simba_v1_0_4.template_id.size = 2
+
+-- Parse: Template Id
+moex_spectra_orderslogincremental_simba_v1_0_4.template_id.parse = TvbRange.le_uint
 
 -- Display: Template Id
 moex_spectra_orderslogincremental_simba_v1_0_4.template_id.labels = {
@@ -817,7 +883,7 @@ end
 moex_spectra_orderslogincremental_simba_v1_0_4.template_id.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderslogincremental_simba_v1_0_4.template_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_spectra_orderslogincremental_simba_v1_0_4.template_id.parse(range)
   local display = moex_spectra_orderslogincremental_simba_v1_0_4.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderslogincremental_simba_v1_0_4.fields.template_id, range, value, display)
@@ -831,6 +897,9 @@ moex_spectra_orderslogincremental_simba_v1_0_4.trade_id = {}
 -- Size: Trade Id
 moex_spectra_orderslogincremental_simba_v1_0_4.trade_id.size = 8
 
+-- Parse: Trade Id
+moex_spectra_orderslogincremental_simba_v1_0_4.trade_id.parse = TvbRange.le_int64
+
 -- Display: Trade Id
 moex_spectra_orderslogincremental_simba_v1_0_4.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -840,7 +909,7 @@ end
 moex_spectra_orderslogincremental_simba_v1_0_4.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderslogincremental_simba_v1_0_4.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = moex_spectra_orderslogincremental_simba_v1_0_4.trade_id.parse(range)
   local display = moex_spectra_orderslogincremental_simba_v1_0_4.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderslogincremental_simba_v1_0_4.fields.trade_id, range, value, display)
@@ -854,11 +923,14 @@ moex_spectra_orderslogincremental_simba_v1_0_4.transact_time = {}
 -- Size: Transact Time
 moex_spectra_orderslogincremental_simba_v1_0_4.transact_time.size = 8
 
+-- Parse: Transact Time
+moex_spectra_orderslogincremental_simba_v1_0_4.transact_time.parse = TvbRange.le_uint64
+
 -- Dissect: Transact Time
 moex_spectra_orderslogincremental_simba_v1_0_4.transact_time.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderslogincremental_simba_v1_0_4.transact_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = moex_spectra_orderslogincremental_simba_v1_0_4.transact_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_moex_spectra_orderslogincremental_simba_v1_0_4.fields.transact_time
@@ -884,6 +956,9 @@ moex_spectra_orderslogincremental_simba_v1_0_4.version = {}
 -- Size: Version
 moex_spectra_orderslogincremental_simba_v1_0_4.version.size = 2
 
+-- Parse: Version
+moex_spectra_orderslogincremental_simba_v1_0_4.version.parse = TvbRange.le_uint
+
 -- Display: Version
 moex_spectra_orderslogincremental_simba_v1_0_4.version.display = function(value)
   if value == 0 then
@@ -897,7 +972,7 @@ end
 moex_spectra_orderslogincremental_simba_v1_0_4.version.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderslogincremental_simba_v1_0_4.version.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_spectra_orderslogincremental_simba_v1_0_4.version.parse(range)
   local display = moex_spectra_orderslogincremental_simba_v1_0_4.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderslogincremental_simba_v1_0_4.fields.version, range, value, display)
@@ -915,6 +990,9 @@ moex_spectra_orderslogincremental_simba_v1_0_4.md_flags = {}
 
 -- Size: Md Flags
 moex_spectra_orderslogincremental_simba_v1_0_4.md_flags.size = 8
+
+-- Parse: Md Flags
+moex_spectra_orderslogincremental_simba_v1_0_4.md_flags.parse = TvbRange.le_uint64
 
 -- Display: Md Flags
 moex_spectra_orderslogincremental_simba_v1_0_4.md_flags.display = function(range, value, packet, parent)
@@ -1078,7 +1156,7 @@ end
 moex_spectra_orderslogincremental_simba_v1_0_4.md_flags.dissect = function(buffer, offset, packet, parent)
   local size = moex_spectra_orderslogincremental_simba_v1_0_4.md_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint64()
+  local value = moex_spectra_orderslogincremental_simba_v1_0_4.md_flags.parse(range)
   local display = moex_spectra_orderslogincremental_simba_v1_0_4.md_flags.display(range, value, packet, parent)
   local element = parent:add_le(omi_moex_spectra_orderslogincremental_simba_v1_0_4.fields.md_flags, range, display)
 
@@ -1283,6 +1361,9 @@ moex_spectra_orderslogincremental_simba_v1_0_4.bp_flags = {}
 -- Size: Bp Flags
 moex_spectra_orderslogincremental_simba_v1_0_4.bp_flags.size = 1
 
+-- Parse: Bp Flags
+moex_spectra_orderslogincremental_simba_v1_0_4.bp_flags.parse = TvbRange.le_uint
+
 -- Display: Bp Flags
 moex_spectra_orderslogincremental_simba_v1_0_4.bp_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -1316,7 +1397,7 @@ end
 moex_spectra_orderslogincremental_simba_v1_0_4.bp_flags.dissect = function(buffer, offset, packet, parent)
   local size = moex_spectra_orderslogincremental_simba_v1_0_4.bp_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = moex_spectra_orderslogincremental_simba_v1_0_4.bp_flags.parse(range)
   local display = moex_spectra_orderslogincremental_simba_v1_0_4.bp_flags.display(range, value, packet, parent)
   local element = parent:add(omi_moex_spectra_orderslogincremental_simba_v1_0_4.fields.bp_flags, range, display)
 
@@ -1769,6 +1850,9 @@ moex_spectra_orderslogincremental_simba_v1_0_4.msg_flags = {}
 -- Size: Msg Flags
 moex_spectra_orderslogincremental_simba_v1_0_4.msg_flags.size = 2
 
+-- Parse: Msg Flags
+moex_spectra_orderslogincremental_simba_v1_0_4.msg_flags.parse = TvbRange.le_uint
+
 -- Display: Msg Flags
 moex_spectra_orderslogincremental_simba_v1_0_4.msg_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -1823,7 +1907,7 @@ end
 moex_spectra_orderslogincremental_simba_v1_0_4.msg_flags.dissect = function(buffer, offset, packet, parent)
   local size = moex_spectra_orderslogincremental_simba_v1_0_4.msg_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = moex_spectra_orderslogincremental_simba_v1_0_4.msg_flags.parse(range)
   local display = moex_spectra_orderslogincremental_simba_v1_0_4.msg_flags.display(range, value, packet, parent)
   local element = parent:add_le(omi_moex_spectra_orderslogincremental_simba_v1_0_4.fields.msg_flags, range, display)
 

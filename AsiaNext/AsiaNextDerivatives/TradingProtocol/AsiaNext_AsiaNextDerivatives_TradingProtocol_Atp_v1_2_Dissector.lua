@@ -118,9 +118,9 @@ omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.trade_message =
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.experts.undecoded = ProtoExpert.new("omi.asianext.asianextderivatives.tradingprotocol.atp.v1.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.experts.trailing_bytes = ProtoExpert.new("omi.asianext.asianextderivatives.tradingprotocol.atp.v1.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.experts.msg_length_too_small = ProtoExpert.new("omi.asianext.asianextderivatives.tradingprotocol.atp.v1.2.msglengthtoosmall", "Msg Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.experts.undecoded = ProtoExpert.new("asianext.asianextderivatives.tradingprotocol.atp.v1.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.experts.trailing_bytes = ProtoExpert.new("asianext.asianextderivatives.tradingprotocol.atp.v1.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.experts.msg_length_too_small = ProtoExpert.new("asianext.asianextderivatives.tradingprotocol.atp.v1.2.msglengthtoosmall", "Msg Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- AsiaNext AsiaNextDerivatives TradingProtocol Atp 1.2 Formatting
@@ -196,6 +196,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.account = {}
 -- Size: Account
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.account.size = 2
 
+-- Parse: Account
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.account.parse = TvbRange.le_uint
+
 -- Display: Account
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.account.display = function(value)
   return "Account: "..value
@@ -205,7 +208,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.account.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.account.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.account.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.account.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.account, range, value, display)
@@ -219,6 +222,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.aqx_order_id = {}
 -- Size: Aqx Order Id
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.aqx_order_id.size = 8
 
+-- Parse: Aqx Order Id
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.aqx_order_id.parse = TvbRange.le_uint64
+
 -- Display: Aqx Order Id
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.aqx_order_id.display = function(value)
   return "Aqx Order Id: "..value
@@ -228,7 +234,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.aqx_order_id.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.aqx_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.aqx_order_id.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.aqx_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.aqx_order_id, range, value, display)
@@ -242,6 +248,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.atp_seq_no = {}
 -- Size: Atp Seq No
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.atp_seq_no.size = 8
 
+-- Parse: Atp Seq No
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.atp_seq_no.parse = TvbRange.le_uint64
+
 -- Display: Atp Seq No
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.atp_seq_no.display = function(value)
   return "Atp Seq No: "..value
@@ -251,7 +260,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.atp_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.atp_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.atp_seq_no.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.atp_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.atp_seq_no, range, value, display)
@@ -265,6 +274,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.ccp_code = {}
 -- Size: Ccp Code
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.ccp_code.size = 1
 
+-- Parse: Ccp Code
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.ccp_code.parse = TvbRange.uint
+
 -- Display: Ccp Code
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.ccp_code.display = function(value)
   return "Ccp Code: "..value
@@ -274,7 +286,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.ccp_code.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.ccp_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.ccp_code.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.ccp_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.ccp_code, range, value, display)
@@ -288,6 +300,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.client_seq_no = {}
 -- Size: Client Seq No
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.client_seq_no.size = 8
 
+-- Parse: Client Seq No
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.client_seq_no.parse = TvbRange.le_uint64
+
 -- Display: Client Seq No
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.client_seq_no.display = function(value)
   return "Client Seq No: "..value
@@ -297,7 +312,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.client_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.client_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.client_seq_no.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.client_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.client_seq_no, range, value, display)
@@ -311,6 +326,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.display_quantity = {}
 -- Size: Display Quantity
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.display_quantity.size = 4
 
+-- Parse: Display Quantity
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.display_quantity.parse = TvbRange.le_uint
+
 -- Display: Display Quantity
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.display_quantity.display = function(value)
   return "Display Quantity: "..value
@@ -320,7 +338,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.display_quantity.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.display_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.display_quantity.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.display_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.display_quantity, range, value, display)
@@ -334,6 +352,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.expire_time = {}
 -- Size: Expire Time
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.expire_time.size = 8
 
+-- Parse: Expire Time
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.expire_time.parse = TvbRange.le_uint64
+
 -- Display: Expire Time
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.expire_time.display = function(value)
   return "Expire Time: "..value
@@ -343,7 +364,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.expire_time.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.expire_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.expire_time.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.expire_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.expire_time, range, value, display)
@@ -357,6 +378,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.inactivity_timeout = {}
 -- Size: Inactivity Timeout
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.inactivity_timeout.size = 2
 
+-- Parse: Inactivity Timeout
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.inactivity_timeout.parse = TvbRange.le_uint
+
 -- Display: Inactivity Timeout
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.inactivity_timeout.display = function(value)
   return "Inactivity Timeout: "..value
@@ -366,7 +390,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.inactivity_timeout.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.inactivity_timeout.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.inactivity_timeout.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.inactivity_timeout.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.inactivity_timeout, range, value, display)
@@ -379,6 +403,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.liq_indicator = {}
 
 -- Size: Liq Indicator
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.liq_indicator.size = 1
+
+-- Parse: Liq Indicator
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.liq_indicator.parse = TvbRange.uint
 
 -- Display: Liq Indicator
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.liq_indicator.labels = {
@@ -394,7 +421,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.liq_indicator.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.liq_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.liq_indicator.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.liq_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.liq_indicator, range, value, display)
@@ -407,6 +434,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.logout_reason_code = {}
 
 -- Size: Logout Reason Code
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.logout_reason_code.size = 1
+
+-- Parse: Logout Reason Code
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.logout_reason_code.parse = TvbRange.uint
 
 -- Display: Logout Reason Code
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.logout_reason_code.labels = {
@@ -428,7 +458,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.logout_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.logout_reason_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.logout_reason_code.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.logout_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.logout_reason_code, range, value, display)
@@ -442,6 +472,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_data_id = {}
 -- Size: Market Data Id
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_data_id.size = 8
 
+-- Parse: Market Data Id
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_data_id.parse = TvbRange.le_uint64
+
 -- Display: Market Data Id
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_data_id.display = function(value)
   return "Market Data Id: "..value
@@ -451,7 +484,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_data_id.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_data_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_data_id.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.market_data_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.market_data_id, range, value, display)
@@ -660,6 +693,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.min_qty = {}
 -- Size: Min Qty
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.min_qty.size = 4
 
+-- Parse: Min Qty
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.min_qty.parse = TvbRange.le_uint
+
 -- Display: Min Qty
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.min_qty.display = function(value)
   return "Min Qty: "..value
@@ -669,7 +705,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.min_qty.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.min_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.min_qty.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.min_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.min_qty, range, value, display)
@@ -683,6 +719,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_length = {}
 -- Size: Msg Length
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_length.size = 2
 
+-- Parse: Msg Length
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_length.parse = TvbRange.le_uint
+
 -- Display: Msg Length
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_length.display = function(value)
   return "Msg Length: "..value
@@ -692,7 +731,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_length.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_length.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.msg_length, range, value, display)
@@ -706,6 +745,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_ref = {}
 -- Size: Msg Ref
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_ref.size = 8
 
+-- Parse: Msg Ref
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_ref.parse = TvbRange.le_uint64
+
 -- Display: Msg Ref
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_ref.display = function(value)
   return "Msg Ref: "..value
@@ -715,7 +757,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_ref.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_ref.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_ref.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_ref.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.msg_ref, range, value, display)
@@ -729,6 +771,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_seq_no = {}
 -- Size: Msg Seq No
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_seq_no.size = 8
 
+-- Parse: Msg Seq No
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_seq_no.parse = TvbRange.le_uint64
+
 -- Display: Msg Seq No
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_seq_no.display = function(value)
   return "Msg Seq No: "..value
@@ -738,7 +783,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_seq_no.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.msg_seq_no, range, value, display)
@@ -751,6 +796,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_type = {}
 
 -- Size: Msg Type
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_type.size = 1
+
+-- Parse: Msg Type
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_type.parse = TvbRange.uint
 
 -- Display: Msg Type
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_type.labels = {
@@ -784,7 +832,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_type.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_type.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.msg_type, range, value, display)
@@ -797,6 +845,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_capacity = {}
 
 -- Size: Order Capacity
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_capacity.size = 1
+
+-- Parse: Order Capacity
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_capacity.parse = TvbRange.uint
 
 -- Display: Order Capacity
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_capacity.labels = {
@@ -813,7 +864,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_capacity.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_capacity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_capacity.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_capacity, range, value, display)
@@ -827,6 +878,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_ref = {}
 -- Size: Order Ref
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_ref.size = 8
 
+-- Parse: Order Ref
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_ref.parse = TvbRange.le_uint64
+
 -- Display: Order Ref
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_ref.display = function(value)
   return "Order Ref: "..value
@@ -836,7 +890,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_ref.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_ref.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_ref.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_ref.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_ref, range, value, display)
@@ -849,6 +903,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_type = {}
 
 -- Size: Order Type
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_type.size = 1
+
+-- Parse: Order Type
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_type.parse = TvbRange.uint
 
 -- Display: Order Type
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_type.labels = {
@@ -867,7 +924,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_type.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_type.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_type, range, value, display)
@@ -920,6 +977,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.price = {}
 -- Size: Price
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.price.size = 8
 
+-- Parse: Price
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.price.parse = TvbRange.le_uint64
+
 -- Display: Price
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.price.display = function(value)
   return "Price: "..value
@@ -934,7 +994,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.price.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = asianext_asianextderivatives_tradingprotocol_atp_v1_2.price.parse(range)
   local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.price.translate(raw)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.price.display(value, buffer, offset, packet, parent)
 
@@ -949,6 +1009,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.protocol_version = {}
 -- Size: Protocol Version
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.protocol_version.size = 2
 
+-- Parse: Protocol Version
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.protocol_version.parse = TvbRange.le_uint
+
 -- Display: Protocol Version
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.protocol_version.display = function(value)
   return "Protocol Version: "..value
@@ -958,7 +1021,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.protocol_version.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.protocol_version.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.protocol_version.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.protocol_version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.protocol_version, range, value, display)
@@ -972,6 +1035,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.quantity = {}
 -- Size: Quantity
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.quantity.size = 4
 
+-- Parse: Quantity
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.quantity.parse = TvbRange.le_uint
+
 -- Display: Quantity
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.quantity.display = function(value)
   return "Quantity: "..value
@@ -981,7 +1047,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.quantity.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.quantity.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.quantity, range, value, display)
@@ -994,6 +1060,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_request_status = {}
 
 -- Size: Quote Request Status
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_request_status.size = 1
+
+-- Parse: Quote Request Status
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_request_status.parse = TvbRange.uint
 
 -- Display: Quote Request Status
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_request_status.labels = {
@@ -1010,7 +1079,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_request_status.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_request_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_request_status.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.quote_request_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.quote_request_status, range, value, display)
@@ -1063,6 +1132,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.request_ref = {}
 -- Size: Request Ref
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.request_ref.size = 8
 
+-- Parse: Request Ref
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.request_ref.parse = TvbRange.le_uint64
+
 -- Display: Request Ref
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.request_ref.display = function(value)
   return "Request Ref: "..value
@@ -1072,7 +1144,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.request_ref.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.request_ref.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.request_ref.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.request_ref.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.request_ref, range, value, display)
@@ -1085,6 +1157,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.result_code = {}
 
 -- Size: Result Code
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.result_code.size = 1
+
+-- Parse: Result Code
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.result_code.parse = TvbRange.uint
 
 -- Display: Result Code
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.result_code.labels = {
@@ -1104,7 +1179,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.result_code.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.result_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.result_code.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.result_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.result_code, range, value, display)
@@ -1118,6 +1193,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.rfq_session_id = {}
 -- Size: Rfq Session Id
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.rfq_session_id.size = 8
 
+-- Parse: Rfq Session Id
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.rfq_session_id.parse = TvbRange.le_uint64
+
 -- Display: Rfq Session Id
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.rfq_session_id.display = function(value)
   return "Rfq Session Id: "..value
@@ -1127,7 +1205,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.rfq_session_id.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.rfq_session_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.rfq_session_id.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.rfq_session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.rfq_session_id, range, value, display)
@@ -1141,6 +1219,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.security_id_long = {}
 -- Size: Security Id Long
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.security_id_long.size = 4
 
+-- Parse: Security Id Long
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.security_id_long.parse = TvbRange.le_uint
+
 -- Display: Security Id Long
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.security_id_long.display = function(value)
   return "Security Id Long: "..value
@@ -1150,7 +1231,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.security_id_long.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.security_id_long.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.security_id_long.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.security_id_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.security_id_long, range, value, display)
@@ -1164,6 +1245,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.security_id_short = {}
 -- Size: Security Id Short
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.security_id_short.size = 2
 
+-- Parse: Security Id Short
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.security_id_short.parse = TvbRange.le_uint
+
 -- Display: Security Id Short
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.security_id_short.display = function(value)
   return "Security Id Short: "..value
@@ -1173,7 +1257,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.security_id_short.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.security_id_short.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.security_id_short.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.security_id_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.security_id_short, range, value, display)
@@ -1226,6 +1310,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_1 = {}
 -- Size: Short Code 1
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_1.size = 4
 
+-- Parse: Short Code 1
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_1.parse = TvbRange.le_uint
+
 -- Display: Short Code 1
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_1.labels = {
   [0] = "Short Code 1: None (0)",
@@ -1242,7 +1329,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_1.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_1.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_1.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.short_code_1, range, value, display)
@@ -1255,6 +1342,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_2 = {}
 
 -- Size: Short Code 2
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_2.size = 4
+
+-- Parse: Short Code 2
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_2.parse = TvbRange.le_uint
 
 -- Display: Short Code 2
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_2.labels = {
@@ -1272,7 +1362,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_2.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_2.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_2.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.short_code_2, range, value, display)
@@ -1285,6 +1375,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_3 = {}
 
 -- Size: Short Code 3
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_3.size = 4
+
+-- Parse: Short Code 3
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_3.parse = TvbRange.le_uint
 
 -- Display: Short Code 3
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_3.labels = {
@@ -1302,7 +1395,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_3.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_3.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_3.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.short_code_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.short_code_3, range, value, display)
@@ -1315,6 +1408,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.side = {}
 
 -- Size: Side
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.side.size = 1
+
+-- Parse: Side
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.side.parse = TvbRange.uint
 
 -- Display: Side
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.side.labels = {
@@ -1331,7 +1427,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.side.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.side.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.side, range, value, display)
@@ -1344,6 +1440,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_details = {}
 
 -- Size: Status Details
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_details.size = 1
+
+-- Parse: Status Details
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_details.parse = TvbRange.uint
 
 -- Display: Status Details
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_details.labels = {
@@ -1370,7 +1469,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_details.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_details.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_details.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_details.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.status_details, range, value, display)
@@ -1383,6 +1482,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.time_in_force = {}
 
 -- Size: Time In Force
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.time_in_force.size = 1
+
+-- Parse: Time In Force
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.time_in_force.parse = TvbRange.uint
 
 -- Display: Time In Force
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.time_in_force.labels = {
@@ -1400,7 +1502,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.time_in_force.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.time_in_force.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.time_in_force.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.time_in_force.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.time_in_force, range, value, display)
@@ -1414,11 +1516,14 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.timestamp = {}
 -- Size: Timestamp
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.timestamp.size = 8
 
+-- Parse: Timestamp
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Timestamp
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.timestamp
@@ -1437,6 +1542,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_ref = {}
 -- Size: Trade Ref
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_ref.size = 8
 
+-- Parse: Trade Ref
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_ref.parse = TvbRange.le_uint64
+
 -- Display: Trade Ref
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_ref.display = function(value)
   return "Trade Ref: "..value
@@ -1446,7 +1554,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_ref.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_ref.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_ref.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_ref.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.trade_ref, range, value, display)
@@ -1460,6 +1568,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.traded_quantity = {}
 -- Size: Traded Quantity
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.traded_quantity.size = 4
 
+-- Parse: Traded Quantity
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.traded_quantity.parse = TvbRange.le_uint
+
 -- Display: Traded Quantity
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.traded_quantity.display = function(value)
   return "Traded Quantity: "..value
@@ -1469,7 +1580,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.traded_quantity.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.traded_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.traded_quantity.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.traded_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.traded_quantity, range, value, display)
@@ -1483,6 +1594,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.user_tag = {}
 -- Size: User Tag
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.user_tag.size = 8
 
+-- Parse: User Tag
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.user_tag.parse = TvbRange.le_uint64
+
 -- Display: User Tag
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.user_tag.display = function(value)
   return "User Tag: "..value
@@ -1492,7 +1606,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.user_tag.dissect = function(buffer, offset, packet, parent)
   local length = asianext_asianextderivatives_tradingprotocol_atp_v1_2.user_tag.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.user_tag.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.user_tag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.user_tag, range, value, display)
@@ -1571,6 +1685,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_flags = {}
 -- Size: Trade Flags
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_flags.size = 1
 
+-- Parse: Trade Flags
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_flags.parse = TvbRange.le_uint
+
 -- Display: Trade Flags
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -1590,7 +1707,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_flags.dissect = function(buffer, offset, packet, parent)
   local size = asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_flags.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.trade_flags.display(range, value, packet, parent)
   local element = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.trade_flags, range, display)
 
@@ -1983,6 +2100,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_response_flag
 -- Size: Order Modify Response Flags
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_response_flags.size = 1
 
+-- Parse: Order Modify Response Flags
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_response_flags.parse = TvbRange.le_uint
+
 -- Display: Order Modify Response Flags
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_response_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -2002,7 +2122,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_response_flags.dissect = function(buffer, offset, packet, parent)
   local size = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_response_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_response_flags.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_modify_response_flags.display(range, value, packet, parent)
   local element = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_modify_response_flags, range, display)
 
@@ -2018,6 +2138,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_modification_reason
 
 -- Size: Status Modification Reason
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_modification_reason.size = 1
+
+-- Parse: Status Modification Reason
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_modification_reason.parse = TvbRange.le_uint
 
 -- Display: Status Modification Reason
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_modification_reason.display = function(range, value, packet, parent)
@@ -2045,7 +2168,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_modification_reason.dissect = function(buffer, offset, packet, parent)
   local size = asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_modification_reason.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_modification_reason.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_modification_reason.display(range, value, packet, parent)
   local element = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.status_modification_reason, range, display)
 
@@ -2061,6 +2184,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_reject_reason = {}
 
 -- Size: Status Reject Reason
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_reject_reason.size = 1
+
+-- Parse: Status Reject Reason
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_reject_reason.parse = TvbRange.le_uint
 
 -- Display: Status Reject Reason
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_reject_reason.display = function(range, value, packet, parent)
@@ -2088,7 +2214,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_reject_reason.dissect = function(buffer, offset, packet, parent)
   local size = asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_reject_reason.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_reject_reason.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_reject_reason.display(range, value, packet, parent)
   local element = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.status_reject_reason, range, display)
 
@@ -2188,6 +2314,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.status = {}
 -- Size: Status
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.status.size = 1
 
+-- Parse: Status
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.status.parse = TvbRange.le_uint
+
 -- Display: Status
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.status.display = function(range, value, packet, parent)
   local flags = {}
@@ -2214,7 +2343,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.status.dissect = function(buffer, offset, packet, parent)
   local size = asianext_asianextderivatives_tradingprotocol_atp_v1_2.status.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.status.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.status.display(range, value, packet, parent)
   local element = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.status, range, display)
 
@@ -2230,6 +2359,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_cancel_reason = {}
 
 -- Size: Status Cancel Reason
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_cancel_reason.size = 1
+
+-- Parse: Status Cancel Reason
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_cancel_reason.parse = TvbRange.le_uint
 
 -- Display: Status Cancel Reason
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_cancel_reason.display = function(range, value, packet, parent)
@@ -2257,7 +2389,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_cancel_reason.dissect = function(buffer, offset, packet, parent)
   local size = asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_cancel_reason.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_cancel_reason.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.status_cancel_reason.display(range, value, packet, parent)
   local element = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.status_cancel_reason, range, display)
 
@@ -2354,6 +2486,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_response_flags =
 -- Size: Order Add Response Flags
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_response_flags.size = 1
 
+-- Parse: Order Add Response Flags
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_response_flags.parse = TvbRange.le_uint
+
 -- Display: Order Add Response Flags
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_response_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -2373,7 +2508,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_response_flags.dissect = function(buffer, offset, packet, parent)
   local size = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_response_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_response_flags.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.order_add_response_flags.display(range, value, packet, parent)
   local element = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.order_add_response_flags, range, display)
 
@@ -2478,6 +2613,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_3 = {}
 -- Size: Table Select 3
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_3.size = 1
 
+-- Parse: Table Select 3
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_3.parse = TvbRange.le_uint
+
 -- Display: Table Select 3
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_3.display = function(range, value, packet, parent)
   local flags = {}
@@ -2504,7 +2642,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_3.dissect = function(buffer, offset, packet, parent)
   local size = asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_3.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_3.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_3.display(range, value, packet, parent)
   local element = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.table_select_3, range, display)
 
@@ -2520,6 +2658,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_2 = {}
 
 -- Size: Table Select 2
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_2.size = 1
+
+-- Parse: Table Select 2
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_2.parse = TvbRange.le_uint
 
 -- Display: Table Select 2
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_2.display = function(range, value, packet, parent)
@@ -2547,7 +2688,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_2.dissect = function(buffer, offset, packet, parent)
   local size = asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_2.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_2.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_2.display(range, value, packet, parent)
   local element = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.table_select_2, range, display)
 
@@ -2563,6 +2704,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_1 = {}
 
 -- Size: Table Select 1
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_1.size = 1
+
+-- Parse: Table Select 1
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_1.parse = TvbRange.le_uint
 
 -- Display: Table Select 1
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_1.display = function(range, value, packet, parent)
@@ -2590,7 +2734,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_1.dissect = function(buffer, offset, packet, parent)
   local size = asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_1.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_1.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.table_select_1.display(range, value, packet, parent)
   local element = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.table_select_1, range, display)
 
@@ -2606,6 +2750,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.flags = {}
 
 -- Size: Flags
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.flags.size = 1
+
+-- Parse: Flags
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.flags.parse = TvbRange.le_uint
 
 -- Display: Flags
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.flags.display = function(range, value, packet, parent)
@@ -2647,7 +2794,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.flags.dissect = function(buffer, offset, packet, parent)
   local size = asianext_asianextderivatives_tradingprotocol_atp_v1_2.flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.flags.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.flags.display(range, value, packet, parent)
   local element = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.flags, range, display)
 
@@ -2916,6 +3063,9 @@ asianext_asianextderivatives_tradingprotocol_atp_v1_2.extended_order_flags = {}
 -- Size: Extended Order Flags
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.extended_order_flags.size = 1
 
+-- Parse: Extended Order Flags
+asianext_asianextderivatives_tradingprotocol_atp_v1_2.extended_order_flags.parse = TvbRange.le_uint
+
 -- Display: Extended Order Flags
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.extended_order_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -2935,7 +3085,7 @@ end
 asianext_asianextderivatives_tradingprotocol_atp_v1_2.extended_order_flags.dissect = function(buffer, offset, packet, parent)
   local size = asianext_asianextderivatives_tradingprotocol_atp_v1_2.extended_order_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = asianext_asianextderivatives_tradingprotocol_atp_v1_2.extended_order_flags.parse(range)
   local display = asianext_asianextderivatives_tradingprotocol_atp_v1_2.extended_order_flags.display(range, value, packet, parent)
   local element = parent:add(omi_asianext_asianextderivatives_tradingprotocol_atp_v1_2.fields.extended_order_flags, range, display)
 

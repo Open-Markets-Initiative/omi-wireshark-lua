@@ -172,10 +172,10 @@ omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.primary_listing_market_official_
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nyse_nationalequities_bqt_xdp_v2_4_a.experts.undecoded = ProtoExpert.new("omi.nyse.nationalequities.bqt.xdp.v2.4.a.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nyse_nationalequities_bqt_xdp_v2_4_a.experts.trailing_bytes = ProtoExpert.new("omi.nyse.nationalequities.bqt.xdp.v2.4.a.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_nyse_nationalequities_bqt_xdp_v2_4_a.experts.message_size_too_small = ProtoExpert.new("omi.nyse.nationalequities.bqt.xdp.v2.4.a.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nyse_nationalequities_bqt_xdp_v2_4_a.experts.uncounted = ProtoExpert.new("omi.nyse.nationalequities.bqt.xdp.v2.4.a.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nyse_nationalequities_bqt_xdp_v2_4_a.experts.undecoded = ProtoExpert.new("nyse.nationalequities.bqt.xdp.v2.4.a.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nyse_nationalequities_bqt_xdp_v2_4_a.experts.trailing_bytes = ProtoExpert.new("nyse.nationalequities.bqt.xdp.v2.4.a.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nyse_nationalequities_bqt_xdp_v2_4_a.experts.message_size_too_small = ProtoExpert.new("nyse.nationalequities.bqt.xdp.v2.4.a.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nyse_nationalequities_bqt_xdp_v2_4_a.experts.uncounted = ProtoExpert.new("nyse.nationalequities.bqt.xdp.v2.4.a.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nyse NationalEquities Bqt Xdp 2.4.a Formatting
@@ -304,6 +304,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.ask_price = {}
 -- Size: Ask Price
 nyse_nationalequities_bqt_xdp_v2_4_a.ask_price.size = 4
 
+-- Parse: Ask Price
+nyse_nationalequities_bqt_xdp_v2_4_a.ask_price.parse = TvbRange.le_int
+
 -- Display: Ask Price
 nyse_nationalequities_bqt_xdp_v2_4_a.ask_price.display = function(value)
   return "Ask Price: "..value
@@ -313,7 +316,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.ask_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.ask_price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.ask_price.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.ask_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.ask_price, range, value, display)
@@ -376,6 +379,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.ask_volume = {}
 -- Size: Ask Volume
 nyse_nationalequities_bqt_xdp_v2_4_a.ask_volume.size = 4
 
+-- Parse: Ask Volume
+nyse_nationalequities_bqt_xdp_v2_4_a.ask_volume.parse = TvbRange.le_uint
+
 -- Display: Ask Volume
 nyse_nationalequities_bqt_xdp_v2_4_a.ask_volume.display = function(value)
   return "Ask Volume: "..value
@@ -385,7 +391,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.ask_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.ask_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.ask_volume.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.ask_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.ask_volume, range, value, display)
@@ -399,6 +405,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.begin_seq_num = {}
 -- Size: Begin Seq Num
 nyse_nationalequities_bqt_xdp_v2_4_a.begin_seq_num.size = 4
 
+-- Parse: Begin Seq Num
+nyse_nationalequities_bqt_xdp_v2_4_a.begin_seq_num.parse = TvbRange.le_uint
+
 -- Display: Begin Seq Num
 nyse_nationalequities_bqt_xdp_v2_4_a.begin_seq_num.display = function(value)
   return "Begin Seq Num: "..value
@@ -408,7 +417,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.begin_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.begin_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.begin_seq_num.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.begin_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.begin_seq_num, range, value, display)
@@ -422,6 +431,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.bid_price = {}
 -- Size: Bid Price
 nyse_nationalequities_bqt_xdp_v2_4_a.bid_price.size = 4
 
+-- Parse: Bid Price
+nyse_nationalequities_bqt_xdp_v2_4_a.bid_price.parse = TvbRange.le_int
+
 -- Display: Bid Price
 nyse_nationalequities_bqt_xdp_v2_4_a.bid_price.display = function(value)
   return "Bid Price: "..value
@@ -431,7 +443,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.bid_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.bid_price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.bid_price.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.bid_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.bid_price, range, value, display)
@@ -494,6 +506,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.bid_volume = {}
 -- Size: Bid Volume
 nyse_nationalequities_bqt_xdp_v2_4_a.bid_volume.size = 4
 
+-- Parse: Bid Volume
+nyse_nationalequities_bqt_xdp_v2_4_a.bid_volume.parse = TvbRange.le_uint
+
 -- Display: Bid Volume
 nyse_nationalequities_bqt_xdp_v2_4_a.bid_volume.display = function(value)
   return "Bid Volume: "..value
@@ -503,7 +518,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.bid_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.bid_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.bid_volume.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.bid_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.bid_volume, range, value, display)
@@ -517,6 +532,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.channel_id = {}
 -- Size: Channel Id
 nyse_nationalequities_bqt_xdp_v2_4_a.channel_id.size = 1
 
+-- Parse: Channel Id
+nyse_nationalequities_bqt_xdp_v2_4_a.channel_id.parse = TvbRange.uint
+
 -- Display: Channel Id
 nyse_nationalequities_bqt_xdp_v2_4_a.channel_id.display = function(value)
   return "Channel Id: "..value
@@ -526,7 +544,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.channel_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.channel_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.channel_id.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.channel_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.channel_id, range, value, display)
@@ -539,6 +557,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.complete = {}
 
 -- Size: Complete
 nyse_nationalequities_bqt_xdp_v2_4_a.complete.size = 1
+
+-- Parse: Complete
+nyse_nationalequities_bqt_xdp_v2_4_a.complete.parse = TvbRange.uint
 
 -- Display: Complete
 nyse_nationalequities_bqt_xdp_v2_4_a.complete.labels = {
@@ -554,7 +575,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.complete.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.complete.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.complete.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.complete.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.complete, range, value, display)
@@ -568,6 +589,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.consolidated_first_price = {}
 -- Size: Consolidated First Price
 nyse_nationalequities_bqt_xdp_v2_4_a.consolidated_first_price.size = 4
 
+-- Parse: Consolidated First Price
+nyse_nationalequities_bqt_xdp_v2_4_a.consolidated_first_price.parse = TvbRange.le_int
+
 -- Display: Consolidated First Price
 nyse_nationalequities_bqt_xdp_v2_4_a.consolidated_first_price.display = function(value)
   return "Consolidated First Price: "..value
@@ -577,7 +601,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.consolidated_first_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.consolidated_first_price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.consolidated_first_price.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.consolidated_first_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.consolidated_first_price, range, value, display)
@@ -591,6 +615,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.consolidated_high_price = {}
 -- Size: Consolidated High Price
 nyse_nationalequities_bqt_xdp_v2_4_a.consolidated_high_price.size = 4
 
+-- Parse: Consolidated High Price
+nyse_nationalequities_bqt_xdp_v2_4_a.consolidated_high_price.parse = TvbRange.le_int
+
 -- Display: Consolidated High Price
 nyse_nationalequities_bqt_xdp_v2_4_a.consolidated_high_price.display = function(value)
   return "Consolidated High Price: "..value
@@ -600,7 +627,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.consolidated_high_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.consolidated_high_price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.consolidated_high_price.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.consolidated_high_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.consolidated_high_price, range, value, display)
@@ -614,6 +641,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.consolidated_last_price = {}
 -- Size: Consolidated Last Price
 nyse_nationalequities_bqt_xdp_v2_4_a.consolidated_last_price.size = 4
 
+-- Parse: Consolidated Last Price
+nyse_nationalequities_bqt_xdp_v2_4_a.consolidated_last_price.parse = TvbRange.le_int
+
 -- Display: Consolidated Last Price
 nyse_nationalequities_bqt_xdp_v2_4_a.consolidated_last_price.display = function(value)
   return "Consolidated Last Price: "..value
@@ -623,7 +653,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.consolidated_last_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.consolidated_last_price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.consolidated_last_price.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.consolidated_last_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.consolidated_last_price, range, value, display)
@@ -637,6 +667,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.consolidated_low_price = {}
 -- Size: Consolidated Low Price
 nyse_nationalequities_bqt_xdp_v2_4_a.consolidated_low_price.size = 4
 
+-- Parse: Consolidated Low Price
+nyse_nationalequities_bqt_xdp_v2_4_a.consolidated_low_price.parse = TvbRange.le_int
+
 -- Display: Consolidated Low Price
 nyse_nationalequities_bqt_xdp_v2_4_a.consolidated_low_price.display = function(value)
   return "Consolidated Low Price: "..value
@@ -646,7 +679,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.consolidated_low_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.consolidated_low_price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.consolidated_low_price.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.consolidated_low_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.consolidated_low_price, range, value, display)
@@ -660,6 +693,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.current_refresh_pkt = {}
 -- Size: Current Refresh Pkt
 nyse_nationalequities_bqt_xdp_v2_4_a.current_refresh_pkt.size = 2
 
+-- Parse: Current Refresh Pkt
+nyse_nationalequities_bqt_xdp_v2_4_a.current_refresh_pkt.parse = TvbRange.le_uint
+
 -- Display: Current Refresh Pkt
 nyse_nationalequities_bqt_xdp_v2_4_a.current_refresh_pkt.display = function(value)
   return "Current Refresh Pkt: "..value
@@ -669,7 +705,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.current_refresh_pkt.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.current_refresh_pkt.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.current_refresh_pkt.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.current_refresh_pkt.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.current_refresh_pkt, range, value, display)
@@ -682,6 +718,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.delivery_flag = {}
 
 -- Size: Delivery Flag
 nyse_nationalequities_bqt_xdp_v2_4_a.delivery_flag.size = 1
+
+-- Parse: Delivery Flag
+nyse_nationalequities_bqt_xdp_v2_4_a.delivery_flag.parse = TvbRange.uint
 
 -- Display: Delivery Flag
 nyse_nationalequities_bqt_xdp_v2_4_a.delivery_flag.labels = {
@@ -706,7 +745,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.delivery_flag.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.delivery_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.delivery_flag.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.delivery_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.delivery_flag, range, value, display)
@@ -720,6 +759,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.end_seq_num = {}
 -- Size: End Seq Num
 nyse_nationalequities_bqt_xdp_v2_4_a.end_seq_num.size = 4
 
+-- Parse: End Seq Num
+nyse_nationalequities_bqt_xdp_v2_4_a.end_seq_num.parse = TvbRange.le_uint
+
 -- Display: End Seq Num
 nyse_nationalequities_bqt_xdp_v2_4_a.end_seq_num.display = function(value)
   return "End Seq Num: "..value
@@ -729,7 +771,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.end_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.end_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.end_seq_num.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.end_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.end_seq_num, range, value, display)
@@ -804,6 +846,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.exec_day_time = {}
 -- Size: Exec Day Time
 nyse_nationalequities_bqt_xdp_v2_4_a.exec_day_time.size = 4
 
+-- Parse: Exec Day Time
+nyse_nationalequities_bqt_xdp_v2_4_a.exec_day_time.parse = TvbRange.le_uint
+
 -- Display: Exec Day Time
 nyse_nationalequities_bqt_xdp_v2_4_a.exec_day_time.display = function(value)
   return "Exec Day Time: "..value
@@ -813,7 +858,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.exec_day_time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.exec_day_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.exec_day_time.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.exec_day_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.exec_day_time, range, value, display)
@@ -827,6 +872,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.exec_day_time_ns = {}
 -- Size: Exec Day Time Ns
 nyse_nationalequities_bqt_xdp_v2_4_a.exec_day_time_ns.size = 4
 
+-- Parse: Exec Day Time Ns
+nyse_nationalequities_bqt_xdp_v2_4_a.exec_day_time_ns.parse = TvbRange.le_uint
+
 -- Display: Exec Day Time Ns
 nyse_nationalequities_bqt_xdp_v2_4_a.exec_day_time_ns.display = function(value)
   return "Exec Day Time Ns: "..value
@@ -836,7 +884,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.exec_day_time_ns.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.exec_day_time_ns.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.exec_day_time_ns.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.exec_day_time_ns.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.exec_day_time_ns, range, value, display)
@@ -850,6 +898,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.fractional_consolidated_volume = {}
 -- Size: Fractional Consolidated Volume
 nyse_nationalequities_bqt_xdp_v2_4_a.fractional_consolidated_volume.size = 8
 
+-- Parse: Fractional Consolidated Volume
+nyse_nationalequities_bqt_xdp_v2_4_a.fractional_consolidated_volume.parse = TvbRange.le_uint64
+
 -- Display: Fractional Consolidated Volume
 nyse_nationalequities_bqt_xdp_v2_4_a.fractional_consolidated_volume.display = function(value)
   return "Fractional Consolidated Volume: "..value
@@ -859,7 +910,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.fractional_consolidated_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.fractional_consolidated_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.fractional_consolidated_volume.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.fractional_consolidated_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.fractional_consolidated_volume, range, value, display)
@@ -873,6 +924,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.fractional_nyse_group_volume = {}
 -- Size: Fractional Nyse Group Volume
 nyse_nationalequities_bqt_xdp_v2_4_a.fractional_nyse_group_volume.size = 8
 
+-- Parse: Fractional Nyse Group Volume
+nyse_nationalequities_bqt_xdp_v2_4_a.fractional_nyse_group_volume.parse = TvbRange.le_uint64
+
 -- Display: Fractional Nyse Group Volume
 nyse_nationalequities_bqt_xdp_v2_4_a.fractional_nyse_group_volume.display = function(value)
   return "Fractional Nyse Group Volume: "..value
@@ -882,7 +936,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.fractional_nyse_group_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.fractional_nyse_group_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.fractional_nyse_group_volume.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.fractional_nyse_group_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.fractional_nyse_group_volume, range, value, display)
@@ -896,6 +950,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.fractional_volume = {}
 -- Size: Fractional Volume
 nyse_nationalequities_bqt_xdp_v2_4_a.fractional_volume.size = 8
 
+-- Parse: Fractional Volume
+nyse_nationalequities_bqt_xdp_v2_4_a.fractional_volume.parse = TvbRange.le_uint64
+
 -- Display: Fractional Volume
 nyse_nationalequities_bqt_xdp_v2_4_a.fractional_volume.display = function(value)
   return "Fractional Volume: "..value
@@ -905,7 +962,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.fractional_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.fractional_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.fractional_volume.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.fractional_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.fractional_volume, range, value, display)
@@ -1007,6 +1064,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.id = {}
 -- Size: Id
 nyse_nationalequities_bqt_xdp_v2_4_a.id.size = 4
 
+-- Parse: Id
+nyse_nationalequities_bqt_xdp_v2_4_a.id.parse = TvbRange.le_uint
+
 -- Display: Id
 nyse_nationalequities_bqt_xdp_v2_4_a.id.display = function(value)
   return "Id: "..value
@@ -1016,7 +1076,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.id.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.id, range, value, display)
@@ -1030,6 +1090,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.last_seq_num = {}
 -- Size: Last Seq Num
 nyse_nationalequities_bqt_xdp_v2_4_a.last_seq_num.size = 4
 
+-- Parse: Last Seq Num
+nyse_nationalequities_bqt_xdp_v2_4_a.last_seq_num.parse = TvbRange.le_uint
+
 -- Display: Last Seq Num
 nyse_nationalequities_bqt_xdp_v2_4_a.last_seq_num.display = function(value)
   return "Last Seq Num: "..value
@@ -1039,7 +1102,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.last_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.last_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.last_seq_num.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.last_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.last_seq_num, range, value, display)
@@ -1053,6 +1116,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.last_symbol_seq_num = {}
 -- Size: Last Symbol Seq Num
 nyse_nationalequities_bqt_xdp_v2_4_a.last_symbol_seq_num.size = 4
 
+-- Parse: Last Symbol Seq Num
+nyse_nationalequities_bqt_xdp_v2_4_a.last_symbol_seq_num.parse = TvbRange.le_uint
+
 -- Display: Last Symbol Seq Num
 nyse_nationalequities_bqt_xdp_v2_4_a.last_symbol_seq_num.display = function(value)
   return "Last Symbol Seq Num: "..value
@@ -1062,7 +1128,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.last_symbol_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.last_symbol_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.last_symbol_seq_num.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.last_symbol_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.last_symbol_seq_num, range, value, display)
@@ -1076,6 +1142,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.lot_size = {}
 -- Size: Lot Size
 nyse_nationalequities_bqt_xdp_v2_4_a.lot_size.size = 2
 
+-- Parse: Lot Size
+nyse_nationalequities_bqt_xdp_v2_4_a.lot_size.parse = TvbRange.le_uint
+
 -- Display: Lot Size
 nyse_nationalequities_bqt_xdp_v2_4_a.lot_size.display = function(value)
   return "Lot Size: "..value
@@ -1085,7 +1154,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.lot_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.lot_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.lot_size.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.lot_size, range, value, display)
@@ -1098,6 +1167,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.market_id = {}
 
 -- Size: Market Id
 nyse_nationalequities_bqt_xdp_v2_4_a.market_id.size = 2
+
+-- Parse: Market Id
+nyse_nationalequities_bqt_xdp_v2_4_a.market_id.parse = TvbRange.le_uint
 
 -- Display: Market Id
 nyse_nationalequities_bqt_xdp_v2_4_a.market_id.labels = {
@@ -1121,7 +1193,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.market_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.market_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.market_id.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.market_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.market_id, range, value, display)
@@ -1135,6 +1207,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.market_id_of_best_ask = {}
 -- Size: Market Id Of Best Ask
 nyse_nationalequities_bqt_xdp_v2_4_a.market_id_of_best_ask.size = 2
 
+-- Parse: Market Id Of Best Ask
+nyse_nationalequities_bqt_xdp_v2_4_a.market_id_of_best_ask.parse = TvbRange.le_uint
+
 -- Display: Market Id Of Best Ask
 nyse_nationalequities_bqt_xdp_v2_4_a.market_id_of_best_ask.display = function(value)
   return "Market Id Of Best Ask: "..value
@@ -1144,7 +1219,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.market_id_of_best_ask.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.market_id_of_best_ask.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.market_id_of_best_ask.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.market_id_of_best_ask.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.market_id_of_best_ask, range, value, display)
@@ -1158,6 +1233,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.market_id_of_best_bid = {}
 -- Size: Market Id Of Best Bid
 nyse_nationalequities_bqt_xdp_v2_4_a.market_id_of_best_bid.size = 2
 
+-- Parse: Market Id Of Best Bid
+nyse_nationalequities_bqt_xdp_v2_4_a.market_id_of_best_bid.parse = TvbRange.le_uint
+
 -- Display: Market Id Of Best Bid
 nyse_nationalequities_bqt_xdp_v2_4_a.market_id_of_best_bid.display = function(value)
   return "Market Id Of Best Bid: "..value
@@ -1167,7 +1245,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.market_id_of_best_bid.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.market_id_of_best_bid.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.market_id_of_best_bid.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.market_id_of_best_bid.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.market_id_of_best_bid, range, value, display)
@@ -1181,6 +1259,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.market_id_of_open_price = {}
 -- Size: Market Id Of Open Price
 nyse_nationalequities_bqt_xdp_v2_4_a.market_id_of_open_price.size = 2
 
+-- Parse: Market Id Of Open Price
+nyse_nationalequities_bqt_xdp_v2_4_a.market_id_of_open_price.parse = TvbRange.le_uint
+
 -- Display: Market Id Of Open Price
 nyse_nationalequities_bqt_xdp_v2_4_a.market_id_of_open_price.display = function(value)
   return "Market Id Of Open Price: "..value
@@ -1190,7 +1271,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.market_id_of_open_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.market_id_of_open_price.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.market_id_of_open_price.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.market_id_of_open_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.market_id_of_open_price, range, value, display)
@@ -1256,6 +1337,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.message_count = {}
 -- Size: Message Count
 nyse_nationalequities_bqt_xdp_v2_4_a.message_count.size = 1
 
+-- Parse: Message Count
+nyse_nationalequities_bqt_xdp_v2_4_a.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 nyse_nationalequities_bqt_xdp_v2_4_a.message_count.display = function(value)
   return "Message Count: "..value
@@ -1265,7 +1349,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.message_count.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.message_count.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.message_count, range, value, display)
@@ -1279,6 +1363,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.message_size = {}
 -- Size: Message Size
 nyse_nationalequities_bqt_xdp_v2_4_a.message_size.size = 2
 
+-- Parse: Message Size
+nyse_nationalequities_bqt_xdp_v2_4_a.message_size.parse = TvbRange.le_uint
+
 -- Display: Message Size
 nyse_nationalequities_bqt_xdp_v2_4_a.message_size.display = function(value)
   return "Message Size: "..value
@@ -1288,7 +1375,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.message_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.message_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.message_size.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.message_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.message_size, range, value, display)
@@ -1301,6 +1388,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.message_type = {}
 
 -- Size: Message Type
 nyse_nationalequities_bqt_xdp_v2_4_a.message_type.size = 2
+
+-- Parse: Message Type
+nyse_nationalequities_bqt_xdp_v2_4_a.message_type.parse = TvbRange.le_uint
 
 -- Display: Message Type
 nyse_nationalequities_bqt_xdp_v2_4_a.message_type.labels = {
@@ -1337,7 +1427,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.message_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.message_type.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.message_type, range, value, display)
@@ -1351,6 +1441,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.mpv = {}
 -- Size: Mpv
 nyse_nationalequities_bqt_xdp_v2_4_a.mpv.size = 2
 
+-- Parse: Mpv
+nyse_nationalequities_bqt_xdp_v2_4_a.mpv.parse = TvbRange.le_uint
+
 -- Display: Mpv
 nyse_nationalequities_bqt_xdp_v2_4_a.mpv.display = function(value)
   return "Mpv: "..value
@@ -1360,7 +1453,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.mpv.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.mpv.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.mpv.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.mpv.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.mpv, range, value, display)
@@ -1374,6 +1467,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.nanoseconds = {}
 -- Size: Nanoseconds
 nyse_nationalequities_bqt_xdp_v2_4_a.nanoseconds.size = 4
 
+-- Parse: Nanoseconds
+nyse_nationalequities_bqt_xdp_v2_4_a.nanoseconds.parse = TvbRange.le_uint
+
 -- Display: Nanoseconds
 nyse_nationalequities_bqt_xdp_v2_4_a.nanoseconds.display = function(value)
   return "Nanoseconds: "..value
@@ -1383,7 +1479,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.nanoseconds.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.nanoseconds, range, value, display)
@@ -1397,6 +1493,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.next_source_seq_num = {}
 -- Size: Next Source Seq Num
 nyse_nationalequities_bqt_xdp_v2_4_a.next_source_seq_num.size = 4
 
+-- Parse: Next Source Seq Num
+nyse_nationalequities_bqt_xdp_v2_4_a.next_source_seq_num.parse = TvbRange.le_uint
+
 -- Display: Next Source Seq Num
 nyse_nationalequities_bqt_xdp_v2_4_a.next_source_seq_num.display = function(value)
   return "Next Source Seq Num: "..value
@@ -1406,7 +1505,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.next_source_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.next_source_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.next_source_seq_num.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.next_source_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.next_source_seq_num, range, value, display)
@@ -1420,6 +1519,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.num_close_prices = {}
 -- Size: Num Close Prices
 nyse_nationalequities_bqt_xdp_v2_4_a.num_close_prices.size = 1
 
+-- Parse: Num Close Prices
+nyse_nationalequities_bqt_xdp_v2_4_a.num_close_prices.parse = TvbRange.uint
+
 -- Display: Num Close Prices
 nyse_nationalequities_bqt_xdp_v2_4_a.num_close_prices.display = function(value)
   return "Num Close Prices: "..value
@@ -1429,7 +1531,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.num_close_prices.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.num_close_prices.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.num_close_prices.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.num_close_prices.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.num_close_prices, range, value, display)
@@ -1443,6 +1545,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_high_price = {}
 -- Size: Nyse Group High Price
 nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_high_price.size = 4
 
+-- Parse: Nyse Group High Price
+nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_high_price.parse = TvbRange.le_int
+
 -- Display: Nyse Group High Price
 nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_high_price.display = function(value)
   return "Nyse Group High Price: "..value
@@ -1452,7 +1557,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_high_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_high_price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_high_price.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_high_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.nyse_group_high_price, range, value, display)
@@ -1466,6 +1571,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_low_price = {}
 -- Size: Nyse Group Low Price
 nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_low_price.size = 4
 
+-- Parse: Nyse Group Low Price
+nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_low_price.parse = TvbRange.le_int
+
 -- Display: Nyse Group Low Price
 nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_low_price.display = function(value)
   return "Nyse Group Low Price: "..value
@@ -1475,7 +1583,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_low_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_low_price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_low_price.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_low_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.nyse_group_low_price, range, value, display)
@@ -1489,6 +1597,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_market_id_of_high_price = {}
 -- Size: Nyse Group Market Id Of High Price
 nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_market_id_of_high_price.size = 2
 
+-- Parse: Nyse Group Market Id Of High Price
+nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_market_id_of_high_price.parse = TvbRange.le_uint
+
 -- Display: Nyse Group Market Id Of High Price
 nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_market_id_of_high_price.display = function(value)
   return "Nyse Group Market Id Of High Price: "..value
@@ -1498,7 +1609,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_market_id_of_high_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_market_id_of_high_price.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_market_id_of_high_price.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_market_id_of_high_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.nyse_group_market_id_of_high_price, range, value, display)
@@ -1512,6 +1623,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_market_id_of_low_price = {}
 -- Size: Nyse Group Market Id Of Low Price
 nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_market_id_of_low_price.size = 2
 
+-- Parse: Nyse Group Market Id Of Low Price
+nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_market_id_of_low_price.parse = TvbRange.le_uint
+
 -- Display: Nyse Group Market Id Of Low Price
 nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_market_id_of_low_price.display = function(value)
   return "Nyse Group Market Id Of Low Price: "..value
@@ -1521,7 +1635,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_market_id_of_low_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_market_id_of_low_price.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_market_id_of_low_price.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_market_id_of_low_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.nyse_group_market_id_of_low_price, range, value, display)
@@ -1535,6 +1649,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_market_id_of_the_close = {}
 -- Size: Nyse Group Market Id Of The Close
 nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_market_id_of_the_close.size = 2
 
+-- Parse: Nyse Group Market Id Of The Close
+nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_market_id_of_the_close.parse = TvbRange.le_uint
+
 -- Display: Nyse Group Market Id Of The Close
 nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_market_id_of_the_close.display = function(value)
   return "Nyse Group Market Id Of The Close: "..value
@@ -1544,7 +1661,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_market_id_of_the_close.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_market_id_of_the_close.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_market_id_of_the_close.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.nyse_group_market_id_of_the_close.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.nyse_group_market_id_of_the_close, range, value, display)
@@ -1558,6 +1675,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.original_trade_id = {}
 -- Size: Original Trade Id
 nyse_nationalequities_bqt_xdp_v2_4_a.original_trade_id.size = 4
 
+-- Parse: Original Trade Id
+nyse_nationalequities_bqt_xdp_v2_4_a.original_trade_id.parse = TvbRange.le_uint
+
 -- Display: Original Trade Id
 nyse_nationalequities_bqt_xdp_v2_4_a.original_trade_id.display = function(value)
   return "Original Trade Id: "..value
@@ -1567,7 +1687,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.original_trade_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.original_trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.original_trade_id.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.original_trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.original_trade_id, range, value, display)
@@ -1581,6 +1701,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.packet_size = {}
 -- Size: Packet Size
 nyse_nationalequities_bqt_xdp_v2_4_a.packet_size.size = 2
 
+-- Parse: Packet Size
+nyse_nationalequities_bqt_xdp_v2_4_a.packet_size.parse = TvbRange.le_uint
+
 -- Display: Packet Size
 nyse_nationalequities_bqt_xdp_v2_4_a.packet_size.display = function(value)
   return "Packet Size: "..value
@@ -1590,7 +1713,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.packet_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.packet_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.packet_size.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.packet_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.packet_size, range, value, display)
@@ -1604,6 +1727,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.prev_close_price = {}
 -- Size: Prev Close Price
 nyse_nationalequities_bqt_xdp_v2_4_a.prev_close_price.size = 4
 
+-- Parse: Prev Close Price
+nyse_nationalequities_bqt_xdp_v2_4_a.prev_close_price.parse = TvbRange.le_uint
+
 -- Display: Prev Close Price
 nyse_nationalequities_bqt_xdp_v2_4_a.prev_close_price.display = function(value)
   return "Prev Close Price: "..value
@@ -1613,7 +1739,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.prev_close_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.prev_close_price.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.prev_close_price.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.prev_close_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.prev_close_price, range, value, display)
@@ -1627,6 +1753,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.prev_close_volume = {}
 -- Size: Prev Close Volume
 nyse_nationalequities_bqt_xdp_v2_4_a.prev_close_volume.size = 4
 
+-- Parse: Prev Close Volume
+nyse_nationalequities_bqt_xdp_v2_4_a.prev_close_volume.parse = TvbRange.le_uint
+
 -- Display: Prev Close Volume
 nyse_nationalequities_bqt_xdp_v2_4_a.prev_close_volume.display = function(value)
   return "Prev Close Volume: "..value
@@ -1636,7 +1765,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.prev_close_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.prev_close_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.prev_close_volume.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.prev_close_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.prev_close_volume, range, value, display)
@@ -1650,6 +1779,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.price = {}
 -- Size: Price
 nyse_nationalequities_bqt_xdp_v2_4_a.price.size = 4
 
+-- Parse: Price
+nyse_nationalequities_bqt_xdp_v2_4_a.price.parse = TvbRange.le_int
+
 -- Display: Price
 nyse_nationalequities_bqt_xdp_v2_4_a.price.display = function(value)
   return "Price: "..value
@@ -1659,7 +1791,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.price.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.price, range, value, display)
@@ -1673,6 +1805,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.price_1 = {}
 -- Size: Price 1
 nyse_nationalequities_bqt_xdp_v2_4_a.price_1.size = 4
 
+-- Parse: Price 1
+nyse_nationalequities_bqt_xdp_v2_4_a.price_1.parse = TvbRange.le_uint
+
 -- Display: Price 1
 nyse_nationalequities_bqt_xdp_v2_4_a.price_1.display = function(value)
   return "Price 1: "..value
@@ -1682,7 +1817,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.price_1.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.price_1.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.price_1.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.price_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.price_1, range, value, display)
@@ -1696,6 +1831,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.price_2 = {}
 -- Size: Price 2
 nyse_nationalequities_bqt_xdp_v2_4_a.price_2.size = 4
 
+-- Parse: Price 2
+nyse_nationalequities_bqt_xdp_v2_4_a.price_2.parse = TvbRange.le_uint
+
 -- Display: Price 2
 nyse_nationalequities_bqt_xdp_v2_4_a.price_2.display = function(value)
   return "Price 2: "..value
@@ -1705,7 +1843,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.price_2.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.price_2.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.price_2.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.price_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.price_2, range, value, display)
@@ -1718,6 +1856,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.price_resolution = {}
 
 -- Size: Price Resolution
 nyse_nationalequities_bqt_xdp_v2_4_a.price_resolution.size = 1
+
+-- Parse: Price Resolution
+nyse_nationalequities_bqt_xdp_v2_4_a.price_resolution.parse = TvbRange.uint
 
 -- Display: Price Resolution
 nyse_nationalequities_bqt_xdp_v2_4_a.price_resolution.labels = {
@@ -1734,7 +1875,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.price_resolution.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.price_resolution.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.price_resolution.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.price_resolution.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.price_resolution, range, value, display)
@@ -1747,6 +1888,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.price_scale_code = {}
 
 -- Size: Price Scale Code
 nyse_nationalequities_bqt_xdp_v2_4_a.price_scale_code.size = 1
+
+-- Parse: Price Scale Code
+nyse_nationalequities_bqt_xdp_v2_4_a.price_scale_code.parse = TvbRange.uint
 
 -- Store: Price Scale Code
 nyse_nationalequities_bqt_xdp_v2_4_a.price_scale_code.current = nil
@@ -1767,7 +1911,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.price_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.price_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.price_scale_code.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.price_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.price_scale_code, range, value, display)
@@ -1781,6 +1925,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.primary_listing_market_official_close_price
 -- Size: Primary Listing Market Official Close Price
 nyse_nationalequities_bqt_xdp_v2_4_a.primary_listing_market_official_close_price.size = 4
 
+-- Parse: Primary Listing Market Official Close Price
+nyse_nationalequities_bqt_xdp_v2_4_a.primary_listing_market_official_close_price.parse = TvbRange.le_int
+
 -- Display: Primary Listing Market Official Close Price
 nyse_nationalequities_bqt_xdp_v2_4_a.primary_listing_market_official_close_price.display = function(value)
   return "Primary Listing Market Official Close Price: "..value
@@ -1790,7 +1937,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.primary_listing_market_official_close_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.primary_listing_market_official_close_price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.primary_listing_market_official_close_price.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.primary_listing_market_official_close_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.primary_listing_market_official_close_price, range, value, display)
@@ -1804,6 +1951,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.primary_listing_market_official_open_price 
 -- Size: Primary Listing Market Official Open Price
 nyse_nationalequities_bqt_xdp_v2_4_a.primary_listing_market_official_open_price.size = 4
 
+-- Parse: Primary Listing Market Official Open Price
+nyse_nationalequities_bqt_xdp_v2_4_a.primary_listing_market_official_open_price.parse = TvbRange.le_int
+
 -- Display: Primary Listing Market Official Open Price
 nyse_nationalequities_bqt_xdp_v2_4_a.primary_listing_market_official_open_price.display = function(value)
   return "Primary Listing Market Official Open Price: "..value
@@ -1813,7 +1963,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.primary_listing_market_official_open_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.primary_listing_market_official_open_price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.primary_listing_market_official_open_price.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.primary_listing_market_official_open_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.primary_listing_market_official_open_price, range, value, display)
@@ -1827,6 +1977,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.prior_day_time = {}
 -- Size: Prior Day Time
 nyse_nationalequities_bqt_xdp_v2_4_a.prior_day_time.size = 4
 
+-- Parse: Prior Day Time
+nyse_nationalequities_bqt_xdp_v2_4_a.prior_day_time.parse = TvbRange.le_uint
+
 -- Display: Prior Day Time
 nyse_nationalequities_bqt_xdp_v2_4_a.prior_day_time.display = function(value)
   return "Prior Day Time: "..value
@@ -1836,7 +1989,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.prior_day_time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.prior_day_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.prior_day_time.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.prior_day_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.prior_day_time, range, value, display)
@@ -1850,6 +2003,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.prior_day_time_ns = {}
 -- Size: Prior Day Time Ns
 nyse_nationalequities_bqt_xdp_v2_4_a.prior_day_time_ns.size = 4
 
+-- Parse: Prior Day Time Ns
+nyse_nationalequities_bqt_xdp_v2_4_a.prior_day_time_ns.parse = TvbRange.le_uint
+
 -- Display: Prior Day Time Ns
 nyse_nationalequities_bqt_xdp_v2_4_a.prior_day_time_ns.display = function(value)
   return "Prior Day Time Ns: "..value
@@ -1859,7 +2015,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.prior_day_time_ns.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.prior_day_time_ns.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.prior_day_time_ns.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.prior_day_time_ns.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.prior_day_time_ns, range, value, display)
@@ -1873,6 +2029,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.product_id = {}
 -- Size: Product Id
 nyse_nationalequities_bqt_xdp_v2_4_a.product_id.size = 1
 
+-- Parse: Product Id
+nyse_nationalequities_bqt_xdp_v2_4_a.product_id.parse = TvbRange.uint
+
 -- Display: Product Id
 nyse_nationalequities_bqt_xdp_v2_4_a.product_id.display = function(value)
   return "Product Id: "..value
@@ -1882,7 +2041,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.product_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.product_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.product_id.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.product_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.product_id, range, value, display)
@@ -1953,6 +2112,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.reason = {}
 -- Size: Reason
 nyse_nationalequities_bqt_xdp_v2_4_a.reason.size = 1
 
+-- Parse: Reason
+nyse_nationalequities_bqt_xdp_v2_4_a.reason.parse = TvbRange.uint
+
 -- Display: Reason
 nyse_nationalequities_bqt_xdp_v2_4_a.reason.labels = {
   [0] = "Reason: New Trade (0)",
@@ -1970,7 +2132,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.reason.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.reason.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.reason, range, value, display)
@@ -1984,6 +2146,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.request_seq_num = {}
 -- Size: Request Seq Num
 nyse_nationalequities_bqt_xdp_v2_4_a.request_seq_num.size = 4
 
+-- Parse: Request Seq Num
+nyse_nationalequities_bqt_xdp_v2_4_a.request_seq_num.parse = TvbRange.le_uint
+
 -- Display: Request Seq Num
 nyse_nationalequities_bqt_xdp_v2_4_a.request_seq_num.display = function(value)
   return "Request Seq Num: "..value
@@ -1993,7 +2158,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.request_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.request_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.request_seq_num.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.request_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.request_seq_num, range, value, display)
@@ -2007,6 +2172,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.reserved_1 = {}
 -- Size: Reserved 1
 nyse_nationalequities_bqt_xdp_v2_4_a.reserved_1.size = 1
 
+-- Parse: Reserved 1
+nyse_nationalequities_bqt_xdp_v2_4_a.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 nyse_nationalequities_bqt_xdp_v2_4_a.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -2016,7 +2184,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.reserved_1.parse(range):tohex(false, " ")
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.reserved_1, range, range:raw(), display)
@@ -2030,6 +2198,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.reserved_2 = {}
 -- Size: Reserved 2
 nyse_nationalequities_bqt_xdp_v2_4_a.reserved_2.size = 2
 
+-- Parse: Reserved 2
+nyse_nationalequities_bqt_xdp_v2_4_a.reserved_2.parse = TvbRange.bytes
+
 -- Display: Reserved 2
 nyse_nationalequities_bqt_xdp_v2_4_a.reserved_2.display = function(value)
   return "Reserved 2: "..value
@@ -2039,7 +2210,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.reserved_2.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.reserved_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.reserved_2.parse(range):tohex(false, " ")
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.reserved_2, range, range:raw(), display)
@@ -2052,6 +2223,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.retransmit_method = {}
 
 -- Size: Retransmit Method
 nyse_nationalequities_bqt_xdp_v2_4_a.retransmit_method.size = 1
+
+-- Parse: Retransmit Method
+nyse_nationalequities_bqt_xdp_v2_4_a.retransmit_method.parse = TvbRange.uint
 
 -- Display: Retransmit Method
 nyse_nationalequities_bqt_xdp_v2_4_a.retransmit_method.labels = {
@@ -2066,7 +2240,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.retransmit_method.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.retransmit_method.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.retransmit_method.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.retransmit_method.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.retransmit_method, range, value, display)
@@ -2123,11 +2297,14 @@ nyse_nationalequities_bqt_xdp_v2_4_a.seconds = {}
 -- Size: Seconds
 nyse_nationalequities_bqt_xdp_v2_4_a.seconds.size = 4
 
+-- Parse: Seconds
+nyse_nationalequities_bqt_xdp_v2_4_a.seconds.parse = TvbRange.le_uint
+
 -- Dissect: Seconds
 nyse_nationalequities_bqt_xdp_v2_4_a.seconds.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.seconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.seconds.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.seconds
@@ -2310,6 +2487,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.sequence_number = {}
 -- Size: Sequence Number
 nyse_nationalequities_bqt_xdp_v2_4_a.sequence_number.size = 4
 
+-- Parse: Sequence Number
+nyse_nationalequities_bqt_xdp_v2_4_a.sequence_number.parse = TvbRange.le_uint
+
 -- Display: Sequence Number
 nyse_nationalequities_bqt_xdp_v2_4_a.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -2319,7 +2499,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.sequence_number.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.sequence_number, range, value, display)
@@ -2456,6 +2636,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.source_time = {}
 -- Size: Source Time
 nyse_nationalequities_bqt_xdp_v2_4_a.source_time.size = 4
 
+-- Parse: Source Time
+nyse_nationalequities_bqt_xdp_v2_4_a.source_time.parse = TvbRange.le_uint
+
 -- Store: Source Time
 nyse_nationalequities_bqt_xdp_v2_4_a.source_time.current = nil
 
@@ -2472,7 +2655,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.source_time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.source_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.source_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.source_time
@@ -2491,6 +2674,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.source_time_ns = {}
 -- Size: Source Time Ns
 nyse_nationalequities_bqt_xdp_v2_4_a.source_time_ns.size = 4
 
+-- Parse: Source Time Ns
+nyse_nationalequities_bqt_xdp_v2_4_a.source_time_ns.parse = TvbRange.le_uint
+
 -- Display: Source Time Ns
 nyse_nationalequities_bqt_xdp_v2_4_a.source_time_ns.display = function(value)
   return "Source Time Ns: "..value
@@ -2500,7 +2686,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.source_time_ns.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.source_time_ns.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.source_time_ns.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.source_time_ns.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.source_time_ns, range, value, display)
@@ -2660,6 +2846,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.ssr_triggering_volume = {}
 -- Size: Ssr Triggering Volume
 nyse_nationalequities_bqt_xdp_v2_4_a.ssr_triggering_volume.size = 4
 
+-- Parse: Ssr Triggering Volume
+nyse_nationalequities_bqt_xdp_v2_4_a.ssr_triggering_volume.parse = TvbRange.le_uint
+
 -- Display: Ssr Triggering Volume
 nyse_nationalequities_bqt_xdp_v2_4_a.ssr_triggering_volume.display = function(value)
   return "Ssr Triggering Volume: "..value
@@ -2669,7 +2858,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.ssr_triggering_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.ssr_triggering_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.ssr_triggering_volume.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.ssr_triggering_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.ssr_triggering_volume, range, value, display)
@@ -2786,11 +2975,14 @@ nyse_nationalequities_bqt_xdp_v2_4_a.symbol_index = {}
 -- Size: Symbol Index
 nyse_nationalequities_bqt_xdp_v2_4_a.symbol_index.size = 4
 
+-- Parse: Symbol Index
+nyse_nationalequities_bqt_xdp_v2_4_a.symbol_index.parse = TvbRange.le_uint
+
 -- Lookup: Symbol Index
 nyse_nationalequities_bqt_xdp_v2_4_a.symbol_index.lookup = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.symbol_index.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.symbol_index.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.symbol_index.display(value, buffer, offset, packet, parent)
 
   if not show.records then
@@ -2836,7 +3028,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.symbol_index.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.symbol_index.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.symbol_index.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.symbol_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.symbol_index, range, value, display)
@@ -2850,6 +3042,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.symbol_seq_num = {}
 -- Size: Symbol Seq Num
 nyse_nationalequities_bqt_xdp_v2_4_a.symbol_seq_num.size = 4
 
+-- Parse: Symbol Seq Num
+nyse_nationalequities_bqt_xdp_v2_4_a.symbol_seq_num.parse = TvbRange.le_uint
+
 -- Display: Symbol Seq Num
 nyse_nationalequities_bqt_xdp_v2_4_a.symbol_seq_num.display = function(value)
   return "Symbol Seq Num: "..value
@@ -2859,7 +3054,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.symbol_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.symbol_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.symbol_seq_num.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.symbol_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.symbol_seq_num, range, value, display)
@@ -2873,6 +3068,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.symbol_seq_number = {}
 -- Size: Symbol Seq Number
 nyse_nationalequities_bqt_xdp_v2_4_a.symbol_seq_number.size = 4
 
+-- Parse: Symbol Seq Number
+nyse_nationalequities_bqt_xdp_v2_4_a.symbol_seq_number.parse = TvbRange.le_uint
+
 -- Display: Symbol Seq Number
 nyse_nationalequities_bqt_xdp_v2_4_a.symbol_seq_number.display = function(value)
   return "Symbol Seq Number: "..value
@@ -2882,7 +3080,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.symbol_seq_number.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.symbol_seq_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.symbol_seq_number.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.symbol_seq_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.symbol_seq_number, range, value, display)
@@ -2896,6 +3094,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.system_id = {}
 -- Size: System Id
 nyse_nationalequities_bqt_xdp_v2_4_a.system_id.size = 1
 
+-- Parse: System Id
+nyse_nationalequities_bqt_xdp_v2_4_a.system_id.parse = TvbRange.uint
+
 -- Display: System Id
 nyse_nationalequities_bqt_xdp_v2_4_a.system_id.display = function(value)
   return "System Id: "..value
@@ -2905,7 +3106,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.system_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.system_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.system_id.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.system_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.system_id, range, value, display)
@@ -2918,6 +3119,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.time = {}
 
 -- Size: Time
 nyse_nationalequities_bqt_xdp_v2_4_a.time.size = 4
+
+-- Parse: Time
+nyse_nationalequities_bqt_xdp_v2_4_a.time.parse = TvbRange.le_uint
 
 -- Display: Time
 nyse_nationalequities_bqt_xdp_v2_4_a.time.display = function(value)
@@ -2938,7 +3142,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.time.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.time, range, value, display)
@@ -2952,6 +3156,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.total_refresh_pkts = {}
 -- Size: Total Refresh Pkts
 nyse_nationalequities_bqt_xdp_v2_4_a.total_refresh_pkts.size = 2
 
+-- Parse: Total Refresh Pkts
+nyse_nationalequities_bqt_xdp_v2_4_a.total_refresh_pkts.parse = TvbRange.le_uint
+
 -- Display: Total Refresh Pkts
 nyse_nationalequities_bqt_xdp_v2_4_a.total_refresh_pkts.display = function(value)
   return "Total Refresh Pkts: "..value
@@ -2961,7 +3168,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.total_refresh_pkts.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.total_refresh_pkts.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.total_refresh_pkts.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.total_refresh_pkts.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.total_refresh_pkts, range, value, display)
@@ -3412,6 +3619,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.trade_id = {}
 -- Size: Trade Id
 nyse_nationalequities_bqt_xdp_v2_4_a.trade_id.size = 4
 
+-- Parse: Trade Id
+nyse_nationalequities_bqt_xdp_v2_4_a.trade_id.parse = TvbRange.le_uint
+
 -- Display: Trade Id
 nyse_nationalequities_bqt_xdp_v2_4_a.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -3421,7 +3631,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.trade_id.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.trade_id, range, value, display)
@@ -3435,6 +3645,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.unit_of_trade = {}
 -- Size: Unit Of Trade
 nyse_nationalequities_bqt_xdp_v2_4_a.unit_of_trade.size = 2
 
+-- Parse: Unit Of Trade
+nyse_nationalequities_bqt_xdp_v2_4_a.unit_of_trade.parse = TvbRange.le_uint
+
 -- Display: Unit Of Trade
 nyse_nationalequities_bqt_xdp_v2_4_a.unit_of_trade.display = function(value)
   return "Unit Of Trade: "..value
@@ -3444,7 +3657,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.unit_of_trade.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.unit_of_trade.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.unit_of_trade.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.unit_of_trade.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.unit_of_trade, range, value, display)
@@ -3458,6 +3671,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.volume = {}
 -- Size: Volume
 nyse_nationalequities_bqt_xdp_v2_4_a.volume.size = 4
 
+-- Parse: Volume
+nyse_nationalequities_bqt_xdp_v2_4_a.volume.parse = TvbRange.le_uint
+
 -- Display: Volume
 nyse_nationalequities_bqt_xdp_v2_4_a.volume.display = function(value)
   return "Volume: "..value
@@ -3467,7 +3683,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nationalequities_bqt_xdp_v2_4_a.volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.volume.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.volume, range, value, display)
@@ -4791,6 +5007,9 @@ nyse_nationalequities_bqt_xdp_v2_4_a.retail_pricing_indicator = {}
 -- Size: Retail Pricing Indicator
 nyse_nationalequities_bqt_xdp_v2_4_a.retail_pricing_indicator.size = 1
 
+-- Parse: Retail Pricing Indicator
+nyse_nationalequities_bqt_xdp_v2_4_a.retail_pricing_indicator.parse = TvbRange.le_uint
+
 -- Display: Retail Pricing Indicator
 nyse_nationalequities_bqt_xdp_v2_4_a.retail_pricing_indicator.display = function(range, value, packet, parent)
   local flags = {}
@@ -4824,7 +5043,7 @@ end
 nyse_nationalequities_bqt_xdp_v2_4_a.retail_pricing_indicator.dissect = function(buffer, offset, packet, parent)
   local size = nyse_nationalequities_bqt_xdp_v2_4_a.retail_pricing_indicator.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = nyse_nationalequities_bqt_xdp_v2_4_a.retail_pricing_indicator.parse(range)
   local display = nyse_nationalequities_bqt_xdp_v2_4_a.retail_pricing_indicator.display(range, value, packet, parent)
   local element = parent:add(omi_nyse_nationalequities_bqt_xdp_v2_4_a.fields.retail_pricing_indicator, range, display)
 

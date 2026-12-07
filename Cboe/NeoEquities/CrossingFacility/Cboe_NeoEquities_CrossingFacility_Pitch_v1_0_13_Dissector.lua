@@ -179,6 +179,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.active_market_maker = {}
 -- Size: Active Market Maker
 cboe_neoequities_crossingfacility_pitch_v1_0_13.active_market_maker.size = 2
 
+-- Parse: Active Market Maker
+cboe_neoequities_crossingfacility_pitch_v1_0_13.active_market_maker.parse = TvbRange.le_uint
+
 -- Display: Active Market Maker
 cboe_neoequities_crossingfacility_pitch_v1_0_13.active_market_maker.display = function(value)
   return "Active Market Maker: "..value
@@ -188,7 +191,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.active_market_maker.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_crossingfacility_pitch_v1_0_13.active_market_maker.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.active_market_maker.parse(range)
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.active_market_maker.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_crossingfacility_pitch_v1_0_13.fields.active_market_maker, range, value, display)
@@ -202,6 +205,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.buy_broker_id = {}
 -- Size: Buy Broker Id
 cboe_neoequities_crossingfacility_pitch_v1_0_13.buy_broker_id.size = 2
 
+-- Parse: Buy Broker Id
+cboe_neoequities_crossingfacility_pitch_v1_0_13.buy_broker_id.parse = TvbRange.le_uint
+
 -- Display: Buy Broker Id
 cboe_neoequities_crossingfacility_pitch_v1_0_13.buy_broker_id.display = function(value)
   return "Buy Broker Id: "..value
@@ -211,7 +217,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.buy_broker_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_crossingfacility_pitch_v1_0_13.buy_broker_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.buy_broker_id.parse(range)
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.buy_broker_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_crossingfacility_pitch_v1_0_13.fields.buy_broker_id, range, value, display)
@@ -224,6 +230,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.corrected_price = {}
 
 -- Size: Corrected Price
 cboe_neoequities_crossingfacility_pitch_v1_0_13.corrected_price.size = 8
+
+-- Parse: Corrected Price
+cboe_neoequities_crossingfacility_pitch_v1_0_13.corrected_price.parse = TvbRange.le_uint64
 
 -- Display: Corrected Price
 cboe_neoequities_crossingfacility_pitch_v1_0_13.corrected_price.display = function(value)
@@ -239,7 +248,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.corrected_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_crossingfacility_pitch_v1_0_13.corrected_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_neoequities_crossingfacility_pitch_v1_0_13.corrected_price.parse(range)
   local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.corrected_price.translate(raw)
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.corrected_price.display(value, buffer, offset, packet, parent)
 
@@ -254,6 +263,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.corrected_quantity = {}
 -- Size: Corrected Quantity
 cboe_neoequities_crossingfacility_pitch_v1_0_13.corrected_quantity.size = 4
 
+-- Parse: Corrected Quantity
+cboe_neoequities_crossingfacility_pitch_v1_0_13.corrected_quantity.parse = TvbRange.le_uint
+
 -- Display: Corrected Quantity
 cboe_neoequities_crossingfacility_pitch_v1_0_13.corrected_quantity.display = function(value)
   return "Corrected Quantity: "..value
@@ -263,7 +275,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.corrected_quantity.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_crossingfacility_pitch_v1_0_13.corrected_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.corrected_quantity.parse(range)
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.corrected_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_crossingfacility_pitch_v1_0_13.fields.corrected_quantity, range, value, display)
@@ -277,6 +289,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.corrected_settlement_date = {}
 -- Size: Corrected Settlement Date
 cboe_neoequities_crossingfacility_pitch_v1_0_13.corrected_settlement_date.size = 4
 
+-- Parse: Corrected Settlement Date
+cboe_neoequities_crossingfacility_pitch_v1_0_13.corrected_settlement_date.parse = TvbRange.le_uint
+
 -- Display: Corrected Settlement Date
 cboe_neoequities_crossingfacility_pitch_v1_0_13.corrected_settlement_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -289,7 +304,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.corrected_settlement_date.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_crossingfacility_pitch_v1_0_13.corrected_settlement_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.corrected_settlement_date.parse(range)
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.corrected_settlement_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_crossingfacility_pitch_v1_0_13.fields.corrected_settlement_date, range, value, display)
@@ -303,6 +318,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.corrected_settlement_type = {}
 -- Size: Corrected Settlement Type
 cboe_neoequities_crossingfacility_pitch_v1_0_13.corrected_settlement_type.size = 1
 
+-- Parse: Corrected Settlement Type
+cboe_neoequities_crossingfacility_pitch_v1_0_13.corrected_settlement_type.parse = TvbRange.uint
+
 -- Display: Corrected Settlement Type
 cboe_neoequities_crossingfacility_pitch_v1_0_13.corrected_settlement_type.display = function(value)
   return "Corrected Settlement Type: "..value
@@ -312,7 +330,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.corrected_settlement_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_crossingfacility_pitch_v1_0_13.corrected_settlement_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.corrected_settlement_type.parse(range)
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.corrected_settlement_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_crossingfacility_pitch_v1_0_13.fields.corrected_settlement_type, range, value, display)
@@ -325,6 +343,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.cross_type = {}
 
 -- Size: Cross Type
 cboe_neoequities_crossingfacility_pitch_v1_0_13.cross_type.size = 1
+
+-- Parse: Cross Type
+cboe_neoequities_crossingfacility_pitch_v1_0_13.cross_type.parse = TvbRange.uint
 
 -- Display: Cross Type
 cboe_neoequities_crossingfacility_pitch_v1_0_13.cross_type.labels = {
@@ -347,7 +368,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.cross_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_crossingfacility_pitch_v1_0_13.cross_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.cross_type.parse(range)
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.cross_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_crossingfacility_pitch_v1_0_13.fields.cross_type, range, value, display)
@@ -384,6 +405,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.execution_id = {}
 -- Size: Execution Id
 cboe_neoequities_crossingfacility_pitch_v1_0_13.execution_id.size = 8
 
+-- Parse: Execution Id
+cboe_neoequities_crossingfacility_pitch_v1_0_13.execution_id.parse = TvbRange.le_uint64
+
 -- Display: Execution Id
 cboe_neoequities_crossingfacility_pitch_v1_0_13.execution_id.display = function(value)
   return "Execution Id: "..value
@@ -393,7 +417,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.execution_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_crossingfacility_pitch_v1_0_13.execution_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.execution_id.parse(range)
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.execution_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_crossingfacility_pitch_v1_0_13.fields.execution_id, range, value, display)
@@ -430,6 +454,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.halt_reason = {}
 -- Size: Halt Reason
 cboe_neoequities_crossingfacility_pitch_v1_0_13.halt_reason.size = 1
 
+-- Parse: Halt Reason
+cboe_neoequities_crossingfacility_pitch_v1_0_13.halt_reason.parse = TvbRange.string
+
 -- Display: Halt Reason
 cboe_neoequities_crossingfacility_pitch_v1_0_13.halt_reason.display = function(value)
   if value == " " then
@@ -458,7 +485,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.halt_reason.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_crossingfacility_pitch_v1_0_13.halt_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.halt_reason.parse(range)
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.halt_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_crossingfacility_pitch_v1_0_13.fields.halt_reason, range, value, display)
@@ -472,6 +499,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.length = {}
 -- Size: Length
 cboe_neoequities_crossingfacility_pitch_v1_0_13.length.size = 2
 
+-- Parse: Length
+cboe_neoequities_crossingfacility_pitch_v1_0_13.length.parse = TvbRange.le_uint
+
 -- Display: Length
 cboe_neoequities_crossingfacility_pitch_v1_0_13.length.display = function(value)
   return "Length: "..value
@@ -481,7 +511,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_crossingfacility_pitch_v1_0_13.length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.length.parse(range)
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_crossingfacility_pitch_v1_0_13.fields.length, range, value, display)
@@ -495,6 +525,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.lot_size = {}
 -- Size: Lot Size
 cboe_neoequities_crossingfacility_pitch_v1_0_13.lot_size.size = 4
 
+-- Parse: Lot Size
+cboe_neoequities_crossingfacility_pitch_v1_0_13.lot_size.parse = TvbRange.le_uint
+
 -- Display: Lot Size
 cboe_neoequities_crossingfacility_pitch_v1_0_13.lot_size.display = function(value)
   return "Lot Size: "..value
@@ -504,7 +537,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.lot_size.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_crossingfacility_pitch_v1_0_13.lot_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.lot_size.parse(range)
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_crossingfacility_pitch_v1_0_13.fields.lot_size, range, value, display)
@@ -518,6 +551,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.message_count = {}
 -- Size: Message Count
 cboe_neoequities_crossingfacility_pitch_v1_0_13.message_count.size = 1
 
+-- Parse: Message Count
+cboe_neoequities_crossingfacility_pitch_v1_0_13.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 cboe_neoequities_crossingfacility_pitch_v1_0_13.message_count.display = function(value)
   return "Message Count: "..value
@@ -527,7 +563,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.message_count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_crossingfacility_pitch_v1_0_13.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.message_count.parse(range)
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_crossingfacility_pitch_v1_0_13.fields.message_count, range, value, display)
@@ -541,6 +577,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.message_length = {}
 -- Size: Message Length
 cboe_neoequities_crossingfacility_pitch_v1_0_13.message_length.size = 1
 
+-- Parse: Message Length
+cboe_neoequities_crossingfacility_pitch_v1_0_13.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 cboe_neoequities_crossingfacility_pitch_v1_0_13.message_length.display = function(value)
   return "Message Length: "..value
@@ -550,7 +589,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.message_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_crossingfacility_pitch_v1_0_13.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.message_length.parse(range)
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_crossingfacility_pitch_v1_0_13.fields.message_length, range, value, display)
@@ -563,6 +602,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.message_type = {}
 
 -- Size: Message Type
 cboe_neoequities_crossingfacility_pitch_v1_0_13.message_type.size = 1
+
+-- Parse: Message Type
+cboe_neoequities_crossingfacility_pitch_v1_0_13.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 cboe_neoequities_crossingfacility_pitch_v1_0_13.message_type.display = function(value)
@@ -595,7 +637,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.message_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_crossingfacility_pitch_v1_0_13.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.message_type.parse(range)
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_crossingfacility_pitch_v1_0_13.fields.message_type, range, value, display)
@@ -608,6 +650,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.order_book_type = {}
 
 -- Size: Order Book Type
 cboe_neoequities_crossingfacility_pitch_v1_0_13.order_book_type.size = 1
+
+-- Parse: Order Book Type
+cboe_neoequities_crossingfacility_pitch_v1_0_13.order_book_type.parse = TvbRange.uint
 
 -- Display: Order Book Type
 cboe_neoequities_crossingfacility_pitch_v1_0_13.order_book_type.labels = {
@@ -627,7 +672,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.order_book_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_crossingfacility_pitch_v1_0_13.order_book_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.order_book_type.parse(range)
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.order_book_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_crossingfacility_pitch_v1_0_13.fields.order_book_type, range, value, display)
@@ -640,6 +685,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.original_price = {}
 
 -- Size: Original Price
 cboe_neoequities_crossingfacility_pitch_v1_0_13.original_price.size = 8
+
+-- Parse: Original Price
+cboe_neoequities_crossingfacility_pitch_v1_0_13.original_price.parse = TvbRange.le_uint64
 
 -- Display: Original Price
 cboe_neoequities_crossingfacility_pitch_v1_0_13.original_price.display = function(value)
@@ -655,7 +703,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.original_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_crossingfacility_pitch_v1_0_13.original_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_neoequities_crossingfacility_pitch_v1_0_13.original_price.parse(range)
   local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.original_price.translate(raw)
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.original_price.display(value, buffer, offset, packet, parent)
 
@@ -670,6 +718,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.original_quantity = {}
 -- Size: Original Quantity
 cboe_neoequities_crossingfacility_pitch_v1_0_13.original_quantity.size = 4
 
+-- Parse: Original Quantity
+cboe_neoequities_crossingfacility_pitch_v1_0_13.original_quantity.parse = TvbRange.le_uint
+
 -- Display: Original Quantity
 cboe_neoequities_crossingfacility_pitch_v1_0_13.original_quantity.display = function(value)
   return "Original Quantity: "..value
@@ -679,7 +730,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.original_quantity.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_crossingfacility_pitch_v1_0_13.original_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.original_quantity.parse(range)
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.original_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_crossingfacility_pitch_v1_0_13.fields.original_quantity, range, value, display)
@@ -693,6 +744,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.original_settlement_date = {}
 -- Size: Original Settlement Date
 cboe_neoequities_crossingfacility_pitch_v1_0_13.original_settlement_date.size = 4
 
+-- Parse: Original Settlement Date
+cboe_neoequities_crossingfacility_pitch_v1_0_13.original_settlement_date.parse = TvbRange.le_uint
+
 -- Display: Original Settlement Date
 cboe_neoequities_crossingfacility_pitch_v1_0_13.original_settlement_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -705,7 +759,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.original_settlement_date.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_crossingfacility_pitch_v1_0_13.original_settlement_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.original_settlement_date.parse(range)
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.original_settlement_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_crossingfacility_pitch_v1_0_13.fields.original_settlement_date, range, value, display)
@@ -719,6 +773,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.original_settlement_type = {}
 -- Size: Original Settlement Type
 cboe_neoequities_crossingfacility_pitch_v1_0_13.original_settlement_type.size = 1
 
+-- Parse: Original Settlement Type
+cboe_neoequities_crossingfacility_pitch_v1_0_13.original_settlement_type.parse = TvbRange.uint
+
 -- Display: Original Settlement Type
 cboe_neoequities_crossingfacility_pitch_v1_0_13.original_settlement_type.display = function(value)
   return "Original Settlement Type: "..value
@@ -728,7 +785,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.original_settlement_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_crossingfacility_pitch_v1_0_13.original_settlement_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.original_settlement_type.parse(range)
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.original_settlement_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_crossingfacility_pitch_v1_0_13.fields.original_settlement_type, range, value, display)
@@ -741,6 +798,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.previous_close = {}
 
 -- Size: Previous Close
 cboe_neoequities_crossingfacility_pitch_v1_0_13.previous_close.size = 8
+
+-- Parse: Previous Close
+cboe_neoequities_crossingfacility_pitch_v1_0_13.previous_close.parse = TvbRange.le_uint64
 
 -- Display: Previous Close
 cboe_neoequities_crossingfacility_pitch_v1_0_13.previous_close.display = function(value)
@@ -756,7 +816,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.previous_close.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_crossingfacility_pitch_v1_0_13.previous_close.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_neoequities_crossingfacility_pitch_v1_0_13.previous_close.parse(range)
   local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.previous_close.translate(raw)
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.previous_close.display(value, buffer, offset, packet, parent)
 
@@ -770,6 +830,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.price = {}
 
 -- Size: Price
 cboe_neoequities_crossingfacility_pitch_v1_0_13.price.size = 8
+
+-- Parse: Price
+cboe_neoequities_crossingfacility_pitch_v1_0_13.price.parse = TvbRange.le_uint64
 
 -- Display: Price
 cboe_neoequities_crossingfacility_pitch_v1_0_13.price.display = function(value)
@@ -785,7 +848,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_crossingfacility_pitch_v1_0_13.price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_neoequities_crossingfacility_pitch_v1_0_13.price.parse(range)
   local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.price.translate(raw)
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.price.display(value, buffer, offset, packet, parent)
 
@@ -800,6 +863,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.quantity = {}
 -- Size: Quantity
 cboe_neoequities_crossingfacility_pitch_v1_0_13.quantity.size = 4
 
+-- Parse: Quantity
+cboe_neoequities_crossingfacility_pitch_v1_0_13.quantity.parse = TvbRange.le_uint
+
 -- Display: Quantity
 cboe_neoequities_crossingfacility_pitch_v1_0_13.quantity.display = function(value)
   return "Quantity: "..value
@@ -809,7 +875,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.quantity.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_crossingfacility_pitch_v1_0_13.quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.quantity.parse(range)
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_crossingfacility_pitch_v1_0_13.fields.quantity, range, value, display)
@@ -823,6 +889,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.reserved_1 = {}
 -- Size: Reserved 1
 cboe_neoequities_crossingfacility_pitch_v1_0_13.reserved_1.size = 1
 
+-- Parse: Reserved 1
+cboe_neoequities_crossingfacility_pitch_v1_0_13.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 cboe_neoequities_crossingfacility_pitch_v1_0_13.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -832,7 +901,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_crossingfacility_pitch_v1_0_13.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.reserved_1.parse(range):tohex(false, " ")
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_crossingfacility_pitch_v1_0_13.fields.reserved_1, range, range:raw(), display)
@@ -846,6 +915,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.reserved_4 = {}
 -- Size: Reserved 4
 cboe_neoequities_crossingfacility_pitch_v1_0_13.reserved_4.size = 4
 
+-- Parse: Reserved 4
+cboe_neoequities_crossingfacility_pitch_v1_0_13.reserved_4.parse = TvbRange.bytes
+
 -- Display: Reserved 4
 cboe_neoequities_crossingfacility_pitch_v1_0_13.reserved_4.display = function(value)
   return "Reserved 4: "..value
@@ -855,7 +927,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_crossingfacility_pitch_v1_0_13.reserved_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.reserved_4.parse(range):tohex(false, " ")
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_crossingfacility_pitch_v1_0_13.fields.reserved_4, range, range:raw(), display)
@@ -868,6 +940,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.security_type = {}
 
 -- Size: Security Type
 cboe_neoequities_crossingfacility_pitch_v1_0_13.security_type.size = 1
+
+-- Parse: Security Type
+cboe_neoequities_crossingfacility_pitch_v1_0_13.security_type.parse = TvbRange.uint
 
 -- Display: Security Type
 cboe_neoequities_crossingfacility_pitch_v1_0_13.security_type.labels = {
@@ -891,7 +966,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.security_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_crossingfacility_pitch_v1_0_13.security_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.security_type.parse(range)
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.security_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_crossingfacility_pitch_v1_0_13.fields.security_type, range, value, display)
@@ -937,6 +1012,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.sell_broker_id = {}
 -- Size: Sell Broker Id
 cboe_neoequities_crossingfacility_pitch_v1_0_13.sell_broker_id.size = 2
 
+-- Parse: Sell Broker Id
+cboe_neoequities_crossingfacility_pitch_v1_0_13.sell_broker_id.parse = TvbRange.le_uint
+
 -- Display: Sell Broker Id
 cboe_neoequities_crossingfacility_pitch_v1_0_13.sell_broker_id.display = function(value)
   return "Sell Broker Id: "..value
@@ -946,7 +1024,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.sell_broker_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_crossingfacility_pitch_v1_0_13.sell_broker_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.sell_broker_id.parse(range)
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.sell_broker_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_crossingfacility_pitch_v1_0_13.fields.sell_broker_id, range, value, display)
@@ -960,6 +1038,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.sequence = {}
 -- Size: Sequence
 cboe_neoequities_crossingfacility_pitch_v1_0_13.sequence.size = 4
 
+-- Parse: Sequence
+cboe_neoequities_crossingfacility_pitch_v1_0_13.sequence.parse = TvbRange.le_uint
+
 -- Display: Sequence
 cboe_neoequities_crossingfacility_pitch_v1_0_13.sequence.display = function(value)
   return "Sequence: "..value
@@ -969,7 +1050,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.sequence.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_crossingfacility_pitch_v1_0_13.sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.sequence.parse(range)
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_crossingfacility_pitch_v1_0_13.fields.sequence, range, value, display)
@@ -983,6 +1064,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.settlement_date = {}
 -- Size: Settlement Date
 cboe_neoequities_crossingfacility_pitch_v1_0_13.settlement_date.size = 4
 
+-- Parse: Settlement Date
+cboe_neoequities_crossingfacility_pitch_v1_0_13.settlement_date.parse = TvbRange.le_uint
+
 -- Display: Settlement Date
 cboe_neoequities_crossingfacility_pitch_v1_0_13.settlement_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -995,7 +1079,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.settlement_date.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_crossingfacility_pitch_v1_0_13.settlement_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.settlement_date.parse(range)
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.settlement_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_crossingfacility_pitch_v1_0_13.fields.settlement_date, range, value, display)
@@ -1008,6 +1092,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.settlement_type = {}
 
 -- Size: Settlement Type
 cboe_neoequities_crossingfacility_pitch_v1_0_13.settlement_type.size = 1
+
+-- Parse: Settlement Type
+cboe_neoequities_crossingfacility_pitch_v1_0_13.settlement_type.parse = TvbRange.uint
 
 -- Display: Settlement Type
 cboe_neoequities_crossingfacility_pitch_v1_0_13.settlement_type.labels = {
@@ -1025,7 +1112,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.settlement_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_crossingfacility_pitch_v1_0_13.settlement_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.settlement_type.parse(range)
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.settlement_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_crossingfacility_pitch_v1_0_13.fields.settlement_type, range, value, display)
@@ -1062,11 +1149,14 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.timestamp = {}
 -- Size: Timestamp
 cboe_neoequities_crossingfacility_pitch_v1_0_13.timestamp.size = 8
 
+-- Parse: Timestamp
+cboe_neoequities_crossingfacility_pitch_v1_0_13.timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Timestamp
 cboe_neoequities_crossingfacility_pitch_v1_0_13.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_crossingfacility_pitch_v1_0_13.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cboe_neoequities_crossingfacility_pitch_v1_0_13.fields.timestamp
@@ -1084,6 +1174,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.trading_status = {}
 
 -- Size: Trading Status
 cboe_neoequities_crossingfacility_pitch_v1_0_13.trading_status.size = 1
+
+-- Parse: Trading Status
+cboe_neoequities_crossingfacility_pitch_v1_0_13.trading_status.parse = TvbRange.string
 
 -- Display: Trading Status
 cboe_neoequities_crossingfacility_pitch_v1_0_13.trading_status.labels = {
@@ -1106,7 +1199,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.trading_status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_crossingfacility_pitch_v1_0_13.trading_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.trading_status.parse(range)
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_crossingfacility_pitch_v1_0_13.fields.trading_status, range, value, display)
@@ -1119,6 +1212,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.trading_sub_status = {}
 
 -- Size: Trading Sub Status
 cboe_neoequities_crossingfacility_pitch_v1_0_13.trading_sub_status.size = 1
+
+-- Parse: Trading Sub Status
+cboe_neoequities_crossingfacility_pitch_v1_0_13.trading_sub_status.parse = TvbRange.string
 
 -- Display: Trading Sub Status
 cboe_neoequities_crossingfacility_pitch_v1_0_13.trading_sub_status.display = function(value)
@@ -1148,7 +1244,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.trading_sub_status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_crossingfacility_pitch_v1_0_13.trading_sub_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.trading_sub_status.parse(range)
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.trading_sub_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_crossingfacility_pitch_v1_0_13.fields.trading_sub_status, range, value, display)
@@ -1162,6 +1258,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.unit = {}
 -- Size: Unit
 cboe_neoequities_crossingfacility_pitch_v1_0_13.unit.size = 1
 
+-- Parse: Unit
+cboe_neoequities_crossingfacility_pitch_v1_0_13.unit.parse = TvbRange.uint
+
 -- Display: Unit
 cboe_neoequities_crossingfacility_pitch_v1_0_13.unit.display = function(value)
   return "Unit: "..value
@@ -1171,7 +1270,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.unit.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_crossingfacility_pitch_v1_0_13.unit.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.unit.parse(range)
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.unit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_crossingfacility_pitch_v1_0_13.fields.unit, range, value, display)
@@ -1378,6 +1477,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.trade_flags = {}
 -- Size: Trade Flags
 cboe_neoequities_crossingfacility_pitch_v1_0_13.trade_flags.size = 1
 
+-- Parse: Trade Flags
+cboe_neoequities_crossingfacility_pitch_v1_0_13.trade_flags.parse = TvbRange.le_uint
+
 -- Display: Trade Flags
 cboe_neoequities_crossingfacility_pitch_v1_0_13.trade_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -1411,7 +1513,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.trade_flags.dissect = function(buffer, offset, packet, parent)
   local size = cboe_neoequities_crossingfacility_pitch_v1_0_13.trade_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.trade_flags.parse(range)
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.trade_flags.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_neoequities_crossingfacility_pitch_v1_0_13.fields.trade_flags, range, display)
 
@@ -1580,6 +1682,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.instrument_flags = {}
 -- Size: Instrument Flags
 cboe_neoequities_crossingfacility_pitch_v1_0_13.instrument_flags.size = 1
 
+-- Parse: Instrument Flags
+cboe_neoequities_crossingfacility_pitch_v1_0_13.instrument_flags.parse = TvbRange.le_uint
+
 -- Display: Instrument Flags
 cboe_neoequities_crossingfacility_pitch_v1_0_13.instrument_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -1613,7 +1718,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.instrument_flags.dissect = function(buffer, offset, packet, parent)
   local size = cboe_neoequities_crossingfacility_pitch_v1_0_13.instrument_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.instrument_flags.parse(range)
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.instrument_flags.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_neoequities_crossingfacility_pitch_v1_0_13.fields.instrument_flags, range, display)
 
@@ -1629,6 +1734,9 @@ cboe_neoequities_crossingfacility_pitch_v1_0_13.allowed_book_types = {}
 
 -- Size: Allowed Book Types
 cboe_neoequities_crossingfacility_pitch_v1_0_13.allowed_book_types.size = 1
+
+-- Parse: Allowed Book Types
+cboe_neoequities_crossingfacility_pitch_v1_0_13.allowed_book_types.parse = TvbRange.le_uint
 
 -- Display: Allowed Book Types
 cboe_neoequities_crossingfacility_pitch_v1_0_13.allowed_book_types.display = function(range, value, packet, parent)
@@ -1684,7 +1792,7 @@ end
 cboe_neoequities_crossingfacility_pitch_v1_0_13.allowed_book_types.dissect = function(buffer, offset, packet, parent)
   local size = cboe_neoequities_crossingfacility_pitch_v1_0_13.allowed_book_types.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_neoequities_crossingfacility_pitch_v1_0_13.allowed_book_types.parse(range)
   local display = cboe_neoequities_crossingfacility_pitch_v1_0_13.allowed_book_types.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_neoequities_crossingfacility_pitch_v1_0_13.fields.allowed_book_types, range, display)
 

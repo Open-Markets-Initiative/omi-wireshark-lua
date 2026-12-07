@@ -147,10 +147,10 @@ omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.composite_timestamp = P
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.experts.not_a_number = ProtoExpert.new("omi.nsxaustralia.nets.marketdatafeed.itch.v4.2.55.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.experts.undecoded = ProtoExpert.new("omi.nsxaustralia.nets.marketdatafeed.itch.v4.2.55.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.experts.trailing_bytes = ProtoExpert.new("omi.nsxaustralia.nets.marketdatafeed.itch.v4.2.55.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.experts.packet_length_too_small = ProtoExpert.new("omi.nsxaustralia.nets.marketdatafeed.itch.v4.2.55.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.experts.not_a_number = ProtoExpert.new("nsxaustralia.nets.marketdatafeed.itch.v4.2.55.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.experts.undecoded = ProtoExpert.new("nsxaustralia.nets.marketdatafeed.itch.v4.2.55.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.experts.trailing_bytes = ProtoExpert.new("nsxaustralia.nets.marketdatafeed.itch.v4.2.55.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.experts.packet_length_too_small = ProtoExpert.new("nsxaustralia.nets.marketdatafeed.itch.v4.2.55.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- NsxAustralia Nets MarketDataFeed Itch 4.2.55 Formatting
@@ -384,6 +384,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.aggressor_firm_id = {}
 -- Size: Aggressor Firm Id
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.aggressor_firm_id.size = 4
 
+-- Parse: Aggressor Firm Id
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.aggressor_firm_id.parse = TvbRange.uint
+
 -- Display: Aggressor Firm Id
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.aggressor_firm_id.display = function(value)
   return "Aggressor Firm Id: "..value
@@ -393,7 +396,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.aggressor_firm_id.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.aggressor_firm_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.aggressor_firm_id.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.aggressor_firm_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.aggressor_firm_id, range, value, display)
@@ -406,6 +409,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.asset_type = {}
 
 -- Size: Asset Type
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.asset_type.size = 1
+
+-- Parse: Asset Type
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.asset_type.parse = TvbRange.string
 
 -- Display: Asset Type
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.asset_type.labels = {
@@ -422,7 +428,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.asset_type.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.asset_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.asset_type.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.asset_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.asset_type, range, value, display)
@@ -435,6 +441,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.attribute_type = {}
 
 -- Size: Attribute Type
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.attribute_type.size = 1
+
+-- Parse: Attribute Type
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.attribute_type.parse = TvbRange.string
 
 -- Display: Attribute Type
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.attribute_type.labels = {
@@ -456,7 +465,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.attribute_type.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.attribute_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.attribute_type.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.attribute_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.attribute_type, range, value, display)
@@ -470,6 +479,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.attribute_value = {}
 -- Size: Attribute Value
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.attribute_value.size = 8
 
+-- Parse: Attribute Value
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.attribute_value.parse = TvbRange.int64
+
 -- Display: Attribute Value
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.attribute_value.display = function(value)
   return "Attribute Value: "..value
@@ -479,7 +491,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.attribute_value.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.attribute_value.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.attribute_value.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.attribute_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.attribute_value, range, value, display)
@@ -493,6 +505,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_bid = {}
 -- Size: Best Bid
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_bid.size = 8
 
+-- Parse: Best Bid
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_bid.parse = TvbRange.int64
+
 -- Display: Best Bid
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_bid.display = function(value)
   return "Best Bid: "..value
@@ -502,7 +517,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_bid.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_bid.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_bid.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_bid.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.best_bid, range, value, display)
@@ -516,6 +531,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_bid_size = {}
 -- Size: Best Bid Size
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_bid_size.size = 8
 
+-- Parse: Best Bid Size
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_bid_size.parse = TvbRange.uint64
+
 -- Display: Best Bid Size
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_bid_size.display = function(value)
   return "Best Bid Size: "..value
@@ -525,7 +543,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_bid_size.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_bid_size.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_bid_size.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_bid_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.best_bid_size, range, value, display)
@@ -539,6 +557,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_offer = {}
 -- Size: Best Offer
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_offer.size = 8
 
+-- Parse: Best Offer
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_offer.parse = TvbRange.int64
+
 -- Display: Best Offer
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_offer.display = function(value)
   return "Best Offer: "..value
@@ -548,7 +569,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_offer.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_offer.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_offer.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_offer.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.best_offer, range, value, display)
@@ -562,6 +583,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_offer_size = {}
 -- Size: Best Offer Size
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_offer_size.size = 8
 
+-- Parse: Best Offer Size
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_offer_size.parse = TvbRange.uint64
+
 -- Display: Best Offer Size
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_offer_size.display = function(value)
   return "Best Offer Size: "..value
@@ -571,7 +595,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_offer_size.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_offer_size.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_offer_size.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.best_offer_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.best_offer_size, range, value, display)
@@ -608,6 +632,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.buy_firm_id = {}
 -- Size: Buy Firm Id
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.buy_firm_id.size = 4
 
+-- Parse: Buy Firm Id
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.buy_firm_id.parse = TvbRange.uint
+
 -- Display: Buy Firm Id
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.buy_firm_id.display = function(value)
   return "Buy Firm Id: "..value
@@ -617,7 +644,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.buy_firm_id.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.buy_firm_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.buy_firm_id.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.buy_firm_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.buy_firm_id, range, value, display)
@@ -630,6 +657,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_packet_type = {}
 
 -- Size: Client Packet Type
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_packet_type.size = 1
+
+-- Parse: Client Packet Type
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_packet_type.parse = TvbRange.string
 
 -- Display: Client Packet Type
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_packet_type.labels = {
@@ -648,7 +678,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_packet_type.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.client_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.client_packet_type, range, value, display)
@@ -661,6 +691,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.cross_type = {}
 
 -- Size: Cross Type
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.cross_type.size = 1
+
+-- Parse: Cross Type
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.cross_type.parse = TvbRange.string
 
 -- Display: Cross Type
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.cross_type.labels = {
@@ -677,7 +710,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.cross_type.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.cross_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.cross_type.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.cross_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.cross_type, range, value, display)
@@ -772,6 +805,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.event_status = {}
 -- Size: Event Status
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.event_status.size = 1
 
+-- Parse: Event Status
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.event_status.parse = TvbRange.string
+
 -- Display: Event Status
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.event_status.labels = {
   ["S"] = "Event Status: Scheduled (S)",
@@ -787,7 +823,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.event_status.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.event_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.event_status.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.event_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.event_status, range, value, display)
@@ -801,6 +837,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.executed_quantity = {}
 -- Size: Executed Quantity
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.executed_quantity.size = 8
 
+-- Parse: Executed Quantity
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.executed_quantity.parse = TvbRange.uint64
+
 -- Display: Executed Quantity
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.executed_quantity.display = function(value)
   return "Executed Quantity: "..value
@@ -810,7 +849,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.executed_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.executed_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.executed_quantity.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.executed_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.executed_quantity, range, value, display)
@@ -824,6 +863,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.execution_price = {}
 -- Size: Execution Price
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.execution_price.size = 8
 
+-- Parse: Execution Price
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.execution_price.parse = TvbRange.int64
+
 -- Display: Execution Price
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.execution_price.display = function(value)
   return "Execution Price: "..value
@@ -833,7 +875,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.execution_price.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.execution_price.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.execution_price.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.execution_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.execution_price, range, value, display)
@@ -847,11 +889,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.expiry = {}
 -- Size: Expiry
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.expiry.size = 8
 
+-- Parse: Expiry
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.expiry.parse = TvbRange.uint64
+
 -- Dissect: Expiry
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.expiry.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.expiry.size
   local range = buffer(offset, length)
-  local packed = range:uint64():tonumber()
+  local packed = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.expiry.parse(range):tonumber()
 
   -- The preference picks the field declared in its time base
   local field = omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.expiry_utc
@@ -913,6 +958,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.firm_id = {}
 -- Size: Firm Id
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.firm_id.size = 4
 
+-- Parse: Firm Id
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.firm_id.parse = TvbRange.uint
+
 -- Display: Firm Id
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.firm_id.display = function(value)
   return "Firm Id: "..value
@@ -922,7 +970,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.firm_id.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.firm_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.firm_id.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.firm_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.firm_id, range, value, display)
@@ -959,6 +1007,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_orderbook = {}
 -- Size: Index Orderbook
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_orderbook.size = 4
 
+-- Parse: Index Orderbook
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_orderbook.parse = TvbRange.uint
+
 -- Display: Index Orderbook
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_orderbook.display = function(value)
   return "Index Orderbook: "..value
@@ -968,7 +1019,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_orderbook.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_orderbook.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_orderbook.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_orderbook.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.index_orderbook, range, value, display)
@@ -982,6 +1033,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_value = {}
 -- Size: Index Value
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_value.size = 8
 
+-- Parse: Index Value
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_value.parse = TvbRange.uint64
+
 -- Display: Index Value
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_value.display = function(value)
   return "Index Value: "..value
@@ -991,7 +1045,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_value.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_value.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_value.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.index_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.index_value, range, value, display)
@@ -1028,11 +1082,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.listing = {}
 -- Size: Listing
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.listing.size = 8
 
+-- Parse: Listing
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.listing.parse = TvbRange.uint64
+
 -- Dissect: Listing
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.listing.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.listing.size
   local range = buffer(offset, length)
-  local packed = range:uint64():tonumber()
+  local packed = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.listing.parse(range):tonumber()
 
   -- The preference picks the field declared in its time base
   local field = omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.listing_utc
@@ -1071,6 +1128,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.match_number = {}
 -- Size: Match Number
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.match_number.size = 8
 
+-- Parse: Match Number
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.match_number.parse = TvbRange.uint64
+
 -- Display: Match Number
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.match_number.display = function(value)
   return "Match Number: "..value
@@ -1080,7 +1140,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.match_number.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.match_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.match_number.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.match_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.match_number, range, value, display)
@@ -1094,6 +1154,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.member_orderbook = {}
 -- Size: Member Orderbook
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.member_orderbook.size = 4
 
+-- Parse: Member Orderbook
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.member_orderbook.parse = TvbRange.uint
+
 -- Display: Member Orderbook
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.member_orderbook.display = function(value)
   return "Member Orderbook: "..value
@@ -1103,7 +1166,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.member_orderbook.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.member_orderbook.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.member_orderbook.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.member_orderbook.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.member_orderbook, range, value, display)
@@ -1117,6 +1180,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.minimum_quantity = {}
 -- Size: Minimum Quantity
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.minimum_quantity.size = 8
 
+-- Parse: Minimum Quantity
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.minimum_quantity.parse = TvbRange.uint64
+
 -- Display: Minimum Quantity
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.minimum_quantity.display = function(value)
   return "Minimum Quantity: "..value
@@ -1126,7 +1192,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.minimum_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.minimum_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.minimum_quantity.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.minimum_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.minimum_quantity, range, value, display)
@@ -1139,6 +1205,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.nanosecond = {}
 
 -- Size: Nanosecond
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.nanosecond.size = 8
+
+-- Parse: Nanosecond
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.nanosecond.parse = TvbRange.uint64
 
 -- Store: Nanosecond
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.nanosecond.current = nil
@@ -1156,7 +1225,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.nanosecond.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.nanosecond.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.nanosecond.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.nanosecond
@@ -1175,6 +1244,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.new_order_number = {}
 -- Size: New Order Number
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.new_order_number.size = 8
 
+-- Parse: New Order Number
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.new_order_number.parse = TvbRange.uint64
+
 -- Display: New Order Number
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.new_order_number.display = function(value)
   return "New Order Number: "..value
@@ -1184,7 +1256,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.new_order_number.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.new_order_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.new_order_number.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.new_order_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.new_order_number, range, value, display)
@@ -1198,6 +1270,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.news_id = {}
 -- Size: News Id
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.news_id.size = 4
 
+-- Parse: News Id
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.news_id.parse = TvbRange.uint
+
 -- Display: News Id
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.news_id.display = function(value)
   return "News Id: "..value
@@ -1207,7 +1282,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.news_id.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.news_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.news_id.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.news_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.news_id, range, value, display)
@@ -1260,6 +1335,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_number = {}
 -- Size: Order Number
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_number.size = 8
 
+-- Parse: Order Number
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_number.parse = TvbRange.uint64
+
 -- Display: Order Number
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_number.display = function(value)
   return "Order Number: "..value
@@ -1269,7 +1347,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_number.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_number.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.order_number, range, value, display)
@@ -1282,6 +1360,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_verb = {}
 
 -- Size: Order Verb
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_verb.size = 1
+
+-- Parse: Order Verb
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_verb.parse = TvbRange.string
 
 -- Display: Order Verb
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_verb.labels = {
@@ -1297,7 +1378,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_verb.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_verb.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_verb.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.order_verb.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.order_verb, range, value, display)
@@ -1311,6 +1392,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.orderbook = {}
 -- Size: Orderbook
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.orderbook.size = 4
 
+-- Parse: Orderbook
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.orderbook.parse = TvbRange.uint
+
 -- Display: Orderbook
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.orderbook.display = function(value)
   return "Orderbook: "..value
@@ -1320,7 +1404,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.orderbook.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.orderbook.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.orderbook.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.orderbook.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.orderbook, range, value, display)
@@ -1334,6 +1418,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.original_order_number = {}
 -- Size: Original Order Number
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.original_order_number.size = 8
 
+-- Parse: Original Order Number
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.original_order_number.parse = TvbRange.uint64
+
 -- Display: Original Order Number
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.original_order_number.display = function(value)
   return "Original Order Number: "..value
@@ -1343,7 +1430,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.original_order_number.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.original_order_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.original_order_number.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.original_order_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.original_order_number, range, value, display)
@@ -1357,6 +1444,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.packet_length = {}
 -- Size: Packet Length
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.packet_length.size = 2
 
+-- Parse: Packet Length
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.packet_length.parse = TvbRange.uint
+
 -- Display: Packet Length
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -1366,7 +1456,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.packet_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.packet_length.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.packet_length, range, value, display)
@@ -1403,6 +1493,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price = {}
 -- Size: Price
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price.size = 8
 
+-- Parse: Price
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price.parse = TvbRange.int64
+
 -- Display: Price
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price.display = function(value)
   return "Price: "..value
@@ -1412,7 +1505,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.price, range, value, display)
@@ -1426,6 +1519,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_decimals = {}
 -- Size: Price Decimals
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_decimals.size = 4
 
+-- Parse: Price Decimals
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_decimals.parse = TvbRange.uint
+
 -- Display: Price Decimals
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_decimals.display = function(value)
   return "Price Decimals: "..value
@@ -1435,7 +1531,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_decimals.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_decimals.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_decimals.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_decimals.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.price_decimals, range, value, display)
@@ -1449,6 +1545,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_start = {}
 -- Size: Price Start
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_start.size = 8
 
+-- Parse: Price Start
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_start.parse = TvbRange.uint64
+
 -- Display: Price Start
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_start.display = function(value)
   return "Price Start: "..value
@@ -1458,7 +1557,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_start.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_start.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_start.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_start.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.price_start, range, value, display)
@@ -1472,6 +1571,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_tick_size_table_id = {}
 -- Size: Price Tick Size Table Id
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_tick_size_table_id.size = 4
 
+-- Parse: Price Tick Size Table Id
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_tick_size_table_id.parse = TvbRange.uint
+
 -- Display: Price Tick Size Table Id
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_tick_size_table_id.display = function(value)
   return "Price Tick Size Table Id: "..value
@@ -1481,7 +1583,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_tick_size_table_id.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_tick_size_table_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_tick_size_table_id.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.price_tick_size_table_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.price_tick_size_table_id, range, value, display)
@@ -1494,6 +1596,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.printable = {}
 
 -- Size: Printable
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.printable.size = 1
+
+-- Parse: Printable
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.printable.parse = TvbRange.string
 
 -- Display: Printable
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.printable.labels = {
@@ -1509,7 +1614,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.printable.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.printable.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.printable.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.printable.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.printable, range, value, display)
@@ -1546,6 +1651,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity = {}
 -- Size: Quantity
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity.size = 8
 
+-- Parse: Quantity
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity.parse = TvbRange.uint64
+
 -- Display: Quantity
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity.display = function(value)
   return "Quantity: "..value
@@ -1555,7 +1663,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.quantity, range, value, display)
@@ -1569,6 +1677,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_decimals = {}
 -- Size: Quantity Decimals
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_decimals.size = 4
 
+-- Parse: Quantity Decimals
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_decimals.parse = TvbRange.uint
+
 -- Display: Quantity Decimals
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_decimals.display = function(value)
   return "Quantity Decimals: "..value
@@ -1578,7 +1689,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_decimals.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_decimals.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_decimals.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_decimals.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.quantity_decimals, range, value, display)
@@ -1592,6 +1703,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_start = {}
 -- Size: Quantity Start
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_start.size = 8
 
+-- Parse: Quantity Start
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_start.parse = TvbRange.uint64
+
 -- Display: Quantity Start
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_start.display = function(value)
   return "Quantity Start: "..value
@@ -1601,7 +1715,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_start.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_start.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_start.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_start.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.quantity_start, range, value, display)
@@ -1615,6 +1729,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_tick_size_table_id = {}
 -- Size: Quantity Tick Size Table Id
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_tick_size_table_id.size = 4
 
+-- Parse: Quantity Tick Size Table Id
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_tick_size_table_id.parse = TvbRange.uint
+
 -- Display: Quantity Tick Size Table Id
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_tick_size_table_id.display = function(value)
   return "Quantity Tick Size Table Id: "..value
@@ -1624,7 +1741,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_tick_size_table_id.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_tick_size_table_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_tick_size_table_id.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.quantity_tick_size_table_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.quantity_tick_size_table_id, range, value, display)
@@ -1637,6 +1754,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reason = {}
 
 -- Size: Reason
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reason.size = 1
+
+-- Parse: Reason
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reason.parse = TvbRange.string
 
 -- Display: Reason
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reason.labels = {
@@ -1653,7 +1773,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reason.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reason.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.reason, range, value, display)
@@ -1729,6 +1849,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reject_reason_code = {}
 -- Size: Reject Reason Code
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reject_reason_code.size = 1
 
+-- Parse: Reject Reason Code
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reject_reason_code.parse = TvbRange.string
+
 -- Display: Reject Reason Code
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reject_reason_code.labels = {
   ["A"] = "Reject Reason Code: Not Authorized (A)",
@@ -1743,7 +1866,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reject_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reject_reason_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reject_reason_code.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.reject_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.reject_reason_code, range, value, display)
@@ -1841,11 +1964,14 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.scheduled_time = {}
 -- Size: Scheduled Time
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.scheduled_time.size = 8
 
+-- Parse: Scheduled Time
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.scheduled_time.parse = TvbRange.uint64
+
 -- Dissect: Scheduled Time
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.scheduled_time.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.scheduled_time.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.scheduled_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.scheduled_time
@@ -1910,6 +2036,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sell_firm_id = {}
 -- Size: Sell Firm Id
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sell_firm_id.size = 4
 
+-- Parse: Sell Firm Id
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sell_firm_id.parse = TvbRange.uint
+
 -- Display: Sell Firm Id
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sell_firm_id.display = function(value)
   return "Sell Firm Id: "..value
@@ -1919,7 +2048,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sell_firm_id.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sell_firm_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sell_firm_id.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sell_firm_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.sell_firm_id, range, value, display)
@@ -1932,6 +2061,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sequenced_message_type.size = 1
+
+-- Parse: Sequenced Message Type
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sequenced_message_type.parse = TvbRange.string
 
 -- Display: Sequenced Message Type
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sequenced_message_type.labels = {
@@ -1964,7 +2096,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sequenced_message_type.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.sequenced_message_type, range, value, display)
@@ -1977,6 +2109,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_packet_type = {}
 
 -- Size: Server Packet Type
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_packet_type.size = 1
+
+-- Parse: Server Packet Type
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_packet_type.parse = TvbRange.string
 
 -- Display: Server Packet Type
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_packet_type.labels = {
@@ -1996,7 +2131,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_packet_type.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.server_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.server_packet_type, range, value, display)
@@ -2010,6 +2145,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.settle_date = {}
 -- Size: Settle Date
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.settle_date.size = 4
 
+-- Parse: Settle Date
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.settle_date.parse = TvbRange.uint
+
 -- Display: Settle Date
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.settle_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -2022,7 +2160,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.settle_date.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.settle_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.settle_date.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.settle_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.settle_date, range, value, display)
@@ -2036,6 +2174,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.theoretical_opening_price = {}
 -- Size: Theoretical Opening Price
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.theoretical_opening_price.size = 8
 
+-- Parse: Theoretical Opening Price
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.theoretical_opening_price.parse = TvbRange.int64
+
 -- Display: Theoretical Opening Price
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.theoretical_opening_price.display = function(value)
   return "Theoretical Opening Price: "..value
@@ -2045,7 +2186,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.theoretical_opening_price.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.theoretical_opening_price.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.theoretical_opening_price.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.theoretical_opening_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.theoretical_opening_price, range, value, display)
@@ -2059,6 +2200,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.theoretical_opening_quantity = {}
 -- Size: Theoretical Opening Quantity
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.theoretical_opening_quantity.size = 8
 
+-- Parse: Theoretical Opening Quantity
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.theoretical_opening_quantity.parse = TvbRange.uint64
+
 -- Display: Theoretical Opening Quantity
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.theoretical_opening_quantity.display = function(value)
   return "Theoretical Opening Quantity: "..value
@@ -2068,7 +2212,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.theoretical_opening_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.theoretical_opening_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.theoretical_opening_quantity.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.theoretical_opening_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.theoretical_opening_quantity, range, value, display)
@@ -2082,6 +2226,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.tick_size = {}
 -- Size: Tick Size
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.tick_size.size = 8
 
+-- Parse: Tick Size
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.tick_size.parse = TvbRange.uint64
+
 -- Display: Tick Size
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.tick_size.display = function(value)
   return "Tick Size: "..value
@@ -2091,7 +2238,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.tick_size.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.tick_size.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.tick_size.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.tick_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.tick_size, range, value, display)
@@ -2105,6 +2252,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.tick_size_table_id = {}
 -- Size: Tick Size Table Id
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.tick_size_table_id.size = 4
 
+-- Parse: Tick Size Table Id
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.tick_size_table_id.parse = TvbRange.uint
+
 -- Display: Tick Size Table Id
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.tick_size_table_id.display = function(value)
   return "Tick Size Table Id: "..value
@@ -2114,7 +2264,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.tick_size_table_id.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.tick_size_table_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.tick_size_table_id.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.tick_size_table_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.tick_size_table_id, range, value, display)
@@ -2128,6 +2278,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.timestamp = {}
 -- Size: Timestamp
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.timestamp.size = 4
 
+-- Parse: Timestamp
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.timestamp.parse = TvbRange.uint
+
 -- Display: Timestamp
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.timestamp.display = function(value)
   return "Timestamp: "..value
@@ -2137,7 +2290,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.timestamp.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.timestamp.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.timestamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.timestamp, range, value, display)
@@ -2190,6 +2343,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_indicator = {}
 -- Size: Trade Indicator
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_indicator.size = 1
 
+-- Parse: Trade Indicator
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_indicator.parse = TvbRange.string
+
 -- Display: Trade Indicator
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_indicator.labels = {
   ["B"] = "Trade Indicator: Block Special (B)",
@@ -2203,7 +2359,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_indicator.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.trade_indicator, range, value, display)
@@ -2216,6 +2372,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_source = {}
 
 -- Size: Trade Source
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_source.size = 1
+
+-- Parse: Trade Source
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_source.parse = TvbRange.string
 
 -- Display: Trade Source
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_source.labels = {
@@ -2249,7 +2408,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_source.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_source.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_source.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trade_source.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.trade_source, range, value, display)
@@ -2262,6 +2421,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trading_state = {}
 
 -- Size: Trading State
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trading_state.size = 1
+
+-- Parse: Trading State
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trading_state.parse = TvbRange.string
 
 -- Display: Trading State
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trading_state.labels = {
@@ -2277,7 +2439,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trading_state.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trading_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trading_state.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.trading_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.trading_state, range, value, display)
@@ -2310,6 +2472,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.unsequenced_message_type = {}
 -- Size: Unsequenced Message Type
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.unsequenced_message_type.size = 1
 
+-- Parse: Unsequenced Message Type
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.unsequenced_message_type.parse = TvbRange.string
+
 -- Display: Unsequenced Message Type
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.unsequenced_message_type.display = function(value)
   return "Unsequenced Message Type: "..value
@@ -2319,7 +2484,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.unsequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.unsequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.unsequenced_message_type.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.unsequenced_message_type, range, value, display)
@@ -2356,6 +2521,9 @@ nsxaustralia_nets_marketdatafeed_itch_v4_2_55.weight = {}
 -- Size: Weight
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.weight.size = 8
 
+-- Parse: Weight
+nsxaustralia_nets_marketdatafeed_itch_v4_2_55.weight.parse = TvbRange.uint64
+
 -- Display: Weight
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.weight.display = function(value)
   return "Weight: "..value
@@ -2365,7 +2533,7 @@ end
 nsxaustralia_nets_marketdatafeed_itch_v4_2_55.weight.dissect = function(buffer, offset, packet, parent)
   local length = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.weight.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.weight.parse(range)
   local display = nsxaustralia_nets_marketdatafeed_itch_v4_2_55.weight.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsxaustralia_nets_marketdatafeed_itch_v4_2_55.fields.weight, range, value, display)

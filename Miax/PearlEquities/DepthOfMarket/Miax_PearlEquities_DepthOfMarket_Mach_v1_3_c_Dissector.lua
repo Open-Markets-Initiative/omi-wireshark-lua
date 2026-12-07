@@ -130,10 +130,10 @@ omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.timestamp = ProtoField.n
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_miax_pearlequities_depthofmarket_mach_v1_3_c.experts.undecoded = ProtoExpert.new("omi.miax.pearlequities.depthofmarket.mach.v1.3.c.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_miax_pearlequities_depthofmarket_mach_v1_3_c.experts.trailing_bytes = ProtoExpert.new("omi.miax.pearlequities.depthofmarket.mach.v1.3.c.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_miax_pearlequities_depthofmarket_mach_v1_3_c.experts.mach_packet_length_too_small = ProtoExpert.new("omi.miax.pearlequities.depthofmarket.mach.v1.3.c.machpacketlengthtoosmall", "Mach Packet Length too small to reach the end of its Mach Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
-omi_miax_pearlequities_depthofmarket_mach_v1_3_c.experts.esesm_packet_length_too_small = ProtoExpert.new("omi.miax.pearlequities.depthofmarket.mach.v1.3.c.esesmpacketlengthtoosmall", "Esesm Packet Length too small to reach the end of its Esesm Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_pearlequities_depthofmarket_mach_v1_3_c.experts.undecoded = ProtoExpert.new("miax.pearlequities.depthofmarket.mach.v1.3.c.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_pearlequities_depthofmarket_mach_v1_3_c.experts.trailing_bytes = ProtoExpert.new("miax.pearlequities.depthofmarket.mach.v1.3.c.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_miax_pearlequities_depthofmarket_mach_v1_3_c.experts.mach_packet_length_too_small = ProtoExpert.new("miax.pearlequities.depthofmarket.mach.v1.3.c.machpacketlengthtoosmall", "Mach Packet Length too small to reach the end of its Mach Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_pearlequities_depthofmarket_mach_v1_3_c.experts.esesm_packet_length_too_small = ProtoExpert.new("miax.pearlequities.depthofmarket.mach.v1.3.c.esesmpacketlengthtoosmall", "Esesm Packet Length too small to reach the end of its Esesm Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Miax PearlEquities DepthOfMarket Mach 1.3.c Formatting
@@ -368,6 +368,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.correction_number = {}
 -- Size: Correction Number
 miax_pearlequities_depthofmarket_mach_v1_3_c.correction_number.size = 1
 
+-- Parse: Correction Number
+miax_pearlequities_depthofmarket_mach_v1_3_c.correction_number.parse = TvbRange.uint
+
 -- Display: Correction Number
 miax_pearlequities_depthofmarket_mach_v1_3_c.correction_number.display = function(value)
   return "Correction Number: "..value
@@ -377,7 +380,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.correction_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.correction_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.correction_number.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.correction_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.correction_number, range, value, display)
@@ -414,6 +417,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.end_sequence_number = {}
 -- Size: End Sequence Number
 miax_pearlequities_depthofmarket_mach_v1_3_c.end_sequence_number.size = 8
 
+-- Parse: End Sequence Number
+miax_pearlequities_depthofmarket_mach_v1_3_c.end_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: End Sequence Number
 miax_pearlequities_depthofmarket_mach_v1_3_c.end_sequence_number.display = function(value)
   return "End Sequence Number: "..value
@@ -423,7 +429,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.end_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.end_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.end_sequence_number.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.end_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.end_sequence_number, range, value, display)
@@ -437,6 +443,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.esesm_packet_length = {}
 -- Size: Esesm Packet Length
 miax_pearlequities_depthofmarket_mach_v1_3_c.esesm_packet_length.size = 2
 
+-- Parse: Esesm Packet Length
+miax_pearlequities_depthofmarket_mach_v1_3_c.esesm_packet_length.parse = TvbRange.le_uint
+
 -- Display: Esesm Packet Length
 miax_pearlequities_depthofmarket_mach_v1_3_c.esesm_packet_length.display = function(value)
   return "Esesm Packet Length: "..value
@@ -446,7 +455,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.esesm_packet_length.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.esesm_packet_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.esesm_packet_length.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.esesm_packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.esesm_packet_length, range, value, display)
@@ -459,6 +468,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.esesm_packet_type = {}
 
 -- Size: Esesm Packet Type
 miax_pearlequities_depthofmarket_mach_v1_3_c.esesm_packet_type.size = 1
+
+-- Parse: Esesm Packet Type
+miax_pearlequities_depthofmarket_mach_v1_3_c.esesm_packet_type.parse = TvbRange.string
 
 -- Display: Esesm Packet Type
 miax_pearlequities_depthofmarket_mach_v1_3_c.esesm_packet_type.labels = {
@@ -484,7 +496,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.esesm_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.esesm_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.esesm_packet_type.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.esesm_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.esesm_packet_type, range, value, display)
@@ -521,6 +533,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.goodbye_reason = {}
 -- Size: Goodbye Reason
 miax_pearlequities_depthofmarket_mach_v1_3_c.goodbye_reason.size = 1
 
+-- Parse: Goodbye Reason
+miax_pearlequities_depthofmarket_mach_v1_3_c.goodbye_reason.parse = TvbRange.string
+
 -- Display: Goodbye Reason
 miax_pearlequities_depthofmarket_mach_v1_3_c.goodbye_reason.labels = {
   ["B"] = "Goodbye Reason: Bad Packet (B)",
@@ -536,7 +551,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.goodbye_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.goodbye_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.goodbye_reason.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.goodbye_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.goodbye_reason, range, value, display)
@@ -550,6 +565,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.highest_sequence_number = {}
 -- Size: Highest Sequence Number
 miax_pearlequities_depthofmarket_mach_v1_3_c.highest_sequence_number.size = 8
 
+-- Parse: Highest Sequence Number
+miax_pearlequities_depthofmarket_mach_v1_3_c.highest_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Highest Sequence Number
 miax_pearlequities_depthofmarket_mach_v1_3_c.highest_sequence_number.display = function(value)
   return "Highest Sequence Number: "..value
@@ -559,7 +577,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.highest_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.highest_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.highest_sequence_number.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.highest_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.highest_sequence_number, range, value, display)
@@ -572,6 +590,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.login_status = {}
 
 -- Size: Login Status
 miax_pearlequities_depthofmarket_mach_v1_3_c.login_status.size = 1
+
+-- Parse: Login Status
+miax_pearlequities_depthofmarket_mach_v1_3_c.login_status.parse = TvbRange.string
 
 -- Display: Login Status
 miax_pearlequities_depthofmarket_mach_v1_3_c.login_status.display = function(value)
@@ -610,7 +631,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.login_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.login_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.login_status.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.login_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.login_status, range, value, display)
@@ -623,6 +644,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.logout_reason = {}
 
 -- Size: Logout Reason
 miax_pearlequities_depthofmarket_mach_v1_3_c.logout_reason.size = 1
+
+-- Parse: Logout Reason
+miax_pearlequities_depthofmarket_mach_v1_3_c.logout_reason.parse = TvbRange.string
 
 -- Display: Logout Reason
 miax_pearlequities_depthofmarket_mach_v1_3_c.logout_reason.display = function(value)
@@ -646,7 +670,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.logout_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.logout_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.logout_reason.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.logout_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.logout_reason, range, value, display)
@@ -679,6 +703,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.lot_size = {}
 -- Size: Lot Size
 miax_pearlequities_depthofmarket_mach_v1_3_c.lot_size.size = 2
 
+-- Parse: Lot Size
+miax_pearlequities_depthofmarket_mach_v1_3_c.lot_size.parse = TvbRange.le_uint
+
 -- Display: Lot Size
 miax_pearlequities_depthofmarket_mach_v1_3_c.lot_size.display = function(value)
   return "Lot Size: "..value
@@ -688,7 +715,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.lot_size.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.lot_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.lot_size.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.lot_size, range, value, display)
@@ -702,6 +729,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.mach_packet_length = {}
 -- Size: Mach Packet Length
 miax_pearlequities_depthofmarket_mach_v1_3_c.mach_packet_length.size = 2
 
+-- Parse: Mach Packet Length
+miax_pearlequities_depthofmarket_mach_v1_3_c.mach_packet_length.parse = TvbRange.le_uint
+
 -- Display: Mach Packet Length
 miax_pearlequities_depthofmarket_mach_v1_3_c.mach_packet_length.display = function(value)
   return "Mach Packet Length: "..value
@@ -711,7 +741,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.mach_packet_length.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.mach_packet_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.mach_packet_length.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.mach_packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.mach_packet_length, range, value, display)
@@ -724,6 +754,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.mach_packet_type = {}
 
 -- Size: Mach Packet Type
 miax_pearlequities_depthofmarket_mach_v1_3_c.mach_packet_type.size = 1
+
+-- Parse: Mach Packet Type
+miax_pearlequities_depthofmarket_mach_v1_3_c.mach_packet_type.parse = TvbRange.uint
 
 -- Display: Mach Packet Type
 miax_pearlequities_depthofmarket_mach_v1_3_c.mach_packet_type.labels = {
@@ -741,7 +774,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.mach_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.mach_packet_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.mach_packet_type.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.mach_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.mach_packet_type, range, value, display)
@@ -754,6 +787,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.market_state = {}
 
 -- Size: Market State
 miax_pearlequities_depthofmarket_mach_v1_3_c.market_state.size = 1
+
+-- Parse: Market State
+miax_pearlequities_depthofmarket_mach_v1_3_c.market_state.parse = TvbRange.uint
 
 -- Display: Market State
 miax_pearlequities_depthofmarket_mach_v1_3_c.market_state.labels = {
@@ -771,7 +807,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.market_state.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.market_state.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.market_state.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.market_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.market_state, range, value, display)
@@ -785,6 +821,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.matching_engine_id = {}
 -- Size: Matching Engine Id
 miax_pearlequities_depthofmarket_mach_v1_3_c.matching_engine_id.size = 1
 
+-- Parse: Matching Engine Id
+miax_pearlequities_depthofmarket_mach_v1_3_c.matching_engine_id.parse = TvbRange.uint
+
 -- Display: Matching Engine Id
 miax_pearlequities_depthofmarket_mach_v1_3_c.matching_engine_id.display = function(value)
   return "Matching Engine Id: "..value
@@ -794,7 +833,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.matching_engine_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.matching_engine_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.matching_engine_id.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.matching_engine_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.matching_engine_id, range, value, display)
@@ -807,6 +846,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.message_type = {}
 
 -- Size: Message Type
 miax_pearlequities_depthofmarket_mach_v1_3_c.message_type.size = 1
+
+-- Parse: Message Type
+miax_pearlequities_depthofmarket_mach_v1_3_c.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 miax_pearlequities_depthofmarket_mach_v1_3_c.message_type.labels = {
@@ -831,7 +873,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.message_type.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.message_type, range, value, display)
@@ -845,6 +887,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.nanoseconds = {}
 -- Size: Nanoseconds
 miax_pearlequities_depthofmarket_mach_v1_3_c.nanoseconds.size = 4
 
+-- Parse: Nanoseconds
+miax_pearlequities_depthofmarket_mach_v1_3_c.nanoseconds.parse = TvbRange.le_uint
+
 -- Display: Nanoseconds
 miax_pearlequities_depthofmarket_mach_v1_3_c.nanoseconds.display = function(value)
   return "Nanoseconds: "..value
@@ -854,7 +899,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.nanoseconds.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.nanoseconds, range, value, display)
@@ -868,6 +913,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.number_of_matching_engines = {}
 -- Size: Number Of Matching Engines
 miax_pearlequities_depthofmarket_mach_v1_3_c.number_of_matching_engines.size = 1
 
+-- Parse: Number Of Matching Engines
+miax_pearlequities_depthofmarket_mach_v1_3_c.number_of_matching_engines.parse = TvbRange.uint
+
 -- Display: Number Of Matching Engines
 miax_pearlequities_depthofmarket_mach_v1_3_c.number_of_matching_engines.display = function(value)
   return "Number Of Matching Engines: "..value
@@ -877,7 +925,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.number_of_matching_engines.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.number_of_matching_engines.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.number_of_matching_engines.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.number_of_matching_engines.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.number_of_matching_engines, range, value, display)
@@ -914,6 +962,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.order_id = {}
 -- Size: Order Id
 miax_pearlequities_depthofmarket_mach_v1_3_c.order_id.size = 8
 
+-- Parse: Order Id
+miax_pearlequities_depthofmarket_mach_v1_3_c.order_id.parse = TvbRange.le_uint64
+
 -- Display: Order Id
 miax_pearlequities_depthofmarket_mach_v1_3_c.order_id.display = function(value)
   return "Order Id: "..value
@@ -923,7 +974,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.order_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.order_id.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.order_id, range, value, display)
@@ -936,6 +987,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.order_side = {}
 
 -- Size: Order Side
 miax_pearlequities_depthofmarket_mach_v1_3_c.order_side.size = 1
+
+-- Parse: Order Side
+miax_pearlequities_depthofmarket_mach_v1_3_c.order_side.parse = TvbRange.string
 
 -- Display: Order Side
 miax_pearlequities_depthofmarket_mach_v1_3_c.order_side.labels = {
@@ -951,7 +1005,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.order_side.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.order_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.order_side.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.order_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.order_side, range, value, display)
@@ -964,6 +1018,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.price = {}
 
 -- Size: Price
 miax_pearlequities_depthofmarket_mach_v1_3_c.price.size = 8
+
+-- Parse: Price
+miax_pearlequities_depthofmarket_mach_v1_3_c.price.parse = TvbRange.le_uint64
 
 -- Display: Price
 miax_pearlequities_depthofmarket_mach_v1_3_c.price.display = function(value)
@@ -979,7 +1036,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.price.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = miax_pearlequities_depthofmarket_mach_v1_3_c.price.parse(range)
   local value = miax_pearlequities_depthofmarket_mach_v1_3_c.price.translate(raw)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.price.display(value, buffer, offset, packet, parent)
 
@@ -993,6 +1050,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.primary_market_code = {}
 
 -- Size: Primary Market Code
 miax_pearlequities_depthofmarket_mach_v1_3_c.primary_market_code.size = 1
+
+-- Parse: Primary Market Code
+miax_pearlequities_depthofmarket_mach_v1_3_c.primary_market_code.parse = TvbRange.string
 
 -- Display: Primary Market Code
 miax_pearlequities_depthofmarket_mach_v1_3_c.primary_market_code.labels = {
@@ -1024,7 +1084,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.primary_market_code.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.primary_market_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.primary_market_code.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.primary_market_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.primary_market_code, range, value, display)
@@ -1037,6 +1097,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.refresh_message_type = {}
 
 -- Size: Refresh Message Type
 miax_pearlequities_depthofmarket_mach_v1_3_c.refresh_message_type.size = 1
+
+-- Parse: Refresh Message Type
+miax_pearlequities_depthofmarket_mach_v1_3_c.refresh_message_type.parse = TvbRange.string
 
 -- Display: Refresh Message Type
 miax_pearlequities_depthofmarket_mach_v1_3_c.refresh_message_type.labels = {
@@ -1054,7 +1117,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.refresh_message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.refresh_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.refresh_message_type.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.refresh_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.refresh_message_type, range, value, display)
@@ -1068,6 +1131,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.requested_sequence_number = {}
 -- Size: Requested Sequence Number
 miax_pearlequities_depthofmarket_mach_v1_3_c.requested_sequence_number.size = 8
 
+-- Parse: Requested Sequence Number
+miax_pearlequities_depthofmarket_mach_v1_3_c.requested_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Requested Sequence Number
 miax_pearlequities_depthofmarket_mach_v1_3_c.requested_sequence_number.display = function(value)
   return "Requested Sequence Number: "..value
@@ -1077,7 +1143,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.requested_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.requested_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.requested_sequence_number.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.requested_sequence_number, range, value, display)
@@ -1091,6 +1157,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.requested_trading_session_id = {}
 -- Size: Requested Trading Session Id
 miax_pearlequities_depthofmarket_mach_v1_3_c.requested_trading_session_id.size = 1
 
+-- Parse: Requested Trading Session Id
+miax_pearlequities_depthofmarket_mach_v1_3_c.requested_trading_session_id.parse = TvbRange.uint
+
 -- Display: Requested Trading Session Id
 miax_pearlequities_depthofmarket_mach_v1_3_c.requested_trading_session_id.display = function(value)
   return "Requested Trading Session Id: "..value
@@ -1100,7 +1169,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.requested_trading_session_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.requested_trading_session_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.requested_trading_session_id.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.requested_trading_session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.requested_trading_session_id, range, value, display)
@@ -1114,6 +1183,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.reserved_1 = {}
 -- Size: Reserved 1
 miax_pearlequities_depthofmarket_mach_v1_3_c.reserved_1.size = 1
 
+-- Parse: Reserved 1
+miax_pearlequities_depthofmarket_mach_v1_3_c.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 miax_pearlequities_depthofmarket_mach_v1_3_c.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -1123,7 +1195,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.reserved_1.parse(range):tohex(false, " ")
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.reserved_1, range, range:raw(), display)
@@ -1137,6 +1209,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.second_reserved_1 = {}
 -- Size: Second Reserved 1
 miax_pearlequities_depthofmarket_mach_v1_3_c.second_reserved_1.size = 1
 
+-- Parse: Second Reserved 1
+miax_pearlequities_depthofmarket_mach_v1_3_c.second_reserved_1.parse = TvbRange.bytes
+
 -- Display: Second Reserved 1
 miax_pearlequities_depthofmarket_mach_v1_3_c.second_reserved_1.display = function(value)
   return "Second Reserved 1: "..value
@@ -1146,7 +1221,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.second_reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.second_reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.second_reserved_1.parse(range):tohex(false, " ")
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.second_reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.second_reserved_1, range, range:raw(), display)
@@ -1159,6 +1234,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.seconds = {}
 
 -- Size: Seconds
 miax_pearlequities_depthofmarket_mach_v1_3_c.seconds.size = 4
+
+-- Parse: Seconds
+miax_pearlequities_depthofmarket_mach_v1_3_c.seconds.parse = TvbRange.le_uint
 
 -- Store: Seconds
 miax_pearlequities_depthofmarket_mach_v1_3_c.seconds.current = nil
@@ -1176,7 +1254,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.seconds.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.seconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.seconds.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.seconds
@@ -1195,6 +1273,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.sequence_number = {}
 -- Size: Sequence Number
 miax_pearlequities_depthofmarket_mach_v1_3_c.sequence_number.size = 8
 
+-- Parse: Sequence Number
+miax_pearlequities_depthofmarket_mach_v1_3_c.sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Sequence Number
 miax_pearlequities_depthofmarket_mach_v1_3_c.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1204,7 +1285,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.sequence_number.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.sequence_number, range, value, display)
@@ -1218,6 +1299,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.sequenced_message_type = {}
 -- Size: Sequenced Message Type
 miax_pearlequities_depthofmarket_mach_v1_3_c.sequenced_message_type.size = 1
 
+-- Parse: Sequenced Message Type
+miax_pearlequities_depthofmarket_mach_v1_3_c.sequenced_message_type.parse = TvbRange.uint
+
 -- Display: Sequenced Message Type
 miax_pearlequities_depthofmarket_mach_v1_3_c.sequenced_message_type.display = function(value)
   return "Sequenced Message Type: "..value
@@ -1227,7 +1311,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.sequenced_message_type.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.sequenced_message_type, range, value, display)
@@ -1241,6 +1325,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.session_id = {}
 -- Size: Session Id
 miax_pearlequities_depthofmarket_mach_v1_3_c.session_id.size = 1
 
+-- Parse: Session Id
+miax_pearlequities_depthofmarket_mach_v1_3_c.session_id.parse = TvbRange.uint
+
 -- Display: Session Id
 miax_pearlequities_depthofmarket_mach_v1_3_c.session_id.display = function(value)
   return "Session Id: "..value
@@ -1250,7 +1337,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.session_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.session_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.session_id.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.session_id, range, value, display)
@@ -1264,6 +1351,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.session_number = {}
 -- Size: Session Number
 miax_pearlequities_depthofmarket_mach_v1_3_c.session_number.size = 1
 
+-- Parse: Session Number
+miax_pearlequities_depthofmarket_mach_v1_3_c.session_number.parse = TvbRange.uint
+
 -- Display: Session Number
 miax_pearlequities_depthofmarket_mach_v1_3_c.session_number.display = function(value)
   return "Session Number: "..value
@@ -1273,7 +1363,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.session_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.session_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.session_number.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.session_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.session_number, range, value, display)
@@ -1286,6 +1376,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.short_sale_restriction = {}
 
 -- Size: Short Sale Restriction
 miax_pearlequities_depthofmarket_mach_v1_3_c.short_sale_restriction.size = 1
+
+-- Parse: Short Sale Restriction
+miax_pearlequities_depthofmarket_mach_v1_3_c.short_sale_restriction.parse = TvbRange.string
 
 -- Display: Short Sale Restriction
 miax_pearlequities_depthofmarket_mach_v1_3_c.short_sale_restriction.labels = {
@@ -1301,7 +1394,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.short_sale_restriction.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.short_sale_restriction.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.short_sale_restriction.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.short_sale_restriction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.short_sale_restriction, range, value, display)
@@ -1315,6 +1408,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.size = {}
 -- Size: Size
 miax_pearlequities_depthofmarket_mach_v1_3_c.size.size = 4
 
+-- Parse: Size
+miax_pearlequities_depthofmarket_mach_v1_3_c.size.parse = TvbRange.le_uint
+
 -- Display: Size
 miax_pearlequities_depthofmarket_mach_v1_3_c.size.display = function(value)
   return "Size: "..value
@@ -1324,7 +1420,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.size.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.size.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.size, range, value, display)
@@ -1338,6 +1434,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.start_sequence_number = {}
 -- Size: Start Sequence Number
 miax_pearlequities_depthofmarket_mach_v1_3_c.start_sequence_number.size = 8
 
+-- Parse: Start Sequence Number
+miax_pearlequities_depthofmarket_mach_v1_3_c.start_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Start Sequence Number
 miax_pearlequities_depthofmarket_mach_v1_3_c.start_sequence_number.display = function(value)
   return "Start Sequence Number: "..value
@@ -1347,7 +1446,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.start_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.start_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.start_sequence_number.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.start_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.start_sequence_number, range, value, display)
@@ -1361,6 +1460,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.symbol_id = {}
 -- Size: Symbol Id
 miax_pearlequities_depthofmarket_mach_v1_3_c.symbol_id.size = 4
 
+-- Parse: Symbol Id
+miax_pearlequities_depthofmarket_mach_v1_3_c.symbol_id.parse = TvbRange.le_uint
+
 -- Display: Symbol Id
 miax_pearlequities_depthofmarket_mach_v1_3_c.symbol_id.display = function(value)
   return "Symbol Id: "..value
@@ -1370,7 +1472,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.symbol_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.symbol_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.symbol_id.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.symbol_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.symbol_id, range, value, display)
@@ -1383,6 +1485,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.system_status = {}
 
 -- Size: System Status
 miax_pearlequities_depthofmarket_mach_v1_3_c.system_status.size = 1
+
+-- Parse: System Status
+miax_pearlequities_depthofmarket_mach_v1_3_c.system_status.parse = TvbRange.string
 
 -- Display: System Status
 miax_pearlequities_depthofmarket_mach_v1_3_c.system_status.labels = {
@@ -1400,7 +1505,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.system_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.system_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.system_status.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.system_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.system_status, range, value, display)
@@ -1413,6 +1518,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.test_security_indicator = {}
 
 -- Size: Test Security Indicator
 miax_pearlequities_depthofmarket_mach_v1_3_c.test_security_indicator.size = 1
+
+-- Parse: Test Security Indicator
+miax_pearlequities_depthofmarket_mach_v1_3_c.test_security_indicator.parse = TvbRange.string
 
 -- Display: Test Security Indicator
 miax_pearlequities_depthofmarket_mach_v1_3_c.test_security_indicator.labels = {
@@ -1428,7 +1536,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.test_security_indicator.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.test_security_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.test_security_indicator.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.test_security_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.test_security_indicator, range, value, display)
@@ -1484,6 +1592,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.trade_id = {}
 -- Size: Trade Id
 miax_pearlequities_depthofmarket_mach_v1_3_c.trade_id.size = 8
 
+-- Parse: Trade Id
+miax_pearlequities_depthofmarket_mach_v1_3_c.trade_id.parse = TvbRange.le_uint64
+
 -- Display: Trade Id
 miax_pearlequities_depthofmarket_mach_v1_3_c.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -1493,7 +1604,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.trade_id.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.trade_id, range, value, display)
@@ -1507,6 +1618,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.trading_session_id = {}
 -- Size: Trading Session Id
 miax_pearlequities_depthofmarket_mach_v1_3_c.trading_session_id.size = 1
 
+-- Parse: Trading Session Id
+miax_pearlequities_depthofmarket_mach_v1_3_c.trading_session_id.parse = TvbRange.uint
+
 -- Display: Trading Session Id
 miax_pearlequities_depthofmarket_mach_v1_3_c.trading_session_id.display = function(value)
   return "Trading Session Id: "..value
@@ -1516,7 +1630,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.trading_session_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.trading_session_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.trading_session_id.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.trading_session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.trading_session_id, range, value, display)
@@ -1529,6 +1643,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.trading_status = {}
 
 -- Size: Trading Status
 miax_pearlequities_depthofmarket_mach_v1_3_c.trading_status.size = 1
+
+-- Parse: Trading Status
+miax_pearlequities_depthofmarket_mach_v1_3_c.trading_status.parse = TvbRange.uint
 
 -- Display: Trading Status
 miax_pearlequities_depthofmarket_mach_v1_3_c.trading_status.labels = {
@@ -1547,7 +1664,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.trading_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.trading_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.trading_status.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.trading_status, range, value, display)
@@ -1560,6 +1677,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
 miax_pearlequities_depthofmarket_mach_v1_3_c.unsequenced_message_type.size = 1
+
+-- Parse: Unsequenced Message Type
+miax_pearlequities_depthofmarket_mach_v1_3_c.unsequenced_message_type.parse = TvbRange.string
 
 -- Display: Unsequenced Message Type
 miax_pearlequities_depthofmarket_mach_v1_3_c.unsequenced_message_type.labels = {
@@ -1576,7 +1696,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.unsequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_depthofmarket_mach_v1_3_c.unsequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.unsequenced_message_type.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.unsequenced_message_type, range, value, display)
@@ -2737,6 +2857,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.trade_flags = {}
 -- Size: Trade Flags
 miax_pearlequities_depthofmarket_mach_v1_3_c.trade_flags.size = 1
 
+-- Parse: Trade Flags
+miax_pearlequities_depthofmarket_mach_v1_3_c.trade_flags.parse = TvbRange.le_uint
+
 -- Display: Trade Flags
 miax_pearlequities_depthofmarket_mach_v1_3_c.trade_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -2770,7 +2893,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.trade_flags.dissect = function(buffer, offset, packet, parent)
   local size = miax_pearlequities_depthofmarket_mach_v1_3_c.trade_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.trade_flags.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.trade_flags.display(range, value, packet, parent)
   local element = parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.trade_flags, range, display)
 
@@ -2851,6 +2974,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.order_execution_flags = {}
 -- Size: Order Execution Flags
 miax_pearlequities_depthofmarket_mach_v1_3_c.order_execution_flags.size = 1
 
+-- Parse: Order Execution Flags
+miax_pearlequities_depthofmarket_mach_v1_3_c.order_execution_flags.parse = TvbRange.le_uint
+
 -- Display: Order Execution Flags
 miax_pearlequities_depthofmarket_mach_v1_3_c.order_execution_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -2884,7 +3010,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.order_execution_flags.dissect = function(buffer, offset, packet, parent)
   local size = miax_pearlequities_depthofmarket_mach_v1_3_c.order_execution_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.order_execution_flags.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.order_execution_flags.display(range, value, packet, parent)
   local element = parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.order_execution_flags, range, display)
 
@@ -3013,6 +3139,9 @@ miax_pearlequities_depthofmarket_mach_v1_3_c.modify_order_flags = {}
 -- Size: Modify Order Flags
 miax_pearlequities_depthofmarket_mach_v1_3_c.modify_order_flags.size = 1
 
+-- Parse: Modify Order Flags
+miax_pearlequities_depthofmarket_mach_v1_3_c.modify_order_flags.parse = TvbRange.le_uint
+
 -- Display: Modify Order Flags
 miax_pearlequities_depthofmarket_mach_v1_3_c.modify_order_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -3039,7 +3168,7 @@ end
 miax_pearlequities_depthofmarket_mach_v1_3_c.modify_order_flags.dissect = function(buffer, offset, packet, parent)
   local size = miax_pearlequities_depthofmarket_mach_v1_3_c.modify_order_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = miax_pearlequities_depthofmarket_mach_v1_3_c.modify_order_flags.parse(range)
   local display = miax_pearlequities_depthofmarket_mach_v1_3_c.modify_order_flags.display(range, value, packet, parent)
   local element = parent:add(omi_miax_pearlequities_depthofmarket_mach_v1_3_c.fields.modify_order_flags, range, display)
 

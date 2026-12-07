@@ -152,11 +152,11 @@ omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.heartbeat_message = ProtoField.new(
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nse_nsecd_dropcopy_nnfdirect_v1_7.experts.undecoded = ProtoExpert.new("omi.nse.nsecd.dropcopy.nnfdirect.v1.7.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nse_nsecd_dropcopy_nnfdirect_v1_7.experts.trailing_bytes = ProtoExpert.new("omi.nse.nsecd.dropcopy.nnfdirect.v1.7.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_nse_nsecd_dropcopy_nnfdirect_v1_7.experts.packet_length_too_small = ProtoExpert.new("omi.nse.nsecd.dropcopy.nnfdirect.v1.7.packetlengthtoosmall", "Packet Length too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nse_nsecd_dropcopy_nnfdirect_v1_7.experts.checksum_incorrect = ProtoExpert.new("omi.nse.nsecd.dropcopy.nnfdirect.v1.7.checksumincorrect", "Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
-omi_nse_nsecd_dropcopy_nnfdirect_v1_7.experts.registration_checksum_incorrect = ProtoExpert.new("omi.nse.nsecd.dropcopy.nnfdirect.v1.7.registrationchecksumincorrect", "Registration Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
+omi_nse_nsecd_dropcopy_nnfdirect_v1_7.experts.undecoded = ProtoExpert.new("nse.nsecd.dropcopy.nnfdirect.v1.7.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nse_nsecd_dropcopy_nnfdirect_v1_7.experts.trailing_bytes = ProtoExpert.new("nse.nsecd.dropcopy.nnfdirect.v1.7.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nse_nsecd_dropcopy_nnfdirect_v1_7.experts.packet_length_too_small = ProtoExpert.new("nse.nsecd.dropcopy.nnfdirect.v1.7.packetlengthtoosmall", "Packet Length too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nse_nsecd_dropcopy_nnfdirect_v1_7.experts.checksum_incorrect = ProtoExpert.new("nse.nsecd.dropcopy.nnfdirect.v1.7.checksumincorrect", "Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
+omi_nse_nsecd_dropcopy_nnfdirect_v1_7.experts.registration_checksum_incorrect = ProtoExpert.new("nse.nsecd.dropcopy.nnfdirect.v1.7.registrationchecksumincorrect", "Registration Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Nse NseCd DropCopy NnfDirect 1.7 Formatting
@@ -368,11 +368,14 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.activity_time = {}
 -- Size: Activity Time
 nse_nsecd_dropcopy_nnfdirect_v1_7.activity_time.size = 4
 
+-- Parse: Activity Time
+nse_nsecd_dropcopy_nnfdirect_v1_7.activity_time.parse = TvbRange.int
+
 -- Dissect: Activity Time
 nse_nsecd_dropcopy_nnfdirect_v1_7.activity_time.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.activity_time.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.activity_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.activity_time
@@ -428,6 +431,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.algo_category = {}
 -- Size: Algo Category
 nse_nsecd_dropcopy_nnfdirect_v1_7.algo_category.size = 2
 
+-- Parse: Algo Category
+nse_nsecd_dropcopy_nnfdirect_v1_7.algo_category.parse = TvbRange.int
+
 -- Display: Algo Category
 nse_nsecd_dropcopy_nnfdirect_v1_7.algo_category.display = function(value)
   return "Algo Category: "..value
@@ -437,7 +443,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.algo_category.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.algo_category.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.algo_category.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.algo_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.algo_category, range, value, display)
@@ -451,6 +457,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.algo_id = {}
 -- Size: Algo Id
 nse_nsecd_dropcopy_nnfdirect_v1_7.algo_id.size = 4
 
+-- Parse: Algo Id
+nse_nsecd_dropcopy_nnfdirect_v1_7.algo_id.parse = TvbRange.int
+
 -- Display: Algo Id
 nse_nsecd_dropcopy_nnfdirect_v1_7.algo_id.display = function(value)
   return "Algo Id: "..value
@@ -460,7 +469,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.algo_id.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.algo_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.algo_id.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.algo_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.algo_id, range, value, display)
@@ -502,6 +511,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.book_type = {}
 -- Size: Book Type
 nse_nsecd_dropcopy_nnfdirect_v1_7.book_type.size = 2
 
+-- Parse: Book Type
+nse_nsecd_dropcopy_nnfdirect_v1_7.book_type.parse = TvbRange.int
+
 -- Display: Book Type
 nse_nsecd_dropcopy_nnfdirect_v1_7.book_type.labels = {
   [1] = "Book Type: Regular Lot Order (1)",
@@ -521,7 +533,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.book_type.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.book_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.book_type.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.book_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.book_type, range, value, display)
@@ -558,6 +570,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.buy_sell = {}
 -- Size: Buy Sell
 nse_nsecd_dropcopy_nnfdirect_v1_7.buy_sell.size = 2
 
+-- Parse: Buy Sell
+nse_nsecd_dropcopy_nnfdirect_v1_7.buy_sell.parse = TvbRange.int
+
 -- Display: Buy Sell
 nse_nsecd_dropcopy_nnfdirect_v1_7.buy_sell.labels = {
   [1] = "Buy Sell: Buy Order (1)",
@@ -572,7 +587,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.buy_sell.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.buy_sell.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.buy_sell.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.buy_sell.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.buy_sell, range, value, display)
@@ -586,6 +601,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.ca_level = {}
 -- Size: Ca Level
 nse_nsecd_dropcopy_nnfdirect_v1_7.ca_level.size = 2
 
+-- Parse: Ca Level
+nse_nsecd_dropcopy_nnfdirect_v1_7.ca_level.parse = TvbRange.int
+
 -- Display: Ca Level
 nse_nsecd_dropcopy_nnfdirect_v1_7.ca_level.display = function(value)
   return "Ca Level: "..value
@@ -595,7 +613,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.ca_level.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.ca_level.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.ca_level.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.ca_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.ca_level, range, value, display)
@@ -618,7 +636,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.checksum.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.checksum.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.checksum.parse(range):tohex(false, " ")
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.checksum.display(value, buffer, offset, packet, parent)
 
   local item = parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.checksum, range, range:raw(), display)
@@ -649,6 +667,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.deleted = {}
 -- Size: Deleted
 nse_nsecd_dropcopy_nnfdirect_v1_7.deleted.size = 1
 
+-- Parse: Deleted
+nse_nsecd_dropcopy_nnfdirect_v1_7.deleted.parse = TvbRange.string
+
 -- Display: Deleted
 nse_nsecd_dropcopy_nnfdirect_v1_7.deleted.display = function(value)
   return "Deleted: "..value
@@ -658,7 +679,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.deleted.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.deleted.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.deleted.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.deleted.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.deleted, range, value, display)
@@ -672,6 +693,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.disclosed_vol = {}
 -- Size: Disclosed Vol
 nse_nsecd_dropcopy_nnfdirect_v1_7.disclosed_vol.size = 4
 
+-- Parse: Disclosed Vol
+nse_nsecd_dropcopy_nnfdirect_v1_7.disclosed_vol.parse = TvbRange.int
+
 -- Display: Disclosed Vol
 nse_nsecd_dropcopy_nnfdirect_v1_7.disclosed_vol.display = function(value)
   return "Disclosed Vol: "..value
@@ -681,7 +705,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.disclosed_vol.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.disclosed_vol.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.disclosed_vol.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.disclosed_vol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.disclosed_vol, range, value, display)
@@ -695,6 +719,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.disclosed_vol_remaining = {}
 -- Size: Disclosed Vol Remaining
 nse_nsecd_dropcopy_nnfdirect_v1_7.disclosed_vol_remaining.size = 4
 
+-- Parse: Disclosed Vol Remaining
+nse_nsecd_dropcopy_nnfdirect_v1_7.disclosed_vol_remaining.parse = TvbRange.int
+
 -- Display: Disclosed Vol Remaining
 nse_nsecd_dropcopy_nnfdirect_v1_7.disclosed_vol_remaining.display = function(value)
   return "Disclosed Vol Remaining: "..value
@@ -704,7 +731,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.disclosed_vol_remaining.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.disclosed_vol_remaining.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.disclosed_vol_remaining.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.disclosed_vol_remaining.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.disclosed_vol_remaining, range, value, display)
@@ -717,6 +744,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.error_code = {}
 
 -- Size: Error Code
 nse_nsecd_dropcopy_nnfdirect_v1_7.error_code.size = 2
+
+-- Parse: Error Code
+nse_nsecd_dropcopy_nnfdirect_v1_7.error_code.parse = TvbRange.int
 
 -- Display: Error Code
 nse_nsecd_dropcopy_nnfdirect_v1_7.error_code.display = function(value)
@@ -732,7 +762,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.error_code.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.error_code.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.error_code.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.error_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.error_code, range, value, display)
@@ -746,11 +776,14 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.expiry_date = {}
 -- Size: Expiry Date
 nse_nsecd_dropcopy_nnfdirect_v1_7.expiry_date.size = 4
 
+-- Parse: Expiry Date
+nse_nsecd_dropcopy_nnfdirect_v1_7.expiry_date.parse = TvbRange.int
+
 -- Dissect: Expiry Date
 nse_nsecd_dropcopy_nnfdirect_v1_7.expiry_date.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.expiry_date.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.expiry_date.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.expiry_date
@@ -778,6 +811,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.fifth_reserved_1 = {}
 -- Size: Fifth Reserved 1
 nse_nsecd_dropcopy_nnfdirect_v1_7.fifth_reserved_1.size = 1
 
+-- Parse: Fifth Reserved 1
+nse_nsecd_dropcopy_nnfdirect_v1_7.fifth_reserved_1.parse = TvbRange.bytes
+
 -- Display: Fifth Reserved 1
 nse_nsecd_dropcopy_nnfdirect_v1_7.fifth_reserved_1.display = function(value)
   return "Fifth Reserved 1: "..value
@@ -787,7 +823,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.fifth_reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.fifth_reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.fifth_reserved_1.parse(range):tohex(false, " ")
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.fifth_reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.fifth_reserved_1, range, range:raw(), display)
@@ -801,6 +837,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.fill_number = {}
 -- Size: Fill Number
 nse_nsecd_dropcopy_nnfdirect_v1_7.fill_number.size = 4
 
+-- Parse: Fill Number
+nse_nsecd_dropcopy_nnfdirect_v1_7.fill_number.parse = TvbRange.int
+
 -- Display: Fill Number
 nse_nsecd_dropcopy_nnfdirect_v1_7.fill_number.display = function(value)
   return "Fill Number: "..value
@@ -810,7 +849,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.fill_number.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.fill_number.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.fill_number.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.fill_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.fill_number, range, value, display)
@@ -823,6 +862,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.fill_price = {}
 
 -- Size: Fill Price
 nse_nsecd_dropcopy_nnfdirect_v1_7.fill_price.size = 4
+
+-- Parse: Fill Price
+nse_nsecd_dropcopy_nnfdirect_v1_7.fill_price.parse = TvbRange.int
 
 -- Display: Fill Price
 nse_nsecd_dropcopy_nnfdirect_v1_7.fill_price.display = function(value)
@@ -838,7 +880,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.fill_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.fill_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsecd_dropcopy_nnfdirect_v1_7.fill_price.parse(range)
   local value = nse_nsecd_dropcopy_nnfdirect_v1_7.fill_price.translate(raw)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.fill_price.display(value, buffer, offset, packet, parent)
 
@@ -853,6 +895,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.fill_qty = {}
 -- Size: Fill Qty
 nse_nsecd_dropcopy_nnfdirect_v1_7.fill_qty.size = 4
 
+-- Parse: Fill Qty
+nse_nsecd_dropcopy_nnfdirect_v1_7.fill_qty.parse = TvbRange.int
+
 -- Display: Fill Qty
 nse_nsecd_dropcopy_nnfdirect_v1_7.fill_qty.display = function(value)
   return "Fill Qty: "..value
@@ -862,7 +907,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.fill_qty.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.fill_qty.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.fill_qty.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.fill_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.fill_qty, range, value, display)
@@ -876,6 +921,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.fill_volume = {}
 -- Size: Fill Volume
 nse_nsecd_dropcopy_nnfdirect_v1_7.fill_volume.size = 4
 
+-- Parse: Fill Volume
+nse_nsecd_dropcopy_nnfdirect_v1_7.fill_volume.parse = TvbRange.int
+
 -- Display: Fill Volume
 nse_nsecd_dropcopy_nnfdirect_v1_7.fill_volume.display = function(value)
   return "Fill Volume: "..value
@@ -885,7 +933,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.fill_volume.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.fill_volume.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.fill_volume.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.fill_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.fill_volume, range, value, display)
@@ -899,6 +947,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.filler = {}
 -- Size: Filler
 nse_nsecd_dropcopy_nnfdirect_v1_7.filler.size = 1
 
+-- Parse: Filler
+nse_nsecd_dropcopy_nnfdirect_v1_7.filler.parse = TvbRange.bytes
+
 -- Display: Filler
 nse_nsecd_dropcopy_nnfdirect_v1_7.filler.display = function(value)
   return "Filler: "..value
@@ -908,7 +959,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.filler.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.filler.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.filler.parse(range):tohex(false, " ")
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.filler.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.filler, range, range:raw(), display)
@@ -922,6 +973,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.fourth_reserved_1 = {}
 -- Size: Fourth Reserved 1
 nse_nsecd_dropcopy_nnfdirect_v1_7.fourth_reserved_1.size = 1
 
+-- Parse: Fourth Reserved 1
+nse_nsecd_dropcopy_nnfdirect_v1_7.fourth_reserved_1.parse = TvbRange.bytes
+
 -- Display: Fourth Reserved 1
 nse_nsecd_dropcopy_nnfdirect_v1_7.fourth_reserved_1.display = function(value)
   return "Fourth Reserved 1: "..value
@@ -931,7 +985,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.fourth_reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.fourth_reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.fourth_reserved_1.parse(range):tohex(false, " ")
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.fourth_reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.fourth_reserved_1, range, range:raw(), display)
@@ -945,6 +999,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.give_up_trade = {}
 -- Size: Give Up Trade
 nse_nsecd_dropcopy_nnfdirect_v1_7.give_up_trade.size = 1
 
+-- Parse: Give Up Trade
+nse_nsecd_dropcopy_nnfdirect_v1_7.give_up_trade.parse = TvbRange.string
+
 -- Display: Give Up Trade
 nse_nsecd_dropcopy_nnfdirect_v1_7.give_up_trade.display = function(value)
   return "Give Up Trade: "..value
@@ -954,7 +1011,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.give_up_trade.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.give_up_trade.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.give_up_trade.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.give_up_trade.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.give_up_trade, range, value, display)
@@ -968,6 +1025,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.giveup_flag = {}
 -- Size: Giveup Flag
 nse_nsecd_dropcopy_nnfdirect_v1_7.giveup_flag.size = 1
 
+-- Parse: Giveup Flag
+nse_nsecd_dropcopy_nnfdirect_v1_7.giveup_flag.parse = TvbRange.string
+
 -- Display: Giveup Flag
 nse_nsecd_dropcopy_nnfdirect_v1_7.giveup_flag.display = function(value)
   return "Giveup Flag: "..value
@@ -977,7 +1037,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.giveup_flag.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.giveup_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.giveup_flag.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.giveup_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.giveup_flag, range, value, display)
@@ -991,6 +1051,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.gtd = {}
 -- Size: Gtd
 nse_nsecd_dropcopy_nnfdirect_v1_7.gtd.size = 4
 
+-- Parse: Gtd
+nse_nsecd_dropcopy_nnfdirect_v1_7.gtd.parse = TvbRange.int
+
 -- Display: Gtd
 nse_nsecd_dropcopy_nnfdirect_v1_7.gtd.display = function(value)
   return "Gtd: "..value
@@ -1000,7 +1063,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.gtd.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.gtd.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.gtd.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.gtd.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.gtd, range, value, display)
@@ -1014,6 +1077,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.header_timestamp = {}
 -- Size: Header Timestamp
 nse_nsecd_dropcopy_nnfdirect_v1_7.header_timestamp.size = 8
 
+-- Parse: Header Timestamp
+nse_nsecd_dropcopy_nnfdirect_v1_7.header_timestamp.parse = TvbRange.int64
+
 -- Display: Header Timestamp
 nse_nsecd_dropcopy_nnfdirect_v1_7.header_timestamp.display = function(value)
   return "Header Timestamp: "..value
@@ -1023,7 +1089,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.header_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.header_timestamp.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.header_timestamp.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.header_timestamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.header_timestamp, range, value, display)
@@ -1037,6 +1103,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.initiated_by_control = {}
 -- Size: Initiated By Control
 nse_nsecd_dropcopy_nnfdirect_v1_7.initiated_by_control.size = 1
 
+-- Parse: Initiated By Control
+nse_nsecd_dropcopy_nnfdirect_v1_7.initiated_by_control.parse = TvbRange.string
+
 -- Display: Initiated By Control
 nse_nsecd_dropcopy_nnfdirect_v1_7.initiated_by_control.display = function(value)
   return "Initiated By Control: "..value
@@ -1046,7 +1115,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.initiated_by_control.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.initiated_by_control.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.initiated_by_control.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.initiated_by_control.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.initiated_by_control, range, value, display)
@@ -1083,6 +1152,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.last_activity_reference = {}
 -- Size: Last Activity Reference
 nse_nsecd_dropcopy_nnfdirect_v1_7.last_activity_reference.size = 8
 
+-- Parse: Last Activity Reference
+nse_nsecd_dropcopy_nnfdirect_v1_7.last_activity_reference.parse = TvbRange.int64
+
 -- Display: Last Activity Reference
 nse_nsecd_dropcopy_nnfdirect_v1_7.last_activity_reference.display = function(value)
   return "Last Activity Reference: "..value
@@ -1092,7 +1164,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.last_activity_reference.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.last_activity_reference.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.last_activity_reference.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.last_activity_reference.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.last_activity_reference, range, value, display)
@@ -1106,11 +1178,14 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.last_modified_date_time = {}
 -- Size: Last Modified Date Time
 nse_nsecd_dropcopy_nnfdirect_v1_7.last_modified_date_time.size = 4
 
+-- Parse: Last Modified Date Time
+nse_nsecd_dropcopy_nnfdirect_v1_7.last_modified_date_time.parse = TvbRange.int
+
 -- Dissect: Last Modified Date Time
 nse_nsecd_dropcopy_nnfdirect_v1_7.last_modified_date_time.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.last_modified_date_time.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.last_modified_date_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.last_modified_date_time
@@ -1138,11 +1213,14 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.log_time = {}
 -- Size: Log Time
 nse_nsecd_dropcopy_nnfdirect_v1_7.log_time.size = 4
 
+-- Parse: Log Time
+nse_nsecd_dropcopy_nnfdirect_v1_7.log_time.parse = TvbRange.int
+
 -- Dissect: Log Time
 nse_nsecd_dropcopy_nnfdirect_v1_7.log_time.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.log_time.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.log_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.log_time
@@ -1177,6 +1255,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.message_length = {}
 -- Size: Message Length
 nse_nsecd_dropcopy_nnfdirect_v1_7.message_length.size = 2
 
+-- Parse: Message Length
+nse_nsecd_dropcopy_nnfdirect_v1_7.message_length.parse = TvbRange.int
+
 -- Display: Message Length
 nse_nsecd_dropcopy_nnfdirect_v1_7.message_length.display = function(value)
   return "Message Length: "..value
@@ -1186,7 +1267,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.message_length.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.message_length.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.message_length.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.message_length, range, value, display)
@@ -1200,6 +1281,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.new_volume = {}
 -- Size: New Volume
 nse_nsecd_dropcopy_nnfdirect_v1_7.new_volume.size = 4
 
+-- Parse: New Volume
+nse_nsecd_dropcopy_nnfdirect_v1_7.new_volume.parse = TvbRange.int
+
 -- Display: New Volume
 nse_nsecd_dropcopy_nnfdirect_v1_7.new_volume.display = function(value)
   return "New Volume: "..value
@@ -1209,7 +1293,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.new_volume.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.new_volume.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.new_volume.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.new_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.new_volume, range, value, display)
@@ -1223,6 +1307,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.nnf_field = {}
 -- Size: Nnf Field
 nse_nsecd_dropcopy_nnfdirect_v1_7.nnf_field.size = 8
 
+-- Parse: Nnf Field
+nse_nsecd_dropcopy_nnfdirect_v1_7.nnf_field.parse = TvbRange.float
+
 -- Display: Nnf Field
 nse_nsecd_dropcopy_nnfdirect_v1_7.nnf_field.display = function(value)
   return "Nnf Field: "..string.format("%.0f", value)
@@ -1232,7 +1319,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.nnf_field.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.nnf_field.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.nnf_field.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.nnf_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.nnf_field, range, value, display)
@@ -1269,6 +1356,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.old_open_close = {}
 -- Size: Old Open Close
 nse_nsecd_dropcopy_nnfdirect_v1_7.old_open_close.size = 1
 
+-- Parse: Old Open Close
+nse_nsecd_dropcopy_nnfdirect_v1_7.old_open_close.parse = TvbRange.string
+
 -- Display: Old Open Close
 nse_nsecd_dropcopy_nnfdirect_v1_7.old_open_close.display = function(value)
   return "Old Open Close: "..value
@@ -1278,7 +1368,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.old_open_close.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.old_open_close.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.old_open_close.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.old_open_close.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.old_open_close, range, value, display)
@@ -1371,6 +1461,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.op_order_number = {}
 -- Size: Op Order Number
 nse_nsecd_dropcopy_nnfdirect_v1_7.op_order_number.size = 8
 
+-- Parse: Op Order Number
+nse_nsecd_dropcopy_nnfdirect_v1_7.op_order_number.parse = TvbRange.float
+
 -- Display: Op Order Number
 nse_nsecd_dropcopy_nnfdirect_v1_7.op_order_number.display = function(value)
   return "Op Order Number: "..string.format("%.0f", value)
@@ -1380,7 +1473,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.op_order_number.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.op_order_number.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.op_order_number.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.op_order_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.op_order_number, range, value, display)
@@ -1393,6 +1486,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.open_close = {}
 
 -- Size: Open Close
 nse_nsecd_dropcopy_nnfdirect_v1_7.open_close.size = 1
+
+-- Parse: Open Close
+nse_nsecd_dropcopy_nnfdirect_v1_7.open_close.parse = TvbRange.string
 
 -- Display: Open Close
 nse_nsecd_dropcopy_nnfdirect_v1_7.open_close.labels = {
@@ -1408,7 +1504,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.open_close.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.open_close.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.open_close.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.open_close.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.open_close, range, value, display)
@@ -1451,6 +1547,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.order_number = {}
 -- Size: Order Number
 nse_nsecd_dropcopy_nnfdirect_v1_7.order_number.size = 8
 
+-- Parse: Order Number
+nse_nsecd_dropcopy_nnfdirect_v1_7.order_number.parse = TvbRange.float
+
 -- Display: Order Number
 nse_nsecd_dropcopy_nnfdirect_v1_7.order_number.display = function(value)
   return "Order Number: "..string.format("%.0f", value)
@@ -1460,7 +1559,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.order_number.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.order_number.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.order_number.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.order_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.order_number, range, value, display)
@@ -1474,6 +1573,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.original_vol = {}
 -- Size: Original Vol
 nse_nsecd_dropcopy_nnfdirect_v1_7.original_vol.size = 4
 
+-- Parse: Original Vol
+nse_nsecd_dropcopy_nnfdirect_v1_7.original_vol.parse = TvbRange.int
+
 -- Display: Original Vol
 nse_nsecd_dropcopy_nnfdirect_v1_7.original_vol.display = function(value)
   return "Original Vol: "..value
@@ -1483,7 +1585,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.original_vol.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.original_vol.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.original_vol.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.original_vol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.original_vol, range, value, display)
@@ -1497,6 +1599,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.packet_length = {}
 -- Size: Packet Length
 nse_nsecd_dropcopy_nnfdirect_v1_7.packet_length.size = 2
 
+-- Parse: Packet Length
+nse_nsecd_dropcopy_nnfdirect_v1_7.packet_length.parse = TvbRange.uint
+
 -- Display: Packet Length
 nse_nsecd_dropcopy_nnfdirect_v1_7.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -1506,7 +1611,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.packet_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.packet_length.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.packet_length, range, value, display)
@@ -1520,6 +1625,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.packet_sequence_number = {}
 -- Size: Packet Sequence Number
 nse_nsecd_dropcopy_nnfdirect_v1_7.packet_sequence_number.size = 4
 
+-- Parse: Packet Sequence Number
+nse_nsecd_dropcopy_nnfdirect_v1_7.packet_sequence_number.parse = TvbRange.uint
+
 -- Display: Packet Sequence Number
 nse_nsecd_dropcopy_nnfdirect_v1_7.packet_sequence_number.display = function(value)
   return "Packet Sequence Number: "..value
@@ -1529,7 +1637,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.packet_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.packet_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.packet_sequence_number.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.packet_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.packet_sequence_number, range, value, display)
@@ -1612,6 +1720,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.price = {}
 -- Size: Price
 nse_nsecd_dropcopy_nnfdirect_v1_7.price.size = 4
 
+-- Parse: Price
+nse_nsecd_dropcopy_nnfdirect_v1_7.price.parse = TvbRange.int
+
 -- Display: Price
 nse_nsecd_dropcopy_nnfdirect_v1_7.price.display = function(value)
   return "Price: "..value
@@ -1626,7 +1737,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsecd_dropcopy_nnfdirect_v1_7.price.parse(range)
   local value = nse_nsecd_dropcopy_nnfdirect_v1_7.price.translate(raw)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.price.display(value, buffer, offset, packet, parent)
 
@@ -1641,6 +1752,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.reason_code = {}
 -- Size: Reason Code
 nse_nsecd_dropcopy_nnfdirect_v1_7.reason_code.size = 2
 
+-- Parse: Reason Code
+nse_nsecd_dropcopy_nnfdirect_v1_7.reason_code.parse = TvbRange.int
+
 -- Display: Reason Code
 nse_nsecd_dropcopy_nnfdirect_v1_7.reason_code.display = function(value)
   return "Reason Code: "..value
@@ -1650,7 +1764,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.reason_code.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.reason_code.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.reason_code.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.reason_code, range, value, display)
@@ -1673,7 +1787,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.registration_checksum.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.registration_checksum.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.registration_checksum.parse(range):tohex(false, " ")
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.registration_checksum.display(value, buffer, offset, packet, parent)
 
   local item = parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.registration_checksum, range, range:raw(), display)
@@ -1704,6 +1818,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.remaining_vol = {}
 -- Size: Remaining Vol
 nse_nsecd_dropcopy_nnfdirect_v1_7.remaining_vol.size = 4
 
+-- Parse: Remaining Vol
+nse_nsecd_dropcopy_nnfdirect_v1_7.remaining_vol.parse = TvbRange.int
+
 -- Display: Remaining Vol
 nse_nsecd_dropcopy_nnfdirect_v1_7.remaining_vol.display = function(value)
   return "Remaining Vol: "..value
@@ -1713,7 +1830,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.remaining_vol.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.remaining_vol.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.remaining_vol.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.remaining_vol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.remaining_vol, range, value, display)
@@ -1727,6 +1844,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_1 = {}
 -- Size: Reserved 1
 nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_1.size = 1
 
+-- Parse: Reserved 1
+nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -1736,7 +1856,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_1.parse(range):tohex(false, " ")
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.reserved_1, range, range:raw(), display)
@@ -1750,6 +1870,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_119 = {}
 -- Size: Reserved 119
 nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_119.size = 119
 
+-- Parse: Reserved 119
+nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_119.parse = TvbRange.bytes
+
 -- Display: Reserved 119
 nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_119.display = function(value)
   return "Reserved 119: "..value
@@ -1759,7 +1882,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_119.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_119.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_119.parse(range):tohex(false, " ")
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_119.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.reserved_119, range, range:raw(), display)
@@ -1773,6 +1896,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_16 = {}
 -- Size: Reserved 16
 nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_16.size = 16
 
+-- Parse: Reserved 16
+nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_16.parse = TvbRange.bytes
+
 -- Display: Reserved 16
 nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_16.display = function(value)
   return "Reserved 16: "..value
@@ -1782,7 +1908,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_16.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_16.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_16.parse(range):tohex(false, " ")
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_16.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.reserved_16, range, range:raw(), display)
@@ -1796,6 +1922,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_38 = {}
 -- Size: Reserved 38
 nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_38.size = 38
 
+-- Parse: Reserved 38
+nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_38.parse = TvbRange.bytes
+
 -- Display: Reserved 38
 nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_38.display = function(value)
   return "Reserved 38: "..value
@@ -1805,7 +1934,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_38.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_38.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_38.parse(range):tohex(false, " ")
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_38.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.reserved_38, range, range:raw(), display)
@@ -1819,6 +1948,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_4 = {}
 -- Size: Reserved 4
 nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_4.size = 4
 
+-- Parse: Reserved 4
+nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_4.parse = TvbRange.bytes
+
 -- Display: Reserved 4
 nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_4.display = function(value)
   return "Reserved 4: "..value
@@ -1828,7 +1960,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_4.parse(range):tohex(false, " ")
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.reserved_4, range, range:raw(), display)
@@ -1842,6 +1974,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_44 = {}
 -- Size: Reserved 44
 nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_44.size = 44
 
+-- Parse: Reserved 44
+nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_44.parse = TvbRange.bytes
+
 -- Display: Reserved 44
 nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_44.display = function(value)
   return "Reserved 44: "..value
@@ -1851,7 +1986,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_44.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_44.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_44.parse(range):tohex(false, " ")
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_44.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.reserved_44, range, range:raw(), display)
@@ -1865,6 +2000,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_8 = {}
 -- Size: Reserved 8
 nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_8.size = 8
 
+-- Parse: Reserved 8
+nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_8.parse = TvbRange.bytes
+
 -- Display: Reserved 8
 nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_8.display = function(value)
   return "Reserved 8: "..value
@@ -1874,7 +2012,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_8.parse(range):tohex(false, " ")
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.reserved_8, range, range:raw(), display)
@@ -1888,6 +2026,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.response_order_number = {}
 -- Size: Response Order Number
 nse_nsecd_dropcopy_nnfdirect_v1_7.response_order_number.size = 8
 
+-- Parse: Response Order Number
+nse_nsecd_dropcopy_nnfdirect_v1_7.response_order_number.parse = TvbRange.float
+
 -- Display: Response Order Number
 nse_nsecd_dropcopy_nnfdirect_v1_7.response_order_number.display = function(value)
   return "Response Order Number: "..string.format("%.0f", value)
@@ -1897,7 +2038,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.response_order_number.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.response_order_number.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.response_order_number.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.response_order_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.response_order_number, range, value, display)
@@ -1911,6 +2052,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.second_reserved_1 = {}
 -- Size: Second Reserved 1
 nse_nsecd_dropcopy_nnfdirect_v1_7.second_reserved_1.size = 1
 
+-- Parse: Second Reserved 1
+nse_nsecd_dropcopy_nnfdirect_v1_7.second_reserved_1.parse = TvbRange.bytes
+
 -- Display: Second Reserved 1
 nse_nsecd_dropcopy_nnfdirect_v1_7.second_reserved_1.display = function(value)
   return "Second Reserved 1: "..value
@@ -1920,7 +2064,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.second_reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.second_reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.second_reserved_1.parse(range):tohex(false, " ")
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.second_reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.second_reserved_1, range, range:raw(), display)
@@ -1934,6 +2078,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.second_reserved_16 = {}
 -- Size: Second Reserved 16
 nse_nsecd_dropcopy_nnfdirect_v1_7.second_reserved_16.size = 16
 
+-- Parse: Second Reserved 16
+nse_nsecd_dropcopy_nnfdirect_v1_7.second_reserved_16.parse = TvbRange.bytes
+
 -- Display: Second Reserved 16
 nse_nsecd_dropcopy_nnfdirect_v1_7.second_reserved_16.display = function(value)
   return "Second Reserved 16: "..value
@@ -1943,7 +2090,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.second_reserved_16.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.second_reserved_16.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.second_reserved_16.parse(range):tohex(false, " ")
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.second_reserved_16.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.second_reserved_16, range, range:raw(), display)
@@ -1957,6 +2104,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.sequence_number = {}
 -- Size: Sequence Number
 nse_nsecd_dropcopy_nnfdirect_v1_7.sequence_number.size = 8
 
+-- Parse: Sequence Number
+nse_nsecd_dropcopy_nnfdirect_v1_7.sequence_number.parse = TvbRange.float
+
 -- Display: Sequence Number
 nse_nsecd_dropcopy_nnfdirect_v1_7.sequence_number.display = function(value)
   return "Sequence Number: "..string.format("%.0f", value)
@@ -1966,7 +2116,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.sequence_number.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.sequence_number, range, value, display)
@@ -1979,6 +2129,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.strike_price = {}
 
 -- Size: Strike Price
 nse_nsecd_dropcopy_nnfdirect_v1_7.strike_price.size = 4
+
+-- Parse: Strike Price
+nse_nsecd_dropcopy_nnfdirect_v1_7.strike_price.parse = TvbRange.int
 
 -- Display: Strike Price
 nse_nsecd_dropcopy_nnfdirect_v1_7.strike_price.display = function(raw, value)
@@ -2004,7 +2157,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsecd_dropcopy_nnfdirect_v1_7.strike_price.parse(range)
   local value = nse_nsecd_dropcopy_nnfdirect_v1_7.strike_price.translate(raw)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.strike_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -2042,6 +2195,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.third_reserved_1 = {}
 -- Size: Third Reserved 1
 nse_nsecd_dropcopy_nnfdirect_v1_7.third_reserved_1.size = 1
 
+-- Parse: Third Reserved 1
+nse_nsecd_dropcopy_nnfdirect_v1_7.third_reserved_1.parse = TvbRange.bytes
+
 -- Display: Third Reserved 1
 nse_nsecd_dropcopy_nnfdirect_v1_7.third_reserved_1.display = function(value)
   return "Third Reserved 1: "..value
@@ -2051,7 +2207,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.third_reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.third_reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.third_reserved_1.parse(range):tohex(false, " ")
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.third_reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.third_reserved_1, range, range:raw(), display)
@@ -2065,6 +2221,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.third_reserved_16 = {}
 -- Size: Third Reserved 16
 nse_nsecd_dropcopy_nnfdirect_v1_7.third_reserved_16.size = 16
 
+-- Parse: Third Reserved 16
+nse_nsecd_dropcopy_nnfdirect_v1_7.third_reserved_16.parse = TvbRange.bytes
+
 -- Display: Third Reserved 16
 nse_nsecd_dropcopy_nnfdirect_v1_7.third_reserved_16.display = function(value)
   return "Third Reserved 16: "..value
@@ -2074,7 +2233,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.third_reserved_16.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.third_reserved_16.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.third_reserved_16.parse(range):tohex(false, " ")
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.third_reserved_16.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.third_reserved_16, range, range:raw(), display)
@@ -2088,11 +2247,14 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.time_stamp_1 = {}
 -- Size: Time Stamp 1
 nse_nsecd_dropcopy_nnfdirect_v1_7.time_stamp_1.size = 8
 
+-- Parse: Time Stamp 1
+nse_nsecd_dropcopy_nnfdirect_v1_7.time_stamp_1.parse = TvbRange.uint64
+
 -- Dissect: Time Stamp 1
 nse_nsecd_dropcopy_nnfdirect_v1_7.time_stamp_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.time_stamp_1.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.time_stamp_1.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.time_stamp_1
@@ -2136,6 +2298,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.time_stamp_2 = {}
 -- Size: Time Stamp 2
 nse_nsecd_dropcopy_nnfdirect_v1_7.time_stamp_2.size = 8
 
+-- Parse: Time Stamp 2
+nse_nsecd_dropcopy_nnfdirect_v1_7.time_stamp_2.parse = TvbRange.uint64
+
 -- Display: Time Stamp 2
 nse_nsecd_dropcopy_nnfdirect_v1_7.time_stamp_2.display = function(value)
   -- Check if field has value
@@ -2153,7 +2318,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.time_stamp_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.time_stamp_2.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.time_stamp_2.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.time_stamp_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.time_stamp_2, range, value, display)
@@ -2167,6 +2332,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.token = {}
 -- Size: Token
 nse_nsecd_dropcopy_nnfdirect_v1_7.token.size = 4
 
+-- Parse: Token
+nse_nsecd_dropcopy_nnfdirect_v1_7.token.parse = TvbRange.int
+
 -- Display: Token
 nse_nsecd_dropcopy_nnfdirect_v1_7.token.display = function(value)
   return "Token: "..value
@@ -2176,7 +2344,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.token.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.token.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.token.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.token.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.token, range, value, display)
@@ -2190,6 +2358,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.trade_book_type = {}
 -- Size: Trade Book Type
 nse_nsecd_dropcopy_nnfdirect_v1_7.trade_book_type.size = 1
 
+-- Parse: Trade Book Type
+nse_nsecd_dropcopy_nnfdirect_v1_7.trade_book_type.parse = TvbRange.string
+
 -- Display: Trade Book Type
 nse_nsecd_dropcopy_nnfdirect_v1_7.trade_book_type.display = function(value)
   return "Trade Book Type: "..value
@@ -2199,7 +2370,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.trade_book_type.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.trade_book_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.trade_book_type.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.trade_book_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.trade_book_type, range, value, display)
@@ -2213,6 +2384,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.trader_id = {}
 -- Size: Trader Id
 nse_nsecd_dropcopy_nnfdirect_v1_7.trader_id.size = 4
 
+-- Parse: Trader Id
+nse_nsecd_dropcopy_nnfdirect_v1_7.trader_id.parse = TvbRange.int
+
 -- Display: Trader Id
 nse_nsecd_dropcopy_nnfdirect_v1_7.trader_id.display = function(value)
   return "Trader Id: "..value
@@ -2222,7 +2396,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.trader_id.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.trader_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.trader_id.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.trader_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.trader_id, range, value, display)
@@ -2236,6 +2410,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.trader_num = {}
 -- Size: Trader Num
 nse_nsecd_dropcopy_nnfdirect_v1_7.trader_num.size = 4
 
+-- Parse: Trader Num
+nse_nsecd_dropcopy_nnfdirect_v1_7.trader_num.parse = TvbRange.int
+
 -- Display: Trader Num
 nse_nsecd_dropcopy_nnfdirect_v1_7.trader_num.display = function(value)
   return "Trader Num: "..value
@@ -2245,7 +2422,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.trader_num.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.trader_num.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.trader_num.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.trader_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.trader_num, range, value, display)
@@ -2258,6 +2435,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.transaction_code = {}
 
 -- Size: Transaction Code
 nse_nsecd_dropcopy_nnfdirect_v1_7.transaction_code.size = 2
+
+-- Parse: Transaction Code
+nse_nsecd_dropcopy_nnfdirect_v1_7.transaction_code.parse = TvbRange.int
 
 -- Display: Transaction Code
 nse_nsecd_dropcopy_nnfdirect_v1_7.transaction_code.labels = {
@@ -2282,7 +2462,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.transaction_code.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.transaction_code.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.transaction_code.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.transaction_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.transaction_code, range, value, display)
@@ -2296,6 +2476,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.user_id = {}
 -- Size: User Id
 nse_nsecd_dropcopy_nnfdirect_v1_7.user_id.size = 4
 
+-- Parse: User Id
+nse_nsecd_dropcopy_nnfdirect_v1_7.user_id.parse = TvbRange.int
+
 -- Display: User Id
 nse_nsecd_dropcopy_nnfdirect_v1_7.user_id.display = function(value)
   return "User Id: "..value
@@ -2305,7 +2488,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.user_id.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.user_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.user_id.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.user_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.user_id, range, value, display)
@@ -2319,6 +2502,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.vol_filled_today = {}
 -- Size: Vol Filled Today
 nse_nsecd_dropcopy_nnfdirect_v1_7.vol_filled_today.size = 4
 
+-- Parse: Vol Filled Today
+nse_nsecd_dropcopy_nnfdirect_v1_7.vol_filled_today.parse = TvbRange.int
+
 -- Display: Vol Filled Today
 nse_nsecd_dropcopy_nnfdirect_v1_7.vol_filled_today.display = function(value)
   return "Vol Filled Today: "..value
@@ -2328,7 +2514,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.vol_filled_today.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecd_dropcopy_nnfdirect_v1_7.vol_filled_today.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.vol_filled_today.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.vol_filled_today.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.vol_filled_today, range, value, display)
@@ -2627,6 +2813,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.additional_order_flags = {}
 -- Size: Additional Order Flags
 nse_nsecd_dropcopy_nnfdirect_v1_7.additional_order_flags.size = 1
 
+-- Parse: Additional Order Flags
+nse_nsecd_dropcopy_nnfdirect_v1_7.additional_order_flags.parse = TvbRange.le_uint
+
 -- Display: Additional Order Flags
 nse_nsecd_dropcopy_nnfdirect_v1_7.additional_order_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -2656,7 +2845,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.additional_order_flags.dissect = function(buffer, offset, packet, parent)
   local size = nse_nsecd_dropcopy_nnfdirect_v1_7.additional_order_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.additional_order_flags.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.additional_order_flags.display(range, value, packet, parent)
   local element = parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.additional_order_flags, range, display)
 
@@ -2732,6 +2921,9 @@ nse_nsecd_dropcopy_nnfdirect_v1_7.st_order_flags = {}
 
 -- Size: St Order Flags
 nse_nsecd_dropcopy_nnfdirect_v1_7.st_order_flags.size = 2
+
+-- Parse: St Order Flags
+nse_nsecd_dropcopy_nnfdirect_v1_7.st_order_flags.parse = TvbRange.uint
 
 -- Display: St Order Flags
 nse_nsecd_dropcopy_nnfdirect_v1_7.st_order_flags.display = function(range, value, packet, parent)
@@ -2843,7 +3035,7 @@ end
 nse_nsecd_dropcopy_nnfdirect_v1_7.st_order_flags.dissect = function(buffer, offset, packet, parent)
   local size = nse_nsecd_dropcopy_nnfdirect_v1_7.st_order_flags.size
   local range = buffer(offset, size)
-  local value = range:uint()
+  local value = nse_nsecd_dropcopy_nnfdirect_v1_7.st_order_flags.parse(range)
   local display = nse_nsecd_dropcopy_nnfdirect_v1_7.st_order_flags.display(range, value, packet, parent)
   local element = parent:add(omi_nse_nsecd_dropcopy_nnfdirect_v1_7.fields.st_order_flags, range, display)
 

@@ -29,9 +29,9 @@ omi_eurex_t7_eti_fbe_v1.fields.server_packet = ProtoField.new("Server Packet", "
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_eurex_t7_eti_fbe_v1.experts.undecoded = ProtoExpert.new("omi.eurex.t7.eti.fbe.v1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_eurex_t7_eti_fbe_v1.experts.trailing_bytes = ProtoExpert.new("omi.eurex.t7.eti.fbe.v1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_eurex_t7_eti_fbe_v1.experts.body_len_too_small = ProtoExpert.new("omi.eurex.t7.eti.fbe.v1.bodylentoosmall", "Body Len too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_eurex_t7_eti_fbe_v1.experts.undecoded = ProtoExpert.new("eurex.t7.eti.fbe.v1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_eurex_t7_eti_fbe_v1.experts.trailing_bytes = ProtoExpert.new("eurex.t7.eti.fbe.v1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_eurex_t7_eti_fbe_v1.experts.body_len_too_small = ProtoExpert.new("eurex.t7.eti.fbe.v1.bodylentoosmall", "Body Len too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Eurex T7 Eti Fbe 1 Formatting
@@ -98,6 +98,9 @@ eurex_t7_eti_fbe_v1.body_len = {}
 -- Size: Body Len
 eurex_t7_eti_fbe_v1.body_len.size = 4
 
+-- Parse: Body Len
+eurex_t7_eti_fbe_v1.body_len.parse = TvbRange.le_uint
+
 -- Display: Body Len
 eurex_t7_eti_fbe_v1.body_len.display = function(value)
   return "Body Len: "..value
@@ -107,7 +110,7 @@ end
 eurex_t7_eti_fbe_v1.body_len.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eti_fbe_v1.body_len.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = eurex_t7_eti_fbe_v1.body_len.parse(range)
   local display = eurex_t7_eti_fbe_v1.body_len.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eti_fbe_v1.fields.body_len, range, value, display)
@@ -121,6 +124,9 @@ eurex_t7_eti_fbe_v1.template_id = {}
 -- Size: Template Id
 eurex_t7_eti_fbe_v1.template_id.size = 2
 
+-- Parse: Template Id
+eurex_t7_eti_fbe_v1.template_id.parse = TvbRange.le_uint
+
 -- Display: Template Id
 eurex_t7_eti_fbe_v1.template_id.display = function(value)
   return "Template Id: "..value
@@ -130,7 +136,7 @@ end
 eurex_t7_eti_fbe_v1.template_id.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eti_fbe_v1.template_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = eurex_t7_eti_fbe_v1.template_id.parse(range)
   local display = eurex_t7_eti_fbe_v1.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eti_fbe_v1.fields.template_id, range, value, display)

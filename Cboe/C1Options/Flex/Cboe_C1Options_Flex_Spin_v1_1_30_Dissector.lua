@@ -101,7 +101,7 @@ omi_cboe_c1options_flex_spin_v1_1_30.fields.timestamp = ProtoField.new("Timestam
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_cboe_c1options_flex_spin_v1_1_30.experts.length_too_small = ProtoExpert.new("omi.cboe.c1options.flex.spin.v1.1.30.lengthtoosmall", "Length too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cboe_c1options_flex_spin_v1_1_30.experts.length_too_small = ProtoExpert.new("cboe.c1options.flex.spin.v1.1.30.lengthtoosmall", "Length too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Cboe C1Options Flex Spin 1.1.30 Formatting
@@ -227,6 +227,9 @@ cboe_c1options_flex_spin_v1_1_30.call_put_indicator = {}
 -- Size: Call Put Indicator
 cboe_c1options_flex_spin_v1_1_30.call_put_indicator.size = 1
 
+-- Parse: Call Put Indicator
+cboe_c1options_flex_spin_v1_1_30.call_put_indicator.parse = TvbRange.string
+
 -- Display: Call Put Indicator
 cboe_c1options_flex_spin_v1_1_30.call_put_indicator.labels = {
   ["C"] = "Call Put Indicator: Call (C)",
@@ -241,7 +244,7 @@ end
 cboe_c1options_flex_spin_v1_1_30.call_put_indicator.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_spin_v1_1_30.call_put_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_c1options_flex_spin_v1_1_30.call_put_indicator.parse(range)
   local display = cboe_c1options_flex_spin_v1_1_30.call_put_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_spin_v1_1_30.fields.call_put_indicator, range, value, display)
@@ -393,11 +396,14 @@ cboe_c1options_flex_spin_v1_1_30.epoch_time = {}
 -- Size: Epoch Time
 cboe_c1options_flex_spin_v1_1_30.epoch_time.size = 4
 
+-- Parse: Epoch Time
+cboe_c1options_flex_spin_v1_1_30.epoch_time.parse = TvbRange.le_uint
+
 -- Dissect: Epoch Time
 cboe_c1options_flex_spin_v1_1_30.epoch_time.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_spin_v1_1_30.epoch_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_flex_spin_v1_1_30.epoch_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cboe_c1options_flex_spin_v1_1_30.fields.epoch_time
@@ -416,6 +422,9 @@ cboe_c1options_flex_spin_v1_1_30.exercise_style = {}
 -- Size: Exercise Style
 cboe_c1options_flex_spin_v1_1_30.exercise_style.size = 1
 
+-- Parse: Exercise Style
+cboe_c1options_flex_spin_v1_1_30.exercise_style.parse = TvbRange.string
+
 -- Display: Exercise Style
 cboe_c1options_flex_spin_v1_1_30.exercise_style.labels = {
   ["A"] = "Exercise Style: American (A)",
@@ -430,7 +439,7 @@ end
 cboe_c1options_flex_spin_v1_1_30.exercise_style.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_spin_v1_1_30.exercise_style.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_c1options_flex_spin_v1_1_30.exercise_style.parse(range)
   local display = cboe_c1options_flex_spin_v1_1_30.exercise_style.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_spin_v1_1_30.fields.exercise_style, range, value, display)
@@ -490,6 +499,9 @@ cboe_c1options_flex_spin_v1_1_30.gth_trading_status = {}
 -- Size: Gth Trading Status
 cboe_c1options_flex_spin_v1_1_30.gth_trading_status.size = 1
 
+-- Parse: Gth Trading Status
+cboe_c1options_flex_spin_v1_1_30.gth_trading_status.parse = TvbRange.string
+
 -- Display: Gth Trading Status
 cboe_c1options_flex_spin_v1_1_30.gth_trading_status.labels = {
   ["H"] = "Gth Trading Status: Halted (H)",
@@ -505,7 +517,7 @@ end
 cboe_c1options_flex_spin_v1_1_30.gth_trading_status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_spin_v1_1_30.gth_trading_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_c1options_flex_spin_v1_1_30.gth_trading_status.parse(range)
   local display = cboe_c1options_flex_spin_v1_1_30.gth_trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_spin_v1_1_30.fields.gth_trading_status, range, value, display)
@@ -519,6 +531,9 @@ cboe_c1options_flex_spin_v1_1_30.instrument_count = {}
 -- Size: Instrument Count
 cboe_c1options_flex_spin_v1_1_30.instrument_count.size = 4
 
+-- Parse: Instrument Count
+cboe_c1options_flex_spin_v1_1_30.instrument_count.parse = TvbRange.le_uint
+
 -- Display: Instrument Count
 cboe_c1options_flex_spin_v1_1_30.instrument_count.display = function(value)
   return "Instrument Count: "..value
@@ -528,7 +543,7 @@ end
 cboe_c1options_flex_spin_v1_1_30.instrument_count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_spin_v1_1_30.instrument_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_flex_spin_v1_1_30.instrument_count.parse(range)
   local display = cboe_c1options_flex_spin_v1_1_30.instrument_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_spin_v1_1_30.fields.instrument_count, range, value, display)
@@ -541,6 +556,9 @@ cboe_c1options_flex_spin_v1_1_30.instrument_definition_response_status = {}
 
 -- Size: Instrument Definition Response Status
 cboe_c1options_flex_spin_v1_1_30.instrument_definition_response_status.size = 1
+
+-- Parse: Instrument Definition Response Status
+cboe_c1options_flex_spin_v1_1_30.instrument_definition_response_status.parse = TvbRange.string
 
 -- Display: Instrument Definition Response Status
 cboe_c1options_flex_spin_v1_1_30.instrument_definition_response_status.labels = {
@@ -557,7 +575,7 @@ end
 cboe_c1options_flex_spin_v1_1_30.instrument_definition_response_status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_spin_v1_1_30.instrument_definition_response_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_c1options_flex_spin_v1_1_30.instrument_definition_response_status.parse(range)
   local display = cboe_c1options_flex_spin_v1_1_30.instrument_definition_response_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_spin_v1_1_30.fields.instrument_definition_response_status, range, value, display)
@@ -571,6 +589,9 @@ cboe_c1options_flex_spin_v1_1_30.leg_count = {}
 -- Size: Leg Count
 cboe_c1options_flex_spin_v1_1_30.leg_count.size = 1
 
+-- Parse: Leg Count
+cboe_c1options_flex_spin_v1_1_30.leg_count.parse = TvbRange.uint
+
 -- Display: Leg Count
 cboe_c1options_flex_spin_v1_1_30.leg_count.display = function(value)
   return "Leg Count: "..value
@@ -580,7 +601,7 @@ end
 cboe_c1options_flex_spin_v1_1_30.leg_count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_spin_v1_1_30.leg_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_flex_spin_v1_1_30.leg_count.parse(range)
   local display = cboe_c1options_flex_spin_v1_1_30.leg_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_spin_v1_1_30.fields.leg_count, range, value, display)
@@ -594,6 +615,9 @@ cboe_c1options_flex_spin_v1_1_30.leg_ratio = {}
 -- Size: Leg Ratio
 cboe_c1options_flex_spin_v1_1_30.leg_ratio.size = 4
 
+-- Parse: Leg Ratio
+cboe_c1options_flex_spin_v1_1_30.leg_ratio.parse = TvbRange.le_int
+
 -- Display: Leg Ratio
 cboe_c1options_flex_spin_v1_1_30.leg_ratio.display = function(value)
   return "Leg Ratio: "..value
@@ -603,7 +627,7 @@ end
 cboe_c1options_flex_spin_v1_1_30.leg_ratio.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_spin_v1_1_30.leg_ratio.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = cboe_c1options_flex_spin_v1_1_30.leg_ratio.parse(range)
   local display = cboe_c1options_flex_spin_v1_1_30.leg_ratio.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_spin_v1_1_30.fields.leg_ratio, range, value, display)
@@ -616,6 +640,9 @@ cboe_c1options_flex_spin_v1_1_30.leg_security_type = {}
 
 -- Size: Leg Security Type
 cboe_c1options_flex_spin_v1_1_30.leg_security_type.size = 1
+
+-- Parse: Leg Security Type
+cboe_c1options_flex_spin_v1_1_30.leg_security_type.parse = TvbRange.string
 
 -- Display: Leg Security Type
 cboe_c1options_flex_spin_v1_1_30.leg_security_type.labels = {
@@ -632,7 +659,7 @@ end
 cboe_c1options_flex_spin_v1_1_30.leg_security_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_spin_v1_1_30.leg_security_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_c1options_flex_spin_v1_1_30.leg_security_type.parse(range)
   local display = cboe_c1options_flex_spin_v1_1_30.leg_security_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_spin_v1_1_30.fields.leg_security_type, range, value, display)
@@ -669,6 +696,9 @@ cboe_c1options_flex_spin_v1_1_30.length = {}
 -- Size: Length
 cboe_c1options_flex_spin_v1_1_30.length.size = 2
 
+-- Parse: Length
+cboe_c1options_flex_spin_v1_1_30.length.parse = TvbRange.le_uint
+
 -- Display: Length
 cboe_c1options_flex_spin_v1_1_30.length.display = function(value)
   return "Length: "..value
@@ -678,7 +708,7 @@ end
 cboe_c1options_flex_spin_v1_1_30.length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_spin_v1_1_30.length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_flex_spin_v1_1_30.length.parse(range)
   local display = cboe_c1options_flex_spin_v1_1_30.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_spin_v1_1_30.fields.length, range, value, display)
@@ -691,6 +721,9 @@ cboe_c1options_flex_spin_v1_1_30.login_response_status = {}
 
 -- Size: Login Response Status
 cboe_c1options_flex_spin_v1_1_30.login_response_status.size = 1
+
+-- Parse: Login Response Status
+cboe_c1options_flex_spin_v1_1_30.login_response_status.parse = TvbRange.string
 
 -- Display: Login Response Status
 cboe_c1options_flex_spin_v1_1_30.login_response_status.labels = {
@@ -708,7 +741,7 @@ end
 cboe_c1options_flex_spin_v1_1_30.login_response_status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_spin_v1_1_30.login_response_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_c1options_flex_spin_v1_1_30.login_response_status.parse(range)
   local display = cboe_c1options_flex_spin_v1_1_30.login_response_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_spin_v1_1_30.fields.login_response_status, range, value, display)
@@ -722,6 +755,9 @@ cboe_c1options_flex_spin_v1_1_30.message_count = {}
 -- Size: Message Count
 cboe_c1options_flex_spin_v1_1_30.message_count.size = 1
 
+-- Parse: Message Count
+cboe_c1options_flex_spin_v1_1_30.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 cboe_c1options_flex_spin_v1_1_30.message_count.display = function(value)
   return "Message Count: "..value
@@ -731,7 +767,7 @@ end
 cboe_c1options_flex_spin_v1_1_30.message_count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_spin_v1_1_30.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_flex_spin_v1_1_30.message_count.parse(range)
   local display = cboe_c1options_flex_spin_v1_1_30.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_spin_v1_1_30.fields.message_count, range, value, display)
@@ -745,6 +781,9 @@ cboe_c1options_flex_spin_v1_1_30.message_leg_count = {}
 -- Size: Message Leg Count
 cboe_c1options_flex_spin_v1_1_30.message_leg_count.size = 1
 
+-- Parse: Message Leg Count
+cboe_c1options_flex_spin_v1_1_30.message_leg_count.parse = TvbRange.uint
+
 -- Display: Message Leg Count
 cboe_c1options_flex_spin_v1_1_30.message_leg_count.display = function(value)
   return "Message Leg Count: "..value
@@ -754,7 +793,7 @@ end
 cboe_c1options_flex_spin_v1_1_30.message_leg_count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_spin_v1_1_30.message_leg_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_flex_spin_v1_1_30.message_leg_count.parse(range)
   local display = cboe_c1options_flex_spin_v1_1_30.message_leg_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_spin_v1_1_30.fields.message_leg_count, range, value, display)
@@ -768,6 +807,9 @@ cboe_c1options_flex_spin_v1_1_30.message_length = {}
 -- Size: Message Length
 cboe_c1options_flex_spin_v1_1_30.message_length.size = 1
 
+-- Parse: Message Length
+cboe_c1options_flex_spin_v1_1_30.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 cboe_c1options_flex_spin_v1_1_30.message_length.display = function(value)
   return "Message Length: "..value
@@ -777,7 +819,7 @@ end
 cboe_c1options_flex_spin_v1_1_30.message_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_spin_v1_1_30.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_flex_spin_v1_1_30.message_length.parse(range)
   local display = cboe_c1options_flex_spin_v1_1_30.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_spin_v1_1_30.fields.message_length, range, value, display)
@@ -791,6 +833,9 @@ cboe_c1options_flex_spin_v1_1_30.message_number = {}
 -- Size: Message Number
 cboe_c1options_flex_spin_v1_1_30.message_number.size = 1
 
+-- Parse: Message Number
+cboe_c1options_flex_spin_v1_1_30.message_number.parse = TvbRange.uint
+
 -- Display: Message Number
 cboe_c1options_flex_spin_v1_1_30.message_number.display = function(value)
   return "Message Number: "..value
@@ -800,7 +845,7 @@ end
 cboe_c1options_flex_spin_v1_1_30.message_number.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_spin_v1_1_30.message_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_flex_spin_v1_1_30.message_number.parse(range)
   local display = cboe_c1options_flex_spin_v1_1_30.message_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_spin_v1_1_30.fields.message_number, range, value, display)
@@ -813,6 +858,9 @@ cboe_c1options_flex_spin_v1_1_30.message_type = {}
 
 -- Size: Message Type
 cboe_c1options_flex_spin_v1_1_30.message_type.size = 1
+
+-- Parse: Message Type
+cboe_c1options_flex_spin_v1_1_30.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 cboe_c1options_flex_spin_v1_1_30.message_type.display = function(value)
@@ -866,7 +914,7 @@ end
 cboe_c1options_flex_spin_v1_1_30.message_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_spin_v1_1_30.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_flex_spin_v1_1_30.message_type.parse(range)
   local display = cboe_c1options_flex_spin_v1_1_30.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_spin_v1_1_30.fields.message_type, range, value, display)
@@ -926,6 +974,9 @@ cboe_c1options_flex_spin_v1_1_30.order_count = {}
 -- Size: Order Count
 cboe_c1options_flex_spin_v1_1_30.order_count.size = 4
 
+-- Parse: Order Count
+cboe_c1options_flex_spin_v1_1_30.order_count.parse = TvbRange.le_uint
+
 -- Display: Order Count
 cboe_c1options_flex_spin_v1_1_30.order_count.display = function(value)
   return "Order Count: "..value
@@ -935,7 +986,7 @@ end
 cboe_c1options_flex_spin_v1_1_30.order_count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_spin_v1_1_30.order_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_flex_spin_v1_1_30.order_count.parse(range)
   local display = cboe_c1options_flex_spin_v1_1_30.order_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_spin_v1_1_30.fields.order_count, range, value, display)
@@ -1018,6 +1069,9 @@ cboe_c1options_flex_spin_v1_1_30.percentage = {}
 -- Size: Percentage
 cboe_c1options_flex_spin_v1_1_30.percentage.size = 4
 
+-- Parse: Percentage
+cboe_c1options_flex_spin_v1_1_30.percentage.parse = TvbRange.le_uint
+
 -- Display: Percentage
 cboe_c1options_flex_spin_v1_1_30.percentage.display = function(value)
   return "Percentage: "..value
@@ -1027,7 +1081,7 @@ end
 cboe_c1options_flex_spin_v1_1_30.percentage.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_spin_v1_1_30.percentage.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_flex_spin_v1_1_30.percentage.parse(range)
   local display = cboe_c1options_flex_spin_v1_1_30.percentage.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_spin_v1_1_30.fields.percentage, range, value, display)
@@ -1041,6 +1095,9 @@ cboe_c1options_flex_spin_v1_1_30.reserved_1 = {}
 -- Size: Reserved 1
 cboe_c1options_flex_spin_v1_1_30.reserved_1.size = 1
 
+-- Parse: Reserved 1
+cboe_c1options_flex_spin_v1_1_30.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 cboe_c1options_flex_spin_v1_1_30.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -1050,7 +1107,7 @@ end
 cboe_c1options_flex_spin_v1_1_30.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_spin_v1_1_30.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = cboe_c1options_flex_spin_v1_1_30.reserved_1.parse(range):tohex(false, " ")
   local display = cboe_c1options_flex_spin_v1_1_30.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_spin_v1_1_30.fields.reserved_1, range, range:raw(), display)
@@ -1064,6 +1121,9 @@ cboe_c1options_flex_spin_v1_1_30.reserved_2 = {}
 -- Size: Reserved 2
 cboe_c1options_flex_spin_v1_1_30.reserved_2.size = 2
 
+-- Parse: Reserved 2
+cboe_c1options_flex_spin_v1_1_30.reserved_2.parse = TvbRange.bytes
+
 -- Display: Reserved 2
 cboe_c1options_flex_spin_v1_1_30.reserved_2.display = function(value)
   return "Reserved 2: "..value
@@ -1073,7 +1133,7 @@ end
 cboe_c1options_flex_spin_v1_1_30.reserved_2.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_spin_v1_1_30.reserved_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = cboe_c1options_flex_spin_v1_1_30.reserved_2.parse(range):tohex(false, " ")
   local display = cboe_c1options_flex_spin_v1_1_30.reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_spin_v1_1_30.fields.reserved_2, range, range:raw(), display)
@@ -1087,6 +1147,9 @@ cboe_c1options_flex_spin_v1_1_30.return_cap_percentage = {}
 -- Size: Return Cap Percentage
 cboe_c1options_flex_spin_v1_1_30.return_cap_percentage.size = 4
 
+-- Parse: Return Cap Percentage
+cboe_c1options_flex_spin_v1_1_30.return_cap_percentage.parse = TvbRange.le_uint
+
 -- Display: Return Cap Percentage
 cboe_c1options_flex_spin_v1_1_30.return_cap_percentage.display = function(value)
   return "Return Cap Percentage: "..value
@@ -1096,7 +1159,7 @@ end
 cboe_c1options_flex_spin_v1_1_30.return_cap_percentage.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_spin_v1_1_30.return_cap_percentage.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_flex_spin_v1_1_30.return_cap_percentage.parse(range)
   local display = cboe_c1options_flex_spin_v1_1_30.return_cap_percentage.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_spin_v1_1_30.fields.return_cap_percentage, range, value, display)
@@ -1110,6 +1173,9 @@ cboe_c1options_flex_spin_v1_1_30.second_reserved_1 = {}
 -- Size: Second Reserved 1
 cboe_c1options_flex_spin_v1_1_30.second_reserved_1.size = 1
 
+-- Parse: Second Reserved 1
+cboe_c1options_flex_spin_v1_1_30.second_reserved_1.parse = TvbRange.bytes
+
 -- Display: Second Reserved 1
 cboe_c1options_flex_spin_v1_1_30.second_reserved_1.display = function(value)
   return "Second Reserved 1: "..value
@@ -1119,7 +1185,7 @@ end
 cboe_c1options_flex_spin_v1_1_30.second_reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_spin_v1_1_30.second_reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = cboe_c1options_flex_spin_v1_1_30.second_reserved_1.parse(range):tohex(false, " ")
   local display = cboe_c1options_flex_spin_v1_1_30.second_reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_spin_v1_1_30.fields.second_reserved_1, range, range:raw(), display)
@@ -1133,6 +1199,9 @@ cboe_c1options_flex_spin_v1_1_30.sequence = {}
 -- Size: Sequence
 cboe_c1options_flex_spin_v1_1_30.sequence.size = 4
 
+-- Parse: Sequence
+cboe_c1options_flex_spin_v1_1_30.sequence.parse = TvbRange.le_uint
+
 -- Display: Sequence
 cboe_c1options_flex_spin_v1_1_30.sequence.display = function(value)
   return "Sequence: "..value
@@ -1142,7 +1211,7 @@ end
 cboe_c1options_flex_spin_v1_1_30.sequence.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_spin_v1_1_30.sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_flex_spin_v1_1_30.sequence.parse(range)
   local display = cboe_c1options_flex_spin_v1_1_30.sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_spin_v1_1_30.fields.sequence, range, value, display)
@@ -1179,6 +1248,9 @@ cboe_c1options_flex_spin_v1_1_30.settlement_type = {}
 -- Size: Settlement Type
 cboe_c1options_flex_spin_v1_1_30.settlement_type.size = 1
 
+-- Parse: Settlement Type
+cboe_c1options_flex_spin_v1_1_30.settlement_type.parse = TvbRange.string
+
 -- Display: Settlement Type
 cboe_c1options_flex_spin_v1_1_30.settlement_type.labels = {
   ["A"] = "Settlement Type: Am (A)",
@@ -1195,7 +1267,7 @@ end
 cboe_c1options_flex_spin_v1_1_30.settlement_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_spin_v1_1_30.settlement_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_c1options_flex_spin_v1_1_30.settlement_type.parse(range)
   local display = cboe_c1options_flex_spin_v1_1_30.settlement_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_spin_v1_1_30.fields.settlement_type, range, value, display)
@@ -1208,6 +1280,9 @@ cboe_c1options_flex_spin_v1_1_30.spin_response_status = {}
 
 -- Size: Spin Response Status
 cboe_c1options_flex_spin_v1_1_30.spin_response_status.size = 1
+
+-- Parse: Spin Response Status
+cboe_c1options_flex_spin_v1_1_30.spin_response_status.parse = TvbRange.string
 
 -- Display: Spin Response Status
 cboe_c1options_flex_spin_v1_1_30.spin_response_status.labels = {
@@ -1224,7 +1299,7 @@ end
 cboe_c1options_flex_spin_v1_1_30.spin_response_status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_spin_v1_1_30.spin_response_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_c1options_flex_spin_v1_1_30.spin_response_status.parse(range)
   local display = cboe_c1options_flex_spin_v1_1_30.spin_response_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_spin_v1_1_30.fields.spin_response_status, range, value, display)
@@ -1261,6 +1336,9 @@ cboe_c1options_flex_spin_v1_1_30.symbol_condition = {}
 -- Size: Symbol Condition
 cboe_c1options_flex_spin_v1_1_30.symbol_condition.size = 1
 
+-- Parse: Symbol Condition
+cboe_c1options_flex_spin_v1_1_30.symbol_condition.parse = TvbRange.string
+
 -- Display: Symbol Condition
 cboe_c1options_flex_spin_v1_1_30.symbol_condition.labels = {
   ["N"] = "Symbol Condition: Normal (N)",
@@ -1275,7 +1353,7 @@ end
 cboe_c1options_flex_spin_v1_1_30.symbol_condition.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_spin_v1_1_30.symbol_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_c1options_flex_spin_v1_1_30.symbol_condition.parse(range)
   local display = cboe_c1options_flex_spin_v1_1_30.symbol_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_spin_v1_1_30.fields.symbol_condition, range, value, display)
@@ -1288,6 +1366,9 @@ cboe_c1options_flex_spin_v1_1_30.time = {}
 
 -- Size: Time
 cboe_c1options_flex_spin_v1_1_30.time.size = 4
+
+-- Parse: Time
+cboe_c1options_flex_spin_v1_1_30.time.parse = TvbRange.le_uint
 
 -- Store: Time
 cboe_c1options_flex_spin_v1_1_30.time.current = nil
@@ -1308,7 +1389,7 @@ end
 cboe_c1options_flex_spin_v1_1_30.time.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_spin_v1_1_30.time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_flex_spin_v1_1_30.time.parse(range)
   local display = cboe_c1options_flex_spin_v1_1_30.time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_spin_v1_1_30.fields.time, range, value, display)
@@ -1322,6 +1403,9 @@ cboe_c1options_flex_spin_v1_1_30.time_offset = {}
 -- Size: Time Offset
 cboe_c1options_flex_spin_v1_1_30.time_offset.size = 4
 
+-- Parse: Time Offset
+cboe_c1options_flex_spin_v1_1_30.time_offset.parse = TvbRange.le_uint
+
 -- Display: Time Offset
 cboe_c1options_flex_spin_v1_1_30.time_offset.display = function(value)
   return "Time Offset: "..value
@@ -1331,7 +1415,7 @@ end
 cboe_c1options_flex_spin_v1_1_30.time_offset.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_spin_v1_1_30.time_offset.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_c1options_flex_spin_v1_1_30.time_offset.parse(range)
   local display = cboe_c1options_flex_spin_v1_1_30.time_offset.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_spin_v1_1_30.fields.time_offset, range, value, display)
@@ -1344,6 +1428,9 @@ cboe_c1options_flex_spin_v1_1_30.trading_status = {}
 
 -- Size: Trading Status
 cboe_c1options_flex_spin_v1_1_30.trading_status.size = 1
+
+-- Parse: Trading Status
+cboe_c1options_flex_spin_v1_1_30.trading_status.parse = TvbRange.string
 
 -- Display: Trading Status
 cboe_c1options_flex_spin_v1_1_30.trading_status.labels = {
@@ -1361,7 +1448,7 @@ end
 cboe_c1options_flex_spin_v1_1_30.trading_status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_spin_v1_1_30.trading_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_c1options_flex_spin_v1_1_30.trading_status.parse(range)
   local display = cboe_c1options_flex_spin_v1_1_30.trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_spin_v1_1_30.fields.trading_status, range, value, display)
@@ -1408,6 +1495,9 @@ cboe_c1options_flex_spin_v1_1_30.unit = {}
 -- Size: Unit
 cboe_c1options_flex_spin_v1_1_30.unit.size = 1
 
+-- Parse: Unit
+cboe_c1options_flex_spin_v1_1_30.unit.parse = TvbRange.uint
+
 -- Display: Unit
 cboe_c1options_flex_spin_v1_1_30.unit.display = function(value)
   return "Unit: "..value
@@ -1417,7 +1507,7 @@ end
 cboe_c1options_flex_spin_v1_1_30.unit.dissect = function(buffer, offset, packet, parent)
   local length = cboe_c1options_flex_spin_v1_1_30.unit.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_c1options_flex_spin_v1_1_30.unit.parse(range)
   local display = cboe_c1options_flex_spin_v1_1_30.unit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_c1options_flex_spin_v1_1_30.fields.unit, range, value, display)
@@ -1768,6 +1858,9 @@ cboe_c1options_flex_spin_v1_1_30.bit_fields = {}
 -- Size: Bit Fields
 cboe_c1options_flex_spin_v1_1_30.bit_fields.size = 1
 
+-- Parse: Bit Fields
+cboe_c1options_flex_spin_v1_1_30.bit_fields.parse = TvbRange.le_uint
+
 -- Display: Bit Fields
 cboe_c1options_flex_spin_v1_1_30.bit_fields.display = function(range, value, packet, parent)
   local flags = {}
@@ -1794,7 +1887,7 @@ end
 cboe_c1options_flex_spin_v1_1_30.bit_fields.dissect = function(buffer, offset, packet, parent)
   local size = cboe_c1options_flex_spin_v1_1_30.bit_fields.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_c1options_flex_spin_v1_1_30.bit_fields.parse(range)
   local display = cboe_c1options_flex_spin_v1_1_30.bit_fields.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_c1options_flex_spin_v1_1_30.fields.bit_fields, range, display)
 

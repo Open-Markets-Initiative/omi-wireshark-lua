@@ -104,9 +104,9 @@ omi_finra_trace_spds144a_dfi_v2_1.fields.message_index = ProtoField.new("Message
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_finra_trace_spds144a_dfi_v2_1.experts.not_a_number = ProtoExpert.new("omi.finra.trace.spds144a.dfi.v2.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_finra_trace_spds144a_dfi_v2_1.experts.undecoded = ProtoExpert.new("omi.finra.trace.spds144a.dfi.v2.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_finra_trace_spds144a_dfi_v2_1.experts.trailing_bytes = ProtoExpert.new("omi.finra.trace.spds144a.dfi.v2.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_finra_trace_spds144a_dfi_v2_1.experts.not_a_number = ProtoExpert.new("finra.trace.spds144a.dfi.v2.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_finra_trace_spds144a_dfi_v2_1.experts.undecoded = ProtoExpert.new("finra.trace.spds144a.dfi.v2.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_finra_trace_spds144a_dfi_v2_1.experts.trailing_bytes = ProtoExpert.new("finra.trace.spds144a.dfi.v2.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -226,6 +226,9 @@ finra_trace_spds144a_dfi_v2_1.action = {}
 -- Size: Action
 finra_trace_spds144a_dfi_v2_1.action.size = 1
 
+-- Parse: Action
+finra_trace_spds144a_dfi_v2_1.action.parse = TvbRange.string
+
 -- Display: Action
 finra_trace_spds144a_dfi_v2_1.action.labels = {
   ["H"] = "Action: Trading Halt (H)",
@@ -240,7 +243,7 @@ end
 finra_trace_spds144a_dfi_v2_1.action.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_spds144a_dfi_v2_1.action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = finra_trace_spds144a_dfi_v2_1.action.parse(range)
   local display = finra_trace_spds144a_dfi_v2_1.action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.action, range, value, display)
@@ -253,6 +256,9 @@ finra_trace_spds144a_dfi_v2_1.administrative_message_type = {}
 
 -- Size: Administrative Message Type
 finra_trace_spds144a_dfi_v2_1.administrative_message_type.size = 1
+
+-- Parse: Administrative Message Type
+finra_trace_spds144a_dfi_v2_1.administrative_message_type.parse = TvbRange.string
 
 -- Display: Administrative Message Type
 finra_trace_spds144a_dfi_v2_1.administrative_message_type.labels = {
@@ -269,7 +275,7 @@ end
 finra_trace_spds144a_dfi_v2_1.administrative_message_type.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_spds144a_dfi_v2_1.administrative_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = finra_trace_spds144a_dfi_v2_1.administrative_message_type.parse(range)
   local display = finra_trace_spds144a_dfi_v2_1.administrative_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.administrative_message_type, range, value, display)
@@ -282,6 +288,9 @@ finra_trace_spds144a_dfi_v2_1.as_of_indicator = {}
 
 -- Size: As Of Indicator
 finra_trace_spds144a_dfi_v2_1.as_of_indicator.size = 1
+
+-- Parse: As Of Indicator
+finra_trace_spds144a_dfi_v2_1.as_of_indicator.parse = TvbRange.string
 
 -- Display: As Of Indicator
 finra_trace_spds144a_dfi_v2_1.as_of_indicator.display = function(value)
@@ -302,7 +311,7 @@ end
 finra_trace_spds144a_dfi_v2_1.as_of_indicator.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_spds144a_dfi_v2_1.as_of_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = finra_trace_spds144a_dfi_v2_1.as_of_indicator.parse(range)
   local display = finra_trace_spds144a_dfi_v2_1.as_of_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.as_of_indicator, range, value, display)
@@ -315,6 +324,9 @@ finra_trace_spds144a_dfi_v2_1.ats_indicator = {}
 
 -- Size: Ats Indicator
 finra_trace_spds144a_dfi_v2_1.ats_indicator.size = 1
+
+-- Parse: Ats Indicator
+finra_trace_spds144a_dfi_v2_1.ats_indicator.parse = TvbRange.string
 
 -- Display: Ats Indicator
 finra_trace_spds144a_dfi_v2_1.ats_indicator.display = function(value)
@@ -332,7 +344,7 @@ end
 finra_trace_spds144a_dfi_v2_1.ats_indicator.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_spds144a_dfi_v2_1.ats_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = finra_trace_spds144a_dfi_v2_1.ats_indicator.parse(range)
   local display = finra_trace_spds144a_dfi_v2_1.ats_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.ats_indicator, range, value, display)
@@ -461,6 +473,9 @@ finra_trace_spds144a_dfi_v2_1.control_message_type = {}
 -- Size: Control Message Type
 finra_trace_spds144a_dfi_v2_1.control_message_type.size = 1
 
+-- Parse: Control Message Type
+finra_trace_spds144a_dfi_v2_1.control_message_type.parse = TvbRange.string
+
 -- Display: Control Message Type
 finra_trace_spds144a_dfi_v2_1.control_message_type.labels = {
   ["I"] = "Control Message Type: Start Of Day Message (I)",
@@ -479,7 +494,7 @@ end
 finra_trace_spds144a_dfi_v2_1.control_message_type.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_spds144a_dfi_v2_1.control_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = finra_trace_spds144a_dfi_v2_1.control_message_type.parse(range)
   local display = finra_trace_spds144a_dfi_v2_1.control_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.control_message_type, range, value, display)
@@ -493,6 +508,9 @@ finra_trace_spds144a_dfi_v2_1.count = {}
 -- Size: Count
 finra_trace_spds144a_dfi_v2_1.count.size = 2
 
+-- Parse: Count
+finra_trace_spds144a_dfi_v2_1.count.parse = TvbRange.uint
+
 -- Display: Count
 finra_trace_spds144a_dfi_v2_1.count.display = function(value)
   return "Count: "..value
@@ -502,7 +520,7 @@ end
 finra_trace_spds144a_dfi_v2_1.count.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_spds144a_dfi_v2_1.count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = finra_trace_spds144a_dfi_v2_1.count.parse(range)
   local display = finra_trace_spds144a_dfi_v2_1.count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.count, range, value, display)
@@ -963,6 +981,9 @@ finra_trace_spds144a_dfi_v2_1.length = {}
 -- Size: Length
 finra_trace_spds144a_dfi_v2_1.length.size = 2
 
+-- Parse: Length
+finra_trace_spds144a_dfi_v2_1.length.parse = TvbRange.uint
+
 -- Display: Length
 finra_trace_spds144a_dfi_v2_1.length.display = function(value)
   return "Length: "..value
@@ -972,7 +993,7 @@ end
 finra_trace_spds144a_dfi_v2_1.length.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_spds144a_dfi_v2_1.length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = finra_trace_spds144a_dfi_v2_1.length.parse(range)
   local display = finra_trace_spds144a_dfi_v2_1.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.length, range, value, display)
@@ -1031,6 +1052,9 @@ finra_trace_spds144a_dfi_v2_1.market_center_originator_id = {}
 -- Size: Market Center Originator Id
 finra_trace_spds144a_dfi_v2_1.market_center_originator_id.size = 1
 
+-- Parse: Market Center Originator Id
+finra_trace_spds144a_dfi_v2_1.market_center_originator_id.parse = TvbRange.string
+
 -- Display: Market Center Originator Id
 finra_trace_spds144a_dfi_v2_1.market_center_originator_id.labels = {
   ["O"] = "Market Center Originator Id: Over The Counter (O)",
@@ -1044,7 +1068,7 @@ end
 finra_trace_spds144a_dfi_v2_1.market_center_originator_id.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_spds144a_dfi_v2_1.market_center_originator_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = finra_trace_spds144a_dfi_v2_1.market_center_originator_id.parse(range)
   local display = finra_trace_spds144a_dfi_v2_1.market_center_originator_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.market_center_originator_id, range, value, display)
@@ -1057,6 +1081,9 @@ finra_trace_spds144a_dfi_v2_1.message_category = {}
 
 -- Size: Message Category
 finra_trace_spds144a_dfi_v2_1.message_category.size = 1
+
+-- Parse: Message Category
+finra_trace_spds144a_dfi_v2_1.message_category.parse = TvbRange.string
 
 -- Display: Message Category
 finra_trace_spds144a_dfi_v2_1.message_category.labels = {
@@ -1073,7 +1100,7 @@ end
 finra_trace_spds144a_dfi_v2_1.message_category.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_spds144a_dfi_v2_1.message_category.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = finra_trace_spds144a_dfi_v2_1.message_category.parse(range)
   local display = finra_trace_spds144a_dfi_v2_1.message_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.message_category, range, value, display)
@@ -1269,6 +1296,9 @@ finra_trace_spds144a_dfi_v2_1.quantity_indicator = {}
 -- Size: Quantity Indicator
 finra_trace_spds144a_dfi_v2_1.quantity_indicator.size = 1
 
+-- Parse: Quantity Indicator
+finra_trace_spds144a_dfi_v2_1.quantity_indicator.parse = TvbRange.string
+
 -- Display: Quantity Indicator
 finra_trace_spds144a_dfi_v2_1.quantity_indicator.labels = {
   ["A"] = "Quantity Indicator: Actual (A)",
@@ -1283,7 +1313,7 @@ end
 finra_trace_spds144a_dfi_v2_1.quantity_indicator.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_spds144a_dfi_v2_1.quantity_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = finra_trace_spds144a_dfi_v2_1.quantity_indicator.parse(range)
   local display = finra_trace_spds144a_dfi_v2_1.quantity_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.quantity_indicator, range, value, display)
@@ -1296,6 +1326,9 @@ finra_trace_spds144a_dfi_v2_1.remuneration = {}
 
 -- Size: Remuneration
 finra_trace_spds144a_dfi_v2_1.remuneration.size = 1
+
+-- Parse: Remuneration
+finra_trace_spds144a_dfi_v2_1.remuneration.parse = TvbRange.string
 
 -- Display: Remuneration
 finra_trace_spds144a_dfi_v2_1.remuneration.display = function(value)
@@ -1319,7 +1352,7 @@ end
 finra_trace_spds144a_dfi_v2_1.remuneration.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_spds144a_dfi_v2_1.remuneration.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = finra_trace_spds144a_dfi_v2_1.remuneration.parse(range)
   local display = finra_trace_spds144a_dfi_v2_1.remuneration.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.remuneration, range, value, display)
@@ -1332,6 +1365,9 @@ finra_trace_spds144a_dfi_v2_1.report_function = {}
 
 -- Size: Report Function
 finra_trace_spds144a_dfi_v2_1.report_function.size = 1
+
+-- Parse: Report Function
+finra_trace_spds144a_dfi_v2_1.report_function.parse = TvbRange.string
 
 -- Display: Report Function
 finra_trace_spds144a_dfi_v2_1.report_function.labels = {
@@ -1348,7 +1384,7 @@ end
 finra_trace_spds144a_dfi_v2_1.report_function.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_spds144a_dfi_v2_1.report_function.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = finra_trace_spds144a_dfi_v2_1.report_function.parse(range)
   local display = finra_trace_spds144a_dfi_v2_1.report_function.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.report_function, range, value, display)
@@ -1403,6 +1439,9 @@ finra_trace_spds144a_dfi_v2_1.sale_condition_3 = {}
 -- Size: Sale Condition 3
 finra_trace_spds144a_dfi_v2_1.sale_condition_3.size = 1
 
+-- Parse: Sale Condition 3
+finra_trace_spds144a_dfi_v2_1.sale_condition_3.parse = TvbRange.string
+
 -- Display: Sale Condition 3
 finra_trace_spds144a_dfi_v2_1.sale_condition_3.display = function(value)
   if value == "T" then
@@ -1425,7 +1464,7 @@ end
 finra_trace_spds144a_dfi_v2_1.sale_condition_3.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_spds144a_dfi_v2_1.sale_condition_3.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = finra_trace_spds144a_dfi_v2_1.sale_condition_3.parse(range)
   local display = finra_trace_spds144a_dfi_v2_1.sale_condition_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.sale_condition_3, range, value, display)
@@ -1438,6 +1477,9 @@ finra_trace_spds144a_dfi_v2_1.sale_condition_4 = {}
 
 -- Size: Sale Condition 4
 finra_trace_spds144a_dfi_v2_1.sale_condition_4.size = 1
+
+-- Parse: Sale Condition 4
+finra_trace_spds144a_dfi_v2_1.sale_condition_4.parse = TvbRange.string
 
 -- Display: Sale Condition 4
 finra_trace_spds144a_dfi_v2_1.sale_condition_4.display = function(value)
@@ -1467,7 +1509,7 @@ end
 finra_trace_spds144a_dfi_v2_1.sale_condition_4.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_spds144a_dfi_v2_1.sale_condition_4.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = finra_trace_spds144a_dfi_v2_1.sale_condition_4.parse(range)
   local display = finra_trace_spds144a_dfi_v2_1.sale_condition_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.sale_condition_4, range, value, display)
@@ -1519,6 +1561,9 @@ finra_trace_spds144a_dfi_v2_1.sequence = {}
 -- Size: Sequence
 finra_trace_spds144a_dfi_v2_1.sequence.size = 8
 
+-- Parse: Sequence
+finra_trace_spds144a_dfi_v2_1.sequence.parse = TvbRange.uint64
+
 -- Display: Sequence
 finra_trace_spds144a_dfi_v2_1.sequence.display = function(value)
   return "Sequence: "..value
@@ -1528,7 +1573,7 @@ end
 finra_trace_spds144a_dfi_v2_1.sequence.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_spds144a_dfi_v2_1.sequence.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = finra_trace_spds144a_dfi_v2_1.sequence.parse(range)
   local display = finra_trace_spds144a_dfi_v2_1.sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.sequence, range, value, display)
@@ -1542,6 +1587,9 @@ finra_trace_spds144a_dfi_v2_1.session = {}
 -- Size: Session
 finra_trace_spds144a_dfi_v2_1.session.size = 10
 
+-- Parse: Session
+finra_trace_spds144a_dfi_v2_1.session.parse = TvbRange.string
+
 -- Display: Session
 finra_trace_spds144a_dfi_v2_1.session.display = function(value)
   return "Session: "..value
@@ -1551,7 +1599,7 @@ end
 finra_trace_spds144a_dfi_v2_1.session.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_spds144a_dfi_v2_1.session.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = finra_trace_spds144a_dfi_v2_1.session.parse(range)
   local display = finra_trace_spds144a_dfi_v2_1.session.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.session, range, value, display)
@@ -1606,6 +1654,9 @@ finra_trace_spds144a_dfi_v2_1.special_price_indicator = {}
 -- Size: Special Price Indicator
 finra_trace_spds144a_dfi_v2_1.special_price_indicator.size = 1
 
+-- Parse: Special Price Indicator
+finra_trace_spds144a_dfi_v2_1.special_price_indicator.parse = TvbRange.string
+
 -- Display: Special Price Indicator
 finra_trace_spds144a_dfi_v2_1.special_price_indicator.display = function(value)
   if value == "Y" then
@@ -1622,7 +1673,7 @@ end
 finra_trace_spds144a_dfi_v2_1.special_price_indicator.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_spds144a_dfi_v2_1.special_price_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = finra_trace_spds144a_dfi_v2_1.special_price_indicator.parse(range)
   local display = finra_trace_spds144a_dfi_v2_1.special_price_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.special_price_indicator, range, value, display)
@@ -1744,6 +1795,9 @@ finra_trace_spds144a_dfi_v2_1.trade_message_type = {}
 -- Size: Trade Message Type
 finra_trace_spds144a_dfi_v2_1.trade_message_type.size = 1
 
+-- Parse: Trade Message Type
+finra_trace_spds144a_dfi_v2_1.trade_message_type.parse = TvbRange.string
+
 -- Display: Trade Message Type
 finra_trace_spds144a_dfi_v2_1.trade_message_type.labels = {
   ["M"] = "Trade Message Type: Trade Report Message (M)",
@@ -1759,7 +1813,7 @@ end
 finra_trace_spds144a_dfi_v2_1.trade_message_type.dissect = function(buffer, offset, packet, parent)
   local length = finra_trace_spds144a_dfi_v2_1.trade_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = finra_trace_spds144a_dfi_v2_1.trade_message_type.parse(range)
   local display = finra_trace_spds144a_dfi_v2_1.trade_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_trace_spds144a_dfi_v2_1.fields.trade_message_type, range, value, display)

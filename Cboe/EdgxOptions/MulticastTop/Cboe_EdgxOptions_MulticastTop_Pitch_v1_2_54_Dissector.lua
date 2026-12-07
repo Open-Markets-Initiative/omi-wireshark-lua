@@ -224,6 +224,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_customer_quantity_long = {}
 -- Size: Ask Customer Quantity Long
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_customer_quantity_long.size = 4
 
+-- Parse: Ask Customer Quantity Long
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_customer_quantity_long.parse = TvbRange.le_uint
+
 -- Display: Ask Customer Quantity Long
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_customer_quantity_long.display = function(value)
   return "Ask Customer Quantity Long: "..value
@@ -233,7 +236,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_customer_quantity_long.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_customer_quantity_long.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_customer_quantity_long.parse(range)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_customer_quantity_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.ask_customer_quantity_long, range, value, display)
@@ -247,6 +250,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_customer_quantity_short = {}
 -- Size: Ask Customer Quantity Short
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_customer_quantity_short.size = 2
 
+-- Parse: Ask Customer Quantity Short
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_customer_quantity_short.parse = TvbRange.le_uint
+
 -- Display: Ask Customer Quantity Short
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_customer_quantity_short.display = function(value)
   return "Ask Customer Quantity Short: "..value
@@ -256,7 +262,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_customer_quantity_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_customer_quantity_short.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_customer_quantity_short.parse(range)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_customer_quantity_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.ask_customer_quantity_short, range, value, display)
@@ -269,6 +275,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_price_long = {}
 
 -- Size: Ask Price Long
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_price_long.size = 8
+
+-- Parse: Ask Price Long
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_price_long.parse = TvbRange.le_uint64
 
 -- Display: Ask Price Long
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_price_long.display = function(value)
@@ -284,7 +293,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_price_long.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_price_long.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_price_long.parse(range)
   local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_price_long.translate(raw)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_price_long.display(value, buffer, offset, packet, parent)
 
@@ -298,6 +307,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_price_short = {}
 
 -- Size: Ask Price Short
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_price_short.size = 2
+
+-- Parse: Ask Price Short
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_price_short.parse = TvbRange.le_uint
 
 -- Display: Ask Price Short
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_price_short.display = function(value)
@@ -313,7 +325,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_price_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_price_short.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_price_short.parse(range)
   local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_price_short.translate(raw)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_price_short.display(value, buffer, offset, packet, parent)
 
@@ -328,6 +340,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_quantity_long = {}
 -- Size: Ask Quantity Long
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_quantity_long.size = 4
 
+-- Parse: Ask Quantity Long
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_quantity_long.parse = TvbRange.le_uint
+
 -- Display: Ask Quantity Long
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_quantity_long.display = function(value)
   return "Ask Quantity Long: "..value
@@ -337,7 +352,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_quantity_long.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_quantity_long.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_quantity_long.parse(range)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_quantity_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.ask_quantity_long, range, value, display)
@@ -351,6 +366,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_quantity_short = {}
 -- Size: Ask Quantity Short
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_quantity_short.size = 2
 
+-- Parse: Ask Quantity Short
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_quantity_short.parse = TvbRange.le_uint
+
 -- Display: Ask Quantity Short
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_quantity_short.display = function(value)
   return "Ask Quantity Short: "..value
@@ -360,7 +378,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_quantity_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_quantity_short.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_quantity_short.parse(range)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.ask_quantity_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.ask_quantity_short, range, value, display)
@@ -373,6 +391,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.auction_only_price = {}
 
 -- Size: Auction Only Price
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.auction_only_price.size = 8
+
+-- Parse: Auction Only Price
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.auction_only_price.parse = TvbRange.le_uint64
 
 -- Display: Auction Only Price
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.auction_only_price.display = function(value)
@@ -388,7 +409,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.auction_only_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.auction_only_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_edgxoptions_multicasttop_pitch_v1_2_54.auction_only_price.parse(range)
   local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.auction_only_price.translate(raw)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.auction_only_price.display(value, buffer, offset, packet, parent)
 
@@ -402,6 +423,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.auction_type = {}
 
 -- Size: Auction Type
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.auction_type.size = 1
+
+-- Parse: Auction Type
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.auction_type.parse = TvbRange.string
 
 -- Display: Auction Type
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.auction_type.labels = {
@@ -419,7 +443,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.auction_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.auction_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.auction_type.parse(range)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.auction_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.auction_type, range, value, display)
@@ -433,6 +457,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_customer_quantity_long = {}
 -- Size: Bid Customer Quantity Long
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_customer_quantity_long.size = 4
 
+-- Parse: Bid Customer Quantity Long
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_customer_quantity_long.parse = TvbRange.le_uint
+
 -- Display: Bid Customer Quantity Long
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_customer_quantity_long.display = function(value)
   return "Bid Customer Quantity Long: "..value
@@ -442,7 +469,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_customer_quantity_long.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_customer_quantity_long.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_customer_quantity_long.parse(range)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_customer_quantity_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.bid_customer_quantity_long, range, value, display)
@@ -456,6 +483,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_customer_quantity_short = {}
 -- Size: Bid Customer Quantity Short
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_customer_quantity_short.size = 2
 
+-- Parse: Bid Customer Quantity Short
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_customer_quantity_short.parse = TvbRange.le_uint
+
 -- Display: Bid Customer Quantity Short
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_customer_quantity_short.display = function(value)
   return "Bid Customer Quantity Short: "..value
@@ -465,7 +495,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_customer_quantity_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_customer_quantity_short.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_customer_quantity_short.parse(range)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_customer_quantity_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.bid_customer_quantity_short, range, value, display)
@@ -478,6 +508,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_price_long = {}
 
 -- Size: Bid Price Long
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_price_long.size = 8
+
+-- Parse: Bid Price Long
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_price_long.parse = TvbRange.le_uint64
 
 -- Display: Bid Price Long
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_price_long.display = function(value)
@@ -493,7 +526,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_price_long.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_price_long.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_price_long.parse(range)
   local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_price_long.translate(raw)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_price_long.display(value, buffer, offset, packet, parent)
 
@@ -507,6 +540,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_price_short = {}
 
 -- Size: Bid Price Short
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_price_short.size = 2
+
+-- Parse: Bid Price Short
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_price_short.parse = TvbRange.le_uint
 
 -- Display: Bid Price Short
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_price_short.display = function(value)
@@ -522,7 +558,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_price_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_price_short.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_price_short.parse(range)
   local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_price_short.translate(raw)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_price_short.display(value, buffer, offset, packet, parent)
 
@@ -537,6 +573,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_quantity_long = {}
 -- Size: Bid Quantity Long
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_quantity_long.size = 4
 
+-- Parse: Bid Quantity Long
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_quantity_long.parse = TvbRange.le_uint
+
 -- Display: Bid Quantity Long
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_quantity_long.display = function(value)
   return "Bid Quantity Long: "..value
@@ -546,7 +585,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_quantity_long.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_quantity_long.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_quantity_long.parse(range)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_quantity_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.bid_quantity_long, range, value, display)
@@ -560,6 +599,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_quantity_short = {}
 -- Size: Bid Quantity Short
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_quantity_short.size = 2
 
+-- Parse: Bid Quantity Short
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_quantity_short.parse = TvbRange.le_uint
+
 -- Display: Bid Quantity Short
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_quantity_short.display = function(value)
   return "Bid Quantity Short: "..value
@@ -569,7 +611,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_quantity_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_quantity_short.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_quantity_short.parse(range)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.bid_quantity_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.bid_quantity_short, range, value, display)
@@ -583,6 +625,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.buy_contracts = {}
 -- Size: Buy Contracts
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.buy_contracts.size = 4
 
+-- Parse: Buy Contracts
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.buy_contracts.parse = TvbRange.le_uint
+
 -- Display: Buy Contracts
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.buy_contracts.display = function(value)
   return "Buy Contracts: "..value
@@ -592,7 +637,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.buy_contracts.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.buy_contracts.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.buy_contracts.parse(range)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.buy_contracts.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.buy_contracts, range, value, display)
@@ -605,6 +650,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.composite_market_bid_price = {}
 
 -- Size: Composite Market Bid Price
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.composite_market_bid_price.size = 8
+
+-- Parse: Composite Market Bid Price
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.composite_market_bid_price.parse = TvbRange.le_uint64
 
 -- Display: Composite Market Bid Price
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.composite_market_bid_price.display = function(value)
@@ -620,7 +668,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.composite_market_bid_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.composite_market_bid_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_edgxoptions_multicasttop_pitch_v1_2_54.composite_market_bid_price.parse(range)
   local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.composite_market_bid_price.translate(raw)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.composite_market_bid_price.display(value, buffer, offset, packet, parent)
 
@@ -634,6 +682,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.composite_market_offer_price = {}
 
 -- Size: Composite Market Offer Price
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.composite_market_offer_price.size = 8
+
+-- Parse: Composite Market Offer Price
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.composite_market_offer_price.parse = TvbRange.le_uint64
 
 -- Display: Composite Market Offer Price
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.composite_market_offer_price.display = function(value)
@@ -649,7 +700,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.composite_market_offer_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.composite_market_offer_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_edgxoptions_multicasttop_pitch_v1_2_54.composite_market_offer_price.parse(range)
   local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.composite_market_offer_price.translate(raw)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.composite_market_offer_price.display(value, buffer, offset, packet, parent)
 
@@ -664,6 +715,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.customer_quantity_long = {}
 -- Size: Customer Quantity Long
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.customer_quantity_long.size = 4
 
+-- Parse: Customer Quantity Long
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.customer_quantity_long.parse = TvbRange.le_uint
+
 -- Display: Customer Quantity Long
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.customer_quantity_long.display = function(value)
   return "Customer Quantity Long: "..value
@@ -673,7 +727,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.customer_quantity_long.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.customer_quantity_long.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.customer_quantity_long.parse(range)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.customer_quantity_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.customer_quantity_long, range, value, display)
@@ -687,6 +741,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.customer_quantity_short = {}
 -- Size: Customer Quantity Short
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.customer_quantity_short.size = 2
 
+-- Parse: Customer Quantity Short
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.customer_quantity_short.parse = TvbRange.le_uint
+
 -- Display: Customer Quantity Short
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.customer_quantity_short.display = function(value)
   return "Customer Quantity Short: "..value
@@ -696,7 +753,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.customer_quantity_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.customer_quantity_short.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.customer_quantity_short.parse(range)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.customer_quantity_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.customer_quantity_short, range, value, display)
@@ -710,6 +767,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.execution_id = {}
 -- Size: Execution Id
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.execution_id.size = 8
 
+-- Parse: Execution Id
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.execution_id.parse = TvbRange.le_uint64
+
 -- Display: Execution Id
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.execution_id.display = function(value)
   return "Execution Id: "..value
@@ -719,7 +779,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.execution_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.execution_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.execution_id.parse(range)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.execution_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.execution_id, range, value, display)
@@ -779,6 +839,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.gth_trading_status = {}
 -- Size: Gth Trading Status
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.gth_trading_status.size = 1
 
+-- Parse: Gth Trading Status
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.gth_trading_status.parse = TvbRange.string
+
 -- Display: Gth Trading Status
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.gth_trading_status.labels = {
   ["H"] = "Gth Trading Status: Halted (H)",
@@ -795,7 +858,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.gth_trading_status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.gth_trading_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.gth_trading_status.parse(range)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.gth_trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.gth_trading_status, range, value, display)
@@ -808,6 +871,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.indicative_price = {}
 
 -- Size: Indicative Price
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.indicative_price.size = 8
+
+-- Parse: Indicative Price
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.indicative_price.parse = TvbRange.le_uint64
 
 -- Display: Indicative Price
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.indicative_price.display = function(value)
@@ -823,7 +889,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.indicative_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.indicative_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_edgxoptions_multicasttop_pitch_v1_2_54.indicative_price.parse(range)
   local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.indicative_price.translate(raw)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.indicative_price.display(value, buffer, offset, packet, parent)
 
@@ -838,6 +904,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.length = {}
 -- Size: Length
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.length.size = 2
 
+-- Parse: Length
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.length.parse = TvbRange.le_uint
+
 -- Display: Length
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.length.display = function(value)
   return "Length: "..value
@@ -847,7 +916,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.length.parse(range)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.length, range, value, display)
@@ -861,6 +930,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.message_count = {}
 -- Size: Message Count
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.message_count.size = 1
 
+-- Parse: Message Count
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.message_count.display = function(value)
   return "Message Count: "..value
@@ -870,7 +942,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.message_count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.message_count.parse(range)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.message_count, range, value, display)
@@ -884,6 +956,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.message_length = {}
 -- Size: Message Length
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.message_length.size = 1
 
+-- Parse: Message Length
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.message_length.display = function(value)
   return "Message Length: "..value
@@ -893,7 +968,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.message_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.message_length.parse(range)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.message_length, range, value, display)
@@ -906,6 +981,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.message_type = {}
 
 -- Size: Message Type
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.message_type.size = 1
+
+-- Parse: Message Type
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.message_type.display = function(value)
@@ -956,7 +1034,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.message_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.message_type.parse(range)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.message_type, range, value, display)
@@ -969,6 +1047,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.multiplier = {}
 
 -- Size: Multiplier
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.multiplier.size = 4
+
+-- Parse: Multiplier
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.multiplier.parse = TvbRange.le_uint
 
 -- Display: Multiplier
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.multiplier.display = function(value)
@@ -984,7 +1065,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.multiplier.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.multiplier.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = cboe_edgxoptions_multicasttop_pitch_v1_2_54.multiplier.parse(range)
   local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.multiplier.translate(raw)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.multiplier.display(value, buffer, offset, packet, parent)
 
@@ -998,6 +1079,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.opening_condition = {}
 
 -- Size: Opening Condition
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.opening_condition.size = 1
+
+-- Parse: Opening Condition
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.opening_condition.parse = TvbRange.string
 
 -- Display: Opening Condition
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.opening_condition.labels = {
@@ -1016,7 +1100,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.opening_condition.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.opening_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.opening_condition.parse(range)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.opening_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.opening_condition, range, value, display)
@@ -1053,6 +1137,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.price_long = {}
 -- Size: Price Long
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.price_long.size = 8
 
+-- Parse: Price Long
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.price_long.parse = TvbRange.le_uint64
+
 -- Display: Price Long
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.price_long.display = function(value)
   return "Price Long: "..value
@@ -1067,7 +1154,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.price_long.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.price_long.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_edgxoptions_multicasttop_pitch_v1_2_54.price_long.parse(range)
   local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.price_long.translate(raw)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.price_long.display(value, buffer, offset, packet, parent)
 
@@ -1081,6 +1168,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.price_short = {}
 
 -- Size: Price Short
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.price_short.size = 2
+
+-- Parse: Price Short
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.price_short.parse = TvbRange.le_uint
 
 -- Display: Price Short
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.price_short.display = function(value)
@@ -1096,7 +1186,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.price_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.price_short.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = cboe_edgxoptions_multicasttop_pitch_v1_2_54.price_short.parse(range)
   local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.price_short.translate(raw)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.price_short.display(value, buffer, offset, packet, parent)
 
@@ -1111,6 +1201,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.quantity_long = {}
 -- Size: Quantity Long
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.quantity_long.size = 4
 
+-- Parse: Quantity Long
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.quantity_long.parse = TvbRange.le_uint
+
 -- Display: Quantity Long
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.quantity_long.display = function(value)
   return "Quantity Long: "..value
@@ -1120,7 +1213,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.quantity_long.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.quantity_long.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.quantity_long.parse(range)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.quantity_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.quantity_long, range, value, display)
@@ -1134,6 +1227,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.quantity_short = {}
 -- Size: Quantity Short
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.quantity_short.size = 2
 
+-- Parse: Quantity Short
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.quantity_short.parse = TvbRange.le_uint
+
 -- Display: Quantity Short
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.quantity_short.display = function(value)
   return "Quantity Short: "..value
@@ -1143,7 +1239,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.quantity_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.quantity_short.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.quantity_short.parse(range)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.quantity_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.quantity_short, range, value, display)
@@ -1156,6 +1252,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.reference_price = {}
 
 -- Size: Reference Price
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.reference_price.size = 8
+
+-- Parse: Reference Price
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.reference_price.parse = TvbRange.le_uint64
 
 -- Display: Reference Price
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.reference_price.display = function(value)
@@ -1171,7 +1270,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.reference_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.reference_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_edgxoptions_multicasttop_pitch_v1_2_54.reference_price.parse(range)
   local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.reference_price.translate(raw)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.reference_price.display(value, buffer, offset, packet, parent)
 
@@ -1186,6 +1285,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.reserved_1 = {}
 -- Size: Reserved 1
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.reserved_1.size = 1
 
+-- Parse: Reserved 1
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -1195,7 +1297,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.reserved_1.parse(range):tohex(false, " ")
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.reserved_1, range, range:raw(), display)
@@ -1209,6 +1311,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.reserved_2 = {}
 -- Size: Reserved 2
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.reserved_2.size = 2
 
+-- Parse: Reserved 2
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.reserved_2.parse = TvbRange.bytes
+
 -- Display: Reserved 2
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.reserved_2.display = function(value)
   return "Reserved 2: "..value
@@ -1218,7 +1323,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.reserved_2.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.reserved_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.reserved_2.parse(range):tohex(false, " ")
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.reserved_2, range, range:raw(), display)
@@ -1232,6 +1337,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.second_reserved_1 = {}
 -- Size: Second Reserved 1
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.second_reserved_1.size = 1
 
+-- Parse: Second Reserved 1
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.second_reserved_1.parse = TvbRange.bytes
+
 -- Display: Second Reserved 1
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.second_reserved_1.display = function(value)
   return "Second Reserved 1: "..value
@@ -1241,7 +1349,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.second_reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.second_reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.second_reserved_1.parse(range):tohex(false, " ")
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.second_reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.second_reserved_1, range, range:raw(), display)
@@ -1255,6 +1363,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.sell_contracts = {}
 -- Size: Sell Contracts
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.sell_contracts.size = 4
 
+-- Parse: Sell Contracts
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.sell_contracts.parse = TvbRange.le_uint
+
 -- Display: Sell Contracts
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.sell_contracts.display = function(value)
   return "Sell Contracts: "..value
@@ -1264,7 +1375,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.sell_contracts.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.sell_contracts.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.sell_contracts.parse(range)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.sell_contracts.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.sell_contracts, range, value, display)
@@ -1278,6 +1389,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.sequence = {}
 -- Size: Sequence
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.sequence.size = 4
 
+-- Parse: Sequence
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.sequence.parse = TvbRange.le_uint
+
 -- Display: Sequence
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.sequence.display = function(value)
   return "Sequence: "..value
@@ -1287,7 +1401,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.sequence.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.sequence.parse(range)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.sequence, range, value, display)
@@ -1300,6 +1414,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.side = {}
 
 -- Size: Side
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.side.size = 1
+
+-- Parse: Side
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.side.parse = TvbRange.string
 
 -- Display: Side
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.side.labels = {
@@ -1315,7 +1432,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.side.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.side.parse(range)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.side, range, value, display)
@@ -1352,6 +1469,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.symbol_condition = {}
 -- Size: Symbol Condition
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.symbol_condition.size = 1
 
+-- Parse: Symbol Condition
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.symbol_condition.parse = TvbRange.string
+
 -- Display: Symbol Condition
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.symbol_condition.labels = {
   ["N"] = "Symbol Condition: Normal (N)",
@@ -1366,7 +1486,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.symbol_condition.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.symbol_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.symbol_condition.parse(range)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.symbol_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.symbol_condition, range, value, display)
@@ -1403,6 +1523,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.time = {}
 -- Size: Time
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.time.size = 4
 
+-- Parse: Time
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.time.parse = TvbRange.le_uint
+
 -- Store: Time
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.time.current = nil
 
@@ -1422,7 +1545,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.time.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.time.parse(range)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.time, range, value, display)
@@ -1436,6 +1559,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.time_offset = {}
 -- Size: Time Offset
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.time_offset.size = 4
 
+-- Parse: Time Offset
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.time_offset.parse = TvbRange.le_uint
+
 -- Display: Time Offset
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.time_offset.display = function(value)
   return "Time Offset: "..value
@@ -1445,7 +1571,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.time_offset.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.time_offset.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.time_offset.parse(range)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.time_offset.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.time_offset, range, value, display)
@@ -1459,6 +1585,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.total_volume = {}
 -- Size: Total Volume
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.total_volume.size = 4
 
+-- Parse: Total Volume
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.total_volume.parse = TvbRange.le_uint
+
 -- Display: Total Volume
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.total_volume.display = function(value)
   return "Total Volume: "..value
@@ -1468,7 +1597,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.total_volume.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.total_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.total_volume.parse(range)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.total_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.total_volume, range, value, display)
@@ -1481,6 +1610,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.trade_condition = {}
 
 -- Size: Trade Condition
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.trade_condition.size = 1
+
+-- Parse: Trade Condition
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.trade_condition.parse = TvbRange.string
 
 -- Display: Trade Condition
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.trade_condition.labels = {
@@ -1517,7 +1649,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.trade_condition.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.trade_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.trade_condition.parse(range)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.trade_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.trade_condition, range, value, display)
@@ -1530,6 +1662,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.trading_status = {}
 
 -- Size: Trading Status
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.trading_status.size = 1
+
+-- Parse: Trading Status
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.trading_status.parse = TvbRange.string
 
 -- Display: Trading Status
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.trading_status.labels = {
@@ -1548,7 +1683,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.trading_status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.trading_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.trading_status.parse(range)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.trading_status, range, value, display)
@@ -1585,6 +1720,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.unit = {}
 -- Size: Unit
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.unit.size = 1
 
+-- Parse: Unit
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.unit.parse = TvbRange.uint
+
 -- Display: Unit
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.unit.display = function(value)
   return "Unit: "..value
@@ -1594,7 +1732,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.unit.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.unit.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.unit.parse(range)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.unit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.unit, range, value, display)
@@ -1607,6 +1745,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.width_type = {}
 
 -- Size: Width Type
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.width_type.size = 1
+
+-- Parse: Width Type
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.width_type.parse = TvbRange.string
 
 -- Display: Width Type
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.width_type.labels = {
@@ -1622,7 +1763,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.width_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxoptions_multicasttop_pitch_v1_2_54.width_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.width_type.parse(range)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.width_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.width_type, range, value, display)
@@ -2076,6 +2217,9 @@ cboe_edgxoptions_multicasttop_pitch_v1_2_54.bit_fields = {}
 -- Size: Bit Fields
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.bit_fields.size = 1
 
+-- Parse: Bit Fields
+cboe_edgxoptions_multicasttop_pitch_v1_2_54.bit_fields.parse = TvbRange.le_uint
+
 -- Display: Bit Fields
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.bit_fields.display = function(range, value, packet, parent)
   local flags = {}
@@ -2112,7 +2256,7 @@ end
 cboe_edgxoptions_multicasttop_pitch_v1_2_54.bit_fields.dissect = function(buffer, offset, packet, parent)
   local size = cboe_edgxoptions_multicasttop_pitch_v1_2_54.bit_fields.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_edgxoptions_multicasttop_pitch_v1_2_54.bit_fields.parse(range)
   local display = cboe_edgxoptions_multicasttop_pitch_v1_2_54.bit_fields.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_edgxoptions_multicasttop_pitch_v1_2_54.fields.bit_fields, range, display)
 

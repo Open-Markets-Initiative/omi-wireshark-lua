@@ -240,9 +240,9 @@ omi_bme_bmeequities_replay_bmegate_v1_6.fields.statistics_repeating_group_index 
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_bme_bmeequities_replay_bmegate_v1_6.experts.undecoded = ProtoExpert.new("omi.bme.bmeequities.replay.bmegate.v1.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_bme_bmeequities_replay_bmegate_v1_6.experts.trailing_bytes = ProtoExpert.new("omi.bme.bmeequities.replay.bmegate.v1.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_bme_bmeequities_replay_bmegate_v1_6.experts.message_size_too_small = ProtoExpert.new("omi.bme.bmeequities.replay.bmegate.v1.6.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_bme_bmeequities_replay_bmegate_v1_6.experts.undecoded = ProtoExpert.new("bme.bmeequities.replay.bmegate.v1.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_bme_bmeequities_replay_bmegate_v1_6.experts.trailing_bytes = ProtoExpert.new("bme.bmeequities.replay.bmegate.v1.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_bme_bmeequities_replay_bmegate_v1_6.experts.message_size_too_small = ProtoExpert.new("bme.bmeequities.replay.bmegate.v1.6.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Bme BmeEquities Replay BmeGate 1.6 Formatting
@@ -323,6 +323,9 @@ bme_bmeequities_replay_bmegate_v1_6.admission_requested_by_issuer = {}
 -- Size: Admission Requested By Issuer
 bme_bmeequities_replay_bmegate_v1_6.admission_requested_by_issuer.size = 1
 
+-- Parse: Admission Requested By Issuer
+bme_bmeequities_replay_bmegate_v1_6.admission_requested_by_issuer.parse = TvbRange.uint
+
 -- Display: Admission Requested By Issuer
 bme_bmeequities_replay_bmegate_v1_6.admission_requested_by_issuer.display = function(value)
   if value == 0 then
@@ -342,7 +345,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.admission_requested_by_issuer.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.admission_requested_by_issuer.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.admission_requested_by_issuer.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.admission_requested_by_issuer.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.admission_requested_by_issuer, range, value, display)
@@ -355,6 +358,9 @@ bme_bmeequities_replay_bmegate_v1_6.adnt = {}
 
 -- Size: Adnt
 bme_bmeequities_replay_bmegate_v1_6.adnt.size = 8
+
+-- Parse: Adnt
+bme_bmeequities_replay_bmegate_v1_6.adnt.parse = TvbRange.le_int64
 
 -- Display: Adnt
 bme_bmeequities_replay_bmegate_v1_6.adnt.display = function(value)
@@ -370,7 +376,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.adnt.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.adnt.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.adnt.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.adnt.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.adnt.display(value, buffer, offset, packet, parent)
 
@@ -384,6 +390,9 @@ bme_bmeequities_replay_bmegate_v1_6.adt = {}
 
 -- Size: Adt
 bme_bmeequities_replay_bmegate_v1_6.adt.size = 8
+
+-- Parse: Adt
+bme_bmeequities_replay_bmegate_v1_6.adt.parse = TvbRange.le_int64
 
 -- Display: Adt
 bme_bmeequities_replay_bmegate_v1_6.adt.display = function(value)
@@ -399,7 +408,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.adt.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.adt.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.adt.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.adt.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.adt.display(value, buffer, offset, packet, parent)
 
@@ -413,6 +422,9 @@ bme_bmeequities_replay_bmegate_v1_6.algo_flag = {}
 
 -- Size: Algo Flag
 bme_bmeequities_replay_bmegate_v1_6.algo_flag.size = 1
+
+-- Parse: Algo Flag
+bme_bmeequities_replay_bmegate_v1_6.algo_flag.parse = TvbRange.uint
 
 -- Display: Algo Flag
 bme_bmeequities_replay_bmegate_v1_6.algo_flag.display = function(value)
@@ -433,7 +445,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.algo_flag.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.algo_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.algo_flag.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.algo_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.algo_flag, range, value, display)
@@ -447,6 +459,9 @@ bme_bmeequities_replay_bmegate_v1_6.amended_trade_date = {}
 -- Size: Amended Trade Date
 bme_bmeequities_replay_bmegate_v1_6.amended_trade_date.size = 4
 
+-- Parse: Amended Trade Date
+bme_bmeequities_replay_bmegate_v1_6.amended_trade_date.parse = TvbRange.le_int
+
 -- Display: Amended Trade Date
 bme_bmeequities_replay_bmegate_v1_6.amended_trade_date.display = function(value)
   return string.format("Amended Trade Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -456,7 +471,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.amended_trade_date.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.amended_trade_date.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = bme_bmeequities_replay_bmegate_v1_6.amended_trade_date.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.amended_trade_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.amended_trade_date, range, value, display)
@@ -469,6 +484,9 @@ bme_bmeequities_replay_bmegate_v1_6.amended_trade_type = {}
 
 -- Size: Amended Trade Type
 bme_bmeequities_replay_bmegate_v1_6.amended_trade_type.size = 1
+
+-- Parse: Amended Trade Type
+bme_bmeequities_replay_bmegate_v1_6.amended_trade_type.parse = TvbRange.string
 
 -- Display: Amended Trade Type
 bme_bmeequities_replay_bmegate_v1_6.amended_trade_type.labels = {
@@ -517,7 +535,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.amended_trade_type.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.amended_trade_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_bmeequities_replay_bmegate_v1_6.amended_trade_type.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.amended_trade_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.amended_trade_type, range, value, display)
@@ -531,6 +549,9 @@ bme_bmeequities_replay_bmegate_v1_6.ask_orders_1 = {}
 -- Size: Ask Orders 1
 bme_bmeequities_replay_bmegate_v1_6.ask_orders_1.size = 2
 
+-- Parse: Ask Orders 1
+bme_bmeequities_replay_bmegate_v1_6.ask_orders_1.parse = TvbRange.le_uint
+
 -- Display: Ask Orders 1
 bme_bmeequities_replay_bmegate_v1_6.ask_orders_1.display = function(value)
   return "Ask Orders 1: "..value
@@ -540,7 +561,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.ask_orders_1.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.ask_orders_1.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.ask_orders_1.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.ask_orders_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.ask_orders_1, range, value, display)
@@ -553,6 +574,9 @@ bme_bmeequities_replay_bmegate_v1_6.ask_px_1 = {}
 
 -- Size: Ask Px 1
 bme_bmeequities_replay_bmegate_v1_6.ask_px_1.size = 8
+
+-- Parse: Ask Px 1
+bme_bmeequities_replay_bmegate_v1_6.ask_px_1.parse = TvbRange.le_int64
 
 -- Display: Ask Px 1
 bme_bmeequities_replay_bmegate_v1_6.ask_px_1.display = function(raw, value)
@@ -578,7 +602,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.ask_px_1.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.ask_px_1.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.ask_px_1.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.ask_px_1.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.ask_px_1.display(raw, value, buffer, offset, packet, parent)
 
@@ -593,6 +617,9 @@ bme_bmeequities_replay_bmegate_v1_6.ask_size_1 = {}
 -- Size: Ask Size 1
 bme_bmeequities_replay_bmegate_v1_6.ask_size_1.size = 4
 
+-- Parse: Ask Size 1
+bme_bmeequities_replay_bmegate_v1_6.ask_size_1.parse = TvbRange.le_uint
+
 -- Display: Ask Size 1
 bme_bmeequities_replay_bmegate_v1_6.ask_size_1.display = function(value)
   return "Ask Size 1: "..value
@@ -602,7 +629,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.ask_size_1.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.ask_size_1.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.ask_size_1.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.ask_size_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.ask_size_1, range, value, display)
@@ -616,11 +643,14 @@ bme_bmeequities_replay_bmegate_v1_6.auction_end_time = {}
 -- Size: Auction End Time
 bme_bmeequities_replay_bmegate_v1_6.auction_end_time.size = 8
 
+-- Parse: Auction End Time
+bme_bmeequities_replay_bmegate_v1_6.auction_end_time.parse = TvbRange.le_int64
+
 -- Dissect: Auction End Time
 bme_bmeequities_replay_bmegate_v1_6.auction_end_time.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.auction_end_time.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = bme_bmeequities_replay_bmegate_v1_6.auction_end_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_bme_bmeequities_replay_bmegate_v1_6.fields.auction_end_time
@@ -638,6 +668,9 @@ bme_bmeequities_replay_bmegate_v1_6.auction_origin = {}
 
 -- Size: Auction Origin
 bme_bmeequities_replay_bmegate_v1_6.auction_origin.size = 1
+
+-- Parse: Auction Origin
+bme_bmeequities_replay_bmegate_v1_6.auction_origin.parse = TvbRange.uint
 
 -- Display: Auction Origin
 bme_bmeequities_replay_bmegate_v1_6.auction_origin.labels = {
@@ -657,7 +690,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.auction_origin.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.auction_origin.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.auction_origin.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.auction_origin.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.auction_origin, range, value, display)
@@ -670,6 +703,9 @@ bme_bmeequities_replay_bmegate_v1_6.auction_trigger_price = {}
 
 -- Size: Auction Trigger Price
 bme_bmeequities_replay_bmegate_v1_6.auction_trigger_price.size = 8
+
+-- Parse: Auction Trigger Price
+bme_bmeequities_replay_bmegate_v1_6.auction_trigger_price.parse = TvbRange.le_int64
 
 -- Display: Auction Trigger Price
 bme_bmeequities_replay_bmegate_v1_6.auction_trigger_price.display = function(value)
@@ -685,7 +721,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.auction_trigger_price.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.auction_trigger_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.auction_trigger_price.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.auction_trigger_price.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.auction_trigger_price.display(value, buffer, offset, packet, parent)
 
@@ -699,6 +735,9 @@ bme_bmeequities_replay_bmegate_v1_6.automatic_expiration = {}
 
 -- Size: Automatic Expiration
 bme_bmeequities_replay_bmegate_v1_6.automatic_expiration.size = 1
+
+-- Parse: Automatic Expiration
+bme_bmeequities_replay_bmegate_v1_6.automatic_expiration.parse = TvbRange.uint
 
 -- Display: Automatic Expiration
 bme_bmeequities_replay_bmegate_v1_6.automatic_expiration.display = function(value)
@@ -719,7 +758,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.automatic_expiration.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.automatic_expiration.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.automatic_expiration.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.automatic_expiration.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.automatic_expiration, range, value, display)
@@ -732,6 +771,9 @@ bme_bmeequities_replay_bmegate_v1_6.average_quarterly_turnover = {}
 
 -- Size: Average Quarterly Turnover
 bme_bmeequities_replay_bmegate_v1_6.average_quarterly_turnover.size = 8
+
+-- Parse: Average Quarterly Turnover
+bme_bmeequities_replay_bmegate_v1_6.average_quarterly_turnover.parse = TvbRange.le_int64
 
 -- Display: Average Quarterly Turnover
 bme_bmeequities_replay_bmegate_v1_6.average_quarterly_turnover.display = function(value)
@@ -747,7 +789,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.average_quarterly_turnover.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.average_quarterly_turnover.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.average_quarterly_turnover.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.average_quarterly_turnover.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.average_quarterly_turnover.display(value, buffer, offset, packet, parent)
 
@@ -761,6 +803,9 @@ bme_bmeequities_replay_bmegate_v1_6.barrier = {}
 
 -- Size: Barrier
 bme_bmeequities_replay_bmegate_v1_6.barrier.size = 8
+
+-- Parse: Barrier
+bme_bmeequities_replay_bmegate_v1_6.barrier.parse = TvbRange.le_int64
 
 -- Display: Barrier
 bme_bmeequities_replay_bmegate_v1_6.barrier.display = function(value)
@@ -776,7 +821,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.barrier.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.barrier.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.barrier.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.barrier.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.barrier.display(value, buffer, offset, packet, parent)
 
@@ -790,6 +835,9 @@ bme_bmeequities_replay_bmegate_v1_6.barrier_2 = {}
 
 -- Size: Barrier 2
 bme_bmeequities_replay_bmegate_v1_6.barrier_2.size = 8
+
+-- Parse: Barrier 2
+bme_bmeequities_replay_bmegate_v1_6.barrier_2.parse = TvbRange.le_int64
 
 -- Display: Barrier 2
 bme_bmeequities_replay_bmegate_v1_6.barrier_2.display = function(value)
@@ -805,7 +853,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.barrier_2.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.barrier_2.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.barrier_2.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.barrier_2.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.barrier_2.display(value, buffer, offset, packet, parent)
 
@@ -819,6 +867,9 @@ bme_bmeequities_replay_bmegate_v1_6.barrier_return = {}
 
 -- Size: Barrier Return
 bme_bmeequities_replay_bmegate_v1_6.barrier_return.size = 8
+
+-- Parse: Barrier Return
+bme_bmeequities_replay_bmegate_v1_6.barrier_return.parse = TvbRange.le_int64
 
 -- Display: Barrier Return
 bme_bmeequities_replay_bmegate_v1_6.barrier_return.display = function(value)
@@ -834,7 +885,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.barrier_return.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.barrier_return.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.barrier_return.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.barrier_return.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.barrier_return.display(value, buffer, offset, packet, parent)
 
@@ -888,6 +939,9 @@ bme_bmeequities_replay_bmegate_v1_6.benc_rfpt_flag = {}
 -- Size: Benc Rfpt Flag
 bme_bmeequities_replay_bmegate_v1_6.benc_rfpt_flag.size = 1
 
+-- Parse: Benc Rfpt Flag
+bme_bmeequities_replay_bmegate_v1_6.benc_rfpt_flag.parse = TvbRange.string
+
 -- Display: Benc Rfpt Flag
 bme_bmeequities_replay_bmegate_v1_6.benc_rfpt_flag.display = function(value)
   if value == " " then
@@ -913,7 +967,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.benc_rfpt_flag.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.benc_rfpt_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_bmeequities_replay_bmegate_v1_6.benc_rfpt_flag.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.benc_rfpt_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.benc_rfpt_flag, range, value, display)
@@ -927,6 +981,9 @@ bme_bmeequities_replay_bmegate_v1_6.bid_orders_1 = {}
 -- Size: Bid Orders 1
 bme_bmeequities_replay_bmegate_v1_6.bid_orders_1.size = 2
 
+-- Parse: Bid Orders 1
+bme_bmeequities_replay_bmegate_v1_6.bid_orders_1.parse = TvbRange.le_uint
+
 -- Display: Bid Orders 1
 bme_bmeequities_replay_bmegate_v1_6.bid_orders_1.display = function(value)
   return "Bid Orders 1: "..value
@@ -936,7 +993,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.bid_orders_1.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.bid_orders_1.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.bid_orders_1.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.bid_orders_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.bid_orders_1, range, value, display)
@@ -949,6 +1006,9 @@ bme_bmeequities_replay_bmegate_v1_6.bid_px_1 = {}
 
 -- Size: Bid Px 1
 bme_bmeequities_replay_bmegate_v1_6.bid_px_1.size = 8
+
+-- Parse: Bid Px 1
+bme_bmeequities_replay_bmegate_v1_6.bid_px_1.parse = TvbRange.le_int64
 
 -- Display: Bid Px 1
 bme_bmeequities_replay_bmegate_v1_6.bid_px_1.display = function(raw, value)
@@ -974,7 +1034,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.bid_px_1.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.bid_px_1.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.bid_px_1.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.bid_px_1.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.bid_px_1.display(raw, value, buffer, offset, packet, parent)
 
@@ -989,6 +1049,9 @@ bme_bmeequities_replay_bmegate_v1_6.bid_size_1 = {}
 -- Size: Bid Size 1
 bme_bmeequities_replay_bmegate_v1_6.bid_size_1.size = 4
 
+-- Parse: Bid Size 1
+bme_bmeequities_replay_bmegate_v1_6.bid_size_1.parse = TvbRange.le_uint
+
 -- Display: Bid Size 1
 bme_bmeequities_replay_bmegate_v1_6.bid_size_1.display = function(value)
   return "Bid Size 1: "..value
@@ -998,7 +1061,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.bid_size_1.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.bid_size_1.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.bid_size_1.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.bid_size_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.bid_size_1, range, value, display)
@@ -1011,6 +1074,9 @@ bme_bmeequities_replay_bmegate_v1_6.block_oscilation_percentage = {}
 
 -- Size: Block Oscilation Percentage
 bme_bmeequities_replay_bmegate_v1_6.block_oscilation_percentage.size = 8
+
+-- Parse: Block Oscilation Percentage
+bme_bmeequities_replay_bmegate_v1_6.block_oscilation_percentage.parse = TvbRange.le_int64
 
 -- Display: Block Oscilation Percentage
 bme_bmeequities_replay_bmegate_v1_6.block_oscilation_percentage.display = function(value)
@@ -1026,7 +1092,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.block_oscilation_percentage.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.block_oscilation_percentage.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.block_oscilation_percentage.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.block_oscilation_percentage.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.block_oscilation_percentage.display(value, buffer, offset, packet, parent)
 
@@ -1040,6 +1106,9 @@ bme_bmeequities_replay_bmegate_v1_6.block_static_range = {}
 
 -- Size: Block Static Range
 bme_bmeequities_replay_bmegate_v1_6.block_static_range.size = 8
+
+-- Parse: Block Static Range
+bme_bmeequities_replay_bmegate_v1_6.block_static_range.parse = TvbRange.le_int64
 
 -- Display: Block Static Range
 bme_bmeequities_replay_bmegate_v1_6.block_static_range.display = function(value)
@@ -1055,7 +1124,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.block_static_range.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.block_static_range.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.block_static_range.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.block_static_range.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.block_static_range.display(value, buffer, offset, packet, parent)
 
@@ -1069,6 +1138,9 @@ bme_bmeequities_replay_bmegate_v1_6.bonus_warrants_with_active_bonus = {}
 
 -- Size: Bonus Warrants With Active Bonus
 bme_bmeequities_replay_bmegate_v1_6.bonus_warrants_with_active_bonus.size = 1
+
+-- Parse: Bonus Warrants With Active Bonus
+bme_bmeequities_replay_bmegate_v1_6.bonus_warrants_with_active_bonus.parse = TvbRange.uint
 
 -- Display: Bonus Warrants With Active Bonus
 bme_bmeequities_replay_bmegate_v1_6.bonus_warrants_with_active_bonus.display = function(value)
@@ -1089,7 +1161,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.bonus_warrants_with_active_bonus.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.bonus_warrants_with_active_bonus.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.bonus_warrants_with_active_bonus.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.bonus_warrants_with_active_bonus.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.bonus_warrants_with_active_bonus, range, value, display)
@@ -1102,6 +1174,9 @@ bme_bmeequities_replay_bmegate_v1_6.buyer_bolsa_code = {}
 
 -- Size: Buyer Bolsa Code
 bme_bmeequities_replay_bmegate_v1_6.buyer_bolsa_code.size = 1
+
+-- Parse: Buyer Bolsa Code
+bme_bmeequities_replay_bmegate_v1_6.buyer_bolsa_code.parse = TvbRange.string
 
 -- Display: Buyer Bolsa Code
 bme_bmeequities_replay_bmegate_v1_6.buyer_bolsa_code.labels = {
@@ -1119,7 +1194,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.buyer_bolsa_code.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.buyer_bolsa_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_bmeequities_replay_bmegate_v1_6.buyer_bolsa_code.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.buyer_bolsa_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.buyer_bolsa_code, range, value, display)
@@ -1172,6 +1247,9 @@ bme_bmeequities_replay_bmegate_v1_6.commodity_derivative_indicator = {}
 -- Size: Commodity Derivative Indicator
 bme_bmeequities_replay_bmegate_v1_6.commodity_derivative_indicator.size = 1
 
+-- Parse: Commodity Derivative Indicator
+bme_bmeequities_replay_bmegate_v1_6.commodity_derivative_indicator.parse = TvbRange.string
+
 -- Display: Commodity Derivative Indicator
 bme_bmeequities_replay_bmegate_v1_6.commodity_derivative_indicator.labels = {
   ["S"] = "Commodity Derivative Indicator: Commodity Derivative (S)",
@@ -1187,7 +1265,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.commodity_derivative_indicator.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.commodity_derivative_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_bmeequities_replay_bmegate_v1_6.commodity_derivative_indicator.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.commodity_derivative_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.commodity_derivative_indicator, range, value, display)
@@ -1200,6 +1278,9 @@ bme_bmeequities_replay_bmegate_v1_6.contract_multiplier = {}
 
 -- Size: Contract Multiplier
 bme_bmeequities_replay_bmegate_v1_6.contract_multiplier.size = 8
+
+-- Parse: Contract Multiplier
+bme_bmeequities_replay_bmegate_v1_6.contract_multiplier.parse = TvbRange.le_int64
 
 -- Display: Contract Multiplier
 bme_bmeequities_replay_bmegate_v1_6.contract_multiplier.display = function(value)
@@ -1215,7 +1296,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.contract_multiplier.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.contract_multiplier.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.contract_multiplier.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.contract_multiplier.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.contract_multiplier.display(value, buffer, offset, packet, parent)
 
@@ -1229,6 +1310,9 @@ bme_bmeequities_replay_bmegate_v1_6.cp_reg_type = {}
 
 -- Size: Cp Reg Type
 bme_bmeequities_replay_bmegate_v1_6.cp_reg_type.size = 1
+
+-- Parse: Cp Reg Type
+bme_bmeequities_replay_bmegate_v1_6.cp_reg_type.parse = TvbRange.uint
 
 -- Display: Cp Reg Type
 bme_bmeequities_replay_bmegate_v1_6.cp_reg_type.display = function(value)
@@ -1249,7 +1333,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.cp_reg_type.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.cp_reg_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.cp_reg_type.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.cp_reg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.cp_reg_type, range, value, display)
@@ -1302,6 +1386,9 @@ bme_bmeequities_replay_bmegate_v1_6.data_code = {}
 -- Size: Data Code
 bme_bmeequities_replay_bmegate_v1_6.data_code.size = 1
 
+-- Parse: Data Code
+bme_bmeequities_replay_bmegate_v1_6.data_code.parse = TvbRange.string
+
 -- Display: Data Code
 bme_bmeequities_replay_bmegate_v1_6.data_code.labels = {
   ["D"] = "Data Code: Average Price (D)",
@@ -1337,7 +1424,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.data_code.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.data_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_bmeequities_replay_bmegate_v1_6.data_code.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.data_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.data_code, range, value, display)
@@ -1351,6 +1438,9 @@ bme_bmeequities_replay_bmegate_v1_6.data_count = {}
 -- Size: Data Count
 bme_bmeequities_replay_bmegate_v1_6.data_count.size = 1
 
+-- Parse: Data Count
+bme_bmeequities_replay_bmegate_v1_6.data_count.parse = TvbRange.uint
+
 -- Display: Data Count
 bme_bmeequities_replay_bmegate_v1_6.data_count.display = function(value)
   return "Data Count: "..value
@@ -1360,7 +1450,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.data_count.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.data_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.data_count.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.data_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.data_count, range, value, display)
@@ -1374,6 +1464,9 @@ bme_bmeequities_replay_bmegate_v1_6.data_value = {}
 -- Size: Data Value
 bme_bmeequities_replay_bmegate_v1_6.data_value.size = 8
 
+-- Parse: Data Value
+bme_bmeequities_replay_bmegate_v1_6.data_value.parse = TvbRange.le_int64
+
 -- Display: Data Value
 bme_bmeequities_replay_bmegate_v1_6.data_value.display = function(value)
   return "Data Value: "..value
@@ -1383,7 +1476,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.data_value.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.data_value.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = bme_bmeequities_replay_bmegate_v1_6.data_value.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.data_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.data_value, range, value, display)
@@ -1396,6 +1489,9 @@ bme_bmeequities_replay_bmegate_v1_6.deferral_waiver = {}
 
 -- Size: Deferral Waiver
 bme_bmeequities_replay_bmegate_v1_6.deferral_waiver.size = 1
+
+-- Parse: Deferral Waiver
+bme_bmeequities_replay_bmegate_v1_6.deferral_waiver.parse = TvbRange.string
 
 -- Display: Deferral Waiver
 bme_bmeequities_replay_bmegate_v1_6.deferral_waiver.display = function(value)
@@ -1410,7 +1506,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.deferral_waiver.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.deferral_waiver.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_bmeequities_replay_bmegate_v1_6.deferral_waiver.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.deferral_waiver.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.deferral_waiver, range, value, display)
@@ -1423,6 +1519,9 @@ bme_bmeequities_replay_bmegate_v1_6.designation = {}
 
 -- Size: Designation
 bme_bmeequities_replay_bmegate_v1_6.designation.size = 1
+
+-- Parse: Designation
+bme_bmeequities_replay_bmegate_v1_6.designation.parse = TvbRange.string
 
 -- Display: Designation
 bme_bmeequities_replay_bmegate_v1_6.designation.labels = {
@@ -1445,7 +1544,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.designation.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.designation.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_bmeequities_replay_bmegate_v1_6.designation.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.designation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.designation, range, value, display)
@@ -1459,6 +1558,9 @@ bme_bmeequities_replay_bmegate_v1_6.display_qty = {}
 -- Size: Display Qty
 bme_bmeequities_replay_bmegate_v1_6.display_qty.size = 4
 
+-- Parse: Display Qty
+bme_bmeequities_replay_bmegate_v1_6.display_qty.parse = TvbRange.le_uint
+
 -- Display: Display Qty
 bme_bmeequities_replay_bmegate_v1_6.display_qty.display = function(value)
   return "Display Qty: "..value
@@ -1468,7 +1570,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.display_qty.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.display_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.display_qty.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.display_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.display_qty, range, value, display)
@@ -1482,6 +1584,9 @@ bme_bmeequities_replay_bmegate_v1_6.display_qty_2 = {}
 -- Size: Display Qty 2
 bme_bmeequities_replay_bmegate_v1_6.display_qty_2.size = 4
 
+-- Parse: Display Qty 2
+bme_bmeequities_replay_bmegate_v1_6.display_qty_2.parse = TvbRange.le_uint
+
 -- Display: Display Qty 2
 bme_bmeequities_replay_bmegate_v1_6.display_qty_2.display = function(value)
   return "Display Qty 2: "..value
@@ -1491,7 +1596,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.display_qty_2.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.display_qty_2.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.display_qty_2.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.display_qty_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.display_qty_2, range, value, display)
@@ -1504,6 +1609,9 @@ bme_bmeequities_replay_bmegate_v1_6.double_volume_cap_reached = {}
 
 -- Size: Double Volume Cap Reached
 bme_bmeequities_replay_bmegate_v1_6.double_volume_cap_reached.size = 1
+
+-- Parse: Double Volume Cap Reached
+bme_bmeequities_replay_bmegate_v1_6.double_volume_cap_reached.parse = TvbRange.uint
 
 -- Display: Double Volume Cap Reached
 bme_bmeequities_replay_bmegate_v1_6.double_volume_cap_reached.display = function(value)
@@ -1524,7 +1632,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.double_volume_cap_reached.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.double_volume_cap_reached.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.double_volume_cap_reached.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.double_volume_cap_reached.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.double_volume_cap_reached, range, value, display)
@@ -1537,6 +1645,9 @@ bme_bmeequities_replay_bmegate_v1_6.dynamic_price_oscilation_percentage = {}
 
 -- Size: Dynamic Price Oscilation Percentage
 bme_bmeequities_replay_bmegate_v1_6.dynamic_price_oscilation_percentage.size = 8
+
+-- Parse: Dynamic Price Oscilation Percentage
+bme_bmeequities_replay_bmegate_v1_6.dynamic_price_oscilation_percentage.parse = TvbRange.le_int64
 
 -- Display: Dynamic Price Oscilation Percentage
 bme_bmeequities_replay_bmegate_v1_6.dynamic_price_oscilation_percentage.display = function(value)
@@ -1552,7 +1663,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.dynamic_price_oscilation_percentage.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.dynamic_price_oscilation_percentage.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.dynamic_price_oscilation_percentage.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.dynamic_price_oscilation_percentage.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.dynamic_price_oscilation_percentage.display(value, buffer, offset, packet, parent)
 
@@ -1567,6 +1678,9 @@ bme_bmeequities_replay_bmegate_v1_6.dynamic_range_multiplier = {}
 -- Size: Dynamic Range Multiplier
 bme_bmeequities_replay_bmegate_v1_6.dynamic_range_multiplier.size = 1
 
+-- Parse: Dynamic Range Multiplier
+bme_bmeequities_replay_bmegate_v1_6.dynamic_range_multiplier.parse = TvbRange.uint
+
 -- Display: Dynamic Range Multiplier
 bme_bmeequities_replay_bmegate_v1_6.dynamic_range_multiplier.display = function(value)
   return "Dynamic Range Multiplier: "..value
@@ -1576,7 +1690,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.dynamic_range_multiplier.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.dynamic_range_multiplier.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.dynamic_range_multiplier.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.dynamic_range_multiplier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.dynamic_range_multiplier, range, value, display)
@@ -1589,6 +1703,9 @@ bme_bmeequities_replay_bmegate_v1_6.effective_amount_filters_routed_orders = {}
 
 -- Size: Effective Amount Filters Routed Orders
 bme_bmeequities_replay_bmegate_v1_6.effective_amount_filters_routed_orders.size = 8
+
+-- Parse: Effective Amount Filters Routed Orders
+bme_bmeequities_replay_bmegate_v1_6.effective_amount_filters_routed_orders.parse = TvbRange.le_int64
 
 -- Display: Effective Amount Filters Routed Orders
 bme_bmeequities_replay_bmegate_v1_6.effective_amount_filters_routed_orders.display = function(value)
@@ -1604,7 +1721,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.effective_amount_filters_routed_orders.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.effective_amount_filters_routed_orders.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.effective_amount_filters_routed_orders.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.effective_amount_filters_routed_orders.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.effective_amount_filters_routed_orders.display(value, buffer, offset, packet, parent)
 
@@ -1619,6 +1736,9 @@ bme_bmeequities_replay_bmegate_v1_6.entry_date = {}
 -- Size: Entry Date
 bme_bmeequities_replay_bmegate_v1_6.entry_date.size = 4
 
+-- Parse: Entry Date
+bme_bmeequities_replay_bmegate_v1_6.entry_date.parse = TvbRange.le_int
+
 -- Display: Entry Date
 bme_bmeequities_replay_bmegate_v1_6.entry_date.display = function(value)
   return string.format("Entry Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -1628,7 +1748,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.entry_date.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.entry_date.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = bme_bmeequities_replay_bmegate_v1_6.entry_date.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.entry_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.entry_date, range, value, display)
@@ -1642,6 +1762,9 @@ bme_bmeequities_replay_bmegate_v1_6.entry_date_2 = {}
 -- Size: Entry Date 2
 bme_bmeequities_replay_bmegate_v1_6.entry_date_2.size = 4
 
+-- Parse: Entry Date 2
+bme_bmeequities_replay_bmegate_v1_6.entry_date_2.parse = TvbRange.le_int
+
 -- Display: Entry Date 2
 bme_bmeequities_replay_bmegate_v1_6.entry_date_2.display = function(value)
   return string.format("Entry Date 2: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -1651,7 +1774,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.entry_date_2.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.entry_date_2.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = bme_bmeequities_replay_bmegate_v1_6.entry_date_2.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.entry_date_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.entry_date_2, range, value, display)
@@ -1704,6 +1827,9 @@ bme_bmeequities_replay_bmegate_v1_6.exec_ref_id = {}
 -- Size: Exec Ref Id
 bme_bmeequities_replay_bmegate_v1_6.exec_ref_id.size = 4
 
+-- Parse: Exec Ref Id
+bme_bmeequities_replay_bmegate_v1_6.exec_ref_id.parse = TvbRange.le_uint
+
 -- Display: Exec Ref Id
 bme_bmeequities_replay_bmegate_v1_6.exec_ref_id.display = function(value)
   return "Exec Ref Id: "..value
@@ -1713,7 +1839,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.exec_ref_id.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.exec_ref_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.exec_ref_id.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.exec_ref_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.exec_ref_id, range, value, display)
@@ -1726,6 +1852,9 @@ bme_bmeequities_replay_bmegate_v1_6.exemption_situation = {}
 
 -- Size: Exemption Situation
 bme_bmeequities_replay_bmegate_v1_6.exemption_situation.size = 1
+
+-- Parse: Exemption Situation
+bme_bmeequities_replay_bmegate_v1_6.exemption_situation.parse = TvbRange.string
 
 -- Display: Exemption Situation
 bme_bmeequities_replay_bmegate_v1_6.exemption_situation.labels = {
@@ -1743,7 +1872,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.exemption_situation.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.exemption_situation.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_bmeequities_replay_bmegate_v1_6.exemption_situation.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.exemption_situation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.exemption_situation, range, value, display)
@@ -1756,6 +1885,9 @@ bme_bmeequities_replay_bmegate_v1_6.exercise_style = {}
 
 -- Size: Exercise Style
 bme_bmeequities_replay_bmegate_v1_6.exercise_style.size = 1
+
+-- Parse: Exercise Style
+bme_bmeequities_replay_bmegate_v1_6.exercise_style.parse = TvbRange.string
 
 -- Display: Exercise Style
 bme_bmeequities_replay_bmegate_v1_6.exercise_style.labels = {
@@ -1773,7 +1905,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.exercise_style.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.exercise_style.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_bmeequities_replay_bmegate_v1_6.exercise_style.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.exercise_style.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.exercise_style, range, value, display)
@@ -1787,6 +1919,9 @@ bme_bmeequities_replay_bmegate_v1_6.expected_sequence_number = {}
 -- Size: Expected Sequence Number
 bme_bmeequities_replay_bmegate_v1_6.expected_sequence_number.size = 4
 
+-- Parse: Expected Sequence Number
+bme_bmeequities_replay_bmegate_v1_6.expected_sequence_number.parse = TvbRange.le_uint
+
 -- Display: Expected Sequence Number
 bme_bmeequities_replay_bmegate_v1_6.expected_sequence_number.display = function(value)
   return "Expected Sequence Number: "..value
@@ -1796,7 +1931,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.expected_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.expected_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.expected_sequence_number.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.expected_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.expected_sequence_number, range, value, display)
@@ -1849,6 +1984,9 @@ bme_bmeequities_replay_bmegate_v1_6.first_trading_date = {}
 -- Size: First Trading Date
 bme_bmeequities_replay_bmegate_v1_6.first_trading_date.size = 4
 
+-- Parse: First Trading Date
+bme_bmeequities_replay_bmegate_v1_6.first_trading_date.parse = TvbRange.le_int
+
 -- Display: First Trading Date
 bme_bmeequities_replay_bmegate_v1_6.first_trading_date.display = function(value)
   return string.format("First Trading Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -1858,7 +1996,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.first_trading_date.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.first_trading_date.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = bme_bmeequities_replay_bmegate_v1_6.first_trading_date.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.first_trading_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.first_trading_date, range, value, display)
@@ -1950,6 +2088,9 @@ bme_bmeequities_replay_bmegate_v1_6.gross_trade_amt = {}
 -- Size: Gross Trade Amt
 bme_bmeequities_replay_bmegate_v1_6.gross_trade_amt.size = 8
 
+-- Parse: Gross Trade Amt
+bme_bmeequities_replay_bmegate_v1_6.gross_trade_amt.parse = TvbRange.le_int64
+
 -- Display: Gross Trade Amt
 bme_bmeequities_replay_bmegate_v1_6.gross_trade_amt.display = function(value)
   return "Gross Trade Amt: "..value
@@ -1964,7 +2105,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.gross_trade_amt.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.gross_trade_amt.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.gross_trade_amt.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.gross_trade_amt.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.gross_trade_amt.display(value, buffer, offset, packet, parent)
 
@@ -1979,6 +2120,9 @@ bme_bmeequities_replay_bmegate_v1_6.heart_bt_int = {}
 -- Size: Heart Bt Int
 bme_bmeequities_replay_bmegate_v1_6.heart_bt_int.size = 1
 
+-- Parse: Heart Bt Int
+bme_bmeequities_replay_bmegate_v1_6.heart_bt_int.parse = TvbRange.uint
+
 -- Display: Heart Bt Int
 bme_bmeequities_replay_bmegate_v1_6.heart_bt_int.display = function(value)
   return "Heart Bt Int: "..value
@@ -1988,7 +2132,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.heart_bt_int.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.heart_bt_int.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.heart_bt_int.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.heart_bt_int.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.heart_bt_int, range, value, display)
@@ -2001,6 +2145,9 @@ bme_bmeequities_replay_bmegate_v1_6.high_limit_price = {}
 
 -- Size: High Limit Price
 bme_bmeequities_replay_bmegate_v1_6.high_limit_price.size = 8
+
+-- Parse: High Limit Price
+bme_bmeequities_replay_bmegate_v1_6.high_limit_price.parse = TvbRange.le_int64
 
 -- Display: High Limit Price
 bme_bmeequities_replay_bmegate_v1_6.high_limit_price.display = function(value)
@@ -2016,7 +2163,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.high_limit_price.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.high_limit_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.high_limit_price.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.high_limit_price.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.high_limit_price.display(value, buffer, offset, packet, parent)
 
@@ -2070,6 +2217,9 @@ bme_bmeequities_replay_bmegate_v1_6.investment_fund_class = {}
 -- Size: Investment Fund Class
 bme_bmeequities_replay_bmegate_v1_6.investment_fund_class.size = 1
 
+-- Parse: Investment Fund Class
+bme_bmeequities_replay_bmegate_v1_6.investment_fund_class.parse = TvbRange.uint
+
 -- Display: Investment Fund Class
 bme_bmeequities_replay_bmegate_v1_6.investment_fund_class.display = function(value)
   if value == 0 then
@@ -2089,7 +2239,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.investment_fund_class.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.investment_fund_class.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.investment_fund_class.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.investment_fund_class.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.investment_fund_class, range, value, display)
@@ -2103,11 +2253,14 @@ bme_bmeequities_replay_bmegate_v1_6.investment_fund_cut_off_time = {}
 -- Size: Investment Fund Cut Off Time
 bme_bmeequities_replay_bmegate_v1_6.investment_fund_cut_off_time.size = 8
 
+-- Parse: Investment Fund Cut Off Time
+bme_bmeequities_replay_bmegate_v1_6.investment_fund_cut_off_time.parse = TvbRange.le_int64
+
 -- Dissect: Investment Fund Cut Off Time
 bme_bmeequities_replay_bmegate_v1_6.investment_fund_cut_off_time.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.investment_fund_cut_off_time.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = bme_bmeequities_replay_bmegate_v1_6.investment_fund_cut_off_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_bme_bmeequities_replay_bmegate_v1_6.fields.investment_fund_cut_off_time
@@ -2243,6 +2396,9 @@ bme_bmeequities_replay_bmegate_v1_6.investment_fund_minimum_maintenance_amount =
 -- Size: Investment Fund Minimum Maintenance Amount
 bme_bmeequities_replay_bmegate_v1_6.investment_fund_minimum_maintenance_amount.size = 8
 
+-- Parse: Investment Fund Minimum Maintenance Amount
+bme_bmeequities_replay_bmegate_v1_6.investment_fund_minimum_maintenance_amount.parse = TvbRange.le_int64
+
 -- Display: Investment Fund Minimum Maintenance Amount
 bme_bmeequities_replay_bmegate_v1_6.investment_fund_minimum_maintenance_amount.display = function(value)
   return "Investment Fund Minimum Maintenance Amount: "..value
@@ -2257,7 +2413,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.investment_fund_minimum_maintenance_amount.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.investment_fund_minimum_maintenance_amount.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.investment_fund_minimum_maintenance_amount.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.investment_fund_minimum_maintenance_amount.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.investment_fund_minimum_maintenance_amount.display(value, buffer, offset, packet, parent)
 
@@ -2271,6 +2427,9 @@ bme_bmeequities_replay_bmegate_v1_6.investment_fund_minimum_subscription_amount 
 
 -- Size: Investment Fund Minimum Subscription Amount
 bme_bmeequities_replay_bmegate_v1_6.investment_fund_minimum_subscription_amount.size = 8
+
+-- Parse: Investment Fund Minimum Subscription Amount
+bme_bmeequities_replay_bmegate_v1_6.investment_fund_minimum_subscription_amount.parse = TvbRange.le_int64
 
 -- Display: Investment Fund Minimum Subscription Amount
 bme_bmeequities_replay_bmegate_v1_6.investment_fund_minimum_subscription_amount.display = function(value)
@@ -2286,7 +2445,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.investment_fund_minimum_subscription_amount.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.investment_fund_minimum_subscription_amount.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.investment_fund_minimum_subscription_amount.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.investment_fund_minimum_subscription_amount.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.investment_fund_minimum_subscription_amount.display(value, buffer, offset, packet, parent)
 
@@ -2301,6 +2460,9 @@ bme_bmeequities_replay_bmegate_v1_6.investment_fund_number_of_decimals = {}
 -- Size: Investment Fund Number Of Decimals
 bme_bmeequities_replay_bmegate_v1_6.investment_fund_number_of_decimals.size = 1
 
+-- Parse: Investment Fund Number Of Decimals
+bme_bmeequities_replay_bmegate_v1_6.investment_fund_number_of_decimals.parse = TvbRange.uint
+
 -- Display: Investment Fund Number Of Decimals
 bme_bmeequities_replay_bmegate_v1_6.investment_fund_number_of_decimals.display = function(value)
   return "Investment Fund Number Of Decimals: "..value
@@ -2310,7 +2472,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.investment_fund_number_of_decimals.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.investment_fund_number_of_decimals.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.investment_fund_number_of_decimals.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.investment_fund_number_of_decimals.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.investment_fund_number_of_decimals, range, value, display)
@@ -2324,6 +2486,9 @@ bme_bmeequities_replay_bmegate_v1_6.issue_date = {}
 -- Size: Issue Date
 bme_bmeequities_replay_bmegate_v1_6.issue_date.size = 4
 
+-- Parse: Issue Date
+bme_bmeequities_replay_bmegate_v1_6.issue_date.parse = TvbRange.le_int
+
 -- Display: Issue Date
 bme_bmeequities_replay_bmegate_v1_6.issue_date.display = function(value)
   return string.format("Issue Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -2333,7 +2498,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.issue_date.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.issue_date.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = bme_bmeequities_replay_bmegate_v1_6.issue_date.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.issue_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.issue_date, range, value, display)
@@ -2425,6 +2590,9 @@ bme_bmeequities_replay_bmegate_v1_6.last_admission_date = {}
 -- Size: Last Admission Date
 bme_bmeequities_replay_bmegate_v1_6.last_admission_date.size = 4
 
+-- Parse: Last Admission Date
+bme_bmeequities_replay_bmegate_v1_6.last_admission_date.parse = TvbRange.le_int
+
 -- Display: Last Admission Date
 bme_bmeequities_replay_bmegate_v1_6.last_admission_date.display = function(value)
   return string.format("Last Admission Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -2434,7 +2602,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.last_admission_date.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.last_admission_date.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = bme_bmeequities_replay_bmegate_v1_6.last_admission_date.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.last_admission_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.last_admission_date, range, value, display)
@@ -2447,6 +2615,9 @@ bme_bmeequities_replay_bmegate_v1_6.last_change_flag = {}
 
 -- Size: Last Change Flag
 bme_bmeequities_replay_bmegate_v1_6.last_change_flag.size = 1
+
+-- Parse: Last Change Flag
+bme_bmeequities_replay_bmegate_v1_6.last_change_flag.parse = TvbRange.uint
 
 -- Display: Last Change Flag
 bme_bmeequities_replay_bmegate_v1_6.last_change_flag.display = function(value)
@@ -2467,7 +2638,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.last_change_flag.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.last_change_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.last_change_flag.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.last_change_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.last_change_flag, range, value, display)
@@ -2480,6 +2651,9 @@ bme_bmeequities_replay_bmegate_v1_6.last_px = {}
 
 -- Size: Last Px
 bme_bmeequities_replay_bmegate_v1_6.last_px.size = 8
+
+-- Parse: Last Px
+bme_bmeequities_replay_bmegate_v1_6.last_px.parse = TvbRange.le_int64
 
 -- Display: Last Px
 bme_bmeequities_replay_bmegate_v1_6.last_px.display = function(value)
@@ -2495,7 +2669,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.last_px.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.last_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.last_px.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.last_px.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.last_px.display(value, buffer, offset, packet, parent)
 
@@ -2510,6 +2684,9 @@ bme_bmeequities_replay_bmegate_v1_6.last_qty = {}
 -- Size: Last Qty
 bme_bmeequities_replay_bmegate_v1_6.last_qty.size = 4
 
+-- Parse: Last Qty
+bme_bmeequities_replay_bmegate_v1_6.last_qty.parse = TvbRange.le_uint
+
 -- Display: Last Qty
 bme_bmeequities_replay_bmegate_v1_6.last_qty.display = function(value)
   return "Last Qty: "..value
@@ -2519,7 +2696,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.last_qty.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.last_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.last_qty.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.last_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.last_qty, range, value, display)
@@ -2533,6 +2710,9 @@ bme_bmeequities_replay_bmegate_v1_6.last_trading_day = {}
 -- Size: Last Trading Day
 bme_bmeequities_replay_bmegate_v1_6.last_trading_day.size = 4
 
+-- Parse: Last Trading Day
+bme_bmeequities_replay_bmegate_v1_6.last_trading_day.parse = TvbRange.le_int
+
 -- Display: Last Trading Day
 bme_bmeequities_replay_bmegate_v1_6.last_trading_day.display = function(value)
   return string.format("Last Trading Day: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -2542,7 +2722,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.last_trading_day.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.last_trading_day.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = bme_bmeequities_replay_bmegate_v1_6.last_trading_day.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.last_trading_day.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.last_trading_day, range, value, display)
@@ -2555,6 +2735,9 @@ bme_bmeequities_replay_bmegate_v1_6.li_spost = {}
 
 -- Size: Li Spost
 bme_bmeequities_replay_bmegate_v1_6.li_spost.size = 8
+
+-- Parse: Li Spost
+bme_bmeequities_replay_bmegate_v1_6.li_spost.parse = TvbRange.le_int64
 
 -- Display: Li Spost
 bme_bmeequities_replay_bmegate_v1_6.li_spost.display = function(value)
@@ -2570,7 +2753,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.li_spost.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.li_spost.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.li_spost.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.li_spost.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.li_spost.display(value, buffer, offset, packet, parent)
 
@@ -2584,6 +2767,9 @@ bme_bmeequities_replay_bmegate_v1_6.li_spre = {}
 
 -- Size: Li Spre
 bme_bmeequities_replay_bmegate_v1_6.li_spre.size = 8
+
+-- Parse: Li Spre
+bme_bmeequities_replay_bmegate_v1_6.li_spre.parse = TvbRange.le_int64
 
 -- Display: Li Spre
 bme_bmeequities_replay_bmegate_v1_6.li_spre.display = function(value)
@@ -2599,7 +2785,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.li_spre.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.li_spre.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.li_spre.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.li_spre.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.li_spre.display(value, buffer, offset, packet, parent)
 
@@ -2613,6 +2799,9 @@ bme_bmeequities_replay_bmegate_v1_6.liquid_instrument = {}
 
 -- Size: Liquid Instrument
 bme_bmeequities_replay_bmegate_v1_6.liquid_instrument.size = 1
+
+-- Parse: Liquid Instrument
+bme_bmeequities_replay_bmegate_v1_6.liquid_instrument.parse = TvbRange.uint
 
 -- Display: Liquid Instrument
 bme_bmeequities_replay_bmegate_v1_6.liquid_instrument.display = function(value)
@@ -2633,7 +2822,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.liquid_instrument.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.liquid_instrument.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.liquid_instrument.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.liquid_instrument.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.liquid_instrument, range, value, display)
@@ -2646,6 +2835,9 @@ bme_bmeequities_replay_bmegate_v1_6.liquidative_value = {}
 
 -- Size: Liquidative Value
 bme_bmeequities_replay_bmegate_v1_6.liquidative_value.size = 8
+
+-- Parse: Liquidative Value
+bme_bmeequities_replay_bmegate_v1_6.liquidative_value.parse = TvbRange.le_int64
 
 -- Display: Liquidative Value
 bme_bmeequities_replay_bmegate_v1_6.liquidative_value.display = function(value)
@@ -2661,7 +2853,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.liquidative_value.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.liquidative_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.liquidative_value.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.liquidative_value.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.liquidative_value.display(value, buffer, offset, packet, parent)
 
@@ -2676,6 +2868,9 @@ bme_bmeequities_replay_bmegate_v1_6.liquidative_value_date = {}
 -- Size: Liquidative Value Date
 bme_bmeequities_replay_bmegate_v1_6.liquidative_value_date.size = 4
 
+-- Parse: Liquidative Value Date
+bme_bmeequities_replay_bmegate_v1_6.liquidative_value_date.parse = TvbRange.le_int
+
 -- Display: Liquidative Value Date
 bme_bmeequities_replay_bmegate_v1_6.liquidative_value_date.display = function(value)
   return string.format("Liquidative Value Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -2685,7 +2880,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.liquidative_value_date.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.liquidative_value_date.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = bme_bmeequities_replay_bmegate_v1_6.liquidative_value_date.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.liquidative_value_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.liquidative_value_date, range, value, display)
@@ -2698,6 +2893,9 @@ bme_bmeequities_replay_bmegate_v1_6.logout_reason = {}
 
 -- Size: Logout Reason
 bme_bmeequities_replay_bmegate_v1_6.logout_reason.size = 1
+
+-- Parse: Logout Reason
+bme_bmeequities_replay_bmegate_v1_6.logout_reason.parse = TvbRange.uint
 
 -- Display: Logout Reason
 bme_bmeequities_replay_bmegate_v1_6.logout_reason.labels = {
@@ -2719,7 +2917,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.logout_reason.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.logout_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.logout_reason.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.logout_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.logout_reason, range, value, display)
@@ -2732,6 +2930,9 @@ bme_bmeequities_replay_bmegate_v1_6.low_limit_price = {}
 
 -- Size: Low Limit Price
 bme_bmeequities_replay_bmegate_v1_6.low_limit_price.size = 8
+
+-- Parse: Low Limit Price
+bme_bmeequities_replay_bmegate_v1_6.low_limit_price.parse = TvbRange.le_int64
 
 -- Display: Low Limit Price
 bme_bmeequities_replay_bmegate_v1_6.low_limit_price.display = function(value)
@@ -2747,7 +2948,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.low_limit_price.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.low_limit_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.low_limit_price.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.low_limit_price.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.low_limit_price.display(value, buffer, offset, packet, parent)
 
@@ -2800,6 +3001,9 @@ bme_bmeequities_replay_bmegate_v1_6.market_mechanism = {}
 -- Size: Market Mechanism
 bme_bmeequities_replay_bmegate_v1_6.market_mechanism.size = 1
 
+-- Parse: Market Mechanism
+bme_bmeequities_replay_bmegate_v1_6.market_mechanism.parse = TvbRange.string
+
 -- Display: Market Mechanism
 bme_bmeequities_replay_bmegate_v1_6.market_mechanism.labels = {
   ["0"] = "Market Mechanism: Central Limit Order Book (0)",
@@ -2816,7 +3020,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.market_mechanism.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.market_mechanism.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_bmeequities_replay_bmegate_v1_6.market_mechanism.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.market_mechanism.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.market_mechanism, range, value, display)
@@ -2915,6 +3119,9 @@ bme_bmeequities_replay_bmegate_v1_6.maturity_date = {}
 -- Size: Maturity Date
 bme_bmeequities_replay_bmegate_v1_6.maturity_date.size = 4
 
+-- Parse: Maturity Date
+bme_bmeequities_replay_bmegate_v1_6.maturity_date.parse = TvbRange.le_int
+
 -- Display: Maturity Date
 bme_bmeequities_replay_bmegate_v1_6.maturity_date.display = function(value)
   return string.format("Maturity Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -2924,7 +3131,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.maturity_date.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.maturity_date.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = bme_bmeequities_replay_bmegate_v1_6.maturity_date.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.maturity_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.maturity_date, range, value, display)
@@ -2977,6 +3184,9 @@ bme_bmeequities_replay_bmegate_v1_6.message_size = {}
 -- Size: Message Size
 bme_bmeequities_replay_bmegate_v1_6.message_size.size = 2
 
+-- Parse: Message Size
+bme_bmeequities_replay_bmegate_v1_6.message_size.parse = TvbRange.le_uint
+
 -- Display: Message Size
 bme_bmeequities_replay_bmegate_v1_6.message_size.display = function(value)
   return "Message Size: "..value
@@ -2986,7 +3196,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.message_size.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.message_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.message_size.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.message_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.message_size, range, value, display)
@@ -2999,6 +3209,9 @@ bme_bmeequities_replay_bmegate_v1_6.message_type = {}
 
 -- Size: Message Type
 bme_bmeequities_replay_bmegate_v1_6.message_type.size = 1
+
+-- Parse: Message Type
+bme_bmeequities_replay_bmegate_v1_6.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 bme_bmeequities_replay_bmegate_v1_6.message_type.display = function(value)
@@ -3085,7 +3298,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.message_type.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.message_type.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.message_type, range, value, display)
@@ -3099,6 +3312,9 @@ bme_bmeequities_replay_bmegate_v1_6.min_trade_vol = {}
 -- Size: Min Trade Vol
 bme_bmeequities_replay_bmegate_v1_6.min_trade_vol.size = 4
 
+-- Parse: Min Trade Vol
+bme_bmeequities_replay_bmegate_v1_6.min_trade_vol.parse = TvbRange.le_uint
+
 -- Display: Min Trade Vol
 bme_bmeequities_replay_bmegate_v1_6.min_trade_vol.display = function(value)
   return "Min Trade Vol: "..value
@@ -3108,7 +3324,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.min_trade_vol.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.min_trade_vol.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.min_trade_vol.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.min_trade_vol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.min_trade_vol, range, value, display)
@@ -3122,6 +3338,9 @@ bme_bmeequities_replay_bmegate_v1_6.minimum_authorized_shares = {}
 -- Size: Minimum Authorized Shares
 bme_bmeequities_replay_bmegate_v1_6.minimum_authorized_shares.size = 4
 
+-- Parse: Minimum Authorized Shares
+bme_bmeequities_replay_bmegate_v1_6.minimum_authorized_shares.parse = TvbRange.le_uint
+
 -- Display: Minimum Authorized Shares
 bme_bmeequities_replay_bmegate_v1_6.minimum_authorized_shares.display = function(value)
   return "Minimum Authorized Shares: "..value
@@ -3131,7 +3350,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.minimum_authorized_shares.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.minimum_authorized_shares.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.minimum_authorized_shares.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.minimum_authorized_shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.minimum_authorized_shares, range, value, display)
@@ -3144,6 +3363,9 @@ bme_bmeequities_replay_bmegate_v1_6.minimum_capital = {}
 
 -- Size: Minimum Capital
 bme_bmeequities_replay_bmegate_v1_6.minimum_capital.size = 8
+
+-- Parse: Minimum Capital
+bme_bmeequities_replay_bmegate_v1_6.minimum_capital.parse = TvbRange.le_int64
 
 -- Display: Minimum Capital
 bme_bmeequities_replay_bmegate_v1_6.minimum_capital.display = function(value)
@@ -3159,7 +3381,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.minimum_capital.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.minimum_capital.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.minimum_capital.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.minimum_capital.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.minimum_capital.display(value, buffer, offset, packet, parent)
 
@@ -3174,6 +3396,9 @@ bme_bmeequities_replay_bmegate_v1_6.minimum_display_qty = {}
 -- Size: Minimum Display Qty
 bme_bmeequities_replay_bmegate_v1_6.minimum_display_qty.size = 4
 
+-- Parse: Minimum Display Qty
+bme_bmeequities_replay_bmegate_v1_6.minimum_display_qty.parse = TvbRange.le_uint
+
 -- Display: Minimum Display Qty
 bme_bmeequities_replay_bmegate_v1_6.minimum_display_qty.display = function(value)
   return "Minimum Display Qty: "..value
@@ -3183,7 +3408,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.minimum_display_qty.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.minimum_display_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.minimum_display_qty.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.minimum_display_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.minimum_display_qty, range, value, display)
@@ -3197,6 +3422,9 @@ bme_bmeequities_replay_bmegate_v1_6.modality_mask_b_4 = {}
 -- Size: Modality Mask B 4
 bme_bmeequities_replay_bmegate_v1_6.modality_mask_b_4.size = 4
 
+-- Parse: Modality Mask B 4
+bme_bmeequities_replay_bmegate_v1_6.modality_mask_b_4.parse = TvbRange.le_uint
+
 -- Display: Modality Mask B 4
 bme_bmeequities_replay_bmegate_v1_6.modality_mask_b_4.display = function(value)
   return "Modality Mask B 4: "..value
@@ -3206,7 +3434,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.modality_mask_b_4.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.modality_mask_b_4.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.modality_mask_b_4.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.modality_mask_b_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.modality_mask_b_4, range, value, display)
@@ -3220,6 +3448,9 @@ bme_bmeequities_replay_bmegate_v1_6.msg_rejected_reference = {}
 -- Size: Msg Rejected Reference
 bme_bmeequities_replay_bmegate_v1_6.msg_rejected_reference.size = 7
 
+-- Parse: Msg Rejected Reference
+bme_bmeequities_replay_bmegate_v1_6.msg_rejected_reference.parse = TvbRange.bytes
+
 -- Display: Msg Rejected Reference
 bme_bmeequities_replay_bmegate_v1_6.msg_rejected_reference.display = function(value)
   return "Msg Rejected Reference: "..value
@@ -3229,7 +3460,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.msg_rejected_reference.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.msg_rejected_reference.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = bme_bmeequities_replay_bmegate_v1_6.msg_rejected_reference.parse(range):tohex(false, " ")
   local display = bme_bmeequities_replay_bmegate_v1_6.msg_rejected_reference.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.msg_rejected_reference, range, range:raw(), display)
@@ -3242,6 +3473,9 @@ bme_bmeequities_replay_bmegate_v1_6.nav_communication_term = {}
 
 -- Size: Nav Communication Term
 bme_bmeequities_replay_bmegate_v1_6.nav_communication_term.size = 1
+
+-- Parse: Nav Communication Term
+bme_bmeequities_replay_bmegate_v1_6.nav_communication_term.parse = TvbRange.string
 
 -- Display: Nav Communication Term
 bme_bmeequities_replay_bmegate_v1_6.nav_communication_term.labels = {
@@ -3258,7 +3492,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.nav_communication_term.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.nav_communication_term.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_bmeequities_replay_bmegate_v1_6.nav_communication_term.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.nav_communication_term.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.nav_communication_term, range, value, display)
@@ -3311,6 +3545,9 @@ bme_bmeequities_replay_bmegate_v1_6.net_asset_value_indicator = {}
 -- Size: Net Asset Value Indicator
 bme_bmeequities_replay_bmegate_v1_6.net_asset_value_indicator.size = 1
 
+-- Parse: Net Asset Value Indicator
+bme_bmeequities_replay_bmegate_v1_6.net_asset_value_indicator.parse = TvbRange.uint
+
 -- Display: Net Asset Value Indicator
 bme_bmeequities_replay_bmegate_v1_6.net_asset_value_indicator.display = function(value)
   if value == 0 then
@@ -3330,7 +3567,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.net_asset_value_indicator.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.net_asset_value_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.net_asset_value_indicator.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.net_asset_value_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.net_asset_value_indicator, range, value, display)
@@ -3343,6 +3580,9 @@ bme_bmeequities_replay_bmegate_v1_6.network_status_value = {}
 
 -- Size: Network Status Value
 bme_bmeequities_replay_bmegate_v1_6.network_status_value.size = 1
+
+-- Parse: Network Status Value
+bme_bmeequities_replay_bmegate_v1_6.network_status_value.parse = TvbRange.uint
 
 -- Display: Network Status Value
 bme_bmeequities_replay_bmegate_v1_6.network_status_value.labels = {
@@ -3360,7 +3600,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.network_status_value.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.network_status_value.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.network_status_value.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.network_status_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.network_status_value, range, value, display)
@@ -3413,6 +3653,9 @@ bme_bmeequities_replay_bmegate_v1_6.non_availability_reason = {}
 -- Size: Non Availability Reason
 bme_bmeequities_replay_bmegate_v1_6.non_availability_reason.size = 1
 
+-- Parse: Non Availability Reason
+bme_bmeequities_replay_bmegate_v1_6.non_availability_reason.parse = TvbRange.uint
+
 -- Display: Non Availability Reason
 bme_bmeequities_replay_bmegate_v1_6.non_availability_reason.labels = {
   [0] = "Non Availability Reason: Not Halted (0)",
@@ -3430,7 +3673,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.non_availability_reason.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.non_availability_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.non_availability_reason.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.non_availability_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.non_availability_reason, range, value, display)
@@ -3444,6 +3687,9 @@ bme_bmeequities_replay_bmegate_v1_6.nt_position_limit = {}
 -- Size: Nt Position Limit
 bme_bmeequities_replay_bmegate_v1_6.nt_position_limit.size = 8
 
+-- Parse: Nt Position Limit
+bme_bmeequities_replay_bmegate_v1_6.nt_position_limit.parse = TvbRange.le_uint64
+
 -- Display: Nt Position Limit
 bme_bmeequities_replay_bmegate_v1_6.nt_position_limit.display = function(value)
   return "Nt Position Limit: "..value
@@ -3453,7 +3699,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.nt_position_limit.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.nt_position_limit.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = bme_bmeequities_replay_bmegate_v1_6.nt_position_limit.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.nt_position_limit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.nt_position_limit, range, value, display)
@@ -3467,6 +3713,9 @@ bme_bmeequities_replay_bmegate_v1_6.number_of_decimals = {}
 -- Size: Number Of Decimals
 bme_bmeequities_replay_bmegate_v1_6.number_of_decimals.size = 1
 
+-- Parse: Number Of Decimals
+bme_bmeequities_replay_bmegate_v1_6.number_of_decimals.parse = TvbRange.uint
+
 -- Display: Number Of Decimals
 bme_bmeequities_replay_bmegate_v1_6.number_of_decimals.display = function(value)
   return "Number Of Decimals: "..value
@@ -3476,7 +3725,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.number_of_decimals.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.number_of_decimals.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.number_of_decimals.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.number_of_decimals.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.number_of_decimals, range, value, display)
@@ -3490,6 +3739,9 @@ bme_bmeequities_replay_bmegate_v1_6.number_of_holders = {}
 -- Size: Number Of Holders
 bme_bmeequities_replay_bmegate_v1_6.number_of_holders.size = 4
 
+-- Parse: Number Of Holders
+bme_bmeequities_replay_bmegate_v1_6.number_of_holders.parse = TvbRange.le_uint
+
 -- Display: Number Of Holders
 bme_bmeequities_replay_bmegate_v1_6.number_of_holders.display = function(value)
   return "Number Of Holders: "..value
@@ -3499,7 +3751,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.number_of_holders.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.number_of_holders.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.number_of_holders.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.number_of_holders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.number_of_holders, range, value, display)
@@ -3513,6 +3765,9 @@ bme_bmeequities_replay_bmegate_v1_6.order_number_of_decimals = {}
 -- Size: Order Number Of Decimals
 bme_bmeequities_replay_bmegate_v1_6.order_number_of_decimals.size = 1
 
+-- Parse: Order Number Of Decimals
+bme_bmeequities_replay_bmegate_v1_6.order_number_of_decimals.parse = TvbRange.uint
+
 -- Display: Order Number Of Decimals
 bme_bmeequities_replay_bmegate_v1_6.order_number_of_decimals.display = function(value)
   return "Order Number Of Decimals: "..value
@@ -3522,7 +3777,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.order_number_of_decimals.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.order_number_of_decimals.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.order_number_of_decimals.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.order_number_of_decimals.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.order_number_of_decimals, range, value, display)
@@ -3535,6 +3790,9 @@ bme_bmeequities_replay_bmegate_v1_6.order_static_range = {}
 
 -- Size: Order Static Range
 bme_bmeequities_replay_bmegate_v1_6.order_static_range.size = 8
+
+-- Parse: Order Static Range
+bme_bmeequities_replay_bmegate_v1_6.order_static_range.parse = TvbRange.le_int64
 
 -- Display: Order Static Range
 bme_bmeequities_replay_bmegate_v1_6.order_static_range.display = function(value)
@@ -3550,7 +3808,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.order_static_range.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.order_static_range.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.order_static_range.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.order_static_range.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.order_static_range.display(value, buffer, offset, packet, parent)
 
@@ -3564,6 +3822,9 @@ bme_bmeequities_replay_bmegate_v1_6.outstanding_capital = {}
 
 -- Size: Outstanding Capital
 bme_bmeequities_replay_bmegate_v1_6.outstanding_capital.size = 8
+
+-- Parse: Outstanding Capital
+bme_bmeequities_replay_bmegate_v1_6.outstanding_capital.parse = TvbRange.le_int64
 
 -- Display: Outstanding Capital
 bme_bmeequities_replay_bmegate_v1_6.outstanding_capital.display = function(value)
@@ -3579,7 +3840,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.outstanding_capital.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.outstanding_capital.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.outstanding_capital.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.outstanding_capital.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.outstanding_capital.display(value, buffer, offset, packet, parent)
 
@@ -3594,6 +3855,9 @@ bme_bmeequities_replay_bmegate_v1_6.outstanding_shares = {}
 -- Size: Outstanding Shares
 bme_bmeequities_replay_bmegate_v1_6.outstanding_shares.size = 4
 
+-- Parse: Outstanding Shares
+bme_bmeequities_replay_bmegate_v1_6.outstanding_shares.parse = TvbRange.le_uint
+
 -- Display: Outstanding Shares
 bme_bmeequities_replay_bmegate_v1_6.outstanding_shares.display = function(value)
   return "Outstanding Shares: "..value
@@ -3603,7 +3867,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.outstanding_shares.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.outstanding_shares.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.outstanding_shares.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.outstanding_shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.outstanding_shares, range, value, display)
@@ -3656,6 +3920,9 @@ bme_bmeequities_replay_bmegate_v1_6.position_limit = {}
 -- Size: Position Limit
 bme_bmeequities_replay_bmegate_v1_6.position_limit.size = 8
 
+-- Parse: Position Limit
+bme_bmeequities_replay_bmegate_v1_6.position_limit.parse = TvbRange.le_int64
+
 -- Display: Position Limit
 bme_bmeequities_replay_bmegate_v1_6.position_limit.display = function(value)
   return "Position Limit: "..value
@@ -3670,7 +3937,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.position_limit.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.position_limit.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.position_limit.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.position_limit.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.position_limit.display(value, buffer, offset, packet, parent)
 
@@ -3684,6 +3951,9 @@ bme_bmeequities_replay_bmegate_v1_6.pre_trade_transparency_waiver = {}
 
 -- Size: Pre Trade Transparency Waiver
 bme_bmeequities_replay_bmegate_v1_6.pre_trade_transparency_waiver.size = 1
+
+-- Parse: Pre Trade Transparency Waiver
+bme_bmeequities_replay_bmegate_v1_6.pre_trade_transparency_waiver.parse = TvbRange.string
 
 -- Display: Pre Trade Transparency Waiver
 bme_bmeequities_replay_bmegate_v1_6.pre_trade_transparency_waiver.labels = {
@@ -3700,7 +3970,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.pre_trade_transparency_waiver.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.pre_trade_transparency_waiver.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_bmeequities_replay_bmegate_v1_6.pre_trade_transparency_waiver.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.pre_trade_transparency_waiver.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.pre_trade_transparency_waiver, range, value, display)
@@ -3713,6 +3983,9 @@ bme_bmeequities_replay_bmegate_v1_6.price = {}
 
 -- Size: Price
 bme_bmeequities_replay_bmegate_v1_6.price.size = 8
+
+-- Parse: Price
+bme_bmeequities_replay_bmegate_v1_6.price.parse = TvbRange.le_int64
 
 -- Display: Price
 bme_bmeequities_replay_bmegate_v1_6.price.display = function(value)
@@ -3728,7 +4001,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.price.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.price.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.price.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.price.display(value, buffer, offset, packet, parent)
 
@@ -3742,6 +4015,9 @@ bme_bmeequities_replay_bmegate_v1_6.price_2 = {}
 
 -- Size: Price 2
 bme_bmeequities_replay_bmegate_v1_6.price_2.size = 8
+
+-- Parse: Price 2
+bme_bmeequities_replay_bmegate_v1_6.price_2.parse = TvbRange.le_int64
 
 -- Display: Price 2
 bme_bmeequities_replay_bmegate_v1_6.price_2.display = function(value)
@@ -3757,7 +4033,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.price_2.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.price_2.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.price_2.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.price_2.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.price_2.display(value, buffer, offset, packet, parent)
 
@@ -3771,6 +4047,9 @@ bme_bmeequities_replay_bmegate_v1_6.price_tick_rule = {}
 
 -- Size: Price Tick Rule
 bme_bmeequities_replay_bmegate_v1_6.price_tick_rule.size = 1
+
+-- Parse: Price Tick Rule
+bme_bmeequities_replay_bmegate_v1_6.price_tick_rule.parse = TvbRange.uint
 
 -- Display: Price Tick Rule
 bme_bmeequities_replay_bmegate_v1_6.price_tick_rule.labels = {
@@ -3791,7 +4070,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.price_tick_rule.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.price_tick_rule.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.price_tick_rule.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.price_tick_rule.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.price_tick_rule, range, value, display)
@@ -3805,6 +4084,9 @@ bme_bmeequities_replay_bmegate_v1_6.priority = {}
 -- Size: Priority
 bme_bmeequities_replay_bmegate_v1_6.priority.size = 4
 
+-- Parse: Priority
+bme_bmeequities_replay_bmegate_v1_6.priority.parse = TvbRange.le_uint
+
 -- Display: Priority
 bme_bmeequities_replay_bmegate_v1_6.priority.display = function(value)
   return "Priority: "..value
@@ -3814,7 +4096,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.priority.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.priority.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.priority.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.priority.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.priority, range, value, display)
@@ -3828,6 +4110,9 @@ bme_bmeequities_replay_bmegate_v1_6.priority_2 = {}
 -- Size: Priority 2
 bme_bmeequities_replay_bmegate_v1_6.priority_2.size = 4
 
+-- Parse: Priority 2
+bme_bmeequities_replay_bmegate_v1_6.priority_2.parse = TvbRange.le_uint
+
 -- Display: Priority 2
 bme_bmeequities_replay_bmegate_v1_6.priority_2.display = function(value)
   return "Priority 2: "..value
@@ -3837,7 +4122,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.priority_2.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.priority_2.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.priority_2.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.priority_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.priority_2, range, value, display)
@@ -3898,11 +4183,14 @@ bme_bmeequities_replay_bmegate_v1_6.publish_date_and_time = {}
 -- Size: Publish Date And Time
 bme_bmeequities_replay_bmegate_v1_6.publish_date_and_time.size = 8
 
+-- Parse: Publish Date And Time
+bme_bmeequities_replay_bmegate_v1_6.publish_date_and_time.parse = TvbRange.le_int64
+
 -- Dissect: Publish Date And Time
 bme_bmeequities_replay_bmegate_v1_6.publish_date_and_time.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.publish_date_and_time.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = bme_bmeequities_replay_bmegate_v1_6.publish_date_and_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_bme_bmeequities_replay_bmegate_v1_6.fields.publish_date_and_time
@@ -3921,6 +4209,9 @@ bme_bmeequities_replay_bmegate_v1_6.put_or_call = {}
 -- Size: Put Or Call
 bme_bmeequities_replay_bmegate_v1_6.put_or_call.size = 1
 
+-- Parse: Put Or Call
+bme_bmeequities_replay_bmegate_v1_6.put_or_call.parse = TvbRange.string
+
 -- Display: Put Or Call
 bme_bmeequities_replay_bmegate_v1_6.put_or_call.labels = {
   ["C"] = "Put Or Call: Call (C)",
@@ -3936,7 +4227,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.put_or_call.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.put_or_call.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_bmeequities_replay_bmegate_v1_6.put_or_call.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.put_or_call.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.put_or_call, range, value, display)
@@ -3949,6 +4240,9 @@ bme_bmeequities_replay_bmegate_v1_6.reference_price = {}
 
 -- Size: Reference Price
 bme_bmeequities_replay_bmegate_v1_6.reference_price.size = 8
+
+-- Parse: Reference Price
+bme_bmeequities_replay_bmegate_v1_6.reference_price.parse = TvbRange.le_int64
 
 -- Display: Reference Price
 bme_bmeequities_replay_bmegate_v1_6.reference_price.display = function(value)
@@ -3964,7 +4258,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.reference_price.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.reference_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.reference_price.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.reference_price.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.reference_price.display(value, buffer, offset, packet, parent)
 
@@ -3978,6 +4272,9 @@ bme_bmeequities_replay_bmegate_v1_6.reference_trading_venue = {}
 
 -- Size: Reference Trading Venue
 bme_bmeequities_replay_bmegate_v1_6.reference_trading_venue.size = 1
+
+-- Parse: Reference Trading Venue
+bme_bmeequities_replay_bmegate_v1_6.reference_trading_venue.parse = TvbRange.string
 
 -- Display: Reference Trading Venue
 bme_bmeequities_replay_bmegate_v1_6.reference_trading_venue.labels = {
@@ -3995,7 +4292,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.reference_trading_venue.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.reference_trading_venue.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_bmeequities_replay_bmegate_v1_6.reference_trading_venue.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.reference_trading_venue.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.reference_trading_venue, range, value, display)
@@ -4009,6 +4306,9 @@ bme_bmeequities_replay_bmegate_v1_6.request_id = {}
 -- Size: Request Id
 bme_bmeequities_replay_bmegate_v1_6.request_id.size = 4
 
+-- Parse: Request Id
+bme_bmeequities_replay_bmegate_v1_6.request_id.parse = TvbRange.le_uint
+
 -- Display: Request Id
 bme_bmeequities_replay_bmegate_v1_6.request_id.display = function(value)
   return "Request Id: "..value
@@ -4018,7 +4318,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.request_id.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.request_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.request_id.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.request_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.request_id, range, value, display)
@@ -4031,6 +4331,9 @@ bme_bmeequities_replay_bmegate_v1_6.retail_flag = {}
 
 -- Size: Retail Flag
 bme_bmeequities_replay_bmegate_v1_6.retail_flag.size = 1
+
+-- Parse: Retail Flag
+bme_bmeequities_replay_bmegate_v1_6.retail_flag.parse = TvbRange.uint
 
 -- Display: Retail Flag
 bme_bmeequities_replay_bmegate_v1_6.retail_flag.display = function(value)
@@ -4051,7 +4354,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.retail_flag.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.retail_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.retail_flag.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.retail_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.retail_flag, range, value, display)
@@ -4064,6 +4367,9 @@ bme_bmeequities_replay_bmegate_v1_6.retail_flag_2 = {}
 
 -- Size: Retail Flag 2
 bme_bmeequities_replay_bmegate_v1_6.retail_flag_2.size = 1
+
+-- Parse: Retail Flag 2
+bme_bmeequities_replay_bmegate_v1_6.retail_flag_2.parse = TvbRange.uint
 
 -- Display: Retail Flag 2
 bme_bmeequities_replay_bmegate_v1_6.retail_flag_2.display = function(value)
@@ -4084,7 +4390,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.retail_flag_2.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.retail_flag_2.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.retail_flag_2.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.retail_flag_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.retail_flag_2, range, value, display)
@@ -4097,6 +4403,9 @@ bme_bmeequities_replay_bmegate_v1_6.retail_service_flag = {}
 
 -- Size: Retail Service Flag
 bme_bmeequities_replay_bmegate_v1_6.retail_service_flag.size = 1
+
+-- Parse: Retail Service Flag
+bme_bmeequities_replay_bmegate_v1_6.retail_service_flag.parse = TvbRange.uint
 
 -- Display: Retail Service Flag
 bme_bmeequities_replay_bmegate_v1_6.retail_service_flag.display = function(value)
@@ -4117,7 +4426,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.retail_service_flag.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.retail_service_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.retail_service_flag.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.retail_service_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.retail_service_flag, range, value, display)
@@ -4131,6 +4440,9 @@ bme_bmeequities_replay_bmegate_v1_6.round_lot = {}
 -- Size: Round Lot
 bme_bmeequities_replay_bmegate_v1_6.round_lot.size = 4
 
+-- Parse: Round Lot
+bme_bmeequities_replay_bmegate_v1_6.round_lot.parse = TvbRange.le_uint
+
 -- Display: Round Lot
 bme_bmeequities_replay_bmegate_v1_6.round_lot.display = function(value)
   return "Round Lot: "..value
@@ -4140,7 +4452,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.round_lot.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.round_lot.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.round_lot.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.round_lot.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.round_lot, range, value, display)
@@ -4154,6 +4466,9 @@ bme_bmeequities_replay_bmegate_v1_6.secondary_order_id = {}
 -- Size: Secondary Order Id
 bme_bmeequities_replay_bmegate_v1_6.secondary_order_id.size = 4
 
+-- Parse: Secondary Order Id
+bme_bmeequities_replay_bmegate_v1_6.secondary_order_id.parse = TvbRange.le_uint
+
 -- Display: Secondary Order Id
 bme_bmeequities_replay_bmegate_v1_6.secondary_order_id.display = function(value)
   return "Secondary Order Id: "..value
@@ -4163,7 +4478,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.secondary_order_id.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.secondary_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.secondary_order_id.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.secondary_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.secondary_order_id, range, value, display)
@@ -4177,6 +4492,9 @@ bme_bmeequities_replay_bmegate_v1_6.secondary_order_id_2 = {}
 -- Size: Secondary Order Id 2
 bme_bmeequities_replay_bmegate_v1_6.secondary_order_id_2.size = 4
 
+-- Parse: Secondary Order Id 2
+bme_bmeequities_replay_bmegate_v1_6.secondary_order_id_2.parse = TvbRange.le_uint
+
 -- Display: Secondary Order Id 2
 bme_bmeequities_replay_bmegate_v1_6.secondary_order_id_2.display = function(value)
   return "Secondary Order Id 2: "..value
@@ -4186,7 +4504,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.secondary_order_id_2.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.secondary_order_id_2.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.secondary_order_id_2.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.secondary_order_id_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.secondary_order_id_2, range, value, display)
@@ -4199,6 +4517,9 @@ bme_bmeequities_replay_bmegate_v1_6.security_code = {}
 
 -- Size: Security Code
 bme_bmeequities_replay_bmegate_v1_6.security_code.size = 4
+
+-- Parse: Security Code
+bme_bmeequities_replay_bmegate_v1_6.security_code.parse = TvbRange.le_uint
 
 -- Display: Security Code
 bme_bmeequities_replay_bmegate_v1_6.security_code.display = function(value)
@@ -4214,7 +4535,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.security_code.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.security_code.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.security_code.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.security_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.security_code, range, value, display)
@@ -4363,6 +4684,9 @@ bme_bmeequities_replay_bmegate_v1_6.security_status = {}
 -- Size: Security Status
 bme_bmeequities_replay_bmegate_v1_6.security_status.size = 1
 
+-- Parse: Security Status
+bme_bmeequities_replay_bmegate_v1_6.security_status.parse = TvbRange.string
+
 -- Display: Security Status
 bme_bmeequities_replay_bmegate_v1_6.security_status.labels = {
   ["1"] = "Security Status: Active (1)",
@@ -4377,7 +4701,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.security_status.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.security_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_bmeequities_replay_bmegate_v1_6.security_status.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.security_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.security_status, range, value, display)
@@ -4452,6 +4776,9 @@ bme_bmeequities_replay_bmegate_v1_6.security_trading_status = {}
 -- Size: Security Trading Status
 bme_bmeequities_replay_bmegate_v1_6.security_trading_status.size = 1
 
+-- Parse: Security Trading Status
+bme_bmeequities_replay_bmegate_v1_6.security_trading_status.parse = TvbRange.uint
+
 -- Display: Security Trading Status
 bme_bmeequities_replay_bmegate_v1_6.security_trading_status.labels = {
   [17] = "Security Trading Status: Ready To Trade (17)",
@@ -4472,7 +4799,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.security_trading_status.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.security_trading_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.security_trading_status.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.security_trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.security_trading_status, range, value, display)
@@ -4552,6 +4879,9 @@ bme_bmeequities_replay_bmegate_v1_6.self_match_prevention = {}
 -- Size: Self Match Prevention
 bme_bmeequities_replay_bmegate_v1_6.self_match_prevention.size = 1
 
+-- Parse: Self Match Prevention
+bme_bmeequities_replay_bmegate_v1_6.self_match_prevention.parse = TvbRange.uint
+
 -- Display: Self Match Prevention
 bme_bmeequities_replay_bmegate_v1_6.self_match_prevention.display = function(value)
   if value == 0 then
@@ -4571,7 +4901,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.self_match_prevention.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.self_match_prevention.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.self_match_prevention.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.self_match_prevention.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.self_match_prevention, range, value, display)
@@ -4585,6 +4915,9 @@ bme_bmeequities_replay_bmegate_v1_6.sequence_number = {}
 -- Size: Sequence Number
 bme_bmeequities_replay_bmegate_v1_6.sequence_number.size = 4
 
+-- Parse: Sequence Number
+bme_bmeequities_replay_bmegate_v1_6.sequence_number.parse = TvbRange.le_uint
+
 -- Display: Sequence Number
 bme_bmeequities_replay_bmegate_v1_6.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -4594,7 +4927,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.sequence_number.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.sequence_number, range, value, display)
@@ -4608,6 +4941,9 @@ bme_bmeequities_replay_bmegate_v1_6.sequence_number_from = {}
 -- Size: Sequence Number From
 bme_bmeequities_replay_bmegate_v1_6.sequence_number_from.size = 4
 
+-- Parse: Sequence Number From
+bme_bmeequities_replay_bmegate_v1_6.sequence_number_from.parse = TvbRange.le_uint
+
 -- Display: Sequence Number From
 bme_bmeequities_replay_bmegate_v1_6.sequence_number_from.display = function(value)
   return "Sequence Number From: "..value
@@ -4617,7 +4953,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.sequence_number_from.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.sequence_number_from.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.sequence_number_from.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.sequence_number_from.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.sequence_number_from, range, value, display)
@@ -4631,6 +4967,9 @@ bme_bmeequities_replay_bmegate_v1_6.sequence_number_to = {}
 -- Size: Sequence Number To
 bme_bmeequities_replay_bmegate_v1_6.sequence_number_to.size = 4
 
+-- Parse: Sequence Number To
+bme_bmeequities_replay_bmegate_v1_6.sequence_number_to.parse = TvbRange.le_uint
+
 -- Display: Sequence Number To
 bme_bmeequities_replay_bmegate_v1_6.sequence_number_to.display = function(value)
   return "Sequence Number To: "..value
@@ -4640,7 +4979,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.sequence_number_to.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.sequence_number_to.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.sequence_number_to.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.sequence_number_to.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.sequence_number_to, range, value, display)
@@ -4654,6 +4993,9 @@ bme_bmeequities_replay_bmegate_v1_6.session_date = {}
 -- Size: Session Date
 bme_bmeequities_replay_bmegate_v1_6.session_date.size = 4
 
+-- Parse: Session Date
+bme_bmeequities_replay_bmegate_v1_6.session_date.parse = TvbRange.le_int
+
 -- Display: Session Date
 bme_bmeequities_replay_bmegate_v1_6.session_date.display = function(value)
   return string.format("Session Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -4663,7 +5005,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.session_date.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.session_date.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = bme_bmeequities_replay_bmegate_v1_6.session_date.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.session_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.session_date, range, value, display)
@@ -4676,6 +5018,9 @@ bme_bmeequities_replay_bmegate_v1_6.session_reject_reason = {}
 
 -- Size: Session Reject Reason
 bme_bmeequities_replay_bmegate_v1_6.session_reject_reason.size = 1
+
+-- Parse: Session Reject Reason
+bme_bmeequities_replay_bmegate_v1_6.session_reject_reason.parse = TvbRange.uint
 
 -- Display: Session Reject Reason
 bme_bmeequities_replay_bmegate_v1_6.session_reject_reason.labels = {
@@ -4694,7 +5039,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.session_reject_reason.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.session_reject_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.session_reject_reason.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.session_reject_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.session_reject_reason, range, value, display)
@@ -4708,6 +5053,9 @@ bme_bmeequities_replay_bmegate_v1_6.settl_date = {}
 -- Size: Settl Date
 bme_bmeequities_replay_bmegate_v1_6.settl_date.size = 4
 
+-- Parse: Settl Date
+bme_bmeequities_replay_bmegate_v1_6.settl_date.parse = TvbRange.le_int
+
 -- Display: Settl Date
 bme_bmeequities_replay_bmegate_v1_6.settl_date.display = function(value)
   return string.format("Settl Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -4717,7 +5065,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.settl_date.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.settl_date.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = bme_bmeequities_replay_bmegate_v1_6.settl_date.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.settl_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.settl_date, range, value, display)
@@ -4730,6 +5078,9 @@ bme_bmeequities_replay_bmegate_v1_6.settlement_system = {}
 
 -- Size: Settlement System
 bme_bmeequities_replay_bmegate_v1_6.settlement_system.size = 1
+
+-- Parse: Settlement System
+bme_bmeequities_replay_bmegate_v1_6.settlement_system.parse = TvbRange.string
 
 -- Display: Settlement System
 bme_bmeequities_replay_bmegate_v1_6.settlement_system.labels = {
@@ -4745,7 +5096,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.settlement_system.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.settlement_system.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_bmeequities_replay_bmegate_v1_6.settlement_system.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.settlement_system.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.settlement_system, range, value, display)
@@ -4922,6 +5273,9 @@ bme_bmeequities_replay_bmegate_v1_6.sst_ipost = {}
 -- Size: Sst Ipost
 bme_bmeequities_replay_bmegate_v1_6.sst_ipost.size = 8
 
+-- Parse: Sst Ipost
+bme_bmeequities_replay_bmegate_v1_6.sst_ipost.parse = TvbRange.le_int64
+
 -- Display: Sst Ipost
 bme_bmeequities_replay_bmegate_v1_6.sst_ipost.display = function(value)
   return "Sst Ipost: "..value
@@ -4936,7 +5290,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.sst_ipost.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.sst_ipost.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.sst_ipost.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.sst_ipost.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.sst_ipost.display(value, buffer, offset, packet, parent)
 
@@ -4950,6 +5304,9 @@ bme_bmeequities_replay_bmegate_v1_6.sst_ipre = {}
 
 -- Size: Sst Ipre
 bme_bmeequities_replay_bmegate_v1_6.sst_ipre.size = 8
+
+-- Parse: Sst Ipre
+bme_bmeequities_replay_bmegate_v1_6.sst_ipre.parse = TvbRange.le_int64
 
 -- Display: Sst Ipre
 bme_bmeequities_replay_bmegate_v1_6.sst_ipre.display = function(value)
@@ -4965,7 +5322,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.sst_ipre.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.sst_ipre.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.sst_ipre.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.sst_ipre.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.sst_ipre.display(value, buffer, offset, packet, parent)
 
@@ -4979,6 +5336,9 @@ bme_bmeequities_replay_bmegate_v1_6.static_price = {}
 
 -- Size: Static Price
 bme_bmeequities_replay_bmegate_v1_6.static_price.size = 8
+
+-- Parse: Static Price
+bme_bmeequities_replay_bmegate_v1_6.static_price.parse = TvbRange.le_int64
 
 -- Display: Static Price
 bme_bmeequities_replay_bmegate_v1_6.static_price.display = function(value)
@@ -4994,7 +5354,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.static_price.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.static_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.static_price.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.static_price.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.static_price.display(value, buffer, offset, packet, parent)
 
@@ -5008,6 +5368,9 @@ bme_bmeequities_replay_bmegate_v1_6.static_range_type = {}
 
 -- Size: Static Range Type
 bme_bmeequities_replay_bmegate_v1_6.static_range_type.size = 1
+
+-- Parse: Static Range Type
+bme_bmeequities_replay_bmegate_v1_6.static_range_type.parse = TvbRange.string
 
 -- Display: Static Range Type
 bme_bmeequities_replay_bmegate_v1_6.static_range_type.labels = {
@@ -5023,7 +5386,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.static_range_type.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.static_range_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_bmeequities_replay_bmegate_v1_6.static_range_type.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.static_range_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.static_range_type, range, value, display)
@@ -5036,6 +5399,9 @@ bme_bmeequities_replay_bmegate_v1_6.status = {}
 
 -- Size: Status
 bme_bmeequities_replay_bmegate_v1_6.status.size = 1
+
+-- Parse: Status
+bme_bmeequities_replay_bmegate_v1_6.status.parse = TvbRange.uint
 
 -- Display: Status
 bme_bmeequities_replay_bmegate_v1_6.status.display = function(value)
@@ -5056,7 +5422,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.status.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.status.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.status, range, value, display)
@@ -5069,6 +5435,9 @@ bme_bmeequities_replay_bmegate_v1_6.strike_price = {}
 
 -- Size: Strike Price
 bme_bmeequities_replay_bmegate_v1_6.strike_price.size = 8
+
+-- Parse: Strike Price
+bme_bmeequities_replay_bmegate_v1_6.strike_price.parse = TvbRange.le_int64
 
 -- Display: Strike Price
 bme_bmeequities_replay_bmegate_v1_6.strike_price.display = function(value)
@@ -5084,7 +5453,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.strike_price.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.strike_price.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.strike_price.display(value, buffer, offset, packet, parent)
 
@@ -5098,6 +5467,9 @@ bme_bmeequities_replay_bmegate_v1_6.strike_value = {}
 
 -- Size: Strike Value
 bme_bmeequities_replay_bmegate_v1_6.strike_value.size = 8
+
+-- Parse: Strike Value
+bme_bmeequities_replay_bmegate_v1_6.strike_value.parse = TvbRange.le_int64
 
 -- Display: Strike Value
 bme_bmeequities_replay_bmegate_v1_6.strike_value.display = function(value)
@@ -5113,7 +5485,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.strike_value.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.strike_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.strike_value.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.strike_value.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.strike_value.display(value, buffer, offset, packet, parent)
 
@@ -5167,6 +5539,9 @@ bme_bmeequities_replay_bmegate_v1_6.subscriptions = {}
 -- Size: Subscriptions
 bme_bmeequities_replay_bmegate_v1_6.subscriptions.size = 1
 
+-- Parse: Subscriptions
+bme_bmeequities_replay_bmegate_v1_6.subscriptions.parse = TvbRange.uint
+
 -- Display: Subscriptions
 bme_bmeequities_replay_bmegate_v1_6.subscriptions.display = function(value)
   return "Subscriptions: "..value
@@ -5176,7 +5551,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.subscriptions.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.subscriptions.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.subscriptions.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.subscriptions.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.subscriptions, range, value, display)
@@ -5268,6 +5643,9 @@ bme_bmeequities_replay_bmegate_v1_6.test_production_ind = {}
 -- Size: Test Production Ind
 bme_bmeequities_replay_bmegate_v1_6.test_production_ind.size = 1
 
+-- Parse: Test Production Ind
+bme_bmeequities_replay_bmegate_v1_6.test_production_ind.parse = TvbRange.string
+
 -- Display: Test Production Ind
 bme_bmeequities_replay_bmegate_v1_6.test_production_ind.labels = {
   ["T"] = "Test Production Ind: Test (T)",
@@ -5282,7 +5660,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.test_production_ind.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.test_production_ind.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_bmeequities_replay_bmegate_v1_6.test_production_ind.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.test_production_ind.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.test_production_ind, range, value, display)
@@ -5335,6 +5713,9 @@ bme_bmeequities_replay_bmegate_v1_6.trad_ses_status = {}
 -- Size: Trad Ses Status
 bme_bmeequities_replay_bmegate_v1_6.trad_ses_status.size = 1
 
+-- Parse: Trad Ses Status
+bme_bmeequities_replay_bmegate_v1_6.trad_ses_status.parse = TvbRange.uint
+
 -- Display: Trad Ses Status
 bme_bmeequities_replay_bmegate_v1_6.trad_ses_status.labels = {
   [1] = "Trad Ses Status: Halted (1)",
@@ -5353,7 +5734,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.trad_ses_status.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.trad_ses_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.trad_ses_status.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.trad_ses_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.trad_ses_status, range, value, display)
@@ -5367,11 +5748,14 @@ bme_bmeequities_replay_bmegate_v1_6.trade_date = {}
 -- Size: Trade Date
 bme_bmeequities_replay_bmegate_v1_6.trade_date.size = 8
 
+-- Parse: Trade Date
+bme_bmeequities_replay_bmegate_v1_6.trade_date.parse = TvbRange.le_int64
+
 -- Dissect: Trade Date
 bme_bmeequities_replay_bmegate_v1_6.trade_date.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.trade_date.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = bme_bmeequities_replay_bmegate_v1_6.trade_date.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_bme_bmeequities_replay_bmegate_v1_6.fields.trade_date
@@ -5389,6 +5773,9 @@ bme_bmeequities_replay_bmegate_v1_6.trade_price_condition = {}
 
 -- Size: Trade Price Condition
 bme_bmeequities_replay_bmegate_v1_6.trade_price_condition.size = 1
+
+-- Parse: Trade Price Condition
+bme_bmeequities_replay_bmegate_v1_6.trade_price_condition.parse = TvbRange.string
 
 -- Display: Trade Price Condition
 bme_bmeequities_replay_bmegate_v1_6.trade_price_condition.display = function(value)
@@ -5409,7 +5796,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.trade_price_condition.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.trade_price_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_bmeequities_replay_bmegate_v1_6.trade_price_condition.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.trade_price_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.trade_price_condition, range, value, display)
@@ -5423,6 +5810,9 @@ bme_bmeequities_replay_bmegate_v1_6.trade_session_date = {}
 -- Size: Trade Session Date
 bme_bmeequities_replay_bmegate_v1_6.trade_session_date.size = 4
 
+-- Parse: Trade Session Date
+bme_bmeequities_replay_bmegate_v1_6.trade_session_date.parse = TvbRange.le_int
+
 -- Display: Trade Session Date
 bme_bmeequities_replay_bmegate_v1_6.trade_session_date.display = function(value)
   return string.format("Trade Session Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -5432,7 +5822,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.trade_session_date.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.trade_session_date.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = bme_bmeequities_replay_bmegate_v1_6.trade_session_date.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.trade_session_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.trade_session_date, range, value, display)
@@ -5445,6 +5835,9 @@ bme_bmeequities_replay_bmegate_v1_6.trade_type = {}
 
 -- Size: Trade Type
 bme_bmeequities_replay_bmegate_v1_6.trade_type.size = 1
+
+-- Parse: Trade Type
+bme_bmeequities_replay_bmegate_v1_6.trade_type.parse = TvbRange.string
 
 -- Display: Trade Type
 bme_bmeequities_replay_bmegate_v1_6.trade_type.labels = {
@@ -5493,7 +5886,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.trade_type.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.trade_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_bmeequities_replay_bmegate_v1_6.trade_type.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.trade_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.trade_type, range, value, display)
@@ -5506,6 +5899,9 @@ bme_bmeequities_replay_bmegate_v1_6.trading_obligation = {}
 
 -- Size: Trading Obligation
 bme_bmeequities_replay_bmegate_v1_6.trading_obligation.size = 1
+
+-- Parse: Trading Obligation
+bme_bmeequities_replay_bmegate_v1_6.trading_obligation.parse = TvbRange.uint
 
 -- Display: Trading Obligation
 bme_bmeequities_replay_bmegate_v1_6.trading_obligation.display = function(value)
@@ -5526,7 +5922,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.trading_obligation.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.trading_obligation.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.trading_obligation.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.trading_obligation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.trading_obligation, range, value, display)
@@ -5539,6 +5935,9 @@ bme_bmeequities_replay_bmegate_v1_6.trading_scope = {}
 
 -- Size: Trading Scope
 bme_bmeequities_replay_bmegate_v1_6.trading_scope.size = 1
+
+-- Parse: Trading Scope
+bme_bmeequities_replay_bmegate_v1_6.trading_scope.parse = TvbRange.uint
 
 -- Display: Trading Scope
 bme_bmeequities_replay_bmegate_v1_6.trading_scope.display = function(value)
@@ -5595,7 +5994,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.trading_scope.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.trading_scope.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.trading_scope.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.trading_scope.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.trading_scope, range, value, display)
@@ -5608,6 +6007,9 @@ bme_bmeequities_replay_bmegate_v1_6.trading_session_id = {}
 
 -- Size: Trading Session Id
 bme_bmeequities_replay_bmegate_v1_6.trading_session_id.size = 1
+
+-- Parse: Trading Session Id
+bme_bmeequities_replay_bmegate_v1_6.trading_session_id.parse = TvbRange.uint
 
 -- Display: Trading Session Id
 bme_bmeequities_replay_bmegate_v1_6.trading_session_id.labels = {
@@ -5628,7 +6030,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.trading_session_id.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.trading_session_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.trading_session_id.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.trading_session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.trading_session_id, range, value, display)
@@ -5641,6 +6043,9 @@ bme_bmeequities_replay_bmegate_v1_6.trading_session_sub_id = {}
 
 -- Size: Trading Session Sub Id
 bme_bmeequities_replay_bmegate_v1_6.trading_session_sub_id.size = 1
+
+-- Parse: Trading Session Sub Id
+bme_bmeequities_replay_bmegate_v1_6.trading_session_sub_id.parse = TvbRange.uint
 
 -- Display: Trading Session Sub Id
 bme_bmeequities_replay_bmegate_v1_6.trading_session_sub_id.labels = {
@@ -5667,7 +6072,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.trading_session_sub_id.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.trading_session_sub_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.trading_session_sub_id.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.trading_session_sub_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.trading_session_sub_id, range, value, display)
@@ -5680,6 +6085,9 @@ bme_bmeequities_replay_bmegate_v1_6.transaction_category = {}
 
 -- Size: Transaction Category
 bme_bmeequities_replay_bmegate_v1_6.transaction_category.size = 1
+
+-- Parse: Transaction Category
+bme_bmeequities_replay_bmegate_v1_6.transaction_category.parse = TvbRange.string
 
 -- Display: Transaction Category
 bme_bmeequities_replay_bmegate_v1_6.transaction_category.display = function(value)
@@ -5697,7 +6105,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.transaction_category.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.transaction_category.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bme_bmeequities_replay_bmegate_v1_6.transaction_category.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.transaction_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.transaction_category, range, value, display)
@@ -5711,11 +6119,14 @@ bme_bmeequities_replay_bmegate_v1_6.transaction_date_and_time = {}
 -- Size: Transaction Date And Time
 bme_bmeequities_replay_bmegate_v1_6.transaction_date_and_time.size = 8
 
+-- Parse: Transaction Date And Time
+bme_bmeequities_replay_bmegate_v1_6.transaction_date_and_time.parse = TvbRange.le_int64
+
 -- Dissect: Transaction Date And Time
 bme_bmeequities_replay_bmegate_v1_6.transaction_date_and_time.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.transaction_date_and_time.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = bme_bmeequities_replay_bmegate_v1_6.transaction_date_and_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_bme_bmeequities_replay_bmegate_v1_6.fields.transaction_date_and_time
@@ -5734,6 +6145,9 @@ bme_bmeequities_replay_bmegate_v1_6.trd_match_id = {}
 -- Size: Trd Match Id
 bme_bmeequities_replay_bmegate_v1_6.trd_match_id.size = 4
 
+-- Parse: Trd Match Id
+bme_bmeequities_replay_bmegate_v1_6.trd_match_id.parse = TvbRange.le_uint
+
 -- Display: Trd Match Id
 bme_bmeequities_replay_bmegate_v1_6.trd_match_id.display = function(value)
   return "Trd Match Id: "..value
@@ -5743,7 +6157,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.trd_match_id.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.trd_match_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bme_bmeequities_replay_bmegate_v1_6.trd_match_id.parse(range)
   local display = bme_bmeequities_replay_bmegate_v1_6.trd_match_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bme_bmeequities_replay_bmegate_v1_6.fields.trd_match_id, range, value, display)
@@ -5756,6 +6170,9 @@ bme_bmeequities_replay_bmegate_v1_6.trigger_barrier = {}
 
 -- Size: Trigger Barrier
 bme_bmeequities_replay_bmegate_v1_6.trigger_barrier.size = 8
+
+-- Parse: Trigger Barrier
+bme_bmeequities_replay_bmegate_v1_6.trigger_barrier.parse = TvbRange.le_int64
 
 -- Display: Trigger Barrier
 bme_bmeequities_replay_bmegate_v1_6.trigger_barrier.display = function(value)
@@ -5771,7 +6188,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.trigger_barrier.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.trigger_barrier.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.trigger_barrier.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.trigger_barrier.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.trigger_barrier.display(value, buffer, offset, packet, parent)
 
@@ -5785,6 +6202,9 @@ bme_bmeequities_replay_bmegate_v1_6.trigger_upper_barrier = {}
 
 -- Size: Trigger Upper Barrier
 bme_bmeequities_replay_bmegate_v1_6.trigger_upper_barrier.size = 8
+
+-- Parse: Trigger Upper Barrier
+bme_bmeequities_replay_bmegate_v1_6.trigger_upper_barrier.parse = TvbRange.le_int64
 
 -- Display: Trigger Upper Barrier
 bme_bmeequities_replay_bmegate_v1_6.trigger_upper_barrier.display = function(value)
@@ -5800,7 +6220,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.trigger_upper_barrier.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.trigger_upper_barrier.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.trigger_upper_barrier.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.trigger_upper_barrier.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.trigger_upper_barrier.display(value, buffer, offset, packet, parent)
 
@@ -5971,6 +6391,9 @@ bme_bmeequities_replay_bmegate_v1_6.volume_float = {}
 -- Size: Volume Float
 bme_bmeequities_replay_bmegate_v1_6.volume_float.size = 8
 
+-- Parse: Volume Float
+bme_bmeequities_replay_bmegate_v1_6.volume_float.parse = TvbRange.le_uint64
+
 -- Display: Volume Float
 bme_bmeequities_replay_bmegate_v1_6.volume_float.display = function(value)
   return "Volume Float: "..value
@@ -5985,7 +6408,7 @@ end
 bme_bmeequities_replay_bmegate_v1_6.volume_float.dissect = function(buffer, offset, packet, parent)
   local length = bme_bmeequities_replay_bmegate_v1_6.volume_float.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = bme_bmeequities_replay_bmegate_v1_6.volume_float.parse(range)
   local value = bme_bmeequities_replay_bmegate_v1_6.volume_float.translate(raw)
   local display = bme_bmeequities_replay_bmegate_v1_6.volume_float.display(value, buffer, offset, packet, parent)
 

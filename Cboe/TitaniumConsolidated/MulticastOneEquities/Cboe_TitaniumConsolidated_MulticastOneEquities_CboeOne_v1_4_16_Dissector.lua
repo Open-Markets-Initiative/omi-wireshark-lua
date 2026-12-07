@@ -194,6 +194,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_block_size =
 -- Size: Adap Block Size
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_block_size.size = 1
 
+-- Parse: Adap Block Size
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_block_size.parse = TvbRange.uint
+
 -- Display: Adap Block Size
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_block_size.display = function(value)
   return "Adap Block Size: "..value
@@ -203,7 +206,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_block_size.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_block_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_block_size.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_block_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.adap_block_size, range, value, display)
@@ -217,6 +220,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_blocks = {}
 -- Size: Adap Blocks
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_blocks.size = 1
 
+-- Parse: Adap Blocks
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_blocks.parse = TvbRange.uint
+
 -- Display: Adap Blocks
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_blocks.display = function(value)
   return "Adap Blocks: "..value
@@ -226,7 +232,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_blocks.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_blocks.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_blocks.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_blocks.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.adap_blocks, range, value, display)
@@ -240,6 +246,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.cboe_cumulative_e
 -- Size: Cboe Cumulative Executed Volume
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.cboe_cumulative_executed_volume.size = 8
 
+-- Parse: Cboe Cumulative Executed Volume
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.cboe_cumulative_executed_volume.parse = TvbRange.le_uint64
+
 -- Display: Cboe Cumulative Executed Volume
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.cboe_cumulative_executed_volume.display = function(value)
   return "Cboe Cumulative Executed Volume: "..value
@@ -249,7 +258,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.cboe_cumulative_executed_volume.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.cboe_cumulative_executed_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.cboe_cumulative_executed_volume.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.cboe_cumulative_executed_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.cboe_cumulative_executed_volume, range, value, display)
@@ -262,6 +271,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.closing_price = {
 
 -- Size: Closing Price
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.closing_price.size = 8
+
+-- Parse: Closing Price
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.closing_price.parse = TvbRange.le_uint64
 
 -- Display: Closing Price
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.closing_price.display = function(value)
@@ -277,7 +289,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.closing_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.closing_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.closing_price.parse(range)
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.closing_price.translate(raw)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.closing_price.display(value, buffer, offset, packet, parent)
 
@@ -291,6 +303,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best
 
 -- Size: Consolidated Best Ask Price
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_ask_price.size = 8
+
+-- Parse: Consolidated Best Ask Price
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_ask_price.parse = TvbRange.le_uint64
 
 -- Display: Consolidated Best Ask Price
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_ask_price.display = function(value)
@@ -306,7 +321,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_ask_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_ask_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_ask_price.parse(range)
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_ask_price.translate(raw)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_ask_price.display(value, buffer, offset, packet, parent)
 
@@ -321,6 +336,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best
 -- Size: Consolidated Best Ask Quantity
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_ask_quantity.size = 8
 
+-- Parse: Consolidated Best Ask Quantity
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_ask_quantity.parse = TvbRange.le_uint64
+
 -- Display: Consolidated Best Ask Quantity
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_ask_quantity.display = function(value)
   return "Consolidated Best Ask Quantity: "..value
@@ -330,7 +348,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_ask_quantity.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_ask_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_ask_quantity.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_ask_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.consolidated_best_ask_quantity, range, value, display)
@@ -343,6 +361,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best
 
 -- Size: Consolidated Best Bid Price
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_bid_price.size = 8
+
+-- Parse: Consolidated Best Bid Price
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_bid_price.parse = TvbRange.le_uint64
 
 -- Display: Consolidated Best Bid Price
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_bid_price.display = function(value)
@@ -358,7 +379,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_bid_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_bid_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_bid_price.parse(range)
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_bid_price.translate(raw)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_bid_price.display(value, buffer, offset, packet, parent)
 
@@ -373,6 +394,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best
 -- Size: Consolidated Best Bid Quantity
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_bid_quantity.size = 8
 
+-- Parse: Consolidated Best Bid Quantity
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_bid_quantity.parse = TvbRange.le_uint64
+
 -- Display: Consolidated Best Bid Quantity
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_bid_quantity.display = function(value)
   return "Consolidated Best Bid Quantity: "..value
@@ -382,7 +406,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_bid_quantity.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_bid_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_bid_quantity.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_bid_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.consolidated_best_bid_quantity, range, value, display)
@@ -395,6 +419,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best
 
 -- Size: Consolidated Best Quote Price
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_quote_price.size = 8
+
+-- Parse: Consolidated Best Quote Price
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_quote_price.parse = TvbRange.le_uint64
 
 -- Display: Consolidated Best Quote Price
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_quote_price.display = function(value)
@@ -410,7 +437,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_quote_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_quote_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_quote_price.parse(range)
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_quote_price.translate(raw)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_best_quote_price.display(value, buffer, offset, packet, parent)
 
@@ -425,6 +452,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_quot
 -- Size: Consolidated Quote Quantity
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_quote_quantity.size = 8
 
+-- Parse: Consolidated Quote Quantity
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_quote_quantity.parse = TvbRange.le_uint64
+
 -- Display: Consolidated Quote Quantity
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_quote_quantity.display = function(value)
   return "Consolidated Quote Quantity: "..value
@@ -434,7 +464,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_quote_quantity.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_quote_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_quote_quantity.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.consolidated_quote_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.consolidated_quote_quantity, range, value, display)
@@ -447,6 +477,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.data_source = {}
 
 -- Size: Data Source
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.data_source.size = 1
+
+-- Parse: Data Source
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.data_source.parse = TvbRange.string
 
 -- Display: Data Source
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.data_source.labels = {
@@ -462,7 +495,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.data_source.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.data_source.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.data_source.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.data_source.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.data_source, range, value, display)
@@ -475,6 +508,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.first_regular_hou
 
 -- Size: First Regular Hours Trade Price
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.first_regular_hours_trade_price.size = 8
+
+-- Parse: First Regular Hours Trade Price
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.first_regular_hours_trade_price.parse = TvbRange.le_uint64
 
 -- Display: First Regular Hours Trade Price
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.first_regular_hours_trade_price.display = function(value)
@@ -490,7 +526,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.first_regular_hours_trade_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.first_regular_hours_trade_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.first_regular_hours_trade_price.parse(range)
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.first_regular_hours_trade_price.translate(raw)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.first_regular_hours_trade_price.display(value, buffer, offset, packet, parent)
 
@@ -504,6 +540,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.high_price = {}
 
 -- Size: High Price
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.high_price.size = 8
+
+-- Parse: High Price
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.high_price.parse = TvbRange.le_uint64
 
 -- Display: High Price
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.high_price.display = function(value)
@@ -519,7 +558,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.high_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.high_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.high_price.parse(range)
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.high_price.translate(raw)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.high_price.display(value, buffer, offset, packet, parent)
 
@@ -533,6 +572,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.last_price = {}
 
 -- Size: Last Price
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.last_price.size = 8
+
+-- Parse: Last Price
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.last_price.parse = TvbRange.le_uint64
 
 -- Display: Last Price
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.last_price.display = function(value)
@@ -548,7 +590,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.last_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.last_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.last_price.parse(range)
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.last_price.translate(raw)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.last_price.display(value, buffer, offset, packet, parent)
 
@@ -563,6 +605,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.last_quantity = {
 -- Size: Last Quantity
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.last_quantity.size = 8
 
+-- Parse: Last Quantity
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.last_quantity.parse = TvbRange.le_uint64
+
 -- Display: Last Quantity
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.last_quantity.display = function(value)
   return "Last Quantity: "..value
@@ -572,7 +617,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.last_quantity.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.last_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.last_quantity.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.last_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.last_quantity, range, value, display)
@@ -586,11 +631,14 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.last_update_times
 -- Size: Last Update Timestamp
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.last_update_timestamp.size = 8
 
+-- Parse: Last Update Timestamp
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.last_update_timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Last Update Timestamp
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.last_update_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.last_update_timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.last_update_timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.last_update_timestamp
@@ -609,6 +657,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.length = {}
 -- Size: Length
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.length.size = 2
 
+-- Parse: Length
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.length.parse = TvbRange.le_uint
+
 -- Display: Length
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.length.display = function(value)
   return "Length: "..value
@@ -618,7 +669,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.length.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.length, range, value, display)
@@ -631,6 +682,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.low_price = {}
 
 -- Size: Low Price
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.low_price.size = 8
+
+-- Parse: Low Price
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.low_price.parse = TvbRange.le_uint64
 
 -- Display: Low Price
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.low_price.display = function(value)
@@ -646,7 +700,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.low_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.low_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.low_price.parse(range)
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.low_price.translate(raw)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.low_price.display(value, buffer, offset, packet, parent)
 
@@ -660,6 +714,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_center = {
 
 -- Size: Market Center
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_center.size = 1
+
+-- Parse: Market Center
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_center.parse = TvbRange.string
 
 -- Display: Market Center
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_center.labels = {
@@ -680,7 +737,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_center.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_center.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_center.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_center.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.market_center, range, value, display)
@@ -694,6 +751,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_center_exe
 -- Size: Market Center Execution Id
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_center_execution_id.size = 8
 
+-- Parse: Market Center Execution Id
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_center_execution_id.parse = TvbRange.le_uint64
+
 -- Display: Market Center Execution Id
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_center_execution_id.display = function(value)
   return "Market Center Execution Id: "..value
@@ -703,7 +763,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_center_execution_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_center_execution_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_center_execution_id.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_center_execution_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.market_center_execution_id, range, value, display)
@@ -716,6 +776,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_status = {
 
 -- Size: Market Status
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_status.size = 1
+
+-- Parse: Market Status
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_status.parse = TvbRange.string
 
 -- Display: Market Status
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_status.labels = {
@@ -732,7 +795,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_status.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.market_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.market_status, range, value, display)
@@ -746,6 +809,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_count = {
 -- Size: Message Count
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_count.size = 1
 
+-- Parse: Message Count
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_count.display = function(value)
   return "Message Count: "..value
@@ -755,7 +821,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_count.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.message_count, range, value, display)
@@ -769,6 +835,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_length = 
 -- Size: Message Length
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_length.size = 1
 
+-- Parse: Message Length
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_length.display = function(value)
   return "Message Length: "..value
@@ -778,7 +847,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_length.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.message_length, range, value, display)
@@ -791,6 +860,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_type = {}
 
 -- Size: Message Type
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_type.size = 1
+
+-- Parse: Message Type
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_type.display = function(value)
@@ -835,7 +907,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_type.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.message_type, range, value, display)
@@ -848,6 +920,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.national_cumulati
 
 -- Size: National Cumulative Volume
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.national_cumulative_volume.size = 8
+
+-- Parse: National Cumulative Volume
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.national_cumulative_volume.parse = TvbRange.le_uint64
 
 -- Display: National Cumulative Volume
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.national_cumulative_volume.display = function(value)
@@ -863,7 +938,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.national_cumulative_volume.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.national_cumulative_volume.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.national_cumulative_volume.parse(range)
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.national_cumulative_volume.translate(raw)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.national_cumulative_volume.display(value, buffer, offset, packet, parent)
 
@@ -877,6 +952,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.open_close_indica
 
 -- Size: Open Close Indicator
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.open_close_indicator.size = 1
+
+-- Parse: Open Close Indicator
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.open_close_indicator.parse = TvbRange.string
 
 -- Display: Open Close Indicator
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.open_close_indicator.labels = {
@@ -893,7 +971,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.open_close_indicator.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.open_close_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.open_close_indicator.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.open_close_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.open_close_indicator, range, value, display)
@@ -906,6 +984,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.opening_price = {
 
 -- Size: Opening Price
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.opening_price.size = 8
+
+-- Parse: Opening Price
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.opening_price.parse = TvbRange.le_uint64
 
 -- Display: Opening Price
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.opening_price.display = function(value)
@@ -921,7 +1002,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.opening_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.opening_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.opening_price.parse(range)
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.opening_price.translate(raw)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.opening_price.display(value, buffer, offset, packet, parent)
 
@@ -935,6 +1016,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.price_long = {}
 
 -- Size: Price Long
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.price_long.size = 8
+
+-- Parse: Price Long
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.price_long.parse = TvbRange.le_uint64
 
 -- Display: Price Long
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.price_long.display = function(value)
@@ -950,7 +1034,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.price_long.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.price_long.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.price_long.parse(range)
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.price_long.translate(raw)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.price_long.display(value, buffer, offset, packet, parent)
 
@@ -964,6 +1048,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.price_short = {}
 
 -- Size: Price Short
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.price_short.size = 4
+
+-- Parse: Price Short
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.price_short.parse = TvbRange.le_uint
 
 -- Display: Price Short
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.price_short.display = function(value)
@@ -979,7 +1066,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.price_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.price_short.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.price_short.parse(range)
   local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.price_short.translate(raw)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.price_short.display(value, buffer, offset, packet, parent)
 
@@ -994,6 +1081,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.quantity_long = {
 -- Size: Quantity Long
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.quantity_long.size = 8
 
+-- Parse: Quantity Long
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.quantity_long.parse = TvbRange.le_uint64
+
 -- Display: Quantity Long
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.quantity_long.display = function(value)
   return "Quantity Long: "..value
@@ -1003,7 +1093,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.quantity_long.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.quantity_long.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.quantity_long.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.quantity_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.quantity_long, range, value, display)
@@ -1017,6 +1107,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.quantity_short = 
 -- Size: Quantity Short
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.quantity_short.size = 4
 
+-- Parse: Quantity Short
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.quantity_short.parse = TvbRange.le_uint
+
 -- Display: Quantity Short
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.quantity_short.display = function(value)
   return "Quantity Short: "..value
@@ -1026,7 +1119,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.quantity_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.quantity_short.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.quantity_short.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.quantity_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.quantity_short, range, value, display)
@@ -1039,6 +1132,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.reg_sho_action = 
 
 -- Size: Reg Sho Action
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.reg_sho_action.size = 1
+
+-- Parse: Reg Sho Action
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.reg_sho_action.parse = TvbRange.string
 
 -- Display: Reg Sho Action
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.reg_sho_action.labels = {
@@ -1054,7 +1150,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.reg_sho_action.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.reg_sho_action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.reg_sho_action.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.reg_sho_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.reg_sho_action, range, value, display)
@@ -1068,6 +1164,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.reserved_1 = {}
 -- Size: Reserved 1
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.reserved_1.size = 1
 
+-- Parse: Reserved 1
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.reserved_1.parse = TvbRange.uint
+
 -- Display: Reserved 1
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -1077,7 +1176,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.reserved_1.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.reserved_1, range, value, display)
@@ -1090,6 +1189,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.retail_price_impr
 
 -- Size: Retail Price Improvement
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.retail_price_improvement.size = 1
+
+-- Parse: Retail Price Improvement
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.retail_price_improvement.parse = TvbRange.string
 
 -- Display: Retail Price Improvement
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.retail_price_improvement.labels = {
@@ -1107,7 +1209,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.retail_price_improvement.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.retail_price_improvement.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.retail_price_improvement.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.retail_price_improvement.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.retail_price_improvement, range, value, display)
@@ -1121,6 +1223,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.sequence = {}
 -- Size: Sequence
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.sequence.size = 4
 
+-- Parse: Sequence
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.sequence.parse = TvbRange.le_uint
+
 -- Display: Sequence
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.sequence.display = function(value)
   return "Sequence: "..value
@@ -1130,7 +1235,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.sequence.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.sequence.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.sequence, range, value, display)
@@ -1143,6 +1248,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.session_indicator
 
 -- Size: Session Indicator
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.session_indicator.size = 1
+
+-- Parse: Session Indicator
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.session_indicator.parse = TvbRange.string
 
 -- Display: Session Indicator
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.session_indicator.labels = {
@@ -1158,7 +1266,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.session_indicator.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.session_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.session_indicator.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.session_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.session_indicator, range, value, display)
@@ -1171,6 +1279,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.side = {}
 
 -- Size: Side
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.side.size = 1
+
+-- Parse: Side
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.side.parse = TvbRange.string
 
 -- Display: Side
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.side.labels = {
@@ -1186,7 +1297,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.side.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.side.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.side, range, value, display)
@@ -1199,6 +1310,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.side_indicator = 
 
 -- Size: Side Indicator
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.side_indicator.size = 1
+
+-- Parse: Side Indicator
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.side_indicator.parse = TvbRange.string
 
 -- Display: Side Indicator
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.side_indicator.labels = {
@@ -1214,7 +1328,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.side_indicator.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.side_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.side_indicator.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.side_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.side_indicator, range, value, display)
@@ -1251,11 +1365,14 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.timestamp = {}
 -- Size: Timestamp
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.timestamp.size = 8
 
+-- Parse: Timestamp
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Timestamp
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.timestamp
@@ -1274,6 +1391,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.trading_status = 
 -- Size: Trading Status
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.trading_status.size = 1
 
+-- Parse: Trading Status
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.trading_status.parse = TvbRange.string
+
 -- Display: Trading Status
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.trading_status.labels = {
   ["A"] = "Trading Status: Accepting Orders For Queuing (A)",
@@ -1291,7 +1411,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.trading_status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.trading_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.trading_status.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.trading_status, range, value, display)
@@ -1305,11 +1425,14 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.transaction_time 
 -- Size: Transaction Time
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.transaction_time.size = 8
 
+-- Parse: Transaction Time
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.transaction_time.parse = TvbRange.le_uint64
+
 -- Dissect: Transaction Time
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.transaction_time.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.transaction_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.transaction_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.transaction_time
@@ -1328,6 +1451,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.unit = {}
 -- Size: Unit
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.unit.size = 1
 
+-- Parse: Unit
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.unit.parse = TvbRange.uint
+
 -- Display: Unit
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.unit.display = function(value)
   return "Unit: "..value
@@ -1337,7 +1463,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.unit.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.unit.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.unit.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.unit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.unit, range, value, display)
@@ -1540,6 +1666,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_
 -- Size: Fractional Trade Break Flags
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_break_flags.size = 1
 
+-- Parse: Fractional Trade Break Flags
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_break_flags.parse = TvbRange.le_uint
+
 -- Display: Fractional Trade Break Flags
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_break_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -1566,7 +1695,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_break_flags.dissect = function(buffer, offset, packet, parent)
   local size = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_break_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_break_flags.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_break_flags.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.fractional_trade_break_flags, range, display)
 
@@ -1647,6 +1776,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_
 -- Size: Fractional Trade Flags
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_flags.size = 1
 
+-- Parse: Fractional Trade Flags
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_flags.parse = TvbRange.le_uint
+
 -- Display: Fractional Trade Flags
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -1680,7 +1812,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_flags.dissect = function(buffer, offset, packet, parent)
   local size = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_flags.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_trade_flags.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.fractional_trade_flags, range, display)
 
@@ -1991,6 +2123,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_flags = {}
 -- Size: Adap Flags
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_flags.size = 1
 
+-- Parse: Adap Flags
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_flags.parse = TvbRange.le_uint
+
 -- Display: Adap Flags
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -2031,7 +2166,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_flags.dissect = function(buffer, offset, packet, parent)
   local size = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_flags.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.adap_flags.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.adap_flags, range, display)
 
@@ -2236,6 +2371,9 @@ cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_symbol
 -- Size: Fractional Symbol Summary Flags
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_symbol_summary_flags.size = 1
 
+-- Parse: Fractional Symbol Summary Flags
+cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_symbol_summary_flags.parse = TvbRange.le_uint
+
 -- Display: Fractional Symbol Summary Flags
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_symbol_summary_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -2262,7 +2400,7 @@ end
 cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_symbol_summary_flags.dissect = function(buffer, offset, packet, parent)
   local size = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_symbol_summary_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_symbol_summary_flags.parse(range)
   local display = cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fractional_symbol_summary_flags.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_titaniumconsolidated_multicastoneequities_cboeone_v1_4_16.fields.fractional_symbol_summary_flags, range, display)
 

@@ -254,6 +254,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.available_ask_quantity_at_equilibrium_
 -- Size: Available Ask Quantity At Equilibrium Price
 jpx_osederivatives_geniuminet_itch_v5_0_6.available_ask_quantity_at_equilibrium_price.size = 8
 
+-- Parse: Available Ask Quantity At Equilibrium Price
+jpx_osederivatives_geniuminet_itch_v5_0_6.available_ask_quantity_at_equilibrium_price.parse = TvbRange.uint64
+
 -- Display: Available Ask Quantity At Equilibrium Price
 jpx_osederivatives_geniuminet_itch_v5_0_6.available_ask_quantity_at_equilibrium_price.display = function(value)
   return "Available Ask Quantity At Equilibrium Price: "..value
@@ -263,7 +266,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.available_ask_quantity_at_equilibrium_price.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.available_ask_quantity_at_equilibrium_price.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.available_ask_quantity_at_equilibrium_price.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.available_ask_quantity_at_equilibrium_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.available_ask_quantity_at_equilibrium_price, range, value, display)
@@ -277,6 +280,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.available_bid_quantity_at_equilibrium_
 -- Size: Available Bid Quantity At Equilibrium Price
 jpx_osederivatives_geniuminet_itch_v5_0_6.available_bid_quantity_at_equilibrium_price.size = 8
 
+-- Parse: Available Bid Quantity At Equilibrium Price
+jpx_osederivatives_geniuminet_itch_v5_0_6.available_bid_quantity_at_equilibrium_price.parse = TvbRange.uint64
+
 -- Display: Available Bid Quantity At Equilibrium Price
 jpx_osederivatives_geniuminet_itch_v5_0_6.available_bid_quantity_at_equilibrium_price.display = function(value)
   return "Available Bid Quantity At Equilibrium Price: "..value
@@ -286,7 +292,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.available_bid_quantity_at_equilibrium_price.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.available_bid_quantity_at_equilibrium_price.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.available_bid_quantity_at_equilibrium_price.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.available_bid_quantity_at_equilibrium_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.available_bid_quantity_at_equilibrium_price, range, value, display)
@@ -300,6 +306,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.block_lot_size = {}
 -- Size: Block Lot Size
 jpx_osederivatives_geniuminet_itch_v5_0_6.block_lot_size.size = 4
 
+-- Parse: Block Lot Size
+jpx_osederivatives_geniuminet_itch_v5_0_6.block_lot_size.parse = TvbRange.uint
+
 -- Display: Block Lot Size
 jpx_osederivatives_geniuminet_itch_v5_0_6.block_lot_size.display = function(value)
   return "Block Lot Size: "..value
@@ -309,7 +318,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.block_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.block_lot_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.block_lot_size.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.block_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.block_lot_size, range, value, display)
@@ -323,6 +332,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.combination_orderbook_id = {}
 -- Size: Combination Orderbook Id
 jpx_osederivatives_geniuminet_itch_v5_0_6.combination_orderbook_id.size = 4
 
+-- Parse: Combination Orderbook Id
+jpx_osederivatives_geniuminet_itch_v5_0_6.combination_orderbook_id.parse = TvbRange.uint
+
 -- Display: Combination Orderbook Id
 jpx_osederivatives_geniuminet_itch_v5_0_6.combination_orderbook_id.display = function(value)
   return "Combination Orderbook Id: "..value
@@ -332,7 +344,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.combination_orderbook_id.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.combination_orderbook_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.combination_orderbook_id.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.combination_orderbook_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.combination_orderbook_id, range, value, display)
@@ -346,6 +358,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.combo_group_id = {}
 -- Size: Combo Group Id
 jpx_osederivatives_geniuminet_itch_v5_0_6.combo_group_id.size = 4
 
+-- Parse: Combo Group Id
+jpx_osederivatives_geniuminet_itch_v5_0_6.combo_group_id.parse = TvbRange.uint
+
 -- Display: Combo Group Id
 jpx_osederivatives_geniuminet_itch_v5_0_6.combo_group_id.display = function(value)
   return "Combo Group Id: "..value
@@ -355,7 +370,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.combo_group_id.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.combo_group_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.combo_group_id.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.combo_group_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.combo_group_id, range, value, display)
@@ -402,6 +417,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.decimals_in_nominal_value = {}
 -- Size: Decimals In Nominal Value
 jpx_osederivatives_geniuminet_itch_v5_0_6.decimals_in_nominal_value.size = 2
 
+-- Parse: Decimals In Nominal Value
+jpx_osederivatives_geniuminet_itch_v5_0_6.decimals_in_nominal_value.parse = TvbRange.uint
+
 -- Display: Decimals In Nominal Value
 jpx_osederivatives_geniuminet_itch_v5_0_6.decimals_in_nominal_value.labels = {
   [0] = "Decimals In Nominal Value: Zero Decimals (0)",
@@ -424,7 +442,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.decimals_in_nominal_value.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.decimals_in_nominal_value.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.decimals_in_nominal_value.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.decimals_in_nominal_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.decimals_in_nominal_value, range, value, display)
@@ -438,6 +456,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.decimals_in_price = {}
 -- Size: Decimals In Price
 jpx_osederivatives_geniuminet_itch_v5_0_6.decimals_in_price.size = 2
 
+-- Parse: Decimals In Price
+jpx_osederivatives_geniuminet_itch_v5_0_6.decimals_in_price.parse = TvbRange.uint
+
 -- Display: Decimals In Price
 jpx_osederivatives_geniuminet_itch_v5_0_6.decimals_in_price.display = function(value)
   return "Decimals In Price: "..value
@@ -447,7 +468,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.decimals_in_price.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.decimals_in_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.decimals_in_price.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.decimals_in_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.decimals_in_price, range, value, display)
@@ -460,6 +481,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.decimals_in_strike_price = {}
 
 -- Size: Decimals In Strike Price
 jpx_osederivatives_geniuminet_itch_v5_0_6.decimals_in_strike_price.size = 2
+
+-- Parse: Decimals In Strike Price
+jpx_osederivatives_geniuminet_itch_v5_0_6.decimals_in_strike_price.parse = TvbRange.uint
 
 -- Display: Decimals In Strike Price
 jpx_osederivatives_geniuminet_itch_v5_0_6.decimals_in_strike_price.labels = {
@@ -483,7 +507,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.decimals_in_strike_price.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.decimals_in_strike_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.decimals_in_strike_price.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.decimals_in_strike_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.decimals_in_strike_price, range, value, display)
@@ -496,6 +520,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.equilibrium_price = {}
 
 -- Size: Equilibrium Price
 jpx_osederivatives_geniuminet_itch_v5_0_6.equilibrium_price.size = 4
+
+-- Parse: Equilibrium Price
+jpx_osederivatives_geniuminet_itch_v5_0_6.equilibrium_price.parse = TvbRange.int
 
 -- Display: Equilibrium Price
 jpx_osederivatives_geniuminet_itch_v5_0_6.equilibrium_price.display = function(value)
@@ -511,7 +538,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.equilibrium_price.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.equilibrium_price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.equilibrium_price.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.equilibrium_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.equilibrium_price, range, value, display)
@@ -524,6 +551,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.event_code = {}
 
 -- Size: Event Code
 jpx_osederivatives_geniuminet_itch_v5_0_6.event_code.size = 1
+
+-- Parse: Event Code
+jpx_osederivatives_geniuminet_itch_v5_0_6.event_code.parse = TvbRange.string
 
 -- Display: Event Code
 jpx_osederivatives_geniuminet_itch_v5_0_6.event_code.labels = {
@@ -539,7 +569,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.event_code.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.event_code.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.event_code.parse(range, ENC_ISO_8859_1)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.event_code, range, value, display)
@@ -553,6 +583,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.executed_quantity = {}
 -- Size: Executed Quantity
 jpx_osederivatives_geniuminet_itch_v5_0_6.executed_quantity.size = 8
 
+-- Parse: Executed Quantity
+jpx_osederivatives_geniuminet_itch_v5_0_6.executed_quantity.parse = TvbRange.uint64
+
 -- Display: Executed Quantity
 jpx_osederivatives_geniuminet_itch_v5_0_6.executed_quantity.display = function(value)
   return "Executed Quantity: "..value
@@ -562,7 +595,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.executed_quantity.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.executed_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.executed_quantity.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.executed_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.executed_quantity, range, value, display)
@@ -576,6 +609,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.expiration_date = {}
 -- Size: Expiration Date
 jpx_osederivatives_geniuminet_itch_v5_0_6.expiration_date.size = 4
 
+-- Parse: Expiration Date
+jpx_osederivatives_geniuminet_itch_v5_0_6.expiration_date.parse = TvbRange.uint
+
 -- Display: Expiration Date
 jpx_osederivatives_geniuminet_itch_v5_0_6.expiration_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -588,7 +624,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.expiration_date.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.expiration_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.expiration_date.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.expiration_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.expiration_date, range, value, display)
@@ -601,6 +637,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.financial_product = {}
 
 -- Size: Financial Product
 jpx_osederivatives_geniuminet_itch_v5_0_6.financial_product.size = 1
+
+-- Parse: Financial Product
+jpx_osederivatives_geniuminet_itch_v5_0_6.financial_product.parse = TvbRange.uint
 
 -- Display: Financial Product
 jpx_osederivatives_geniuminet_itch_v5_0_6.financial_product.labels = {
@@ -629,7 +668,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.financial_product.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.financial_product.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.financial_product.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.financial_product.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.financial_product, range, value, display)
@@ -666,6 +705,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.leg_orderbook_id = {}
 -- Size: Leg Orderbook Id
 jpx_osederivatives_geniuminet_itch_v5_0_6.leg_orderbook_id.size = 4
 
+-- Parse: Leg Orderbook Id
+jpx_osederivatives_geniuminet_itch_v5_0_6.leg_orderbook_id.parse = TvbRange.uint
+
 -- Display: Leg Orderbook Id
 jpx_osederivatives_geniuminet_itch_v5_0_6.leg_orderbook_id.display = function(value)
   return "Leg Orderbook Id: "..value
@@ -675,7 +717,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.leg_orderbook_id.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.leg_orderbook_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.leg_orderbook_id.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.leg_orderbook_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.leg_orderbook_id, range, value, display)
@@ -689,6 +731,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.leg_ratio = {}
 -- Size: Leg Ratio
 jpx_osederivatives_geniuminet_itch_v5_0_6.leg_ratio.size = 4
 
+-- Parse: Leg Ratio
+jpx_osederivatives_geniuminet_itch_v5_0_6.leg_ratio.parse = TvbRange.uint
+
 -- Display: Leg Ratio
 jpx_osederivatives_geniuminet_itch_v5_0_6.leg_ratio.display = function(value)
   return "Leg Ratio: "..value
@@ -698,7 +743,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.leg_ratio.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.leg_ratio.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.leg_ratio.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.leg_ratio.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.leg_ratio, range, value, display)
@@ -711,6 +756,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.leg_side = {}
 
 -- Size: Leg Side
 jpx_osederivatives_geniuminet_itch_v5_0_6.leg_side.size = 1
+
+-- Parse: Leg Side
+jpx_osederivatives_geniuminet_itch_v5_0_6.leg_side.parse = TvbRange.string
 
 -- Display: Leg Side
 jpx_osederivatives_geniuminet_itch_v5_0_6.leg_side.labels = {
@@ -726,7 +774,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.leg_side.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.leg_side.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.leg_side.parse(range, ENC_ISO_8859_1)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.leg_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.leg_side, range, value, display)
@@ -763,6 +811,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.lot_type = {}
 -- Size: Lot Type
 jpx_osederivatives_geniuminet_itch_v5_0_6.lot_type.size = 1
 
+-- Parse: Lot Type
+jpx_osederivatives_geniuminet_itch_v5_0_6.lot_type.parse = TvbRange.uint
+
 -- Display: Lot Type
 jpx_osederivatives_geniuminet_itch_v5_0_6.lot_type.labels = {
   [0] = "Lot Type: Undefined (0)",
@@ -780,7 +831,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.lot_type.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.lot_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.lot_type.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.lot_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.lot_type, range, value, display)
@@ -794,6 +845,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.match_id = {}
 -- Size: Match Id
 jpx_osederivatives_geniuminet_itch_v5_0_6.match_id.size = 8
 
+-- Parse: Match Id
+jpx_osederivatives_geniuminet_itch_v5_0_6.match_id.parse = TvbRange.uint64
+
 -- Display: Match Id
 jpx_osederivatives_geniuminet_itch_v5_0_6.match_id.display = function(value)
   return "Match Id: "..value
@@ -803,7 +857,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.match_id.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.match_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.match_id.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.match_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.match_id, range, value, display)
@@ -817,6 +871,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.message_count = {}
 -- Size: Message Count
 jpx_osederivatives_geniuminet_itch_v5_0_6.message_count.size = 2
 
+-- Parse: Message Count
+jpx_osederivatives_geniuminet_itch_v5_0_6.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 jpx_osederivatives_geniuminet_itch_v5_0_6.message_count.display = function(value)
   return "Message Count: "..value
@@ -826,7 +883,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.message_count.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.message_count.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.message_count, range, value, display)
@@ -840,6 +897,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.message_length = {}
 -- Size: Message Length
 jpx_osederivatives_geniuminet_itch_v5_0_6.message_length.size = 2
 
+-- Parse: Message Length
+jpx_osederivatives_geniuminet_itch_v5_0_6.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 jpx_osederivatives_geniuminet_itch_v5_0_6.message_length.display = function(value)
   return "Message Length: "..value
@@ -849,7 +909,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.message_length.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.message_length.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.message_length, range, value, display)
@@ -862,6 +922,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.message_type = {}
 
 -- Size: Message Type
 jpx_osederivatives_geniuminet_itch_v5_0_6.message_type.size = 1
+
+-- Parse: Message Type
+jpx_osederivatives_geniuminet_itch_v5_0_6.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 jpx_osederivatives_geniuminet_itch_v5_0_6.message_type.labels = {
@@ -889,7 +952,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.message_type.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.message_type.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.message_type, range, value, display)
@@ -903,6 +966,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.nanoseconds = {}
 -- Size: Nanoseconds
 jpx_osederivatives_geniuminet_itch_v5_0_6.nanoseconds.size = 4
 
+-- Parse: Nanoseconds
+jpx_osederivatives_geniuminet_itch_v5_0_6.nanoseconds.parse = TvbRange.uint
+
 -- Display: Nanoseconds
 jpx_osederivatives_geniuminet_itch_v5_0_6.nanoseconds.display = function(value)
   return "Nanoseconds: "..value
@@ -912,7 +978,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.nanoseconds.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.nanoseconds, range, value, display)
@@ -926,6 +992,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.new_orderbook_position = {}
 -- Size: New Orderbook Position
 jpx_osederivatives_geniuminet_itch_v5_0_6.new_orderbook_position.size = 4
 
+-- Parse: New Orderbook Position
+jpx_osederivatives_geniuminet_itch_v5_0_6.new_orderbook_position.parse = TvbRange.uint
+
 -- Display: New Orderbook Position
 jpx_osederivatives_geniuminet_itch_v5_0_6.new_orderbook_position.display = function(value)
   return "New Orderbook Position: "..value
@@ -935,7 +1004,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.new_orderbook_position.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.new_orderbook_position.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.new_orderbook_position.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.new_orderbook_position.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.new_orderbook_position, range, value, display)
@@ -949,6 +1018,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.nominal_value = {}
 -- Size: Nominal Value
 jpx_osederivatives_geniuminet_itch_v5_0_6.nominal_value.size = 8
 
+-- Parse: Nominal Value
+jpx_osederivatives_geniuminet_itch_v5_0_6.nominal_value.parse = TvbRange.uint64
+
 -- Display: Nominal Value
 jpx_osederivatives_geniuminet_itch_v5_0_6.nominal_value.display = function(value)
   return "Nominal Value: "..value
@@ -958,7 +1030,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.nominal_value.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.nominal_value.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.nominal_value.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.nominal_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.nominal_value, range, value, display)
@@ -972,6 +1044,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.number_of_legs = {}
 -- Size: Number Of Legs
 jpx_osederivatives_geniuminet_itch_v5_0_6.number_of_legs.size = 1
 
+-- Parse: Number Of Legs
+jpx_osederivatives_geniuminet_itch_v5_0_6.number_of_legs.parse = TvbRange.uint
+
 -- Display: Number Of Legs
 jpx_osederivatives_geniuminet_itch_v5_0_6.number_of_legs.display = function(value)
   return "Number Of Legs: "..value
@@ -981,7 +1056,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.number_of_legs.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.number_of_legs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.number_of_legs.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.number_of_legs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.number_of_legs, range, value, display)
@@ -994,6 +1069,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.occurred_at_cross = {}
 
 -- Size: Occurred At Cross
 jpx_osederivatives_geniuminet_itch_v5_0_6.occurred_at_cross.size = 1
+
+-- Parse: Occurred At Cross
+jpx_osederivatives_geniuminet_itch_v5_0_6.occurred_at_cross.parse = TvbRange.string
 
 -- Display: Occurred At Cross
 jpx_osederivatives_geniuminet_itch_v5_0_6.occurred_at_cross.labels = {
@@ -1009,7 +1087,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.occurred_at_cross.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.occurred_at_cross.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.occurred_at_cross.parse(range, ENC_ISO_8859_1)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.occurred_at_cross.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.occurred_at_cross, range, value, display)
@@ -1023,6 +1101,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.odd_lot_size = {}
 -- Size: Odd Lot Size
 jpx_osederivatives_geniuminet_itch_v5_0_6.odd_lot_size.size = 4
 
+-- Parse: Odd Lot Size
+jpx_osederivatives_geniuminet_itch_v5_0_6.odd_lot_size.parse = TvbRange.uint
+
 -- Display: Odd Lot Size
 jpx_osederivatives_geniuminet_itch_v5_0_6.odd_lot_size.display = function(value)
   return "Odd Lot Size: "..value
@@ -1032,7 +1113,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.odd_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.odd_lot_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.odd_lot_size.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.odd_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.odd_lot_size, range, value, display)
@@ -1046,11 +1127,14 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.order_book_id = {}
 -- Size: Order Book Id
 jpx_osederivatives_geniuminet_itch_v5_0_6.order_book_id.size = 4
 
+-- Parse: Order Book Id
+jpx_osederivatives_geniuminet_itch_v5_0_6.order_book_id.parse = TvbRange.uint
+
 -- Lookup: Order Book Id
 jpx_osederivatives_geniuminet_itch_v5_0_6.order_book_id.lookup = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.order_book_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.order_book_id.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.order_book_id.display(value, buffer, offset, packet, parent)
 
   if not show.records then
@@ -1092,7 +1176,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.order_book_id.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.order_book_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.order_book_id.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.order_book_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.order_book_id, range, value, display)
@@ -1106,6 +1190,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.order_book_position = {}
 -- Size: Order Book Position
 jpx_osederivatives_geniuminet_itch_v5_0_6.order_book_position.size = 4
 
+-- Parse: Order Book Position
+jpx_osederivatives_geniuminet_itch_v5_0_6.order_book_position.parse = TvbRange.uint
+
 -- Display: Order Book Position
 jpx_osederivatives_geniuminet_itch_v5_0_6.order_book_position.display = function(value)
   return "Order Book Position: "..value
@@ -1115,7 +1202,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.order_book_position.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.order_book_position.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.order_book_position.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.order_book_position.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.order_book_position, range, value, display)
@@ -1129,6 +1216,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.order_id = {}
 -- Size: Order Id
 jpx_osederivatives_geniuminet_itch_v5_0_6.order_id.size = 8
 
+-- Parse: Order Id
+jpx_osederivatives_geniuminet_itch_v5_0_6.order_id.parse = TvbRange.uint64
+
 -- Display: Order Id
 jpx_osederivatives_geniuminet_itch_v5_0_6.order_id.display = function(value)
   return "Order Id: "..value
@@ -1138,7 +1228,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.order_id.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.order_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.order_id.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.order_id, range, value, display)
@@ -1274,6 +1364,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.price = {}
 -- Size: Price
 jpx_osederivatives_geniuminet_itch_v5_0_6.price.size = 4
 
+-- Parse: Price
+jpx_osederivatives_geniuminet_itch_v5_0_6.price.parse = TvbRange.int
+
 -- Display: Price
 jpx_osederivatives_geniuminet_itch_v5_0_6.price.display = function(value)
   -- Check if field has value
@@ -1288,7 +1381,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.price.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.price.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.price, range, value, display)
@@ -1301,6 +1394,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.price_from = {}
 
 -- Size: Price From
 jpx_osederivatives_geniuminet_itch_v5_0_6.price_from.size = 4
+
+-- Parse: Price From
+jpx_osederivatives_geniuminet_itch_v5_0_6.price_from.parse = TvbRange.int
 
 -- Display: Price From
 jpx_osederivatives_geniuminet_itch_v5_0_6.price_from.display = function(value)
@@ -1316,7 +1412,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.price_from.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.price_from.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.price_from.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.price_from.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.price_from, range, value, display)
@@ -1329,6 +1425,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.price_to = {}
 
 -- Size: Price To
 jpx_osederivatives_geniuminet_itch_v5_0_6.price_to.size = 4
+
+-- Parse: Price To
+jpx_osederivatives_geniuminet_itch_v5_0_6.price_to.parse = TvbRange.int
 
 -- Display: Price To
 jpx_osederivatives_geniuminet_itch_v5_0_6.price_to.display = function(value)
@@ -1347,7 +1446,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.price_to.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.price_to.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.price_to.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.price_to.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.price_to, range, value, display)
@@ -1360,6 +1459,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.printable = {}
 
 -- Size: Printable
 jpx_osederivatives_geniuminet_itch_v5_0_6.printable.size = 1
+
+-- Parse: Printable
+jpx_osederivatives_geniuminet_itch_v5_0_6.printable.parse = TvbRange.string
 
 -- Display: Printable
 jpx_osederivatives_geniuminet_itch_v5_0_6.printable.labels = {
@@ -1375,7 +1477,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.printable.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.printable.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.printable.parse(range, ENC_ISO_8859_1)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.printable.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.printable, range, value, display)
@@ -1388,6 +1490,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.put_or_call = {}
 
 -- Size: Put Or Call
 jpx_osederivatives_geniuminet_itch_v5_0_6.put_or_call.size = 1
+
+-- Parse: Put Or Call
+jpx_osederivatives_geniuminet_itch_v5_0_6.put_or_call.parse = TvbRange.uint
 
 -- Display: Put Or Call
 jpx_osederivatives_geniuminet_itch_v5_0_6.put_or_call.labels = {
@@ -1403,7 +1508,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.put_or_call.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.put_or_call.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.put_or_call.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.put_or_call.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.put_or_call, range, value, display)
@@ -1417,6 +1522,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.quantity = {}
 -- Size: Quantity
 jpx_osederivatives_geniuminet_itch_v5_0_6.quantity.size = 8
 
+-- Parse: Quantity
+jpx_osederivatives_geniuminet_itch_v5_0_6.quantity.parse = TvbRange.uint64
+
 -- Display: Quantity
 jpx_osederivatives_geniuminet_itch_v5_0_6.quantity.display = function(value)
   return "Quantity: "..value
@@ -1426,7 +1534,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.quantity.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.quantity.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.quantity, range, value, display)
@@ -1440,6 +1548,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.reserved_24 = {}
 -- Size: Reserved 24
 jpx_osederivatives_geniuminet_itch_v5_0_6.reserved_24.size = 24
 
+-- Parse: Reserved 24
+jpx_osederivatives_geniuminet_itch_v5_0_6.reserved_24.parse = TvbRange.bytes
+
 -- Display: Reserved 24
 jpx_osederivatives_geniuminet_itch_v5_0_6.reserved_24.display = function(value)
   return "Reserved 24: "..value
@@ -1449,7 +1560,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.reserved_24.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.reserved_24.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.reserved_24.parse(range):tohex(false, " ")
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.reserved_24.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.reserved_24, range, range:raw(), display)
@@ -1463,6 +1574,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.round_lot_size = {}
 -- Size: Round Lot Size
 jpx_osederivatives_geniuminet_itch_v5_0_6.round_lot_size.size = 4
 
+-- Parse: Round Lot Size
+jpx_osederivatives_geniuminet_itch_v5_0_6.round_lot_size.parse = TvbRange.uint
+
 -- Display: Round Lot Size
 jpx_osederivatives_geniuminet_itch_v5_0_6.round_lot_size.display = function(value)
   return "Round Lot Size: "..value
@@ -1472,7 +1586,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.round_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.round_lot_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.round_lot_size.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.round_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.round_lot_size, range, value, display)
@@ -1485,6 +1599,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.seconds = {}
 
 -- Size: Seconds
 jpx_osederivatives_geniuminet_itch_v5_0_6.seconds.size = 4
+
+-- Parse: Seconds
+jpx_osederivatives_geniuminet_itch_v5_0_6.seconds.parse = TvbRange.uint
 
 -- Store: Seconds
 jpx_osederivatives_geniuminet_itch_v5_0_6.seconds.current = nil
@@ -1502,7 +1619,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.seconds.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.seconds.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.seconds.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.seconds
@@ -1521,6 +1638,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.sequence_number = {}
 -- Size: Sequence Number
 jpx_osederivatives_geniuminet_itch_v5_0_6.sequence_number.size = 8
 
+-- Parse: Sequence Number
+jpx_osederivatives_geniuminet_itch_v5_0_6.sequence_number.parse = TvbRange.uint64
+
 -- Display: Sequence Number
 jpx_osederivatives_geniuminet_itch_v5_0_6.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1530,7 +1650,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.sequence_number.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.sequence_number, range, value, display)
@@ -1647,6 +1767,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.strike_price = {}
 -- Size: Strike Price
 jpx_osederivatives_geniuminet_itch_v5_0_6.strike_price.size = 4
 
+-- Parse: Strike Price
+jpx_osederivatives_geniuminet_itch_v5_0_6.strike_price.parse = TvbRange.int
+
 -- Display: Strike Price
 jpx_osederivatives_geniuminet_itch_v5_0_6.strike_price.display = function(value)
   -- Check if field has value
@@ -1661,7 +1784,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.strike_price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.strike_price.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.strike_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.strike_price, range, value, display)
@@ -1698,6 +1821,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.tick_size = {}
 -- Size: Tick Size
 jpx_osederivatives_geniuminet_itch_v5_0_6.tick_size.size = 8
 
+-- Parse: Tick Size
+jpx_osederivatives_geniuminet_itch_v5_0_6.tick_size.parse = TvbRange.uint64
+
 -- Display: Tick Size
 jpx_osederivatives_geniuminet_itch_v5_0_6.tick_size.display = function(value)
   return "Tick Size: "..value
@@ -1707,7 +1833,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.tick_size.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.tick_size.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.tick_size.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.tick_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.tick_size, range, value, display)
@@ -1720,6 +1846,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.trade_price = {}
 
 -- Size: Trade Price
 jpx_osederivatives_geniuminet_itch_v5_0_6.trade_price.size = 4
+
+-- Parse: Trade Price
+jpx_osederivatives_geniuminet_itch_v5_0_6.trade_price.parse = TvbRange.int
 
 -- Display: Trade Price
 jpx_osederivatives_geniuminet_itch_v5_0_6.trade_price.display = function(value)
@@ -1735,7 +1864,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.trade_price.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.trade_price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.trade_price.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.trade_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.trade_price, range, value, display)
@@ -1772,6 +1901,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.underlying_orderbook_id = {}
 -- Size: Underlying Orderbook Id
 jpx_osederivatives_geniuminet_itch_v5_0_6.underlying_orderbook_id.size = 4
 
+-- Parse: Underlying Orderbook Id
+jpx_osederivatives_geniuminet_itch_v5_0_6.underlying_orderbook_id.parse = TvbRange.uint
+
 -- Display: Underlying Orderbook Id
 jpx_osederivatives_geniuminet_itch_v5_0_6.underlying_orderbook_id.display = function(value)
   return "Underlying Orderbook Id: "..value
@@ -1781,7 +1913,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.underlying_orderbook_id.dissect = function(buffer, offset, packet, parent)
   local length = jpx_osederivatives_geniuminet_itch_v5_0_6.underlying_orderbook_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.underlying_orderbook_id.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.underlying_orderbook_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.underlying_orderbook_id, range, value, display)
@@ -2518,6 +2650,9 @@ jpx_osederivatives_geniuminet_itch_v5_0_6.order_attributes = {}
 -- Size: Order Attributes
 jpx_osederivatives_geniuminet_itch_v5_0_6.order_attributes.size = 2
 
+-- Parse: Order Attributes
+jpx_osederivatives_geniuminet_itch_v5_0_6.order_attributes.parse = TvbRange.uint
+
 -- Display: Order Attributes
 jpx_osederivatives_geniuminet_itch_v5_0_6.order_attributes.display = function(range, value, packet, parent)
   local flags = {}
@@ -2579,7 +2714,7 @@ end
 jpx_osederivatives_geniuminet_itch_v5_0_6.order_attributes.dissect = function(buffer, offset, packet, parent)
   local size = jpx_osederivatives_geniuminet_itch_v5_0_6.order_attributes.size
   local range = buffer(offset, size)
-  local value = range:uint()
+  local value = jpx_osederivatives_geniuminet_itch_v5_0_6.order_attributes.parse(range)
   local display = jpx_osederivatives_geniuminet_itch_v5_0_6.order_attributes.display(range, value, packet, parent)
   local element = parent:add(omi_jpx_osederivatives_geniuminet_itch_v5_0_6.fields.order_attributes, range, display)
 

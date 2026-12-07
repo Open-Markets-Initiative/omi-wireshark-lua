@@ -415,6 +415,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.a_base_price_to_trigger_dynamic_vi =
 -- Size: A Base Price To Trigger Dynamic Vi
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.a_base_price_to_trigger_dynamic_vi.size = 8
 
+-- Parse: A Base Price To Trigger Dynamic Vi
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.a_base_price_to_trigger_dynamic_vi.parse = TvbRange.le_float
+
 -- Display: A Base Price To Trigger Dynamic Vi
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.a_base_price_to_trigger_dynamic_vi.display = function(value)
   return "A Base Price To Trigger Dynamic Vi: "..value
@@ -424,7 +427,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.a_base_price_to_trigger_dynamic_vi.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.a_base_price_to_trigger_dynamic_vi.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.a_base_price_to_trigger_dynamic_vi.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.a_base_price_to_trigger_dynamic_vi.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.a_base_price_to_trigger_dynamic_vi, range, value, display)
@@ -438,6 +441,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.a_base_price_to_trigger_static_vi = 
 -- Size: A Base Price To Trigger Static Vi
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.a_base_price_to_trigger_static_vi.size = 8
 
+-- Parse: A Base Price To Trigger Static Vi
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.a_base_price_to_trigger_static_vi.parse = TvbRange.le_float
+
 -- Display: A Base Price To Trigger Static Vi
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.a_base_price_to_trigger_static_vi.display = function(value)
   return "A Base Price To Trigger Static Vi: "..value
@@ -447,7 +453,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.a_base_price_to_trigger_static_vi.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.a_base_price_to_trigger_static_vi.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.a_base_price_to_trigger_static_vi.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.a_base_price_to_trigger_static_vi.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.a_base_price_to_trigger_static_vi, range, value, display)
@@ -461,6 +467,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.a_designated_number_for_an_issue_fro
 -- Size: A Designated Number For An Issue From Krx
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.a_designated_number_for_an_issue_from_krx.size = 4
 
+-- Parse: A Designated Number For An Issue From Krx
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.a_designated_number_for_an_issue_from_krx.parse = TvbRange.le_int
+
 -- Display: A Designated Number For An Issue From Krx
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.a_designated_number_for_an_issue_from_krx.display = function(value)
   return "A Designated Number For An Issue From Krx: "..value
@@ -470,7 +479,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.a_designated_number_for_an_issue_from_krx.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.a_designated_number_for_an_issue_from_krx.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.a_designated_number_for_an_issue_from_krx.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.a_designated_number_for_an_issue_from_krx.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.a_designated_number_for_an_issue_from_krx, range, value, display)
@@ -484,6 +493,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.a_price_change_against_the_previous_
 -- Size: A Price Change Against The Previous Day
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.a_price_change_against_the_previous_day.size = 8
 
+-- Parse: A Price Change Against The Previous Day
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.a_price_change_against_the_previous_day.parse = TvbRange.le_float
+
 -- Display: A Price Change Against The Previous Day
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.a_price_change_against_the_previous_day.display = function(value)
   return "A Price Change Against The Previous Day: "..value
@@ -493,7 +505,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.a_price_change_against_the_previous_day.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.a_price_change_against_the_previous_day.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.a_price_change_against_the_previous_day.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.a_price_change_against_the_previous_day.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.a_price_change_against_the_previous_day, range, value, display)
@@ -576,6 +588,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.abnormal_rise = {}
 -- Size: Abnormal Rise
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.abnormal_rise.size = 1
 
+-- Parse: Abnormal Rise
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.abnormal_rise.parse = TvbRange.string
+
 -- Display: Abnormal Rise
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.abnormal_rise.display = function(value)
   return "Abnormal Rise: "..value
@@ -585,7 +600,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.abnormal_rise.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.abnormal_rise.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.abnormal_rise.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.abnormal_rise.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.abnormal_rise, range, value, display)
@@ -599,6 +614,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_ask_trading_value = {}
 -- Size: Accumulated Ask Trading Value
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_ask_trading_value.size = 16
 
+-- Parse: Accumulated Ask Trading Value
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_ask_trading_value.parse = TvbRange.le_float
+
 -- Display: Accumulated Ask Trading Value
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_ask_trading_value.display = function(value)
   return "Accumulated Ask Trading Value: "..value
@@ -608,7 +626,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_ask_trading_value.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_ask_trading_value.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_ask_trading_value.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_ask_trading_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.accumulated_ask_trading_value, range, range:raw(), display)
@@ -622,6 +640,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_ask_trading_volume = {}
 -- Size: Accumulated Ask Trading Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_ask_trading_volume.size = 8
 
+-- Parse: Accumulated Ask Trading Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_ask_trading_volume.parse = TvbRange.le_int64
+
 -- Display: Accumulated Ask Trading Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_ask_trading_volume.display = function(value)
   return "Accumulated Ask Trading Volume: "..value
@@ -631,7 +652,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_ask_trading_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_ask_trading_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_ask_trading_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_ask_trading_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.accumulated_ask_trading_volume, range, value, display)
@@ -645,6 +666,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_bid_trading_value = {}
 -- Size: Accumulated Bid Trading Value
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_bid_trading_value.size = 16
 
+-- Parse: Accumulated Bid Trading Value
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_bid_trading_value.parse = TvbRange.le_float
+
 -- Display: Accumulated Bid Trading Value
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_bid_trading_value.display = function(value)
   return "Accumulated Bid Trading Value: "..value
@@ -654,7 +678,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_bid_trading_value.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_bid_trading_value.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_bid_trading_value.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_bid_trading_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.accumulated_bid_trading_value, range, range:raw(), display)
@@ -668,6 +692,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_bid_trading_volume = {}
 -- Size: Accumulated Bid Trading Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_bid_trading_volume.size = 8
 
+-- Parse: Accumulated Bid Trading Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_bid_trading_volume.parse = TvbRange.le_int64
+
 -- Display: Accumulated Bid Trading Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_bid_trading_volume.display = function(value)
   return "Accumulated Bid Trading Volume: "..value
@@ -677,7 +704,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_bid_trading_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_bid_trading_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_bid_trading_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_bid_trading_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.accumulated_bid_trading_volume, range, value, display)
@@ -691,6 +718,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_trading_value = {}
 -- Size: Accumulated Trading Value
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_trading_value.size = 16
 
+-- Parse: Accumulated Trading Value
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_trading_value.parse = TvbRange.le_float
+
 -- Display: Accumulated Trading Value
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_trading_value.display = function(value)
   return "Accumulated Trading Value: "..value
@@ -700,7 +730,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_trading_value.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_trading_value.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_trading_value.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_trading_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.accumulated_trading_value, range, range:raw(), display)
@@ -714,6 +744,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_trading_volume = {}
 -- Size: Accumulated Trading Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_trading_volume.size = 8
 
+-- Parse: Accumulated Trading Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_trading_volume.parse = TvbRange.le_int64
+
 -- Display: Accumulated Trading Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_trading_volume.display = function(value)
   return "Accumulated Trading Volume: "..value
@@ -723,7 +756,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_trading_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_trading_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_trading_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.accumulated_trading_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.accumulated_trading_volume, range, value, display)
@@ -737,6 +770,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.after_market_accumulated_trading_val
 -- Size: After Market Accumulated Trading Value
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.after_market_accumulated_trading_value.size = 16
 
+-- Parse: After Market Accumulated Trading Value
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.after_market_accumulated_trading_value.parse = TvbRange.le_float
+
 -- Display: After Market Accumulated Trading Value
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.after_market_accumulated_trading_value.display = function(value)
   return "After Market Accumulated Trading Value: "..value
@@ -746,7 +782,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.after_market_accumulated_trading_value.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.after_market_accumulated_trading_value.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.after_market_accumulated_trading_value.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.after_market_accumulated_trading_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.after_market_accumulated_trading_value, range, range:raw(), display)
@@ -760,6 +796,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.after_market_accumulated_trading_vol
 -- Size: After Market Accumulated Trading Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.after_market_accumulated_trading_volume.size = 8
 
+-- Parse: After Market Accumulated Trading Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.after_market_accumulated_trading_volume.parse = TvbRange.le_int64
+
 -- Display: After Market Accumulated Trading Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.after_market_accumulated_trading_volume.display = function(value)
   return "After Market Accumulated Trading Volume: "..value
@@ -769,7 +808,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.after_market_accumulated_trading_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.after_market_accumulated_trading_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.after_market_accumulated_trading_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.after_market_accumulated_trading_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.after_market_accumulated_trading_volume, range, value, display)
@@ -847,6 +886,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.an_issue_of_which_base_price_is_sett
 -- Size: An Issue Of Which Base Price Is Settled With A Todays Single Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.an_issue_of_which_base_price_is_settled_with_a_todays_single_price.size = 1
 
+-- Parse: An Issue Of Which Base Price Is Settled With A Todays Single Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.an_issue_of_which_base_price_is_settled_with_a_todays_single_price.parse = TvbRange.string
+
 -- Display: An Issue Of Which Base Price Is Settled With A Todays Single Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.an_issue_of_which_base_price_is_settled_with_a_todays_single_price.display = function(value)
   return "An Issue Of Which Base Price Is Settled With A Todays Single Price: "..value
@@ -856,7 +898,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.an_issue_of_which_base_price_is_settled_with_a_todays_single_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.an_issue_of_which_base_price_is_settled_with_a_todays_single_price.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.an_issue_of_which_base_price_is_settled_with_a_todays_single_price.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.an_issue_of_which_base_price_is_settled_with_a_todays_single_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.an_issue_of_which_base_price_is_settled_with_a_todays_single_price, range, value, display)
@@ -870,6 +912,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.an_obligatory_time_interval_to_place
 -- Size: An Obligatory Time Interval To Place An Order
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.an_obligatory_time_interval_to_place_an_order.size = 4
 
+-- Parse: An Obligatory Time Interval To Place An Order
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.an_obligatory_time_interval_to_place_an_order.parse = TvbRange.le_int
+
 -- Display: An Obligatory Time Interval To Place An Order
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.an_obligatory_time_interval_to_place_an_order.display = function(value)
   return "An Obligatory Time Interval To Place An Order: "..value
@@ -879,7 +924,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.an_obligatory_time_interval_to_place_an_order.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.an_obligatory_time_interval_to_place_an_order.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.an_obligatory_time_interval_to_place_an_order.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.an_obligatory_time_interval_to_place_an_order.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.an_obligatory_time_interval_to_place_an_order, range, value, display)
@@ -934,6 +979,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.appraisal_ratio_of_substitute_price 
 -- Size: Appraisal Ratio Of Substitute Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.appraisal_ratio_of_substitute_price.size = 8
 
+-- Parse: Appraisal Ratio Of Substitute Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.appraisal_ratio_of_substitute_price.parse = TvbRange.le_float
+
 -- Display: Appraisal Ratio Of Substitute Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.appraisal_ratio_of_substitute_price.display = function(value)
   return "Appraisal Ratio Of Substitute Price: "..value
@@ -943,7 +991,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.appraisal_ratio_of_substitute_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.appraisal_ratio_of_substitute_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.appraisal_ratio_of_substitute_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.appraisal_ratio_of_substitute_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.appraisal_ratio_of_substitute_price, range, value, display)
@@ -957,6 +1005,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.appraised_price = {}
 -- Size: Appraised Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.appraised_price.size = 8
 
+-- Parse: Appraised Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.appraised_price.parse = TvbRange.le_float
+
 -- Display: Appraised Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.appraised_price.display = function(value)
   return "Appraised Price: "..value
@@ -966,7 +1017,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.appraised_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.appraised_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.appraised_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.appraised_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.appraised_price, range, value, display)
@@ -980,6 +1031,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.approval_on_competitive_trading = {}
 -- Size: Approval On Competitive Trading
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.approval_on_competitive_trading.size = 1
 
+-- Parse: Approval On Competitive Trading
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.approval_on_competitive_trading.parse = TvbRange.string
+
 -- Display: Approval On Competitive Trading
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.approval_on_competitive_trading.display = function(value)
   return "Approval On Competitive Trading: "..value
@@ -989,7 +1043,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.approval_on_competitive_trading.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.approval_on_competitive_trading.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.approval_on_competitive_trading.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.approval_on_competitive_trading.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.approval_on_competitive_trading, range, value, display)
@@ -1003,6 +1057,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.approval_on_negotiation_trading = {}
 -- Size: Approval On Negotiation Trading
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.approval_on_negotiation_trading.size = 1
 
+-- Parse: Approval On Negotiation Trading
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.approval_on_negotiation_trading.parse = TvbRange.string
+
 -- Display: Approval On Negotiation Trading
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.approval_on_negotiation_trading.display = function(value)
   return "Approval On Negotiation Trading: "..value
@@ -1012,7 +1069,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.approval_on_negotiation_trading.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.approval_on_negotiation_trading.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.approval_on_negotiation_trading.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.approval_on_negotiation_trading.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.approval_on_negotiation_trading, range, value, display)
@@ -1026,6 +1083,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_1_price = {}
 -- Size: Ask Level 1 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_1_price.size = 8
 
+-- Parse: Ask Level 1 Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_1_price.parse = TvbRange.le_float
+
 -- Display: Ask Level 1 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_1_price.display = function(value)
   return "Ask Level 1 Price: "..value
@@ -1035,7 +1095,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_1_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_1_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_1_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_1_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.ask_level_1_price, range, value, display)
@@ -1049,6 +1109,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_1_volume = {}
 -- Size: Ask Level 1 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_1_volume.size = 8
 
+-- Parse: Ask Level 1 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_1_volume.parse = TvbRange.le_int64
+
 -- Display: Ask Level 1 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_1_volume.display = function(value)
   return "Ask Level 1 Volume: "..value
@@ -1058,7 +1121,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_1_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_1_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_1_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_1_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.ask_level_1_volume, range, value, display)
@@ -1072,6 +1135,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_10_price = {}
 -- Size: Ask Level 10 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_10_price.size = 8
 
+-- Parse: Ask Level 10 Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_10_price.parse = TvbRange.le_float
+
 -- Display: Ask Level 10 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_10_price.display = function(value)
   return "Ask Level 10 Price: "..value
@@ -1081,7 +1147,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_10_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_10_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_10_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_10_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.ask_level_10_price, range, value, display)
@@ -1095,6 +1161,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_10_volume = {}
 -- Size: Ask Level 10 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_10_volume.size = 8
 
+-- Parse: Ask Level 10 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_10_volume.parse = TvbRange.le_int64
+
 -- Display: Ask Level 10 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_10_volume.display = function(value)
   return "Ask Level 10 Volume: "..value
@@ -1104,7 +1173,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_10_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_10_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_10_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_10_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.ask_level_10_volume, range, value, display)
@@ -1118,6 +1187,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_2_price = {}
 -- Size: Ask Level 2 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_2_price.size = 8
 
+-- Parse: Ask Level 2 Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_2_price.parse = TvbRange.le_float
+
 -- Display: Ask Level 2 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_2_price.display = function(value)
   return "Ask Level 2 Price: "..value
@@ -1127,7 +1199,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_2_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_2_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_2_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_2_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.ask_level_2_price, range, value, display)
@@ -1141,6 +1213,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_2_volume = {}
 -- Size: Ask Level 2 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_2_volume.size = 8
 
+-- Parse: Ask Level 2 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_2_volume.parse = TvbRange.le_int64
+
 -- Display: Ask Level 2 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_2_volume.display = function(value)
   return "Ask Level 2 Volume: "..value
@@ -1150,7 +1225,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_2_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_2_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_2_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_2_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.ask_level_2_volume, range, value, display)
@@ -1164,6 +1239,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_3_price = {}
 -- Size: Ask Level 3 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_3_price.size = 8
 
+-- Parse: Ask Level 3 Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_3_price.parse = TvbRange.le_float
+
 -- Display: Ask Level 3 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_3_price.display = function(value)
   return "Ask Level 3 Price: "..value
@@ -1173,7 +1251,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_3_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_3_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_3_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_3_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.ask_level_3_price, range, value, display)
@@ -1187,6 +1265,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_3_volume = {}
 -- Size: Ask Level 3 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_3_volume.size = 8
 
+-- Parse: Ask Level 3 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_3_volume.parse = TvbRange.le_int64
+
 -- Display: Ask Level 3 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_3_volume.display = function(value)
   return "Ask Level 3 Volume: "..value
@@ -1196,7 +1277,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_3_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_3_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_3_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_3_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.ask_level_3_volume, range, value, display)
@@ -1210,6 +1291,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_4_price = {}
 -- Size: Ask Level 4 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_4_price.size = 8
 
+-- Parse: Ask Level 4 Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_4_price.parse = TvbRange.le_float
+
 -- Display: Ask Level 4 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_4_price.display = function(value)
   return "Ask Level 4 Price: "..value
@@ -1219,7 +1303,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_4_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_4_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_4_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_4_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.ask_level_4_price, range, value, display)
@@ -1233,6 +1317,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_4_volume = {}
 -- Size: Ask Level 4 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_4_volume.size = 8
 
+-- Parse: Ask Level 4 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_4_volume.parse = TvbRange.le_int64
+
 -- Display: Ask Level 4 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_4_volume.display = function(value)
   return "Ask Level 4 Volume: "..value
@@ -1242,7 +1329,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_4_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_4_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_4_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_4_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.ask_level_4_volume, range, value, display)
@@ -1256,6 +1343,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_5_price = {}
 -- Size: Ask Level 5 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_5_price.size = 8
 
+-- Parse: Ask Level 5 Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_5_price.parse = TvbRange.le_float
+
 -- Display: Ask Level 5 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_5_price.display = function(value)
   return "Ask Level 5 Price: "..value
@@ -1265,7 +1355,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_5_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_5_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_5_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_5_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.ask_level_5_price, range, value, display)
@@ -1279,6 +1369,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_5_volume = {}
 -- Size: Ask Level 5 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_5_volume.size = 8
 
+-- Parse: Ask Level 5 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_5_volume.parse = TvbRange.le_int64
+
 -- Display: Ask Level 5 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_5_volume.display = function(value)
   return "Ask Level 5 Volume: "..value
@@ -1288,7 +1381,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_5_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_5_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_5_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_5_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.ask_level_5_volume, range, value, display)
@@ -1302,6 +1395,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_6_price = {}
 -- Size: Ask Level 6 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_6_price.size = 8
 
+-- Parse: Ask Level 6 Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_6_price.parse = TvbRange.le_float
+
 -- Display: Ask Level 6 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_6_price.display = function(value)
   return "Ask Level 6 Price: "..value
@@ -1311,7 +1407,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_6_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_6_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_6_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_6_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.ask_level_6_price, range, value, display)
@@ -1325,6 +1421,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_6_volume = {}
 -- Size: Ask Level 6 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_6_volume.size = 8
 
+-- Parse: Ask Level 6 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_6_volume.parse = TvbRange.le_int64
+
 -- Display: Ask Level 6 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_6_volume.display = function(value)
   return "Ask Level 6 Volume: "..value
@@ -1334,7 +1433,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_6_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_6_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_6_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_6_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.ask_level_6_volume, range, value, display)
@@ -1348,6 +1447,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_7_price = {}
 -- Size: Ask Level 7 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_7_price.size = 8
 
+-- Parse: Ask Level 7 Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_7_price.parse = TvbRange.le_float
+
 -- Display: Ask Level 7 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_7_price.display = function(value)
   return "Ask Level 7 Price: "..value
@@ -1357,7 +1459,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_7_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_7_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_7_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_7_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.ask_level_7_price, range, value, display)
@@ -1371,6 +1473,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_7_volume = {}
 -- Size: Ask Level 7 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_7_volume.size = 8
 
+-- Parse: Ask Level 7 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_7_volume.parse = TvbRange.le_int64
+
 -- Display: Ask Level 7 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_7_volume.display = function(value)
   return "Ask Level 7 Volume: "..value
@@ -1380,7 +1485,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_7_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_7_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_7_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_7_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.ask_level_7_volume, range, value, display)
@@ -1394,6 +1499,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_8_price = {}
 -- Size: Ask Level 8 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_8_price.size = 8
 
+-- Parse: Ask Level 8 Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_8_price.parse = TvbRange.le_float
+
 -- Display: Ask Level 8 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_8_price.display = function(value)
   return "Ask Level 8 Price: "..value
@@ -1403,7 +1511,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_8_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_8_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_8_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_8_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.ask_level_8_price, range, value, display)
@@ -1417,6 +1525,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_8_volume = {}
 -- Size: Ask Level 8 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_8_volume.size = 8
 
+-- Parse: Ask Level 8 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_8_volume.parse = TvbRange.le_int64
+
 -- Display: Ask Level 8 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_8_volume.display = function(value)
   return "Ask Level 8 Volume: "..value
@@ -1426,7 +1537,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_8_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_8_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_8_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_8_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.ask_level_8_volume, range, value, display)
@@ -1440,6 +1551,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_9_price = {}
 -- Size: Ask Level 9 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_9_price.size = 8
 
+-- Parse: Ask Level 9 Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_9_price.parse = TvbRange.le_float
+
 -- Display: Ask Level 9 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_9_price.display = function(value)
   return "Ask Level 9 Price: "..value
@@ -1449,7 +1563,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_9_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_9_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_9_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_9_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.ask_level_9_price, range, value, display)
@@ -1463,6 +1577,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_9_volume = {}
 -- Size: Ask Level 9 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_9_volume.size = 8
 
+-- Parse: Ask Level 9 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_9_volume.parse = TvbRange.le_int64
+
 -- Display: Ask Level 9 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_9_volume.display = function(value)
   return "Ask Level 9 Volume: "..value
@@ -1472,7 +1589,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_9_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_9_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_9_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_level_9_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.ask_level_9_volume, range, value, display)
@@ -1486,6 +1603,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_1 = {}
 -- Size: Ask Trading Value 1
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_1.size = 16
 
+-- Parse: Ask Trading Value 1
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_1.parse = TvbRange.le_float
+
 -- Display: Ask Trading Value 1
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_1.display = function(value)
   return "Ask Trading Value 1: "..value
@@ -1495,7 +1615,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_1.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_1.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_1.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.ask_trading_value_1, range, range:raw(), display)
@@ -1509,6 +1629,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_2 = {}
 -- Size: Ask Trading Value 2
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_2.size = 16
 
+-- Parse: Ask Trading Value 2
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_2.parse = TvbRange.le_float
+
 -- Display: Ask Trading Value 2
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_2.display = function(value)
   return "Ask Trading Value 2: "..value
@@ -1518,7 +1641,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_2.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_2.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_2.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.ask_trading_value_2, range, range:raw(), display)
@@ -1532,6 +1655,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_3 = {}
 -- Size: Ask Trading Value 3
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_3.size = 16
 
+-- Parse: Ask Trading Value 3
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_3.parse = TvbRange.le_float
+
 -- Display: Ask Trading Value 3
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_3.display = function(value)
   return "Ask Trading Value 3: "..value
@@ -1541,7 +1667,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_3.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_3.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_3.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.ask_trading_value_3, range, range:raw(), display)
@@ -1555,6 +1681,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_4 = {}
 -- Size: Ask Trading Value 4
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_4.size = 16
 
+-- Parse: Ask Trading Value 4
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_4.parse = TvbRange.le_float
+
 -- Display: Ask Trading Value 4
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_4.display = function(value)
   return "Ask Trading Value 4: "..value
@@ -1564,7 +1693,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_4.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_4.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_4.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.ask_trading_value_4, range, range:raw(), display)
@@ -1578,6 +1707,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_5 = {}
 -- Size: Ask Trading Value 5
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_5.size = 16
 
+-- Parse: Ask Trading Value 5
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_5.parse = TvbRange.le_float
+
 -- Display: Ask Trading Value 5
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_5.display = function(value)
   return "Ask Trading Value 5: "..value
@@ -1587,7 +1719,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_5.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_5.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_5.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_value_5.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.ask_trading_value_5, range, range:raw(), display)
@@ -1601,6 +1733,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_1 = {}
 -- Size: Ask Trading Volume 1
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_1.size = 8
 
+-- Parse: Ask Trading Volume 1
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_1.parse = TvbRange.le_int64
+
 -- Display: Ask Trading Volume 1
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_1.display = function(value)
   return "Ask Trading Volume 1: "..value
@@ -1610,7 +1745,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_1.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_1.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_1.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.ask_trading_volume_1, range, value, display)
@@ -1624,6 +1759,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_2 = {}
 -- Size: Ask Trading Volume 2
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_2.size = 8
 
+-- Parse: Ask Trading Volume 2
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_2.parse = TvbRange.le_int64
+
 -- Display: Ask Trading Volume 2
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_2.display = function(value)
   return "Ask Trading Volume 2: "..value
@@ -1633,7 +1771,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_2.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_2.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_2.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.ask_trading_volume_2, range, value, display)
@@ -1647,6 +1785,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_3 = {}
 -- Size: Ask Trading Volume 3
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_3.size = 8
 
+-- Parse: Ask Trading Volume 3
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_3.parse = TvbRange.le_int64
+
 -- Display: Ask Trading Volume 3
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_3.display = function(value)
   return "Ask Trading Volume 3: "..value
@@ -1656,7 +1797,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_3.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_3.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_3.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.ask_trading_volume_3, range, value, display)
@@ -1670,6 +1811,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_4 = {}
 -- Size: Ask Trading Volume 4
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_4.size = 8
 
+-- Parse: Ask Trading Volume 4
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_4.parse = TvbRange.le_int64
+
 -- Display: Ask Trading Volume 4
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_4.display = function(value)
   return "Ask Trading Volume 4: "..value
@@ -1679,7 +1823,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_4.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_4.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_4.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.ask_trading_volume_4, range, value, display)
@@ -1693,6 +1837,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_5 = {}
 -- Size: Ask Trading Volume 5
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_5.size = 8
 
+-- Parse: Ask Trading Volume 5
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_5.parse = TvbRange.le_int64
+
 -- Display: Ask Trading Volume 5
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_5.display = function(value)
   return "Ask Trading Volume 5: "..value
@@ -1702,7 +1849,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_5.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_5.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_5.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.ask_trading_volume_5.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.ask_trading_volume_5, range, value, display)
@@ -1716,6 +1863,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.back_door_listing = {}
 -- Size: Back Door Listing
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.back_door_listing.size = 1
 
+-- Parse: Back Door Listing
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.back_door_listing.parse = TvbRange.string
+
 -- Display: Back Door Listing
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.back_door_listing.display = function(value)
   return "Back Door Listing: "..value
@@ -1725,7 +1875,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.back_door_listing.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.back_door_listing.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.back_door_listing.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.back_door_listing.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.back_door_listing, range, value, display)
@@ -1739,6 +1889,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.base_price = {}
 -- Size: Base Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.base_price.size = 8
 
+-- Parse: Base Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.base_price.parse = TvbRange.le_float
+
 -- Display: Base Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.base_price.display = function(value)
   return "Base Price: "..value
@@ -1748,7 +1901,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.base_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.base_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.base_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.base_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.base_price, range, value, display)
@@ -1762,6 +1915,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.base_price_change = {}
 -- Size: Base Price Change
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.base_price_change.size = 1
 
+-- Parse: Base Price Change
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.base_price_change.parse = TvbRange.string
+
 -- Display: Base Price Change
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.base_price_change.display = function(value)
   return "Base Price Change: "..value
@@ -1771,7 +1927,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.base_price_change.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.base_price_change.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.base_price_change.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.base_price_change.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.base_price_change, range, value, display)
@@ -1826,6 +1982,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.best_favorable_order_permission_type
 -- Size: Best Favorable Order Permission Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.best_favorable_order_permission_type_code.size = 4
 
+-- Parse: Best Favorable Order Permission Type Code
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.best_favorable_order_permission_type_code.parse = TvbRange.le_int
+
 -- Display: Best Favorable Order Permission Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.best_favorable_order_permission_type_code.display = function(value)
   return "Best Favorable Order Permission Type Code: "..value
@@ -1835,7 +1994,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.best_favorable_order_permission_type_code.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.best_favorable_order_permission_type_code.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.best_favorable_order_permission_type_code.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.best_favorable_order_permission_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.best_favorable_order_permission_type_code, range, value, display)
@@ -1849,6 +2008,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_ask_spread_unit_code = {}
 -- Size: Bid Ask Spread Unit Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_ask_spread_unit_code.size = 1
 
+-- Parse: Bid Ask Spread Unit Code
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_ask_spread_unit_code.parse = TvbRange.string
+
 -- Display: Bid Ask Spread Unit Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_ask_spread_unit_code.display = function(value)
   return "Bid Ask Spread Unit Code: "..value
@@ -1858,7 +2020,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_ask_spread_unit_code.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_ask_spread_unit_code.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_ask_spread_unit_code.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_ask_spread_unit_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.bid_ask_spread_unit_code, range, value, display)
@@ -1872,6 +2034,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_1_price = {}
 -- Size: Bid Level 1 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_1_price.size = 8
 
+-- Parse: Bid Level 1 Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_1_price.parse = TvbRange.le_float
+
 -- Display: Bid Level 1 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_1_price.display = function(value)
   return "Bid Level 1 Price: "..value
@@ -1881,7 +2046,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_1_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_1_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_1_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_1_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.bid_level_1_price, range, value, display)
@@ -1895,6 +2060,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_1_volume = {}
 -- Size: Bid Level 1 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_1_volume.size = 8
 
+-- Parse: Bid Level 1 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_1_volume.parse = TvbRange.le_int64
+
 -- Display: Bid Level 1 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_1_volume.display = function(value)
   return "Bid Level 1 Volume: "..value
@@ -1904,7 +2072,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_1_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_1_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_1_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_1_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.bid_level_1_volume, range, value, display)
@@ -1918,6 +2086,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_10_price = {}
 -- Size: Bid Level 10 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_10_price.size = 8
 
+-- Parse: Bid Level 10 Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_10_price.parse = TvbRange.le_float
+
 -- Display: Bid Level 10 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_10_price.display = function(value)
   return "Bid Level 10 Price: "..value
@@ -1927,7 +2098,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_10_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_10_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_10_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_10_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.bid_level_10_price, range, value, display)
@@ -1941,6 +2112,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_10_volume = {}
 -- Size: Bid Level 10 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_10_volume.size = 8
 
+-- Parse: Bid Level 10 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_10_volume.parse = TvbRange.le_int64
+
 -- Display: Bid Level 10 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_10_volume.display = function(value)
   return "Bid Level 10 Volume: "..value
@@ -1950,7 +2124,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_10_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_10_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_10_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_10_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.bid_level_10_volume, range, value, display)
@@ -1964,6 +2138,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_2_price = {}
 -- Size: Bid Level 2 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_2_price.size = 8
 
+-- Parse: Bid Level 2 Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_2_price.parse = TvbRange.le_float
+
 -- Display: Bid Level 2 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_2_price.display = function(value)
   return "Bid Level 2 Price: "..value
@@ -1973,7 +2150,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_2_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_2_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_2_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_2_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.bid_level_2_price, range, value, display)
@@ -1987,6 +2164,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_2_volume = {}
 -- Size: Bid Level 2 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_2_volume.size = 8
 
+-- Parse: Bid Level 2 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_2_volume.parse = TvbRange.le_int64
+
 -- Display: Bid Level 2 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_2_volume.display = function(value)
   return "Bid Level 2 Volume: "..value
@@ -1996,7 +2176,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_2_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_2_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_2_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_2_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.bid_level_2_volume, range, value, display)
@@ -2010,6 +2190,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_3_price = {}
 -- Size: Bid Level 3 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_3_price.size = 8
 
+-- Parse: Bid Level 3 Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_3_price.parse = TvbRange.le_float
+
 -- Display: Bid Level 3 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_3_price.display = function(value)
   return "Bid Level 3 Price: "..value
@@ -2019,7 +2202,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_3_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_3_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_3_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_3_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.bid_level_3_price, range, value, display)
@@ -2033,6 +2216,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_3_volume = {}
 -- Size: Bid Level 3 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_3_volume.size = 8
 
+-- Parse: Bid Level 3 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_3_volume.parse = TvbRange.le_int64
+
 -- Display: Bid Level 3 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_3_volume.display = function(value)
   return "Bid Level 3 Volume: "..value
@@ -2042,7 +2228,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_3_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_3_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_3_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_3_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.bid_level_3_volume, range, value, display)
@@ -2056,6 +2242,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_4_price = {}
 -- Size: Bid Level 4 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_4_price.size = 8
 
+-- Parse: Bid Level 4 Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_4_price.parse = TvbRange.le_float
+
 -- Display: Bid Level 4 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_4_price.display = function(value)
   return "Bid Level 4 Price: "..value
@@ -2065,7 +2254,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_4_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_4_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_4_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_4_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.bid_level_4_price, range, value, display)
@@ -2079,6 +2268,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_4_volume = {}
 -- Size: Bid Level 4 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_4_volume.size = 8
 
+-- Parse: Bid Level 4 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_4_volume.parse = TvbRange.le_int64
+
 -- Display: Bid Level 4 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_4_volume.display = function(value)
   return "Bid Level 4 Volume: "..value
@@ -2088,7 +2280,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_4_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_4_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_4_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_4_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.bid_level_4_volume, range, value, display)
@@ -2102,6 +2294,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_5_price = {}
 -- Size: Bid Level 5 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_5_price.size = 8
 
+-- Parse: Bid Level 5 Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_5_price.parse = TvbRange.le_float
+
 -- Display: Bid Level 5 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_5_price.display = function(value)
   return "Bid Level 5 Price: "..value
@@ -2111,7 +2306,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_5_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_5_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_5_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_5_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.bid_level_5_price, range, value, display)
@@ -2125,6 +2320,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_5_volume = {}
 -- Size: Bid Level 5 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_5_volume.size = 8
 
+-- Parse: Bid Level 5 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_5_volume.parse = TvbRange.le_int64
+
 -- Display: Bid Level 5 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_5_volume.display = function(value)
   return "Bid Level 5 Volume: "..value
@@ -2134,7 +2332,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_5_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_5_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_5_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_5_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.bid_level_5_volume, range, value, display)
@@ -2148,6 +2346,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_6_price = {}
 -- Size: Bid Level 6 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_6_price.size = 8
 
+-- Parse: Bid Level 6 Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_6_price.parse = TvbRange.le_float
+
 -- Display: Bid Level 6 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_6_price.display = function(value)
   return "Bid Level 6 Price: "..value
@@ -2157,7 +2358,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_6_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_6_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_6_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_6_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.bid_level_6_price, range, value, display)
@@ -2171,6 +2372,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_6_volume = {}
 -- Size: Bid Level 6 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_6_volume.size = 8
 
+-- Parse: Bid Level 6 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_6_volume.parse = TvbRange.le_int64
+
 -- Display: Bid Level 6 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_6_volume.display = function(value)
   return "Bid Level 6 Volume: "..value
@@ -2180,7 +2384,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_6_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_6_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_6_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_6_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.bid_level_6_volume, range, value, display)
@@ -2194,6 +2398,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_7_price = {}
 -- Size: Bid Level 7 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_7_price.size = 8
 
+-- Parse: Bid Level 7 Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_7_price.parse = TvbRange.le_float
+
 -- Display: Bid Level 7 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_7_price.display = function(value)
   return "Bid Level 7 Price: "..value
@@ -2203,7 +2410,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_7_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_7_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_7_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_7_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.bid_level_7_price, range, value, display)
@@ -2217,6 +2424,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_7_volume = {}
 -- Size: Bid Level 7 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_7_volume.size = 8
 
+-- Parse: Bid Level 7 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_7_volume.parse = TvbRange.le_int64
+
 -- Display: Bid Level 7 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_7_volume.display = function(value)
   return "Bid Level 7 Volume: "..value
@@ -2226,7 +2436,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_7_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_7_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_7_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_7_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.bid_level_7_volume, range, value, display)
@@ -2240,6 +2450,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_8_price = {}
 -- Size: Bid Level 8 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_8_price.size = 8
 
+-- Parse: Bid Level 8 Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_8_price.parse = TvbRange.le_float
+
 -- Display: Bid Level 8 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_8_price.display = function(value)
   return "Bid Level 8 Price: "..value
@@ -2249,7 +2462,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_8_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_8_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_8_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_8_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.bid_level_8_price, range, value, display)
@@ -2263,6 +2476,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_8_volume = {}
 -- Size: Bid Level 8 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_8_volume.size = 8
 
+-- Parse: Bid Level 8 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_8_volume.parse = TvbRange.le_int64
+
 -- Display: Bid Level 8 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_8_volume.display = function(value)
   return "Bid Level 8 Volume: "..value
@@ -2272,7 +2488,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_8_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_8_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_8_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_8_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.bid_level_8_volume, range, value, display)
@@ -2286,6 +2502,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_9_price = {}
 -- Size: Bid Level 9 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_9_price.size = 8
 
+-- Parse: Bid Level 9 Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_9_price.parse = TvbRange.le_float
+
 -- Display: Bid Level 9 Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_9_price.display = function(value)
   return "Bid Level 9 Price: "..value
@@ -2295,7 +2514,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_9_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_9_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_9_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_9_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.bid_level_9_price, range, value, display)
@@ -2309,6 +2528,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_9_volume = {}
 -- Size: Bid Level 9 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_9_volume.size = 8
 
+-- Parse: Bid Level 9 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_9_volume.parse = TvbRange.le_int64
+
 -- Display: Bid Level 9 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_9_volume.display = function(value)
   return "Bid Level 9 Volume: "..value
@@ -2318,7 +2540,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_9_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_9_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_9_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_level_9_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.bid_level_9_volume, range, value, display)
@@ -2332,6 +2554,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_1 = {}
 -- Size: Bid Trading Value 1
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_1.size = 16
 
+-- Parse: Bid Trading Value 1
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_1.parse = TvbRange.le_float
+
 -- Display: Bid Trading Value 1
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_1.display = function(value)
   return "Bid Trading Value 1: "..value
@@ -2341,7 +2566,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_1.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_1.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_1.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.bid_trading_value_1, range, range:raw(), display)
@@ -2355,6 +2580,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_2 = {}
 -- Size: Bid Trading Value 2
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_2.size = 16
 
+-- Parse: Bid Trading Value 2
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_2.parse = TvbRange.le_float
+
 -- Display: Bid Trading Value 2
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_2.display = function(value)
   return "Bid Trading Value 2: "..value
@@ -2364,7 +2592,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_2.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_2.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_2.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.bid_trading_value_2, range, range:raw(), display)
@@ -2378,6 +2606,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_3 = {}
 -- Size: Bid Trading Value 3
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_3.size = 16
 
+-- Parse: Bid Trading Value 3
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_3.parse = TvbRange.le_float
+
 -- Display: Bid Trading Value 3
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_3.display = function(value)
   return "Bid Trading Value 3: "..value
@@ -2387,7 +2618,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_3.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_3.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_3.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.bid_trading_value_3, range, range:raw(), display)
@@ -2401,6 +2632,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_4 = {}
 -- Size: Bid Trading Value 4
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_4.size = 16
 
+-- Parse: Bid Trading Value 4
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_4.parse = TvbRange.le_float
+
 -- Display: Bid Trading Value 4
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_4.display = function(value)
   return "Bid Trading Value 4: "..value
@@ -2410,7 +2644,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_4.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_4.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_4.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.bid_trading_value_4, range, range:raw(), display)
@@ -2424,6 +2658,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_5 = {}
 -- Size: Bid Trading Value 5
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_5.size = 16
 
+-- Parse: Bid Trading Value 5
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_5.parse = TvbRange.le_float
+
 -- Display: Bid Trading Value 5
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_5.display = function(value)
   return "Bid Trading Value 5: "..value
@@ -2433,7 +2670,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_5.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_5.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_5.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_value_5.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.bid_trading_value_5, range, range:raw(), display)
@@ -2447,6 +2684,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_1 = {}
 -- Size: Bid Trading Volume 1
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_1.size = 8
 
+-- Parse: Bid Trading Volume 1
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_1.parse = TvbRange.le_int64
+
 -- Display: Bid Trading Volume 1
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_1.display = function(value)
   return "Bid Trading Volume 1: "..value
@@ -2456,7 +2696,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_1.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_1.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_1.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.bid_trading_volume_1, range, value, display)
@@ -2470,6 +2710,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_2 = {}
 -- Size: Bid Trading Volume 2
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_2.size = 8
 
+-- Parse: Bid Trading Volume 2
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_2.parse = TvbRange.le_int64
+
 -- Display: Bid Trading Volume 2
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_2.display = function(value)
   return "Bid Trading Volume 2: "..value
@@ -2479,7 +2722,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_2.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_2.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_2.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.bid_trading_volume_2, range, value, display)
@@ -2493,6 +2736,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_3 = {}
 -- Size: Bid Trading Volume 3
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_3.size = 8
 
+-- Parse: Bid Trading Volume 3
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_3.parse = TvbRange.le_int64
+
 -- Display: Bid Trading Volume 3
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_3.display = function(value)
   return "Bid Trading Volume 3: "..value
@@ -2502,7 +2748,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_3.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_3.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_3.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.bid_trading_volume_3, range, value, display)
@@ -2516,6 +2762,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_4 = {}
 -- Size: Bid Trading Volume 4
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_4.size = 8
 
+-- Parse: Bid Trading Volume 4
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_4.parse = TvbRange.le_int64
+
 -- Display: Bid Trading Volume 4
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_4.display = function(value)
   return "Bid Trading Volume 4: "..value
@@ -2525,7 +2774,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_4.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_4.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_4.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.bid_trading_volume_4, range, value, display)
@@ -2539,6 +2788,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_5 = {}
 -- Size: Bid Trading Volume 5
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_5.size = 8
 
+-- Parse: Bid Trading Volume 5
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_5.parse = TvbRange.le_int64
+
 -- Display: Bid Trading Volume 5
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_5.display = function(value)
   return "Bid Trading Volume 5: "..value
@@ -2548,7 +2800,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_5.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_5.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_5.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.bid_trading_volume_5.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.bid_trading_volume_5, range, value, display)
@@ -2603,6 +2855,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.board_event_group_code = {}
 -- Size: Board Event Group Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.board_event_group_code.size = 4
 
+-- Parse: Board Event Group Code
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.board_event_group_code.parse = TvbRange.le_int
+
 -- Display: Board Event Group Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.board_event_group_code.display = function(value)
   return "Board Event Group Code: "..value
@@ -2612,7 +2867,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.board_event_group_code.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.board_event_group_code.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.board_event_group_code.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.board_event_group_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.board_event_group_code, range, value, display)
@@ -2741,6 +2996,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.calculation_time = {}
 -- Size: Calculation Time
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.calculation_time.size = 6
 
+-- Parse: Calculation Time
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.calculation_time.parse = TvbRange.string
+
 -- Display: Calculation Time
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.calculation_time.display = function(value)
   if #value < 6 then
@@ -2754,7 +3012,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.calculation_time.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.calculation_time.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.calculation_time.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.calculation_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.calculation_time, range, value, display)
@@ -2768,6 +3026,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.capital = {}
 -- Size: Capital
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.capital.size = 16
 
+-- Parse: Capital
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.capital.parse = TvbRange.le_float
+
 -- Display: Capital
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.capital.display = function(value)
   return "Capital: "..value
@@ -2777,7 +3038,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.capital.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.capital.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.capital.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.capital.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.capital, range, range:raw(), display)
@@ -2814,6 +3075,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.choice_on_competitive_trading = {}
 -- Size: Choice On Competitive Trading
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.choice_on_competitive_trading.size = 1
 
+-- Parse: Choice On Competitive Trading
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.choice_on_competitive_trading.parse = TvbRange.string
+
 -- Display: Choice On Competitive Trading
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.choice_on_competitive_trading.display = function(value)
   return "Choice On Competitive Trading: "..value
@@ -2823,7 +3087,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.choice_on_competitive_trading.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.choice_on_competitive_trading.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.choice_on_competitive_trading.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.choice_on_competitive_trading.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.choice_on_competitive_trading, range, value, display)
@@ -2837,6 +3101,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price = {}
 -- Size: Closing Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price.size = 8
 
+-- Parse: Closing Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price.parse = TvbRange.le_float
+
 -- Display: Closing Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price.display = function(value)
   return "Closing Price: "..value
@@ -2846,7 +3113,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.closing_price, range, value, display)
@@ -2860,6 +3127,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_base_price_of_buy_in =
 -- Size: Closing Price Base Price Of Buy In
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_base_price_of_buy_in.size = 8
 
+-- Parse: Closing Price Base Price Of Buy In
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_base_price_of_buy_in.parse = TvbRange.le_float
+
 -- Display: Closing Price Base Price Of Buy In
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_base_price_of_buy_in.display = function(value)
   return "Closing Price Base Price Of Buy In: "..value
@@ -2869,7 +3139,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_base_price_of_buy_in.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_base_price_of_buy_in.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_base_price_of_buy_in.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_base_price_of_buy_in.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.closing_price_base_price_of_buy_in, range, value, display)
@@ -2883,6 +3153,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_lower_limit_of_buy_in 
 -- Size: Closing Price Lower Limit Of Buy In
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_lower_limit_of_buy_in.size = 8
 
+-- Parse: Closing Price Lower Limit Of Buy In
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_lower_limit_of_buy_in.parse = TvbRange.le_float
+
 -- Display: Closing Price Lower Limit Of Buy In
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_lower_limit_of_buy_in.display = function(value)
   return "Closing Price Lower Limit Of Buy In: "..value
@@ -2892,7 +3165,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_lower_limit_of_buy_in.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_lower_limit_of_buy_in.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_lower_limit_of_buy_in.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_lower_limit_of_buy_in.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.closing_price_lower_limit_of_buy_in, range, value, display)
@@ -2988,6 +3261,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_type_code = {}
 -- Size: Closing Price Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_type_code.size = 1
 
+-- Parse: Closing Price Type Code
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_type_code.parse = TvbRange.string
+
 -- Display: Closing Price Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_type_code.display = function(value)
   return "Closing Price Type Code: "..value
@@ -2997,7 +3273,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_type_code.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_type_code.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.closing_price_type_code, range, value, display)
@@ -3011,6 +3287,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_upper_limit_of_buy_in 
 -- Size: Closing Price Upper Limit Of Buy In
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_upper_limit_of_buy_in.size = 8
 
+-- Parse: Closing Price Upper Limit Of Buy In
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_upper_limit_of_buy_in.parse = TvbRange.le_float
+
 -- Display: Closing Price Upper Limit Of Buy In
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_upper_limit_of_buy_in.display = function(value)
   return "Closing Price Upper Limit Of Buy In: "..value
@@ -3020,7 +3299,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_upper_limit_of_buy_in.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_upper_limit_of_buy_in.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_upper_limit_of_buy_in.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_upper_limit_of_buy_in.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.closing_price_upper_limit_of_buy_in, range, value, display)
@@ -3034,6 +3313,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_weighted_stock_price_a
 -- Size: Closing Price Weighted Stock Price Average
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_weighted_stock_price_average.size = 8
 
+-- Parse: Closing Price Weighted Stock Price Average
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_weighted_stock_price_average.parse = TvbRange.le_float
+
 -- Display: Closing Price Weighted Stock Price Average
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_weighted_stock_price_average.display = function(value)
   return "Closing Price Weighted Stock Price Average: "..value
@@ -3043,7 +3325,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_weighted_stock_price_average.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_weighted_stock_price_average.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_weighted_stock_price_average.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.closing_price_weighted_stock_price_average.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.closing_price_weighted_stock_price_average, range, value, display)
@@ -3057,6 +3339,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.competition_board_trade_permission_c
 -- Size: Competition Board Trade Permission Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.competition_board_trade_permission_code.size = 4
 
+-- Parse: Competition Board Trade Permission Code
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.competition_board_trade_permission_code.parse = TvbRange.le_int
+
 -- Display: Competition Board Trade Permission Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.competition_board_trade_permission_code.display = function(value)
   return "Competition Board Trade Permission Code: "..value
@@ -3066,7 +3351,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.competition_board_trade_permission_code.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.competition_board_trade_permission_code.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.competition_board_trade_permission_code.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.competition_board_trade_permission_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.competition_board_trade_permission_code, range, value, display)
@@ -3080,6 +3365,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.conditioned_order_permission_type_co
 -- Size: Conditioned Order Permission Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.conditioned_order_permission_type_code.size = 4
 
+-- Parse: Conditioned Order Permission Type Code
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.conditioned_order_permission_type_code.parse = TvbRange.le_int
+
 -- Display: Conditioned Order Permission Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.conditioned_order_permission_type_code.display = function(value)
   return "Conditioned Order Permission Type Code: "..value
@@ -3089,7 +3377,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.conditioned_order_permission_type_code.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.conditioned_order_permission_type_code.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.conditioned_order_permission_type_code.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.conditioned_order_permission_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.conditioned_order_permission_type_code, range, value, display)
@@ -3126,6 +3414,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.covered_short_selling_trading_value 
 -- Size: Covered Short Selling Trading Value
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.covered_short_selling_trading_value.size = 16
 
+-- Parse: Covered Short Selling Trading Value
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.covered_short_selling_trading_value.parse = TvbRange.le_float
+
 -- Display: Covered Short Selling Trading Value
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.covered_short_selling_trading_value.display = function(value)
   return "Covered Short Selling Trading Value: "..value
@@ -3135,7 +3426,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.covered_short_selling_trading_value.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.covered_short_selling_trading_value.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.covered_short_selling_trading_value.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.covered_short_selling_trading_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.covered_short_selling_trading_value, range, range:raw(), display)
@@ -3149,6 +3440,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.covered_short_selling_trading_volume
 -- Size: Covered Short Selling Trading Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.covered_short_selling_trading_volume.size = 8
 
+-- Parse: Covered Short Selling Trading Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.covered_short_selling_trading_volume.parse = TvbRange.le_int64
+
 -- Display: Covered Short Selling Trading Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.covered_short_selling_trading_volume.display = function(value)
   return "Covered Short Selling Trading Volume: "..value
@@ -3158,7 +3452,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.covered_short_selling_trading_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.covered_short_selling_trading_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.covered_short_selling_trading_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.covered_short_selling_trading_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.covered_short_selling_trading_volume, range, value, display)
@@ -3172,6 +3466,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.credit_order_possibility = {}
 -- Size: Credit Order Possibility
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.credit_order_possibility.size = 1
 
+-- Parse: Credit Order Possibility
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.credit_order_possibility.parse = TvbRange.string
+
 -- Display: Credit Order Possibility
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.credit_order_possibility.display = function(value)
   return "Credit Order Possibility: "..value
@@ -3181,7 +3478,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.credit_order_possibility.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.credit_order_possibility.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.credit_order_possibility.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.credit_order_possibility.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.credit_order_possibility, range, value, display)
@@ -3218,6 +3515,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.current_price = {}
 -- Size: Current Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.current_price.size = 8
 
+-- Parse: Current Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.current_price.parse = TvbRange.le_float
+
 -- Display: Current Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.current_price.display = function(value)
   return "Current Price: "..value
@@ -3227,7 +3527,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.current_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.current_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.current_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.current_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.current_price, range, value, display)
@@ -3343,6 +3643,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.disparate_ratio_to_trigger_dynamic_v
 -- Size: Disparate Ratio To Trigger Dynamic Vi
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.disparate_ratio_to_trigger_dynamic_vi.size = 8
 
+-- Parse: Disparate Ratio To Trigger Dynamic Vi
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.disparate_ratio_to_trigger_dynamic_vi.parse = TvbRange.le_float
+
 -- Display: Disparate Ratio To Trigger Dynamic Vi
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.disparate_ratio_to_trigger_dynamic_vi.display = function(value)
   return "Disparate Ratio To Trigger Dynamic Vi: "..value
@@ -3352,7 +3655,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.disparate_ratio_to_trigger_dynamic_vi.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.disparate_ratio_to_trigger_dynamic_vi.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.disparate_ratio_to_trigger_dynamic_vi.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.disparate_ratio_to_trigger_dynamic_vi.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.disparate_ratio_to_trigger_dynamic_vi, range, value, display)
@@ -3366,6 +3669,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.disparate_ratio_to_trigger_static_vi
 -- Size: Disparate Ratio To Trigger Static Vi
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.disparate_ratio_to_trigger_static_vi.size = 8
 
+-- Parse: Disparate Ratio To Trigger Static Vi
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.disparate_ratio_to_trigger_static_vi.parse = TvbRange.le_float
+
 -- Display: Disparate Ratio To Trigger Static Vi
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.disparate_ratio_to_trigger_static_vi.display = function(value)
   return "Disparate Ratio To Trigger Static Vi: "..value
@@ -3375,7 +3681,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.disparate_ratio_to_trigger_static_vi.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.disparate_ratio_to_trigger_static_vi.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.disparate_ratio_to_trigger_static_vi.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.disparate_ratio_to_trigger_static_vi.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.disparate_ratio_to_trigger_static_vi, range, value, display)
@@ -3412,6 +3718,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.end_keyword = {}
 -- Size: End Keyword
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.end_keyword.size = 4
 
+-- Parse: End Keyword
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.end_keyword.parse = TvbRange.le_int
+
 -- Display: End Keyword
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.end_keyword.display = function(value)
   return "End Keyword: "..value
@@ -3421,7 +3730,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.end_keyword.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.end_keyword.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.end_keyword.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.end_keyword.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.end_keyword, range, value, display)
@@ -3435,6 +3744,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.estimated_trading_price = {}
 -- Size: Estimated Trading Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.estimated_trading_price.size = 8
 
+-- Parse: Estimated Trading Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.estimated_trading_price.parse = TvbRange.le_float
+
 -- Display: Estimated Trading Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.estimated_trading_price.display = function(value)
   return "Estimated Trading Price: "..value
@@ -3444,7 +3756,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.estimated_trading_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.estimated_trading_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.estimated_trading_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.estimated_trading_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.estimated_trading_price, range, value, display)
@@ -3458,6 +3770,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.estimated_trading_volume = {}
 -- Size: Estimated Trading Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.estimated_trading_volume.size = 8
 
+-- Parse: Estimated Trading Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.estimated_trading_volume.parse = TvbRange.le_int64
+
 -- Display: Estimated Trading Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.estimated_trading_volume.display = function(value)
   return "Estimated Trading Volume: "..value
@@ -3467,7 +3782,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.estimated_trading_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.estimated_trading_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.estimated_trading_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.estimated_trading_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.estimated_trading_volume, range, value, display)
@@ -3481,6 +3796,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.etf_replication_methods_type_code = 
 -- Size: Etf Replication Methods Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.etf_replication_methods_type_code.size = 1
 
+-- Parse: Etf Replication Methods Type Code
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.etf_replication_methods_type_code.parse = TvbRange.string
+
 -- Display: Etf Replication Methods Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.etf_replication_methods_type_code.display = function(value)
   return "Etf Replication Methods Type Code: "..value
@@ -3490,7 +3808,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.etf_replication_methods_type_code.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.etf_replication_methods_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.etf_replication_methods_type_code.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.etf_replication_methods_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.etf_replication_methods_type_code, range, value, display)
@@ -3504,6 +3822,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.etf_tracking_difference = {}
 -- Size: Etf Tracking Difference
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.etf_tracking_difference.size = 8
 
+-- Parse: Etf Tracking Difference
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.etf_tracking_difference.parse = TvbRange.le_float
+
 -- Display: Etf Tracking Difference
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.etf_tracking_difference.display = function(value)
   return "Etf Tracking Difference: "..value
@@ -3513,7 +3834,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.etf_tracking_difference.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.etf_tracking_difference.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.etf_tracking_difference.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.etf_tracking_difference.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.etf_tracking_difference, range, value, display)
@@ -3527,6 +3848,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.etp_product_type_code = {}
 -- Size: Etp Product Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.etp_product_type_code.size = 1
 
+-- Parse: Etp Product Type Code
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.etp_product_type_code.parse = TvbRange.string
+
 -- Display: Etp Product Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.etp_product_type_code.display = function(value)
   return "Etp Product Type Code: "..value
@@ -3536,7 +3860,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.etp_product_type_code.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.etp_product_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.etp_product_type_code.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.etp_product_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.etp_product_type_code, range, value, display)
@@ -3642,6 +3966,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.exercise_price_of_elw_or_bw = {}
 -- Size: Exercise Price Of Elw Or Bw
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.exercise_price_of_elw_or_bw.size = 8
 
+-- Parse: Exercise Price Of Elw Or Bw
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.exercise_price_of_elw_or_bw.parse = TvbRange.le_float
+
 -- Display: Exercise Price Of Elw Or Bw
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.exercise_price_of_elw_or_bw.display = function(value)
   return "Exercise Price Of Elw Or Bw: "..value
@@ -3651,7 +3978,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.exercise_price_of_elw_or_bw.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.exercise_price_of_elw_or_bw.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.exercise_price_of_elw_or_bw.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.exercise_price_of_elw_or_bw.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.exercise_price_of_elw_or_bw, range, value, display)
@@ -3777,6 +4104,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.extended_market_bid_ask_spread_value
 -- Size: Extended Market Bid Ask Spread Value
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.extended_market_bid_ask_spread_value.size = 16
 
+-- Parse: Extended Market Bid Ask Spread Value
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.extended_market_bid_ask_spread_value.parse = TvbRange.le_float
+
 -- Display: Extended Market Bid Ask Spread Value
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.extended_market_bid_ask_spread_value.display = function(value)
   return "Extended Market Bid Ask Spread Value: "..value
@@ -3786,7 +4116,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.extended_market_bid_ask_spread_value.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.extended_market_bid_ask_spread_value.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.extended_market_bid_ask_spread_value.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.extended_market_bid_ask_spread_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.extended_market_bid_ask_spread_value, range, range:raw(), display)
@@ -3823,6 +4153,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.final_ask_bid_type_code = {}
 -- Size: Final Ask Bid Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.final_ask_bid_type_code.size = 1
 
+-- Parse: Final Ask Bid Type Code
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.final_ask_bid_type_code.parse = TvbRange.string
+
 -- Display: Final Ask Bid Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.final_ask_bid_type_code.display = function(value)
   return "Final Ask Bid Type Code: "..value
@@ -3832,7 +4165,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.final_ask_bid_type_code.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.final_ask_bid_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.final_ask_bid_type_code.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.final_ask_bid_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.final_ask_bid_type_code, range, value, display)
@@ -3846,6 +4179,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.first_best_order_permission_type = {
 -- Size: First Best Order Permission Type
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.first_best_order_permission_type.size = 4
 
+-- Parse: First Best Order Permission Type
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.first_best_order_permission_type.parse = TvbRange.le_int
+
 -- Display: First Best Order Permission Type
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.first_best_order_permission_type.display = function(value)
   return "First Best Order Permission Type: "..value
@@ -3855,7 +4191,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.first_best_order_permission_type.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.first_best_order_permission_type.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.first_best_order_permission_type.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.first_best_order_permission_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.first_best_order_permission_type, range, value, display)
@@ -3892,6 +4228,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.highest_order_price = {}
 -- Size: Highest Order Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.highest_order_price.size = 8
 
+-- Parse: Highest Order Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.highest_order_price.parse = TvbRange.le_float
+
 -- Display: Highest Order Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.highest_order_price.display = function(value)
   return "Highest Order Price: "..value
@@ -3901,7 +4240,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.highest_order_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.highest_order_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.highest_order_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.highest_order_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.highest_order_price, range, value, display)
@@ -4145,6 +4484,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.investment_caution_issue = {}
 -- Size: Investment Caution Issue
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.investment_caution_issue.size = 1
 
+-- Parse: Investment Caution Issue
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.investment_caution_issue.parse = TvbRange.string
+
 -- Display: Investment Caution Issue
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.investment_caution_issue.display = function(value)
   return "Investment Caution Issue: "..value
@@ -4154,7 +4496,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.investment_caution_issue.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.investment_caution_issue.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.investment_caution_issue.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.investment_caution_issue.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.investment_caution_issue, range, value, display)
@@ -4168,6 +4510,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.investment_institution_type_code = {
 -- Size: Investment Institution Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.investment_institution_type_code.size = 1
 
+-- Parse: Investment Institution Type Code
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.investment_institution_type_code.parse = TvbRange.string
+
 -- Display: Investment Institution Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.investment_institution_type_code.display = function(value)
   return "Investment Institution Type Code: "..value
@@ -4177,7 +4522,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.investment_institution_type_code.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.investment_institution_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.investment_institution_type_code.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.investment_institution_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.investment_institution_type_code, range, value, display)
@@ -4191,6 +4536,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.investment_precaution_issue = {}
 -- Size: Investment Precaution Issue
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.investment_precaution_issue.size = 1
 
+-- Parse: Investment Precaution Issue
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.investment_precaution_issue.parse = TvbRange.string
+
 -- Display: Investment Precaution Issue
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.investment_precaution_issue.display = function(value)
   return "Investment Precaution Issue: "..value
@@ -4200,7 +4548,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.investment_precaution_issue.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.investment_precaution_issue.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.investment_precaution_issue.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.investment_precaution_issue.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.investment_precaution_issue, range, value, display)
@@ -4316,6 +4664,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.issue_for_administration = {}
 -- Size: Issue For Administration
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.issue_for_administration.size = 1
 
+-- Parse: Issue For Administration
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.issue_for_administration.parse = TvbRange.string
+
 -- Display: Issue For Administration
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.issue_for_administration.display = function(value)
   return "Issue For Administration: "..value
@@ -4325,7 +4676,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.issue_for_administration.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.issue_for_administration.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.issue_for_administration.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.issue_for_administration.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.issue_for_administration, range, value, display)
@@ -4339,6 +4690,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.issuing_price = {}
 -- Size: Issuing Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.issuing_price.size = 8
 
+-- Parse: Issuing Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.issuing_price.parse = TvbRange.le_float
+
 -- Display: Issuing Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.issuing_price.display = function(value)
   return "Issuing Price: "..value
@@ -4348,7 +4702,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.issuing_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.issuing_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.issuing_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.issuing_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.issuing_price, range, value, display)
@@ -4385,6 +4739,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.knock_out_elw_type_code = {}
 -- Size: Knock Out Elw Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.knock_out_elw_type_code.size = 1
 
+-- Parse: Knock Out Elw Type Code
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.knock_out_elw_type_code.parse = TvbRange.string
+
 -- Display: Knock Out Elw Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.knock_out_elw_type_code.display = function(value)
   return "Knock Out Elw Type Code: "..value
@@ -4394,7 +4751,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.knock_out_elw_type_code.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.knock_out_elw_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.knock_out_elw_type_code.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.knock_out_elw_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.knock_out_elw_type_code, range, value, display)
@@ -4408,6 +4765,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.korea_corporate_governance_stock_pri
 -- Size: Korea Corporate Governance Stock Price Index Kogi
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.korea_corporate_governance_stock_price_index_kogi.size = 1
 
+-- Parse: Korea Corporate Governance Stock Price Index Kogi
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.korea_corporate_governance_stock_price_index_kogi.parse = TvbRange.string
+
 -- Display: Korea Corporate Governance Stock Price Index Kogi
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.korea_corporate_governance_stock_price_index_kogi.display = function(value)
   return "Korea Corporate Governance Stock Price Index Kogi: "..value
@@ -4417,7 +4777,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.korea_corporate_governance_stock_price_index_kogi.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.korea_corporate_governance_stock_price_index_kogi.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.korea_corporate_governance_stock_price_index_kogi.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.korea_corporate_governance_stock_price_index_kogi.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.korea_corporate_governance_stock_price_index_kogi, range, value, display)
@@ -4431,6 +4791,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.limit_on_competitive_trading_volume 
 -- Size: Limit On Competitive Trading Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.limit_on_competitive_trading_volume.size = 1
 
+-- Parse: Limit On Competitive Trading Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.limit_on_competitive_trading_volume.parse = TvbRange.string
+
 -- Display: Limit On Competitive Trading Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.limit_on_competitive_trading_volume.display = function(value)
   return "Limit On Competitive Trading Volume: "..value
@@ -4440,7 +4803,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.limit_on_competitive_trading_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.limit_on_competitive_trading_volume.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.limit_on_competitive_trading_volume.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.limit_on_competitive_trading_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.limit_on_competitive_trading_volume, range, value, display)
@@ -4454,6 +4817,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.limit_order_permission_type_code = {
 -- Size: Limit Order Permission Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.limit_order_permission_type_code.size = 4
 
+-- Parse: Limit Order Permission Type Code
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.limit_order_permission_type_code.parse = TvbRange.le_int
+
 -- Display: Limit Order Permission Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.limit_order_permission_type_code.display = function(value)
   return "Limit Order Permission Type Code: "..value
@@ -4463,7 +4829,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.limit_order_permission_type_code.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.limit_order_permission_type_code.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.limit_order_permission_type_code.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.limit_order_permission_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.limit_order_permission_type_code, range, value, display)
@@ -4477,6 +4843,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.liquidation_trade = {}
 -- Size: Liquidation Trade
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.liquidation_trade.size = 1
 
+-- Parse: Liquidation Trade
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.liquidation_trade.parse = TvbRange.string
+
 -- Display: Liquidation Trade
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.liquidation_trade.display = function(value)
   return "Liquidation Trade: "..value
@@ -4486,7 +4855,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.liquidation_trade.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.liquidation_trade.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.liquidation_trade.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.liquidation_trade.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.liquidation_trade, range, value, display)
@@ -4523,6 +4892,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.lot_size_after_hours_trading = {}
 -- Size: Lot Size After Hours Trading
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lot_size_after_hours_trading.size = 8
 
+-- Parse: Lot Size After Hours Trading
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.lot_size_after_hours_trading.parse = TvbRange.le_int64
+
 -- Display: Lot Size After Hours Trading
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lot_size_after_hours_trading.display = function(value)
   return "Lot Size After Hours Trading: "..value
@@ -4532,7 +4904,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lot_size_after_hours_trading.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lot_size_after_hours_trading.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lot_size_after_hours_trading.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lot_size_after_hours_trading.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.lot_size_after_hours_trading, range, value, display)
@@ -4546,6 +4918,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.low_liquidity = {}
 -- Size: Low Liquidity
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.low_liquidity.size = 1
 
+-- Parse: Low Liquidity
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.low_liquidity.parse = TvbRange.string
+
 -- Display: Low Liquidity
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.low_liquidity.display = function(value)
   return "Low Liquidity: "..value
@@ -4555,7 +4930,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.low_liquidity.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.low_liquidity.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.low_liquidity.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.low_liquidity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.low_liquidity, range, value, display)
@@ -4569,6 +4944,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.lower_limit_price = {}
 -- Size: Lower Limit Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lower_limit_price.size = 8
 
+-- Parse: Lower Limit Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.lower_limit_price.parse = TvbRange.le_float
+
 -- Display: Lower Limit Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lower_limit_price.display = function(value)
   return "Lower Limit Price: "..value
@@ -4578,7 +4956,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lower_limit_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lower_limit_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lower_limit_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lower_limit_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.lower_limit_price, range, value, display)
@@ -4592,6 +4970,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.lower_limit_price_on_the_single_pric
 -- Size: Lower Limit Price On The Single Price Trade In The Off Hours Session
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lower_limit_price_on_the_single_price_trade_in_the_off_hours_session.size = 8
 
+-- Parse: Lower Limit Price On The Single Price Trade In The Off Hours Session
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.lower_limit_price_on_the_single_price_trade_in_the_off_hours_session.parse = TvbRange.le_float
+
 -- Display: Lower Limit Price On The Single Price Trade In The Off Hours Session
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lower_limit_price_on_the_single_price_trade_in_the_off_hours_session.display = function(value)
   return "Lower Limit Price On The Single Price Trade In The Off Hours Session: "..value
@@ -4601,7 +4982,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lower_limit_price_on_the_single_price_trade_in_the_off_hours_session.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lower_limit_price_on_the_single_price_trade_in_the_off_hours_session.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lower_limit_price_on_the_single_price_trade_in_the_off_hours_session.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lower_limit_price_on_the_single_price_trade_in_the_off_hours_session.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.lower_limit_price_on_the_single_price_trade_in_the_off_hours_session, range, value, display)
@@ -4615,6 +4996,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.lowest_order_price = {}
 -- Size: Lowest Order Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lowest_order_price.size = 8
 
+-- Parse: Lowest Order Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.lowest_order_price.parse = TvbRange.le_float
+
 -- Display: Lowest Order Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lowest_order_price.display = function(value)
   return "Lowest Order Price: "..value
@@ -4624,7 +5008,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lowest_order_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lowest_order_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lowest_order_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lowest_order_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.lowest_order_price, range, value, display)
@@ -4638,6 +5022,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_1_volume = {}
 -- Size: Lp Ask Level 1 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_1_volume.size = 8
 
+-- Parse: Lp Ask Level 1 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_1_volume.parse = TvbRange.le_int64
+
 -- Display: Lp Ask Level 1 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_1_volume.display = function(value)
   return "Lp Ask Level 1 Volume: "..value
@@ -4647,7 +5034,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_1_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_1_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_1_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_1_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.lp_ask_level_1_volume, range, value, display)
@@ -4661,6 +5048,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_10_volume = {}
 -- Size: Lp Ask Level 10 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_10_volume.size = 8
 
+-- Parse: Lp Ask Level 10 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_10_volume.parse = TvbRange.le_int64
+
 -- Display: Lp Ask Level 10 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_10_volume.display = function(value)
   return "Lp Ask Level 10 Volume: "..value
@@ -4670,7 +5060,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_10_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_10_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_10_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_10_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.lp_ask_level_10_volume, range, value, display)
@@ -4684,6 +5074,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_2_volume = {}
 -- Size: Lp Ask Level 2 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_2_volume.size = 8
 
+-- Parse: Lp Ask Level 2 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_2_volume.parse = TvbRange.le_int64
+
 -- Display: Lp Ask Level 2 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_2_volume.display = function(value)
   return "Lp Ask Level 2 Volume: "..value
@@ -4693,7 +5086,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_2_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_2_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_2_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_2_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.lp_ask_level_2_volume, range, value, display)
@@ -4707,6 +5100,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_3_volume = {}
 -- Size: Lp Ask Level 3 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_3_volume.size = 8
 
+-- Parse: Lp Ask Level 3 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_3_volume.parse = TvbRange.le_int64
+
 -- Display: Lp Ask Level 3 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_3_volume.display = function(value)
   return "Lp Ask Level 3 Volume: "..value
@@ -4716,7 +5112,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_3_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_3_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_3_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_3_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.lp_ask_level_3_volume, range, value, display)
@@ -4730,6 +5126,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_4_volume = {}
 -- Size: Lp Ask Level 4 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_4_volume.size = 8
 
+-- Parse: Lp Ask Level 4 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_4_volume.parse = TvbRange.le_int64
+
 -- Display: Lp Ask Level 4 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_4_volume.display = function(value)
   return "Lp Ask Level 4 Volume: "..value
@@ -4739,7 +5138,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_4_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_4_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_4_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_4_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.lp_ask_level_4_volume, range, value, display)
@@ -4753,6 +5152,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_5_volume = {}
 -- Size: Lp Ask Level 5 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_5_volume.size = 8
 
+-- Parse: Lp Ask Level 5 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_5_volume.parse = TvbRange.le_int64
+
 -- Display: Lp Ask Level 5 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_5_volume.display = function(value)
   return "Lp Ask Level 5 Volume: "..value
@@ -4762,7 +5164,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_5_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_5_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_5_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_5_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.lp_ask_level_5_volume, range, value, display)
@@ -4776,6 +5178,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_6_volume = {}
 -- Size: Lp Ask Level 6 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_6_volume.size = 8
 
+-- Parse: Lp Ask Level 6 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_6_volume.parse = TvbRange.le_int64
+
 -- Display: Lp Ask Level 6 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_6_volume.display = function(value)
   return "Lp Ask Level 6 Volume: "..value
@@ -4785,7 +5190,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_6_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_6_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_6_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_6_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.lp_ask_level_6_volume, range, value, display)
@@ -4799,6 +5204,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_7_volume = {}
 -- Size: Lp Ask Level 7 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_7_volume.size = 8
 
+-- Parse: Lp Ask Level 7 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_7_volume.parse = TvbRange.le_int64
+
 -- Display: Lp Ask Level 7 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_7_volume.display = function(value)
   return "Lp Ask Level 7 Volume: "..value
@@ -4808,7 +5216,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_7_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_7_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_7_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_7_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.lp_ask_level_7_volume, range, value, display)
@@ -4822,6 +5230,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_8_volume = {}
 -- Size: Lp Ask Level 8 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_8_volume.size = 8
 
+-- Parse: Lp Ask Level 8 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_8_volume.parse = TvbRange.le_int64
+
 -- Display: Lp Ask Level 8 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_8_volume.display = function(value)
   return "Lp Ask Level 8 Volume: "..value
@@ -4831,7 +5242,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_8_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_8_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_8_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_8_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.lp_ask_level_8_volume, range, value, display)
@@ -4845,6 +5256,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_9_volume = {}
 -- Size: Lp Ask Level 9 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_9_volume.size = 8
 
+-- Parse: Lp Ask Level 9 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_9_volume.parse = TvbRange.le_int64
+
 -- Display: Lp Ask Level 9 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_9_volume.display = function(value)
   return "Lp Ask Level 9 Volume: "..value
@@ -4854,7 +5268,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_9_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_9_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_9_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_ask_level_9_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.lp_ask_level_9_volume, range, value, display)
@@ -4868,6 +5282,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_1_volume = {}
 -- Size: Lp Bid Level 1 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_1_volume.size = 8
 
+-- Parse: Lp Bid Level 1 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_1_volume.parse = TvbRange.le_int64
+
 -- Display: Lp Bid Level 1 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_1_volume.display = function(value)
   return "Lp Bid Level 1 Volume: "..value
@@ -4877,7 +5294,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_1_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_1_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_1_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_1_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.lp_bid_level_1_volume, range, value, display)
@@ -4891,6 +5308,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_10_volume = {}
 -- Size: Lp Bid Level 10 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_10_volume.size = 8
 
+-- Parse: Lp Bid Level 10 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_10_volume.parse = TvbRange.le_int64
+
 -- Display: Lp Bid Level 10 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_10_volume.display = function(value)
   return "Lp Bid Level 10 Volume: "..value
@@ -4900,7 +5320,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_10_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_10_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_10_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_10_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.lp_bid_level_10_volume, range, value, display)
@@ -4914,6 +5334,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_2_volume = {}
 -- Size: Lp Bid Level 2 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_2_volume.size = 8
 
+-- Parse: Lp Bid Level 2 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_2_volume.parse = TvbRange.le_int64
+
 -- Display: Lp Bid Level 2 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_2_volume.display = function(value)
   return "Lp Bid Level 2 Volume: "..value
@@ -4923,7 +5346,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_2_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_2_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_2_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_2_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.lp_bid_level_2_volume, range, value, display)
@@ -4937,6 +5360,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_3_volume = {}
 -- Size: Lp Bid Level 3 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_3_volume.size = 8
 
+-- Parse: Lp Bid Level 3 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_3_volume.parse = TvbRange.le_int64
+
 -- Display: Lp Bid Level 3 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_3_volume.display = function(value)
   return "Lp Bid Level 3 Volume: "..value
@@ -4946,7 +5372,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_3_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_3_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_3_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_3_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.lp_bid_level_3_volume, range, value, display)
@@ -4960,6 +5386,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_4_volume = {}
 -- Size: Lp Bid Level 4 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_4_volume.size = 8
 
+-- Parse: Lp Bid Level 4 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_4_volume.parse = TvbRange.le_int64
+
 -- Display: Lp Bid Level 4 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_4_volume.display = function(value)
   return "Lp Bid Level 4 Volume: "..value
@@ -4969,7 +5398,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_4_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_4_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_4_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_4_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.lp_bid_level_4_volume, range, value, display)
@@ -4983,6 +5412,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_5_volume = {}
 -- Size: Lp Bid Level 5 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_5_volume.size = 8
 
+-- Parse: Lp Bid Level 5 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_5_volume.parse = TvbRange.le_int64
+
 -- Display: Lp Bid Level 5 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_5_volume.display = function(value)
   return "Lp Bid Level 5 Volume: "..value
@@ -4992,7 +5424,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_5_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_5_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_5_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_5_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.lp_bid_level_5_volume, range, value, display)
@@ -5006,6 +5438,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_6_volume = {}
 -- Size: Lp Bid Level 6 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_6_volume.size = 8
 
+-- Parse: Lp Bid Level 6 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_6_volume.parse = TvbRange.le_int64
+
 -- Display: Lp Bid Level 6 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_6_volume.display = function(value)
   return "Lp Bid Level 6 Volume: "..value
@@ -5015,7 +5450,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_6_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_6_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_6_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_6_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.lp_bid_level_6_volume, range, value, display)
@@ -5029,6 +5464,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_7_volume = {}
 -- Size: Lp Bid Level 7 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_7_volume.size = 8
 
+-- Parse: Lp Bid Level 7 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_7_volume.parse = TvbRange.le_int64
+
 -- Display: Lp Bid Level 7 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_7_volume.display = function(value)
   return "Lp Bid Level 7 Volume: "..value
@@ -5038,7 +5476,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_7_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_7_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_7_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_7_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.lp_bid_level_7_volume, range, value, display)
@@ -5052,6 +5490,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_8_volume = {}
 -- Size: Lp Bid Level 8 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_8_volume.size = 8
 
+-- Parse: Lp Bid Level 8 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_8_volume.parse = TvbRange.le_int64
+
 -- Display: Lp Bid Level 8 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_8_volume.display = function(value)
   return "Lp Bid Level 8 Volume: "..value
@@ -5061,7 +5502,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_8_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_8_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_8_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_8_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.lp_bid_level_8_volume, range, value, display)
@@ -5075,6 +5516,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_9_volume = {}
 -- Size: Lp Bid Level 9 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_9_volume.size = 8
 
+-- Parse: Lp Bid Level 9 Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_9_volume.parse = TvbRange.le_int64
+
 -- Display: Lp Bid Level 9 Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_9_volume.display = function(value)
   return "Lp Bid Level 9 Volume: "..value
@@ -5084,7 +5528,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_9_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_9_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_9_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_bid_level_9_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.lp_bid_level_9_volume, range, value, display)
@@ -5121,6 +5565,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_holding_quantity = {}
 -- Size: Lp Holding Quantity
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_holding_quantity.size = 8
 
+-- Parse: Lp Holding Quantity
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_holding_quantity.parse = TvbRange.le_int64
+
 -- Display: Lp Holding Quantity
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_holding_quantity.display = function(value)
   return "Lp Holding Quantity: "..value
@@ -5130,7 +5577,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_holding_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_holding_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_holding_quantity.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_holding_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.lp_holding_quantity, range, value, display)
@@ -5144,6 +5591,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_order = {}
 -- Size: Lp Order
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_order.size = 1
 
+-- Parse: Lp Order
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_order.parse = TvbRange.string
+
 -- Display: Lp Order
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_order.display = function(value)
   return "Lp Order: "..value
@@ -5153,7 +5603,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_order.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_order.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_order.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.lp_order.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.lp_order, range, value, display)
@@ -5190,6 +5640,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.main_market_accumulated_trading_valu
 -- Size: Main Market Accumulated Trading Value
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.main_market_accumulated_trading_value.size = 16
 
+-- Parse: Main Market Accumulated Trading Value
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.main_market_accumulated_trading_value.parse = TvbRange.le_float
+
 -- Display: Main Market Accumulated Trading Value
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.main_market_accumulated_trading_value.display = function(value)
   return "Main Market Accumulated Trading Value: "..value
@@ -5199,7 +5652,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.main_market_accumulated_trading_value.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.main_market_accumulated_trading_value.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.main_market_accumulated_trading_value.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.main_market_accumulated_trading_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.main_market_accumulated_trading_value, range, range:raw(), display)
@@ -5213,6 +5666,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.main_market_accumulated_trading_volu
 -- Size: Main Market Accumulated Trading Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.main_market_accumulated_trading_volume.size = 8
 
+-- Parse: Main Market Accumulated Trading Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.main_market_accumulated_trading_volume.parse = TvbRange.le_int64
+
 -- Display: Main Market Accumulated Trading Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.main_market_accumulated_trading_volume.display = function(value)
   return "Main Market Accumulated Trading Volume: "..value
@@ -5222,7 +5678,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.main_market_accumulated_trading_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.main_market_accumulated_trading_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.main_market_accumulated_trading_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.main_market_accumulated_trading_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.main_market_accumulated_trading_volume, range, value, display)
@@ -5236,6 +5692,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.main_market_bid_ask_spread_value = {
 -- Size: Main Market Bid Ask Spread Value
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.main_market_bid_ask_spread_value.size = 16
 
+-- Parse: Main Market Bid Ask Spread Value
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.main_market_bid_ask_spread_value.parse = TvbRange.le_float
+
 -- Display: Main Market Bid Ask Spread Value
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.main_market_bid_ask_spread_value.display = function(value)
   return "Main Market Bid Ask Spread Value: "..value
@@ -5245,7 +5704,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.main_market_bid_ask_spread_value.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.main_market_bid_ask_spread_value.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.main_market_bid_ask_spread_value.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.main_market_bid_ask_spread_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.main_market_bid_ask_spread_value, range, range:raw(), display)
@@ -5259,6 +5718,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.market_alert = {}
 -- Size: Market Alert
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.market_alert.size = 1
 
+-- Parse: Market Alert
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.market_alert.parse = TvbRange.string
+
 -- Display: Market Alert
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.market_alert.display = function(value)
   return "Market Alert: "..value
@@ -5268,7 +5730,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.market_alert.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.market_alert.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.market_alert.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.market_alert.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.market_alert, range, value, display)
@@ -5305,6 +5767,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.market_making_lp_type_code = {}
 -- Size: Market Making Lp Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.market_making_lp_type_code.size = 1
 
+-- Parse: Market Making Lp Type Code
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.market_making_lp_type_code.parse = TvbRange.string
+
 -- Display: Market Making Lp Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.market_making_lp_type_code.display = function(value)
   return "Market Making Lp Type Code: "..value
@@ -5314,7 +5779,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.market_making_lp_type_code.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.market_making_lp_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.market_making_lp_type_code.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.market_making_lp_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.market_making_lp_type_code, range, value, display)
@@ -5328,6 +5793,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.market_making_possibility = {}
 -- Size: Market Making Possibility
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.market_making_possibility.size = 1
 
+-- Parse: Market Making Possibility
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.market_making_possibility.parse = TvbRange.string
+
 -- Display: Market Making Possibility
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.market_making_possibility.display = function(value)
   return "Market Making Possibility: "..value
@@ -5337,7 +5805,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.market_making_possibility.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.market_making_possibility.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.market_making_possibility.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.market_making_possibility.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.market_making_possibility, range, value, display)
@@ -5397,6 +5865,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.market_price_order_permission_type_c
 -- Size: Market Price Order Permission Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.market_price_order_permission_type_code.size = 4
 
+-- Parse: Market Price Order Permission Type Code
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.market_price_order_permission_type_code.parse = TvbRange.le_int
+
 -- Display: Market Price Order Permission Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.market_price_order_permission_type_code.display = function(value)
   return "Market Price Order Permission Type Code: "..value
@@ -5406,7 +5877,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.market_price_order_permission_type_code.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.market_price_order_permission_type_code.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.market_price_order_permission_type_code.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.market_price_order_permission_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.market_price_order_permission_type_code, range, value, display)
@@ -5443,6 +5914,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.maximum_bid_price = {}
 -- Size: Maximum Bid Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.maximum_bid_price.size = 16
 
+-- Parse: Maximum Bid Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.maximum_bid_price.parse = TvbRange.le_float
+
 -- Display: Maximum Bid Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.maximum_bid_price.display = function(value)
   return "Maximum Bid Price: "..value
@@ -5452,7 +5926,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.maximum_bid_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.maximum_bid_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.maximum_bid_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.maximum_bid_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.maximum_bid_price, range, range:raw(), display)
@@ -5466,6 +5940,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.maximum_order_price = {}
 -- Size: Maximum Order Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.maximum_order_price.size = 16
 
+-- Parse: Maximum Order Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.maximum_order_price.parse = TvbRange.le_float
+
 -- Display: Maximum Order Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.maximum_order_price.display = function(value)
   return "Maximum Order Price: "..value
@@ -5475,7 +5952,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.maximum_order_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.maximum_order_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.maximum_order_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.maximum_order_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.maximum_order_price, range, range:raw(), display)
@@ -5489,6 +5966,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.maximum_volume_of_multiple_order = {
 -- Size: Maximum Volume Of Multiple Order
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.maximum_volume_of_multiple_order.size = 8
 
+-- Parse: Maximum Volume Of Multiple Order
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.maximum_volume_of_multiple_order.parse = TvbRange.le_int64
+
 -- Display: Maximum Volume Of Multiple Order
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.maximum_volume_of_multiple_order.display = function(value)
   return "Maximum Volume Of Multiple Order: "..value
@@ -5498,7 +5978,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.maximum_volume_of_multiple_order.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.maximum_volume_of_multiple_order.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.maximum_volume_of_multiple_order.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.maximum_volume_of_multiple_order.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.maximum_volume_of_multiple_order, range, value, display)
@@ -5512,6 +5992,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.member_firm_trust_principal_type_cod
 -- Size: Member Firm Trust Principal Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.member_firm_trust_principal_type_code.size = 4
 
+-- Parse: Member Firm Trust Principal Type Code
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.member_firm_trust_principal_type_code.parse = TvbRange.le_int
+
 -- Display: Member Firm Trust Principal Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.member_firm_trust_principal_type_code.display = function(value)
   return "Member Firm Trust Principal Type Code: "..value
@@ -5521,7 +6004,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.member_firm_trust_principal_type_code.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.member_firm_trust_principal_type_code.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.member_firm_trust_principal_type_code.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.member_firm_trust_principal_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.member_firm_trust_principal_type_code, range, value, display)
@@ -5788,6 +6271,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.message_sequence_number = {}
 -- Size: Message Sequence Number
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.message_sequence_number.size = 4
 
+-- Parse: Message Sequence Number
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.message_sequence_number.parse = TvbRange.le_int
+
 -- Display: Message Sequence Number
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.message_sequence_number.display = function(value)
   return "Message Sequence Number: "..value
@@ -5797,7 +6283,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.message_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.message_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.message_sequence_number.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.message_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.message_sequence_number, range, value, display)
@@ -5811,6 +6297,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.mid_price = {}
 -- Size: Mid Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.mid_price.size = 8
 
+-- Parse: Mid Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.mid_price.parse = TvbRange.le_float
+
 -- Display: Mid Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.mid_price.display = function(value)
   return "Mid Price: "..value
@@ -5820,7 +6309,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.mid_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.mid_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.mid_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.mid_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.mid_price, range, value, display)
@@ -5834,6 +6323,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.mid_price_order_permission_type_code
 -- Size: Mid Price Order Permission Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.mid_price_order_permission_type_code.size = 4
 
+-- Parse: Mid Price Order Permission Type Code
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.mid_price_order_permission_type_code.parse = TvbRange.le_int
+
 -- Display: Mid Price Order Permission Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.mid_price_order_permission_type_code.display = function(value)
   return "Mid Price Order Permission Type Code: "..value
@@ -5843,7 +6335,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.mid_price_order_permission_type_code.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.mid_price_order_permission_type_code.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.mid_price_order_permission_type_code.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.mid_price_order_permission_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.mid_price_order_permission_type_code, range, value, display)
@@ -5857,6 +6349,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.minimum_ask_price = {}
 -- Size: Minimum Ask Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.minimum_ask_price.size = 16
 
+-- Parse: Minimum Ask Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.minimum_ask_price.parse = TvbRange.le_float
+
 -- Display: Minimum Ask Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.minimum_ask_price.display = function(value)
   return "Minimum Ask Price: "..value
@@ -5866,7 +6361,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.minimum_ask_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.minimum_ask_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.minimum_ask_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.minimum_ask_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.minimum_ask_price, range, range:raw(), display)
@@ -5880,6 +6375,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.minimum_order_price = {}
 -- Size: Minimum Order Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.minimum_order_price.size = 16
 
+-- Parse: Minimum Order Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.minimum_order_price.parse = TvbRange.le_float
+
 -- Display: Minimum Order Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.minimum_order_price.display = function(value)
   return "Minimum Order Price: "..value
@@ -5889,7 +6387,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.minimum_order_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.minimum_order_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.minimum_order_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.minimum_order_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.minimum_order_price, range, range:raw(), display)
@@ -5903,6 +6401,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.minimum_order_volume = {}
 -- Size: Minimum Order Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.minimum_order_volume.size = 8
 
+-- Parse: Minimum Order Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.minimum_order_volume.parse = TvbRange.le_int64
+
 -- Display: Minimum Order Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.minimum_order_volume.display = function(value)
   return "Minimum Order Volume: "..value
@@ -5912,7 +6413,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.minimum_order_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.minimum_order_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.minimum_order_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.minimum_order_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.minimum_order_volume, range, value, display)
@@ -5972,6 +6473,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.national_stock = {}
 -- Size: National Stock
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.national_stock.size = 1
 
+-- Parse: National Stock
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.national_stock.parse = TvbRange.string
+
 -- Display: National Stock
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.national_stock.display = function(value)
   return "National Stock: "..value
@@ -5981,7 +6485,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.national_stock.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.national_stock.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.national_stock.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.national_stock.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.national_stock, range, value, display)
@@ -5995,6 +6499,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.negotiation_possible_or_not_before_m
 -- Size: Negotiation Possible Or Not Before Main Market
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.negotiation_possible_or_not_before_main_market.size = 1
 
+-- Parse: Negotiation Possible Or Not Before Main Market
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.negotiation_possible_or_not_before_main_market.parse = TvbRange.string
+
 -- Display: Negotiation Possible Or Not Before Main Market
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.negotiation_possible_or_not_before_main_market.display = function(value)
   return "Negotiation Possible Or Not Before Main Market: "..value
@@ -6004,7 +6511,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.negotiation_possible_or_not_before_main_market.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.negotiation_possible_or_not_before_main_market.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.negotiation_possible_or_not_before_main_market.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.negotiation_possible_or_not_before_main_market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.negotiation_possible_or_not_before_main_market, range, value, display)
@@ -6018,6 +6525,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.number_of_listed_shares = {}
 -- Size: Number Of Listed Shares
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.number_of_listed_shares.size = 8
 
+-- Parse: Number Of Listed Shares
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.number_of_listed_shares.parse = TvbRange.le_int64
+
 -- Display: Number Of Listed Shares
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.number_of_listed_shares.display = function(value)
   return "Number Of Listed Shares: "..value
@@ -6027,7 +6537,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.number_of_listed_shares.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.number_of_listed_shares.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.number_of_listed_shares.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.number_of_listed_shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.number_of_listed_shares, range, value, display)
@@ -6041,6 +6551,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.occurrence_of_reasons_prohibiting_co
 -- Size: Occurrence Of Reasons Prohibiting Competitive Trading
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.occurrence_of_reasons_prohibiting_competitive_trading.size = 1
 
+-- Parse: Occurrence Of Reasons Prohibiting Competitive Trading
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.occurrence_of_reasons_prohibiting_competitive_trading.parse = TvbRange.string
+
 -- Display: Occurrence Of Reasons Prohibiting Competitive Trading
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.occurrence_of_reasons_prohibiting_competitive_trading.display = function(value)
   return "Occurrence Of Reasons Prohibiting Competitive Trading: "..value
@@ -6050,7 +6563,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.occurrence_of_reasons_prohibiting_competitive_trading.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.occurrence_of_reasons_prohibiting_competitive_trading.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.occurrence_of_reasons_prohibiting_competitive_trading.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.occurrence_of_reasons_prohibiting_competitive_trading.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.occurrence_of_reasons_prohibiting_competitive_trading, range, value, display)
@@ -6064,6 +6577,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.opening_price = {}
 -- Size: Opening Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.opening_price.size = 8
 
+-- Parse: Opening Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.opening_price.parse = TvbRange.le_float
+
 -- Display: Opening Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.opening_price.display = function(value)
   return "Opening Price: "..value
@@ -6073,7 +6589,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.opening_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.opening_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.opening_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.opening_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.opening_price, range, value, display)
@@ -6128,6 +6644,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.par_value = {}
 -- Size: Par Value
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.par_value.size = 8
 
+-- Parse: Par Value
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.par_value.parse = TvbRange.le_float
+
 -- Display: Par Value
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.par_value.display = function(value)
   return "Par Value: "..value
@@ -6137,7 +6656,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.par_value.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.par_value.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.par_value.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.par_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.par_value, range, value, display)
@@ -6174,6 +6693,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.pre_market_accumulated_trading_value
 -- Size: Pre Market Accumulated Trading Value
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.pre_market_accumulated_trading_value.size = 16
 
+-- Parse: Pre Market Accumulated Trading Value
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.pre_market_accumulated_trading_value.parse = TvbRange.le_float
+
 -- Display: Pre Market Accumulated Trading Value
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.pre_market_accumulated_trading_value.display = function(value)
   return "Pre Market Accumulated Trading Value: "..value
@@ -6183,7 +6705,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.pre_market_accumulated_trading_value.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.pre_market_accumulated_trading_value.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.pre_market_accumulated_trading_value.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.pre_market_accumulated_trading_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.pre_market_accumulated_trading_value, range, range:raw(), display)
@@ -6197,6 +6719,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.pre_market_accumulated_trading_volum
 -- Size: Pre Market Accumulated Trading Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.pre_market_accumulated_trading_volume.size = 8
 
+-- Parse: Pre Market Accumulated Trading Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.pre_market_accumulated_trading_volume.parse = TvbRange.le_int64
+
 -- Display: Pre Market Accumulated Trading Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.pre_market_accumulated_trading_volume.display = function(value)
   return "Pre Market Accumulated Trading Volume: "..value
@@ -6206,7 +6731,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.pre_market_accumulated_trading_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.pre_market_accumulated_trading_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.pre_market_accumulated_trading_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.pre_market_accumulated_trading_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.pre_market_accumulated_trading_volume, range, value, display)
@@ -6220,6 +6745,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.preferred_stocks_with_lesser_shares 
 -- Size: Preferred Stocks With Lesser Shares
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.preferred_stocks_with_lesser_shares.size = 1
 
+-- Parse: Preferred Stocks With Lesser Shares
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.preferred_stocks_with_lesser_shares.parse = TvbRange.string
+
 -- Display: Preferred Stocks With Lesser Shares
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.preferred_stocks_with_lesser_shares.display = function(value)
   return "Preferred Stocks With Lesser Shares: "..value
@@ -6229,7 +6757,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.preferred_stocks_with_lesser_shares.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.preferred_stocks_with_lesser_shares.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.preferred_stocks_with_lesser_shares.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.preferred_stocks_with_lesser_shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.preferred_stocks_with_lesser_shares, range, value, display)
@@ -6243,6 +6771,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.price_change_against_previous_day = 
 -- Size: Price Change Against Previous Day
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.price_change_against_previous_day.size = 1
 
+-- Parse: Price Change Against Previous Day
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.price_change_against_previous_day.parse = TvbRange.string
+
 -- Display: Price Change Against Previous Day
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.price_change_against_previous_day.display = function(value)
   return "Price Change Against Previous Day: "..value
@@ -6252,7 +6783,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.price_change_against_previous_day.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.price_change_against_previous_day.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.price_change_against_previous_day.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.price_change_against_previous_day.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.price_change_against_previous_day, range, value, display)
@@ -6266,6 +6797,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.price_limit_range_expansion_for_base
 -- Size: Price Limit Range Expansion For Base Issue Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.price_limit_range_expansion_for_base_issue_type_code.size = 1
 
+-- Parse: Price Limit Range Expansion For Base Issue Type Code
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.price_limit_range_expansion_for_base_issue_type_code.parse = TvbRange.string
+
 -- Display: Price Limit Range Expansion For Base Issue Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.price_limit_range_expansion_for_base_issue_type_code.display = function(value)
   return "Price Limit Range Expansion For Base Issue Type Code: "..value
@@ -6275,7 +6809,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.price_limit_range_expansion_for_base_issue_type_code.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.price_limit_range_expansion_for_base_issue_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.price_limit_range_expansion_for_base_issue_type_code.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.price_limit_range_expansion_for_base_issue_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.price_limit_range_expansion_for_base_issue_type_code, range, value, display)
@@ -6288,6 +6822,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.processing_time_of_trading_system = 
 
 -- Size: Processing Time Of Trading System
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.processing_time_of_trading_system.size = 12
+
+-- Parse: Processing Time Of Trading System
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.processing_time_of_trading_system.parse = TvbRange.string
 
 -- Display: Processing Time Of Trading System
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.processing_time_of_trading_system.display = function(value)
@@ -6302,7 +6839,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.processing_time_of_trading_system.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.processing_time_of_trading_system.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.processing_time_of_trading_system.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.processing_time_of_trading_system.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.processing_time_of_trading_system, range, value, display)
@@ -6339,6 +6876,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.random_end_trigger_code = {}
 -- Size: Random End Trigger Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.random_end_trigger_code.size = 1
 
+-- Parse: Random End Trigger Code
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.random_end_trigger_code.parse = TvbRange.string
+
 -- Display: Random End Trigger Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.random_end_trigger_code.display = function(value)
   return "Random End Trigger Code: "..value
@@ -6348,7 +6888,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.random_end_trigger_code.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.random_end_trigger_code.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.random_end_trigger_code.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.random_end_trigger_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.random_end_trigger_code, range, value, display)
@@ -6408,6 +6948,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.regs = {}
 -- Size: Regs
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.regs.size = 1
 
+-- Parse: Regs
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.regs.parse = TvbRange.string
+
 -- Display: Regs
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.regs.display = function(value)
   return "Regs: "..value
@@ -6417,7 +6960,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.regs.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.regs.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.regs.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.regs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.regs, range, value, display)
@@ -6431,6 +6974,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.rei_ts_type_code = {}
 -- Size: Rei Ts Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.rei_ts_type_code.size = 1
 
+-- Parse: Rei Ts Type Code
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.rei_ts_type_code.parse = TvbRange.string
+
 -- Display: Rei Ts Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.rei_ts_type_code.display = function(value)
   return "Rei Ts Type Code: "..value
@@ -6440,7 +6986,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.rei_ts_type_code.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.rei_ts_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.rei_ts_type_code.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.rei_ts_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.rei_ts_type_code, range, value, display)
@@ -6477,6 +7023,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.section_type_code = {}
 -- Size: Section Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.section_type_code.size = 1
 
+-- Parse: Section Type Code
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.section_type_code.parse = TvbRange.string
+
 -- Display: Section Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.section_type_code.display = function(value)
   return "Section Type Code: "..value
@@ -6486,7 +7035,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.section_type_code.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.section_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.section_type_code.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.section_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.section_type_code, range, value, display)
@@ -6523,6 +7072,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.segment_type_code = {}
 -- Size: Segment Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.segment_type_code.size = 1
 
+-- Parse: Segment Type Code
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.segment_type_code.parse = TvbRange.string
+
 -- Display: Segment Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.segment_type_code.display = function(value)
   return "Segment Type Code: "..value
@@ -6532,7 +7084,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.segment_type_code.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.segment_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.segment_type_code.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.segment_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.segment_type_code, range, value, display)
@@ -6592,6 +7144,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.short_selling = {}
 -- Size: Short Selling
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.short_selling.size = 1
 
+-- Parse: Short Selling
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.short_selling.parse = TvbRange.string
+
 -- Display: Short Selling
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.short_selling.display = function(value)
   return "Short Selling: "..value
@@ -6601,7 +7156,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.short_selling.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.short_selling.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.short_selling.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.short_selling.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.short_selling, range, value, display)
@@ -6615,6 +7170,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.short_term_overheat_issue_type_code 
 -- Size: Short Term Overheat Issue Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.short_term_overheat_issue_type_code.size = 1
 
+-- Parse: Short Term Overheat Issue Type Code
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.short_term_overheat_issue_type_code.parse = TvbRange.string
+
 -- Display: Short Term Overheat Issue Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.short_term_overheat_issue_type_code.display = function(value)
   return "Short Term Overheat Issue Type Code: "..value
@@ -6624,7 +7182,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.short_term_overheat_issue_type_code.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.short_term_overheat_issue_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.short_term_overheat_issue_type_code.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.short_term_overheat_issue_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.short_term_overheat_issue_type_code, range, value, display)
@@ -6638,6 +7196,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.small_medium_sized_business = {}
 -- Size: Small Medium Sized Business
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.small_medium_sized_business.size = 1
 
+-- Parse: Small Medium Sized Business
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.small_medium_sized_business.parse = TvbRange.string
+
 -- Display: Small Medium Sized Business
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.small_medium_sized_business.display = function(value)
   return "Small Medium Sized Business: "..value
@@ -6647,7 +7208,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.small_medium_sized_business.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.small_medium_sized_business.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.small_medium_sized_business.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.small_medium_sized_business.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.small_medium_sized_business, range, value, display)
@@ -6661,6 +7222,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.spac = {}
 -- Size: Spac
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.spac.size = 1
 
+-- Parse: Spac
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.spac.parse = TvbRange.string
+
 -- Display: Spac
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.spac.display = function(value)
   return "Spac: "..value
@@ -6670,7 +7234,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.spac.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.spac.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.spac.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.spac.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.spac, range, value, display)
@@ -6684,6 +7248,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.spac_merger = {}
 -- Size: Spac Merger
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.spac_merger.size = 1
 
+-- Parse: Spac Merger
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.spac_merger.parse = TvbRange.string
+
 -- Display: Spac Merger
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.spac_merger.display = function(value)
   return "Spac Merger: "..value
@@ -6693,7 +7260,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.spac_merger.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.spac_merger.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.spac_merger.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.spac_merger.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.spac_merger, range, value, display)
@@ -6707,6 +7274,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.spread_multiple_for_market_holidays 
 -- Size: Spread Multiple For Market Holidays
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.spread_multiple_for_market_holidays.size = 8
 
+-- Parse: Spread Multiple For Market Holidays
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.spread_multiple_for_market_holidays.parse = TvbRange.le_int64
+
 -- Display: Spread Multiple For Market Holidays
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.spread_multiple_for_market_holidays.display = function(value)
   return "Spread Multiple For Market Holidays: "..value
@@ -6716,7 +7286,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.spread_multiple_for_market_holidays.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.spread_multiple_for_market_holidays.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.spread_multiple_for_market_holidays.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.spread_multiple_for_market_holidays.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.spread_multiple_for_market_holidays, range, value, display)
@@ -6753,6 +7323,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.step_applied = {}
 -- Size: Step Applied
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.step_applied.size = 4
 
+-- Parse: Step Applied
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.step_applied.parse = TvbRange.le_int
+
 -- Display: Step Applied
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.step_applied.display = function(value)
   return "Step Applied: "..value
@@ -6762,7 +7335,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.step_applied.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.step_applied.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.step_applied.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.step_applied.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.step_applied, range, value, display)
@@ -6776,6 +7349,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.stop_limit_price_order_permission_ty
 -- Size: Stop Limit Price Order Permission Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.stop_limit_price_order_permission_type_code.size = 4
 
+-- Parse: Stop Limit Price Order Permission Type Code
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.stop_limit_price_order_permission_type_code.parse = TvbRange.le_int
+
 -- Display: Stop Limit Price Order Permission Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.stop_limit_price_order_permission_type_code.display = function(value)
   return "Stop Limit Price Order Permission Type Code: "..value
@@ -6785,7 +7361,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.stop_limit_price_order_permission_type_code.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.stop_limit_price_order_permission_type_code.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.stop_limit_price_order_permission_type_code.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.stop_limit_price_order_permission_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.stop_limit_price_order_permission_type_code, range, value, display)
@@ -6799,6 +7375,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.substitute_price_of_securities = {}
 -- Size: Substitute Price Of Securities
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.substitute_price_of_securities.size = 8
 
+-- Parse: Substitute Price Of Securities
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.substitute_price_of_securities.parse = TvbRange.le_float
+
 -- Display: Substitute Price Of Securities
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.substitute_price_of_securities.display = function(value)
   return "Substitute Price Of Securities: "..value
@@ -6808,7 +7387,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.substitute_price_of_securities.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.substitute_price_of_securities.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.substitute_price_of_securities.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.substitute_price_of_securities.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.substitute_price_of_securities, range, value, display)
@@ -6845,6 +7424,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.tax_type_code = {}
 -- Size: Tax Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.tax_type_code.size = 1
 
+-- Parse: Tax Type Code
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.tax_type_code.parse = TvbRange.string
+
 -- Display: Tax Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.tax_type_code.display = function(value)
   return "Tax Type Code: "..value
@@ -6854,7 +7436,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.tax_type_code.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.tax_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.tax_type_code.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.tax_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.tax_type_code, range, value, display)
@@ -6868,6 +7450,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.the_best_ask = {}
 -- Size: The Best Ask
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.the_best_ask.size = 8
 
+-- Parse: The Best Ask
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.the_best_ask.parse = TvbRange.le_float
+
 -- Display: The Best Ask
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.the_best_ask.display = function(value)
   return "The Best Ask: "..value
@@ -6877,7 +7462,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.the_best_ask.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.the_best_ask.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.the_best_ask.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.the_best_ask.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.the_best_ask, range, value, display)
@@ -6891,6 +7476,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.the_best_bid = {}
 -- Size: The Best Bid
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.the_best_bid.size = 8
 
+-- Parse: The Best Bid
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.the_best_bid.parse = TvbRange.le_float
+
 -- Display: The Best Bid
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.the_best_bid.display = function(value)
   return "The Best Bid: "..value
@@ -6900,7 +7488,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.the_best_bid.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.the_best_bid.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.the_best_bid.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.the_best_bid.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.the_best_bid, range, value, display)
@@ -6960,6 +7548,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.todays_high = {}
 -- Size: Todays High
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.todays_high.size = 8
 
+-- Parse: Todays High
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.todays_high.parse = TvbRange.le_float
+
 -- Display: Todays High
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.todays_high.display = function(value)
   return "Todays High: "..value
@@ -6969,7 +7560,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.todays_high.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.todays_high.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.todays_high.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.todays_high.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.todays_high, range, value, display)
@@ -6983,6 +7574,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.todays_low = {}
 -- Size: Todays Low
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.todays_low.size = 8
 
+-- Parse: Todays Low
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.todays_low.parse = TvbRange.le_float
+
 -- Display: Todays Low
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.todays_low.display = function(value)
   return "Todays Low: "..value
@@ -6992,7 +7586,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.todays_low.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.todays_low.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.todays_low.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.todays_low.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.todays_low, range, value, display)
@@ -7006,6 +7600,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_ask_volume = {}
 -- Size: Total Ask Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_ask_volume.size = 8
 
+-- Parse: Total Ask Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_ask_volume.parse = TvbRange.le_int64
+
 -- Display: Total Ask Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_ask_volume.display = function(value)
   return "Total Ask Volume: "..value
@@ -7015,7 +7612,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_ask_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_ask_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_ask_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_ask_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.total_ask_volume, range, value, display)
@@ -7029,6 +7626,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_bid_volume = {}
 -- Size: Total Bid Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_bid_volume.size = 8
 
+-- Parse: Total Bid Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_bid_volume.parse = TvbRange.le_int64
+
 -- Display: Total Bid Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_bid_volume.display = function(value)
   return "Total Bid Volume: "..value
@@ -7038,7 +7638,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_bid_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_bid_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_bid_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_bid_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.total_bid_volume, range, value, display)
@@ -7052,6 +7652,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_mid_price_ask_volume_total_ask
 -- Size: Total Mid Price Ask Volume Total Ask Volume On Mid Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_mid_price_ask_volume_total_ask_volume_on_mid_price.size = 8
 
+-- Parse: Total Mid Price Ask Volume Total Ask Volume On Mid Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_mid_price_ask_volume_total_ask_volume_on_mid_price.parse = TvbRange.le_int64
+
 -- Display: Total Mid Price Ask Volume Total Ask Volume On Mid Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_mid_price_ask_volume_total_ask_volume_on_mid_price.display = function(value)
   return "Total Mid Price Ask Volume Total Ask Volume On Mid Price: "..value
@@ -7061,7 +7664,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_mid_price_ask_volume_total_ask_volume_on_mid_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_mid_price_ask_volume_total_ask_volume_on_mid_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_mid_price_ask_volume_total_ask_volume_on_mid_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_mid_price_ask_volume_total_ask_volume_on_mid_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.total_mid_price_ask_volume_total_ask_volume_on_mid_price, range, value, display)
@@ -7075,6 +7678,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_mid_price_bid_volume_total_bid
 -- Size: Total Mid Price Bid Volume Total Bid Volume On Mid Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_mid_price_bid_volume_total_bid_volume_on_mid_price.size = 8
 
+-- Parse: Total Mid Price Bid Volume Total Bid Volume On Mid Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_mid_price_bid_volume_total_bid_volume_on_mid_price.parse = TvbRange.le_int64
+
 -- Display: Total Mid Price Bid Volume Total Bid Volume On Mid Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_mid_price_bid_volume_total_bid_volume_on_mid_price.display = function(value)
   return "Total Mid Price Bid Volume Total Bid Volume On Mid Price: "..value
@@ -7084,7 +7690,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_mid_price_bid_volume_total_bid_volume_on_mid_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_mid_price_bid_volume_total_bid_volume_on_mid_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_mid_price_bid_volume_total_bid_volume_on_mid_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_mid_price_bid_volume_total_bid_volume_on_mid_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.total_mid_price_bid_volume_total_bid_volume_on_mid_price, range, value, display)
@@ -7098,6 +7704,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_number_of_instruments_of_the_c
 -- Size: Total Number Of Instruments Of The Contract
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_number_of_instruments_of_the_contract.size = 4
 
+-- Parse: Total Number Of Instruments Of The Contract
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_number_of_instruments_of_the_contract.parse = TvbRange.le_int
+
 -- Display: Total Number Of Instruments Of The Contract
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_number_of_instruments_of_the_contract.display = function(value)
   return "Total Number Of Instruments Of The Contract: "..value
@@ -7107,7 +7716,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_number_of_instruments_of_the_contract.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_number_of_instruments_of_the_contract.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_number_of_instruments_of_the_contract.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_number_of_instruments_of_the_contract.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.total_number_of_instruments_of_the_contract, range, value, display)
@@ -7121,6 +7730,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_number_of_tradable_issues_on_c
 -- Size: Total Number Of Tradable Issues On Competitive Trading
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_number_of_tradable_issues_on_competitive_trading.size = 4
 
+-- Parse: Total Number Of Tradable Issues On Competitive Trading
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_number_of_tradable_issues_on_competitive_trading.parse = TvbRange.le_int
+
 -- Display: Total Number Of Tradable Issues On Competitive Trading
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_number_of_tradable_issues_on_competitive_trading.display = function(value)
   return "Total Number Of Tradable Issues On Competitive Trading: "..value
@@ -7130,7 +7742,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_number_of_tradable_issues_on_competitive_trading.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_number_of_tradable_issues_on_competitive_trading.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_number_of_tradable_issues_on_competitive_trading.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.total_number_of_tradable_issues_on_competitive_trading.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.total_number_of_tradable_issues_on_competitive_trading, range, value, display)
@@ -7220,6 +7832,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.trading_halt = {}
 -- Size: Trading Halt
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.trading_halt.size = 1
 
+-- Parse: Trading Halt
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.trading_halt.parse = TvbRange.string
+
 -- Display: Trading Halt
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.trading_halt.display = function(value)
   return "Trading Halt: "..value
@@ -7229,7 +7844,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.trading_halt.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.trading_halt.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.trading_halt.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.trading_halt.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.trading_halt, range, value, display)
@@ -7266,6 +7881,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.trading_halt_type_code = {}
 -- Size: Trading Halt Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.trading_halt_type_code.size = 1
 
+-- Parse: Trading Halt Type Code
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.trading_halt_type_code.parse = TvbRange.string
+
 -- Display: Trading Halt Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.trading_halt_type_code.display = function(value)
   return "Trading Halt Type Code: "..value
@@ -7275,7 +7893,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.trading_halt_type_code.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.trading_halt_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.trading_halt_type_code.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.trading_halt_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.trading_halt_type_code, range, value, display)
@@ -7289,6 +7907,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.trading_price = {}
 -- Size: Trading Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.trading_price.size = 8
 
+-- Parse: Trading Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.trading_price.parse = TvbRange.le_float
+
 -- Display: Trading Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.trading_price.display = function(value)
   return "Trading Price: "..value
@@ -7298,7 +7919,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.trading_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.trading_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.trading_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.trading_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.trading_price, range, value, display)
@@ -7312,6 +7933,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.trading_volume = {}
 -- Size: Trading Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.trading_volume.size = 8
 
+-- Parse: Trading Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.trading_volume.parse = TvbRange.le_int64
+
 -- Display: Trading Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.trading_volume.display = function(value)
   return "Trading Volume: "..value
@@ -7321,7 +7945,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.trading_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.trading_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.trading_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.trading_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.trading_volume, range, value, display)
@@ -7335,6 +7959,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.unfaithful_disclosure = {}
 -- Size: Unfaithful Disclosure
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.unfaithful_disclosure.size = 1
 
+-- Parse: Unfaithful Disclosure
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.unfaithful_disclosure.parse = TvbRange.string
+
 -- Display: Unfaithful Disclosure
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.unfaithful_disclosure.display = function(value)
   return "Unfaithful Disclosure: "..value
@@ -7344,7 +7971,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.unfaithful_disclosure.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.unfaithful_disclosure.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.unfaithful_disclosure.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.unfaithful_disclosure.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.unfaithful_disclosure, range, value, display)
@@ -7358,6 +7985,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.unit_of_volume_in_main_board = {}
 -- Size: Unit Of Volume In Main Board
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.unit_of_volume_in_main_board.size = 8
 
+-- Parse: Unit Of Volume In Main Board
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.unit_of_volume_in_main_board.parse = TvbRange.le_int64
+
 -- Display: Unit Of Volume In Main Board
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.unit_of_volume_in_main_board.display = function(value)
   return "Unit Of Volume In Main Board: "..value
@@ -7367,7 +7997,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.unit_of_volume_in_main_board.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.unit_of_volume_in_main_board.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.unit_of_volume_in_main_board.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.unit_of_volume_in_main_board.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.unit_of_volume_in_main_board, range, value, display)
@@ -7422,6 +8052,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.upper_limit_price = {}
 -- Size: Upper Limit Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.upper_limit_price.size = 8
 
+-- Parse: Upper Limit Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.upper_limit_price.parse = TvbRange.le_float
+
 -- Display: Upper Limit Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.upper_limit_price.display = function(value)
   return "Upper Limit Price: "..value
@@ -7431,7 +8064,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.upper_limit_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.upper_limit_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.upper_limit_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.upper_limit_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.upper_limit_price, range, value, display)
@@ -7445,6 +8078,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.upper_limit_price_on_the_single_pric
 -- Size: Upper Limit Price On The Single Price Trade In The Off Hours Session
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.upper_limit_price_on_the_single_price_trade_in_the_off_hours_session.size = 8
 
+-- Parse: Upper Limit Price On The Single Price Trade In The Off Hours Session
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.upper_limit_price_on_the_single_price_trade_in_the_off_hours_session.parse = TvbRange.le_float
+
 -- Display: Upper Limit Price On The Single Price Trade In The Off Hours Session
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.upper_limit_price_on_the_single_price_trade_in_the_off_hours_session.display = function(value)
   return "Upper Limit Price On The Single Price Trade In The Off Hours Session: "..value
@@ -7454,7 +8090,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.upper_limit_price_on_the_single_price_trade_in_the_off_hours_session.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.upper_limit_price_on_the_single_price_trade_in_the_off_hours_session.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.upper_limit_price_on_the_single_price_trade_in_the_off_hours_session.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.upper_limit_price_on_the_single_price_trade_in_the_off_hours_session.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.upper_limit_price_on_the_single_price_trade_in_the_off_hours_session, range, value, display)
@@ -7468,6 +8104,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.upper_limit_quantity = {}
 -- Size: Upper Limit Quantity
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.upper_limit_quantity.size = 16
 
+-- Parse: Upper Limit Quantity
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.upper_limit_quantity.parse = TvbRange.le_float
+
 -- Display: Upper Limit Quantity
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.upper_limit_quantity.display = function(value)
   return "Upper Limit Quantity: "..value
@@ -7477,7 +8116,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.upper_limit_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.upper_limit_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.upper_limit_quantity.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.upper_limit_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.upper_limit_quantity, range, range:raw(), display)
@@ -7491,6 +8130,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.uptick_rule_applied_covered_short_se
 -- Size: Uptick Rule Applied Covered Short Selling Trading Value
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.uptick_rule_applied_covered_short_selling_trading_value.size = 16
 
+-- Parse: Uptick Rule Applied Covered Short Selling Trading Value
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.uptick_rule_applied_covered_short_selling_trading_value.parse = TvbRange.le_float
+
 -- Display: Uptick Rule Applied Covered Short Selling Trading Value
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.uptick_rule_applied_covered_short_selling_trading_value.display = function(value)
   return "Uptick Rule Applied Covered Short Selling Trading Value: "..value
@@ -7500,7 +8142,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.uptick_rule_applied_covered_short_selling_trading_value.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.uptick_rule_applied_covered_short_selling_trading_value.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.uptick_rule_applied_covered_short_selling_trading_value.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.uptick_rule_applied_covered_short_selling_trading_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.uptick_rule_applied_covered_short_selling_trading_value, range, range:raw(), display)
@@ -7514,6 +8156,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.uptick_rule_applied_covered_short_se
 -- Size: Uptick Rule Applied Covered Short Selling Trading Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.uptick_rule_applied_covered_short_selling_trading_volume.size = 8
 
+-- Parse: Uptick Rule Applied Covered Short Selling Trading Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.uptick_rule_applied_covered_short_selling_trading_volume.parse = TvbRange.le_int64
+
 -- Display: Uptick Rule Applied Covered Short Selling Trading Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.uptick_rule_applied_covered_short_selling_trading_volume.display = function(value)
   return "Uptick Rule Applied Covered Short Selling Trading Volume: "..value
@@ -7523,7 +8168,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.uptick_rule_applied_covered_short_selling_trading_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.uptick_rule_applied_covered_short_selling_trading_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.uptick_rule_applied_covered_short_selling_trading_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.uptick_rule_applied_covered_short_selling_trading_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.uptick_rule_applied_covered_short_selling_trading_volume, range, value, display)
@@ -7537,6 +8182,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.uptick_rule_unapplied_covered_short_
 -- Size: Uptick Rule Unapplied Covered Short Selling Trading Value
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.uptick_rule_unapplied_covered_short_selling_trading_value.size = 16
 
+-- Parse: Uptick Rule Unapplied Covered Short Selling Trading Value
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.uptick_rule_unapplied_covered_short_selling_trading_value.parse = TvbRange.le_float
+
 -- Display: Uptick Rule Unapplied Covered Short Selling Trading Value
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.uptick_rule_unapplied_covered_short_selling_trading_value.display = function(value)
   return "Uptick Rule Unapplied Covered Short Selling Trading Value: "..value
@@ -7546,7 +8194,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.uptick_rule_unapplied_covered_short_selling_trading_value.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.uptick_rule_unapplied_covered_short_selling_trading_value.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.uptick_rule_unapplied_covered_short_selling_trading_value.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.uptick_rule_unapplied_covered_short_selling_trading_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.uptick_rule_unapplied_covered_short_selling_trading_value, range, range:raw(), display)
@@ -7560,6 +8208,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.uptick_rule_unapplied_covered_short_
 -- Size: Uptick Rule Unapplied Covered Short Selling Trading Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.uptick_rule_unapplied_covered_short_selling_trading_volume.size = 8
 
+-- Parse: Uptick Rule Unapplied Covered Short Selling Trading Volume
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.uptick_rule_unapplied_covered_short_selling_trading_volume.parse = TvbRange.le_int64
+
 -- Display: Uptick Rule Unapplied Covered Short Selling Trading Volume
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.uptick_rule_unapplied_covered_short_selling_trading_volume.display = function(value)
   return "Uptick Rule Unapplied Covered Short Selling Trading Volume: "..value
@@ -7569,7 +8220,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.uptick_rule_unapplied_covered_short_selling_trading_volume.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.uptick_rule_unapplied_covered_short_selling_trading_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.uptick_rule_unapplied_covered_short_selling_trading_volume.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.uptick_rule_unapplied_covered_short_selling_trading_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.uptick_rule_unapplied_covered_short_selling_trading_volume, range, value, display)
@@ -7583,6 +8234,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.vi_status_code = {}
 -- Size: Vi Status Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.vi_status_code.size = 1
 
+-- Parse: Vi Status Code
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.vi_status_code.parse = TvbRange.string
+
 -- Display: Vi Status Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.vi_status_code.display = function(value)
   return "Vi Status Code: "..value
@@ -7592,7 +8246,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.vi_status_code.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.vi_status_code.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.vi_status_code.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.vi_status_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.vi_status_code, range, value, display)
@@ -7606,6 +8260,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.vi_triggering_price = {}
 -- Size: Vi Triggering Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.vi_triggering_price.size = 8
 
+-- Parse: Vi Triggering Price
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.vi_triggering_price.parse = TvbRange.le_float
+
 -- Display: Vi Triggering Price
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.vi_triggering_price.display = function(value)
   return "Vi Triggering Price: "..value
@@ -7615,7 +8272,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.vi_triggering_price.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.vi_triggering_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.vi_triggering_price.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.vi_triggering_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.vi_triggering_price, range, value, display)
@@ -7629,6 +8286,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.vi_type_code = {}
 -- Size: Vi Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.vi_type_code.size = 1
 
+-- Parse: Vi Type Code
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.vi_type_code.parse = TvbRange.string
+
 -- Display: Vi Type Code
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.vi_type_code.display = function(value)
   return "Vi Type Code: "..value
@@ -7638,7 +8298,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.vi_type_code.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.vi_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.vi_type_code.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.vi_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.vi_type_code, range, value, display)
@@ -7652,6 +8312,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_accumulated_trading_amoun
 -- Size: Yesterdays Accumulated Trading Amount
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_accumulated_trading_amount.size = 8
 
+-- Parse: Yesterdays Accumulated Trading Amount
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_accumulated_trading_amount.parse = TvbRange.le_int64
+
 -- Display: Yesterdays Accumulated Trading Amount
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_accumulated_trading_amount.display = function(value)
   return "Yesterdays Accumulated Trading Amount: "..value
@@ -7661,7 +8324,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_accumulated_trading_amount.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_accumulated_trading_amount.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_accumulated_trading_amount.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_accumulated_trading_amount.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.yesterdays_accumulated_trading_amount, range, value, display)
@@ -7675,6 +8338,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_accumulated_trading_value
 -- Size: Yesterdays Accumulated Trading Value
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_accumulated_trading_value.size = 16
 
+-- Parse: Yesterdays Accumulated Trading Value
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_accumulated_trading_value.parse = TvbRange.le_float
+
 -- Display: Yesterdays Accumulated Trading Value
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_accumulated_trading_value.display = function(value)
   return "Yesterdays Accumulated Trading Value: "..value
@@ -7684,7 +8350,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_accumulated_trading_value.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_accumulated_trading_value.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_accumulated_trading_value.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_accumulated_trading_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.yesterdays_accumulated_trading_value, range, range:raw(), display)
@@ -7698,6 +8364,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_closing_price_krx = {}
 -- Size: Yesterdays Closing Price Krx
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_closing_price_krx.size = 8
 
+-- Parse: Yesterdays Closing Price Krx
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_closing_price_krx.parse = TvbRange.le_float
+
 -- Display: Yesterdays Closing Price Krx
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_closing_price_krx.display = function(value)
   return "Yesterdays Closing Price Krx: "..value
@@ -7707,7 +8376,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_closing_price_krx.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_closing_price_krx.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_closing_price_krx.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_closing_price_krx.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.yesterdays_closing_price_krx, range, value, display)
@@ -7721,6 +8390,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_closing_price_nxt = {}
 -- Size: Yesterdays Closing Price Nxt
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_closing_price_nxt.size = 8
 
+-- Parse: Yesterdays Closing Price Nxt
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_closing_price_nxt.parse = TvbRange.le_float
+
 -- Display: Yesterdays Closing Price Nxt
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_closing_price_nxt.display = function(value)
   return "Yesterdays Closing Price Nxt: "..value
@@ -7730,7 +8402,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_closing_price_nxt.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_closing_price_nxt.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_closing_price_nxt.parse(range)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_closing_price_nxt.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.yesterdays_closing_price_nxt, range, value, display)
@@ -7744,6 +8416,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_closing_price_type_code_k
 -- Size: Yesterdays Closing Price Type Code Krx
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_closing_price_type_code_krx.size = 1
 
+-- Parse: Yesterdays Closing Price Type Code Krx
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_closing_price_type_code_krx.parse = TvbRange.string
+
 -- Display: Yesterdays Closing Price Type Code Krx
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_closing_price_type_code_krx.display = function(value)
   return "Yesterdays Closing Price Type Code Krx: "..value
@@ -7753,7 +8428,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_closing_price_type_code_krx.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_closing_price_type_code_krx.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_closing_price_type_code_krx.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_closing_price_type_code_krx.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.yesterdays_closing_price_type_code_krx, range, value, display)
@@ -7767,6 +8442,9 @@ nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_closing_price_type_code_n
 -- Size: Yesterdays Closing Price Type Code Nxt
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_closing_price_type_code_nxt.size = 1
 
+-- Parse: Yesterdays Closing Price Type Code Nxt
+nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_closing_price_type_code_nxt.parse = TvbRange.string
+
 -- Display: Yesterdays Closing Price Type Code Nxt
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_closing_price_type_code_nxt.display = function(value)
   return "Yesterdays Closing Price Type Code Nxt: "..value
@@ -7776,7 +8454,7 @@ end
 nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_closing_price_type_code_nxt.dissect = function(buffer, offset, packet, parent)
   local length = nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_closing_price_type_code_nxt.size
   local range = buffer(offset, length)
-  local value = range:string(nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
+  local value = nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_closing_price_type_code_nxt.parse(range, nextrade_nextrade_etpcommon_nxtbinary_v2_12.text_encoding)
   local display = nextrade_nextrade_etpcommon_nxtbinary_v2_12.yesterdays_closing_price_type_code_nxt.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nextrade_nextrade_etpcommon_nxtbinary_v2_12.fields.yesterdays_closing_price_type_code_nxt, range, value, display)

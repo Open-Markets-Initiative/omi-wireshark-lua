@@ -168,8 +168,8 @@ omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.message_index = ProtoField.
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_hkex_hkexderivatives_literefresh_omd_v2_2.experts.undecoded = ProtoExpert.new("omi.hkex.hkexderivatives.literefresh.omd.v2.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_hkex_hkexderivatives_literefresh_omd_v2_2.experts.trailing_bytes = ProtoExpert.new("omi.hkex.hkexderivatives.literefresh.omd.v2.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_hkex_hkexderivatives_literefresh_omd_v2_2.experts.undecoded = ProtoExpert.new("hkex.hkexderivatives.literefresh.omd.v2.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_hkex_hkexderivatives_literefresh_omd_v2_2.experts.trailing_bytes = ProtoExpert.new("hkex.hkexderivatives.literefresh.omd.v2.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Hkex HkexDerivatives LiteRefresh Omd 2.2 Formatting
@@ -327,6 +327,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.aggregate_imp_quantity = {}
 -- Size: Aggregate Imp Quantity
 hkex_hkexderivatives_literefresh_omd_v2_2.aggregate_imp_quantity.size = 4
 
+-- Parse: Aggregate Imp Quantity
+hkex_hkexderivatives_literefresh_omd_v2_2.aggregate_imp_quantity.parse = TvbRange.le_uint
+
 -- Display: Aggregate Imp Quantity
 hkex_hkexderivatives_literefresh_omd_v2_2.aggregate_imp_quantity.display = function(value)
   return "Aggregate Imp Quantity: "..value
@@ -336,7 +339,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.aggregate_imp_quantity.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.aggregate_imp_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.aggregate_imp_quantity.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.aggregate_imp_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.aggregate_imp_quantity, range, value, display)
@@ -350,6 +353,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.aggregate_quantity = {}
 -- Size: Aggregate Quantity
 hkex_hkexderivatives_literefresh_omd_v2_2.aggregate_quantity.size = 4
 
+-- Parse: Aggregate Quantity
+hkex_hkexderivatives_literefresh_omd_v2_2.aggregate_quantity.parse = TvbRange.le_uint
+
 -- Display: Aggregate Quantity
 hkex_hkexderivatives_literefresh_omd_v2_2.aggregate_quantity.display = function(value)
   return "Aggregate Quantity: "..value
@@ -359,7 +365,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.aggregate_quantity.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.aggregate_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.aggregate_quantity.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.aggregate_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.aggregate_quantity, range, value, display)
@@ -373,6 +379,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.alert_id = {}
 -- Size: Alert Id
 hkex_hkexderivatives_literefresh_omd_v2_2.alert_id.size = 8
 
+-- Parse: Alert Id
+hkex_hkexderivatives_literefresh_omd_v2_2.alert_id.parse = TvbRange.le_uint64
+
 -- Display: Alert Id
 hkex_hkexderivatives_literefresh_omd_v2_2.alert_id.display = function(value)
   return "Alert Id: "..value
@@ -382,7 +391,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.alert_id.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.alert_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.alert_id.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.alert_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.alert_id, range, value, display)
@@ -419,11 +428,14 @@ hkex_hkexderivatives_literefresh_omd_v2_2.business_time = {}
 -- Size: Business Time
 hkex_hkexderivatives_literefresh_omd_v2_2.business_time.size = 8
 
+-- Parse: Business Time
+hkex_hkexderivatives_literefresh_omd_v2_2.business_time.parse = TvbRange.le_uint64
+
 -- Dissect: Business Time
 hkex_hkexderivatives_literefresh_omd_v2_2.business_time.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.business_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.business_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.business_time
@@ -442,6 +454,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.ca_created = {}
 -- Size: Ca Created
 hkex_hkexderivatives_literefresh_omd_v2_2.ca_created.size = 1
 
+-- Parse: Ca Created
+hkex_hkexderivatives_literefresh_omd_v2_2.ca_created.parse = TvbRange.string
+
 -- Display: Ca Created
 hkex_hkexderivatives_literefresh_omd_v2_2.ca_created.display = function(value)
   return "Ca Created: "..value
@@ -451,7 +466,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.ca_created.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.ca_created.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.ca_created.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.ca_created.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.ca_created, range, value, display)
@@ -464,6 +479,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.calculated_opening_price = {}
 
 -- Size: Calculated Opening Price
 hkex_hkexderivatives_literefresh_omd_v2_2.calculated_opening_price.size = 8
+
+-- Parse: Calculated Opening Price
+hkex_hkexderivatives_literefresh_omd_v2_2.calculated_opening_price.parse = TvbRange.le_int64
 
 -- Display: Calculated Opening Price
 hkex_hkexderivatives_literefresh_omd_v2_2.calculated_opening_price.display = function(value)
@@ -479,7 +497,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.calculated_opening_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.calculated_opening_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.calculated_opening_price.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.calculated_opening_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.calculated_opening_price, range, value, display)
@@ -493,6 +511,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.calculated_opening_quantity = {}
 -- Size: Calculated Opening Quantity
 hkex_hkexderivatives_literefresh_omd_v2_2.calculated_opening_quantity.size = 8
 
+-- Parse: Calculated Opening Quantity
+hkex_hkexderivatives_literefresh_omd_v2_2.calculated_opening_quantity.parse = TvbRange.le_uint64
+
 -- Display: Calculated Opening Quantity
 hkex_hkexderivatives_literefresh_omd_v2_2.calculated_opening_quantity.display = function(value)
   return "Calculated Opening Quantity: "..value
@@ -502,7 +523,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.calculated_opening_quantity.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.calculated_opening_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.calculated_opening_quantity.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.calculated_opening_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.calculated_opening_quantity, range, value, display)
@@ -516,6 +537,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.combo_orderbook_id = {}
 -- Size: Combo Orderbook Id
 hkex_hkexderivatives_literefresh_omd_v2_2.combo_orderbook_id.size = 4
 
+-- Parse: Combo Orderbook Id
+hkex_hkexderivatives_literefresh_omd_v2_2.combo_orderbook_id.parse = TvbRange.le_uint
+
 -- Display: Combo Orderbook Id
 hkex_hkexderivatives_literefresh_omd_v2_2.combo_orderbook_id.display = function(value)
   return "Combo Orderbook Id: "..value
@@ -525,7 +549,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.combo_orderbook_id.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.combo_orderbook_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.combo_orderbook_id.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.combo_orderbook_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.combo_orderbook_id, range, value, display)
@@ -539,6 +563,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.commodity_code = {}
 -- Size: Commodity Code
 hkex_hkexderivatives_literefresh_omd_v2_2.commodity_code.size = 4
 
+-- Parse: Commodity Code
+hkex_hkexderivatives_literefresh_omd_v2_2.commodity_code.parse = TvbRange.le_uint
+
 -- Display: Commodity Code
 hkex_hkexderivatives_literefresh_omd_v2_2.commodity_code.display = function(value)
   return "Commodity Code: "..value
@@ -548,7 +575,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.commodity_code.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.commodity_code.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.commodity_code.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.commodity_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.commodity_code, range, value, display)
@@ -608,6 +635,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.compression_mode = {}
 -- Size: Compression Mode
 hkex_hkexderivatives_literefresh_omd_v2_2.compression_mode.size = 1
 
+-- Parse: Compression Mode
+hkex_hkexderivatives_literefresh_omd_v2_2.compression_mode.parse = TvbRange.uint
+
 -- Display: Compression Mode
 hkex_hkexderivatives_literefresh_omd_v2_2.compression_mode.labels = {
   [0] = "Compression Mode: No Compression Applied (0)",
@@ -622,7 +652,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.compression_mode.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.compression_mode.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.compression_mode.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.compression_mode.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.compression_mode, range, value, display)
@@ -636,6 +666,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.content = {}
 -- Size: Content
 hkex_hkexderivatives_literefresh_omd_v2_2.content.size = 320
 
+-- Parse: Content
+hkex_hkexderivatives_literefresh_omd_v2_2.content.parse = TvbRange.string
+
 -- Display: Content
 hkex_hkexderivatives_literefresh_omd_v2_2.content.display = function(value)
   return "Content: "..value
@@ -645,7 +678,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.content.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.content.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_UTF_16 + ENC_LITTLE_ENDIAN)
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.content.parse(range, ENC_UTF_16 + ENC_LITTLE_ENDIAN)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.content.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.content, range, range:raw(), display)
@@ -659,6 +692,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.contract_size = {}
 -- Size: Contract Size
 hkex_hkexderivatives_literefresh_omd_v2_2.contract_size.size = 4
 
+-- Parse: Contract Size
+hkex_hkexderivatives_literefresh_omd_v2_2.contract_size.parse = TvbRange.le_uint
+
 -- Display: Contract Size
 hkex_hkexderivatives_literefresh_omd_v2_2.contract_size.display = function(value)
   return "Contract Size: "..value
@@ -668,7 +704,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.contract_size.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.contract_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.contract_size.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.contract_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.contract_size, range, value, display)
@@ -682,11 +718,14 @@ hkex_hkexderivatives_literefresh_omd_v2_2.cooling_off_end_time = {}
 -- Size: Cooling Off End Time
 hkex_hkexderivatives_literefresh_omd_v2_2.cooling_off_end_time.size = 8
 
+-- Parse: Cooling Off End Time
+hkex_hkexderivatives_literefresh_omd_v2_2.cooling_off_end_time.parse = TvbRange.le_uint64
+
 -- Dissect: Cooling Off End Time
 hkex_hkexderivatives_literefresh_omd_v2_2.cooling_off_end_time.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.cooling_off_end_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.cooling_off_end_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.cooling_off_end_time
@@ -705,11 +744,14 @@ hkex_hkexderivatives_literefresh_omd_v2_2.cooling_off_start_time = {}
 -- Size: Cooling Off Start Time
 hkex_hkexderivatives_literefresh_omd_v2_2.cooling_off_start_time.size = 8
 
+-- Parse: Cooling Off Start Time
+hkex_hkexderivatives_literefresh_omd_v2_2.cooling_off_start_time.parse = TvbRange.le_uint64
+
 -- Dissect: Cooling Off Start Time
 hkex_hkexderivatives_literefresh_omd_v2_2.cooling_off_start_time.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.cooling_off_start_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.cooling_off_start_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.cooling_off_start_time
@@ -728,11 +770,14 @@ hkex_hkexderivatives_literefresh_omd_v2_2.date_time_first_trading = {}
 -- Size: Date Time First Trading
 hkex_hkexderivatives_literefresh_omd_v2_2.date_time_first_trading.size = 8
 
+-- Parse: Date Time First Trading
+hkex_hkexderivatives_literefresh_omd_v2_2.date_time_first_trading.parse = TvbRange.le_uint64
+
 -- Dissect: Date Time First Trading
 hkex_hkexderivatives_literefresh_omd_v2_2.date_time_first_trading.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.date_time_first_trading.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.date_time_first_trading.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.date_time_first_trading
@@ -751,11 +796,14 @@ hkex_hkexderivatives_literefresh_omd_v2_2.date_time_last_trading = {}
 -- Size: Date Time Last Trading
 hkex_hkexderivatives_literefresh_omd_v2_2.date_time_last_trading.size = 8
 
+-- Parse: Date Time Last Trading
+hkex_hkexderivatives_literefresh_omd_v2_2.date_time_last_trading.parse = TvbRange.le_uint64
+
 -- Dissect: Date Time Last Trading
 hkex_hkexderivatives_literefresh_omd_v2_2.date_time_last_trading.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.date_time_last_trading.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.date_time_last_trading.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.date_time_last_trading
@@ -774,6 +822,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.day_indicator = {}
 -- Size: Day Indicator
 hkex_hkexderivatives_literefresh_omd_v2_2.day_indicator.size = 2
 
+-- Parse: Day Indicator
+hkex_hkexderivatives_literefresh_omd_v2_2.day_indicator.parse = TvbRange.le_uint
+
 -- Display: Day Indicator
 hkex_hkexderivatives_literefresh_omd_v2_2.day_indicator.labels = {
   [0] = "Day Indicator: Current Trading Day (0)",
@@ -788,7 +839,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.day_indicator.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.day_indicator.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.day_indicator.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.day_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.day_indicator, range, value, display)
@@ -802,6 +853,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.decimal_in_contract_size = {}
 -- Size: Decimal In Contract Size
 hkex_hkexderivatives_literefresh_omd_v2_2.decimal_in_contract_size.size = 1
 
+-- Parse: Decimal In Contract Size
+hkex_hkexderivatives_literefresh_omd_v2_2.decimal_in_contract_size.parse = TvbRange.uint
+
 -- Display: Decimal In Contract Size
 hkex_hkexderivatives_literefresh_omd_v2_2.decimal_in_contract_size.display = function(value)
   return "Decimal In Contract Size: "..value
@@ -811,7 +865,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.decimal_in_contract_size.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.decimal_in_contract_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.decimal_in_contract_size.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.decimal_in_contract_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.decimal_in_contract_size, range, value, display)
@@ -825,6 +879,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.decimal_in_price = {}
 -- Size: Decimal In Price
 hkex_hkexderivatives_literefresh_omd_v2_2.decimal_in_price.size = 1
 
+-- Parse: Decimal In Price
+hkex_hkexderivatives_literefresh_omd_v2_2.decimal_in_price.parse = TvbRange.uint
+
 -- Display: Decimal In Price
 hkex_hkexderivatives_literefresh_omd_v2_2.decimal_in_price.display = function(value)
   return "Decimal In Price: "..value
@@ -834,7 +891,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.decimal_in_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.decimal_in_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.decimal_in_price.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.decimal_in_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.decimal_in_price, range, value, display)
@@ -848,6 +905,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.decimal_in_strike_price = {}
 -- Size: Decimal In Strike Price
 hkex_hkexderivatives_literefresh_omd_v2_2.decimal_in_strike_price.size = 1
 
+-- Parse: Decimal In Strike Price
+hkex_hkexderivatives_literefresh_omd_v2_2.decimal_in_strike_price.parse = TvbRange.uint
+
 -- Display: Decimal In Strike Price
 hkex_hkexderivatives_literefresh_omd_v2_2.decimal_in_strike_price.display = function(value)
   return "Decimal In Strike Price: "..value
@@ -857,7 +917,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.decimal_in_strike_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.decimal_in_strike_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.decimal_in_strike_price.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.decimal_in_strike_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.decimal_in_strike_price, range, value, display)
@@ -871,6 +931,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.decimal_in_underlying_price = {}
 -- Size: Decimal In Underlying Price
 hkex_hkexderivatives_literefresh_omd_v2_2.decimal_in_underlying_price.size = 1
 
+-- Parse: Decimal In Underlying Price
+hkex_hkexderivatives_literefresh_omd_v2_2.decimal_in_underlying_price.parse = TvbRange.uint
+
 -- Display: Decimal In Underlying Price
 hkex_hkexderivatives_literefresh_omd_v2_2.decimal_in_underlying_price.display = function(value)
   return "Decimal In Underlying Price: "..value
@@ -880,7 +943,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.decimal_in_underlying_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.decimal_in_underlying_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.decimal_in_underlying_price.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.decimal_in_underlying_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.decimal_in_underlying_price, range, value, display)
@@ -893,6 +956,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.effective_last_trading_date = {}
 
 -- Size: Effective Last Trading Date
 hkex_hkexderivatives_literefresh_omd_v2_2.effective_last_trading_date.size = 4
+
+-- Parse: Effective Last Trading Date
+hkex_hkexderivatives_literefresh_omd_v2_2.effective_last_trading_date.parse = TvbRange.le_uint
 
 -- Display: Effective Last Trading Date
 hkex_hkexderivatives_literefresh_omd_v2_2.effective_last_trading_date.display = function(value)
@@ -911,7 +977,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.effective_last_trading_date.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.effective_last_trading_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.effective_last_trading_date.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.effective_last_trading_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.effective_last_trading_date, range, value, display)
@@ -924,6 +990,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.effective_tomorrow = {}
 
 -- Size: Effective Tomorrow
 hkex_hkexderivatives_literefresh_omd_v2_2.effective_tomorrow.size = 1
+
+-- Parse: Effective Tomorrow
+hkex_hkexderivatives_literefresh_omd_v2_2.effective_tomorrow.parse = TvbRange.uint
 
 -- Display: Effective Tomorrow
 hkex_hkexderivatives_literefresh_omd_v2_2.effective_tomorrow.labels = {
@@ -939,7 +1008,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.effective_tomorrow.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.effective_tomorrow.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.effective_tomorrow.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.effective_tomorrow.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.effective_tomorrow, range, value, display)
@@ -953,6 +1022,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.exchange = {}
 -- Size: Exchange
 hkex_hkexderivatives_literefresh_omd_v2_2.exchange.size = 2
 
+-- Parse: Exchange
+hkex_hkexderivatives_literefresh_omd_v2_2.exchange.parse = TvbRange.le_uint
+
 -- Display: Exchange
 hkex_hkexderivatives_literefresh_omd_v2_2.exchange.display = function(value)
   return "Exchange: "..value
@@ -962,7 +1034,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.exchange.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.exchange.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.exchange.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.exchange.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.exchange, range, value, display)
@@ -976,6 +1048,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.filler_1 = {}
 -- Size: Filler 1
 hkex_hkexderivatives_literefresh_omd_v2_2.filler_1.size = 1
 
+-- Parse: Filler 1
+hkex_hkexderivatives_literefresh_omd_v2_2.filler_1.parse = TvbRange.bytes
+
 -- Display: Filler 1
 hkex_hkexderivatives_literefresh_omd_v2_2.filler_1.display = function(value)
   return "Filler 1: "..value
@@ -985,7 +1060,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.filler_1.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.filler_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.filler_1.parse(range):tohex(false, " ")
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.filler_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.filler_1, range, range:raw(), display)
@@ -999,6 +1074,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.filler_2 = {}
 -- Size: Filler 2
 hkex_hkexderivatives_literefresh_omd_v2_2.filler_2.size = 2
 
+-- Parse: Filler 2
+hkex_hkexderivatives_literefresh_omd_v2_2.filler_2.parse = TvbRange.bytes
+
 -- Display: Filler 2
 hkex_hkexderivatives_literefresh_omd_v2_2.filler_2.display = function(value)
   return "Filler 2: "..value
@@ -1008,7 +1086,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.filler_2.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.filler_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.filler_2.parse(range):tohex(false, " ")
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.filler_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.filler_2, range, range:raw(), display)
@@ -1022,6 +1100,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.filler_3 = {}
 -- Size: Filler 3
 hkex_hkexderivatives_literefresh_omd_v2_2.filler_3.size = 3
 
+-- Parse: Filler 3
+hkex_hkexderivatives_literefresh_omd_v2_2.filler_3.parse = TvbRange.bytes
+
 -- Display: Filler 3
 hkex_hkexderivatives_literefresh_omd_v2_2.filler_3.display = function(value)
   return "Filler 3: "..value
@@ -1031,7 +1112,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.filler_3.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.filler_3.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.filler_3.parse(range):tohex(false, " ")
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.filler_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.filler_3, range, range:raw(), display)
@@ -1045,6 +1126,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.filler_4 = {}
 -- Size: Filler 4
 hkex_hkexderivatives_literefresh_omd_v2_2.filler_4.size = 4
 
+-- Parse: Filler 4
+hkex_hkexderivatives_literefresh_omd_v2_2.filler_4.parse = TvbRange.bytes
+
 -- Display: Filler 4
 hkex_hkexderivatives_literefresh_omd_v2_2.filler_4.display = function(value)
   return "Filler 4: "..value
@@ -1054,7 +1138,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.filler_4.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.filler_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.filler_4.parse(range):tohex(false, " ")
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.filler_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.filler_4, range, range:raw(), display)
@@ -1068,6 +1152,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.filler_6 = {}
 -- Size: Filler 6
 hkex_hkexderivatives_literefresh_omd_v2_2.filler_6.size = 6
 
+-- Parse: Filler 6
+hkex_hkexderivatives_literefresh_omd_v2_2.filler_6.parse = TvbRange.bytes
+
 -- Display: Filler 6
 hkex_hkexderivatives_literefresh_omd_v2_2.filler_6.display = function(value)
   return "Filler 6: "..value
@@ -1077,7 +1164,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.filler_6.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.filler_6.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.filler_6.parse(range):tohex(false, " ")
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.filler_6.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.filler_6, range, range:raw(), display)
@@ -1091,6 +1178,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.filler_7 = {}
 -- Size: Filler 7
 hkex_hkexderivatives_literefresh_omd_v2_2.filler_7.size = 7
 
+-- Parse: Filler 7
+hkex_hkexderivatives_literefresh_omd_v2_2.filler_7.parse = TvbRange.bytes
+
 -- Display: Filler 7
 hkex_hkexderivatives_literefresh_omd_v2_2.filler_7.display = function(value)
   return "Filler 7: "..value
@@ -1100,7 +1190,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.filler_7.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.filler_7.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.filler_7.parse(range):tohex(false, " ")
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.filler_7.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.filler_7, range, range:raw(), display)
@@ -1114,6 +1204,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.filler_8 = {}
 -- Size: Filler 8
 hkex_hkexderivatives_literefresh_omd_v2_2.filler_8.size = 8
 
+-- Parse: Filler 8
+hkex_hkexderivatives_literefresh_omd_v2_2.filler_8.parse = TvbRange.bytes
+
 -- Display: Filler 8
 hkex_hkexderivatives_literefresh_omd_v2_2.filler_8.display = function(value)
   return "Filler 8: "..value
@@ -1123,7 +1216,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.filler_8.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.filler_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.filler_8.parse(range):tohex(false, " ")
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.filler_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.filler_8, range, range:raw(), display)
@@ -1136,6 +1229,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.financial_product = {}
 
 -- Size: Financial Product
 hkex_hkexderivatives_literefresh_omd_v2_2.financial_product.size = 1
+
+-- Parse: Financial Product
+hkex_hkexderivatives_literefresh_omd_v2_2.financial_product.parse = TvbRange.string
 
 -- Display: Financial Product
 hkex_hkexderivatives_literefresh_omd_v2_2.financial_product.labels = {
@@ -1157,7 +1253,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.financial_product.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.financial_product.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.financial_product.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.financial_product.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.financial_product, range, value, display)
@@ -1170,6 +1266,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.gross_oi = {}
 
 -- Size: Gross Oi
 hkex_hkexderivatives_literefresh_omd_v2_2.gross_oi.size = 4
+
+-- Parse: Gross Oi
+hkex_hkexderivatives_literefresh_omd_v2_2.gross_oi.parse = TvbRange.le_int
 
 -- Display: Gross Oi
 hkex_hkexderivatives_literefresh_omd_v2_2.gross_oi.display = function(value)
@@ -1185,7 +1284,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.gross_oi.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.gross_oi.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.gross_oi.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.gross_oi.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.gross_oi, range, value, display)
@@ -1199,6 +1298,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.header = {}
 -- Size: Header
 hkex_hkexderivatives_literefresh_omd_v2_2.header.size = 320
 
+-- Parse: Header
+hkex_hkexderivatives_literefresh_omd_v2_2.header.parse = TvbRange.string
+
 -- Display: Header
 hkex_hkexderivatives_literefresh_omd_v2_2.header.display = function(value)
   return "Header: "..value
@@ -1208,7 +1310,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.header.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.header.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_UTF_16 + ENC_LITTLE_ENDIAN)
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.header.parse(range, ENC_UTF_16 + ENC_LITTLE_ENDIAN)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.header.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.header, range, range:raw(), display)
@@ -1221,6 +1323,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.high_price = {}
 
 -- Size: High Price
 hkex_hkexderivatives_literefresh_omd_v2_2.high_price.size = 8
+
+-- Parse: High Price
+hkex_hkexderivatives_literefresh_omd_v2_2.high_price.parse = TvbRange.le_int64
 
 -- Display: High Price
 hkex_hkexderivatives_literefresh_omd_v2_2.high_price.display = function(value)
@@ -1236,7 +1341,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.high_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.high_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.high_price.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.high_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.high_price, range, value, display)
@@ -1249,6 +1354,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.implied_price = {}
 
 -- Size: Implied Price
 hkex_hkexderivatives_literefresh_omd_v2_2.implied_price.size = 8
+
+-- Parse: Implied Price
+hkex_hkexderivatives_literefresh_omd_v2_2.implied_price.parse = TvbRange.le_int64
 
 -- Display: Implied Price
 hkex_hkexderivatives_literefresh_omd_v2_2.implied_price.display = function(value)
@@ -1264,7 +1372,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.implied_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.implied_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.implied_price.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.implied_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.implied_price, range, value, display)
@@ -1278,6 +1386,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.implied_quantity = {}
 -- Size: Implied Quantity
 hkex_hkexderivatives_literefresh_omd_v2_2.implied_quantity.size = 8
 
+-- Parse: Implied Quantity
+hkex_hkexderivatives_literefresh_omd_v2_2.implied_quantity.parse = TvbRange.le_uint64
+
 -- Display: Implied Quantity
 hkex_hkexderivatives_literefresh_omd_v2_2.implied_quantity.display = function(value)
   return "Implied Quantity: "..value
@@ -1287,7 +1398,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.implied_quantity.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.implied_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.implied_quantity.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.implied_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.implied_quantity, range, value, display)
@@ -1300,6 +1411,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.info_type = {}
 
 -- Size: Info Type
 hkex_hkexderivatives_literefresh_omd_v2_2.info_type.size = 1
+
+-- Parse: Info Type
+hkex_hkexderivatives_literefresh_omd_v2_2.info_type.parse = TvbRange.uint
 
 -- Display: Info Type
 hkex_hkexderivatives_literefresh_omd_v2_2.info_type.labels = {
@@ -1318,7 +1432,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.info_type.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.info_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.info_type.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.info_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.info_type, range, value, display)
@@ -1355,6 +1469,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.instrument_class_key = {}
 -- Size: Instrument Class Key
 hkex_hkexderivatives_literefresh_omd_v2_2.instrument_class_key.size = 4
 
+-- Parse: Instrument Class Key
+hkex_hkexderivatives_literefresh_omd_v2_2.instrument_class_key.parse = TvbRange.le_uint
+
 -- Display: Instrument Class Key
 hkex_hkexderivatives_literefresh_omd_v2_2.instrument_class_key.display = function(value)
   return "Instrument Class Key: "..value
@@ -1364,7 +1481,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.instrument_class_key.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.instrument_class_key.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.instrument_class_key.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.instrument_class_key.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.instrument_class_key, range, value, display)
@@ -1401,6 +1518,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.instrument_contract_size = {}
 -- Size: Instrument Contract Size
 hkex_hkexderivatives_literefresh_omd_v2_2.instrument_contract_size.size = 4
 
+-- Parse: Instrument Contract Size
+hkex_hkexderivatives_literefresh_omd_v2_2.instrument_contract_size.parse = TvbRange.le_int
+
 -- Display: Instrument Contract Size
 hkex_hkexderivatives_literefresh_omd_v2_2.instrument_contract_size.display = function(value)
   return "Instrument Contract Size: "..value
@@ -1410,7 +1530,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.instrument_contract_size.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.instrument_contract_size.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.instrument_contract_size.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.instrument_contract_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.instrument_contract_size, range, value, display)
@@ -1423,6 +1543,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.instrument_group = {}
 
 -- Size: Instrument Group
 hkex_hkexderivatives_literefresh_omd_v2_2.instrument_group.size = 2
+
+-- Parse: Instrument Group
+hkex_hkexderivatives_literefresh_omd_v2_2.instrument_group.parse = TvbRange.le_uint
 
 -- Display: Instrument Group
 hkex_hkexderivatives_literefresh_omd_v2_2.instrument_group.labels = {
@@ -1470,7 +1593,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.instrument_group.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.instrument_group.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.instrument_group.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.instrument_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.instrument_group, range, value, display)
@@ -1484,6 +1607,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.instrument_price_quotation_factor = {}
 -- Size: Instrument Price Quotation Factor
 hkex_hkexderivatives_literefresh_omd_v2_2.instrument_price_quotation_factor.size = 4
 
+-- Parse: Instrument Price Quotation Factor
+hkex_hkexderivatives_literefresh_omd_v2_2.instrument_price_quotation_factor.parse = TvbRange.le_int
+
 -- Display: Instrument Price Quotation Factor
 hkex_hkexderivatives_literefresh_omd_v2_2.instrument_price_quotation_factor.display = function(value)
   return "Instrument Price Quotation Factor: "..value
@@ -1493,7 +1619,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.instrument_price_quotation_factor.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.instrument_price_quotation_factor.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.instrument_price_quotation_factor.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.instrument_price_quotation_factor.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.instrument_price_quotation_factor, range, value, display)
@@ -1506,6 +1632,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.instrument_status_code = {}
 
 -- Size: Instrument Status Code
 hkex_hkexderivatives_literefresh_omd_v2_2.instrument_status_code.size = 1
+
+-- Parse: Instrument Status Code
+hkex_hkexderivatives_literefresh_omd_v2_2.instrument_status_code.parse = TvbRange.uint
 
 -- Display: Instrument Status Code
 hkex_hkexderivatives_literefresh_omd_v2_2.instrument_status_code.labels = {
@@ -1522,7 +1651,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.instrument_status_code.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.instrument_status_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.instrument_status_code.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.instrument_status_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.instrument_status_code, range, value, display)
@@ -1559,6 +1688,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.last_fragment = {}
 -- Size: Last Fragment
 hkex_hkexderivatives_literefresh_omd_v2_2.last_fragment.size = 1
 
+-- Parse: Last Fragment
+hkex_hkexderivatives_literefresh_omd_v2_2.last_fragment.parse = TvbRange.string
+
 -- Display: Last Fragment
 hkex_hkexderivatives_literefresh_omd_v2_2.last_fragment.labels = {
   ["Y"] = "Last Fragment: Complete (Y)",
@@ -1573,7 +1705,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.last_fragment.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.last_fragment.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.last_fragment.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.last_fragment.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.last_fragment, range, value, display)
@@ -1586,6 +1718,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.last_price = {}
 
 -- Size: Last Price
 hkex_hkexderivatives_literefresh_omd_v2_2.last_price.size = 8
+
+-- Parse: Last Price
+hkex_hkexderivatives_literefresh_omd_v2_2.last_price.parse = TvbRange.le_int64
 
 -- Display: Last Price
 hkex_hkexderivatives_literefresh_omd_v2_2.last_price.display = function(value)
@@ -1601,7 +1736,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.last_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.last_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.last_price.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.last_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.last_price, range, value, display)
@@ -1615,6 +1750,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.last_seq_num = {}
 -- Size: Last Seq Num
 hkex_hkexderivatives_literefresh_omd_v2_2.last_seq_num.size = 4
 
+-- Parse: Last Seq Num
+hkex_hkexderivatives_literefresh_omd_v2_2.last_seq_num.parse = TvbRange.le_uint
+
 -- Display: Last Seq Num
 hkex_hkexderivatives_literefresh_omd_v2_2.last_seq_num.display = function(value)
   return "Last Seq Num: "..value
@@ -1624,7 +1762,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.last_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.last_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.last_seq_num.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.last_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.last_seq_num, range, value, display)
@@ -1637,6 +1775,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.last_trading_date = {}
 
 -- Size: Last Trading Date
 hkex_hkexderivatives_literefresh_omd_v2_2.last_trading_date.size = 4
+
+-- Parse: Last Trading Date
+hkex_hkexderivatives_literefresh_omd_v2_2.last_trading_date.parse = TvbRange.le_uint
 
 -- Display: Last Trading Date
 hkex_hkexderivatives_literefresh_omd_v2_2.last_trading_date.display = function(value)
@@ -1655,7 +1796,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.last_trading_date.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.last_trading_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.last_trading_date.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.last_trading_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.last_trading_date, range, value, display)
@@ -1669,6 +1810,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.leg_orderbook_id = {}
 -- Size: Leg Orderbook Id
 hkex_hkexderivatives_literefresh_omd_v2_2.leg_orderbook_id.size = 4
 
+-- Parse: Leg Orderbook Id
+hkex_hkexderivatives_literefresh_omd_v2_2.leg_orderbook_id.parse = TvbRange.le_uint
+
 -- Display: Leg Orderbook Id
 hkex_hkexderivatives_literefresh_omd_v2_2.leg_orderbook_id.display = function(value)
   return "Leg Orderbook Id: "..value
@@ -1678,7 +1822,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.leg_orderbook_id.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.leg_orderbook_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.leg_orderbook_id.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.leg_orderbook_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.leg_orderbook_id, range, value, display)
@@ -1692,6 +1836,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.leg_ratio = {}
 -- Size: Leg Ratio
 hkex_hkexderivatives_literefresh_omd_v2_2.leg_ratio.size = 4
 
+-- Parse: Leg Ratio
+hkex_hkexderivatives_literefresh_omd_v2_2.leg_ratio.parse = TvbRange.le_int
+
 -- Display: Leg Ratio
 hkex_hkexderivatives_literefresh_omd_v2_2.leg_ratio.display = function(value)
   return "Leg Ratio: "..value
@@ -1701,7 +1848,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.leg_ratio.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.leg_ratio.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.leg_ratio.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.leg_ratio.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.leg_ratio, range, value, display)
@@ -1714,6 +1861,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.leg_side = {}
 
 -- Size: Leg Side
 hkex_hkexderivatives_literefresh_omd_v2_2.leg_side.size = 1
+
+-- Parse: Leg Side
+hkex_hkexderivatives_literefresh_omd_v2_2.leg_side.parse = TvbRange.string
 
 -- Display: Leg Side
 hkex_hkexderivatives_literefresh_omd_v2_2.leg_side.labels = {
@@ -1729,7 +1879,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.leg_side.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.leg_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.leg_side.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.leg_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.leg_side, range, value, display)
@@ -1742,6 +1892,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.lot_type = {}
 
 -- Size: Lot Type
 hkex_hkexderivatives_literefresh_omd_v2_2.lot_type.size = 1
+
+-- Parse: Lot Type
+hkex_hkexderivatives_literefresh_omd_v2_2.lot_type.parse = TvbRange.uint
 
 -- Display: Lot Type
 hkex_hkexderivatives_literefresh_omd_v2_2.lot_type.labels = {
@@ -1756,7 +1909,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.lot_type.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.lot_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.lot_type.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.lot_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.lot_type, range, value, display)
@@ -1769,6 +1922,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.low_price = {}
 
 -- Size: Low Price
 hkex_hkexderivatives_literefresh_omd_v2_2.low_price.size = 8
+
+-- Parse: Low Price
+hkex_hkexderivatives_literefresh_omd_v2_2.low_price.parse = TvbRange.le_int64
 
 -- Display: Low Price
 hkex_hkexderivatives_literefresh_omd_v2_2.low_price.display = function(value)
@@ -1784,7 +1940,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.low_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.low_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.low_price.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.low_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.low_price, range, value, display)
@@ -1797,6 +1953,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.market = {}
 
 -- Size: Market
 hkex_hkexderivatives_literefresh_omd_v2_2.market.size = 2
+
+-- Parse: Market
+hkex_hkexderivatives_literefresh_omd_v2_2.market.parse = TvbRange.le_uint
 
 -- Display: Market
 hkex_hkexderivatives_literefresh_omd_v2_2.market.labels = {
@@ -1852,7 +2011,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.market.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.market.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.market.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.market, range, value, display)
@@ -1866,6 +2025,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.modifier = {}
 -- Size: Modifier
 hkex_hkexderivatives_literefresh_omd_v2_2.modifier.size = 1
 
+-- Parse: Modifier
+hkex_hkexderivatives_literefresh_omd_v2_2.modifier.parse = TvbRange.uint
+
 -- Display: Modifier
 hkex_hkexderivatives_literefresh_omd_v2_2.modifier.display = function(value)
   return "Modifier: "..value
@@ -1875,7 +2037,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.modifier.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.modifier.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.modifier.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.modifier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.modifier, range, value, display)
@@ -1889,6 +2051,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.msg_count = {}
 -- Size: Msg Count
 hkex_hkexderivatives_literefresh_omd_v2_2.msg_count.size = 1
 
+-- Parse: Msg Count
+hkex_hkexderivatives_literefresh_omd_v2_2.msg_count.parse = TvbRange.uint
+
 -- Display: Msg Count
 hkex_hkexderivatives_literefresh_omd_v2_2.msg_count.display = function(value)
   return "Msg Count: "..value
@@ -1898,7 +2063,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.msg_count.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.msg_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.msg_count.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.msg_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.msg_count, range, value, display)
@@ -1912,6 +2077,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.msg_size = {}
 -- Size: Msg Size
 hkex_hkexderivatives_literefresh_omd_v2_2.msg_size.size = 2
 
+-- Parse: Msg Size
+hkex_hkexderivatives_literefresh_omd_v2_2.msg_size.parse = TvbRange.le_uint
+
 -- Display: Msg Size
 hkex_hkexderivatives_literefresh_omd_v2_2.msg_size.display = function(value)
   return "Msg Size: "..value
@@ -1921,7 +2089,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.msg_size.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.msg_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.msg_size.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.msg_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.msg_size, range, value, display)
@@ -1934,6 +2102,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.msg_type = {}
 
 -- Size: Msg Type
 hkex_hkexderivatives_literefresh_omd_v2_2.msg_type.size = 2
+
+-- Parse: Msg Type
+hkex_hkexderivatives_literefresh_omd_v2_2.msg_type.parse = TvbRange.le_uint
 
 -- Display: Msg Type
 hkex_hkexderivatives_literefresh_omd_v2_2.msg_type.labels = {
@@ -1964,7 +2135,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.msg_type.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.msg_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.msg_type.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.msg_type, range, value, display)
@@ -1977,6 +2148,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.net_oi = {}
 
 -- Size: Net Oi
 hkex_hkexderivatives_literefresh_omd_v2_2.net_oi.size = 4
+
+-- Parse: Net Oi
+hkex_hkexderivatives_literefresh_omd_v2_2.net_oi.parse = TvbRange.le_int
 
 -- Display: Net Oi
 hkex_hkexderivatives_literefresh_omd_v2_2.net_oi.display = function(value)
@@ -1992,7 +2166,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.net_oi.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.net_oi.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.net_oi.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.net_oi.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.net_oi, range, value, display)
@@ -2006,6 +2180,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.no_entries = {}
 -- Size: No Entries
 hkex_hkexderivatives_literefresh_omd_v2_2.no_entries.size = 1
 
+-- Parse: No Entries
+hkex_hkexderivatives_literefresh_omd_v2_2.no_entries.parse = TvbRange.uint
+
 -- Display: No Entries
 hkex_hkexderivatives_literefresh_omd_v2_2.no_entries.display = function(value)
   return "No Entries: "..value
@@ -2015,7 +2192,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.no_entries.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.no_entries.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.no_entries.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.no_entries.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.no_entries, range, value, display)
@@ -2029,6 +2206,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.noof_lines = {}
 -- Size: Noof Lines
 hkex_hkexderivatives_literefresh_omd_v2_2.noof_lines.size = 1
 
+-- Parse: Noof Lines
+hkex_hkexderivatives_literefresh_omd_v2_2.noof_lines.parse = TvbRange.uint
+
 -- Display: Noof Lines
 hkex_hkexderivatives_literefresh_omd_v2_2.noof_lines.display = function(value)
   return "Noof Lines: "..value
@@ -2038,7 +2218,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.noof_lines.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.noof_lines.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.noof_lines.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.noof_lines.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.noof_lines, range, value, display)
@@ -2052,6 +2232,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.number_of_legs = {}
 -- Size: Number Of Legs
 hkex_hkexderivatives_literefresh_omd_v2_2.number_of_legs.size = 1
 
+-- Parse: Number Of Legs
+hkex_hkexderivatives_literefresh_omd_v2_2.number_of_legs.parse = TvbRange.uint
+
 -- Display: Number Of Legs
 hkex_hkexderivatives_literefresh_omd_v2_2.number_of_legs.display = function(value)
   return "Number Of Legs: "..value
@@ -2061,7 +2244,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.number_of_legs.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.number_of_legs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.number_of_legs.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.number_of_legs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.number_of_legs, range, value, display)
@@ -2075,6 +2258,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.number_of_orders = {}
 -- Size: Number Of Orders
 hkex_hkexderivatives_literefresh_omd_v2_2.number_of_orders.size = 2
 
+-- Parse: Number Of Orders
+hkex_hkexderivatives_literefresh_omd_v2_2.number_of_orders.parse = TvbRange.le_uint
+
 -- Display: Number Of Orders
 hkex_hkexderivatives_literefresh_omd_v2_2.number_of_orders.display = function(value)
   return "Number Of Orders: "..value
@@ -2084,7 +2270,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.number_of_orders.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.number_of_orders.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.number_of_orders.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.number_of_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.number_of_orders, range, value, display)
@@ -2097,6 +2283,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.open_price = {}
 
 -- Size: Open Price
 hkex_hkexderivatives_literefresh_omd_v2_2.open_price.size = 8
+
+-- Parse: Open Price
+hkex_hkexderivatives_literefresh_omd_v2_2.open_price.parse = TvbRange.le_int64
 
 -- Display: Open Price
 hkex_hkexderivatives_literefresh_omd_v2_2.open_price.display = function(value)
@@ -2112,7 +2301,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.open_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.open_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.open_price.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.open_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.open_price, range, value, display)
@@ -2126,6 +2315,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.order_book_position = {}
 -- Size: Order Book Position
 hkex_hkexderivatives_literefresh_omd_v2_2.order_book_position.size = 4
 
+-- Parse: Order Book Position
+hkex_hkexderivatives_literefresh_omd_v2_2.order_book_position.parse = TvbRange.le_uint
+
 -- Display: Order Book Position
 hkex_hkexderivatives_literefresh_omd_v2_2.order_book_position.display = function(value)
   return "Order Book Position: "..value
@@ -2135,7 +2327,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.order_book_position.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.order_book_position.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.order_book_position.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.order_book_position.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.order_book_position, range, value, display)
@@ -2149,6 +2341,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.order_id = {}
 -- Size: Order Id
 hkex_hkexderivatives_literefresh_omd_v2_2.order_id.size = 8
 
+-- Parse: Order Id
+hkex_hkexderivatives_literefresh_omd_v2_2.order_id.parse = TvbRange.le_uint64
+
 -- Display: Order Id
 hkex_hkexderivatives_literefresh_omd_v2_2.order_id.display = function(value)
   return "Order Id: "..value
@@ -2158,7 +2353,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.order_id.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.order_id.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.order_id, range, value, display)
@@ -2171,6 +2366,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.order_type = {}
 
 -- Size: Order Type
 hkex_hkexderivatives_literefresh_omd_v2_2.order_type.size = 1
+
+-- Parse: Order Type
+hkex_hkexderivatives_literefresh_omd_v2_2.order_type.parse = TvbRange.uint
 
 -- Display: Order Type
 hkex_hkexderivatives_literefresh_omd_v2_2.order_type.labels = {
@@ -2187,7 +2385,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.order_type.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.order_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.order_type.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.order_type, range, value, display)
@@ -2201,6 +2399,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.orderbook_id = {}
 -- Size: Orderbook Id
 hkex_hkexderivatives_literefresh_omd_v2_2.orderbook_id.size = 4
 
+-- Parse: Orderbook Id
+hkex_hkexderivatives_literefresh_omd_v2_2.orderbook_id.parse = TvbRange.le_uint
+
 -- Display: Orderbook Id
 hkex_hkexderivatives_literefresh_omd_v2_2.orderbook_id.display = function(value)
   return "Orderbook Id: "..value
@@ -2210,7 +2411,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.orderbook_id.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.orderbook_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.orderbook_id.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.orderbook_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.orderbook_id, range, value, display)
@@ -2224,6 +2425,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.pkt_size = {}
 -- Size: Pkt Size
 hkex_hkexderivatives_literefresh_omd_v2_2.pkt_size.size = 2
 
+-- Parse: Pkt Size
+hkex_hkexderivatives_literefresh_omd_v2_2.pkt_size.parse = TvbRange.le_uint
+
 -- Display: Pkt Size
 hkex_hkexderivatives_literefresh_omd_v2_2.pkt_size.display = function(value)
   return "Pkt Size: "..value
@@ -2233,7 +2437,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.pkt_size.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.pkt_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.pkt_size.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.pkt_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.pkt_size, range, value, display)
@@ -2293,6 +2497,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.price = {}
 -- Size: Price
 hkex_hkexderivatives_literefresh_omd_v2_2.price.size = 8
 
+-- Parse: Price
+hkex_hkexderivatives_literefresh_omd_v2_2.price.parse = TvbRange.le_int64
+
 -- Display: Price
 hkex_hkexderivatives_literefresh_omd_v2_2.price.display = function(value)
   -- Check if field has value
@@ -2307,7 +2514,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.price.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.price, range, value, display)
@@ -2321,6 +2528,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.price_level = {}
 -- Size: Price Level
 hkex_hkexderivatives_literefresh_omd_v2_2.price_level.size = 1
 
+-- Parse: Price Level
+hkex_hkexderivatives_literefresh_omd_v2_2.price_level.parse = TvbRange.uint
+
 -- Display: Price Level
 hkex_hkexderivatives_literefresh_omd_v2_2.price_level.display = function(value)
   return "Price Level: "..value
@@ -2330,7 +2540,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.price_level.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.price_level.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.price_level.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.price_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.price_level, range, value, display)
@@ -2344,6 +2554,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.price_quotation_factor = {}
 -- Size: Price Quotation Factor
 hkex_hkexderivatives_literefresh_omd_v2_2.price_quotation_factor.size = 4
 
+-- Parse: Price Quotation Factor
+hkex_hkexderivatives_literefresh_omd_v2_2.price_quotation_factor.parse = TvbRange.le_uint
+
 -- Display: Price Quotation Factor
 hkex_hkexderivatives_literefresh_omd_v2_2.price_quotation_factor.display = function(value)
   return "Price Quotation Factor: "..value
@@ -2353,7 +2566,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.price_quotation_factor.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.price_quotation_factor.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.price_quotation_factor.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.price_quotation_factor.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.price_quotation_factor, range, value, display)
@@ -2366,6 +2579,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.priority = {}
 
 -- Size: Priority
 hkex_hkexderivatives_literefresh_omd_v2_2.priority.size = 1
+
+-- Parse: Priority
+hkex_hkexderivatives_literefresh_omd_v2_2.priority.parse = TvbRange.uint
 
 -- Display: Priority
 hkex_hkexderivatives_literefresh_omd_v2_2.priority.labels = {
@@ -2382,7 +2598,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.priority.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.priority.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.priority.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.priority.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.priority, range, value, display)
@@ -2395,6 +2611,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.put_or_call = {}
 
 -- Size: Put Or Call
 hkex_hkexderivatives_literefresh_omd_v2_2.put_or_call.size = 1
+
+-- Parse: Put Or Call
+hkex_hkexderivatives_literefresh_omd_v2_2.put_or_call.parse = TvbRange.uint
 
 -- Display: Put Or Call
 hkex_hkexderivatives_literefresh_omd_v2_2.put_or_call.labels = {
@@ -2411,7 +2630,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.put_or_call.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.put_or_call.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.put_or_call.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.put_or_call.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.put_or_call, range, value, display)
@@ -2425,6 +2644,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.quantity = {}
 -- Size: Quantity
 hkex_hkexderivatives_literefresh_omd_v2_2.quantity.size = 4
 
+-- Parse: Quantity
+hkex_hkexderivatives_literefresh_omd_v2_2.quantity.parse = TvbRange.le_uint
+
 -- Display: Quantity
 hkex_hkexderivatives_literefresh_omd_v2_2.quantity.display = function(value)
   return "Quantity: "..value
@@ -2434,7 +2656,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.quantity.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.quantity.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.quantity, range, value, display)
@@ -2448,11 +2670,14 @@ hkex_hkexderivatives_literefresh_omd_v2_2.send_time = {}
 -- Size: Send Time
 hkex_hkexderivatives_literefresh_omd_v2_2.send_time.size = 8
 
+-- Parse: Send Time
+hkex_hkexderivatives_literefresh_omd_v2_2.send_time.parse = TvbRange.le_uint64
+
 -- Dissect: Send Time
 hkex_hkexderivatives_literefresh_omd_v2_2.send_time.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.send_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.send_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.send_time
@@ -2471,6 +2696,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.seq_num = {}
 -- Size: Seq Num
 hkex_hkexderivatives_literefresh_omd_v2_2.seq_num.size = 4
 
+-- Parse: Seq Num
+hkex_hkexderivatives_literefresh_omd_v2_2.seq_num.parse = TvbRange.le_uint
+
 -- Display: Seq Num
 hkex_hkexderivatives_literefresh_omd_v2_2.seq_num.display = function(value)
   return "Seq Num: "..value
@@ -2480,7 +2708,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.seq_num.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.seq_num.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.seq_num, range, value, display)
@@ -2493,6 +2721,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.session = {}
 
 -- Size: Session
 hkex_hkexderivatives_literefresh_omd_v2_2.session.size = 1
+
+-- Parse: Session
+hkex_hkexderivatives_literefresh_omd_v2_2.session.parse = TvbRange.uint
 
 -- Display: Session
 hkex_hkexderivatives_literefresh_omd_v2_2.session.labels = {
@@ -2508,7 +2739,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.session.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.session.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.session.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.session.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.session, range, value, display)
@@ -2545,6 +2776,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.settlement_price = {}
 -- Size: Settlement Price
 hkex_hkexderivatives_literefresh_omd_v2_2.settlement_price.size = 8
 
+-- Parse: Settlement Price
+hkex_hkexderivatives_literefresh_omd_v2_2.settlement_price.parse = TvbRange.le_int64
+
 -- Display: Settlement Price
 hkex_hkexderivatives_literefresh_omd_v2_2.settlement_price.display = function(value)
   -- Check if field has value
@@ -2559,7 +2793,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.settlement_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.settlement_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.settlement_price.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.settlement_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.settlement_price, range, value, display)
@@ -2572,6 +2806,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.side = {}
 
 -- Size: Side
 hkex_hkexderivatives_literefresh_omd_v2_2.side.size = 1
+
+-- Parse: Side
+hkex_hkexderivatives_literefresh_omd_v2_2.side.parse = TvbRange.uint
 
 -- Display: Side
 hkex_hkexderivatives_literefresh_omd_v2_2.side.labels = {
@@ -2587,7 +2824,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.side.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.side.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.side, range, value, display)
@@ -2600,6 +2837,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.source = {}
 
 -- Size: Source
 hkex_hkexderivatives_literefresh_omd_v2_2.source.size = 1
+
+-- Parse: Source
+hkex_hkexderivatives_literefresh_omd_v2_2.source.parse = TvbRange.string
 
 -- Display: Source
 hkex_hkexderivatives_literefresh_omd_v2_2.source.labels = {
@@ -2615,7 +2855,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.source.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.source.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.source.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.source.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.source, range, value, display)
@@ -2628,6 +2868,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.state = {}
 
 -- Size: State
 hkex_hkexderivatives_literefresh_omd_v2_2.state.size = 2
+
+-- Parse: State
+hkex_hkexderivatives_literefresh_omd_v2_2.state.parse = TvbRange.le_uint
 
 -- Display: State
 hkex_hkexderivatives_literefresh_omd_v2_2.state.labels = {
@@ -2658,7 +2901,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.state.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.state.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.state.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.state, range, value, display)
@@ -2671,6 +2914,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.state_level = {}
 
 -- Size: State Level
 hkex_hkexderivatives_literefresh_omd_v2_2.state_level.size = 1
+
+-- Parse: State Level
+hkex_hkexderivatives_literefresh_omd_v2_2.state_level.parse = TvbRange.string
 
 -- Display: State Level
 hkex_hkexderivatives_literefresh_omd_v2_2.state_level.labels = {
@@ -2689,7 +2935,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.state_level.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.state_level.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.state_level.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.state_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.state_level, range, value, display)
@@ -2703,6 +2949,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.strike_price = {}
 -- Size: Strike Price
 hkex_hkexderivatives_literefresh_omd_v2_2.strike_price.size = 8
 
+-- Parse: Strike Price
+hkex_hkexderivatives_literefresh_omd_v2_2.strike_price.parse = TvbRange.le_int64
+
 -- Display: Strike Price
 hkex_hkexderivatives_literefresh_omd_v2_2.strike_price.display = function(value)
   return "Strike Price: "..value
@@ -2712,7 +2961,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.strike_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.strike_price.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.strike_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.strike_price, range, value, display)
@@ -2725,6 +2974,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.suspended = {}
 
 -- Size: Suspended
 hkex_hkexderivatives_literefresh_omd_v2_2.suspended.size = 1
+
+-- Parse: Suspended
+hkex_hkexderivatives_literefresh_omd_v2_2.suspended.parse = TvbRange.string
 
 -- Display: Suspended
 hkex_hkexderivatives_literefresh_omd_v2_2.suspended.labels = {
@@ -2740,7 +2992,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.suspended.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.suspended.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.suspended.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.suspended.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.suspended, range, value, display)
@@ -2753,6 +3005,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.suspension_indicator = {}
 
 -- Size: Suspension Indicator
 hkex_hkexderivatives_literefresh_omd_v2_2.suspension_indicator.size = 1
+
+-- Parse: Suspension Indicator
+hkex_hkexderivatives_literefresh_omd_v2_2.suspension_indicator.parse = TvbRange.uint
 
 -- Display: Suspension Indicator
 hkex_hkexderivatives_literefresh_omd_v2_2.suspension_indicator.labels = {
@@ -2768,7 +3023,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.suspension_indicator.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.suspension_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.suspension_indicator.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.suspension_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.suspension_indicator, range, value, display)
@@ -2805,6 +3060,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.tick_size = {}
 -- Size: Tick Size
 hkex_hkexderivatives_literefresh_omd_v2_2.tick_size.size = 8
 
+-- Parse: Tick Size
+hkex_hkexderivatives_literefresh_omd_v2_2.tick_size.parse = TvbRange.le_int64
+
 -- Display: Tick Size
 hkex_hkexderivatives_literefresh_omd_v2_2.tick_size.display = function(value)
   return "Tick Size: "..value
@@ -2814,7 +3072,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.tick_size.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.tick_size.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.tick_size.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.tick_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.tick_size, range, value, display)
@@ -2827,6 +3085,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.tradable = {}
 
 -- Size: Tradable
 hkex_hkexderivatives_literefresh_omd_v2_2.tradable.size = 1
+
+-- Parse: Tradable
+hkex_hkexderivatives_literefresh_omd_v2_2.tradable.parse = TvbRange.uint
 
 -- Display: Tradable
 hkex_hkexderivatives_literefresh_omd_v2_2.tradable.labels = {
@@ -2842,7 +3103,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.tradable.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.tradable.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.tradable.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.tradable.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.tradable, range, value, display)
@@ -2856,6 +3117,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.trade_report_volume = {}
 -- Size: Trade Report Volume
 hkex_hkexderivatives_literefresh_omd_v2_2.trade_report_volume.size = 8
 
+-- Parse: Trade Report Volume
+hkex_hkexderivatives_literefresh_omd_v2_2.trade_report_volume.parse = TvbRange.le_uint64
+
 -- Display: Trade Report Volume
 hkex_hkexderivatives_literefresh_omd_v2_2.trade_report_volume.display = function(value)
   return "Trade Report Volume: "..value
@@ -2865,7 +3129,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.trade_report_volume.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.trade_report_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.trade_report_volume.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.trade_report_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.trade_report_volume, range, value, display)
@@ -2878,6 +3142,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.trading_session = {}
 
 -- Size: Trading Session
 hkex_hkexderivatives_literefresh_omd_v2_2.trading_session.size = 1
+
+-- Parse: Trading Session
+hkex_hkexderivatives_literefresh_omd_v2_2.trading_session.parse = TvbRange.uint
 
 -- Display: Trading Session
 hkex_hkexderivatives_literefresh_omd_v2_2.trading_session.labels = {
@@ -2895,7 +3162,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.trading_session.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.trading_session.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.trading_session.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.trading_session.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.trading_session, range, value, display)
@@ -2909,6 +3176,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.turnover = {}
 -- Size: Turnover
 hkex_hkexderivatives_literefresh_omd_v2_2.turnover.size = 8
 
+-- Parse: Turnover
+hkex_hkexderivatives_literefresh_omd_v2_2.turnover.parse = TvbRange.le_uint64
+
 -- Display: Turnover
 hkex_hkexderivatives_literefresh_omd_v2_2.turnover.display = function(value)
   return "Turnover: "..value
@@ -2918,7 +3188,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.turnover.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.turnover.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.turnover.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.turnover.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.turnover, range, value, display)
@@ -2978,6 +3248,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.underlying_type = {}
 -- Size: Underlying Type
 hkex_hkexderivatives_literefresh_omd_v2_2.underlying_type.size = 1
 
+-- Parse: Underlying Type
+hkex_hkexderivatives_literefresh_omd_v2_2.underlying_type.parse = TvbRange.string
+
 -- Display: Underlying Type
 hkex_hkexderivatives_literefresh_omd_v2_2.underlying_type.labels = {
   ["S"] = "Underlying Type: Stock (S)",
@@ -2996,7 +3269,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.underlying_type.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.underlying_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.underlying_type.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.underlying_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.underlying_type, range, value, display)
@@ -3009,6 +3282,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.update_action = {}
 
 -- Size: Update Action
 hkex_hkexderivatives_literefresh_omd_v2_2.update_action.size = 1
+
+-- Parse: Update Action
+hkex_hkexderivatives_literefresh_omd_v2_2.update_action.parse = TvbRange.uint
 
 -- Display: Update Action
 hkex_hkexderivatives_literefresh_omd_v2_2.update_action.labels = {
@@ -3026,7 +3302,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.update_action.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.update_action.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.update_action.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.update_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.update_action, range, value, display)
@@ -3039,6 +3315,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.vcm_flag = {}
 
 -- Size: Vcm Flag
 hkex_hkexderivatives_literefresh_omd_v2_2.vcm_flag.size = 1
+
+-- Parse: Vcm Flag
+hkex_hkexderivatives_literefresh_omd_v2_2.vcm_flag.parse = TvbRange.uint
 
 -- Display: Vcm Flag
 hkex_hkexderivatives_literefresh_omd_v2_2.vcm_flag.labels = {
@@ -3054,7 +3333,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.vcm_flag.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.vcm_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.vcm_flag.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.vcm_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.vcm_flag, range, value, display)
@@ -3068,6 +3347,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.vcm_lower_price = {}
 -- Size: Vcm Lower Price
 hkex_hkexderivatives_literefresh_omd_v2_2.vcm_lower_price.size = 8
 
+-- Parse: Vcm Lower Price
+hkex_hkexderivatives_literefresh_omd_v2_2.vcm_lower_price.parse = TvbRange.le_int64
+
 -- Display: Vcm Lower Price
 hkex_hkexderivatives_literefresh_omd_v2_2.vcm_lower_price.display = function(value)
   return "Vcm Lower Price: "..value
@@ -3077,7 +3359,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.vcm_lower_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.vcm_lower_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.vcm_lower_price.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.vcm_lower_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.vcm_lower_price, range, value, display)
@@ -3091,6 +3373,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.vcm_reference_price = {}
 -- Size: Vcm Reference Price
 hkex_hkexderivatives_literefresh_omd_v2_2.vcm_reference_price.size = 8
 
+-- Parse: Vcm Reference Price
+hkex_hkexderivatives_literefresh_omd_v2_2.vcm_reference_price.parse = TvbRange.le_int64
+
 -- Display: Vcm Reference Price
 hkex_hkexderivatives_literefresh_omd_v2_2.vcm_reference_price.display = function(value)
   return "Vcm Reference Price: "..value
@@ -3100,7 +3385,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.vcm_reference_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.vcm_reference_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.vcm_reference_price.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.vcm_reference_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.vcm_reference_price, range, value, display)
@@ -3114,6 +3399,9 @@ hkex_hkexderivatives_literefresh_omd_v2_2.vcm_upper_price = {}
 -- Size: Vcm Upper Price
 hkex_hkexderivatives_literefresh_omd_v2_2.vcm_upper_price.size = 8
 
+-- Parse: Vcm Upper Price
+hkex_hkexderivatives_literefresh_omd_v2_2.vcm_upper_price.parse = TvbRange.le_int64
+
 -- Display: Vcm Upper Price
 hkex_hkexderivatives_literefresh_omd_v2_2.vcm_upper_price.display = function(value)
   return "Vcm Upper Price: "..value
@@ -3123,7 +3411,7 @@ end
 hkex_hkexderivatives_literefresh_omd_v2_2.vcm_upper_price.dissect = function(buffer, offset, packet, parent)
   local length = hkex_hkexderivatives_literefresh_omd_v2_2.vcm_upper_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = hkex_hkexderivatives_literefresh_omd_v2_2.vcm_upper_price.parse(range)
   local display = hkex_hkexderivatives_literefresh_omd_v2_2.vcm_upper_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_hkex_hkexderivatives_literefresh_omd_v2_2.fields.vcm_upper_price, range, value, display)

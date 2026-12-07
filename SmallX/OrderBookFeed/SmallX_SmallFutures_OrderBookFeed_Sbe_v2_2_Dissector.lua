@@ -173,8 +173,8 @@ omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trade_correct_group_index 
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.experts.undecoded = ProtoExpert.new("omi.smallx.smallfutures.orderbookfeed.sbe.v2.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.experts.trailing_bytes = ProtoExpert.new("omi.smallx.smallfutures.orderbookfeed.sbe.v2.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.experts.undecoded = ProtoExpert.new("smallx.smallfutures.orderbookfeed.sbe.v2.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.experts.trailing_bytes = ProtoExpert.new("smallx.smallfutures.orderbookfeed.sbe.v2.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- SmallX SmallFutures OrderBookFeed Sbe 2.2 Formatting
@@ -306,6 +306,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.block_length = {}
 -- Size: Block Length
 smallx_smallfutures_orderbookfeed_sbe_v2_2.block_length.size = 2
 
+-- Parse: Block Length
+smallx_smallfutures_orderbookfeed_sbe_v2_2.block_length.parse = TvbRange.le_uint
+
 -- Display: Block Length
 smallx_smallfutures_orderbookfeed_sbe_v2_2.block_length.display = function(value)
   return "Block Length: "..value
@@ -315,7 +318,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.block_length.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.block_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.block_length.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.block_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.block_length, range, value, display)
@@ -328,6 +331,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.buy_order_id = {}
 
 -- Size: Buy Order Id
 smallx_smallfutures_orderbookfeed_sbe_v2_2.buy_order_id.size = 8
+
+-- Parse: Buy Order Id
+smallx_smallfutures_orderbookfeed_sbe_v2_2.buy_order_id.parse = TvbRange.le_int64
 
 -- Display: Buy Order Id
 smallx_smallfutures_orderbookfeed_sbe_v2_2.buy_order_id.display = function(value)
@@ -343,7 +349,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.buy_order_id.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.buy_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.buy_order_id.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.buy_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.buy_order_id, range, value, display)
@@ -396,6 +402,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.channel_id = {}
 -- Size: Channel Id
 smallx_smallfutures_orderbookfeed_sbe_v2_2.channel_id.size = 1
 
+-- Parse: Channel Id
+smallx_smallfutures_orderbookfeed_sbe_v2_2.channel_id.parse = TvbRange.uint
+
 -- Display: Channel Id
 smallx_smallfutures_orderbookfeed_sbe_v2_2.channel_id.display = function(value)
   return "Channel Id: "..value
@@ -405,7 +414,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.channel_id.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.channel_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.channel_id.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.channel_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.channel_id, range, value, display)
@@ -418,6 +427,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.close_price = {}
 
 -- Size: Close Price
 smallx_smallfutures_orderbookfeed_sbe_v2_2.close_price.size = 8
+
+-- Parse: Close Price
+smallx_smallfutures_orderbookfeed_sbe_v2_2.close_price.parse = TvbRange.le_int64
 
 -- Display: Close Price
 smallx_smallfutures_orderbookfeed_sbe_v2_2.close_price.display = function(raw, value)
@@ -443,7 +455,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.close_price.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.close_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = smallx_smallfutures_orderbookfeed_sbe_v2_2.close_price.parse(range)
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.close_price.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.close_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -625,6 +637,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.expiration_date = {}
 -- Size: Expiration Date
 smallx_smallfutures_orderbookfeed_sbe_v2_2.expiration_date.size = 2
 
+-- Parse: Expiration Date
+smallx_smallfutures_orderbookfeed_sbe_v2_2.expiration_date.parse = TvbRange.le_uint
+
 -- Display: Expiration Date
 smallx_smallfutures_orderbookfeed_sbe_v2_2.expiration_date.display = function(value)
   return string.format("Expiration Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -634,7 +649,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.expiration_date.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.expiration_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.expiration_date.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.expiration_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.expiration_date, range, value, display)
@@ -697,6 +712,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.first_trading_session_date = {}
 -- Size: First Trading Session Date
 smallx_smallfutures_orderbookfeed_sbe_v2_2.first_trading_session_date.size = 2
 
+-- Parse: First Trading Session Date
+smallx_smallfutures_orderbookfeed_sbe_v2_2.first_trading_session_date.parse = TvbRange.le_uint
+
 -- Display: First Trading Session Date
 smallx_smallfutures_orderbookfeed_sbe_v2_2.first_trading_session_date.display = function(value)
   return string.format("First Trading Session Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -706,7 +724,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.first_trading_session_date.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.first_trading_session_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.first_trading_session_date.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.first_trading_session_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.first_trading_session_date, range, value, display)
@@ -720,6 +738,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.frame_length = {}
 -- Size: Frame Length
 smallx_smallfutures_orderbookfeed_sbe_v2_2.frame_length.size = 2
 
+-- Parse: Frame Length
+smallx_smallfutures_orderbookfeed_sbe_v2_2.frame_length.parse = TvbRange.le_uint
+
 -- Display: Frame Length
 smallx_smallfutures_orderbookfeed_sbe_v2_2.frame_length.display = function(value)
   return "Frame Length: "..value
@@ -729,7 +750,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.frame_length.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.frame_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.frame_length.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.frame_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.frame_length, range, value, display)
@@ -742,6 +763,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.high_price = {}
 
 -- Size: High Price
 smallx_smallfutures_orderbookfeed_sbe_v2_2.high_price.size = 8
+
+-- Parse: High Price
+smallx_smallfutures_orderbookfeed_sbe_v2_2.high_price.parse = TvbRange.le_int64
 
 -- Display: High Price
 smallx_smallfutures_orderbookfeed_sbe_v2_2.high_price.display = function(raw, value)
@@ -767,7 +791,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.high_price.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.high_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = smallx_smallfutures_orderbookfeed_sbe_v2_2.high_price.parse(range)
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.high_price.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.high_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -782,6 +806,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.incarnation = {}
 -- Size: Incarnation
 smallx_smallfutures_orderbookfeed_sbe_v2_2.incarnation.size = 2
 
+-- Parse: Incarnation
+smallx_smallfutures_orderbookfeed_sbe_v2_2.incarnation.parse = TvbRange.le_uint
+
 -- Display: Incarnation
 smallx_smallfutures_orderbookfeed_sbe_v2_2.incarnation.display = function(value)
   return "Incarnation: "..value
@@ -791,7 +818,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.incarnation.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.incarnation.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.incarnation.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.incarnation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.incarnation, range, value, display)
@@ -805,6 +832,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.index_count = {}
 -- Size: Index Count
 smallx_smallfutures_orderbookfeed_sbe_v2_2.index_count.size = 4
 
+-- Parse: Index Count
+smallx_smallfutures_orderbookfeed_sbe_v2_2.index_count.parse = TvbRange.le_int
+
 -- Display: Index Count
 smallx_smallfutures_orderbookfeed_sbe_v2_2.index_count.display = function(value)
   return "Index Count: "..value
@@ -814,7 +844,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.index_count.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.index_count.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.index_count.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.index_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.index_count, range, value, display)
@@ -867,6 +897,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_id = {}
 -- Size: Instrument Id
 smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_id.size = 4
 
+-- Parse: Instrument Id
+smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_id.parse = TvbRange.le_int
+
 -- Display: Instrument Id
 smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_id.display = function(value)
   return "Instrument Id: "..value
@@ -876,7 +909,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_id.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.instrument_id, range, value, display)
@@ -890,6 +923,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_message_no = {}
 -- Size: Instrument Message No
 smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_message_no.size = 8
 
+-- Parse: Instrument Message No
+smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_message_no.parse = TvbRange.le_int64
+
 -- Display: Instrument Message No
 smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_message_no.display = function(value)
   return "Instrument Message No: "..value
@@ -899,7 +935,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_message_no.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_message_no.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_message_no.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.instrument_message_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.instrument_message_no, range, value, display)
@@ -1060,6 +1096,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.last_incremental_message_seq = {}
 -- Size: Last Incremental Message Seq
 smallx_smallfutures_orderbookfeed_sbe_v2_2.last_incremental_message_seq.size = 8
 
+-- Parse: Last Incremental Message Seq
+smallx_smallfutures_orderbookfeed_sbe_v2_2.last_incremental_message_seq.parse = TvbRange.le_int64
+
 -- Display: Last Incremental Message Seq
 smallx_smallfutures_orderbookfeed_sbe_v2_2.last_incremental_message_seq.display = function(value)
   return "Last Incremental Message Seq: "..value
@@ -1069,7 +1108,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.last_incremental_message_seq.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.last_incremental_message_seq.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.last_incremental_message_seq.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.last_incremental_message_seq.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.last_incremental_message_seq, range, value, display)
@@ -1082,6 +1121,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_price = {}
 
 -- Size: Last Trade Price
 smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_price.size = 8
+
+-- Parse: Last Trade Price
+smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_price.parse = TvbRange.le_int64
 
 -- Display: Last Trade Price
 smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_price.display = function(raw, value)
@@ -1107,7 +1149,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_price.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_price.parse(range)
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_price.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -1121,6 +1163,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_size = {}
 
 -- Size: Last Trade Size
 smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_size.size = 8
+
+-- Parse: Last Trade Size
+smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_size.parse = TvbRange.le_int64
 
 -- Display: Last Trade Size
 smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_size.display = function(raw, value)
@@ -1146,7 +1191,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_size.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_size.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_size.parse(range)
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_size.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_size.display(raw, value, buffer, offset, packet, parent)
 
@@ -1161,11 +1206,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_time = {}
 -- Size: Last Trade Time
 smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_time.size = 8
 
+-- Parse: Last Trade Time
+smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_time.parse = TvbRange.le_int64
+
 -- Dissect: Last Trade Time
 smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_time.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_time.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.last_trade_time
@@ -1191,11 +1239,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_time_optional = {}
 -- Size: Last Trade Time Optional
 smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_time_optional.size = 8
 
+-- Parse: Last Trade Time Optional
+smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_time_optional.parse = TvbRange.le_int64
+
 -- Dissect: Last Trade Time Optional
 smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_time_optional.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_time_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trade_time_optional.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.last_trade_time_optional
@@ -1221,6 +1272,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trading_session_date = {}
 -- Size: Last Trading Session Date
 smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trading_session_date.size = 2
 
+-- Parse: Last Trading Session Date
+smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trading_session_date.parse = TvbRange.le_uint
+
 -- Display: Last Trading Session Date
 smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trading_session_date.display = function(value)
   return string.format("Last Trading Session Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -1230,7 +1284,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trading_session_date.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trading_session_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trading_session_date.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.last_trading_session_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.last_trading_session_date, range, value, display)
@@ -1244,6 +1298,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_instrument_id = {}
 -- Size: Leg Instrument Id
 smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_instrument_id.size = 4
 
+-- Parse: Leg Instrument Id
+smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_instrument_id.parse = TvbRange.le_int
+
 -- Display: Leg Instrument Id
 smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_instrument_id.display = function(value)
   return "Leg Instrument Id: "..value
@@ -1253,7 +1310,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_instrument_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_instrument_id.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.leg_instrument_id, range, value, display)
@@ -1306,6 +1363,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_ratio_quantity = {}
 -- Size: Leg Ratio Quantity
 smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_ratio_quantity.size = 8
 
+-- Parse: Leg Ratio Quantity
+smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_ratio_quantity.parse = TvbRange.le_int64
+
 -- Display: Leg Ratio Quantity
 smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_ratio_quantity.display = function(value)
   return "Leg Ratio Quantity: "..value
@@ -1320,7 +1380,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_ratio_quantity.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_ratio_quantity.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_ratio_quantity.parse(range)
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_ratio_quantity.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.leg_ratio_quantity.display(value, buffer, offset, packet, parent)
 
@@ -1417,6 +1477,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.low_price = {}
 -- Size: Low Price
 smallx_smallfutures_orderbookfeed_sbe_v2_2.low_price.size = 8
 
+-- Parse: Low Price
+smallx_smallfutures_orderbookfeed_sbe_v2_2.low_price.parse = TvbRange.le_int64
+
 -- Display: Low Price
 smallx_smallfutures_orderbookfeed_sbe_v2_2.low_price.display = function(raw, value)
   -- Check null sentinel value
@@ -1441,7 +1504,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.low_price.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.low_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = smallx_smallfutures_orderbookfeed_sbe_v2_2.low_price.parse(range)
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.low_price.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.low_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -1456,6 +1519,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.maturity_date = {}
 -- Size: Maturity Date
 smallx_smallfutures_orderbookfeed_sbe_v2_2.maturity_date.size = 2
 
+-- Parse: Maturity Date
+smallx_smallfutures_orderbookfeed_sbe_v2_2.maturity_date.parse = TvbRange.le_uint
+
 -- Display: Maturity Date
 smallx_smallfutures_orderbookfeed_sbe_v2_2.maturity_date.display = function(value)
   return string.format("Maturity Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -1465,7 +1531,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.maturity_date.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.maturity_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.maturity_date.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.maturity_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.maturity_date, range, value, display)
@@ -1479,6 +1545,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.message_count = {}
 -- Size: Message Count
 smallx_smallfutures_orderbookfeed_sbe_v2_2.message_count.size = 1
 
+-- Parse: Message Count
+smallx_smallfutures_orderbookfeed_sbe_v2_2.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 smallx_smallfutures_orderbookfeed_sbe_v2_2.message_count.display = function(value)
   return "Message Count: "..value
@@ -1488,7 +1557,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.message_count.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.message_count.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.message_count, range, value, display)
@@ -1501,6 +1570,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.message_sequence = {}
 
 -- Size: Message Sequence
 smallx_smallfutures_orderbookfeed_sbe_v2_2.message_sequence.size = 4
+
+-- Parse: Message Sequence
+smallx_smallfutures_orderbookfeed_sbe_v2_2.message_sequence.parse = TvbRange.le_uint
 
 -- Display: Message Sequence
 smallx_smallfutures_orderbookfeed_sbe_v2_2.message_sequence.display = function(value)
@@ -1516,7 +1588,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.message_sequence.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.message_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.message_sequence.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.message_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.message_sequence, range, value, display)
@@ -1530,6 +1602,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.num_in_group = {}
 -- Size: Num In Group
 smallx_smallfutures_orderbookfeed_sbe_v2_2.num_in_group.size = 1
 
+-- Parse: Num In Group
+smallx_smallfutures_orderbookfeed_sbe_v2_2.num_in_group.parse = TvbRange.uint
+
 -- Display: Num In Group
 smallx_smallfutures_orderbookfeed_sbe_v2_2.num_in_group.display = function(value)
   return "Num In Group: "..value
@@ -1539,7 +1614,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.num_in_group.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.num_in_group.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.num_in_group.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.num_in_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.num_in_group, range, value, display)
@@ -1552,6 +1627,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.open_interest = {}
 
 -- Size: Open Interest
 smallx_smallfutures_orderbookfeed_sbe_v2_2.open_interest.size = 8
+
+-- Parse: Open Interest
+smallx_smallfutures_orderbookfeed_sbe_v2_2.open_interest.parse = TvbRange.le_int64
 
 -- Display: Open Interest
 smallx_smallfutures_orderbookfeed_sbe_v2_2.open_interest.display = function(raw, value)
@@ -1577,7 +1655,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.open_interest.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.open_interest.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = smallx_smallfutures_orderbookfeed_sbe_v2_2.open_interest.parse(range)
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.open_interest.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.open_interest.display(raw, value, buffer, offset, packet, parent)
 
@@ -1591,6 +1669,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.open_price = {}
 
 -- Size: Open Price
 smallx_smallfutures_orderbookfeed_sbe_v2_2.open_price.size = 8
+
+-- Parse: Open Price
+smallx_smallfutures_orderbookfeed_sbe_v2_2.open_price.parse = TvbRange.le_int64
 
 -- Display: Open Price
 smallx_smallfutures_orderbookfeed_sbe_v2_2.open_price.display = function(raw, value)
@@ -1616,7 +1697,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.open_price.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.open_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = smallx_smallfutures_orderbookfeed_sbe_v2_2.open_price.parse(range)
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.open_price.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.open_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -1677,6 +1758,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.order_id = {}
 -- Size: Order Id
 smallx_smallfutures_orderbookfeed_sbe_v2_2.order_id.size = 8
 
+-- Parse: Order Id
+smallx_smallfutures_orderbookfeed_sbe_v2_2.order_id.parse = TvbRange.le_int64
+
 -- Display: Order Id
 smallx_smallfutures_orderbookfeed_sbe_v2_2.order_id.display = function(value)
   return "Order Id: "..value
@@ -1686,7 +1770,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.order_id.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.order_id.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.order_id, range, value, display)
@@ -1700,6 +1784,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.order_priority = {}
 -- Size: Order Priority
 smallx_smallfutures_orderbookfeed_sbe_v2_2.order_priority.size = 8
 
+-- Parse: Order Priority
+smallx_smallfutures_orderbookfeed_sbe_v2_2.order_priority.parse = TvbRange.le_int64
+
 -- Display: Order Priority
 smallx_smallfutures_orderbookfeed_sbe_v2_2.order_priority.display = function(value)
   return "Order Priority: "..value
@@ -1709,7 +1796,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.order_priority.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.order_priority.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.order_priority.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.order_priority.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.order_priority, range, value, display)
@@ -1722,6 +1809,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.order_priority_optional = {}
 
 -- Size: Order Priority Optional
 smallx_smallfutures_orderbookfeed_sbe_v2_2.order_priority_optional.size = 8
+
+-- Parse: Order Priority Optional
+smallx_smallfutures_orderbookfeed_sbe_v2_2.order_priority_optional.parse = TvbRange.le_int64
 
 -- Display: Order Priority Optional
 smallx_smallfutures_orderbookfeed_sbe_v2_2.order_priority_optional.display = function(value)
@@ -1737,7 +1827,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.order_priority_optional.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.order_priority_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.order_priority_optional.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.order_priority_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.order_priority_optional, range, value, display)
@@ -1797,6 +1887,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.price = {}
 -- Size: Price
 smallx_smallfutures_orderbookfeed_sbe_v2_2.price.size = 8
 
+-- Parse: Price
+smallx_smallfutures_orderbookfeed_sbe_v2_2.price.parse = TvbRange.le_int64
+
 -- Display: Price
 smallx_smallfutures_orderbookfeed_sbe_v2_2.price.display = function(value)
   return "Price: "..value
@@ -1811,7 +1904,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.price.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = smallx_smallfutures_orderbookfeed_sbe_v2_2.price.parse(range)
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.price.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.price.display(value, buffer, offset, packet, parent)
 
@@ -1825,6 +1918,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.price_increment = {}
 
 -- Size: Price Increment
 smallx_smallfutures_orderbookfeed_sbe_v2_2.price_increment.size = 8
+
+-- Parse: Price Increment
+smallx_smallfutures_orderbookfeed_sbe_v2_2.price_increment.parse = TvbRange.le_int64
 
 -- Display: Price Increment
 smallx_smallfutures_orderbookfeed_sbe_v2_2.price_increment.display = function(value)
@@ -1840,7 +1936,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.price_increment.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.price_increment.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = smallx_smallfutures_orderbookfeed_sbe_v2_2.price_increment.parse(range)
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.price_increment.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.price_increment.display(value, buffer, offset, packet, parent)
 
@@ -1854,6 +1950,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.price_multiplier = {}
 
 -- Size: Price Multiplier
 smallx_smallfutures_orderbookfeed_sbe_v2_2.price_multiplier.size = 8
+
+-- Parse: Price Multiplier
+smallx_smallfutures_orderbookfeed_sbe_v2_2.price_multiplier.parse = TvbRange.le_int64
 
 -- Display: Price Multiplier
 smallx_smallfutures_orderbookfeed_sbe_v2_2.price_multiplier.display = function(value)
@@ -1869,7 +1968,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.price_multiplier.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.price_multiplier.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = smallx_smallfutures_orderbookfeed_sbe_v2_2.price_multiplier.parse(range)
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.price_multiplier.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.price_multiplier.display(value, buffer, offset, packet, parent)
 
@@ -1883,6 +1982,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.price_optional = {}
 
 -- Size: Price Optional
 smallx_smallfutures_orderbookfeed_sbe_v2_2.price_optional.size = 8
+
+-- Parse: Price Optional
+smallx_smallfutures_orderbookfeed_sbe_v2_2.price_optional.parse = TvbRange.le_int64
 
 -- Display: Price Optional
 smallx_smallfutures_orderbookfeed_sbe_v2_2.price_optional.display = function(raw, value)
@@ -1908,7 +2010,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.price_optional.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.price_optional.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = smallx_smallfutures_orderbookfeed_sbe_v2_2.price_optional.parse(range)
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.price_optional.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.price_optional.display(raw, value, buffer, offset, packet, parent)
 
@@ -2008,6 +2110,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.schema_id = {}
 -- Size: Schema Id
 smallx_smallfutures_orderbookfeed_sbe_v2_2.schema_id.size = 2
 
+-- Parse: Schema Id
+smallx_smallfutures_orderbookfeed_sbe_v2_2.schema_id.parse = TvbRange.le_uint
+
 -- Display: Schema Id
 smallx_smallfutures_orderbookfeed_sbe_v2_2.schema_id.display = function(value)
   if value == 1 then
@@ -2021,7 +2126,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.schema_id.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.schema_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.schema_id.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.schema_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.schema_id, range, value, display)
@@ -2034,6 +2139,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.sell_order_id = {}
 
 -- Size: Sell Order Id
 smallx_smallfutures_orderbookfeed_sbe_v2_2.sell_order_id.size = 8
+
+-- Parse: Sell Order Id
+smallx_smallfutures_orderbookfeed_sbe_v2_2.sell_order_id.parse = TvbRange.le_int64
 
 -- Display: Sell Order Id
 smallx_smallfutures_orderbookfeed_sbe_v2_2.sell_order_id.display = function(value)
@@ -2049,7 +2157,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.sell_order_id.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.sell_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.sell_order_id.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.sell_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.sell_order_id, range, value, display)
@@ -2063,6 +2171,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.session_date = {}
 -- Size: Session Date
 smallx_smallfutures_orderbookfeed_sbe_v2_2.session_date.size = 2
 
+-- Parse: Session Date
+smallx_smallfutures_orderbookfeed_sbe_v2_2.session_date.parse = TvbRange.le_uint
+
 -- Display: Session Date
 smallx_smallfutures_orderbookfeed_sbe_v2_2.session_date.display = function(value)
   return string.format("Session Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -2072,7 +2183,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.session_date.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.session_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.session_date.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.session_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.session_date, range, value, display)
@@ -2085,6 +2196,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.settlement_price = {}
 
 -- Size: Settlement Price
 smallx_smallfutures_orderbookfeed_sbe_v2_2.settlement_price.size = 8
+
+-- Parse: Settlement Price
+smallx_smallfutures_orderbookfeed_sbe_v2_2.settlement_price.parse = TvbRange.le_int64
 
 -- Display: Settlement Price
 smallx_smallfutures_orderbookfeed_sbe_v2_2.settlement_price.display = function(raw, value)
@@ -2110,7 +2224,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.settlement_price.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.settlement_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = smallx_smallfutures_orderbookfeed_sbe_v2_2.settlement_price.parse(range)
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.settlement_price.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.settlement_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -2171,6 +2285,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.shares_per_contract = {}
 -- Size: Shares Per Contract
 smallx_smallfutures_orderbookfeed_sbe_v2_2.shares_per_contract.size = 8
 
+-- Parse: Shares Per Contract
+smallx_smallfutures_orderbookfeed_sbe_v2_2.shares_per_contract.parse = TvbRange.le_int64
+
 -- Display: Shares Per Contract
 smallx_smallfutures_orderbookfeed_sbe_v2_2.shares_per_contract.display = function(raw, value)
   -- Check null sentinel value
@@ -2195,7 +2312,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.shares_per_contract.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.shares_per_contract.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = smallx_smallfutures_orderbookfeed_sbe_v2_2.shares_per_contract.parse(range)
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.shares_per_contract.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.shares_per_contract.display(raw, value, buffer, offset, packet, parent)
 
@@ -2253,6 +2370,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.size = {}
 -- Size: Size
 smallx_smallfutures_orderbookfeed_sbe_v2_2.size.size = 8
 
+-- Parse: Size
+smallx_smallfutures_orderbookfeed_sbe_v2_2.size.parse = TvbRange.le_int64
+
 -- Display: Size
 smallx_smallfutures_orderbookfeed_sbe_v2_2.size.display = function(value)
   return "Size: "..value
@@ -2267,7 +2387,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.size.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.size.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = smallx_smallfutures_orderbookfeed_sbe_v2_2.size.parse(range)
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.size.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.size.display(value, buffer, offset, packet, parent)
 
@@ -2282,6 +2402,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_instruments_count = {}
 -- Size: Snapshot Instruments Count
 smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_instruments_count.size = 4
 
+-- Parse: Snapshot Instruments Count
+smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_instruments_count.parse = TvbRange.le_int
+
 -- Display: Snapshot Instruments Count
 smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_instruments_count.display = function(value)
   return "Snapshot Instruments Count: "..value
@@ -2291,7 +2414,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_instruments_count.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_instruments_count.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_instruments_count.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_instruments_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.snapshot_instruments_count, range, value, display)
@@ -2305,6 +2428,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.source = {}
 -- Size: Source
 smallx_smallfutures_orderbookfeed_sbe_v2_2.source.size = 1
 
+-- Parse: Source
+smallx_smallfutures_orderbookfeed_sbe_v2_2.source.parse = TvbRange.uint
+
 -- Display: Source
 smallx_smallfutures_orderbookfeed_sbe_v2_2.source.display = function(value)
   return "Source: "..value
@@ -2314,7 +2440,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.source.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.source.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.source.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.source.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.source, range, value, display)
@@ -2367,6 +2493,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.strategy_type = {}
 -- Size: Strategy Type
 smallx_smallfutures_orderbookfeed_sbe_v2_2.strategy_type.size = 1
 
+-- Parse: Strategy Type
+smallx_smallfutures_orderbookfeed_sbe_v2_2.strategy_type.parse = TvbRange.uint
+
 -- Display: Strategy Type
 smallx_smallfutures_orderbookfeed_sbe_v2_2.strategy_type.labels = {
   [0] = "Strategy Type: Custom (0)",
@@ -2391,7 +2520,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.strategy_type.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.strategy_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.strategy_type.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.strategy_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.strategy_type, range, value, display)
@@ -2404,6 +2533,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.strike_price = {}
 
 -- Size: Strike Price
 smallx_smallfutures_orderbookfeed_sbe_v2_2.strike_price.size = 8
+
+-- Parse: Strike Price
+smallx_smallfutures_orderbookfeed_sbe_v2_2.strike_price.parse = TvbRange.le_int64
 
 -- Display: Strike Price
 smallx_smallfutures_orderbookfeed_sbe_v2_2.strike_price.display = function(raw, value)
@@ -2429,7 +2561,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = smallx_smallfutures_orderbookfeed_sbe_v2_2.strike_price.parse(range)
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.strike_price.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.strike_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -2483,6 +2615,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.template_id = {}
 -- Size: Template Id
 smallx_smallfutures_orderbookfeed_sbe_v2_2.template_id.size = 2
 
+-- Parse: Template Id
+smallx_smallfutures_orderbookfeed_sbe_v2_2.template_id.parse = TvbRange.le_uint
+
 -- Display: Template Id
 smallx_smallfutures_orderbookfeed_sbe_v2_2.template_id.labels = {
   [3] = "Template Id: Instrument Trading Status Incremental Message (3)",
@@ -2508,7 +2643,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.template_id.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.template_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.template_id.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.template_id, range, value, display)
@@ -2522,11 +2657,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.time = {}
 -- Size: Time
 smallx_smallfutures_orderbookfeed_sbe_v2_2.time.size = 8
 
+-- Parse: Time
+smallx_smallfutures_orderbookfeed_sbe_v2_2.time.parse = TvbRange.le_int64
+
 -- Dissect: Time
 smallx_smallfutures_orderbookfeed_sbe_v2_2.time.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.time.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.time
@@ -2545,6 +2683,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.total_volume = {}
 -- Size: Total Volume
 smallx_smallfutures_orderbookfeed_sbe_v2_2.total_volume.size = 8
 
+-- Parse: Total Volume
+smallx_smallfutures_orderbookfeed_sbe_v2_2.total_volume.parse = TvbRange.le_int64
+
 -- Display: Total Volume
 smallx_smallfutures_orderbookfeed_sbe_v2_2.total_volume.display = function(value)
   return "Total Volume: "..value
@@ -2559,7 +2700,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.total_volume.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.total_volume.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = smallx_smallfutures_orderbookfeed_sbe_v2_2.total_volume.parse(range)
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.total_volume.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.total_volume.display(value, buffer, offset, packet, parent)
 
@@ -2573,6 +2714,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.total_volume_optional = {}
 
 -- Size: Total Volume Optional
 smallx_smallfutures_orderbookfeed_sbe_v2_2.total_volume_optional.size = 8
+
+-- Parse: Total Volume Optional
+smallx_smallfutures_orderbookfeed_sbe_v2_2.total_volume_optional.parse = TvbRange.le_int64
 
 -- Display: Total Volume Optional
 smallx_smallfutures_orderbookfeed_sbe_v2_2.total_volume_optional.display = function(raw, value)
@@ -2598,7 +2742,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.total_volume_optional.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.total_volume_optional.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = smallx_smallfutures_orderbookfeed_sbe_v2_2.total_volume_optional.parse(range)
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.total_volume_optional.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.total_volume_optional.display(raw, value, buffer, offset, packet, parent)
 
@@ -2613,6 +2757,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_id = {}
 -- Size: Trade Id
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_id.size = 8
 
+-- Parse: Trade Id
+smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_id.parse = TvbRange.le_int64
+
 -- Display: Trade Id
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -2622,7 +2769,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_id.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trade_id, range, value, display)
@@ -2635,6 +2782,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_id_optional = {}
 
 -- Size: Trade Id Optional
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_id_optional.size = 8
+
+-- Parse: Trade Id Optional
+smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_id_optional.parse = TvbRange.le_int64
 
 -- Display: Trade Id Optional
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_id_optional.display = function(value)
@@ -2650,7 +2800,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_id_optional.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trade_id_optional, range, value, display)
@@ -2707,6 +2857,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.trading_session_date = {}
 -- Size: Trading Session Date
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trading_session_date.size = 2
 
+-- Parse: Trading Session Date
+smallx_smallfutures_orderbookfeed_sbe_v2_2.trading_session_date.parse = TvbRange.le_uint
+
 -- Display: Trading Session Date
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trading_session_date.display = function(value)
   return string.format("Trading Session Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -2716,7 +2869,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trading_session_date.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.trading_session_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.trading_session_date.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.trading_session_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trading_session_date, range, value, display)
@@ -2730,11 +2883,14 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.transact_time = {}
 -- Size: Transact Time
 smallx_smallfutures_orderbookfeed_sbe_v2_2.transact_time.size = 8
 
+-- Parse: Transact Time
+smallx_smallfutures_orderbookfeed_sbe_v2_2.transact_time.parse = TvbRange.le_int64
+
 -- Dissect: Transact Time
 smallx_smallfutures_orderbookfeed_sbe_v2_2.transact_time.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.transact_time.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.transact_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.transact_time
@@ -2753,6 +2909,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.underlying_instrument_id = {}
 -- Size: Underlying Instrument Id
 smallx_smallfutures_orderbookfeed_sbe_v2_2.underlying_instrument_id.size = 4
 
+-- Parse: Underlying Instrument Id
+smallx_smallfutures_orderbookfeed_sbe_v2_2.underlying_instrument_id.parse = TvbRange.le_int
+
 -- Display: Underlying Instrument Id
 smallx_smallfutures_orderbookfeed_sbe_v2_2.underlying_instrument_id.display = function(value)
   return "Underlying Instrument Id: "..value
@@ -2762,7 +2921,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.underlying_instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.underlying_instrument_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.underlying_instrument_id.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.underlying_instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.underlying_instrument_id, range, value, display)
@@ -2815,6 +2974,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.value = {}
 -- Size: Value
 smallx_smallfutures_orderbookfeed_sbe_v2_2.value.size = 8
 
+-- Parse: Value
+smallx_smallfutures_orderbookfeed_sbe_v2_2.value.parse = TvbRange.le_int64
+
 -- Display: Value
 smallx_smallfutures_orderbookfeed_sbe_v2_2.value.display = function(raw, value)
   -- Check null sentinel value
@@ -2839,7 +3001,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.value.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = smallx_smallfutures_orderbookfeed_sbe_v2_2.value.parse(range)
   local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.value.translate(raw)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.value.display(raw, value, buffer, offset, packet, parent)
 
@@ -2854,6 +3016,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.version = {}
 -- Size: Version
 smallx_smallfutures_orderbookfeed_sbe_v2_2.version.size = 2
 
+-- Parse: Version
+smallx_smallfutures_orderbookfeed_sbe_v2_2.version.parse = TvbRange.le_uint
+
 -- Display: Version
 smallx_smallfutures_orderbookfeed_sbe_v2_2.version.display = function(value)
   if value == 6 then
@@ -2867,7 +3032,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.version.dissect = function(buffer, offset, packet, parent)
   local length = smallx_smallfutures_orderbookfeed_sbe_v2_2.version.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.version.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.version, range, value, display)
@@ -3049,6 +3214,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_message_instructions = {}
 -- Size: Snapshot Message Instructions
 smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_message_instructions.size = 2
 
+-- Parse: Snapshot Message Instructions
+smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_message_instructions.parse = TvbRange.le_uint
+
 -- Display: Snapshot Message Instructions
 smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_message_instructions.display = function(range, value, packet, parent)
   local flags = {}
@@ -3116,7 +3284,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_message_instructions.dissect = function(buffer, offset, packet, parent)
   local size = smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_message_instructions.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_message_instructions.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.snapshot_message_instructions.display(range, value, packet, parent)
   local element = parent:add_le(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.snapshot_message_instructions, range, display)
 
@@ -3426,6 +3594,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_message_instructions = {}
 -- Size: Incremental Message Instructions
 smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_message_instructions.size = 2
 
+-- Parse: Incremental Message Instructions
+smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_message_instructions.parse = TvbRange.le_uint
+
 -- Display: Incremental Message Instructions
 smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_message_instructions.display = function(range, value, packet, parent)
   local flags = {}
@@ -3494,7 +3665,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_message_instructions.dissect = function(buffer, offset, packet, parent)
   local size = smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_message_instructions.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_message_instructions.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.incremental_message_instructions.display(range, value, packet, parent)
   local element = parent:add_le(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.incremental_message_instructions, range, display)
 
@@ -3991,6 +4162,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.order_attributes = {}
 -- Size: Order Attributes
 smallx_smallfutures_orderbookfeed_sbe_v2_2.order_attributes.size = 2
 
+-- Parse: Order Attributes
+smallx_smallfutures_orderbookfeed_sbe_v2_2.order_attributes.parse = TvbRange.le_uint
+
 -- Display: Order Attributes
 smallx_smallfutures_orderbookfeed_sbe_v2_2.order_attributes.display = function(range, value, packet, parent)
   local flags = {}
@@ -4017,7 +4191,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.order_attributes.dissect = function(buffer, offset, packet, parent)
   local size = smallx_smallfutures_orderbookfeed_sbe_v2_2.order_attributes.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.order_attributes.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.order_attributes.display(range, value, packet, parent)
   local element = parent:add_le(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.order_attributes, range, display)
 
@@ -4544,6 +4718,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_conditions = {}
 -- Size: Trade Conditions
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_conditions.size = 2
 
+-- Parse: Trade Conditions
+smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_conditions.parse = TvbRange.le_uint
+
 -- Display: Trade Conditions
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_conditions.display = function(range, value, packet, parent)
   local flags = {}
@@ -4577,7 +4754,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_conditions.dissect = function(buffer, offset, packet, parent)
   local size = smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_conditions.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_conditions.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.trade_conditions.display(range, value, packet, parent)
   local element = parent:add_le(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.trade_conditions, range, display)
 
@@ -5481,6 +5658,9 @@ smallx_smallfutures_orderbookfeed_sbe_v2_2.packet_flags = {}
 -- Size: Packet Flags
 smallx_smallfutures_orderbookfeed_sbe_v2_2.packet_flags.size = 1
 
+-- Parse: Packet Flags
+smallx_smallfutures_orderbookfeed_sbe_v2_2.packet_flags.parse = TvbRange.le_uint
+
 -- Display: Packet Flags
 smallx_smallfutures_orderbookfeed_sbe_v2_2.packet_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -5521,7 +5701,7 @@ end
 smallx_smallfutures_orderbookfeed_sbe_v2_2.packet_flags.dissect = function(buffer, offset, packet, parent)
   local size = smallx_smallfutures_orderbookfeed_sbe_v2_2.packet_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = smallx_smallfutures_orderbookfeed_sbe_v2_2.packet_flags.parse(range)
   local display = smallx_smallfutures_orderbookfeed_sbe_v2_2.packet_flags.display(range, value, packet, parent)
   local element = parent:add(omi_smallx_smallfutures_orderbookfeed_sbe_v2_2.fields.packet_flags, range, display)
 

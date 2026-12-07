@@ -347,9 +347,9 @@ omi_cme_globex_streamlined_sbe_v5_9.fields.trade_blocks_underlyings_group_index 
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_cme_globex_streamlined_sbe_v5_9.experts.undecoded = ProtoExpert.new("omi.cme.globex.streamlined.sbe.v5.9.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cme_globex_streamlined_sbe_v5_9.experts.trailing_bytes = ProtoExpert.new("omi.cme.globex.streamlined.sbe.v5.9.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_cme_globex_streamlined_sbe_v5_9.experts.message_size_too_small = ProtoExpert.new("omi.cme.globex.streamlined.sbe.v5.9.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cme_globex_streamlined_sbe_v5_9.experts.undecoded = ProtoExpert.new("cme.globex.streamlined.sbe.v5.9.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cme_globex_streamlined_sbe_v5_9.experts.trailing_bytes = ProtoExpert.new("cme.globex.streamlined.sbe.v5.9.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_cme_globex_streamlined_sbe_v5_9.experts.message_size_too_small = ProtoExpert.new("cme.globex.streamlined.sbe.v5.9.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Cme Globex Streamlined Sbe 5.9 Formatting
@@ -435,6 +435,9 @@ cme_globex_streamlined_sbe_v5_9.accrual_days = {}
 -- Size: Accrual Days
 cme_globex_streamlined_sbe_v5_9.accrual_days.size = 4
 
+-- Parse: Accrual Days
+cme_globex_streamlined_sbe_v5_9.accrual_days.parse = TvbRange.le_uint
+
 -- Display: Accrual Days
 cme_globex_streamlined_sbe_v5_9.accrual_days.display = function(value)
   -- Check if field has value
@@ -449,7 +452,7 @@ end
 cme_globex_streamlined_sbe_v5_9.accrual_days.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.accrual_days.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_streamlined_sbe_v5_9.accrual_days.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.accrual_days.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.accrual_days, range, value, display)
@@ -462,6 +465,9 @@ cme_globex_streamlined_sbe_v5_9.aggressor_side = {}
 
 -- Size: Aggressor Side
 cme_globex_streamlined_sbe_v5_9.aggressor_side.size = 1
+
+-- Parse: Aggressor Side
+cme_globex_streamlined_sbe_v5_9.aggressor_side.parse = TvbRange.uint
 
 -- Display: Aggressor Side
 cme_globex_streamlined_sbe_v5_9.aggressor_side.display = function(value)
@@ -485,7 +491,7 @@ end
 cme_globex_streamlined_sbe_v5_9.aggressor_side.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.aggressor_side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_streamlined_sbe_v5_9.aggressor_side.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.aggressor_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.aggressor_side, range, value, display)
@@ -498,6 +504,9 @@ cme_globex_streamlined_sbe_v5_9.appl_id = {}
 
 -- Size: Appl Id
 cme_globex_streamlined_sbe_v5_9.appl_id.size = 2
+
+-- Parse: Appl Id
+cme_globex_streamlined_sbe_v5_9.appl_id.parse = TvbRange.le_uint
 
 -- Display: Appl Id
 cme_globex_streamlined_sbe_v5_9.appl_id.display = function(value)
@@ -513,7 +522,7 @@ end
 cme_globex_streamlined_sbe_v5_9.appl_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.appl_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_streamlined_sbe_v5_9.appl_id.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.appl_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.appl_id, range, value, display)
@@ -527,6 +536,9 @@ cme_globex_streamlined_sbe_v5_9.batch_total_messages = {}
 -- Size: Batch Total Messages
 cme_globex_streamlined_sbe_v5_9.batch_total_messages.size = 2
 
+-- Parse: Batch Total Messages
+cme_globex_streamlined_sbe_v5_9.batch_total_messages.parse = TvbRange.le_uint
+
 -- Display: Batch Total Messages
 cme_globex_streamlined_sbe_v5_9.batch_total_messages.display = function(value)
   return "Batch Total Messages: "..value
@@ -536,7 +548,7 @@ end
 cme_globex_streamlined_sbe_v5_9.batch_total_messages.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.batch_total_messages.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_streamlined_sbe_v5_9.batch_total_messages.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.batch_total_messages.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.batch_total_messages, range, value, display)
@@ -549,6 +561,9 @@ cme_globex_streamlined_sbe_v5_9.batch_total_messages_optional = {}
 
 -- Size: Batch Total Messages Optional
 cme_globex_streamlined_sbe_v5_9.batch_total_messages_optional.size = 2
+
+-- Parse: Batch Total Messages Optional
+cme_globex_streamlined_sbe_v5_9.batch_total_messages_optional.parse = TvbRange.le_uint
 
 -- Display: Batch Total Messages Optional
 cme_globex_streamlined_sbe_v5_9.batch_total_messages_optional.display = function(value)
@@ -564,7 +579,7 @@ end
 cme_globex_streamlined_sbe_v5_9.batch_total_messages_optional.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.batch_total_messages_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_streamlined_sbe_v5_9.batch_total_messages_optional.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.batch_total_messages_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.batch_total_messages_optional, range, value, display)
@@ -578,6 +593,9 @@ cme_globex_streamlined_sbe_v5_9.block_length = {}
 -- Size: Block Length
 cme_globex_streamlined_sbe_v5_9.block_length.size = 2
 
+-- Parse: Block Length
+cme_globex_streamlined_sbe_v5_9.block_length.parse = TvbRange.le_uint
+
 -- Display: Block Length
 cme_globex_streamlined_sbe_v5_9.block_length.display = function(value)
   return "Block Length: "..value
@@ -587,7 +605,7 @@ end
 cme_globex_streamlined_sbe_v5_9.block_length.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.block_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_streamlined_sbe_v5_9.block_length.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.block_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.block_length, range, value, display)
@@ -600,6 +618,9 @@ cme_globex_streamlined_sbe_v5_9.coupon_rate = {}
 
 -- Size: Coupon Rate
 cme_globex_streamlined_sbe_v5_9.coupon_rate.size = 4
+
+-- Parse: Coupon Rate
+cme_globex_streamlined_sbe_v5_9.coupon_rate.parse = TvbRange.le_int
 
 -- Display: Coupon Rate
 cme_globex_streamlined_sbe_v5_9.coupon_rate.display = function(raw, value)
@@ -625,7 +646,7 @@ end
 cme_globex_streamlined_sbe_v5_9.coupon_rate.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.coupon_rate.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = cme_globex_streamlined_sbe_v5_9.coupon_rate.parse(range)
   local value = cme_globex_streamlined_sbe_v5_9.coupon_rate.translate(raw)
   local display = cme_globex_streamlined_sbe_v5_9.coupon_rate.display(raw, value, buffer, offset, packet, parent)
 
@@ -679,6 +700,9 @@ cme_globex_streamlined_sbe_v5_9.day = {}
 -- Size: Day
 cme_globex_streamlined_sbe_v5_9.day.size = 1
 
+-- Parse: Day
+cme_globex_streamlined_sbe_v5_9.day.parse = TvbRange.uint
+
 -- Display: Day
 cme_globex_streamlined_sbe_v5_9.day.display = function(value)
   -- Check if field has value
@@ -693,7 +717,7 @@ end
 cme_globex_streamlined_sbe_v5_9.day.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.day.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_streamlined_sbe_v5_9.day.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.day.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.day, range, value, display)
@@ -706,6 +730,9 @@ cme_globex_streamlined_sbe_v5_9.encoding_type = {}
 
 -- Size: Encoding Type
 cme_globex_streamlined_sbe_v5_9.encoding_type.size = 2
+
+-- Parse: Encoding Type
+cme_globex_streamlined_sbe_v5_9.encoding_type.parse = TvbRange.le_uint
 
 -- Display: Encoding Type
 cme_globex_streamlined_sbe_v5_9.encoding_type.display = function(value)
@@ -720,7 +747,7 @@ end
 cme_globex_streamlined_sbe_v5_9.encoding_type.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.encoding_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_streamlined_sbe_v5_9.encoding_type.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.encoding_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.encoding_type, range, value, display)
@@ -733,6 +760,9 @@ cme_globex_streamlined_sbe_v5_9.eris_leg_ratio_qty = {}
 
 -- Size: Eris Leg Ratio Qty
 cme_globex_streamlined_sbe_v5_9.eris_leg_ratio_qty.size = 4
+
+-- Parse: Eris Leg Ratio Qty
+cme_globex_streamlined_sbe_v5_9.eris_leg_ratio_qty.parse = TvbRange.le_int
 
 -- Display: Eris Leg Ratio Qty
 cme_globex_streamlined_sbe_v5_9.eris_leg_ratio_qty.display = function(value)
@@ -748,7 +778,7 @@ end
 cme_globex_streamlined_sbe_v5_9.eris_leg_ratio_qty.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.eris_leg_ratio_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = cme_globex_streamlined_sbe_v5_9.eris_leg_ratio_qty.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.eris_leg_ratio_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.eris_leg_ratio_qty, range, value, display)
@@ -762,6 +792,9 @@ cme_globex_streamlined_sbe_v5_9.event_time = {}
 -- Size: Event Time
 cme_globex_streamlined_sbe_v5_9.event_time.size = 8
 
+-- Parse: Event Time
+cme_globex_streamlined_sbe_v5_9.event_time.parse = TvbRange.le_uint64
+
 -- Display: Event Time
 cme_globex_streamlined_sbe_v5_9.event_time.display = function(value)
   return "Event Time: "..value
@@ -771,7 +804,7 @@ end
 cme_globex_streamlined_sbe_v5_9.event_time.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.event_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_streamlined_sbe_v5_9.event_time.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.event_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.event_time, range, value, display)
@@ -784,6 +817,9 @@ cme_globex_streamlined_sbe_v5_9.event_time_optional = {}
 
 -- Size: Event Time Optional
 cme_globex_streamlined_sbe_v5_9.event_time_optional.size = 8
+
+-- Parse: Event Time Optional
+cme_globex_streamlined_sbe_v5_9.event_time_optional.parse = TvbRange.le_uint64
 
 -- Display: Event Time Optional
 cme_globex_streamlined_sbe_v5_9.event_time_optional.display = function(value)
@@ -799,7 +835,7 @@ end
 cme_globex_streamlined_sbe_v5_9.event_time_optional.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.event_time_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_streamlined_sbe_v5_9.event_time_optional.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.event_time_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.event_time_optional, range, value, display)
@@ -813,6 +849,9 @@ cme_globex_streamlined_sbe_v5_9.event_type = {}
 -- Size: Event Type
 cme_globex_streamlined_sbe_v5_9.event_type.size = 1
 
+-- Parse: Event Type
+cme_globex_streamlined_sbe_v5_9.event_type.parse = TvbRange.uint
+
 -- Display: Event Type
 cme_globex_streamlined_sbe_v5_9.event_type.display = function(value)
   return "Event Type: "..value
@@ -822,7 +861,7 @@ end
 cme_globex_streamlined_sbe_v5_9.event_type.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.event_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_streamlined_sbe_v5_9.event_type.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.event_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.event_type, range, value, display)
@@ -835,6 +874,9 @@ cme_globex_streamlined_sbe_v5_9.event_type_indices = {}
 
 -- Size: Event Type Indices
 cme_globex_streamlined_sbe_v5_9.event_type_indices.size = 1
+
+-- Parse: Event Type Indices
+cme_globex_streamlined_sbe_v5_9.event_type_indices.parse = TvbRange.uint
 
 -- Display: Event Type Indices
 cme_globex_streamlined_sbe_v5_9.event_type_indices.labels = {
@@ -851,7 +893,7 @@ end
 cme_globex_streamlined_sbe_v5_9.event_type_indices.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.event_type_indices.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_streamlined_sbe_v5_9.event_type_indices.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.event_type_indices.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.event_type_indices, range, value, display)
@@ -864,6 +906,9 @@ cme_globex_streamlined_sbe_v5_9.event_type_optional = {}
 
 -- Size: Event Type Optional
 cme_globex_streamlined_sbe_v5_9.event_type_optional.size = 1
+
+-- Parse: Event Type Optional
+cme_globex_streamlined_sbe_v5_9.event_type_optional.parse = TvbRange.uint
 
 -- Display: Event Type Optional
 cme_globex_streamlined_sbe_v5_9.event_type_optional.display = function(value)
@@ -879,7 +924,7 @@ end
 cme_globex_streamlined_sbe_v5_9.event_type_optional.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.event_type_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_streamlined_sbe_v5_9.event_type_optional.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.event_type_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.event_type_optional, range, value, display)
@@ -893,6 +938,9 @@ cme_globex_streamlined_sbe_v5_9.exponent = {}
 -- Size: Exponent
 cme_globex_streamlined_sbe_v5_9.exponent.size = 1
 
+-- Parse: Exponent
+cme_globex_streamlined_sbe_v5_9.exponent.parse = TvbRange.int
+
 -- Display: Exponent
 cme_globex_streamlined_sbe_v5_9.exponent.display = function(value)
   return "Exponent: "..value
@@ -902,7 +950,7 @@ end
 cme_globex_streamlined_sbe_v5_9.exponent.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.exponent.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cme_globex_streamlined_sbe_v5_9.exponent.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.exponent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.exponent, range, value, display)
@@ -915,6 +963,9 @@ cme_globex_streamlined_sbe_v5_9.exponent_optional = {}
 
 -- Size: Exponent Optional
 cme_globex_streamlined_sbe_v5_9.exponent_optional.size = 1
+
+-- Parse: Exponent Optional
+cme_globex_streamlined_sbe_v5_9.exponent_optional.parse = TvbRange.int
 
 -- Display: Exponent Optional
 cme_globex_streamlined_sbe_v5_9.exponent_optional.display = function(value)
@@ -930,7 +981,7 @@ end
 cme_globex_streamlined_sbe_v5_9.exponent_optional.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.exponent_optional.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cme_globex_streamlined_sbe_v5_9.exponent_optional.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.exponent_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.exponent_optional, range, value, display)
@@ -943,6 +994,9 @@ cme_globex_streamlined_sbe_v5_9.fed_funds_date = {}
 
 -- Size: Fed Funds Date
 cme_globex_streamlined_sbe_v5_9.fed_funds_date.size = 2
+
+-- Parse: Fed Funds Date
+cme_globex_streamlined_sbe_v5_9.fed_funds_date.parse = TvbRange.le_uint
 
 -- Display: Fed Funds Date
 cme_globex_streamlined_sbe_v5_9.fed_funds_date.display = function(value)
@@ -958,7 +1012,7 @@ end
 cme_globex_streamlined_sbe_v5_9.fed_funds_date.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.fed_funds_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_streamlined_sbe_v5_9.fed_funds_date.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.fed_funds_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.fed_funds_date, range, value, display)
@@ -1011,6 +1065,9 @@ cme_globex_streamlined_sbe_v5_9.heart_bt_int = {}
 -- Size: Heart Bt Int
 cme_globex_streamlined_sbe_v5_9.heart_bt_int.size = 1
 
+-- Parse: Heart Bt Int
+cme_globex_streamlined_sbe_v5_9.heart_bt_int.parse = TvbRange.int
+
 -- Display: Heart Bt Int
 cme_globex_streamlined_sbe_v5_9.heart_bt_int.display = function(value)
   return "Heart Bt Int: "..value
@@ -1020,7 +1077,7 @@ end
 cme_globex_streamlined_sbe_v5_9.heart_bt_int.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.heart_bt_int.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cme_globex_streamlined_sbe_v5_9.heart_bt_int.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.heart_bt_int.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.heart_bt_int, range, value, display)
@@ -1033,6 +1090,9 @@ cme_globex_streamlined_sbe_v5_9.indices_open_close_settl_flag = {}
 
 -- Size: Indices Open Close Settl Flag
 cme_globex_streamlined_sbe_v5_9.indices_open_close_settl_flag.size = 1
+
+-- Parse: Indices Open Close Settl Flag
+cme_globex_streamlined_sbe_v5_9.indices_open_close_settl_flag.parse = TvbRange.int
 
 -- Display: Indices Open Close Settl Flag
 cme_globex_streamlined_sbe_v5_9.indices_open_close_settl_flag.display = function(value)
@@ -1048,7 +1108,7 @@ end
 cme_globex_streamlined_sbe_v5_9.indices_open_close_settl_flag.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.indices_open_close_settl_flag.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cme_globex_streamlined_sbe_v5_9.indices_open_close_settl_flag.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.indices_open_close_settl_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.indices_open_close_settl_flag, range, value, display)
@@ -1062,6 +1122,9 @@ cme_globex_streamlined_sbe_v5_9.inst_attrib_type = {}
 -- Size: Inst Attrib Type
 cme_globex_streamlined_sbe_v5_9.inst_attrib_type.size = 1
 
+-- Parse: Inst Attrib Type
+cme_globex_streamlined_sbe_v5_9.inst_attrib_type.parse = TvbRange.uint
+
 -- Display: Inst Attrib Type
 cme_globex_streamlined_sbe_v5_9.inst_attrib_type.display = function(value)
   return "Inst Attrib Type: "..value
@@ -1071,7 +1134,7 @@ end
 cme_globex_streamlined_sbe_v5_9.inst_attrib_type.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.inst_attrib_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_streamlined_sbe_v5_9.inst_attrib_type.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.inst_attrib_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.inst_attrib_type, range, value, display)
@@ -1241,6 +1304,9 @@ cme_globex_streamlined_sbe_v5_9.leg_date_offset = {}
 -- Size: Leg Date Offset
 cme_globex_streamlined_sbe_v5_9.leg_date_offset.size = 1
 
+-- Parse: Leg Date Offset
+cme_globex_streamlined_sbe_v5_9.leg_date_offset.parse = TvbRange.int
+
 -- Display: Leg Date Offset
 cme_globex_streamlined_sbe_v5_9.leg_date_offset.display = function(value)
   -- Check if field has value
@@ -1255,7 +1321,7 @@ end
 cme_globex_streamlined_sbe_v5_9.leg_date_offset.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.leg_date_offset.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cme_globex_streamlined_sbe_v5_9.leg_date_offset.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.leg_date_offset.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.leg_date_offset, range, value, display)
@@ -1308,6 +1374,9 @@ cme_globex_streamlined_sbe_v5_9.leg_maturity_date = {}
 -- Size: Leg Maturity Date
 cme_globex_streamlined_sbe_v5_9.leg_maturity_date.size = 2
 
+-- Parse: Leg Maturity Date
+cme_globex_streamlined_sbe_v5_9.leg_maturity_date.parse = TvbRange.le_uint
+
 -- Display: Leg Maturity Date
 cme_globex_streamlined_sbe_v5_9.leg_maturity_date.display = function(value)
   -- Check if field has value
@@ -1322,7 +1391,7 @@ end
 cme_globex_streamlined_sbe_v5_9.leg_maturity_date.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.leg_maturity_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_streamlined_sbe_v5_9.leg_maturity_date.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.leg_maturity_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.leg_maturity_date, range, value, display)
@@ -1375,6 +1444,9 @@ cme_globex_streamlined_sbe_v5_9.leg_put_or_call = {}
 -- Size: Leg Put Or Call
 cme_globex_streamlined_sbe_v5_9.leg_put_or_call.size = 1
 
+-- Parse: Leg Put Or Call
+cme_globex_streamlined_sbe_v5_9.leg_put_or_call.parse = TvbRange.uint
+
 -- Display: Leg Put Or Call
 cme_globex_streamlined_sbe_v5_9.leg_put_or_call.display = function(value)
   -- Check if field has value
@@ -1389,7 +1461,7 @@ end
 cme_globex_streamlined_sbe_v5_9.leg_put_or_call.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.leg_put_or_call.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_streamlined_sbe_v5_9.leg_put_or_call.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.leg_put_or_call.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.leg_put_or_call, range, value, display)
@@ -1402,6 +1474,9 @@ cme_globex_streamlined_sbe_v5_9.leg_ratio_qty = {}
 
 -- Size: Leg Ratio Qty
 cme_globex_streamlined_sbe_v5_9.leg_ratio_qty.size = 2
+
+-- Parse: Leg Ratio Qty
+cme_globex_streamlined_sbe_v5_9.leg_ratio_qty.parse = TvbRange.le_uint
 
 -- Display: Leg Ratio Qty
 cme_globex_streamlined_sbe_v5_9.leg_ratio_qty.display = function(value)
@@ -1417,7 +1492,7 @@ end
 cme_globex_streamlined_sbe_v5_9.leg_ratio_qty.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.leg_ratio_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_streamlined_sbe_v5_9.leg_ratio_qty.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.leg_ratio_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.leg_ratio_qty, range, value, display)
@@ -1509,6 +1584,9 @@ cme_globex_streamlined_sbe_v5_9.leg_security_alt_id_source = {}
 -- Size: Leg Security Alt Id Source
 cme_globex_streamlined_sbe_v5_9.leg_security_alt_id_source.size = 1
 
+-- Parse: Leg Security Alt Id Source
+cme_globex_streamlined_sbe_v5_9.leg_security_alt_id_source.parse = TvbRange.uint
+
 -- Display: Leg Security Alt Id Source
 cme_globex_streamlined_sbe_v5_9.leg_security_alt_id_source.display = function(value)
   -- Check if field has value
@@ -1523,7 +1601,7 @@ end
 cme_globex_streamlined_sbe_v5_9.leg_security_alt_id_source.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.leg_security_alt_id_source.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_streamlined_sbe_v5_9.leg_security_alt_id_source.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.leg_security_alt_id_source.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.leg_security_alt_id_source, range, value, display)
@@ -1615,6 +1693,9 @@ cme_globex_streamlined_sbe_v5_9.leg_security_id = {}
 -- Size: Leg Security Id
 cme_globex_streamlined_sbe_v5_9.leg_security_id.size = 8
 
+-- Parse: Leg Security Id
+cme_globex_streamlined_sbe_v5_9.leg_security_id.parse = TvbRange.le_uint64
+
 -- Display: Leg Security Id
 cme_globex_streamlined_sbe_v5_9.leg_security_id.display = function(value)
   -- Check if field has value
@@ -1629,7 +1710,7 @@ end
 cme_globex_streamlined_sbe_v5_9.leg_security_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.leg_security_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_streamlined_sbe_v5_9.leg_security_id.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.leg_security_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.leg_security_id, range, value, display)
@@ -1721,6 +1802,9 @@ cme_globex_streamlined_sbe_v5_9.leg_side = {}
 -- Size: Leg Side
 cme_globex_streamlined_sbe_v5_9.leg_side.size = 1
 
+-- Parse: Leg Side
+cme_globex_streamlined_sbe_v5_9.leg_side.parse = TvbRange.uint
+
 -- Display: Leg Side
 cme_globex_streamlined_sbe_v5_9.leg_side.display = function(value)
   -- Check if field has value
@@ -1735,7 +1819,7 @@ end
 cme_globex_streamlined_sbe_v5_9.leg_side.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.leg_side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_streamlined_sbe_v5_9.leg_side.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.leg_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.leg_side, range, value, display)
@@ -1748,6 +1832,9 @@ cme_globex_streamlined_sbe_v5_9.leg_strike_price = {}
 
 -- Size: Leg Strike Price
 cme_globex_streamlined_sbe_v5_9.leg_strike_price.size = 8
+
+-- Parse: Leg Strike Price
+cme_globex_streamlined_sbe_v5_9.leg_strike_price.parse = TvbRange.le_int64
 
 -- Display: Leg Strike Price
 cme_globex_streamlined_sbe_v5_9.leg_strike_price.display = function(raw, value)
@@ -1773,7 +1860,7 @@ end
 cme_globex_streamlined_sbe_v5_9.leg_strike_price.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.leg_strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cme_globex_streamlined_sbe_v5_9.leg_strike_price.parse(range)
   local value = cme_globex_streamlined_sbe_v5_9.leg_strike_price.translate(raw)
   local display = cme_globex_streamlined_sbe_v5_9.leg_strike_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -1905,6 +1992,9 @@ cme_globex_streamlined_sbe_v5_9.leg_unit_of_measure_qty = {}
 -- Size: Leg Unit Of Measure Qty
 cme_globex_streamlined_sbe_v5_9.leg_unit_of_measure_qty.size = 8
 
+-- Parse: Leg Unit Of Measure Qty
+cme_globex_streamlined_sbe_v5_9.leg_unit_of_measure_qty.parse = TvbRange.le_int64
+
 -- Display: Leg Unit Of Measure Qty
 cme_globex_streamlined_sbe_v5_9.leg_unit_of_measure_qty.display = function(raw, value)
   -- Check null sentinel value
@@ -1929,7 +2019,7 @@ end
 cme_globex_streamlined_sbe_v5_9.leg_unit_of_measure_qty.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.leg_unit_of_measure_qty.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cme_globex_streamlined_sbe_v5_9.leg_unit_of_measure_qty.parse(range)
   local value = cme_globex_streamlined_sbe_v5_9.leg_unit_of_measure_qty.translate(raw)
   local display = cme_globex_streamlined_sbe_v5_9.leg_unit_of_measure_qty.display(raw, value, buffer, offset, packet, parent)
 
@@ -1943,6 +2033,9 @@ cme_globex_streamlined_sbe_v5_9.mantissa = {}
 
 -- Size: Mantissa
 cme_globex_streamlined_sbe_v5_9.mantissa.size = 8
+
+-- Parse: Mantissa
+cme_globex_streamlined_sbe_v5_9.mantissa.parse = TvbRange.le_int64
 
 -- Display: Mantissa
 cme_globex_streamlined_sbe_v5_9.mantissa.display = function(value)
@@ -1958,7 +2051,7 @@ end
 cme_globex_streamlined_sbe_v5_9.mantissa.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.mantissa.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = cme_globex_streamlined_sbe_v5_9.mantissa.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.mantissa.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.mantissa, range, value, display)
@@ -1971,6 +2064,9 @@ cme_globex_streamlined_sbe_v5_9.mantissa_32 = {}
 
 -- Size: Mantissa 32
 cme_globex_streamlined_sbe_v5_9.mantissa_32.size = 4
+
+-- Parse: Mantissa 32
+cme_globex_streamlined_sbe_v5_9.mantissa_32.parse = TvbRange.le_int
 
 -- Display: Mantissa 32
 cme_globex_streamlined_sbe_v5_9.mantissa_32.display = function(value)
@@ -1986,7 +2082,7 @@ end
 cme_globex_streamlined_sbe_v5_9.mantissa_32.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.mantissa_32.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = cme_globex_streamlined_sbe_v5_9.mantissa_32.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.mantissa_32.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.mantissa_32, range, value, display)
@@ -1999,6 +2095,9 @@ cme_globex_streamlined_sbe_v5_9.market_depth = {}
 
 -- Size: Market Depth
 cme_globex_streamlined_sbe_v5_9.market_depth.size = 1
+
+-- Parse: Market Depth
+cme_globex_streamlined_sbe_v5_9.market_depth.parse = TvbRange.uint
 
 -- Display: Market Depth
 cme_globex_streamlined_sbe_v5_9.market_depth.display = function(value)
@@ -2014,7 +2113,7 @@ end
 cme_globex_streamlined_sbe_v5_9.market_depth.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.market_depth.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_streamlined_sbe_v5_9.market_depth.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.market_depth.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.market_depth, range, value, display)
@@ -2067,6 +2166,9 @@ cme_globex_streamlined_sbe_v5_9.maturity_date = {}
 -- Size: Maturity Date
 cme_globex_streamlined_sbe_v5_9.maturity_date.size = 2
 
+-- Parse: Maturity Date
+cme_globex_streamlined_sbe_v5_9.maturity_date.parse = TvbRange.le_uint
+
 -- Display: Maturity Date
 cme_globex_streamlined_sbe_v5_9.maturity_date.display = function(value)
   -- Check if field has value
@@ -2081,7 +2183,7 @@ end
 cme_globex_streamlined_sbe_v5_9.maturity_date.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.maturity_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_streamlined_sbe_v5_9.maturity_date.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.maturity_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.maturity_date, range, value, display)
@@ -2094,6 +2196,9 @@ cme_globex_streamlined_sbe_v5_9.md_entry_code = {}
 
 -- Size: Md Entry Code
 cme_globex_streamlined_sbe_v5_9.md_entry_code.size = 1
+
+-- Parse: Md Entry Code
+cme_globex_streamlined_sbe_v5_9.md_entry_code.parse = TvbRange.uint
 
 -- Display: Md Entry Code
 cme_globex_streamlined_sbe_v5_9.md_entry_code.display = function(value)
@@ -2123,7 +2228,7 @@ end
 cme_globex_streamlined_sbe_v5_9.md_entry_code.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.md_entry_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_streamlined_sbe_v5_9.md_entry_code.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.md_entry_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.md_entry_code, range, value, display)
@@ -2136,6 +2241,9 @@ cme_globex_streamlined_sbe_v5_9.md_entry_date = {}
 
 -- Size: Md Entry Date
 cme_globex_streamlined_sbe_v5_9.md_entry_date.size = 4
+
+-- Parse: Md Entry Date
+cme_globex_streamlined_sbe_v5_9.md_entry_date.parse = TvbRange.le_int
 
 -- Display: Md Entry Date
 cme_globex_streamlined_sbe_v5_9.md_entry_date.display = function(value)
@@ -2151,7 +2259,7 @@ end
 cme_globex_streamlined_sbe_v5_9.md_entry_date.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.md_entry_date.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = cme_globex_streamlined_sbe_v5_9.md_entry_date.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.md_entry_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.md_entry_date, range, value, display)
@@ -2204,6 +2312,9 @@ cme_globex_streamlined_sbe_v5_9.md_entry_position_no = {}
 -- Size: Md Entry Position No
 cme_globex_streamlined_sbe_v5_9.md_entry_position_no.size = 4
 
+-- Parse: Md Entry Position No
+cme_globex_streamlined_sbe_v5_9.md_entry_position_no.parse = TvbRange.le_int
+
 -- Display: Md Entry Position No
 cme_globex_streamlined_sbe_v5_9.md_entry_position_no.display = function(value)
   -- Check if field has value
@@ -2218,7 +2329,7 @@ end
 cme_globex_streamlined_sbe_v5_9.md_entry_position_no.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.md_entry_position_no.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = cme_globex_streamlined_sbe_v5_9.md_entry_position_no.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.md_entry_position_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.md_entry_position_no, range, value, display)
@@ -2231,6 +2342,9 @@ cme_globex_streamlined_sbe_v5_9.md_entry_px = {}
 
 -- Size: Md Entry Px
 cme_globex_streamlined_sbe_v5_9.md_entry_px.size = 8
+
+-- Parse: Md Entry Px
+cme_globex_streamlined_sbe_v5_9.md_entry_px.parse = TvbRange.le_int64
 
 -- Display: Md Entry Px
 cme_globex_streamlined_sbe_v5_9.md_entry_px.display = function(raw, value)
@@ -2256,7 +2370,7 @@ end
 cme_globex_streamlined_sbe_v5_9.md_entry_px.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.md_entry_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cme_globex_streamlined_sbe_v5_9.md_entry_px.parse(range)
   local value = cme_globex_streamlined_sbe_v5_9.md_entry_px.translate(raw)
   local display = cme_globex_streamlined_sbe_v5_9.md_entry_px.display(raw, value, buffer, offset, packet, parent)
 
@@ -2270,6 +2384,9 @@ cme_globex_streamlined_sbe_v5_9.md_entry_px_optional = {}
 
 -- Size: Md Entry Px Optional
 cme_globex_streamlined_sbe_v5_9.md_entry_px_optional.size = 8
+
+-- Parse: Md Entry Px Optional
+cme_globex_streamlined_sbe_v5_9.md_entry_px_optional.parse = TvbRange.le_int64
 
 -- Display: Md Entry Px Optional
 cme_globex_streamlined_sbe_v5_9.md_entry_px_optional.display = function(raw, value)
@@ -2295,7 +2412,7 @@ end
 cme_globex_streamlined_sbe_v5_9.md_entry_px_optional.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.md_entry_px_optional.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cme_globex_streamlined_sbe_v5_9.md_entry_px_optional.parse(range)
   local value = cme_globex_streamlined_sbe_v5_9.md_entry_px_optional.translate(raw)
   local display = cme_globex_streamlined_sbe_v5_9.md_entry_px_optional.display(raw, value, buffer, offset, packet, parent)
 
@@ -2309,6 +2426,9 @@ cme_globex_streamlined_sbe_v5_9.md_entry_size_optional = {}
 
 -- Size: Md Entry Size Optional
 cme_globex_streamlined_sbe_v5_9.md_entry_size_optional.size = 8
+
+-- Parse: Md Entry Size Optional
+cme_globex_streamlined_sbe_v5_9.md_entry_size_optional.parse = TvbRange.le_uint64
 
 -- Display: Md Entry Size Optional
 cme_globex_streamlined_sbe_v5_9.md_entry_size_optional.display = function(value)
@@ -2324,7 +2444,7 @@ end
 cme_globex_streamlined_sbe_v5_9.md_entry_size_optional.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.md_entry_size_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_streamlined_sbe_v5_9.md_entry_size_optional.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.md_entry_size_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.md_entry_size_optional, range, value, display)
@@ -2337,6 +2457,9 @@ cme_globex_streamlined_sbe_v5_9.md_entry_time = {}
 
 -- Size: Md Entry Time
 cme_globex_streamlined_sbe_v5_9.md_entry_time.size = 4
+
+-- Parse: Md Entry Time
+cme_globex_streamlined_sbe_v5_9.md_entry_time.parse = TvbRange.le_int
 
 -- Display: Md Entry Time
 cme_globex_streamlined_sbe_v5_9.md_entry_time.display = function(value)
@@ -2352,7 +2475,7 @@ end
 cme_globex_streamlined_sbe_v5_9.md_entry_time.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.md_entry_time.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = cme_globex_streamlined_sbe_v5_9.md_entry_time.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.md_entry_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.md_entry_time, range, value, display)
@@ -2547,6 +2670,9 @@ cme_globex_streamlined_sbe_v5_9.md_quote_type = {}
 -- Size: Md Quote Type
 cme_globex_streamlined_sbe_v5_9.md_quote_type.size = 1
 
+-- Parse: Md Quote Type
+cme_globex_streamlined_sbe_v5_9.md_quote_type.parse = TvbRange.uint
+
 -- Display: Md Quote Type
 cme_globex_streamlined_sbe_v5_9.md_quote_type.display = function(value)
   -- Check if field has value
@@ -2561,7 +2687,7 @@ end
 cme_globex_streamlined_sbe_v5_9.md_quote_type.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.md_quote_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_streamlined_sbe_v5_9.md_quote_type.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.md_quote_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.md_quote_type, range, value, display)
@@ -2574,6 +2700,9 @@ cme_globex_streamlined_sbe_v5_9.md_update_action = {}
 
 -- Size: Md Update Action
 cme_globex_streamlined_sbe_v5_9.md_update_action.size = 1
+
+-- Parse: Md Update Action
+cme_globex_streamlined_sbe_v5_9.md_update_action.parse = TvbRange.uint
 
 -- Display: Md Update Action
 cme_globex_streamlined_sbe_v5_9.md_update_action.labels = {
@@ -2593,7 +2722,7 @@ end
 cme_globex_streamlined_sbe_v5_9.md_update_action.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.md_update_action.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_streamlined_sbe_v5_9.md_update_action.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.md_update_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.md_update_action, range, value, display)
@@ -2643,6 +2772,9 @@ cme_globex_streamlined_sbe_v5_9.message_sequence_number = {}
 -- Size: Message Sequence Number
 cme_globex_streamlined_sbe_v5_9.message_sequence_number.size = 4
 
+-- Parse: Message Sequence Number
+cme_globex_streamlined_sbe_v5_9.message_sequence_number.parse = TvbRange.le_uint
+
 -- Display: Message Sequence Number
 cme_globex_streamlined_sbe_v5_9.message_sequence_number.display = function(value)
   return "Message Sequence Number: "..value
@@ -2652,7 +2784,7 @@ end
 cme_globex_streamlined_sbe_v5_9.message_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.message_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_streamlined_sbe_v5_9.message_sequence_number.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.message_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.message_sequence_number, range, value, display)
@@ -2666,6 +2798,9 @@ cme_globex_streamlined_sbe_v5_9.message_size = {}
 -- Size: Message Size
 cme_globex_streamlined_sbe_v5_9.message_size.size = 2
 
+-- Parse: Message Size
+cme_globex_streamlined_sbe_v5_9.message_size.parse = TvbRange.le_uint
+
 -- Display: Message Size
 cme_globex_streamlined_sbe_v5_9.message_size.display = function(value)
   return "Message Size: "..value
@@ -2675,7 +2810,7 @@ end
 cme_globex_streamlined_sbe_v5_9.message_size.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.message_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_streamlined_sbe_v5_9.message_size.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.message_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.message_size, range, value, display)
@@ -2688,6 +2823,9 @@ cme_globex_streamlined_sbe_v5_9.month = {}
 
 -- Size: Month
 cme_globex_streamlined_sbe_v5_9.month.size = 1
+
+-- Parse: Month
+cme_globex_streamlined_sbe_v5_9.month.parse = TvbRange.uint
 
 -- Display: Month
 cme_globex_streamlined_sbe_v5_9.month.display = function(value)
@@ -2703,7 +2841,7 @@ end
 cme_globex_streamlined_sbe_v5_9.month.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.month.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_streamlined_sbe_v5_9.month.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.month.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.month, range, value, display)
@@ -2716,6 +2854,9 @@ cme_globex_streamlined_sbe_v5_9.next_fixed_payment_date = {}
 
 -- Size: Next Fixed Payment Date
 cme_globex_streamlined_sbe_v5_9.next_fixed_payment_date.size = 2
+
+-- Parse: Next Fixed Payment Date
+cme_globex_streamlined_sbe_v5_9.next_fixed_payment_date.parse = TvbRange.le_uint
 
 -- Display: Next Fixed Payment Date
 cme_globex_streamlined_sbe_v5_9.next_fixed_payment_date.display = function(value)
@@ -2731,7 +2872,7 @@ end
 cme_globex_streamlined_sbe_v5_9.next_fixed_payment_date.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.next_fixed_payment_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_streamlined_sbe_v5_9.next_fixed_payment_date.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.next_fixed_payment_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.next_fixed_payment_date, range, value, display)
@@ -2744,6 +2885,9 @@ cme_globex_streamlined_sbe_v5_9.next_floating_payment_date = {}
 
 -- Size: Next Floating Payment Date
 cme_globex_streamlined_sbe_v5_9.next_floating_payment_date.size = 2
+
+-- Parse: Next Floating Payment Date
+cme_globex_streamlined_sbe_v5_9.next_floating_payment_date.parse = TvbRange.le_uint
 
 -- Display: Next Floating Payment Date
 cme_globex_streamlined_sbe_v5_9.next_floating_payment_date.display = function(value)
@@ -2759,7 +2903,7 @@ end
 cme_globex_streamlined_sbe_v5_9.next_floating_payment_date.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.next_floating_payment_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_streamlined_sbe_v5_9.next_floating_payment_date.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.next_floating_payment_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.next_floating_payment_date, range, value, display)
@@ -2772,6 +2916,9 @@ cme_globex_streamlined_sbe_v5_9.nominal = {}
 
 -- Size: Nominal
 cme_globex_streamlined_sbe_v5_9.nominal.size = 8
+
+-- Parse: Nominal
+cme_globex_streamlined_sbe_v5_9.nominal.parse = TvbRange.le_uint64
 
 -- Display: Nominal
 cme_globex_streamlined_sbe_v5_9.nominal.display = function(value)
@@ -2787,7 +2934,7 @@ end
 cme_globex_streamlined_sbe_v5_9.nominal.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.nominal.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_streamlined_sbe_v5_9.nominal.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.nominal.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.nominal, range, value, display)
@@ -2800,6 +2947,9 @@ cme_globex_streamlined_sbe_v5_9.notional_percentage_outstanding = {}
 
 -- Size: Notional Percentage Outstanding
 cme_globex_streamlined_sbe_v5_9.notional_percentage_outstanding.size = 4
+
+-- Parse: Notional Percentage Outstanding
+cme_globex_streamlined_sbe_v5_9.notional_percentage_outstanding.parse = TvbRange.le_int
 
 -- Display: Notional Percentage Outstanding
 cme_globex_streamlined_sbe_v5_9.notional_percentage_outstanding.display = function(raw, value)
@@ -2825,7 +2975,7 @@ end
 cme_globex_streamlined_sbe_v5_9.notional_percentage_outstanding.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.notional_percentage_outstanding.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = cme_globex_streamlined_sbe_v5_9.notional_percentage_outstanding.parse(range)
   local value = cme_globex_streamlined_sbe_v5_9.notional_percentage_outstanding.translate(raw)
   local display = cme_globex_streamlined_sbe_v5_9.notional_percentage_outstanding.display(raw, value, buffer, offset, packet, parent)
 
@@ -2840,6 +2990,9 @@ cme_globex_streamlined_sbe_v5_9.num_in_group = {}
 -- Size: Num In Group
 cme_globex_streamlined_sbe_v5_9.num_in_group.size = 2
 
+-- Parse: Num In Group
+cme_globex_streamlined_sbe_v5_9.num_in_group.parse = TvbRange.le_uint
+
 -- Display: Num In Group
 cme_globex_streamlined_sbe_v5_9.num_in_group.display = function(value)
   return "Num In Group: "..value
@@ -2849,7 +3002,7 @@ end
 cme_globex_streamlined_sbe_v5_9.num_in_group.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.num_in_group.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_streamlined_sbe_v5_9.num_in_group.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.num_in_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.num_in_group, range, value, display)
@@ -2863,6 +3016,9 @@ cme_globex_streamlined_sbe_v5_9.num_in_group_8 = {}
 -- Size: Num In Group 8
 cme_globex_streamlined_sbe_v5_9.num_in_group_8.size = 1
 
+-- Parse: Num In Group 8
+cme_globex_streamlined_sbe_v5_9.num_in_group_8.parse = TvbRange.uint
+
 -- Display: Num In Group 8
 cme_globex_streamlined_sbe_v5_9.num_in_group_8.display = function(value)
   return "Num In Group 8: "..value
@@ -2872,7 +3028,7 @@ end
 cme_globex_streamlined_sbe_v5_9.num_in_group_8.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.num_in_group_8.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_streamlined_sbe_v5_9.num_in_group_8.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.num_in_group_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.num_in_group_8, range, value, display)
@@ -2885,6 +3041,9 @@ cme_globex_streamlined_sbe_v5_9.number_of_orders = {}
 
 -- Size: Number Of Orders
 cme_globex_streamlined_sbe_v5_9.number_of_orders.size = 4
+
+-- Parse: Number Of Orders
+cme_globex_streamlined_sbe_v5_9.number_of_orders.parse = TvbRange.le_int
 
 -- Display: Number Of Orders
 cme_globex_streamlined_sbe_v5_9.number_of_orders.display = function(value)
@@ -2900,7 +3059,7 @@ end
 cme_globex_streamlined_sbe_v5_9.number_of_orders.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.number_of_orders.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = cme_globex_streamlined_sbe_v5_9.number_of_orders.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.number_of_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.number_of_orders, range, value, display)
@@ -2913,6 +3072,9 @@ cme_globex_streamlined_sbe_v5_9.open_close_settl_flag = {}
 
 -- Size: Open Close Settl Flag
 cme_globex_streamlined_sbe_v5_9.open_close_settl_flag.size = 1
+
+-- Parse: Open Close Settl Flag
+cme_globex_streamlined_sbe_v5_9.open_close_settl_flag.parse = TvbRange.uint
 
 -- Display: Open Close Settl Flag
 cme_globex_streamlined_sbe_v5_9.open_close_settl_flag.display = function(value)
@@ -2928,7 +3090,7 @@ end
 cme_globex_streamlined_sbe_v5_9.open_close_settl_flag.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.open_close_settl_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_streamlined_sbe_v5_9.open_close_settl_flag.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.open_close_settl_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.open_close_settl_flag, range, value, display)
@@ -2941,6 +3103,9 @@ cme_globex_streamlined_sbe_v5_9.order_qty = {}
 
 -- Size: Order Qty
 cme_globex_streamlined_sbe_v5_9.order_qty.size = 8
+
+-- Parse: Order Qty
+cme_globex_streamlined_sbe_v5_9.order_qty.parse = TvbRange.le_uint64
 
 -- Display: Order Qty
 cme_globex_streamlined_sbe_v5_9.order_qty.display = function(value)
@@ -2956,7 +3121,7 @@ end
 cme_globex_streamlined_sbe_v5_9.order_qty.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.order_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_streamlined_sbe_v5_9.order_qty.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.order_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.order_qty, range, value, display)
@@ -2970,11 +3135,14 @@ cme_globex_streamlined_sbe_v5_9.orig_time = {}
 -- Size: Orig Time
 cme_globex_streamlined_sbe_v5_9.orig_time.size = 8
 
+-- Parse: Orig Time
+cme_globex_streamlined_sbe_v5_9.orig_time.parse = TvbRange.le_uint64
+
 -- Dissect: Orig Time
 cme_globex_streamlined_sbe_v5_9.orig_time.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.orig_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_streamlined_sbe_v5_9.orig_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cme_globex_streamlined_sbe_v5_9.fields.orig_time
@@ -3000,6 +3168,9 @@ cme_globex_streamlined_sbe_v5_9.packet_sequence_number = {}
 -- Size: Packet Sequence Number
 cme_globex_streamlined_sbe_v5_9.packet_sequence_number.size = 4
 
+-- Parse: Packet Sequence Number
+cme_globex_streamlined_sbe_v5_9.packet_sequence_number.parse = TvbRange.le_uint
+
 -- Display: Packet Sequence Number
 cme_globex_streamlined_sbe_v5_9.packet_sequence_number.display = function(value)
   return "Packet Sequence Number: "..value
@@ -3009,7 +3180,7 @@ end
 cme_globex_streamlined_sbe_v5_9.packet_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.packet_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_streamlined_sbe_v5_9.packet_sequence_number.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.packet_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.packet_sequence_number, range, value, display)
@@ -3101,6 +3272,9 @@ cme_globex_streamlined_sbe_v5_9.previous_fixing_date = {}
 -- Size: Previous Fixing Date
 cme_globex_streamlined_sbe_v5_9.previous_fixing_date.size = 2
 
+-- Parse: Previous Fixing Date
+cme_globex_streamlined_sbe_v5_9.previous_fixing_date.parse = TvbRange.le_uint
+
 -- Display: Previous Fixing Date
 cme_globex_streamlined_sbe_v5_9.previous_fixing_date.display = function(value)
   -- Check if field has value
@@ -3115,7 +3289,7 @@ end
 cme_globex_streamlined_sbe_v5_9.previous_fixing_date.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.previous_fixing_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_streamlined_sbe_v5_9.previous_fixing_date.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.previous_fixing_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.previous_fixing_date, range, value, display)
@@ -3128,6 +3302,9 @@ cme_globex_streamlined_sbe_v5_9.price_type = {}
 
 -- Size: Price Type
 cme_globex_streamlined_sbe_v5_9.price_type.size = 2
+
+-- Parse: Price Type
+cme_globex_streamlined_sbe_v5_9.price_type.parse = TvbRange.le_uint
 
 -- Display: Price Type
 cme_globex_streamlined_sbe_v5_9.price_type.display = function(value)
@@ -3143,7 +3320,7 @@ end
 cme_globex_streamlined_sbe_v5_9.price_type.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.price_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_streamlined_sbe_v5_9.price_type.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.price_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.price_type, range, value, display)
@@ -3157,6 +3334,9 @@ cme_globex_streamlined_sbe_v5_9.product = {}
 -- Size: Product
 cme_globex_streamlined_sbe_v5_9.product.size = 1
 
+-- Parse: Product
+cme_globex_streamlined_sbe_v5_9.product.parse = TvbRange.int
+
 -- Display: Product
 cme_globex_streamlined_sbe_v5_9.product.display = function(value)
   return "Product: "..value
@@ -3166,7 +3346,7 @@ end
 cme_globex_streamlined_sbe_v5_9.product.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.product.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cme_globex_streamlined_sbe_v5_9.product.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.product.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.product, range, value, display)
@@ -3219,6 +3399,9 @@ cme_globex_streamlined_sbe_v5_9.product_optional = {}
 -- Size: Product Optional
 cme_globex_streamlined_sbe_v5_9.product_optional.size = 1
 
+-- Parse: Product Optional
+cme_globex_streamlined_sbe_v5_9.product_optional.parse = TvbRange.uint
+
 -- Display: Product Optional
 cme_globex_streamlined_sbe_v5_9.product_optional.display = function(value)
   -- Check if field has value
@@ -3233,7 +3416,7 @@ end
 cme_globex_streamlined_sbe_v5_9.product_optional.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.product_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_streamlined_sbe_v5_9.product_optional.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.product_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.product_optional, range, value, display)
@@ -3246,6 +3429,9 @@ cme_globex_streamlined_sbe_v5_9.put_or_call = {}
 
 -- Size: Put Or Call
 cme_globex_streamlined_sbe_v5_9.put_or_call.size = 1
+
+-- Parse: Put Or Call
+cme_globex_streamlined_sbe_v5_9.put_or_call.parse = TvbRange.uint
 
 -- Display: Put Or Call
 cme_globex_streamlined_sbe_v5_9.put_or_call.display = function(value)
@@ -3261,7 +3447,7 @@ end
 cme_globex_streamlined_sbe_v5_9.put_or_call.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.put_or_call.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_streamlined_sbe_v5_9.put_or_call.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.put_or_call.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.put_or_call, range, value, display)
@@ -3350,6 +3536,9 @@ cme_globex_streamlined_sbe_v5_9.quote_type = {}
 -- Size: Quote Type
 cme_globex_streamlined_sbe_v5_9.quote_type.size = 1
 
+-- Parse: Quote Type
+cme_globex_streamlined_sbe_v5_9.quote_type.parse = TvbRange.uint
+
 -- Display: Quote Type
 cme_globex_streamlined_sbe_v5_9.quote_type.display = function(value)
   -- Check if field has value
@@ -3364,7 +3553,7 @@ end
 cme_globex_streamlined_sbe_v5_9.quote_type.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.quote_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_streamlined_sbe_v5_9.quote_type.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.quote_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.quote_type, range, value, display)
@@ -3534,6 +3723,9 @@ cme_globex_streamlined_sbe_v5_9.related_instrument_type = {}
 -- Size: Related Instrument Type
 cme_globex_streamlined_sbe_v5_9.related_instrument_type.size = 1
 
+-- Parse: Related Instrument Type
+cme_globex_streamlined_sbe_v5_9.related_instrument_type.parse = TvbRange.uint
+
 -- Display: Related Instrument Type
 cme_globex_streamlined_sbe_v5_9.related_instrument_type.display = function(value)
   -- Check if field has value
@@ -3548,7 +3740,7 @@ end
 cme_globex_streamlined_sbe_v5_9.related_instrument_type.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.related_instrument_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_streamlined_sbe_v5_9.related_instrument_type.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.related_instrument_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.related_instrument_type, range, value, display)
@@ -3679,6 +3871,9 @@ cme_globex_streamlined_sbe_v5_9.rpt_seq = {}
 -- Size: Rpt Seq
 cme_globex_streamlined_sbe_v5_9.rpt_seq.size = 4
 
+-- Parse: Rpt Seq
+cme_globex_streamlined_sbe_v5_9.rpt_seq.parse = TvbRange.le_uint
+
 -- Display: Rpt Seq
 cme_globex_streamlined_sbe_v5_9.rpt_seq.display = function(value)
   return "Rpt Seq: "..value
@@ -3688,7 +3883,7 @@ end
 cme_globex_streamlined_sbe_v5_9.rpt_seq.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.rpt_seq.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_streamlined_sbe_v5_9.rpt_seq.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.rpt_seq.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.rpt_seq, range, value, display)
@@ -3701,6 +3896,9 @@ cme_globex_streamlined_sbe_v5_9.schema_id = {}
 
 -- Size: Schema Id
 cme_globex_streamlined_sbe_v5_9.schema_id.size = 2
+
+-- Parse: Schema Id
+cme_globex_streamlined_sbe_v5_9.schema_id.parse = TvbRange.le_uint
 
 -- Display: Schema Id
 cme_globex_streamlined_sbe_v5_9.schema_id.display = function(value)
@@ -3715,7 +3913,7 @@ end
 cme_globex_streamlined_sbe_v5_9.schema_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.schema_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_streamlined_sbe_v5_9.schema_id.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.schema_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.schema_id, range, value, display)
@@ -4152,6 +4350,9 @@ cme_globex_streamlined_sbe_v5_9.security_id = {}
 -- Size: Security Id
 cme_globex_streamlined_sbe_v5_9.security_id.size = 8
 
+-- Parse: Security Id
+cme_globex_streamlined_sbe_v5_9.security_id.parse = TvbRange.le_uint64
+
 -- Display: Security Id
 cme_globex_streamlined_sbe_v5_9.security_id.display = function(value)
   -- Check if field has value
@@ -4166,7 +4367,7 @@ end
 cme_globex_streamlined_sbe_v5_9.security_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.security_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_streamlined_sbe_v5_9.security_id.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.security_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.security_id, range, value, display)
@@ -4343,11 +4544,14 @@ cme_globex_streamlined_sbe_v5_9.sending_time = {}
 -- Size: Sending Time
 cme_globex_streamlined_sbe_v5_9.sending_time.size = 8
 
+-- Parse: Sending Time
+cme_globex_streamlined_sbe_v5_9.sending_time.parse = TvbRange.le_uint64
+
 -- Dissect: Sending Time
 cme_globex_streamlined_sbe_v5_9.sending_time.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.sending_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_streamlined_sbe_v5_9.sending_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cme_globex_streamlined_sbe_v5_9.fields.sending_time
@@ -4405,6 +4609,9 @@ cme_globex_streamlined_sbe_v5_9.settl_date = {}
 -- Size: Settl Date
 cme_globex_streamlined_sbe_v5_9.settl_date.size = 2
 
+-- Parse: Settl Date
+cme_globex_streamlined_sbe_v5_9.settl_date.parse = TvbRange.le_uint
+
 -- Display: Settl Date
 cme_globex_streamlined_sbe_v5_9.settl_date.display = function(value)
   -- Check if field has value
@@ -4419,7 +4626,7 @@ end
 cme_globex_streamlined_sbe_v5_9.settl_date.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.settl_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_streamlined_sbe_v5_9.settl_date.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.settl_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.settl_date, range, value, display)
@@ -4472,6 +4679,9 @@ cme_globex_streamlined_sbe_v5_9.strike_price = {}
 -- Size: Strike Price
 cme_globex_streamlined_sbe_v5_9.strike_price.size = 8
 
+-- Parse: Strike Price
+cme_globex_streamlined_sbe_v5_9.strike_price.parse = TvbRange.le_int64
+
 -- Display: Strike Price
 cme_globex_streamlined_sbe_v5_9.strike_price.display = function(raw, value)
   -- Check null sentinel value
@@ -4496,7 +4706,7 @@ end
 cme_globex_streamlined_sbe_v5_9.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cme_globex_streamlined_sbe_v5_9.strike_price.parse(range)
   local value = cme_globex_streamlined_sbe_v5_9.strike_price.translate(raw)
   local display = cme_globex_streamlined_sbe_v5_9.strike_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -4550,6 +4760,9 @@ cme_globex_streamlined_sbe_v5_9.tcp_sending_time = {}
 -- Size: Tcp Sending Time
 cme_globex_streamlined_sbe_v5_9.tcp_sending_time.size = 8
 
+-- Parse: Tcp Sending Time
+cme_globex_streamlined_sbe_v5_9.tcp_sending_time.parse = TvbRange.le_uint64
+
 -- Display: Tcp Sending Time
 cme_globex_streamlined_sbe_v5_9.tcp_sending_time.display = function(value)
   return "Tcp Sending Time: "..value
@@ -4559,7 +4772,7 @@ end
 cme_globex_streamlined_sbe_v5_9.tcp_sending_time.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.tcp_sending_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_streamlined_sbe_v5_9.tcp_sending_time.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.tcp_sending_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.tcp_sending_time, range, value, display)
@@ -4572,6 +4785,9 @@ cme_globex_streamlined_sbe_v5_9.template_id = {}
 
 -- Size: Template Id
 cme_globex_streamlined_sbe_v5_9.template_id.size = 2
+
+-- Parse: Template Id
+cme_globex_streamlined_sbe_v5_9.template_id.parse = TvbRange.le_uint
 
 -- Display: Template Id
 cme_globex_streamlined_sbe_v5_9.template_id.labels = {
@@ -4601,7 +4817,7 @@ end
 cme_globex_streamlined_sbe_v5_9.template_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.template_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_streamlined_sbe_v5_9.template_id.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.template_id, range, value, display)
@@ -4693,6 +4909,9 @@ cme_globex_streamlined_sbe_v5_9.trade_date = {}
 -- Size: Trade Date
 cme_globex_streamlined_sbe_v5_9.trade_date.size = 2
 
+-- Parse: Trade Date
+cme_globex_streamlined_sbe_v5_9.trade_date.parse = TvbRange.le_uint
+
 -- Display: Trade Date
 cme_globex_streamlined_sbe_v5_9.trade_date.display = function(value)
   -- Check if field has value
@@ -4707,7 +4926,7 @@ end
 cme_globex_streamlined_sbe_v5_9.trade_date.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.trade_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_streamlined_sbe_v5_9.trade_date.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.trade_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.trade_date, range, value, display)
@@ -4721,6 +4940,9 @@ cme_globex_streamlined_sbe_v5_9.trade_id = {}
 -- Size: Trade Id
 cme_globex_streamlined_sbe_v5_9.trade_id.size = 4
 
+-- Parse: Trade Id
+cme_globex_streamlined_sbe_v5_9.trade_id.parse = TvbRange.le_int
+
 -- Display: Trade Id
 cme_globex_streamlined_sbe_v5_9.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -4730,7 +4952,7 @@ end
 cme_globex_streamlined_sbe_v5_9.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = cme_globex_streamlined_sbe_v5_9.trade_id.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.trade_id, range, value, display)
@@ -4743,6 +4965,9 @@ cme_globex_streamlined_sbe_v5_9.trading_reference_date = {}
 
 -- Size: Trading Reference Date
 cme_globex_streamlined_sbe_v5_9.trading_reference_date.size = 2
+
+-- Parse: Trading Reference Date
+cme_globex_streamlined_sbe_v5_9.trading_reference_date.parse = TvbRange.le_uint
 
 -- Display: Trading Reference Date
 cme_globex_streamlined_sbe_v5_9.trading_reference_date.display = function(value)
@@ -4758,7 +4983,7 @@ end
 cme_globex_streamlined_sbe_v5_9.trading_reference_date.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.trading_reference_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_streamlined_sbe_v5_9.trading_reference_date.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.trading_reference_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.trading_reference_date, range, value, display)
@@ -4772,11 +4997,14 @@ cme_globex_streamlined_sbe_v5_9.transact_time = {}
 -- Size: Transact Time
 cme_globex_streamlined_sbe_v5_9.transact_time.size = 8
 
+-- Parse: Transact Time
+cme_globex_streamlined_sbe_v5_9.transact_time.parse = TvbRange.le_uint64
+
 -- Dissect: Transact Time
 cme_globex_streamlined_sbe_v5_9.transact_time.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.transact_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_streamlined_sbe_v5_9.transact_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cme_globex_streamlined_sbe_v5_9.fields.transact_time
@@ -4795,11 +5023,14 @@ cme_globex_streamlined_sbe_v5_9.transact_time_optional = {}
 -- Size: Transact Time Optional
 cme_globex_streamlined_sbe_v5_9.transact_time_optional.size = 8
 
+-- Parse: Transact Time Optional
+cme_globex_streamlined_sbe_v5_9.transact_time_optional.parse = TvbRange.le_uint64
+
 -- Dissect: Transact Time Optional
 cme_globex_streamlined_sbe_v5_9.transact_time_optional.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.transact_time_optional.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_globex_streamlined_sbe_v5_9.transact_time_optional.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cme_globex_streamlined_sbe_v5_9.fields.transact_time_optional
@@ -4825,6 +5056,9 @@ cme_globex_streamlined_sbe_v5_9.trd_type = {}
 -- Size: Trd Type
 cme_globex_streamlined_sbe_v5_9.trd_type.size = 1
 
+-- Parse: Trd Type
+cme_globex_streamlined_sbe_v5_9.trd_type.parse = TvbRange.uint
+
 -- Display: Trd Type
 cme_globex_streamlined_sbe_v5_9.trd_type.display = function(value)
   -- Check if field has value
@@ -4839,7 +5073,7 @@ end
 cme_globex_streamlined_sbe_v5_9.trd_type.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.trd_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_streamlined_sbe_v5_9.trd_type.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.trd_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.trd_type, range, value, display)
@@ -5087,6 +5321,9 @@ cme_globex_streamlined_sbe_v5_9.unit_of_measure_qty_optional = {}
 -- Size: Unit Of Measure Qty Optional
 cme_globex_streamlined_sbe_v5_9.unit_of_measure_qty_optional.size = 8
 
+-- Parse: Unit Of Measure Qty Optional
+cme_globex_streamlined_sbe_v5_9.unit_of_measure_qty_optional.parse = TvbRange.le_int64
+
 -- Display: Unit Of Measure Qty Optional
 cme_globex_streamlined_sbe_v5_9.unit_of_measure_qty_optional.display = function(raw, value)
   -- Check null sentinel value
@@ -5111,7 +5348,7 @@ end
 cme_globex_streamlined_sbe_v5_9.unit_of_measure_qty_optional.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.unit_of_measure_qty_optional.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cme_globex_streamlined_sbe_v5_9.unit_of_measure_qty_optional.parse(range)
   local value = cme_globex_streamlined_sbe_v5_9.unit_of_measure_qty_optional.translate(raw)
   local display = cme_globex_streamlined_sbe_v5_9.unit_of_measure_qty_optional.display(raw, value, buffer, offset, packet, parent)
 
@@ -5167,6 +5404,9 @@ cme_globex_streamlined_sbe_v5_9.version = {}
 -- Size: Version
 cme_globex_streamlined_sbe_v5_9.version.size = 2
 
+-- Parse: Version
+cme_globex_streamlined_sbe_v5_9.version.parse = TvbRange.le_uint
+
 -- Display: Version
 cme_globex_streamlined_sbe_v5_9.version.display = function(value)
   if value == 9 then
@@ -5180,7 +5420,7 @@ end
 cme_globex_streamlined_sbe_v5_9.version.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.version.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_streamlined_sbe_v5_9.version.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.version, range, value, display)
@@ -5193,6 +5433,9 @@ cme_globex_streamlined_sbe_v5_9.vol_type = {}
 
 -- Size: Vol Type
 cme_globex_streamlined_sbe_v5_9.vol_type.size = 2
+
+-- Parse: Vol Type
+cme_globex_streamlined_sbe_v5_9.vol_type.parse = TvbRange.le_uint
 
 -- Display: Vol Type
 cme_globex_streamlined_sbe_v5_9.vol_type.display = function(value)
@@ -5208,7 +5451,7 @@ end
 cme_globex_streamlined_sbe_v5_9.vol_type.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.vol_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_streamlined_sbe_v5_9.vol_type.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.vol_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.vol_type, range, value, display)
@@ -5221,6 +5464,9 @@ cme_globex_streamlined_sbe_v5_9.week = {}
 
 -- Size: Week
 cme_globex_streamlined_sbe_v5_9.week.size = 1
+
+-- Parse: Week
+cme_globex_streamlined_sbe_v5_9.week.parse = TvbRange.uint
 
 -- Display: Week
 cme_globex_streamlined_sbe_v5_9.week.display = function(value)
@@ -5236,7 +5482,7 @@ end
 cme_globex_streamlined_sbe_v5_9.week.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.week.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_globex_streamlined_sbe_v5_9.week.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.week.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.week, range, value, display)
@@ -5249,6 +5495,9 @@ cme_globex_streamlined_sbe_v5_9.year = {}
 
 -- Size: Year
 cme_globex_streamlined_sbe_v5_9.year.size = 2
+
+-- Parse: Year
+cme_globex_streamlined_sbe_v5_9.year.parse = TvbRange.le_uint
 
 -- Display: Year
 cme_globex_streamlined_sbe_v5_9.year.display = function(value)
@@ -5264,7 +5513,7 @@ end
 cme_globex_streamlined_sbe_v5_9.year.dissect = function(buffer, offset, packet, parent)
   local length = cme_globex_streamlined_sbe_v5_9.year.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_globex_streamlined_sbe_v5_9.year.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.year.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.year, range, value, display)
@@ -6146,6 +6395,9 @@ cme_globex_streamlined_sbe_v5_9.match_event_indicator = {}
 -- Size: Match Event Indicator
 cme_globex_streamlined_sbe_v5_9.match_event_indicator.size = 1
 
+-- Parse: Match Event Indicator
+cme_globex_streamlined_sbe_v5_9.match_event_indicator.parse = TvbRange.le_uint
+
 -- Display: Match Event Indicator
 cme_globex_streamlined_sbe_v5_9.match_event_indicator.display = function(range, value, packet, parent)
   local flags = {}
@@ -6214,7 +6466,7 @@ end
 cme_globex_streamlined_sbe_v5_9.match_event_indicator.dissect = function(buffer, offset, packet, parent)
   local size = cme_globex_streamlined_sbe_v5_9.match_event_indicator.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cme_globex_streamlined_sbe_v5_9.match_event_indicator.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.match_event_indicator.display(range, value, packet, parent)
   local element = parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.match_event_indicator, range, display)
 
@@ -12735,6 +12987,9 @@ cme_globex_streamlined_sbe_v5_9.settl_price_type = {}
 -- Size: Settl Price Type
 cme_globex_streamlined_sbe_v5_9.settl_price_type.size = 1
 
+-- Parse: Settl Price Type
+cme_globex_streamlined_sbe_v5_9.settl_price_type.parse = TvbRange.le_uint
+
 -- Display: Settl Price Type
 cme_globex_streamlined_sbe_v5_9.settl_price_type.display = function(range, value, packet, parent)
   local flags = {}
@@ -12782,7 +13037,7 @@ end
 cme_globex_streamlined_sbe_v5_9.settl_price_type.dissect = function(buffer, offset, packet, parent)
   local size = cme_globex_streamlined_sbe_v5_9.settl_price_type.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cme_globex_streamlined_sbe_v5_9.settl_price_type.parse(range)
   local display = cme_globex_streamlined_sbe_v5_9.settl_price_type.display(range, value, packet, parent)
   local element = parent:add(omi_cme_globex_streamlined_sbe_v5_9.fields.settl_price_type, range, display)
 

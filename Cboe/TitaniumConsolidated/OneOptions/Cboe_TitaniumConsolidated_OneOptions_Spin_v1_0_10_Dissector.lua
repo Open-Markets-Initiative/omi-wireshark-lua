@@ -65,7 +65,7 @@ omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.message_index = Pro
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.experts.length_too_small = ProtoExpert.new("omi.cboe.titaniumconsolidated.oneoptions.spin.v1.0.10.lengthtoosmall", "Length too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.experts.length_too_small = ProtoExpert.new("cboe.titaniumconsolidated.oneoptions.spin.v1.0.10.lengthtoosmall", "Length too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -176,6 +176,9 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_count = {}
 -- Size: Instrument Count
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_count.size = 4
 
+-- Parse: Instrument Count
+cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_count.parse = TvbRange.le_uint
+
 -- Display: Instrument Count
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_count.display = function(value)
   return "Instrument Count: "..value
@@ -185,7 +188,7 @@ end
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_count.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.instrument_count, range, value, display)
@@ -198,6 +201,9 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_definition_response
 
 -- Size: Instrument Definition Response Status
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_definition_response_status.size = 1
+
+-- Parse: Instrument Definition Response Status
+cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_definition_response_status.parse = TvbRange.string
 
 -- Display: Instrument Definition Response Status
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_definition_response_status.labels = {
@@ -214,7 +220,7 @@ end
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_definition_response_status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_definition_response_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_definition_response_status.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.instrument_definition_response_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.instrument_definition_response_status, range, value, display)
@@ -228,6 +234,9 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.length = {}
 -- Size: Length
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.length.size = 2
 
+-- Parse: Length
+cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.length.parse = TvbRange.le_uint
+
 -- Display: Length
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.length.display = function(value)
   return "Length: "..value
@@ -237,7 +246,7 @@ end
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.length.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.length, range, value, display)
@@ -250,6 +259,9 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.login_response_status = {}
 
 -- Size: Login Response Status
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.login_response_status.size = 1
+
+-- Parse: Login Response Status
+cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.login_response_status.parse = TvbRange.string
 
 -- Display: Login Response Status
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.login_response_status.labels = {
@@ -267,7 +279,7 @@ end
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.login_response_status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.login_response_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.login_response_status.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.login_response_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.login_response_status, range, value, display)
@@ -281,6 +293,9 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_count = {}
 -- Size: Message Count
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_count.size = 1
 
+-- Parse: Message Count
+cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_count.display = function(value)
   return "Message Count: "..value
@@ -290,7 +305,7 @@ end
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_count.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.message_count, range, value, display)
@@ -304,6 +319,9 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_length = {}
 -- Size: Message Length
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_length.size = 1
 
+-- Parse: Message Length
+cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_length.display = function(value)
   return "Message Length: "..value
@@ -313,7 +331,7 @@ end
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_length.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.message_length, range, value, display)
@@ -326,6 +344,9 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_type = {}
 
 -- Size: Message Type
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_type.size = 1
+
+-- Parse: Message Type
+cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_type.display = function(value)
@@ -376,7 +397,7 @@ end
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_type.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.message_type, range, value, display)
@@ -390,6 +411,9 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.order_count = {}
 -- Size: Order Count
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.order_count.size = 4
 
+-- Parse: Order Count
+cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.order_count.parse = TvbRange.le_uint
+
 -- Display: Order Count
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.order_count.display = function(value)
   return "Order Count: "..value
@@ -399,7 +423,7 @@ end
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.order_count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.order_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.order_count.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.order_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.order_count, range, value, display)
@@ -459,6 +483,9 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.sequence = {}
 -- Size: Sequence
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.sequence.size = 4
 
+-- Parse: Sequence
+cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.sequence.parse = TvbRange.le_uint
+
 -- Display: Sequence
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.sequence.display = function(value)
   return "Sequence: "..value
@@ -468,7 +495,7 @@ end
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.sequence.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.sequence.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.sequence, range, value, display)
@@ -505,6 +532,9 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_response_status = {}
 -- Size: Spin Response Status
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_response_status.size = 1
 
+-- Parse: Spin Response Status
+cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_response_status.parse = TvbRange.string
+
 -- Display: Spin Response Status
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_response_status.labels = {
   ["A"] = "Spin Response Status: Accepted (A)",
@@ -520,7 +550,7 @@ end
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_response_status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_response_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_response_status.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.spin_response_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.spin_response_status, range, value, display)
@@ -533,6 +563,9 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.symbol_condition = {}
 
 -- Size: Symbol Condition
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.symbol_condition.size = 1
+
+-- Parse: Symbol Condition
+cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.symbol_condition.parse = TvbRange.string
 
 -- Display: Symbol Condition
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.symbol_condition.labels = {
@@ -548,7 +581,7 @@ end
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.symbol_condition.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.symbol_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.symbol_condition.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.symbol_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.symbol_condition, range, value, display)
@@ -562,6 +595,9 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_message_count = {
 -- Size: Trade Replay Message Count
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_message_count.size = 8
 
+-- Parse: Trade Replay Message Count
+cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_message_count.parse = TvbRange.le_uint64
+
 -- Display: Trade Replay Message Count
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_message_count.display = function(value)
   return "Trade Replay Message Count: "..value
@@ -571,7 +607,7 @@ end
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_message_count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_message_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_message_count.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.trade_replay_message_count, range, value, display)
@@ -584,6 +620,9 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_response_status =
 
 -- Size: Trade Replay Response Status
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_response_status.size = 1
+
+-- Parse: Trade Replay Response Status
+cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_response_status.parse = TvbRange.string
 
 -- Display: Trade Replay Response Status
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_response_status.labels = {
@@ -601,7 +640,7 @@ end
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_response_status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_response_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_response_status.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.trade_replay_response_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.trade_replay_response_status, range, value, display)
@@ -638,6 +677,9 @@ cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.unit = {}
 -- Size: Unit
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.unit.size = 1
 
+-- Parse: Unit
+cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.unit.parse = TvbRange.uint
+
 -- Display: Unit
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.unit.display = function(value)
   return "Unit: "..value
@@ -647,7 +689,7 @@ end
 cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.unit.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.unit.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.unit.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.unit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_spin_v1_0_10.fields.unit, range, value, display)

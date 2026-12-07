@@ -136,7 +136,7 @@ omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.switch_index = Prot
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.experts.checksum_incorrect = ProtoExpert.new("omi.bjse.bjsesecurities.tcpmarketdata.bjsebinary.v1.1.checksumincorrect", "Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
+omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.experts.checksum_incorrect = ProtoExpert.new("bjse.bjsesecurities.tcpmarketdata.bjsebinary.v1.1.checksumincorrect", "Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Bjse BjseSecurities TcpMarketData BjseBinary 1.1 Formatting
@@ -260,6 +260,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_beg_seq_num = {}
 -- Size: Appl Beg Seq Num
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_beg_seq_num.size = 8
 
+-- Parse: Appl Beg Seq Num
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_beg_seq_num.parse = TvbRange.int64
+
 -- Display: Appl Beg Seq Num
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_beg_seq_num.display = function(value)
   return "Appl Beg Seq Num: "..value
@@ -269,7 +272,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_beg_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_beg_seq_num.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_beg_seq_num.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_beg_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.appl_beg_seq_num, range, value, display)
@@ -283,6 +286,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_end_seq_num = {}
 -- Size: Appl End Seq Num
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_end_seq_num.size = 8
 
+-- Parse: Appl End Seq Num
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_end_seq_num.parse = TvbRange.int64
+
 -- Display: Appl End Seq Num
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_end_seq_num.display = function(value)
   return "Appl End Seq Num: "..value
@@ -292,7 +298,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_end_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_end_seq_num.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_end_seq_num.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_end_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.appl_end_seq_num, range, value, display)
@@ -306,6 +312,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_last_seq_num = {}
 -- Size: Appl Last Seq Num
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_last_seq_num.size = 8
 
+-- Parse: Appl Last Seq Num
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_last_seq_num.parse = TvbRange.int64
+
 -- Display: Appl Last Seq Num
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_last_seq_num.display = function(value)
   return "Appl Last Seq Num: "..value
@@ -315,7 +324,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_last_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_last_seq_num.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_last_seq_num.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_last_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.appl_last_seq_num, range, value, display)
@@ -329,6 +338,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_seq_num = {}
 -- Size: Appl Seq Num
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_seq_num.size = 8
 
+-- Parse: Appl Seq Num
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_seq_num.parse = TvbRange.int64
+
 -- Display: Appl Seq Num
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_seq_num.display = function(value)
   return "Appl Seq Num: "..value
@@ -338,7 +350,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_seq_num.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_seq_num.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.appl_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.appl_seq_num, range, value, display)
@@ -352,6 +364,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ask_appl_seq_num = {}
 -- Size: Ask Appl Seq Num
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ask_appl_seq_num.size = 8
 
+-- Parse: Ask Appl Seq Num
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ask_appl_seq_num.parse = TvbRange.int64
+
 -- Display: Ask Appl Seq Num
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ask_appl_seq_num.display = function(value)
   return "Ask Appl Seq Num: "..value
@@ -361,7 +376,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ask_appl_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ask_appl_seq_num.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ask_appl_seq_num.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ask_appl_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.ask_appl_seq_num, range, value, display)
@@ -374,6 +389,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.auction_value_trade = {}
 
 -- Size: Auction Value Trade
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.auction_value_trade.size = 8
+
+-- Parse: Auction Value Trade
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.auction_value_trade.parse = TvbRange.int64
 
 -- Display: Auction Value Trade
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.auction_value_trade.display = function(value)
@@ -389,7 +407,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.auction_value_trade.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.auction_value_trade.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.auction_value_trade.parse(range)
   local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.auction_value_trade.translate(raw)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.auction_value_trade.display(value, buffer, offset, packet, parent)
 
@@ -403,6 +421,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.auction_volume_trade = {}
 
 -- Size: Auction Volume Trade
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.auction_volume_trade.size = 8
+
+-- Parse: Auction Volume Trade
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.auction_volume_trade.parse = TvbRange.int64
 
 -- Display: Auction Volume Trade
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.auction_volume_trade.display = function(value)
@@ -418,7 +439,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.auction_volume_trade.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.auction_volume_trade.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.auction_volume_trade.parse(range)
   local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.auction_volume_trade.translate(raw)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.auction_volume_trade.display(value, buffer, offset, packet, parent)
 
@@ -433,6 +454,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.bid_appl_seq_num = {}
 -- Size: Bid Appl Seq Num
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.bid_appl_seq_num.size = 8
 
+-- Parse: Bid Appl Seq Num
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.bid_appl_seq_num.parse = TvbRange.int64
+
 -- Display: Bid Appl Seq Num
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.bid_appl_seq_num.display = function(value)
   return "Bid Appl Seq Num: "..value
@@ -442,7 +466,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.bid_appl_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.bid_appl_seq_num.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.bid_appl_seq_num.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.bid_appl_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.bid_appl_seq_num, range, value, display)
@@ -456,6 +480,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.body_length = {}
 -- Size: Body Length
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.body_length.size = 4
 
+-- Parse: Body Length
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.body_length.parse = TvbRange.uint
+
 -- Display: Body Length
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.body_length.display = function(value)
   return "Body Length: "..value
@@ -465,7 +492,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.body_length.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.body_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.body_length.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.body_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.body_length, range, value, display)
@@ -479,6 +506,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.business_reject_reason = {}
 -- Size: Business Reject Reason
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.business_reject_reason.size = 2
 
+-- Parse: Business Reject Reason
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.business_reject_reason.parse = TvbRange.uint
+
 -- Display: Business Reject Reason
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.business_reject_reason.display = function(value)
   return "Business Reject Reason: "..value
@@ -488,7 +518,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.business_reject_reason.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.business_reject_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.business_reject_reason.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.business_reject_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.business_reject_reason, range, value, display)
@@ -548,6 +578,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.channel_no = {}
 -- Size: Channel No
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.channel_no.size = 2
 
+-- Parse: Channel No
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.channel_no.parse = TvbRange.uint
+
 -- Display: Channel No
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.channel_no.display = function(value)
   return "Channel No: "..value
@@ -557,7 +590,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.channel_no.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.channel_no.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.channel_no.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.channel_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.channel_no, range, value, display)
@@ -571,6 +604,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.checksum = {}
 -- Size: Checksum
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.checksum.size = 4
 
+-- Parse: Checksum
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.checksum.parse = TvbRange.uint
+
 -- Display: Checksum
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.checksum.display = function(value)
   return "Checksum: "..value
@@ -580,7 +616,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.checksum.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.checksum.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.checksum.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.checksum.display(value, buffer, offset, packet, parent)
 
   local item = parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.checksum, range, value, display)
@@ -611,6 +647,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.confirm_id = {}
 -- Size: Confirm Id
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.confirm_id.size = 4
 
+-- Parse: Confirm Id
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.confirm_id.parse = TvbRange.uint
+
 -- Display: Confirm Id
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.confirm_id.display = function(value)
   return "Confirm Id: "..value
@@ -620,7 +659,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.confirm_id.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.confirm_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.confirm_id.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.confirm_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.confirm_id, range, value, display)
@@ -657,6 +696,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.end_of_channel = {}
 -- Size: End Of Channel
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.end_of_channel.size = 2
 
+-- Parse: End Of Channel
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.end_of_channel.parse = TvbRange.uint
+
 -- Display: End Of Channel
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.end_of_channel.labels = {
   [0] = "End Of Channel: No (0)",
@@ -671,7 +713,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.end_of_channel.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.end_of_channel.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.end_of_channel.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.end_of_channel.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.end_of_channel, range, value, display)
@@ -684,6 +726,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.exec_type = {}
 
 -- Size: Exec Type
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.exec_type.size = 1
+
+-- Parse: Exec Type
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.exec_type.parse = TvbRange.string
 
 -- Display: Exec Type
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.exec_type.labels = {
@@ -699,7 +744,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.exec_type.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.exec_type.size
   local range = buffer(offset, length)
-  local value = range:string(bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.text_encoding)
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.exec_type.parse(range, bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.text_encoding)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.exec_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.exec_type, range, value, display)
@@ -713,6 +758,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.expiration_days = {}
 -- Size: Expiration Days
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.expiration_days.size = 2
 
+-- Parse: Expiration Days
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.expiration_days.parse = TvbRange.uint
+
 -- Display: Expiration Days
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.expiration_days.display = function(value)
   return "Expiration Days: "..value
@@ -722,7 +770,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.expiration_days.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.expiration_days.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.expiration_days.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.expiration_days.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.expiration_days, range, value, display)
@@ -735,6 +783,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.expiration_type = {}
 
 -- Size: Expiration Type
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.expiration_type.size = 1
+
+-- Parse: Expiration Type
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.expiration_type.parse = TvbRange.uint
 
 -- Display: Expiration Type
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.expiration_type.labels = {
@@ -749,7 +800,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.expiration_type.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.expiration_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.expiration_type.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.expiration_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.expiration_type, range, value, display)
@@ -786,6 +837,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.heart_bt_int = {}
 -- Size: Heart Bt Int
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.heart_bt_int.size = 4
 
+-- Parse: Heart Bt Int
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.heart_bt_int.parse = TvbRange.int
+
 -- Display: Heart Bt Int
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.heart_bt_int.display = function(value)
   return "Heart Bt Int: "..value
@@ -795,7 +849,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.heart_bt_int.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.heart_bt_int.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.heart_bt_int.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.heart_bt_int.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.heart_bt_int, range, value, display)
@@ -808,6 +862,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_entry_px = {}
 
 -- Size: Md Entry Px
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_entry_px.size = 8
+
+-- Parse: Md Entry Px
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_entry_px.parse = TvbRange.int64
 
 -- Display: Md Entry Px
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_entry_px.display = function(value)
@@ -823,7 +880,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_entry_px.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_entry_px.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_entry_px.parse(range)
   local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_entry_px.translate(raw)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_entry_px.display(value, buffer, offset, packet, parent)
 
@@ -837,6 +894,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_entry_size = {}
 
 -- Size: Md Entry Size
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_entry_size.size = 8
+
+-- Parse: Md Entry Size
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_entry_size.parse = TvbRange.int64
 
 -- Display: Md Entry Size
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_entry_size.display = function(value)
@@ -852,7 +912,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_entry_size.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_entry_size.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_entry_size.parse(range)
   local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_entry_size.translate(raw)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_entry_size.display(value, buffer, offset, packet, parent)
 
@@ -915,6 +975,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_price_level = {}
 -- Size: Md Price Level
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_price_level.size = 2
 
+-- Parse: Md Price Level
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_price_level.parse = TvbRange.uint
+
 -- Display: Md Price Level
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_price_level.display = function(value)
   return "Md Price Level: "..value
@@ -924,7 +987,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_price_level.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_price_level.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_price_level.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.md_price_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.md_price_level, range, value, display)
@@ -973,6 +1036,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.msg_type = {}
 -- Size: Msg Type
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.msg_type.size = 4
 
+-- Parse: Msg Type
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.msg_type.parse = TvbRange.uint
+
 -- Display: Msg Type
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.msg_type.labels = {
   [1] = "Msg Type: Logon Message (1)",
@@ -1003,7 +1069,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.msg_type.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.msg_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.msg_type.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.msg_type, range, value, display)
@@ -1040,6 +1106,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.news_type = {}
 -- Size: News Type
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.news_type.size = 1
 
+-- Parse: News Type
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.news_type.parse = TvbRange.uint
+
 -- Display: News Type
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.news_type.labels = {
   [1] = "News Type: Information Announcement (1)",
@@ -1059,7 +1128,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.news_type.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.news_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.news_type.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.news_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.news_type, range, value, display)
@@ -1073,6 +1142,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_md_entries = {}
 -- Size: No Md Entries
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_md_entries.size = 4
 
+-- Parse: No Md Entries
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_md_entries.parse = TvbRange.uint
+
 -- Display: No Md Entries
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_md_entries.display = function(value)
   return "No Md Entries: "..value
@@ -1082,7 +1154,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_md_entries.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_md_entries.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_md_entries.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_md_entries.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.no_md_entries, range, value, display)
@@ -1096,6 +1168,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_md_stream_id = {}
 -- Size: No Md Stream Id
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_md_stream_id.size = 4
 
+-- Parse: No Md Stream Id
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_md_stream_id.parse = TvbRange.uint
+
 -- Display: No Md Stream Id
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_md_stream_id.display = function(value)
   return "No Md Stream Id: "..value
@@ -1105,7 +1180,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_md_stream_id.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_md_stream_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_md_stream_id.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_md_stream_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.no_md_stream_id, range, value, display)
@@ -1119,6 +1194,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_orders = {}
 -- Size: No Orders
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_orders.size = 4
 
+-- Parse: No Orders
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_orders.parse = TvbRange.uint
+
 -- Display: No Orders
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_orders.display = function(value)
   return "No Orders: "..value
@@ -1128,7 +1206,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_orders.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_orders.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_orders.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.no_orders, range, value, display)
@@ -1142,6 +1220,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_sub_trading_phase_codes = {
 -- Size: No Sub Trading Phase Codes
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_sub_trading_phase_codes.size = 4
 
+-- Parse: No Sub Trading Phase Codes
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_sub_trading_phase_codes.parse = TvbRange.uint
+
 -- Display: No Sub Trading Phase Codes
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_sub_trading_phase_codes.display = function(value)
   return "No Sub Trading Phase Codes: "..value
@@ -1151,7 +1232,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_sub_trading_phase_codes.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_sub_trading_phase_codes.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_sub_trading_phase_codes.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_sub_trading_phase_codes.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.no_sub_trading_phase_codes, range, value, display)
@@ -1165,6 +1246,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_switch = {}
 -- Size: No Switch
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_switch.size = 4
 
+-- Parse: No Switch
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_switch.parse = TvbRange.uint
+
 -- Display: No Switch
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_switch.display = function(value)
   return "No Switch: "..value
@@ -1174,7 +1258,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_switch.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_switch.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_switch.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.no_switch.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.no_switch, range, value, display)
@@ -1188,6 +1272,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.num_trades = {}
 -- Size: Num Trades
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.num_trades.size = 8
 
+-- Parse: Num Trades
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.num_trades.parse = TvbRange.int64
+
 -- Display: Num Trades
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.num_trades.display = function(value)
   return "Num Trades: "..value
@@ -1197,7 +1284,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.num_trades.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.num_trades.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.num_trades.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.num_trades.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.num_trades, range, value, display)
@@ -1211,6 +1298,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.number_of_orders = {}
 -- Size: Number Of Orders
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.number_of_orders.size = 8
 
+-- Parse: Number Of Orders
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.number_of_orders.parse = TvbRange.int64
+
 -- Display: Number Of Orders
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.number_of_orders.display = function(value)
   return "Number Of Orders: "..value
@@ -1220,7 +1310,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.number_of_orders.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.number_of_orders.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.number_of_orders.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.number_of_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.number_of_orders, range, value, display)
@@ -1233,6 +1323,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ord_type = {}
 
 -- Size: Ord Type
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ord_type.size = 1
+
+-- Parse: Ord Type
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ord_type.parse = TvbRange.string
 
 -- Display: Ord Type
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ord_type.labels = {
@@ -1249,7 +1342,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ord_type.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ord_type.size
   local range = buffer(offset, length)
-  local value = range:string(bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.text_encoding)
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ord_type.parse(range, bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.text_encoding)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ord_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.ord_type, range, value, display)
@@ -1262,6 +1355,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.order_qty = {}
 
 -- Size: Order Qty
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.order_qty.size = 8
+
+-- Parse: Order Qty
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.order_qty.parse = TvbRange.int64
 
 -- Display: Order Qty
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.order_qty.display = function(value)
@@ -1277,7 +1373,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.order_qty.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.order_qty.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.order_qty.parse(range)
   local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.order_qty.translate(raw)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.order_qty.display(value, buffer, offset, packet, parent)
 
@@ -1292,11 +1388,14 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.orig_time = {}
 -- Size: Orig Time
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.orig_time.size = 8
 
+-- Parse: Orig Time
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.orig_time.parse = TvbRange.int64
+
 -- Dissect: Orig Time
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.orig_time.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.orig_time.size
   local range = buffer(offset, length)
-  local packed = range:int64()
+  local packed = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.orig_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.orig_time_utc
@@ -1361,6 +1460,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.pre_close_px = {}
 -- Size: Pre Close Px
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.pre_close_px.size = 8
 
+-- Parse: Pre Close Px
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.pre_close_px.parse = TvbRange.int64
+
 -- Display: Pre Close Px
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.pre_close_px.display = function(value)
   return "Pre Close Px: "..value
@@ -1375,7 +1477,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.pre_close_px.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.pre_close_px.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.pre_close_px.parse(range)
   local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.pre_close_px.translate(raw)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.pre_close_px.display(value, buffer, offset, packet, parent)
 
@@ -1389,6 +1491,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.price = {}
 
 -- Size: Price
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.price.size = 8
+
+-- Parse: Price
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.price.parse = TvbRange.int64
 
 -- Display: Price
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.price.display = function(value)
@@ -1404,7 +1509,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.price.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.price.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.price.parse(range)
   local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.price.translate(raw)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.price.display(value, buffer, offset, packet, parent)
 
@@ -1461,6 +1566,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.raw_data_length = {}
 -- Size: Raw Data Length
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.raw_data_length.size = 4
 
+-- Parse: Raw Data Length
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.raw_data_length.parse = TvbRange.uint
+
 -- Display: Raw Data Length
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.raw_data_length.display = function(value)
   return "Raw Data Length: "..value
@@ -1470,7 +1578,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.raw_data_length.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.raw_data_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.raw_data_length.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.raw_data_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.raw_data_length, range, value, display)
@@ -1484,6 +1592,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ref_msg_type = {}
 -- Size: Ref Msg Type
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ref_msg_type.size = 4
 
+-- Parse: Ref Msg Type
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ref_msg_type.parse = TvbRange.uint
+
 -- Display: Ref Msg Type
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ref_msg_type.display = function(value)
   return "Ref Msg Type: "..value
@@ -1493,7 +1604,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ref_msg_type.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ref_msg_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ref_msg_type.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ref_msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.ref_msg_type, range, value, display)
@@ -1507,6 +1618,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ref_seq_num = {}
 -- Size: Ref Seq Num
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ref_seq_num.size = 8
 
+-- Parse: Ref Seq Num
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ref_seq_num.parse = TvbRange.int64
+
 -- Display: Ref Seq Num
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ref_seq_num.display = function(value)
   return "Ref Seq Num: "..value
@@ -1516,7 +1630,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ref_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ref_seq_num.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ref_seq_num.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.ref_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.ref_seq_num, range, value, display)
@@ -1553,6 +1667,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.resend_status = {}
 -- Size: Resend Status
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.resend_status.size = 1
 
+-- Parse: Resend Status
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.resend_status.parse = TvbRange.uint
+
 -- Display: Resend Status
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.resend_status.labels = {
   [1] = "Resend Status: Complete (1)",
@@ -1569,7 +1686,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.resend_status.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.resend_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.resend_status.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.resend_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.resend_status, range, value, display)
@@ -1582,6 +1699,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.resend_type = {}
 
 -- Size: Resend Type
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.resend_type.size = 1
+
+-- Parse: Resend Type
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.resend_type.parse = TvbRange.uint
 
 -- Display: Resend Type
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.resend_type.labels = {
@@ -1597,7 +1717,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.resend_type.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.resend_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.resend_type.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.resend_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.resend_type, range, value, display)
@@ -1661,6 +1781,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.security_switch_status = {}
 -- Size: Security Switch Status
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.security_switch_status.size = 2
 
+-- Parse: Security Switch Status
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.security_switch_status.parse = TvbRange.uint
+
 -- Display: Security Switch Status
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.security_switch_status.labels = {
   [0] = "Security Switch Status: No (0)",
@@ -1675,7 +1798,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.security_switch_status.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.security_switch_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.security_switch_status.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.security_switch_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.security_switch_status, range, value, display)
@@ -1688,6 +1811,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.security_switch_type = {}
 
 -- Size: Security Switch Type
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.security_switch_type.size = 2
+
+-- Parse: Security Switch Type
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.security_switch_type.parse = TvbRange.uint
 
 -- Display: Security Switch Type
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.security_switch_type.labels = {
@@ -1712,7 +1838,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.security_switch_type.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.security_switch_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.security_switch_type.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.security_switch_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.security_switch_type, range, value, display)
@@ -1772,6 +1898,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.session_status = {}
 -- Size: Session Status
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.session_status.size = 4
 
+-- Parse: Session Status
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.session_status.parse = TvbRange.int
+
 -- Display: Session Status
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.session_status.labels = {
   [0] = "Session Status: Session Active (0)",
@@ -1797,7 +1926,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.session_status.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.session_status.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.session_status.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.session_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.session_status, range, value, display)
@@ -1810,6 +1939,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.settl_period = {}
 
 -- Size: Settl Period
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.settl_period.size = 1
+
+-- Parse: Settl Period
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.settl_period.parse = TvbRange.string
 
 -- Display: Settl Period
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.settl_period.labels = {
@@ -1827,7 +1959,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.settl_period.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.settl_period.size
   local range = buffer(offset, length)
-  local value = range:string(bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.text_encoding)
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.settl_period.parse(range, bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.text_encoding)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.settl_period.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.settl_period, range, value, display)
@@ -1840,6 +1972,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.settl_type = {}
 
 -- Size: Settl Type
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.settl_type.size = 1
+
+-- Parse: Settl Type
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.settl_type.parse = TvbRange.string
 
 -- Display: Settl Type
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.settl_type.labels = {
@@ -1855,7 +1990,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.settl_type.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.settl_type.size
   local range = buffer(offset, length)
-  local value = range:string(bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.text_encoding)
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.settl_type.parse(range, bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.text_encoding)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.settl_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.settl_type, range, value, display)
@@ -1868,6 +2003,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.side = {}
 
 -- Size: Side
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.side.size = 1
+
+-- Parse: Side
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.side.parse = TvbRange.string
 
 -- Display: Side
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.side.labels = {
@@ -1885,7 +2023,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.side.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.side.size
   local range = buffer(offset, length)
-  local value = range:string(bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.text_encoding)
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.side.parse(range, bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.text_encoding)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.side, range, value, display)
@@ -1899,6 +2037,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.stock_num = {}
 -- Size: Stock Num
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.stock_num.size = 4
 
+-- Parse: Stock Num
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.stock_num.parse = TvbRange.uint
+
 -- Display: Stock Num
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.stock_num.display = function(value)
   return "Stock Num: "..value
@@ -1908,7 +2049,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.stock_num.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.stock_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.stock_num.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.stock_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.stock_num, range, value, display)
@@ -1991,6 +2132,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.total_value_trade = {}
 -- Size: Total Value Trade
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.total_value_trade.size = 8
 
+-- Parse: Total Value Trade
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.total_value_trade.parse = TvbRange.int64
+
 -- Display: Total Value Trade
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.total_value_trade.display = function(value)
   return "Total Value Trade: "..value
@@ -2005,7 +2149,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.total_value_trade.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.total_value_trade.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.total_value_trade.parse(range)
   local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.total_value_trade.translate(raw)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.total_value_trade.display(value, buffer, offset, packet, parent)
 
@@ -2019,6 +2163,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.total_volume_trade = {}
 
 -- Size: Total Volume Trade
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.total_volume_trade.size = 8
+
+-- Parse: Total Volume Trade
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.total_volume_trade.parse = TvbRange.int64
 
 -- Display: Total Volume Trade
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.total_volume_trade.display = function(value)
@@ -2034,7 +2181,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.total_volume_trade.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.total_volume_trade.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.total_volume_trade.parse(range)
   local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.total_volume_trade.translate(raw)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.total_volume_trade.display(value, buffer, offset, packet, parent)
 
@@ -2048,6 +2195,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_money = {}
 
 -- Size: Trade Money
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_money.size = 8
+
+-- Parse: Trade Money
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_money.parse = TvbRange.int64
 
 -- Display: Trade Money
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_money.display = function(value)
@@ -2063,7 +2213,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_money.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_money.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_money.parse(range)
   local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_money.translate(raw)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_money.display(value, buffer, offset, packet, parent)
 
@@ -2077,6 +2227,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_price = {}
 
 -- Size: Trade Price
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_price.size = 8
+
+-- Parse: Trade Price
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_price.parse = TvbRange.int64
 
 -- Display: Trade Price
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_price.display = function(value)
@@ -2092,7 +2245,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_price.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_price.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_price.parse(range)
   local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_price.translate(raw)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_price.display(value, buffer, offset, packet, parent)
 
@@ -2106,6 +2259,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_qty = {}
 
 -- Size: Trade Qty
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_qty.size = 8
+
+-- Parse: Trade Qty
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_qty.parse = TvbRange.int64
 
 -- Display: Trade Qty
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_qty.display = function(value)
@@ -2121,7 +2277,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_qty.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_qty.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_qty.parse(range)
   local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_qty.translate(raw)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_qty.display(value, buffer, offset, packet, parent)
 
@@ -2136,11 +2292,14 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_time = {}
 -- Size: Trade Time
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_time.size = 8
 
+-- Parse: Trade Time
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_time.parse = TvbRange.int64
+
 -- Dissect: Trade Time
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_time.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_time.size
   local range = buffer(offset, length)
-  local packed = range:int64()
+  local packed = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trade_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.trade_time_utc
@@ -2205,6 +2364,9 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trading_type = {}
 -- Size: Trading Type
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trading_type.size = 1
 
+-- Parse: Trading Type
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trading_type.parse = TvbRange.uint
+
 -- Display: Trading Type
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trading_type.labels = {
   [1] = "Trading Type: Matching Trade (1)",
@@ -2222,7 +2384,7 @@ end
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trading_type.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trading_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trading_type.parse(range)
   local display = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.trading_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.trading_type, range, value, display)
@@ -2236,11 +2398,14 @@ bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.transact_time = {}
 -- Size: Transact Time
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.transact_time.size = 8
 
+-- Parse: Transact Time
+bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.transact_time.parse = TvbRange.int64
+
 -- Dissect: Transact Time
 bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.transact_time.dissect = function(buffer, offset, packet, parent)
   local length = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.transact_time.size
   local range = buffer(offset, length)
-  local packed = range:int64()
+  local packed = bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.transact_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_bjse_bjsesecurities_tcpmarketdata_bjsebinary_v1_1.fields.transact_time_utc

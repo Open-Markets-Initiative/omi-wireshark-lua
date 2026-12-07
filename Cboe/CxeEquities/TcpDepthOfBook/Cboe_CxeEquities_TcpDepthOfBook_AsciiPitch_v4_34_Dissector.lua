@@ -97,9 +97,9 @@ omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.fields.trading_status_messa
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.experts.not_a_number = ProtoExpert.new("omi.cboe.cxeequities.tcpdepthofbook.asciipitch.v4.34.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.experts.undecoded = ProtoExpert.new("omi.cboe.cxeequities.tcpdepthofbook.asciipitch.v4.34.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.experts.trailing_bytes = ProtoExpert.new("omi.cboe.cxeequities.tcpdepthofbook.asciipitch.v4.34.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.experts.not_a_number = ProtoExpert.new("cboe.cxeequities.tcpdepthofbook.asciipitch.v4.34.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.experts.undecoded = ProtoExpert.new("cboe.cxeequities.tcpdepthofbook.asciipitch.v4.34.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.experts.trailing_bytes = ProtoExpert.new("cboe.cxeequities.tcpdepthofbook.asciipitch.v4.34.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Cboe CxeEquities TcpDepthOfBook AsciiPitch 4.34 Formatting
@@ -271,6 +271,9 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.auction_type = {}
 -- Size: Auction Type
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.auction_type.size = 1
 
+-- Parse: Auction Type
+cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.auction_type.parse = TvbRange.string
+
 -- Display: Auction Type
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.auction_type.display = function(value)
   return "Auction Type: "..value
@@ -280,7 +283,7 @@ end
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.auction_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.auction_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.auction_type.parse(range)
   local display = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.auction_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.fields.auction_type, range, value, display)
@@ -370,6 +373,9 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.cboe_trade_flags = {}
 -- Size: Cboe Trade Flags
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.cboe_trade_flags.size = 1
 
+-- Parse: Cboe Trade Flags
+cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.cboe_trade_flags.parse = TvbRange.string
+
 -- Display: Cboe Trade Flags
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.cboe_trade_flags.display = function(value)
   return "Cboe Trade Flags: "..value
@@ -379,7 +385,7 @@ end
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.cboe_trade_flags.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.cboe_trade_flags.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.cboe_trade_flags.parse(range)
   local display = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.cboe_trade_flags.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.fields.cboe_trade_flags, range, value, display)
@@ -416,6 +422,9 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.display = {}
 -- Size: Display
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.display.size = 1
 
+-- Parse: Display
+cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.display.parse = TvbRange.string
+
 -- Display: Display
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.display.display = function(value)
   return "Display: "..value
@@ -425,7 +434,7 @@ end
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.display.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.display.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.display.parse(range)
   local display = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.display.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.fields.display, range, value, display)
@@ -561,6 +570,9 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.execution_id = {}
 -- Size: Execution Id
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.execution_id.size = 12
 
+-- Parse: Execution Id
+cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.execution_id.parse = TvbRange.string
+
 -- Display: Execution Id
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.execution_id.display = function(value)
   return "Execution Id: "..value
@@ -570,7 +582,7 @@ end
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.execution_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.execution_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.execution_id.parse(range)
   local display = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.execution_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.fields.execution_id, range, value, display)
@@ -630,6 +642,9 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.includes_primary = {}
 -- Size: Includes Primary
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.includes_primary.size = 1
 
+-- Parse: Includes Primary
+cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.includes_primary.parse = TvbRange.string
+
 -- Display: Includes Primary
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.includes_primary.display = function(value)
   return "Includes Primary: "..value
@@ -639,7 +654,7 @@ end
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.includes_primary.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.includes_primary.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.includes_primary.parse(range)
   local display = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.includes_primary.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.fields.includes_primary, range, value, display)
@@ -736,6 +751,9 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.order_id = {}
 -- Size: Order Id
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.order_id.size = 12
 
+-- Parse: Order Id
+cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.order_id.parse = TvbRange.string
+
 -- Display: Order Id
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.order_id.display = function(value)
   return "Order Id: "..value
@@ -745,7 +763,7 @@ end
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.order_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.order_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.order_id.parse(range)
   local display = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.fields.order_id, range, value, display)
@@ -759,6 +777,9 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.outside_tolerance = {}
 -- Size: Outside Tolerance
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.outside_tolerance.size = 1
 
+-- Parse: Outside Tolerance
+cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.outside_tolerance.parse = TvbRange.string
+
 -- Display: Outside Tolerance
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.outside_tolerance.display = function(value)
   return "Outside Tolerance: "..value
@@ -768,7 +789,7 @@ end
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.outside_tolerance.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.outside_tolerance.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.outside_tolerance.parse(range)
   local display = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.outside_tolerance.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.fields.outside_tolerance, range, value, display)
@@ -781,6 +802,9 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.packet_type = {}
 
 -- Size: Packet Type
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.packet_type.size = 1
+
+-- Parse: Packet Type
+cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.packet_type.parse = TvbRange.string
 
 -- Display: Packet Type
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.packet_type.labels = {
@@ -803,7 +827,7 @@ end
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.packet_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.packet_type.parse(range)
   local display = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.fields.packet_type, range, value, display)
@@ -840,6 +864,9 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.price_determination = {}
 -- Size: Price Determination
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.price_determination.size = 1
 
+-- Parse: Price Determination
+cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.price_determination.parse = TvbRange.string
+
 -- Display: Price Determination
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.price_determination.display = function(value)
   return "Price Determination: "..value
@@ -849,7 +876,7 @@ end
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.price_determination.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.price_determination.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.price_determination.parse(range)
   local display = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.price_determination.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.fields.price_determination, range, value, display)
@@ -998,6 +1025,9 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.reject_reason_code = {}
 -- Size: Reject Reason Code
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.reject_reason_code.size = 1
 
+-- Parse: Reject Reason Code
+cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.reject_reason_code.parse = TvbRange.string
+
 -- Display: Reject Reason Code
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.reject_reason_code.display = function(value)
   return "Reject Reason Code: "..value
@@ -1007,7 +1037,7 @@ end
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.reject_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.reject_reason_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.reject_reason_code.parse(range)
   local display = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.reject_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.fields.reject_reason_code, range, value, display)
@@ -1113,6 +1143,9 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.sequenced_message_type = {}
 -- Size: Sequenced Message Type
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.sequenced_message_type.size = 1
 
+-- Parse: Sequenced Message Type
+cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.sequenced_message_type.parse = TvbRange.string
+
 -- Display: Sequenced Message Type
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.sequenced_message_type.labels = {
   ["h"] = "Sequenced Message Type: Symbol Clear Message (h)",
@@ -1140,7 +1173,7 @@ end
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.sequenced_message_type.parse(range)
   local display = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.fields.sequenced_message_type, range, value, display)
@@ -1291,6 +1324,9 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.side_indicator = {}
 -- Size: Side Indicator
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.side_indicator.size = 1
 
+-- Parse: Side Indicator
+cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.side_indicator.parse = TvbRange.string
+
 -- Display: Side Indicator
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.side_indicator.display = function(value)
   return "Side Indicator: "..value
@@ -1300,7 +1336,7 @@ end
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.side_indicator.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.side_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.side_indicator.parse(range)
   local display = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.side_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.fields.side_indicator, range, value, display)
@@ -1313,6 +1349,9 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.soup_lf = {}
 
 -- Size: Soup Lf
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.soup_lf.size = 1
+
+-- Parse: Soup Lf
+cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.soup_lf.parse = TvbRange.uint
 
 -- Display: Soup Lf
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.soup_lf.display = function(value)
@@ -1327,7 +1366,7 @@ end
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.soup_lf.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.soup_lf.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.soup_lf.parse(range)
   local display = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.soup_lf.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.fields.soup_lf, range, value, display)
@@ -1341,6 +1380,9 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.statistic_type = {}
 -- Size: Statistic Type
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.statistic_type.size = 1
 
+-- Parse: Statistic Type
+cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.statistic_type.parse = TvbRange.string
+
 -- Display: Statistic Type
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.statistic_type.display = function(value)
   return "Statistic Type: "..value
@@ -1350,7 +1392,7 @@ end
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.statistic_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.statistic_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.statistic_type.parse(range)
   local display = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.statistic_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.fields.statistic_type, range, value, display)
@@ -1364,6 +1406,9 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.status = {}
 -- Size: Status
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.status.size = 1
 
+-- Parse: Status
+cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.status.parse = TvbRange.string
+
 -- Display: Status
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.status.display = function(value)
   return "Status: "..value
@@ -1373,7 +1418,7 @@ end
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.status.parse(range)
   local display = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.fields.status, range, value, display)
@@ -1456,6 +1501,9 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.text = {}
 -- Size: Text
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.text.size = 1
 
+-- Parse: Text
+cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.text.parse = TvbRange.string
+
 -- Display: Text
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.text.display = function(value)
   return "Text: "..value
@@ -1465,7 +1513,7 @@ end
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.text.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.text.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.text.parse(range)
   local display = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.text.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.fields.text, range, value, display)
@@ -1598,6 +1646,9 @@ cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.trade_id = {}
 -- Size: Trade Id
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.trade_id.size = 12
 
+-- Parse: Trade Id
+cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.trade_id.parse = TvbRange.string
+
 -- Display: Trade Id
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -1607,7 +1658,7 @@ end
 cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.trade_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.trade_id.parse(range)
   local display = cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_cxeequities_tcpdepthofbook_asciipitch_v4_34.fields.trade_id, range, value, display)

@@ -73,9 +73,9 @@ omi_iex_iexoptions_session_sbe_v1_01.fields.sub_sessions_group_index = ProtoFiel
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_iex_iexoptions_session_sbe_v1_01.experts.undecoded = ProtoExpert.new("omi.iex.iexoptions.session.sbe.v1.01.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_iex_iexoptions_session_sbe_v1_01.experts.trailing_bytes = ProtoExpert.new("omi.iex.iexoptions.session.sbe.v1.01.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_iex_iexoptions_session_sbe_v1_01.experts.packet_length_too_small = ProtoExpert.new("omi.iex.iexoptions.session.sbe.v1.01.packetlengthtoosmall", "Packet Length too small to cover itself", expert.group.MALFORMED, expert.severity.ERROR)
+omi_iex_iexoptions_session_sbe_v1_01.experts.undecoded = ProtoExpert.new("iex.iexoptions.session.sbe.v1.01.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_iex_iexoptions_session_sbe_v1_01.experts.trailing_bytes = ProtoExpert.new("iex.iexoptions.session.sbe.v1.01.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_iex_iexoptions_session_sbe_v1_01.experts.packet_length_too_small = ProtoExpert.new("iex.iexoptions.session.sbe.v1.01.packetlengthtoosmall", "Packet Length too small to cover itself", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Iex IexOptions Session Sbe 1.01 Formatting
@@ -176,6 +176,9 @@ iex_iexoptions_session_sbe_v1_01.block_length = {}
 -- Size: Block Length
 iex_iexoptions_session_sbe_v1_01.block_length.size = 2
 
+-- Parse: Block Length
+iex_iexoptions_session_sbe_v1_01.block_length.parse = TvbRange.le_uint
+
 -- Display: Block Length
 iex_iexoptions_session_sbe_v1_01.block_length.display = function(value)
   return "Block Length: "..value
@@ -185,7 +188,7 @@ end
 iex_iexoptions_session_sbe_v1_01.block_length.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_session_sbe_v1_01.block_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_session_sbe_v1_01.block_length.parse(range)
   local display = iex_iexoptions_session_sbe_v1_01.block_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.block_length, range, value, display)
@@ -199,6 +202,9 @@ iex_iexoptions_session_sbe_v1_01.block_length_short = {}
 -- Size: Block Length Short
 iex_iexoptions_session_sbe_v1_01.block_length_short.size = 1
 
+-- Parse: Block Length Short
+iex_iexoptions_session_sbe_v1_01.block_length_short.parse = TvbRange.uint
+
 -- Display: Block Length Short
 iex_iexoptions_session_sbe_v1_01.block_length_short.display = function(value)
   return "Block Length Short: "..value
@@ -208,7 +214,7 @@ end
 iex_iexoptions_session_sbe_v1_01.block_length_short.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_session_sbe_v1_01.block_length_short.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexoptions_session_sbe_v1_01.block_length_short.parse(range)
   local display = iex_iexoptions_session_sbe_v1_01.block_length_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.block_length_short, range, value, display)
@@ -222,6 +228,9 @@ iex_iexoptions_session_sbe_v1_01.end_sequence = {}
 -- Size: End Sequence
 iex_iexoptions_session_sbe_v1_01.end_sequence.size = 4
 
+-- Parse: End Sequence
+iex_iexoptions_session_sbe_v1_01.end_sequence.parse = TvbRange.le_uint
+
 -- Display: End Sequence
 iex_iexoptions_session_sbe_v1_01.end_sequence.display = function(value)
   return "End Sequence: "..value
@@ -231,7 +240,7 @@ end
 iex_iexoptions_session_sbe_v1_01.end_sequence.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_session_sbe_v1_01.end_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_session_sbe_v1_01.end_sequence.parse(range)
   local display = iex_iexoptions_session_sbe_v1_01.end_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.end_sequence, range, value, display)
@@ -244,6 +253,9 @@ iex_iexoptions_session_sbe_v1_01.joined = {}
 
 -- Size: Joined
 iex_iexoptions_session_sbe_v1_01.joined.size = 1
+
+-- Parse: Joined
+iex_iexoptions_session_sbe_v1_01.joined.parse = TvbRange.uint
 
 -- Display: Joined
 iex_iexoptions_session_sbe_v1_01.joined.labels = {
@@ -259,7 +271,7 @@ end
 iex_iexoptions_session_sbe_v1_01.joined.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_session_sbe_v1_01.joined.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexoptions_session_sbe_v1_01.joined.parse(range)
   local display = iex_iexoptions_session_sbe_v1_01.joined.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.joined, range, value, display)
@@ -272,6 +284,9 @@ iex_iexoptions_session_sbe_v1_01.keep_alive = {}
 
 -- Size: Keep Alive
 iex_iexoptions_session_sbe_v1_01.keep_alive.size = 1
+
+-- Parse: Keep Alive
+iex_iexoptions_session_sbe_v1_01.keep_alive.parse = TvbRange.uint
 
 -- Display: Keep Alive
 iex_iexoptions_session_sbe_v1_01.keep_alive.labels = {
@@ -287,7 +302,7 @@ end
 iex_iexoptions_session_sbe_v1_01.keep_alive.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_session_sbe_v1_01.keep_alive.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexoptions_session_sbe_v1_01.keep_alive.parse(range)
   local display = iex_iexoptions_session_sbe_v1_01.keep_alive.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.keep_alive, range, value, display)
@@ -340,6 +355,9 @@ iex_iexoptions_session_sbe_v1_01.next_seq_no = {}
 -- Size: Next Seq No
 iex_iexoptions_session_sbe_v1_01.next_seq_no.size = 4
 
+-- Parse: Next Seq No
+iex_iexoptions_session_sbe_v1_01.next_seq_no.parse = TvbRange.le_uint
+
 -- Display: Next Seq No
 iex_iexoptions_session_sbe_v1_01.next_seq_no.display = function(value)
   return "Next Seq No: "..value
@@ -349,7 +367,7 @@ end
 iex_iexoptions_session_sbe_v1_01.next_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_session_sbe_v1_01.next_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_session_sbe_v1_01.next_seq_no.parse(range)
   local display = iex_iexoptions_session_sbe_v1_01.next_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.next_seq_no, range, value, display)
@@ -363,6 +381,9 @@ iex_iexoptions_session_sbe_v1_01.num_in_group = {}
 -- Size: Num In Group
 iex_iexoptions_session_sbe_v1_01.num_in_group.size = 1
 
+-- Parse: Num In Group
+iex_iexoptions_session_sbe_v1_01.num_in_group.parse = TvbRange.uint
+
 -- Display: Num In Group
 iex_iexoptions_session_sbe_v1_01.num_in_group.display = function(value)
   return "Num In Group: "..value
@@ -372,7 +393,7 @@ end
 iex_iexoptions_session_sbe_v1_01.num_in_group.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_session_sbe_v1_01.num_in_group.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexoptions_session_sbe_v1_01.num_in_group.parse(range)
   local display = iex_iexoptions_session_sbe_v1_01.num_in_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.num_in_group, range, value, display)
@@ -386,6 +407,9 @@ iex_iexoptions_session_sbe_v1_01.packet_length = {}
 -- Size: Packet Length
 iex_iexoptions_session_sbe_v1_01.packet_length.size = 2
 
+-- Parse: Packet Length
+iex_iexoptions_session_sbe_v1_01.packet_length.parse = TvbRange.le_uint
+
 -- Display: Packet Length
 iex_iexoptions_session_sbe_v1_01.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -395,7 +419,7 @@ end
 iex_iexoptions_session_sbe_v1_01.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_session_sbe_v1_01.packet_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_session_sbe_v1_01.packet_length.parse(range)
   local display = iex_iexoptions_session_sbe_v1_01.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.packet_length, range, value, display)
@@ -408,6 +432,9 @@ iex_iexoptions_session_sbe_v1_01.reason = {}
 
 -- Size: Reason
 iex_iexoptions_session_sbe_v1_01.reason.size = 1
+
+-- Parse: Reason
+iex_iexoptions_session_sbe_v1_01.reason.parse = TvbRange.uint
 
 -- Display: Reason
 iex_iexoptions_session_sbe_v1_01.reason.labels = {
@@ -439,7 +466,7 @@ end
 iex_iexoptions_session_sbe_v1_01.reason.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_session_sbe_v1_01.reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexoptions_session_sbe_v1_01.reason.parse(range)
   local display = iex_iexoptions_session_sbe_v1_01.reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.reason, range, value, display)
@@ -452,6 +479,9 @@ iex_iexoptions_session_sbe_v1_01.schema_id = {}
 
 -- Size: Schema Id
 iex_iexoptions_session_sbe_v1_01.schema_id.size = 2
+
+-- Parse: Schema Id
+iex_iexoptions_session_sbe_v1_01.schema_id.parse = TvbRange.le_uint
 
 -- Display: Schema Id
 iex_iexoptions_session_sbe_v1_01.schema_id.labels = {
@@ -466,7 +496,7 @@ end
 iex_iexoptions_session_sbe_v1_01.schema_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_session_sbe_v1_01.schema_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_session_sbe_v1_01.schema_id.parse(range)
   local display = iex_iexoptions_session_sbe_v1_01.schema_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.schema_id, range, value, display)
@@ -480,6 +510,9 @@ iex_iexoptions_session_sbe_v1_01.sequence = {}
 -- Size: Sequence
 iex_iexoptions_session_sbe_v1_01.sequence.size = 4
 
+-- Parse: Sequence
+iex_iexoptions_session_sbe_v1_01.sequence.parse = TvbRange.le_uint
+
 -- Display: Sequence
 iex_iexoptions_session_sbe_v1_01.sequence.display = function(value)
   return "Sequence: "..value
@@ -489,7 +522,7 @@ end
 iex_iexoptions_session_sbe_v1_01.sequence.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_session_sbe_v1_01.sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_session_sbe_v1_01.sequence.parse(range)
   local display = iex_iexoptions_session_sbe_v1_01.sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.sequence, range, value, display)
@@ -503,6 +536,9 @@ iex_iexoptions_session_sbe_v1_01.start_sequence = {}
 -- Size: Start Sequence
 iex_iexoptions_session_sbe_v1_01.start_sequence.size = 4
 
+-- Parse: Start Sequence
+iex_iexoptions_session_sbe_v1_01.start_sequence.parse = TvbRange.le_uint
+
 -- Display: Start Sequence
 iex_iexoptions_session_sbe_v1_01.start_sequence.display = function(value)
   return "Start Sequence: "..value
@@ -512,7 +548,7 @@ end
 iex_iexoptions_session_sbe_v1_01.start_sequence.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_session_sbe_v1_01.start_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_session_sbe_v1_01.start_sequence.parse(range)
   local display = iex_iexoptions_session_sbe_v1_01.start_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.start_sequence, range, value, display)
@@ -525,6 +561,9 @@ iex_iexoptions_session_sbe_v1_01.status = {}
 
 -- Size: Status
 iex_iexoptions_session_sbe_v1_01.status.size = 1
+
+-- Parse: Status
+iex_iexoptions_session_sbe_v1_01.status.parse = TvbRange.uint
 
 -- Display: Status
 iex_iexoptions_session_sbe_v1_01.status.labels = {
@@ -556,7 +595,7 @@ end
 iex_iexoptions_session_sbe_v1_01.status.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_session_sbe_v1_01.status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexoptions_session_sbe_v1_01.status.parse(range)
   local display = iex_iexoptions_session_sbe_v1_01.status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.status, range, value, display)
@@ -570,6 +609,9 @@ iex_iexoptions_session_sbe_v1_01.subsession_id = {}
 -- Size: Subsession Id
 iex_iexoptions_session_sbe_v1_01.subsession_id.size = 8
 
+-- Parse: Subsession Id
+iex_iexoptions_session_sbe_v1_01.subsession_id.parse = TvbRange.le_uint64
+
 -- Display: Subsession Id
 iex_iexoptions_session_sbe_v1_01.subsession_id.display = function(value)
   return "Subsession Id: "..value
@@ -579,7 +621,7 @@ end
 iex_iexoptions_session_sbe_v1_01.subsession_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_session_sbe_v1_01.subsession_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = iex_iexoptions_session_sbe_v1_01.subsession_id.parse(range)
   local display = iex_iexoptions_session_sbe_v1_01.subsession_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.subsession_id, range, value, display)
@@ -592,6 +634,9 @@ iex_iexoptions_session_sbe_v1_01.subsession_type = {}
 
 -- Size: Subsession Type
 iex_iexoptions_session_sbe_v1_01.subsession_type.size = 1
+
+-- Parse: Subsession Type
+iex_iexoptions_session_sbe_v1_01.subsession_type.parse = TvbRange.int
 
 -- Display: Subsession Type
 iex_iexoptions_session_sbe_v1_01.subsession_type.labels = {
@@ -608,7 +653,7 @@ end
 iex_iexoptions_session_sbe_v1_01.subsession_type.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_session_sbe_v1_01.subsession_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_session_sbe_v1_01.subsession_type.parse(range)
   local display = iex_iexoptions_session_sbe_v1_01.subsession_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.subsession_type, range, value, display)
@@ -621,6 +666,9 @@ iex_iexoptions_session_sbe_v1_01.template_id = {}
 
 -- Size: Template Id
 iex_iexoptions_session_sbe_v1_01.template_id.size = 2
+
+-- Parse: Template Id
+iex_iexoptions_session_sbe_v1_01.template_id.parse = TvbRange.le_uint
 
 -- Display: Template Id
 iex_iexoptions_session_sbe_v1_01.template_id.labels = {
@@ -645,7 +693,7 @@ end
 iex_iexoptions_session_sbe_v1_01.template_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_session_sbe_v1_01.template_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_session_sbe_v1_01.template_id.parse(range)
   local display = iex_iexoptions_session_sbe_v1_01.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.template_id, range, value, display)
@@ -659,11 +707,14 @@ iex_iexoptions_session_sbe_v1_01.timestamp = {}
 -- Size: Timestamp
 iex_iexoptions_session_sbe_v1_01.timestamp.size = 8
 
+-- Parse: Timestamp
+iex_iexoptions_session_sbe_v1_01.timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Timestamp
 iex_iexoptions_session_sbe_v1_01.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_session_sbe_v1_01.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = iex_iexoptions_session_sbe_v1_01.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_iex_iexoptions_session_sbe_v1_01.fields.timestamp
@@ -721,6 +772,9 @@ iex_iexoptions_session_sbe_v1_01.version = {}
 -- Size: Version
 iex_iexoptions_session_sbe_v1_01.version.size = 2
 
+-- Parse: Version
+iex_iexoptions_session_sbe_v1_01.version.parse = TvbRange.le_uint
+
 -- Display: Version
 iex_iexoptions_session_sbe_v1_01.version.display = function(value)
   if value == 0 then
@@ -734,7 +788,7 @@ end
 iex_iexoptions_session_sbe_v1_01.version.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_session_sbe_v1_01.version.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_session_sbe_v1_01.version.parse(range)
   local display = iex_iexoptions_session_sbe_v1_01.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_session_sbe_v1_01.fields.version, range, value, display)

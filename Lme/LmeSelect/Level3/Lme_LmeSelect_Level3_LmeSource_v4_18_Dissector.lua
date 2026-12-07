@@ -179,6 +179,9 @@ lme_lmeselect_level3_lmesource_v4_18.buy_sell = {}
 -- Size: Buy Sell
 lme_lmeselect_level3_lmesource_v4_18.buy_sell.size = 1
 
+-- Parse: Buy Sell
+lme_lmeselect_level3_lmesource_v4_18.buy_sell.parse = TvbRange.string
+
 -- Display: Buy Sell
 lme_lmeselect_level3_lmesource_v4_18.buy_sell.display = function(value)
   if value == "B" then
@@ -198,7 +201,7 @@ end
 lme_lmeselect_level3_lmesource_v4_18.buy_sell.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.buy_sell.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lme_lmeselect_level3_lmesource_v4_18.buy_sell.parse(range)
   local display = lme_lmeselect_level3_lmesource_v4_18.buy_sell.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_level3_lmesource_v4_18.fields.buy_sell, range, value, display)
@@ -235,6 +238,9 @@ lme_lmeselect_level3_lmesource_v4_18.cross_id = {}
 -- Size: Cross Id
 lme_lmeselect_level3_lmesource_v4_18.cross_id.size = 8
 
+-- Parse: Cross Id
+lme_lmeselect_level3_lmesource_v4_18.cross_id.parse = TvbRange.le_uint64
+
 -- Display: Cross Id
 lme_lmeselect_level3_lmesource_v4_18.cross_id.display = function(value)
   return "Cross Id: "..value
@@ -244,7 +250,7 @@ end
 lme_lmeselect_level3_lmesource_v4_18.cross_id.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.cross_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lme_lmeselect_level3_lmesource_v4_18.cross_id.parse(range)
   local display = lme_lmeselect_level3_lmesource_v4_18.cross_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_level3_lmesource_v4_18.fields.cross_id, range, value, display)
@@ -258,11 +264,14 @@ lme_lmeselect_level3_lmesource_v4_18.end_time = {}
 -- Size: End Time
 lme_lmeselect_level3_lmesource_v4_18.end_time.size = 8
 
+-- Parse: End Time
+lme_lmeselect_level3_lmesource_v4_18.end_time.parse = TvbRange.le_uint64
+
 -- Dissect: End Time
 lme_lmeselect_level3_lmesource_v4_18.end_time.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.end_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lme_lmeselect_level3_lmesource_v4_18.end_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_lme_lmeselect_level3_lmesource_v4_18.fields.end_time
@@ -281,11 +290,14 @@ lme_lmeselect_level3_lmesource_v4_18.expire_time = {}
 -- Size: Expire Time
 lme_lmeselect_level3_lmesource_v4_18.expire_time.size = 8
 
+-- Parse: Expire Time
+lme_lmeselect_level3_lmesource_v4_18.expire_time.parse = TvbRange.le_uint64
+
 -- Dissect: Expire Time
 lme_lmeselect_level3_lmesource_v4_18.expire_time.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.expire_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lme_lmeselect_level3_lmesource_v4_18.expire_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_lme_lmeselect_level3_lmesource_v4_18.fields.expire_time
@@ -304,6 +316,9 @@ lme_lmeselect_level3_lmesource_v4_18.filler = {}
 -- Size: Filler
 lme_lmeselect_level3_lmesource_v4_18.filler.size = 1
 
+-- Parse: Filler
+lme_lmeselect_level3_lmesource_v4_18.filler.parse = TvbRange.string
+
 -- Display: Filler
 lme_lmeselect_level3_lmesource_v4_18.filler.display = function(value)
   return "Filler: "..value
@@ -313,7 +328,7 @@ end
 lme_lmeselect_level3_lmesource_v4_18.filler.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.filler.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lme_lmeselect_level3_lmesource_v4_18.filler.parse(range)
   local display = lme_lmeselect_level3_lmesource_v4_18.filler.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_level3_lmesource_v4_18.fields.filler, range, value, display)
@@ -327,6 +342,9 @@ lme_lmeselect_level3_lmesource_v4_18.filler_string_1 = {}
 -- Size: Filler String 1
 lme_lmeselect_level3_lmesource_v4_18.filler_string_1.size = 1
 
+-- Parse: Filler String 1
+lme_lmeselect_level3_lmesource_v4_18.filler_string_1.parse = TvbRange.string
+
 -- Display: Filler String 1
 lme_lmeselect_level3_lmesource_v4_18.filler_string_1.display = function(value)
   return "Filler String 1: "..value
@@ -336,7 +354,7 @@ end
 lme_lmeselect_level3_lmesource_v4_18.filler_string_1.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.filler_string_1.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lme_lmeselect_level3_lmesource_v4_18.filler_string_1.parse(range)
   local display = lme_lmeselect_level3_lmesource_v4_18.filler_string_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_level3_lmesource_v4_18.fields.filler_string_1, range, value, display)
@@ -396,6 +414,9 @@ lme_lmeselect_level3_lmesource_v4_18.indicative_opening_mid_price = {}
 -- Size: Indicative Opening Mid Price
 lme_lmeselect_level3_lmesource_v4_18.indicative_opening_mid_price.size = 8
 
+-- Parse: Indicative Opening Mid Price
+lme_lmeselect_level3_lmesource_v4_18.indicative_opening_mid_price.parse = TvbRange.le_int64
+
 -- Display: Indicative Opening Mid Price
 lme_lmeselect_level3_lmesource_v4_18.indicative_opening_mid_price.display = function(raw, value)
   -- Check null sentinel value
@@ -420,7 +441,7 @@ end
 lme_lmeselect_level3_lmesource_v4_18.indicative_opening_mid_price.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.indicative_opening_mid_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = lme_lmeselect_level3_lmesource_v4_18.indicative_opening_mid_price.parse(range)
   local value = lme_lmeselect_level3_lmesource_v4_18.indicative_opening_mid_price.translate(raw)
   local display = lme_lmeselect_level3_lmesource_v4_18.indicative_opening_mid_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -434,6 +455,9 @@ lme_lmeselect_level3_lmesource_v4_18.indicative_opening_price = {}
 
 -- Size: Indicative Opening Price
 lme_lmeselect_level3_lmesource_v4_18.indicative_opening_price.size = 8
+
+-- Parse: Indicative Opening Price
+lme_lmeselect_level3_lmesource_v4_18.indicative_opening_price.parse = TvbRange.le_int64
 
 -- Display: Indicative Opening Price
 lme_lmeselect_level3_lmesource_v4_18.indicative_opening_price.display = function(raw, value)
@@ -459,7 +483,7 @@ end
 lme_lmeselect_level3_lmesource_v4_18.indicative_opening_price.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.indicative_opening_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = lme_lmeselect_level3_lmesource_v4_18.indicative_opening_price.parse(range)
   local value = lme_lmeselect_level3_lmesource_v4_18.indicative_opening_price.translate(raw)
   local display = lme_lmeselect_level3_lmesource_v4_18.indicative_opening_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -474,6 +498,9 @@ lme_lmeselect_level3_lmesource_v4_18.indicative_opening_volume = {}
 -- Size: Indicative Opening Volume
 lme_lmeselect_level3_lmesource_v4_18.indicative_opening_volume.size = 4
 
+-- Parse: Indicative Opening Volume
+lme_lmeselect_level3_lmesource_v4_18.indicative_opening_volume.parse = TvbRange.le_uint
+
 -- Display: Indicative Opening Volume
 lme_lmeselect_level3_lmesource_v4_18.indicative_opening_volume.display = function(value)
   return "Indicative Opening Volume: "..value
@@ -483,7 +510,7 @@ end
 lme_lmeselect_level3_lmesource_v4_18.indicative_opening_volume.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.indicative_opening_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_level3_lmesource_v4_18.indicative_opening_volume.parse(range)
   local display = lme_lmeselect_level3_lmesource_v4_18.indicative_opening_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_level3_lmesource_v4_18.fields.indicative_opening_volume, range, value, display)
@@ -496,6 +523,9 @@ lme_lmeselect_level3_lmesource_v4_18.leg_buy_sell = {}
 
 -- Size: Leg Buy Sell
 lme_lmeselect_level3_lmesource_v4_18.leg_buy_sell.size = 1
+
+-- Parse: Leg Buy Sell
+lme_lmeselect_level3_lmesource_v4_18.leg_buy_sell.parse = TvbRange.string
 
 -- Display: Leg Buy Sell
 lme_lmeselect_level3_lmesource_v4_18.leg_buy_sell.labels = {
@@ -511,7 +541,7 @@ end
 lme_lmeselect_level3_lmesource_v4_18.leg_buy_sell.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.leg_buy_sell.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lme_lmeselect_level3_lmesource_v4_18.leg_buy_sell.parse(range)
   local display = lme_lmeselect_level3_lmesource_v4_18.leg_buy_sell.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_level3_lmesource_v4_18.fields.leg_buy_sell, range, value, display)
@@ -525,6 +555,9 @@ lme_lmeselect_level3_lmesource_v4_18.leg_match_id = {}
 -- Size: Leg Match Id
 lme_lmeselect_level3_lmesource_v4_18.leg_match_id.size = 8
 
+-- Parse: Leg Match Id
+lme_lmeselect_level3_lmesource_v4_18.leg_match_id.parse = TvbRange.le_uint64
+
 -- Display: Leg Match Id
 lme_lmeselect_level3_lmesource_v4_18.leg_match_id.display = function(value)
   return "Leg Match Id: "..value
@@ -534,7 +567,7 @@ end
 lme_lmeselect_level3_lmesource_v4_18.leg_match_id.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.leg_match_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lme_lmeselect_level3_lmesource_v4_18.leg_match_id.parse(range)
   local display = lme_lmeselect_level3_lmesource_v4_18.leg_match_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_level3_lmesource_v4_18.fields.leg_match_id, range, value, display)
@@ -547,6 +580,9 @@ lme_lmeselect_level3_lmesource_v4_18.leg_price = {}
 
 -- Size: Leg Price
 lme_lmeselect_level3_lmesource_v4_18.leg_price.size = 8
+
+-- Parse: Leg Price
+lme_lmeselect_level3_lmesource_v4_18.leg_price.parse = TvbRange.le_int64
 
 -- Display: Leg Price
 lme_lmeselect_level3_lmesource_v4_18.leg_price.display = function(value)
@@ -562,7 +598,7 @@ end
 lme_lmeselect_level3_lmesource_v4_18.leg_price.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.leg_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = lme_lmeselect_level3_lmesource_v4_18.leg_price.parse(range)
   local value = lme_lmeselect_level3_lmesource_v4_18.leg_price.translate(raw)
   local display = lme_lmeselect_level3_lmesource_v4_18.leg_price.display(value, buffer, offset, packet, parent)
 
@@ -577,6 +613,9 @@ lme_lmeselect_level3_lmesource_v4_18.leg_tradable_instrument_id = {}
 -- Size: Leg Tradable Instrument Id
 lme_lmeselect_level3_lmesource_v4_18.leg_tradable_instrument_id.size = 8
 
+-- Parse: Leg Tradable Instrument Id
+lme_lmeselect_level3_lmesource_v4_18.leg_tradable_instrument_id.parse = TvbRange.le_uint64
+
 -- Display: Leg Tradable Instrument Id
 lme_lmeselect_level3_lmesource_v4_18.leg_tradable_instrument_id.display = function(value)
   return "Leg Tradable Instrument Id: "..value
@@ -586,7 +625,7 @@ end
 lme_lmeselect_level3_lmesource_v4_18.leg_tradable_instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.leg_tradable_instrument_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lme_lmeselect_level3_lmesource_v4_18.leg_tradable_instrument_id.parse(range)
   local display = lme_lmeselect_level3_lmesource_v4_18.leg_tradable_instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_level3_lmesource_v4_18.fields.leg_tradable_instrument_id, range, value, display)
@@ -600,6 +639,9 @@ lme_lmeselect_level3_lmesource_v4_18.leg_volume = {}
 -- Size: Leg Volume
 lme_lmeselect_level3_lmesource_v4_18.leg_volume.size = 4
 
+-- Parse: Leg Volume
+lme_lmeselect_level3_lmesource_v4_18.leg_volume.parse = TvbRange.le_uint
+
 -- Display: Leg Volume
 lme_lmeselect_level3_lmesource_v4_18.leg_volume.display = function(value)
   return "Leg Volume: "..value
@@ -609,7 +651,7 @@ end
 lme_lmeselect_level3_lmesource_v4_18.leg_volume.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.leg_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_level3_lmesource_v4_18.leg_volume.parse(range)
   local display = lme_lmeselect_level3_lmesource_v4_18.leg_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_level3_lmesource_v4_18.fields.leg_volume, range, value, display)
@@ -623,6 +665,9 @@ lme_lmeselect_level3_lmesource_v4_18.match_id = {}
 -- Size: Match Id
 lme_lmeselect_level3_lmesource_v4_18.match_id.size = 8
 
+-- Parse: Match Id
+lme_lmeselect_level3_lmesource_v4_18.match_id.parse = TvbRange.le_uint64
+
 -- Display: Match Id
 lme_lmeselect_level3_lmesource_v4_18.match_id.display = function(value)
   return "Match Id: "..value
@@ -632,7 +677,7 @@ end
 lme_lmeselect_level3_lmesource_v4_18.match_id.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.match_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lme_lmeselect_level3_lmesource_v4_18.match_id.parse(range)
   local display = lme_lmeselect_level3_lmesource_v4_18.match_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_level3_lmesource_v4_18.fields.match_id, range, value, display)
@@ -646,6 +691,9 @@ lme_lmeselect_level3_lmesource_v4_18.msg_count = {}
 -- Size: Msg Count
 lme_lmeselect_level3_lmesource_v4_18.msg_count.size = 1
 
+-- Parse: Msg Count
+lme_lmeselect_level3_lmesource_v4_18.msg_count.parse = TvbRange.uint
+
 -- Display: Msg Count
 lme_lmeselect_level3_lmesource_v4_18.msg_count.display = function(value)
   return "Msg Count: "..value
@@ -655,7 +703,7 @@ end
 lme_lmeselect_level3_lmesource_v4_18.msg_count.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.msg_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lme_lmeselect_level3_lmesource_v4_18.msg_count.parse(range)
   local display = lme_lmeselect_level3_lmesource_v4_18.msg_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_level3_lmesource_v4_18.fields.msg_count, range, value, display)
@@ -669,6 +717,9 @@ lme_lmeselect_level3_lmesource_v4_18.msg_size = {}
 -- Size: Msg Size
 lme_lmeselect_level3_lmesource_v4_18.msg_size.size = 2
 
+-- Parse: Msg Size
+lme_lmeselect_level3_lmesource_v4_18.msg_size.parse = TvbRange.le_uint
+
 -- Display: Msg Size
 lme_lmeselect_level3_lmesource_v4_18.msg_size.display = function(value)
   return "Msg Size: "..value
@@ -678,7 +729,7 @@ end
 lme_lmeselect_level3_lmesource_v4_18.msg_size.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.msg_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_level3_lmesource_v4_18.msg_size.parse(range)
   local display = lme_lmeselect_level3_lmesource_v4_18.msg_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_level3_lmesource_v4_18.fields.msg_size, range, value, display)
@@ -691,6 +742,9 @@ lme_lmeselect_level3_lmesource_v4_18.msg_type = {}
 
 -- Size: Msg Type
 lme_lmeselect_level3_lmesource_v4_18.msg_type.size = 2
+
+-- Parse: Msg Type
+lme_lmeselect_level3_lmesource_v4_18.msg_type.parse = TvbRange.le_uint
 
 -- Display: Msg Type
 lme_lmeselect_level3_lmesource_v4_18.msg_type.labels = {
@@ -715,7 +769,7 @@ end
 lme_lmeselect_level3_lmesource_v4_18.msg_type.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.msg_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_level3_lmesource_v4_18.msg_type.parse(range)
   local display = lme_lmeselect_level3_lmesource_v4_18.msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_level3_lmesource_v4_18.fields.msg_type, range, value, display)
@@ -729,6 +783,9 @@ lme_lmeselect_level3_lmesource_v4_18.new_seq_no = {}
 -- Size: New Seq No
 lme_lmeselect_level3_lmesource_v4_18.new_seq_no.size = 4
 
+-- Parse: New Seq No
+lme_lmeselect_level3_lmesource_v4_18.new_seq_no.parse = TvbRange.le_uint
+
 -- Display: New Seq No
 lme_lmeselect_level3_lmesource_v4_18.new_seq_no.display = function(value)
   return "New Seq No: "..value
@@ -738,7 +795,7 @@ end
 lme_lmeselect_level3_lmesource_v4_18.new_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.new_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_level3_lmesource_v4_18.new_seq_no.parse(range)
   local display = lme_lmeselect_level3_lmesource_v4_18.new_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_level3_lmesource_v4_18.fields.new_seq_no, range, value, display)
@@ -752,6 +809,9 @@ lme_lmeselect_level3_lmesource_v4_18.order_book_position = {}
 -- Size: Order Book Position
 lme_lmeselect_level3_lmesource_v4_18.order_book_position.size = 4
 
+-- Parse: Order Book Position
+lme_lmeselect_level3_lmesource_v4_18.order_book_position.parse = TvbRange.le_uint
+
 -- Display: Order Book Position
 lme_lmeselect_level3_lmesource_v4_18.order_book_position.display = function(value)
   return "Order Book Position: "..value
@@ -761,7 +821,7 @@ end
 lme_lmeselect_level3_lmesource_v4_18.order_book_position.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.order_book_position.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_level3_lmesource_v4_18.order_book_position.parse(range)
   local display = lme_lmeselect_level3_lmesource_v4_18.order_book_position.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_level3_lmesource_v4_18.fields.order_book_position, range, value, display)
@@ -774,6 +834,9 @@ lme_lmeselect_level3_lmesource_v4_18.order_id = {}
 
 -- Size: Order Id
 lme_lmeselect_level3_lmesource_v4_18.order_id.size = 8
+
+-- Parse: Order Id
+lme_lmeselect_level3_lmesource_v4_18.order_id.parse = TvbRange.le_uint64
 
 -- Display: Order Id
 lme_lmeselect_level3_lmesource_v4_18.order_id.display = function(value)
@@ -789,7 +852,7 @@ end
 lme_lmeselect_level3_lmesource_v4_18.order_id.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lme_lmeselect_level3_lmesource_v4_18.order_id.parse(range)
   local display = lme_lmeselect_level3_lmesource_v4_18.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_level3_lmesource_v4_18.fields.order_id, range, value, display)
@@ -803,6 +866,9 @@ lme_lmeselect_level3_lmesource_v4_18.pkt_size = {}
 -- Size: Pkt Size
 lme_lmeselect_level3_lmesource_v4_18.pkt_size.size = 2
 
+-- Parse: Pkt Size
+lme_lmeselect_level3_lmesource_v4_18.pkt_size.parse = TvbRange.le_uint
+
 -- Display: Pkt Size
 lme_lmeselect_level3_lmesource_v4_18.pkt_size.display = function(value)
   return "Pkt Size: "..value
@@ -812,7 +878,7 @@ end
 lme_lmeselect_level3_lmesource_v4_18.pkt_size.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.pkt_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_level3_lmesource_v4_18.pkt_size.parse(range)
   local display = lme_lmeselect_level3_lmesource_v4_18.pkt_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_level3_lmesource_v4_18.fields.pkt_size, range, value, display)
@@ -825,6 +891,9 @@ lme_lmeselect_level3_lmesource_v4_18.price = {}
 
 -- Size: Price
 lme_lmeselect_level3_lmesource_v4_18.price.size = 8
+
+-- Parse: Price
+lme_lmeselect_level3_lmesource_v4_18.price.parse = TvbRange.le_int64
 
 -- Display: Price
 lme_lmeselect_level3_lmesource_v4_18.price.display = function(raw, value)
@@ -850,7 +919,7 @@ end
 lme_lmeselect_level3_lmesource_v4_18.price.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = lme_lmeselect_level3_lmesource_v4_18.price.parse(range)
   local value = lme_lmeselect_level3_lmesource_v4_18.price.translate(raw)
   local display = lme_lmeselect_level3_lmesource_v4_18.price.display(raw, value, buffer, offset, packet, parent)
 
@@ -864,6 +933,9 @@ lme_lmeselect_level3_lmesource_v4_18.quote_request_type = {}
 
 -- Size: Quote Request Type
 lme_lmeselect_level3_lmesource_v4_18.quote_request_type.size = 1
+
+-- Parse: Quote Request Type
+lme_lmeselect_level3_lmesource_v4_18.quote_request_type.parse = TvbRange.uint
 
 -- Display: Quote Request Type
 lme_lmeselect_level3_lmesource_v4_18.quote_request_type.labels = {
@@ -879,7 +951,7 @@ end
 lme_lmeselect_level3_lmesource_v4_18.quote_request_type.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.quote_request_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lme_lmeselect_level3_lmesource_v4_18.quote_request_type.parse(range)
   local display = lme_lmeselect_level3_lmesource_v4_18.quote_request_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_level3_lmesource_v4_18.fields.quote_request_type, range, value, display)
@@ -893,11 +965,14 @@ lme_lmeselect_level3_lmesource_v4_18.send_time = {}
 -- Size: Send Time
 lme_lmeselect_level3_lmesource_v4_18.send_time.size = 8
 
+-- Parse: Send Time
+lme_lmeselect_level3_lmesource_v4_18.send_time.parse = TvbRange.le_uint64
+
 -- Dissect: Send Time
 lme_lmeselect_level3_lmesource_v4_18.send_time.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.send_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lme_lmeselect_level3_lmesource_v4_18.send_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_lme_lmeselect_level3_lmesource_v4_18.fields.send_time
@@ -916,6 +991,9 @@ lme_lmeselect_level3_lmesource_v4_18.seq_num = {}
 -- Size: Seq Num
 lme_lmeselect_level3_lmesource_v4_18.seq_num.size = 4
 
+-- Parse: Seq Num
+lme_lmeselect_level3_lmesource_v4_18.seq_num.parse = TvbRange.le_uint
+
 -- Display: Seq Num
 lme_lmeselect_level3_lmesource_v4_18.seq_num.display = function(value)
   return "Seq Num: "..value
@@ -925,7 +1003,7 @@ end
 lme_lmeselect_level3_lmesource_v4_18.seq_num.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_level3_lmesource_v4_18.seq_num.parse(range)
   local display = lme_lmeselect_level3_lmesource_v4_18.seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_level3_lmesource_v4_18.fields.seq_num, range, value, display)
@@ -939,11 +1017,14 @@ lme_lmeselect_level3_lmesource_v4_18.start_time = {}
 -- Size: Start Time
 lme_lmeselect_level3_lmesource_v4_18.start_time.size = 8
 
+-- Parse: Start Time
+lme_lmeselect_level3_lmesource_v4_18.start_time.parse = TvbRange.le_uint64
+
 -- Dissect: Start Time
 lme_lmeselect_level3_lmesource_v4_18.start_time.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.start_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lme_lmeselect_level3_lmesource_v4_18.start_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_lme_lmeselect_level3_lmesource_v4_18.fields.start_time
@@ -962,6 +1043,9 @@ lme_lmeselect_level3_lmesource_v4_18.strategy_leg_count = {}
 -- Size: Strategy Leg Count
 lme_lmeselect_level3_lmesource_v4_18.strategy_leg_count.size = 4
 
+-- Parse: Strategy Leg Count
+lme_lmeselect_level3_lmesource_v4_18.strategy_leg_count.parse = TvbRange.le_uint
+
 -- Display: Strategy Leg Count
 lme_lmeselect_level3_lmesource_v4_18.strategy_leg_count.display = function(value)
   return "Strategy Leg Count: "..value
@@ -971,7 +1055,7 @@ end
 lme_lmeselect_level3_lmesource_v4_18.strategy_leg_count.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.strategy_leg_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_level3_lmesource_v4_18.strategy_leg_count.parse(range)
   local display = lme_lmeselect_level3_lmesource_v4_18.strategy_leg_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_level3_lmesource_v4_18.fields.strategy_leg_count, range, value, display)
@@ -984,6 +1068,9 @@ lme_lmeselect_level3_lmesource_v4_18.sub_type_of_trade = {}
 
 -- Size: Sub Type Of Trade
 lme_lmeselect_level3_lmesource_v4_18.sub_type_of_trade.size = 1
+
+-- Parse: Sub Type Of Trade
+lme_lmeselect_level3_lmesource_v4_18.sub_type_of_trade.parse = TvbRange.uint
 
 -- Display: Sub Type Of Trade
 lme_lmeselect_level3_lmesource_v4_18.sub_type_of_trade.labels = {
@@ -1002,7 +1089,7 @@ end
 lme_lmeselect_level3_lmesource_v4_18.sub_type_of_trade.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.sub_type_of_trade.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lme_lmeselect_level3_lmesource_v4_18.sub_type_of_trade.parse(range)
   local display = lme_lmeselect_level3_lmesource_v4_18.sub_type_of_trade.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_level3_lmesource_v4_18.fields.sub_type_of_trade, range, value, display)
@@ -1016,11 +1103,14 @@ lme_lmeselect_level3_lmesource_v4_18.t_1 = {}
 -- Size: T 1
 lme_lmeselect_level3_lmesource_v4_18.t_1.size = 8
 
+-- Parse: T 1
+lme_lmeselect_level3_lmesource_v4_18.t_1.parse = TvbRange.le_uint64
+
 -- Dissect: T 1
 lme_lmeselect_level3_lmesource_v4_18.t_1.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.t_1.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lme_lmeselect_level3_lmesource_v4_18.t_1.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_lme_lmeselect_level3_lmesource_v4_18.fields.t_1
@@ -1046,11 +1136,14 @@ lme_lmeselect_level3_lmesource_v4_18.t_2 = {}
 -- Size: T 2
 lme_lmeselect_level3_lmesource_v4_18.t_2.size = 8
 
+-- Parse: T 2
+lme_lmeselect_level3_lmesource_v4_18.t_2.parse = TvbRange.le_uint64
+
 -- Dissect: T 2
 lme_lmeselect_level3_lmesource_v4_18.t_2.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.t_2.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lme_lmeselect_level3_lmesource_v4_18.t_2.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_lme_lmeselect_level3_lmesource_v4_18.fields.t_2
@@ -1076,11 +1169,14 @@ lme_lmeselect_level3_lmesource_v4_18.t_3 = {}
 -- Size: T 3
 lme_lmeselect_level3_lmesource_v4_18.t_3.size = 8
 
+-- Parse: T 3
+lme_lmeselect_level3_lmesource_v4_18.t_3.parse = TvbRange.le_uint64
+
 -- Dissect: T 3
 lme_lmeselect_level3_lmesource_v4_18.t_3.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.t_3.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lme_lmeselect_level3_lmesource_v4_18.t_3.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_lme_lmeselect_level3_lmesource_v4_18.fields.t_3
@@ -1106,11 +1202,14 @@ lme_lmeselect_level3_lmesource_v4_18.time_of_event = {}
 -- Size: Time Of Event
 lme_lmeselect_level3_lmesource_v4_18.time_of_event.size = 8
 
+-- Parse: Time Of Event
+lme_lmeselect_level3_lmesource_v4_18.time_of_event.parse = TvbRange.le_uint64
+
 -- Dissect: Time Of Event
 lme_lmeselect_level3_lmesource_v4_18.time_of_event.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.time_of_event.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lme_lmeselect_level3_lmesource_v4_18.time_of_event.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_lme_lmeselect_level3_lmesource_v4_18.fields.time_of_event
@@ -1129,6 +1228,9 @@ lme_lmeselect_level3_lmesource_v4_18.timetable_control_type = {}
 -- Size: Timetable Control Type
 lme_lmeselect_level3_lmesource_v4_18.timetable_control_type.size = 1
 
+-- Parse: Timetable Control Type
+lme_lmeselect_level3_lmesource_v4_18.timetable_control_type.parse = TvbRange.string
+
 -- Display: Timetable Control Type
 lme_lmeselect_level3_lmesource_v4_18.timetable_control_type.labels = {
   ["A"] = "Timetable Control Type: Automatic The Default Trading Schedule (A)",
@@ -1143,7 +1245,7 @@ end
 lme_lmeselect_level3_lmesource_v4_18.timetable_control_type.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.timetable_control_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lme_lmeselect_level3_lmesource_v4_18.timetable_control_type.parse(range)
   local display = lme_lmeselect_level3_lmesource_v4_18.timetable_control_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_level3_lmesource_v4_18.fields.timetable_control_type, range, value, display)
@@ -1157,6 +1259,9 @@ lme_lmeselect_level3_lmesource_v4_18.tradable_instrument_id = {}
 -- Size: Tradable Instrument Id
 lme_lmeselect_level3_lmesource_v4_18.tradable_instrument_id.size = 8
 
+-- Parse: Tradable Instrument Id
+lme_lmeselect_level3_lmesource_v4_18.tradable_instrument_id.parse = TvbRange.le_uint64
+
 -- Display: Tradable Instrument Id
 lme_lmeselect_level3_lmesource_v4_18.tradable_instrument_id.display = function(value)
   return "Tradable Instrument Id: "..value
@@ -1166,7 +1271,7 @@ end
 lme_lmeselect_level3_lmesource_v4_18.tradable_instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.tradable_instrument_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lme_lmeselect_level3_lmesource_v4_18.tradable_instrument_id.parse(range)
   local display = lme_lmeselect_level3_lmesource_v4_18.tradable_instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_level3_lmesource_v4_18.fields.tradable_instrument_id, range, value, display)
@@ -1179,6 +1284,9 @@ lme_lmeselect_level3_lmesource_v4_18.trade_buy_sell = {}
 
 -- Size: Trade Buy Sell
 lme_lmeselect_level3_lmesource_v4_18.trade_buy_sell.size = 1
+
+-- Parse: Trade Buy Sell
+lme_lmeselect_level3_lmesource_v4_18.trade_buy_sell.parse = TvbRange.string
 
 -- Display: Trade Buy Sell
 lme_lmeselect_level3_lmesource_v4_18.trade_buy_sell.labels = {
@@ -1194,7 +1302,7 @@ end
 lme_lmeselect_level3_lmesource_v4_18.trade_buy_sell.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.trade_buy_sell.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lme_lmeselect_level3_lmesource_v4_18.trade_buy_sell.parse(range)
   local display = lme_lmeselect_level3_lmesource_v4_18.trade_buy_sell.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_level3_lmesource_v4_18.fields.trade_buy_sell, range, value, display)
@@ -1207,6 +1315,9 @@ lme_lmeselect_level3_lmesource_v4_18.trade_cancel_flag = {}
 
 -- Size: Trade Cancel Flag
 lme_lmeselect_level3_lmesource_v4_18.trade_cancel_flag.size = 1
+
+-- Parse: Trade Cancel Flag
+lme_lmeselect_level3_lmesource_v4_18.trade_cancel_flag.parse = TvbRange.uint
 
 -- Display: Trade Cancel Flag
 lme_lmeselect_level3_lmesource_v4_18.trade_cancel_flag.labels = {
@@ -1222,7 +1333,7 @@ end
 lme_lmeselect_level3_lmesource_v4_18.trade_cancel_flag.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.trade_cancel_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lme_lmeselect_level3_lmesource_v4_18.trade_cancel_flag.parse(range)
   local display = lme_lmeselect_level3_lmesource_v4_18.trade_cancel_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_level3_lmesource_v4_18.fields.trade_cancel_flag, range, value, display)
@@ -1235,6 +1346,9 @@ lme_lmeselect_level3_lmesource_v4_18.trading_state = {}
 
 -- Size: Trading State
 lme_lmeselect_level3_lmesource_v4_18.trading_state.size = 1
+
+-- Parse: Trading State
+lme_lmeselect_level3_lmesource_v4_18.trading_state.parse = TvbRange.uint
 
 -- Display: Trading State
 lme_lmeselect_level3_lmesource_v4_18.trading_state.labels = {
@@ -1253,7 +1367,7 @@ end
 lme_lmeselect_level3_lmesource_v4_18.trading_state.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.trading_state.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lme_lmeselect_level3_lmesource_v4_18.trading_state.parse(range)
   local display = lme_lmeselect_level3_lmesource_v4_18.trading_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_level3_lmesource_v4_18.fields.trading_state, range, value, display)
@@ -1266,6 +1380,9 @@ lme_lmeselect_level3_lmesource_v4_18.trading_state_condition = {}
 
 -- Size: Trading State Condition
 lme_lmeselect_level3_lmesource_v4_18.trading_state_condition.size = 1
+
+-- Parse: Trading State Condition
+lme_lmeselect_level3_lmesource_v4_18.trading_state_condition.parse = TvbRange.string
 
 -- Display: Trading State Condition
 lme_lmeselect_level3_lmesource_v4_18.trading_state_condition.display = function(value)
@@ -1286,7 +1403,7 @@ end
 lme_lmeselect_level3_lmesource_v4_18.trading_state_condition.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.trading_state_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lme_lmeselect_level3_lmesource_v4_18.trading_state_condition.parse(range)
   local display = lme_lmeselect_level3_lmesource_v4_18.trading_state_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_level3_lmesource_v4_18.fields.trading_state_condition, range, value, display)
@@ -1329,6 +1446,9 @@ lme_lmeselect_level3_lmesource_v4_18.volume = {}
 -- Size: Volume
 lme_lmeselect_level3_lmesource_v4_18.volume.size = 4
 
+-- Parse: Volume
+lme_lmeselect_level3_lmesource_v4_18.volume.parse = TvbRange.le_uint
+
 -- Display: Volume
 lme_lmeselect_level3_lmesource_v4_18.volume.display = function(value)
   -- Check if field has value
@@ -1343,7 +1463,7 @@ end
 lme_lmeselect_level3_lmesource_v4_18.volume.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_level3_lmesource_v4_18.volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_level3_lmesource_v4_18.volume.parse(range)
   local display = lme_lmeselect_level3_lmesource_v4_18.volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_level3_lmesource_v4_18.fields.volume, range, value, display)

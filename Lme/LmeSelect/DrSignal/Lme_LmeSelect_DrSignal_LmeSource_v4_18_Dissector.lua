@@ -105,6 +105,9 @@ lme_lmeselect_drsignal_lmesource_v4_18.dr_status = {}
 -- Size: Dr Status
 lme_lmeselect_drsignal_lmesource_v4_18.dr_status.size = 4
 
+-- Parse: Dr Status
+lme_lmeselect_drsignal_lmesource_v4_18.dr_status.parse = TvbRange.le_uint
+
 -- Display: Dr Status
 lme_lmeselect_drsignal_lmesource_v4_18.dr_status.labels = {
   [1] = "Dr Status: Dr In Progress (1)",
@@ -119,7 +122,7 @@ end
 lme_lmeselect_drsignal_lmesource_v4_18.dr_status.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_drsignal_lmesource_v4_18.dr_status.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_drsignal_lmesource_v4_18.dr_status.parse(range)
   local display = lme_lmeselect_drsignal_lmesource_v4_18.dr_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_drsignal_lmesource_v4_18.fields.dr_status, range, value, display)
@@ -133,6 +136,9 @@ lme_lmeselect_drsignal_lmesource_v4_18.filler = {}
 -- Size: Filler
 lme_lmeselect_drsignal_lmesource_v4_18.filler.size = 1
 
+-- Parse: Filler
+lme_lmeselect_drsignal_lmesource_v4_18.filler.parse = TvbRange.string
+
 -- Display: Filler
 lme_lmeselect_drsignal_lmesource_v4_18.filler.display = function(value)
   return "Filler: "..value
@@ -142,7 +148,7 @@ end
 lme_lmeselect_drsignal_lmesource_v4_18.filler.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_drsignal_lmesource_v4_18.filler.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lme_lmeselect_drsignal_lmesource_v4_18.filler.parse(range)
   local display = lme_lmeselect_drsignal_lmesource_v4_18.filler.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_drsignal_lmesource_v4_18.fields.filler, range, value, display)
@@ -156,6 +162,9 @@ lme_lmeselect_drsignal_lmesource_v4_18.msg_count = {}
 -- Size: Msg Count
 lme_lmeselect_drsignal_lmesource_v4_18.msg_count.size = 1
 
+-- Parse: Msg Count
+lme_lmeselect_drsignal_lmesource_v4_18.msg_count.parse = TvbRange.uint
+
 -- Display: Msg Count
 lme_lmeselect_drsignal_lmesource_v4_18.msg_count.display = function(value)
   return "Msg Count: "..value
@@ -165,7 +174,7 @@ end
 lme_lmeselect_drsignal_lmesource_v4_18.msg_count.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_drsignal_lmesource_v4_18.msg_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lme_lmeselect_drsignal_lmesource_v4_18.msg_count.parse(range)
   local display = lme_lmeselect_drsignal_lmesource_v4_18.msg_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_drsignal_lmesource_v4_18.fields.msg_count, range, value, display)
@@ -179,6 +188,9 @@ lme_lmeselect_drsignal_lmesource_v4_18.msg_size = {}
 -- Size: Msg Size
 lme_lmeselect_drsignal_lmesource_v4_18.msg_size.size = 2
 
+-- Parse: Msg Size
+lme_lmeselect_drsignal_lmesource_v4_18.msg_size.parse = TvbRange.le_uint
+
 -- Display: Msg Size
 lme_lmeselect_drsignal_lmesource_v4_18.msg_size.display = function(value)
   return "Msg Size: "..value
@@ -188,7 +200,7 @@ end
 lme_lmeselect_drsignal_lmesource_v4_18.msg_size.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_drsignal_lmesource_v4_18.msg_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_drsignal_lmesource_v4_18.msg_size.parse(range)
   local display = lme_lmeselect_drsignal_lmesource_v4_18.msg_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_drsignal_lmesource_v4_18.fields.msg_size, range, value, display)
@@ -201,6 +213,9 @@ lme_lmeselect_drsignal_lmesource_v4_18.msg_type = {}
 
 -- Size: Msg Type
 lme_lmeselect_drsignal_lmesource_v4_18.msg_type.size = 2
+
+-- Parse: Msg Type
+lme_lmeselect_drsignal_lmesource_v4_18.msg_type.parse = TvbRange.le_uint
 
 -- Display: Msg Type
 lme_lmeselect_drsignal_lmesource_v4_18.msg_type.labels = {
@@ -216,7 +231,7 @@ end
 lme_lmeselect_drsignal_lmesource_v4_18.msg_type.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_drsignal_lmesource_v4_18.msg_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_drsignal_lmesource_v4_18.msg_type.parse(range)
   local display = lme_lmeselect_drsignal_lmesource_v4_18.msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_drsignal_lmesource_v4_18.fields.msg_type, range, value, display)
@@ -230,6 +245,9 @@ lme_lmeselect_drsignal_lmesource_v4_18.new_seq_no = {}
 -- Size: New Seq No
 lme_lmeselect_drsignal_lmesource_v4_18.new_seq_no.size = 4
 
+-- Parse: New Seq No
+lme_lmeselect_drsignal_lmesource_v4_18.new_seq_no.parse = TvbRange.le_uint
+
 -- Display: New Seq No
 lme_lmeselect_drsignal_lmesource_v4_18.new_seq_no.display = function(value)
   return "New Seq No: "..value
@@ -239,7 +257,7 @@ end
 lme_lmeselect_drsignal_lmesource_v4_18.new_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_drsignal_lmesource_v4_18.new_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_drsignal_lmesource_v4_18.new_seq_no.parse(range)
   local display = lme_lmeselect_drsignal_lmesource_v4_18.new_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_drsignal_lmesource_v4_18.fields.new_seq_no, range, value, display)
@@ -253,6 +271,9 @@ lme_lmeselect_drsignal_lmesource_v4_18.pkt_size = {}
 -- Size: Pkt Size
 lme_lmeselect_drsignal_lmesource_v4_18.pkt_size.size = 2
 
+-- Parse: Pkt Size
+lme_lmeselect_drsignal_lmesource_v4_18.pkt_size.parse = TvbRange.le_uint
+
 -- Display: Pkt Size
 lme_lmeselect_drsignal_lmesource_v4_18.pkt_size.display = function(value)
   return "Pkt Size: "..value
@@ -262,7 +283,7 @@ end
 lme_lmeselect_drsignal_lmesource_v4_18.pkt_size.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_drsignal_lmesource_v4_18.pkt_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_drsignal_lmesource_v4_18.pkt_size.parse(range)
   local display = lme_lmeselect_drsignal_lmesource_v4_18.pkt_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_drsignal_lmesource_v4_18.fields.pkt_size, range, value, display)
@@ -276,11 +297,14 @@ lme_lmeselect_drsignal_lmesource_v4_18.send_time = {}
 -- Size: Send Time
 lme_lmeselect_drsignal_lmesource_v4_18.send_time.size = 8
 
+-- Parse: Send Time
+lme_lmeselect_drsignal_lmesource_v4_18.send_time.parse = TvbRange.le_uint64
+
 -- Dissect: Send Time
 lme_lmeselect_drsignal_lmesource_v4_18.send_time.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_drsignal_lmesource_v4_18.send_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lme_lmeselect_drsignal_lmesource_v4_18.send_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_lme_lmeselect_drsignal_lmesource_v4_18.fields.send_time
@@ -299,6 +323,9 @@ lme_lmeselect_drsignal_lmesource_v4_18.seq_num = {}
 -- Size: Seq Num
 lme_lmeselect_drsignal_lmesource_v4_18.seq_num.size = 4
 
+-- Parse: Seq Num
+lme_lmeselect_drsignal_lmesource_v4_18.seq_num.parse = TvbRange.le_uint
+
 -- Display: Seq Num
 lme_lmeselect_drsignal_lmesource_v4_18.seq_num.display = function(value)
   return "Seq Num: "..value
@@ -308,7 +335,7 @@ end
 lme_lmeselect_drsignal_lmesource_v4_18.seq_num.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_drsignal_lmesource_v4_18.seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_drsignal_lmesource_v4_18.seq_num.parse(range)
   local display = lme_lmeselect_drsignal_lmesource_v4_18.seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_drsignal_lmesource_v4_18.fields.seq_num, range, value, display)

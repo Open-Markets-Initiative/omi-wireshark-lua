@@ -84,10 +84,10 @@ omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.fields.sequenced_data_packet
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.not_a_number = ProtoExpert.new("omi.tradelogiq.omegaats.snapshotrecovery.itch.v1.09.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.undecoded = ProtoExpert.new("omi.tradelogiq.omegaats.snapshotrecovery.itch.v1.09.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.trailing_bytes = ProtoExpert.new("omi.tradelogiq.omegaats.snapshotrecovery.itch.v1.09.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.packet_length_too_small = ProtoExpert.new("omi.tradelogiq.omegaats.snapshotrecovery.itch.v1.09.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.not_a_number = ProtoExpert.new("tradelogiq.omegaats.snapshotrecovery.itch.v1.09.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.undecoded = ProtoExpert.new("tradelogiq.omegaats.snapshotrecovery.itch.v1.09.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.trailing_bytes = ProtoExpert.new("tradelogiq.omegaats.snapshotrecovery.itch.v1.09.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.experts.packet_length_too_small = ProtoExpert.new("tradelogiq.omegaats.snapshotrecovery.itch.v1.09.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Tradelogiq OmegaAts SnapshotRecovery Itch 1.09 Formatting
@@ -327,6 +327,9 @@ tradelogiq_omegaats_snapshotrecovery_itch_v1_09.board_lot_size = {}
 -- Size: Board Lot Size
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.board_lot_size.size = 4
 
+-- Parse: Board Lot Size
+tradelogiq_omegaats_snapshotrecovery_itch_v1_09.board_lot_size.parse = TvbRange.uint
+
 -- Display: Board Lot Size
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.board_lot_size.display = function(value)
   return "Board Lot Size: "..value
@@ -336,7 +339,7 @@ end
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.board_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.board_lot_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.board_lot_size.parse(range)
   local display = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.board_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.fields.board_lot_size, range, value, display)
@@ -349,6 +352,9 @@ tradelogiq_omegaats_snapshotrecovery_itch_v1_09.buy_sell_indicator = {}
 
 -- Size: Buy Sell Indicator
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.buy_sell_indicator.size = 1
+
+-- Parse: Buy Sell Indicator
+tradelogiq_omegaats_snapshotrecovery_itch_v1_09.buy_sell_indicator.parse = TvbRange.string
 
 -- Display: Buy Sell Indicator
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.buy_sell_indicator.labels = {
@@ -364,7 +370,7 @@ end
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.buy_sell_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.buy_sell_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.buy_sell_indicator.parse(range)
   local display = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.buy_sell_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.fields.buy_sell_indicator, range, value, display)
@@ -377,6 +383,9 @@ tradelogiq_omegaats_snapshotrecovery_itch_v1_09.client_packet_type = {}
 
 -- Size: Client Packet Type
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.client_packet_type.size = 1
+
+-- Parse: Client Packet Type
+tradelogiq_omegaats_snapshotrecovery_itch_v1_09.client_packet_type.parse = TvbRange.string
 
 -- Display: Client Packet Type
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.client_packet_type.labels = {
@@ -394,7 +403,7 @@ end
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.client_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.client_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.client_packet_type.parse(range)
   local display = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.client_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.fields.client_packet_type, range, value, display)
@@ -459,6 +468,9 @@ tradelogiq_omegaats_snapshotrecovery_itch_v1_09.dividend_indicator = {}
 -- Size: Dividend Indicator
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.dividend_indicator.size = 1
 
+-- Parse: Dividend Indicator
+tradelogiq_omegaats_snapshotrecovery_itch_v1_09.dividend_indicator.parse = TvbRange.string
+
 -- Display: Dividend Indicator
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.dividend_indicator.labels = {
   ["A"] = "Dividend Indicator: Annual (A)",
@@ -475,7 +487,7 @@ end
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.dividend_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.dividend_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.dividend_indicator.parse(range)
   local display = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.dividend_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.fields.dividend_indicator, range, value, display)
@@ -488,6 +500,9 @@ tradelogiq_omegaats_snapshotrecovery_itch_v1_09.event_code = {}
 
 -- Size: Event Code
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.event_code.size = 1
+
+-- Parse: Event Code
+tradelogiq_omegaats_snapshotrecovery_itch_v1_09.event_code.parse = TvbRange.string
 
 -- Display: Event Code
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.event_code.labels = {
@@ -509,7 +524,7 @@ end
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.event_code.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.event_code.parse(range)
   local display = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.fields.event_code, range, value, display)
@@ -523,6 +538,9 @@ tradelogiq_omegaats_snapshotrecovery_itch_v1_09.exec_broker_id = {}
 -- Size: Exec Broker Id
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.exec_broker_id.size = 2
 
+-- Parse: Exec Broker Id
+tradelogiq_omegaats_snapshotrecovery_itch_v1_09.exec_broker_id.parse = TvbRange.uint
+
 -- Display: Exec Broker Id
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.exec_broker_id.display = function(value)
   return "Exec Broker Id: "..value
@@ -532,7 +550,7 @@ end
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.exec_broker_id.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.exec_broker_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.exec_broker_id.parse(range)
   local display = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.exec_broker_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.fields.exec_broker_id, range, value, display)
@@ -573,6 +591,9 @@ tradelogiq_omegaats_snapshotrecovery_itch_v1_09.frequency = {}
 -- Size: Frequency
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.frequency.size = 1
 
+-- Parse: Frequency
+tradelogiq_omegaats_snapshotrecovery_itch_v1_09.frequency.parse = TvbRange.string
+
 -- Display: Frequency
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.frequency.labels = {
   ["A"] = "Frequency: Annual (A)",
@@ -589,7 +610,7 @@ end
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.frequency.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.frequency.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.frequency.parse(range)
   local display = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.frequency.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.fields.frequency, range, value, display)
@@ -603,6 +624,9 @@ tradelogiq_omegaats_snapshotrecovery_itch_v1_09.instrument_id = {}
 -- Size: Instrument Id
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.instrument_id.size = 2
 
+-- Parse: Instrument Id
+tradelogiq_omegaats_snapshotrecovery_itch_v1_09.instrument_id.parse = TvbRange.uint
+
 -- Display: Instrument Id
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.instrument_id.display = function(value)
   return "Instrument Id: "..value
@@ -612,7 +636,7 @@ end
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.instrument_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.instrument_id.parse(range)
   local display = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.fields.instrument_id, range, value, display)
@@ -625,6 +649,9 @@ tradelogiq_omegaats_snapshotrecovery_itch_v1_09.market = {}
 
 -- Size: Market
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.market.size = 1
+
+-- Parse: Market
+tradelogiq_omegaats_snapshotrecovery_itch_v1_09.market.parse = TvbRange.string
 
 -- Display: Market
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.market.labels = {
@@ -644,7 +671,7 @@ end
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.market.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.market.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.market.parse(range)
   local display = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.fields.market, range, value, display)
@@ -657,6 +684,9 @@ tradelogiq_omegaats_snapshotrecovery_itch_v1_09.message_type = {}
 
 -- Size: Message Type
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.message_type.size = 1
+
+-- Parse: Message Type
+tradelogiq_omegaats_snapshotrecovery_itch_v1_09.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.message_type.labels = {
@@ -675,7 +705,7 @@ end
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.message_type.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.message_type.parse(range)
   local display = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.fields.message_type, range, value, display)
@@ -689,6 +719,9 @@ tradelogiq_omegaats_snapshotrecovery_itch_v1_09.order_reference_number = {}
 -- Size: Order Reference Number
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.order_reference_number.size = 4
 
+-- Parse: Order Reference Number
+tradelogiq_omegaats_snapshotrecovery_itch_v1_09.order_reference_number.parse = TvbRange.uint
+
 -- Display: Order Reference Number
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.order_reference_number.display = function(value)
   return "Order Reference Number: "..value
@@ -698,7 +731,7 @@ end
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.order_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.order_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.order_reference_number.parse(range)
   local display = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.order_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.fields.order_reference_number, range, value, display)
@@ -712,6 +745,9 @@ tradelogiq_omegaats_snapshotrecovery_itch_v1_09.packet_length = {}
 -- Size: Packet Length
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.packet_length.size = 2
 
+-- Parse: Packet Length
+tradelogiq_omegaats_snapshotrecovery_itch_v1_09.packet_length.parse = TvbRange.uint
+
 -- Display: Packet Length
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -721,7 +757,7 @@ end
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.packet_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.packet_length.parse(range)
   local display = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.fields.packet_length, range, value, display)
@@ -758,6 +794,9 @@ tradelogiq_omegaats_snapshotrecovery_itch_v1_09.price = {}
 -- Size: Price
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.price.size = 4
 
+-- Parse: Price
+tradelogiq_omegaats_snapshotrecovery_itch_v1_09.price.parse = TvbRange.uint
+
 -- Display: Price
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.price.display = function(value)
   return "Price: "..value
@@ -772,7 +811,7 @@ end
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.price.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.price.parse(range)
   local value = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.price.translate(raw)
   local display = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.price.display(value, buffer, offset, packet, parent)
 
@@ -815,6 +854,9 @@ tradelogiq_omegaats_snapshotrecovery_itch_v1_09.reject_reason_code = {}
 -- Size: Reject Reason Code
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.reject_reason_code.size = 1
 
+-- Parse: Reject Reason Code
+tradelogiq_omegaats_snapshotrecovery_itch_v1_09.reject_reason_code.parse = TvbRange.string
+
 -- Display: Reject Reason Code
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.reject_reason_code.labels = {
   ["A"] = "Reject Reason Code: Not Authorized (A)",
@@ -829,7 +871,7 @@ end
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.reject_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.reject_reason_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.reject_reason_code.parse(range)
   local display = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.reject_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.fields.reject_reason_code, range, value, display)
@@ -904,6 +946,9 @@ tradelogiq_omegaats_snapshotrecovery_itch_v1_09.reserved_2 = {}
 -- Size: Reserved 2
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.reserved_2.size = 2
 
+-- Parse: Reserved 2
+tradelogiq_omegaats_snapshotrecovery_itch_v1_09.reserved_2.parse = TvbRange.bytes
+
 -- Display: Reserved 2
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.reserved_2.display = function(value)
   return "Reserved 2: "..value
@@ -913,7 +958,7 @@ end
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.reserved_2.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.reserved_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.reserved_2.parse(range):tohex(false, " ")
   local display = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.fields.reserved_2, range, range:raw(), display)
@@ -927,6 +972,9 @@ tradelogiq_omegaats_snapshotrecovery_itch_v1_09.reserved_3 = {}
 -- Size: Reserved 3
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.reserved_3.size = 3
 
+-- Parse: Reserved 3
+tradelogiq_omegaats_snapshotrecovery_itch_v1_09.reserved_3.parse = TvbRange.bytes
+
 -- Display: Reserved 3
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.reserved_3.display = function(value)
   return "Reserved 3: "..value
@@ -936,7 +984,7 @@ end
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.reserved_3.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.reserved_3.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.reserved_3.parse(range):tohex(false, " ")
   local display = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.reserved_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.fields.reserved_3, range, range:raw(), display)
@@ -950,6 +998,9 @@ tradelogiq_omegaats_snapshotrecovery_itch_v1_09.reserved_9 = {}
 -- Size: Reserved 9
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.reserved_9.size = 9
 
+-- Parse: Reserved 9
+tradelogiq_omegaats_snapshotrecovery_itch_v1_09.reserved_9.parse = TvbRange.bytes
+
 -- Display: Reserved 9
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.reserved_9.display = function(value)
   return "Reserved 9: "..value
@@ -959,7 +1010,7 @@ end
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.reserved_9.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.reserved_9.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.reserved_9.parse(range):tohex(false, " ")
   local display = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.reserved_9.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.fields.reserved_9, range, range:raw(), display)
@@ -972,6 +1023,9 @@ tradelogiq_omegaats_snapshotrecovery_itch_v1_09.security_type = {}
 
 -- Size: Security Type
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.security_type.size = 1
+
+-- Parse: Security Type
+tradelogiq_omegaats_snapshotrecovery_itch_v1_09.security_type.parse = TvbRange.string
 
 -- Display: Security Type
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.security_type.labels = {
@@ -990,7 +1044,7 @@ end
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.security_type.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.security_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.security_type.parse(range)
   local display = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.security_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.fields.security_type, range, value, display)
@@ -1003,6 +1057,9 @@ tradelogiq_omegaats_snapshotrecovery_itch_v1_09.server_packet_type = {}
 
 -- Size: Server Packet Type
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.server_packet_type.size = 1
+
+-- Parse: Server Packet Type
+tradelogiq_omegaats_snapshotrecovery_itch_v1_09.server_packet_type.parse = TvbRange.string
 
 -- Display: Server Packet Type
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.server_packet_type.labels = {
@@ -1020,7 +1077,7 @@ end
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.server_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.server_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.server_packet_type.parse(range)
   local display = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.server_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.fields.server_packet_type, range, value, display)
@@ -1034,6 +1091,9 @@ tradelogiq_omegaats_snapshotrecovery_itch_v1_09.shares = {}
 -- Size: Shares
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.shares.size = 4
 
+-- Parse: Shares
+tradelogiq_omegaats_snapshotrecovery_itch_v1_09.shares.parse = TvbRange.uint
+
 -- Display: Shares
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.shares.display = function(value)
   return "Shares: "..value
@@ -1043,7 +1103,7 @@ end
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.shares.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.shares.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.shares.parse(range)
   local display = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.fields.shares, range, value, display)
@@ -1056,6 +1116,9 @@ tradelogiq_omegaats_snapshotrecovery_itch_v1_09.shortable = {}
 
 -- Size: Shortable
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.shortable.size = 1
+
+-- Parse: Shortable
+tradelogiq_omegaats_snapshotrecovery_itch_v1_09.shortable.parse = TvbRange.string
 
 -- Display: Shortable
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.shortable.labels = {
@@ -1072,7 +1135,7 @@ end
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.shortable.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.shortable.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.shortable.parse(range)
   local display = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.shortable.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.fields.shortable, range, value, display)
@@ -1109,6 +1172,9 @@ tradelogiq_omegaats_snapshotrecovery_itch_v1_09.timestamp = {}
 -- Size: Timestamp
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.timestamp.size = 8
 
+-- Parse: Timestamp
+tradelogiq_omegaats_snapshotrecovery_itch_v1_09.timestamp.parse = TvbRange.uint64
+
 -- Display: Timestamp
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.timestamp.display = function(value, buffer, offset, packet, parent)
   -- Raw display mode
@@ -1142,7 +1208,7 @@ end
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.timestamp.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.timestamp.parse(range)
   local display = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.timestamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.fields.timestamp, range, value, display)
@@ -1155,6 +1221,9 @@ tradelogiq_omegaats_snapshotrecovery_itch_v1_09.trading_state = {}
 
 -- Size: Trading State
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.trading_state.size = 1
+
+-- Parse: Trading State
+tradelogiq_omegaats_snapshotrecovery_itch_v1_09.trading_state.parse = TvbRange.string
 
 -- Display: Trading State
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.trading_state.labels = {
@@ -1170,7 +1239,7 @@ end
 tradelogiq_omegaats_snapshotrecovery_itch_v1_09.trading_state.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.trading_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.trading_state.parse(range)
   local display = tradelogiq_omegaats_snapshotrecovery_itch_v1_09.trading_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_snapshotrecovery_itch_v1_09.fields.trading_state, range, value, display)

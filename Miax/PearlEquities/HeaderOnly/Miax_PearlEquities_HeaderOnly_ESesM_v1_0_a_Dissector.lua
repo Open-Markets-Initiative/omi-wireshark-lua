@@ -69,9 +69,9 @@ omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.requested_matching_engine_
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_miax_pearlequities_headeronly_esesm_v1_0_a.experts.undecoded = ProtoExpert.new("omi.miax.pearlequities.headeronly.esesm.v1.0.a.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_miax_pearlequities_headeronly_esesm_v1_0_a.experts.trailing_bytes = ProtoExpert.new("omi.miax.pearlequities.headeronly.esesm.v1.0.a.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_miax_pearlequities_headeronly_esesm_v1_0_a.experts.esesm_packet_length_too_small = ProtoExpert.new("omi.miax.pearlequities.headeronly.esesm.v1.0.a.esesmpacketlengthtoosmall", "Esesm Packet Length too small to reach the end of its Esesm Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_pearlequities_headeronly_esesm_v1_0_a.experts.undecoded = ProtoExpert.new("miax.pearlequities.headeronly.esesm.v1.0.a.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_pearlequities_headeronly_esesm_v1_0_a.experts.trailing_bytes = ProtoExpert.new("miax.pearlequities.headeronly.esesm.v1.0.a.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_miax_pearlequities_headeronly_esesm_v1_0_a.experts.esesm_packet_length_too_small = ProtoExpert.new("miax.pearlequities.headeronly.esesm.v1.0.a.esesmpacketlengthtoosmall", "Esesm Packet Length too small to reach the end of its Esesm Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -190,6 +190,9 @@ miax_pearlequities_headeronly_esesm_v1_0_a.end_sequence_number = {}
 -- Size: End Sequence Number
 miax_pearlequities_headeronly_esesm_v1_0_a.end_sequence_number.size = 8
 
+-- Parse: End Sequence Number
+miax_pearlequities_headeronly_esesm_v1_0_a.end_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: End Sequence Number
 miax_pearlequities_headeronly_esesm_v1_0_a.end_sequence_number.display = function(value)
   return "End Sequence Number: "..value
@@ -199,7 +202,7 @@ end
 miax_pearlequities_headeronly_esesm_v1_0_a.end_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_headeronly_esesm_v1_0_a.end_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearlequities_headeronly_esesm_v1_0_a.end_sequence_number.parse(range)
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.end_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.end_sequence_number, range, value, display)
@@ -213,6 +216,9 @@ miax_pearlequities_headeronly_esesm_v1_0_a.esesm_packet_length = {}
 -- Size: Esesm Packet Length
 miax_pearlequities_headeronly_esesm_v1_0_a.esesm_packet_length.size = 2
 
+-- Parse: Esesm Packet Length
+miax_pearlequities_headeronly_esesm_v1_0_a.esesm_packet_length.parse = TvbRange.le_uint
+
 -- Display: Esesm Packet Length
 miax_pearlequities_headeronly_esesm_v1_0_a.esesm_packet_length.display = function(value)
   return "Esesm Packet Length: "..value
@@ -222,7 +228,7 @@ end
 miax_pearlequities_headeronly_esesm_v1_0_a.esesm_packet_length.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_headeronly_esesm_v1_0_a.esesm_packet_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearlequities_headeronly_esesm_v1_0_a.esesm_packet_length.parse(range)
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.esesm_packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.esesm_packet_length, range, value, display)
@@ -235,6 +241,9 @@ miax_pearlequities_headeronly_esesm_v1_0_a.esesm_packet_type = {}
 
 -- Size: Esesm Packet Type
 miax_pearlequities_headeronly_esesm_v1_0_a.esesm_packet_type.size = 1
+
+-- Parse: Esesm Packet Type
+miax_pearlequities_headeronly_esesm_v1_0_a.esesm_packet_type.parse = TvbRange.string
 
 -- Display: Esesm Packet Type
 miax_pearlequities_headeronly_esesm_v1_0_a.esesm_packet_type.labels = {
@@ -260,7 +269,7 @@ end
 miax_pearlequities_headeronly_esesm_v1_0_a.esesm_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_headeronly_esesm_v1_0_a.esesm_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_headeronly_esesm_v1_0_a.esesm_packet_type.parse(range)
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.esesm_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.esesm_packet_type, range, value, display)
@@ -297,6 +306,9 @@ miax_pearlequities_headeronly_esesm_v1_0_a.goodbye_reason = {}
 -- Size: Goodbye Reason
 miax_pearlequities_headeronly_esesm_v1_0_a.goodbye_reason.size = 1
 
+-- Parse: Goodbye Reason
+miax_pearlequities_headeronly_esesm_v1_0_a.goodbye_reason.parse = TvbRange.string
+
 -- Display: Goodbye Reason
 miax_pearlequities_headeronly_esesm_v1_0_a.goodbye_reason.labels = {
   ["B"] = "Goodbye Reason: Bad Packet (B)",
@@ -312,7 +324,7 @@ end
 miax_pearlequities_headeronly_esesm_v1_0_a.goodbye_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_headeronly_esesm_v1_0_a.goodbye_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_headeronly_esesm_v1_0_a.goodbye_reason.parse(range)
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.goodbye_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.goodbye_reason, range, value, display)
@@ -326,6 +338,9 @@ miax_pearlequities_headeronly_esesm_v1_0_a.highest_sequence_number = {}
 -- Size: Highest Sequence Number
 miax_pearlequities_headeronly_esesm_v1_0_a.highest_sequence_number.size = 8
 
+-- Parse: Highest Sequence Number
+miax_pearlequities_headeronly_esesm_v1_0_a.highest_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Highest Sequence Number
 miax_pearlequities_headeronly_esesm_v1_0_a.highest_sequence_number.display = function(value)
   return "Highest Sequence Number: "..value
@@ -335,7 +350,7 @@ end
 miax_pearlequities_headeronly_esesm_v1_0_a.highest_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_headeronly_esesm_v1_0_a.highest_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearlequities_headeronly_esesm_v1_0_a.highest_sequence_number.parse(range)
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.highest_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.highest_sequence_number, range, value, display)
@@ -348,6 +363,9 @@ miax_pearlequities_headeronly_esesm_v1_0_a.login_status = {}
 
 -- Size: Login Status
 miax_pearlequities_headeronly_esesm_v1_0_a.login_status.size = 1
+
+-- Parse: Login Status
+miax_pearlequities_headeronly_esesm_v1_0_a.login_status.parse = TvbRange.string
 
 -- Display: Login Status
 miax_pearlequities_headeronly_esesm_v1_0_a.login_status.display = function(value)
@@ -386,7 +404,7 @@ end
 miax_pearlequities_headeronly_esesm_v1_0_a.login_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_headeronly_esesm_v1_0_a.login_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_headeronly_esesm_v1_0_a.login_status.parse(range)
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.login_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.login_status, range, value, display)
@@ -399,6 +417,9 @@ miax_pearlequities_headeronly_esesm_v1_0_a.logout_reason = {}
 
 -- Size: Logout Reason
 miax_pearlequities_headeronly_esesm_v1_0_a.logout_reason.size = 1
+
+-- Parse: Logout Reason
+miax_pearlequities_headeronly_esesm_v1_0_a.logout_reason.parse = TvbRange.string
 
 -- Display: Logout Reason
 miax_pearlequities_headeronly_esesm_v1_0_a.logout_reason.display = function(value)
@@ -422,7 +443,7 @@ end
 miax_pearlequities_headeronly_esesm_v1_0_a.logout_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_headeronly_esesm_v1_0_a.logout_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_headeronly_esesm_v1_0_a.logout_reason.parse(range)
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.logout_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.logout_reason, range, value, display)
@@ -455,6 +476,9 @@ miax_pearlequities_headeronly_esesm_v1_0_a.matching_engine_id = {}
 -- Size: Matching Engine Id
 miax_pearlequities_headeronly_esesm_v1_0_a.matching_engine_id.size = 1
 
+-- Parse: Matching Engine Id
+miax_pearlequities_headeronly_esesm_v1_0_a.matching_engine_id.parse = TvbRange.uint
+
 -- Display: Matching Engine Id
 miax_pearlequities_headeronly_esesm_v1_0_a.matching_engine_id.display = function(value)
   return "Matching Engine Id: "..value
@@ -464,7 +488,7 @@ end
 miax_pearlequities_headeronly_esesm_v1_0_a.matching_engine_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_headeronly_esesm_v1_0_a.matching_engine_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearlequities_headeronly_esesm_v1_0_a.matching_engine_id.parse(range)
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.matching_engine_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.matching_engine_id, range, value, display)
@@ -478,6 +502,9 @@ miax_pearlequities_headeronly_esesm_v1_0_a.number_of_matching_engines = {}
 -- Size: Number Of Matching Engines
 miax_pearlequities_headeronly_esesm_v1_0_a.number_of_matching_engines.size = 1
 
+-- Parse: Number Of Matching Engines
+miax_pearlequities_headeronly_esesm_v1_0_a.number_of_matching_engines.parse = TvbRange.uint
+
 -- Display: Number Of Matching Engines
 miax_pearlequities_headeronly_esesm_v1_0_a.number_of_matching_engines.display = function(value)
   return "Number Of Matching Engines: "..value
@@ -487,7 +514,7 @@ end
 miax_pearlequities_headeronly_esesm_v1_0_a.number_of_matching_engines.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_headeronly_esesm_v1_0_a.number_of_matching_engines.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearlequities_headeronly_esesm_v1_0_a.number_of_matching_engines.parse(range)
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.number_of_matching_engines.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.number_of_matching_engines, range, value, display)
@@ -501,6 +528,9 @@ miax_pearlequities_headeronly_esesm_v1_0_a.requested_sequence_number = {}
 -- Size: Requested Sequence Number
 miax_pearlequities_headeronly_esesm_v1_0_a.requested_sequence_number.size = 8
 
+-- Parse: Requested Sequence Number
+miax_pearlequities_headeronly_esesm_v1_0_a.requested_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Requested Sequence Number
 miax_pearlequities_headeronly_esesm_v1_0_a.requested_sequence_number.display = function(value)
   return "Requested Sequence Number: "..value
@@ -510,7 +540,7 @@ end
 miax_pearlequities_headeronly_esesm_v1_0_a.requested_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_headeronly_esesm_v1_0_a.requested_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearlequities_headeronly_esesm_v1_0_a.requested_sequence_number.parse(range)
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.requested_sequence_number, range, value, display)
@@ -524,6 +554,9 @@ miax_pearlequities_headeronly_esesm_v1_0_a.requested_trading_session_id = {}
 -- Size: Requested Trading Session Id
 miax_pearlequities_headeronly_esesm_v1_0_a.requested_trading_session_id.size = 1
 
+-- Parse: Requested Trading Session Id
+miax_pearlequities_headeronly_esesm_v1_0_a.requested_trading_session_id.parse = TvbRange.uint
+
 -- Display: Requested Trading Session Id
 miax_pearlequities_headeronly_esesm_v1_0_a.requested_trading_session_id.display = function(value)
   return "Requested Trading Session Id: "..value
@@ -533,7 +566,7 @@ end
 miax_pearlequities_headeronly_esesm_v1_0_a.requested_trading_session_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_headeronly_esesm_v1_0_a.requested_trading_session_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearlequities_headeronly_esesm_v1_0_a.requested_trading_session_id.parse(range)
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.requested_trading_session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.requested_trading_session_id, range, value, display)
@@ -547,6 +580,9 @@ miax_pearlequities_headeronly_esesm_v1_0_a.sequence_number = {}
 -- Size: Sequence Number
 miax_pearlequities_headeronly_esesm_v1_0_a.sequence_number.size = 8
 
+-- Parse: Sequence Number
+miax_pearlequities_headeronly_esesm_v1_0_a.sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Sequence Number
 miax_pearlequities_headeronly_esesm_v1_0_a.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -556,7 +592,7 @@ end
 miax_pearlequities_headeronly_esesm_v1_0_a.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_headeronly_esesm_v1_0_a.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearlequities_headeronly_esesm_v1_0_a.sequence_number.parse(range)
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.sequence_number, range, value, display)
@@ -570,6 +606,9 @@ miax_pearlequities_headeronly_esesm_v1_0_a.sequenced_message = {}
 -- Size: Sequenced Message
 miax_pearlequities_headeronly_esesm_v1_0_a.sequenced_message.size = 0
 
+-- Parse: Sequenced Message
+miax_pearlequities_headeronly_esesm_v1_0_a.sequenced_message.parse = TvbRange.bytes
+
 -- Display: Sequenced Message
 miax_pearlequities_headeronly_esesm_v1_0_a.sequenced_message.display = function(value)
   return "Sequenced Message: "..value
@@ -579,7 +618,7 @@ end
 miax_pearlequities_headeronly_esesm_v1_0_a.sequenced_message.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_headeronly_esesm_v1_0_a.sequenced_message.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_pearlequities_headeronly_esesm_v1_0_a.sequenced_message.parse(range):tohex(false, " ")
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.sequenced_message.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.sequenced_message, range, range:raw(), display)
@@ -593,6 +632,9 @@ miax_pearlequities_headeronly_esesm_v1_0_a.sequenced_message_type = {}
 -- Size: Sequenced Message Type
 miax_pearlequities_headeronly_esesm_v1_0_a.sequenced_message_type.size = 2
 
+-- Parse: Sequenced Message Type
+miax_pearlequities_headeronly_esesm_v1_0_a.sequenced_message_type.parse = TvbRange.string
+
 -- Display: Sequenced Message Type
 miax_pearlequities_headeronly_esesm_v1_0_a.sequenced_message_type.display = function(value)
   return "Sequenced Message Type: "..value
@@ -602,7 +644,7 @@ end
 miax_pearlequities_headeronly_esesm_v1_0_a.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_headeronly_esesm_v1_0_a.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_headeronly_esesm_v1_0_a.sequenced_message_type.parse(range)
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.sequenced_message_type, range, value, display)
@@ -616,6 +658,9 @@ miax_pearlequities_headeronly_esesm_v1_0_a.start_sequence_number = {}
 -- Size: Start Sequence Number
 miax_pearlequities_headeronly_esesm_v1_0_a.start_sequence_number.size = 8
 
+-- Parse: Start Sequence Number
+miax_pearlequities_headeronly_esesm_v1_0_a.start_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Start Sequence Number
 miax_pearlequities_headeronly_esesm_v1_0_a.start_sequence_number.display = function(value)
   return "Start Sequence Number: "..value
@@ -625,7 +670,7 @@ end
 miax_pearlequities_headeronly_esesm_v1_0_a.start_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_headeronly_esesm_v1_0_a.start_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearlequities_headeronly_esesm_v1_0_a.start_sequence_number.parse(range)
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.start_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.start_sequence_number, range, value, display)
@@ -658,6 +703,9 @@ miax_pearlequities_headeronly_esesm_v1_0_a.trading_session_id = {}
 -- Size: Trading Session Id
 miax_pearlequities_headeronly_esesm_v1_0_a.trading_session_id.size = 1
 
+-- Parse: Trading Session Id
+miax_pearlequities_headeronly_esesm_v1_0_a.trading_session_id.parse = TvbRange.uint
+
 -- Display: Trading Session Id
 miax_pearlequities_headeronly_esesm_v1_0_a.trading_session_id.display = function(value)
   return "Trading Session Id: "..value
@@ -667,7 +715,7 @@ end
 miax_pearlequities_headeronly_esesm_v1_0_a.trading_session_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_headeronly_esesm_v1_0_a.trading_session_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearlequities_headeronly_esesm_v1_0_a.trading_session_id.parse(range)
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.trading_session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.trading_session_id, range, value, display)
@@ -681,6 +729,9 @@ miax_pearlequities_headeronly_esesm_v1_0_a.unsequenced_message = {}
 -- Size: Unsequenced Message
 miax_pearlequities_headeronly_esesm_v1_0_a.unsequenced_message.size = 0
 
+-- Parse: Unsequenced Message
+miax_pearlequities_headeronly_esesm_v1_0_a.unsequenced_message.parse = TvbRange.bytes
+
 -- Display: Unsequenced Message
 miax_pearlequities_headeronly_esesm_v1_0_a.unsequenced_message.display = function(value)
   return "Unsequenced Message: "..value
@@ -690,7 +741,7 @@ end
 miax_pearlequities_headeronly_esesm_v1_0_a.unsequenced_message.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_headeronly_esesm_v1_0_a.unsequenced_message.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_pearlequities_headeronly_esesm_v1_0_a.unsequenced_message.parse(range):tohex(false, " ")
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.unsequenced_message.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.unsequenced_message, range, range:raw(), display)
@@ -704,6 +755,9 @@ miax_pearlequities_headeronly_esesm_v1_0_a.unsequenced_message_type = {}
 -- Size: Unsequenced Message Type
 miax_pearlequities_headeronly_esesm_v1_0_a.unsequenced_message_type.size = 2
 
+-- Parse: Unsequenced Message Type
+miax_pearlequities_headeronly_esesm_v1_0_a.unsequenced_message_type.parse = TvbRange.string
+
 -- Display: Unsequenced Message Type
 miax_pearlequities_headeronly_esesm_v1_0_a.unsequenced_message_type.display = function(value)
   return "Unsequenced Message Type: "..value
@@ -713,7 +767,7 @@ end
 miax_pearlequities_headeronly_esesm_v1_0_a.unsequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearlequities_headeronly_esesm_v1_0_a.unsequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearlequities_headeronly_esesm_v1_0_a.unsequenced_message_type.parse(range)
   local display = miax_pearlequities_headeronly_esesm_v1_0_a.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearlequities_headeronly_esesm_v1_0_a.fields.unsequenced_message_type, range, value, display)

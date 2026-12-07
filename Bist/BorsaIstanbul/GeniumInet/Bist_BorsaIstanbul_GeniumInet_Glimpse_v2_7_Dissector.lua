@@ -121,10 +121,10 @@ omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.scaled_tick_size = ProtoFi
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.experts.not_a_number = ProtoExpert.new("omi.bist.borsaistanbul.geniuminet.glimpse.v2.7.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.experts.undecoded = ProtoExpert.new("omi.bist.borsaistanbul.geniuminet.glimpse.v2.7.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.experts.trailing_bytes = ProtoExpert.new("omi.bist.borsaistanbul.geniuminet.glimpse.v2.7.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.experts.packet_length_too_small = ProtoExpert.new("omi.bist.borsaistanbul.geniuminet.glimpse.v2.7.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.experts.not_a_number = ProtoExpert.new("bist.borsaistanbul.geniuminet.glimpse.v2.7.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.experts.undecoded = ProtoExpert.new("bist.borsaistanbul.geniuminet.glimpse.v2.7.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.experts.trailing_bytes = ProtoExpert.new("bist.borsaistanbul.geniuminet.glimpse.v2.7.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.experts.packet_length_too_small = ProtoExpert.new("bist.borsaistanbul.geniuminet.glimpse.v2.7.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Bist BorsaIstanbul GeniumInet Glimpse 2.7 Formatting
@@ -375,6 +375,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.block_lot_size = {}
 -- Size: Block Lot Size
 bist_borsaistanbul_geniuminet_glimpse_v2_7.block_lot_size.size = 4
 
+-- Parse: Block Lot Size
+bist_borsaistanbul_geniuminet_glimpse_v2_7.block_lot_size.parse = TvbRange.uint
+
 -- Display: Block Lot Size
 bist_borsaistanbul_geniuminet_glimpse_v2_7.block_lot_size.display = function(value)
   return "Block Lot Size: "..value
@@ -384,7 +387,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.block_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.block_lot_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.block_lot_size.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.block_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.block_lot_size, range, value, display)
@@ -397,6 +400,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.client_packet_type = {}
 
 -- Size: Client Packet Type
 bist_borsaistanbul_geniuminet_glimpse_v2_7.client_packet_type.size = 1
+
+-- Parse: Client Packet Type
+bist_borsaistanbul_geniuminet_glimpse_v2_7.client_packet_type.parse = TvbRange.string
 
 -- Display: Client Packet Type
 bist_borsaistanbul_geniuminet_glimpse_v2_7.client_packet_type.labels = {
@@ -415,7 +421,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.client_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.client_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.client_packet_type.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.client_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.client_packet_type, range, value, display)
@@ -429,6 +435,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.combination_order_book_id = {}
 -- Size: Combination Order Book Id
 bist_borsaistanbul_geniuminet_glimpse_v2_7.combination_order_book_id.size = 4
 
+-- Parse: Combination Order Book Id
+bist_borsaistanbul_geniuminet_glimpse_v2_7.combination_order_book_id.parse = TvbRange.uint
+
 -- Display: Combination Order Book Id
 bist_borsaistanbul_geniuminet_glimpse_v2_7.combination_order_book_id.display = function(value)
   return "Combination Order Book Id: "..value
@@ -438,7 +447,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.combination_order_book_id.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.combination_order_book_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.combination_order_book_id.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.combination_order_book_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.combination_order_book_id, range, value, display)
@@ -471,6 +480,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_nominal_value = {}
 -- Size: Decimals In Nominal Value
 bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_nominal_value.size = 2
 
+-- Parse: Decimals In Nominal Value
+bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_nominal_value.parse = TvbRange.uint
+
 -- Display: Decimals In Nominal Value
 bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_nominal_value.labels = {
   [0] = "Decimals In Nominal Value: Zero Decimals (0)",
@@ -493,7 +505,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_nominal_value.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_nominal_value.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_nominal_value.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_nominal_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.decimals_in_nominal_value, range, value, display)
@@ -507,6 +519,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_price = {}
 -- Size: Decimals In Price
 bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_price.size = 2
 
+-- Parse: Decimals In Price
+bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_price.parse = TvbRange.uint
+
 -- Display: Decimals In Price
 bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_price.display = function(value)
   return "Decimals In Price: "..value
@@ -516,7 +531,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_price.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_price.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.decimals_in_price, range, value, display)
@@ -529,6 +544,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_strike_price = {}
 
 -- Size: Decimals In Strike Price
 bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_strike_price.size = 2
+
+-- Parse: Decimals In Strike Price
+bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_strike_price.parse = TvbRange.uint
 
 -- Display: Decimals In Strike Price
 bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_strike_price.labels = {
@@ -552,7 +570,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_strike_price.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_strike_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_strike_price.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.decimals_in_strike_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.decimals_in_strike_price, range, value, display)
@@ -566,6 +584,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.expiration_date = {}
 -- Size: Expiration Date
 bist_borsaistanbul_geniuminet_glimpse_v2_7.expiration_date.size = 4
 
+-- Parse: Expiration Date
+bist_borsaistanbul_geniuminet_glimpse_v2_7.expiration_date.parse = TvbRange.uint
+
 -- Display: Expiration Date
 bist_borsaistanbul_geniuminet_glimpse_v2_7.expiration_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -578,7 +599,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.expiration_date.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.expiration_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.expiration_date.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.expiration_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.expiration_date, range, value, display)
@@ -591,6 +612,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.financial_product = {}
 
 -- Size: Financial Product
 bist_borsaistanbul_geniuminet_glimpse_v2_7.financial_product.size = 1
+
+-- Parse: Financial Product
+bist_borsaistanbul_geniuminet_glimpse_v2_7.financial_product.parse = TvbRange.uint
 
 -- Display: Financial Product
 bist_borsaistanbul_geniuminet_glimpse_v2_7.financial_product.labels = {
@@ -620,7 +644,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.financial_product.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.financial_product.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.financial_product.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.financial_product.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.financial_product, range, value, display)
@@ -657,6 +681,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.leg_order_book_id = {}
 -- Size: Leg Order Book Id
 bist_borsaistanbul_geniuminet_glimpse_v2_7.leg_order_book_id.size = 4
 
+-- Parse: Leg Order Book Id
+bist_borsaistanbul_geniuminet_glimpse_v2_7.leg_order_book_id.parse = TvbRange.uint
+
 -- Display: Leg Order Book Id
 bist_borsaistanbul_geniuminet_glimpse_v2_7.leg_order_book_id.display = function(value)
   return "Leg Order Book Id: "..value
@@ -666,7 +693,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.leg_order_book_id.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.leg_order_book_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.leg_order_book_id.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.leg_order_book_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.leg_order_book_id, range, value, display)
@@ -680,6 +707,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.leg_ratio = {}
 -- Size: Leg Ratio
 bist_borsaistanbul_geniuminet_glimpse_v2_7.leg_ratio.size = 4
 
+-- Parse: Leg Ratio
+bist_borsaistanbul_geniuminet_glimpse_v2_7.leg_ratio.parse = TvbRange.uint
+
 -- Display: Leg Ratio
 bist_borsaistanbul_geniuminet_glimpse_v2_7.leg_ratio.display = function(value)
   return "Leg Ratio: "..value
@@ -689,7 +719,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.leg_ratio.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.leg_ratio.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.leg_ratio.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.leg_ratio.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.leg_ratio, range, value, display)
@@ -702,6 +732,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.leg_side = {}
 
 -- Size: Leg Side
 bist_borsaistanbul_geniuminet_glimpse_v2_7.leg_side.size = 1
+
+-- Parse: Leg Side
+bist_borsaistanbul_geniuminet_glimpse_v2_7.leg_side.parse = TvbRange.string
 
 -- Display: Leg Side
 bist_borsaistanbul_geniuminet_glimpse_v2_7.leg_side.labels = {
@@ -717,7 +750,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.leg_side.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.leg_side.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.leg_side.parse(range, ENC_ISO_8859_1)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.leg_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.leg_side, range, value, display)
@@ -754,6 +787,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.lot_type = {}
 -- Size: Lot Type
 bist_borsaistanbul_geniuminet_glimpse_v2_7.lot_type.size = 1
 
+-- Parse: Lot Type
+bist_borsaistanbul_geniuminet_glimpse_v2_7.lot_type.parse = TvbRange.uint
+
 -- Display: Lot Type
 bist_borsaistanbul_geniuminet_glimpse_v2_7.lot_type.labels = {
   [2] = "Lot Type: Round Lot (2)",
@@ -767,7 +803,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.lot_type.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.lot_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.lot_type.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.lot_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.lot_type, range, value, display)
@@ -781,6 +817,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.nanoseconds = {}
 -- Size: Nanoseconds
 bist_borsaistanbul_geniuminet_glimpse_v2_7.nanoseconds.size = 4
 
+-- Parse: Nanoseconds
+bist_borsaistanbul_geniuminet_glimpse_v2_7.nanoseconds.parse = TvbRange.uint
+
 -- Display: Nanoseconds
 bist_borsaistanbul_geniuminet_glimpse_v2_7.nanoseconds.display = function(value)
   return "Nanoseconds: "..value
@@ -790,7 +829,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.nanoseconds.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.nanoseconds, range, value, display)
@@ -804,6 +843,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.nominal_value = {}
 -- Size: Nominal Value
 bist_borsaistanbul_geniuminet_glimpse_v2_7.nominal_value.size = 8
 
+-- Parse: Nominal Value
+bist_borsaistanbul_geniuminet_glimpse_v2_7.nominal_value.parse = TvbRange.uint64
+
 -- Display: Nominal Value
 bist_borsaistanbul_geniuminet_glimpse_v2_7.nominal_value.display = function(value)
   return "Nominal Value: "..value
@@ -813,7 +855,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.nominal_value.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.nominal_value.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.nominal_value.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.nominal_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.nominal_value, range, value, display)
@@ -827,6 +869,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.number_of_legs = {}
 -- Size: Number Of Legs
 bist_borsaistanbul_geniuminet_glimpse_v2_7.number_of_legs.size = 1
 
+-- Parse: Number Of Legs
+bist_borsaistanbul_geniuminet_glimpse_v2_7.number_of_legs.parse = TvbRange.uint
+
 -- Display: Number Of Legs
 bist_borsaistanbul_geniuminet_glimpse_v2_7.number_of_legs.display = function(value)
   return "Number Of Legs: "..value
@@ -836,7 +881,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.number_of_legs.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.number_of_legs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.number_of_legs.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.number_of_legs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.number_of_legs, range, value, display)
@@ -850,6 +895,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.odd_lot_size = {}
 -- Size: Odd Lot Size
 bist_borsaistanbul_geniuminet_glimpse_v2_7.odd_lot_size.size = 4
 
+-- Parse: Odd Lot Size
+bist_borsaistanbul_geniuminet_glimpse_v2_7.odd_lot_size.parse = TvbRange.uint
+
 -- Display: Odd Lot Size
 bist_borsaistanbul_geniuminet_glimpse_v2_7.odd_lot_size.display = function(value)
   return "Odd Lot Size: "..value
@@ -859,7 +907,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.odd_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.odd_lot_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.odd_lot_size.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.odd_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.odd_lot_size, range, value, display)
@@ -873,11 +921,14 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_id = {}
 -- Size: Order Book Id
 bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_id.size = 4
 
+-- Parse: Order Book Id
+bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_id.parse = TvbRange.uint
+
 -- Lookup: Order Book Id
 bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_id.lookup = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_id.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_id.display(value, buffer, offset, packet, parent)
 
   if not show.records then
@@ -919,7 +970,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_id.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_id.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.order_book_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.order_book_id, range, value, display)
@@ -933,6 +984,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.order_id = {}
 -- Size: Order Id
 bist_borsaistanbul_geniuminet_glimpse_v2_7.order_id.size = 8
 
+-- Parse: Order Id
+bist_borsaistanbul_geniuminet_glimpse_v2_7.order_id.parse = TvbRange.uint64
+
 -- Display: Order Id
 bist_borsaistanbul_geniuminet_glimpse_v2_7.order_id.display = function(value)
   return "Order Id: "..value
@@ -942,7 +996,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.order_id.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.order_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.order_id.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.order_id, range, value, display)
@@ -956,6 +1010,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.packet_length = {}
 -- Size: Packet Length
 bist_borsaistanbul_geniuminet_glimpse_v2_7.packet_length.size = 2
 
+-- Parse: Packet Length
+bist_borsaistanbul_geniuminet_glimpse_v2_7.packet_length.parse = TvbRange.uint
+
 -- Display: Packet Length
 bist_borsaistanbul_geniuminet_glimpse_v2_7.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -965,7 +1022,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.packet_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.packet_length.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.packet_length, range, value, display)
@@ -1025,6 +1082,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.price = {}
 -- Size: Price
 bist_borsaistanbul_geniuminet_glimpse_v2_7.price.size = 4
 
+-- Parse: Price
+bist_borsaistanbul_geniuminet_glimpse_v2_7.price.parse = TvbRange.int
+
 -- Display: Price
 bist_borsaistanbul_geniuminet_glimpse_v2_7.price.display = function(value)
   -- Check if field has value
@@ -1039,7 +1099,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.price.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.price.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.price, range, value, display)
@@ -1052,6 +1112,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.price_from = {}
 
 -- Size: Price From
 bist_borsaistanbul_geniuminet_glimpse_v2_7.price_from.size = 4
+
+-- Parse: Price From
+bist_borsaistanbul_geniuminet_glimpse_v2_7.price_from.parse = TvbRange.int
 
 -- Display: Price From
 bist_borsaistanbul_geniuminet_glimpse_v2_7.price_from.display = function(value)
@@ -1067,7 +1130,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.price_from.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.price_from.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.price_from.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.price_from.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.price_from, range, value, display)
@@ -1080,6 +1143,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.price_to = {}
 
 -- Size: Price To
 bist_borsaistanbul_geniuminet_glimpse_v2_7.price_to.size = 4
+
+-- Parse: Price To
+bist_borsaistanbul_geniuminet_glimpse_v2_7.price_to.parse = TvbRange.int
 
 -- Display: Price To
 bist_borsaistanbul_geniuminet_glimpse_v2_7.price_to.display = function(value)
@@ -1098,7 +1164,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.price_to.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.price_to.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.price_to.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.price_to.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.price_to, range, value, display)
@@ -1111,6 +1177,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.put_or_call = {}
 
 -- Size: Put Or Call
 bist_borsaistanbul_geniuminet_glimpse_v2_7.put_or_call.size = 1
+
+-- Parse: Put Or Call
+bist_borsaistanbul_geniuminet_glimpse_v2_7.put_or_call.parse = TvbRange.uint
 
 -- Display: Put Or Call
 bist_borsaistanbul_geniuminet_glimpse_v2_7.put_or_call.labels = {
@@ -1127,7 +1196,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.put_or_call.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.put_or_call.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.put_or_call.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.put_or_call.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.put_or_call, range, value, display)
@@ -1141,6 +1210,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.quantity = {}
 -- Size: Quantity
 bist_borsaistanbul_geniuminet_glimpse_v2_7.quantity.size = 8
 
+-- Parse: Quantity
+bist_borsaistanbul_geniuminet_glimpse_v2_7.quantity.parse = TvbRange.uint64
+
 -- Display: Quantity
 bist_borsaistanbul_geniuminet_glimpse_v2_7.quantity.display = function(value)
   return "Quantity: "..value
@@ -1150,7 +1222,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.quantity.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.quantity.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.quantity, range, value, display)
@@ -1164,6 +1236,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.ranking_sequence_number = {}
 -- Size: Ranking Sequence Number
 bist_borsaistanbul_geniuminet_glimpse_v2_7.ranking_sequence_number.size = 4
 
+-- Parse: Ranking Sequence Number
+bist_borsaistanbul_geniuminet_glimpse_v2_7.ranking_sequence_number.parse = TvbRange.uint
+
 -- Display: Ranking Sequence Number
 bist_borsaistanbul_geniuminet_glimpse_v2_7.ranking_sequence_number.display = function(value)
   return "Ranking Sequence Number: "..value
@@ -1173,7 +1248,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.ranking_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.ranking_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.ranking_sequence_number.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.ranking_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.ranking_sequence_number, range, value, display)
@@ -1187,11 +1262,14 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.ranking_time = {}
 -- Size: Ranking Time
 bist_borsaistanbul_geniuminet_glimpse_v2_7.ranking_time.size = 8
 
+-- Parse: Ranking Time
+bist_borsaistanbul_geniuminet_glimpse_v2_7.ranking_time.parse = TvbRange.uint64
+
 -- Dissect: Ranking Time
 bist_borsaistanbul_geniuminet_glimpse_v2_7.ranking_time.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.ranking_time.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.ranking_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.ranking_time
@@ -1210,6 +1288,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.ranking_type = {}
 -- Size: Ranking Type
 bist_borsaistanbul_geniuminet_glimpse_v2_7.ranking_type.size = 1
 
+-- Parse: Ranking Type
+bist_borsaistanbul_geniuminet_glimpse_v2_7.ranking_type.parse = TvbRange.uint
+
 -- Display: Ranking Type
 bist_borsaistanbul_geniuminet_glimpse_v2_7.ranking_type.labels = {
   [1] = "Ranking Type: Price Time (1)",
@@ -1223,7 +1304,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.ranking_type.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.ranking_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.ranking_type.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.ranking_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.ranking_type, range, value, display)
@@ -1236,6 +1317,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.reject_reason_code = {}
 
 -- Size: Reject Reason Code
 bist_borsaistanbul_geniuminet_glimpse_v2_7.reject_reason_code.size = 1
+
+-- Parse: Reject Reason Code
+bist_borsaistanbul_geniuminet_glimpse_v2_7.reject_reason_code.parse = TvbRange.string
 
 -- Display: Reject Reason Code
 bist_borsaistanbul_geniuminet_glimpse_v2_7.reject_reason_code.labels = {
@@ -1251,7 +1335,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.reject_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.reject_reason_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.reject_reason_code.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.reject_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.reject_reason_code, range, value, display)
@@ -1326,6 +1410,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.reserved_4 = {}
 -- Size: Reserved 4
 bist_borsaistanbul_geniuminet_glimpse_v2_7.reserved_4.size = 4
 
+-- Parse: Reserved 4
+bist_borsaistanbul_geniuminet_glimpse_v2_7.reserved_4.parse = TvbRange.bytes
+
 -- Display: Reserved 4
 bist_borsaistanbul_geniuminet_glimpse_v2_7.reserved_4.display = function(value)
   return "Reserved 4: "..value
@@ -1335,7 +1422,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.reserved_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.reserved_4.parse(range):tohex(false, " ")
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.reserved_4, range, range:raw(), display)
@@ -1349,6 +1436,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.round_lot_size = {}
 -- Size: Round Lot Size
 bist_borsaistanbul_geniuminet_glimpse_v2_7.round_lot_size.size = 4
 
+-- Parse: Round Lot Size
+bist_borsaistanbul_geniuminet_glimpse_v2_7.round_lot_size.parse = TvbRange.uint
+
 -- Display: Round Lot Size
 bist_borsaistanbul_geniuminet_glimpse_v2_7.round_lot_size.display = function(value)
   return "Round Lot Size: "..value
@@ -1358,7 +1448,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.round_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.round_lot_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.round_lot_size.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.round_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.round_lot_size, range, value, display)
@@ -1371,6 +1461,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.second = {}
 
 -- Size: Second
 bist_borsaistanbul_geniuminet_glimpse_v2_7.second.size = 4
+
+-- Parse: Second
+bist_borsaistanbul_geniuminet_glimpse_v2_7.second.parse = TvbRange.uint
 
 -- Store: Second
 bist_borsaistanbul_geniuminet_glimpse_v2_7.second.current = nil
@@ -1388,7 +1481,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.second.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.second.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.second.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.second
@@ -1430,6 +1523,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.sequenced_message_type = {}
 -- Size: Sequenced Message Type
 bist_borsaistanbul_geniuminet_glimpse_v2_7.sequenced_message_type.size = 1
 
+-- Parse: Sequenced Message Type
+bist_borsaistanbul_geniuminet_glimpse_v2_7.sequenced_message_type.parse = TvbRange.string
+
 -- Display: Sequenced Message Type
 bist_borsaistanbul_geniuminet_glimpse_v2_7.sequenced_message_type.labels = {
   ["T"] = "Sequenced Message Type: Seconds Message (T)",
@@ -1451,7 +1547,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.sequenced_message_type.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.sequenced_message_type, range, value, display)
@@ -1464,6 +1560,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.server_packet_type = {}
 
 -- Size: Server Packet Type
 bist_borsaistanbul_geniuminet_glimpse_v2_7.server_packet_type.size = 1
+
+-- Parse: Server Packet Type
+bist_borsaistanbul_geniuminet_glimpse_v2_7.server_packet_type.parse = TvbRange.string
 
 -- Display: Server Packet Type
 bist_borsaistanbul_geniuminet_glimpse_v2_7.server_packet_type.labels = {
@@ -1483,7 +1582,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.server_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.server_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.server_packet_type.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.server_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.server_packet_type, range, value, display)
@@ -1496,6 +1595,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.short_sale_restriction = {}
 
 -- Size: Short Sale Restriction
 bist_borsaistanbul_geniuminet_glimpse_v2_7.short_sale_restriction.size = 1
+
+-- Parse: Short Sale Restriction
+bist_borsaistanbul_geniuminet_glimpse_v2_7.short_sale_restriction.parse = TvbRange.uint
 
 -- Display: Short Sale Restriction
 bist_borsaistanbul_geniuminet_glimpse_v2_7.short_sale_restriction.labels = {
@@ -1512,7 +1614,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.short_sale_restriction.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.short_sale_restriction.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.short_sale_restriction.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.short_sale_restriction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.short_sale_restriction, range, value, display)
@@ -1525,6 +1627,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.side = {}
 
 -- Size: Side
 bist_borsaistanbul_geniuminet_glimpse_v2_7.side.size = 1
+
+-- Parse: Side
+bist_borsaistanbul_geniuminet_glimpse_v2_7.side.parse = TvbRange.string
 
 -- Display: Side
 bist_borsaistanbul_geniuminet_glimpse_v2_7.side.labels = {
@@ -1540,7 +1645,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.side.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.side.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_ISO_8859_1)
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.side.parse(range, ENC_ISO_8859_1)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.side, range, value, display)
@@ -1577,6 +1682,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.strike_price = {}
 -- Size: Strike Price
 bist_borsaistanbul_geniuminet_glimpse_v2_7.strike_price.size = 4
 
+-- Parse: Strike Price
+bist_borsaistanbul_geniuminet_glimpse_v2_7.strike_price.parse = TvbRange.int
+
 -- Display: Strike Price
 bist_borsaistanbul_geniuminet_glimpse_v2_7.strike_price.display = function(value)
   -- Check if field has value
@@ -1591,7 +1699,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.strike_price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.strike_price.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.strike_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.strike_price, range, value, display)
@@ -1628,6 +1736,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.tick_size = {}
 -- Size: Tick Size
 bist_borsaistanbul_geniuminet_glimpse_v2_7.tick_size.size = 8
 
+-- Parse: Tick Size
+bist_borsaistanbul_geniuminet_glimpse_v2_7.tick_size.parse = TvbRange.uint64
+
 -- Display: Tick Size
 bist_borsaistanbul_geniuminet_glimpse_v2_7.tick_size.display = function(value)
   return "Tick Size: "..value
@@ -1637,7 +1748,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.tick_size.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.tick_size.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.tick_size.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.tick_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.tick_size, range, value, display)
@@ -1674,6 +1785,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.underlying_order_book_id = {}
 -- Size: Underlying Order Book Id
 bist_borsaistanbul_geniuminet_glimpse_v2_7.underlying_order_book_id.size = 4
 
+-- Parse: Underlying Order Book Id
+bist_borsaistanbul_geniuminet_glimpse_v2_7.underlying_order_book_id.parse = TvbRange.uint
+
 -- Display: Underlying Order Book Id
 bist_borsaistanbul_geniuminet_glimpse_v2_7.underlying_order_book_id.display = function(value)
   return "Underlying Order Book Id: "..value
@@ -1683,7 +1797,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.underlying_order_book_id.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.underlying_order_book_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.underlying_order_book_id.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.underlying_order_book_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.underlying_order_book_id, range, value, display)
@@ -1716,6 +1830,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.unsequenced_message_type = {}
 -- Size: Unsequenced Message Type
 bist_borsaistanbul_geniuminet_glimpse_v2_7.unsequenced_message_type.size = 1
 
+-- Parse: Unsequenced Message Type
+bist_borsaistanbul_geniuminet_glimpse_v2_7.unsequenced_message_type.parse = TvbRange.string
+
 -- Display: Unsequenced Message Type
 bist_borsaistanbul_geniuminet_glimpse_v2_7.unsequenced_message_type.display = function(value)
   return "Unsequenced Message Type: "..value
@@ -1725,7 +1842,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.unsequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_geniuminet_glimpse_v2_7.unsequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.unsequenced_message_type.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.unsequenced_message_type, range, value, display)
@@ -2288,6 +2405,9 @@ bist_borsaistanbul_geniuminet_glimpse_v2_7.order_attributes = {}
 -- Size: Order Attributes
 bist_borsaistanbul_geniuminet_glimpse_v2_7.order_attributes.size = 2
 
+-- Parse: Order Attributes
+bist_borsaistanbul_geniuminet_glimpse_v2_7.order_attributes.parse = TvbRange.uint
+
 -- Display: Order Attributes
 bist_borsaistanbul_geniuminet_glimpse_v2_7.order_attributes.display = function(range, value, packet, parent)
   local flags = {}
@@ -2317,7 +2437,7 @@ end
 bist_borsaistanbul_geniuminet_glimpse_v2_7.order_attributes.dissect = function(buffer, offset, packet, parent)
   local size = bist_borsaistanbul_geniuminet_glimpse_v2_7.order_attributes.size
   local range = buffer(offset, size)
-  local value = range:uint()
+  local value = bist_borsaistanbul_geniuminet_glimpse_v2_7.order_attributes.parse(range)
   local display = bist_borsaistanbul_geniuminet_glimpse_v2_7.order_attributes.display(range, value, packet, parent)
   local element = parent:add(omi_bist_borsaistanbul_geniuminet_glimpse_v2_7.fields.order_attributes, range, display)
 

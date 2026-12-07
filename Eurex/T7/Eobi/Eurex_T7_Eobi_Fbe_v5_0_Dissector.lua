@@ -136,9 +136,9 @@ omi_eurex_t7_eobi_fbe_v5_0.fields.md_trade_entry_grp_comp_index = ProtoField.new
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_eurex_t7_eobi_fbe_v5_0.experts.undecoded = ProtoExpert.new("omi.eurex.t7.eobi.fbe.v5.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_eurex_t7_eobi_fbe_v5_0.experts.trailing_bytes = ProtoExpert.new("omi.eurex.t7.eobi.fbe.v5.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_eurex_t7_eobi_fbe_v5_0.experts.body_len_too_small = ProtoExpert.new("omi.eurex.t7.eobi.fbe.v5.0.bodylentoosmall", "Body Len too small to reach the end of its Message Header Comp", expert.group.MALFORMED, expert.severity.ERROR)
+omi_eurex_t7_eobi_fbe_v5_0.experts.undecoded = ProtoExpert.new("eurex.t7.eobi.fbe.v5.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_eurex_t7_eobi_fbe_v5_0.experts.trailing_bytes = ProtoExpert.new("eurex.t7.eobi.fbe.v5.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_eurex_t7_eobi_fbe_v5_0.experts.body_len_too_small = ProtoExpert.new("eurex.t7.eobi.fbe.v5.0.bodylentoosmall", "Body Len too small to reach the end of its Message Header Comp", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Eurex T7 Eobi Fbe 5.0 Formatting
@@ -229,6 +229,9 @@ eurex_t7_eobi_fbe_v5_0.aggressor_side = {}
 -- Size: Aggressor Side
 eurex_t7_eobi_fbe_v5_0.aggressor_side.size = 1
 
+-- Parse: Aggressor Side
+eurex_t7_eobi_fbe_v5_0.aggressor_side.parse = TvbRange.uint
+
 -- Display: Aggressor Side
 eurex_t7_eobi_fbe_v5_0.aggressor_side.display = function(value)
   if value == 1 then
@@ -248,7 +251,7 @@ end
 eurex_t7_eobi_fbe_v5_0.aggressor_side.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.aggressor_side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eurex_t7_eobi_fbe_v5_0.aggressor_side.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.aggressor_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.aggressor_side, range, value, display)
@@ -262,11 +265,14 @@ eurex_t7_eobi_fbe_v5_0.aggressor_time = {}
 -- Size: Aggressor Time
 eurex_t7_eobi_fbe_v5_0.aggressor_time.size = 8
 
+-- Parse: Aggressor Time
+eurex_t7_eobi_fbe_v5_0.aggressor_time.parse = TvbRange.le_uint64
+
 -- Dissect: Aggressor Time
 eurex_t7_eobi_fbe_v5_0.aggressor_time.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.aggressor_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = eurex_t7_eobi_fbe_v5_0.aggressor_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_eobi_fbe_v5_0.fields.aggressor_time
@@ -292,6 +298,9 @@ eurex_t7_eobi_fbe_v5_0.appl_seq_num = {}
 -- Size: Appl Seq Num
 eurex_t7_eobi_fbe_v5_0.appl_seq_num.size = 4
 
+-- Parse: Appl Seq Num
+eurex_t7_eobi_fbe_v5_0.appl_seq_num.parse = TvbRange.le_uint
+
 -- Display: Appl Seq Num
 eurex_t7_eobi_fbe_v5_0.appl_seq_num.display = function(value)
   -- Check if field has value
@@ -306,7 +315,7 @@ end
 eurex_t7_eobi_fbe_v5_0.appl_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.appl_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = eurex_t7_eobi_fbe_v5_0.appl_seq_num.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.appl_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.appl_seq_num, range, value, display)
@@ -319,6 +328,9 @@ eurex_t7_eobi_fbe_v5_0.appl_seq_reset_indicator = {}
 
 -- Size: Appl Seq Reset Indicator
 eurex_t7_eobi_fbe_v5_0.appl_seq_reset_indicator.size = 1
+
+-- Parse: Appl Seq Reset Indicator
+eurex_t7_eobi_fbe_v5_0.appl_seq_reset_indicator.parse = TvbRange.uint
 
 -- Display: Appl Seq Reset Indicator
 eurex_t7_eobi_fbe_v5_0.appl_seq_reset_indicator.display = function(value)
@@ -339,7 +351,7 @@ end
 eurex_t7_eobi_fbe_v5_0.appl_seq_reset_indicator.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.appl_seq_reset_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eurex_t7_eobi_fbe_v5_0.appl_seq_reset_indicator.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.appl_seq_reset_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.appl_seq_reset_indicator, range, value, display)
@@ -352,6 +364,9 @@ eurex_t7_eobi_fbe_v5_0.bid_px = {}
 
 -- Size: Bid Px
 eurex_t7_eobi_fbe_v5_0.bid_px.size = 8
+
+-- Parse: Bid Px
+eurex_t7_eobi_fbe_v5_0.bid_px.parse = TvbRange.le_int64
 
 -- Display: Bid Px
 eurex_t7_eobi_fbe_v5_0.bid_px.display = function(raw, value)
@@ -377,7 +392,7 @@ end
 eurex_t7_eobi_fbe_v5_0.bid_px.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.bid_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = eurex_t7_eobi_fbe_v5_0.bid_px.parse(range)
   local value = eurex_t7_eobi_fbe_v5_0.bid_px.translate(raw)
   local display = eurex_t7_eobi_fbe_v5_0.bid_px.display(raw, value, buffer, offset, packet, parent)
 
@@ -391,6 +406,9 @@ eurex_t7_eobi_fbe_v5_0.bid_size = {}
 
 -- Size: Bid Size
 eurex_t7_eobi_fbe_v5_0.bid_size.size = 4
+
+-- Parse: Bid Size
+eurex_t7_eobi_fbe_v5_0.bid_size.parse = TvbRange.le_int
 
 -- Display: Bid Size
 eurex_t7_eobi_fbe_v5_0.bid_size.display = function(value)
@@ -406,7 +424,7 @@ end
 eurex_t7_eobi_fbe_v5_0.bid_size.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.bid_size.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = eurex_t7_eobi_fbe_v5_0.bid_size.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.bid_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.bid_size, range, value, display)
@@ -419,6 +437,9 @@ eurex_t7_eobi_fbe_v5_0.body_len = {}
 
 -- Size: Body Len
 eurex_t7_eobi_fbe_v5_0.body_len.size = 2
+
+-- Parse: Body Len
+eurex_t7_eobi_fbe_v5_0.body_len.parse = TvbRange.le_uint
 
 -- Display: Body Len
 eurex_t7_eobi_fbe_v5_0.body_len.display = function(value)
@@ -434,7 +455,7 @@ end
 eurex_t7_eobi_fbe_v5_0.body_len.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.body_len.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = eurex_t7_eobi_fbe_v5_0.body_len.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.body_len.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.body_len, range, value, display)
@@ -447,6 +468,9 @@ eurex_t7_eobi_fbe_v5_0.completion_indicator = {}
 
 -- Size: Completion Indicator
 eurex_t7_eobi_fbe_v5_0.completion_indicator.size = 1
+
+-- Parse: Completion Indicator
+eurex_t7_eobi_fbe_v5_0.completion_indicator.parse = TvbRange.uint
 
 -- Display: Completion Indicator
 eurex_t7_eobi_fbe_v5_0.completion_indicator.display = function(value)
@@ -467,7 +491,7 @@ end
 eurex_t7_eobi_fbe_v5_0.completion_indicator.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.completion_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eurex_t7_eobi_fbe_v5_0.completion_indicator.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.completion_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.completion_indicator, range, value, display)
@@ -480,6 +504,9 @@ eurex_t7_eobi_fbe_v5_0.display_qty = {}
 
 -- Size: Display Qty
 eurex_t7_eobi_fbe_v5_0.display_qty.size = 4
+
+-- Parse: Display Qty
+eurex_t7_eobi_fbe_v5_0.display_qty.parse = TvbRange.le_int
 
 -- Display: Display Qty
 eurex_t7_eobi_fbe_v5_0.display_qty.display = function(value)
@@ -495,7 +522,7 @@ end
 eurex_t7_eobi_fbe_v5_0.display_qty.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.display_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = eurex_t7_eobi_fbe_v5_0.display_qty.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.display_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.display_qty, range, value, display)
@@ -509,11 +536,14 @@ eurex_t7_eobi_fbe_v5_0.exec_id = {}
 -- Size: Exec Id
 eurex_t7_eobi_fbe_v5_0.exec_id.size = 8
 
+-- Parse: Exec Id
+eurex_t7_eobi_fbe_v5_0.exec_id.parse = TvbRange.le_uint64
+
 -- Dissect: Exec Id
 eurex_t7_eobi_fbe_v5_0.exec_id.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.exec_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = eurex_t7_eobi_fbe_v5_0.exec_id.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_eobi_fbe_v5_0.fields.exec_id
@@ -539,6 +569,9 @@ eurex_t7_eobi_fbe_v5_0.fast_market_indicator = {}
 -- Size: Fast Market Indicator
 eurex_t7_eobi_fbe_v5_0.fast_market_indicator.size = 1
 
+-- Parse: Fast Market Indicator
+eurex_t7_eobi_fbe_v5_0.fast_market_indicator.parse = TvbRange.uint
+
 -- Display: Fast Market Indicator
 eurex_t7_eobi_fbe_v5_0.fast_market_indicator.display = function(value)
   if value == 0 then
@@ -558,7 +591,7 @@ end
 eurex_t7_eobi_fbe_v5_0.fast_market_indicator.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.fast_market_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eurex_t7_eobi_fbe_v5_0.fast_market_indicator.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.fast_market_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.fast_market_indicator, range, value, display)
@@ -571,6 +604,9 @@ eurex_t7_eobi_fbe_v5_0.imbalance_qty = {}
 
 -- Size: Imbalance Qty
 eurex_t7_eobi_fbe_v5_0.imbalance_qty.size = 4
+
+-- Parse: Imbalance Qty
+eurex_t7_eobi_fbe_v5_0.imbalance_qty.parse = TvbRange.le_int
 
 -- Display: Imbalance Qty
 eurex_t7_eobi_fbe_v5_0.imbalance_qty.display = function(value)
@@ -586,7 +622,7 @@ end
 eurex_t7_eobi_fbe_v5_0.imbalance_qty.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.imbalance_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = eurex_t7_eobi_fbe_v5_0.imbalance_qty.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.imbalance_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.imbalance_qty, range, value, display)
@@ -599,6 +635,9 @@ eurex_t7_eobi_fbe_v5_0.implied_market_indicator = {}
 
 -- Size: Implied Market Indicator
 eurex_t7_eobi_fbe_v5_0.implied_market_indicator.size = 1
+
+-- Parse: Implied Market Indicator
+eurex_t7_eobi_fbe_v5_0.implied_market_indicator.parse = TvbRange.uint
 
 -- Display: Implied Market Indicator
 eurex_t7_eobi_fbe_v5_0.implied_market_indicator.display = function(value)
@@ -619,7 +658,7 @@ end
 eurex_t7_eobi_fbe_v5_0.implied_market_indicator.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.implied_market_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eurex_t7_eobi_fbe_v5_0.implied_market_indicator.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.implied_market_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.implied_market_indicator, range, value, display)
@@ -632,6 +671,9 @@ eurex_t7_eobi_fbe_v5_0.last_msg_seq_num_processed = {}
 
 -- Size: Last Msg Seq Num Processed
 eurex_t7_eobi_fbe_v5_0.last_msg_seq_num_processed.size = 4
+
+-- Parse: Last Msg Seq Num Processed
+eurex_t7_eobi_fbe_v5_0.last_msg_seq_num_processed.parse = TvbRange.le_uint
 
 -- Display: Last Msg Seq Num Processed
 eurex_t7_eobi_fbe_v5_0.last_msg_seq_num_processed.display = function(value)
@@ -647,7 +689,7 @@ end
 eurex_t7_eobi_fbe_v5_0.last_msg_seq_num_processed.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.last_msg_seq_num_processed.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = eurex_t7_eobi_fbe_v5_0.last_msg_seq_num_processed.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.last_msg_seq_num_processed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.last_msg_seq_num_processed, range, value, display)
@@ -660,6 +702,9 @@ eurex_t7_eobi_fbe_v5_0.last_px = {}
 
 -- Size: Last Px
 eurex_t7_eobi_fbe_v5_0.last_px.size = 8
+
+-- Parse: Last Px
+eurex_t7_eobi_fbe_v5_0.last_px.parse = TvbRange.le_int64
 
 -- Display: Last Px
 eurex_t7_eobi_fbe_v5_0.last_px.display = function(raw, value)
@@ -685,7 +730,7 @@ end
 eurex_t7_eobi_fbe_v5_0.last_px.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.last_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = eurex_t7_eobi_fbe_v5_0.last_px.parse(range)
   local value = eurex_t7_eobi_fbe_v5_0.last_px.translate(raw)
   local display = eurex_t7_eobi_fbe_v5_0.last_px.display(raw, value, buffer, offset, packet, parent)
 
@@ -699,6 +744,9 @@ eurex_t7_eobi_fbe_v5_0.last_qty = {}
 
 -- Size: Last Qty
 eurex_t7_eobi_fbe_v5_0.last_qty.size = 4
+
+-- Parse: Last Qty
+eurex_t7_eobi_fbe_v5_0.last_qty.parse = TvbRange.le_int
 
 -- Display: Last Qty
 eurex_t7_eobi_fbe_v5_0.last_qty.display = function(value)
@@ -714,7 +762,7 @@ end
 eurex_t7_eobi_fbe_v5_0.last_qty.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.last_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = eurex_t7_eobi_fbe_v5_0.last_qty.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.last_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.last_qty, range, value, display)
@@ -728,11 +776,14 @@ eurex_t7_eobi_fbe_v5_0.last_update_time = {}
 -- Size: Last Update Time
 eurex_t7_eobi_fbe_v5_0.last_update_time.size = 8
 
+-- Parse: Last Update Time
+eurex_t7_eobi_fbe_v5_0.last_update_time.parse = TvbRange.le_uint64
+
 -- Dissect: Last Update Time
 eurex_t7_eobi_fbe_v5_0.last_update_time.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.last_update_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = eurex_t7_eobi_fbe_v5_0.last_update_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_eobi_fbe_v5_0.fields.last_update_time
@@ -758,6 +809,9 @@ eurex_t7_eobi_fbe_v5_0.leg_ratio_qty = {}
 -- Size: Leg Ratio Qty
 eurex_t7_eobi_fbe_v5_0.leg_ratio_qty.size = 4
 
+-- Parse: Leg Ratio Qty
+eurex_t7_eobi_fbe_v5_0.leg_ratio_qty.parse = TvbRange.le_int
+
 -- Display: Leg Ratio Qty
 eurex_t7_eobi_fbe_v5_0.leg_ratio_qty.display = function(value)
   -- Check if field has value
@@ -772,7 +826,7 @@ end
 eurex_t7_eobi_fbe_v5_0.leg_ratio_qty.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.leg_ratio_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = eurex_t7_eobi_fbe_v5_0.leg_ratio_qty.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.leg_ratio_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.leg_ratio_qty, range, value, display)
@@ -785,6 +839,9 @@ eurex_t7_eobi_fbe_v5_0.leg_security_id = {}
 
 -- Size: Leg Security Id
 eurex_t7_eobi_fbe_v5_0.leg_security_id.size = 8
+
+-- Parse: Leg Security Id
+eurex_t7_eobi_fbe_v5_0.leg_security_id.parse = TvbRange.le_int64
 
 -- Display: Leg Security Id
 eurex_t7_eobi_fbe_v5_0.leg_security_id.display = function(value)
@@ -800,7 +857,7 @@ end
 eurex_t7_eobi_fbe_v5_0.leg_security_id.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.leg_security_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = eurex_t7_eobi_fbe_v5_0.leg_security_id.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.leg_security_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.leg_security_id, range, value, display)
@@ -813,6 +870,9 @@ eurex_t7_eobi_fbe_v5_0.leg_side = {}
 
 -- Size: Leg Side
 eurex_t7_eobi_fbe_v5_0.leg_side.size = 1
+
+-- Parse: Leg Side
+eurex_t7_eobi_fbe_v5_0.leg_side.parse = TvbRange.uint
 
 -- Display: Leg Side
 eurex_t7_eobi_fbe_v5_0.leg_side.display = function(value)
@@ -833,7 +893,7 @@ end
 eurex_t7_eobi_fbe_v5_0.leg_side.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.leg_side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eurex_t7_eobi_fbe_v5_0.leg_side.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.leg_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.leg_side, range, value, display)
@@ -846,6 +906,9 @@ eurex_t7_eobi_fbe_v5_0.leg_symbol = {}
 
 -- Size: Leg Symbol
 eurex_t7_eobi_fbe_v5_0.leg_symbol.size = 4
+
+-- Parse: Leg Symbol
+eurex_t7_eobi_fbe_v5_0.leg_symbol.parse = TvbRange.le_int
 
 -- Display: Leg Symbol
 eurex_t7_eobi_fbe_v5_0.leg_symbol.display = function(value)
@@ -861,7 +924,7 @@ end
 eurex_t7_eobi_fbe_v5_0.leg_symbol.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.leg_symbol.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = eurex_t7_eobi_fbe_v5_0.leg_symbol.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.leg_symbol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.leg_symbol, range, value, display)
@@ -874,6 +937,9 @@ eurex_t7_eobi_fbe_v5_0.market_segment_id = {}
 
 -- Size: Market Segment Id
 eurex_t7_eobi_fbe_v5_0.market_segment_id.size = 4
+
+-- Parse: Market Segment Id
+eurex_t7_eobi_fbe_v5_0.market_segment_id.parse = TvbRange.le_int
 
 -- Display: Market Segment Id
 eurex_t7_eobi_fbe_v5_0.market_segment_id.display = function(value)
@@ -889,7 +955,7 @@ end
 eurex_t7_eobi_fbe_v5_0.market_segment_id.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.market_segment_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = eurex_t7_eobi_fbe_v5_0.market_segment_id.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.market_segment_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.market_segment_id, range, value, display)
@@ -902,6 +968,9 @@ eurex_t7_eobi_fbe_v5_0.match_sub_type = {}
 
 -- Size: Match Sub Type
 eurex_t7_eobi_fbe_v5_0.match_sub_type.size = 1
+
+-- Parse: Match Sub Type
+eurex_t7_eobi_fbe_v5_0.match_sub_type.parse = TvbRange.uint
 
 -- Display: Match Sub Type
 eurex_t7_eobi_fbe_v5_0.match_sub_type.display = function(value)
@@ -931,7 +1000,7 @@ end
 eurex_t7_eobi_fbe_v5_0.match_sub_type.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.match_sub_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eurex_t7_eobi_fbe_v5_0.match_sub_type.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.match_sub_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.match_sub_type, range, value, display)
@@ -944,6 +1013,9 @@ eurex_t7_eobi_fbe_v5_0.match_type = {}
 
 -- Size: Match Type
 eurex_t7_eobi_fbe_v5_0.match_type.size = 1
+
+-- Parse: Match Type
+eurex_t7_eobi_fbe_v5_0.match_type.parse = TvbRange.uint
 
 -- Display: Match Type
 eurex_t7_eobi_fbe_v5_0.match_type.display = function(value)
@@ -967,7 +1039,7 @@ end
 eurex_t7_eobi_fbe_v5_0.match_type.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.match_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eurex_t7_eobi_fbe_v5_0.match_type.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.match_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.match_type, range, value, display)
@@ -980,6 +1052,9 @@ eurex_t7_eobi_fbe_v5_0.md_entry_px = {}
 
 -- Size: Md Entry Px
 eurex_t7_eobi_fbe_v5_0.md_entry_px.size = 8
+
+-- Parse: Md Entry Px
+eurex_t7_eobi_fbe_v5_0.md_entry_px.parse = TvbRange.le_int64
 
 -- Display: Md Entry Px
 eurex_t7_eobi_fbe_v5_0.md_entry_px.display = function(raw, value)
@@ -1005,7 +1080,7 @@ end
 eurex_t7_eobi_fbe_v5_0.md_entry_px.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.md_entry_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = eurex_t7_eobi_fbe_v5_0.md_entry_px.parse(range)
   local value = eurex_t7_eobi_fbe_v5_0.md_entry_px.translate(raw)
   local display = eurex_t7_eobi_fbe_v5_0.md_entry_px.display(raw, value, buffer, offset, packet, parent)
 
@@ -1019,6 +1094,9 @@ eurex_t7_eobi_fbe_v5_0.md_entry_size = {}
 
 -- Size: Md Entry Size
 eurex_t7_eobi_fbe_v5_0.md_entry_size.size = 4
+
+-- Parse: Md Entry Size
+eurex_t7_eobi_fbe_v5_0.md_entry_size.parse = TvbRange.le_int
 
 -- Display: Md Entry Size
 eurex_t7_eobi_fbe_v5_0.md_entry_size.display = function(value)
@@ -1034,7 +1112,7 @@ end
 eurex_t7_eobi_fbe_v5_0.md_entry_size.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.md_entry_size.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = eurex_t7_eobi_fbe_v5_0.md_entry_size.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.md_entry_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.md_entry_size, range, value, display)
@@ -1047,6 +1125,9 @@ eurex_t7_eobi_fbe_v5_0.md_entry_type = {}
 
 -- Size: Md Entry Type
 eurex_t7_eobi_fbe_v5_0.md_entry_type.size = 1
+
+-- Parse: Md Entry Type
+eurex_t7_eobi_fbe_v5_0.md_entry_type.parse = TvbRange.uint
 
 -- Display: Md Entry Type
 eurex_t7_eobi_fbe_v5_0.md_entry_type.display = function(value)
@@ -1097,7 +1178,7 @@ end
 eurex_t7_eobi_fbe_v5_0.md_entry_type.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.md_entry_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eurex_t7_eobi_fbe_v5_0.md_entry_type.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.md_entry_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.md_entry_type, range, value, display)
@@ -1110,6 +1191,9 @@ eurex_t7_eobi_fbe_v5_0.msg_seq_num = {}
 
 -- Size: Msg Seq Num
 eurex_t7_eobi_fbe_v5_0.msg_seq_num.size = 4
+
+-- Parse: Msg Seq Num
+eurex_t7_eobi_fbe_v5_0.msg_seq_num.parse = TvbRange.le_uint
 
 -- Display: Msg Seq Num
 eurex_t7_eobi_fbe_v5_0.msg_seq_num.display = function(value)
@@ -1125,7 +1209,7 @@ end
 eurex_t7_eobi_fbe_v5_0.msg_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.msg_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = eurex_t7_eobi_fbe_v5_0.msg_seq_num.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.msg_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.msg_seq_num, range, value, display)
@@ -1138,6 +1222,9 @@ eurex_t7_eobi_fbe_v5_0.no_legs = {}
 
 -- Size: No Legs
 eurex_t7_eobi_fbe_v5_0.no_legs.size = 1
+
+-- Parse: No Legs
+eurex_t7_eobi_fbe_v5_0.no_legs.parse = TvbRange.uint
 
 -- Display: No Legs
 eurex_t7_eobi_fbe_v5_0.no_legs.display = function(value)
@@ -1153,7 +1240,7 @@ end
 eurex_t7_eobi_fbe_v5_0.no_legs.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.no_legs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eurex_t7_eobi_fbe_v5_0.no_legs.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.no_legs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.no_legs, range, value, display)
@@ -1166,6 +1253,9 @@ eurex_t7_eobi_fbe_v5_0.no_md_entries = {}
 
 -- Size: No Md Entries
 eurex_t7_eobi_fbe_v5_0.no_md_entries.size = 1
+
+-- Parse: No Md Entries
+eurex_t7_eobi_fbe_v5_0.no_md_entries.parse = TvbRange.uint
 
 -- Display: No Md Entries
 eurex_t7_eobi_fbe_v5_0.no_md_entries.display = function(value)
@@ -1181,7 +1271,7 @@ end
 eurex_t7_eobi_fbe_v5_0.no_md_entries.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.no_md_entries.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eurex_t7_eobi_fbe_v5_0.no_md_entries.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.no_md_entries.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.no_md_entries, range, value, display)
@@ -1194,6 +1284,9 @@ eurex_t7_eobi_fbe_v5_0.offer_px = {}
 
 -- Size: Offer Px
 eurex_t7_eobi_fbe_v5_0.offer_px.size = 8
+
+-- Parse: Offer Px
+eurex_t7_eobi_fbe_v5_0.offer_px.parse = TvbRange.le_int64
 
 -- Display: Offer Px
 eurex_t7_eobi_fbe_v5_0.offer_px.display = function(raw, value)
@@ -1219,7 +1312,7 @@ end
 eurex_t7_eobi_fbe_v5_0.offer_px.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.offer_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = eurex_t7_eobi_fbe_v5_0.offer_px.parse(range)
   local value = eurex_t7_eobi_fbe_v5_0.offer_px.translate(raw)
   local display = eurex_t7_eobi_fbe_v5_0.offer_px.display(raw, value, buffer, offset, packet, parent)
 
@@ -1233,6 +1326,9 @@ eurex_t7_eobi_fbe_v5_0.offer_size = {}
 
 -- Size: Offer Size
 eurex_t7_eobi_fbe_v5_0.offer_size.size = 4
+
+-- Parse: Offer Size
+eurex_t7_eobi_fbe_v5_0.offer_size.parse = TvbRange.le_int
 
 -- Display: Offer Size
 eurex_t7_eobi_fbe_v5_0.offer_size.display = function(value)
@@ -1248,7 +1344,7 @@ end
 eurex_t7_eobi_fbe_v5_0.offer_size.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.offer_size.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = eurex_t7_eobi_fbe_v5_0.offer_size.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.offer_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.offer_size, range, value, display)
@@ -1261,6 +1357,9 @@ eurex_t7_eobi_fbe_v5_0.ord_type = {}
 
 -- Size: Ord Type
 eurex_t7_eobi_fbe_v5_0.ord_type.size = 1
+
+-- Parse: Ord Type
+eurex_t7_eobi_fbe_v5_0.ord_type.parse = TvbRange.uint
 
 -- Display: Ord Type
 eurex_t7_eobi_fbe_v5_0.ord_type.display = function(value)
@@ -1278,7 +1377,7 @@ end
 eurex_t7_eobi_fbe_v5_0.ord_type.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.ord_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eurex_t7_eobi_fbe_v5_0.ord_type.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.ord_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.ord_type, range, value, display)
@@ -1292,6 +1391,9 @@ eurex_t7_eobi_fbe_v5_0.pad1 = {}
 -- Size: Pad1
 eurex_t7_eobi_fbe_v5_0.pad1.size = 1
 
+-- Parse: Pad1
+eurex_t7_eobi_fbe_v5_0.pad1.parse = TvbRange.bytes
+
 -- Display: Pad1
 eurex_t7_eobi_fbe_v5_0.pad1.display = function(value)
   return "Pad1: "..value
@@ -1301,7 +1403,7 @@ end
 eurex_t7_eobi_fbe_v5_0.pad1.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.pad1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = eurex_t7_eobi_fbe_v5_0.pad1.parse(range):tohex(false, " ")
   local display = eurex_t7_eobi_fbe_v5_0.pad1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.pad1, range, range:raw(), display)
@@ -1315,6 +1417,9 @@ eurex_t7_eobi_fbe_v5_0.pad2 = {}
 -- Size: Pad2
 eurex_t7_eobi_fbe_v5_0.pad2.size = 2
 
+-- Parse: Pad2
+eurex_t7_eobi_fbe_v5_0.pad2.parse = TvbRange.bytes
+
 -- Display: Pad2
 eurex_t7_eobi_fbe_v5_0.pad2.display = function(value)
   return "Pad2: "..value
@@ -1324,7 +1429,7 @@ end
 eurex_t7_eobi_fbe_v5_0.pad2.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.pad2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = eurex_t7_eobi_fbe_v5_0.pad2.parse(range):tohex(false, " ")
   local display = eurex_t7_eobi_fbe_v5_0.pad2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.pad2, range, range:raw(), display)
@@ -1338,6 +1443,9 @@ eurex_t7_eobi_fbe_v5_0.pad3 = {}
 -- Size: Pad3
 eurex_t7_eobi_fbe_v5_0.pad3.size = 3
 
+-- Parse: Pad3
+eurex_t7_eobi_fbe_v5_0.pad3.parse = TvbRange.bytes
+
 -- Display: Pad3
 eurex_t7_eobi_fbe_v5_0.pad3.display = function(value)
   return "Pad3: "..value
@@ -1347,7 +1455,7 @@ end
 eurex_t7_eobi_fbe_v5_0.pad3.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.pad3.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = eurex_t7_eobi_fbe_v5_0.pad3.parse(range):tohex(false, " ")
   local display = eurex_t7_eobi_fbe_v5_0.pad3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.pad3, range, range:raw(), display)
@@ -1361,6 +1469,9 @@ eurex_t7_eobi_fbe_v5_0.pad4 = {}
 -- Size: Pad4
 eurex_t7_eobi_fbe_v5_0.pad4.size = 4
 
+-- Parse: Pad4
+eurex_t7_eobi_fbe_v5_0.pad4.parse = TvbRange.bytes
+
 -- Display: Pad4
 eurex_t7_eobi_fbe_v5_0.pad4.display = function(value)
   return "Pad4: "..value
@@ -1370,7 +1481,7 @@ end
 eurex_t7_eobi_fbe_v5_0.pad4.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.pad4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = eurex_t7_eobi_fbe_v5_0.pad4.parse(range):tohex(false, " ")
   local display = eurex_t7_eobi_fbe_v5_0.pad4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.pad4, range, range:raw(), display)
@@ -1384,6 +1495,9 @@ eurex_t7_eobi_fbe_v5_0.pad5 = {}
 -- Size: Pad5
 eurex_t7_eobi_fbe_v5_0.pad5.size = 5
 
+-- Parse: Pad5
+eurex_t7_eobi_fbe_v5_0.pad5.parse = TvbRange.bytes
+
 -- Display: Pad5
 eurex_t7_eobi_fbe_v5_0.pad5.display = function(value)
   return "Pad5: "..value
@@ -1393,7 +1507,7 @@ end
 eurex_t7_eobi_fbe_v5_0.pad5.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.pad5.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = eurex_t7_eobi_fbe_v5_0.pad5.parse(range):tohex(false, " ")
   local display = eurex_t7_eobi_fbe_v5_0.pad5.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.pad5, range, range:raw(), display)
@@ -1407,6 +1521,9 @@ eurex_t7_eobi_fbe_v5_0.pad6 = {}
 -- Size: Pad6
 eurex_t7_eobi_fbe_v5_0.pad6.size = 6
 
+-- Parse: Pad6
+eurex_t7_eobi_fbe_v5_0.pad6.parse = TvbRange.bytes
+
 -- Display: Pad6
 eurex_t7_eobi_fbe_v5_0.pad6.display = function(value)
   return "Pad6: "..value
@@ -1416,7 +1533,7 @@ end
 eurex_t7_eobi_fbe_v5_0.pad6.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.pad6.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = eurex_t7_eobi_fbe_v5_0.pad6.parse(range):tohex(false, " ")
   local display = eurex_t7_eobi_fbe_v5_0.pad6.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.pad6, range, range:raw(), display)
@@ -1430,6 +1547,9 @@ eurex_t7_eobi_fbe_v5_0.pad7 = {}
 -- Size: Pad7
 eurex_t7_eobi_fbe_v5_0.pad7.size = 7
 
+-- Parse: Pad7
+eurex_t7_eobi_fbe_v5_0.pad7.parse = TvbRange.bytes
+
 -- Display: Pad7
 eurex_t7_eobi_fbe_v5_0.pad7.display = function(value)
   return "Pad7: "..value
@@ -1439,7 +1559,7 @@ end
 eurex_t7_eobi_fbe_v5_0.pad7.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.pad7.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = eurex_t7_eobi_fbe_v5_0.pad7.parse(range):tohex(false, " ")
   local display = eurex_t7_eobi_fbe_v5_0.pad7.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.pad7, range, range:raw(), display)
@@ -1452,6 +1572,9 @@ eurex_t7_eobi_fbe_v5_0.partition_id = {}
 
 -- Size: Partition Id
 eurex_t7_eobi_fbe_v5_0.partition_id.size = 1
+
+-- Parse: Partition Id
+eurex_t7_eobi_fbe_v5_0.partition_id.parse = TvbRange.uint
 
 -- Display: Partition Id
 eurex_t7_eobi_fbe_v5_0.partition_id.display = function(value)
@@ -1467,7 +1590,7 @@ end
 eurex_t7_eobi_fbe_v5_0.partition_id.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.partition_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eurex_t7_eobi_fbe_v5_0.partition_id.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.partition_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.partition_id, range, value, display)
@@ -1480,6 +1603,9 @@ eurex_t7_eobi_fbe_v5_0.potential_security_trading_event = {}
 
 -- Size: Potential Security Trading Event
 eurex_t7_eobi_fbe_v5_0.potential_security_trading_event.size = 1
+
+-- Parse: Potential Security Trading Event
+eurex_t7_eobi_fbe_v5_0.potential_security_trading_event.parse = TvbRange.uint
 
 -- Display: Potential Security Trading Event
 eurex_t7_eobi_fbe_v5_0.potential_security_trading_event.display = function(value)
@@ -1500,7 +1626,7 @@ end
 eurex_t7_eobi_fbe_v5_0.potential_security_trading_event.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.potential_security_trading_event.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eurex_t7_eobi_fbe_v5_0.potential_security_trading_event.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.potential_security_trading_event.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.potential_security_trading_event, range, value, display)
@@ -1513,6 +1639,9 @@ eurex_t7_eobi_fbe_v5_0.prev_display_qty = {}
 
 -- Size: Prev Display Qty
 eurex_t7_eobi_fbe_v5_0.prev_display_qty.size = 4
+
+-- Parse: Prev Display Qty
+eurex_t7_eobi_fbe_v5_0.prev_display_qty.parse = TvbRange.le_int
 
 -- Display: Prev Display Qty
 eurex_t7_eobi_fbe_v5_0.prev_display_qty.display = function(value)
@@ -1528,7 +1657,7 @@ end
 eurex_t7_eobi_fbe_v5_0.prev_display_qty.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.prev_display_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = eurex_t7_eobi_fbe_v5_0.prev_display_qty.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.prev_display_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.prev_display_qty, range, value, display)
@@ -1541,6 +1670,9 @@ eurex_t7_eobi_fbe_v5_0.prev_price = {}
 
 -- Size: Prev Price
 eurex_t7_eobi_fbe_v5_0.prev_price.size = 8
+
+-- Parse: Prev Price
+eurex_t7_eobi_fbe_v5_0.prev_price.parse = TvbRange.le_int64
 
 -- Display: Prev Price
 eurex_t7_eobi_fbe_v5_0.prev_price.display = function(raw, value)
@@ -1566,7 +1698,7 @@ end
 eurex_t7_eobi_fbe_v5_0.prev_price.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.prev_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = eurex_t7_eobi_fbe_v5_0.prev_price.parse(range)
   local value = eurex_t7_eobi_fbe_v5_0.prev_price.translate(raw)
   local display = eurex_t7_eobi_fbe_v5_0.prev_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -1580,6 +1712,9 @@ eurex_t7_eobi_fbe_v5_0.price = {}
 
 -- Size: Price
 eurex_t7_eobi_fbe_v5_0.price.size = 8
+
+-- Parse: Price
+eurex_t7_eobi_fbe_v5_0.price.parse = TvbRange.le_int64
 
 -- Display: Price
 eurex_t7_eobi_fbe_v5_0.price.display = function(raw, value)
@@ -1605,7 +1740,7 @@ end
 eurex_t7_eobi_fbe_v5_0.price.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = eurex_t7_eobi_fbe_v5_0.price.parse(range)
   local value = eurex_t7_eobi_fbe_v5_0.price.translate(raw)
   local display = eurex_t7_eobi_fbe_v5_0.price.display(raw, value, buffer, offset, packet, parent)
 
@@ -1619,6 +1754,9 @@ eurex_t7_eobi_fbe_v5_0.product_complex = {}
 
 -- Size: Product Complex
 eurex_t7_eobi_fbe_v5_0.product_complex.size = 1
+
+-- Parse: Product Complex
+eurex_t7_eobi_fbe_v5_0.product_complex.parse = TvbRange.uint
 
 -- Display: Product Complex
 eurex_t7_eobi_fbe_v5_0.product_complex.display = function(value)
@@ -1657,7 +1795,7 @@ end
 eurex_t7_eobi_fbe_v5_0.product_complex.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.product_complex.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eurex_t7_eobi_fbe_v5_0.product_complex.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.product_complex.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.product_complex, range, value, display)
@@ -1671,11 +1809,14 @@ eurex_t7_eobi_fbe_v5_0.request_time = {}
 -- Size: Request Time
 eurex_t7_eobi_fbe_v5_0.request_time.size = 8
 
+-- Parse: Request Time
+eurex_t7_eobi_fbe_v5_0.request_time.parse = TvbRange.le_uint64
+
 -- Dissect: Request Time
 eurex_t7_eobi_fbe_v5_0.request_time.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.request_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = eurex_t7_eobi_fbe_v5_0.request_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_eobi_fbe_v5_0.fields.request_time
@@ -1701,6 +1842,9 @@ eurex_t7_eobi_fbe_v5_0.resting_cxl_qty = {}
 -- Size: Resting Cxl Qty
 eurex_t7_eobi_fbe_v5_0.resting_cxl_qty.size = 4
 
+-- Parse: Resting Cxl Qty
+eurex_t7_eobi_fbe_v5_0.resting_cxl_qty.parse = TvbRange.le_int
+
 -- Display: Resting Cxl Qty
 eurex_t7_eobi_fbe_v5_0.resting_cxl_qty.display = function(value)
   -- Check if field has value
@@ -1715,7 +1859,7 @@ end
 eurex_t7_eobi_fbe_v5_0.resting_cxl_qty.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.resting_cxl_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = eurex_t7_eobi_fbe_v5_0.resting_cxl_qty.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.resting_cxl_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.resting_cxl_qty, range, value, display)
@@ -1728,6 +1872,9 @@ eurex_t7_eobi_fbe_v5_0.resting_hidden_qty = {}
 
 -- Size: Resting Hidden Qty
 eurex_t7_eobi_fbe_v5_0.resting_hidden_qty.size = 4
+
+-- Parse: Resting Hidden Qty
+eurex_t7_eobi_fbe_v5_0.resting_hidden_qty.parse = TvbRange.le_int
 
 -- Display: Resting Hidden Qty
 eurex_t7_eobi_fbe_v5_0.resting_hidden_qty.display = function(value)
@@ -1743,7 +1890,7 @@ end
 eurex_t7_eobi_fbe_v5_0.resting_hidden_qty.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.resting_hidden_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = eurex_t7_eobi_fbe_v5_0.resting_hidden_qty.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.resting_hidden_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.resting_hidden_qty, range, value, display)
@@ -1756,6 +1903,9 @@ eurex_t7_eobi_fbe_v5_0.security_id = {}
 
 -- Size: Security Id
 eurex_t7_eobi_fbe_v5_0.security_id.size = 8
+
+-- Parse: Security Id
+eurex_t7_eobi_fbe_v5_0.security_id.parse = TvbRange.le_int64
 
 -- Display: Security Id
 eurex_t7_eobi_fbe_v5_0.security_id.display = function(value)
@@ -1771,7 +1921,7 @@ end
 eurex_t7_eobi_fbe_v5_0.security_id.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.security_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = eurex_t7_eobi_fbe_v5_0.security_id.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.security_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.security_id, range, value, display)
@@ -1784,6 +1934,9 @@ eurex_t7_eobi_fbe_v5_0.security_status = {}
 
 -- Size: Security Status
 eurex_t7_eobi_fbe_v5_0.security_status.size = 1
+
+-- Parse: Security Status
+eurex_t7_eobi_fbe_v5_0.security_status.parse = TvbRange.uint
 
 -- Display: Security Status
 eurex_t7_eobi_fbe_v5_0.security_status.display = function(value)
@@ -1810,7 +1963,7 @@ end
 eurex_t7_eobi_fbe_v5_0.security_status.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.security_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eurex_t7_eobi_fbe_v5_0.security_status.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.security_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.security_status, range, value, display)
@@ -1823,6 +1976,9 @@ eurex_t7_eobi_fbe_v5_0.security_sub_type = {}
 
 -- Size: Security Sub Type
 eurex_t7_eobi_fbe_v5_0.security_sub_type.size = 4
+
+-- Parse: Security Sub Type
+eurex_t7_eobi_fbe_v5_0.security_sub_type.parse = TvbRange.le_int
 
 -- Display: Security Sub Type
 eurex_t7_eobi_fbe_v5_0.security_sub_type.display = function(value)
@@ -1838,7 +1994,7 @@ end
 eurex_t7_eobi_fbe_v5_0.security_sub_type.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.security_sub_type.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = eurex_t7_eobi_fbe_v5_0.security_sub_type.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.security_sub_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.security_sub_type, range, value, display)
@@ -1851,6 +2007,9 @@ eurex_t7_eobi_fbe_v5_0.security_trading_event = {}
 
 -- Size: Security Trading Event
 eurex_t7_eobi_fbe_v5_0.security_trading_event.size = 1
+
+-- Parse: Security Trading Event
+eurex_t7_eobi_fbe_v5_0.security_trading_event.parse = TvbRange.uint
 
 -- Display: Security Trading Event
 eurex_t7_eobi_fbe_v5_0.security_trading_event.display = function(value)
@@ -1871,7 +2030,7 @@ end
 eurex_t7_eobi_fbe_v5_0.security_trading_event.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.security_trading_event.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eurex_t7_eobi_fbe_v5_0.security_trading_event.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.security_trading_event.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.security_trading_event, range, value, display)
@@ -1884,6 +2043,9 @@ eurex_t7_eobi_fbe_v5_0.security_trading_status = {}
 
 -- Size: Security Trading Status
 eurex_t7_eobi_fbe_v5_0.security_trading_status.size = 1
+
+-- Parse: Security Trading Status
+eurex_t7_eobi_fbe_v5_0.security_trading_status.parse = TvbRange.uint
 
 -- Display: Security Trading Status
 eurex_t7_eobi_fbe_v5_0.security_trading_status.display = function(value)
@@ -1949,7 +2111,7 @@ end
 eurex_t7_eobi_fbe_v5_0.security_trading_status.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.security_trading_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eurex_t7_eobi_fbe_v5_0.security_trading_status.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.security_trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.security_trading_status, range, value, display)
@@ -1962,6 +2124,9 @@ eurex_t7_eobi_fbe_v5_0.side = {}
 
 -- Size: Side
 eurex_t7_eobi_fbe_v5_0.side.size = 1
+
+-- Parse: Side
+eurex_t7_eobi_fbe_v5_0.side.parse = TvbRange.uint
 
 -- Display: Side
 eurex_t7_eobi_fbe_v5_0.side.display = function(value)
@@ -1982,7 +2147,7 @@ end
 eurex_t7_eobi_fbe_v5_0.side.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eurex_t7_eobi_fbe_v5_0.side.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.side, range, value, display)
@@ -1995,6 +2160,9 @@ eurex_t7_eobi_fbe_v5_0.template_id = {}
 
 -- Size: Template Id
 eurex_t7_eobi_fbe_v5_0.template_id.size = 2
+
+-- Parse: Template Id
+eurex_t7_eobi_fbe_v5_0.template_id.parse = TvbRange.le_uint
 
 -- Display: Template Id
 eurex_t7_eobi_fbe_v5_0.template_id.display = function(value)
@@ -2078,7 +2246,7 @@ end
 eurex_t7_eobi_fbe_v5_0.template_id.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.template_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = eurex_t7_eobi_fbe_v5_0.template_id.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.template_id, range, value, display)
@@ -2091,6 +2259,9 @@ eurex_t7_eobi_fbe_v5_0.tot_no_orders = {}
 
 -- Size: Tot No Orders
 eurex_t7_eobi_fbe_v5_0.tot_no_orders.size = 2
+
+-- Parse: Tot No Orders
+eurex_t7_eobi_fbe_v5_0.tot_no_orders.parse = TvbRange.le_uint
 
 -- Display: Tot No Orders
 eurex_t7_eobi_fbe_v5_0.tot_no_orders.display = function(value)
@@ -2106,7 +2277,7 @@ end
 eurex_t7_eobi_fbe_v5_0.tot_no_orders.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.tot_no_orders.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = eurex_t7_eobi_fbe_v5_0.tot_no_orders.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.tot_no_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.tot_no_orders, range, value, display)
@@ -2119,6 +2290,9 @@ eurex_t7_eobi_fbe_v5_0.trad_ses_status = {}
 
 -- Size: Trad Ses Status
 eurex_t7_eobi_fbe_v5_0.trad_ses_status.size = 1
+
+-- Parse: Trad Ses Status
+eurex_t7_eobi_fbe_v5_0.trad_ses_status.parse = TvbRange.uint
 
 -- Display: Trad Ses Status
 eurex_t7_eobi_fbe_v5_0.trad_ses_status.display = function(value)
@@ -2142,7 +2316,7 @@ end
 eurex_t7_eobi_fbe_v5_0.trad_ses_status.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.trad_ses_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eurex_t7_eobi_fbe_v5_0.trad_ses_status.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.trad_ses_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.trad_ses_status, range, value, display)
@@ -2155,6 +2329,9 @@ eurex_t7_eobi_fbe_v5_0.trade_condition = {}
 
 -- Size: Trade Condition
 eurex_t7_eobi_fbe_v5_0.trade_condition.size = 1
+
+-- Parse: Trade Condition
+eurex_t7_eobi_fbe_v5_0.trade_condition.parse = TvbRange.uint
 
 -- Display: Trade Condition
 eurex_t7_eobi_fbe_v5_0.trade_condition.display = function(value)
@@ -2172,7 +2349,7 @@ end
 eurex_t7_eobi_fbe_v5_0.trade_condition.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.trade_condition.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eurex_t7_eobi_fbe_v5_0.trade_condition.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.trade_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.trade_condition, range, value, display)
@@ -2185,6 +2362,9 @@ eurex_t7_eobi_fbe_v5_0.trading_session_id = {}
 
 -- Size: Trading Session Id
 eurex_t7_eobi_fbe_v5_0.trading_session_id.size = 1
+
+-- Parse: Trading Session Id
+eurex_t7_eobi_fbe_v5_0.trading_session_id.parse = TvbRange.uint
 
 -- Display: Trading Session Id
 eurex_t7_eobi_fbe_v5_0.trading_session_id.display = function(value)
@@ -2214,7 +2394,7 @@ end
 eurex_t7_eobi_fbe_v5_0.trading_session_id.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.trading_session_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eurex_t7_eobi_fbe_v5_0.trading_session_id.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.trading_session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.trading_session_id, range, value, display)
@@ -2227,6 +2407,9 @@ eurex_t7_eobi_fbe_v5_0.trading_session_sub_id = {}
 
 -- Size: Trading Session Sub Id
 eurex_t7_eobi_fbe_v5_0.trading_session_sub_id.size = 1
+
+-- Parse: Trading Session Sub Id
+eurex_t7_eobi_fbe_v5_0.trading_session_sub_id.parse = TvbRange.uint
 
 -- Display: Trading Session Sub Id
 eurex_t7_eobi_fbe_v5_0.trading_session_sub_id.display = function(value)
@@ -2256,7 +2439,7 @@ end
 eurex_t7_eobi_fbe_v5_0.trading_session_sub_id.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.trading_session_sub_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = eurex_t7_eobi_fbe_v5_0.trading_session_sub_id.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.trading_session_sub_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.trading_session_sub_id, range, value, display)
@@ -2270,11 +2453,14 @@ eurex_t7_eobi_fbe_v5_0.transact_time = {}
 -- Size: Transact Time
 eurex_t7_eobi_fbe_v5_0.transact_time.size = 8
 
+-- Parse: Transact Time
+eurex_t7_eobi_fbe_v5_0.transact_time.parse = TvbRange.le_uint64
+
 -- Dissect: Transact Time
 eurex_t7_eobi_fbe_v5_0.transact_time.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.transact_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = eurex_t7_eobi_fbe_v5_0.transact_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_eobi_fbe_v5_0.fields.transact_time
@@ -2300,6 +2486,9 @@ eurex_t7_eobi_fbe_v5_0.trd_match_id = {}
 -- Size: Trd Match Id
 eurex_t7_eobi_fbe_v5_0.trd_match_id.size = 4
 
+-- Parse: Trd Match Id
+eurex_t7_eobi_fbe_v5_0.trd_match_id.parse = TvbRange.le_uint
+
 -- Display: Trd Match Id
 eurex_t7_eobi_fbe_v5_0.trd_match_id.display = function(value)
   -- Check if field has value
@@ -2314,7 +2503,7 @@ end
 eurex_t7_eobi_fbe_v5_0.trd_match_id.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.trd_match_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = eurex_t7_eobi_fbe_v5_0.trd_match_id.parse(range)
   local display = eurex_t7_eobi_fbe_v5_0.trd_match_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_eurex_t7_eobi_fbe_v5_0.fields.trd_match_id, range, value, display)
@@ -2328,11 +2517,14 @@ eurex_t7_eobi_fbe_v5_0.trd_reg_ts_execution_time = {}
 -- Size: Trd Reg Ts Execution Time
 eurex_t7_eobi_fbe_v5_0.trd_reg_ts_execution_time.size = 8
 
+-- Parse: Trd Reg Ts Execution Time
+eurex_t7_eobi_fbe_v5_0.trd_reg_ts_execution_time.parse = TvbRange.le_uint64
+
 -- Dissect: Trd Reg Ts Execution Time
 eurex_t7_eobi_fbe_v5_0.trd_reg_ts_execution_time.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.trd_reg_ts_execution_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = eurex_t7_eobi_fbe_v5_0.trd_reg_ts_execution_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_eobi_fbe_v5_0.fields.trd_reg_ts_execution_time
@@ -2358,11 +2550,14 @@ eurex_t7_eobi_fbe_v5_0.trd_reg_ts_prev_time_priority = {}
 -- Size: Trd Reg Ts Prev Time Priority
 eurex_t7_eobi_fbe_v5_0.trd_reg_ts_prev_time_priority.size = 8
 
+-- Parse: Trd Reg Ts Prev Time Priority
+eurex_t7_eobi_fbe_v5_0.trd_reg_ts_prev_time_priority.parse = TvbRange.le_uint64
+
 -- Dissect: Trd Reg Ts Prev Time Priority
 eurex_t7_eobi_fbe_v5_0.trd_reg_ts_prev_time_priority.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.trd_reg_ts_prev_time_priority.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = eurex_t7_eobi_fbe_v5_0.trd_reg_ts_prev_time_priority.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_eobi_fbe_v5_0.fields.trd_reg_ts_prev_time_priority
@@ -2388,11 +2583,14 @@ eurex_t7_eobi_fbe_v5_0.trd_reg_ts_time_in = {}
 -- Size: Trd Reg Ts Time In
 eurex_t7_eobi_fbe_v5_0.trd_reg_ts_time_in.size = 8
 
+-- Parse: Trd Reg Ts Time In
+eurex_t7_eobi_fbe_v5_0.trd_reg_ts_time_in.parse = TvbRange.le_uint64
+
 -- Dissect: Trd Reg Ts Time In
 eurex_t7_eobi_fbe_v5_0.trd_reg_ts_time_in.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.trd_reg_ts_time_in.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = eurex_t7_eobi_fbe_v5_0.trd_reg_ts_time_in.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_eobi_fbe_v5_0.fields.trd_reg_ts_time_in
@@ -2418,11 +2616,14 @@ eurex_t7_eobi_fbe_v5_0.trd_reg_ts_time_priority = {}
 -- Size: Trd Reg Ts Time Priority
 eurex_t7_eobi_fbe_v5_0.trd_reg_ts_time_priority.size = 8
 
+-- Parse: Trd Reg Ts Time Priority
+eurex_t7_eobi_fbe_v5_0.trd_reg_ts_time_priority.parse = TvbRange.le_uint64
+
 -- Dissect: Trd Reg Ts Time Priority
 eurex_t7_eobi_fbe_v5_0.trd_reg_ts_time_priority.dissect = function(buffer, offset, packet, parent)
   local length = eurex_t7_eobi_fbe_v5_0.trd_reg_ts_time_priority.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = eurex_t7_eobi_fbe_v5_0.trd_reg_ts_time_priority.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_eurex_t7_eobi_fbe_v5_0.fields.trd_reg_ts_time_priority

@@ -131,8 +131,8 @@ omi_siac_opra_input_obi_v5_0_i.fields.scaled_underlying_price = ProtoField.new("
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_siac_opra_input_obi_v5_0_i.experts.block_size_too_small = ProtoExpert.new("omi.siac.opra.input.obi.v5.0.i.blocksizetoosmall", "Block Size too small to reach the end of its Block Header", expert.group.MALFORMED, expert.severity.ERROR)
-omi_siac_opra_input_obi_v5_0_i.experts.block_checksum_incorrect = ProtoExpert.new("omi.siac.opra.input.obi.v5.0.i.blockchecksumincorrect", "Block Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
+omi_siac_opra_input_obi_v5_0_i.experts.block_size_too_small = ProtoExpert.new("siac.opra.input.obi.v5.0.i.blocksizetoosmall", "Block Size too small to reach the end of its Block Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_siac_opra_input_obi_v5_0_i.experts.block_checksum_incorrect = ProtoExpert.new("siac.opra.input.obi.v5.0.i.blockchecksumincorrect", "Block Checksum incorrect: not the checksum of the bytes it covers", expert.group.CHECKSUM, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Siac Opra Input Obi 5.0.i Formatting
@@ -249,6 +249,9 @@ siac_opra_input_obi_v5_0_i.administrative_message_type = {}
 -- Size: Administrative Message Type
 siac_opra_input_obi_v5_0_i.administrative_message_type.size = 1
 
+-- Parse: Administrative Message Type
+siac_opra_input_obi_v5_0_i.administrative_message_type.parse = TvbRange.string
+
 -- Display: Administrative Message Type
 siac_opra_input_obi_v5_0_i.administrative_message_type.display = function(value)
   if value == " " then
@@ -262,7 +265,7 @@ end
 siac_opra_input_obi_v5_0_i.administrative_message_type.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.administrative_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_opra_input_obi_v5_0_i.administrative_message_type.parse(range)
   local display = siac_opra_input_obi_v5_0_i.administrative_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.administrative_message_type, range, value, display)
@@ -276,6 +279,9 @@ siac_opra_input_obi_v5_0_i.bid_index_value = {}
 -- Size: Bid Index Value
 siac_opra_input_obi_v5_0_i.bid_index_value.size = 4
 
+-- Parse: Bid Index Value
+siac_opra_input_obi_v5_0_i.bid_index_value.parse = TvbRange.int
+
 -- Display: Bid Index Value
 siac_opra_input_obi_v5_0_i.bid_index_value.display = function(value)
   return "Bid Index Value: "..value
@@ -285,7 +291,7 @@ end
 siac_opra_input_obi_v5_0_i.bid_index_value.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.bid_index_value.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = siac_opra_input_obi_v5_0_i.bid_index_value.parse(range)
   local display = siac_opra_input_obi_v5_0_i.bid_index_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.bid_index_value, range, value, display)
@@ -299,6 +305,9 @@ siac_opra_input_obi_v5_0_i.bid_price = {}
 -- Size: Bid Price
 siac_opra_input_obi_v5_0_i.bid_price.size = 4
 
+-- Parse: Bid Price
+siac_opra_input_obi_v5_0_i.bid_price.parse = TvbRange.int
+
 -- Display: Bid Price
 siac_opra_input_obi_v5_0_i.bid_price.display = function(value)
   return "Bid Price: "..value
@@ -308,7 +317,7 @@ end
 siac_opra_input_obi_v5_0_i.bid_price.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.bid_price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = siac_opra_input_obi_v5_0_i.bid_price.parse(range)
   local display = siac_opra_input_obi_v5_0_i.bid_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.bid_price, range, value, display)
@@ -321,6 +330,9 @@ siac_opra_input_obi_v5_0_i.bid_price_short = {}
 
 -- Size: Bid Price Short
 siac_opra_input_obi_v5_0_i.bid_price_short.size = 2
+
+-- Parse: Bid Price Short
+siac_opra_input_obi_v5_0_i.bid_price_short.parse = TvbRange.uint
 
 -- Display: Bid Price Short
 siac_opra_input_obi_v5_0_i.bid_price_short.display = function(value)
@@ -336,7 +348,7 @@ end
 siac_opra_input_obi_v5_0_i.bid_price_short.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.bid_price_short.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = siac_opra_input_obi_v5_0_i.bid_price_short.parse(range)
   local value = siac_opra_input_obi_v5_0_i.bid_price_short.translate(raw)
   local display = siac_opra_input_obi_v5_0_i.bid_price_short.display(value, buffer, offset, packet, parent)
 
@@ -351,6 +363,9 @@ siac_opra_input_obi_v5_0_i.bid_size = {}
 -- Size: Bid Size
 siac_opra_input_obi_v5_0_i.bid_size.size = 4
 
+-- Parse: Bid Size
+siac_opra_input_obi_v5_0_i.bid_size.parse = TvbRange.uint
+
 -- Display: Bid Size
 siac_opra_input_obi_v5_0_i.bid_size.display = function(value)
   return "Bid Size: "..value
@@ -360,7 +375,7 @@ end
 siac_opra_input_obi_v5_0_i.bid_size.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.bid_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_opra_input_obi_v5_0_i.bid_size.parse(range)
   local display = siac_opra_input_obi_v5_0_i.bid_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.bid_size, range, value, display)
@@ -374,6 +389,9 @@ siac_opra_input_obi_v5_0_i.bid_size_short = {}
 -- Size: Bid Size Short
 siac_opra_input_obi_v5_0_i.bid_size_short.size = 2
 
+-- Parse: Bid Size Short
+siac_opra_input_obi_v5_0_i.bid_size_short.parse = TvbRange.uint
+
 -- Display: Bid Size Short
 siac_opra_input_obi_v5_0_i.bid_size_short.display = function(value)
   return "Bid Size Short: "..value
@@ -383,7 +401,7 @@ end
 siac_opra_input_obi_v5_0_i.bid_size_short.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.bid_size_short.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_opra_input_obi_v5_0_i.bid_size_short.parse(range)
   local display = siac_opra_input_obi_v5_0_i.bid_size_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.bid_size_short, range, value, display)
@@ -397,6 +415,9 @@ siac_opra_input_obi_v5_0_i.block_checksum = {}
 -- Size: Block Checksum
 siac_opra_input_obi_v5_0_i.block_checksum.size = 2
 
+-- Parse: Block Checksum
+siac_opra_input_obi_v5_0_i.block_checksum.parse = TvbRange.uint
+
 -- Display: Block Checksum
 siac_opra_input_obi_v5_0_i.block_checksum.display = function(value)
   return "Block Checksum: "..value
@@ -406,7 +427,7 @@ end
 siac_opra_input_obi_v5_0_i.block_checksum.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.block_checksum.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_opra_input_obi_v5_0_i.block_checksum.parse(range)
   local display = siac_opra_input_obi_v5_0_i.block_checksum.display(value, buffer, offset, packet, parent)
 
   local item = parent:add(omi_siac_opra_input_obi_v5_0_i.fields.block_checksum, range, value, display)
@@ -437,6 +458,9 @@ siac_opra_input_obi_v5_0_i.block_pad_byte = {}
 -- Size: Block Pad Byte
 siac_opra_input_obi_v5_0_i.block_pad_byte.size = 1
 
+-- Parse: Block Pad Byte
+siac_opra_input_obi_v5_0_i.block_pad_byte.parse = TvbRange.uint
+
 -- Display: Block Pad Byte
 siac_opra_input_obi_v5_0_i.block_pad_byte.display = function(value)
   return "Block Pad Byte: "..value
@@ -446,7 +470,7 @@ end
 siac_opra_input_obi_v5_0_i.block_pad_byte.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.block_pad_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_opra_input_obi_v5_0_i.block_pad_byte.parse(range)
   local display = siac_opra_input_obi_v5_0_i.block_pad_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.block_pad_byte, range, value, display)
@@ -460,6 +484,9 @@ siac_opra_input_obi_v5_0_i.block_separator = {}
 -- Size: Block Separator
 siac_opra_input_obi_v5_0_i.block_separator.size = 2
 
+-- Parse: Block Separator
+siac_opra_input_obi_v5_0_i.block_separator.parse = TvbRange.uint
+
 -- Display: Block Separator
 siac_opra_input_obi_v5_0_i.block_separator.display = function(value)
   return "Block Separator: "..value
@@ -469,7 +496,7 @@ end
 siac_opra_input_obi_v5_0_i.block_separator.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.block_separator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_opra_input_obi_v5_0_i.block_separator.parse(range)
   local display = siac_opra_input_obi_v5_0_i.block_separator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.block_separator, range, value, display)
@@ -483,6 +510,9 @@ siac_opra_input_obi_v5_0_i.block_sequence_number = {}
 -- Size: Block Sequence Number
 siac_opra_input_obi_v5_0_i.block_sequence_number.size = 4
 
+-- Parse: Block Sequence Number
+siac_opra_input_obi_v5_0_i.block_sequence_number.parse = TvbRange.uint
+
 -- Display: Block Sequence Number
 siac_opra_input_obi_v5_0_i.block_sequence_number.display = function(value)
   return "Block Sequence Number: "..value
@@ -492,7 +522,7 @@ end
 siac_opra_input_obi_v5_0_i.block_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.block_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_opra_input_obi_v5_0_i.block_sequence_number.parse(range)
   local display = siac_opra_input_obi_v5_0_i.block_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.block_sequence_number, range, value, display)
@@ -506,6 +536,9 @@ siac_opra_input_obi_v5_0_i.block_size = {}
 -- Size: Block Size
 siac_opra_input_obi_v5_0_i.block_size.size = 2
 
+-- Parse: Block Size
+siac_opra_input_obi_v5_0_i.block_size.parse = TvbRange.uint
+
 -- Display: Block Size
 siac_opra_input_obi_v5_0_i.block_size.display = function(value)
   return "Block Size: "..value
@@ -515,7 +548,7 @@ end
 siac_opra_input_obi_v5_0_i.block_size.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.block_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_opra_input_obi_v5_0_i.block_size.parse(range)
   local display = siac_opra_input_obi_v5_0_i.block_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.block_size, range, value, display)
@@ -528,6 +561,9 @@ siac_opra_input_obi_v5_0_i.control_message_type = {}
 
 -- Size: Control Message Type
 siac_opra_input_obi_v5_0_i.control_message_type.size = 1
+
+-- Parse: Control Message Type
+siac_opra_input_obi_v5_0_i.control_message_type.parse = TvbRange.string
 
 -- Display: Control Message Type
 siac_opra_input_obi_v5_0_i.control_message_type.labels = {
@@ -546,7 +582,7 @@ end
 siac_opra_input_obi_v5_0_i.control_message_type.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.control_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_opra_input_obi_v5_0_i.control_message_type.parse(range)
   local display = siac_opra_input_obi_v5_0_i.control_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.control_message_type, range, value, display)
@@ -559,6 +595,9 @@ siac_opra_input_obi_v5_0_i.equity_and_index_end_of_day_summary_message_type = {}
 
 -- Size: Equity And Index End Of Day Summary Message Type
 siac_opra_input_obi_v5_0_i.equity_and_index_end_of_day_summary_message_type.size = 1
+
+-- Parse: Equity And Index End Of Day Summary Message Type
+siac_opra_input_obi_v5_0_i.equity_and_index_end_of_day_summary_message_type.parse = TvbRange.string
 
 -- Display: Equity And Index End Of Day Summary Message Type
 siac_opra_input_obi_v5_0_i.equity_and_index_end_of_day_summary_message_type.display = function(value)
@@ -573,7 +612,7 @@ end
 siac_opra_input_obi_v5_0_i.equity_and_index_end_of_day_summary_message_type.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.equity_and_index_end_of_day_summary_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_opra_input_obi_v5_0_i.equity_and_index_end_of_day_summary_message_type.parse(range)
   local display = siac_opra_input_obi_v5_0_i.equity_and_index_end_of_day_summary_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.equity_and_index_end_of_day_summary_message_type, range, value, display)
@@ -586,6 +625,9 @@ siac_opra_input_obi_v5_0_i.equity_and_index_last_sale_message_type = {}
 
 -- Size: Equity And Index Last Sale Message Type
 siac_opra_input_obi_v5_0_i.equity_and_index_last_sale_message_type.size = 1
+
+-- Parse: Equity And Index Last Sale Message Type
+siac_opra_input_obi_v5_0_i.equity_and_index_last_sale_message_type.parse = TvbRange.string
 
 -- Display: Equity And Index Last Sale Message Type
 siac_opra_input_obi_v5_0_i.equity_and_index_last_sale_message_type.labels = {
@@ -632,7 +674,7 @@ end
 siac_opra_input_obi_v5_0_i.equity_and_index_last_sale_message_type.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.equity_and_index_last_sale_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_opra_input_obi_v5_0_i.equity_and_index_last_sale_message_type.parse(range)
   local display = siac_opra_input_obi_v5_0_i.equity_and_index_last_sale_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.equity_and_index_last_sale_message_type, range, value, display)
@@ -646,6 +688,9 @@ siac_opra_input_obi_v5_0_i.expiration_day = {}
 -- Size: Expiration Day
 siac_opra_input_obi_v5_0_i.expiration_day.size = 1
 
+-- Parse: Expiration Day
+siac_opra_input_obi_v5_0_i.expiration_day.parse = TvbRange.uint
+
 -- Display: Expiration Day
 siac_opra_input_obi_v5_0_i.expiration_day.display = function(value)
   return "Expiration Day: "..value
@@ -655,7 +700,7 @@ end
 siac_opra_input_obi_v5_0_i.expiration_day.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.expiration_day.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_opra_input_obi_v5_0_i.expiration_day.parse(range)
   local display = siac_opra_input_obi_v5_0_i.expiration_day.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.expiration_day, range, value, display)
@@ -668,6 +713,9 @@ siac_opra_input_obi_v5_0_i.expiration_month = {}
 
 -- Size: Expiration Month
 siac_opra_input_obi_v5_0_i.expiration_month.size = 1
+
+-- Parse: Expiration Month
+siac_opra_input_obi_v5_0_i.expiration_month.parse = TvbRange.string
 
 -- Display: Expiration Month
 siac_opra_input_obi_v5_0_i.expiration_month.labels = {
@@ -705,7 +753,7 @@ end
 siac_opra_input_obi_v5_0_i.expiration_month.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.expiration_month.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_opra_input_obi_v5_0_i.expiration_month.parse(range)
   local display = siac_opra_input_obi_v5_0_i.expiration_month.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.expiration_month, range, value, display)
@@ -719,6 +767,9 @@ siac_opra_input_obi_v5_0_i.expiration_year = {}
 -- Size: Expiration Year
 siac_opra_input_obi_v5_0_i.expiration_year.size = 1
 
+-- Parse: Expiration Year
+siac_opra_input_obi_v5_0_i.expiration_year.parse = TvbRange.uint
+
 -- Display: Expiration Year
 siac_opra_input_obi_v5_0_i.expiration_year.display = function(value)
   return "Expiration Year: "..value
@@ -728,7 +779,7 @@ end
 siac_opra_input_obi_v5_0_i.expiration_year.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.expiration_year.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_opra_input_obi_v5_0_i.expiration_year.parse(range)
   local display = siac_opra_input_obi_v5_0_i.expiration_year.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.expiration_year, range, value, display)
@@ -742,6 +793,9 @@ siac_opra_input_obi_v5_0_i.high_price = {}
 -- Size: High Price
 siac_opra_input_obi_v5_0_i.high_price.size = 4
 
+-- Parse: High Price
+siac_opra_input_obi_v5_0_i.high_price.parse = TvbRange.int
+
 -- Display: High Price
 siac_opra_input_obi_v5_0_i.high_price.display = function(value)
   return "High Price: "..value
@@ -751,7 +805,7 @@ end
 siac_opra_input_obi_v5_0_i.high_price.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.high_price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = siac_opra_input_obi_v5_0_i.high_price.parse(range)
   local display = siac_opra_input_obi_v5_0_i.high_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.high_price, range, value, display)
@@ -765,6 +819,9 @@ siac_opra_input_obi_v5_0_i.index_value = {}
 -- Size: Index Value
 siac_opra_input_obi_v5_0_i.index_value.size = 4
 
+-- Parse: Index Value
+siac_opra_input_obi_v5_0_i.index_value.parse = TvbRange.int
+
 -- Display: Index Value
 siac_opra_input_obi_v5_0_i.index_value.display = function(value)
   return "Index Value: "..value
@@ -774,7 +831,7 @@ end
 siac_opra_input_obi_v5_0_i.index_value.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.index_value.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = siac_opra_input_obi_v5_0_i.index_value.parse(range)
   local display = siac_opra_input_obi_v5_0_i.index_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.index_value, range, value, display)
@@ -787,6 +844,9 @@ siac_opra_input_obi_v5_0_i.index_value_denominator_code = {}
 
 -- Size: Index Value Denominator Code
 siac_opra_input_obi_v5_0_i.index_value_denominator_code.size = 1
+
+-- Parse: Index Value Denominator Code
+siac_opra_input_obi_v5_0_i.index_value_denominator_code.parse = TvbRange.string
 
 -- Display: Index Value Denominator Code
 siac_opra_input_obi_v5_0_i.index_value_denominator_code.labels = {
@@ -808,7 +868,7 @@ end
 siac_opra_input_obi_v5_0_i.index_value_denominator_code.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.index_value_denominator_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_opra_input_obi_v5_0_i.index_value_denominator_code.parse(range)
   local display = siac_opra_input_obi_v5_0_i.index_value_denominator_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.index_value_denominator_code, range, value, display)
@@ -822,6 +882,9 @@ siac_opra_input_obi_v5_0_i.last_price = {}
 -- Size: Last Price
 siac_opra_input_obi_v5_0_i.last_price.size = 4
 
+-- Parse: Last Price
+siac_opra_input_obi_v5_0_i.last_price.parse = TvbRange.int
+
 -- Display: Last Price
 siac_opra_input_obi_v5_0_i.last_price.display = function(value)
   return "Last Price: "..value
@@ -831,7 +894,7 @@ end
 siac_opra_input_obi_v5_0_i.last_price.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.last_price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = siac_opra_input_obi_v5_0_i.last_price.parse(range)
   local display = siac_opra_input_obi_v5_0_i.last_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.last_price, range, value, display)
@@ -844,6 +907,9 @@ siac_opra_input_obi_v5_0_i.long_equity_and_index_quote_message_type = {}
 
 -- Size: Long Equity And Index Quote Message Type
 siac_opra_input_obi_v5_0_i.long_equity_and_index_quote_message_type.size = 1
+
+-- Parse: Long Equity And Index Quote Message Type
+siac_opra_input_obi_v5_0_i.long_equity_and_index_quote_message_type.parse = TvbRange.string
 
 -- Display: Long Equity And Index Quote Message Type
 siac_opra_input_obi_v5_0_i.long_equity_and_index_quote_message_type.display = function(value)
@@ -888,7 +954,7 @@ end
 siac_opra_input_obi_v5_0_i.long_equity_and_index_quote_message_type.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.long_equity_and_index_quote_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_opra_input_obi_v5_0_i.long_equity_and_index_quote_message_type.parse(range)
   local display = siac_opra_input_obi_v5_0_i.long_equity_and_index_quote_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.long_equity_and_index_quote_message_type, range, value, display)
@@ -902,6 +968,9 @@ siac_opra_input_obi_v5_0_i.low_price = {}
 -- Size: Low Price
 siac_opra_input_obi_v5_0_i.low_price.size = 4
 
+-- Parse: Low Price
+siac_opra_input_obi_v5_0_i.low_price.parse = TvbRange.int
+
 -- Display: Low Price
 siac_opra_input_obi_v5_0_i.low_price.display = function(value)
   return "Low Price: "..value
@@ -911,7 +980,7 @@ end
 siac_opra_input_obi_v5_0_i.low_price.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.low_price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = siac_opra_input_obi_v5_0_i.low_price.parse(range)
   local display = siac_opra_input_obi_v5_0_i.low_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.low_price, range, value, display)
@@ -924,6 +993,9 @@ siac_opra_input_obi_v5_0_i.message_category = {}
 
 -- Size: Message Category
 siac_opra_input_obi_v5_0_i.message_category.size = 1
+
+-- Parse: Message Category
+siac_opra_input_obi_v5_0_i.message_category.parse = TvbRange.string
 
 -- Display: Message Category
 siac_opra_input_obi_v5_0_i.message_category.labels = {
@@ -945,7 +1017,7 @@ end
 siac_opra_input_obi_v5_0_i.message_category.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.message_category.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_opra_input_obi_v5_0_i.message_category.parse(range)
   local display = siac_opra_input_obi_v5_0_i.message_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.message_category, range, value, display)
@@ -959,6 +1031,9 @@ siac_opra_input_obi_v5_0_i.message_count = {}
 -- Size: Message Count
 siac_opra_input_obi_v5_0_i.message_count.size = 8
 
+-- Parse: Message Count
+siac_opra_input_obi_v5_0_i.message_count.parse = TvbRange.uint64
+
 -- Display: Message Count
 siac_opra_input_obi_v5_0_i.message_count.display = function(value)
   return "Message Count: "..value
@@ -968,7 +1043,7 @@ end
 siac_opra_input_obi_v5_0_i.message_count.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = siac_opra_input_obi_v5_0_i.message_count.parse(range)
   local display = siac_opra_input_obi_v5_0_i.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.message_count, range, value, display)
@@ -1001,6 +1076,9 @@ siac_opra_input_obi_v5_0_i.message_data_length = {}
 -- Size: Message Data Length
 siac_opra_input_obi_v5_0_i.message_data_length.size = 2
 
+-- Parse: Message Data Length
+siac_opra_input_obi_v5_0_i.message_data_length.parse = TvbRange.uint
+
 -- Display: Message Data Length
 siac_opra_input_obi_v5_0_i.message_data_length.display = function(value)
   return "Message Data Length: "..value
@@ -1010,7 +1088,7 @@ end
 siac_opra_input_obi_v5_0_i.message_data_length.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.message_data_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_opra_input_obi_v5_0_i.message_data_length.parse(range)
   local display = siac_opra_input_obi_v5_0_i.message_data_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.message_data_length, range, value, display)
@@ -1024,6 +1102,9 @@ siac_opra_input_obi_v5_0_i.messages_in_block = {}
 -- Size: Messages In Block
 siac_opra_input_obi_v5_0_i.messages_in_block.size = 1
 
+-- Parse: Messages In Block
+siac_opra_input_obi_v5_0_i.messages_in_block.parse = TvbRange.uint
+
 -- Display: Messages In Block
 siac_opra_input_obi_v5_0_i.messages_in_block.display = function(value)
   return "Messages In Block: "..value
@@ -1033,7 +1114,7 @@ end
 siac_opra_input_obi_v5_0_i.messages_in_block.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.messages_in_block.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_opra_input_obi_v5_0_i.messages_in_block.parse(range)
   local display = siac_opra_input_obi_v5_0_i.messages_in_block.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.messages_in_block, range, value, display)
@@ -1047,6 +1128,9 @@ siac_opra_input_obi_v5_0_i.nanoseconds = {}
 -- Size: Nanoseconds
 siac_opra_input_obi_v5_0_i.nanoseconds.size = 4
 
+-- Parse: Nanoseconds
+siac_opra_input_obi_v5_0_i.nanoseconds.parse = TvbRange.uint
+
 -- Display: Nanoseconds
 siac_opra_input_obi_v5_0_i.nanoseconds.display = function(value)
   return "Nanoseconds: "..value
@@ -1056,7 +1140,7 @@ end
 siac_opra_input_obi_v5_0_i.nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_opra_input_obi_v5_0_i.nanoseconds.parse(range)
   local display = siac_opra_input_obi_v5_0_i.nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.nanoseconds, range, value, display)
@@ -1070,6 +1154,9 @@ siac_opra_input_obi_v5_0_i.net_change = {}
 -- Size: Net Change
 siac_opra_input_obi_v5_0_i.net_change.size = 4
 
+-- Parse: Net Change
+siac_opra_input_obi_v5_0_i.net_change.parse = TvbRange.int
+
 -- Display: Net Change
 siac_opra_input_obi_v5_0_i.net_change.display = function(value)
   return "Net Change: "..value
@@ -1079,7 +1166,7 @@ end
 siac_opra_input_obi_v5_0_i.net_change.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.net_change.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = siac_opra_input_obi_v5_0_i.net_change.parse(range)
   local display = siac_opra_input_obi_v5_0_i.net_change.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.net_change, range, value, display)
@@ -1093,6 +1180,9 @@ siac_opra_input_obi_v5_0_i.offer_index_value = {}
 -- Size: Offer Index Value
 siac_opra_input_obi_v5_0_i.offer_index_value.size = 4
 
+-- Parse: Offer Index Value
+siac_opra_input_obi_v5_0_i.offer_index_value.parse = TvbRange.int
+
 -- Display: Offer Index Value
 siac_opra_input_obi_v5_0_i.offer_index_value.display = function(value)
   return "Offer Index Value: "..value
@@ -1102,7 +1192,7 @@ end
 siac_opra_input_obi_v5_0_i.offer_index_value.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.offer_index_value.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = siac_opra_input_obi_v5_0_i.offer_index_value.parse(range)
   local display = siac_opra_input_obi_v5_0_i.offer_index_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.offer_index_value, range, value, display)
@@ -1116,6 +1206,9 @@ siac_opra_input_obi_v5_0_i.offer_price = {}
 -- Size: Offer Price
 siac_opra_input_obi_v5_0_i.offer_price.size = 4
 
+-- Parse: Offer Price
+siac_opra_input_obi_v5_0_i.offer_price.parse = TvbRange.int
+
 -- Display: Offer Price
 siac_opra_input_obi_v5_0_i.offer_price.display = function(value)
   return "Offer Price: "..value
@@ -1125,7 +1218,7 @@ end
 siac_opra_input_obi_v5_0_i.offer_price.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.offer_price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = siac_opra_input_obi_v5_0_i.offer_price.parse(range)
   local display = siac_opra_input_obi_v5_0_i.offer_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.offer_price, range, value, display)
@@ -1138,6 +1231,9 @@ siac_opra_input_obi_v5_0_i.offer_price_short = {}
 
 -- Size: Offer Price Short
 siac_opra_input_obi_v5_0_i.offer_price_short.size = 2
+
+-- Parse: Offer Price Short
+siac_opra_input_obi_v5_0_i.offer_price_short.parse = TvbRange.uint
 
 -- Display: Offer Price Short
 siac_opra_input_obi_v5_0_i.offer_price_short.display = function(value)
@@ -1153,7 +1249,7 @@ end
 siac_opra_input_obi_v5_0_i.offer_price_short.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.offer_price_short.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = siac_opra_input_obi_v5_0_i.offer_price_short.parse(range)
   local value = siac_opra_input_obi_v5_0_i.offer_price_short.translate(raw)
   local display = siac_opra_input_obi_v5_0_i.offer_price_short.display(value, buffer, offset, packet, parent)
 
@@ -1168,6 +1264,9 @@ siac_opra_input_obi_v5_0_i.offer_size = {}
 -- Size: Offer Size
 siac_opra_input_obi_v5_0_i.offer_size.size = 4
 
+-- Parse: Offer Size
+siac_opra_input_obi_v5_0_i.offer_size.parse = TvbRange.uint
+
 -- Display: Offer Size
 siac_opra_input_obi_v5_0_i.offer_size.display = function(value)
   return "Offer Size: "..value
@@ -1177,7 +1276,7 @@ end
 siac_opra_input_obi_v5_0_i.offer_size.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.offer_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_opra_input_obi_v5_0_i.offer_size.parse(range)
   local display = siac_opra_input_obi_v5_0_i.offer_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.offer_size, range, value, display)
@@ -1191,6 +1290,9 @@ siac_opra_input_obi_v5_0_i.offer_size_short = {}
 -- Size: Offer Size Short
 siac_opra_input_obi_v5_0_i.offer_size_short.size = 2
 
+-- Parse: Offer Size Short
+siac_opra_input_obi_v5_0_i.offer_size_short.parse = TvbRange.uint
+
 -- Display: Offer Size Short
 siac_opra_input_obi_v5_0_i.offer_size_short.display = function(value)
   return "Offer Size Short: "..value
@@ -1200,7 +1302,7 @@ end
 siac_opra_input_obi_v5_0_i.offer_size_short.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.offer_size_short.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_opra_input_obi_v5_0_i.offer_size_short.parse(range)
   local display = siac_opra_input_obi_v5_0_i.offer_size_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.offer_size_short, range, value, display)
@@ -1214,6 +1316,9 @@ siac_opra_input_obi_v5_0_i.open_interest_volume = {}
 -- Size: Open Interest Volume
 siac_opra_input_obi_v5_0_i.open_interest_volume.size = 4
 
+-- Parse: Open Interest Volume
+siac_opra_input_obi_v5_0_i.open_interest_volume.parse = TvbRange.uint
+
 -- Display: Open Interest Volume
 siac_opra_input_obi_v5_0_i.open_interest_volume.display = function(value)
   return "Open Interest Volume: "..value
@@ -1223,7 +1328,7 @@ end
 siac_opra_input_obi_v5_0_i.open_interest_volume.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.open_interest_volume.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_opra_input_obi_v5_0_i.open_interest_volume.parse(range)
   local display = siac_opra_input_obi_v5_0_i.open_interest_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.open_interest_volume, range, value, display)
@@ -1237,6 +1342,9 @@ siac_opra_input_obi_v5_0_i.open_price = {}
 -- Size: Open Price
 siac_opra_input_obi_v5_0_i.open_price.size = 4
 
+-- Parse: Open Price
+siac_opra_input_obi_v5_0_i.open_price.parse = TvbRange.int
+
 -- Display: Open Price
 siac_opra_input_obi_v5_0_i.open_price.display = function(value)
   return "Open Price: "..value
@@ -1246,7 +1354,7 @@ end
 siac_opra_input_obi_v5_0_i.open_price.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.open_price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = siac_opra_input_obi_v5_0_i.open_price.parse(range)
   local display = siac_opra_input_obi_v5_0_i.open_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.open_price, range, value, display)
@@ -1259,6 +1367,9 @@ siac_opra_input_obi_v5_0_i.participant_id = {}
 
 -- Size: Participant Id
 siac_opra_input_obi_v5_0_i.participant_id.size = 1
+
+-- Parse: Participant Id
+siac_opra_input_obi_v5_0_i.participant_id.parse = TvbRange.string
 
 -- Display: Participant Id
 siac_opra_input_obi_v5_0_i.participant_id.labels = {
@@ -1293,7 +1404,7 @@ end
 siac_opra_input_obi_v5_0_i.participant_id.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.participant_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_opra_input_obi_v5_0_i.participant_id.parse(range)
   local display = siac_opra_input_obi_v5_0_i.participant_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.participant_id, range, value, display)
@@ -1307,6 +1418,9 @@ siac_opra_input_obi_v5_0_i.participant_reference_number = {}
 -- Size: Participant Reference Number
 siac_opra_input_obi_v5_0_i.participant_reference_number.size = 4
 
+-- Parse: Participant Reference Number
+siac_opra_input_obi_v5_0_i.participant_reference_number.parse = TvbRange.uint
+
 -- Display: Participant Reference Number
 siac_opra_input_obi_v5_0_i.participant_reference_number.display = function(value)
   return "Participant Reference Number: "..value
@@ -1316,7 +1430,7 @@ end
 siac_opra_input_obi_v5_0_i.participant_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.participant_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_opra_input_obi_v5_0_i.participant_reference_number.parse(range)
   local display = siac_opra_input_obi_v5_0_i.participant_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.participant_reference_number, range, value, display)
@@ -1330,6 +1444,9 @@ siac_opra_input_obi_v5_0_i.premium_price = {}
 -- Size: Premium Price
 siac_opra_input_obi_v5_0_i.premium_price.size = 4
 
+-- Parse: Premium Price
+siac_opra_input_obi_v5_0_i.premium_price.parse = TvbRange.int
+
 -- Display: Premium Price
 siac_opra_input_obi_v5_0_i.premium_price.display = function(value)
   return "Premium Price: "..value
@@ -1339,7 +1456,7 @@ end
 siac_opra_input_obi_v5_0_i.premium_price.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.premium_price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = siac_opra_input_obi_v5_0_i.premium_price.parse(range)
   local display = siac_opra_input_obi_v5_0_i.premium_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.premium_price, range, value, display)
@@ -1352,6 +1469,9 @@ siac_opra_input_obi_v5_0_i.premium_price_denominator_code = {}
 
 -- Size: Premium Price Denominator Code
 siac_opra_input_obi_v5_0_i.premium_price_denominator_code.size = 1
+
+-- Parse: Premium Price Denominator Code
+siac_opra_input_obi_v5_0_i.premium_price_denominator_code.parse = TvbRange.string
 
 -- Display: Premium Price Denominator Code
 siac_opra_input_obi_v5_0_i.premium_price_denominator_code.labels = {
@@ -1373,7 +1493,7 @@ end
 siac_opra_input_obi_v5_0_i.premium_price_denominator_code.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.premium_price_denominator_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_opra_input_obi_v5_0_i.premium_price_denominator_code.parse(range)
   local display = siac_opra_input_obi_v5_0_i.premium_price_denominator_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.premium_price_denominator_code, range, value, display)
@@ -1387,6 +1507,9 @@ siac_opra_input_obi_v5_0_i.reserved = {}
 -- Size: Reserved
 siac_opra_input_obi_v5_0_i.reserved.size = 1
 
+-- Parse: Reserved
+siac_opra_input_obi_v5_0_i.reserved.parse = TvbRange.uint
+
 -- Display: Reserved
 siac_opra_input_obi_v5_0_i.reserved.display = function(value)
   return "Reserved: "..value
@@ -1396,7 +1519,7 @@ end
 siac_opra_input_obi_v5_0_i.reserved.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.reserved.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_opra_input_obi_v5_0_i.reserved.parse(range)
   local display = siac_opra_input_obi_v5_0_i.reserved.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.reserved, range, value, display)
@@ -1410,6 +1533,9 @@ siac_opra_input_obi_v5_0_i.reserved_1 = {}
 -- Size: Reserved 1
 siac_opra_input_obi_v5_0_i.reserved_1.size = 1
 
+-- Parse: Reserved 1
+siac_opra_input_obi_v5_0_i.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 siac_opra_input_obi_v5_0_i.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -1419,7 +1545,7 @@ end
 siac_opra_input_obi_v5_0_i.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = siac_opra_input_obi_v5_0_i.reserved_1.parse(range):tohex(false, " ")
   local display = siac_opra_input_obi_v5_0_i.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.reserved_1, range, range:raw(), display)
@@ -1433,6 +1559,9 @@ siac_opra_input_obi_v5_0_i.reserved_4 = {}
 -- Size: Reserved 4
 siac_opra_input_obi_v5_0_i.reserved_4.size = 4
 
+-- Parse: Reserved 4
+siac_opra_input_obi_v5_0_i.reserved_4.parse = TvbRange.bytes
+
 -- Display: Reserved 4
 siac_opra_input_obi_v5_0_i.reserved_4.display = function(value)
   return "Reserved 4: "..value
@@ -1442,7 +1571,7 @@ end
 siac_opra_input_obi_v5_0_i.reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.reserved_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = siac_opra_input_obi_v5_0_i.reserved_4.parse(range):tohex(false, " ")
   local display = siac_opra_input_obi_v5_0_i.reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.reserved_4, range, range:raw(), display)
@@ -1456,6 +1585,9 @@ siac_opra_input_obi_v5_0_i.reserved_8 = {}
 -- Size: Reserved 8
 siac_opra_input_obi_v5_0_i.reserved_8.size = 8
 
+-- Parse: Reserved 8
+siac_opra_input_obi_v5_0_i.reserved_8.parse = TvbRange.bytes
+
 -- Display: Reserved 8
 siac_opra_input_obi_v5_0_i.reserved_8.display = function(value)
   return "Reserved 8: "..value
@@ -1465,7 +1597,7 @@ end
 siac_opra_input_obi_v5_0_i.reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = siac_opra_input_obi_v5_0_i.reserved_8.parse(range):tohex(false, " ")
   local display = siac_opra_input_obi_v5_0_i.reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.reserved_8, range, range:raw(), display)
@@ -1479,6 +1611,9 @@ siac_opra_input_obi_v5_0_i.second_reserved = {}
 -- Size: Second Reserved
 siac_opra_input_obi_v5_0_i.second_reserved.size = 1
 
+-- Parse: Second Reserved
+siac_opra_input_obi_v5_0_i.second_reserved.parse = TvbRange.uint
+
 -- Display: Second Reserved
 siac_opra_input_obi_v5_0_i.second_reserved.display = function(value)
   return "Second Reserved: "..value
@@ -1488,7 +1623,7 @@ end
 siac_opra_input_obi_v5_0_i.second_reserved.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.second_reserved.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_opra_input_obi_v5_0_i.second_reserved.parse(range)
   local display = siac_opra_input_obi_v5_0_i.second_reserved.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.second_reserved, range, value, display)
@@ -1502,6 +1637,9 @@ siac_opra_input_obi_v5_0_i.second_reserved_4 = {}
 -- Size: Second Reserved 4
 siac_opra_input_obi_v5_0_i.second_reserved_4.size = 4
 
+-- Parse: Second Reserved 4
+siac_opra_input_obi_v5_0_i.second_reserved_4.parse = TvbRange.bytes
+
 -- Display: Second Reserved 4
 siac_opra_input_obi_v5_0_i.second_reserved_4.display = function(value)
   return "Second Reserved 4: "..value
@@ -1511,7 +1649,7 @@ end
 siac_opra_input_obi_v5_0_i.second_reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.second_reserved_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = siac_opra_input_obi_v5_0_i.second_reserved_4.parse(range):tohex(false, " ")
   local display = siac_opra_input_obi_v5_0_i.second_reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.second_reserved_4, range, range:raw(), display)
@@ -1525,11 +1663,14 @@ siac_opra_input_obi_v5_0_i.seconds = {}
 -- Size: Seconds
 siac_opra_input_obi_v5_0_i.seconds.size = 4
 
+-- Parse: Seconds
+siac_opra_input_obi_v5_0_i.seconds.parse = TvbRange.uint
+
 -- Dissect: Seconds
 siac_opra_input_obi_v5_0_i.seconds.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.seconds.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_opra_input_obi_v5_0_i.seconds.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_siac_opra_input_obi_v5_0_i.fields.seconds
@@ -1594,6 +1735,9 @@ siac_opra_input_obi_v5_0_i.sequence_number_status_message_type = {}
 -- Size: Sequence Number Status Message Type
 siac_opra_input_obi_v5_0_i.sequence_number_status_message_type.size = 1
 
+-- Parse: Sequence Number Status Message Type
+siac_opra_input_obi_v5_0_i.sequence_number_status_message_type.parse = TvbRange.string
+
 -- Display: Sequence Number Status Message Type
 siac_opra_input_obi_v5_0_i.sequence_number_status_message_type.display = function(value)
   return "Sequence Number Status Message Type: "..value
@@ -1603,7 +1747,7 @@ end
 siac_opra_input_obi_v5_0_i.sequence_number_status_message_type.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.sequence_number_status_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_opra_input_obi_v5_0_i.sequence_number_status_message_type.parse(range)
   local display = siac_opra_input_obi_v5_0_i.sequence_number_status_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.sequence_number_status_message_type, range, value, display)
@@ -1616,6 +1760,9 @@ siac_opra_input_obi_v5_0_i.session_indicator = {}
 
 -- Size: Session Indicator
 siac_opra_input_obi_v5_0_i.session_indicator.size = 1
+
+-- Parse: Session Indicator
+siac_opra_input_obi_v5_0_i.session_indicator.parse = TvbRange.uint
 
 -- Display: Session Indicator
 siac_opra_input_obi_v5_0_i.session_indicator.labels = {
@@ -1635,7 +1782,7 @@ end
 siac_opra_input_obi_v5_0_i.session_indicator.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.session_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_opra_input_obi_v5_0_i.session_indicator.parse(range)
   local display = siac_opra_input_obi_v5_0_i.session_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.session_indicator, range, value, display)
@@ -1648,6 +1795,9 @@ siac_opra_input_obi_v5_0_i.short_equity_and_index_quote_message_type = {}
 
 -- Size: Short Equity And Index Quote Message Type
 siac_opra_input_obi_v5_0_i.short_equity_and_index_quote_message_type.size = 1
+
+-- Parse: Short Equity And Index Quote Message Type
+siac_opra_input_obi_v5_0_i.short_equity_and_index_quote_message_type.parse = TvbRange.string
 
 -- Display: Short Equity And Index Quote Message Type
 siac_opra_input_obi_v5_0_i.short_equity_and_index_quote_message_type.display = function(value)
@@ -1692,7 +1842,7 @@ end
 siac_opra_input_obi_v5_0_i.short_equity_and_index_quote_message_type.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.short_equity_and_index_quote_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_opra_input_obi_v5_0_i.short_equity_and_index_quote_message_type.parse(range)
   local display = siac_opra_input_obi_v5_0_i.short_equity_and_index_quote_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.short_equity_and_index_quote_message_type, range, value, display)
@@ -1706,6 +1856,9 @@ siac_opra_input_obi_v5_0_i.strike_price = {}
 -- Size: Strike Price
 siac_opra_input_obi_v5_0_i.strike_price.size = 4
 
+-- Parse: Strike Price
+siac_opra_input_obi_v5_0_i.strike_price.parse = TvbRange.int
+
 -- Display: Strike Price
 siac_opra_input_obi_v5_0_i.strike_price.display = function(value)
   return "Strike Price: "..value
@@ -1715,7 +1868,7 @@ end
 siac_opra_input_obi_v5_0_i.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.strike_price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = siac_opra_input_obi_v5_0_i.strike_price.parse(range)
   local display = siac_opra_input_obi_v5_0_i.strike_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.strike_price, range, value, display)
@@ -1728,6 +1881,9 @@ siac_opra_input_obi_v5_0_i.strike_price_denominator_code = {}
 
 -- Size: Strike Price Denominator Code
 siac_opra_input_obi_v5_0_i.strike_price_denominator_code.size = 1
+
+-- Parse: Strike Price Denominator Code
+siac_opra_input_obi_v5_0_i.strike_price_denominator_code.parse = TvbRange.string
 
 -- Display: Strike Price Denominator Code
 siac_opra_input_obi_v5_0_i.strike_price_denominator_code.labels = {
@@ -1747,7 +1903,7 @@ end
 siac_opra_input_obi_v5_0_i.strike_price_denominator_code.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.strike_price_denominator_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_opra_input_obi_v5_0_i.strike_price_denominator_code.parse(range)
   local display = siac_opra_input_obi_v5_0_i.strike_price_denominator_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.strike_price_denominator_code, range, value, display)
@@ -1760,6 +1916,9 @@ siac_opra_input_obi_v5_0_i.strike_price_short = {}
 
 -- Size: Strike Price Short
 siac_opra_input_obi_v5_0_i.strike_price_short.size = 2
+
+-- Parse: Strike Price Short
+siac_opra_input_obi_v5_0_i.strike_price_short.parse = TvbRange.uint
 
 -- Display: Strike Price Short
 siac_opra_input_obi_v5_0_i.strike_price_short.display = function(value)
@@ -1775,7 +1934,7 @@ end
 siac_opra_input_obi_v5_0_i.strike_price_short.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.strike_price_short.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = siac_opra_input_obi_v5_0_i.strike_price_short.parse(range)
   local value = siac_opra_input_obi_v5_0_i.strike_price_short.translate(raw)
   local display = siac_opra_input_obi_v5_0_i.strike_price_short.display(value, buffer, offset, packet, parent)
 
@@ -1790,6 +1949,9 @@ siac_opra_input_obi_v5_0_i.third_reserved = {}
 -- Size: Third Reserved
 siac_opra_input_obi_v5_0_i.third_reserved.size = 1
 
+-- Parse: Third Reserved
+siac_opra_input_obi_v5_0_i.third_reserved.parse = TvbRange.uint
+
 -- Display: Third Reserved
 siac_opra_input_obi_v5_0_i.third_reserved.display = function(value)
   return "Third Reserved: "..value
@@ -1799,7 +1961,7 @@ end
 siac_opra_input_obi_v5_0_i.third_reserved.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.third_reserved.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_opra_input_obi_v5_0_i.third_reserved.parse(range)
   local display = siac_opra_input_obi_v5_0_i.third_reserved.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.third_reserved, range, value, display)
@@ -1813,6 +1975,9 @@ siac_opra_input_obi_v5_0_i.trade_identifier = {}
 -- Size: Trade Identifier
 siac_opra_input_obi_v5_0_i.trade_identifier.size = 4
 
+-- Parse: Trade Identifier
+siac_opra_input_obi_v5_0_i.trade_identifier.parse = TvbRange.uint
+
 -- Display: Trade Identifier
 siac_opra_input_obi_v5_0_i.trade_identifier.display = function(value)
   return "Trade Identifier: "..value
@@ -1822,7 +1987,7 @@ end
 siac_opra_input_obi_v5_0_i.trade_identifier.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.trade_identifier.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_opra_input_obi_v5_0_i.trade_identifier.parse(range)
   local display = siac_opra_input_obi_v5_0_i.trade_identifier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.trade_identifier, range, value, display)
@@ -1836,6 +2001,9 @@ siac_opra_input_obi_v5_0_i.underlying_price = {}
 -- Size: Underlying Price
 siac_opra_input_obi_v5_0_i.underlying_price.size = 8
 
+-- Parse: Underlying Price
+siac_opra_input_obi_v5_0_i.underlying_price.parse = TvbRange.int64
+
 -- Display: Underlying Price
 siac_opra_input_obi_v5_0_i.underlying_price.display = function(value)
   return "Underlying Price: "..value
@@ -1845,7 +2013,7 @@ end
 siac_opra_input_obi_v5_0_i.underlying_price.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.underlying_price.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = siac_opra_input_obi_v5_0_i.underlying_price.parse(range)
   local display = siac_opra_input_obi_v5_0_i.underlying_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.underlying_price, range, value, display)
@@ -1858,6 +2026,9 @@ siac_opra_input_obi_v5_0_i.underlying_price_denominator_code = {}
 
 -- Size: Underlying Price Denominator Code
 siac_opra_input_obi_v5_0_i.underlying_price_denominator_code.size = 1
+
+-- Parse: Underlying Price Denominator Code
+siac_opra_input_obi_v5_0_i.underlying_price_denominator_code.parse = TvbRange.string
 
 -- Display: Underlying Price Denominator Code
 siac_opra_input_obi_v5_0_i.underlying_price_denominator_code.labels = {
@@ -1880,7 +2051,7 @@ end
 siac_opra_input_obi_v5_0_i.underlying_price_denominator_code.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.underlying_price_denominator_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_opra_input_obi_v5_0_i.underlying_price_denominator_code.parse(range)
   local display = siac_opra_input_obi_v5_0_i.underlying_price_denominator_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.underlying_price_denominator_code, range, value, display)
@@ -1894,6 +2065,9 @@ siac_opra_input_obi_v5_0_i.underlying_value_message_message_type = {}
 -- Size: Underlying Value Message Message Type
 siac_opra_input_obi_v5_0_i.underlying_value_message_message_type.size = 1
 
+-- Parse: Underlying Value Message Message Type
+siac_opra_input_obi_v5_0_i.underlying_value_message_message_type.parse = TvbRange.string
+
 -- Display: Underlying Value Message Message Type
 siac_opra_input_obi_v5_0_i.underlying_value_message_message_type.display = function(value)
   return "Underlying Value Message Message Type: "..value
@@ -1903,7 +2077,7 @@ end
 siac_opra_input_obi_v5_0_i.underlying_value_message_message_type.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.underlying_value_message_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = siac_opra_input_obi_v5_0_i.underlying_value_message_message_type.parse(range)
   local display = siac_opra_input_obi_v5_0_i.underlying_value_message_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.underlying_value_message_message_type, range, value, display)
@@ -1916,6 +2090,9 @@ siac_opra_input_obi_v5_0_i.version = {}
 
 -- Size: Version
 siac_opra_input_obi_v5_0_i.version.size = 1
+
+-- Parse: Version
+siac_opra_input_obi_v5_0_i.version.parse = TvbRange.uint
 
 -- Display: Version
 siac_opra_input_obi_v5_0_i.version.display = function(value)
@@ -1930,7 +2107,7 @@ end
 siac_opra_input_obi_v5_0_i.version.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.version.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_opra_input_obi_v5_0_i.version.parse(range)
   local display = siac_opra_input_obi_v5_0_i.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.version, range, value, display)
@@ -1944,6 +2121,9 @@ siac_opra_input_obi_v5_0_i.volume = {}
 -- Size: Volume
 siac_opra_input_obi_v5_0_i.volume.size = 4
 
+-- Parse: Volume
+siac_opra_input_obi_v5_0_i.volume.parse = TvbRange.uint
+
 -- Display: Volume
 siac_opra_input_obi_v5_0_i.volume.display = function(value)
   return "Volume: "..value
@@ -1953,7 +2133,7 @@ end
 siac_opra_input_obi_v5_0_i.volume.dissect = function(buffer, offset, packet, parent)
   local length = siac_opra_input_obi_v5_0_i.volume.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = siac_opra_input_obi_v5_0_i.volume.parse(range)
   local display = siac_opra_input_obi_v5_0_i.volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_siac_opra_input_obi_v5_0_i.fields.volume, range, value, display)

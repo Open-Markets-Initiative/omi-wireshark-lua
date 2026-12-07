@@ -130,9 +130,9 @@ omi_bse_bseindia_eobi_fbe_v1_4.fields.md_trade_entry_grp_index = ProtoField.new(
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_bse_bseindia_eobi_fbe_v1_4.experts.undecoded = ProtoExpert.new("omi.bse.bseindia.eobi.fbe.v1.4.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_bse_bseindia_eobi_fbe_v1_4.experts.trailing_bytes = ProtoExpert.new("omi.bse.bseindia.eobi.fbe.v1.4.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_bse_bseindia_eobi_fbe_v1_4.experts.body_len_too_small = ProtoExpert.new("omi.bse.bseindia.eobi.fbe.v1.4.bodylentoosmall", "Body Len too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_bse_bseindia_eobi_fbe_v1_4.experts.undecoded = ProtoExpert.new("bse.bseindia.eobi.fbe.v1.4.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_bse_bseindia_eobi_fbe_v1_4.experts.trailing_bytes = ProtoExpert.new("bse.bseindia.eobi.fbe.v1.4.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_bse_bseindia_eobi_fbe_v1_4.experts.body_len_too_small = ProtoExpert.new("bse.bseindia.eobi.fbe.v1.4.bodylentoosmall", "Body Len too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Bse BseIndia Eobi Fbe 1.4 Formatting
@@ -223,6 +223,9 @@ bse_bseindia_eobi_fbe_v1_4.aggressor_side = {}
 -- Size: Aggressor Side
 bse_bseindia_eobi_fbe_v1_4.aggressor_side.size = 1
 
+-- Parse: Aggressor Side
+bse_bseindia_eobi_fbe_v1_4.aggressor_side.parse = TvbRange.uint
+
 -- Display: Aggressor Side
 bse_bseindia_eobi_fbe_v1_4.aggressor_side.labels = {
   [1] = "Aggressor Side: Buy (1)",
@@ -237,7 +240,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.aggressor_side.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.aggressor_side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bse_bseindia_eobi_fbe_v1_4.aggressor_side.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.aggressor_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.aggressor_side, range, value, display)
@@ -251,11 +254,14 @@ bse_bseindia_eobi_fbe_v1_4.aggressor_timestamp = {}
 -- Size: Aggressor Timestamp
 bse_bseindia_eobi_fbe_v1_4.aggressor_timestamp.size = 8
 
+-- Parse: Aggressor Timestamp
+bse_bseindia_eobi_fbe_v1_4.aggressor_timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Aggressor Timestamp
 bse_bseindia_eobi_fbe_v1_4.aggressor_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.aggressor_timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = bse_bseindia_eobi_fbe_v1_4.aggressor_timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_bse_bseindia_eobi_fbe_v1_4.fields.aggressor_timestamp
@@ -281,6 +287,9 @@ bse_bseindia_eobi_fbe_v1_4.appl_seq_num = {}
 -- Size: Appl Seq Num
 bse_bseindia_eobi_fbe_v1_4.appl_seq_num.size = 4
 
+-- Parse: Appl Seq Num
+bse_bseindia_eobi_fbe_v1_4.appl_seq_num.parse = TvbRange.le_uint
+
 -- Display: Appl Seq Num
 bse_bseindia_eobi_fbe_v1_4.appl_seq_num.display = function(value)
   return "Appl Seq Num: "..value
@@ -290,7 +299,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.appl_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.appl_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bse_bseindia_eobi_fbe_v1_4.appl_seq_num.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.appl_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.appl_seq_num, range, value, display)
@@ -304,6 +313,9 @@ bse_bseindia_eobi_fbe_v1_4.appl_seq_reset_indicator = {}
 -- Size: Appl Seq Reset Indicator
 bse_bseindia_eobi_fbe_v1_4.appl_seq_reset_indicator.size = 1
 
+-- Parse: Appl Seq Reset Indicator
+bse_bseindia_eobi_fbe_v1_4.appl_seq_reset_indicator.parse = TvbRange.uint
+
 -- Display: Appl Seq Reset Indicator
 bse_bseindia_eobi_fbe_v1_4.appl_seq_reset_indicator.display = function(value)
   return "Appl Seq Reset Indicator: "..value
@@ -313,7 +325,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.appl_seq_reset_indicator.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.appl_seq_reset_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bse_bseindia_eobi_fbe_v1_4.appl_seq_reset_indicator.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.appl_seq_reset_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.appl_seq_reset_indicator, range, value, display)
@@ -326,6 +338,9 @@ bse_bseindia_eobi_fbe_v1_4.bid_px = {}
 
 -- Size: Bid Px
 bse_bseindia_eobi_fbe_v1_4.bid_px.size = 8
+
+-- Parse: Bid Px
+bse_bseindia_eobi_fbe_v1_4.bid_px.parse = TvbRange.le_int64
 
 -- Display: Bid Px
 bse_bseindia_eobi_fbe_v1_4.bid_px.display = function(raw, value)
@@ -351,7 +366,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.bid_px.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.bid_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bse_bseindia_eobi_fbe_v1_4.bid_px.parse(range)
   local value = bse_bseindia_eobi_fbe_v1_4.bid_px.translate(raw)
   local display = bse_bseindia_eobi_fbe_v1_4.bid_px.display(raw, value, buffer, offset, packet, parent)
 
@@ -366,6 +381,9 @@ bse_bseindia_eobi_fbe_v1_4.body_len = {}
 -- Size: Body Len
 bse_bseindia_eobi_fbe_v1_4.body_len.size = 2
 
+-- Parse: Body Len
+bse_bseindia_eobi_fbe_v1_4.body_len.parse = TvbRange.le_uint
+
 -- Display: Body Len
 bse_bseindia_eobi_fbe_v1_4.body_len.display = function(value)
   return "Body Len: "..value
@@ -375,7 +393,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.body_len.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.body_len.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bse_bseindia_eobi_fbe_v1_4.body_len.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.body_len.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.body_len, range, value, display)
@@ -388,6 +406,9 @@ bse_bseindia_eobi_fbe_v1_4.close_price = {}
 
 -- Size: Close Price
 bse_bseindia_eobi_fbe_v1_4.close_price.size = 8
+
+-- Parse: Close Price
+bse_bseindia_eobi_fbe_v1_4.close_price.parse = TvbRange.le_int64
 
 -- Display: Close Price
 bse_bseindia_eobi_fbe_v1_4.close_price.display = function(raw, value)
@@ -413,7 +434,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.close_price.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.close_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bse_bseindia_eobi_fbe_v1_4.close_price.parse(range)
   local value = bse_bseindia_eobi_fbe_v1_4.close_price.translate(raw)
   local display = bse_bseindia_eobi_fbe_v1_4.close_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -428,6 +449,9 @@ bse_bseindia_eobi_fbe_v1_4.completion_indicator = {}
 -- Size: Completion Indicator
 bse_bseindia_eobi_fbe_v1_4.completion_indicator.size = 1
 
+-- Parse: Completion Indicator
+bse_bseindia_eobi_fbe_v1_4.completion_indicator.parse = TvbRange.uint
+
 -- Display: Completion Indicator
 bse_bseindia_eobi_fbe_v1_4.completion_indicator.display = function(value)
   return "Completion Indicator: "..value
@@ -437,7 +461,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.completion_indicator.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.completion_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bse_bseindia_eobi_fbe_v1_4.completion_indicator.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.completion_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.completion_indicator, range, value, display)
@@ -451,6 +475,9 @@ bse_bseindia_eobi_fbe_v1_4.display_qty = {}
 -- Size: Display Qty
 bse_bseindia_eobi_fbe_v1_4.display_qty.size = 8
 
+-- Parse: Display Qty
+bse_bseindia_eobi_fbe_v1_4.display_qty.parse = TvbRange.le_int64
+
 -- Display: Display Qty
 bse_bseindia_eobi_fbe_v1_4.display_qty.display = function(value)
   return "Display Qty: "..value
@@ -460,7 +487,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.display_qty.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.display_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = bse_bseindia_eobi_fbe_v1_4.display_qty.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.display_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.display_qty, range, value, display)
@@ -474,11 +501,14 @@ bse_bseindia_eobi_fbe_v1_4.exec_id = {}
 -- Size: Exec Id
 bse_bseindia_eobi_fbe_v1_4.exec_id.size = 8
 
+-- Parse: Exec Id
+bse_bseindia_eobi_fbe_v1_4.exec_id.parse = TvbRange.le_uint64
+
 -- Dissect: Exec Id
 bse_bseindia_eobi_fbe_v1_4.exec_id.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.exec_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = bse_bseindia_eobi_fbe_v1_4.exec_id.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_bse_bseindia_eobi_fbe_v1_4.fields.exec_id
@@ -497,6 +527,9 @@ bse_bseindia_eobi_fbe_v1_4.fast_market_indicator = {}
 -- Size: Fast Market Indicator
 bse_bseindia_eobi_fbe_v1_4.fast_market_indicator.size = 1
 
+-- Parse: Fast Market Indicator
+bse_bseindia_eobi_fbe_v1_4.fast_market_indicator.parse = TvbRange.uint
+
 -- Display: Fast Market Indicator
 bse_bseindia_eobi_fbe_v1_4.fast_market_indicator.labels = {
   [0] = "Fast Market Indicator: No (0)",
@@ -511,7 +544,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.fast_market_indicator.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.fast_market_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bse_bseindia_eobi_fbe_v1_4.fast_market_indicator.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.fast_market_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.fast_market_indicator, range, value, display)
@@ -524,6 +557,9 @@ bse_bseindia_eobi_fbe_v1_4.implied_market_indicator = {}
 
 -- Size: Implied Market Indicator
 bse_bseindia_eobi_fbe_v1_4.implied_market_indicator.size = 1
+
+-- Parse: Implied Market Indicator
+bse_bseindia_eobi_fbe_v1_4.implied_market_indicator.parse = TvbRange.uint
 
 -- Display: Implied Market Indicator
 bse_bseindia_eobi_fbe_v1_4.implied_market_indicator.labels = {
@@ -539,7 +575,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.implied_market_indicator.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.implied_market_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bse_bseindia_eobi_fbe_v1_4.implied_market_indicator.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.implied_market_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.implied_market_indicator, range, value, display)
@@ -553,6 +589,9 @@ bse_bseindia_eobi_fbe_v1_4.last_msg_seq_num_processed = {}
 -- Size: Last Msg Seq Num Processed
 bse_bseindia_eobi_fbe_v1_4.last_msg_seq_num_processed.size = 4
 
+-- Parse: Last Msg Seq Num Processed
+bse_bseindia_eobi_fbe_v1_4.last_msg_seq_num_processed.parse = TvbRange.le_uint
+
 -- Display: Last Msg Seq Num Processed
 bse_bseindia_eobi_fbe_v1_4.last_msg_seq_num_processed.display = function(value)
   return "Last Msg Seq Num Processed: "..value
@@ -562,7 +601,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.last_msg_seq_num_processed.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.last_msg_seq_num_processed.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bse_bseindia_eobi_fbe_v1_4.last_msg_seq_num_processed.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.last_msg_seq_num_processed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.last_msg_seq_num_processed, range, value, display)
@@ -575,6 +614,9 @@ bse_bseindia_eobi_fbe_v1_4.last_px = {}
 
 -- Size: Last Px
 bse_bseindia_eobi_fbe_v1_4.last_px.size = 8
+
+-- Parse: Last Px
+bse_bseindia_eobi_fbe_v1_4.last_px.parse = TvbRange.le_int64
 
 -- Display: Last Px
 bse_bseindia_eobi_fbe_v1_4.last_px.display = function(value)
@@ -590,7 +632,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.last_px.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.last_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bse_bseindia_eobi_fbe_v1_4.last_px.parse(range)
   local value = bse_bseindia_eobi_fbe_v1_4.last_px.translate(raw)
   local display = bse_bseindia_eobi_fbe_v1_4.last_px.display(value, buffer, offset, packet, parent)
 
@@ -605,6 +647,9 @@ bse_bseindia_eobi_fbe_v1_4.last_qty = {}
 -- Size: Last Qty
 bse_bseindia_eobi_fbe_v1_4.last_qty.size = 8
 
+-- Parse: Last Qty
+bse_bseindia_eobi_fbe_v1_4.last_qty.parse = TvbRange.le_int64
+
 -- Display: Last Qty
 bse_bseindia_eobi_fbe_v1_4.last_qty.display = function(value)
   return "Last Qty: "..value
@@ -614,7 +659,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.last_qty.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.last_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = bse_bseindia_eobi_fbe_v1_4.last_qty.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.last_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.last_qty, range, value, display)
@@ -628,11 +673,14 @@ bse_bseindia_eobi_fbe_v1_4.last_update_time = {}
 -- Size: Last Update Time
 bse_bseindia_eobi_fbe_v1_4.last_update_time.size = 8
 
+-- Parse: Last Update Time
+bse_bseindia_eobi_fbe_v1_4.last_update_time.parse = TvbRange.le_uint64
+
 -- Dissect: Last Update Time
 bse_bseindia_eobi_fbe_v1_4.last_update_time.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.last_update_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = bse_bseindia_eobi_fbe_v1_4.last_update_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_bse_bseindia_eobi_fbe_v1_4.fields.last_update_time
@@ -651,6 +699,9 @@ bse_bseindia_eobi_fbe_v1_4.leg_ratio_qty = {}
 -- Size: Leg Ratio Qty
 bse_bseindia_eobi_fbe_v1_4.leg_ratio_qty.size = 4
 
+-- Parse: Leg Ratio Qty
+bse_bseindia_eobi_fbe_v1_4.leg_ratio_qty.parse = TvbRange.le_int
+
 -- Display: Leg Ratio Qty
 bse_bseindia_eobi_fbe_v1_4.leg_ratio_qty.display = function(value)
   -- Check if field has value
@@ -665,7 +716,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.leg_ratio_qty.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.leg_ratio_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = bse_bseindia_eobi_fbe_v1_4.leg_ratio_qty.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.leg_ratio_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.leg_ratio_qty, range, value, display)
@@ -679,6 +730,9 @@ bse_bseindia_eobi_fbe_v1_4.leg_security_id = {}
 -- Size: Leg Security Id
 bse_bseindia_eobi_fbe_v1_4.leg_security_id.size = 8
 
+-- Parse: Leg Security Id
+bse_bseindia_eobi_fbe_v1_4.leg_security_id.parse = TvbRange.le_int64
+
 -- Display: Leg Security Id
 bse_bseindia_eobi_fbe_v1_4.leg_security_id.display = function(value)
   return "Leg Security Id: "..value
@@ -688,7 +742,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.leg_security_id.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.leg_security_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = bse_bseindia_eobi_fbe_v1_4.leg_security_id.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.leg_security_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.leg_security_id, range, value, display)
@@ -701,6 +755,9 @@ bse_bseindia_eobi_fbe_v1_4.leg_side = {}
 
 -- Size: Leg Side
 bse_bseindia_eobi_fbe_v1_4.leg_side.size = 1
+
+-- Parse: Leg Side
+bse_bseindia_eobi_fbe_v1_4.leg_side.parse = TvbRange.uint
 
 -- Display: Leg Side
 bse_bseindia_eobi_fbe_v1_4.leg_side.labels = {
@@ -716,7 +773,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.leg_side.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.leg_side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bse_bseindia_eobi_fbe_v1_4.leg_side.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.leg_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.leg_side, range, value, display)
@@ -729,6 +786,9 @@ bse_bseindia_eobi_fbe_v1_4.lower_ckt_limit = {}
 
 -- Size: Lower Ckt Limit
 bse_bseindia_eobi_fbe_v1_4.lower_ckt_limit.size = 8
+
+-- Parse: Lower Ckt Limit
+bse_bseindia_eobi_fbe_v1_4.lower_ckt_limit.parse = TvbRange.le_int64
 
 -- Display: Lower Ckt Limit
 bse_bseindia_eobi_fbe_v1_4.lower_ckt_limit.display = function(raw, value)
@@ -754,7 +814,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.lower_ckt_limit.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.lower_ckt_limit.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bse_bseindia_eobi_fbe_v1_4.lower_ckt_limit.parse(range)
   local value = bse_bseindia_eobi_fbe_v1_4.lower_ckt_limit.translate(raw)
   local display = bse_bseindia_eobi_fbe_v1_4.lower_ckt_limit.display(raw, value, buffer, offset, packet, parent)
 
@@ -768,6 +828,9 @@ bse_bseindia_eobi_fbe_v1_4.lower_exec_limit = {}
 
 -- Size: Lower Exec Limit
 bse_bseindia_eobi_fbe_v1_4.lower_exec_limit.size = 8
+
+-- Parse: Lower Exec Limit
+bse_bseindia_eobi_fbe_v1_4.lower_exec_limit.parse = TvbRange.le_int64
 
 -- Display: Lower Exec Limit
 bse_bseindia_eobi_fbe_v1_4.lower_exec_limit.display = function(value)
@@ -783,7 +846,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.lower_exec_limit.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.lower_exec_limit.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bse_bseindia_eobi_fbe_v1_4.lower_exec_limit.parse(range)
   local value = bse_bseindia_eobi_fbe_v1_4.lower_exec_limit.translate(raw)
   local display = bse_bseindia_eobi_fbe_v1_4.lower_exec_limit.display(value, buffer, offset, packet, parent)
 
@@ -798,6 +861,9 @@ bse_bseindia_eobi_fbe_v1_4.market_segment_id = {}
 -- Size: Market Segment Id
 bse_bseindia_eobi_fbe_v1_4.market_segment_id.size = 4
 
+-- Parse: Market Segment Id
+bse_bseindia_eobi_fbe_v1_4.market_segment_id.parse = TvbRange.le_int
+
 -- Display: Market Segment Id
 bse_bseindia_eobi_fbe_v1_4.market_segment_id.display = function(value)
   return "Market Segment Id: "..value
@@ -807,7 +873,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.market_segment_id.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.market_segment_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = bse_bseindia_eobi_fbe_v1_4.market_segment_id.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.market_segment_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.market_segment_id, range, value, display)
@@ -820,6 +886,9 @@ bse_bseindia_eobi_fbe_v1_4.md_entry_px = {}
 
 -- Size: Md Entry Px
 bse_bseindia_eobi_fbe_v1_4.md_entry_px.size = 8
+
+-- Parse: Md Entry Px
+bse_bseindia_eobi_fbe_v1_4.md_entry_px.parse = TvbRange.le_int64
 
 -- Display: Md Entry Px
 bse_bseindia_eobi_fbe_v1_4.md_entry_px.display = function(raw, value)
@@ -845,7 +914,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.md_entry_px.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.md_entry_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bse_bseindia_eobi_fbe_v1_4.md_entry_px.parse(range)
   local value = bse_bseindia_eobi_fbe_v1_4.md_entry_px.translate(raw)
   local display = bse_bseindia_eobi_fbe_v1_4.md_entry_px.display(raw, value, buffer, offset, packet, parent)
 
@@ -859,6 +928,9 @@ bse_bseindia_eobi_fbe_v1_4.md_entry_size = {}
 
 -- Size: Md Entry Size
 bse_bseindia_eobi_fbe_v1_4.md_entry_size.size = 8
+
+-- Parse: Md Entry Size
+bse_bseindia_eobi_fbe_v1_4.md_entry_size.parse = TvbRange.le_int64
 
 -- Display: Md Entry Size
 bse_bseindia_eobi_fbe_v1_4.md_entry_size.display = function(value)
@@ -874,7 +946,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.md_entry_size.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.md_entry_size.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = bse_bseindia_eobi_fbe_v1_4.md_entry_size.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.md_entry_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.md_entry_size, range, value, display)
@@ -887,6 +959,9 @@ bse_bseindia_eobi_fbe_v1_4.md_entry_type = {}
 
 -- Size: Md Entry Type
 bse_bseindia_eobi_fbe_v1_4.md_entry_type.size = 1
+
+-- Parse: Md Entry Type
+bse_bseindia_eobi_fbe_v1_4.md_entry_type.parse = TvbRange.uint
 
 -- Display: Md Entry Type
 bse_bseindia_eobi_fbe_v1_4.md_entry_type.labels = {
@@ -915,7 +990,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.md_entry_type.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.md_entry_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bse_bseindia_eobi_fbe_v1_4.md_entry_type.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.md_entry_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.md_entry_type, range, value, display)
@@ -929,6 +1004,9 @@ bse_bseindia_eobi_fbe_v1_4.msg_seq_num = {}
 -- Size: Msg Seq Num
 bse_bseindia_eobi_fbe_v1_4.msg_seq_num.size = 4
 
+-- Parse: Msg Seq Num
+bse_bseindia_eobi_fbe_v1_4.msg_seq_num.parse = TvbRange.le_uint
+
 -- Display: Msg Seq Num
 bse_bseindia_eobi_fbe_v1_4.msg_seq_num.display = function(value)
   return "Msg Seq Num: "..value
@@ -938,7 +1016,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.msg_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.msg_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bse_bseindia_eobi_fbe_v1_4.msg_seq_num.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.msg_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.msg_seq_num, range, value, display)
@@ -952,6 +1030,9 @@ bse_bseindia_eobi_fbe_v1_4.no_legs = {}
 -- Size: No Legs
 bse_bseindia_eobi_fbe_v1_4.no_legs.size = 1
 
+-- Parse: No Legs
+bse_bseindia_eobi_fbe_v1_4.no_legs.parse = TvbRange.uint
+
 -- Display: No Legs
 bse_bseindia_eobi_fbe_v1_4.no_legs.display = function(value)
   return "No Legs: "..value
@@ -961,7 +1042,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.no_legs.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.no_legs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bse_bseindia_eobi_fbe_v1_4.no_legs.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.no_legs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.no_legs, range, value, display)
@@ -975,6 +1056,9 @@ bse_bseindia_eobi_fbe_v1_4.no_md_entries = {}
 -- Size: No Md Entries
 bse_bseindia_eobi_fbe_v1_4.no_md_entries.size = 1
 
+-- Parse: No Md Entries
+bse_bseindia_eobi_fbe_v1_4.no_md_entries.parse = TvbRange.uint
+
 -- Display: No Md Entries
 bse_bseindia_eobi_fbe_v1_4.no_md_entries.display = function(value)
   return "No Md Entries: "..value
@@ -984,7 +1068,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.no_md_entries.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.no_md_entries.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bse_bseindia_eobi_fbe_v1_4.no_md_entries.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.no_md_entries.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.no_md_entries, range, value, display)
@@ -998,6 +1082,9 @@ bse_bseindia_eobi_fbe_v1_4.no_of_trades = {}
 -- Size: No Of Trades
 bse_bseindia_eobi_fbe_v1_4.no_of_trades.size = 4
 
+-- Parse: No Of Trades
+bse_bseindia_eobi_fbe_v1_4.no_of_trades.parse = TvbRange.le_uint
+
 -- Display: No Of Trades
 bse_bseindia_eobi_fbe_v1_4.no_of_trades.display = function(value)
   return "No Of Trades: "..value
@@ -1007,7 +1094,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.no_of_trades.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.no_of_trades.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bse_bseindia_eobi_fbe_v1_4.no_of_trades.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.no_of_trades.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.no_of_trades, range, value, display)
@@ -1020,6 +1107,9 @@ bse_bseindia_eobi_fbe_v1_4.offer_px = {}
 
 -- Size: Offer Px
 bse_bseindia_eobi_fbe_v1_4.offer_px.size = 8
+
+-- Parse: Offer Px
+bse_bseindia_eobi_fbe_v1_4.offer_px.parse = TvbRange.le_int64
 
 -- Display: Offer Px
 bse_bseindia_eobi_fbe_v1_4.offer_px.display = function(raw, value)
@@ -1045,7 +1135,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.offer_px.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.offer_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bse_bseindia_eobi_fbe_v1_4.offer_px.parse(range)
   local value = bse_bseindia_eobi_fbe_v1_4.offer_px.translate(raw)
   local display = bse_bseindia_eobi_fbe_v1_4.offer_px.display(raw, value, buffer, offset, packet, parent)
 
@@ -1060,6 +1150,9 @@ bse_bseindia_eobi_fbe_v1_4.pad_1 = {}
 -- Size: Pad 1
 bse_bseindia_eobi_fbe_v1_4.pad_1.size = 1
 
+-- Parse: Pad 1
+bse_bseindia_eobi_fbe_v1_4.pad_1.parse = TvbRange.bytes
+
 -- Display: Pad 1
 bse_bseindia_eobi_fbe_v1_4.pad_1.display = function(value)
   return "Pad 1: "..value
@@ -1069,7 +1162,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.pad_1.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.pad_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = bse_bseindia_eobi_fbe_v1_4.pad_1.parse(range):tohex(false, " ")
   local display = bse_bseindia_eobi_fbe_v1_4.pad_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.pad_1, range, range:raw(), display)
@@ -1083,6 +1176,9 @@ bse_bseindia_eobi_fbe_v1_4.pad_3 = {}
 -- Size: Pad 3
 bse_bseindia_eobi_fbe_v1_4.pad_3.size = 3
 
+-- Parse: Pad 3
+bse_bseindia_eobi_fbe_v1_4.pad_3.parse = TvbRange.bytes
+
 -- Display: Pad 3
 bse_bseindia_eobi_fbe_v1_4.pad_3.display = function(value)
   return "Pad 3: "..value
@@ -1092,7 +1188,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.pad_3.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.pad_3.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = bse_bseindia_eobi_fbe_v1_4.pad_3.parse(range):tohex(false, " ")
   local display = bse_bseindia_eobi_fbe_v1_4.pad_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.pad_3, range, range:raw(), display)
@@ -1106,6 +1202,9 @@ bse_bseindia_eobi_fbe_v1_4.pad_4 = {}
 -- Size: Pad 4
 bse_bseindia_eobi_fbe_v1_4.pad_4.size = 4
 
+-- Parse: Pad 4
+bse_bseindia_eobi_fbe_v1_4.pad_4.parse = TvbRange.bytes
+
 -- Display: Pad 4
 bse_bseindia_eobi_fbe_v1_4.pad_4.display = function(value)
   return "Pad 4: "..value
@@ -1115,7 +1214,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.pad_4.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.pad_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = bse_bseindia_eobi_fbe_v1_4.pad_4.parse(range):tohex(false, " ")
   local display = bse_bseindia_eobi_fbe_v1_4.pad_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.pad_4, range, range:raw(), display)
@@ -1129,6 +1228,9 @@ bse_bseindia_eobi_fbe_v1_4.pad_5 = {}
 -- Size: Pad 5
 bse_bseindia_eobi_fbe_v1_4.pad_5.size = 5
 
+-- Parse: Pad 5
+bse_bseindia_eobi_fbe_v1_4.pad_5.parse = TvbRange.bytes
+
 -- Display: Pad 5
 bse_bseindia_eobi_fbe_v1_4.pad_5.display = function(value)
   return "Pad 5: "..value
@@ -1138,7 +1240,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.pad_5.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.pad_5.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = bse_bseindia_eobi_fbe_v1_4.pad_5.parse(range):tohex(false, " ")
   local display = bse_bseindia_eobi_fbe_v1_4.pad_5.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.pad_5, range, range:raw(), display)
@@ -1152,6 +1254,9 @@ bse_bseindia_eobi_fbe_v1_4.pad_6 = {}
 -- Size: Pad 6
 bse_bseindia_eobi_fbe_v1_4.pad_6.size = 6
 
+-- Parse: Pad 6
+bse_bseindia_eobi_fbe_v1_4.pad_6.parse = TvbRange.bytes
+
 -- Display: Pad 6
 bse_bseindia_eobi_fbe_v1_4.pad_6.display = function(value)
   return "Pad 6: "..value
@@ -1161,7 +1266,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.pad_6.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.pad_6.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = bse_bseindia_eobi_fbe_v1_4.pad_6.parse(range):tohex(false, " ")
   local display = bse_bseindia_eobi_fbe_v1_4.pad_6.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.pad_6, range, range:raw(), display)
@@ -1175,6 +1280,9 @@ bse_bseindia_eobi_fbe_v1_4.pad_7 = {}
 -- Size: Pad 7
 bse_bseindia_eobi_fbe_v1_4.pad_7.size = 7
 
+-- Parse: Pad 7
+bse_bseindia_eobi_fbe_v1_4.pad_7.parse = TvbRange.bytes
+
 -- Display: Pad 7
 bse_bseindia_eobi_fbe_v1_4.pad_7.display = function(value)
   return "Pad 7: "..value
@@ -1184,7 +1292,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.pad_7.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.pad_7.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = bse_bseindia_eobi_fbe_v1_4.pad_7.parse(range):tohex(false, " ")
   local display = bse_bseindia_eobi_fbe_v1_4.pad_7.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.pad_7, range, range:raw(), display)
@@ -1198,6 +1306,9 @@ bse_bseindia_eobi_fbe_v1_4.partition_id = {}
 -- Size: Partition Id
 bse_bseindia_eobi_fbe_v1_4.partition_id.size = 1
 
+-- Parse: Partition Id
+bse_bseindia_eobi_fbe_v1_4.partition_id.parse = TvbRange.uint
+
 -- Display: Partition Id
 bse_bseindia_eobi_fbe_v1_4.partition_id.display = function(value)
   return "Partition Id: "..value
@@ -1207,7 +1318,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.partition_id.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.partition_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bse_bseindia_eobi_fbe_v1_4.partition_id.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.partition_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.partition_id, range, value, display)
@@ -1220,6 +1331,9 @@ bse_bseindia_eobi_fbe_v1_4.prev_close_price = {}
 
 -- Size: Prev Close Price
 bse_bseindia_eobi_fbe_v1_4.prev_close_price.size = 8
+
+-- Parse: Prev Close Price
+bse_bseindia_eobi_fbe_v1_4.prev_close_price.parse = TvbRange.le_int64
 
 -- Display: Prev Close Price
 bse_bseindia_eobi_fbe_v1_4.prev_close_price.display = function(raw, value)
@@ -1245,7 +1359,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.prev_close_price.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.prev_close_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bse_bseindia_eobi_fbe_v1_4.prev_close_price.parse(range)
   local value = bse_bseindia_eobi_fbe_v1_4.prev_close_price.translate(raw)
   local display = bse_bseindia_eobi_fbe_v1_4.prev_close_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -1260,6 +1374,9 @@ bse_bseindia_eobi_fbe_v1_4.prev_display_qty = {}
 -- Size: Prev Display Qty
 bse_bseindia_eobi_fbe_v1_4.prev_display_qty.size = 8
 
+-- Parse: Prev Display Qty
+bse_bseindia_eobi_fbe_v1_4.prev_display_qty.parse = TvbRange.le_int64
+
 -- Display: Prev Display Qty
 bse_bseindia_eobi_fbe_v1_4.prev_display_qty.display = function(value)
   return "Prev Display Qty: "..value
@@ -1269,7 +1386,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.prev_display_qty.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.prev_display_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = bse_bseindia_eobi_fbe_v1_4.prev_display_qty.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.prev_display_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.prev_display_qty, range, value, display)
@@ -1282,6 +1399,9 @@ bse_bseindia_eobi_fbe_v1_4.prev_price = {}
 
 -- Size: Prev Price
 bse_bseindia_eobi_fbe_v1_4.prev_price.size = 8
+
+-- Parse: Prev Price
+bse_bseindia_eobi_fbe_v1_4.prev_price.parse = TvbRange.le_int64
 
 -- Display: Prev Price
 bse_bseindia_eobi_fbe_v1_4.prev_price.display = function(value)
@@ -1297,7 +1417,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.prev_price.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.prev_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bse_bseindia_eobi_fbe_v1_4.prev_price.parse(range)
   local value = bse_bseindia_eobi_fbe_v1_4.prev_price.translate(raw)
   local display = bse_bseindia_eobi_fbe_v1_4.prev_price.display(value, buffer, offset, packet, parent)
 
@@ -1311,6 +1431,9 @@ bse_bseindia_eobi_fbe_v1_4.price = {}
 
 -- Size: Price
 bse_bseindia_eobi_fbe_v1_4.price.size = 8
+
+-- Parse: Price
+bse_bseindia_eobi_fbe_v1_4.price.parse = TvbRange.le_int64
 
 -- Display: Price
 bse_bseindia_eobi_fbe_v1_4.price.display = function(value)
@@ -1326,7 +1449,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.price.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bse_bseindia_eobi_fbe_v1_4.price.parse(range)
   local value = bse_bseindia_eobi_fbe_v1_4.price.translate(raw)
   local display = bse_bseindia_eobi_fbe_v1_4.price.display(value, buffer, offset, packet, parent)
 
@@ -1341,6 +1464,9 @@ bse_bseindia_eobi_fbe_v1_4.product_complex = {}
 -- Size: Product Complex
 bse_bseindia_eobi_fbe_v1_4.product_complex.size = 1
 
+-- Parse: Product Complex
+bse_bseindia_eobi_fbe_v1_4.product_complex.parse = TvbRange.uint
+
 -- Display: Product Complex
 bse_bseindia_eobi_fbe_v1_4.product_complex.labels = {
   [5] = "Product Complex: Futures Spread (5)",
@@ -1354,7 +1480,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.product_complex.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.product_complex.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bse_bseindia_eobi_fbe_v1_4.product_complex.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.product_complex.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.product_complex, range, value, display)
@@ -1367,6 +1493,9 @@ bse_bseindia_eobi_fbe_v1_4.resting_hidden_qty = {}
 
 -- Size: Resting Hidden Qty
 bse_bseindia_eobi_fbe_v1_4.resting_hidden_qty.size = 8
+
+-- Parse: Resting Hidden Qty
+bse_bseindia_eobi_fbe_v1_4.resting_hidden_qty.parse = TvbRange.le_int64
 
 -- Display: Resting Hidden Qty
 bse_bseindia_eobi_fbe_v1_4.resting_hidden_qty.display = function(value)
@@ -1382,7 +1511,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.resting_hidden_qty.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.resting_hidden_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = bse_bseindia_eobi_fbe_v1_4.resting_hidden_qty.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.resting_hidden_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.resting_hidden_qty, range, value, display)
@@ -1396,6 +1525,9 @@ bse_bseindia_eobi_fbe_v1_4.security_id = {}
 -- Size: Security Id
 bse_bseindia_eobi_fbe_v1_4.security_id.size = 8
 
+-- Parse: Security Id
+bse_bseindia_eobi_fbe_v1_4.security_id.parse = TvbRange.le_int64
+
 -- Display: Security Id
 bse_bseindia_eobi_fbe_v1_4.security_id.display = function(value)
   return "Security Id: "..value
@@ -1405,7 +1537,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.security_id.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.security_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = bse_bseindia_eobi_fbe_v1_4.security_id.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.security_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.security_id, range, value, display)
@@ -1418,6 +1550,9 @@ bse_bseindia_eobi_fbe_v1_4.security_status = {}
 
 -- Size: Security Status
 bse_bseindia_eobi_fbe_v1_4.security_status.size = 1
+
+-- Parse: Security Status
+bse_bseindia_eobi_fbe_v1_4.security_status.parse = TvbRange.uint
 
 -- Display: Security Status
 bse_bseindia_eobi_fbe_v1_4.security_status.labels = {
@@ -1435,7 +1570,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.security_status.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.security_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bse_bseindia_eobi_fbe_v1_4.security_status.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.security_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.security_status, range, value, display)
@@ -1448,6 +1583,9 @@ bse_bseindia_eobi_fbe_v1_4.security_sub_type = {}
 
 -- Size: Security Sub Type
 bse_bseindia_eobi_fbe_v1_4.security_sub_type.size = 4
+
+-- Parse: Security Sub Type
+bse_bseindia_eobi_fbe_v1_4.security_sub_type.parse = TvbRange.le_int
 
 -- Display: Security Sub Type
 bse_bseindia_eobi_fbe_v1_4.security_sub_type.display = function(value)
@@ -1463,7 +1601,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.security_sub_type.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.security_sub_type.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = bse_bseindia_eobi_fbe_v1_4.security_sub_type.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.security_sub_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.security_sub_type, range, value, display)
@@ -1476,6 +1614,9 @@ bse_bseindia_eobi_fbe_v1_4.security_trading_status = {}
 
 -- Size: Security Trading Status
 bse_bseindia_eobi_fbe_v1_4.security_trading_status.size = 1
+
+-- Parse: Security Trading Status
+bse_bseindia_eobi_fbe_v1_4.security_trading_status.parse = TvbRange.uint
 
 -- Display: Security Trading Status
 bse_bseindia_eobi_fbe_v1_4.security_trading_status.labels = {
@@ -1501,7 +1642,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.security_trading_status.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.security_trading_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bse_bseindia_eobi_fbe_v1_4.security_trading_status.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.security_trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.security_trading_status, range, value, display)
@@ -1514,6 +1655,9 @@ bse_bseindia_eobi_fbe_v1_4.side = {}
 
 -- Size: Side
 bse_bseindia_eobi_fbe_v1_4.side.size = 1
+
+-- Parse: Side
+bse_bseindia_eobi_fbe_v1_4.side.parse = TvbRange.uint
 
 -- Display: Side
 bse_bseindia_eobi_fbe_v1_4.side.labels = {
@@ -1529,7 +1673,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.side.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bse_bseindia_eobi_fbe_v1_4.side.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.side, range, value, display)
@@ -1542,6 +1686,9 @@ bse_bseindia_eobi_fbe_v1_4.template_id = {}
 
 -- Size: Template Id
 bse_bseindia_eobi_fbe_v1_4.template_id.size = 2
+
+-- Parse: Template Id
+bse_bseindia_eobi_fbe_v1_4.template_id.parse = TvbRange.le_uint
 
 -- Display: Template Id
 bse_bseindia_eobi_fbe_v1_4.template_id.labels = {
@@ -1577,7 +1724,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.template_id.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.template_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bse_bseindia_eobi_fbe_v1_4.template_id.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.template_id, range, value, display)
@@ -1591,6 +1738,9 @@ bse_bseindia_eobi_fbe_v1_4.tot_no_orders = {}
 -- Size: Tot No Orders
 bse_bseindia_eobi_fbe_v1_4.tot_no_orders.size = 4
 
+-- Parse: Tot No Orders
+bse_bseindia_eobi_fbe_v1_4.tot_no_orders.parse = TvbRange.le_uint
+
 -- Display: Tot No Orders
 bse_bseindia_eobi_fbe_v1_4.tot_no_orders.display = function(value)
   return "Tot No Orders: "..value
@@ -1600,7 +1750,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.tot_no_orders.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.tot_no_orders.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bse_bseindia_eobi_fbe_v1_4.tot_no_orders.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.tot_no_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.tot_no_orders, range, value, display)
@@ -1613,6 +1763,9 @@ bse_bseindia_eobi_fbe_v1_4.trad_ses_status = {}
 
 -- Size: Trad Ses Status
 bse_bseindia_eobi_fbe_v1_4.trad_ses_status.size = 1
+
+-- Parse: Trad Ses Status
+bse_bseindia_eobi_fbe_v1_4.trad_ses_status.parse = TvbRange.uint
 
 -- Display: Trad Ses Status
 bse_bseindia_eobi_fbe_v1_4.trad_ses_status.labels = {
@@ -1629,7 +1782,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.trad_ses_status.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.trad_ses_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bse_bseindia_eobi_fbe_v1_4.trad_ses_status.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.trad_ses_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.trad_ses_status, range, value, display)
@@ -1642,6 +1795,9 @@ bse_bseindia_eobi_fbe_v1_4.trade_condition = {}
 
 -- Size: Trade Condition
 bse_bseindia_eobi_fbe_v1_4.trade_condition.size = 1
+
+-- Parse: Trade Condition
+bse_bseindia_eobi_fbe_v1_4.trade_condition.parse = TvbRange.uint
 
 -- Display: Trade Condition
 bse_bseindia_eobi_fbe_v1_4.trade_condition.display = function(value)
@@ -1659,7 +1815,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.trade_condition.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.trade_condition.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bse_bseindia_eobi_fbe_v1_4.trade_condition.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.trade_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.trade_condition, range, value, display)
@@ -1673,6 +1829,9 @@ bse_bseindia_eobi_fbe_v1_4.trade_volume = {}
 -- Size: Trade Volume
 bse_bseindia_eobi_fbe_v1_4.trade_volume.size = 8
 
+-- Parse: Trade Volume
+bse_bseindia_eobi_fbe_v1_4.trade_volume.parse = TvbRange.le_int64
+
 -- Display: Trade Volume
 bse_bseindia_eobi_fbe_v1_4.trade_volume.display = function(value)
   return "Trade Volume: "..value
@@ -1682,7 +1841,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.trade_volume.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.trade_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = bse_bseindia_eobi_fbe_v1_4.trade_volume.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.trade_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.trade_volume, range, value, display)
@@ -1695,6 +1854,9 @@ bse_bseindia_eobi_fbe_v1_4.trading_session_id = {}
 
 -- Size: Trading Session Id
 bse_bseindia_eobi_fbe_v1_4.trading_session_id.size = 1
+
+-- Parse: Trading Session Id
+bse_bseindia_eobi_fbe_v1_4.trading_session_id.parse = TvbRange.uint
 
 -- Display: Trading Session Id
 bse_bseindia_eobi_fbe_v1_4.trading_session_id.labels = {
@@ -1712,7 +1874,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.trading_session_id.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.trading_session_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bse_bseindia_eobi_fbe_v1_4.trading_session_id.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.trading_session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.trading_session_id, range, value, display)
@@ -1725,6 +1887,9 @@ bse_bseindia_eobi_fbe_v1_4.trading_session_sub_id = {}
 
 -- Size: Trading Session Sub Id
 bse_bseindia_eobi_fbe_v1_4.trading_session_sub_id.size = 1
+
+-- Parse: Trading Session Sub Id
+bse_bseindia_eobi_fbe_v1_4.trading_session_sub_id.parse = TvbRange.uint
 
 -- Display: Trading Session Sub Id
 bse_bseindia_eobi_fbe_v1_4.trading_session_sub_id.labels = {
@@ -1744,7 +1909,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.trading_session_sub_id.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.trading_session_sub_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bse_bseindia_eobi_fbe_v1_4.trading_session_sub_id.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.trading_session_sub_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.trading_session_sub_id, range, value, display)
@@ -1758,11 +1923,14 @@ bse_bseindia_eobi_fbe_v1_4.transact_time = {}
 -- Size: Transact Time
 bse_bseindia_eobi_fbe_v1_4.transact_time.size = 8
 
+-- Parse: Transact Time
+bse_bseindia_eobi_fbe_v1_4.transact_time.parse = TvbRange.le_uint64
+
 -- Dissect: Transact Time
 bse_bseindia_eobi_fbe_v1_4.transact_time.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.transact_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = bse_bseindia_eobi_fbe_v1_4.transact_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_bse_bseindia_eobi_fbe_v1_4.fields.transact_time
@@ -1781,6 +1949,9 @@ bse_bseindia_eobi_fbe_v1_4.trd_match_id = {}
 -- Size: Trd Match Id
 bse_bseindia_eobi_fbe_v1_4.trd_match_id.size = 4
 
+-- Parse: Trd Match Id
+bse_bseindia_eobi_fbe_v1_4.trd_match_id.parse = TvbRange.le_uint
+
 -- Display: Trd Match Id
 bse_bseindia_eobi_fbe_v1_4.trd_match_id.display = function(value)
   return "Trd Match Id: "..value
@@ -1790,7 +1961,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.trd_match_id.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.trd_match_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = bse_bseindia_eobi_fbe_v1_4.trd_match_id.parse(range)
   local display = bse_bseindia_eobi_fbe_v1_4.trd_match_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bse_bseindia_eobi_fbe_v1_4.fields.trd_match_id, range, value, display)
@@ -1804,11 +1975,14 @@ bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_execution_time = {}
 -- Size: Trd Reg Ts Execution Time
 bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_execution_time.size = 8
 
+-- Parse: Trd Reg Ts Execution Time
+bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_execution_time.parse = TvbRange.le_uint64
+
 -- Dissect: Trd Reg Ts Execution Time
 bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_execution_time.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_execution_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_execution_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_bse_bseindia_eobi_fbe_v1_4.fields.trd_reg_ts_execution_time
@@ -1834,11 +2008,14 @@ bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_prev_time_priority = {}
 -- Size: Trd Reg Ts Prev Time Priority
 bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_prev_time_priority.size = 8
 
+-- Parse: Trd Reg Ts Prev Time Priority
+bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_prev_time_priority.parse = TvbRange.le_uint64
+
 -- Dissect: Trd Reg Ts Prev Time Priority
 bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_prev_time_priority.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_prev_time_priority.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_prev_time_priority.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_bse_bseindia_eobi_fbe_v1_4.fields.trd_reg_ts_prev_time_priority
@@ -1857,11 +2034,14 @@ bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_time_in = {}
 -- Size: Trd Reg Ts Time In
 bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_time_in.size = 8
 
+-- Parse: Trd Reg Ts Time In
+bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_time_in.parse = TvbRange.le_uint64
+
 -- Dissect: Trd Reg Ts Time In
 bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_time_in.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_time_in.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_time_in.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_bse_bseindia_eobi_fbe_v1_4.fields.trd_reg_ts_time_in
@@ -1887,11 +2067,14 @@ bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_time_priority = {}
 -- Size: Trd Reg Ts Time Priority
 bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_time_priority.size = 8
 
+-- Parse: Trd Reg Ts Time Priority
+bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_time_priority.parse = TvbRange.le_uint64
+
 -- Dissect: Trd Reg Ts Time Priority
 bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_time_priority.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_time_priority.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = bse_bseindia_eobi_fbe_v1_4.trd_reg_ts_time_priority.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_bse_bseindia_eobi_fbe_v1_4.fields.trd_reg_ts_time_priority
@@ -1909,6 +2092,9 @@ bse_bseindia_eobi_fbe_v1_4.upper_ckt_limit = {}
 
 -- Size: Upper Ckt Limit
 bse_bseindia_eobi_fbe_v1_4.upper_ckt_limit.size = 8
+
+-- Parse: Upper Ckt Limit
+bse_bseindia_eobi_fbe_v1_4.upper_ckt_limit.parse = TvbRange.le_int64
 
 -- Display: Upper Ckt Limit
 bse_bseindia_eobi_fbe_v1_4.upper_ckt_limit.display = function(raw, value)
@@ -1934,7 +2120,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.upper_ckt_limit.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.upper_ckt_limit.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bse_bseindia_eobi_fbe_v1_4.upper_ckt_limit.parse(range)
   local value = bse_bseindia_eobi_fbe_v1_4.upper_ckt_limit.translate(raw)
   local display = bse_bseindia_eobi_fbe_v1_4.upper_ckt_limit.display(raw, value, buffer, offset, packet, parent)
 
@@ -1948,6 +2134,9 @@ bse_bseindia_eobi_fbe_v1_4.upper_exec_limit = {}
 
 -- Size: Upper Exec Limit
 bse_bseindia_eobi_fbe_v1_4.upper_exec_limit.size = 8
+
+-- Parse: Upper Exec Limit
+bse_bseindia_eobi_fbe_v1_4.upper_exec_limit.parse = TvbRange.le_int64
 
 -- Display: Upper Exec Limit
 bse_bseindia_eobi_fbe_v1_4.upper_exec_limit.display = function(value)
@@ -1963,7 +2152,7 @@ end
 bse_bseindia_eobi_fbe_v1_4.upper_exec_limit.dissect = function(buffer, offset, packet, parent)
   local length = bse_bseindia_eobi_fbe_v1_4.upper_exec_limit.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = bse_bseindia_eobi_fbe_v1_4.upper_exec_limit.parse(range)
   local value = bse_bseindia_eobi_fbe_v1_4.upper_exec_limit.translate(raw)
   local display = bse_bseindia_eobi_fbe_v1_4.upper_exec_limit.display(value, buffer, offset, packet, parent)
 

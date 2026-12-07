@@ -38,9 +38,9 @@ omi_aquis_aquisequities_replay_amd_v2_4_2.fields.replay_response_message = Proto
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_aquis_aquisequities_replay_amd_v2_4_2.experts.undecoded = ProtoExpert.new("omi.aquis.aquisequities.replay.amd.v2.4.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_aquis_aquisequities_replay_amd_v2_4_2.experts.trailing_bytes = ProtoExpert.new("omi.aquis.aquisequities.replay.amd.v2.4.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_aquis_aquisequities_replay_amd_v2_4_2.experts.msg_length_too_small = ProtoExpert.new("omi.aquis.aquisequities.replay.amd.v2.4.2.msglengthtoosmall", "Msg Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_aquis_aquisequities_replay_amd_v2_4_2.experts.undecoded = ProtoExpert.new("aquis.aquisequities.replay.amd.v2.4.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_aquis_aquisequities_replay_amd_v2_4_2.experts.trailing_bytes = ProtoExpert.new("aquis.aquisequities.replay.amd.v2.4.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_aquis_aquisequities_replay_amd_v2_4_2.experts.msg_length_too_small = ProtoExpert.new("aquis.aquisequities.replay.amd.v2.4.2.msglengthtoosmall", "Msg Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -97,6 +97,9 @@ aquis_aquisequities_replay_amd_v2_4_2.begin_seq_no = {}
 -- Size: Begin Seq No
 aquis_aquisequities_replay_amd_v2_4_2.begin_seq_no.size = 4
 
+-- Parse: Begin Seq No
+aquis_aquisequities_replay_amd_v2_4_2.begin_seq_no.parse = TvbRange.le_uint
+
 -- Display: Begin Seq No
 aquis_aquisequities_replay_amd_v2_4_2.begin_seq_no.display = function(value)
   return "Begin Seq No: "..value
@@ -106,7 +109,7 @@ end
 aquis_aquisequities_replay_amd_v2_4_2.begin_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_replay_amd_v2_4_2.begin_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_replay_amd_v2_4_2.begin_seq_no.parse(range)
   local display = aquis_aquisequities_replay_amd_v2_4_2.begin_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_replay_amd_v2_4_2.fields.begin_seq_no, range, value, display)
@@ -120,6 +123,9 @@ aquis_aquisequities_replay_amd_v2_4_2.end_seq_no = {}
 -- Size: End Seq No
 aquis_aquisequities_replay_amd_v2_4_2.end_seq_no.size = 4
 
+-- Parse: End Seq No
+aquis_aquisequities_replay_amd_v2_4_2.end_seq_no.parse = TvbRange.le_uint
+
 -- Display: End Seq No
 aquis_aquisequities_replay_amd_v2_4_2.end_seq_no.display = function(value)
   return "End Seq No: "..value
@@ -129,7 +135,7 @@ end
 aquis_aquisequities_replay_amd_v2_4_2.end_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_replay_amd_v2_4_2.end_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_replay_amd_v2_4_2.end_seq_no.parse(range)
   local display = aquis_aquisequities_replay_amd_v2_4_2.end_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_replay_amd_v2_4_2.fields.end_seq_no, range, value, display)
@@ -143,6 +149,9 @@ aquis_aquisequities_replay_amd_v2_4_2.msg_length = {}
 -- Size: Msg Length
 aquis_aquisequities_replay_amd_v2_4_2.msg_length.size = 1
 
+-- Parse: Msg Length
+aquis_aquisequities_replay_amd_v2_4_2.msg_length.parse = TvbRange.uint
+
 -- Display: Msg Length
 aquis_aquisequities_replay_amd_v2_4_2.msg_length.display = function(value)
   return "Msg Length: "..value
@@ -152,7 +161,7 @@ end
 aquis_aquisequities_replay_amd_v2_4_2.msg_length.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_replay_amd_v2_4_2.msg_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aquis_aquisequities_replay_amd_v2_4_2.msg_length.parse(range)
   local display = aquis_aquisequities_replay_amd_v2_4_2.msg_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_replay_amd_v2_4_2.fields.msg_length, range, value, display)
@@ -165,6 +174,9 @@ aquis_aquisequities_replay_amd_v2_4_2.msg_type = {}
 
 -- Size: Msg Type
 aquis_aquisequities_replay_amd_v2_4_2.msg_type.size = 1
+
+-- Parse: Msg Type
+aquis_aquisequities_replay_amd_v2_4_2.msg_type.parse = TvbRange.uint
 
 -- Display: Msg Type
 aquis_aquisequities_replay_amd_v2_4_2.msg_type.labels = {
@@ -181,7 +193,7 @@ end
 aquis_aquisequities_replay_amd_v2_4_2.msg_type.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_replay_amd_v2_4_2.msg_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aquis_aquisequities_replay_amd_v2_4_2.msg_type.parse(range)
   local display = aquis_aquisequities_replay_amd_v2_4_2.msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_replay_amd_v2_4_2.fields.msg_type, range, value, display)
@@ -234,6 +246,9 @@ aquis_aquisequities_replay_amd_v2_4_2.response_code = {}
 -- Size: Response Code
 aquis_aquisequities_replay_amd_v2_4_2.response_code.size = 1
 
+-- Parse: Response Code
+aquis_aquisequities_replay_amd_v2_4_2.response_code.parse = TvbRange.uint
+
 -- Display: Response Code
 aquis_aquisequities_replay_amd_v2_4_2.response_code.labels = {
   [0] = "Response Code: Login Successful (0)",
@@ -249,7 +264,7 @@ end
 aquis_aquisequities_replay_amd_v2_4_2.response_code.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_replay_amd_v2_4_2.response_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aquis_aquisequities_replay_amd_v2_4_2.response_code.parse(range)
   local display = aquis_aquisequities_replay_amd_v2_4_2.response_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_replay_amd_v2_4_2.fields.response_code, range, value, display)
@@ -263,6 +278,9 @@ aquis_aquisequities_replay_amd_v2_4_2.seq_no = {}
 -- Size: Seq No
 aquis_aquisequities_replay_amd_v2_4_2.seq_no.size = 4
 
+-- Parse: Seq No
+aquis_aquisequities_replay_amd_v2_4_2.seq_no.parse = TvbRange.le_uint
+
 -- Display: Seq No
 aquis_aquisequities_replay_amd_v2_4_2.seq_no.display = function(value)
   return "Seq No: "..value
@@ -272,7 +290,7 @@ end
 aquis_aquisequities_replay_amd_v2_4_2.seq_no.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_replay_amd_v2_4_2.seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_replay_amd_v2_4_2.seq_no.parse(range)
   local display = aquis_aquisequities_replay_amd_v2_4_2.seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_replay_amd_v2_4_2.fields.seq_no, range, value, display)

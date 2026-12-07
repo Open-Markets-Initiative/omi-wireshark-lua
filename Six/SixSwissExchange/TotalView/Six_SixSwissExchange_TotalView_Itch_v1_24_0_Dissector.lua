@@ -243,6 +243,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.aggressor_side = {}
 -- Size: Aggressor Side
 six_sixswissexchange_totalview_itch_v1_24_0.aggressor_side.size = 1
 
+-- Parse: Aggressor Side
+six_sixswissexchange_totalview_itch_v1_24_0.aggressor_side.parse = TvbRange.string
+
 -- Display: Aggressor Side
 six_sixswissexchange_totalview_itch_v1_24_0.aggressor_side.labels = {
   ["B"] = "Aggressor Side: Buy (B)",
@@ -257,7 +260,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.aggressor_side.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.aggressor_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.aggressor_side.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.aggressor_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.aggressor_side, range, value, display)
@@ -270,6 +273,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.best_bid = {}
 
 -- Size: Best Bid
 six_sixswissexchange_totalview_itch_v1_24_0.best_bid.size = 4
+
+-- Parse: Best Bid
+six_sixswissexchange_totalview_itch_v1_24_0.best_bid.parse = TvbRange.uint
 
 -- Display: Best Bid
 six_sixswissexchange_totalview_itch_v1_24_0.best_bid.display = function(value)
@@ -285,7 +291,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.best_bid.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.best_bid.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.best_bid.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.best_bid.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.best_bid, range, value, display)
@@ -298,6 +304,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.best_offer = {}
 
 -- Size: Best Offer
 six_sixswissexchange_totalview_itch_v1_24_0.best_offer.size = 4
+
+-- Parse: Best Offer
+six_sixswissexchange_totalview_itch_v1_24_0.best_offer.parse = TvbRange.uint
 
 -- Display: Best Offer
 six_sixswissexchange_totalview_itch_v1_24_0.best_offer.display = function(value)
@@ -313,7 +322,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.best_offer.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.best_offer.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.best_offer.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.best_offer.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.best_offer, range, value, display)
@@ -326,6 +335,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.book_condition = {}
 
 -- Size: Book Condition
 six_sixswissexchange_totalview_itch_v1_24_0.book_condition.size = 1
+
+-- Parse: Book Condition
+six_sixswissexchange_totalview_itch_v1_24_0.book_condition.parse = TvbRange.string
 
 -- Display: Book Condition
 six_sixswissexchange_totalview_itch_v1_24_0.book_condition.labels = {
@@ -350,7 +362,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.book_condition.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.book_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.book_condition.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.book_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.book_condition, range, value, display)
@@ -363,6 +375,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.book_type = {}
 
 -- Size: Book Type
 six_sixswissexchange_totalview_itch_v1_24_0.book_type.size = 1
+
+-- Parse: Book Type
+six_sixswissexchange_totalview_itch_v1_24_0.book_type.parse = TvbRange.string
 
 -- Display: Book Type
 six_sixswissexchange_totalview_itch_v1_24_0.book_type.labels = {
@@ -381,7 +396,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.book_type.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.book_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.book_type.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.book_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.book_type, range, value, display)
@@ -394,6 +409,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.cross_type = {}
 
 -- Size: Cross Type
 six_sixswissexchange_totalview_itch_v1_24_0.cross_type.size = 1
+
+-- Parse: Cross Type
+six_sixswissexchange_totalview_itch_v1_24_0.cross_type.parse = TvbRange.string
 
 -- Display: Cross Type
 six_sixswissexchange_totalview_itch_v1_24_0.cross_type.labels = {
@@ -410,7 +428,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.cross_type.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.cross_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.cross_type.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.cross_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.cross_type, range, value, display)
@@ -447,6 +465,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.delisting_date = {}
 -- Size: Delisting Date
 six_sixswissexchange_totalview_itch_v1_24_0.delisting_date.size = 4
 
+-- Parse: Delisting Date
+six_sixswissexchange_totalview_itch_v1_24_0.delisting_date.parse = TvbRange.uint
+
 -- Display: Delisting Date
 six_sixswissexchange_totalview_itch_v1_24_0.delisting_date.display = function(value)
   -- Check if field has value
@@ -464,7 +485,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.delisting_date.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.delisting_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.delisting_date.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.delisting_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.delisting_date, range, value, display)
@@ -477,6 +498,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.delisting_time = {}
 
 -- Size: Delisting Time
 six_sixswissexchange_totalview_itch_v1_24_0.delisting_time.size = 4
+
+-- Parse: Delisting Time
+six_sixswissexchange_totalview_itch_v1_24_0.delisting_time.parse = TvbRange.uint
 
 -- Display: Delisting Time
 six_sixswissexchange_totalview_itch_v1_24_0.delisting_time.display = function(value)
@@ -491,7 +515,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.delisting_time.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.delisting_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.delisting_time.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.delisting_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.delisting_time, range, value, display)
@@ -504,6 +528,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.event_code = {}
 
 -- Size: Event Code
 six_sixswissexchange_totalview_itch_v1_24_0.event_code.size = 1
+
+-- Parse: Event Code
+six_sixswissexchange_totalview_itch_v1_24_0.event_code.parse = TvbRange.string
 
 -- Display: Event Code
 six_sixswissexchange_totalview_itch_v1_24_0.event_code.display = function(value)
@@ -557,7 +584,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.event_code.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.event_code.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.event_code, range, value, display)
@@ -571,6 +598,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.executed_quantity = {}
 -- Size: Executed Quantity
 six_sixswissexchange_totalview_itch_v1_24_0.executed_quantity.size = 4
 
+-- Parse: Executed Quantity
+six_sixswissexchange_totalview_itch_v1_24_0.executed_quantity.parse = TvbRange.uint
+
 -- Display: Executed Quantity
 six_sixswissexchange_totalview_itch_v1_24_0.executed_quantity.display = function(value)
   return "Executed Quantity: "..value
@@ -580,7 +610,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.executed_quantity.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.executed_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.executed_quantity.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.executed_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.executed_quantity, range, value, display)
@@ -594,6 +624,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.execution_price = {}
 -- Size: Execution Price
 six_sixswissexchange_totalview_itch_v1_24_0.execution_price.size = 4
 
+-- Parse: Execution Price
+six_sixswissexchange_totalview_itch_v1_24_0.execution_price.parse = TvbRange.uint
+
 -- Display: Execution Price
 six_sixswissexchange_totalview_itch_v1_24_0.execution_price.display = function(value)
   return "Execution Price: "..value
@@ -603,7 +636,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.execution_price.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.execution_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.execution_price.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.execution_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.execution_price, range, value, display)
@@ -617,11 +650,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.execution_time = {}
 -- Size: Execution Time
 six_sixswissexchange_totalview_itch_v1_24_0.execution_time.size = 8
 
+-- Parse: Execution Time
+six_sixswissexchange_totalview_itch_v1_24_0.execution_time.parse = TvbRange.uint64
+
 -- Dissect: Execution Time
 six_sixswissexchange_totalview_itch_v1_24_0.execution_time.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.execution_time.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.execution_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.execution_time
@@ -647,6 +683,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.far_price = {}
 -- Size: Far Price
 six_sixswissexchange_totalview_itch_v1_24_0.far_price.size = 4
 
+-- Parse: Far Price
+six_sixswissexchange_totalview_itch_v1_24_0.far_price.parse = TvbRange.uint
+
 -- Display: Far Price
 six_sixswissexchange_totalview_itch_v1_24_0.far_price.display = function(value)
   -- Check if field has value
@@ -661,7 +700,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.far_price.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.far_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.far_price.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.far_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.far_price, range, value, display)
@@ -675,6 +714,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.far_quantity_remaining = {}
 -- Size: Far Quantity Remaining
 six_sixswissexchange_totalview_itch_v1_24_0.far_quantity_remaining.size = 4
 
+-- Parse: Far Quantity Remaining
+six_sixswissexchange_totalview_itch_v1_24_0.far_quantity_remaining.parse = TvbRange.uint
+
 -- Display: Far Quantity Remaining
 six_sixswissexchange_totalview_itch_v1_24_0.far_quantity_remaining.display = function(value)
   return "Far Quantity Remaining: "..value
@@ -684,7 +726,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.far_quantity_remaining.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.far_quantity_remaining.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.far_quantity_remaining.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.far_quantity_remaining.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.far_quantity_remaining, range, value, display)
@@ -697,6 +739,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.far_side = {}
 
 -- Size: Far Side
 six_sixswissexchange_totalview_itch_v1_24_0.far_side.size = 1
+
+-- Parse: Far Side
+six_sixswissexchange_totalview_itch_v1_24_0.far_side.parse = TvbRange.string
 
 -- Display: Far Side
 six_sixswissexchange_totalview_itch_v1_24_0.far_side.display = function(value)
@@ -717,7 +762,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.far_side.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.far_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.far_side.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.far_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.far_side, range, value, display)
@@ -777,6 +822,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.match_number = {}
 -- Size: Match Number
 six_sixswissexchange_totalview_itch_v1_24_0.match_number.size = 8
 
+-- Parse: Match Number
+six_sixswissexchange_totalview_itch_v1_24_0.match_number.parse = TvbRange.uint64
+
 -- Display: Match Number
 six_sixswissexchange_totalview_itch_v1_24_0.match_number.display = function(value)
   return "Match Number: "..value
@@ -786,7 +834,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.match_number.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.match_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.match_number.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.match_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.match_number, range, value, display)
@@ -800,6 +848,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.message_count = {}
 -- Size: Message Count
 six_sixswissexchange_totalview_itch_v1_24_0.message_count.size = 2
 
+-- Parse: Message Count
+six_sixswissexchange_totalview_itch_v1_24_0.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 six_sixswissexchange_totalview_itch_v1_24_0.message_count.display = function(value)
   return "Message Count: "..value
@@ -809,7 +860,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.message_count.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.message_count.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.message_count, range, value, display)
@@ -823,6 +874,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.message_length = {}
 -- Size: Message Length
 six_sixswissexchange_totalview_itch_v1_24_0.message_length.size = 2
 
+-- Parse: Message Length
+six_sixswissexchange_totalview_itch_v1_24_0.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 six_sixswissexchange_totalview_itch_v1_24_0.message_length.display = function(value)
   return "Message Length: "..value
@@ -832,7 +886,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.message_length.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.message_length.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.message_length, range, value, display)
@@ -845,6 +899,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.message_type = {}
 
 -- Size: Message Type
 six_sixswissexchange_totalview_itch_v1_24_0.message_type.size = 1
+
+-- Parse: Message Type
+six_sixswissexchange_totalview_itch_v1_24_0.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 six_sixswissexchange_totalview_itch_v1_24_0.message_type.labels = {
@@ -873,7 +930,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.message_type.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.message_type.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.message_type, range, value, display)
@@ -887,6 +944,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.minimum_quantity = {}
 -- Size: Minimum Quantity
 six_sixswissexchange_totalview_itch_v1_24_0.minimum_quantity.size = 4
 
+-- Parse: Minimum Quantity
+six_sixswissexchange_totalview_itch_v1_24_0.minimum_quantity.parse = TvbRange.uint
+
 -- Display: Minimum Quantity
 six_sixswissexchange_totalview_itch_v1_24_0.minimum_quantity.display = function(value)
   return "Minimum Quantity: "..value
@@ -896,7 +956,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.minimum_quantity.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.minimum_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.minimum_quantity.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.minimum_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.minimum_quantity, range, value, display)
@@ -910,6 +970,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.new_order_number = {}
 -- Size: New Order Number
 six_sixswissexchange_totalview_itch_v1_24_0.new_order_number.size = 8
 
+-- Parse: New Order Number
+six_sixswissexchange_totalview_itch_v1_24_0.new_order_number.parse = TvbRange.uint64
+
 -- Display: New Order Number
 six_sixswissexchange_totalview_itch_v1_24_0.new_order_number.display = function(value)
   return "New Order Number: "..value
@@ -919,7 +982,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.new_order_number.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.new_order_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.new_order_number.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.new_order_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.new_order_number, range, value, display)
@@ -933,6 +996,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.number_of_executions = {}
 -- Size: Number Of Executions
 six_sixswissexchange_totalview_itch_v1_24_0.number_of_executions.size = 2
 
+-- Parse: Number Of Executions
+six_sixswissexchange_totalview_itch_v1_24_0.number_of_executions.parse = TvbRange.uint
+
 -- Display: Number Of Executions
 six_sixswissexchange_totalview_itch_v1_24_0.number_of_executions.display = function(value)
   return "Number Of Executions: "..value
@@ -942,7 +1008,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.number_of_executions.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.number_of_executions.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.number_of_executions.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.number_of_executions.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.number_of_executions, range, value, display)
@@ -956,11 +1022,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.order_number = {}
 -- Size: Order Number
 six_sixswissexchange_totalview_itch_v1_24_0.order_number.size = 8
 
+-- Parse: Order Number
+six_sixswissexchange_totalview_itch_v1_24_0.order_number.parse = TvbRange.uint64
+
 -- Lookup: Order Number
 six_sixswissexchange_totalview_itch_v1_24_0.order_number.lookup = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.order_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.order_number.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.order_number.display(value, buffer, offset, packet, parent)
 
   if not show.records then
@@ -1016,7 +1085,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.order_number.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.order_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.order_number.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.order_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.order_number, range, value, display)
@@ -1029,6 +1098,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.order_price = {}
 
 -- Size: Order Price
 six_sixswissexchange_totalview_itch_v1_24_0.order_price.size = 4
+
+-- Parse: Order Price
+six_sixswissexchange_totalview_itch_v1_24_0.order_price.parse = TvbRange.uint
 
 -- Display: Order Price
 six_sixswissexchange_totalview_itch_v1_24_0.order_price.display = function(value)
@@ -1044,7 +1116,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.order_price.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.order_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.order_price.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.order_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.order_price, range, value, display)
@@ -1058,6 +1130,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.order_quantity = {}
 -- Size: Order Quantity
 six_sixswissexchange_totalview_itch_v1_24_0.order_quantity.size = 4
 
+-- Parse: Order Quantity
+six_sixswissexchange_totalview_itch_v1_24_0.order_quantity.parse = TvbRange.uint
+
 -- Display: Order Quantity
 six_sixswissexchange_totalview_itch_v1_24_0.order_quantity.display = function(value)
   return "Order Quantity: "..value
@@ -1067,7 +1142,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.order_quantity.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.order_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.order_quantity.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.order_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.order_quantity, range, value, display)
@@ -1080,6 +1155,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.order_verb = {}
 
 -- Size: Order Verb
 six_sixswissexchange_totalview_itch_v1_24_0.order_verb.size = 1
+
+-- Parse: Order Verb
+six_sixswissexchange_totalview_itch_v1_24_0.order_verb.parse = TvbRange.string
 
 -- Display: Order Verb
 six_sixswissexchange_totalview_itch_v1_24_0.order_verb.display = function(value)
@@ -1100,7 +1178,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.order_verb.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.order_verb.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.order_verb.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.order_verb.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.order_verb, range, value, display)
@@ -1114,11 +1192,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.orderbook = {}
 -- Size: Orderbook
 six_sixswissexchange_totalview_itch_v1_24_0.orderbook.size = 4
 
+-- Parse: Orderbook
+six_sixswissexchange_totalview_itch_v1_24_0.orderbook.parse = TvbRange.uint
+
 -- Lookup: Orderbook
 six_sixswissexchange_totalview_itch_v1_24_0.orderbook.lookup = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.orderbook.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.orderbook.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.orderbook.display(value, buffer, offset, packet, parent)
 
   if not show.records then
@@ -1167,7 +1248,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.orderbook.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.orderbook.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.orderbook.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.orderbook.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.orderbook, range, value, display)
@@ -1181,11 +1262,14 @@ six_sixswissexchange_totalview_itch_v1_24_0.original_order_number = {}
 -- Size: Original Order Number
 six_sixswissexchange_totalview_itch_v1_24_0.original_order_number.size = 8
 
+-- Parse: Original Order Number
+six_sixswissexchange_totalview_itch_v1_24_0.original_order_number.parse = TvbRange.uint64
+
 -- Lookup: Original Order Number
 six_sixswissexchange_totalview_itch_v1_24_0.original_order_number.lookup = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.original_order_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.original_order_number.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.original_order_number.display(value, buffer, offset, packet, parent)
 
   if not show.records then
@@ -1241,7 +1325,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.original_order_number.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.original_order_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.original_order_number.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.original_order_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.original_order_number, range, value, display)
@@ -1255,6 +1339,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.price_decimals = {}
 -- Size: Price Decimals
 six_sixswissexchange_totalview_itch_v1_24_0.price_decimals.size = 4
 
+-- Parse: Price Decimals
+six_sixswissexchange_totalview_itch_v1_24_0.price_decimals.parse = TvbRange.uint
+
 -- Display: Price Decimals
 six_sixswissexchange_totalview_itch_v1_24_0.price_decimals.display = function(value)
   return "Price Decimals: "..value
@@ -1264,7 +1351,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.price_decimals.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.price_decimals.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.price_decimals.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.price_decimals.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.price_decimals, range, value, display)
@@ -1278,6 +1365,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.price_start = {}
 -- Size: Price Start
 six_sixswissexchange_totalview_itch_v1_24_0.price_start.size = 4
 
+-- Parse: Price Start
+six_sixswissexchange_totalview_itch_v1_24_0.price_start.parse = TvbRange.uint
+
 -- Display: Price Start
 six_sixswissexchange_totalview_itch_v1_24_0.price_start.display = function(value)
   return "Price Start: "..value
@@ -1287,7 +1377,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.price_start.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.price_start.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.price_start.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.price_start.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.price_start, range, value, display)
@@ -1301,6 +1391,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.price_tick_size = {}
 -- Size: Price Tick Size
 six_sixswissexchange_totalview_itch_v1_24_0.price_tick_size.size = 4
 
+-- Parse: Price Tick Size
+six_sixswissexchange_totalview_itch_v1_24_0.price_tick_size.parse = TvbRange.uint
+
 -- Display: Price Tick Size
 six_sixswissexchange_totalview_itch_v1_24_0.price_tick_size.display = function(value)
   return "Price Tick Size: "..value
@@ -1310,7 +1403,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.price_tick_size.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.price_tick_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.price_tick_size.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.price_tick_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.price_tick_size, range, value, display)
@@ -1324,6 +1417,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.price_tick_table_id = {}
 -- Size: Price Tick Table Id
 six_sixswissexchange_totalview_itch_v1_24_0.price_tick_table_id.size = 4
 
+-- Parse: Price Tick Table Id
+six_sixswissexchange_totalview_itch_v1_24_0.price_tick_table_id.parse = TvbRange.uint
+
 -- Display: Price Tick Table Id
 six_sixswissexchange_totalview_itch_v1_24_0.price_tick_table_id.display = function(value)
   return "Price Tick Table Id: "..value
@@ -1333,7 +1429,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.price_tick_table_id.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.price_tick_table_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.price_tick_table_id.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.price_tick_table_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.price_tick_table_id, range, value, display)
@@ -1346,6 +1442,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.price_type = {}
 
 -- Size: Price Type
 six_sixswissexchange_totalview_itch_v1_24_0.price_type.size = 1
+
+-- Parse: Price Type
+six_sixswissexchange_totalview_itch_v1_24_0.price_type.parse = TvbRange.string
 
 -- Display: Price Type
 six_sixswissexchange_totalview_itch_v1_24_0.price_type.labels = {
@@ -1361,7 +1460,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.price_type.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.price_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.price_type.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.price_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.price_type, range, value, display)
@@ -1374,6 +1473,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.printable = {}
 
 -- Size: Printable
 six_sixswissexchange_totalview_itch_v1_24_0.printable.size = 1
+
+-- Parse: Printable
+six_sixswissexchange_totalview_itch_v1_24_0.printable.parse = TvbRange.string
 
 -- Display: Printable
 six_sixswissexchange_totalview_itch_v1_24_0.printable.labels = {
@@ -1389,7 +1491,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.printable.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.printable.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.printable.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.printable.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.printable, range, value, display)
@@ -1402,6 +1504,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.qod_price_decimals = {}
 
 -- Size: Qod Price Decimals
 six_sixswissexchange_totalview_itch_v1_24_0.qod_price_decimals.size = 4
+
+-- Parse: Qod Price Decimals
+six_sixswissexchange_totalview_itch_v1_24_0.qod_price_decimals.parse = TvbRange.uint
 
 -- Display: Qod Price Decimals
 six_sixswissexchange_totalview_itch_v1_24_0.qod_price_decimals.display = function(value)
@@ -1417,7 +1522,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.qod_price_decimals.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.qod_price_decimals.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.qod_price_decimals.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.qod_price_decimals.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.qod_price_decimals, range, value, display)
@@ -1431,6 +1536,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.quantity_start = {}
 -- Size: Quantity Start
 six_sixswissexchange_totalview_itch_v1_24_0.quantity_start.size = 4
 
+-- Parse: Quantity Start
+six_sixswissexchange_totalview_itch_v1_24_0.quantity_start.parse = TvbRange.uint
+
 -- Display: Quantity Start
 six_sixswissexchange_totalview_itch_v1_24_0.quantity_start.display = function(value)
   return "Quantity Start: "..value
@@ -1440,7 +1548,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.quantity_start.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.quantity_start.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.quantity_start.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.quantity_start.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.quantity_start, range, value, display)
@@ -1454,6 +1562,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_size = {}
 -- Size: Quantity Tick Size
 six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_size.size = 4
 
+-- Parse: Quantity Tick Size
+six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_size.parse = TvbRange.uint
+
 -- Display: Quantity Tick Size
 six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_size.display = function(value)
   return "Quantity Tick Size: "..value
@@ -1463,7 +1574,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_size.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_size.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.quantity_tick_size, range, value, display)
@@ -1477,6 +1588,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_table_id = {}
 -- Size: Quantity Tick Table Id
 six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_table_id.size = 4
 
+-- Parse: Quantity Tick Table Id
+six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_table_id.parse = TvbRange.uint
+
 -- Display: Quantity Tick Table Id
 six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_table_id.display = function(value)
   return "Quantity Tick Table Id: "..value
@@ -1486,7 +1600,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_table_id.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_table_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_table_id.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.quantity_tick_table_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.quantity_tick_table_id, range, value, display)
@@ -1499,6 +1613,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.reason = {}
 
 -- Size: Reason
 six_sixswissexchange_totalview_itch_v1_24_0.reason.size = 1
+
+-- Parse: Reason
+six_sixswissexchange_totalview_itch_v1_24_0.reason.parse = TvbRange.string
 
 -- Display: Reason
 six_sixswissexchange_totalview_itch_v1_24_0.reason.labels = {
@@ -1514,7 +1631,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.reason.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.reason.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.reason, range, value, display)
@@ -1551,6 +1668,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.resting_cancelled_quantity = {}
 -- Size: Resting Cancelled Quantity
 six_sixswissexchange_totalview_itch_v1_24_0.resting_cancelled_quantity.size = 4
 
+-- Parse: Resting Cancelled Quantity
+six_sixswissexchange_totalview_itch_v1_24_0.resting_cancelled_quantity.parse = TvbRange.uint
+
 -- Display: Resting Cancelled Quantity
 six_sixswissexchange_totalview_itch_v1_24_0.resting_cancelled_quantity.display = function(value)
   return "Resting Cancelled Quantity: "..value
@@ -1560,7 +1680,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.resting_cancelled_quantity.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.resting_cancelled_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.resting_cancelled_quantity.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.resting_cancelled_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.resting_cancelled_quantity, range, value, display)
@@ -1574,6 +1694,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.resting_hidden_quantity = {}
 -- Size: Resting Hidden Quantity
 six_sixswissexchange_totalview_itch_v1_24_0.resting_hidden_quantity.size = 4
 
+-- Parse: Resting Hidden Quantity
+six_sixswissexchange_totalview_itch_v1_24_0.resting_hidden_quantity.parse = TvbRange.uint
+
 -- Display: Resting Hidden Quantity
 six_sixswissexchange_totalview_itch_v1_24_0.resting_hidden_quantity.display = function(value)
   return "Resting Hidden Quantity: "..value
@@ -1583,7 +1706,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.resting_hidden_quantity.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.resting_hidden_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.resting_hidden_quantity.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.resting_hidden_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.resting_hidden_quantity, range, value, display)
@@ -1596,6 +1719,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.second = {}
 
 -- Size: Second
 six_sixswissexchange_totalview_itch_v1_24_0.second.size = 4
+
+-- Parse: Second
+six_sixswissexchange_totalview_itch_v1_24_0.second.parse = TvbRange.uint
 
 -- Store: Second
 six_sixswissexchange_totalview_itch_v1_24_0.second.current = nil
@@ -1616,7 +1742,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.second.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.second.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.second.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.second.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.second, range, value, display)
@@ -1653,6 +1779,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.sequence_number = {}
 -- Size: Sequence Number
 six_sixswissexchange_totalview_itch_v1_24_0.sequence_number.size = 8
 
+-- Parse: Sequence Number
+six_sixswissexchange_totalview_itch_v1_24_0.sequence_number.parse = TvbRange.uint64
+
 -- Display: Sequence Number
 six_sixswissexchange_totalview_itch_v1_24_0.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1662,7 +1791,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.sequence_number.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.sequence_number, range, value, display)
@@ -1715,6 +1844,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.theoretical_opening_price = {}
 -- Size: Theoretical Opening Price
 six_sixswissexchange_totalview_itch_v1_24_0.theoretical_opening_price.size = 4
 
+-- Parse: Theoretical Opening Price
+six_sixswissexchange_totalview_itch_v1_24_0.theoretical_opening_price.parse = TvbRange.uint
+
 -- Display: Theoretical Opening Price
 six_sixswissexchange_totalview_itch_v1_24_0.theoretical_opening_price.display = function(value)
   -- Check if field has value
@@ -1729,7 +1861,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.theoretical_opening_price.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.theoretical_opening_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.theoretical_opening_price.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.theoretical_opening_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.theoretical_opening_price, range, value, display)
@@ -1743,6 +1875,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.theoretical_opening_quantity = {}
 -- Size: Theoretical Opening Quantity
 six_sixswissexchange_totalview_itch_v1_24_0.theoretical_opening_quantity.size = 8
 
+-- Parse: Theoretical Opening Quantity
+six_sixswissexchange_totalview_itch_v1_24_0.theoretical_opening_quantity.parse = TvbRange.uint64
+
 -- Display: Theoretical Opening Quantity
 six_sixswissexchange_totalview_itch_v1_24_0.theoretical_opening_quantity.display = function(value)
   return "Theoretical Opening Quantity: "..value
@@ -1752,7 +1887,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.theoretical_opening_quantity.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.theoretical_opening_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.theoretical_opening_quantity.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.theoretical_opening_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.theoretical_opening_quantity, range, value, display)
@@ -1766,6 +1901,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.timestamp = {}
 -- Size: Timestamp
 six_sixswissexchange_totalview_itch_v1_24_0.timestamp.size = 4
 
+-- Parse: Timestamp
+six_sixswissexchange_totalview_itch_v1_24_0.timestamp.parse = TvbRange.uint
+
 -- Display: Timestamp
 six_sixswissexchange_totalview_itch_v1_24_0.timestamp.display = function(value)
   return "Timestamp: "..value
@@ -1775,7 +1913,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.timestamp.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.timestamp.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.timestamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.timestamp, range, value, display)
@@ -1789,6 +1927,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.total_clobqdm_quantity = {}
 -- Size: Total Clobqdm Quantity
 six_sixswissexchange_totalview_itch_v1_24_0.total_clobqdm_quantity.size = 4
 
+-- Parse: Total Clobqdm Quantity
+six_sixswissexchange_totalview_itch_v1_24_0.total_clobqdm_quantity.parse = TvbRange.uint
+
 -- Display: Total Clobqdm Quantity
 six_sixswissexchange_totalview_itch_v1_24_0.total_clobqdm_quantity.display = function(value)
   return "Total Clobqdm Quantity: "..value
@@ -1798,7 +1939,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.total_clobqdm_quantity.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.total_clobqdm_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.total_clobqdm_quantity.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.total_clobqdm_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.total_clobqdm_quantity, range, value, display)
@@ -1812,6 +1953,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.total_ebbo_book_quantity = {}
 -- Size: Total Ebbo Book Quantity
 six_sixswissexchange_totalview_itch_v1_24_0.total_ebbo_book_quantity.size = 4
 
+-- Parse: Total Ebbo Book Quantity
+six_sixswissexchange_totalview_itch_v1_24_0.total_ebbo_book_quantity.parse = TvbRange.uint
+
 -- Display: Total Ebbo Book Quantity
 six_sixswissexchange_totalview_itch_v1_24_0.total_ebbo_book_quantity.display = function(value)
   return "Total Ebbo Book Quantity: "..value
@@ -1821,7 +1965,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.total_ebbo_book_quantity.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.total_ebbo_book_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.total_ebbo_book_quantity.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.total_ebbo_book_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.total_ebbo_book_quantity, range, value, display)
@@ -1835,6 +1979,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.total_mpob_quantity = {}
 -- Size: Total Mpob Quantity
 six_sixswissexchange_totalview_itch_v1_24_0.total_mpob_quantity.size = 4
 
+-- Parse: Total Mpob Quantity
+six_sixswissexchange_totalview_itch_v1_24_0.total_mpob_quantity.parse = TvbRange.uint
+
 -- Display: Total Mpob Quantity
 six_sixswissexchange_totalview_itch_v1_24_0.total_mpob_quantity.display = function(value)
   return "Total Mpob Quantity: "..value
@@ -1844,7 +1991,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.total_mpob_quantity.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.total_mpob_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.total_mpob_quantity.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.total_mpob_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.total_mpob_quantity, range, value, display)
@@ -1857,6 +2004,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.trading_session_id = {}
 
 -- Size: Trading Session Id
 six_sixswissexchange_totalview_itch_v1_24_0.trading_session_id.size = 1
+
+-- Parse: Trading Session Id
+six_sixswissexchange_totalview_itch_v1_24_0.trading_session_id.parse = TvbRange.string
 
 -- Display: Trading Session Id
 six_sixswissexchange_totalview_itch_v1_24_0.trading_session_id.labels = {
@@ -1875,7 +2025,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.trading_session_id.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.trading_session_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.trading_session_id.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.trading_session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.trading_session_id, range, value, display)
@@ -1888,6 +2038,9 @@ six_sixswissexchange_totalview_itch_v1_24_0.trading_state = {}
 
 -- Size: Trading State
 six_sixswissexchange_totalview_itch_v1_24_0.trading_state.size = 1
+
+-- Parse: Trading State
+six_sixswissexchange_totalview_itch_v1_24_0.trading_state.parse = TvbRange.string
 
 -- Display: Trading State
 six_sixswissexchange_totalview_itch_v1_24_0.trading_state.labels = {
@@ -1911,7 +2064,7 @@ end
 six_sixswissexchange_totalview_itch_v1_24_0.trading_state.dissect = function(buffer, offset, packet, parent)
   local length = six_sixswissexchange_totalview_itch_v1_24_0.trading_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = six_sixswissexchange_totalview_itch_v1_24_0.trading_state.parse(range)
   local display = six_sixswissexchange_totalview_itch_v1_24_0.trading_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_six_sixswissexchange_totalview_itch_v1_24_0.fields.trading_state, range, value, display)

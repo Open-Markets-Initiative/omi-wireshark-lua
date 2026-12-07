@@ -96,9 +96,9 @@ omi_cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.fields.trading_status_m
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.experts.not_a_number = ProtoExpert.new("omi.cboe.edgxequities.tcpdepthofbook.asciipitch.v1.15.16.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.experts.undecoded = ProtoExpert.new("omi.cboe.edgxequities.tcpdepthofbook.asciipitch.v1.15.16.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.experts.trailing_bytes = ProtoExpert.new("omi.cboe.edgxequities.tcpdepthofbook.asciipitch.v1.15.16.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.experts.not_a_number = ProtoExpert.new("cboe.edgxequities.tcpdepthofbook.asciipitch.v1.15.16.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.experts.undecoded = ProtoExpert.new("cboe.edgxequities.tcpdepthofbook.asciipitch.v1.15.16.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.experts.trailing_bytes = ProtoExpert.new("cboe.edgxequities.tcpdepthofbook.asciipitch.v1.15.16.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Cboe EdgxEquities TcpDepthOfBook AsciiPitch 1.15.16 Formatting
@@ -355,6 +355,9 @@ cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.auction_type = {}
 -- Size: Auction Type
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.auction_type.size = 1
 
+-- Parse: Auction Type
+cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.auction_type.parse = TvbRange.string
+
 -- Display: Auction Type
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.auction_type.labels = {
   ["O"] = "Auction Type: Opening Auction (O)",
@@ -373,7 +376,7 @@ end
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.auction_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.auction_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.auction_type.parse(range)
   local display = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.auction_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.fields.auction_type, range, value, display)
@@ -503,6 +506,9 @@ cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.display = {}
 -- Size: Display
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.display.size = 1
 
+-- Parse: Display
+cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.display.parse = TvbRange.string
+
 -- Display: Display
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.display.display = function(value)
   return "Display: "..value
@@ -512,7 +518,7 @@ end
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.display.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.display.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.display.parse(range)
   local display = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.display.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.fields.display, range, value, display)
@@ -564,6 +570,9 @@ cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.execution_id = {}
 -- Size: Execution Id
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.execution_id.size = 12
 
+-- Parse: Execution Id
+cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.execution_id.parse = TvbRange.string
+
 -- Display: Execution Id
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.execution_id.display = function(value)
   return "Execution Id: "..value
@@ -573,7 +582,7 @@ end
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.execution_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.execution_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.execution_id.parse(range)
   local display = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.execution_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.fields.execution_id, range, value, display)
@@ -586,6 +595,9 @@ cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.halt_status = {}
 
 -- Size: Halt Status
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.halt_status.size = 1
+
+-- Parse: Halt Status
+cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.halt_status.parse = TvbRange.string
 
 -- Display: Halt Status
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.halt_status.labels = {
@@ -604,7 +616,7 @@ end
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.halt_status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.halt_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.halt_status.parse(range)
   local display = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.halt_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.fields.halt_status, range, value, display)
@@ -746,6 +758,9 @@ cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.order_id = {}
 -- Size: Order Id
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.order_id.size = 12
 
+-- Parse: Order Id
+cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.order_id.parse = TvbRange.string
+
 -- Display: Order Id
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.order_id.display = function(value)
   return "Order Id: "..value
@@ -755,7 +770,7 @@ end
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.order_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.order_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.order_id.parse(range)
   local display = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.fields.order_id, range, value, display)
@@ -768,6 +783,9 @@ cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.packet_type = {}
 
 -- Size: Packet Type
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.packet_type.size = 1
+
+-- Parse: Packet Type
+cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.packet_type.parse = TvbRange.string
 
 -- Display: Packet Type
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.packet_type.labels = {
@@ -790,7 +808,7 @@ end
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.packet_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.packet_type.parse(range)
   local display = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.fields.packet_type, range, value, display)
@@ -1083,6 +1101,9 @@ cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.reject_reason_code = {}
 -- Size: Reject Reason Code
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.reject_reason_code.size = 1
 
+-- Parse: Reject Reason Code
+cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.reject_reason_code.parse = TvbRange.string
+
 -- Display: Reject Reason Code
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.reject_reason_code.display = function(value)
   return "Reject Reason Code: "..value
@@ -1092,7 +1113,7 @@ end
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.reject_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.reject_reason_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.reject_reason_code.parse(range)
   local display = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.reject_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.fields.reject_reason_code, range, value, display)
@@ -1152,6 +1173,9 @@ cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.reserved = {}
 -- Size: Reserved
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.reserved.size = 1
 
+-- Parse: Reserved
+cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.reserved.parse = TvbRange.string
+
 -- Display: Reserved
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.reserved.display = function(value)
   return "Reserved: "..value
@@ -1161,7 +1185,7 @@ end
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.reserved.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.reserved.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.reserved.parse(range)
   local display = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.reserved.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.fields.reserved, range, value, display)
@@ -1175,6 +1199,9 @@ cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.reserved_1 = {}
 -- Size: Reserved 1
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.reserved_1.size = 1
 
+-- Parse: Reserved 1
+cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.reserved_1.parse = TvbRange.string
+
 -- Display: Reserved 1
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -1184,7 +1211,7 @@ end
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.reserved_1.parse(range)
   local display = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.fields.reserved_1, range, value, display)
@@ -1198,6 +1225,9 @@ cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.reserved_2 = {}
 -- Size: Reserved 2
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.reserved_2.size = 1
 
+-- Parse: Reserved 2
+cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.reserved_2.parse = TvbRange.string
+
 -- Display: Reserved 2
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.reserved_2.display = function(value)
   return "Reserved 2: "..value
@@ -1207,7 +1237,7 @@ end
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.reserved_2.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.reserved_2.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.reserved_2.parse(range)
   local display = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.fields.reserved_2, range, value, display)
@@ -1220,6 +1250,9 @@ cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.retail_price_improvement = 
 
 -- Size: Retail Price Improvement
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.retail_price_improvement.size = 1
+
+-- Parse: Retail Price Improvement
+cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.retail_price_improvement.parse = TvbRange.string
 
 -- Display: Retail Price Improvement
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.retail_price_improvement.labels = {
@@ -1237,7 +1270,7 @@ end
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.retail_price_improvement.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.retail_price_improvement.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.retail_price_improvement.parse(range)
   local display = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.retail_price_improvement.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.fields.retail_price_improvement, range, value, display)
@@ -1312,6 +1345,9 @@ cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.sequenced_message_type = {}
 -- Size: Sequenced Message Type
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.sequenced_message_type.size = 1
 
+-- Parse: Sequenced Message Type
+cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.sequenced_message_type.parse = TvbRange.string
+
 -- Display: Sequenced Message Type
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.sequenced_message_type.labels = {
   ["s"] = "Sequenced Message Type: Symbol Clear Message (s)",
@@ -1341,7 +1377,7 @@ end
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.sequenced_message_type.parse(range)
   local display = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.fields.sequenced_message_type, range, value, display)
@@ -1454,6 +1490,9 @@ cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.side_indicator = {}
 -- Size: Side Indicator
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.side_indicator.size = 1
 
+-- Parse: Side Indicator
+cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.side_indicator.parse = TvbRange.string
+
 -- Display: Side Indicator
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.side_indicator.labels = {
   ["B"] = "Side Indicator: Buy Order (B)",
@@ -1468,7 +1507,7 @@ end
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.side_indicator.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.side_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.side_indicator.parse(range)
   local display = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.side_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.fields.side_indicator, range, value, display)
@@ -1481,6 +1520,9 @@ cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.soup_lf = {}
 
 -- Size: Soup Lf
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.soup_lf.size = 1
+
+-- Parse: Soup Lf
+cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.soup_lf.parse = TvbRange.uint
 
 -- Display: Soup Lf
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.soup_lf.display = function(value)
@@ -1495,7 +1537,7 @@ end
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.soup_lf.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.soup_lf.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.soup_lf.parse(range)
   local display = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.soup_lf.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.fields.soup_lf, range, value, display)
@@ -1555,6 +1597,9 @@ cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.text = {}
 -- Size: Text
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.text.size = 1
 
+-- Parse: Text
+cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.text.parse = TvbRange.string
+
 -- Display: Text
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.text.display = function(value)
   return "Text: "..value
@@ -1564,7 +1609,7 @@ end
 cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.text.dissect = function(buffer, offset, packet, parent)
   local length = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.text.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.text.parse(range)
   local display = cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.text.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_edgxequities_tcpdepthofbook_asciipitch_v1_15_16.fields.text, range, value, display)

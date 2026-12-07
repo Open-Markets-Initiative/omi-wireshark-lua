@@ -149,6 +149,9 @@ cboe_matchnow_multicasttrades_pitch_v1_0_13.buy_broker_number = {}
 -- Size: Buy Broker Number
 cboe_matchnow_multicasttrades_pitch_v1_0_13.buy_broker_number.size = 2
 
+-- Parse: Buy Broker Number
+cboe_matchnow_multicasttrades_pitch_v1_0_13.buy_broker_number.parse = TvbRange.le_uint
+
 -- Display: Buy Broker Number
 cboe_matchnow_multicasttrades_pitch_v1_0_13.buy_broker_number.display = function(value)
   return "Buy Broker Number: "..value
@@ -158,7 +161,7 @@ end
 cboe_matchnow_multicasttrades_pitch_v1_0_13.buy_broker_number.dissect = function(buffer, offset, packet, parent)
   local length = cboe_matchnow_multicasttrades_pitch_v1_0_13.buy_broker_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_matchnow_multicasttrades_pitch_v1_0_13.buy_broker_number.parse(range)
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_13.buy_broker_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_13.fields.buy_broker_number, range, value, display)
@@ -172,6 +175,9 @@ cboe_matchnow_multicasttrades_pitch_v1_0_13.execution_id = {}
 -- Size: Execution Id
 cboe_matchnow_multicasttrades_pitch_v1_0_13.execution_id.size = 8
 
+-- Parse: Execution Id
+cboe_matchnow_multicasttrades_pitch_v1_0_13.execution_id.parse = TvbRange.le_uint64
+
 -- Display: Execution Id
 cboe_matchnow_multicasttrades_pitch_v1_0_13.execution_id.display = function(value)
   return "Execution Id: "..value
@@ -181,7 +187,7 @@ end
 cboe_matchnow_multicasttrades_pitch_v1_0_13.execution_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_matchnow_multicasttrades_pitch_v1_0_13.execution_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_matchnow_multicasttrades_pitch_v1_0_13.execution_id.parse(range)
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_13.execution_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_13.fields.execution_id, range, value, display)
@@ -195,6 +201,9 @@ cboe_matchnow_multicasttrades_pitch_v1_0_13.length = {}
 -- Size: Length
 cboe_matchnow_multicasttrades_pitch_v1_0_13.length.size = 2
 
+-- Parse: Length
+cboe_matchnow_multicasttrades_pitch_v1_0_13.length.parse = TvbRange.le_uint
+
 -- Display: Length
 cboe_matchnow_multicasttrades_pitch_v1_0_13.length.display = function(value)
   return "Length: "..value
@@ -204,7 +213,7 @@ end
 cboe_matchnow_multicasttrades_pitch_v1_0_13.length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_matchnow_multicasttrades_pitch_v1_0_13.length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_matchnow_multicasttrades_pitch_v1_0_13.length.parse(range)
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_13.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_13.fields.length, range, value, display)
@@ -248,6 +257,9 @@ cboe_matchnow_multicasttrades_pitch_v1_0_13.message_count = {}
 -- Size: Message Count
 cboe_matchnow_multicasttrades_pitch_v1_0_13.message_count.size = 1
 
+-- Parse: Message Count
+cboe_matchnow_multicasttrades_pitch_v1_0_13.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 cboe_matchnow_multicasttrades_pitch_v1_0_13.message_count.display = function(value)
   return "Message Count: "..value
@@ -257,7 +269,7 @@ end
 cboe_matchnow_multicasttrades_pitch_v1_0_13.message_count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_matchnow_multicasttrades_pitch_v1_0_13.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_matchnow_multicasttrades_pitch_v1_0_13.message_count.parse(range)
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_13.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_13.fields.message_count, range, value, display)
@@ -271,6 +283,9 @@ cboe_matchnow_multicasttrades_pitch_v1_0_13.message_length = {}
 -- Size: Message Length
 cboe_matchnow_multicasttrades_pitch_v1_0_13.message_length.size = 1
 
+-- Parse: Message Length
+cboe_matchnow_multicasttrades_pitch_v1_0_13.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 cboe_matchnow_multicasttrades_pitch_v1_0_13.message_length.display = function(value)
   return "Message Length: "..value
@@ -280,7 +295,7 @@ end
 cboe_matchnow_multicasttrades_pitch_v1_0_13.message_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_matchnow_multicasttrades_pitch_v1_0_13.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_matchnow_multicasttrades_pitch_v1_0_13.message_length.parse(range)
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_13.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_13.fields.message_length, range, value, display)
@@ -293,6 +308,9 @@ cboe_matchnow_multicasttrades_pitch_v1_0_13.message_type = {}
 
 -- Size: Message Type
 cboe_matchnow_multicasttrades_pitch_v1_0_13.message_type.size = 1
+
+-- Parse: Message Type
+cboe_matchnow_multicasttrades_pitch_v1_0_13.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 cboe_matchnow_multicasttrades_pitch_v1_0_13.message_type.display = function(value)
@@ -316,7 +334,7 @@ end
 cboe_matchnow_multicasttrades_pitch_v1_0_13.message_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_matchnow_multicasttrades_pitch_v1_0_13.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_matchnow_multicasttrades_pitch_v1_0_13.message_type.parse(range)
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_13.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_13.fields.message_type, range, value, display)
@@ -329,6 +347,9 @@ cboe_matchnow_multicasttrades_pitch_v1_0_13.price = {}
 
 -- Size: Price
 cboe_matchnow_multicasttrades_pitch_v1_0_13.price.size = 8
+
+-- Parse: Price
+cboe_matchnow_multicasttrades_pitch_v1_0_13.price.parse = TvbRange.le_uint64
 
 -- Display: Price
 cboe_matchnow_multicasttrades_pitch_v1_0_13.price.display = function(value)
@@ -344,7 +365,7 @@ end
 cboe_matchnow_multicasttrades_pitch_v1_0_13.price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_matchnow_multicasttrades_pitch_v1_0_13.price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_matchnow_multicasttrades_pitch_v1_0_13.price.parse(range)
   local value = cboe_matchnow_multicasttrades_pitch_v1_0_13.price.translate(raw)
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_13.price.display(value, buffer, offset, packet, parent)
 
@@ -359,6 +380,9 @@ cboe_matchnow_multicasttrades_pitch_v1_0_13.quantity = {}
 -- Size: Quantity
 cboe_matchnow_multicasttrades_pitch_v1_0_13.quantity.size = 4
 
+-- Parse: Quantity
+cboe_matchnow_multicasttrades_pitch_v1_0_13.quantity.parse = TvbRange.le_uint
+
 -- Display: Quantity
 cboe_matchnow_multicasttrades_pitch_v1_0_13.quantity.display = function(value)
   return "Quantity: "..value
@@ -368,7 +392,7 @@ end
 cboe_matchnow_multicasttrades_pitch_v1_0_13.quantity.dissect = function(buffer, offset, packet, parent)
   local length = cboe_matchnow_multicasttrades_pitch_v1_0_13.quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_matchnow_multicasttrades_pitch_v1_0_13.quantity.parse(range)
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_13.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_13.fields.quantity, range, value, display)
@@ -382,6 +406,9 @@ cboe_matchnow_multicasttrades_pitch_v1_0_13.reserved_2 = {}
 -- Size: Reserved 2
 cboe_matchnow_multicasttrades_pitch_v1_0_13.reserved_2.size = 2
 
+-- Parse: Reserved 2
+cboe_matchnow_multicasttrades_pitch_v1_0_13.reserved_2.parse = TvbRange.bytes
+
 -- Display: Reserved 2
 cboe_matchnow_multicasttrades_pitch_v1_0_13.reserved_2.display = function(value)
   return "Reserved 2: "..value
@@ -391,7 +418,7 @@ end
 cboe_matchnow_multicasttrades_pitch_v1_0_13.reserved_2.dissect = function(buffer, offset, packet, parent)
   local length = cboe_matchnow_multicasttrades_pitch_v1_0_13.reserved_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = cboe_matchnow_multicasttrades_pitch_v1_0_13.reserved_2.parse(range):tohex(false, " ")
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_13.reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_13.fields.reserved_2, range, range:raw(), display)
@@ -405,6 +432,9 @@ cboe_matchnow_multicasttrades_pitch_v1_0_13.reserved_3 = {}
 -- Size: Reserved 3
 cboe_matchnow_multicasttrades_pitch_v1_0_13.reserved_3.size = 3
 
+-- Parse: Reserved 3
+cboe_matchnow_multicasttrades_pitch_v1_0_13.reserved_3.parse = TvbRange.bytes
+
 -- Display: Reserved 3
 cboe_matchnow_multicasttrades_pitch_v1_0_13.reserved_3.display = function(value)
   return "Reserved 3: "..value
@@ -414,7 +444,7 @@ end
 cboe_matchnow_multicasttrades_pitch_v1_0_13.reserved_3.dissect = function(buffer, offset, packet, parent)
   local length = cboe_matchnow_multicasttrades_pitch_v1_0_13.reserved_3.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = cboe_matchnow_multicasttrades_pitch_v1_0_13.reserved_3.parse(range):tohex(false, " ")
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_13.reserved_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_13.fields.reserved_3, range, range:raw(), display)
@@ -428,6 +458,9 @@ cboe_matchnow_multicasttrades_pitch_v1_0_13.reserved_4 = {}
 -- Size: Reserved 4
 cboe_matchnow_multicasttrades_pitch_v1_0_13.reserved_4.size = 4
 
+-- Parse: Reserved 4
+cboe_matchnow_multicasttrades_pitch_v1_0_13.reserved_4.parse = TvbRange.bytes
+
 -- Display: Reserved 4
 cboe_matchnow_multicasttrades_pitch_v1_0_13.reserved_4.display = function(value)
   return "Reserved 4: "..value
@@ -437,7 +470,7 @@ end
 cboe_matchnow_multicasttrades_pitch_v1_0_13.reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = cboe_matchnow_multicasttrades_pitch_v1_0_13.reserved_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = cboe_matchnow_multicasttrades_pitch_v1_0_13.reserved_4.parse(range):tohex(false, " ")
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_13.reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_13.fields.reserved_4, range, range:raw(), display)
@@ -451,6 +484,9 @@ cboe_matchnow_multicasttrades_pitch_v1_0_13.sell_broker_number = {}
 -- Size: Sell Broker Number
 cboe_matchnow_multicasttrades_pitch_v1_0_13.sell_broker_number.size = 2
 
+-- Parse: Sell Broker Number
+cboe_matchnow_multicasttrades_pitch_v1_0_13.sell_broker_number.parse = TvbRange.le_uint
+
 -- Display: Sell Broker Number
 cboe_matchnow_multicasttrades_pitch_v1_0_13.sell_broker_number.display = function(value)
   return "Sell Broker Number: "..value
@@ -460,7 +496,7 @@ end
 cboe_matchnow_multicasttrades_pitch_v1_0_13.sell_broker_number.dissect = function(buffer, offset, packet, parent)
   local length = cboe_matchnow_multicasttrades_pitch_v1_0_13.sell_broker_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_matchnow_multicasttrades_pitch_v1_0_13.sell_broker_number.parse(range)
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_13.sell_broker_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_13.fields.sell_broker_number, range, value, display)
@@ -474,6 +510,9 @@ cboe_matchnow_multicasttrades_pitch_v1_0_13.sequence = {}
 -- Size: Sequence
 cboe_matchnow_multicasttrades_pitch_v1_0_13.sequence.size = 4
 
+-- Parse: Sequence
+cboe_matchnow_multicasttrades_pitch_v1_0_13.sequence.parse = TvbRange.le_uint
+
 -- Display: Sequence
 cboe_matchnow_multicasttrades_pitch_v1_0_13.sequence.display = function(value)
   return "Sequence: "..value
@@ -483,7 +522,7 @@ end
 cboe_matchnow_multicasttrades_pitch_v1_0_13.sequence.dissect = function(buffer, offset, packet, parent)
   local length = cboe_matchnow_multicasttrades_pitch_v1_0_13.sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_matchnow_multicasttrades_pitch_v1_0_13.sequence.parse(range)
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_13.sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_13.fields.sequence, range, value, display)
@@ -520,11 +559,14 @@ cboe_matchnow_multicasttrades_pitch_v1_0_13.timestamp = {}
 -- Size: Timestamp
 cboe_matchnow_multicasttrades_pitch_v1_0_13.timestamp.size = 8
 
+-- Parse: Timestamp
+cboe_matchnow_multicasttrades_pitch_v1_0_13.timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Timestamp
 cboe_matchnow_multicasttrades_pitch_v1_0_13.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = cboe_matchnow_multicasttrades_pitch_v1_0_13.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_matchnow_multicasttrades_pitch_v1_0_13.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cboe_matchnow_multicasttrades_pitch_v1_0_13.fields.timestamp
@@ -543,6 +585,9 @@ cboe_matchnow_multicasttrades_pitch_v1_0_13.total_volume = {}
 -- Size: Total Volume
 cboe_matchnow_multicasttrades_pitch_v1_0_13.total_volume.size = 4
 
+-- Parse: Total Volume
+cboe_matchnow_multicasttrades_pitch_v1_0_13.total_volume.parse = TvbRange.le_uint
+
 -- Display: Total Volume
 cboe_matchnow_multicasttrades_pitch_v1_0_13.total_volume.display = function(value)
   return "Total Volume: "..value
@@ -552,7 +597,7 @@ end
 cboe_matchnow_multicasttrades_pitch_v1_0_13.total_volume.dissect = function(buffer, offset, packet, parent)
   local length = cboe_matchnow_multicasttrades_pitch_v1_0_13.total_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_matchnow_multicasttrades_pitch_v1_0_13.total_volume.parse(range)
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_13.total_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_13.fields.total_volume, range, value, display)
@@ -565,6 +610,9 @@ cboe_matchnow_multicasttrades_pitch_v1_0_13.trade_condition = {}
 
 -- Size: Trade Condition
 cboe_matchnow_multicasttrades_pitch_v1_0_13.trade_condition.size = 1
+
+-- Parse: Trade Condition
+cboe_matchnow_multicasttrades_pitch_v1_0_13.trade_condition.parse = TvbRange.string
 
 -- Display: Trade Condition
 cboe_matchnow_multicasttrades_pitch_v1_0_13.trade_condition.display = function(value)
@@ -582,7 +630,7 @@ end
 cboe_matchnow_multicasttrades_pitch_v1_0_13.trade_condition.dissect = function(buffer, offset, packet, parent)
   local length = cboe_matchnow_multicasttrades_pitch_v1_0_13.trade_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_matchnow_multicasttrades_pitch_v1_0_13.trade_condition.parse(range)
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_13.trade_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_13.fields.trade_condition, range, value, display)
@@ -595,6 +643,9 @@ cboe_matchnow_multicasttrades_pitch_v1_0_13.trading_status = {}
 
 -- Size: Trading Status
 cboe_matchnow_multicasttrades_pitch_v1_0_13.trading_status.size = 1
+
+-- Parse: Trading Status
+cboe_matchnow_multicasttrades_pitch_v1_0_13.trading_status.parse = TvbRange.string
 
 -- Display: Trading Status
 cboe_matchnow_multicasttrades_pitch_v1_0_13.trading_status.labels = {
@@ -612,7 +663,7 @@ end
 cboe_matchnow_multicasttrades_pitch_v1_0_13.trading_status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_matchnow_multicasttrades_pitch_v1_0_13.trading_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_matchnow_multicasttrades_pitch_v1_0_13.trading_status.parse(range)
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_13.trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_13.fields.trading_status, range, value, display)
@@ -626,6 +677,9 @@ cboe_matchnow_multicasttrades_pitch_v1_0_13.unit = {}
 -- Size: Unit
 cboe_matchnow_multicasttrades_pitch_v1_0_13.unit.size = 1
 
+-- Parse: Unit
+cboe_matchnow_multicasttrades_pitch_v1_0_13.unit.parse = TvbRange.uint
+
 -- Display: Unit
 cboe_matchnow_multicasttrades_pitch_v1_0_13.unit.display = function(value)
   return "Unit: "..value
@@ -635,7 +689,7 @@ end
 cboe_matchnow_multicasttrades_pitch_v1_0_13.unit.dissect = function(buffer, offset, packet, parent)
   local length = cboe_matchnow_multicasttrades_pitch_v1_0_13.unit.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_matchnow_multicasttrades_pitch_v1_0_13.unit.parse(range)
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_13.unit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_13.fields.unit, range, value, display)
@@ -698,6 +752,9 @@ cboe_matchnow_multicasttrades_pitch_v1_0_13.trade_flags = {}
 -- Size: Trade Flags
 cboe_matchnow_multicasttrades_pitch_v1_0_13.trade_flags.size = 1
 
+-- Parse: Trade Flags
+cboe_matchnow_multicasttrades_pitch_v1_0_13.trade_flags.parse = TvbRange.le_uint
+
 -- Display: Trade Flags
 cboe_matchnow_multicasttrades_pitch_v1_0_13.trade_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -731,7 +788,7 @@ end
 cboe_matchnow_multicasttrades_pitch_v1_0_13.trade_flags.dissect = function(buffer, offset, packet, parent)
   local size = cboe_matchnow_multicasttrades_pitch_v1_0_13.trade_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = cboe_matchnow_multicasttrades_pitch_v1_0_13.trade_flags.parse(range)
   local display = cboe_matchnow_multicasttrades_pitch_v1_0_13.trade_flags.display(range, value, packet, parent)
   local element = parent:add(omi_cboe_matchnow_multicasttrades_pitch_v1_0_13.fields.trade_flags, range, display)
 

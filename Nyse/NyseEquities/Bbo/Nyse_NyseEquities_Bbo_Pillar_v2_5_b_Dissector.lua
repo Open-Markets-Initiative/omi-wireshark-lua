@@ -215,6 +215,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.ask_price = {}
 -- Size: Ask Price
 nyse_nyseequities_bbo_pillar_v2_5_b.ask_price.size = 4
 
+-- Parse: Ask Price
+nyse_nyseequities_bbo_pillar_v2_5_b.ask_price.parse = TvbRange.le_uint
+
 -- Display: Ask Price
 nyse_nyseequities_bbo_pillar_v2_5_b.ask_price.display = function(value)
   return "Ask Price: "..value
@@ -224,7 +227,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.ask_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.ask_price.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.ask_price.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.ask_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.ask_price, range, value, display)
@@ -238,6 +241,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.ask_volume = {}
 -- Size: Ask Volume
 nyse_nyseequities_bbo_pillar_v2_5_b.ask_volume.size = 4
 
+-- Parse: Ask Volume
+nyse_nyseequities_bbo_pillar_v2_5_b.ask_volume.parse = TvbRange.le_uint
+
 -- Display: Ask Volume
 nyse_nyseequities_bbo_pillar_v2_5_b.ask_volume.display = function(value)
   return "Ask Volume: "..value
@@ -247,7 +253,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.ask_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.ask_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.ask_volume.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.ask_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.ask_volume, range, value, display)
@@ -261,6 +267,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.begin_seq_num = {}
 -- Size: Begin Seq Num
 nyse_nyseequities_bbo_pillar_v2_5_b.begin_seq_num.size = 4
 
+-- Parse: Begin Seq Num
+nyse_nyseequities_bbo_pillar_v2_5_b.begin_seq_num.parse = TvbRange.le_uint
+
 -- Display: Begin Seq Num
 nyse_nyseequities_bbo_pillar_v2_5_b.begin_seq_num.display = function(value)
   return "Begin Seq Num: "..value
@@ -270,7 +279,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.begin_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.begin_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.begin_seq_num.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.begin_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.begin_seq_num, range, value, display)
@@ -284,6 +293,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.bid_price = {}
 -- Size: Bid Price
 nyse_nyseequities_bbo_pillar_v2_5_b.bid_price.size = 4
 
+-- Parse: Bid Price
+nyse_nyseequities_bbo_pillar_v2_5_b.bid_price.parse = TvbRange.le_uint
+
 -- Display: Bid Price
 nyse_nyseequities_bbo_pillar_v2_5_b.bid_price.display = function(value)
   return "Bid Price: "..value
@@ -293,7 +305,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.bid_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.bid_price.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.bid_price.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.bid_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.bid_price, range, value, display)
@@ -307,6 +319,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.bid_volume = {}
 -- Size: Bid Volume
 nyse_nyseequities_bbo_pillar_v2_5_b.bid_volume.size = 4
 
+-- Parse: Bid Volume
+nyse_nyseequities_bbo_pillar_v2_5_b.bid_volume.parse = TvbRange.le_uint
+
 -- Display: Bid Volume
 nyse_nyseequities_bbo_pillar_v2_5_b.bid_volume.display = function(value)
   return "Bid Volume: "..value
@@ -316,7 +331,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.bid_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.bid_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.bid_volume.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.bid_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.bid_volume, range, value, display)
@@ -330,6 +345,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.channel_id = {}
 -- Size: Channel Id
 nyse_nyseequities_bbo_pillar_v2_5_b.channel_id.size = 1
 
+-- Parse: Channel Id
+nyse_nyseequities_bbo_pillar_v2_5_b.channel_id.parse = TvbRange.uint
+
 -- Display: Channel Id
 nyse_nyseequities_bbo_pillar_v2_5_b.channel_id.display = function(value)
   return "Channel Id: "..value
@@ -339,7 +357,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.channel_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.channel_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.channel_id.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.channel_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.channel_id, range, value, display)
@@ -353,6 +371,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.current_refresh_pkt = {}
 -- Size: Current Refresh Pkt
 nyse_nyseequities_bbo_pillar_v2_5_b.current_refresh_pkt.size = 2
 
+-- Parse: Current Refresh Pkt
+nyse_nyseequities_bbo_pillar_v2_5_b.current_refresh_pkt.parse = TvbRange.le_uint
+
 -- Display: Current Refresh Pkt
 nyse_nyseequities_bbo_pillar_v2_5_b.current_refresh_pkt.display = function(value)
   return "Current Refresh Pkt: "..value
@@ -362,7 +383,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.current_refresh_pkt.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.current_refresh_pkt.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.current_refresh_pkt.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.current_refresh_pkt.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.current_refresh_pkt, range, value, display)
@@ -375,6 +396,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.delivery_flag = {}
 
 -- Size: Delivery Flag
 nyse_nyseequities_bbo_pillar_v2_5_b.delivery_flag.size = 1
+
+-- Parse: Delivery Flag
+nyse_nyseequities_bbo_pillar_v2_5_b.delivery_flag.parse = TvbRange.uint
 
 -- Display: Delivery Flag
 nyse_nyseequities_bbo_pillar_v2_5_b.delivery_flag.labels = {
@@ -399,7 +423,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.delivery_flag.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.delivery_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.delivery_flag.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.delivery_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.delivery_flag, range, value, display)
@@ -413,6 +437,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.end_seq_num = {}
 -- Size: End Seq Num
 nyse_nyseequities_bbo_pillar_v2_5_b.end_seq_num.size = 4
 
+-- Parse: End Seq Num
+nyse_nyseequities_bbo_pillar_v2_5_b.end_seq_num.parse = TvbRange.le_uint
+
 -- Display: End Seq Num
 nyse_nyseequities_bbo_pillar_v2_5_b.end_seq_num.display = function(value)
   return "End Seq Num: "..value
@@ -422,7 +449,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.end_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.end_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.end_seq_num.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.end_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.end_seq_num, range, value, display)
@@ -573,6 +600,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.id = {}
 -- Size: Id
 nyse_nyseequities_bbo_pillar_v2_5_b.id.size = 4
 
+-- Parse: Id
+nyse_nyseequities_bbo_pillar_v2_5_b.id.parse = TvbRange.le_uint
+
 -- Display: Id
 nyse_nyseequities_bbo_pillar_v2_5_b.id.display = function(value)
   return "Id: "..value
@@ -582,7 +612,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.id.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.id, range, value, display)
@@ -596,6 +626,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.last_seq_num = {}
 -- Size: Last Seq Num
 nyse_nyseequities_bbo_pillar_v2_5_b.last_seq_num.size = 4
 
+-- Parse: Last Seq Num
+nyse_nyseequities_bbo_pillar_v2_5_b.last_seq_num.parse = TvbRange.le_uint
+
 -- Display: Last Seq Num
 nyse_nyseequities_bbo_pillar_v2_5_b.last_seq_num.display = function(value)
   return "Last Seq Num: "..value
@@ -605,7 +638,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.last_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.last_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.last_seq_num.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.last_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.last_seq_num, range, value, display)
@@ -619,6 +652,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.last_symbol_seq_num = {}
 -- Size: Last Symbol Seq Num
 nyse_nyseequities_bbo_pillar_v2_5_b.last_symbol_seq_num.size = 4
 
+-- Parse: Last Symbol Seq Num
+nyse_nyseequities_bbo_pillar_v2_5_b.last_symbol_seq_num.parse = TvbRange.le_uint
+
 -- Display: Last Symbol Seq Num
 nyse_nyseequities_bbo_pillar_v2_5_b.last_symbol_seq_num.display = function(value)
   return "Last Symbol Seq Num: "..value
@@ -628,7 +664,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.last_symbol_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.last_symbol_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.last_symbol_seq_num.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.last_symbol_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.last_symbol_seq_num, range, value, display)
@@ -642,6 +678,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.lot_size = {}
 -- Size: Lot Size
 nyse_nyseequities_bbo_pillar_v2_5_b.lot_size.size = 2
 
+-- Parse: Lot Size
+nyse_nyseequities_bbo_pillar_v2_5_b.lot_size.parse = TvbRange.le_uint
+
 -- Display: Lot Size
 nyse_nyseequities_bbo_pillar_v2_5_b.lot_size.display = function(value)
   return "Lot Size: "..value
@@ -651,7 +690,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.lot_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.lot_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.lot_size.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.lot_size, range, value, display)
@@ -664,6 +703,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.market_id = {}
 
 -- Size: Market Id
 nyse_nyseequities_bbo_pillar_v2_5_b.market_id.size = 2
+
+-- Parse: Market Id
+nyse_nyseequities_bbo_pillar_v2_5_b.market_id.parse = TvbRange.le_uint
 
 -- Display: Market Id
 nyse_nyseequities_bbo_pillar_v2_5_b.market_id.labels = {
@@ -685,7 +727,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.market_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.market_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.market_id.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.market_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.market_id, range, value, display)
@@ -735,6 +777,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.message_size = {}
 -- Size: Message Size
 nyse_nyseequities_bbo_pillar_v2_5_b.message_size.size = 2
 
+-- Parse: Message Size
+nyse_nyseequities_bbo_pillar_v2_5_b.message_size.parse = TvbRange.le_uint
+
 -- Display: Message Size
 nyse_nyseequities_bbo_pillar_v2_5_b.message_size.display = function(value)
   return "Message Size: "..value
@@ -744,7 +789,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.message_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.message_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.message_size.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.message_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.message_size, range, value, display)
@@ -757,6 +802,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.message_type = {}
 
 -- Size: Message Type
 nyse_nyseequities_bbo_pillar_v2_5_b.message_type.size = 2
+
+-- Parse: Message Type
+nyse_nyseequities_bbo_pillar_v2_5_b.message_type.parse = TvbRange.le_uint
 
 -- Display: Message Type
 nyse_nyseequities_bbo_pillar_v2_5_b.message_type.labels = {
@@ -783,7 +831,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.message_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.message_type.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.message_type, range, value, display)
@@ -797,6 +845,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.mpv = {}
 -- Size: Mpv
 nyse_nyseequities_bbo_pillar_v2_5_b.mpv.size = 2
 
+-- Parse: Mpv
+nyse_nyseequities_bbo_pillar_v2_5_b.mpv.parse = TvbRange.le_uint
+
 -- Display: Mpv
 nyse_nyseequities_bbo_pillar_v2_5_b.mpv.display = function(value)
   return "Mpv: "..value
@@ -806,7 +857,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.mpv.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.mpv.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.mpv.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.mpv.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.mpv, range, value, display)
@@ -820,6 +871,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.nanoseconds = {}
 -- Size: Nanoseconds
 nyse_nyseequities_bbo_pillar_v2_5_b.nanoseconds.size = 4
 
+-- Parse: Nanoseconds
+nyse_nyseequities_bbo_pillar_v2_5_b.nanoseconds.parse = TvbRange.le_uint
+
 -- Display: Nanoseconds
 nyse_nyseequities_bbo_pillar_v2_5_b.nanoseconds.display = function(value)
   return "Nanoseconds: "..value
@@ -829,7 +883,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.nanoseconds.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.nanoseconds, range, value, display)
@@ -843,6 +897,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.next_source_seq_num = {}
 -- Size: Next Source Seq Num
 nyse_nyseequities_bbo_pillar_v2_5_b.next_source_seq_num.size = 4
 
+-- Parse: Next Source Seq Num
+nyse_nyseequities_bbo_pillar_v2_5_b.next_source_seq_num.parse = TvbRange.le_uint
+
 -- Display: Next Source Seq Num
 nyse_nyseequities_bbo_pillar_v2_5_b.next_source_seq_num.display = function(value)
   return "Next Source Seq Num: "..value
@@ -852,7 +909,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.next_source_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.next_source_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.next_source_seq_num.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.next_source_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.next_source_seq_num, range, value, display)
@@ -866,6 +923,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.number_msgs = {}
 -- Size: Number Msgs
 nyse_nyseequities_bbo_pillar_v2_5_b.number_msgs.size = 1
 
+-- Parse: Number Msgs
+nyse_nyseequities_bbo_pillar_v2_5_b.number_msgs.parse = TvbRange.uint
+
 -- Display: Number Msgs
 nyse_nyseequities_bbo_pillar_v2_5_b.number_msgs.display = function(value)
   return "Number Msgs: "..value
@@ -875,7 +935,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.number_msgs.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.number_msgs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.number_msgs.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.number_msgs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.number_msgs, range, value, display)
@@ -889,6 +949,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.pkt_size = {}
 -- Size: Pkt Size
 nyse_nyseequities_bbo_pillar_v2_5_b.pkt_size.size = 2
 
+-- Parse: Pkt Size
+nyse_nyseequities_bbo_pillar_v2_5_b.pkt_size.parse = TvbRange.le_uint
+
 -- Display: Pkt Size
 nyse_nyseequities_bbo_pillar_v2_5_b.pkt_size.display = function(value)
   return "Pkt Size: "..value
@@ -898,7 +961,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.pkt_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.pkt_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.pkt_size.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.pkt_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.pkt_size, range, value, display)
@@ -912,6 +975,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.prev_close_price = {}
 -- Size: Prev Close Price
 nyse_nyseequities_bbo_pillar_v2_5_b.prev_close_price.size = 4
 
+-- Parse: Prev Close Price
+nyse_nyseequities_bbo_pillar_v2_5_b.prev_close_price.parse = TvbRange.le_uint
+
 -- Display: Prev Close Price
 nyse_nyseequities_bbo_pillar_v2_5_b.prev_close_price.display = function(value)
   return "Prev Close Price: "..value
@@ -921,7 +987,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.prev_close_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.prev_close_price.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.prev_close_price.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.prev_close_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.prev_close_price, range, value, display)
@@ -935,6 +1001,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.prev_close_volume = {}
 -- Size: Prev Close Volume
 nyse_nyseequities_bbo_pillar_v2_5_b.prev_close_volume.size = 4
 
+-- Parse: Prev Close Volume
+nyse_nyseequities_bbo_pillar_v2_5_b.prev_close_volume.parse = TvbRange.le_uint
+
 -- Display: Prev Close Volume
 nyse_nyseequities_bbo_pillar_v2_5_b.prev_close_volume.display = function(value)
   return "Prev Close Volume: "..value
@@ -944,7 +1013,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.prev_close_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.prev_close_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.prev_close_volume.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.prev_close_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.prev_close_volume, range, value, display)
@@ -958,6 +1027,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.price_1 = {}
 -- Size: Price 1
 nyse_nyseequities_bbo_pillar_v2_5_b.price_1.size = 4
 
+-- Parse: Price 1
+nyse_nyseequities_bbo_pillar_v2_5_b.price_1.parse = TvbRange.le_uint
+
 -- Display: Price 1
 nyse_nyseequities_bbo_pillar_v2_5_b.price_1.display = function(value)
   return "Price 1: "..value
@@ -967,7 +1039,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.price_1.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.price_1.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.price_1.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.price_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.price_1, range, value, display)
@@ -981,6 +1053,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.price_2 = {}
 -- Size: Price 2
 nyse_nyseequities_bbo_pillar_v2_5_b.price_2.size = 4
 
+-- Parse: Price 2
+nyse_nyseequities_bbo_pillar_v2_5_b.price_2.parse = TvbRange.le_uint
+
 -- Display: Price 2
 nyse_nyseequities_bbo_pillar_v2_5_b.price_2.display = function(value)
   return "Price 2: "..value
@@ -990,7 +1065,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.price_2.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.price_2.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.price_2.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.price_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.price_2, range, value, display)
@@ -1004,6 +1079,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.price_resolution = {}
 -- Size: Price Resolution
 nyse_nyseequities_bbo_pillar_v2_5_b.price_resolution.size = 1
 
+-- Parse: Price Resolution
+nyse_nyseequities_bbo_pillar_v2_5_b.price_resolution.parse = TvbRange.uint
+
 -- Display: Price Resolution
 nyse_nyseequities_bbo_pillar_v2_5_b.price_resolution.display = function(value)
   return "Price Resolution: "..value
@@ -1013,7 +1091,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.price_resolution.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.price_resolution.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.price_resolution.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.price_resolution.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.price_resolution, range, value, display)
@@ -1027,6 +1105,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.price_scale_code = {}
 -- Size: Price Scale Code
 nyse_nyseequities_bbo_pillar_v2_5_b.price_scale_code.size = 1
 
+-- Parse: Price Scale Code
+nyse_nyseequities_bbo_pillar_v2_5_b.price_scale_code.parse = TvbRange.uint
+
 -- Display: Price Scale Code
 nyse_nyseequities_bbo_pillar_v2_5_b.price_scale_code.display = function(value)
   return "Price Scale Code: "..value
@@ -1036,7 +1117,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.price_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.price_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.price_scale_code.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.price_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.price_scale_code, range, value, display)
@@ -1050,6 +1131,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.product_id = {}
 -- Size: Product Id
 nyse_nyseequities_bbo_pillar_v2_5_b.product_id.size = 1
 
+-- Parse: Product Id
+nyse_nyseequities_bbo_pillar_v2_5_b.product_id.parse = TvbRange.uint
+
 -- Display: Product Id
 nyse_nyseequities_bbo_pillar_v2_5_b.product_id.display = function(value)
   return "Product Id: "..value
@@ -1059,7 +1143,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.product_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.product_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.product_id.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.product_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.product_id, range, value, display)
@@ -1116,6 +1200,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.request_seq_num = {}
 -- Size: Request Seq Num
 nyse_nyseequities_bbo_pillar_v2_5_b.request_seq_num.size = 4
 
+-- Parse: Request Seq Num
+nyse_nyseequities_bbo_pillar_v2_5_b.request_seq_num.parse = TvbRange.le_uint
+
 -- Display: Request Seq Num
 nyse_nyseequities_bbo_pillar_v2_5_b.request_seq_num.display = function(value)
   return "Request Seq Num: "..value
@@ -1125,7 +1212,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.request_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.request_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.request_seq_num.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.request_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.request_seq_num, range, value, display)
@@ -1139,6 +1226,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.reserved_1 = {}
 -- Size: Reserved 1
 nyse_nyseequities_bbo_pillar_v2_5_b.reserved_1.size = 1
 
+-- Parse: Reserved 1
+nyse_nyseequities_bbo_pillar_v2_5_b.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 nyse_nyseequities_bbo_pillar_v2_5_b.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -1148,7 +1238,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.reserved_1.parse(range):tohex(false, " ")
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.reserved_1, range, range:raw(), display)
@@ -1162,6 +1252,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.reserved_2 = {}
 -- Size: Reserved 2
 nyse_nyseequities_bbo_pillar_v2_5_b.reserved_2.size = 2
 
+-- Parse: Reserved 2
+nyse_nyseequities_bbo_pillar_v2_5_b.reserved_2.parse = TvbRange.bytes
+
 -- Display: Reserved 2
 nyse_nyseequities_bbo_pillar_v2_5_b.reserved_2.display = function(value)
   return "Reserved 2: "..value
@@ -1171,7 +1264,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.reserved_2.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.reserved_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.reserved_2.parse(range):tohex(false, " ")
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.reserved_2, range, range:raw(), display)
@@ -1185,6 +1278,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.reserved_4 = {}
 -- Size: Reserved 4
 nyse_nyseequities_bbo_pillar_v2_5_b.reserved_4.size = 4
 
+-- Parse: Reserved 4
+nyse_nyseequities_bbo_pillar_v2_5_b.reserved_4.parse = TvbRange.bytes
+
 -- Display: Reserved 4
 nyse_nyseequities_bbo_pillar_v2_5_b.reserved_4.display = function(value)
   return "Reserved 4: "..value
@@ -1194,7 +1290,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.reserved_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.reserved_4.parse(range):tohex(false, " ")
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.reserved_4, range, range:raw(), display)
@@ -1207,6 +1303,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.retransmit_method = {}
 
 -- Size: Retransmit Method
 nyse_nyseequities_bbo_pillar_v2_5_b.retransmit_method.size = 1
+
+-- Parse: Retransmit Method
+nyse_nyseequities_bbo_pillar_v2_5_b.retransmit_method.parse = TvbRange.uint
 
 -- Display: Retransmit Method
 nyse_nyseequities_bbo_pillar_v2_5_b.retransmit_method.labels = {
@@ -1221,7 +1320,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.retransmit_method.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.retransmit_method.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.retransmit_method.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.retransmit_method.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.retransmit_method, range, value, display)
@@ -1320,11 +1419,14 @@ nyse_nyseequities_bbo_pillar_v2_5_b.seconds = {}
 -- Size: Seconds
 nyse_nyseequities_bbo_pillar_v2_5_b.seconds.size = 4
 
+-- Parse: Seconds
+nyse_nyseequities_bbo_pillar_v2_5_b.seconds.parse = TvbRange.le_uint
+
 -- Dissect: Seconds
 nyse_nyseequities_bbo_pillar_v2_5_b.seconds.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.seconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.seconds.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.seconds
@@ -1513,6 +1615,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.seq_num = {}
 -- Size: Seq Num
 nyse_nyseequities_bbo_pillar_v2_5_b.seq_num.size = 4
 
+-- Parse: Seq Num
+nyse_nyseequities_bbo_pillar_v2_5_b.seq_num.parse = TvbRange.le_uint
+
 -- Display: Seq Num
 nyse_nyseequities_bbo_pillar_v2_5_b.seq_num.display = function(value)
   return "Seq Num: "..value
@@ -1522,7 +1627,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.seq_num.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.seq_num, range, value, display)
@@ -1616,6 +1721,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.source_time = {}
 -- Size: Source Time
 nyse_nyseequities_bbo_pillar_v2_5_b.source_time.size = 4
 
+-- Parse: Source Time
+nyse_nyseequities_bbo_pillar_v2_5_b.source_time.parse = TvbRange.le_uint
+
 -- Store: Source Time
 nyse_nyseequities_bbo_pillar_v2_5_b.source_time.current = nil
 
@@ -1632,7 +1740,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.source_time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.source_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.source_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.source_time
@@ -1651,6 +1759,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.source_time_ns = {}
 -- Size: Source Time Ns
 nyse_nyseequities_bbo_pillar_v2_5_b.source_time_ns.size = 4
 
+-- Parse: Source Time Ns
+nyse_nyseequities_bbo_pillar_v2_5_b.source_time_ns.parse = TvbRange.le_uint
+
 -- Display: Source Time Ns
 nyse_nyseequities_bbo_pillar_v2_5_b.source_time_ns.display = function(value)
   return "Source Time Ns: "..value
@@ -1660,7 +1771,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.source_time_ns.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.source_time_ns.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.source_time_ns.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.source_time_ns.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.source_time_ns, range, value, display)
@@ -1804,6 +1915,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.ssr_triggering_volume = {}
 -- Size: Ssr Triggering Volume
 nyse_nyseequities_bbo_pillar_v2_5_b.ssr_triggering_volume.size = 4
 
+-- Parse: Ssr Triggering Volume
+nyse_nyseequities_bbo_pillar_v2_5_b.ssr_triggering_volume.parse = TvbRange.le_uint
+
 -- Display: Ssr Triggering Volume
 nyse_nyseequities_bbo_pillar_v2_5_b.ssr_triggering_volume.display = function(value)
   return "Ssr Triggering Volume: "..value
@@ -1813,7 +1927,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.ssr_triggering_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.ssr_triggering_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.ssr_triggering_volume.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.ssr_triggering_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.ssr_triggering_volume, range, value, display)
@@ -1902,6 +2016,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.symbol_index = {}
 -- Size: Symbol Index
 nyse_nyseequities_bbo_pillar_v2_5_b.symbol_index.size = 4
 
+-- Parse: Symbol Index
+nyse_nyseequities_bbo_pillar_v2_5_b.symbol_index.parse = TvbRange.le_uint
+
 -- Display: Symbol Index
 nyse_nyseequities_bbo_pillar_v2_5_b.symbol_index.display = function(value)
   return "Symbol Index: "..value
@@ -1911,7 +2028,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.symbol_index.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.symbol_index.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.symbol_index.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.symbol_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.symbol_index, range, value, display)
@@ -1925,6 +2042,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.symbol_seq_num = {}
 -- Size: Symbol Seq Num
 nyse_nyseequities_bbo_pillar_v2_5_b.symbol_seq_num.size = 4
 
+-- Parse: Symbol Seq Num
+nyse_nyseequities_bbo_pillar_v2_5_b.symbol_seq_num.parse = TvbRange.le_uint
+
 -- Display: Symbol Seq Num
 nyse_nyseequities_bbo_pillar_v2_5_b.symbol_seq_num.display = function(value)
   return "Symbol Seq Num: "..value
@@ -1934,7 +2054,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.symbol_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.symbol_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.symbol_seq_num.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.symbol_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.symbol_seq_num, range, value, display)
@@ -1948,6 +2068,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.system_id = {}
 -- Size: System Id
 nyse_nyseequities_bbo_pillar_v2_5_b.system_id.size = 1
 
+-- Parse: System Id
+nyse_nyseequities_bbo_pillar_v2_5_b.system_id.parse = TvbRange.uint
+
 -- Display: System Id
 nyse_nyseequities_bbo_pillar_v2_5_b.system_id.display = function(value)
   return "System Id: "..value
@@ -1957,7 +2080,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.system_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.system_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.system_id.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.system_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.system_id, range, value, display)
@@ -1970,6 +2093,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.time = {}
 
 -- Size: Time
 nyse_nyseequities_bbo_pillar_v2_5_b.time.size = 4
+
+-- Parse: Time
+nyse_nyseequities_bbo_pillar_v2_5_b.time.parse = TvbRange.le_uint
 
 -- Display: Time
 nyse_nyseequities_bbo_pillar_v2_5_b.time.display = function(value)
@@ -1990,7 +2116,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.time.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.time, range, value, display)
@@ -2004,6 +2130,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.total_refresh_pkts = {}
 -- Size: Total Refresh Pkts
 nyse_nyseequities_bbo_pillar_v2_5_b.total_refresh_pkts.size = 2
 
+-- Parse: Total Refresh Pkts
+nyse_nyseequities_bbo_pillar_v2_5_b.total_refresh_pkts.parse = TvbRange.le_uint
+
 -- Display: Total Refresh Pkts
 nyse_nyseequities_bbo_pillar_v2_5_b.total_refresh_pkts.display = function(value)
   return "Total Refresh Pkts: "..value
@@ -2013,7 +2142,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.total_refresh_pkts.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.total_refresh_pkts.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.total_refresh_pkts.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.total_refresh_pkts.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.total_refresh_pkts, range, value, display)
@@ -2027,6 +2156,9 @@ nyse_nyseequities_bbo_pillar_v2_5_b.unit_of_trade = {}
 -- Size: Unit Of Trade
 nyse_nyseequities_bbo_pillar_v2_5_b.unit_of_trade.size = 2
 
+-- Parse: Unit Of Trade
+nyse_nyseequities_bbo_pillar_v2_5_b.unit_of_trade.parse = TvbRange.le_uint
+
 -- Display: Unit Of Trade
 nyse_nyseequities_bbo_pillar_v2_5_b.unit_of_trade.display = function(value)
   return "Unit Of Trade: "..value
@@ -2036,7 +2168,7 @@ end
 nyse_nyseequities_bbo_pillar_v2_5_b.unit_of_trade.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_bbo_pillar_v2_5_b.unit_of_trade.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_bbo_pillar_v2_5_b.unit_of_trade.parse(range)
   local display = nyse_nyseequities_bbo_pillar_v2_5_b.unit_of_trade.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_bbo_pillar_v2_5_b.fields.unit_of_trade, range, value, display)

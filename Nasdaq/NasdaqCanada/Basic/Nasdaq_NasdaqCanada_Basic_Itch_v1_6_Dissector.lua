@@ -181,6 +181,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.adjusted_closing_price = {}
 -- Size: Adjusted Closing Price
 nasdaq_nasdaqcanada_basic_itch_v1_6.adjusted_closing_price.size = 8
 
+-- Parse: Adjusted Closing Price
+nasdaq_nasdaqcanada_basic_itch_v1_6.adjusted_closing_price.parse = TvbRange.uint64
+
 -- Display: Adjusted Closing Price
 nasdaq_nasdaqcanada_basic_itch_v1_6.adjusted_closing_price.display = function(value)
   return "Adjusted Closing Price: "..value
@@ -195,7 +198,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.adjusted_closing_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.adjusted_closing_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_nasdaqcanada_basic_itch_v1_6.adjusted_closing_price.parse(range)
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.adjusted_closing_price.translate(raw)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.adjusted_closing_price.display(value, buffer, offset, packet, parent)
 
@@ -256,6 +259,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_close_price = {}
 -- Size: Consolidated Close Price
 nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_close_price.size = 8
 
+-- Parse: Consolidated Close Price
+nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_close_price.parse = TvbRange.uint64
+
 -- Display: Consolidated Close Price
 nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_close_price.display = function(value)
   return "Consolidated Close Price: "..value
@@ -270,7 +276,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_close_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_close_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_close_price.parse(range)
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_close_price.translate(raw)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_close_price.display(value, buffer, offset, packet, parent)
 
@@ -284,6 +290,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_high_price = {}
 
 -- Size: Consolidated High Price
 nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_high_price.size = 8
+
+-- Parse: Consolidated High Price
+nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_high_price.parse = TvbRange.uint64
 
 -- Display: Consolidated High Price
 nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_high_price.display = function(value)
@@ -299,7 +308,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_high_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_high_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_high_price.parse(range)
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_high_price.translate(raw)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_high_price.display(value, buffer, offset, packet, parent)
 
@@ -313,6 +322,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_low_price = {}
 
 -- Size: Consolidated Low Price
 nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_low_price.size = 8
+
+-- Parse: Consolidated Low Price
+nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_low_price.parse = TvbRange.uint64
 
 -- Display: Consolidated Low Price
 nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_low_price.display = function(value)
@@ -328,7 +340,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_low_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_low_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_low_price.parse(range)
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_low_price.translate(raw)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_low_price.display(value, buffer, offset, packet, parent)
 
@@ -342,6 +354,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_open_price = {}
 
 -- Size: Consolidated Open Price
 nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_open_price.size = 8
+
+-- Parse: Consolidated Open Price
+nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_open_price.parse = TvbRange.uint64
 
 -- Display: Consolidated Open Price
 nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_open_price.display = function(value)
@@ -357,7 +372,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_open_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_open_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_open_price.parse(range)
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_open_price.translate(raw)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_open_price.display(value, buffer, offset, packet, parent)
 
@@ -372,6 +387,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_trade_volume = {}
 -- Size: Consolidated Trade Volume
 nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_trade_volume.size = 8
 
+-- Parse: Consolidated Trade Volume
+nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_trade_volume.parse = TvbRange.uint64
+
 -- Display: Consolidated Trade Volume
 nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_trade_volume.display = function(value)
   return "Consolidated Trade Volume: "..value
@@ -381,7 +399,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_trade_volume.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_trade_volume.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_trade_volume.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_trade_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.consolidated_trade_volume, range, value, display)
@@ -395,6 +413,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_volume = {}
 -- Size: Consolidated Volume
 nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_volume.size = 8
 
+-- Parse: Consolidated Volume
+nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_volume.parse = TvbRange.uint64
+
 -- Display: Consolidated Volume
 nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_volume.display = function(value)
   return "Consolidated Volume: "..value
@@ -404,7 +425,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_volume.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_volume.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_volume.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.consolidated_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.consolidated_volume, range, value, display)
@@ -441,6 +462,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.corrected_trade_price = {}
 -- Size: Corrected Trade Price
 nasdaq_nasdaqcanada_basic_itch_v1_6.corrected_trade_price.size = 8
 
+-- Parse: Corrected Trade Price
+nasdaq_nasdaqcanada_basic_itch_v1_6.corrected_trade_price.parse = TvbRange.uint64
+
 -- Display: Corrected Trade Price
 nasdaq_nasdaqcanada_basic_itch_v1_6.corrected_trade_price.display = function(value)
   return "Corrected Trade Price: "..value
@@ -455,7 +479,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.corrected_trade_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.corrected_trade_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_nasdaqcanada_basic_itch_v1_6.corrected_trade_price.parse(range)
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.corrected_trade_price.translate(raw)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.corrected_trade_price.display(value, buffer, offset, packet, parent)
 
@@ -470,6 +494,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.corrected_trade_size = {}
 -- Size: Corrected Trade Size
 nasdaq_nasdaqcanada_basic_itch_v1_6.corrected_trade_size.size = 4
 
+-- Parse: Corrected Trade Size
+nasdaq_nasdaqcanada_basic_itch_v1_6.corrected_trade_size.parse = TvbRange.uint
+
 -- Display: Corrected Trade Size
 nasdaq_nasdaqcanada_basic_itch_v1_6.corrected_trade_size.display = function(value)
   return "Corrected Trade Size: "..value
@@ -479,7 +506,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.corrected_trade_size.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.corrected_trade_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_basic_itch_v1_6.corrected_trade_size.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.corrected_trade_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.corrected_trade_size, range, value, display)
@@ -492,6 +519,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.currency = {}
 
 -- Size: Currency
 nasdaq_nasdaqcanada_basic_itch_v1_6.currency.size = 1
+
+-- Parse: Currency
+nasdaq_nasdaqcanada_basic_itch_v1_6.currency.parse = TvbRange.string
 
 -- Display: Currency
 nasdaq_nasdaqcanada_basic_itch_v1_6.currency.labels = {
@@ -507,7 +537,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.currency.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.currency.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_basic_itch_v1_6.currency.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.currency.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.currency, range, value, display)
@@ -520,6 +550,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.event_code = {}
 
 -- Size: Event Code
 nasdaq_nasdaqcanada_basic_itch_v1_6.event_code.size = 1
+
+-- Parse: Event Code
+nasdaq_nasdaqcanada_basic_itch_v1_6.event_code.parse = TvbRange.string
 
 -- Display: Event Code
 nasdaq_nasdaqcanada_basic_itch_v1_6.event_code.labels = {
@@ -539,7 +572,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.event_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_basic_itch_v1_6.event_code.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.event_code, range, value, display)
@@ -576,6 +609,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.listing_center_close_price = {}
 -- Size: Listing Center Close Price
 nasdaq_nasdaqcanada_basic_itch_v1_6.listing_center_close_price.size = 8
 
+-- Parse: Listing Center Close Price
+nasdaq_nasdaqcanada_basic_itch_v1_6.listing_center_close_price.parse = TvbRange.uint64
+
 -- Display: Listing Center Close Price
 nasdaq_nasdaqcanada_basic_itch_v1_6.listing_center_close_price.display = function(value)
   return "Listing Center Close Price: "..value
@@ -590,7 +626,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.listing_center_close_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.listing_center_close_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_nasdaqcanada_basic_itch_v1_6.listing_center_close_price.parse(range)
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.listing_center_close_price.translate(raw)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.listing_center_close_price.display(value, buffer, offset, packet, parent)
 
@@ -604,6 +640,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.listing_center_open_price = {}
 
 -- Size: Listing Center Open Price
 nasdaq_nasdaqcanada_basic_itch_v1_6.listing_center_open_price.size = 8
+
+-- Parse: Listing Center Open Price
+nasdaq_nasdaqcanada_basic_itch_v1_6.listing_center_open_price.parse = TvbRange.uint64
 
 -- Display: Listing Center Open Price
 nasdaq_nasdaqcanada_basic_itch_v1_6.listing_center_open_price.display = function(value)
@@ -619,7 +658,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.listing_center_open_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.listing_center_open_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_nasdaqcanada_basic_itch_v1_6.listing_center_open_price.parse(range)
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.listing_center_open_price.translate(raw)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.listing_center_open_price.display(value, buffer, offset, packet, parent)
 
@@ -633,6 +672,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.listing_market = {}
 
 -- Size: Listing Market
 nasdaq_nasdaqcanada_basic_itch_v1_6.listing_market.size = 1
+
+-- Parse: Listing Market
+nasdaq_nasdaqcanada_basic_itch_v1_6.listing_market.parse = TvbRange.string
 
 -- Display: Listing Market
 nasdaq_nasdaqcanada_basic_itch_v1_6.listing_market.labels = {
@@ -650,7 +692,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.listing_market.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.listing_market.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_basic_itch_v1_6.listing_market.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.listing_market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.listing_market, range, value, display)
@@ -663,6 +705,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.market = {}
 
 -- Size: Market
 nasdaq_nasdaqcanada_basic_itch_v1_6.market.size = 1
+
+-- Parse: Market
+nasdaq_nasdaqcanada_basic_itch_v1_6.market.parse = TvbRange.string
 
 -- Display: Market
 nasdaq_nasdaqcanada_basic_itch_v1_6.market.labels = {
@@ -680,7 +725,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.market.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.market.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_basic_itch_v1_6.market.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.market, range, value, display)
@@ -694,6 +739,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.message_count = {}
 -- Size: Message Count
 nasdaq_nasdaqcanada_basic_itch_v1_6.message_count.size = 2
 
+-- Parse: Message Count
+nasdaq_nasdaqcanada_basic_itch_v1_6.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 nasdaq_nasdaqcanada_basic_itch_v1_6.message_count.display = function(value)
   return "Message Count: "..value
@@ -703,7 +751,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.message_count.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_basic_itch_v1_6.message_count.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.message_count, range, value, display)
@@ -717,6 +765,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.message_length = {}
 -- Size: Message Length
 nasdaq_nasdaqcanada_basic_itch_v1_6.message_length.size = 2
 
+-- Parse: Message Length
+nasdaq_nasdaqcanada_basic_itch_v1_6.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 nasdaq_nasdaqcanada_basic_itch_v1_6.message_length.display = function(value)
   return "Message Length: "..value
@@ -726,7 +777,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.message_length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_basic_itch_v1_6.message_length.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.message_length, range, value, display)
@@ -739,6 +790,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.message_type = {}
 
 -- Size: Message Type
 nasdaq_nasdaqcanada_basic_itch_v1_6.message_type.size = 1
+
+-- Parse: Message Type
+nasdaq_nasdaqcanada_basic_itch_v1_6.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 nasdaq_nasdaqcanada_basic_itch_v1_6.message_type.labels = {
@@ -761,7 +815,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_basic_itch_v1_6.message_type.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.message_type, range, value, display)
@@ -774,6 +828,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_ask_price = {}
 
 -- Size: Nasdaq Canada Best Ask Price
 nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_ask_price.size = 8
+
+-- Parse: Nasdaq Canada Best Ask Price
+nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_ask_price.parse = TvbRange.uint64
 
 -- Display: Nasdaq Canada Best Ask Price
 nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_ask_price.display = function(value)
@@ -789,7 +846,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_ask_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_ask_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_ask_price.parse(range)
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_ask_price.translate(raw)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_ask_price.display(value, buffer, offset, packet, parent)
 
@@ -804,6 +861,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_ask_size = {}
 -- Size: Nasdaq Canada Best Ask Size
 nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_ask_size.size = 4
 
+-- Parse: Nasdaq Canada Best Ask Size
+nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_ask_size.parse = TvbRange.uint
+
 -- Display: Nasdaq Canada Best Ask Size
 nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_ask_size.display = function(value)
   return "Nasdaq Canada Best Ask Size: "..value
@@ -813,7 +873,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_ask_size.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_ask_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_ask_size.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_ask_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.nasdaq_canada_best_ask_size, range, value, display)
@@ -826,6 +886,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_bid_price = {}
 
 -- Size: Nasdaq Canada Best Bid Price
 nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_bid_price.size = 8
+
+-- Parse: Nasdaq Canada Best Bid Price
+nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_bid_price.parse = TvbRange.uint64
 
 -- Display: Nasdaq Canada Best Bid Price
 nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_bid_price.display = function(value)
@@ -841,7 +904,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_bid_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_bid_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_bid_price.parse(range)
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_bid_price.translate(raw)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_bid_price.display(value, buffer, offset, packet, parent)
 
@@ -856,6 +919,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_bid_size = {}
 -- Size: Nasdaq Canada Best Bid Size
 nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_bid_size.size = 4
 
+-- Parse: Nasdaq Canada Best Bid Size
+nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_bid_size.parse = TvbRange.uint
+
 -- Display: Nasdaq Canada Best Bid Size
 nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_bid_size.display = function(value)
   return "Nasdaq Canada Best Bid Size: "..value
@@ -865,7 +931,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_bid_size.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_bid_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_bid_size.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_canada_best_bid_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.nasdaq_canada_best_bid_size, range, value, display)
@@ -879,6 +945,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cx_2_best_ask_size = {}
 -- Size: Nasdaq Cx 2 Best Ask Size
 nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cx_2_best_ask_size.size = 4
 
+-- Parse: Nasdaq Cx 2 Best Ask Size
+nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cx_2_best_ask_size.parse = TvbRange.uint
+
 -- Display: Nasdaq Cx 2 Best Ask Size
 nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cx_2_best_ask_size.display = function(value)
   return "Nasdaq Cx 2 Best Ask Size: "..value
@@ -888,7 +957,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cx_2_best_ask_size.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cx_2_best_ask_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cx_2_best_ask_size.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cx_2_best_ask_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.nasdaq_cx_2_best_ask_size, range, value, display)
@@ -902,6 +971,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cx_2_best_bid_size = {}
 -- Size: Nasdaq Cx 2 Best Bid Size
 nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cx_2_best_bid_size.size = 4
 
+-- Parse: Nasdaq Cx 2 Best Bid Size
+nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cx_2_best_bid_size.parse = TvbRange.uint
+
 -- Display: Nasdaq Cx 2 Best Bid Size
 nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cx_2_best_bid_size.display = function(value)
   return "Nasdaq Cx 2 Best Bid Size: "..value
@@ -911,7 +983,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cx_2_best_bid_size.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cx_2_best_bid_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cx_2_best_bid_size.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cx_2_best_bid_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.nasdaq_cx_2_best_bid_size, range, value, display)
@@ -925,6 +997,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cxc_best_ask_size = {}
 -- Size: Nasdaq Cxc Best Ask Size
 nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cxc_best_ask_size.size = 4
 
+-- Parse: Nasdaq Cxc Best Ask Size
+nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cxc_best_ask_size.parse = TvbRange.uint
+
 -- Display: Nasdaq Cxc Best Ask Size
 nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cxc_best_ask_size.display = function(value)
   return "Nasdaq Cxc Best Ask Size: "..value
@@ -934,7 +1009,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cxc_best_ask_size.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cxc_best_ask_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cxc_best_ask_size.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cxc_best_ask_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.nasdaq_cxc_best_ask_size, range, value, display)
@@ -948,6 +1023,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cxc_best_bid_size = {}
 -- Size: Nasdaq Cxc Best Bid Size
 nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cxc_best_bid_size.size = 4
 
+-- Parse: Nasdaq Cxc Best Bid Size
+nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cxc_best_bid_size.parse = TvbRange.uint
+
 -- Display: Nasdaq Cxc Best Bid Size
 nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cxc_best_bid_size.display = function(value)
   return "Nasdaq Cxc Best Bid Size: "..value
@@ -957,7 +1035,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cxc_best_bid_size.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cxc_best_bid_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cxc_best_bid_size.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.nasdaq_cxc_best_bid_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.nasdaq_cxc_best_bid_size, range, value, display)
@@ -971,6 +1049,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_number = {}
 -- Size: Original Trade Number
 nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_number.size = 4
 
+-- Parse: Original Trade Number
+nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_number.parse = TvbRange.uint
+
 -- Display: Original Trade Number
 nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_number.display = function(value)
   return "Original Trade Number: "..value
@@ -980,7 +1061,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_number.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.original_trade_number, range, value, display)
@@ -993,6 +1074,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_price = {}
 
 -- Size: Original Trade Price
 nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_price.size = 8
+
+-- Parse: Original Trade Price
+nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_price.parse = TvbRange.uint64
 
 -- Display: Original Trade Price
 nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_price.display = function(value)
@@ -1008,7 +1092,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_price.parse(range)
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_price.translate(raw)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_price.display(value, buffer, offset, packet, parent)
 
@@ -1023,6 +1107,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_size = {}
 -- Size: Original Trade Size
 nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_size.size = 4
 
+-- Parse: Original Trade Size
+nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_size.parse = TvbRange.uint
+
 -- Display: Original Trade Size
 nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_size.display = function(value)
   return "Original Trade Size: "..value
@@ -1032,7 +1119,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_size.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_size.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.original_trade_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.original_trade_size, range, value, display)
@@ -1045,6 +1132,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.originating_market_center_identifier = {}
 
 -- Size: Originating Market Center Identifier
 nasdaq_nasdaqcanada_basic_itch_v1_6.originating_market_center_identifier.size = 1
+
+-- Parse: Originating Market Center Identifier
+nasdaq_nasdaqcanada_basic_itch_v1_6.originating_market_center_identifier.parse = TvbRange.string
 
 -- Display: Originating Market Center Identifier
 nasdaq_nasdaqcanada_basic_itch_v1_6.originating_market_center_identifier.labels = {
@@ -1062,7 +1152,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.originating_market_center_identifier.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.originating_market_center_identifier.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_basic_itch_v1_6.originating_market_center_identifier.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.originating_market_center_identifier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.originating_market_center_identifier, range, value, display)
@@ -1075,6 +1165,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.sale_condition_modifier_level_1 = {}
 
 -- Size: Sale Condition Modifier Level 1
 nasdaq_nasdaqcanada_basic_itch_v1_6.sale_condition_modifier_level_1.size = 1
+
+-- Parse: Sale Condition Modifier Level 1
+nasdaq_nasdaqcanada_basic_itch_v1_6.sale_condition_modifier_level_1.parse = TvbRange.string
 
 -- Display: Sale Condition Modifier Level 1
 nasdaq_nasdaqcanada_basic_itch_v1_6.sale_condition_modifier_level_1.display = function(value)
@@ -1098,7 +1191,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.sale_condition_modifier_level_1.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.sale_condition_modifier_level_1.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_basic_itch_v1_6.sale_condition_modifier_level_1.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.sale_condition_modifier_level_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.sale_condition_modifier_level_1, range, value, display)
@@ -1111,6 +1204,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_2 = {}
 
 -- Size: Sales Condition Modifier Level 2
 nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_2.size = 1
+
+-- Parse: Sales Condition Modifier Level 2
+nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_2.parse = TvbRange.string
 
 -- Display: Sales Condition Modifier Level 2
 nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_2.display = function(value)
@@ -1143,7 +1239,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_2.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_2.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_2.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.sales_condition_modifier_level_2, range, value, display)
@@ -1156,6 +1252,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_3 = {}
 
 -- Size: Sales Condition Modifier Level 3
 nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_3.size = 1
+
+-- Parse: Sales Condition Modifier Level 3
+nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_3.parse = TvbRange.string
 
 -- Display: Sales Condition Modifier Level 3
 nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_3.display = function(value)
@@ -1179,7 +1278,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_3.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_3.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_3.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.sales_condition_modifier_level_3, range, value, display)
@@ -1192,6 +1291,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_4 = {}
 
 -- Size: Sales Condition Modifier Level 4
 nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_4.size = 1
+
+-- Parse: Sales Condition Modifier Level 4
+nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_4.parse = TvbRange.string
 
 -- Display: Sales Condition Modifier Level 4
 nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_4.labels = {
@@ -1207,7 +1309,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_4.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_4.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_4.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.sales_condition_modifier_level_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.sales_condition_modifier_level_4, range, value, display)
@@ -1220,6 +1322,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.security_class = {}
 
 -- Size: Security Class
 nasdaq_nasdaqcanada_basic_itch_v1_6.security_class.size = 1
+
+-- Parse: Security Class
+nasdaq_nasdaqcanada_basic_itch_v1_6.security_class.parse = TvbRange.string
 
 -- Display: Security Class
 nasdaq_nasdaqcanada_basic_itch_v1_6.security_class.labels = {
@@ -1237,7 +1342,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.security_class.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.security_class.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_basic_itch_v1_6.security_class.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.security_class.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.security_class, range, value, display)
@@ -1251,6 +1356,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.sequence_number = {}
 -- Size: Sequence Number
 nasdaq_nasdaqcanada_basic_itch_v1_6.sequence_number.size = 8
 
+-- Parse: Sequence Number
+nasdaq_nasdaqcanada_basic_itch_v1_6.sequence_number.parse = TvbRange.uint64
+
 -- Display: Sequence Number
 nasdaq_nasdaqcanada_basic_itch_v1_6.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1260,7 +1368,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nasdaqcanada_basic_itch_v1_6.sequence_number.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.sequence_number, range, value, display)
@@ -1359,6 +1467,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.system_status = {}
 -- Size: System Status
 nasdaq_nasdaqcanada_basic_itch_v1_6.system_status.size = 1
 
+-- Parse: System Status
+nasdaq_nasdaqcanada_basic_itch_v1_6.system_status.parse = TvbRange.string
+
 -- Display: System Status
 nasdaq_nasdaqcanada_basic_itch_v1_6.system_status.labels = {
   ["H"] = "System Status: Halted (H)",
@@ -1373,7 +1484,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.system_status.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.system_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nasdaqcanada_basic_itch_v1_6.system_status.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.system_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.system_status, range, value, display)
@@ -1386,6 +1497,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.time_stamp = {}
 
 -- Size: Time Stamp
 nasdaq_nasdaqcanada_basic_itch_v1_6.time_stamp.size = 8
+
+-- Parse: Time Stamp
+nasdaq_nasdaqcanada_basic_itch_v1_6.time_stamp.parse = TvbRange.uint64
 
 -- Display: Time Stamp
 nasdaq_nasdaqcanada_basic_itch_v1_6.time_stamp.display = function(value, buffer, offset, packet, parent)
@@ -1427,7 +1541,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.time_stamp.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.time_stamp.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nasdaqcanada_basic_itch_v1_6.time_stamp.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.time_stamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.time_stamp, range, value, display)
@@ -1441,6 +1555,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.trade_control_number = {}
 -- Size: Trade Control Number
 nasdaq_nasdaqcanada_basic_itch_v1_6.trade_control_number.size = 4
 
+-- Parse: Trade Control Number
+nasdaq_nasdaqcanada_basic_itch_v1_6.trade_control_number.parse = TvbRange.uint
+
 -- Display: Trade Control Number
 nasdaq_nasdaqcanada_basic_itch_v1_6.trade_control_number.display = function(value)
   return "Trade Control Number: "..value
@@ -1450,7 +1567,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.trade_control_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.trade_control_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_basic_itch_v1_6.trade_control_number.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.trade_control_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.trade_control_number, range, value, display)
@@ -1464,6 +1581,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.trade_number = {}
 -- Size: Trade Number
 nasdaq_nasdaqcanada_basic_itch_v1_6.trade_number.size = 4
 
+-- Parse: Trade Number
+nasdaq_nasdaqcanada_basic_itch_v1_6.trade_number.parse = TvbRange.uint
+
 -- Display: Trade Number
 nasdaq_nasdaqcanada_basic_itch_v1_6.trade_number.display = function(value)
   return "Trade Number: "..value
@@ -1473,7 +1593,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.trade_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.trade_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_basic_itch_v1_6.trade_number.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.trade_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.trade_number, range, value, display)
@@ -1486,6 +1606,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.trade_price = {}
 
 -- Size: Trade Price
 nasdaq_nasdaqcanada_basic_itch_v1_6.trade_price.size = 8
+
+-- Parse: Trade Price
+nasdaq_nasdaqcanada_basic_itch_v1_6.trade_price.parse = TvbRange.uint64
 
 -- Display: Trade Price
 nasdaq_nasdaqcanada_basic_itch_v1_6.trade_price.display = function(value)
@@ -1501,7 +1624,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.trade_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.trade_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_nasdaqcanada_basic_itch_v1_6.trade_price.parse(range)
   local value = nasdaq_nasdaqcanada_basic_itch_v1_6.trade_price.translate(raw)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.trade_price.display(value, buffer, offset, packet, parent)
 
@@ -1516,6 +1639,9 @@ nasdaq_nasdaqcanada_basic_itch_v1_6.trade_size = {}
 -- Size: Trade Size
 nasdaq_nasdaqcanada_basic_itch_v1_6.trade_size.size = 4
 
+-- Parse: Trade Size
+nasdaq_nasdaqcanada_basic_itch_v1_6.trade_size.parse = TvbRange.uint
+
 -- Display: Trade Size
 nasdaq_nasdaqcanada_basic_itch_v1_6.trade_size.display = function(value)
   return "Trade Size: "..value
@@ -1525,7 +1651,7 @@ end
 nasdaq_nasdaqcanada_basic_itch_v1_6.trade_size.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nasdaqcanada_basic_itch_v1_6.trade_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nasdaqcanada_basic_itch_v1_6.trade_size.parse(range)
   local display = nasdaq_nasdaqcanada_basic_itch_v1_6.trade_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nasdaqcanada_basic_itch_v1_6.fields.trade_size, range, value, display)

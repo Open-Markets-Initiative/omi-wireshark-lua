@@ -311,10 +311,10 @@ omi_gpw_wse_marketinformation_xdp_v6_8.fields.message_index = ProtoField.new("Me
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_gpw_wse_marketinformation_xdp_v6_8.experts.undecoded = ProtoExpert.new("omi.gpw.wse.marketinformation.xdp.v6.8.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_gpw_wse_marketinformation_xdp_v6_8.experts.trailing_bytes = ProtoExpert.new("omi.gpw.wse.marketinformation.xdp.v6.8.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_gpw_wse_marketinformation_xdp_v6_8.experts.message_size_too_small = ProtoExpert.new("omi.gpw.wse.marketinformation.xdp.v6.8.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
-omi_gpw_wse_marketinformation_xdp_v6_8.experts.uncounted = ProtoExpert.new("omi.gpw.wse.marketinformation.xdp.v6.8.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
+omi_gpw_wse_marketinformation_xdp_v6_8.experts.undecoded = ProtoExpert.new("gpw.wse.marketinformation.xdp.v6.8.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_gpw_wse_marketinformation_xdp_v6_8.experts.trailing_bytes = ProtoExpert.new("gpw.wse.marketinformation.xdp.v6.8.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_gpw_wse_marketinformation_xdp_v6_8.experts.message_size_too_small = ProtoExpert.new("gpw.wse.marketinformation.xdp.v6.8.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_gpw_wse_marketinformation_xdp_v6_8.experts.uncounted = ProtoExpert.new("gpw.wse.marketinformation.xdp.v6.8.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Gpw Wse MarketInformation Xdp 6.8 Formatting
@@ -428,6 +428,9 @@ gpw_wse_marketinformation_xdp_v6_8.accumulated_interest = {}
 -- Size: Accumulated Interest
 gpw_wse_marketinformation_xdp_v6_8.accumulated_interest.size = 4
 
+-- Parse: Accumulated Interest
+gpw_wse_marketinformation_xdp_v6_8.accumulated_interest.parse = TvbRange.uint
+
 -- Display: Accumulated Interest
 gpw_wse_marketinformation_xdp_v6_8.accumulated_interest.display = function(value)
   return "Accumulated Interest: "..value
@@ -437,7 +440,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.accumulated_interest.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.accumulated_interest.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.accumulated_interest.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.accumulated_interest.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.accumulated_interest, range, value, display)
@@ -451,6 +454,9 @@ gpw_wse_marketinformation_xdp_v6_8.accumulated_interest_scale_code = {}
 -- Size: Accumulated Interest Scale Code
 gpw_wse_marketinformation_xdp_v6_8.accumulated_interest_scale_code.size = 1
 
+-- Parse: Accumulated Interest Scale Code
+gpw_wse_marketinformation_xdp_v6_8.accumulated_interest_scale_code.parse = TvbRange.uint
+
 -- Display: Accumulated Interest Scale Code
 gpw_wse_marketinformation_xdp_v6_8.accumulated_interest_scale_code.display = function(value)
   return "Accumulated Interest Scale Code: "..value
@@ -460,7 +466,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.accumulated_interest_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.accumulated_interest_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.accumulated_interest_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.accumulated_interest_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.accumulated_interest_scale_code, range, value, display)
@@ -473,6 +479,9 @@ gpw_wse_marketinformation_xdp_v6_8.action_affecting_state = {}
 
 -- Size: Action Affecting State
 gpw_wse_marketinformation_xdp_v6_8.action_affecting_state.size = 1
+
+-- Parse: Action Affecting State
+gpw_wse_marketinformation_xdp_v6_8.action_affecting_state.parse = TvbRange.string
 
 -- Display: Action Affecting State
 gpw_wse_marketinformation_xdp_v6_8.action_affecting_state.labels = {
@@ -495,7 +504,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.action_affecting_state.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.action_affecting_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.action_affecting_state.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.action_affecting_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.action_affecting_state, range, value, display)
@@ -508,6 +517,9 @@ gpw_wse_marketinformation_xdp_v6_8.algo = {}
 
 -- Size: Algo
 gpw_wse_marketinformation_xdp_v6_8.algo.size = 1
+
+-- Parse: Algo
+gpw_wse_marketinformation_xdp_v6_8.algo.parse = TvbRange.string
 
 -- Display: Algo
 gpw_wse_marketinformation_xdp_v6_8.algo.labels = {
@@ -523,7 +535,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.algo.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.algo.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.algo.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.algo.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.algo, range, value, display)
@@ -537,6 +549,9 @@ gpw_wse_marketinformation_xdp_v6_8.auth_shares = {}
 -- Size: Auth Shares
 gpw_wse_marketinformation_xdp_v6_8.auth_shares.size = 8
 
+-- Parse: Auth Shares
+gpw_wse_marketinformation_xdp_v6_8.auth_shares.parse = TvbRange.uint64
+
 -- Display: Auth Shares
 gpw_wse_marketinformation_xdp_v6_8.auth_shares.display = function(value)
   return "Auth Shares: "..value
@@ -546,7 +561,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.auth_shares.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.auth_shares.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = gpw_wse_marketinformation_xdp_v6_8.auth_shares.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.auth_shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.auth_shares, range, value, display)
@@ -559,6 +574,9 @@ gpw_wse_marketinformation_xdp_v6_8.authority = {}
 
 -- Size: Authority
 gpw_wse_marketinformation_xdp_v6_8.authority.size = 1
+
+-- Parse: Authority
+gpw_wse_marketinformation_xdp_v6_8.authority.parse = TvbRange.string
 
 -- Display: Authority
 gpw_wse_marketinformation_xdp_v6_8.authority.labels = {
@@ -575,7 +593,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.authority.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.authority.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.authority.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.authority.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.authority, range, value, display)
@@ -589,6 +607,9 @@ gpw_wse_marketinformation_xdp_v6_8.average_weighted_price = {}
 -- Size: Average Weighted Price
 gpw_wse_marketinformation_xdp_v6_8.average_weighted_price.size = 4
 
+-- Parse: Average Weighted Price
+gpw_wse_marketinformation_xdp_v6_8.average_weighted_price.parse = TvbRange.uint
+
 -- Display: Average Weighted Price
 gpw_wse_marketinformation_xdp_v6_8.average_weighted_price.display = function(value)
   return "Average Weighted Price: "..value
@@ -598,7 +619,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.average_weighted_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.average_weighted_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.average_weighted_price.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.average_weighted_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.average_weighted_price, range, value, display)
@@ -612,6 +633,9 @@ gpw_wse_marketinformation_xdp_v6_8.average_weighted_price_scale_code = {}
 -- Size: Average Weighted Price Scale Code
 gpw_wse_marketinformation_xdp_v6_8.average_weighted_price_scale_code.size = 1
 
+-- Parse: Average Weighted Price Scale Code
+gpw_wse_marketinformation_xdp_v6_8.average_weighted_price_scale_code.parse = TvbRange.uint
+
 -- Display: Average Weighted Price Scale Code
 gpw_wse_marketinformation_xdp_v6_8.average_weighted_price_scale_code.display = function(value)
   return "Average Weighted Price Scale Code: "..value
@@ -621,7 +645,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.average_weighted_price_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.average_weighted_price_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.average_weighted_price_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.average_weighted_price_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.average_weighted_price_scale_code, range, value, display)
@@ -658,6 +682,9 @@ gpw_wse_marketinformation_xdp_v6_8.block_size = {}
 -- Size: Block Size
 gpw_wse_marketinformation_xdp_v6_8.block_size.size = 4
 
+-- Parse: Block Size
+gpw_wse_marketinformation_xdp_v6_8.block_size.parse = TvbRange.uint
+
 -- Display: Block Size
 gpw_wse_marketinformation_xdp_v6_8.block_size.display = function(value)
   return "Block Size: "..value
@@ -667,7 +694,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.block_size.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.block_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.block_size.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.block_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.block_size, range, value, display)
@@ -681,6 +708,9 @@ gpw_wse_marketinformation_xdp_v6_8.block_trades_number = {}
 -- Size: Block Trades Number
 gpw_wse_marketinformation_xdp_v6_8.block_trades_number.size = 4
 
+-- Parse: Block Trades Number
+gpw_wse_marketinformation_xdp_v6_8.block_trades_number.parse = TvbRange.uint
+
 -- Display: Block Trades Number
 gpw_wse_marketinformation_xdp_v6_8.block_trades_number.display = function(value)
   return "Block Trades Number: "..value
@@ -690,7 +720,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.block_trades_number.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.block_trades_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.block_trades_number.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.block_trades_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.block_trades_number, range, value, display)
@@ -727,6 +757,9 @@ gpw_wse_marketinformation_xdp_v6_8.class_phase_number = {}
 -- Size: Class Phase Number
 gpw_wse_marketinformation_xdp_v6_8.class_phase_number.size = 2
 
+-- Parse: Class Phase Number
+gpw_wse_marketinformation_xdp_v6_8.class_phase_number.parse = TvbRange.uint
+
 -- Display: Class Phase Number
 gpw_wse_marketinformation_xdp_v6_8.class_phase_number.display = function(value)
   return "Class Phase Number: "..value
@@ -736,7 +769,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.class_phase_number.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.class_phase_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.class_phase_number.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.class_phase_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.class_phase_number, range, value, display)
@@ -847,6 +880,9 @@ gpw_wse_marketinformation_xdp_v6_8.closing_price = {}
 -- Size: Closing Price
 gpw_wse_marketinformation_xdp_v6_8.closing_price.size = 4
 
+-- Parse: Closing Price
+gpw_wse_marketinformation_xdp_v6_8.closing_price.parse = TvbRange.uint
+
 -- Display: Closing Price
 gpw_wse_marketinformation_xdp_v6_8.closing_price.display = function(value)
   return "Closing Price: "..value
@@ -856,7 +892,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.closing_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.closing_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.closing_price.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.closing_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.closing_price, range, value, display)
@@ -870,6 +906,9 @@ gpw_wse_marketinformation_xdp_v6_8.closing_price_scale_code = {}
 -- Size: Closing Price Scale Code
 gpw_wse_marketinformation_xdp_v6_8.closing_price_scale_code.size = 1
 
+-- Parse: Closing Price Scale Code
+gpw_wse_marketinformation_xdp_v6_8.closing_price_scale_code.parse = TvbRange.uint
+
 -- Display: Closing Price Scale Code
 gpw_wse_marketinformation_xdp_v6_8.closing_price_scale_code.display = function(value)
   return "Closing Price Scale Code: "..value
@@ -879,7 +918,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.closing_price_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.closing_price_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.closing_price_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.closing_price_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.closing_price_scale_code, range, value, display)
@@ -892,6 +931,9 @@ gpw_wse_marketinformation_xdp_v6_8.collar_type = {}
 
 -- Size: Collar Type
 gpw_wse_marketinformation_xdp_v6_8.collar_type.size = 1
+
+-- Parse: Collar Type
+gpw_wse_marketinformation_xdp_v6_8.collar_type.parse = TvbRange.string
 
 -- Display: Collar Type
 gpw_wse_marketinformation_xdp_v6_8.collar_type.labels = {
@@ -907,7 +949,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.collar_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.collar_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.collar_type.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.collar_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.collar_type, range, value, display)
@@ -1036,6 +1078,9 @@ gpw_wse_marketinformation_xdp_v6_8.currency_coef = {}
 -- Size: Currency Coef
 gpw_wse_marketinformation_xdp_v6_8.currency_coef.size = 4
 
+-- Parse: Currency Coef
+gpw_wse_marketinformation_xdp_v6_8.currency_coef.parse = TvbRange.uint
+
 -- Display: Currency Coef
 gpw_wse_marketinformation_xdp_v6_8.currency_coef.display = function(value)
   return "Currency Coef: "..value
@@ -1045,7 +1090,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.currency_coef.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.currency_coef.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.currency_coef.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.currency_coef.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.currency_coef, range, value, display)
@@ -1059,6 +1104,9 @@ gpw_wse_marketinformation_xdp_v6_8.currency_coef_scale_code = {}
 -- Size: Currency Coef Scale Code
 gpw_wse_marketinformation_xdp_v6_8.currency_coef_scale_code.size = 1
 
+-- Parse: Currency Coef Scale Code
+gpw_wse_marketinformation_xdp_v6_8.currency_coef_scale_code.parse = TvbRange.uint
+
 -- Display: Currency Coef Scale Code
 gpw_wse_marketinformation_xdp_v6_8.currency_coef_scale_code.display = function(value)
   return "Currency Coef Scale Code: "..value
@@ -1068,7 +1116,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.currency_coef_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.currency_coef_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.currency_coef_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.currency_coef_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.currency_coef_scale_code, range, value, display)
@@ -1082,6 +1130,9 @@ gpw_wse_marketinformation_xdp_v6_8.currency_price = {}
 -- Size: Currency Price
 gpw_wse_marketinformation_xdp_v6_8.currency_price.size = 4
 
+-- Parse: Currency Price
+gpw_wse_marketinformation_xdp_v6_8.currency_price.parse = TvbRange.uint
+
 -- Display: Currency Price
 gpw_wse_marketinformation_xdp_v6_8.currency_price.display = function(value)
   return "Currency Price: "..value
@@ -1091,7 +1142,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.currency_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.currency_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.currency_price.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.currency_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.currency_price, range, value, display)
@@ -1105,6 +1156,9 @@ gpw_wse_marketinformation_xdp_v6_8.currency_price_scale_code = {}
 -- Size: Currency Price Scale Code
 gpw_wse_marketinformation_xdp_v6_8.currency_price_scale_code.size = 1
 
+-- Parse: Currency Price Scale Code
+gpw_wse_marketinformation_xdp_v6_8.currency_price_scale_code.parse = TvbRange.uint
+
 -- Display: Currency Price Scale Code
 gpw_wse_marketinformation_xdp_v6_8.currency_price_scale_code.display = function(value)
   return "Currency Price Scale Code: "..value
@@ -1114,7 +1168,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.currency_price_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.currency_price_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.currency_price_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.currency_price_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.currency_price_scale_code, range, value, display)
@@ -1128,6 +1182,9 @@ gpw_wse_marketinformation_xdp_v6_8.date = {}
 -- Size: Date
 gpw_wse_marketinformation_xdp_v6_8.date.size = 4
 
+-- Parse: Date
+gpw_wse_marketinformation_xdp_v6_8.date.parse = TvbRange.uint
+
 -- Display: Date
 gpw_wse_marketinformation_xdp_v6_8.date.display = function(value)
   local year = math.floor(value / 10000)
@@ -1140,7 +1197,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.date.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.date.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.date, range, value, display)
@@ -1200,6 +1257,9 @@ gpw_wse_marketinformation_xdp_v6_8.delivery_flag = {}
 -- Size: Delivery Flag
 gpw_wse_marketinformation_xdp_v6_8.delivery_flag.size = 1
 
+-- Parse: Delivery Flag
+gpw_wse_marketinformation_xdp_v6_8.delivery_flag.parse = TvbRange.uint
+
 -- Display: Delivery Flag
 gpw_wse_marketinformation_xdp_v6_8.delivery_flag.labels = {
   [0] = "Delivery Flag: Real Time Message Uncompressed (0)",
@@ -1217,7 +1277,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.delivery_flag.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.delivery_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.delivery_flag.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.delivery_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.delivery_flag, range, value, display)
@@ -1272,6 +1332,9 @@ gpw_wse_marketinformation_xdp_v6_8.delta = {}
 -- Size: Delta
 gpw_wse_marketinformation_xdp_v6_8.delta.size = 4
 
+-- Parse: Delta
+gpw_wse_marketinformation_xdp_v6_8.delta.parse = TvbRange.uint
+
 -- Display: Delta
 gpw_wse_marketinformation_xdp_v6_8.delta.display = function(value)
   return "Delta: "..value
@@ -1281,7 +1344,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.delta.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.delta.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.delta.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.delta.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.delta, range, value, display)
@@ -1295,6 +1358,9 @@ gpw_wse_marketinformation_xdp_v6_8.delta_scale_code = {}
 -- Size: Delta Scale Code
 gpw_wse_marketinformation_xdp_v6_8.delta_scale_code.size = 1
 
+-- Parse: Delta Scale Code
+gpw_wse_marketinformation_xdp_v6_8.delta_scale_code.parse = TvbRange.uint
+
 -- Display: Delta Scale Code
 gpw_wse_marketinformation_xdp_v6_8.delta_scale_code.display = function(value)
   return "Delta Scale Code: "..value
@@ -1304,7 +1370,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.delta_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.delta_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.delta_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.delta_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.delta_scale_code, range, value, display)
@@ -1384,6 +1450,9 @@ gpw_wse_marketinformation_xdp_v6_8.dividend_rate = {}
 -- Size: Dividend Rate
 gpw_wse_marketinformation_xdp_v6_8.dividend_rate.size = 4
 
+-- Parse: Dividend Rate
+gpw_wse_marketinformation_xdp_v6_8.dividend_rate.parse = TvbRange.uint
+
 -- Display: Dividend Rate
 gpw_wse_marketinformation_xdp_v6_8.dividend_rate.display = function(value)
   return "Dividend Rate: "..value
@@ -1393,7 +1462,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.dividend_rate.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.dividend_rate.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.dividend_rate.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.dividend_rate.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.dividend_rate, range, value, display)
@@ -1407,6 +1476,9 @@ gpw_wse_marketinformation_xdp_v6_8.dividend_rate_scale_code = {}
 -- Size: Dividend Rate Scale Code
 gpw_wse_marketinformation_xdp_v6_8.dividend_rate_scale_code.size = 1
 
+-- Parse: Dividend Rate Scale Code
+gpw_wse_marketinformation_xdp_v6_8.dividend_rate_scale_code.parse = TvbRange.uint
+
 -- Display: Dividend Rate Scale Code
 gpw_wse_marketinformation_xdp_v6_8.dividend_rate_scale_code.display = function(value)
   return "Dividend Rate Scale Code: "..value
@@ -1416,7 +1488,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.dividend_rate_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.dividend_rate_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.dividend_rate_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.dividend_rate_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.dividend_rate_scale_code, range, value, display)
@@ -1430,6 +1502,9 @@ gpw_wse_marketinformation_xdp_v6_8.eighth_reserved_1 = {}
 -- Size: Eighth Reserved 1
 gpw_wse_marketinformation_xdp_v6_8.eighth_reserved_1.size = 1
 
+-- Parse: Eighth Reserved 1
+gpw_wse_marketinformation_xdp_v6_8.eighth_reserved_1.parse = TvbRange.bytes
+
 -- Display: Eighth Reserved 1
 gpw_wse_marketinformation_xdp_v6_8.eighth_reserved_1.display = function(value)
   return "Eighth Reserved 1: "..value
@@ -1439,7 +1514,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.eighth_reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.eighth_reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = gpw_wse_marketinformation_xdp_v6_8.eighth_reserved_1.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.eighth_reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.eighth_reserved_1, range, range:raw(), display)
@@ -1453,6 +1528,9 @@ gpw_wse_marketinformation_xdp_v6_8.end_trading = {}
 -- Size: End Trading
 gpw_wse_marketinformation_xdp_v6_8.end_trading.size = 4
 
+-- Parse: End Trading
+gpw_wse_marketinformation_xdp_v6_8.end_trading.parse = TvbRange.uint
+
 -- Display: End Trading
 gpw_wse_marketinformation_xdp_v6_8.end_trading.display = function(value)
   local year = math.floor(value / 10000)
@@ -1465,7 +1543,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.end_trading.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.end_trading.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.end_trading.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.end_trading.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.end_trading, range, value, display)
@@ -1574,6 +1652,9 @@ gpw_wse_marketinformation_xdp_v6_8.fifth_reserved_1 = {}
 -- Size: Fifth Reserved 1
 gpw_wse_marketinformation_xdp_v6_8.fifth_reserved_1.size = 1
 
+-- Parse: Fifth Reserved 1
+gpw_wse_marketinformation_xdp_v6_8.fifth_reserved_1.parse = TvbRange.bytes
+
 -- Display: Fifth Reserved 1
 gpw_wse_marketinformation_xdp_v6_8.fifth_reserved_1.display = function(value)
   return "Fifth Reserved 1: "..value
@@ -1583,7 +1664,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.fifth_reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.fifth_reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = gpw_wse_marketinformation_xdp_v6_8.fifth_reserved_1.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.fifth_reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.fifth_reserved_1, range, range:raw(), display)
@@ -1643,6 +1724,9 @@ gpw_wse_marketinformation_xdp_v6_8.fourth_reserved_1 = {}
 -- Size: Fourth Reserved 1
 gpw_wse_marketinformation_xdp_v6_8.fourth_reserved_1.size = 1
 
+-- Parse: Fourth Reserved 1
+gpw_wse_marketinformation_xdp_v6_8.fourth_reserved_1.parse = TvbRange.bytes
+
 -- Display: Fourth Reserved 1
 gpw_wse_marketinformation_xdp_v6_8.fourth_reserved_1.display = function(value)
   return "Fourth Reserved 1: "..value
@@ -1652,7 +1736,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.fourth_reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.fourth_reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = gpw_wse_marketinformation_xdp_v6_8.fourth_reserved_1.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.fourth_reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.fourth_reserved_1, range, range:raw(), display)
@@ -1666,6 +1750,9 @@ gpw_wse_marketinformation_xdp_v6_8.fourth_reserved_4 = {}
 -- Size: Fourth Reserved 4
 gpw_wse_marketinformation_xdp_v6_8.fourth_reserved_4.size = 4
 
+-- Parse: Fourth Reserved 4
+gpw_wse_marketinformation_xdp_v6_8.fourth_reserved_4.parse = TvbRange.bytes
+
 -- Display: Fourth Reserved 4
 gpw_wse_marketinformation_xdp_v6_8.fourth_reserved_4.display = function(value)
   return "Fourth Reserved 4: "..value
@@ -1675,7 +1762,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.fourth_reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.fourth_reserved_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = gpw_wse_marketinformation_xdp_v6_8.fourth_reserved_4.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.fourth_reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.fourth_reserved_4, range, range:raw(), display)
@@ -1689,6 +1776,9 @@ gpw_wse_marketinformation_xdp_v6_8.gamma = {}
 -- Size: Gamma
 gpw_wse_marketinformation_xdp_v6_8.gamma.size = 4
 
+-- Parse: Gamma
+gpw_wse_marketinformation_xdp_v6_8.gamma.parse = TvbRange.uint
+
 -- Display: Gamma
 gpw_wse_marketinformation_xdp_v6_8.gamma.display = function(value)
   return "Gamma: "..value
@@ -1698,7 +1788,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.gamma.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.gamma.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.gamma.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.gamma.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.gamma, range, value, display)
@@ -1712,6 +1802,9 @@ gpw_wse_marketinformation_xdp_v6_8.gamma_scale_code = {}
 -- Size: Gamma Scale Code
 gpw_wse_marketinformation_xdp_v6_8.gamma_scale_code.size = 1
 
+-- Parse: Gamma Scale Code
+gpw_wse_marketinformation_xdp_v6_8.gamma_scale_code.parse = TvbRange.uint
+
 -- Display: Gamma Scale Code
 gpw_wse_marketinformation_xdp_v6_8.gamma_scale_code.display = function(value)
   return "Gamma Scale Code: "..value
@@ -1721,7 +1814,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.gamma_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.gamma_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.gamma_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.gamma_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.gamma_scale_code, range, value, display)
@@ -1734,6 +1827,9 @@ gpw_wse_marketinformation_xdp_v6_8.halt_reason = {}
 
 -- Size: Halt Reason
 gpw_wse_marketinformation_xdp_v6_8.halt_reason.size = 1
+
+-- Parse: Halt Reason
+gpw_wse_marketinformation_xdp_v6_8.halt_reason.parse = TvbRange.string
 
 -- Display: Halt Reason
 gpw_wse_marketinformation_xdp_v6_8.halt_reason.display = function(value)
@@ -1772,7 +1868,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.halt_reason.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.halt_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.halt_reason.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.halt_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.halt_reason, range, value, display)
@@ -1786,6 +1882,9 @@ gpw_wse_marketinformation_xdp_v6_8.high_collar = {}
 -- Size: High Collar
 gpw_wse_marketinformation_xdp_v6_8.high_collar.size = 4
 
+-- Parse: High Collar
+gpw_wse_marketinformation_xdp_v6_8.high_collar.parse = TvbRange.uint
+
 -- Display: High Collar
 gpw_wse_marketinformation_xdp_v6_8.high_collar.display = function(value)
   return "High Collar: "..value
@@ -1795,7 +1894,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.high_collar.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.high_collar.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.high_collar.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.high_collar.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.high_collar, range, value, display)
@@ -1809,6 +1908,9 @@ gpw_wse_marketinformation_xdp_v6_8.high_scale_code = {}
 -- Size: High Scale Code
 gpw_wse_marketinformation_xdp_v6_8.high_scale_code.size = 1
 
+-- Parse: High Scale Code
+gpw_wse_marketinformation_xdp_v6_8.high_scale_code.parse = TvbRange.uint
+
 -- Display: High Scale Code
 gpw_wse_marketinformation_xdp_v6_8.high_scale_code.display = function(value)
   return "High Scale Code: "..value
@@ -1818,7 +1920,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.high_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.high_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.high_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.high_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.high_scale_code, range, value, display)
@@ -1878,6 +1980,9 @@ gpw_wse_marketinformation_xdp_v6_8.im_price = {}
 -- Size: Im Price
 gpw_wse_marketinformation_xdp_v6_8.im_price.size = 4
 
+-- Parse: Im Price
+gpw_wse_marketinformation_xdp_v6_8.im_price.parse = TvbRange.uint
+
 -- Display: Im Price
 gpw_wse_marketinformation_xdp_v6_8.im_price.display = function(value)
   return "Im Price: "..value
@@ -1887,7 +1992,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.im_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.im_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.im_price.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.im_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.im_price, range, value, display)
@@ -1901,6 +2006,9 @@ gpw_wse_marketinformation_xdp_v6_8.im_volume = {}
 -- Size: Im Volume
 gpw_wse_marketinformation_xdp_v6_8.im_volume.size = 4
 
+-- Parse: Im Volume
+gpw_wse_marketinformation_xdp_v6_8.im_volume.parse = TvbRange.uint
+
 -- Display: Im Volume
 gpw_wse_marketinformation_xdp_v6_8.im_volume.display = function(value)
   return "Im Volume: "..value
@@ -1910,7 +2018,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.im_volume.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.im_volume.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.im_volume.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.im_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.im_volume, range, value, display)
@@ -1924,6 +2032,9 @@ gpw_wse_marketinformation_xdp_v6_8.implied_volatility = {}
 -- Size: Implied Volatility
 gpw_wse_marketinformation_xdp_v6_8.implied_volatility.size = 4
 
+-- Parse: Implied Volatility
+gpw_wse_marketinformation_xdp_v6_8.implied_volatility.parse = TvbRange.uint
+
 -- Display: Implied Volatility
 gpw_wse_marketinformation_xdp_v6_8.implied_volatility.display = function(value)
   return "Implied Volatility: "..value
@@ -1933,7 +2044,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.implied_volatility.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.implied_volatility.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.implied_volatility.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.implied_volatility.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.implied_volatility, range, value, display)
@@ -1947,6 +2058,9 @@ gpw_wse_marketinformation_xdp_v6_8.implied_volatility_scale_code = {}
 -- Size: Implied Volatility Scale Code
 gpw_wse_marketinformation_xdp_v6_8.implied_volatility_scale_code.size = 1
 
+-- Parse: Implied Volatility Scale Code
+gpw_wse_marketinformation_xdp_v6_8.implied_volatility_scale_code.parse = TvbRange.uint
+
 -- Display: Implied Volatility Scale Code
 gpw_wse_marketinformation_xdp_v6_8.implied_volatility_scale_code.display = function(value)
   return "Implied Volatility Scale Code: "..value
@@ -1956,7 +2070,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.implied_volatility_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.implied_volatility_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.implied_volatility_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.implied_volatility_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.implied_volatility_scale_code, range, value, display)
@@ -1993,6 +2107,9 @@ gpw_wse_marketinformation_xdp_v6_8.indicator = {}
 -- Size: Indicator
 gpw_wse_marketinformation_xdp_v6_8.indicator.size = 1
 
+-- Parse: Indicator
+gpw_wse_marketinformation_xdp_v6_8.indicator.parse = TvbRange.string
+
 -- Display: Indicator
 gpw_wse_marketinformation_xdp_v6_8.indicator.display = function(value)
   return "Indicator: "..value
@@ -2002,7 +2119,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.indicator.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.indicator.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.indicator, range, value, display)
@@ -2062,6 +2179,9 @@ gpw_wse_marketinformation_xdp_v6_8.instrument_category = {}
 -- Size: Instrument Category
 gpw_wse_marketinformation_xdp_v6_8.instrument_category.size = 1
 
+-- Parse: Instrument Category
+gpw_wse_marketinformation_xdp_v6_8.instrument_category.parse = TvbRange.string
+
 -- Display: Instrument Category
 gpw_wse_marketinformation_xdp_v6_8.instrument_category.labels = {
   ["A"] = "Instrument Category: Stock (A)",
@@ -2081,7 +2201,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.instrument_category.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.instrument_category.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.instrument_category.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.instrument_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.instrument_category, range, value, display)
@@ -2141,6 +2261,9 @@ gpw_wse_marketinformation_xdp_v6_8.instrument_group_state = {}
 -- Size: Instrument Group State
 gpw_wse_marketinformation_xdp_v6_8.instrument_group_state.size = 1
 
+-- Parse: Instrument Group State
+gpw_wse_marketinformation_xdp_v6_8.instrument_group_state.parse = TvbRange.string
+
 -- Display: Instrument Group State
 gpw_wse_marketinformation_xdp_v6_8.instrument_group_state.display = function(value)
   return "Instrument Group State: "..value
@@ -2150,7 +2273,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.instrument_group_state.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.instrument_group_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.instrument_group_state.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.instrument_group_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.instrument_group_state, range, value, display)
@@ -2210,6 +2333,9 @@ gpw_wse_marketinformation_xdp_v6_8.instrument_state = {}
 -- Size: Instrument State
 gpw_wse_marketinformation_xdp_v6_8.instrument_state.size = 1
 
+-- Parse: Instrument State
+gpw_wse_marketinformation_xdp_v6_8.instrument_state.parse = TvbRange.string
+
 -- Display: Instrument State
 gpw_wse_marketinformation_xdp_v6_8.instrument_state.display = function(value)
   if value == "H" then
@@ -2229,7 +2355,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.instrument_state.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.instrument_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.instrument_state.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.instrument_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.instrument_state, range, value, display)
@@ -2243,6 +2369,9 @@ gpw_wse_marketinformation_xdp_v6_8.instrument_state_tcs = {}
 -- Size: Instrument State Tcs
 gpw_wse_marketinformation_xdp_v6_8.instrument_state_tcs.size = 1
 
+-- Parse: Instrument State Tcs
+gpw_wse_marketinformation_xdp_v6_8.instrument_state_tcs.parse = TvbRange.string
+
 -- Display: Instrument State Tcs
 gpw_wse_marketinformation_xdp_v6_8.instrument_state_tcs.display = function(value)
   return "Instrument State Tcs: "..value
@@ -2252,7 +2381,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.instrument_state_tcs.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.instrument_state_tcs.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.instrument_state_tcs.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.instrument_state_tcs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.instrument_state_tcs, range, value, display)
@@ -2266,6 +2395,9 @@ gpw_wse_marketinformation_xdp_v6_8.instrument_trading_status = {}
 -- Size: Instrument Trading Status
 gpw_wse_marketinformation_xdp_v6_8.instrument_trading_status.size = 1
 
+-- Parse: Instrument Trading Status
+gpw_wse_marketinformation_xdp_v6_8.instrument_trading_status.parse = TvbRange.string
+
 -- Display: Instrument Trading Status
 gpw_wse_marketinformation_xdp_v6_8.instrument_trading_status.display = function(value)
   return "Instrument Trading Status: "..value
@@ -2275,7 +2407,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.instrument_trading_status.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.instrument_trading_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.instrument_trading_status.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.instrument_trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.instrument_trading_status, range, value, display)
@@ -2289,6 +2421,9 @@ gpw_wse_marketinformation_xdp_v6_8.interest_rate = {}
 -- Size: Interest Rate
 gpw_wse_marketinformation_xdp_v6_8.interest_rate.size = 4
 
+-- Parse: Interest Rate
+gpw_wse_marketinformation_xdp_v6_8.interest_rate.parse = TvbRange.uint
+
 -- Display: Interest Rate
 gpw_wse_marketinformation_xdp_v6_8.interest_rate.display = function(value)
   return "Interest Rate: "..value
@@ -2298,7 +2433,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.interest_rate.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.interest_rate.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.interest_rate.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.interest_rate.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.interest_rate, range, value, display)
@@ -2312,6 +2447,9 @@ gpw_wse_marketinformation_xdp_v6_8.interest_rate_scale_code = {}
 -- Size: Interest Rate Scale Code
 gpw_wse_marketinformation_xdp_v6_8.interest_rate_scale_code.size = 1
 
+-- Parse: Interest Rate Scale Code
+gpw_wse_marketinformation_xdp_v6_8.interest_rate_scale_code.parse = TvbRange.uint
+
 -- Display: Interest Rate Scale Code
 gpw_wse_marketinformation_xdp_v6_8.interest_rate_scale_code.display = function(value)
   return "Interest Rate Scale Code: "..value
@@ -2321,7 +2459,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.interest_rate_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.interest_rate_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.interest_rate_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.interest_rate_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.interest_rate_scale_code, range, value, display)
@@ -2504,6 +2642,9 @@ gpw_wse_marketinformation_xdp_v6_8.language_version = {}
 -- Size: Language Version
 gpw_wse_marketinformation_xdp_v6_8.language_version.size = 1
 
+-- Parse: Language Version
+gpw_wse_marketinformation_xdp_v6_8.language_version.parse = TvbRange.string
+
 -- Display: Language Version
 gpw_wse_marketinformation_xdp_v6_8.language_version.display = function(value)
   if value == "P" then
@@ -2523,7 +2664,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.language_version.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.language_version.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.language_version.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.language_version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.language_version, range, value, display)
@@ -2537,6 +2678,9 @@ gpw_wse_marketinformation_xdp_v6_8.last_adj_price = {}
 -- Size: Last Adj Price
 gpw_wse_marketinformation_xdp_v6_8.last_adj_price.size = 4
 
+-- Parse: Last Adj Price
+gpw_wse_marketinformation_xdp_v6_8.last_adj_price.parse = TvbRange.uint
+
 -- Display: Last Adj Price
 gpw_wse_marketinformation_xdp_v6_8.last_adj_price.display = function(value)
   return "Last Adj Price: "..value
@@ -2546,7 +2690,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.last_adj_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.last_adj_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.last_adj_price.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.last_adj_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.last_adj_price, range, value, display)
@@ -2560,6 +2704,9 @@ gpw_wse_marketinformation_xdp_v6_8.last_adj_price_scale_code = {}
 -- Size: Last Adj Price Scale Code
 gpw_wse_marketinformation_xdp_v6_8.last_adj_price_scale_code.size = 1
 
+-- Parse: Last Adj Price Scale Code
+gpw_wse_marketinformation_xdp_v6_8.last_adj_price_scale_code.parse = TvbRange.uint
+
 -- Display: Last Adj Price Scale Code
 gpw_wse_marketinformation_xdp_v6_8.last_adj_price_scale_code.display = function(value)
   return "Last Adj Price Scale Code: "..value
@@ -2569,7 +2716,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.last_adj_price_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.last_adj_price_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.last_adj_price_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.last_adj_price_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.last_adj_price_scale_code, range, value, display)
@@ -2583,6 +2730,9 @@ gpw_wse_marketinformation_xdp_v6_8.last_trade_date = {}
 -- Size: Last Trade Date
 gpw_wse_marketinformation_xdp_v6_8.last_trade_date.size = 4
 
+-- Parse: Last Trade Date
+gpw_wse_marketinformation_xdp_v6_8.last_trade_date.parse = TvbRange.uint
+
 -- Display: Last Trade Date
 gpw_wse_marketinformation_xdp_v6_8.last_trade_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -2595,7 +2745,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.last_trade_date.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.last_trade_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.last_trade_date.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.last_trade_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.last_trade_date, range, value, display)
@@ -2609,6 +2759,9 @@ gpw_wse_marketinformation_xdp_v6_8.last_trade_price = {}
 -- Size: Last Trade Price
 gpw_wse_marketinformation_xdp_v6_8.last_trade_price.size = 4
 
+-- Parse: Last Trade Price
+gpw_wse_marketinformation_xdp_v6_8.last_trade_price.parse = TvbRange.uint
+
 -- Display: Last Trade Price
 gpw_wse_marketinformation_xdp_v6_8.last_trade_price.display = function(value)
   return "Last Trade Price: "..value
@@ -2618,7 +2771,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.last_trade_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.last_trade_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.last_trade_price.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.last_trade_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.last_trade_price, range, value, display)
@@ -2632,6 +2785,9 @@ gpw_wse_marketinformation_xdp_v6_8.last_trade_price_scale_code = {}
 -- Size: Last Trade Price Scale Code
 gpw_wse_marketinformation_xdp_v6_8.last_trade_price_scale_code.size = 1
 
+-- Parse: Last Trade Price Scale Code
+gpw_wse_marketinformation_xdp_v6_8.last_trade_price_scale_code.parse = TvbRange.uint
+
 -- Display: Last Trade Price Scale Code
 gpw_wse_marketinformation_xdp_v6_8.last_trade_price_scale_code.display = function(value)
   return "Last Trade Price Scale Code: "..value
@@ -2641,7 +2797,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.last_trade_price_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.last_trade_price_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.last_trade_price_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.last_trade_price_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.last_trade_price_scale_code, range, value, display)
@@ -2701,6 +2857,9 @@ gpw_wse_marketinformation_xdp_v6_8.lot_size = {}
 -- Size: Lot Size
 gpw_wse_marketinformation_xdp_v6_8.lot_size.size = 8
 
+-- Parse: Lot Size
+gpw_wse_marketinformation_xdp_v6_8.lot_size.parse = TvbRange.uint64
+
 -- Display: Lot Size
 gpw_wse_marketinformation_xdp_v6_8.lot_size.display = function(value)
   return "Lot Size: "..value
@@ -2710,7 +2869,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.lot_size.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.lot_size.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = gpw_wse_marketinformation_xdp_v6_8.lot_size.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.lot_size, range, value, display)
@@ -2724,6 +2883,9 @@ gpw_wse_marketinformation_xdp_v6_8.lot_size_scale_code = {}
 -- Size: Lot Size Scale Code
 gpw_wse_marketinformation_xdp_v6_8.lot_size_scale_code.size = 1
 
+-- Parse: Lot Size Scale Code
+gpw_wse_marketinformation_xdp_v6_8.lot_size_scale_code.parse = TvbRange.uint
+
 -- Display: Lot Size Scale Code
 gpw_wse_marketinformation_xdp_v6_8.lot_size_scale_code.display = function(value)
   return "Lot Size Scale Code: "..value
@@ -2733,7 +2895,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.lot_size_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.lot_size_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.lot_size_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.lot_size_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.lot_size_scale_code, range, value, display)
@@ -2747,6 +2909,9 @@ gpw_wse_marketinformation_xdp_v6_8.low_collar = {}
 -- Size: Low Collar
 gpw_wse_marketinformation_xdp_v6_8.low_collar.size = 4
 
+-- Parse: Low Collar
+gpw_wse_marketinformation_xdp_v6_8.low_collar.parse = TvbRange.uint
+
 -- Display: Low Collar
 gpw_wse_marketinformation_xdp_v6_8.low_collar.display = function(value)
   return "Low Collar: "..value
@@ -2756,7 +2921,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.low_collar.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.low_collar.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.low_collar.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.low_collar.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.low_collar, range, value, display)
@@ -2770,6 +2935,9 @@ gpw_wse_marketinformation_xdp_v6_8.low_scale_code = {}
 -- Size: Low Scale Code
 gpw_wse_marketinformation_xdp_v6_8.low_scale_code.size = 1
 
+-- Parse: Low Scale Code
+gpw_wse_marketinformation_xdp_v6_8.low_scale_code.parse = TvbRange.uint
+
 -- Display: Low Scale Code
 gpw_wse_marketinformation_xdp_v6_8.low_scale_code.display = function(value)
   return "Low Scale Code: "..value
@@ -2779,7 +2947,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.low_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.low_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.low_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.low_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.low_scale_code, range, value, display)
@@ -2793,6 +2961,9 @@ gpw_wse_marketinformation_xdp_v6_8.lower_liquidity = {}
 -- Size: Lower Liquidity
 gpw_wse_marketinformation_xdp_v6_8.lower_liquidity.size = 1
 
+-- Parse: Lower Liquidity
+gpw_wse_marketinformation_xdp_v6_8.lower_liquidity.parse = TvbRange.string
+
 -- Display: Lower Liquidity
 gpw_wse_marketinformation_xdp_v6_8.lower_liquidity.display = function(value)
   return "Lower Liquidity: "..value
@@ -2802,7 +2973,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.lower_liquidity.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.lower_liquidity.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.lower_liquidity.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.lower_liquidity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.lower_liquidity, range, value, display)
@@ -2867,6 +3038,9 @@ gpw_wse_marketinformation_xdp_v6_8.marker_pct_change_price = {}
 -- Size: Marker Pct Change Price
 gpw_wse_marketinformation_xdp_v6_8.marker_pct_change_price.size = 1
 
+-- Parse: Marker Pct Change Price
+gpw_wse_marketinformation_xdp_v6_8.marker_pct_change_price.parse = TvbRange.string
+
 -- Display: Marker Pct Change Price
 gpw_wse_marketinformation_xdp_v6_8.marker_pct_change_price.display = function(value)
   if value == "+" then
@@ -2886,7 +3060,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.marker_pct_change_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.marker_pct_change_price.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.marker_pct_change_price.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.marker_pct_change_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.marker_pct_change_price, range, value, display)
@@ -2899,6 +3073,9 @@ gpw_wse_marketinformation_xdp_v6_8.market = {}
 
 -- Size: Market
 gpw_wse_marketinformation_xdp_v6_8.market.size = 1
+
+-- Parse: Market
+gpw_wse_marketinformation_xdp_v6_8.market.parse = TvbRange.string
 
 -- Display: Market
 gpw_wse_marketinformation_xdp_v6_8.market.labels = {
@@ -2918,7 +3095,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.market.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.market.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.market.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.market, range, value, display)
@@ -2955,6 +3132,9 @@ gpw_wse_marketinformation_xdp_v6_8.market_conditions_state = {}
 -- Size: Market Conditions State
 gpw_wse_marketinformation_xdp_v6_8.market_conditions_state.size = 1
 
+-- Parse: Market Conditions State
+gpw_wse_marketinformation_xdp_v6_8.market_conditions_state.parse = TvbRange.string
+
 -- Display: Market Conditions State
 gpw_wse_marketinformation_xdp_v6_8.market_conditions_state.display = function(value)
   return "Market Conditions State: "..value
@@ -2964,7 +3144,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.market_conditions_state.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.market_conditions_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.market_conditions_state.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.market_conditions_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.market_conditions_state, range, value, display)
@@ -3001,6 +3181,9 @@ gpw_wse_marketinformation_xdp_v6_8.market_indicator = {}
 -- Size: Market Indicator
 gpw_wse_marketinformation_xdp_v6_8.market_indicator.size = 1
 
+-- Parse: Market Indicator
+gpw_wse_marketinformation_xdp_v6_8.market_indicator.parse = TvbRange.uint
+
 -- Display: Market Indicator
 gpw_wse_marketinformation_xdp_v6_8.market_indicator.labels = {
   [0] = "Market Indicator: Not Used (0)",
@@ -3014,7 +3197,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.market_indicator.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.market_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.market_indicator.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.market_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.market_indicator, range, value, display)
@@ -3067,6 +3250,9 @@ gpw_wse_marketinformation_xdp_v6_8.max_quantity = {}
 -- Size: Max Quantity
 gpw_wse_marketinformation_xdp_v6_8.max_quantity.size = 4
 
+-- Parse: Max Quantity
+gpw_wse_marketinformation_xdp_v6_8.max_quantity.parse = TvbRange.uint
+
 -- Display: Max Quantity
 gpw_wse_marketinformation_xdp_v6_8.max_quantity.display = function(value)
   return "Max Quantity: "..value
@@ -3076,7 +3262,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.max_quantity.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.max_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.max_quantity.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.max_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.max_quantity, range, value, display)
@@ -3090,6 +3276,9 @@ gpw_wse_marketinformation_xdp_v6_8.max_value = {}
 -- Size: Max Value
 gpw_wse_marketinformation_xdp_v6_8.max_value.size = 8
 
+-- Parse: Max Value
+gpw_wse_marketinformation_xdp_v6_8.max_value.parse = TvbRange.uint64
+
 -- Display: Max Value
 gpw_wse_marketinformation_xdp_v6_8.max_value.display = function(value)
   return "Max Value: "..value
@@ -3099,7 +3288,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.max_value.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.max_value.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = gpw_wse_marketinformation_xdp_v6_8.max_value.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.max_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.max_value, range, value, display)
@@ -3113,6 +3302,9 @@ gpw_wse_marketinformation_xdp_v6_8.maximum_block_price = {}
 -- Size: Maximum Block Price
 gpw_wse_marketinformation_xdp_v6_8.maximum_block_price.size = 4
 
+-- Parse: Maximum Block Price
+gpw_wse_marketinformation_xdp_v6_8.maximum_block_price.parse = TvbRange.uint
+
 -- Display: Maximum Block Price
 gpw_wse_marketinformation_xdp_v6_8.maximum_block_price.display = function(value)
   return "Maximum Block Price: "..value
@@ -3122,7 +3314,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.maximum_block_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.maximum_block_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.maximum_block_price.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.maximum_block_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.maximum_block_price, range, value, display)
@@ -3136,6 +3328,9 @@ gpw_wse_marketinformation_xdp_v6_8.maximum_block_price_scale_code = {}
 -- Size: Maximum Block Price Scale Code
 gpw_wse_marketinformation_xdp_v6_8.maximum_block_price_scale_code.size = 1
 
+-- Parse: Maximum Block Price Scale Code
+gpw_wse_marketinformation_xdp_v6_8.maximum_block_price_scale_code.parse = TvbRange.uint
+
 -- Display: Maximum Block Price Scale Code
 gpw_wse_marketinformation_xdp_v6_8.maximum_block_price_scale_code.display = function(value)
   return "Maximum Block Price Scale Code: "..value
@@ -3145,7 +3340,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.maximum_block_price_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.maximum_block_price_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.maximum_block_price_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.maximum_block_price_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.maximum_block_price_scale_code, range, value, display)
@@ -3159,6 +3354,9 @@ gpw_wse_marketinformation_xdp_v6_8.maximum_price = {}
 -- Size: Maximum Price
 gpw_wse_marketinformation_xdp_v6_8.maximum_price.size = 4
 
+-- Parse: Maximum Price
+gpw_wse_marketinformation_xdp_v6_8.maximum_price.parse = TvbRange.uint
+
 -- Display: Maximum Price
 gpw_wse_marketinformation_xdp_v6_8.maximum_price.display = function(value)
   return "Maximum Price: "..value
@@ -3168,7 +3366,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.maximum_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.maximum_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.maximum_price.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.maximum_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.maximum_price, range, value, display)
@@ -3182,6 +3380,9 @@ gpw_wse_marketinformation_xdp_v6_8.maximum_price_scale_code = {}
 -- Size: Maximum Price Scale Code
 gpw_wse_marketinformation_xdp_v6_8.maximum_price_scale_code.size = 1
 
+-- Parse: Maximum Price Scale Code
+gpw_wse_marketinformation_xdp_v6_8.maximum_price_scale_code.parse = TvbRange.uint
+
 -- Display: Maximum Price Scale Code
 gpw_wse_marketinformation_xdp_v6_8.maximum_price_scale_code.display = function(value)
   return "Maximum Price Scale Code: "..value
@@ -3191,7 +3392,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.maximum_price_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.maximum_price_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.maximum_price_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.maximum_price_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.maximum_price_scale_code, range, value, display)
@@ -3205,6 +3406,9 @@ gpw_wse_marketinformation_xdp_v6_8.message_size = {}
 -- Size: Message Size
 gpw_wse_marketinformation_xdp_v6_8.message_size.size = 2
 
+-- Parse: Message Size
+gpw_wse_marketinformation_xdp_v6_8.message_size.parse = TvbRange.uint
+
 -- Display: Message Size
 gpw_wse_marketinformation_xdp_v6_8.message_size.display = function(value)
   return "Message Size: "..value
@@ -3214,7 +3418,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.message_size.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.message_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.message_size.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.message_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.message_size, range, value, display)
@@ -3227,6 +3431,9 @@ gpw_wse_marketinformation_xdp_v6_8.message_type = {}
 
 -- Size: Message Type
 gpw_wse_marketinformation_xdp_v6_8.message_type.size = 2
+
+-- Parse: Message Type
+gpw_wse_marketinformation_xdp_v6_8.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 gpw_wse_marketinformation_xdp_v6_8.message_type.labels = {
@@ -3253,7 +3460,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.message_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.message_type.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.message_type, range, value, display)
@@ -3330,6 +3537,9 @@ gpw_wse_marketinformation_xdp_v6_8.min_quantity = {}
 -- Size: Min Quantity
 gpw_wse_marketinformation_xdp_v6_8.min_quantity.size = 4
 
+-- Parse: Min Quantity
+gpw_wse_marketinformation_xdp_v6_8.min_quantity.parse = TvbRange.uint
+
 -- Display: Min Quantity
 gpw_wse_marketinformation_xdp_v6_8.min_quantity.display = function(value)
   return "Min Quantity: "..value
@@ -3339,7 +3549,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.min_quantity.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.min_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.min_quantity.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.min_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.min_quantity, range, value, display)
@@ -3353,6 +3563,9 @@ gpw_wse_marketinformation_xdp_v6_8.minimum_block_price = {}
 -- Size: Minimum Block Price
 gpw_wse_marketinformation_xdp_v6_8.minimum_block_price.size = 4
 
+-- Parse: Minimum Block Price
+gpw_wse_marketinformation_xdp_v6_8.minimum_block_price.parse = TvbRange.uint
+
 -- Display: Minimum Block Price
 gpw_wse_marketinformation_xdp_v6_8.minimum_block_price.display = function(value)
   return "Minimum Block Price: "..value
@@ -3362,7 +3575,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.minimum_block_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.minimum_block_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.minimum_block_price.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.minimum_block_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.minimum_block_price, range, value, display)
@@ -3376,6 +3589,9 @@ gpw_wse_marketinformation_xdp_v6_8.minimum_block_price_scale_code = {}
 -- Size: Minimum Block Price Scale Code
 gpw_wse_marketinformation_xdp_v6_8.minimum_block_price_scale_code.size = 1
 
+-- Parse: Minimum Block Price Scale Code
+gpw_wse_marketinformation_xdp_v6_8.minimum_block_price_scale_code.parse = TvbRange.uint
+
 -- Display: Minimum Block Price Scale Code
 gpw_wse_marketinformation_xdp_v6_8.minimum_block_price_scale_code.display = function(value)
   return "Minimum Block Price Scale Code: "..value
@@ -3385,7 +3601,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.minimum_block_price_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.minimum_block_price_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.minimum_block_price_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.minimum_block_price_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.minimum_block_price_scale_code, range, value, display)
@@ -3399,6 +3615,9 @@ gpw_wse_marketinformation_xdp_v6_8.minimum_price = {}
 -- Size: Minimum Price
 gpw_wse_marketinformation_xdp_v6_8.minimum_price.size = 4
 
+-- Parse: Minimum Price
+gpw_wse_marketinformation_xdp_v6_8.minimum_price.parse = TvbRange.uint
+
 -- Display: Minimum Price
 gpw_wse_marketinformation_xdp_v6_8.minimum_price.display = function(value)
   return "Minimum Price: "..value
@@ -3408,7 +3627,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.minimum_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.minimum_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.minimum_price.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.minimum_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.minimum_price, range, value, display)
@@ -3422,6 +3641,9 @@ gpw_wse_marketinformation_xdp_v6_8.minimum_price_scale_code = {}
 -- Size: Minimum Price Scale Code
 gpw_wse_marketinformation_xdp_v6_8.minimum_price_scale_code.size = 1
 
+-- Parse: Minimum Price Scale Code
+gpw_wse_marketinformation_xdp_v6_8.minimum_price_scale_code.parse = TvbRange.uint
+
 -- Display: Minimum Price Scale Code
 gpw_wse_marketinformation_xdp_v6_8.minimum_price_scale_code.display = function(value)
   return "Minimum Price Scale Code: "..value
@@ -3431,7 +3653,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.minimum_price_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.minimum_price_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.minimum_price_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.minimum_price_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.minimum_price_scale_code, range, value, display)
@@ -3468,6 +3690,9 @@ gpw_wse_marketinformation_xdp_v6_8.msg_serial_num = {}
 -- Size: Msg Serial Num
 gpw_wse_marketinformation_xdp_v6_8.msg_serial_num.size = 1
 
+-- Parse: Msg Serial Num
+gpw_wse_marketinformation_xdp_v6_8.msg_serial_num.parse = TvbRange.string
+
 -- Display: Msg Serial Num
 gpw_wse_marketinformation_xdp_v6_8.msg_serial_num.display = function(value)
   return "Msg Serial Num: "..value
@@ -3477,7 +3702,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.msg_serial_num.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.msg_serial_num.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.msg_serial_num.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.msg_serial_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.msg_serial_num, range, value, display)
@@ -3490,6 +3715,9 @@ gpw_wse_marketinformation_xdp_v6_8.msg_type_indicator = {}
 
 -- Size: Msg Type Indicator
 gpw_wse_marketinformation_xdp_v6_8.msg_type_indicator.size = 1
+
+-- Parse: Msg Type Indicator
+gpw_wse_marketinformation_xdp_v6_8.msg_type_indicator.parse = TvbRange.string
 
 -- Display: Msg Type Indicator
 gpw_wse_marketinformation_xdp_v6_8.msg_type_indicator.display = function(value)
@@ -3510,7 +3738,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.msg_type_indicator.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.msg_type_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.msg_type_indicator.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.msg_type_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.msg_type_indicator, range, value, display)
@@ -3524,6 +3752,9 @@ gpw_wse_marketinformation_xdp_v6_8.multiplier = {}
 -- Size: Multiplier
 gpw_wse_marketinformation_xdp_v6_8.multiplier.size = 4
 
+-- Parse: Multiplier
+gpw_wse_marketinformation_xdp_v6_8.multiplier.parse = TvbRange.uint
+
 -- Display: Multiplier
 gpw_wse_marketinformation_xdp_v6_8.multiplier.display = function(value)
   return "Multiplier: "..value
@@ -3533,7 +3764,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.multiplier.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.multiplier.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.multiplier.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.multiplier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.multiplier, range, value, display)
@@ -3547,6 +3778,9 @@ gpw_wse_marketinformation_xdp_v6_8.multiplier_scale_code = {}
 -- Size: Multiplier Scale Code
 gpw_wse_marketinformation_xdp_v6_8.multiplier_scale_code.size = 1
 
+-- Parse: Multiplier Scale Code
+gpw_wse_marketinformation_xdp_v6_8.multiplier_scale_code.parse = TvbRange.uint
+
 -- Display: Multiplier Scale Code
 gpw_wse_marketinformation_xdp_v6_8.multiplier_scale_code.display = function(value)
   return "Multiplier Scale Code: "..value
@@ -3556,7 +3790,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.multiplier_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.multiplier_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.multiplier_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.multiplier_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.multiplier_scale_code, range, value, display)
@@ -3570,6 +3804,9 @@ gpw_wse_marketinformation_xdp_v6_8.ninth_reserved_1 = {}
 -- Size: Ninth Reserved 1
 gpw_wse_marketinformation_xdp_v6_8.ninth_reserved_1.size = 1
 
+-- Parse: Ninth Reserved 1
+gpw_wse_marketinformation_xdp_v6_8.ninth_reserved_1.parse = TvbRange.bytes
+
 -- Display: Ninth Reserved 1
 gpw_wse_marketinformation_xdp_v6_8.ninth_reserved_1.display = function(value)
   return "Ninth Reserved 1: "..value
@@ -3579,7 +3816,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.ninth_reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.ninth_reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = gpw_wse_marketinformation_xdp_v6_8.ninth_reserved_1.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.ninth_reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.ninth_reserved_1, range, range:raw(), display)
@@ -3639,6 +3876,9 @@ gpw_wse_marketinformation_xdp_v6_8.number_instrument_circ = {}
 -- Size: Number Instrument Circ
 gpw_wse_marketinformation_xdp_v6_8.number_instrument_circ.size = 8
 
+-- Parse: Number Instrument Circ
+gpw_wse_marketinformation_xdp_v6_8.number_instrument_circ.parse = TvbRange.uint64
+
 -- Display: Number Instrument Circ
 gpw_wse_marketinformation_xdp_v6_8.number_instrument_circ.display = function(value)
   return "Number Instrument Circ: "..value
@@ -3648,7 +3888,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.number_instrument_circ.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.number_instrument_circ.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = gpw_wse_marketinformation_xdp_v6_8.number_instrument_circ.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.number_instrument_circ.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.number_instrument_circ, range, value, display)
@@ -3662,6 +3902,9 @@ gpw_wse_marketinformation_xdp_v6_8.number_msg_entries = {}
 -- Size: Number Msg Entries
 gpw_wse_marketinformation_xdp_v6_8.number_msg_entries.size = 1
 
+-- Parse: Number Msg Entries
+gpw_wse_marketinformation_xdp_v6_8.number_msg_entries.parse = TvbRange.uint
+
 -- Display: Number Msg Entries
 gpw_wse_marketinformation_xdp_v6_8.number_msg_entries.display = function(value)
   return "Number Msg Entries: "..value
@@ -3671,7 +3914,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.number_msg_entries.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.number_msg_entries.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.number_msg_entries.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.number_msg_entries.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.number_msg_entries, range, value, display)
@@ -3685,6 +3928,9 @@ gpw_wse_marketinformation_xdp_v6_8.number_of_instruments = {}
 -- Size: Number Of Instruments
 gpw_wse_marketinformation_xdp_v6_8.number_of_instruments.size = 4
 
+-- Parse: Number Of Instruments
+gpw_wse_marketinformation_xdp_v6_8.number_of_instruments.parse = TvbRange.uint
+
 -- Display: Number Of Instruments
 gpw_wse_marketinformation_xdp_v6_8.number_of_instruments.display = function(value)
   return "Number Of Instruments: "..value
@@ -3694,7 +3940,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.number_of_instruments.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.number_of_instruments.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.number_of_instruments.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.number_of_instruments.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.number_of_instruments, range, value, display)
@@ -3708,6 +3954,9 @@ gpw_wse_marketinformation_xdp_v6_8.open_position = {}
 -- Size: Open Position
 gpw_wse_marketinformation_xdp_v6_8.open_position.size = 4
 
+-- Parse: Open Position
+gpw_wse_marketinformation_xdp_v6_8.open_position.parse = TvbRange.uint
+
 -- Display: Open Position
 gpw_wse_marketinformation_xdp_v6_8.open_position.display = function(value)
   return "Open Position: "..value
@@ -3717,7 +3966,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.open_position.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.open_position.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.open_position.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.open_position.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.open_position, range, value, display)
@@ -3730,6 +3979,9 @@ gpw_wse_marketinformation_xdp_v6_8.open_position_indicator = {}
 
 -- Size: Open Position Indicator
 gpw_wse_marketinformation_xdp_v6_8.open_position_indicator.size = 1
+
+-- Parse: Open Position Indicator
+gpw_wse_marketinformation_xdp_v6_8.open_position_indicator.parse = TvbRange.string
 
 -- Display: Open Position Indicator
 gpw_wse_marketinformation_xdp_v6_8.open_position_indicator.labels = {
@@ -3746,7 +3998,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.open_position_indicator.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.open_position_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.open_position_indicator.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.open_position_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.open_position_indicator, range, value, display)
@@ -3760,6 +4012,9 @@ gpw_wse_marketinformation_xdp_v6_8.open_positions = {}
 -- Size: Open Positions
 gpw_wse_marketinformation_xdp_v6_8.open_positions.size = 4
 
+-- Parse: Open Positions
+gpw_wse_marketinformation_xdp_v6_8.open_positions.parse = TvbRange.uint
+
 -- Display: Open Positions
 gpw_wse_marketinformation_xdp_v6_8.open_positions.display = function(value)
   return "Open Positions: "..value
@@ -3769,7 +4024,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.open_positions.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.open_positions.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.open_positions.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.open_positions.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.open_positions, range, value, display)
@@ -3783,6 +4038,9 @@ gpw_wse_marketinformation_xdp_v6_8.opening_price = {}
 -- Size: Opening Price
 gpw_wse_marketinformation_xdp_v6_8.opening_price.size = 4
 
+-- Parse: Opening Price
+gpw_wse_marketinformation_xdp_v6_8.opening_price.parse = TvbRange.uint
+
 -- Display: Opening Price
 gpw_wse_marketinformation_xdp_v6_8.opening_price.display = function(value)
   return "Opening Price: "..value
@@ -3792,7 +4050,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.opening_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.opening_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.opening_price.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.opening_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.opening_price, range, value, display)
@@ -3806,6 +4064,9 @@ gpw_wse_marketinformation_xdp_v6_8.opening_price_scale_code = {}
 -- Size: Opening Price Scale Code
 gpw_wse_marketinformation_xdp_v6_8.opening_price_scale_code.size = 1
 
+-- Parse: Opening Price Scale Code
+gpw_wse_marketinformation_xdp_v6_8.opening_price_scale_code.parse = TvbRange.uint
+
 -- Display: Opening Price Scale Code
 gpw_wse_marketinformation_xdp_v6_8.opening_price_scale_code.display = function(value)
   return "Opening Price Scale Code: "..value
@@ -3815,7 +4076,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.opening_price_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.opening_price_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.opening_price_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.opening_price_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.opening_price_scale_code, range, value, display)
@@ -3916,6 +4177,9 @@ gpw_wse_marketinformation_xdp_v6_8.packet_length = {}
 -- Size: Packet Length
 gpw_wse_marketinformation_xdp_v6_8.packet_length.size = 2
 
+-- Parse: Packet Length
+gpw_wse_marketinformation_xdp_v6_8.packet_length.parse = TvbRange.uint
+
 -- Display: Packet Length
 gpw_wse_marketinformation_xdp_v6_8.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -3925,7 +4189,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.packet_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.packet_length.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.packet_length, range, value, display)
@@ -3939,6 +4203,9 @@ gpw_wse_marketinformation_xdp_v6_8.packet_sequence_number = {}
 -- Size: Packet Sequence Number
 gpw_wse_marketinformation_xdp_v6_8.packet_sequence_number.size = 4
 
+-- Parse: Packet Sequence Number
+gpw_wse_marketinformation_xdp_v6_8.packet_sequence_number.parse = TvbRange.uint
+
 -- Display: Packet Sequence Number
 gpw_wse_marketinformation_xdp_v6_8.packet_sequence_number.display = function(value)
   return "Packet Sequence Number: "..value
@@ -3948,7 +4215,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.packet_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.packet_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.packet_sequence_number.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.packet_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.packet_sequence_number, range, value, display)
@@ -3961,6 +4228,9 @@ gpw_wse_marketinformation_xdp_v6_8.packet_type = {}
 
 -- Size: Packet Type
 gpw_wse_marketinformation_xdp_v6_8.packet_type.size = 2
+
+-- Parse: Packet Type
+gpw_wse_marketinformation_xdp_v6_8.packet_type.parse = TvbRange.uint
 
 -- Display: Packet Type
 gpw_wse_marketinformation_xdp_v6_8.packet_type.labels = {
@@ -3975,7 +4245,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.packet_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.packet_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.packet_type.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.packet_type, range, value, display)
@@ -3989,6 +4259,9 @@ gpw_wse_marketinformation_xdp_v6_8.pct_change_price = {}
 -- Size: Pct Change Price
 gpw_wse_marketinformation_xdp_v6_8.pct_change_price.size = 4
 
+-- Parse: Pct Change Price
+gpw_wse_marketinformation_xdp_v6_8.pct_change_price.parse = TvbRange.uint
+
 -- Display: Pct Change Price
 gpw_wse_marketinformation_xdp_v6_8.pct_change_price.display = function(value)
   return "Pct Change Price: "..value
@@ -3998,7 +4271,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.pct_change_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.pct_change_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.pct_change_price.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.pct_change_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.pct_change_price, range, value, display)
@@ -4012,6 +4285,9 @@ gpw_wse_marketinformation_xdp_v6_8.pct_change_price_scale_code = {}
 -- Size: Pct Change Price Scale Code
 gpw_wse_marketinformation_xdp_v6_8.pct_change_price_scale_code.size = 1
 
+-- Parse: Pct Change Price Scale Code
+gpw_wse_marketinformation_xdp_v6_8.pct_change_price_scale_code.parse = TvbRange.uint
+
 -- Display: Pct Change Price Scale Code
 gpw_wse_marketinformation_xdp_v6_8.pct_change_price_scale_code.display = function(value)
   return "Pct Change Price Scale Code: "..value
@@ -4021,7 +4297,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.pct_change_price_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.pct_change_price_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.pct_change_price_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.pct_change_price_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.pct_change_price_scale_code, range, value, display)
@@ -4035,6 +4311,9 @@ gpw_wse_marketinformation_xdp_v6_8.period_indicator = {}
 -- Size: Period Indicator
 gpw_wse_marketinformation_xdp_v6_8.period_indicator.size = 1
 
+-- Parse: Period Indicator
+gpw_wse_marketinformation_xdp_v6_8.period_indicator.parse = TvbRange.string
+
 -- Display: Period Indicator
 gpw_wse_marketinformation_xdp_v6_8.period_indicator.display = function(value)
   return "Period Indicator: "..value
@@ -4044,7 +4323,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.period_indicator.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.period_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.period_indicator.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.period_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.period_indicator, range, value, display)
@@ -4057,6 +4336,9 @@ gpw_wse_marketinformation_xdp_v6_8.period_side = {}
 
 -- Size: Period Side
 gpw_wse_marketinformation_xdp_v6_8.period_side.size = 1
+
+-- Parse: Period Side
+gpw_wse_marketinformation_xdp_v6_8.period_side.parse = TvbRange.string
 
 -- Display: Period Side
 gpw_wse_marketinformation_xdp_v6_8.period_side.labels = {
@@ -4073,7 +4355,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.period_side.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.period_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.period_side.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.period_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.period_side, range, value, display)
@@ -4087,6 +4369,9 @@ gpw_wse_marketinformation_xdp_v6_8.prev_day_capital_traded = {}
 -- Size: Prev Day Capital Traded
 gpw_wse_marketinformation_xdp_v6_8.prev_day_capital_traded.size = 8
 
+-- Parse: Prev Day Capital Traded
+gpw_wse_marketinformation_xdp_v6_8.prev_day_capital_traded.parse = TvbRange.uint64
+
 -- Display: Prev Day Capital Traded
 gpw_wse_marketinformation_xdp_v6_8.prev_day_capital_traded.display = function(value)
   return "Prev Day Capital Traded: "..value
@@ -4096,7 +4381,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.prev_day_capital_traded.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.prev_day_capital_traded.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = gpw_wse_marketinformation_xdp_v6_8.prev_day_capital_traded.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.prev_day_capital_traded.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.prev_day_capital_traded, range, value, display)
@@ -4110,6 +4395,9 @@ gpw_wse_marketinformation_xdp_v6_8.prev_day_capital_traded_scale_code = {}
 -- Size: Prev Day Capital Traded Scale Code
 gpw_wse_marketinformation_xdp_v6_8.prev_day_capital_traded_scale_code.size = 1
 
+-- Parse: Prev Day Capital Traded Scale Code
+gpw_wse_marketinformation_xdp_v6_8.prev_day_capital_traded_scale_code.parse = TvbRange.uint
+
 -- Display: Prev Day Capital Traded Scale Code
 gpw_wse_marketinformation_xdp_v6_8.prev_day_capital_traded_scale_code.display = function(value)
   return "Prev Day Capital Traded Scale Code: "..value
@@ -4119,7 +4407,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.prev_day_capital_traded_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.prev_day_capital_traded_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.prev_day_capital_traded_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.prev_day_capital_traded_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.prev_day_capital_traded_scale_code, range, value, display)
@@ -4133,6 +4421,9 @@ gpw_wse_marketinformation_xdp_v6_8.prev_volume_traded = {}
 -- Size: Prev Volume Traded
 gpw_wse_marketinformation_xdp_v6_8.prev_volume_traded.size = 4
 
+-- Parse: Prev Volume Traded
+gpw_wse_marketinformation_xdp_v6_8.prev_volume_traded.parse = TvbRange.uint
+
 -- Display: Prev Volume Traded
 gpw_wse_marketinformation_xdp_v6_8.prev_volume_traded.display = function(value)
   return "Prev Volume Traded: "..value
@@ -4142,7 +4433,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.prev_volume_traded.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.prev_volume_traded.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.prev_volume_traded.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.prev_volume_traded.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.prev_volume_traded, range, value, display)
@@ -4179,6 +4470,9 @@ gpw_wse_marketinformation_xdp_v6_8.price_scale_code = {}
 -- Size: Price Scale Code
 gpw_wse_marketinformation_xdp_v6_8.price_scale_code.size = 1
 
+-- Parse: Price Scale Code
+gpw_wse_marketinformation_xdp_v6_8.price_scale_code.parse = TvbRange.uint
+
 -- Display: Price Scale Code
 gpw_wse_marketinformation_xdp_v6_8.price_scale_code.display = function(value)
   return "Price Scale Code: "..value
@@ -4188,7 +4482,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.price_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.price_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.price_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.price_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.price_scale_code, range, value, display)
@@ -4281,6 +4575,9 @@ gpw_wse_marketinformation_xdp_v6_8.reference_price = {}
 -- Size: Reference Price
 gpw_wse_marketinformation_xdp_v6_8.reference_price.size = 4
 
+-- Parse: Reference Price
+gpw_wse_marketinformation_xdp_v6_8.reference_price.parse = TvbRange.uint
+
 -- Display: Reference Price
 gpw_wse_marketinformation_xdp_v6_8.reference_price.display = function(value)
   return "Reference Price: "..value
@@ -4290,7 +4587,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.reference_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.reference_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.reference_price.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.reference_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.reference_price, range, value, display)
@@ -4304,6 +4601,9 @@ gpw_wse_marketinformation_xdp_v6_8.reference_price_scale_code = {}
 -- Size: Reference Price Scale Code
 gpw_wse_marketinformation_xdp_v6_8.reference_price_scale_code.size = 1
 
+-- Parse: Reference Price Scale Code
+gpw_wse_marketinformation_xdp_v6_8.reference_price_scale_code.parse = TvbRange.uint
+
 -- Display: Reference Price Scale Code
 gpw_wse_marketinformation_xdp_v6_8.reference_price_scale_code.display = function(value)
   return "Reference Price Scale Code: "..value
@@ -4313,7 +4613,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.reference_price_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.reference_price_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.reference_price_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.reference_price_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.reference_price_scale_code, range, value, display)
@@ -4327,6 +4627,9 @@ gpw_wse_marketinformation_xdp_v6_8.repo_indicator = {}
 -- Size: Repo Indicator
 gpw_wse_marketinformation_xdp_v6_8.repo_indicator.size = 1
 
+-- Parse: Repo Indicator
+gpw_wse_marketinformation_xdp_v6_8.repo_indicator.parse = TvbRange.string
+
 -- Display: Repo Indicator
 gpw_wse_marketinformation_xdp_v6_8.repo_indicator.display = function(value)
   return "Repo Indicator: "..value
@@ -4336,7 +4639,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.repo_indicator.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.repo_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.repo_indicator.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.repo_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.repo_indicator, range, value, display)
@@ -4350,6 +4653,9 @@ gpw_wse_marketinformation_xdp_v6_8.reserved_1 = {}
 -- Size: Reserved 1
 gpw_wse_marketinformation_xdp_v6_8.reserved_1.size = 1
 
+-- Parse: Reserved 1
+gpw_wse_marketinformation_xdp_v6_8.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 gpw_wse_marketinformation_xdp_v6_8.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -4359,7 +4665,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = gpw_wse_marketinformation_xdp_v6_8.reserved_1.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.reserved_1, range, range:raw(), display)
@@ -4373,6 +4679,9 @@ gpw_wse_marketinformation_xdp_v6_8.reserved_2 = {}
 -- Size: Reserved 2
 gpw_wse_marketinformation_xdp_v6_8.reserved_2.size = 2
 
+-- Parse: Reserved 2
+gpw_wse_marketinformation_xdp_v6_8.reserved_2.parse = TvbRange.bytes
+
 -- Display: Reserved 2
 gpw_wse_marketinformation_xdp_v6_8.reserved_2.display = function(value)
   return "Reserved 2: "..value
@@ -4382,7 +4691,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.reserved_2.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.reserved_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = gpw_wse_marketinformation_xdp_v6_8.reserved_2.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.reserved_2, range, range:raw(), display)
@@ -4396,6 +4705,9 @@ gpw_wse_marketinformation_xdp_v6_8.reserved_203 = {}
 -- Size: Reserved 203
 gpw_wse_marketinformation_xdp_v6_8.reserved_203.size = 203
 
+-- Parse: Reserved 203
+gpw_wse_marketinformation_xdp_v6_8.reserved_203.parse = TvbRange.bytes
+
 -- Display: Reserved 203
 gpw_wse_marketinformation_xdp_v6_8.reserved_203.display = function(value)
   return "Reserved 203: "..value
@@ -4405,7 +4717,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.reserved_203.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.reserved_203.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = gpw_wse_marketinformation_xdp_v6_8.reserved_203.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.reserved_203.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.reserved_203, range, range:raw(), display)
@@ -4419,6 +4731,9 @@ gpw_wse_marketinformation_xdp_v6_8.reserved_3 = {}
 -- Size: Reserved 3
 gpw_wse_marketinformation_xdp_v6_8.reserved_3.size = 3
 
+-- Parse: Reserved 3
+gpw_wse_marketinformation_xdp_v6_8.reserved_3.parse = TvbRange.bytes
+
 -- Display: Reserved 3
 gpw_wse_marketinformation_xdp_v6_8.reserved_3.display = function(value)
   return "Reserved 3: "..value
@@ -4428,7 +4743,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.reserved_3.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.reserved_3.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = gpw_wse_marketinformation_xdp_v6_8.reserved_3.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.reserved_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.reserved_3, range, range:raw(), display)
@@ -4442,6 +4757,9 @@ gpw_wse_marketinformation_xdp_v6_8.reserved_4 = {}
 -- Size: Reserved 4
 gpw_wse_marketinformation_xdp_v6_8.reserved_4.size = 4
 
+-- Parse: Reserved 4
+gpw_wse_marketinformation_xdp_v6_8.reserved_4.parse = TvbRange.bytes
+
 -- Display: Reserved 4
 gpw_wse_marketinformation_xdp_v6_8.reserved_4.display = function(value)
   return "Reserved 4: "..value
@@ -4451,7 +4769,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.reserved_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = gpw_wse_marketinformation_xdp_v6_8.reserved_4.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.reserved_4, range, range:raw(), display)
@@ -4465,6 +4783,9 @@ gpw_wse_marketinformation_xdp_v6_8.reserved_59 = {}
 -- Size: Reserved 59
 gpw_wse_marketinformation_xdp_v6_8.reserved_59.size = 59
 
+-- Parse: Reserved 59
+gpw_wse_marketinformation_xdp_v6_8.reserved_59.parse = TvbRange.bytes
+
 -- Display: Reserved 59
 gpw_wse_marketinformation_xdp_v6_8.reserved_59.display = function(value)
   return "Reserved 59: "..value
@@ -4474,7 +4795,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.reserved_59.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.reserved_59.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = gpw_wse_marketinformation_xdp_v6_8.reserved_59.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.reserved_59.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.reserved_59, range, range:raw(), display)
@@ -4488,6 +4809,9 @@ gpw_wse_marketinformation_xdp_v6_8.rho = {}
 -- Size: Rho
 gpw_wse_marketinformation_xdp_v6_8.rho.size = 4
 
+-- Parse: Rho
+gpw_wse_marketinformation_xdp_v6_8.rho.parse = TvbRange.uint
+
 -- Display: Rho
 gpw_wse_marketinformation_xdp_v6_8.rho.display = function(value)
   return "Rho: "..value
@@ -4497,7 +4821,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.rho.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.rho.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.rho.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.rho.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.rho, range, value, display)
@@ -4511,6 +4835,9 @@ gpw_wse_marketinformation_xdp_v6_8.rho_scale_code = {}
 -- Size: Rho Scale Code
 gpw_wse_marketinformation_xdp_v6_8.rho_scale_code.size = 1
 
+-- Parse: Rho Scale Code
+gpw_wse_marketinformation_xdp_v6_8.rho_scale_code.parse = TvbRange.uint
+
 -- Display: Rho Scale Code
 gpw_wse_marketinformation_xdp_v6_8.rho_scale_code.display = function(value)
   return "Rho Scale Code: "..value
@@ -4520,7 +4847,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.rho_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.rho_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.rho_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.rho_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.rho_scale_code, range, value, display)
@@ -4534,6 +4861,9 @@ gpw_wse_marketinformation_xdp_v6_8.scope = {}
 -- Size: Scope
 gpw_wse_marketinformation_xdp_v6_8.scope.size = 1
 
+-- Parse: Scope
+gpw_wse_marketinformation_xdp_v6_8.scope.parse = TvbRange.string
+
 -- Display: Scope
 gpw_wse_marketinformation_xdp_v6_8.scope.display = function(value)
   return "Scope: "..value
@@ -4543,7 +4873,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.scope.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.scope.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.scope.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.scope.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.scope, range, value, display)
@@ -4557,6 +4887,9 @@ gpw_wse_marketinformation_xdp_v6_8.second_reserved_1 = {}
 -- Size: Second Reserved 1
 gpw_wse_marketinformation_xdp_v6_8.second_reserved_1.size = 1
 
+-- Parse: Second Reserved 1
+gpw_wse_marketinformation_xdp_v6_8.second_reserved_1.parse = TvbRange.bytes
+
 -- Display: Second Reserved 1
 gpw_wse_marketinformation_xdp_v6_8.second_reserved_1.display = function(value)
   return "Second Reserved 1: "..value
@@ -4566,7 +4899,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.second_reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.second_reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = gpw_wse_marketinformation_xdp_v6_8.second_reserved_1.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.second_reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.second_reserved_1, range, range:raw(), display)
@@ -4580,6 +4913,9 @@ gpw_wse_marketinformation_xdp_v6_8.second_reserved_2 = {}
 -- Size: Second Reserved 2
 gpw_wse_marketinformation_xdp_v6_8.second_reserved_2.size = 2
 
+-- Parse: Second Reserved 2
+gpw_wse_marketinformation_xdp_v6_8.second_reserved_2.parse = TvbRange.bytes
+
 -- Display: Second Reserved 2
 gpw_wse_marketinformation_xdp_v6_8.second_reserved_2.display = function(value)
   return "Second Reserved 2: "..value
@@ -4589,7 +4925,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.second_reserved_2.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.second_reserved_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = gpw_wse_marketinformation_xdp_v6_8.second_reserved_2.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.second_reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.second_reserved_2, range, range:raw(), display)
@@ -4603,6 +4939,9 @@ gpw_wse_marketinformation_xdp_v6_8.second_reserved_4 = {}
 -- Size: Second Reserved 4
 gpw_wse_marketinformation_xdp_v6_8.second_reserved_4.size = 4
 
+-- Parse: Second Reserved 4
+gpw_wse_marketinformation_xdp_v6_8.second_reserved_4.parse = TvbRange.bytes
+
 -- Display: Second Reserved 4
 gpw_wse_marketinformation_xdp_v6_8.second_reserved_4.display = function(value)
   return "Second Reserved 4: "..value
@@ -4612,7 +4951,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.second_reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.second_reserved_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = gpw_wse_marketinformation_xdp_v6_8.second_reserved_4.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.second_reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.second_reserved_4, range, range:raw(), display)
@@ -5044,6 +5383,9 @@ gpw_wse_marketinformation_xdp_v6_8.send_time = {}
 -- Size: Send Time
 gpw_wse_marketinformation_xdp_v6_8.send_time.size = 4
 
+-- Parse: Send Time
+gpw_wse_marketinformation_xdp_v6_8.send_time.parse = TvbRange.uint
+
 -- Display: Send Time
 gpw_wse_marketinformation_xdp_v6_8.send_time.display = function(value)
   return "Send Time: "..value
@@ -5053,7 +5395,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.send_time.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.send_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.send_time.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.send_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.send_time, range, value, display)
@@ -5067,6 +5409,9 @@ gpw_wse_marketinformation_xdp_v6_8.service_id = {}
 -- Size: Service Id
 gpw_wse_marketinformation_xdp_v6_8.service_id.size = 2
 
+-- Parse: Service Id
+gpw_wse_marketinformation_xdp_v6_8.service_id.parse = TvbRange.uint
+
 -- Display: Service Id
 gpw_wse_marketinformation_xdp_v6_8.service_id.display = function(value)
   return "Service Id: "..value
@@ -5076,7 +5421,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.service_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.service_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.service_id.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.service_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.service_id, range, value, display)
@@ -5089,6 +5434,9 @@ gpw_wse_marketinformation_xdp_v6_8.session_type = {}
 
 -- Size: Session Type
 gpw_wse_marketinformation_xdp_v6_8.session_type.size = 1
+
+-- Parse: Session Type
+gpw_wse_marketinformation_xdp_v6_8.session_type.parse = TvbRange.string
 
 -- Display: Session Type
 gpw_wse_marketinformation_xdp_v6_8.session_type.labels = {
@@ -5105,7 +5453,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.session_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.session_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.session_type.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.session_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.session_type, range, value, display)
@@ -5142,6 +5490,9 @@ gpw_wse_marketinformation_xdp_v6_8.settlement_price = {}
 -- Size: Settlement Price
 gpw_wse_marketinformation_xdp_v6_8.settlement_price.size = 4
 
+-- Parse: Settlement Price
+gpw_wse_marketinformation_xdp_v6_8.settlement_price.parse = TvbRange.uint
+
 -- Display: Settlement Price
 gpw_wse_marketinformation_xdp_v6_8.settlement_price.display = function(value)
   return "Settlement Price: "..value
@@ -5151,7 +5502,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.settlement_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.settlement_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.settlement_price.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.settlement_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.settlement_price, range, value, display)
@@ -5165,6 +5516,9 @@ gpw_wse_marketinformation_xdp_v6_8.settlement_price_scale_code = {}
 -- Size: Settlement Price Scale Code
 gpw_wse_marketinformation_xdp_v6_8.settlement_price_scale_code.size = 1
 
+-- Parse: Settlement Price Scale Code
+gpw_wse_marketinformation_xdp_v6_8.settlement_price_scale_code.parse = TvbRange.uint
+
 -- Display: Settlement Price Scale Code
 gpw_wse_marketinformation_xdp_v6_8.settlement_price_scale_code.display = function(value)
   return "Settlement Price Scale Code: "..value
@@ -5174,7 +5528,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.settlement_price_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.settlement_price_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.settlement_price_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.settlement_price_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.settlement_price_scale_code, range, value, display)
@@ -5188,6 +5542,9 @@ gpw_wse_marketinformation_xdp_v6_8.settlement_value = {}
 -- Size: Settlement Value
 gpw_wse_marketinformation_xdp_v6_8.settlement_value.size = 4
 
+-- Parse: Settlement Value
+gpw_wse_marketinformation_xdp_v6_8.settlement_value.parse = TvbRange.uint
+
 -- Display: Settlement Value
 gpw_wse_marketinformation_xdp_v6_8.settlement_value.display = function(value)
   return "Settlement Value: "..value
@@ -5197,7 +5554,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.settlement_value.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.settlement_value.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.settlement_value.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.settlement_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.settlement_value, range, value, display)
@@ -5211,6 +5568,9 @@ gpw_wse_marketinformation_xdp_v6_8.settlement_value_scale_code = {}
 -- Size: Settlement Value Scale Code
 gpw_wse_marketinformation_xdp_v6_8.settlement_value_scale_code.size = 1
 
+-- Parse: Settlement Value Scale Code
+gpw_wse_marketinformation_xdp_v6_8.settlement_value_scale_code.parse = TvbRange.uint
+
 -- Display: Settlement Value Scale Code
 gpw_wse_marketinformation_xdp_v6_8.settlement_value_scale_code.display = function(value)
   return "Settlement Value Scale Code: "..value
@@ -5220,7 +5580,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.settlement_value_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.settlement_value_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.settlement_value_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.settlement_value_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.settlement_value_scale_code, range, value, display)
@@ -5234,6 +5594,9 @@ gpw_wse_marketinformation_xdp_v6_8.seventh_reserved_1 = {}
 -- Size: Seventh Reserved 1
 gpw_wse_marketinformation_xdp_v6_8.seventh_reserved_1.size = 1
 
+-- Parse: Seventh Reserved 1
+gpw_wse_marketinformation_xdp_v6_8.seventh_reserved_1.parse = TvbRange.bytes
+
 -- Display: Seventh Reserved 1
 gpw_wse_marketinformation_xdp_v6_8.seventh_reserved_1.display = function(value)
   return "Seventh Reserved 1: "..value
@@ -5243,7 +5606,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.seventh_reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.seventh_reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = gpw_wse_marketinformation_xdp_v6_8.seventh_reserved_1.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.seventh_reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.seventh_reserved_1, range, range:raw(), display)
@@ -5257,6 +5620,9 @@ gpw_wse_marketinformation_xdp_v6_8.shares_out = {}
 -- Size: Shares Out
 gpw_wse_marketinformation_xdp_v6_8.shares_out.size = 8
 
+-- Parse: Shares Out
+gpw_wse_marketinformation_xdp_v6_8.shares_out.parse = TvbRange.uint64
+
 -- Display: Shares Out
 gpw_wse_marketinformation_xdp_v6_8.shares_out.display = function(value)
   return "Shares Out: "..value
@@ -5266,7 +5632,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.shares_out.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.shares_out.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = gpw_wse_marketinformation_xdp_v6_8.shares_out.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.shares_out.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.shares_out, range, value, display)
@@ -5303,6 +5669,9 @@ gpw_wse_marketinformation_xdp_v6_8.short_sale = {}
 -- Size: Short Sale
 gpw_wse_marketinformation_xdp_v6_8.short_sale.size = 1
 
+-- Parse: Short Sale
+gpw_wse_marketinformation_xdp_v6_8.short_sale.parse = TvbRange.string
+
 -- Display: Short Sale
 gpw_wse_marketinformation_xdp_v6_8.short_sale.display = function(value)
   return "Short Sale: "..value
@@ -5312,7 +5681,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.short_sale.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.short_sale.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.short_sale.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.short_sale.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.short_sale, range, value, display)
@@ -5326,6 +5695,9 @@ gpw_wse_marketinformation_xdp_v6_8.short_selling_trades_number = {}
 -- Size: Short Selling Trades Number
 gpw_wse_marketinformation_xdp_v6_8.short_selling_trades_number.size = 4
 
+-- Parse: Short Selling Trades Number
+gpw_wse_marketinformation_xdp_v6_8.short_selling_trades_number.parse = TvbRange.uint
+
 -- Display: Short Selling Trades Number
 gpw_wse_marketinformation_xdp_v6_8.short_selling_trades_number.display = function(value)
   return "Short Selling Trades Number: "..value
@@ -5335,7 +5707,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.short_selling_trades_number.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.short_selling_trades_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.short_selling_trades_number.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.short_selling_trades_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.short_selling_trades_number, range, value, display)
@@ -5349,6 +5721,9 @@ gpw_wse_marketinformation_xdp_v6_8.sixth_reserved_1 = {}
 -- Size: Sixth Reserved 1
 gpw_wse_marketinformation_xdp_v6_8.sixth_reserved_1.size = 1
 
+-- Parse: Sixth Reserved 1
+gpw_wse_marketinformation_xdp_v6_8.sixth_reserved_1.parse = TvbRange.bytes
+
 -- Display: Sixth Reserved 1
 gpw_wse_marketinformation_xdp_v6_8.sixth_reserved_1.display = function(value)
   return "Sixth Reserved 1: "..value
@@ -5358,7 +5733,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.sixth_reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.sixth_reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = gpw_wse_marketinformation_xdp_v6_8.sixth_reserved_1.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.sixth_reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.sixth_reserved_1, range, range:raw(), display)
@@ -5372,6 +5747,9 @@ gpw_wse_marketinformation_xdp_v6_8.source_data = {}
 -- Size: Source Data
 gpw_wse_marketinformation_xdp_v6_8.source_data.size = 1
 
+-- Parse: Source Data
+gpw_wse_marketinformation_xdp_v6_8.source_data.parse = TvbRange.string
+
 -- Display: Source Data
 gpw_wse_marketinformation_xdp_v6_8.source_data.display = function(value)
   return "Source Data: "..value
@@ -5381,7 +5759,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.source_data.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.source_data.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.source_data.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.source_data.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.source_data, range, value, display)
@@ -5395,6 +5773,9 @@ gpw_wse_marketinformation_xdp_v6_8.source_seq_num = {}
 -- Size: Source Seq Num
 gpw_wse_marketinformation_xdp_v6_8.source_seq_num.size = 4
 
+-- Parse: Source Seq Num
+gpw_wse_marketinformation_xdp_v6_8.source_seq_num.parse = TvbRange.uint
+
 -- Display: Source Seq Num
 gpw_wse_marketinformation_xdp_v6_8.source_seq_num.display = function(value)
   return "Source Seq Num: "..value
@@ -5404,7 +5785,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.source_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.source_seq_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.source_seq_num.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.source_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.source_seq_num, range, value, display)
@@ -5417,6 +5798,9 @@ gpw_wse_marketinformation_xdp_v6_8.source_time = {}
 
 -- Size: Source Time
 gpw_wse_marketinformation_xdp_v6_8.source_time.size = 4
+
+-- Parse: Source Time
+gpw_wse_marketinformation_xdp_v6_8.source_time.parse = TvbRange.uint
 
 -- Display: Source Time
 gpw_wse_marketinformation_xdp_v6_8.source_time.display = function(value, buffer, offset, packet, parent)
@@ -5451,7 +5835,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.source_time.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.source_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.source_time.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.source_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.source_time, range, value, display)
@@ -5465,6 +5849,9 @@ gpw_wse_marketinformation_xdp_v6_8.source_time_micro_secs = {}
 -- Size: Source Time Micro Secs
 gpw_wse_marketinformation_xdp_v6_8.source_time_micro_secs.size = 2
 
+-- Parse: Source Time Micro Secs
+gpw_wse_marketinformation_xdp_v6_8.source_time_micro_secs.parse = TvbRange.uint
+
 -- Display: Source Time Micro Secs
 gpw_wse_marketinformation_xdp_v6_8.source_time_micro_secs.display = function(value)
   return "Source Time Micro Secs: "..value
@@ -5474,7 +5861,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.source_time_micro_secs.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.source_time_micro_secs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.source_time_micro_secs.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.source_time_micro_secs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.source_time_micro_secs, range, value, display)
@@ -5516,6 +5903,9 @@ gpw_wse_marketinformation_xdp_v6_8.ss_market_maker = {}
 -- Size: Ss Market Maker
 gpw_wse_marketinformation_xdp_v6_8.ss_market_maker.size = 1
 
+-- Parse: Ss Market Maker
+gpw_wse_marketinformation_xdp_v6_8.ss_market_maker.parse = TvbRange.string
+
 -- Display: Ss Market Maker
 gpw_wse_marketinformation_xdp_v6_8.ss_market_maker.display = function(value)
   if value == "Y" then
@@ -5535,7 +5925,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.ss_market_maker.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.ss_market_maker.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.ss_market_maker.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.ss_market_maker.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.ss_market_maker, range, value, display)
@@ -5548,6 +5938,9 @@ gpw_wse_marketinformation_xdp_v6_8.ss_non_market_maker = {}
 
 -- Size: Ss Non Market Maker
 gpw_wse_marketinformation_xdp_v6_8.ss_non_market_maker.size = 1
+
+-- Parse: Ss Non Market Maker
+gpw_wse_marketinformation_xdp_v6_8.ss_non_market_maker.parse = TvbRange.string
 
 -- Display: Ss Non Market Maker
 gpw_wse_marketinformation_xdp_v6_8.ss_non_market_maker.display = function(value)
@@ -5568,7 +5961,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.ss_non_market_maker.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.ss_non_market_maker.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.ss_non_market_maker.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.ss_non_market_maker.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.ss_non_market_maker, range, value, display)
@@ -5663,6 +6056,9 @@ gpw_wse_marketinformation_xdp_v6_8.status_indicator = {}
 -- Size: Status Indicator
 gpw_wse_marketinformation_xdp_v6_8.status_indicator.size = 1
 
+-- Parse: Status Indicator
+gpw_wse_marketinformation_xdp_v6_8.status_indicator.parse = TvbRange.string
+
 -- Display: Status Indicator
 gpw_wse_marketinformation_xdp_v6_8.status_indicator.display = function(value)
   if value == "Z" then
@@ -5679,7 +6075,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.status_indicator.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.status_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.status_indicator.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.status_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.status_indicator, range, value, display)
@@ -5692,6 +6088,9 @@ gpw_wse_marketinformation_xdp_v6_8.stock_exchange_code = {}
 
 -- Size: Stock Exchange Code
 gpw_wse_marketinformation_xdp_v6_8.stock_exchange_code.size = 2
+
+-- Parse: Stock Exchange Code
+gpw_wse_marketinformation_xdp_v6_8.stock_exchange_code.parse = TvbRange.uint
 
 -- Display: Stock Exchange Code
 gpw_wse_marketinformation_xdp_v6_8.stock_exchange_code.labels = {
@@ -5709,7 +6108,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.stock_exchange_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.stock_exchange_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.stock_exchange_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.stock_exchange_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.stock_exchange_code, range, value, display)
@@ -5746,6 +6145,9 @@ gpw_wse_marketinformation_xdp_v6_8.strike_currency_indicator = {}
 -- Size: Strike Currency Indicator
 gpw_wse_marketinformation_xdp_v6_8.strike_currency_indicator.size = 1
 
+-- Parse: Strike Currency Indicator
+gpw_wse_marketinformation_xdp_v6_8.strike_currency_indicator.parse = TvbRange.uint
+
 -- Display: Strike Currency Indicator
 gpw_wse_marketinformation_xdp_v6_8.strike_currency_indicator.display = function(value)
   return "Strike Currency Indicator: "..value
@@ -5755,7 +6157,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.strike_currency_indicator.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.strike_currency_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.strike_currency_indicator.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.strike_currency_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.strike_currency_indicator, range, value, display)
@@ -5769,6 +6171,9 @@ gpw_wse_marketinformation_xdp_v6_8.strike_price = {}
 -- Size: Strike Price
 gpw_wse_marketinformation_xdp_v6_8.strike_price.size = 4
 
+-- Parse: Strike Price
+gpw_wse_marketinformation_xdp_v6_8.strike_price.parse = TvbRange.uint
+
 -- Display: Strike Price
 gpw_wse_marketinformation_xdp_v6_8.strike_price.display = function(value)
   return "Strike Price: "..value
@@ -5778,7 +6183,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.strike_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.strike_price.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.strike_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.strike_price, range, value, display)
@@ -5792,6 +6197,9 @@ gpw_wse_marketinformation_xdp_v6_8.strike_price_scale_code = {}
 -- Size: Strike Price Scale Code
 gpw_wse_marketinformation_xdp_v6_8.strike_price_scale_code.size = 1
 
+-- Parse: Strike Price Scale Code
+gpw_wse_marketinformation_xdp_v6_8.strike_price_scale_code.parse = TvbRange.uint
+
 -- Display: Strike Price Scale Code
 gpw_wse_marketinformation_xdp_v6_8.strike_price_scale_code.display = function(value)
   return "Strike Price Scale Code: "..value
@@ -5801,7 +6209,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.strike_price_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.strike_price_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.strike_price_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.strike_price_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.strike_price_scale_code, range, value, display)
@@ -5815,6 +6223,9 @@ gpw_wse_marketinformation_xdp_v6_8.strike_scale_code = {}
 -- Size: Strike Scale Code
 gpw_wse_marketinformation_xdp_v6_8.strike_scale_code.size = 1
 
+-- Parse: Strike Scale Code
+gpw_wse_marketinformation_xdp_v6_8.strike_scale_code.parse = TvbRange.uint
+
 -- Display: Strike Scale Code
 gpw_wse_marketinformation_xdp_v6_8.strike_scale_code.display = function(value)
   return "Strike Scale Code: "..value
@@ -5824,7 +6235,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.strike_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.strike_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.strike_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.strike_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.strike_scale_code, range, value, display)
@@ -5861,6 +6272,9 @@ gpw_wse_marketinformation_xdp_v6_8.symbol_delta = {}
 -- Size: Symbol Delta
 gpw_wse_marketinformation_xdp_v6_8.symbol_delta.size = 1
 
+-- Parse: Symbol Delta
+gpw_wse_marketinformation_xdp_v6_8.symbol_delta.parse = TvbRange.string
+
 -- Display: Symbol Delta
 gpw_wse_marketinformation_xdp_v6_8.symbol_delta.display = function(value)
   if value == "+" then
@@ -5880,7 +6294,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.symbol_delta.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.symbol_delta.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.symbol_delta.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.symbol_delta.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.symbol_delta, range, value, display)
@@ -5893,6 +6307,9 @@ gpw_wse_marketinformation_xdp_v6_8.symbol_gamma = {}
 
 -- Size: Symbol Gamma
 gpw_wse_marketinformation_xdp_v6_8.symbol_gamma.size = 1
+
+-- Parse: Symbol Gamma
+gpw_wse_marketinformation_xdp_v6_8.symbol_gamma.parse = TvbRange.string
 
 -- Display: Symbol Gamma
 gpw_wse_marketinformation_xdp_v6_8.symbol_gamma.display = function(value)
@@ -5913,7 +6330,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.symbol_gamma.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.symbol_gamma.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.symbol_gamma.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.symbol_gamma.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.symbol_gamma, range, value, display)
@@ -5927,6 +6344,9 @@ gpw_wse_marketinformation_xdp_v6_8.symbol_index = {}
 -- Size: Symbol Index
 gpw_wse_marketinformation_xdp_v6_8.symbol_index.size = 4
 
+-- Parse: Symbol Index
+gpw_wse_marketinformation_xdp_v6_8.symbol_index.parse = TvbRange.uint
+
 -- Display: Symbol Index
 gpw_wse_marketinformation_xdp_v6_8.symbol_index.display = function(value)
   return "Symbol Index: "..value
@@ -5936,7 +6356,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.symbol_index.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.symbol_index.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.symbol_index.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.symbol_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.symbol_index, range, value, display)
@@ -5949,6 +6369,9 @@ gpw_wse_marketinformation_xdp_v6_8.symbol_rho = {}
 
 -- Size: Symbol Rho
 gpw_wse_marketinformation_xdp_v6_8.symbol_rho.size = 1
+
+-- Parse: Symbol Rho
+gpw_wse_marketinformation_xdp_v6_8.symbol_rho.parse = TvbRange.string
 
 -- Display: Symbol Rho
 gpw_wse_marketinformation_xdp_v6_8.symbol_rho.display = function(value)
@@ -5969,7 +6392,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.symbol_rho.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.symbol_rho.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.symbol_rho.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.symbol_rho.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.symbol_rho, range, value, display)
@@ -5982,6 +6405,9 @@ gpw_wse_marketinformation_xdp_v6_8.symbol_theta = {}
 
 -- Size: Symbol Theta
 gpw_wse_marketinformation_xdp_v6_8.symbol_theta.size = 1
+
+-- Parse: Symbol Theta
+gpw_wse_marketinformation_xdp_v6_8.symbol_theta.parse = TvbRange.string
 
 -- Display: Symbol Theta
 gpw_wse_marketinformation_xdp_v6_8.symbol_theta.display = function(value)
@@ -6002,7 +6428,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.symbol_theta.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.symbol_theta.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.symbol_theta.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.symbol_theta.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.symbol_theta, range, value, display)
@@ -6015,6 +6441,9 @@ gpw_wse_marketinformation_xdp_v6_8.symbol_vega = {}
 
 -- Size: Symbol Vega
 gpw_wse_marketinformation_xdp_v6_8.symbol_vega.size = 1
+
+-- Parse: Symbol Vega
+gpw_wse_marketinformation_xdp_v6_8.symbol_vega.parse = TvbRange.string
 
 -- Display: Symbol Vega
 gpw_wse_marketinformation_xdp_v6_8.symbol_vega.display = function(value)
@@ -6035,7 +6464,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.symbol_vega.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.symbol_vega.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.symbol_vega.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.symbol_vega.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.symbol_vega, range, value, display)
@@ -6048,6 +6477,9 @@ gpw_wse_marketinformation_xdp_v6_8.system_id = {}
 
 -- Size: System Id
 gpw_wse_marketinformation_xdp_v6_8.system_id.size = 4
+
+-- Parse: System Id
+gpw_wse_marketinformation_xdp_v6_8.system_id.parse = TvbRange.uint
 
 -- Display: System Id
 gpw_wse_marketinformation_xdp_v6_8.system_id.labels = {
@@ -6064,7 +6496,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.system_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.system_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.system_id.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.system_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.system_id, range, value, display)
@@ -6078,6 +6510,9 @@ gpw_wse_marketinformation_xdp_v6_8.tax_code = {}
 -- Size: Tax Code
 gpw_wse_marketinformation_xdp_v6_8.tax_code.size = 1
 
+-- Parse: Tax Code
+gpw_wse_marketinformation_xdp_v6_8.tax_code.parse = TvbRange.uint
+
 -- Display: Tax Code
 gpw_wse_marketinformation_xdp_v6_8.tax_code.display = function(value)
   return "Tax Code: "..value
@@ -6087,7 +6522,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.tax_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.tax_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.tax_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.tax_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.tax_code, range, value, display)
@@ -6124,6 +6559,9 @@ gpw_wse_marketinformation_xdp_v6_8.theta = {}
 -- Size: Theta
 gpw_wse_marketinformation_xdp_v6_8.theta.size = 4
 
+-- Parse: Theta
+gpw_wse_marketinformation_xdp_v6_8.theta.parse = TvbRange.uint
+
 -- Display: Theta
 gpw_wse_marketinformation_xdp_v6_8.theta.display = function(value)
   return "Theta: "..value
@@ -6133,7 +6571,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.theta.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.theta.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.theta.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.theta.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.theta, range, value, display)
@@ -6147,6 +6585,9 @@ gpw_wse_marketinformation_xdp_v6_8.theta_scale_code = {}
 -- Size: Theta Scale Code
 gpw_wse_marketinformation_xdp_v6_8.theta_scale_code.size = 1
 
+-- Parse: Theta Scale Code
+gpw_wse_marketinformation_xdp_v6_8.theta_scale_code.parse = TvbRange.uint
+
 -- Display: Theta Scale Code
 gpw_wse_marketinformation_xdp_v6_8.theta_scale_code.display = function(value)
   return "Theta Scale Code: "..value
@@ -6156,7 +6597,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.theta_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.theta_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.theta_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.theta_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.theta_scale_code, range, value, display)
@@ -6170,6 +6611,9 @@ gpw_wse_marketinformation_xdp_v6_8.third_reserved_1 = {}
 -- Size: Third Reserved 1
 gpw_wse_marketinformation_xdp_v6_8.third_reserved_1.size = 1
 
+-- Parse: Third Reserved 1
+gpw_wse_marketinformation_xdp_v6_8.third_reserved_1.parse = TvbRange.bytes
+
 -- Display: Third Reserved 1
 gpw_wse_marketinformation_xdp_v6_8.third_reserved_1.display = function(value)
   return "Third Reserved 1: "..value
@@ -6179,7 +6623,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.third_reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.third_reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = gpw_wse_marketinformation_xdp_v6_8.third_reserved_1.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.third_reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.third_reserved_1, range, range:raw(), display)
@@ -6193,6 +6637,9 @@ gpw_wse_marketinformation_xdp_v6_8.third_reserved_4 = {}
 -- Size: Third Reserved 4
 gpw_wse_marketinformation_xdp_v6_8.third_reserved_4.size = 4
 
+-- Parse: Third Reserved 4
+gpw_wse_marketinformation_xdp_v6_8.third_reserved_4.parse = TvbRange.bytes
+
 -- Display: Third Reserved 4
 gpw_wse_marketinformation_xdp_v6_8.third_reserved_4.display = function(value)
   return "Third Reserved 4: "..value
@@ -6202,7 +6649,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.third_reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.third_reserved_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = gpw_wse_marketinformation_xdp_v6_8.third_reserved_4.parse(range):tohex(false, " ")
   local display = gpw_wse_marketinformation_xdp_v6_8.third_reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.third_reserved_4, range, range:raw(), display)
@@ -6331,6 +6778,9 @@ gpw_wse_marketinformation_xdp_v6_8.trading_currency_indicator = {}
 -- Size: Trading Currency Indicator
 gpw_wse_marketinformation_xdp_v6_8.trading_currency_indicator.size = 1
 
+-- Parse: Trading Currency Indicator
+gpw_wse_marketinformation_xdp_v6_8.trading_currency_indicator.parse = TvbRange.uint
+
 -- Display: Trading Currency Indicator
 gpw_wse_marketinformation_xdp_v6_8.trading_currency_indicator.display = function(value)
   return "Trading Currency Indicator: "..value
@@ -6340,7 +6790,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.trading_currency_indicator.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.trading_currency_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.trading_currency_indicator.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.trading_currency_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.trading_currency_indicator, range, value, display)
@@ -6381,6 +6831,9 @@ gpw_wse_marketinformation_xdp_v6_8.trading_value = {}
 -- Size: Trading Value
 gpw_wse_marketinformation_xdp_v6_8.trading_value.size = 8
 
+-- Parse: Trading Value
+gpw_wse_marketinformation_xdp_v6_8.trading_value.parse = TvbRange.uint64
+
 -- Display: Trading Value
 gpw_wse_marketinformation_xdp_v6_8.trading_value.display = function(value)
   return "Trading Value: "..value
@@ -6390,7 +6843,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.trading_value.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.trading_value.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = gpw_wse_marketinformation_xdp_v6_8.trading_value.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.trading_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.trading_value, range, value, display)
@@ -6404,6 +6857,9 @@ gpw_wse_marketinformation_xdp_v6_8.trading_value_currency = {}
 -- Size: Trading Value Currency
 gpw_wse_marketinformation_xdp_v6_8.trading_value_currency.size = 8
 
+-- Parse: Trading Value Currency
+gpw_wse_marketinformation_xdp_v6_8.trading_value_currency.parse = TvbRange.uint64
+
 -- Display: Trading Value Currency
 gpw_wse_marketinformation_xdp_v6_8.trading_value_currency.display = function(value)
   return "Trading Value Currency: "..value
@@ -6413,7 +6869,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.trading_value_currency.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.trading_value_currency.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = gpw_wse_marketinformation_xdp_v6_8.trading_value_currency.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.trading_value_currency.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.trading_value_currency, range, value, display)
@@ -6427,6 +6883,9 @@ gpw_wse_marketinformation_xdp_v6_8.trading_value_currency_scale_code = {}
 -- Size: Trading Value Currency Scale Code
 gpw_wse_marketinformation_xdp_v6_8.trading_value_currency_scale_code.size = 1
 
+-- Parse: Trading Value Currency Scale Code
+gpw_wse_marketinformation_xdp_v6_8.trading_value_currency_scale_code.parse = TvbRange.uint
+
 -- Display: Trading Value Currency Scale Code
 gpw_wse_marketinformation_xdp_v6_8.trading_value_currency_scale_code.display = function(value)
   return "Trading Value Currency Scale Code: "..value
@@ -6436,7 +6895,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.trading_value_currency_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.trading_value_currency_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.trading_value_currency_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.trading_value_currency_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.trading_value_currency_scale_code, range, value, display)
@@ -6450,6 +6909,9 @@ gpw_wse_marketinformation_xdp_v6_8.trading_value_scale_code = {}
 -- Size: Trading Value Scale Code
 gpw_wse_marketinformation_xdp_v6_8.trading_value_scale_code.size = 1
 
+-- Parse: Trading Value Scale Code
+gpw_wse_marketinformation_xdp_v6_8.trading_value_scale_code.parse = TvbRange.uint
+
 -- Display: Trading Value Scale Code
 gpw_wse_marketinformation_xdp_v6_8.trading_value_scale_code.display = function(value)
   return "Trading Value Scale Code: "..value
@@ -6459,7 +6921,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.trading_value_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.trading_value_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.trading_value_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.trading_value_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.trading_value_scale_code, range, value, display)
@@ -6473,6 +6935,9 @@ gpw_wse_marketinformation_xdp_v6_8.trading_volume = {}
 -- Size: Trading Volume
 gpw_wse_marketinformation_xdp_v6_8.trading_volume.size = 4
 
+-- Parse: Trading Volume
+gpw_wse_marketinformation_xdp_v6_8.trading_volume.parse = TvbRange.uint
+
 -- Display: Trading Volume
 gpw_wse_marketinformation_xdp_v6_8.trading_volume.display = function(value)
   return "Trading Volume: "..value
@@ -6482,7 +6947,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.trading_volume.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.trading_volume.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.trading_volume.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.trading_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.trading_volume, range, value, display)
@@ -6496,6 +6961,9 @@ gpw_wse_marketinformation_xdp_v6_8.transaction_number = {}
 -- Size: Transaction Number
 gpw_wse_marketinformation_xdp_v6_8.transaction_number.size = 4
 
+-- Parse: Transaction Number
+gpw_wse_marketinformation_xdp_v6_8.transaction_number.parse = TvbRange.uint
+
 -- Display: Transaction Number
 gpw_wse_marketinformation_xdp_v6_8.transaction_number.display = function(value)
   return "Transaction Number: "..value
@@ -6505,7 +6973,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.transaction_number.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.transaction_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.transaction_number.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.transaction_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.transaction_number, range, value, display)
@@ -6519,6 +6987,9 @@ gpw_wse_marketinformation_xdp_v6_8.transactions_number = {}
 -- Size: Transactions Number
 gpw_wse_marketinformation_xdp_v6_8.transactions_number.size = 4
 
+-- Parse: Transactions Number
+gpw_wse_marketinformation_xdp_v6_8.transactions_number.parse = TvbRange.uint
+
 -- Display: Transactions Number
 gpw_wse_marketinformation_xdp_v6_8.transactions_number.display = function(value)
   return "Transactions Number: "..value
@@ -6528,7 +6999,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.transactions_number.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.transactions_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.transactions_number.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.transactions_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.transactions_number, range, value, display)
@@ -6696,6 +7167,9 @@ gpw_wse_marketinformation_xdp_v6_8.type_of_derivatives = {}
 -- Size: Type Of Derivatives
 gpw_wse_marketinformation_xdp_v6_8.type_of_derivatives.size = 1
 
+-- Parse: Type Of Derivatives
+gpw_wse_marketinformation_xdp_v6_8.type_of_derivatives.parse = TvbRange.string
+
 -- Display: Type Of Derivatives
 gpw_wse_marketinformation_xdp_v6_8.type_of_derivatives.labels = {
   ["1"] = "Type Of Derivatives: Inav Indicative Net Asset Value For Etf Exchange Traded Funds (1)",
@@ -6712,7 +7186,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.type_of_derivatives.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.type_of_derivatives.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.type_of_derivatives.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.type_of_derivatives.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.type_of_derivatives, range, value, display)
@@ -6725,6 +7199,9 @@ gpw_wse_marketinformation_xdp_v6_8.type_of_instrument = {}
 
 -- Size: Type Of Instrument
 gpw_wse_marketinformation_xdp_v6_8.type_of_instrument.size = 2
+
+-- Parse: Type Of Instrument
+gpw_wse_marketinformation_xdp_v6_8.type_of_instrument.parse = TvbRange.uint
 
 -- Display: Type Of Instrument
 gpw_wse_marketinformation_xdp_v6_8.type_of_instrument.labels = {
@@ -6777,7 +7254,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.type_of_instrument.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.type_of_instrument.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.type_of_instrument.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.type_of_instrument.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.type_of_instrument, range, value, display)
@@ -6791,6 +7268,9 @@ gpw_wse_marketinformation_xdp_v6_8.type_of_market_admission = {}
 -- Size: Type Of Market Admission
 gpw_wse_marketinformation_xdp_v6_8.type_of_market_admission.size = 1
 
+-- Parse: Type Of Market Admission
+gpw_wse_marketinformation_xdp_v6_8.type_of_market_admission.parse = TvbRange.string
+
 -- Display: Type Of Market Admission
 gpw_wse_marketinformation_xdp_v6_8.type_of_market_admission.display = function(value)
   return "Type Of Market Admission: "..value
@@ -6800,7 +7280,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.type_of_market_admission.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.type_of_market_admission.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.type_of_market_admission.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.type_of_market_admission.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.type_of_market_admission, range, value, display)
@@ -6814,6 +7294,9 @@ gpw_wse_marketinformation_xdp_v6_8.type_off_recipient = {}
 -- Size: Type Off Recipient
 gpw_wse_marketinformation_xdp_v6_8.type_off_recipient.size = 1
 
+-- Parse: Type Off Recipient
+gpw_wse_marketinformation_xdp_v6_8.type_off_recipient.parse = TvbRange.string
+
 -- Display: Type Off Recipient
 gpw_wse_marketinformation_xdp_v6_8.type_off_recipient.display = function(value)
   return "Type Off Recipient: "..value
@@ -6823,7 +7306,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.type_off_recipient.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.type_off_recipient.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.type_off_recipient.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.type_off_recipient.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.type_off_recipient, range, value, display)
@@ -6906,6 +7389,9 @@ gpw_wse_marketinformation_xdp_v6_8.value_at_risk = {}
 -- Size: Value At Risk
 gpw_wse_marketinformation_xdp_v6_8.value_at_risk.size = 1
 
+-- Parse: Value At Risk
+gpw_wse_marketinformation_xdp_v6_8.value_at_risk.parse = TvbRange.string
+
 -- Display: Value At Risk
 gpw_wse_marketinformation_xdp_v6_8.value_at_risk.display = function(value)
   return "Value At Risk: "..value
@@ -6915,7 +7401,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.value_at_risk.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.value_at_risk.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_marketinformation_xdp_v6_8.value_at_risk.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.value_at_risk.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.value_at_risk, range, value, display)
@@ -6929,6 +7415,9 @@ gpw_wse_marketinformation_xdp_v6_8.value_block_trades = {}
 -- Size: Value Block Trades
 gpw_wse_marketinformation_xdp_v6_8.value_block_trades.size = 4
 
+-- Parse: Value Block Trades
+gpw_wse_marketinformation_xdp_v6_8.value_block_trades.parse = TvbRange.uint
+
 -- Display: Value Block Trades
 gpw_wse_marketinformation_xdp_v6_8.value_block_trades.display = function(value)
   return "Value Block Trades: "..value
@@ -6938,7 +7427,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.value_block_trades.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.value_block_trades.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.value_block_trades.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.value_block_trades.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.value_block_trades, range, value, display)
@@ -6952,6 +7441,9 @@ gpw_wse_marketinformation_xdp_v6_8.value_block_trades_scale_code = {}
 -- Size: Value Block Trades Scale Code
 gpw_wse_marketinformation_xdp_v6_8.value_block_trades_scale_code.size = 1
 
+-- Parse: Value Block Trades Scale Code
+gpw_wse_marketinformation_xdp_v6_8.value_block_trades_scale_code.parse = TvbRange.uint
+
 -- Display: Value Block Trades Scale Code
 gpw_wse_marketinformation_xdp_v6_8.value_block_trades_scale_code.display = function(value)
   return "Value Block Trades Scale Code: "..value
@@ -6961,7 +7453,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.value_block_trades_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.value_block_trades_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.value_block_trades_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.value_block_trades_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.value_block_trades_scale_code, range, value, display)
@@ -6975,6 +7467,9 @@ gpw_wse_marketinformation_xdp_v6_8.value_short_selling_trades = {}
 -- Size: Value Short Selling Trades
 gpw_wse_marketinformation_xdp_v6_8.value_short_selling_trades.size = 4
 
+-- Parse: Value Short Selling Trades
+gpw_wse_marketinformation_xdp_v6_8.value_short_selling_trades.parse = TvbRange.uint
+
 -- Display: Value Short Selling Trades
 gpw_wse_marketinformation_xdp_v6_8.value_short_selling_trades.display = function(value)
   return "Value Short Selling Trades: "..value
@@ -6984,7 +7479,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.value_short_selling_trades.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.value_short_selling_trades.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.value_short_selling_trades.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.value_short_selling_trades.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.value_short_selling_trades, range, value, display)
@@ -6998,6 +7493,9 @@ gpw_wse_marketinformation_xdp_v6_8.value_short_selling_trades_scale_code = {}
 -- Size: Value Short Selling Trades Scale Code
 gpw_wse_marketinformation_xdp_v6_8.value_short_selling_trades_scale_code.size = 1
 
+-- Parse: Value Short Selling Trades Scale Code
+gpw_wse_marketinformation_xdp_v6_8.value_short_selling_trades_scale_code.parse = TvbRange.uint
+
 -- Display: Value Short Selling Trades Scale Code
 gpw_wse_marketinformation_xdp_v6_8.value_short_selling_trades_scale_code.display = function(value)
   return "Value Short Selling Trades Scale Code: "..value
@@ -7007,7 +7505,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.value_short_selling_trades_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.value_short_selling_trades_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.value_short_selling_trades_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.value_short_selling_trades_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.value_short_selling_trades_scale_code, range, value, display)
@@ -7021,6 +7519,9 @@ gpw_wse_marketinformation_xdp_v6_8.variation = {}
 -- Size: Variation
 gpw_wse_marketinformation_xdp_v6_8.variation.size = 4
 
+-- Parse: Variation
+gpw_wse_marketinformation_xdp_v6_8.variation.parse = TvbRange.int
+
 -- Display: Variation
 gpw_wse_marketinformation_xdp_v6_8.variation.display = function(value)
   return "Variation: "..value
@@ -7030,7 +7531,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.variation.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.variation.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = gpw_wse_marketinformation_xdp_v6_8.variation.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.variation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.variation, range, value, display)
@@ -7044,6 +7545,9 @@ gpw_wse_marketinformation_xdp_v6_8.variation_scale_code = {}
 -- Size: Variation Scale Code
 gpw_wse_marketinformation_xdp_v6_8.variation_scale_code.size = 1
 
+-- Parse: Variation Scale Code
+gpw_wse_marketinformation_xdp_v6_8.variation_scale_code.parse = TvbRange.uint
+
 -- Display: Variation Scale Code
 gpw_wse_marketinformation_xdp_v6_8.variation_scale_code.display = function(value)
   return "Variation Scale Code: "..value
@@ -7053,7 +7557,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.variation_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.variation_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.variation_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.variation_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.variation_scale_code, range, value, display)
@@ -7067,6 +7571,9 @@ gpw_wse_marketinformation_xdp_v6_8.vega = {}
 -- Size: Vega
 gpw_wse_marketinformation_xdp_v6_8.vega.size = 4
 
+-- Parse: Vega
+gpw_wse_marketinformation_xdp_v6_8.vega.parse = TvbRange.uint
+
 -- Display: Vega
 gpw_wse_marketinformation_xdp_v6_8.vega.display = function(value)
   return "Vega: "..value
@@ -7076,7 +7583,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.vega.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.vega.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.vega.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.vega.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.vega, range, value, display)
@@ -7090,6 +7597,9 @@ gpw_wse_marketinformation_xdp_v6_8.vega_scale_code = {}
 -- Size: Vega Scale Code
 gpw_wse_marketinformation_xdp_v6_8.vega_scale_code.size = 1
 
+-- Parse: Vega Scale Code
+gpw_wse_marketinformation_xdp_v6_8.vega_scale_code.parse = TvbRange.uint
+
 -- Display: Vega Scale Code
 gpw_wse_marketinformation_xdp_v6_8.vega_scale_code.display = function(value)
   return "Vega Scale Code: "..value
@@ -7099,7 +7609,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.vega_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.vega_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.vega_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.vega_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.vega_scale_code, range, value, display)
@@ -7113,6 +7623,9 @@ gpw_wse_marketinformation_xdp_v6_8.volatility = {}
 -- Size: Volatility
 gpw_wse_marketinformation_xdp_v6_8.volatility.size = 4
 
+-- Parse: Volatility
+gpw_wse_marketinformation_xdp_v6_8.volatility.parse = TvbRange.uint
+
 -- Display: Volatility
 gpw_wse_marketinformation_xdp_v6_8.volatility.display = function(value)
   return "Volatility: "..value
@@ -7122,7 +7635,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.volatility.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.volatility.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.volatility.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.volatility.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.volatility, range, value, display)
@@ -7136,6 +7649,9 @@ gpw_wse_marketinformation_xdp_v6_8.volatility_scale_code = {}
 -- Size: Volatility Scale Code
 gpw_wse_marketinformation_xdp_v6_8.volatility_scale_code.size = 1
 
+-- Parse: Volatility Scale Code
+gpw_wse_marketinformation_xdp_v6_8.volatility_scale_code.parse = TvbRange.uint
+
 -- Display: Volatility Scale Code
 gpw_wse_marketinformation_xdp_v6_8.volatility_scale_code.display = function(value)
   return "Volatility Scale Code: "..value
@@ -7145,7 +7661,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.volatility_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.volatility_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.volatility_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.volatility_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.volatility_scale_code, range, value, display)
@@ -7159,6 +7675,9 @@ gpw_wse_marketinformation_xdp_v6_8.volume_block_trades = {}
 -- Size: Volume Block Trades
 gpw_wse_marketinformation_xdp_v6_8.volume_block_trades.size = 4
 
+-- Parse: Volume Block Trades
+gpw_wse_marketinformation_xdp_v6_8.volume_block_trades.parse = TvbRange.uint
+
 -- Display: Volume Block Trades
 gpw_wse_marketinformation_xdp_v6_8.volume_block_trades.display = function(value)
   return "Volume Block Trades: "..value
@@ -7168,7 +7687,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.volume_block_trades.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.volume_block_trades.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.volume_block_trades.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.volume_block_trades.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.volume_block_trades, range, value, display)
@@ -7182,6 +7701,9 @@ gpw_wse_marketinformation_xdp_v6_8.volume_short_selling_trades = {}
 -- Size: Volume Short Selling Trades
 gpw_wse_marketinformation_xdp_v6_8.volume_short_selling_trades.size = 4
 
+-- Parse: Volume Short Selling Trades
+gpw_wse_marketinformation_xdp_v6_8.volume_short_selling_trades.parse = TvbRange.uint
+
 -- Display: Volume Short Selling Trades
 gpw_wse_marketinformation_xdp_v6_8.volume_short_selling_trades.display = function(value)
   return "Volume Short Selling Trades: "..value
@@ -7191,7 +7713,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.volume_short_selling_trades.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.volume_short_selling_trades.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.volume_short_selling_trades.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.volume_short_selling_trades.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.volume_short_selling_trades, range, value, display)
@@ -7205,6 +7727,9 @@ gpw_wse_marketinformation_xdp_v6_8.vwap_blocktrade = {}
 -- Size: Vwap Blocktrade
 gpw_wse_marketinformation_xdp_v6_8.vwap_blocktrade.size = 4
 
+-- Parse: Vwap Blocktrade
+gpw_wse_marketinformation_xdp_v6_8.vwap_blocktrade.parse = TvbRange.uint
+
 -- Display: Vwap Blocktrade
 gpw_wse_marketinformation_xdp_v6_8.vwap_blocktrade.display = function(value)
   return "Vwap Blocktrade: "..value
@@ -7214,7 +7739,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.vwap_blocktrade.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.vwap_blocktrade.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.vwap_blocktrade.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.vwap_blocktrade.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.vwap_blocktrade, range, value, display)
@@ -7228,6 +7753,9 @@ gpw_wse_marketinformation_xdp_v6_8.vwap_blocktrade_scale_code = {}
 -- Size: Vwap Blocktrade Scale Code
 gpw_wse_marketinformation_xdp_v6_8.vwap_blocktrade_scale_code.size = 1
 
+-- Parse: Vwap Blocktrade Scale Code
+gpw_wse_marketinformation_xdp_v6_8.vwap_blocktrade_scale_code.parse = TvbRange.uint
+
 -- Display: Vwap Blocktrade Scale Code
 gpw_wse_marketinformation_xdp_v6_8.vwap_blocktrade_scale_code.display = function(value)
   return "Vwap Blocktrade Scale Code: "..value
@@ -7237,7 +7765,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.vwap_blocktrade_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.vwap_blocktrade_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.vwap_blocktrade_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.vwap_blocktrade_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.vwap_blocktrade_scale_code, range, value, display)
@@ -7251,6 +7779,9 @@ gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_max = {}
 -- Size: Warrant Threshold Max
 gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_max.size = 4
 
+-- Parse: Warrant Threshold Max
+gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_max.parse = TvbRange.uint
+
 -- Display: Warrant Threshold Max
 gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_max.display = function(value)
   return "Warrant Threshold Max: "..value
@@ -7260,7 +7791,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_max.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_max.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_max.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_max.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.warrant_threshold_max, range, value, display)
@@ -7274,6 +7805,9 @@ gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_max_scale_code = {}
 -- Size: Warrant Threshold Max Scale Code
 gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_max_scale_code.size = 1
 
+-- Parse: Warrant Threshold Max Scale Code
+gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_max_scale_code.parse = TvbRange.uint
+
 -- Display: Warrant Threshold Max Scale Code
 gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_max_scale_code.display = function(value)
   return "Warrant Threshold Max Scale Code: "..value
@@ -7283,7 +7817,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_max_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_max_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_max_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_max_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.warrant_threshold_max_scale_code, range, value, display)
@@ -7297,6 +7831,9 @@ gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_min = {}
 -- Size: Warrant Threshold Min
 gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_min.size = 4
 
+-- Parse: Warrant Threshold Min
+gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_min.parse = TvbRange.uint
+
 -- Display: Warrant Threshold Min
 gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_min.display = function(value)
   return "Warrant Threshold Min: "..value
@@ -7306,7 +7843,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_min.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_min.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_min.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_min.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.warrant_threshold_min, range, value, display)
@@ -7320,6 +7857,9 @@ gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_min_scale_code = {}
 -- Size: Warrant Threshold Min Scale Code
 gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_min_scale_code.size = 1
 
+-- Parse: Warrant Threshold Min Scale Code
+gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_min_scale_code.parse = TvbRange.uint
+
 -- Display: Warrant Threshold Min Scale Code
 gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_min_scale_code.display = function(value)
   return "Warrant Threshold Min Scale Code: "..value
@@ -7329,7 +7869,7 @@ end
 gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_min_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_min_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_min_scale_code.parse(range)
   local display = gpw_wse_marketinformation_xdp_v6_8.warrant_threshold_min_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_marketinformation_xdp_v6_8.fields.warrant_threshold_min_scale_code, range, value, display)

@@ -226,6 +226,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.active_instrument_count = {}
 -- Size: Active Instrument Count
 coinbase_deribit_marketdataapi_sbe_v1_0.active_instrument_count.size = 4
 
+-- Parse: Active Instrument Count
+coinbase_deribit_marketdataapi_sbe_v1_0.active_instrument_count.parse = TvbRange.le_int
+
 -- Display: Active Instrument Count
 coinbase_deribit_marketdataapi_sbe_v1_0.active_instrument_count.display = function(value)
   return "Active Instrument Count: "..value
@@ -235,7 +238,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.active_instrument_count.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.active_instrument_count.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.active_instrument_count.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.active_instrument_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.active_instrument_count, range, value, display)
@@ -249,6 +252,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.begin_seq_num = {}
 -- Size: Begin Seq Num
 coinbase_deribit_marketdataapi_sbe_v1_0.begin_seq_num.size = 8
 
+-- Parse: Begin Seq Num
+coinbase_deribit_marketdataapi_sbe_v1_0.begin_seq_num.parse = TvbRange.le_int64
+
 -- Display: Begin Seq Num
 coinbase_deribit_marketdataapi_sbe_v1_0.begin_seq_num.display = function(value)
   return "Begin Seq Num: "..value
@@ -258,7 +264,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.begin_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.begin_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.begin_seq_num.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.begin_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.begin_seq_num, range, value, display)
@@ -272,6 +278,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.block_length = {}
 -- Size: Block Length
 coinbase_deribit_marketdataapi_sbe_v1_0.block_length.size = 2
 
+-- Parse: Block Length
+coinbase_deribit_marketdataapi_sbe_v1_0.block_length.parse = TvbRange.le_uint
+
 -- Display: Block Length
 coinbase_deribit_marketdataapi_sbe_v1_0.block_length.display = function(value)
   return "Block Length: "..value
@@ -281,7 +290,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.block_length.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.block_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.block_length.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.block_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.block_length, range, value, display)
@@ -294,6 +303,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.block_rfq_id = {}
 
 -- Size: Block Rfq Id
 coinbase_deribit_marketdataapi_sbe_v1_0.block_rfq_id.size = 8
+
+-- Parse: Block Rfq Id
+coinbase_deribit_marketdataapi_sbe_v1_0.block_rfq_id.parse = TvbRange.le_int64
 
 -- Display: Block Rfq Id
 coinbase_deribit_marketdataapi_sbe_v1_0.block_rfq_id.display = function(value)
@@ -309,7 +321,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.block_rfq_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.block_rfq_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.block_rfq_id.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.block_rfq_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.block_rfq_id, range, value, display)
@@ -323,6 +335,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.block_trade_id = {}
 -- Size: Block Trade Id
 coinbase_deribit_marketdataapi_sbe_v1_0.block_trade_id.size = 8
 
+-- Parse: Block Trade Id
+coinbase_deribit_marketdataapi_sbe_v1_0.block_trade_id.parse = TvbRange.le_int64
+
 -- Display: Block Trade Id
 coinbase_deribit_marketdataapi_sbe_v1_0.block_trade_id.display = function(value)
   return "Block Trade Id: "..value
@@ -332,7 +347,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.block_trade_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.block_trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.block_trade_id.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.block_trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.block_trade_id, range, value, display)
@@ -346,6 +361,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.channel_id = {}
 -- Size: Channel Id
 coinbase_deribit_marketdataapi_sbe_v1_0.channel_id.size = 4
 
+-- Parse: Channel Id
+coinbase_deribit_marketdataapi_sbe_v1_0.channel_id.parse = TvbRange.le_int
+
 -- Display: Channel Id
 coinbase_deribit_marketdataapi_sbe_v1_0.channel_id.display = function(value)
   return "Channel Id: "..value
@@ -355,7 +373,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.channel_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.channel_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.channel_id.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.channel_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.channel_id, range, value, display)
@@ -369,6 +387,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.current_funding = {}
 -- Size: Current Funding
 coinbase_deribit_marketdataapi_sbe_v1_0.current_funding.size = 8
 
+-- Parse: Current Funding
+coinbase_deribit_marketdataapi_sbe_v1_0.current_funding.parse = TvbRange.le_float
+
 -- Display: Current Funding
 coinbase_deribit_marketdataapi_sbe_v1_0.current_funding.display = function(value)
   return "Current Funding: "..value
@@ -378,7 +399,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.current_funding.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.current_funding.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.current_funding.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.current_funding.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.current_funding, range, value, display)
@@ -391,6 +412,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.deepest_price = {}
 
 -- Size: Deepest Price
 coinbase_deribit_marketdataapi_sbe_v1_0.deepest_price.size = 8
+
+-- Parse: Deepest Price
+coinbase_deribit_marketdataapi_sbe_v1_0.deepest_price.parse = TvbRange.le_int64
 
 -- Display: Deepest Price
 coinbase_deribit_marketdataapi_sbe_v1_0.deepest_price.display = function(value)
@@ -406,7 +430,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.deepest_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.deepest_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_deribit_marketdataapi_sbe_v1_0.deepest_price.parse(range)
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.deepest_price.translate(raw)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.deepest_price.display(value, buffer, offset, packet, parent)
 
@@ -420,6 +444,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.delivery_price = {}
 
 -- Size: Delivery Price
 coinbase_deribit_marketdataapi_sbe_v1_0.delivery_price.size = 8
+
+-- Parse: Delivery Price
+coinbase_deribit_marketdataapi_sbe_v1_0.delivery_price.parse = TvbRange.le_int64
 
 -- Display: Delivery Price
 coinbase_deribit_marketdataapi_sbe_v1_0.delivery_price.display = function(raw, value)
@@ -445,7 +472,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.delivery_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.delivery_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_deribit_marketdataapi_sbe_v1_0.delivery_price.parse(range)
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.delivery_price.translate(raw)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.delivery_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -499,6 +526,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.estimated_delivery_price = {}
 -- Size: Estimated Delivery Price
 coinbase_deribit_marketdataapi_sbe_v1_0.estimated_delivery_price.size = 8
 
+-- Parse: Estimated Delivery Price
+coinbase_deribit_marketdataapi_sbe_v1_0.estimated_delivery_price.parse = TvbRange.le_int64
+
 -- Display: Estimated Delivery Price
 coinbase_deribit_marketdataapi_sbe_v1_0.estimated_delivery_price.display = function(raw, value)
   -- Check null sentinel value
@@ -523,7 +553,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.estimated_delivery_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.estimated_delivery_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_deribit_marketdataapi_sbe_v1_0.estimated_delivery_price.parse(range)
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.estimated_delivery_price.translate(raw)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.estimated_delivery_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -538,11 +568,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.execution_timestamp = {}
 -- Size: Execution Timestamp
 coinbase_deribit_marketdataapi_sbe_v1_0.execution_timestamp.size = 8
 
+-- Parse: Execution Timestamp
+coinbase_deribit_marketdataapi_sbe_v1_0.execution_timestamp.parse = TvbRange.le_int64
+
 -- Dissect: Execution Timestamp
 coinbase_deribit_marketdataapi_sbe_v1_0.execution_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.execution_timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.execution_timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.execution_timestamp
@@ -568,11 +601,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.expiry_time = {}
 -- Size: Expiry Time
 coinbase_deribit_marketdataapi_sbe_v1_0.expiry_time.size = 8
 
+-- Parse: Expiry Time
+coinbase_deribit_marketdataapi_sbe_v1_0.expiry_time.parse = TvbRange.le_int64
+
 -- Dissect: Expiry Time
 coinbase_deribit_marketdataapi_sbe_v1_0.expiry_time.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.expiry_time.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.expiry_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.expiry_time
@@ -598,6 +634,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.fill_price = {}
 -- Size: Fill Price
 coinbase_deribit_marketdataapi_sbe_v1_0.fill_price.size = 8
 
+-- Parse: Fill Price
+coinbase_deribit_marketdataapi_sbe_v1_0.fill_price.parse = TvbRange.le_int64
+
 -- Display: Fill Price
 coinbase_deribit_marketdataapi_sbe_v1_0.fill_price.display = function(value)
   return "Fill Price: "..value
@@ -612,7 +651,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.fill_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.fill_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_deribit_marketdataapi_sbe_v1_0.fill_price.parse(range)
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.fill_price.translate(raw)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.fill_price.display(value, buffer, offset, packet, parent)
 
@@ -627,6 +666,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.fill_qty_mantissa = {}
 -- Size: Fill Qty Mantissa
 coinbase_deribit_marketdataapi_sbe_v1_0.fill_qty_mantissa.size = 8
 
+-- Parse: Fill Qty Mantissa
+coinbase_deribit_marketdataapi_sbe_v1_0.fill_qty_mantissa.parse = TvbRange.le_int64
+
 -- Display: Fill Qty Mantissa
 coinbase_deribit_marketdataapi_sbe_v1_0.fill_qty_mantissa.display = function(value)
   return "Fill Qty Mantissa: "..value
@@ -636,7 +678,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.fill_qty_mantissa.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.fill_qty_mantissa.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.fill_qty_mantissa.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.fill_qty_mantissa.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.fill_qty_mantissa, range, value, display)
@@ -650,6 +692,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.funding_8h = {}
 -- Size: Funding 8h
 coinbase_deribit_marketdataapi_sbe_v1_0.funding_8h.size = 8
 
+-- Parse: Funding 8h
+coinbase_deribit_marketdataapi_sbe_v1_0.funding_8h.parse = TvbRange.le_float
+
 -- Display: Funding 8h
 coinbase_deribit_marketdataapi_sbe_v1_0.funding_8h.display = function(value)
   return "Funding 8h: "..value
@@ -659,7 +704,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.funding_8h.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.funding_8h.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.funding_8h.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.funding_8h.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.funding_8h, range, value, display)
@@ -673,6 +718,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.implied_volatility = {}
 -- Size: Implied Volatility
 coinbase_deribit_marketdataapi_sbe_v1_0.implied_volatility.size = 8
 
+-- Parse: Implied Volatility
+coinbase_deribit_marketdataapi_sbe_v1_0.implied_volatility.parse = TvbRange.le_float
+
 -- Display: Implied Volatility
 coinbase_deribit_marketdataapi_sbe_v1_0.implied_volatility.display = function(value)
   return "Implied Volatility: "..value
@@ -682,7 +730,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.implied_volatility.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.implied_volatility.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.implied_volatility.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.implied_volatility.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.implied_volatility, range, value, display)
@@ -696,6 +744,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.increment_seq_num = {}
 -- Size: Increment Seq Num
 coinbase_deribit_marketdataapi_sbe_v1_0.increment_seq_num.size = 8
 
+-- Parse: Increment Seq Num
+coinbase_deribit_marketdataapi_sbe_v1_0.increment_seq_num.parse = TvbRange.le_int64
+
 -- Display: Increment Seq Num
 coinbase_deribit_marketdataapi_sbe_v1_0.increment_seq_num.display = function(value)
   return "Increment Seq Num: "..value
@@ -705,7 +756,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.increment_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.increment_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.increment_seq_num.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.increment_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.increment_seq_num, range, value, display)
@@ -719,6 +770,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.incremental_seq_num = {}
 -- Size: Incremental Seq Num
 coinbase_deribit_marketdataapi_sbe_v1_0.incremental_seq_num.size = 8
 
+-- Parse: Incremental Seq Num
+coinbase_deribit_marketdataapi_sbe_v1_0.incremental_seq_num.parse = TvbRange.le_int64
+
 -- Display: Incremental Seq Num
 coinbase_deribit_marketdataapi_sbe_v1_0.incremental_seq_num.display = function(value)
   return "Incremental Seq Num: "..value
@@ -728,7 +782,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.incremental_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.incremental_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.incremental_seq_num.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.incremental_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.incremental_seq_num, range, value, display)
@@ -742,11 +796,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.incremental_timestamp = {}
 -- Size: Incremental Timestamp
 coinbase_deribit_marketdataapi_sbe_v1_0.incremental_timestamp.size = 8
 
+-- Parse: Incremental Timestamp
+coinbase_deribit_marketdataapi_sbe_v1_0.incremental_timestamp.parse = TvbRange.le_int64
+
 -- Dissect: Incremental Timestamp
 coinbase_deribit_marketdataapi_sbe_v1_0.incremental_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.incremental_timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.incremental_timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.incremental_timestamp
@@ -765,6 +822,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.index_id = {}
 -- Size: Index Id
 coinbase_deribit_marketdataapi_sbe_v1_0.index_id.size = 8
 
+-- Parse: Index Id
+coinbase_deribit_marketdataapi_sbe_v1_0.index_id.parse = TvbRange.le_int64
+
 -- Display: Index Id
 coinbase_deribit_marketdataapi_sbe_v1_0.index_id.display = function(value)
   return "Index Id: "..value
@@ -774,7 +834,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.index_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.index_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.index_id.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.index_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.index_id, range, value, display)
@@ -787,6 +847,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.index_price = {}
 
 -- Size: Index Price
 coinbase_deribit_marketdataapi_sbe_v1_0.index_price.size = 8
+
+-- Parse: Index Price
+coinbase_deribit_marketdataapi_sbe_v1_0.index_price.parse = TvbRange.le_int64
 
 -- Display: Index Price
 coinbase_deribit_marketdataapi_sbe_v1_0.index_price.display = function(value)
@@ -802,7 +865,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.index_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.index_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_deribit_marketdataapi_sbe_v1_0.index_price.parse(range)
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.index_price.translate(raw)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.index_price.display(value, buffer, offset, packet, parent)
 
@@ -817,6 +880,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.instrument_id = {}
 -- Size: Instrument Id
 coinbase_deribit_marketdataapi_sbe_v1_0.instrument_id.size = 8
 
+-- Parse: Instrument Id
+coinbase_deribit_marketdataapi_sbe_v1_0.instrument_id.parse = TvbRange.le_int64
+
 -- Display: Instrument Id
 coinbase_deribit_marketdataapi_sbe_v1_0.instrument_id.display = function(value)
   return "Instrument Id: "..value
@@ -826,7 +892,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.instrument_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.instrument_id.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.instrument_id, range, value, display)
@@ -839,6 +905,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_size = {}
 
 -- Size: Large Tick Size
 coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_size.size = 8
+
+-- Parse: Large Tick Size
+coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_size.parse = TvbRange.le_int64
 
 -- Display: Large Tick Size
 coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_size.display = function(value)
@@ -854,7 +923,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_size.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_size.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_size.parse(range)
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_size.translate(raw)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.large_tick_size.display(value, buffer, offset, packet, parent)
 
@@ -869,6 +938,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.leg_instrument_id = {}
 -- Size: Leg Instrument Id
 coinbase_deribit_marketdataapi_sbe_v1_0.leg_instrument_id.size = 8
 
+-- Parse: Leg Instrument Id
+coinbase_deribit_marketdataapi_sbe_v1_0.leg_instrument_id.parse = TvbRange.le_int64
+
 -- Display: Leg Instrument Id
 coinbase_deribit_marketdataapi_sbe_v1_0.leg_instrument_id.display = function(value)
   return "Leg Instrument Id: "..value
@@ -878,7 +950,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.leg_instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.leg_instrument_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.leg_instrument_id.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.leg_instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.leg_instrument_id, range, value, display)
@@ -891,6 +963,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.maker_order_id = {}
 
 -- Size: Maker Order Id
 coinbase_deribit_marketdataapi_sbe_v1_0.maker_order_id.size = 8
+
+-- Parse: Maker Order Id
+coinbase_deribit_marketdataapi_sbe_v1_0.maker_order_id.parse = TvbRange.le_int64
 
 -- Display: Maker Order Id
 coinbase_deribit_marketdataapi_sbe_v1_0.maker_order_id.display = function(value)
@@ -906,7 +981,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.maker_order_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.maker_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.maker_order_id.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.maker_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.maker_order_id, range, value, display)
@@ -919,6 +994,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.mark_price = {}
 
 -- Size: Mark Price
 coinbase_deribit_marketdataapi_sbe_v1_0.mark_price.size = 8
+
+-- Parse: Mark Price
+coinbase_deribit_marketdataapi_sbe_v1_0.mark_price.parse = TvbRange.le_int64
 
 -- Display: Mark Price
 coinbase_deribit_marketdataapi_sbe_v1_0.mark_price.display = function(value)
@@ -934,7 +1012,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.mark_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.mark_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_deribit_marketdataapi_sbe_v1_0.mark_price.parse(range)
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.mark_price.translate(raw)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.mark_price.display(value, buffer, offset, packet, parent)
 
@@ -949,6 +1027,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.match_id = {}
 -- Size: Match Id
 coinbase_deribit_marketdataapi_sbe_v1_0.match_id.size = 8
 
+-- Parse: Match Id
+coinbase_deribit_marketdataapi_sbe_v1_0.match_id.parse = TvbRange.le_int64
+
 -- Display: Match Id
 coinbase_deribit_marketdataapi_sbe_v1_0.match_id.display = function(value)
   return "Match Id: "..value
@@ -958,7 +1039,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.match_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.match_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.match_id.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.match_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.match_id, range, value, display)
@@ -971,6 +1052,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.max_buy_price = {}
 
 -- Size: Max Buy Price
 coinbase_deribit_marketdataapi_sbe_v1_0.max_buy_price.size = 8
+
+-- Parse: Max Buy Price
+coinbase_deribit_marketdataapi_sbe_v1_0.max_buy_price.parse = TvbRange.le_int64
 
 -- Display: Max Buy Price
 coinbase_deribit_marketdataapi_sbe_v1_0.max_buy_price.display = function(value)
@@ -986,7 +1070,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.max_buy_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.max_buy_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_deribit_marketdataapi_sbe_v1_0.max_buy_price.parse(range)
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.max_buy_price.translate(raw)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.max_buy_price.display(value, buffer, offset, packet, parent)
 
@@ -1001,6 +1085,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.message_count = {}
 -- Size: Message Count
 coinbase_deribit_marketdataapi_sbe_v1_0.message_count.size = 2
 
+-- Parse: Message Count
+coinbase_deribit_marketdataapi_sbe_v1_0.message_count.parse = TvbRange.le_uint
+
 -- Display: Message Count
 coinbase_deribit_marketdataapi_sbe_v1_0.message_count.display = function(value)
   return "Message Count: "..value
@@ -1010,7 +1097,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.message_count.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.message_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.message_count.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.message_count, range, value, display)
@@ -1024,6 +1111,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.message_count_short = {}
 -- Size: Message Count Short
 coinbase_deribit_marketdataapi_sbe_v1_0.message_count_short.size = 1
 
+-- Parse: Message Count Short
+coinbase_deribit_marketdataapi_sbe_v1_0.message_count_short.parse = TvbRange.uint
+
 -- Display: Message Count Short
 coinbase_deribit_marketdataapi_sbe_v1_0.message_count_short.display = function(value)
   return "Message Count Short: "..value
@@ -1033,7 +1123,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.message_count_short.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.message_count_short.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.message_count_short.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.message_count_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.message_count_short, range, value, display)
@@ -1047,6 +1137,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.message_length = {}
 -- Size: Message Length
 coinbase_deribit_marketdataapi_sbe_v1_0.message_length.size = 2
 
+-- Parse: Message Length
+coinbase_deribit_marketdataapi_sbe_v1_0.message_length.parse = TvbRange.le_uint
+
 -- Display: Message Length
 coinbase_deribit_marketdataapi_sbe_v1_0.message_length.display = function(value)
   return "Message Length: "..value
@@ -1056,7 +1149,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.message_length.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.message_length.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.message_length, range, value, display)
@@ -1070,6 +1163,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.min_order_quantity = {}
 -- Size: Min Order Quantity
 coinbase_deribit_marketdataapi_sbe_v1_0.min_order_quantity.size = 8
 
+-- Parse: Min Order Quantity
+coinbase_deribit_marketdataapi_sbe_v1_0.min_order_quantity.parse = TvbRange.le_int64
+
 -- Display: Min Order Quantity
 coinbase_deribit_marketdataapi_sbe_v1_0.min_order_quantity.display = function(value)
   return "Min Order Quantity: "..value
@@ -1079,7 +1175,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.min_order_quantity.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.min_order_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.min_order_quantity.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.min_order_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.min_order_quantity, range, value, display)
@@ -1092,6 +1188,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.min_sell_price = {}
 
 -- Size: Min Sell Price
 coinbase_deribit_marketdataapi_sbe_v1_0.min_sell_price.size = 8
+
+-- Parse: Min Sell Price
+coinbase_deribit_marketdataapi_sbe_v1_0.min_sell_price.parse = TvbRange.le_int64
 
 -- Display: Min Sell Price
 coinbase_deribit_marketdataapi_sbe_v1_0.min_sell_price.display = function(value)
@@ -1107,7 +1206,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.min_sell_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.min_sell_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_deribit_marketdataapi_sbe_v1_0.min_sell_price.parse(range)
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.min_sell_price.translate(raw)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.min_sell_price.display(value, buffer, offset, packet, parent)
 
@@ -1161,6 +1260,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.num_in_group = {}
 -- Size: Num In Group
 coinbase_deribit_marketdataapi_sbe_v1_0.num_in_group.size = 2
 
+-- Parse: Num In Group
+coinbase_deribit_marketdataapi_sbe_v1_0.num_in_group.parse = TvbRange.le_uint
+
 -- Display: Num In Group
 coinbase_deribit_marketdataapi_sbe_v1_0.num_in_group.display = function(value)
   return "Num In Group: "..value
@@ -1170,7 +1272,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.num_in_group.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.num_in_group.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.num_in_group.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.num_in_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.num_in_group, range, value, display)
@@ -1184,6 +1286,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.number_of_legs = {}
 -- Size: Number Of Legs
 coinbase_deribit_marketdataapi_sbe_v1_0.number_of_legs.size = 2
 
+-- Parse: Number Of Legs
+coinbase_deribit_marketdataapi_sbe_v1_0.number_of_legs.parse = TvbRange.le_uint
+
 -- Display: Number Of Legs
 coinbase_deribit_marketdataapi_sbe_v1_0.number_of_legs.display = function(value)
   return "Number Of Legs: "..value
@@ -1193,7 +1298,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.number_of_legs.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.number_of_legs.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.number_of_legs.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.number_of_legs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.number_of_legs, range, value, display)
@@ -1207,6 +1312,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.open_interest = {}
 -- Size: Open Interest
 coinbase_deribit_marketdataapi_sbe_v1_0.open_interest.size = 8
 
+-- Parse: Open Interest
+coinbase_deribit_marketdataapi_sbe_v1_0.open_interest.parse = TvbRange.le_float
+
 -- Display: Open Interest
 coinbase_deribit_marketdataapi_sbe_v1_0.open_interest.display = function(value)
   return "Open Interest: "..value
@@ -1216,7 +1324,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.open_interest.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.open_interest.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.open_interest.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.open_interest.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.open_interest, range, value, display)
@@ -1230,6 +1338,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.order_id = {}
 -- Size: Order Id
 coinbase_deribit_marketdataapi_sbe_v1_0.order_id.size = 8
 
+-- Parse: Order Id
+coinbase_deribit_marketdataapi_sbe_v1_0.order_id.parse = TvbRange.le_int64
+
 -- Display: Order Id
 coinbase_deribit_marketdataapi_sbe_v1_0.order_id.display = function(value)
   return "Order Id: "..value
@@ -1239,7 +1350,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.order_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.order_id.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.order_id, range, value, display)
@@ -1272,6 +1383,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.padding_2 = {}
 -- Size: Padding 2
 coinbase_deribit_marketdataapi_sbe_v1_0.padding_2.size = 2
 
+-- Parse: Padding 2
+coinbase_deribit_marketdataapi_sbe_v1_0.padding_2.parse = TvbRange.bytes
+
 -- Display: Padding 2
 coinbase_deribit_marketdataapi_sbe_v1_0.padding_2.display = function(value)
   return "Padding 2: "..value
@@ -1281,7 +1395,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.padding_2.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.padding_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.padding_2.parse(range):tohex(false, " ")
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.padding_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.padding_2, range, range:raw(), display)
@@ -1294,6 +1408,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.price = {}
 
 -- Size: Price
 coinbase_deribit_marketdataapi_sbe_v1_0.price.size = 8
+
+-- Parse: Price
+coinbase_deribit_marketdataapi_sbe_v1_0.price.parse = TvbRange.le_int64
 
 -- Display: Price
 coinbase_deribit_marketdataapi_sbe_v1_0.price.display = function(value)
@@ -1309,7 +1426,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_deribit_marketdataapi_sbe_v1_0.price.parse(range)
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.price.translate(raw)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.price.display(value, buffer, offset, packet, parent)
 
@@ -1402,6 +1519,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.quantity_exponent = {}
 -- Size: Quantity Exponent
 coinbase_deribit_marketdataapi_sbe_v1_0.quantity_exponent.size = 1
 
+-- Parse: Quantity Exponent
+coinbase_deribit_marketdataapi_sbe_v1_0.quantity_exponent.parse = TvbRange.int
+
 -- Display: Quantity Exponent
 coinbase_deribit_marketdataapi_sbe_v1_0.quantity_exponent.display = function(value)
   return "Quantity Exponent: "..value
@@ -1411,7 +1531,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.quantity_exponent.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.quantity_exponent.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.quantity_exponent.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.quantity_exponent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.quantity_exponent, range, value, display)
@@ -1425,6 +1545,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.quantity_mantissa = {}
 -- Size: Quantity Mantissa
 coinbase_deribit_marketdataapi_sbe_v1_0.quantity_mantissa.size = 8
 
+-- Parse: Quantity Mantissa
+coinbase_deribit_marketdataapi_sbe_v1_0.quantity_mantissa.parse = TvbRange.le_int64
+
 -- Display: Quantity Mantissa
 coinbase_deribit_marketdataapi_sbe_v1_0.quantity_mantissa.display = function(value)
   return "Quantity Mantissa: "..value
@@ -1434,7 +1557,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.quantity_mantissa.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.quantity_mantissa.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.quantity_mantissa.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.quantity_mantissa.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.quantity_mantissa, range, value, display)
@@ -1448,6 +1571,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.ratio = {}
 -- Size: Ratio
 coinbase_deribit_marketdataapi_sbe_v1_0.ratio.size = 1
 
+-- Parse: Ratio
+coinbase_deribit_marketdataapi_sbe_v1_0.ratio.parse = TvbRange.int
+
 -- Display: Ratio
 coinbase_deribit_marketdataapi_sbe_v1_0.ratio.display = function(value)
   return "Ratio: "..value
@@ -1457,7 +1583,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.ratio.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.ratio.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.ratio.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.ratio.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.ratio, range, value, display)
@@ -1470,6 +1596,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.reason = {}
 
 -- Size: Reason
 coinbase_deribit_marketdataapi_sbe_v1_0.reason.size = 1
+
+-- Parse: Reason
+coinbase_deribit_marketdataapi_sbe_v1_0.reason.parse = TvbRange.int
 
 -- Display: Reason
 coinbase_deribit_marketdataapi_sbe_v1_0.reason.labels = {
@@ -1487,7 +1616,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.reason.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.reason.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.reason.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.reason, range, value, display)
@@ -1501,6 +1630,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.retry_delay_nanos = {}
 -- Size: Retry Delay Nanos
 coinbase_deribit_marketdataapi_sbe_v1_0.retry_delay_nanos.size = 8
 
+-- Parse: Retry Delay Nanos
+coinbase_deribit_marketdataapi_sbe_v1_0.retry_delay_nanos.parse = TvbRange.le_int64
+
 -- Display: Retry Delay Nanos
 coinbase_deribit_marketdataapi_sbe_v1_0.retry_delay_nanos.display = function(value)
   return "Retry Delay Nanos: "..value
@@ -1510,7 +1642,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.retry_delay_nanos.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.retry_delay_nanos.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.retry_delay_nanos.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.retry_delay_nanos.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.retry_delay_nanos, range, value, display)
@@ -1524,6 +1656,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.schema_version = {}
 -- Size: Schema Version
 coinbase_deribit_marketdataapi_sbe_v1_0.schema_version.size = 2
 
+-- Parse: Schema Version
+coinbase_deribit_marketdataapi_sbe_v1_0.schema_version.parse = TvbRange.le_uint
+
 -- Display: Schema Version
 coinbase_deribit_marketdataapi_sbe_v1_0.schema_version.display = function(value)
   return "Schema Version: "..value
@@ -1533,7 +1668,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.schema_version.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.schema_version.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.schema_version.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.schema_version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.schema_version, range, value, display)
@@ -1547,11 +1682,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.sending_time = {}
 -- Size: Sending Time
 coinbase_deribit_marketdataapi_sbe_v1_0.sending_time.size = 8
 
+-- Parse: Sending Time
+coinbase_deribit_marketdataapi_sbe_v1_0.sending_time.parse = TvbRange.le_int64
+
 -- Dissect: Sending Time
 coinbase_deribit_marketdataapi_sbe_v1_0.sending_time.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.sending_time.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.sending_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.sending_time
@@ -1570,6 +1708,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.seq_num = {}
 -- Size: Seq Num
 coinbase_deribit_marketdataapi_sbe_v1_0.seq_num.size = 8
 
+-- Parse: Seq Num
+coinbase_deribit_marketdataapi_sbe_v1_0.seq_num.parse = TvbRange.le_int64
+
 -- Display: Seq Num
 coinbase_deribit_marketdataapi_sbe_v1_0.seq_num.display = function(value)
   return "Seq Num: "..value
@@ -1579,7 +1720,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.seq_num.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.seq_num.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.seq_num, range, value, display)
@@ -1592,6 +1733,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.settlement_price = {}
 
 -- Size: Settlement Price
 coinbase_deribit_marketdataapi_sbe_v1_0.settlement_price.size = 8
+
+-- Parse: Settlement Price
+coinbase_deribit_marketdataapi_sbe_v1_0.settlement_price.parse = TvbRange.le_int64
 
 -- Display: Settlement Price
 coinbase_deribit_marketdataapi_sbe_v1_0.settlement_price.display = function(raw, value)
@@ -1617,7 +1761,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.settlement_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.settlement_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_deribit_marketdataapi_sbe_v1_0.settlement_price.parse(range)
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.settlement_price.translate(raw)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.settlement_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -1632,6 +1776,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.sort_order_id = {}
 -- Size: Sort Order Id
 coinbase_deribit_marketdataapi_sbe_v1_0.sort_order_id.size = 8
 
+-- Parse: Sort Order Id
+coinbase_deribit_marketdataapi_sbe_v1_0.sort_order_id.parse = TvbRange.le_int64
+
 -- Display: Sort Order Id
 coinbase_deribit_marketdataapi_sbe_v1_0.sort_order_id.display = function(value)
   return "Sort Order Id: "..value
@@ -1641,7 +1788,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.sort_order_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.sort_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.sort_order_id.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.sort_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.sort_order_id, range, value, display)
@@ -1654,6 +1801,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.status = {}
 
 -- Size: Status
 coinbase_deribit_marketdataapi_sbe_v1_0.status.size = 1
+
+-- Parse: Status
+coinbase_deribit_marketdataapi_sbe_v1_0.status.parse = TvbRange.int
 
 -- Display: Status
 coinbase_deribit_marketdataapi_sbe_v1_0.status.labels = {
@@ -1673,7 +1823,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.status.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.status.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.status.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.status, range, value, display)
@@ -1686,6 +1836,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.strike_price = {}
 
 -- Size: Strike Price
 coinbase_deribit_marketdataapi_sbe_v1_0.strike_price.size = 8
+
+-- Parse: Strike Price
+coinbase_deribit_marketdataapi_sbe_v1_0.strike_price.parse = TvbRange.le_int64
 
 -- Display: Strike Price
 coinbase_deribit_marketdataapi_sbe_v1_0.strike_price.display = function(raw, value)
@@ -1711,7 +1864,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_deribit_marketdataapi_sbe_v1_0.strike_price.parse(range)
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.strike_price.translate(raw)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.strike_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -1726,6 +1879,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.taker_order_id = {}
 -- Size: Taker Order Id
 coinbase_deribit_marketdataapi_sbe_v1_0.taker_order_id.size = 8
 
+-- Parse: Taker Order Id
+coinbase_deribit_marketdataapi_sbe_v1_0.taker_order_id.parse = TvbRange.le_int64
+
 -- Display: Taker Order Id
 coinbase_deribit_marketdataapi_sbe_v1_0.taker_order_id.display = function(value)
   return "Taker Order Id: "..value
@@ -1735,7 +1891,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.taker_order_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.taker_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.taker_order_id.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.taker_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.taker_order_id, range, value, display)
@@ -1748,6 +1904,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.template_id = {}
 
 -- Size: Template Id
 coinbase_deribit_marketdataapi_sbe_v1_0.template_id.size = 2
+
+-- Parse: Template Id
+coinbase_deribit_marketdataapi_sbe_v1_0.template_id.parse = TvbRange.le_uint
 
 -- Display: Template Id
 coinbase_deribit_marketdataapi_sbe_v1_0.template_id.labels = {
@@ -1781,7 +1940,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.template_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.template_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.template_id.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.template_id, range, value, display)
@@ -1794,6 +1953,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.threshold_price = {}
 
 -- Size: Threshold Price
 coinbase_deribit_marketdataapi_sbe_v1_0.threshold_price.size = 8
+
+-- Parse: Threshold Price
+coinbase_deribit_marketdataapi_sbe_v1_0.threshold_price.parse = TvbRange.le_int64
 
 -- Display: Threshold Price
 coinbase_deribit_marketdataapi_sbe_v1_0.threshold_price.display = function(value)
@@ -1809,7 +1971,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.threshold_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.threshold_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_deribit_marketdataapi_sbe_v1_0.threshold_price.parse(range)
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.threshold_price.translate(raw)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.threshold_price.display(value, buffer, offset, packet, parent)
 
@@ -1823,6 +1985,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.tick_size = {}
 
 -- Size: Tick Size
 coinbase_deribit_marketdataapi_sbe_v1_0.tick_size.size = 8
+
+-- Parse: Tick Size
+coinbase_deribit_marketdataapi_sbe_v1_0.tick_size.parse = TvbRange.le_int64
 
 -- Display: Tick Size
 coinbase_deribit_marketdataapi_sbe_v1_0.tick_size.display = function(value)
@@ -1838,7 +2003,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.tick_size.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.tick_size.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_deribit_marketdataapi_sbe_v1_0.tick_size.parse(range)
   local value = coinbase_deribit_marketdataapi_sbe_v1_0.tick_size.translate(raw)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.tick_size.display(value, buffer, offset, packet, parent)
 
@@ -1853,11 +2018,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.timestamp = {}
 -- Size: Timestamp
 coinbase_deribit_marketdataapi_sbe_v1_0.timestamp.size = 8
 
+-- Parse: Timestamp
+coinbase_deribit_marketdataapi_sbe_v1_0.timestamp.parse = TvbRange.le_int64
+
 -- Dissect: Timestamp
 coinbase_deribit_marketdataapi_sbe_v1_0.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.timestamp
@@ -1876,6 +2044,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.total_filled_mantissa = {}
 -- Size: Total Filled Mantissa
 coinbase_deribit_marketdataapi_sbe_v1_0.total_filled_mantissa.size = 8
 
+-- Parse: Total Filled Mantissa
+coinbase_deribit_marketdataapi_sbe_v1_0.total_filled_mantissa.parse = TvbRange.le_int64
+
 -- Display: Total Filled Mantissa
 coinbase_deribit_marketdataapi_sbe_v1_0.total_filled_mantissa.display = function(value)
   return "Total Filled Mantissa: "..value
@@ -1885,7 +2056,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.total_filled_mantissa.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.total_filled_mantissa.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.total_filled_mantissa.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.total_filled_mantissa.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.total_filled_mantissa, range, value, display)
@@ -1899,6 +2070,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.trade_count = {}
 -- Size: Trade Count
 coinbase_deribit_marketdataapi_sbe_v1_0.trade_count.size = 4
 
+-- Parse: Trade Count
+coinbase_deribit_marketdataapi_sbe_v1_0.trade_count.parse = TvbRange.le_int
+
 -- Display: Trade Count
 coinbase_deribit_marketdataapi_sbe_v1_0.trade_count.display = function(value)
   return "Trade Count: "..value
@@ -1908,7 +2082,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.trade_count.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.trade_count.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.trade_count.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.trade_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.trade_count, range, value, display)
@@ -1921,6 +2095,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.trading_status = {}
 
 -- Size: Trading Status
 coinbase_deribit_marketdataapi_sbe_v1_0.trading_status.size = 1
+
+-- Parse: Trading Status
+coinbase_deribit_marketdataapi_sbe_v1_0.trading_status.parse = TvbRange.int
 
 -- Display: Trading Status
 coinbase_deribit_marketdataapi_sbe_v1_0.trading_status.labels = {
@@ -1940,7 +2117,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.trading_status.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.trading_status.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.trading_status.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.trading_status, range, value, display)
@@ -1954,11 +2131,14 @@ coinbase_deribit_marketdataapi_sbe_v1_0.transact_time = {}
 -- Size: Transact Time
 coinbase_deribit_marketdataapi_sbe_v1_0.transact_time.size = 8
 
+-- Parse: Transact Time
+coinbase_deribit_marketdataapi_sbe_v1_0.transact_time.parse = TvbRange.le_int64
+
 -- Dissect: Transact Time
 coinbase_deribit_marketdataapi_sbe_v1_0.transact_time.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.transact_time.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.transact_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.transact_time
@@ -1984,6 +2164,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.type = {}
 -- Size: Type
 coinbase_deribit_marketdataapi_sbe_v1_0.type.size = 1
 
+-- Parse: Type
+coinbase_deribit_marketdataapi_sbe_v1_0.type.parse = TvbRange.int
+
 -- Display: Type
 coinbase_deribit_marketdataapi_sbe_v1_0.type.labels = {
   [0] = "Type: Perp Future (0)",
@@ -2002,7 +2185,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.type.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_deribit_marketdataapi_sbe_v1_0.type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.type.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.type, range, value, display)
@@ -2288,6 +2471,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.taker_flags = {}
 -- Size: Taker Flags
 coinbase_deribit_marketdataapi_sbe_v1_0.taker_flags.size = 4
 
+-- Parse: Taker Flags
+coinbase_deribit_marketdataapi_sbe_v1_0.taker_flags.parse = TvbRange.le_uint
+
 -- Display: Taker Flags
 coinbase_deribit_marketdataapi_sbe_v1_0.taker_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -2328,7 +2514,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.taker_flags.dissect = function(buffer, offset, packet, parent)
   local size = coinbase_deribit_marketdataapi_sbe_v1_0.taker_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.taker_flags.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.taker_flags.display(range, value, packet, parent)
   local element = parent:add_le(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.taker_flags, range, display)
 
@@ -2445,6 +2631,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.maker_flags = {}
 -- Size: Maker Flags
 coinbase_deribit_marketdataapi_sbe_v1_0.maker_flags.size = 4
 
+-- Parse: Maker Flags
+coinbase_deribit_marketdataapi_sbe_v1_0.maker_flags.parse = TvbRange.le_uint
+
 -- Display: Maker Flags
 coinbase_deribit_marketdataapi_sbe_v1_0.maker_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -2485,7 +2674,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.maker_flags.dissect = function(buffer, offset, packet, parent)
   local size = coinbase_deribit_marketdataapi_sbe_v1_0.maker_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.maker_flags.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.maker_flags.display(range, value, packet, parent)
   local element = parent:add_le(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.maker_flags, range, display)
 
@@ -3432,6 +3621,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.flags = {}
 -- Size: Flags
 coinbase_deribit_marketdataapi_sbe_v1_0.flags.size = 1
 
+-- Parse: Flags
+coinbase_deribit_marketdataapi_sbe_v1_0.flags.parse = TvbRange.le_uint
+
 -- Display: Flags
 coinbase_deribit_marketdataapi_sbe_v1_0.flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -3472,7 +3664,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.flags.dissect = function(buffer, offset, packet, parent)
   local size = coinbase_deribit_marketdataapi_sbe_v1_0.flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.flags.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.flags.display(range, value, packet, parent)
   local element = parent:add(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.flags, range, display)
 
@@ -3646,6 +3838,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.message_flags = {}
 -- Size: Message Flags
 coinbase_deribit_marketdataapi_sbe_v1_0.message_flags.size = 2
 
+-- Parse: Message Flags
+coinbase_deribit_marketdataapi_sbe_v1_0.message_flags.parse = TvbRange.le_uint
+
 -- Display: Message Flags
 coinbase_deribit_marketdataapi_sbe_v1_0.message_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -3679,7 +3874,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.message_flags.dissect = function(buffer, offset, packet, parent)
   local size = coinbase_deribit_marketdataapi_sbe_v1_0.message_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.message_flags.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.message_flags.display(range, value, packet, parent)
   local element = parent:add_le(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.message_flags, range, display)
 
@@ -3871,6 +4066,9 @@ coinbase_deribit_marketdataapi_sbe_v1_0.packet_type = {}
 -- Size: Packet Type
 coinbase_deribit_marketdataapi_sbe_v1_0.packet_type.size = 2
 
+-- Parse: Packet Type
+coinbase_deribit_marketdataapi_sbe_v1_0.packet_type.parse = TvbRange.le_uint
+
 -- Display: Packet Type
 coinbase_deribit_marketdataapi_sbe_v1_0.packet_type.display = function(range, value, packet, parent)
   local flags = {}
@@ -3911,7 +4109,7 @@ end
 coinbase_deribit_marketdataapi_sbe_v1_0.packet_type.dissect = function(buffer, offset, packet, parent)
   local size = coinbase_deribit_marketdataapi_sbe_v1_0.packet_type.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = coinbase_deribit_marketdataapi_sbe_v1_0.packet_type.parse(range)
   local display = coinbase_deribit_marketdataapi_sbe_v1_0.packet_type.display(range, value, packet, parent)
   local element = parent:add_le(omi_coinbase_deribit_marketdataapi_sbe_v1_0.fields.packet_type, range, display)
 

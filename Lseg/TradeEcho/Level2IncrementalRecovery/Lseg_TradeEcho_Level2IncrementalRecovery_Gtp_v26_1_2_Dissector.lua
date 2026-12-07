@@ -95,11 +95,11 @@ omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.fields.message_index = 
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.experts.undecoded = ProtoExpert.new("omi.lseg.tradeecho.level2incrementalrecovery.gtp.v26.1.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.experts.trailing_bytes = ProtoExpert.new("omi.lseg.tradeecho.level2incrementalrecovery.gtp.v26.1.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.experts.length_too_small = ProtoExpert.new("omi.lseg.tradeecho.level2incrementalrecovery.gtp.v26.1.2.lengthtoosmall", "Length too small to reach the end of its Unit Header", expert.group.MALFORMED, expert.severity.ERROR)
-omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.experts.message_length_too_small = ProtoExpert.new("omi.lseg.tradeecho.level2incrementalrecovery.gtp.v26.1.2.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
-omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.experts.uncounted = ProtoExpert.new("omi.lseg.tradeecho.level2incrementalrecovery.gtp.v26.1.2.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
+omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.experts.undecoded = ProtoExpert.new("lseg.tradeecho.level2incrementalrecovery.gtp.v26.1.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.experts.trailing_bytes = ProtoExpert.new("lseg.tradeecho.level2incrementalrecovery.gtp.v26.1.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.experts.length_too_small = ProtoExpert.new("lseg.tradeecho.level2incrementalrecovery.gtp.v26.1.2.lengthtoosmall", "Length too small to reach the end of its Unit Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.experts.message_length_too_small = ProtoExpert.new("lseg.tradeecho.level2incrementalrecovery.gtp.v26.1.2.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.experts.uncounted = ProtoExpert.new("lseg.tradeecho.level2incrementalrecovery.gtp.v26.1.2.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Lseg TradeEcho Level2IncrementalRecovery Gtp 26.1.2 Formatting
@@ -246,6 +246,9 @@ lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.count = {}
 -- Size: Count
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.count.size = 4
 
+-- Parse: Count
+lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.count.parse = TvbRange.le_uint
+
 -- Display: Count
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.count.display = function(value)
   return "Count: "..value
@@ -255,7 +258,7 @@ end
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.count.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.count.parse(range)
   local display = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.fields.count, range, value, display)
@@ -418,6 +421,9 @@ lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.instrument = {}
 -- Size: Instrument
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.instrument.size = 8
 
+-- Parse: Instrument
+lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.instrument.parse = TvbRange.le_uint64
+
 -- Display: Instrument
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.instrument.display = function(value)
   return "Instrument: "..value
@@ -427,7 +433,7 @@ end
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.instrument.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.instrument.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.instrument.parse(range)
   local display = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.instrument.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.fields.instrument, range, value, display)
@@ -441,6 +447,9 @@ lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.internal_id = {}
 -- Size: Internal Id
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.internal_id.size = 8
 
+-- Parse: Internal Id
+lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.internal_id.parse = TvbRange.le_uint64
+
 -- Display: Internal Id
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.internal_id.display = function(value)
   return "Internal Id: "..value
@@ -450,7 +459,7 @@ end
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.internal_id.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.internal_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.internal_id.parse(range)
   local display = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.internal_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.fields.internal_id, range, value, display)
@@ -497,6 +506,9 @@ lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.length = {}
 -- Size: Length
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.length.size = 2
 
+-- Parse: Length
+lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.length.parse = TvbRange.le_uint
+
 -- Display: Length
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.length.display = function(value)
   return "Length: "..value
@@ -506,7 +518,7 @@ end
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.length.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.length.parse(range)
   local display = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.fields.length, range, value, display)
@@ -583,6 +595,9 @@ lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.market_data_group = {}
 -- Size: Market Data Group
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.market_data_group.size = 1
 
+-- Parse: Market Data Group
+lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.market_data_group.parse = TvbRange.string
+
 -- Display: Market Data Group
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.market_data_group.display = function(value)
   return "Market Data Group: "..value
@@ -592,7 +607,7 @@ end
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.market_data_group.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.market_data_group.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.market_data_group.parse(range)
   local display = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.market_data_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.fields.market_data_group, range, value, display)
@@ -606,6 +621,9 @@ lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.message_count = {}
 -- Size: Message Count
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.message_count.size = 1
 
+-- Parse: Message Count
+lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.message_count.display = function(value)
   return "Message Count: "..value
@@ -615,7 +633,7 @@ end
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.message_count.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.message_count.parse(range)
   local display = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.fields.message_count, range, value, display)
@@ -629,6 +647,9 @@ lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.message_length = {}
 -- Size: Message Length
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.message_length.size = 2
 
+-- Parse: Message Length
+lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.message_length.parse = TvbRange.le_uint
+
 -- Display: Message Length
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.message_length.display = function(value)
   return "Message Length: "..value
@@ -638,7 +659,7 @@ end
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.message_length.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.message_length.parse(range)
   local display = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.fields.message_length, range, value, display)
@@ -651,6 +672,9 @@ lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.message_type = {}
 
 -- Size: Message Type
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.message_type.size = 1
+
+-- Parse: Message Type
+lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.message_type.display = function(value)
@@ -692,7 +716,7 @@ end
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.message_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.message_type.parse(range)
   local display = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.fields.message_type, range, value, display)
@@ -743,6 +767,9 @@ lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.order_book_type = {}
 -- Size: Order Book Type
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.order_book_type.size = 1
 
+-- Parse: Order Book Type
+lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.order_book_type.parse = TvbRange.uint
+
 -- Display: Order Book Type
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.order_book_type.labels = {
   [1] = "Order Book Type: Si Quote Book (1)",
@@ -756,7 +783,7 @@ end
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.order_book_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.order_book_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.order_book_type.parse(range)
   local display = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.order_book_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.fields.order_book_type, range, value, display)
@@ -770,6 +797,9 @@ lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.order_id = {}
 -- Size: Order Id
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.order_id.size = 8
 
+-- Parse: Order Id
+lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.order_id.parse = TvbRange.le_uint64
+
 -- Display: Order Id
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.order_id.display = function(value)
   return "Order Id: "..value
@@ -779,7 +809,7 @@ end
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.order_id.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.order_id.parse(range)
   local display = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.fields.order_id, range, value, display)
@@ -792,6 +822,9 @@ lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.order_type = {}
 
 -- Size: Order Type
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.order_type.size = 1
+
+-- Parse: Order Type
+lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.order_type.parse = TvbRange.uint
 
 -- Display: Order Type
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.order_type.labels = {
@@ -806,7 +839,7 @@ end
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.order_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.order_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.order_type.parse(range)
   local display = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.fields.order_type, range, value, display)
@@ -974,6 +1007,9 @@ lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.recovery_type = {}
 -- Size: Recovery Type
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.recovery_type.size = 1
 
+-- Parse: Recovery Type
+lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.recovery_type.parse = TvbRange.uint
+
 -- Display: Recovery Type
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.recovery_type.labels = {
   [0] = "Recovery Type: Instrument Directory (0)",
@@ -990,7 +1026,7 @@ end
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.recovery_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.recovery_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.recovery_type.parse(range)
   local display = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.recovery_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.fields.recovery_type, range, value, display)
@@ -1004,6 +1040,9 @@ lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.request_id = {}
 -- Size: Request Id
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.request_id.size = 4
 
+-- Parse: Request Id
+lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.request_id.parse = TvbRange.le_uint
+
 -- Display: Request Id
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.request_id.display = function(value)
   return "Request Id: "..value
@@ -1013,7 +1052,7 @@ end
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.request_id.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.request_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.request_id.parse(range)
   local display = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.request_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.fields.request_id, range, value, display)
@@ -1026,6 +1065,9 @@ lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.request_level = {}
 
 -- Size: Request Level
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.request_level.size = 1
+
+-- Parse: Request Level
+lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.request_level.parse = TvbRange.uint
 
 -- Display: Request Level
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.request_level.labels = {
@@ -1042,7 +1084,7 @@ end
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.request_level.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.request_level.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.request_level.parse(range)
   local display = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.request_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.fields.request_level, range, value, display)
@@ -1056,6 +1098,9 @@ lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_1 = {}
 -- Size: Reserved 1
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_1.size = 1
 
+-- Parse: Reserved 1
+lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -1065,7 +1110,7 @@ end
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_1.parse(range):tohex(false, " ")
   local display = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.fields.reserved_1, range, range:raw(), display)
@@ -1079,6 +1124,9 @@ lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_10 = {}
 -- Size: Reserved 10
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_10.size = 10
 
+-- Parse: Reserved 10
+lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_10.parse = TvbRange.bytes
+
 -- Display: Reserved 10
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_10.display = function(value)
   return "Reserved 10: "..value
@@ -1088,7 +1136,7 @@ end
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_10.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_10.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_10.parse(range):tohex(false, " ")
   local display = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_10.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.fields.reserved_10, range, range:raw(), display)
@@ -1102,6 +1150,9 @@ lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_12 = {}
 -- Size: Reserved 12
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_12.size = 12
 
+-- Parse: Reserved 12
+lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_12.parse = TvbRange.bytes
+
 -- Display: Reserved 12
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_12.display = function(value)
   return "Reserved 12: "..value
@@ -1111,7 +1162,7 @@ end
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_12.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_12.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_12.parse(range):tohex(false, " ")
   local display = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_12.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.fields.reserved_12, range, range:raw(), display)
@@ -1125,6 +1176,9 @@ lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_4 = {}
 -- Size: Reserved 4
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_4.size = 4
 
+-- Parse: Reserved 4
+lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_4.parse = TvbRange.bytes
+
 -- Display: Reserved 4
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_4.display = function(value)
   return "Reserved 4: "..value
@@ -1134,7 +1188,7 @@ end
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_4.parse(range):tohex(false, " ")
   local display = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.fields.reserved_4, range, range:raw(), display)
@@ -1148,6 +1202,9 @@ lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_8 = {}
 -- Size: Reserved 8
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_8.size = 8
 
+-- Parse: Reserved 8
+lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_8.parse = TvbRange.bytes
+
 -- Display: Reserved 8
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_8.display = function(value)
   return "Reserved 8: "..value
@@ -1157,7 +1214,7 @@ end
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_8.parse(range):tohex(false, " ")
   local display = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.fields.reserved_8, range, range:raw(), display)
@@ -1171,6 +1228,9 @@ lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.second_reserved_1 = {}
 -- Size: Second Reserved 1
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.second_reserved_1.size = 1
 
+-- Parse: Second Reserved 1
+lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.second_reserved_1.parse = TvbRange.bytes
+
 -- Display: Second Reserved 1
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.second_reserved_1.display = function(value)
   return "Second Reserved 1: "..value
@@ -1180,7 +1240,7 @@ end
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.second_reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.second_reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.second_reserved_1.parse(range):tohex(false, " ")
   local display = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.second_reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.fields.second_reserved_1, range, range:raw(), display)
@@ -1194,6 +1254,9 @@ lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.second_reserved_8 = {}
 -- Size: Second Reserved 8
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.second_reserved_8.size = 8
 
+-- Parse: Second Reserved 8
+lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.second_reserved_8.parse = TvbRange.bytes
+
 -- Display: Second Reserved 8
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.second_reserved_8.display = function(value)
   return "Second Reserved 8: "..value
@@ -1203,7 +1266,7 @@ end
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.second_reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.second_reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.second_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.second_reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.fields.second_reserved_8, range, range:raw(), display)
@@ -1283,6 +1346,9 @@ lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.sequence_number = {}
 -- Size: Sequence Number
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.sequence_number.size = 4
 
+-- Parse: Sequence Number
+lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.sequence_number.parse = TvbRange.le_uint
+
 -- Display: Sequence Number
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1292,7 +1358,7 @@ end
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.sequence_number.parse(range)
   local display = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.fields.sequence_number, range, value, display)
@@ -1305,6 +1371,9 @@ lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.session_change_reason = {}
 
 -- Size: Session Change Reason
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.session_change_reason.size = 1
+
+-- Parse: Session Change Reason
+lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.session_change_reason.parse = TvbRange.uint
 
 -- Display: Session Change Reason
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.session_change_reason.labels = {
@@ -1319,7 +1388,7 @@ end
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.session_change_reason.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.session_change_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.session_change_reason.parse(range)
   local display = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.session_change_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.fields.session_change_reason, range, value, display)
@@ -1381,6 +1450,9 @@ lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.size = {}
 -- Size: Size
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.size.size = 8
 
+-- Parse: Size
+lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.size.parse = TvbRange.le_uint64
+
 -- Display: Size
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.size.display = function(value)
   return "Size: "..value
@@ -1395,7 +1467,7 @@ end
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.size.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.size.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.size.parse(range)
   local value = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.size.translate(raw)
   local display = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.size.display(value, buffer, offset, packet, parent)
 
@@ -1410,6 +1482,9 @@ lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.source_venue = {}
 -- Size: Source Venue
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.source_venue.size = 2
 
+-- Parse: Source Venue
+lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.source_venue.parse = TvbRange.le_uint
+
 -- Display: Source Venue
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.source_venue.labels = {
   [11] = "Source Venue: Trad Echo (11)",
@@ -1423,7 +1498,7 @@ end
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.source_venue.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.source_venue.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.source_venue.parse(range)
   local display = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.source_venue.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.fields.source_venue, range, value, display)
@@ -1466,6 +1541,9 @@ lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.third_reserved_8 = {}
 -- Size: Third Reserved 8
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.third_reserved_8.size = 8
 
+-- Parse: Third Reserved 8
+lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.third_reserved_8.parse = TvbRange.bytes
+
 -- Display: Third Reserved 8
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.third_reserved_8.display = function(value)
   return "Third Reserved 8: "..value
@@ -1475,7 +1553,7 @@ end
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.third_reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.third_reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.third_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.third_reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.fields.third_reserved_8, range, range:raw(), display)
@@ -1522,11 +1600,14 @@ lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.timestamp = {}
 -- Size: Timestamp
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.timestamp.size = 8
 
+-- Parse: Timestamp
+lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Timestamp
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.fields.timestamp
@@ -1915,6 +1996,9 @@ lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.allowed_book_types = {}
 -- Size: Allowed Book Types
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.allowed_book_types.size = 1
 
+-- Parse: Allowed Book Types
+lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.allowed_book_types.parse = TvbRange.le_uint
+
 -- Display: Allowed Book Types
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.allowed_book_types.display = function(range, value, packet, parent)
   local flags = {}
@@ -1944,7 +2028,7 @@ end
 lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.allowed_book_types.dissect = function(buffer, offset, packet, parent)
   local size = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.allowed_book_types.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.allowed_book_types.parse(range)
   local display = lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.allowed_book_types.display(range, value, packet, parent)
   local element = parent:add(omi_lseg_tradeecho_level2incrementalrecovery_gtp_v26_1_2.fields.allowed_book_types, range, display)
 

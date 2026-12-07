@@ -10823,6 +10823,9 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.client_packet_type = {}
 -- Size: Client Packet Type
 bist_borsaistanbul_marketinfo_tip_v2_2_8.client_packet_type.size = 1
 
+-- Parse: Client Packet Type
+bist_borsaistanbul_marketinfo_tip_v2_2_8.client_packet_type.parse = TvbRange.string
+
 -- Display: Client Packet Type
 bist_borsaistanbul_marketinfo_tip_v2_2_8.client_packet_type.labels = {
   ["+"] = "Packet Type: Debug Packet (+)",
@@ -10840,7 +10843,7 @@ end
 bist_borsaistanbul_marketinfo_tip_v2_2_8.client_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_marketinfo_tip_v2_2_8.client_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bist_borsaistanbul_marketinfo_tip_v2_2_8.client_packet_type.parse(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.client_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.client_packet_type, range, value, display)
@@ -10873,6 +10876,9 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.packet_length = {}
 -- Size: Packet Length
 bist_borsaistanbul_marketinfo_tip_v2_2_8.packet_length.size = 2
 
+-- Parse: Packet Length
+bist_borsaistanbul_marketinfo_tip_v2_2_8.packet_length.parse = TvbRange.uint
+
 -- Display: Packet Length
 bist_borsaistanbul_marketinfo_tip_v2_2_8.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -10882,7 +10888,7 @@ end
 bist_borsaistanbul_marketinfo_tip_v2_2_8.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_marketinfo_tip_v2_2_8.packet_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = bist_borsaistanbul_marketinfo_tip_v2_2_8.packet_length.parse(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.packet_length, range, value, display)
@@ -10919,6 +10925,9 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.reject_reason_code = {}
 -- Size: Reject Reason Code
 bist_borsaistanbul_marketinfo_tip_v2_2_8.reject_reason_code.size = 1
 
+-- Parse: Reject Reason Code
+bist_borsaistanbul_marketinfo_tip_v2_2_8.reject_reason_code.parse = TvbRange.string
+
 -- Display: Reject Reason Code
 bist_borsaistanbul_marketinfo_tip_v2_2_8.reject_reason_code.labels = {
   ["A"] = "Reject Reason Code: Not Authorized (A)",
@@ -10933,7 +10942,7 @@ end
 bist_borsaistanbul_marketinfo_tip_v2_2_8.reject_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_marketinfo_tip_v2_2_8.reject_reason_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bist_borsaistanbul_marketinfo_tip_v2_2_8.reject_reason_code.parse(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.reject_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.reject_reason_code, range, value, display)
@@ -11027,6 +11036,9 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.sequenced_message_type = {}
 -- Size: Sequenced Message Type
 bist_borsaistanbul_marketinfo_tip_v2_2_8.sequenced_message_type.size = 1
 
+-- Parse: Sequenced Message Type
+bist_borsaistanbul_marketinfo_tip_v2_2_8.sequenced_message_type.parse = TvbRange.string
+
 -- Display: Sequenced Message Type
 bist_borsaistanbul_marketinfo_tip_v2_2_8.sequenced_message_type.display = function(value)
   return "Sequenced Message Type: "..value
@@ -11036,7 +11048,7 @@ end
 bist_borsaistanbul_marketinfo_tip_v2_2_8.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_marketinfo_tip_v2_2_8.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bist_borsaistanbul_marketinfo_tip_v2_2_8.sequenced_message_type.parse(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.sequenced_message_type, range, value, display)
@@ -11049,6 +11061,9 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.server_packet_type = {}
 
 -- Size: Server Packet Type
 bist_borsaistanbul_marketinfo_tip_v2_2_8.server_packet_type.size = 1
+
+-- Parse: Server Packet Type
+bist_borsaistanbul_marketinfo_tip_v2_2_8.server_packet_type.parse = TvbRange.string
 
 -- Display: Server Packet Type
 bist_borsaistanbul_marketinfo_tip_v2_2_8.server_packet_type.labels = {
@@ -11068,7 +11083,7 @@ end
 bist_borsaistanbul_marketinfo_tip_v2_2_8.server_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_marketinfo_tip_v2_2_8.server_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bist_borsaistanbul_marketinfo_tip_v2_2_8.server_packet_type.parse(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.server_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.server_packet_type, range, value, display)
@@ -11101,6 +11116,9 @@ bist_borsaistanbul_marketinfo_tip_v2_2_8.unsequenced_message_type = {}
 -- Size: Unsequenced Message Type
 bist_borsaistanbul_marketinfo_tip_v2_2_8.unsequenced_message_type.size = 1
 
+-- Parse: Unsequenced Message Type
+bist_borsaistanbul_marketinfo_tip_v2_2_8.unsequenced_message_type.parse = TvbRange.string
+
 -- Display: Unsequenced Message Type
 bist_borsaistanbul_marketinfo_tip_v2_2_8.unsequenced_message_type.display = function(value)
   return "Unsequenced Message Type: "..value
@@ -11110,7 +11128,7 @@ end
 bist_borsaistanbul_marketinfo_tip_v2_2_8.unsequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = bist_borsaistanbul_marketinfo_tip_v2_2_8.unsequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = bist_borsaistanbul_marketinfo_tip_v2_2_8.unsequenced_message_type.parse(range)
   local display = bist_borsaistanbul_marketinfo_tip_v2_2_8.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_bist_borsaistanbul_marketinfo_tip_v2_2_8.fields.unsequenced_message_type, range, value, display)

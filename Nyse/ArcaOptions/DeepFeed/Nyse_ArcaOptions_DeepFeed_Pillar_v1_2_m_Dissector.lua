@@ -326,6 +326,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.auction_id = {}
 -- Size: Auction Id
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.auction_id.size = 8
 
+-- Parse: Auction Id
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.auction_id.parse = TvbRange.le_uint64
+
 -- Display: Auction Id
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.auction_id.display = function(value)
   return "Auction Id: "..value
@@ -335,7 +338,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.auction_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.auction_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.auction_id.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.auction_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.auction_id, range, value, display)
@@ -349,6 +352,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.auction_interest_clearing_price = {}
 -- Size: Auction Interest Clearing Price
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.auction_interest_clearing_price.size = 4
 
+-- Parse: Auction Interest Clearing Price
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.auction_interest_clearing_price.parse = TvbRange.le_int
+
 -- Display: Auction Interest Clearing Price
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.auction_interest_clearing_price.display = function(value)
   return "Auction Interest Clearing Price: "..value
@@ -358,7 +364,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.auction_interest_clearing_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.auction_interest_clearing_price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.auction_interest_clearing_price.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.auction_interest_clearing_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.auction_interest_clearing_price, range, value, display)
@@ -371,6 +377,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.auction_status = {}
 
 -- Size: Auction Status
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.auction_status.size = 1
+
+-- Parse: Auction Status
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.auction_status.parse = TvbRange.uint
 
 -- Display: Auction Status
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.auction_status.labels = {
@@ -387,7 +396,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.auction_status.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.auction_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.auction_status.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.auction_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.auction_status, range, value, display)
@@ -447,6 +456,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.begin_seq_num = {}
 -- Size: Begin Seq Num
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.begin_seq_num.size = 4
 
+-- Parse: Begin Seq Num
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.begin_seq_num.parse = TvbRange.le_uint
+
 -- Display: Begin Seq Num
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.begin_seq_num.display = function(value)
   return "Begin Seq Num: "..value
@@ -456,7 +468,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.begin_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.begin_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.begin_seq_num.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.begin_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.begin_seq_num, range, value, display)
@@ -528,6 +540,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.channel_id = {}
 -- Size: Channel Id
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.channel_id.size = 1
 
+-- Parse: Channel Id
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.channel_id.parse = TvbRange.uint
+
 -- Display: Channel Id
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.channel_id.display = function(value)
   return "Channel Id: "..value
@@ -537,7 +552,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.channel_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.channel_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.channel_id.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.channel_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.channel_id, range, value, display)
@@ -551,6 +566,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.close = {}
 -- Size: Close
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.close.size = 4
 
+-- Parse: Close
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.close.parse = TvbRange.le_int
+
 -- Display: Close
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.close.display = function(value)
   return "Close: "..value
@@ -560,7 +578,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.close.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.close.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.close.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.close.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.close, range, value, display)
@@ -617,6 +635,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.continuous_book_clearing_price = {}
 -- Size: Continuous Book Clearing Price
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.continuous_book_clearing_price.size = 4
 
+-- Parse: Continuous Book Clearing Price
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.continuous_book_clearing_price.parse = TvbRange.le_int
+
 -- Display: Continuous Book Clearing Price
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.continuous_book_clearing_price.display = function(value)
   return "Continuous Book Clearing Price: "..value
@@ -626,7 +647,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.continuous_book_clearing_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.continuous_book_clearing_price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.continuous_book_clearing_price.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.continuous_book_clearing_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.continuous_book_clearing_price, range, value, display)
@@ -640,6 +661,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.contract_multiplier = {}
 -- Size: Contract Multiplier
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.contract_multiplier.size = 2
 
+-- Parse: Contract Multiplier
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.contract_multiplier.parse = TvbRange.le_uint
+
 -- Display: Contract Multiplier
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.contract_multiplier.display = function(value)
   return "Contract Multiplier: "..value
@@ -649,7 +673,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.contract_multiplier.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.contract_multiplier.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.contract_multiplier.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.contract_multiplier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.contract_multiplier, range, value, display)
@@ -663,6 +687,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.cross_id = {}
 -- Size: Cross Id
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.cross_id.size = 4
 
+-- Parse: Cross Id
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.cross_id.parse = TvbRange.le_uint
+
 -- Display: Cross Id
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.cross_id.display = function(value)
   return "Cross Id: "..value
@@ -672,7 +699,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.cross_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.cross_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.cross_id.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.cross_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.cross_id, range, value, display)
@@ -732,6 +759,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.current_refresh_pkt = {}
 -- Size: Current Refresh Pkt
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.current_refresh_pkt.size = 2
 
+-- Parse: Current Refresh Pkt
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.current_refresh_pkt.parse = TvbRange.le_uint
+
 -- Display: Current Refresh Pkt
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.current_refresh_pkt.display = function(value)
   return "Current Refresh Pkt: "..value
@@ -741,7 +771,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.current_refresh_pkt.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.current_refresh_pkt.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.current_refresh_pkt.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.current_refresh_pkt.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.current_refresh_pkt, range, value, display)
@@ -801,6 +831,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.delivery_flag = {}
 -- Size: Delivery Flag
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.delivery_flag.size = 1
 
+-- Parse: Delivery Flag
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.delivery_flag.parse = TvbRange.uint
+
 -- Display: Delivery Flag
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.delivery_flag.labels = {
   [1] = "Delivery Flag: Heartbeat (1)",
@@ -824,7 +857,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.delivery_flag.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.delivery_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.delivery_flag.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.delivery_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.delivery_flag, range, value, display)
@@ -838,6 +871,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.end_seq_num = {}
 -- Size: End Seq Num
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.end_seq_num.size = 4
 
+-- Parse: End Seq Num
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.end_seq_num.parse = TvbRange.le_uint
+
 -- Display: End Seq Num
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.end_seq_num.display = function(value)
   return "End Seq Num: "..value
@@ -847,7 +883,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.end_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.end_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.end_seq_num.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.end_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.end_seq_num, range, value, display)
@@ -860,6 +896,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.eth_eligible = {}
 
 -- Size: Eth Eligible
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.eth_eligible.size = 1
+
+-- Parse: Eth Eligible
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.eth_eligible.parse = TvbRange.uint
 
 -- Display: Eth Eligible
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.eth_eligible.labels = {
@@ -875,7 +914,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.eth_eligible.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.eth_eligible.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.eth_eligible.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.eth_eligible.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.eth_eligible, range, value, display)
@@ -1067,6 +1106,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.high_price = {}
 -- Size: High Price
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.high_price.size = 4
 
+-- Parse: High Price
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.high_price.parse = TvbRange.le_int
+
 -- Display: High Price
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.high_price.display = function(value)
   return "High Price: "..value
@@ -1076,7 +1118,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.high_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.high_price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.high_price.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.high_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.high_price, range, value, display)
@@ -1090,6 +1132,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.id = {}
 -- Size: Id
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.id.size = 4
 
+-- Parse: Id
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.id.parse = TvbRange.le_uint
+
 -- Display: Id
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.id.display = function(value)
   return "Id: "..value
@@ -1099,7 +1144,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.id.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.id, range, value, display)
@@ -1159,6 +1204,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.indicative_match_price = {}
 -- Size: Indicative Match Price
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.indicative_match_price.size = 4
 
+-- Parse: Indicative Match Price
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.indicative_match_price.parse = TvbRange.le_int
+
 -- Display: Indicative Match Price
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.indicative_match_price.display = function(value)
   return "Indicative Match Price: "..value
@@ -1168,7 +1216,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.indicative_match_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.indicative_match_price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.indicative_match_price.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.indicative_match_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.indicative_match_price, range, value, display)
@@ -1182,6 +1230,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.last_seq_num = {}
 -- Size: Last Seq Num
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.last_seq_num.size = 4
 
+-- Parse: Last Seq Num
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.last_seq_num.parse = TvbRange.le_uint
+
 -- Display: Last Seq Num
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.last_seq_num.display = function(value)
   return "Last Seq Num: "..value
@@ -1191,7 +1242,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.last_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.last_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.last_seq_num.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.last_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.last_seq_num, range, value, display)
@@ -1205,6 +1256,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.last_symbol_seq_num = {}
 -- Size: Last Symbol Seq Num
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.last_symbol_seq_num.size = 4
 
+-- Parse: Last Symbol Seq Num
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.last_symbol_seq_num.parse = TvbRange.le_uint
+
 -- Display: Last Symbol Seq Num
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.last_symbol_seq_num.display = function(value)
   return "Last Symbol Seq Num: "..value
@@ -1214,7 +1268,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.last_symbol_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.last_symbol_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.last_symbol_seq_num.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.last_symbol_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.last_symbol_seq_num, range, value, display)
@@ -1227,6 +1281,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.late_close_eligible = {}
 
 -- Size: Late Close Eligible
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.late_close_eligible.size = 1
+
+-- Parse: Late Close Eligible
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.late_close_eligible.parse = TvbRange.uint
 
 -- Display: Late Close Eligible
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.late_close_eligible.labels = {
@@ -1242,7 +1299,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.late_close_eligible.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.late_close_eligible.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.late_close_eligible.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.late_close_eligible.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.late_close_eligible, range, value, display)
@@ -1256,6 +1313,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.leg_ratio_qty = {}
 -- Size: Leg Ratio Qty
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.leg_ratio_qty.size = 2
 
+-- Parse: Leg Ratio Qty
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.leg_ratio_qty.parse = TvbRange.le_uint
+
 -- Display: Leg Ratio Qty
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.leg_ratio_qty.display = function(value)
   return "Leg Ratio Qty: "..value
@@ -1265,7 +1325,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.leg_ratio_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.leg_ratio_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.leg_ratio_qty.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.leg_ratio_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.leg_ratio_qty, range, value, display)
@@ -1368,6 +1428,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.lot_size = {}
 -- Size: Lot Size
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.lot_size.size = 2
 
+-- Parse: Lot Size
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.lot_size.parse = TvbRange.le_uint
+
 -- Display: Lot Size
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.lot_size.display = function(value)
   return "Lot Size: "..value
@@ -1377,7 +1440,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.lot_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.lot_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.lot_size.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.lot_size, range, value, display)
@@ -1391,6 +1454,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.low_price = {}
 -- Size: Low Price
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.low_price.size = 4
 
+-- Parse: Low Price
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.low_price.parse = TvbRange.le_int
+
 -- Display: Low Price
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.low_price.display = function(value)
   return "Low Price: "..value
@@ -1400,7 +1466,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.low_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.low_price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.low_price.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.low_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.low_price, range, value, display)
@@ -1414,6 +1480,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.lower_collar = {}
 -- Size: Lower Collar
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.lower_collar.size = 4
 
+-- Parse: Lower Collar
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.lower_collar.parse = TvbRange.le_int
+
 -- Display: Lower Collar
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.lower_collar.display = function(value)
   return "Lower Collar: "..value
@@ -1423,7 +1492,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.lower_collar.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.lower_collar.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.lower_collar.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.lower_collar.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.lower_collar, range, value, display)
@@ -1436,6 +1505,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.market_id = {}
 
 -- Size: Market Id
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.market_id.size = 2
+
+-- Parse: Market Id
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.market_id.parse = TvbRange.le_uint
 
 -- Display: Market Id
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.market_id.labels = {
@@ -1456,7 +1528,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.market_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.market_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.market_id.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.market_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.market_id, range, value, display)
@@ -1470,6 +1542,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.market_imbalance_qty = {}
 -- Size: Market Imbalance Qty
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.market_imbalance_qty.size = 4
 
+-- Parse: Market Imbalance Qty
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.market_imbalance_qty.parse = TvbRange.le_uint
+
 -- Display: Market Imbalance Qty
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.market_imbalance_qty.display = function(value)
   return "Market Imbalance Qty: "..value
@@ -1479,7 +1554,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.market_imbalance_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.market_imbalance_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.market_imbalance_qty.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.market_imbalance_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.market_imbalance_qty, range, value, display)
@@ -1545,6 +1620,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.maturity_date = {}
 -- Size: Maturity Date
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.maturity_date.size = 6
 
+-- Parse: Maturity Date
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.maturity_date.parse = TvbRange.string
+
 -- Display: Maturity Date
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.maturity_date.display = function(value)
   if #value < 6 then
@@ -1558,7 +1636,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.maturity_date.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.maturity_date.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.maturity_date.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.maturity_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.maturity_date, range, value, display)
@@ -1572,6 +1650,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.message_size = {}
 -- Size: Message Size
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.message_size.size = 2
 
+-- Parse: Message Size
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.message_size.parse = TvbRange.le_uint
+
 -- Display: Message Size
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.message_size.display = function(value)
   return "Message Size: "..value
@@ -1581,7 +1662,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.message_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.message_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.message_size.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.message_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.message_size, range, value, display)
@@ -1594,6 +1675,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.message_type = {}
 
 -- Size: Message Type
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.message_type.size = 2
+
+-- Parse: Message Type
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.message_type.parse = TvbRange.le_uint
 
 -- Display: Message Type
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.message_type.labels = {
@@ -1634,7 +1718,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.message_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.message_type.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.message_type, range, value, display)
@@ -1648,6 +1732,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.mpv = {}
 -- Size: Mpv
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.mpv.size = 2
 
+-- Parse: Mpv
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.mpv.parse = TvbRange.le_uint
+
 -- Display: Mpv
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.mpv.display = function(value)
   return "Mpv: "..value
@@ -1657,7 +1744,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.mpv.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.mpv.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.mpv.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.mpv.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.mpv, range, value, display)
@@ -1671,6 +1758,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.nanoseconds = {}
 -- Size: Nanoseconds
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.nanoseconds.size = 4
 
+-- Parse: Nanoseconds
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.nanoseconds.parse = TvbRange.le_uint
+
 -- Display: Nanoseconds
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.nanoseconds.display = function(value)
   return "Nanoseconds: "..value
@@ -1680,7 +1770,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.nanoseconds.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.nanoseconds, range, value, display)
@@ -1694,6 +1784,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.new_order_id = {}
 -- Size: New Order Id
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.new_order_id.size = 8
 
+-- Parse: New Order Id
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.new_order_id.parse = TvbRange.le_uint64
+
 -- Display: New Order Id
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.new_order_id.display = function(value)
   return "New Order Id: "..value
@@ -1703,7 +1796,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.new_order_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.new_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.new_order_id.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.new_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.new_order_id, range, value, display)
@@ -1717,6 +1810,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.next_source_seq_num = {}
 -- Size: Next Source Seq Num
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.next_source_seq_num.size = 4
 
+-- Parse: Next Source Seq Num
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.next_source_seq_num.parse = TvbRange.le_uint
+
 -- Display: Next Source Seq Num
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.next_source_seq_num.display = function(value)
   return "Next Source Seq Num: "..value
@@ -1726,7 +1822,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.next_source_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.next_source_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.next_source_seq_num.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.next_source_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.next_source_seq_num, range, value, display)
@@ -1740,6 +1836,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.no_of_legs = {}
 -- Size: No Of Legs
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.no_of_legs.size = 2
 
+-- Parse: No Of Legs
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.no_of_legs.parse = TvbRange.le_uint
+
 -- Display: No Of Legs
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.no_of_legs.display = function(value)
   return "No Of Legs: "..value
@@ -1749,7 +1848,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.no_of_legs.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.no_of_legs.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.no_of_legs.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.no_of_legs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.no_of_legs, range, value, display)
@@ -1854,6 +1953,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.number_msgs = {}
 -- Size: Number Msgs
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.number_msgs.size = 1
 
+-- Parse: Number Msgs
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.number_msgs.parse = TvbRange.uint
+
 -- Display: Number Msgs
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.number_msgs.display = function(value)
   return "Number Msgs: "..value
@@ -1863,7 +1965,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.number_msgs.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.number_msgs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.number_msgs.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.number_msgs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.number_msgs, range, value, display)
@@ -1877,6 +1979,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.open = {}
 -- Size: Open
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.open.size = 4
 
+-- Parse: Open
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.open.parse = TvbRange.le_int
+
 -- Display: Open
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.open.display = function(value)
   return "Open: "..value
@@ -1886,7 +1991,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.open.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.open.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.open.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.open.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.open, range, value, display)
@@ -2034,6 +2139,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.order_id = {}
 -- Size: Order Id
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.order_id.size = 8
 
+-- Parse: Order Id
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.order_id.parse = TvbRange.le_uint64
+
 -- Display: Order Id
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.order_id.display = function(value)
   return "Order Id: "..value
@@ -2043,7 +2151,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.order_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.order_id.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.order_id, range, value, display)
@@ -2057,6 +2165,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.paired_qty = {}
 -- Size: Paired Qty
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.paired_qty.size = 4
 
+-- Parse: Paired Qty
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.paired_qty.parse = TvbRange.le_uint
+
 -- Display: Paired Qty
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.paired_qty.display = function(value)
   return "Paired Qty: "..value
@@ -2066,7 +2177,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.paired_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.paired_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.paired_qty.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.paired_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.paired_qty, range, value, display)
@@ -2080,6 +2191,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.participant = {}
 -- Size: Participant
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.participant.size = 4
 
+-- Parse: Participant
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.participant.parse = TvbRange.le_uint
+
 -- Display: Participant
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.participant.display = function(value)
   return "Participant: "..value
@@ -2089,7 +2203,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.participant.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.participant.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.participant.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.participant.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.participant, range, value, display)
@@ -2103,6 +2217,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.pkt_size = {}
 -- Size: Pkt Size
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.pkt_size.size = 2
 
+-- Parse: Pkt Size
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.pkt_size.parse = TvbRange.le_uint
+
 -- Display: Pkt Size
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.pkt_size.display = function(value)
   return "Pkt Size: "..value
@@ -2112,7 +2229,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.pkt_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.pkt_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.pkt_size.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.pkt_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.pkt_size, range, value, display)
@@ -2126,6 +2243,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.position_change = {}
 -- Size: Position Change
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.position_change.size = 1
 
+-- Parse: Position Change
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.position_change.parse = TvbRange.uint
+
 -- Display: Position Change
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.position_change.display = function(value)
   return "Position Change: "..value
@@ -2135,7 +2255,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.position_change.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.position_change.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.position_change.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.position_change.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.position_change, range, value, display)
@@ -2149,6 +2269,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.prev_close_price = {}
 -- Size: Prev Close Price
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.prev_close_price.size = 4
 
+-- Parse: Prev Close Price
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.prev_close_price.parse = TvbRange.le_uint
+
 -- Display: Prev Close Price
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.prev_close_price.display = function(value)
   return "Prev Close Price: "..value
@@ -2158,7 +2281,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.prev_close_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.prev_close_price.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.prev_close_price.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.prev_close_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.prev_close_price, range, value, display)
@@ -2172,6 +2295,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.prev_close_volume = {}
 -- Size: Prev Close Volume
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.prev_close_volume.size = 4
 
+-- Parse: Prev Close Volume
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.prev_close_volume.parse = TvbRange.le_uint
+
 -- Display: Prev Close Volume
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.prev_close_volume.display = function(value)
   return "Prev Close Volume: "..value
@@ -2181,7 +2307,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.prev_close_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.prev_close_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.prev_close_volume.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.prev_close_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.prev_close_volume, range, value, display)
@@ -2195,6 +2321,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.price = {}
 -- Size: Price
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.price.size = 4
 
+-- Parse: Price
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.price.parse = TvbRange.le_int
+
 -- Display: Price
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.price.display = function(value)
   return "Price: "..value
@@ -2204,7 +2333,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.price.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.price, range, value, display)
@@ -2218,6 +2347,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_1 = {}
 -- Size: Price 1
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_1.size = 4
 
+-- Parse: Price 1
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_1.parse = TvbRange.le_uint
+
 -- Display: Price 1
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_1.display = function(value)
   return "Price 1: "..value
@@ -2227,7 +2359,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_1.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_1.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_1.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.price_1, range, value, display)
@@ -2241,6 +2373,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_2 = {}
 -- Size: Price 2
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_2.size = 4
 
+-- Parse: Price 2
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_2.parse = TvbRange.le_uint
+
 -- Display: Price 2
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_2.display = function(value)
   return "Price 2: "..value
@@ -2250,7 +2385,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_2.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_2.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_2.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.price_2, range, value, display)
@@ -2263,6 +2398,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_resolution = {}
 
 -- Size: Price Resolution
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_resolution.size = 1
+
+-- Parse: Price Resolution
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_resolution.parse = TvbRange.uint
 
 -- Display: Price Resolution
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_resolution.labels = {
@@ -2279,7 +2417,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_resolution.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_resolution.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_resolution.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_resolution.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.price_resolution, range, value, display)
@@ -2292,6 +2430,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_scale_code = {}
 
 -- Size: Price Scale Code
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_scale_code.size = 1
+
+-- Parse: Price Scale Code
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_scale_code.parse = TvbRange.uint
 
 -- Display: Price Scale Code
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_scale_code.labels = {
@@ -2308,7 +2449,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_scale_code.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.price_scale_code, range, value, display)
@@ -2321,6 +2462,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_type = {}
 
 -- Size: Price Type
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_type.size = 1
+
+-- Parse: Price Type
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_type.parse = TvbRange.uint
 
 -- Display: Price Type
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_type.labels = {
@@ -2336,7 +2480,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_type.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.price_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.price_type, range, value, display)
@@ -2349,6 +2493,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.printable_flag = {}
 
 -- Size: Printable Flag
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.printable_flag.size = 1
+
+-- Parse: Printable Flag
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.printable_flag.parse = TvbRange.uint
 
 -- Display: Printable Flag
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.printable_flag.labels = {
@@ -2364,7 +2511,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.printable_flag.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.printable_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.printable_flag.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.printable_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.printable_flag, range, value, display)
@@ -2378,6 +2525,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.product_id = {}
 -- Size: Product Id
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.product_id.size = 1
 
+-- Parse: Product Id
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.product_id.parse = TvbRange.uint
+
 -- Display: Product Id
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.product_id.display = function(value)
   return "Product Id: "..value
@@ -2387,7 +2537,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.product_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.product_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.product_id.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.product_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.product_id, range, value, display)
@@ -2400,6 +2550,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.put_or_call = {}
 
 -- Size: Put Or Call
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.put_or_call.size = 1
+
+-- Parse: Put Or Call
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.put_or_call.parse = TvbRange.uint
 
 -- Display: Put Or Call
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.put_or_call.labels = {
@@ -2415,7 +2568,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.put_or_call.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.put_or_call.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.put_or_call.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.put_or_call.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.put_or_call, range, value, display)
@@ -2429,6 +2582,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.request_seq_num = {}
 -- Size: Request Seq Num
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.request_seq_num.size = 4
 
+-- Parse: Request Seq Num
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.request_seq_num.parse = TvbRange.le_uint
+
 -- Display: Request Seq Num
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.request_seq_num.display = function(value)
   return "Request Seq Num: "..value
@@ -2438,7 +2594,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.request_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.request_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.request_seq_num.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.request_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.request_seq_num, range, value, display)
@@ -2452,6 +2608,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_1 = {}
 -- Size: Reserved 1
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_1.size = 1
 
+-- Parse: Reserved 1
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -2461,7 +2620,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_1.parse(range):tohex(false, " ")
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.reserved_1, range, range:raw(), display)
@@ -2475,6 +2634,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_2 = {}
 -- Size: Reserved 2
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_2.size = 2
 
+-- Parse: Reserved 2
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_2.parse = TvbRange.bytes
+
 -- Display: Reserved 2
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_2.display = function(value)
   return "Reserved 2: "..value
@@ -2484,7 +2646,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_2.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_2.parse(range):tohex(false, " ")
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.reserved_2, range, range:raw(), display)
@@ -2498,6 +2660,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_3 = {}
 -- Size: Reserved 3
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_3.size = 3
 
+-- Parse: Reserved 3
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_3.parse = TvbRange.bytes
+
 -- Display: Reserved 3
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_3.display = function(value)
   return "Reserved 3: "..value
@@ -2507,7 +2672,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_3.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_3.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_3.parse(range):tohex(false, " ")
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.reserved_3, range, range:raw(), display)
@@ -2521,6 +2686,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_4 = {}
 -- Size: Reserved 4
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_4.size = 4
 
+-- Parse: Reserved 4
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_4.parse = TvbRange.bytes
+
 -- Display: Reserved 4
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_4.display = function(value)
   return "Reserved 4: "..value
@@ -2530,7 +2698,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_4.parse(range):tohex(false, " ")
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.reserved_4, range, range:raw(), display)
@@ -2543,6 +2711,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.retransmit_method = {}
 
 -- Size: Retransmit Method
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.retransmit_method.size = 1
+
+-- Parse: Retransmit Method
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.retransmit_method.parse = TvbRange.uint
 
 -- Display: Retransmit Method
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.retransmit_method.labels = {
@@ -2557,7 +2728,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.retransmit_method.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.retransmit_method.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.retransmit_method.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.retransmit_method.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.retransmit_method, range, value, display)
@@ -2700,6 +2871,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.second_reserved_4 = {}
 -- Size: Second Reserved 4
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.second_reserved_4.size = 4
 
+-- Parse: Second Reserved 4
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.second_reserved_4.parse = TvbRange.bytes
+
 -- Display: Second Reserved 4
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.second_reserved_4.display = function(value)
   return "Second Reserved 4: "..value
@@ -2709,7 +2883,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.second_reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.second_reserved_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.second_reserved_4.parse(range):tohex(false, " ")
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.second_reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.second_reserved_4, range, range:raw(), display)
@@ -2723,11 +2897,14 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.seconds = {}
 -- Size: Seconds
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.seconds.size = 4
 
+-- Parse: Seconds
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.seconds.parse = TvbRange.le_uint
+
 -- Dissect: Seconds
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.seconds.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.seconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.seconds.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.seconds
@@ -2913,6 +3090,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.seq_num = {}
 -- Size: Seq Num
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.seq_num.size = 4
 
+-- Parse: Seq Num
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.seq_num.parse = TvbRange.le_uint
+
 -- Display: Seq Num
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.seq_num.display = function(value)
   return "Seq Num: "..value
@@ -2922,7 +3102,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.seq_num.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.seq_num, range, value, display)
@@ -2936,11 +3116,14 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.series_index = {}
 -- Size: Series Index
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.series_index.size = 4
 
+-- Parse: Series Index
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.series_index.parse = TvbRange.le_uint
+
 -- Lookup: Series Index
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.series_index.lookup = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.series_index.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.series_index.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.series_index.display(value, buffer, offset, packet, parent)
 
   if not show.records then
@@ -2986,7 +3169,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.series_index.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.series_index.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.series_index.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.series_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.series_index, range, value, display)
@@ -3000,6 +3183,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.series_seq_num = {}
 -- Size: Series Seq Num
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.series_seq_num.size = 4
 
+-- Parse: Series Seq Num
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.series_seq_num.parse = TvbRange.le_uint
+
 -- Display: Series Seq Num
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.series_seq_num.display = function(value)
   return "Series Seq Num: "..value
@@ -3009,7 +3195,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.series_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.series_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.series_seq_num.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.series_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.series_seq_num, range, value, display)
@@ -3090,6 +3276,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.series_type = {}
 -- Size: Series Type
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.series_type.size = 1
 
+-- Parse: Series Type
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.series_type.parse = TvbRange.uint
+
 -- Display: Series Type
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.series_type.labels = {
   [0] = "Series Type: Standard (0)",
@@ -3106,7 +3295,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.series_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.series_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.series_type.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.series_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.series_type, range, value, display)
@@ -3238,6 +3427,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.source_time = {}
 -- Size: Source Time
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.source_time.size = 4
 
+-- Parse: Source Time
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.source_time.parse = TvbRange.le_uint
+
 -- Store: Source Time
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.source_time.current = nil
 
@@ -3254,7 +3446,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.source_time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.source_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.source_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.source_time
@@ -3273,6 +3465,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.source_time_ns = {}
 -- Size: Source Time Ns
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.source_time_ns.size = 4
 
+-- Parse: Source Time Ns
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.source_time_ns.parse = TvbRange.le_uint
+
 -- Display: Source Time Ns
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.source_time_ns.display = function(value)
   return "Source Time Ns: "..value
@@ -3282,7 +3477,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.source_time_ns.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.source_time_ns.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.source_time_ns.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.source_time_ns.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.source_time_ns, range, value, display)
@@ -3448,6 +3643,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.ssr_triggering_volume = {}
 -- Size: Ssr Triggering Volume
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.ssr_triggering_volume.size = 4
 
+-- Parse: Ssr Triggering Volume
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.ssr_triggering_volume.parse = TvbRange.le_uint
+
 -- Display: Ssr Triggering Volume
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.ssr_triggering_volume.display = function(value)
   return "Ssr Triggering Volume: "..value
@@ -3457,7 +3655,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.ssr_triggering_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.ssr_triggering_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.ssr_triggering_volume.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.ssr_triggering_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.ssr_triggering_volume, range, value, display)
@@ -3613,6 +3811,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.symbol_index = {}
 -- Size: Symbol Index
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.symbol_index.size = 4
 
+-- Parse: Symbol Index
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.symbol_index.parse = TvbRange.le_uint
+
 -- Display: Symbol Index
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.symbol_index.display = function(value)
   return "Symbol Index: "..value
@@ -3622,7 +3823,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.symbol_index.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.symbol_index.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.symbol_index.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.symbol_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.symbol_index, range, value, display)
@@ -3636,6 +3837,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.symbol_seq_num = {}
 -- Size: Symbol Seq Num
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.symbol_seq_num.size = 4
 
+-- Parse: Symbol Seq Num
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.symbol_seq_num.parse = TvbRange.le_uint
+
 -- Display: Symbol Seq Num
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.symbol_seq_num.display = function(value)
   return "Symbol Seq Num: "..value
@@ -3645,7 +3849,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.symbol_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.symbol_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.symbol_seq_num.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.symbol_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.symbol_seq_num, range, value, display)
@@ -3659,6 +3863,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.system_id = {}
 -- Size: System Id
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.system_id.size = 1
 
+-- Parse: System Id
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.system_id.parse = TvbRange.uint
+
 -- Display: System Id
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.system_id.display = function(value)
   return "System Id: "..value
@@ -3668,7 +3875,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.system_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.system_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.system_id.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.system_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.system_id, range, value, display)
@@ -3681,6 +3888,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.time = {}
 
 -- Size: Time
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.time.size = 4
+
+-- Parse: Time
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.time.parse = TvbRange.le_uint
 
 -- Display: Time
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.time.display = function(value)
@@ -3701,7 +3911,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.time.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.time, range, value, display)
@@ -3715,6 +3925,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.total_imbalance_qty = {}
 -- Size: Total Imbalance Qty
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.total_imbalance_qty.size = 4
 
+-- Parse: Total Imbalance Qty
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.total_imbalance_qty.parse = TvbRange.le_uint
+
 -- Display: Total Imbalance Qty
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.total_imbalance_qty.display = function(value)
   return "Total Imbalance Qty: "..value
@@ -3724,7 +3937,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.total_imbalance_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.total_imbalance_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.total_imbalance_qty.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.total_imbalance_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.total_imbalance_qty, range, value, display)
@@ -3738,6 +3951,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.total_quantity = {}
 -- Size: Total Quantity
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.total_quantity.size = 4
 
+-- Parse: Total Quantity
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.total_quantity.parse = TvbRange.le_uint
+
 -- Display: Total Quantity
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.total_quantity.display = function(value)
   return "Total Quantity: "..value
@@ -3747,7 +3963,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.total_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.total_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.total_quantity.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.total_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.total_quantity, range, value, display)
@@ -3761,6 +3977,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.total_refresh_pkts = {}
 -- Size: Total Refresh Pkts
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.total_refresh_pkts.size = 2
 
+-- Parse: Total Refresh Pkts
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.total_refresh_pkts.parse = TvbRange.le_uint
+
 -- Display: Total Refresh Pkts
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.total_refresh_pkts.display = function(value)
   return "Total Refresh Pkts: "..value
@@ -3770,7 +3989,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.total_refresh_pkts.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.total_refresh_pkts.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.total_refresh_pkts.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.total_refresh_pkts.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.total_refresh_pkts, range, value, display)
@@ -3784,6 +4003,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.total_volume = {}
 -- Size: Total Volume
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.total_volume.size = 4
 
+-- Parse: Total Volume
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.total_volume.parse = TvbRange.le_uint
+
 -- Display: Total Volume
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.total_volume.display = function(value)
   return "Total Volume: "..value
@@ -3793,7 +4015,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.total_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.total_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.total_volume.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.total_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.total_volume, range, value, display)
@@ -3889,6 +4111,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.trade_id = {}
 -- Size: Trade Id
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.trade_id.size = 4
 
+-- Parse: Trade Id
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.trade_id.parse = TvbRange.le_uint
+
 -- Display: Trade Id
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -3898,7 +4123,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.trade_id.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.trade_id, range, value, display)
@@ -3967,6 +4192,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.underlying_index = {}
 -- Size: Underlying Index
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.underlying_index.size = 4
 
+-- Parse: Underlying Index
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.underlying_index.parse = TvbRange.le_uint
+
 -- Display: Underlying Index
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.underlying_index.display = function(value)
   return "Underlying Index: "..value
@@ -3976,7 +4204,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.underlying_index.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.underlying_index.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.underlying_index.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.underlying_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.underlying_index, range, value, display)
@@ -4029,6 +4257,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.unit_of_trade = {}
 -- Size: Unit Of Trade
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.unit_of_trade.size = 2
 
+-- Parse: Unit Of Trade
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.unit_of_trade.parse = TvbRange.le_uint
+
 -- Display: Unit Of Trade
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.unit_of_trade.display = function(value)
   return "Unit Of Trade: "..value
@@ -4038,7 +4269,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.unit_of_trade.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.unit_of_trade.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.unit_of_trade.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.unit_of_trade.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.unit_of_trade, range, value, display)
@@ -4052,6 +4283,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.upper_collar = {}
 -- Size: Upper Collar
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.upper_collar.size = 4
 
+-- Parse: Upper Collar
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.upper_collar.parse = TvbRange.le_int
+
 -- Display: Upper Collar
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.upper_collar.display = function(value)
   return "Upper Collar: "..value
@@ -4061,7 +4295,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.upper_collar.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.upper_collar.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.upper_collar.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.upper_collar.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.upper_collar, range, value, display)
@@ -4075,6 +4309,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.volume = {}
 -- Size: Volume
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.volume.size = 4
 
+-- Parse: Volume
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.volume.parse = TvbRange.le_uint
+
 -- Display: Volume
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.volume.display = function(value)
   return "Volume: "..value
@@ -4084,7 +4321,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.volume.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.volume, range, value, display)
@@ -4098,6 +4335,9 @@ nyse_arcaoptions_deepfeed_pillar_v1_2_m.working_price = {}
 -- Size: Working Price
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.working_price.size = 4
 
+-- Parse: Working Price
+nyse_arcaoptions_deepfeed_pillar_v1_2_m.working_price.parse = TvbRange.le_int
+
 -- Display: Working Price
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.working_price.display = function(value)
   return "Working Price: "..value
@@ -4107,7 +4347,7 @@ end
 nyse_arcaoptions_deepfeed_pillar_v1_2_m.working_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaoptions_deepfeed_pillar_v1_2_m.working_price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_arcaoptions_deepfeed_pillar_v1_2_m.working_price.parse(range)
   local display = nyse_arcaoptions_deepfeed_pillar_v1_2_m.working_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaoptions_deepfeed_pillar_v1_2_m.fields.working_price, range, value, display)

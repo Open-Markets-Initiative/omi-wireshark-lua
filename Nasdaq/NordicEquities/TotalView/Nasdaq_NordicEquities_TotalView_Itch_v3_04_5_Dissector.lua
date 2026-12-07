@@ -245,6 +245,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.add_quantity = {}
 -- Size: Add Quantity
 nasdaq_nordicequities_totalview_itch_v3_04_5.add_quantity.size = 4
 
+-- Parse: Add Quantity
+nasdaq_nordicequities_totalview_itch_v3_04_5.add_quantity.parse = TvbRange.uint
+
 -- Display: Add Quantity
 nasdaq_nordicequities_totalview_itch_v3_04_5.add_quantity.display = function(value)
   return "Add Quantity: "..value
@@ -254,7 +257,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.add_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.add_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.add_quantity.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.add_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.add_quantity, range, value, display)
@@ -267,6 +270,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.aggressing_side = {}
 
 -- Size: Aggressing Side
 nasdaq_nordicequities_totalview_itch_v3_04_5.aggressing_side.size = 1
+
+-- Parse: Aggressing Side
+nasdaq_nordicequities_totalview_itch_v3_04_5.aggressing_side.parse = TvbRange.string
 
 -- Display: Aggressing Side
 nasdaq_nordicequities_totalview_itch_v3_04_5.aggressing_side.display = function(value)
@@ -287,7 +293,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.aggressing_side.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.aggressing_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.aggressing_side.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.aggressing_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.aggressing_side, range, value, display)
@@ -347,6 +353,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.best_ask_price = {}
 -- Size: Best Ask Price
 nasdaq_nordicequities_totalview_itch_v3_04_5.best_ask_price.size = 4
 
+-- Parse: Best Ask Price
+nasdaq_nordicequities_totalview_itch_v3_04_5.best_ask_price.parse = TvbRange.uint
+
 -- Display: Best Ask Price
 nasdaq_nordicequities_totalview_itch_v3_04_5.best_ask_price.display = function(value)
   return "Best Ask Price: "..value
@@ -361,7 +370,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.best_ask_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.best_ask_price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_nordicequities_totalview_itch_v3_04_5.best_ask_price.parse(range)
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.best_ask_price.translate(raw)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.best_ask_price.display(value, buffer, offset, packet, parent)
 
@@ -376,6 +385,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.best_ask_quantity = {}
 -- Size: Best Ask Quantity
 nasdaq_nordicequities_totalview_itch_v3_04_5.best_ask_quantity.size = 8
 
+-- Parse: Best Ask Quantity
+nasdaq_nordicequities_totalview_itch_v3_04_5.best_ask_quantity.parse = TvbRange.uint64
+
 -- Display: Best Ask Quantity
 nasdaq_nordicequities_totalview_itch_v3_04_5.best_ask_quantity.display = function(value)
   return "Best Ask Quantity: "..value
@@ -385,7 +397,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.best_ask_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.best_ask_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.best_ask_quantity.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.best_ask_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.best_ask_quantity, range, value, display)
@@ -398,6 +410,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.best_bid_price = {}
 
 -- Size: Best Bid Price
 nasdaq_nordicequities_totalview_itch_v3_04_5.best_bid_price.size = 4
+
+-- Parse: Best Bid Price
+nasdaq_nordicequities_totalview_itch_v3_04_5.best_bid_price.parse = TvbRange.uint
 
 -- Display: Best Bid Price
 nasdaq_nordicequities_totalview_itch_v3_04_5.best_bid_price.display = function(value)
@@ -413,7 +428,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.best_bid_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.best_bid_price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_nordicequities_totalview_itch_v3_04_5.best_bid_price.parse(range)
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.best_bid_price.translate(raw)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.best_bid_price.display(value, buffer, offset, packet, parent)
 
@@ -428,6 +443,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.best_bid_quantity = {}
 -- Size: Best Bid Quantity
 nasdaq_nordicequities_totalview_itch_v3_04_5.best_bid_quantity.size = 8
 
+-- Parse: Best Bid Quantity
+nasdaq_nordicequities_totalview_itch_v3_04_5.best_bid_quantity.parse = TvbRange.uint64
+
 -- Display: Best Bid Quantity
 nasdaq_nordicequities_totalview_itch_v3_04_5.best_bid_quantity.display = function(value)
   return "Best Bid Quantity: "..value
@@ -437,7 +455,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.best_bid_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.best_bid_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.best_bid_quantity.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.best_bid_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.best_bid_quantity, range, value, display)
@@ -450,6 +468,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.buy_sell_indicator = {}
 
 -- Size: Buy Sell Indicator
 nasdaq_nordicequities_totalview_itch_v3_04_5.buy_sell_indicator.size = 1
+
+-- Parse: Buy Sell Indicator
+nasdaq_nordicequities_totalview_itch_v3_04_5.buy_sell_indicator.parse = TvbRange.string
 
 -- Display: Buy Sell Indicator
 nasdaq_nordicequities_totalview_itch_v3_04_5.buy_sell_indicator.labels = {
@@ -465,7 +486,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.buy_sell_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.buy_sell_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.buy_sell_indicator.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.buy_sell_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.buy_sell_indicator, range, value, display)
@@ -479,6 +500,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.canceled_quantity = {}
 -- Size: Canceled Quantity
 nasdaq_nordicequities_totalview_itch_v3_04_5.canceled_quantity.size = 4
 
+-- Parse: Canceled Quantity
+nasdaq_nordicequities_totalview_itch_v3_04_5.canceled_quantity.parse = TvbRange.uint
+
 -- Display: Canceled Quantity
 nasdaq_nordicequities_totalview_itch_v3_04_5.canceled_quantity.display = function(value)
   return "Canceled Quantity: "..value
@@ -488,7 +512,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.canceled_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.canceled_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.canceled_quantity.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.canceled_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.canceled_quantity, range, value, display)
@@ -501,6 +525,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.cross_level = {}
 
 -- Size: Cross Level
 nasdaq_nordicequities_totalview_itch_v3_04_5.cross_level.size = 1
+
+-- Parse: Cross Level
+nasdaq_nordicequities_totalview_itch_v3_04_5.cross_level.parse = TvbRange.string
 
 -- Display: Cross Level
 nasdaq_nordicequities_totalview_itch_v3_04_5.cross_level.labels = {
@@ -518,7 +545,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.cross_level.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.cross_level.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.cross_level.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.cross_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.cross_level, range, value, display)
@@ -531,6 +558,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.cross_price = {}
 
 -- Size: Cross Price
 nasdaq_nordicequities_totalview_itch_v3_04_5.cross_price.size = 4
+
+-- Parse: Cross Price
+nasdaq_nordicequities_totalview_itch_v3_04_5.cross_price.parse = TvbRange.uint
 
 -- Display: Cross Price
 nasdaq_nordicequities_totalview_itch_v3_04_5.cross_price.display = function(value)
@@ -546,7 +576,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.cross_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.cross_price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_nordicequities_totalview_itch_v3_04_5.cross_price.parse(range)
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.cross_price.translate(raw)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.cross_price.display(value, buffer, offset, packet, parent)
 
@@ -560,6 +590,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.cross_type = {}
 
 -- Size: Cross Type
 nasdaq_nordicequities_totalview_itch_v3_04_5.cross_type.size = 1
+
+-- Parse: Cross Type
+nasdaq_nordicequities_totalview_itch_v3_04_5.cross_type.parse = TvbRange.string
 
 -- Display: Cross Type
 nasdaq_nordicequities_totalview_itch_v3_04_5.cross_type.labels = {
@@ -578,7 +611,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.cross_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.cross_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.cross_type.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.cross_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.cross_type, range, value, display)
@@ -615,6 +648,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.equilibrium_price = {}
 -- Size: Equilibrium Price
 nasdaq_nordicequities_totalview_itch_v3_04_5.equilibrium_price.size = 4
 
+-- Parse: Equilibrium Price
+nasdaq_nordicequities_totalview_itch_v3_04_5.equilibrium_price.parse = TvbRange.uint
+
 -- Display: Equilibrium Price
 nasdaq_nordicequities_totalview_itch_v3_04_5.equilibrium_price.display = function(value)
   return "Equilibrium Price: "..value
@@ -629,7 +665,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.equilibrium_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.equilibrium_price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_nordicequities_totalview_itch_v3_04_5.equilibrium_price.parse(range)
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.equilibrium_price.translate(raw)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.equilibrium_price.display(value, buffer, offset, packet, parent)
 
@@ -643,6 +679,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.event_code = {}
 
 -- Size: Event Code
 nasdaq_nordicequities_totalview_itch_v3_04_5.event_code.size = 1
+
+-- Parse: Event Code
+nasdaq_nordicequities_totalview_itch_v3_04_5.event_code.parse = TvbRange.string
 
 -- Display: Event Code
 nasdaq_nordicequities_totalview_itch_v3_04_5.event_code.labels = {
@@ -658,7 +697,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.event_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.event_code.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.event_code, range, value, display)
@@ -672,6 +711,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.executed_quantity = {}
 -- Size: Executed Quantity
 nasdaq_nordicequities_totalview_itch_v3_04_5.executed_quantity.size = 4
 
+-- Parse: Executed Quantity
+nasdaq_nordicequities_totalview_itch_v3_04_5.executed_quantity.parse = TvbRange.uint
+
 -- Display: Executed Quantity
 nasdaq_nordicequities_totalview_itch_v3_04_5.executed_quantity.display = function(value)
   return "Executed Quantity: "..value
@@ -681,7 +723,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.executed_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.executed_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.executed_quantity.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.executed_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.executed_quantity, range, value, display)
@@ -694,6 +736,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.extension = {}
 
 -- Size: Extension
 nasdaq_nordicequities_totalview_itch_v3_04_5.extension.size = 1
+
+-- Parse: Extension
+nasdaq_nordicequities_totalview_itch_v3_04_5.extension.parse = TvbRange.string
 
 -- Display: Extension
 nasdaq_nordicequities_totalview_itch_v3_04_5.extension.labels = {
@@ -708,7 +753,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.extension.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.extension.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.extension.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.extension.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.extension, range, value, display)
@@ -721,6 +766,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.far_price = {}
 
 -- Size: Far Price
 nasdaq_nordicequities_totalview_itch_v3_04_5.far_price.size = 4
+
+-- Parse: Far Price
+nasdaq_nordicequities_totalview_itch_v3_04_5.far_price.parse = TvbRange.uint
 
 -- Display: Far Price
 nasdaq_nordicequities_totalview_itch_v3_04_5.far_price.display = function(value)
@@ -736,7 +784,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.far_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.far_price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_nordicequities_totalview_itch_v3_04_5.far_price.parse(range)
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.far_price.translate(raw)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.far_price.display(value, buffer, offset, packet, parent)
 
@@ -750,6 +798,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.financial_product = {}
 
 -- Size: Financial Product
 nasdaq_nordicequities_totalview_itch_v3_04_5.financial_product.size = 1
+
+-- Parse: Financial Product
+nasdaq_nordicequities_totalview_itch_v3_04_5.financial_product.parse = TvbRange.uint
 
 -- Display: Financial Product
 nasdaq_nordicequities_totalview_itch_v3_04_5.financial_product.labels = {
@@ -772,7 +823,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.financial_product.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.financial_product.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.financial_product.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.financial_product.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.financial_product, range, value, display)
@@ -786,6 +837,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.hidden_quantity = {}
 -- Size: Hidden Quantity
 nasdaq_nordicequities_totalview_itch_v3_04_5.hidden_quantity.size = 4
 
+-- Parse: Hidden Quantity
+nasdaq_nordicequities_totalview_itch_v3_04_5.hidden_quantity.parse = TvbRange.uint
+
 -- Display: Hidden Quantity
 nasdaq_nordicequities_totalview_itch_v3_04_5.hidden_quantity.display = function(value)
   return "Hidden Quantity: "..value
@@ -795,7 +849,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.hidden_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.hidden_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.hidden_quantity.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.hidden_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.hidden_quantity, range, value, display)
@@ -808,6 +862,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.imbalance_direction = {}
 
 -- Size: Imbalance Direction
 nasdaq_nordicequities_totalview_itch_v3_04_5.imbalance_direction.size = 1
+
+-- Parse: Imbalance Direction
+nasdaq_nordicequities_totalview_itch_v3_04_5.imbalance_direction.parse = TvbRange.string
 
 -- Display: Imbalance Direction
 nasdaq_nordicequities_totalview_itch_v3_04_5.imbalance_direction.labels = {
@@ -825,7 +882,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.imbalance_direction.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.imbalance_direction.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.imbalance_direction.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.imbalance_direction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.imbalance_direction, range, value, display)
@@ -839,6 +896,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.imbalance_quantity = {}
 -- Size: Imbalance Quantity
 nasdaq_nordicequities_totalview_itch_v3_04_5.imbalance_quantity.size = 8
 
+-- Parse: Imbalance Quantity
+nasdaq_nordicequities_totalview_itch_v3_04_5.imbalance_quantity.parse = TvbRange.uint64
+
 -- Display: Imbalance Quantity
 nasdaq_nordicequities_totalview_itch_v3_04_5.imbalance_quantity.display = function(value)
   return "Imbalance Quantity: "..value
@@ -848,7 +908,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.imbalance_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.imbalance_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.imbalance_quantity.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.imbalance_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.imbalance_quantity, range, value, display)
@@ -885,6 +945,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.market_segment_id = {}
 -- Size: Market Segment Id
 nasdaq_nordicequities_totalview_itch_v3_04_5.market_segment_id.size = 2
 
+-- Parse: Market Segment Id
+nasdaq_nordicequities_totalview_itch_v3_04_5.market_segment_id.parse = TvbRange.uint
+
 -- Display: Market Segment Id
 nasdaq_nordicequities_totalview_itch_v3_04_5.market_segment_id.display = function(value)
   return "Market Segment Id: "..value
@@ -894,7 +957,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.market_segment_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.market_segment_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.market_segment_id.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.market_segment_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.market_segment_id, range, value, display)
@@ -908,6 +971,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.match_number = {}
 -- Size: Match Number
 nasdaq_nordicequities_totalview_itch_v3_04_5.match_number.size = 4
 
+-- Parse: Match Number
+nasdaq_nordicequities_totalview_itch_v3_04_5.match_number.parse = TvbRange.uint
+
 -- Display: Match Number
 nasdaq_nordicequities_totalview_itch_v3_04_5.match_number.display = function(value)
   return "Match Number: "..value
@@ -917,7 +983,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.match_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.match_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.match_number.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.match_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.match_number, range, value, display)
@@ -931,6 +997,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.message_count = {}
 -- Size: Message Count
 nasdaq_nordicequities_totalview_itch_v3_04_5.message_count.size = 2
 
+-- Parse: Message Count
+nasdaq_nordicequities_totalview_itch_v3_04_5.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 nasdaq_nordicequities_totalview_itch_v3_04_5.message_count.display = function(value)
   return "Message Count: "..value
@@ -940,7 +1009,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.message_count.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.message_count.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.message_count, range, value, display)
@@ -954,6 +1023,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.message_length = {}
 -- Size: Message Length
 nasdaq_nordicequities_totalview_itch_v3_04_5.message_length.size = 2
 
+-- Parse: Message Length
+nasdaq_nordicequities_totalview_itch_v3_04_5.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 nasdaq_nordicequities_totalview_itch_v3_04_5.message_length.display = function(value)
   return "Message Length: "..value
@@ -963,7 +1035,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.message_length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.message_length.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.message_length, range, value, display)
@@ -976,6 +1048,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.message_type = {}
 
 -- Size: Message Type
 nasdaq_nordicequities_totalview_itch_v3_04_5.message_type.size = 1
+
+-- Parse: Message Type
+nasdaq_nordicequities_totalview_itch_v3_04_5.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 nasdaq_nordicequities_totalview_itch_v3_04_5.message_type.labels = {
@@ -1006,7 +1081,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.message_type.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.message_type, range, value, display)
@@ -1112,6 +1187,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.multiplier_for_calculating_quantity
 -- Size: Multiplier For Calculating Quantity In Measurement Unit
 nasdaq_nordicequities_totalview_itch_v3_04_5.multiplier_for_calculating_quantity_in_measurement_unit.size = 8
 
+-- Parse: Multiplier For Calculating Quantity In Measurement Unit
+nasdaq_nordicequities_totalview_itch_v3_04_5.multiplier_for_calculating_quantity_in_measurement_unit.parse = TvbRange.uint64
+
 -- Display: Multiplier For Calculating Quantity In Measurement Unit
 nasdaq_nordicequities_totalview_itch_v3_04_5.multiplier_for_calculating_quantity_in_measurement_unit.display = function(value)
   return "Multiplier For Calculating Quantity In Measurement Unit: "..value
@@ -1126,7 +1204,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.multiplier_for_calculating_quantity_in_measurement_unit.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.multiplier_for_calculating_quantity_in_measurement_unit.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_nordicequities_totalview_itch_v3_04_5.multiplier_for_calculating_quantity_in_measurement_unit.parse(range)
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.multiplier_for_calculating_quantity_in_measurement_unit.translate(raw)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.multiplier_for_calculating_quantity_in_measurement_unit.display(value, buffer, offset, packet, parent)
 
@@ -1141,6 +1219,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.new_order_reference_number = {}
 -- Size: New Order Reference Number
 nasdaq_nordicequities_totalview_itch_v3_04_5.new_order_reference_number.size = 8
 
+-- Parse: New Order Reference Number
+nasdaq_nordicequities_totalview_itch_v3_04_5.new_order_reference_number.parse = TvbRange.uint64
+
 -- Display: New Order Reference Number
 nasdaq_nordicequities_totalview_itch_v3_04_5.new_order_reference_number.display = function(value)
   return "New Order Reference Number: "..value
@@ -1150,7 +1231,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.new_order_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.new_order_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.new_order_reference_number.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.new_order_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.new_order_reference_number, range, value, display)
@@ -1210,6 +1291,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.notional_amount = {}
 -- Size: Notional Amount
 nasdaq_nordicequities_totalview_itch_v3_04_5.notional_amount.size = 8
 
+-- Parse: Notional Amount
+nasdaq_nordicequities_totalview_itch_v3_04_5.notional_amount.parse = TvbRange.uint64
+
 -- Display: Notional Amount
 nasdaq_nordicequities_totalview_itch_v3_04_5.notional_amount.display = function(value)
   return "Notional Amount: "..value
@@ -1224,7 +1308,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.notional_amount.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.notional_amount.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = nasdaq_nordicequities_totalview_itch_v3_04_5.notional_amount.parse(range)
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.notional_amount.translate(raw)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.notional_amount.display(value, buffer, offset, packet, parent)
 
@@ -1239,6 +1323,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.number_of_lit_executions = {}
 -- Size: Number Of Lit Executions
 nasdaq_nordicequities_totalview_itch_v3_04_5.number_of_lit_executions.size = 2
 
+-- Parse: Number Of Lit Executions
+nasdaq_nordicequities_totalview_itch_v3_04_5.number_of_lit_executions.parse = TvbRange.uint
+
 -- Display: Number Of Lit Executions
 nasdaq_nordicequities_totalview_itch_v3_04_5.number_of_lit_executions.display = function(value)
   return "Number Of Lit Executions: "..value
@@ -1248,7 +1335,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.number_of_lit_executions.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.number_of_lit_executions.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.number_of_lit_executions.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.number_of_lit_executions.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.number_of_lit_executions, range, value, display)
@@ -1262,6 +1349,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.number_of_trades = {}
 -- Size: Number Of Trades
 nasdaq_nordicequities_totalview_itch_v3_04_5.number_of_trades.size = 4
 
+-- Parse: Number Of Trades
+nasdaq_nordicequities_totalview_itch_v3_04_5.number_of_trades.parse = TvbRange.uint
+
 -- Display: Number Of Trades
 nasdaq_nordicequities_totalview_itch_v3_04_5.number_of_trades.display = function(value)
   return "Number Of Trades: "..value
@@ -1271,7 +1361,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.number_of_trades.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.number_of_trades.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.number_of_trades.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.number_of_trades.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.number_of_trades, range, value, display)
@@ -1285,6 +1375,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.order_book = {}
 -- Size: Order Book
 nasdaq_nordicequities_totalview_itch_v3_04_5.order_book.size = 4
 
+-- Parse: Order Book
+nasdaq_nordicequities_totalview_itch_v3_04_5.order_book.parse = TvbRange.uint
+
 -- Display: Order Book
 nasdaq_nordicequities_totalview_itch_v3_04_5.order_book.display = function(value)
   return "Order Book: "..value
@@ -1294,7 +1387,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.order_book.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.order_book.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.order_book.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.order_book.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.order_book, range, value, display)
@@ -1308,6 +1401,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.order_reference_number = {}
 -- Size: Order Reference Number
 nasdaq_nordicequities_totalview_itch_v3_04_5.order_reference_number.size = 8
 
+-- Parse: Order Reference Number
+nasdaq_nordicequities_totalview_itch_v3_04_5.order_reference_number.parse = TvbRange.uint64
+
 -- Display: Order Reference Number
 nasdaq_nordicequities_totalview_itch_v3_04_5.order_reference_number.display = function(value)
   return "Order Reference Number: "..value
@@ -1317,7 +1413,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.order_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.order_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.order_reference_number.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.order_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.order_reference_number, range, value, display)
@@ -1331,6 +1427,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.original_order_reference_number = {
 -- Size: Original Order Reference Number
 nasdaq_nordicequities_totalview_itch_v3_04_5.original_order_reference_number.size = 8
 
+-- Parse: Original Order Reference Number
+nasdaq_nordicequities_totalview_itch_v3_04_5.original_order_reference_number.parse = TvbRange.uint64
+
 -- Display: Original Order Reference Number
 nasdaq_nordicequities_totalview_itch_v3_04_5.original_order_reference_number.display = function(value)
   return "Original Order Reference Number: "..value
@@ -1340,7 +1439,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.original_order_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.original_order_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.original_order_reference_number.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.original_order_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.original_order_reference_number, range, value, display)
@@ -1354,6 +1453,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.paired_quantity = {}
 -- Size: Paired Quantity
 nasdaq_nordicequities_totalview_itch_v3_04_5.paired_quantity.size = 8
 
+-- Parse: Paired Quantity
+nasdaq_nordicequities_totalview_itch_v3_04_5.paired_quantity.parse = TvbRange.uint64
+
 -- Display: Paired Quantity
 nasdaq_nordicequities_totalview_itch_v3_04_5.paired_quantity.display = function(value)
   return "Paired Quantity: "..value
@@ -1363,7 +1465,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.paired_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.paired_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.paired_quantity.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.paired_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.paired_quantity, range, value, display)
@@ -1423,6 +1525,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.price = {}
 -- Size: Price
 nasdaq_nordicequities_totalview_itch_v3_04_5.price.size = 4
 
+-- Parse: Price
+nasdaq_nordicequities_totalview_itch_v3_04_5.price.parse = TvbRange.uint
+
 -- Display: Price
 nasdaq_nordicequities_totalview_itch_v3_04_5.price.display = function(value)
   return "Price: "..value
@@ -1437,7 +1542,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_nordicequities_totalview_itch_v3_04_5.price.parse(range)
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.price.translate(raw)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.price.display(value, buffer, offset, packet, parent)
 
@@ -1452,6 +1557,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.price_notation = {}
 -- Size: Price Notation
 nasdaq_nordicequities_totalview_itch_v3_04_5.price_notation.size = 1
 
+-- Parse: Price Notation
+nasdaq_nordicequities_totalview_itch_v3_04_5.price_notation.parse = TvbRange.string
+
 -- Display: Price Notation
 nasdaq_nordicequities_totalview_itch_v3_04_5.price_notation.labels = {
   ["M"] = "Price Notation: Monetary Value (M)",
@@ -1465,7 +1573,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.price_notation.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.price_notation.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.price_notation.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.price_notation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.price_notation, range, value, display)
@@ -1478,6 +1586,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.printable = {}
 
 -- Size: Printable
 nasdaq_nordicequities_totalview_itch_v3_04_5.printable.size = 1
+
+-- Parse: Printable
+nasdaq_nordicequities_totalview_itch_v3_04_5.printable.parse = TvbRange.string
 
 -- Display: Printable
 nasdaq_nordicequities_totalview_itch_v3_04_5.printable.labels = {
@@ -1493,7 +1604,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.printable.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.printable.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.printable.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.printable.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.printable, range, value, display)
@@ -1507,6 +1618,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.quantity = {}
 -- Size: Quantity
 nasdaq_nordicequities_totalview_itch_v3_04_5.quantity.size = 4
 
+-- Parse: Quantity
+nasdaq_nordicequities_totalview_itch_v3_04_5.quantity.parse = TvbRange.uint
+
 -- Display: Quantity
 nasdaq_nordicequities_totalview_itch_v3_04_5.quantity.display = function(value)
   return "Quantity: "..value
@@ -1516,7 +1630,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.quantity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.quantity.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.quantity, range, value, display)
@@ -1590,6 +1704,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.round_lot_size = {}
 -- Size: Round Lot Size
 nasdaq_nordicequities_totalview_itch_v3_04_5.round_lot_size.size = 4
 
+-- Parse: Round Lot Size
+nasdaq_nordicequities_totalview_itch_v3_04_5.round_lot_size.parse = TvbRange.uint
+
 -- Display: Round Lot Size
 nasdaq_nordicequities_totalview_itch_v3_04_5.round_lot_size.display = function(value)
   return "Round Lot Size: "..value
@@ -1599,7 +1716,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.round_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.round_lot_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.round_lot_size.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.round_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.round_lot_size, range, value, display)
@@ -1613,6 +1730,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.sequence_number = {}
 -- Size: Sequence Number
 nasdaq_nordicequities_totalview_itch_v3_04_5.sequence_number.size = 8
 
+-- Parse: Sequence Number
+nasdaq_nordicequities_totalview_itch_v3_04_5.sequence_number.parse = TvbRange.uint64
+
 -- Display: Sequence Number
 nasdaq_nordicequities_totalview_itch_v3_04_5.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1622,7 +1742,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.sequence_number.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.sequence_number, range, value, display)
@@ -1675,6 +1795,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.stp_cancel_quantity = {}
 -- Size: Stp Cancel Quantity
 nasdaq_nordicequities_totalview_itch_v3_04_5.stp_cancel_quantity.size = 4
 
+-- Parse: Stp Cancel Quantity
+nasdaq_nordicequities_totalview_itch_v3_04_5.stp_cancel_quantity.parse = TvbRange.uint
+
 -- Display: Stp Cancel Quantity
 nasdaq_nordicequities_totalview_itch_v3_04_5.stp_cancel_quantity.display = function(value)
   return "Stp Cancel Quantity: "..value
@@ -1684,7 +1807,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.stp_cancel_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.stp_cancel_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.stp_cancel_quantity.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.stp_cancel_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.stp_cancel_quantity, range, value, display)
@@ -1721,6 +1844,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.symbol_state = {}
 -- Size: Symbol State
 nasdaq_nordicequities_totalview_itch_v3_04_5.symbol_state.size = 1
 
+-- Parse: Symbol State
+nasdaq_nordicequities_totalview_itch_v3_04_5.symbol_state.parse = TvbRange.string
+
 -- Display: Symbol State
 nasdaq_nordicequities_totalview_itch_v3_04_5.symbol_state.labels = {
   ["C"] = "Symbol State: Closed (C)",
@@ -1743,7 +1869,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.symbol_state.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.symbol_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.symbol_state.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.symbol_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.symbol_state, range, value, display)
@@ -1756,6 +1882,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.timestamp = {}
 
 -- Size: Timestamp
 nasdaq_nordicequities_totalview_itch_v3_04_5.timestamp.size = 8
+
+-- Parse: Timestamp
+nasdaq_nordicequities_totalview_itch_v3_04_5.timestamp.parse = TvbRange.uint64
 
 -- Display: Timestamp
 nasdaq_nordicequities_totalview_itch_v3_04_5.timestamp.display = function(value, buffer, offset, packet, parent)
@@ -1790,7 +1919,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.timestamp.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.timestamp.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.timestamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.timestamp, range, value, display)
@@ -1804,6 +1933,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.tracking_number = {}
 -- Size: Tracking Number
 nasdaq_nordicequities_totalview_itch_v3_04_5.tracking_number.size = 2
 
+-- Parse: Tracking Number
+nasdaq_nordicequities_totalview_itch_v3_04_5.tracking_number.parse = TvbRange.uint
+
 -- Display: Tracking Number
 nasdaq_nordicequities_totalview_itch_v3_04_5.tracking_number.display = function(value)
   return "Tracking Number: "..value
@@ -1813,7 +1945,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.tracking_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.tracking_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.tracking_number.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.tracking_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.tracking_number, range, value, display)
@@ -1826,6 +1958,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.trade_price = {}
 
 -- Size: Trade Price
 nasdaq_nordicequities_totalview_itch_v3_04_5.trade_price.size = 4
+
+-- Parse: Trade Price
+nasdaq_nordicequities_totalview_itch_v3_04_5.trade_price.parse = TvbRange.uint
 
 -- Display: Trade Price
 nasdaq_nordicequities_totalview_itch_v3_04_5.trade_price.display = function(value)
@@ -1841,7 +1976,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.trade_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.trade_price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_nordicequities_totalview_itch_v3_04_5.trade_price.parse(range)
   local value = nasdaq_nordicequities_totalview_itch_v3_04_5.trade_price.translate(raw)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.trade_price.display(value, buffer, offset, packet, parent)
 
@@ -1855,6 +1990,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.trade_type = {}
 
 -- Size: Trade Type
 nasdaq_nordicequities_totalview_itch_v3_04_5.trade_type.size = 1
+
+-- Parse: Trade Type
+nasdaq_nordicequities_totalview_itch_v3_04_5.trade_type.parse = TvbRange.string
 
 -- Display: Trade Type
 nasdaq_nordicequities_totalview_itch_v3_04_5.trade_type.labels = {
@@ -1870,7 +2008,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.trade_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_totalview_itch_v3_04_5.trade_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.trade_type.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.trade_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.trade_type, range, value, display)
@@ -2804,6 +2942,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_8 = {}
 -- Size: Note Codes Bit Field 8
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_8.size = 1
 
+-- Parse: Note Codes Bit Field 8
+nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_8.parse = TvbRange.le_uint
+
 -- Display: Note Codes Bit Field 8
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_8.display = function(range, value, packet, parent)
   local flags = {}
@@ -2823,7 +2964,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_8.dissect = function(buffer, offset, packet, parent)
   local size = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_8.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_8.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_8.display(range, value, packet, parent)
   local element = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.note_codes_bit_field_8, range, display)
 
@@ -2839,6 +2980,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_7 = {}
 
 -- Size: Note Codes Bit Field 7
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_7.size = 1
+
+-- Parse: Note Codes Bit Field 7
+nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_7.parse = TvbRange.le_uint
 
 -- Display: Note Codes Bit Field 7
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_7.display = function(range, value, packet, parent)
@@ -2859,7 +3003,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_7.dissect = function(buffer, offset, packet, parent)
   local size = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_7.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_7.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_7.display(range, value, packet, parent)
   local element = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.note_codes_bit_field_7, range, display)
 
@@ -2875,6 +3019,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_6 = {}
 
 -- Size: Note Codes Bit Field 6
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_6.size = 1
+
+-- Parse: Note Codes Bit Field 6
+nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_6.parse = TvbRange.le_uint
 
 -- Display: Note Codes Bit Field 6
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_6.display = function(range, value, packet, parent)
@@ -2895,7 +3042,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_6.dissect = function(buffer, offset, packet, parent)
   local size = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_6.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_6.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_6.display(range, value, packet, parent)
   local element = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.note_codes_bit_field_6, range, display)
 
@@ -2911,6 +3058,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_5 = {}
 
 -- Size: Note Codes Bit Field 5
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_5.size = 1
+
+-- Parse: Note Codes Bit Field 5
+nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_5.parse = TvbRange.le_uint
 
 -- Display: Note Codes Bit Field 5
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_5.display = function(range, value, packet, parent)
@@ -2959,7 +3109,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_5.dissect = function(buffer, offset, packet, parent)
   local size = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_5.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_5.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_5.display(range, value, packet, parent)
   local element = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.note_codes_bit_field_5, range, display)
 
@@ -2975,6 +3125,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_4 = {}
 
 -- Size: Note Codes Bit Field 4
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_4.size = 1
+
+-- Parse: Note Codes Bit Field 4
+nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_4.parse = TvbRange.le_uint
 
 -- Display: Note Codes Bit Field 4
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_4.display = function(range, value, packet, parent)
@@ -3033,7 +3186,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_4.dissect = function(buffer, offset, packet, parent)
   local size = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_4.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_4.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_4.display(range, value, packet, parent)
   local element = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.note_codes_bit_field_4, range, display)
 
@@ -3049,6 +3202,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_3 = {}
 
 -- Size: Note Codes Bit Field 3
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_3.size = 1
+
+-- Parse: Note Codes Bit Field 3
+nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_3.parse = TvbRange.le_uint
 
 -- Display: Note Codes Bit Field 3
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_3.display = function(range, value, packet, parent)
@@ -3122,7 +3278,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_3.dissect = function(buffer, offset, packet, parent)
   local size = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_3.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_3.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_3.display(range, value, packet, parent)
   local element = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.note_codes_bit_field_3, range, display)
 
@@ -3138,6 +3294,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_2 = {}
 
 -- Size: Note Codes Bit Field 2
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_2.size = 1
+
+-- Parse: Note Codes Bit Field 2
+nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_2.parse = TvbRange.le_uint
 
 -- Display: Note Codes Bit Field 2
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_2.display = function(range, value, packet, parent)
@@ -3211,7 +3370,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_2.dissect = function(buffer, offset, packet, parent)
   local size = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_2.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_2.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_2.display(range, value, packet, parent)
   local element = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.note_codes_bit_field_2, range, display)
 
@@ -3227,6 +3386,9 @@ nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_1 = {}
 
 -- Size: Note Codes Bit Field 1
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_1.size = 1
+
+-- Parse: Note Codes Bit Field 1
+nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_1.parse = TvbRange.le_uint
 
 -- Display: Note Codes Bit Field 1
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_1.display = function(range, value, packet, parent)
@@ -3300,7 +3462,7 @@ end
 nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_1.dissect = function(buffer, offset, packet, parent)
   local size = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_1.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_1.parse(range)
   local display = nasdaq_nordicequities_totalview_itch_v3_04_5.note_codes_bit_field_1.display(range, value, packet, parent)
   local element = parent:add(omi_nasdaq_nordicequities_totalview_itch_v3_04_5.fields.note_codes_bit_field_1, range, display)
 

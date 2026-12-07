@@ -193,6 +193,9 @@ tradelogiq_omegaats_multicastlevel1_itch_v1_01.best_ask_price = {}
 -- Size: Best Ask Price
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.best_ask_price.size = 8
 
+-- Parse: Best Ask Price
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.best_ask_price.parse = TvbRange.uint64
+
 -- Display: Best Ask Price
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.best_ask_price.display = function(value)
   return "Best Ask Price: "..value
@@ -207,7 +210,7 @@ end
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.best_ask_price.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_multicastlevel1_itch_v1_01.best_ask_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = tradelogiq_omegaats_multicastlevel1_itch_v1_01.best_ask_price.parse(range)
   local value = tradelogiq_omegaats_multicastlevel1_itch_v1_01.best_ask_price.translate(raw)
   local display = tradelogiq_omegaats_multicastlevel1_itch_v1_01.best_ask_price.display(value, buffer, offset, packet, parent)
 
@@ -222,6 +225,9 @@ tradelogiq_omegaats_multicastlevel1_itch_v1_01.best_ask_size = {}
 -- Size: Best Ask Size
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.best_ask_size.size = 4
 
+-- Parse: Best Ask Size
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.best_ask_size.parse = TvbRange.uint
+
 -- Display: Best Ask Size
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.best_ask_size.display = function(value)
   return "Best Ask Size: "..value
@@ -231,7 +237,7 @@ end
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.best_ask_size.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_multicastlevel1_itch_v1_01.best_ask_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_omegaats_multicastlevel1_itch_v1_01.best_ask_size.parse(range)
   local display = tradelogiq_omegaats_multicastlevel1_itch_v1_01.best_ask_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.fields.best_ask_size, range, value, display)
@@ -244,6 +250,9 @@ tradelogiq_omegaats_multicastlevel1_itch_v1_01.best_bid_price = {}
 
 -- Size: Best Bid Price
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.best_bid_price.size = 8
+
+-- Parse: Best Bid Price
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.best_bid_price.parse = TvbRange.uint64
 
 -- Display: Best Bid Price
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.best_bid_price.display = function(value)
@@ -259,7 +268,7 @@ end
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.best_bid_price.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_multicastlevel1_itch_v1_01.best_bid_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = tradelogiq_omegaats_multicastlevel1_itch_v1_01.best_bid_price.parse(range)
   local value = tradelogiq_omegaats_multicastlevel1_itch_v1_01.best_bid_price.translate(raw)
   local display = tradelogiq_omegaats_multicastlevel1_itch_v1_01.best_bid_price.display(value, buffer, offset, packet, parent)
 
@@ -274,6 +283,9 @@ tradelogiq_omegaats_multicastlevel1_itch_v1_01.best_bid_size = {}
 -- Size: Best Bid Size
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.best_bid_size.size = 4
 
+-- Parse: Best Bid Size
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.best_bid_size.parse = TvbRange.uint
+
 -- Display: Best Bid Size
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.best_bid_size.display = function(value)
   return "Best Bid Size: "..value
@@ -283,7 +295,7 @@ end
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.best_bid_size.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_multicastlevel1_itch_v1_01.best_bid_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_omegaats_multicastlevel1_itch_v1_01.best_bid_size.parse(range)
   local display = tradelogiq_omegaats_multicastlevel1_itch_v1_01.best_bid_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.fields.best_bid_size, range, value, display)
@@ -297,6 +309,9 @@ tradelogiq_omegaats_multicastlevel1_itch_v1_01.board_lot_size = {}
 -- Size: Board Lot Size
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.board_lot_size.size = 4
 
+-- Parse: Board Lot Size
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.board_lot_size.parse = TvbRange.uint
+
 -- Display: Board Lot Size
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.board_lot_size.display = function(value)
   return "Board Lot Size: "..value
@@ -306,7 +321,7 @@ end
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.board_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_multicastlevel1_itch_v1_01.board_lot_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_omegaats_multicastlevel1_itch_v1_01.board_lot_size.parse(range)
   local display = tradelogiq_omegaats_multicastlevel1_itch_v1_01.board_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.fields.board_lot_size, range, value, display)
@@ -320,6 +335,9 @@ tradelogiq_omegaats_multicastlevel1_itch_v1_01.buy_broker = {}
 -- Size: Buy Broker
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.buy_broker.size = 2
 
+-- Parse: Buy Broker
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.buy_broker.parse = TvbRange.uint
+
 -- Display: Buy Broker
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.buy_broker.display = function(value)
   return "Buy Broker: "..value
@@ -329,7 +347,7 @@ end
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.buy_broker.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_multicastlevel1_itch_v1_01.buy_broker.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_omegaats_multicastlevel1_itch_v1_01.buy_broker.parse(range)
   local display = tradelogiq_omegaats_multicastlevel1_itch_v1_01.buy_broker.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.fields.buy_broker, range, value, display)
@@ -366,6 +384,9 @@ tradelogiq_omegaats_multicastlevel1_itch_v1_01.corrected_trade_price = {}
 -- Size: Corrected Trade Price
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.corrected_trade_price.size = 8
 
+-- Parse: Corrected Trade Price
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.corrected_trade_price.parse = TvbRange.uint64
+
 -- Display: Corrected Trade Price
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.corrected_trade_price.display = function(value)
   return "Corrected Trade Price: "..value
@@ -380,7 +401,7 @@ end
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.corrected_trade_price.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_multicastlevel1_itch_v1_01.corrected_trade_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = tradelogiq_omegaats_multicastlevel1_itch_v1_01.corrected_trade_price.parse(range)
   local value = tradelogiq_omegaats_multicastlevel1_itch_v1_01.corrected_trade_price.translate(raw)
   local display = tradelogiq_omegaats_multicastlevel1_itch_v1_01.corrected_trade_price.display(value, buffer, offset, packet, parent)
 
@@ -395,6 +416,9 @@ tradelogiq_omegaats_multicastlevel1_itch_v1_01.corrected_trade_size = {}
 -- Size: Corrected Trade Size
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.corrected_trade_size.size = 4
 
+-- Parse: Corrected Trade Size
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.corrected_trade_size.parse = TvbRange.uint
+
 -- Display: Corrected Trade Size
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.corrected_trade_size.display = function(value)
   return "Corrected Trade Size: "..value
@@ -404,7 +428,7 @@ end
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.corrected_trade_size.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_multicastlevel1_itch_v1_01.corrected_trade_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_omegaats_multicastlevel1_itch_v1_01.corrected_trade_size.parse(range)
   local display = tradelogiq_omegaats_multicastlevel1_itch_v1_01.corrected_trade_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.fields.corrected_trade_size, range, value, display)
@@ -469,6 +493,9 @@ tradelogiq_omegaats_multicastlevel1_itch_v1_01.dividend_indicator = {}
 -- Size: Dividend Indicator
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.dividend_indicator.size = 1
 
+-- Parse: Dividend Indicator
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.dividend_indicator.parse = TvbRange.string
+
 -- Display: Dividend Indicator
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.dividend_indicator.labels = {
   ["A"] = "Dividend Indicator: Annual (A)",
@@ -485,7 +512,7 @@ end
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.dividend_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_multicastlevel1_itch_v1_01.dividend_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_omegaats_multicastlevel1_itch_v1_01.dividend_indicator.parse(range)
   local display = tradelogiq_omegaats_multicastlevel1_itch_v1_01.dividend_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.fields.dividend_indicator, range, value, display)
@@ -498,6 +525,9 @@ tradelogiq_omegaats_multicastlevel1_itch_v1_01.event_code = {}
 
 -- Size: Event Code
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.event_code.size = 1
+
+-- Parse: Event Code
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.event_code.parse = TvbRange.string
 
 -- Display: Event Code
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.event_code.labels = {
@@ -519,7 +549,7 @@ end
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.event_code.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_multicastlevel1_itch_v1_01.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_omegaats_multicastlevel1_itch_v1_01.event_code.parse(range)
   local display = tradelogiq_omegaats_multicastlevel1_itch_v1_01.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.fields.event_code, range, value, display)
@@ -560,6 +590,9 @@ tradelogiq_omegaats_multicastlevel1_itch_v1_01.frequency = {}
 -- Size: Frequency
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.frequency.size = 1
 
+-- Parse: Frequency
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.frequency.parse = TvbRange.string
+
 -- Display: Frequency
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.frequency.labels = {
   ["A"] = "Frequency: Annual (A)",
@@ -576,7 +609,7 @@ end
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.frequency.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_multicastlevel1_itch_v1_01.frequency.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_omegaats_multicastlevel1_itch_v1_01.frequency.parse(range)
   local display = tradelogiq_omegaats_multicastlevel1_itch_v1_01.frequency.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.fields.frequency, range, value, display)
@@ -590,6 +623,9 @@ tradelogiq_omegaats_multicastlevel1_itch_v1_01.instrument_id = {}
 -- Size: Instrument Id
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.instrument_id.size = 2
 
+-- Parse: Instrument Id
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.instrument_id.parse = TvbRange.uint
+
 -- Display: Instrument Id
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.instrument_id.display = function(value)
   return "Instrument Id: "..value
@@ -599,7 +635,7 @@ end
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_multicastlevel1_itch_v1_01.instrument_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_omegaats_multicastlevel1_itch_v1_01.instrument_id.parse(range)
   local display = tradelogiq_omegaats_multicastlevel1_itch_v1_01.instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.fields.instrument_id, range, value, display)
@@ -612,6 +648,9 @@ tradelogiq_omegaats_multicastlevel1_itch_v1_01.market = {}
 
 -- Size: Market
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.market.size = 1
+
+-- Parse: Market
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.market.parse = TvbRange.string
 
 -- Display: Market
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.market.labels = {
@@ -631,7 +670,7 @@ end
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.market.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_multicastlevel1_itch_v1_01.market.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_omegaats_multicastlevel1_itch_v1_01.market.parse(range)
   local display = tradelogiq_omegaats_multicastlevel1_itch_v1_01.market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.fields.market, range, value, display)
@@ -645,6 +684,9 @@ tradelogiq_omegaats_multicastlevel1_itch_v1_01.message_count = {}
 -- Size: Message Count
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.message_count.size = 2
 
+-- Parse: Message Count
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.message_count.display = function(value)
   return "Message Count: "..value
@@ -654,7 +696,7 @@ end
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.message_count.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_multicastlevel1_itch_v1_01.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_omegaats_multicastlevel1_itch_v1_01.message_count.parse(range)
   local display = tradelogiq_omegaats_multicastlevel1_itch_v1_01.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.fields.message_count, range, value, display)
@@ -668,6 +710,9 @@ tradelogiq_omegaats_multicastlevel1_itch_v1_01.message_length = {}
 -- Size: Message Length
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.message_length.size = 2
 
+-- Parse: Message Length
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.message_length.display = function(value)
   return "Message Length: "..value
@@ -677,7 +722,7 @@ end
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.message_length.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_multicastlevel1_itch_v1_01.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_omegaats_multicastlevel1_itch_v1_01.message_length.parse(range)
   local display = tradelogiq_omegaats_multicastlevel1_itch_v1_01.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.fields.message_length, range, value, display)
@@ -690,6 +735,9 @@ tradelogiq_omegaats_multicastlevel1_itch_v1_01.message_type = {}
 
 -- Size: Message Type
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.message_type.size = 1
+
+-- Parse: Message Type
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.message_type.labels = {
@@ -711,7 +759,7 @@ end
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.message_type.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_multicastlevel1_itch_v1_01.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_omegaats_multicastlevel1_itch_v1_01.message_type.parse(range)
   local display = tradelogiq_omegaats_multicastlevel1_itch_v1_01.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.fields.message_type, range, value, display)
@@ -725,6 +773,9 @@ tradelogiq_omegaats_multicastlevel1_itch_v1_01.original_trade_id = {}
 -- Size: Original Trade Id
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.original_trade_id.size = 4
 
+-- Parse: Original Trade Id
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.original_trade_id.parse = TvbRange.uint
+
 -- Display: Original Trade Id
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.original_trade_id.display = function(value)
   return "Original Trade Id: "..value
@@ -734,7 +785,7 @@ end
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.original_trade_id.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_multicastlevel1_itch_v1_01.original_trade_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_omegaats_multicastlevel1_itch_v1_01.original_trade_id.parse(range)
   local display = tradelogiq_omegaats_multicastlevel1_itch_v1_01.original_trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.fields.original_trade_id, range, value, display)
@@ -747,6 +798,9 @@ tradelogiq_omegaats_multicastlevel1_itch_v1_01.original_trade_price = {}
 
 -- Size: Original Trade Price
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.original_trade_price.size = 8
+
+-- Parse: Original Trade Price
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.original_trade_price.parse = TvbRange.uint64
 
 -- Display: Original Trade Price
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.original_trade_price.display = function(value)
@@ -762,7 +816,7 @@ end
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.original_trade_price.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_multicastlevel1_itch_v1_01.original_trade_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = tradelogiq_omegaats_multicastlevel1_itch_v1_01.original_trade_price.parse(range)
   local value = tradelogiq_omegaats_multicastlevel1_itch_v1_01.original_trade_price.translate(raw)
   local display = tradelogiq_omegaats_multicastlevel1_itch_v1_01.original_trade_price.display(value, buffer, offset, packet, parent)
 
@@ -777,6 +831,9 @@ tradelogiq_omegaats_multicastlevel1_itch_v1_01.original_trade_size = {}
 -- Size: Original Trade Size
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.original_trade_size.size = 4
 
+-- Parse: Original Trade Size
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.original_trade_size.parse = TvbRange.uint
+
 -- Display: Original Trade Size
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.original_trade_size.display = function(value)
   return "Original Trade Size: "..value
@@ -786,7 +843,7 @@ end
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.original_trade_size.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_multicastlevel1_itch_v1_01.original_trade_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_omegaats_multicastlevel1_itch_v1_01.original_trade_size.parse(range)
   local display = tradelogiq_omegaats_multicastlevel1_itch_v1_01.original_trade_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.fields.original_trade_size, range, value, display)
@@ -828,6 +885,9 @@ tradelogiq_omegaats_multicastlevel1_itch_v1_01.request_sequence_number = {}
 -- Size: Request Sequence Number
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.request_sequence_number.size = 8
 
+-- Parse: Request Sequence Number
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.request_sequence_number.parse = TvbRange.uint64
+
 -- Display: Request Sequence Number
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.request_sequence_number.display = function(value)
   return "Request Sequence Number: "..value
@@ -837,7 +897,7 @@ end
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.request_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_multicastlevel1_itch_v1_01.request_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = tradelogiq_omegaats_multicastlevel1_itch_v1_01.request_sequence_number.parse(range)
   local display = tradelogiq_omegaats_multicastlevel1_itch_v1_01.request_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.fields.request_sequence_number, range, value, display)
@@ -874,6 +934,9 @@ tradelogiq_omegaats_multicastlevel1_itch_v1_01.requested_message_count = {}
 -- Size: Requested Message Count
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.requested_message_count.size = 2
 
+-- Parse: Requested Message Count
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.requested_message_count.parse = TvbRange.uint
+
 -- Display: Requested Message Count
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.requested_message_count.display = function(value)
   return "Requested Message Count: "..value
@@ -883,7 +946,7 @@ end
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.requested_message_count.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_multicastlevel1_itch_v1_01.requested_message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_omegaats_multicastlevel1_itch_v1_01.requested_message_count.parse(range)
   local display = tradelogiq_omegaats_multicastlevel1_itch_v1_01.requested_message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.fields.requested_message_count, range, value, display)
@@ -897,6 +960,9 @@ tradelogiq_omegaats_multicastlevel1_itch_v1_01.reserved_1 = {}
 -- Size: Reserved 1
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.reserved_1.size = 1
 
+-- Parse: Reserved 1
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -906,7 +972,7 @@ end
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_multicastlevel1_itch_v1_01.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = tradelogiq_omegaats_multicastlevel1_itch_v1_01.reserved_1.parse(range):tohex(false, " ")
   local display = tradelogiq_omegaats_multicastlevel1_itch_v1_01.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.fields.reserved_1, range, range:raw(), display)
@@ -920,6 +986,9 @@ tradelogiq_omegaats_multicastlevel1_itch_v1_01.reserved_2 = {}
 -- Size: Reserved 2
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.reserved_2.size = 2
 
+-- Parse: Reserved 2
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.reserved_2.parse = TvbRange.bytes
+
 -- Display: Reserved 2
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.reserved_2.display = function(value)
   return "Reserved 2: "..value
@@ -929,7 +998,7 @@ end
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.reserved_2.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_multicastlevel1_itch_v1_01.reserved_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = tradelogiq_omegaats_multicastlevel1_itch_v1_01.reserved_2.parse(range):tohex(false, " ")
   local display = tradelogiq_omegaats_multicastlevel1_itch_v1_01.reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.fields.reserved_2, range, range:raw(), display)
@@ -943,6 +1012,9 @@ tradelogiq_omegaats_multicastlevel1_itch_v1_01.reserved_3 = {}
 -- Size: Reserved 3
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.reserved_3.size = 3
 
+-- Parse: Reserved 3
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.reserved_3.parse = TvbRange.bytes
+
 -- Display: Reserved 3
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.reserved_3.display = function(value)
   return "Reserved 3: "..value
@@ -952,7 +1024,7 @@ end
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.reserved_3.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_multicastlevel1_itch_v1_01.reserved_3.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = tradelogiq_omegaats_multicastlevel1_itch_v1_01.reserved_3.parse(range):tohex(false, " ")
   local display = tradelogiq_omegaats_multicastlevel1_itch_v1_01.reserved_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.fields.reserved_3, range, range:raw(), display)
@@ -966,6 +1038,9 @@ tradelogiq_omegaats_multicastlevel1_itch_v1_01.reserved_9 = {}
 -- Size: Reserved 9
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.reserved_9.size = 9
 
+-- Parse: Reserved 9
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.reserved_9.parse = TvbRange.bytes
+
 -- Display: Reserved 9
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.reserved_9.display = function(value)
   return "Reserved 9: "..value
@@ -975,7 +1050,7 @@ end
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.reserved_9.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_multicastlevel1_itch_v1_01.reserved_9.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = tradelogiq_omegaats_multicastlevel1_itch_v1_01.reserved_9.parse(range):tohex(false, " ")
   local display = tradelogiq_omegaats_multicastlevel1_itch_v1_01.reserved_9.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.fields.reserved_9, range, range:raw(), display)
@@ -988,6 +1063,9 @@ tradelogiq_omegaats_multicastlevel1_itch_v1_01.security_type = {}
 
 -- Size: Security Type
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.security_type.size = 1
+
+-- Parse: Security Type
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.security_type.parse = TvbRange.string
 
 -- Display: Security Type
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.security_type.labels = {
@@ -1005,7 +1083,7 @@ end
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.security_type.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_multicastlevel1_itch_v1_01.security_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_omegaats_multicastlevel1_itch_v1_01.security_type.parse(range)
   local display = tradelogiq_omegaats_multicastlevel1_itch_v1_01.security_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.fields.security_type, range, value, display)
@@ -1019,6 +1097,9 @@ tradelogiq_omegaats_multicastlevel1_itch_v1_01.sell_broker = {}
 -- Size: Sell Broker
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.sell_broker.size = 2
 
+-- Parse: Sell Broker
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.sell_broker.parse = TvbRange.uint
+
 -- Display: Sell Broker
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.sell_broker.display = function(value)
   return "Sell Broker: "..value
@@ -1028,7 +1109,7 @@ end
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.sell_broker.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_multicastlevel1_itch_v1_01.sell_broker.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_omegaats_multicastlevel1_itch_v1_01.sell_broker.parse(range)
   local display = tradelogiq_omegaats_multicastlevel1_itch_v1_01.sell_broker.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.fields.sell_broker, range, value, display)
@@ -1042,6 +1123,9 @@ tradelogiq_omegaats_multicastlevel1_itch_v1_01.sequence_number = {}
 -- Size: Sequence Number
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.sequence_number.size = 8
 
+-- Parse: Sequence Number
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.sequence_number.parse = TvbRange.uint64
+
 -- Display: Sequence Number
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1051,7 +1135,7 @@ end
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_multicastlevel1_itch_v1_01.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = tradelogiq_omegaats_multicastlevel1_itch_v1_01.sequence_number.parse(range)
   local display = tradelogiq_omegaats_multicastlevel1_itch_v1_01.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.fields.sequence_number, range, value, display)
@@ -1088,6 +1172,9 @@ tradelogiq_omegaats_multicastlevel1_itch_v1_01.shortable = {}
 -- Size: Shortable
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.shortable.size = 1
 
+-- Parse: Shortable
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.shortable.parse = TvbRange.string
+
 -- Display: Shortable
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.shortable.labels = {
   ["E"] = "Shortable: Short Exempt (E)",
@@ -1103,7 +1190,7 @@ end
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.shortable.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_multicastlevel1_itch_v1_01.shortable.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_omegaats_multicastlevel1_itch_v1_01.shortable.parse(range)
   local display = tradelogiq_omegaats_multicastlevel1_itch_v1_01.shortable.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.fields.shortable, range, value, display)
@@ -1163,6 +1250,9 @@ tradelogiq_omegaats_multicastlevel1_itch_v1_01.timestamp = {}
 -- Size: Timestamp
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.timestamp.size = 8
 
+-- Parse: Timestamp
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.timestamp.parse = TvbRange.uint64
+
 -- Display: Timestamp
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.timestamp.display = function(value, buffer, offset, packet, parent)
   -- Raw display mode
@@ -1196,7 +1286,7 @@ end
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_multicastlevel1_itch_v1_01.timestamp.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = tradelogiq_omegaats_multicastlevel1_itch_v1_01.timestamp.parse(range)
   local display = tradelogiq_omegaats_multicastlevel1_itch_v1_01.timestamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.fields.timestamp, range, value, display)
@@ -1210,6 +1300,9 @@ tradelogiq_omegaats_multicastlevel1_itch_v1_01.trade_id = {}
 -- Size: Trade Id
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.trade_id.size = 4
 
+-- Parse: Trade Id
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.trade_id.parse = TvbRange.uint
+
 -- Display: Trade Id
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -1219,7 +1312,7 @@ end
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_multicastlevel1_itch_v1_01.trade_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_omegaats_multicastlevel1_itch_v1_01.trade_id.parse(range)
   local display = tradelogiq_omegaats_multicastlevel1_itch_v1_01.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.fields.trade_id, range, value, display)
@@ -1232,6 +1325,9 @@ tradelogiq_omegaats_multicastlevel1_itch_v1_01.trade_price = {}
 
 -- Size: Trade Price
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.trade_price.size = 8
+
+-- Parse: Trade Price
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.trade_price.parse = TvbRange.uint64
 
 -- Display: Trade Price
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.trade_price.display = function(value)
@@ -1247,7 +1343,7 @@ end
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.trade_price.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_multicastlevel1_itch_v1_01.trade_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = tradelogiq_omegaats_multicastlevel1_itch_v1_01.trade_price.parse(range)
   local value = tradelogiq_omegaats_multicastlevel1_itch_v1_01.trade_price.translate(raw)
   local display = tradelogiq_omegaats_multicastlevel1_itch_v1_01.trade_price.display(value, buffer, offset, packet, parent)
 
@@ -1262,6 +1358,9 @@ tradelogiq_omegaats_multicastlevel1_itch_v1_01.trade_size = {}
 -- Size: Trade Size
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.trade_size.size = 4
 
+-- Parse: Trade Size
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.trade_size.parse = TvbRange.uint
+
 -- Display: Trade Size
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.trade_size.display = function(value)
   return "Trade Size: "..value
@@ -1271,7 +1370,7 @@ end
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.trade_size.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_multicastlevel1_itch_v1_01.trade_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_omegaats_multicastlevel1_itch_v1_01.trade_size.parse(range)
   local display = tradelogiq_omegaats_multicastlevel1_itch_v1_01.trade_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.fields.trade_size, range, value, display)
@@ -1284,6 +1383,9 @@ tradelogiq_omegaats_multicastlevel1_itch_v1_01.trading_state = {}
 
 -- Size: Trading State
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.trading_state.size = 1
+
+-- Parse: Trading State
+tradelogiq_omegaats_multicastlevel1_itch_v1_01.trading_state.parse = TvbRange.string
 
 -- Display: Trading State
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.trading_state.labels = {
@@ -1299,7 +1401,7 @@ end
 tradelogiq_omegaats_multicastlevel1_itch_v1_01.trading_state.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_omegaats_multicastlevel1_itch_v1_01.trading_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_omegaats_multicastlevel1_itch_v1_01.trading_state.parse(range)
   local display = tradelogiq_omegaats_multicastlevel1_itch_v1_01.trading_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_omegaats_multicastlevel1_itch_v1_01.fields.trading_state, range, value, display)

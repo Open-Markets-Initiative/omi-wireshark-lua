@@ -265,7 +265,7 @@ omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.wisefn_index_message = ProtoF
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number = ProtoExpert.new("omi.koscom.mdcsrealtime.koscom.exture.v1.20.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_koscom_mdcsrealtime_koscom_exture_v1_20.experts.not_a_number = ProtoExpert.new("koscom.mdcsrealtime.koscom.exture.v1.20.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Koscom MdcsRealtime Koscom Exture 1.20 Formatting
@@ -1638,6 +1638,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.bidask_type = {}
 -- Size: Bidask Type
 koscom_mdcsrealtime_koscom_exture_v1_20.bidask_type.size = 1
 
+-- Parse: Bidask Type
+koscom_mdcsrealtime_koscom_exture_v1_20.bidask_type.parse = TvbRange.string
+
 -- Display: Bidask Type
 koscom_mdcsrealtime_koscom_exture_v1_20.bidask_type.labels = {
   ["1"] = "Bidask Type: Ask (1)",
@@ -1652,7 +1655,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.bidask_type.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.bidask_type.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.bidask_type.parse(range, koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.bidask_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.bidask_type, range, value, display)
@@ -1813,6 +1816,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.change_category = {}
 -- Size: Change Category
 koscom_mdcsrealtime_koscom_exture_v1_20.change_category.size = 1
 
+-- Parse: Change Category
+koscom_mdcsrealtime_koscom_exture_v1_20.change_category.parse = TvbRange.string
+
 -- Display: Change Category
 koscom_mdcsrealtime_koscom_exture_v1_20.change_category.display = function(value)
   return "Change Category: "..value
@@ -1822,7 +1828,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.change_category.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.change_category.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.change_category.parse(range, koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.change_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.change_category, range, value, display)
@@ -1868,6 +1874,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.change_time = {}
 -- Size: Change Time
 koscom_mdcsrealtime_koscom_exture_v1_20.change_time.size = 8
 
+-- Parse: Change Time
+koscom_mdcsrealtime_koscom_exture_v1_20.change_time.parse = TvbRange.string
+
 -- Display: Change Time
 koscom_mdcsrealtime_koscom_exture_v1_20.change_time.display = function(value)
   -- Check if field has value
@@ -1886,7 +1895,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.change_time.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.change_time.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.change_time.parse(range, koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.change_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.change_time, range, value, display)
@@ -2006,6 +2015,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.compared_to_previous_day_type = {}
 -- Size: Compared To Previous Day Type
 koscom_mdcsrealtime_koscom_exture_v1_20.compared_to_previous_day_type.size = 1
 
+-- Parse: Compared To Previous Day Type
+koscom_mdcsrealtime_koscom_exture_v1_20.compared_to_previous_day_type.parse = TvbRange.string
+
 -- Display: Compared To Previous Day Type
 koscom_mdcsrealtime_koscom_exture_v1_20.compared_to_previous_day_type.display = function(value)
   if value == "+" then
@@ -2025,7 +2037,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.compared_to_previous_day_type.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.compared_to_previous_day_type.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.compared_to_previous_day_type.parse(range, koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.compared_to_previous_day_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.compared_to_previous_day_type, range, value, display)
@@ -2201,6 +2213,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.composition_issue_market_type = {}
 -- Size: Composition Issue Market Type
 koscom_mdcsrealtime_koscom_exture_v1_20.composition_issue_market_type.size = 1
 
+-- Parse: Composition Issue Market Type
+koscom_mdcsrealtime_koscom_exture_v1_20.composition_issue_market_type.parse = TvbRange.string
+
 -- Display: Composition Issue Market Type
 koscom_mdcsrealtime_koscom_exture_v1_20.composition_issue_market_type.display = function(value)
   return "Composition Issue Market Type: "..value
@@ -2210,7 +2225,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.composition_issue_market_type.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.composition_issue_market_type.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.composition_issue_market_type.parse(range, koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.composition_issue_market_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.composition_issue_market_type, range, value, display)
@@ -2340,6 +2355,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.contract_category = {}
 -- Size: Contract Category
 koscom_mdcsrealtime_koscom_exture_v1_20.contract_category.size = 1
 
+-- Parse: Contract Category
+koscom_mdcsrealtime_koscom_exture_v1_20.contract_category.parse = TvbRange.string
+
 -- Display: Contract Category
 koscom_mdcsrealtime_koscom_exture_v1_20.contract_category.display = function(value)
   return "Contract Category: "..value
@@ -2349,7 +2367,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.contract_category.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.contract_category.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.contract_category.parse(range, koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.contract_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.contract_category, range, value, display)
@@ -2424,6 +2442,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.data_process_category = {}
 -- Size: Data Process Category
 koscom_mdcsrealtime_koscom_exture_v1_20.data_process_category.size = 1
 
+-- Parse: Data Process Category
+koscom_mdcsrealtime_koscom_exture_v1_20.data_process_category.parse = TvbRange.string
+
 -- Display: Data Process Category
 koscom_mdcsrealtime_koscom_exture_v1_20.data_process_category.display = function(value)
   return "Data Process Category: "..value
@@ -2433,7 +2454,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.data_process_category.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.data_process_category.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.data_process_category.parse(range, koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.data_process_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.data_process_category, range, value, display)
@@ -2689,6 +2710,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.disparate_ratio_sign = {}
 -- Size: Disparate Ratio Sign
 koscom_mdcsrealtime_koscom_exture_v1_20.disparate_ratio_sign.size = 1
 
+-- Parse: Disparate Ratio Sign
+koscom_mdcsrealtime_koscom_exture_v1_20.disparate_ratio_sign.parse = TvbRange.string
+
 -- Display: Disparate Ratio Sign
 koscom_mdcsrealtime_koscom_exture_v1_20.disparate_ratio_sign.display = function(value)
   return "Disparate Ratio Sign: "..value
@@ -2698,7 +2722,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.disparate_ratio_sign.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.disparate_ratio_sign.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.disparate_ratio_sign.parse(range, koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.disparate_ratio_sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.disparate_ratio_sign, range, value, display)
@@ -2847,6 +2871,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.end_keyword = {}
 -- Size: End Keyword
 koscom_mdcsrealtime_koscom_exture_v1_20.end_keyword.size = 1
 
+-- Parse: End Keyword
+koscom_mdcsrealtime_koscom_exture_v1_20.end_keyword.parse = TvbRange.uint
+
 -- Display: End Keyword
 koscom_mdcsrealtime_koscom_exture_v1_20.end_keyword.labels = {
   [255] = "End Keyword: End Of Message (255)",
@@ -2860,7 +2887,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.end_keyword.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.end_keyword.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.end_keyword.parse(range)
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.end_keyword.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.end_keyword, range, value, display)
@@ -3139,6 +3166,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.filler_1 = {}
 -- Size: Filler 1
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_1.size = 1
 
+-- Parse: Filler 1
+koscom_mdcsrealtime_koscom_exture_v1_20.filler_1.parse = TvbRange.bytes
+
 -- Display: Filler 1
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_1.display = function(value)
   return "Filler 1: "..value
@@ -3148,7 +3178,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_1.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.filler_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.filler_1.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.filler_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.filler_1, range, range:raw(), display)
@@ -3162,6 +3192,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.filler_10 = {}
 -- Size: Filler 10
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_10.size = 10
 
+-- Parse: Filler 10
+koscom_mdcsrealtime_koscom_exture_v1_20.filler_10.parse = TvbRange.bytes
+
 -- Display: Filler 10
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_10.display = function(value)
   return "Filler 10: "..value
@@ -3171,7 +3204,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_10.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.filler_10.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.filler_10.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.filler_10.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.filler_10, range, range:raw(), display)
@@ -3185,6 +3218,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.filler_11 = {}
 -- Size: Filler 11
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_11.size = 11
 
+-- Parse: Filler 11
+koscom_mdcsrealtime_koscom_exture_v1_20.filler_11.parse = TvbRange.bytes
+
 -- Display: Filler 11
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_11.display = function(value)
   return "Filler 11: "..value
@@ -3194,7 +3230,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_11.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.filler_11.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.filler_11.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.filler_11.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.filler_11, range, range:raw(), display)
@@ -3208,6 +3244,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.filler_19 = {}
 -- Size: Filler 19
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_19.size = 19
 
+-- Parse: Filler 19
+koscom_mdcsrealtime_koscom_exture_v1_20.filler_19.parse = TvbRange.bytes
+
 -- Display: Filler 19
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_19.display = function(value)
   return "Filler 19: "..value
@@ -3217,7 +3256,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_19.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.filler_19.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.filler_19.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.filler_19.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.filler_19, range, range:raw(), display)
@@ -3231,6 +3270,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.filler_2 = {}
 -- Size: Filler 2
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_2.size = 2
 
+-- Parse: Filler 2
+koscom_mdcsrealtime_koscom_exture_v1_20.filler_2.parse = TvbRange.bytes
+
 -- Display: Filler 2
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_2.display = function(value)
   return "Filler 2: "..value
@@ -3240,7 +3282,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_2.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.filler_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.filler_2.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.filler_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.filler_2, range, range:raw(), display)
@@ -3254,6 +3296,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.filler_28 = {}
 -- Size: Filler 28
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_28.size = 28
 
+-- Parse: Filler 28
+koscom_mdcsrealtime_koscom_exture_v1_20.filler_28.parse = TvbRange.bytes
+
 -- Display: Filler 28
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_28.display = function(value)
   return "Filler 28: "..value
@@ -3263,7 +3308,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_28.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.filler_28.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.filler_28.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.filler_28.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.filler_28, range, range:raw(), display)
@@ -3277,6 +3322,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.filler_33 = {}
 -- Size: Filler 33
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_33.size = 33
 
+-- Parse: Filler 33
+koscom_mdcsrealtime_koscom_exture_v1_20.filler_33.parse = TvbRange.bytes
+
 -- Display: Filler 33
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_33.display = function(value)
   return "Filler 33: "..value
@@ -3286,7 +3334,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_33.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.filler_33.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.filler_33.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.filler_33.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.filler_33, range, range:raw(), display)
@@ -3300,6 +3348,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.filler_38 = {}
 -- Size: Filler 38
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_38.size = 38
 
+-- Parse: Filler 38
+koscom_mdcsrealtime_koscom_exture_v1_20.filler_38.parse = TvbRange.bytes
+
 -- Display: Filler 38
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_38.display = function(value)
   return "Filler 38: "..value
@@ -3309,7 +3360,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_38.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.filler_38.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.filler_38.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.filler_38.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.filler_38, range, range:raw(), display)
@@ -3323,6 +3374,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.filler_4 = {}
 -- Size: Filler 4
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_4.size = 4
 
+-- Parse: Filler 4
+koscom_mdcsrealtime_koscom_exture_v1_20.filler_4.parse = TvbRange.bytes
+
 -- Display: Filler 4
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_4.display = function(value)
   return "Filler 4: "..value
@@ -3332,7 +3386,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_4.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.filler_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.filler_4.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.filler_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.filler_4, range, range:raw(), display)
@@ -3346,6 +3400,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.filler_40 = {}
 -- Size: Filler 40
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_40.size = 40
 
+-- Parse: Filler 40
+koscom_mdcsrealtime_koscom_exture_v1_20.filler_40.parse = TvbRange.bytes
+
 -- Display: Filler 40
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_40.display = function(value)
   return "Filler 40: "..value
@@ -3355,7 +3412,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_40.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.filler_40.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.filler_40.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.filler_40.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.filler_40, range, range:raw(), display)
@@ -3369,6 +3426,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.filler_46 = {}
 -- Size: Filler 46
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_46.size = 46
 
+-- Parse: Filler 46
+koscom_mdcsrealtime_koscom_exture_v1_20.filler_46.parse = TvbRange.bytes
+
 -- Display: Filler 46
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_46.display = function(value)
   return "Filler 46: "..value
@@ -3378,7 +3438,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_46.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.filler_46.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.filler_46.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.filler_46.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.filler_46, range, range:raw(), display)
@@ -3392,6 +3452,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.filler_5 = {}
 -- Size: Filler 5
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_5.size = 5
 
+-- Parse: Filler 5
+koscom_mdcsrealtime_koscom_exture_v1_20.filler_5.parse = TvbRange.bytes
+
 -- Display: Filler 5
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_5.display = function(value)
   return "Filler 5: "..value
@@ -3401,7 +3464,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_5.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.filler_5.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.filler_5.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.filler_5.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.filler_5, range, range:raw(), display)
@@ -3415,6 +3478,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.filler_56 = {}
 -- Size: Filler 56
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_56.size = 56
 
+-- Parse: Filler 56
+koscom_mdcsrealtime_koscom_exture_v1_20.filler_56.parse = TvbRange.bytes
+
 -- Display: Filler 56
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_56.display = function(value)
   return "Filler 56: "..value
@@ -3424,7 +3490,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_56.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.filler_56.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.filler_56.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.filler_56.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.filler_56, range, range:raw(), display)
@@ -3438,6 +3504,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.filler_6 = {}
 -- Size: Filler 6
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_6.size = 6
 
+-- Parse: Filler 6
+koscom_mdcsrealtime_koscom_exture_v1_20.filler_6.parse = TvbRange.bytes
+
 -- Display: Filler 6
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_6.display = function(value)
   return "Filler 6: "..value
@@ -3447,7 +3516,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_6.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.filler_6.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.filler_6.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.filler_6.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.filler_6, range, range:raw(), display)
@@ -3461,6 +3530,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.filler_60 = {}
 -- Size: Filler 60
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_60.size = 60
 
+-- Parse: Filler 60
+koscom_mdcsrealtime_koscom_exture_v1_20.filler_60.parse = TvbRange.bytes
+
 -- Display: Filler 60
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_60.display = function(value)
   return "Filler 60: "..value
@@ -3470,7 +3542,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_60.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.filler_60.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.filler_60.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.filler_60.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.filler_60, range, range:raw(), display)
@@ -3484,6 +3556,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.filler_7 = {}
 -- Size: Filler 7
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_7.size = 7
 
+-- Parse: Filler 7
+koscom_mdcsrealtime_koscom_exture_v1_20.filler_7.parse = TvbRange.bytes
+
 -- Display: Filler 7
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_7.display = function(value)
   return "Filler 7: "..value
@@ -3493,7 +3568,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_7.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.filler_7.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.filler_7.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.filler_7.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.filler_7, range, range:raw(), display)
@@ -3507,6 +3582,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.filler_8 = {}
 -- Size: Filler 8
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_8.size = 8
 
+-- Parse: Filler 8
+koscom_mdcsrealtime_koscom_exture_v1_20.filler_8.parse = TvbRange.bytes
+
 -- Display: Filler 8
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_8.display = function(value)
   return "Filler 8: "..value
@@ -3516,7 +3594,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.filler_8.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.filler_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.filler_8.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.filler_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.filler_8, range, range:raw(), display)
@@ -3637,6 +3715,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.fx_category = {}
 -- Size: Fx Category
 koscom_mdcsrealtime_koscom_exture_v1_20.fx_category.size = 1
 
+-- Parse: Fx Category
+koscom_mdcsrealtime_koscom_exture_v1_20.fx_category.parse = TvbRange.string
+
 -- Display: Fx Category
 koscom_mdcsrealtime_koscom_exture_v1_20.fx_category.display = function(value)
   return "Fx Category: "..value
@@ -3646,7 +3727,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.fx_category.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.fx_category.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.fx_category.parse(range, koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.fx_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.fx_category, range, value, display)
@@ -3698,6 +3779,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.hours = {}
 -- Size: Hours
 koscom_mdcsrealtime_koscom_exture_v1_20.hours.size = 6
 
+-- Parse: Hours
+koscom_mdcsrealtime_koscom_exture_v1_20.hours.parse = TvbRange.string
+
 -- Display: Hours
 koscom_mdcsrealtime_koscom_exture_v1_20.hours.display = function(value)
   if #value < 6 then
@@ -3711,7 +3795,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.hours.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.hours.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.hours.parse(range, koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.hours.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.hours, range, value, display)
@@ -4164,6 +4248,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.market_data_type = {}
 -- Size: Market Data Type
 koscom_mdcsrealtime_koscom_exture_v1_20.market_data_type.size = 1
 
+-- Parse: Market Data Type
+koscom_mdcsrealtime_koscom_exture_v1_20.market_data_type.parse = TvbRange.string
+
 -- Display: Market Data Type
 koscom_mdcsrealtime_koscom_exture_v1_20.market_data_type.display = function(value)
   return "Market Data Type: "..value
@@ -4173,7 +4260,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.market_data_type.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.market_data_type.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.market_data_type.parse(range, koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.market_data_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.market_data_type, range, value, display)
@@ -4583,6 +4670,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.otc_derivatives_type = {}
 -- Size: Otc Derivatives Type
 koscom_mdcsrealtime_koscom_exture_v1_20.otc_derivatives_type.size = 1
 
+-- Parse: Otc Derivatives Type
+koscom_mdcsrealtime_koscom_exture_v1_20.otc_derivatives_type.parse = TvbRange.string
+
 -- Display: Otc Derivatives Type
 koscom_mdcsrealtime_koscom_exture_v1_20.otc_derivatives_type.display = function(value)
   return "Otc Derivatives Type: "..value
@@ -4592,7 +4682,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.otc_derivatives_type.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.otc_derivatives_type.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.otc_derivatives_type.parse(range, koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.otc_derivatives_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.otc_derivatives_type, range, value, display)
@@ -5253,6 +5343,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.process_category = {}
 -- Size: Process Category
 koscom_mdcsrealtime_koscom_exture_v1_20.process_category.size = 1
 
+-- Parse: Process Category
+koscom_mdcsrealtime_koscom_exture_v1_20.process_category.parse = TvbRange.string
+
 -- Display: Process Category
 koscom_mdcsrealtime_koscom_exture_v1_20.process_category.display = function(value)
   return "Process Category: "..value
@@ -5262,7 +5355,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.process_category.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.process_category.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.process_category.parse(range, koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.process_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.process_category, range, value, display)
@@ -5275,6 +5368,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.process_type = {}
 
 -- Size: Process Type
 koscom_mdcsrealtime_koscom_exture_v1_20.process_type.size = 1
+
+-- Parse: Process Type
+koscom_mdcsrealtime_koscom_exture_v1_20.process_type.parse = TvbRange.string
 
 -- Display: Process Type
 koscom_mdcsrealtime_koscom_exture_v1_20.process_type.labels = {
@@ -5291,7 +5387,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.process_type.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.process_type.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.process_type.parse(range, koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.process_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.process_type, range, value, display)
@@ -5415,6 +5511,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.quotation_category = {}
 -- Size: Quotation Category
 koscom_mdcsrealtime_koscom_exture_v1_20.quotation_category.size = 1
 
+-- Parse: Quotation Category
+koscom_mdcsrealtime_koscom_exture_v1_20.quotation_category.parse = TvbRange.string
+
 -- Display: Quotation Category
 koscom_mdcsrealtime_koscom_exture_v1_20.quotation_category.labels = {
   ["0"] = "Quotation Category: Weighted Average Price (0)",
@@ -5430,7 +5529,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.quotation_category.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.quotation_category.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.quotation_category.parse(range, koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.quotation_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.quotation_category, range, value, display)
@@ -5490,6 +5589,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.quotes_offer_time = {}
 -- Size: Quotes Offer Time
 koscom_mdcsrealtime_koscom_exture_v1_20.quotes_offer_time.size = 6
 
+-- Parse: Quotes Offer Time
+koscom_mdcsrealtime_koscom_exture_v1_20.quotes_offer_time.parse = TvbRange.string
+
 -- Display: Quotes Offer Time
 koscom_mdcsrealtime_koscom_exture_v1_20.quotes_offer_time.display = function(value)
   if #value < 6 then
@@ -5503,7 +5605,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.quotes_offer_time.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.quotes_offer_time.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.quotes_offer_time.parse(range, koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.quotes_offer_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.quotes_offer_time, range, value, display)
@@ -5578,6 +5680,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.registered_time = {}
 -- Size: Registered Time
 koscom_mdcsrealtime_koscom_exture_v1_20.registered_time.size = 6
 
+-- Parse: Registered Time
+koscom_mdcsrealtime_koscom_exture_v1_20.registered_time.parse = TvbRange.string
+
 -- Display: Registered Time
 koscom_mdcsrealtime_koscom_exture_v1_20.registered_time.display = function(value)
   if #value < 6 then
@@ -5591,7 +5696,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.registered_time.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.registered_time.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.registered_time.parse(range, koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.registered_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.registered_time, range, value, display)
@@ -5757,6 +5862,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.replacement_type = {}
 -- Size: Replacement Type
 koscom_mdcsrealtime_koscom_exture_v1_20.replacement_type.size = 1
 
+-- Parse: Replacement Type
+koscom_mdcsrealtime_koscom_exture_v1_20.replacement_type.parse = TvbRange.string
+
 -- Display: Replacement Type
 koscom_mdcsrealtime_koscom_exture_v1_20.replacement_type.display = function(value)
   return "Replacement Type: "..value
@@ -5766,7 +5874,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.replacement_type.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.replacement_type.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.replacement_type.parse(range, koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.replacement_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.replacement_type, range, value, display)
@@ -6029,6 +6137,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_delta_sign = {}
 -- Size: Sensitivity Delta Sign
 koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_delta_sign.size = 1
 
+-- Parse: Sensitivity Delta Sign
+koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_delta_sign.parse = TvbRange.string
+
 -- Display: Sensitivity Delta Sign
 koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_delta_sign.display = function(value)
   return "Sensitivity Delta Sign: "..value
@@ -6038,7 +6149,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_delta_sign.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_delta_sign.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_delta_sign.parse(range, koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_delta_sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.sensitivity_delta_sign, range, value, display)
@@ -6097,6 +6208,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_gamma_sign = {}
 -- Size: Sensitivity Gamma Sign
 koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_gamma_sign.size = 1
 
+-- Parse: Sensitivity Gamma Sign
+koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_gamma_sign.parse = TvbRange.string
+
 -- Display: Sensitivity Gamma Sign
 koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_gamma_sign.display = function(value)
   return "Sensitivity Gamma Sign: "..value
@@ -6106,7 +6220,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_gamma_sign.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_gamma_sign.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_gamma_sign.parse(range, koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_gamma_sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.sensitivity_gamma_sign, range, value, display)
@@ -6165,6 +6279,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_rho_sign = {}
 -- Size: Sensitivity Rho Sign
 koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_rho_sign.size = 1
 
+-- Parse: Sensitivity Rho Sign
+koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_rho_sign.parse = TvbRange.string
+
 -- Display: Sensitivity Rho Sign
 koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_rho_sign.display = function(value)
   return "Sensitivity Rho Sign: "..value
@@ -6174,7 +6291,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_rho_sign.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_rho_sign.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_rho_sign.parse(range, koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_rho_sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.sensitivity_rho_sign, range, value, display)
@@ -6233,6 +6350,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_theta_sign = {}
 -- Size: Sensitivity Theta Sign
 koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_theta_sign.size = 1
 
+-- Parse: Sensitivity Theta Sign
+koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_theta_sign.parse = TvbRange.string
+
 -- Display: Sensitivity Theta Sign
 koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_theta_sign.display = function(value)
   return "Sensitivity Theta Sign: "..value
@@ -6242,7 +6362,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_theta_sign.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_theta_sign.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_theta_sign.parse(range, koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_theta_sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.sensitivity_theta_sign, range, value, display)
@@ -6301,6 +6421,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_vega_sign = {}
 -- Size: Sensitivity Vega Sign
 koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_vega_sign.size = 1
 
+-- Parse: Sensitivity Vega Sign
+koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_vega_sign.parse = TvbRange.string
+
 -- Display: Sensitivity Vega Sign
 koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_vega_sign.display = function(value)
   return "Sensitivity Vega Sign: "..value
@@ -6310,7 +6433,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_vega_sign.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_vega_sign.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_vega_sign.parse(range, koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.sensitivity_vega_sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.sensitivity_vega_sign, range, value, display)
@@ -6450,6 +6573,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.sign = {}
 -- Size: Sign
 koscom_mdcsrealtime_koscom_exture_v1_20.sign.size = 1
 
+-- Parse: Sign
+koscom_mdcsrealtime_koscom_exture_v1_20.sign.parse = TvbRange.string
+
 -- Display: Sign
 koscom_mdcsrealtime_koscom_exture_v1_20.sign.display = function(value)
   if value == "+" then
@@ -6469,7 +6595,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.sign.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.sign.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.sign.parse(range, koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.sign, range, value, display)
@@ -6510,6 +6636,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.standard_time = {}
 -- Size: Standard Time
 koscom_mdcsrealtime_koscom_exture_v1_20.standard_time.size = 6
 
+-- Parse: Standard Time
+koscom_mdcsrealtime_koscom_exture_v1_20.standard_time.parse = TvbRange.string
+
 -- Display: Standard Time
 koscom_mdcsrealtime_koscom_exture_v1_20.standard_time.display = function(value)
   if #value < 6 then
@@ -6523,7 +6652,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.standard_time.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.standard_time.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.standard_time.parse(range, koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.standard_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.standard_time, range, value, display)
@@ -6673,6 +6802,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.time = {}
 -- Size: Time
 koscom_mdcsrealtime_koscom_exture_v1_20.time.size = 6
 
+-- Parse: Time
+koscom_mdcsrealtime_koscom_exture_v1_20.time.parse = TvbRange.string
+
 -- Display: Time
 koscom_mdcsrealtime_koscom_exture_v1_20.time.display = function(value)
   if #value < 6 then
@@ -6686,7 +6818,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.time.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.time.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.time.parse(range, koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.time, range, value, display)
@@ -7042,6 +7174,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.trading_category = {}
 -- Size: Trading Category
 koscom_mdcsrealtime_koscom_exture_v1_20.trading_category.size = 1
 
+-- Parse: Trading Category
+koscom_mdcsrealtime_koscom_exture_v1_20.trading_category.parse = TvbRange.string
+
 -- Display: Trading Category
 koscom_mdcsrealtime_koscom_exture_v1_20.trading_category.display = function(value)
   return "Trading Category: "..value
@@ -7051,7 +7186,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.trading_category.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.trading_category.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.trading_category.parse(range, koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.trading_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.trading_category, range, value, display)
@@ -7271,6 +7406,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.trading_type_category = {}
 -- Size: Trading Type Category
 koscom_mdcsrealtime_koscom_exture_v1_20.trading_type_category.size = 1
 
+-- Parse: Trading Type Category
+koscom_mdcsrealtime_koscom_exture_v1_20.trading_type_category.parse = TvbRange.string
+
 -- Display: Trading Type Category
 koscom_mdcsrealtime_koscom_exture_v1_20.trading_type_category.display = function(value)
   return "Trading Type Category: "..value
@@ -7280,7 +7418,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.trading_type_category.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.trading_type_category.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.trading_type_category.parse(range, koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.trading_type_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.trading_type_category, range, value, display)
@@ -7408,6 +7546,9 @@ koscom_mdcsrealtime_koscom_exture_v1_20.type = {}
 -- Size: Type
 koscom_mdcsrealtime_koscom_exture_v1_20.type.size = 1
 
+-- Parse: Type
+koscom_mdcsrealtime_koscom_exture_v1_20.type.parse = TvbRange.string
+
 -- Display: Type
 koscom_mdcsrealtime_koscom_exture_v1_20.type.labels = {
   ["1"] = "Type: Trading Halt (1)",
@@ -7422,7 +7563,7 @@ end
 koscom_mdcsrealtime_koscom_exture_v1_20.type.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_koscom_exture_v1_20.type.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
+  local value = koscom_mdcsrealtime_koscom_exture_v1_20.type.parse(range, koscom_mdcsrealtime_koscom_exture_v1_20.text_encoding)
   local display = koscom_mdcsrealtime_koscom_exture_v1_20.type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_koscom_exture_v1_20.fields.type, range, value, display)

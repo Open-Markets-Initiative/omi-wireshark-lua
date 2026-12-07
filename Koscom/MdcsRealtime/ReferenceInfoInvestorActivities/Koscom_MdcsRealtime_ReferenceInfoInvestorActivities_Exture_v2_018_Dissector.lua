@@ -127,7 +127,7 @@ omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.fields.sec
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.experts.not_a_number = ProtoExpert.new("omi.koscom.mdcsrealtime.referenceinfoinvestoractivities.exture.v2.018.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.experts.not_a_number = ProtoExpert.new("koscom.mdcsrealtime.referenceinfoinvestoractivities.exture.v2.018.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Koscom MdcsRealtime ReferenceInfoInvestorActivities Exture 2.018 Formatting
@@ -924,6 +924,9 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.average_spread
 -- Size: Average Spread Sign
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.average_spread_sign.size = 1
 
+-- Parse: Average Spread Sign
+koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.average_spread_sign.parse = TvbRange.string
+
 -- Display: Average Spread Sign
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.average_spread_sign.display = function(value)
   if value == "+" then
@@ -943,7 +946,7 @@ end
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.average_spread_sign.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.average_spread_sign.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.average_spread_sign.parse(range, koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.average_spread_sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.fields.average_spread_sign, range, value, display)
@@ -1074,6 +1077,9 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.base_time = {}
 -- Size: Base Time
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.base_time.size = 6
 
+-- Parse: Base Time
+koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.base_time.parse = TvbRange.string
+
 -- Display: Base Time
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.base_time.display = function(value)
   if #value < 6 then
@@ -1087,7 +1093,7 @@ end
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.base_time.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.base_time.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.base_time.parse(range, koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.base_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.fields.base_time, range, value, display)
@@ -1219,6 +1225,9 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.buy_in_type_co
 -- Size: Buy In Type Code
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.buy_in_type_code.size = 1
 
+-- Parse: Buy In Type Code
+koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.buy_in_type_code.parse = TvbRange.string
+
 -- Display: Buy In Type Code
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.buy_in_type_code.display = function(value)
   return "Buy In Type Code: "..value
@@ -1228,7 +1237,7 @@ end
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.buy_in_type_code.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.buy_in_type_code.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.buy_in_type_code.parse(range, koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.buy_in_type_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.fields.buy_in_type_code, range, value, display)
@@ -1334,6 +1343,9 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.calculation_ti
 -- Size: Calculation Time
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.calculation_time.size = 6
 
+-- Parse: Calculation Time
+koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.calculation_time.parse = TvbRange.string
+
 -- Display: Calculation Time
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.calculation_time.display = function(value)
   if #value < 6 then
@@ -1347,7 +1359,7 @@ end
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.calculation_time.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.calculation_time.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.calculation_time.parse(range, koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.calculation_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.fields.calculation_time, range, value, display)
@@ -1883,6 +1895,9 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.current_time =
 -- Size: Current Time
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.current_time.size = 4
 
+-- Parse: Current Time
+koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.current_time.parse = TvbRange.string
+
 -- Display: Current Time
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.current_time.display = function(value)
   if #value < 4 then
@@ -1903,7 +1918,7 @@ end
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.current_time.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.current_time.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.current_time.parse(range, koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.current_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.fields.current_time, range, value, display)
@@ -1962,6 +1977,9 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.end_keyword = 
 -- Size: End Keyword
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.end_keyword.size = 1
 
+-- Parse: End Keyword
+koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.end_keyword.parse = TvbRange.uint
+
 -- Display: End Keyword
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.end_keyword.labels = {
   [255] = "End Keyword: End Of Message (255)",
@@ -1975,7 +1993,7 @@ end
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.end_keyword.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.end_keyword.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.end_keyword.parse(range)
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.end_keyword.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.fields.end_keyword, range, value, display)
@@ -1989,6 +2007,9 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.filler_3 = {}
 -- Size: Filler 3
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.filler_3.size = 3
 
+-- Parse: Filler 3
+koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.filler_3.parse = TvbRange.bytes
+
 -- Display: Filler 3
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.filler_3.display = function(value)
   return "Filler 3: "..value
@@ -1998,7 +2019,7 @@ end
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.filler_3.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.filler_3.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.filler_3.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.filler_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.fields.filler_3, range, range:raw(), display)
@@ -2012,6 +2033,9 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.filler_4 = {}
 -- Size: Filler 4
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.filler_4.size = 4
 
+-- Parse: Filler 4
+koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.filler_4.parse = TvbRange.bytes
+
 -- Display: Filler 4
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.filler_4.display = function(value)
   return "Filler 4: "..value
@@ -2021,7 +2045,7 @@ end
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.filler_4.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.filler_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.filler_4.parse(range):tohex(false, " ")
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.filler_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.fields.filler_4, range, range:raw(), display)
@@ -2193,6 +2217,9 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.index_change_s
 -- Size: Index Change Sign Against The Previous Day
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.index_change_sign_against_the_previous_day.size = 1
 
+-- Parse: Index Change Sign Against The Previous Day
+koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.index_change_sign_against_the_previous_day.parse = TvbRange.string
+
 -- Display: Index Change Sign Against The Previous Day
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.index_change_sign_against_the_previous_day.display = function(value)
   if value == "+" then
@@ -2212,7 +2239,7 @@ end
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.index_change_sign_against_the_previous_day.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.index_change_sign_against_the_previous_day.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.index_change_sign_against_the_previous_day.parse(range, koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.index_change_sign_against_the_previous_day.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.fields.index_change_sign_against_the_previous_day, range, value, display)
@@ -2225,6 +2252,9 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.index_constitu
 
 -- Size: Index Constituent
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.index_constituent.size = 1
+
+-- Parse: Index Constituent
+koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.index_constituent.parse = TvbRange.string
 
 -- Display: Index Constituent
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.index_constituent.labels = {
@@ -2240,7 +2270,7 @@ end
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.index_constituent.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.index_constituent.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.index_constituent.parse(range, koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.index_constituent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.fields.index_constituent, range, value, display)
@@ -3107,6 +3137,9 @@ koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.transmission_t
 -- Size: Transmission Time
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.transmission_time.size = 8
 
+-- Parse: Transmission Time
+koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.transmission_time.parse = TvbRange.string
+
 -- Display: Transmission Time
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.transmission_time.display = function(value)
   if #value < 8 then
@@ -3120,7 +3153,7 @@ end
 koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.transmission_time.dissect = function(buffer, offset, packet, parent)
   local length = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.transmission_time.size
   local range = buffer(offset, length)
-  local value = range:string(koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.text_encoding)
+  local value = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.transmission_time.parse(range, koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.text_encoding)
   local display = koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.transmission_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_koscom_mdcsrealtime_referenceinfoinvestoractivities_exture_v2_018.fields.transmission_time, range, value, display)

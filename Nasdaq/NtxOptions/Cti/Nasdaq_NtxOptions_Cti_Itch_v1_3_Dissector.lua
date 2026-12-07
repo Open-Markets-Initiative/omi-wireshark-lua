@@ -161,10 +161,10 @@ omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.sequenced_data_packet_sequence_number
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nasdaq_ntxoptions_cti_itch_v1_3.experts.not_a_number = ProtoExpert.new("omi.nasdaq.ntxoptions.cti.itch.v1.3.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_nasdaq_ntxoptions_cti_itch_v1_3.experts.undecoded = ProtoExpert.new("omi.nasdaq.ntxoptions.cti.itch.v1.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nasdaq_ntxoptions_cti_itch_v1_3.experts.trailing_bytes = ProtoExpert.new("omi.nasdaq.ntxoptions.cti.itch.v1.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_nasdaq_ntxoptions_cti_itch_v1_3.experts.packet_length_too_small = ProtoExpert.new("omi.nasdaq.ntxoptions.cti.itch.v1.3.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_ntxoptions_cti_itch_v1_3.experts.not_a_number = ProtoExpert.new("nasdaq.ntxoptions.cti.itch.v1.3.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nasdaq_ntxoptions_cti_itch_v1_3.experts.undecoded = ProtoExpert.new("nasdaq.ntxoptions.cti.itch.v1.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_ntxoptions_cti_itch_v1_3.experts.trailing_bytes = ProtoExpert.new("nasdaq.ntxoptions.cti.itch.v1.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nasdaq_ntxoptions_cti_itch_v1_3.experts.packet_length_too_small = ProtoExpert.new("nasdaq.ntxoptions.cti.itch.v1.3.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Nasdaq NtxOptions Cti Itch 1.3 Formatting
@@ -411,6 +411,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.auction_id = {}
 -- Size: Auction Id
 nasdaq_ntxoptions_cti_itch_v1_3.auction_id.size = 4
 
+-- Parse: Auction Id
+nasdaq_ntxoptions_cti_itch_v1_3.auction_id.parse = TvbRange.uint
+
 -- Display: Auction Id
 nasdaq_ntxoptions_cti_itch_v1_3.auction_id.display = function(value)
   return "Auction Id: "..value
@@ -420,7 +423,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.auction_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.auction_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.auction_id.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.auction_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.auction_id, range, value, display)
@@ -433,6 +436,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.auction_type = {}
 
 -- Size: Auction Type
 nasdaq_ntxoptions_cti_itch_v1_3.auction_type.size = 1
+
+-- Parse: Auction Type
+nasdaq_ntxoptions_cti_itch_v1_3.auction_type.parse = TvbRange.string
 
 -- Display: Auction Type
 nasdaq_ntxoptions_cti_itch_v1_3.auction_type.display = function(value)
@@ -456,7 +462,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.auction_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.auction_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.auction_type.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.auction_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.auction_type, range, value, display)
@@ -470,6 +476,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.broker = {}
 -- Size: Broker
 nasdaq_ntxoptions_cti_itch_v1_3.broker.size = 4
 
+-- Parse: Broker
+nasdaq_ntxoptions_cti_itch_v1_3.broker.parse = TvbRange.uint
+
 -- Display: Broker
 nasdaq_ntxoptions_cti_itch_v1_3.broker.display = function(value)
   return "Broker: "..value
@@ -479,7 +488,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.broker.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.broker.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.broker.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.broker.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.broker, range, value, display)
@@ -492,6 +501,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.capacity = {}
 
 -- Size: Capacity
 nasdaq_ntxoptions_cti_itch_v1_3.capacity.size = 1
+
+-- Parse: Capacity
+nasdaq_ntxoptions_cti_itch_v1_3.capacity.parse = TvbRange.string
 
 -- Display: Capacity
 nasdaq_ntxoptions_cti_itch_v1_3.capacity.labels = {
@@ -512,7 +524,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.capacity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.capacity.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.capacity.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.capacity, range, value, display)
@@ -525,6 +537,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.client_packet_type = {}
 
 -- Size: Client Packet Type
 nasdaq_ntxoptions_cti_itch_v1_3.client_packet_type.size = 1
+
+-- Parse: Client Packet Type
+nasdaq_ntxoptions_cti_itch_v1_3.client_packet_type.parse = TvbRange.string
 
 -- Display: Client Packet Type
 nasdaq_ntxoptions_cti_itch_v1_3.client_packet_type.labels = {
@@ -543,7 +558,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.client_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.client_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.client_packet_type.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.client_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.client_packet_type, range, value, display)
@@ -557,6 +572,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.contra_broker = {}
 -- Size: Contra Broker
 nasdaq_ntxoptions_cti_itch_v1_3.contra_broker.size = 4
 
+-- Parse: Contra Broker
+nasdaq_ntxoptions_cti_itch_v1_3.contra_broker.parse = TvbRange.uint
+
 -- Display: Contra Broker
 nasdaq_ntxoptions_cti_itch_v1_3.contra_broker.display = function(value)
   return "Contra Broker: "..value
@@ -566,7 +584,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.contra_broker.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.contra_broker.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.contra_broker.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.contra_broker.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.contra_broker, range, value, display)
@@ -579,6 +597,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.contra_capacity = {}
 
 -- Size: Contra Capacity
 nasdaq_ntxoptions_cti_itch_v1_3.contra_capacity.size = 1
+
+-- Parse: Contra Capacity
+nasdaq_ntxoptions_cti_itch_v1_3.contra_capacity.parse = TvbRange.string
 
 -- Display: Contra Capacity
 nasdaq_ntxoptions_cti_itch_v1_3.contra_capacity.display = function(value)
@@ -614,7 +635,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.contra_capacity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.contra_capacity.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.contra_capacity.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.contra_capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.contra_capacity, range, value, display)
@@ -628,6 +649,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.contra_exchange_clearing_number = {}
 -- Size: Contra Exchange Clearing Number
 nasdaq_ntxoptions_cti_itch_v1_3.contra_exchange_clearing_number.size = 4
 
+-- Parse: Contra Exchange Clearing Number
+nasdaq_ntxoptions_cti_itch_v1_3.contra_exchange_clearing_number.parse = TvbRange.uint
+
 -- Display: Contra Exchange Clearing Number
 nasdaq_ntxoptions_cti_itch_v1_3.contra_exchange_clearing_number.display = function(value)
   return "Contra Exchange Clearing Number: "..value
@@ -637,7 +661,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.contra_exchange_clearing_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.contra_exchange_clearing_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.contra_exchange_clearing_number.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.contra_exchange_clearing_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.contra_exchange_clearing_number, range, value, display)
@@ -651,6 +675,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.contra_exchange_house = {}
 -- Size: Contra Exchange House
 nasdaq_ntxoptions_cti_itch_v1_3.contra_exchange_house.size = 4
 
+-- Parse: Contra Exchange House
+nasdaq_ntxoptions_cti_itch_v1_3.contra_exchange_house.parse = TvbRange.uint
+
 -- Display: Contra Exchange House
 nasdaq_ntxoptions_cti_itch_v1_3.contra_exchange_house.display = function(value)
   return "Contra Exchange House: "..value
@@ -660,7 +687,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.contra_exchange_house.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.contra_exchange_house.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.contra_exchange_house.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.contra_exchange_house.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.contra_exchange_house, range, value, display)
@@ -674,6 +701,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.contra_give_up_occ_clearing_number = {}
 -- Size: Contra Give Up Occ Clearing Number
 nasdaq_ntxoptions_cti_itch_v1_3.contra_give_up_occ_clearing_number.size = 4
 
+-- Parse: Contra Give Up Occ Clearing Number
+nasdaq_ntxoptions_cti_itch_v1_3.contra_give_up_occ_clearing_number.parse = TvbRange.uint
+
 -- Display: Contra Give Up Occ Clearing Number
 nasdaq_ntxoptions_cti_itch_v1_3.contra_give_up_occ_clearing_number.display = function(value)
   return "Contra Give Up Occ Clearing Number: "..value
@@ -683,7 +713,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.contra_give_up_occ_clearing_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.contra_give_up_occ_clearing_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.contra_give_up_occ_clearing_number.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.contra_give_up_occ_clearing_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.contra_give_up_occ_clearing_number, range, value, display)
@@ -720,6 +750,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.contra_nscc = {}
 -- Size: Contra Nscc
 nasdaq_ntxoptions_cti_itch_v1_3.contra_nscc.size = 4
 
+-- Parse: Contra Nscc
+nasdaq_ntxoptions_cti_itch_v1_3.contra_nscc.parse = TvbRange.uint
+
 -- Display: Contra Nscc
 nasdaq_ntxoptions_cti_itch_v1_3.contra_nscc.display = function(value)
   return "Contra Nscc: "..value
@@ -729,7 +762,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.contra_nscc.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.contra_nscc.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.contra_nscc.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.contra_nscc.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.contra_nscc, range, value, display)
@@ -743,6 +776,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.contra_occ_clearing_number = {}
 -- Size: Contra Occ Clearing Number
 nasdaq_ntxoptions_cti_itch_v1_3.contra_occ_clearing_number.size = 4
 
+-- Parse: Contra Occ Clearing Number
+nasdaq_ntxoptions_cti_itch_v1_3.contra_occ_clearing_number.parse = TvbRange.uint
+
 -- Display: Contra Occ Clearing Number
 nasdaq_ntxoptions_cti_itch_v1_3.contra_occ_clearing_number.display = function(value)
   return "Contra Occ Clearing Number: "..value
@@ -752,7 +788,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.contra_occ_clearing_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.contra_occ_clearing_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.contra_occ_clearing_number.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.contra_occ_clearing_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.contra_occ_clearing_number, range, value, display)
@@ -766,6 +802,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.contra_second_broker = {}
 -- Size: Contra Second Broker
 nasdaq_ntxoptions_cti_itch_v1_3.contra_second_broker.size = 4
 
+-- Parse: Contra Second Broker
+nasdaq_ntxoptions_cti_itch_v1_3.contra_second_broker.parse = TvbRange.uint
+
 -- Display: Contra Second Broker
 nasdaq_ntxoptions_cti_itch_v1_3.contra_second_broker.display = function(value)
   return "Contra Second Broker: "..value
@@ -775,7 +814,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.contra_second_broker.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.contra_second_broker.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.contra_second_broker.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.contra_second_broker.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.contra_second_broker, range, value, display)
@@ -789,6 +828,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.correction_number = {}
 -- Size: Correction Number
 nasdaq_ntxoptions_cti_itch_v1_3.correction_number.size = 2
 
+-- Parse: Correction Number
+nasdaq_ntxoptions_cti_itch_v1_3.correction_number.parse = TvbRange.uint
+
 -- Display: Correction Number
 nasdaq_ntxoptions_cti_itch_v1_3.correction_number.display = function(value)
   return "Correction Number: "..value
@@ -798,7 +840,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.correction_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.correction_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.correction_number.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.correction_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.correction_number, range, value, display)
@@ -812,6 +854,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.cross_id = {}
 -- Size: Cross Id
 nasdaq_ntxoptions_cti_itch_v1_3.cross_id.size = 4
 
+-- Parse: Cross Id
+nasdaq_ntxoptions_cti_itch_v1_3.cross_id.parse = TvbRange.uint
+
 -- Display: Cross Id
 nasdaq_ntxoptions_cti_itch_v1_3.cross_id.display = function(value)
   return "Cross Id: "..value
@@ -821,7 +866,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.cross_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.cross_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.cross_id.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.cross_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.cross_id, range, value, display)
@@ -834,6 +879,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.current_trading_state = {}
 
 -- Size: Current Trading State
 nasdaq_ntxoptions_cti_itch_v1_3.current_trading_state.size = 1
+
+-- Parse: Current Trading State
+nasdaq_ntxoptions_cti_itch_v1_3.current_trading_state.parse = TvbRange.string
 
 -- Display: Current Trading State
 nasdaq_ntxoptions_cti_itch_v1_3.current_trading_state.labels = {
@@ -849,7 +897,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.current_trading_state.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.current_trading_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.current_trading_state.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.current_trading_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.current_trading_state, range, value, display)
@@ -915,6 +963,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.event_code = {}
 -- Size: Event Code
 nasdaq_ntxoptions_cti_itch_v1_3.event_code.size = 1
 
+-- Parse: Event Code
+nasdaq_ntxoptions_cti_itch_v1_3.event_code.parse = TvbRange.string
+
 -- Display: Event Code
 nasdaq_ntxoptions_cti_itch_v1_3.event_code.labels = {
   ["O"] = "Event Code: Start Of Messages (O)",
@@ -934,7 +985,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.event_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.event_code.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.event_code, range, value, display)
@@ -948,6 +999,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.exchange_clearing_number = {}
 -- Size: Exchange Clearing Number
 nasdaq_ntxoptions_cti_itch_v1_3.exchange_clearing_number.size = 4
 
+-- Parse: Exchange Clearing Number
+nasdaq_ntxoptions_cti_itch_v1_3.exchange_clearing_number.parse = TvbRange.uint
+
 -- Display: Exchange Clearing Number
 nasdaq_ntxoptions_cti_itch_v1_3.exchange_clearing_number.display = function(value)
   return "Exchange Clearing Number: "..value
@@ -957,7 +1011,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.exchange_clearing_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.exchange_clearing_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.exchange_clearing_number.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.exchange_clearing_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.exchange_clearing_number, range, value, display)
@@ -971,6 +1025,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.exchange_house = {}
 -- Size: Exchange House
 nasdaq_ntxoptions_cti_itch_v1_3.exchange_house.size = 4
 
+-- Parse: Exchange House
+nasdaq_ntxoptions_cti_itch_v1_3.exchange_house.parse = TvbRange.uint
+
 -- Display: Exchange House
 nasdaq_ntxoptions_cti_itch_v1_3.exchange_house.display = function(value)
   return "Exchange House: "..value
@@ -980,7 +1037,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.exchange_house.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.exchange_house.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.exchange_house.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.exchange_house.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.exchange_house, range, value, display)
@@ -994,6 +1051,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.exchange_suffix = {}
 -- Size: Exchange Suffix
 nasdaq_ntxoptions_cti_itch_v1_3.exchange_suffix.size = 1
 
+-- Parse: Exchange Suffix
+nasdaq_ntxoptions_cti_itch_v1_3.exchange_suffix.parse = TvbRange.string
+
 -- Display: Exchange Suffix
 nasdaq_ntxoptions_cti_itch_v1_3.exchange_suffix.display = function(value)
   return "Exchange Suffix: "..value
@@ -1003,7 +1063,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.exchange_suffix.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.exchange_suffix.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.exchange_suffix.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.exchange_suffix.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.exchange_suffix, range, value, display)
@@ -1016,6 +1076,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.execution_market = {}
 
 -- Size: Execution Market
 nasdaq_ntxoptions_cti_itch_v1_3.execution_market.size = 1
+
+-- Parse: Execution Market
+nasdaq_ntxoptions_cti_itch_v1_3.execution_market.parse = TvbRange.string
 
 -- Display: Execution Market
 nasdaq_ntxoptions_cti_itch_v1_3.execution_market.display = function(value)
@@ -1075,7 +1138,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.execution_market.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.execution_market.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.execution_market.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.execution_market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.execution_market, range, value, display)
@@ -1088,6 +1151,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.execution_type = {}
 
 -- Size: Execution Type
 nasdaq_ntxoptions_cti_itch_v1_3.execution_type.size = 1
+
+-- Parse: Execution Type
+nasdaq_ntxoptions_cti_itch_v1_3.execution_type.parse = TvbRange.string
 
 -- Display: Execution Type
 nasdaq_ntxoptions_cti_itch_v1_3.execution_type.labels = {
@@ -1103,7 +1169,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.execution_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.execution_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.execution_type.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.execution_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.execution_type, range, value, display)
@@ -1140,6 +1206,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.give_up_occ_clearing_number = {}
 -- Size: Give Up Occ Clearing Number
 nasdaq_ntxoptions_cti_itch_v1_3.give_up_occ_clearing_number.size = 4
 
+-- Parse: Give Up Occ Clearing Number
+nasdaq_ntxoptions_cti_itch_v1_3.give_up_occ_clearing_number.parse = TvbRange.uint
+
 -- Display: Give Up Occ Clearing Number
 nasdaq_ntxoptions_cti_itch_v1_3.give_up_occ_clearing_number.display = function(value)
   return "Give Up Occ Clearing Number: "..value
@@ -1149,7 +1218,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.give_up_occ_clearing_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.give_up_occ_clearing_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.give_up_occ_clearing_number.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.give_up_occ_clearing_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.give_up_occ_clearing_number, range, value, display)
@@ -1162,6 +1231,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.liquidity = {}
 
 -- Size: Liquidity
 nasdaq_ntxoptions_cti_itch_v1_3.liquidity.size = 1
+
+-- Parse: Liquidity
+nasdaq_ntxoptions_cti_itch_v1_3.liquidity.parse = TvbRange.string
 
 -- Display: Liquidity
 nasdaq_ntxoptions_cti_itch_v1_3.liquidity.labels = {
@@ -1182,7 +1254,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.liquidity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.liquidity.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.liquidity.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.liquidity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.liquidity, range, value, display)
@@ -1196,6 +1268,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.match_id = {}
 -- Size: Match Id
 nasdaq_ntxoptions_cti_itch_v1_3.match_id.size = 4
 
+-- Parse: Match Id
+nasdaq_ntxoptions_cti_itch_v1_3.match_id.parse = TvbRange.uint
+
 -- Display: Match Id
 nasdaq_ntxoptions_cti_itch_v1_3.match_id.display = function(value)
   return "Match Id: "..value
@@ -1205,7 +1280,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.match_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.match_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.match_id.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.match_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.match_id, range, value, display)
@@ -1242,6 +1317,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.mpv = {}
 -- Size: Mpv
 nasdaq_ntxoptions_cti_itch_v1_3.mpv.size = 1
 
+-- Parse: Mpv
+nasdaq_ntxoptions_cti_itch_v1_3.mpv.parse = TvbRange.string
+
 -- Display: Mpv
 nasdaq_ntxoptions_cti_itch_v1_3.mpv.labels = {
   ["E"] = "Mpv: Penny Everywhere (E)",
@@ -1257,7 +1335,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.mpv.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.mpv.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.mpv.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.mpv.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.mpv, range, value, display)
@@ -1294,6 +1372,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.nanoseconds = {}
 -- Size: Nanoseconds
 nasdaq_ntxoptions_cti_itch_v1_3.nanoseconds.size = 4
 
+-- Parse: Nanoseconds
+nasdaq_ntxoptions_cti_itch_v1_3.nanoseconds.parse = TvbRange.uint
+
 -- Display: Nanoseconds
 nasdaq_ntxoptions_cti_itch_v1_3.nanoseconds.display = function(value)
   return "Nanoseconds: "..value
@@ -1303,7 +1384,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.nanoseconds.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.nanoseconds, range, value, display)
@@ -1317,6 +1398,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.nscc = {}
 -- Size: Nscc
 nasdaq_ntxoptions_cti_itch_v1_3.nscc.size = 4
 
+-- Parse: Nscc
+nasdaq_ntxoptions_cti_itch_v1_3.nscc.parse = TvbRange.uint
+
 -- Display: Nscc
 nasdaq_ntxoptions_cti_itch_v1_3.nscc.display = function(value)
   return "Nscc: "..value
@@ -1326,7 +1410,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.nscc.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.nscc.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.nscc.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.nscc.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.nscc, range, value, display)
@@ -1340,6 +1424,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.occ_clearing_number = {}
 -- Size: Occ Clearing Number
 nasdaq_ntxoptions_cti_itch_v1_3.occ_clearing_number.size = 4
 
+-- Parse: Occ Clearing Number
+nasdaq_ntxoptions_cti_itch_v1_3.occ_clearing_number.parse = TvbRange.uint
+
 -- Display: Occ Clearing Number
 nasdaq_ntxoptions_cti_itch_v1_3.occ_clearing_number.display = function(value)
   return "Occ Clearing Number: "..value
@@ -1349,7 +1436,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.occ_clearing_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.occ_clearing_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.occ_clearing_number.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.occ_clearing_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.occ_clearing_number, range, value, display)
@@ -1363,6 +1450,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.open_close_indicator = {}
 -- Size: Open Close Indicator
 nasdaq_ntxoptions_cti_itch_v1_3.open_close_indicator.size = 1
 
+-- Parse: Open Close Indicator
+nasdaq_ntxoptions_cti_itch_v1_3.open_close_indicator.parse = TvbRange.string
+
 -- Display: Open Close Indicator
 nasdaq_ntxoptions_cti_itch_v1_3.open_close_indicator.display = function(value)
   return "Open Close Indicator: "..value
@@ -1372,7 +1462,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.open_close_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.open_close_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.open_close_indicator.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.open_close_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.open_close_indicator, range, value, display)
@@ -1385,6 +1475,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.option_closing_type = {}
 
 -- Size: Option Closing Type
 nasdaq_ntxoptions_cti_itch_v1_3.option_closing_type.size = 1
+
+-- Parse: Option Closing Type
+nasdaq_ntxoptions_cti_itch_v1_3.option_closing_type.parse = TvbRange.string
 
 -- Display: Option Closing Type
 nasdaq_ntxoptions_cti_itch_v1_3.option_closing_type.labels = {
@@ -1400,7 +1493,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.option_closing_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.option_closing_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.option_closing_type.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.option_closing_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.option_closing_type, range, value, display)
@@ -1414,6 +1507,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.option_id = {}
 -- Size: Option Id
 nasdaq_ntxoptions_cti_itch_v1_3.option_id.size = 4
 
+-- Parse: Option Id
+nasdaq_ntxoptions_cti_itch_v1_3.option_id.parse = TvbRange.uint
+
 -- Display: Option Id
 nasdaq_ntxoptions_cti_itch_v1_3.option_id.display = function(value)
   return "Option Id: "..value
@@ -1423,7 +1519,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.option_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.option_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.option_id.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.option_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.option_id, range, value, display)
@@ -1436,6 +1532,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.option_kind = {}
 
 -- Size: Option Kind
 nasdaq_ntxoptions_cti_itch_v1_3.option_kind.size = 1
+
+-- Parse: Option Kind
+nasdaq_ntxoptions_cti_itch_v1_3.option_kind.parse = TvbRange.string
 
 -- Display: Option Kind
 nasdaq_ntxoptions_cti_itch_v1_3.option_kind.display = function(value)
@@ -1456,7 +1555,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.option_kind.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.option_kind.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.option_kind.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.option_kind.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.option_kind, range, value, display)
@@ -1503,6 +1602,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.order_price = {}
 -- Size: Order Price
 nasdaq_ntxoptions_cti_itch_v1_3.order_price.size = 4
 
+-- Parse: Order Price
+nasdaq_ntxoptions_cti_itch_v1_3.order_price.parse = TvbRange.uint
+
 -- Display: Order Price
 nasdaq_ntxoptions_cti_itch_v1_3.order_price.display = function(value)
   return "Order Price: "..value
@@ -1517,7 +1619,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.order_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.order_price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_ntxoptions_cti_itch_v1_3.order_price.parse(range)
   local value = nasdaq_ntxoptions_cti_itch_v1_3.order_price.translate(raw)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.order_price.display(value, buffer, offset, packet, parent)
 
@@ -1532,6 +1634,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.order_size = {}
 -- Size: Order Size
 nasdaq_ntxoptions_cti_itch_v1_3.order_size.size = 4
 
+-- Parse: Order Size
+nasdaq_ntxoptions_cti_itch_v1_3.order_size.parse = TvbRange.uint
+
 -- Display: Order Size
 nasdaq_ntxoptions_cti_itch_v1_3.order_size.display = function(value)
   return "Order Size: "..value
@@ -1541,7 +1646,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.order_size.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.order_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.order_size.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.order_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.order_size, range, value, display)
@@ -1554,6 +1659,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.origin_market = {}
 
 -- Size: Origin Market
 nasdaq_ntxoptions_cti_itch_v1_3.origin_market.size = 1
+
+-- Parse: Origin Market
+nasdaq_ntxoptions_cti_itch_v1_3.origin_market.parse = TvbRange.string
 
 -- Display: Origin Market
 nasdaq_ntxoptions_cti_itch_v1_3.origin_market.display = function(value)
@@ -1613,7 +1721,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.origin_market.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.origin_market.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.origin_market.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.origin_market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.origin_market, range, value, display)
@@ -1626,6 +1734,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.origin_type = {}
 
 -- Size: Origin Type
 nasdaq_ntxoptions_cti_itch_v1_3.origin_type.size = 1
+
+-- Parse: Origin Type
+nasdaq_ntxoptions_cti_itch_v1_3.origin_type.parse = TvbRange.string
 
 -- Display: Origin Type
 nasdaq_ntxoptions_cti_itch_v1_3.origin_type.display = function(value)
@@ -1667,7 +1778,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.origin_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.origin_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.origin_type.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.origin_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.origin_type, range, value, display)
@@ -1681,6 +1792,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.packet_length = {}
 -- Size: Packet Length
 nasdaq_ntxoptions_cti_itch_v1_3.packet_length.size = 2
 
+-- Parse: Packet Length
+nasdaq_ntxoptions_cti_itch_v1_3.packet_length.parse = TvbRange.uint
+
 -- Display: Packet Length
 nasdaq_ntxoptions_cti_itch_v1_3.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -1690,7 +1804,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.packet_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.packet_length.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.packet_length, range, value, display)
@@ -1727,6 +1841,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.principal_agent = {}
 -- Size: Principal Agent
 nasdaq_ntxoptions_cti_itch_v1_3.principal_agent.size = 1
 
+-- Parse: Principal Agent
+nasdaq_ntxoptions_cti_itch_v1_3.principal_agent.parse = TvbRange.string
+
 -- Display: Principal Agent
 nasdaq_ntxoptions_cti_itch_v1_3.principal_agent.display = function(value)
   if value == "A" then
@@ -1749,7 +1866,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.principal_agent.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.principal_agent.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.principal_agent.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.principal_agent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.principal_agent, range, value, display)
@@ -1763,6 +1880,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.quote_id = {}
 -- Size: Quote Id
 nasdaq_ntxoptions_cti_itch_v1_3.quote_id.size = 8
 
+-- Parse: Quote Id
+nasdaq_ntxoptions_cti_itch_v1_3.quote_id.parse = TvbRange.uint64
+
 -- Display: Quote Id
 nasdaq_ntxoptions_cti_itch_v1_3.quote_id.display = function(value)
   return "Quote Id: "..value
@@ -1772,7 +1892,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.quote_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.quote_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.quote_id.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.quote_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.quote_id, range, value, display)
@@ -1786,6 +1906,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.ref_correction_number = {}
 -- Size: Ref Correction Number
 nasdaq_ntxoptions_cti_itch_v1_3.ref_correction_number.size = 2
 
+-- Parse: Ref Correction Number
+nasdaq_ntxoptions_cti_itch_v1_3.ref_correction_number.parse = TvbRange.uint
+
 -- Display: Ref Correction Number
 nasdaq_ntxoptions_cti_itch_v1_3.ref_correction_number.display = function(value)
   return "Ref Correction Number: "..value
@@ -1795,7 +1918,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.ref_correction_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.ref_correction_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.ref_correction_number.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.ref_correction_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.ref_correction_number, range, value, display)
@@ -1809,6 +1932,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.ref_trade_id = {}
 -- Size: Ref Trade Id
 nasdaq_ntxoptions_cti_itch_v1_3.ref_trade_id.size = 4
 
+-- Parse: Ref Trade Id
+nasdaq_ntxoptions_cti_itch_v1_3.ref_trade_id.parse = TvbRange.uint
+
 -- Display: Ref Trade Id
 nasdaq_ntxoptions_cti_itch_v1_3.ref_trade_id.display = function(value)
   return "Ref Trade Id: "..value
@@ -1818,7 +1944,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.ref_trade_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.ref_trade_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.ref_trade_id.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.ref_trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.ref_trade_id, range, value, display)
@@ -1831,6 +1957,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.reject_reason_code = {}
 
 -- Size: Reject Reason Code
 nasdaq_ntxoptions_cti_itch_v1_3.reject_reason_code.size = 1
+
+-- Parse: Reject Reason Code
+nasdaq_ntxoptions_cti_itch_v1_3.reject_reason_code.parse = TvbRange.string
 
 -- Display: Reject Reason Code
 nasdaq_ntxoptions_cti_itch_v1_3.reject_reason_code.labels = {
@@ -1846,7 +1975,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.reject_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.reject_reason_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.reject_reason_code.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.reject_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.reject_reason_code, range, value, display)
@@ -1921,6 +2050,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.reserved_6 = {}
 -- Size: Reserved 6
 nasdaq_ntxoptions_cti_itch_v1_3.reserved_6.size = 6
 
+-- Parse: Reserved 6
+nasdaq_ntxoptions_cti_itch_v1_3.reserved_6.parse = TvbRange.bytes
+
 -- Display: Reserved 6
 nasdaq_ntxoptions_cti_itch_v1_3.reserved_6.display = function(value)
   return "Reserved 6: "..value
@@ -1930,7 +2062,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.reserved_6.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.reserved_6.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.reserved_6.parse(range):tohex(false, " ")
   local display = nasdaq_ntxoptions_cti_itch_v1_3.reserved_6.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.reserved_6, range, range:raw(), display)
@@ -1944,6 +2076,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.reserved_8 = {}
 -- Size: Reserved 8
 nasdaq_ntxoptions_cti_itch_v1_3.reserved_8.size = 8
 
+-- Parse: Reserved 8
+nasdaq_ntxoptions_cti_itch_v1_3.reserved_8.parse = TvbRange.bytes
+
 -- Display: Reserved 8
 nasdaq_ntxoptions_cti_itch_v1_3.reserved_8.display = function(value)
   return "Reserved 8: "..value
@@ -1953,7 +2088,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.reserved_8.parse(range):tohex(false, " ")
   local display = nasdaq_ntxoptions_cti_itch_v1_3.reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.reserved_8, range, range:raw(), display)
@@ -1967,6 +2102,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.second_broker = {}
 -- Size: Second Broker
 nasdaq_ntxoptions_cti_itch_v1_3.second_broker.size = 4
 
+-- Parse: Second Broker
+nasdaq_ntxoptions_cti_itch_v1_3.second_broker.parse = TvbRange.uint
+
 -- Display: Second Broker
 nasdaq_ntxoptions_cti_itch_v1_3.second_broker.display = function(value)
   return "Second Broker: "..value
@@ -1976,7 +2114,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.second_broker.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.second_broker.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.second_broker.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.second_broker.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.second_broker, range, value, display)
@@ -1990,6 +2128,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.second_reserved_8 = {}
 -- Size: Second Reserved 8
 nasdaq_ntxoptions_cti_itch_v1_3.second_reserved_8.size = 8
 
+-- Parse: Second Reserved 8
+nasdaq_ntxoptions_cti_itch_v1_3.second_reserved_8.parse = TvbRange.bytes
+
 -- Display: Second Reserved 8
 nasdaq_ntxoptions_cti_itch_v1_3.second_reserved_8.display = function(value)
   return "Second Reserved 8: "..value
@@ -1999,7 +2140,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.second_reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.second_reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.second_reserved_8.parse(range):tohex(false, " ")
   local display = nasdaq_ntxoptions_cti_itch_v1_3.second_reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.second_reserved_8, range, range:raw(), display)
@@ -2013,6 +2154,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.seconds = {}
 -- Size: Seconds
 nasdaq_ntxoptions_cti_itch_v1_3.seconds.size = 4
 
+-- Parse: Seconds
+nasdaq_ntxoptions_cti_itch_v1_3.seconds.parse = TvbRange.uint
+
 -- Display: Seconds
 nasdaq_ntxoptions_cti_itch_v1_3.seconds.display = function(value)
   return "Seconds: "..value
@@ -2022,7 +2166,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.seconds.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.seconds.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.seconds.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.seconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.seconds, range, value, display)
@@ -2069,6 +2213,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.send_type = {}
 -- Size: Send Type
 nasdaq_ntxoptions_cti_itch_v1_3.send_type.size = 1
 
+-- Parse: Send Type
+nasdaq_ntxoptions_cti_itch_v1_3.send_type.parse = TvbRange.string
+
 -- Display: Send Type
 nasdaq_ntxoptions_cti_itch_v1_3.send_type.labels = {
   ["S"] = "Send Type: Send (S)",
@@ -2083,7 +2230,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.send_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.send_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.send_type.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.send_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.send_type, range, value, display)
@@ -2096,6 +2243,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
 nasdaq_ntxoptions_cti_itch_v1_3.sequenced_message_type.size = 1
+
+-- Parse: Sequenced Message Type
+nasdaq_ntxoptions_cti_itch_v1_3.sequenced_message_type.parse = TvbRange.string
 
 -- Display: Sequenced Message Type
 nasdaq_ntxoptions_cti_itch_v1_3.sequenced_message_type.labels = {
@@ -2114,7 +2264,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.sequenced_message_type.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.sequenced_message_type, range, value, display)
@@ -2127,6 +2277,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.server_packet_type = {}
 
 -- Size: Server Packet Type
 nasdaq_ntxoptions_cti_itch_v1_3.server_packet_type.size = 1
+
+-- Parse: Server Packet Type
+nasdaq_ntxoptions_cti_itch_v1_3.server_packet_type.parse = TvbRange.string
 
 -- Display: Server Packet Type
 nasdaq_ntxoptions_cti_itch_v1_3.server_packet_type.labels = {
@@ -2146,7 +2299,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.server_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.server_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.server_packet_type.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.server_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.server_packet_type, range, value, display)
@@ -2159,6 +2312,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.short_sell = {}
 
 -- Size: Short Sell
 nasdaq_ntxoptions_cti_itch_v1_3.short_sell.size = 1
+
+-- Parse: Short Sell
+nasdaq_ntxoptions_cti_itch_v1_3.short_sell.parse = TvbRange.string
 
 -- Display: Short Sell
 nasdaq_ntxoptions_cti_itch_v1_3.short_sell.display = function(value)
@@ -2182,7 +2338,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.short_sell.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.short_sell.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.short_sell.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.short_sell.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.short_sell, range, value, display)
@@ -2195,6 +2351,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.side_changed = {}
 
 -- Size: Side Changed
 nasdaq_ntxoptions_cti_itch_v1_3.side_changed.size = 1
+
+-- Parse: Side Changed
+nasdaq_ntxoptions_cti_itch_v1_3.side_changed.parse = TvbRange.string
 
 -- Display: Side Changed
 nasdaq_ntxoptions_cti_itch_v1_3.side_changed.labels = {
@@ -2210,7 +2369,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.side_changed.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.side_changed.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.side_changed.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.side_changed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.side_changed, range, value, display)
@@ -2224,6 +2383,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.source = {}
 -- Size: Source
 nasdaq_ntxoptions_cti_itch_v1_3.source.size = 1
 
+-- Parse: Source
+nasdaq_ntxoptions_cti_itch_v1_3.source.parse = TvbRange.uint
+
 -- Display: Source
 nasdaq_ntxoptions_cti_itch_v1_3.source.display = function(value)
   return "Source: "..value
@@ -2233,7 +2395,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.source.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.source.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.source.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.source.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.source, range, value, display)
@@ -2247,6 +2409,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.strategy_id = {}
 -- Size: Strategy Id
 nasdaq_ntxoptions_cti_itch_v1_3.strategy_id.size = 4
 
+-- Parse: Strategy Id
+nasdaq_ntxoptions_cti_itch_v1_3.strategy_id.parse = TvbRange.uint
+
 -- Display: Strategy Id
 nasdaq_ntxoptions_cti_itch_v1_3.strategy_id.display = function(value)
   return "Strategy Id: "..value
@@ -2256,7 +2421,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.strategy_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.strategy_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.strategy_id.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.strategy_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.strategy_id, range, value, display)
@@ -2270,6 +2435,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.strategy_leg = {}
 -- Size: Strategy Leg
 nasdaq_ntxoptions_cti_itch_v1_3.strategy_leg.size = 2
 
+-- Parse: Strategy Leg
+nasdaq_ntxoptions_cti_itch_v1_3.strategy_leg.parse = TvbRange.uint
+
 -- Display: Strategy Leg
 nasdaq_ntxoptions_cti_itch_v1_3.strategy_leg.display = function(value)
   return "Strategy Leg: "..value
@@ -2279,7 +2447,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.strategy_leg.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.strategy_leg.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.strategy_leg.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.strategy_leg.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.strategy_leg, range, value, display)
@@ -2292,6 +2460,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.strike_price = {}
 
 -- Size: Strike Price
 nasdaq_ntxoptions_cti_itch_v1_3.strike_price.size = 4
+
+-- Parse: Strike Price
+nasdaq_ntxoptions_cti_itch_v1_3.strike_price.parse = TvbRange.uint
 
 -- Display: Strike Price
 nasdaq_ntxoptions_cti_itch_v1_3.strike_price.display = function(value)
@@ -2307,7 +2478,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_ntxoptions_cti_itch_v1_3.strike_price.parse(range)
   local value = nasdaq_ntxoptions_cti_itch_v1_3.strike_price.translate(raw)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.strike_price.display(value, buffer, offset, packet, parent)
 
@@ -2345,6 +2516,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.sweep_id = {}
 -- Size: Sweep Id
 nasdaq_ntxoptions_cti_itch_v1_3.sweep_id.size = 8
 
+-- Parse: Sweep Id
+nasdaq_ntxoptions_cti_itch_v1_3.sweep_id.parse = TvbRange.uint64
+
 -- Display: Sweep Id
 nasdaq_ntxoptions_cti_itch_v1_3.sweep_id.display = function(value)
   return "Sweep Id: "..value
@@ -2354,7 +2528,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.sweep_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.sweep_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.sweep_id.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.sweep_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.sweep_id, range, value, display)
@@ -2368,6 +2542,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.third_reserved_8 = {}
 -- Size: Third Reserved 8
 nasdaq_ntxoptions_cti_itch_v1_3.third_reserved_8.size = 8
 
+-- Parse: Third Reserved 8
+nasdaq_ntxoptions_cti_itch_v1_3.third_reserved_8.parse = TvbRange.bytes
+
 -- Display: Third Reserved 8
 nasdaq_ntxoptions_cti_itch_v1_3.third_reserved_8.display = function(value)
   return "Third Reserved 8: "..value
@@ -2377,7 +2554,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.third_reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.third_reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.third_reserved_8.parse(range):tohex(false, " ")
   local display = nasdaq_ntxoptions_cti_itch_v1_3.third_reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.third_reserved_8, range, range:raw(), display)
@@ -2390,6 +2567,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.tif = {}
 
 -- Size: Tif
 nasdaq_ntxoptions_cti_itch_v1_3.tif.size = 1
+
+-- Parse: Tif
+nasdaq_ntxoptions_cti_itch_v1_3.tif.parse = TvbRange.string
 
 -- Display: Tif
 nasdaq_ntxoptions_cti_itch_v1_3.tif.display = function(value)
@@ -2416,7 +2596,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.tif.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.tif.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.tif.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.tif.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.tif, range, value, display)
@@ -2429,6 +2609,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.tradable = {}
 
 -- Size: Tradable
 nasdaq_ntxoptions_cti_itch_v1_3.tradable.size = 1
+
+-- Parse: Tradable
+nasdaq_ntxoptions_cti_itch_v1_3.tradable.parse = TvbRange.string
 
 -- Display: Tradable
 nasdaq_ntxoptions_cti_itch_v1_3.tradable.labels = {
@@ -2444,7 +2627,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.tradable.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.tradable.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.tradable.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.tradable.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.tradable, range, value, display)
@@ -2458,6 +2641,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.trade_contracts = {}
 -- Size: Trade Contracts
 nasdaq_ntxoptions_cti_itch_v1_3.trade_contracts.size = 4
 
+-- Parse: Trade Contracts
+nasdaq_ntxoptions_cti_itch_v1_3.trade_contracts.parse = TvbRange.uint
+
 -- Display: Trade Contracts
 nasdaq_ntxoptions_cti_itch_v1_3.trade_contracts.display = function(value)
   return "Trade Contracts: "..value
@@ -2467,7 +2653,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.trade_contracts.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.trade_contracts.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.trade_contracts.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.trade_contracts.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.trade_contracts, range, value, display)
@@ -2481,6 +2667,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.trade_id = {}
 -- Size: Trade Id
 nasdaq_ntxoptions_cti_itch_v1_3.trade_id.size = 4
 
+-- Parse: Trade Id
+nasdaq_ntxoptions_cti_itch_v1_3.trade_id.parse = TvbRange.uint
+
 -- Display: Trade Id
 nasdaq_ntxoptions_cti_itch_v1_3.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -2490,7 +2679,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.trade_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.trade_id.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.trade_id, range, value, display)
@@ -2503,6 +2692,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.trade_price = {}
 
 -- Size: Trade Price
 nasdaq_ntxoptions_cti_itch_v1_3.trade_price.size = 4
+
+-- Parse: Trade Price
+nasdaq_ntxoptions_cti_itch_v1_3.trade_price.parse = TvbRange.uint
 
 -- Display: Trade Price
 nasdaq_ntxoptions_cti_itch_v1_3.trade_price.display = function(value)
@@ -2518,7 +2710,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.trade_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.trade_price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_ntxoptions_cti_itch_v1_3.trade_price.parse(range)
   local value = nasdaq_ntxoptions_cti_itch_v1_3.trade_price.translate(raw)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.trade_price.display(value, buffer, offset, packet, parent)
 
@@ -2532,6 +2724,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.trade_side = {}
 
 -- Size: Trade Side
 nasdaq_ntxoptions_cti_itch_v1_3.trade_side.size = 1
+
+-- Parse: Trade Side
+nasdaq_ntxoptions_cti_itch_v1_3.trade_side.parse = TvbRange.string
 
 -- Display: Trade Side
 nasdaq_ntxoptions_cti_itch_v1_3.trade_side.labels = {
@@ -2547,7 +2742,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.trade_side.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.trade_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.trade_side.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.trade_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.trade_side, range, value, display)
@@ -2560,6 +2755,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.transaction_type = {}
 
 -- Size: Transaction Type
 nasdaq_ntxoptions_cti_itch_v1_3.transaction_type.size = 1
+
+-- Parse: Transaction Type
+nasdaq_ntxoptions_cti_itch_v1_3.transaction_type.parse = TvbRange.string
 
 -- Display: Transaction Type
 nasdaq_ntxoptions_cti_itch_v1_3.transaction_type.labels = {
@@ -2576,7 +2774,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.transaction_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.transaction_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.transaction_type.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.transaction_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.transaction_type, range, value, display)
@@ -2632,6 +2830,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.unsequenced_message_type = {}
 -- Size: Unsequenced Message Type
 nasdaq_ntxoptions_cti_itch_v1_3.unsequenced_message_type.size = 1
 
+-- Parse: Unsequenced Message Type
+nasdaq_ntxoptions_cti_itch_v1_3.unsequenced_message_type.parse = TvbRange.string
+
 -- Display: Unsequenced Message Type
 nasdaq_ntxoptions_cti_itch_v1_3.unsequenced_message_type.display = function(value)
   return "Unsequenced Message Type: "..value
@@ -2641,7 +2842,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.unsequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.unsequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.unsequenced_message_type.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.unsequenced_message_type, range, value, display)
@@ -2678,6 +2879,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.version = {}
 -- Size: Version
 nasdaq_ntxoptions_cti_itch_v1_3.version.size = 1
 
+-- Parse: Version
+nasdaq_ntxoptions_cti_itch_v1_3.version.parse = TvbRange.uint
+
 -- Display: Version
 nasdaq_ntxoptions_cti_itch_v1_3.version.display = function(value)
   return "Version: "..value
@@ -2687,7 +2891,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.version.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_cti_itch_v1_3.version.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.version.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.version, range, value, display)
@@ -2740,6 +2944,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.expiration = {}
 -- Size: Expiration
 nasdaq_ntxoptions_cti_itch_v1_3.expiration.size = 2
 
+-- Parse: Expiration
+nasdaq_ntxoptions_cti_itch_v1_3.expiration.parse = TvbRange.uint
+
 -- Display: Expiration
 nasdaq_ntxoptions_cti_itch_v1_3.expiration.display = function(range, value, packet, parent)
   local flags = {}
@@ -2771,7 +2978,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.expiration.dissect = function(buffer, offset, packet, parent)
   local size = nasdaq_ntxoptions_cti_itch_v1_3.expiration.size
   local range = buffer(offset, size)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.expiration.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.expiration.display(range, value, packet, parent)
   local element = parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.expiration, range, display)
 
@@ -2876,6 +3083,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.order_indicators = {}
 -- Size: Order Indicators
 nasdaq_ntxoptions_cti_itch_v1_3.order_indicators.size = 2
 
+-- Parse: Order Indicators
+nasdaq_ntxoptions_cti_itch_v1_3.order_indicators.parse = TvbRange.uint
+
 -- Display: Order Indicators
 nasdaq_ntxoptions_cti_itch_v1_3.order_indicators.display = function(range, value, packet, parent)
   local flags = {}
@@ -2923,7 +3133,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.order_indicators.dissect = function(buffer, offset, packet, parent)
   local size = nasdaq_ntxoptions_cti_itch_v1_3.order_indicators.size
   local range = buffer(offset, size)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.order_indicators.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.order_indicators.display(range, value, packet, parent)
   local element = parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.order_indicators, range, display)
 
@@ -2939,6 +3149,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.order_date = {}
 
 -- Size: Order Date
 nasdaq_ntxoptions_cti_itch_v1_3.order_date.size = 2
+
+-- Parse: Order Date
+nasdaq_ntxoptions_cti_itch_v1_3.order_date.parse = TvbRange.uint
 
 -- Display: Order Date
 nasdaq_ntxoptions_cti_itch_v1_3.order_date.display = function(range, value, packet, parent)
@@ -2971,7 +3184,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.order_date.dissect = function(buffer, offset, packet, parent)
   local size = nasdaq_ntxoptions_cti_itch_v1_3.order_date.size
   local range = buffer(offset, size)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.order_date.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.order_date.display(range, value, packet, parent)
   local element = parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.order_date, range, display)
 
@@ -2987,6 +3200,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.clearing_flags = {}
 
 -- Size: Clearing Flags
 nasdaq_ntxoptions_cti_itch_v1_3.clearing_flags.size = 2
+
+-- Parse: Clearing Flags
+nasdaq_ntxoptions_cti_itch_v1_3.clearing_flags.parse = TvbRange.uint
 
 -- Display: Clearing Flags
 nasdaq_ntxoptions_cti_itch_v1_3.clearing_flags.display = function(range, value, packet, parent)
@@ -3014,7 +3230,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.clearing_flags.dissect = function(buffer, offset, packet, parent)
   local size = nasdaq_ntxoptions_cti_itch_v1_3.clearing_flags.size
   local range = buffer(offset, size)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.clearing_flags.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.clearing_flags.display(range, value, packet, parent)
   local element = parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.clearing_flags, range, display)
 
@@ -3030,6 +3246,9 @@ nasdaq_ntxoptions_cti_itch_v1_3.trade_flags = {}
 
 -- Size: Trade Flags
 nasdaq_ntxoptions_cti_itch_v1_3.trade_flags.size = 2
+
+-- Parse: Trade Flags
+nasdaq_ntxoptions_cti_itch_v1_3.trade_flags.parse = TvbRange.uint
 
 -- Display: Trade Flags
 nasdaq_ntxoptions_cti_itch_v1_3.trade_flags.display = function(range, value, packet, parent)
@@ -3092,7 +3311,7 @@ end
 nasdaq_ntxoptions_cti_itch_v1_3.trade_flags.dissect = function(buffer, offset, packet, parent)
   local size = nasdaq_ntxoptions_cti_itch_v1_3.trade_flags.size
   local range = buffer(offset, size)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_cti_itch_v1_3.trade_flags.parse(range)
   local display = nasdaq_ntxoptions_cti_itch_v1_3.trade_flags.display(range, value, packet, parent)
   local element = parent:add(omi_nasdaq_ntxoptions_cti_itch_v1_3.fields.trade_flags, range, display)
 

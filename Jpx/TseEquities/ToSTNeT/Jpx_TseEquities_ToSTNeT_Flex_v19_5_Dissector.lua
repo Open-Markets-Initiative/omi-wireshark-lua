@@ -82,7 +82,7 @@ omi_jpx_tseequities_tostnet_flex_v19_5.fields.tostnet_market_information_message
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_jpx_tseequities_tostnet_flex_v19_5.experts.not_a_number = ProtoExpert.new("omi.jpx.tseequities.tostnet.flex.v19.5.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_jpx_tseequities_tostnet_flex_v19_5.experts.not_a_number = ProtoExpert.new("jpx.tseequities.tostnet.flex.v19.5.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -251,6 +251,9 @@ jpx_tseequities_tostnet_flex_v19_5.cb_reserved_code = {}
 -- Size: CB Reserved Code
 jpx_tseequities_tostnet_flex_v19_5.cb_reserved_code.size = 1
 
+-- Parse: CB Reserved Code
+jpx_tseequities_tostnet_flex_v19_5.cb_reserved_code.parse = TvbRange.string
+
 -- Display: CB Reserved Code
 jpx_tseequities_tostnet_flex_v19_5.cb_reserved_code.display = function(value)
   if value == "4" then
@@ -273,7 +276,7 @@ end
 jpx_tseequities_tostnet_flex_v19_5.cb_reserved_code.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_tostnet_flex_v19_5.cb_reserved_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_tostnet_flex_v19_5.cb_reserved_code.parse(range)
   local display = jpx_tseequities_tostnet_flex_v19_5.cb_reserved_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_tostnet_flex_v19_5.fields.cb_reserved_code, range, value, display)
@@ -345,6 +348,9 @@ jpx_tseequities_tostnet_flex_v19_5.exchange_code = {}
 -- Size: Exchange Code
 jpx_tseequities_tostnet_flex_v19_5.exchange_code.size = 1
 
+-- Parse: Exchange Code
+jpx_tseequities_tostnet_flex_v19_5.exchange_code.parse = TvbRange.string
+
 -- Display: Exchange Code
 jpx_tseequities_tostnet_flex_v19_5.exchange_code.display = function(value)
   if value == "1" then
@@ -373,7 +379,7 @@ end
 jpx_tseequities_tostnet_flex_v19_5.exchange_code.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_tostnet_flex_v19_5.exchange_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_tostnet_flex_v19_5.exchange_code.parse(range)
   local display = jpx_tseequities_tostnet_flex_v19_5.exchange_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_tostnet_flex_v19_5.fields.exchange_code, range, value, display)
@@ -544,6 +550,9 @@ jpx_tseequities_tostnet_flex_v19_5.lot_size_unit_flag = {}
 -- Size: Lot Size Unit Flag
 jpx_tseequities_tostnet_flex_v19_5.lot_size_unit_flag.size = 1
 
+-- Parse: Lot Size Unit Flag
+jpx_tseequities_tostnet_flex_v19_5.lot_size_unit_flag.parse = TvbRange.string
+
 -- Display: Lot Size Unit Flag
 jpx_tseequities_tostnet_flex_v19_5.lot_size_unit_flag.display = function(value)
   if value == "0" then
@@ -572,7 +581,7 @@ end
 jpx_tseequities_tostnet_flex_v19_5.lot_size_unit_flag.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_tostnet_flex_v19_5.lot_size_unit_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_tostnet_flex_v19_5.lot_size_unit_flag.parse(range)
   local display = jpx_tseequities_tostnet_flex_v19_5.lot_size_unit_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_tostnet_flex_v19_5.fields.lot_size_unit_flag, range, value, display)
@@ -585,6 +594,9 @@ jpx_tseequities_tostnet_flex_v19_5.market_identification_flag = {}
 
 -- Size: Market Identification Flag
 jpx_tseequities_tostnet_flex_v19_5.market_identification_flag.size = 1
+
+-- Parse: Market Identification Flag
+jpx_tseequities_tostnet_flex_v19_5.market_identification_flag.parse = TvbRange.string
 
 -- Display: Market Identification Flag
 jpx_tseequities_tostnet_flex_v19_5.market_identification_flag.labels = {
@@ -601,7 +613,7 @@ end
 jpx_tseequities_tostnet_flex_v19_5.market_identification_flag.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_tostnet_flex_v19_5.market_identification_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_tostnet_flex_v19_5.market_identification_flag.parse(range)
   local display = jpx_tseequities_tostnet_flex_v19_5.market_identification_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_tostnet_flex_v19_5.fields.market_identification_flag, range, value, display)
@@ -681,6 +693,9 @@ jpx_tseequities_tostnet_flex_v19_5.message_type_large_classification = {}
 -- Size: Message Type Large Classification
 jpx_tseequities_tostnet_flex_v19_5.message_type_large_classification.size = 1
 
+-- Parse: Message Type Large Classification
+jpx_tseequities_tostnet_flex_v19_5.message_type_large_classification.parse = TvbRange.string
+
 -- Display: Message Type Large Classification
 jpx_tseequities_tostnet_flex_v19_5.message_type_large_classification.labels = {
   ["1"] = "Message Type Large Classification: Issue Realtime Message (1)",
@@ -698,7 +713,7 @@ end
 jpx_tseequities_tostnet_flex_v19_5.message_type_large_classification.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_tostnet_flex_v19_5.message_type_large_classification.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_tostnet_flex_v19_5.message_type_large_classification.parse(range)
   local display = jpx_tseequities_tostnet_flex_v19_5.message_type_large_classification.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_tostnet_flex_v19_5.fields.message_type_large_classification, range, value, display)
@@ -921,6 +936,9 @@ jpx_tseequities_tostnet_flex_v19_5.separation_between_service_header_and_data_se
 -- Size: Separation Between Service Header And Data Section
 jpx_tseequities_tostnet_flex_v19_5.separation_between_service_header_and_data_section.size = 1
 
+-- Parse: Separation Between Service Header And Data Section
+jpx_tseequities_tostnet_flex_v19_5.separation_between_service_header_and_data_section.parse = TvbRange.uint
+
 -- Display: Separation Between Service Header And Data Section
 jpx_tseequities_tostnet_flex_v19_5.separation_between_service_header_and_data_section.display = function(value)
   return "Separation Between Service Header And Data Section: "..value
@@ -930,7 +948,7 @@ end
 jpx_tseequities_tostnet_flex_v19_5.separation_between_service_header_and_data_section.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_tostnet_flex_v19_5.separation_between_service_header_and_data_section.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_tseequities_tostnet_flex_v19_5.separation_between_service_header_and_data_section.parse(range)
   local display = jpx_tseequities_tostnet_flex_v19_5.separation_between_service_header_and_data_section.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_tostnet_flex_v19_5.fields.separation_between_service_header_and_data_section, range, value, display)
@@ -943,6 +961,9 @@ jpx_tseequities_tostnet_flex_v19_5.separation_of_tag = {}
 
 -- Size: Separation Of Tag
 jpx_tseequities_tostnet_flex_v19_5.separation_of_tag.size = 1
+
+-- Parse: Separation Of Tag
+jpx_tseequities_tostnet_flex_v19_5.separation_of_tag.parse = TvbRange.uint
 
 -- Display: Separation Of Tag
 jpx_tseequities_tostnet_flex_v19_5.separation_of_tag.labels = {
@@ -958,7 +979,7 @@ end
 jpx_tseequities_tostnet_flex_v19_5.separation_of_tag.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_tostnet_flex_v19_5.separation_of_tag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_tseequities_tostnet_flex_v19_5.separation_of_tag.parse(range)
   local display = jpx_tseequities_tostnet_flex_v19_5.separation_of_tag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_tostnet_flex_v19_5.fields.separation_of_tag, range, value, display)
@@ -1046,6 +1067,9 @@ jpx_tseequities_tostnet_flex_v19_5.sign = {}
 -- Size: Sign
 jpx_tseequities_tostnet_flex_v19_5.sign.size = 1
 
+-- Parse: Sign
+jpx_tseequities_tostnet_flex_v19_5.sign.parse = TvbRange.string
+
 -- Display: Sign
 jpx_tseequities_tostnet_flex_v19_5.sign.display = function(value)
   if value == "+" then
@@ -1062,7 +1086,7 @@ end
 jpx_tseequities_tostnet_flex_v19_5.sign.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_tostnet_flex_v19_5.sign.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_tostnet_flex_v19_5.sign.parse(range)
   local display = jpx_tseequities_tostnet_flex_v19_5.sign.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_tostnet_flex_v19_5.fields.sign, range, value, display)
@@ -1075,6 +1099,9 @@ jpx_tseequities_tostnet_flex_v19_5.start_end_flag = {}
 
 -- Size: Start End Flag
 jpx_tseequities_tostnet_flex_v19_5.start_end_flag.size = 1
+
+-- Parse: Start End Flag
+jpx_tseequities_tostnet_flex_v19_5.start_end_flag.parse = TvbRange.string
 
 -- Display: Start End Flag
 jpx_tseequities_tostnet_flex_v19_5.start_end_flag.display = function(value)
@@ -1095,7 +1122,7 @@ end
 jpx_tseequities_tostnet_flex_v19_5.start_end_flag.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_tostnet_flex_v19_5.start_end_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_tostnet_flex_v19_5.start_end_flag.parse(range)
   local display = jpx_tseequities_tostnet_flex_v19_5.start_end_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_tostnet_flex_v19_5.fields.start_end_flag, range, value, display)
@@ -1109,6 +1136,9 @@ jpx_tseequities_tostnet_flex_v19_5.start_of_message = {}
 -- Size: Start Of Message
 jpx_tseequities_tostnet_flex_v19_5.start_of_message.size = 1
 
+-- Parse: Start Of Message
+jpx_tseequities_tostnet_flex_v19_5.start_of_message.parse = TvbRange.uint
+
 -- Display: Start Of Message
 jpx_tseequities_tostnet_flex_v19_5.start_of_message.display = function(value)
   return "Start Of Message: "..value
@@ -1118,7 +1148,7 @@ end
 jpx_tseequities_tostnet_flex_v19_5.start_of_message.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_tostnet_flex_v19_5.start_of_message.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jpx_tseequities_tostnet_flex_v19_5.start_of_message.parse(range)
   local display = jpx_tseequities_tostnet_flex_v19_5.start_of_message.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_tostnet_flex_v19_5.fields.start_of_message, range, value, display)
@@ -1215,6 +1245,9 @@ jpx_tseequities_tostnet_flex_v19_5.stock_reserved_code = {}
 -- Size: Stock Reserved Code
 jpx_tseequities_tostnet_flex_v19_5.stock_reserved_code.size = 1
 
+-- Parse: Stock Reserved Code
+jpx_tseequities_tostnet_flex_v19_5.stock_reserved_code.parse = TvbRange.string
+
 -- Display: Stock Reserved Code
 jpx_tseequities_tostnet_flex_v19_5.stock_reserved_code.display = function(value)
   return "Stock Reserved Code: "..value
@@ -1224,7 +1257,7 @@ end
 jpx_tseequities_tostnet_flex_v19_5.stock_reserved_code.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_tostnet_flex_v19_5.stock_reserved_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_tostnet_flex_v19_5.stock_reserved_code.parse(range)
   local display = jpx_tseequities_tostnet_flex_v19_5.stock_reserved_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_tostnet_flex_v19_5.fields.stock_reserved_code, range, value, display)
@@ -1290,6 +1323,9 @@ jpx_tseequities_tostnet_flex_v19_5.test_mode_flag = {}
 -- Size: Test Mode Flag
 jpx_tseequities_tostnet_flex_v19_5.test_mode_flag.size = 1
 
+-- Parse: Test Mode Flag
+jpx_tseequities_tostnet_flex_v19_5.test_mode_flag.parse = TvbRange.string
+
 -- Display: Test Mode Flag
 jpx_tseequities_tostnet_flex_v19_5.test_mode_flag.labels = {
   ["1"] = "Test Mode Flag: Real Operation (1)",
@@ -1304,7 +1340,7 @@ end
 jpx_tseequities_tostnet_flex_v19_5.test_mode_flag.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_tostnet_flex_v19_5.test_mode_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_tostnet_flex_v19_5.test_mode_flag.parse(range)
   local display = jpx_tseequities_tostnet_flex_v19_5.test_mode_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_tostnet_flex_v19_5.fields.test_mode_flag, range, value, display)
@@ -1380,6 +1416,9 @@ jpx_tseequities_tostnet_flex_v19_5.trading_volume_turnover_unit_flag = {}
 -- Size: Trading Volume Turnover Unit Flag
 jpx_tseequities_tostnet_flex_v19_5.trading_volume_turnover_unit_flag.size = 1
 
+-- Parse: Trading Volume Turnover Unit Flag
+jpx_tseequities_tostnet_flex_v19_5.trading_volume_turnover_unit_flag.parse = TvbRange.string
+
 -- Display: Trading Volume Turnover Unit Flag
 jpx_tseequities_tostnet_flex_v19_5.trading_volume_turnover_unit_flag.display = function(value)
   if value == "0" then
@@ -1423,7 +1462,7 @@ end
 jpx_tseequities_tostnet_flex_v19_5.trading_volume_turnover_unit_flag.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_tostnet_flex_v19_5.trading_volume_turnover_unit_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_tostnet_flex_v19_5.trading_volume_turnover_unit_flag.parse(range)
   local display = jpx_tseequities_tostnet_flex_v19_5.trading_volume_turnover_unit_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_tostnet_flex_v19_5.fields.trading_volume_turnover_unit_flag, range, value, display)
@@ -1459,6 +1498,9 @@ jpx_tseequities_tostnet_flex_v19_5.transaction_identification_flag = {}
 
 -- Size: Transaction Identification Flag
 jpx_tseequities_tostnet_flex_v19_5.transaction_identification_flag.size = 1
+
+-- Parse: Transaction Identification Flag
+jpx_tseequities_tostnet_flex_v19_5.transaction_identification_flag.parse = TvbRange.string
 
 -- Display: Transaction Identification Flag
 jpx_tseequities_tostnet_flex_v19_5.transaction_identification_flag.display = function(value)
@@ -1530,7 +1572,7 @@ end
 jpx_tseequities_tostnet_flex_v19_5.transaction_identification_flag.dissect = function(buffer, offset, packet, parent)
   local length = jpx_tseequities_tostnet_flex_v19_5.transaction_identification_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jpx_tseequities_tostnet_flex_v19_5.transaction_identification_flag.parse(range)
   local display = jpx_tseequities_tostnet_flex_v19_5.transaction_identification_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jpx_tseequities_tostnet_flex_v19_5.fields.transaction_identification_flag, range, value, display)

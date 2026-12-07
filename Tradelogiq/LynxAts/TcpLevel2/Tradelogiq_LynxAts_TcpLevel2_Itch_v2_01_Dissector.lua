@@ -114,10 +114,10 @@ omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.sequenced_data_packet_sequenc
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.experts.not_a_number = ProtoExpert.new("omi.tradelogiq.lynxats.tcplevel2.itch.v2.01.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.experts.undecoded = ProtoExpert.new("omi.tradelogiq.lynxats.tcplevel2.itch.v2.01.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.experts.trailing_bytes = ProtoExpert.new("omi.tradelogiq.lynxats.tcplevel2.itch.v2.01.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.experts.packet_length_too_small = ProtoExpert.new("omi.tradelogiq.lynxats.tcplevel2.itch.v2.01.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.experts.not_a_number = ProtoExpert.new("tradelogiq.lynxats.tcplevel2.itch.v2.01.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.experts.undecoded = ProtoExpert.new("tradelogiq.lynxats.tcplevel2.itch.v2.01.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.experts.trailing_bytes = ProtoExpert.new("tradelogiq.lynxats.tcplevel2.itch.v2.01.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.experts.packet_length_too_small = ProtoExpert.new("tradelogiq.lynxats.tcplevel2.itch.v2.01.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Tradelogiq LynxAts TcpLevel2 Itch 2.01 Formatting
@@ -357,6 +357,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.board_lot_size = {}
 -- Size: Board Lot Size
 tradelogiq_lynxats_tcplevel2_itch_v2_01.board_lot_size.size = 4
 
+-- Parse: Board Lot Size
+tradelogiq_lynxats_tcplevel2_itch_v2_01.board_lot_size.parse = TvbRange.uint
+
 -- Display: Board Lot Size
 tradelogiq_lynxats_tcplevel2_itch_v2_01.board_lot_size.display = function(value)
   return "Board Lot Size: "..value
@@ -366,7 +369,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.board_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.board_lot_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.board_lot_size.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.board_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.board_lot_size, range, value, display)
@@ -380,6 +383,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.buy_broker_id = {}
 -- Size: Buy Broker Id
 tradelogiq_lynxats_tcplevel2_itch_v2_01.buy_broker_id.size = 2
 
+-- Parse: Buy Broker Id
+tradelogiq_lynxats_tcplevel2_itch_v2_01.buy_broker_id.parse = TvbRange.uint
+
 -- Display: Buy Broker Id
 tradelogiq_lynxats_tcplevel2_itch_v2_01.buy_broker_id.display = function(value)
   return "Buy Broker Id: "..value
@@ -389,7 +395,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.buy_broker_id.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.buy_broker_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.buy_broker_id.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.buy_broker_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.buy_broker_id, range, value, display)
@@ -402,6 +408,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.buy_sell_indicator = {}
 
 -- Size: Buy Sell Indicator
 tradelogiq_lynxats_tcplevel2_itch_v2_01.buy_sell_indicator.size = 1
+
+-- Parse: Buy Sell Indicator
+tradelogiq_lynxats_tcplevel2_itch_v2_01.buy_sell_indicator.parse = TvbRange.string
 
 -- Display: Buy Sell Indicator
 tradelogiq_lynxats_tcplevel2_itch_v2_01.buy_sell_indicator.labels = {
@@ -417,7 +426,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.buy_sell_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.buy_sell_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.buy_sell_indicator.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.buy_sell_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.buy_sell_indicator, range, value, display)
@@ -430,6 +439,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.bypass = {}
 
 -- Size: Bypass
 tradelogiq_lynxats_tcplevel2_itch_v2_01.bypass.size = 1
+
+-- Parse: Bypass
+tradelogiq_lynxats_tcplevel2_itch_v2_01.bypass.parse = TvbRange.string
 
 -- Display: Bypass
 tradelogiq_lynxats_tcplevel2_itch_v2_01.bypass.labels = {
@@ -445,7 +457,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.bypass.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.bypass.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.bypass.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.bypass.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.bypass, range, value, display)
@@ -459,6 +471,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.cancelled_shares = {}
 -- Size: Cancelled Shares
 tradelogiq_lynxats_tcplevel2_itch_v2_01.cancelled_shares.size = 4
 
+-- Parse: Cancelled Shares
+tradelogiq_lynxats_tcplevel2_itch_v2_01.cancelled_shares.parse = TvbRange.uint
+
 -- Display: Cancelled Shares
 tradelogiq_lynxats_tcplevel2_itch_v2_01.cancelled_shares.display = function(value)
   return "Cancelled Shares: "..value
@@ -468,7 +483,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.cancelled_shares.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.cancelled_shares.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.cancelled_shares.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.cancelled_shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.cancelled_shares, range, value, display)
@@ -481,6 +496,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.client_packet_type = {}
 
 -- Size: Client Packet Type
 tradelogiq_lynxats_tcplevel2_itch_v2_01.client_packet_type.size = 1
+
+-- Parse: Client Packet Type
+tradelogiq_lynxats_tcplevel2_itch_v2_01.client_packet_type.parse = TvbRange.string
 
 -- Display: Client Packet Type
 tradelogiq_lynxats_tcplevel2_itch_v2_01.client_packet_type.labels = {
@@ -498,7 +516,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.client_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.client_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.client_packet_type.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.client_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.client_packet_type, range, value, display)
@@ -512,6 +530,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.contra_broker_id = {}
 -- Size: Contra Broker Id
 tradelogiq_lynxats_tcplevel2_itch_v2_01.contra_broker_id.size = 2
 
+-- Parse: Contra Broker Id
+tradelogiq_lynxats_tcplevel2_itch_v2_01.contra_broker_id.parse = TvbRange.uint
+
 -- Display: Contra Broker Id
 tradelogiq_lynxats_tcplevel2_itch_v2_01.contra_broker_id.display = function(value)
   return "Contra Broker Id: "..value
@@ -521,7 +542,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.contra_broker_id.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.contra_broker_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.contra_broker_id.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.contra_broker_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.contra_broker_id, range, value, display)
@@ -534,6 +555,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.corrected_trade_price = {}
 
 -- Size: Corrected Trade Price
 tradelogiq_lynxats_tcplevel2_itch_v2_01.corrected_trade_price.size = 8
+
+-- Parse: Corrected Trade Price
+tradelogiq_lynxats_tcplevel2_itch_v2_01.corrected_trade_price.parse = TvbRange.uint64
 
 -- Display: Corrected Trade Price
 tradelogiq_lynxats_tcplevel2_itch_v2_01.corrected_trade_price.display = function(value)
@@ -549,7 +573,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.corrected_trade_price.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.corrected_trade_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = tradelogiq_lynxats_tcplevel2_itch_v2_01.corrected_trade_price.parse(range)
   local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.corrected_trade_price.translate(raw)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.corrected_trade_price.display(value, buffer, offset, packet, parent)
 
@@ -564,6 +588,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.corrected_trade_size = {}
 -- Size: Corrected Trade Size
 tradelogiq_lynxats_tcplevel2_itch_v2_01.corrected_trade_size.size = 4
 
+-- Parse: Corrected Trade Size
+tradelogiq_lynxats_tcplevel2_itch_v2_01.corrected_trade_size.parse = TvbRange.uint
+
 -- Display: Corrected Trade Size
 tradelogiq_lynxats_tcplevel2_itch_v2_01.corrected_trade_size.display = function(value)
   return "Corrected Trade Size: "..value
@@ -573,7 +600,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.corrected_trade_size.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.corrected_trade_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.corrected_trade_size.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.corrected_trade_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.corrected_trade_size, range, value, display)
@@ -586,6 +613,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.cross_type = {}
 
 -- Size: Cross Type
 tradelogiq_lynxats_tcplevel2_itch_v2_01.cross_type.size = 1
+
+-- Parse: Cross Type
+tradelogiq_lynxats_tcplevel2_itch_v2_01.cross_type.parse = TvbRange.string
 
 -- Display: Cross Type
 tradelogiq_lynxats_tcplevel2_itch_v2_01.cross_type.labels = {
@@ -603,7 +633,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.cross_type.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.cross_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.cross_type.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.cross_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.cross_type, range, value, display)
@@ -668,6 +698,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.dividend_indicator = {}
 -- Size: Dividend Indicator
 tradelogiq_lynxats_tcplevel2_itch_v2_01.dividend_indicator.size = 1
 
+-- Parse: Dividend Indicator
+tradelogiq_lynxats_tcplevel2_itch_v2_01.dividend_indicator.parse = TvbRange.string
+
 -- Display: Dividend Indicator
 tradelogiq_lynxats_tcplevel2_itch_v2_01.dividend_indicator.labels = {
   ["A"] = "Dividend Indicator: Annual (A)",
@@ -684,7 +717,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.dividend_indicator.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.dividend_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.dividend_indicator.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.dividend_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.dividend_indicator, range, value, display)
@@ -697,6 +730,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.event_code = {}
 
 -- Size: Event Code
 tradelogiq_lynxats_tcplevel2_itch_v2_01.event_code.size = 1
+
+-- Parse: Event Code
+tradelogiq_lynxats_tcplevel2_itch_v2_01.event_code.parse = TvbRange.string
 
 -- Display: Event Code
 tradelogiq_lynxats_tcplevel2_itch_v2_01.event_code.labels = {
@@ -718,7 +754,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.event_code.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.event_code.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.event_code, range, value, display)
@@ -732,6 +768,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.exec_broker_id = {}
 -- Size: Exec Broker Id
 tradelogiq_lynxats_tcplevel2_itch_v2_01.exec_broker_id.size = 2
 
+-- Parse: Exec Broker Id
+tradelogiq_lynxats_tcplevel2_itch_v2_01.exec_broker_id.parse = TvbRange.uint
+
 -- Display: Exec Broker Id
 tradelogiq_lynxats_tcplevel2_itch_v2_01.exec_broker_id.display = function(value)
   return "Exec Broker Id: "..value
@@ -741,7 +780,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.exec_broker_id.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.exec_broker_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.exec_broker_id.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.exec_broker_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.exec_broker_id, range, value, display)
@@ -755,6 +794,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.executed_shares = {}
 -- Size: Executed Shares
 tradelogiq_lynxats_tcplevel2_itch_v2_01.executed_shares.size = 4
 
+-- Parse: Executed Shares
+tradelogiq_lynxats_tcplevel2_itch_v2_01.executed_shares.parse = TvbRange.uint
+
 -- Display: Executed Shares
 tradelogiq_lynxats_tcplevel2_itch_v2_01.executed_shares.display = function(value)
   return "Executed Shares: "..value
@@ -764,7 +806,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.executed_shares.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.executed_shares.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.executed_shares.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.executed_shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.executed_shares, range, value, display)
@@ -777,6 +819,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.execution_price = {}
 
 -- Size: Execution Price
 tradelogiq_lynxats_tcplevel2_itch_v2_01.execution_price.size = 4
+
+-- Parse: Execution Price
+tradelogiq_lynxats_tcplevel2_itch_v2_01.execution_price.parse = TvbRange.uint
 
 -- Display: Execution Price
 tradelogiq_lynxats_tcplevel2_itch_v2_01.execution_price.display = function(value)
@@ -792,7 +837,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.execution_price.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.execution_price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = tradelogiq_lynxats_tcplevel2_itch_v2_01.execution_price.parse(range)
   local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.execution_price.translate(raw)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.execution_price.display(value, buffer, offset, packet, parent)
 
@@ -834,6 +879,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.frequency = {}
 -- Size: Frequency
 tradelogiq_lynxats_tcplevel2_itch_v2_01.frequency.size = 1
 
+-- Parse: Frequency
+tradelogiq_lynxats_tcplevel2_itch_v2_01.frequency.parse = TvbRange.string
+
 -- Display: Frequency
 tradelogiq_lynxats_tcplevel2_itch_v2_01.frequency.labels = {
   ["A"] = "Frequency: Annual (A)",
@@ -850,7 +898,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.frequency.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.frequency.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.frequency.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.frequency.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.frequency, range, value, display)
@@ -864,6 +912,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.instrument_id = {}
 -- Size: Instrument Id
 tradelogiq_lynxats_tcplevel2_itch_v2_01.instrument_id.size = 2
 
+-- Parse: Instrument Id
+tradelogiq_lynxats_tcplevel2_itch_v2_01.instrument_id.parse = TvbRange.uint
+
 -- Display: Instrument Id
 tradelogiq_lynxats_tcplevel2_itch_v2_01.instrument_id.display = function(value)
   return "Instrument Id: "..value
@@ -873,7 +924,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.instrument_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.instrument_id.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.instrument_id, range, value, display)
@@ -887,6 +938,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.marker = {}
 -- Size: Marker
 tradelogiq_lynxats_tcplevel2_itch_v2_01.marker.size = 1
 
+-- Parse: Marker
+tradelogiq_lynxats_tcplevel2_itch_v2_01.marker.parse = TvbRange.string
+
 -- Display: Marker
 tradelogiq_lynxats_tcplevel2_itch_v2_01.marker.display = function(value)
   return "Marker: "..value
@@ -896,7 +950,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.marker.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.marker.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.marker.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.marker.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.marker, range, value, display)
@@ -909,6 +963,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.market = {}
 
 -- Size: Market
 tradelogiq_lynxats_tcplevel2_itch_v2_01.market.size = 1
+
+-- Parse: Market
+tradelogiq_lynxats_tcplevel2_itch_v2_01.market.parse = TvbRange.string
 
 -- Display: Market
 tradelogiq_lynxats_tcplevel2_itch_v2_01.market.labels = {
@@ -928,7 +985,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.market.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.market.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.market.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.market, range, value, display)
@@ -942,6 +999,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.match_number = {}
 -- Size: Match Number
 tradelogiq_lynxats_tcplevel2_itch_v2_01.match_number.size = 4
 
+-- Parse: Match Number
+tradelogiq_lynxats_tcplevel2_itch_v2_01.match_number.parse = TvbRange.uint
+
 -- Display: Match Number
 tradelogiq_lynxats_tcplevel2_itch_v2_01.match_number.display = function(value)
   return "Match Number: "..value
@@ -951,7 +1011,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.match_number.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.match_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.match_number.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.match_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.match_number, range, value, display)
@@ -964,6 +1024,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.message_type = {}
 
 -- Size: Message Type
 tradelogiq_lynxats_tcplevel2_itch_v2_01.message_type.size = 1
+
+-- Parse: Message Type
+tradelogiq_lynxats_tcplevel2_itch_v2_01.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 tradelogiq_lynxats_tcplevel2_itch_v2_01.message_type.labels = {
@@ -991,7 +1054,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.message_type.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.message_type.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.message_type, range, value, display)
@@ -1004,6 +1067,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.midpoint_book_trade = {}
 
 -- Size: Midpoint Book Trade
 tradelogiq_lynxats_tcplevel2_itch_v2_01.midpoint_book_trade.size = 4
+
+-- Parse: Midpoint Book Trade
+tradelogiq_lynxats_tcplevel2_itch_v2_01.midpoint_book_trade.parse = TvbRange.uint
 
 -- Display: Midpoint Book Trade
 tradelogiq_lynxats_tcplevel2_itch_v2_01.midpoint_book_trade.labels = {
@@ -1019,7 +1085,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.midpoint_book_trade.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.midpoint_book_trade.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.midpoint_book_trade.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.midpoint_book_trade.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.midpoint_book_trade, range, value, display)
@@ -1033,6 +1099,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.new_order_reference_number = {}
 -- Size: New Order Reference Number
 tradelogiq_lynxats_tcplevel2_itch_v2_01.new_order_reference_number.size = 4
 
+-- Parse: New Order Reference Number
+tradelogiq_lynxats_tcplevel2_itch_v2_01.new_order_reference_number.parse = TvbRange.uint
+
 -- Display: New Order Reference Number
 tradelogiq_lynxats_tcplevel2_itch_v2_01.new_order_reference_number.display = function(value)
   return "New Order Reference Number: "..value
@@ -1042,7 +1111,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.new_order_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.new_order_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.new_order_reference_number.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.new_order_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.new_order_reference_number, range, value, display)
@@ -1056,6 +1125,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.order_reference_number = {}
 -- Size: Order Reference Number
 tradelogiq_lynxats_tcplevel2_itch_v2_01.order_reference_number.size = 4
 
+-- Parse: Order Reference Number
+tradelogiq_lynxats_tcplevel2_itch_v2_01.order_reference_number.parse = TvbRange.uint
+
 -- Display: Order Reference Number
 tradelogiq_lynxats_tcplevel2_itch_v2_01.order_reference_number.display = function(value)
   return "Order Reference Number: "..value
@@ -1065,7 +1137,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.order_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.order_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.order_reference_number.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.order_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.order_reference_number, range, value, display)
@@ -1079,6 +1151,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.original_order_reference_number = {}
 -- Size: Original Order Reference Number
 tradelogiq_lynxats_tcplevel2_itch_v2_01.original_order_reference_number.size = 4
 
+-- Parse: Original Order Reference Number
+tradelogiq_lynxats_tcplevel2_itch_v2_01.original_order_reference_number.parse = TvbRange.uint
+
 -- Display: Original Order Reference Number
 tradelogiq_lynxats_tcplevel2_itch_v2_01.original_order_reference_number.display = function(value)
   return "Original Order Reference Number: "..value
@@ -1088,7 +1163,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.original_order_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.original_order_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.original_order_reference_number.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.original_order_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.original_order_reference_number, range, value, display)
@@ -1102,6 +1177,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.original_trade_id = {}
 -- Size: Original Trade Id
 tradelogiq_lynxats_tcplevel2_itch_v2_01.original_trade_id.size = 4
 
+-- Parse: Original Trade Id
+tradelogiq_lynxats_tcplevel2_itch_v2_01.original_trade_id.parse = TvbRange.uint
+
 -- Display: Original Trade Id
 tradelogiq_lynxats_tcplevel2_itch_v2_01.original_trade_id.display = function(value)
   return "Original Trade Id: "..value
@@ -1111,7 +1189,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.original_trade_id.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.original_trade_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.original_trade_id.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.original_trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.original_trade_id, range, value, display)
@@ -1124,6 +1202,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.original_trade_price = {}
 
 -- Size: Original Trade Price
 tradelogiq_lynxats_tcplevel2_itch_v2_01.original_trade_price.size = 8
+
+-- Parse: Original Trade Price
+tradelogiq_lynxats_tcplevel2_itch_v2_01.original_trade_price.parse = TvbRange.uint64
 
 -- Display: Original Trade Price
 tradelogiq_lynxats_tcplevel2_itch_v2_01.original_trade_price.display = function(value)
@@ -1139,7 +1220,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.original_trade_price.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.original_trade_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = tradelogiq_lynxats_tcplevel2_itch_v2_01.original_trade_price.parse(range)
   local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.original_trade_price.translate(raw)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.original_trade_price.display(value, buffer, offset, packet, parent)
 
@@ -1154,6 +1235,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.original_trade_size = {}
 -- Size: Original Trade Size
 tradelogiq_lynxats_tcplevel2_itch_v2_01.original_trade_size.size = 4
 
+-- Parse: Original Trade Size
+tradelogiq_lynxats_tcplevel2_itch_v2_01.original_trade_size.parse = TvbRange.uint
+
 -- Display: Original Trade Size
 tradelogiq_lynxats_tcplevel2_itch_v2_01.original_trade_size.display = function(value)
   return "Original Trade Size: "..value
@@ -1163,7 +1247,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.original_trade_size.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.original_trade_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.original_trade_size.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.original_trade_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.original_trade_size, range, value, display)
@@ -1177,6 +1261,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.packet_length = {}
 -- Size: Packet Length
 tradelogiq_lynxats_tcplevel2_itch_v2_01.packet_length.size = 2
 
+-- Parse: Packet Length
+tradelogiq_lynxats_tcplevel2_itch_v2_01.packet_length.parse = TvbRange.uint
+
 -- Display: Packet Length
 tradelogiq_lynxats_tcplevel2_itch_v2_01.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -1186,7 +1273,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.packet_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.packet_length.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.packet_length, range, value, display)
@@ -1223,6 +1310,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.price = {}
 -- Size: Price
 tradelogiq_lynxats_tcplevel2_itch_v2_01.price.size = 4
 
+-- Parse: Price
+tradelogiq_lynxats_tcplevel2_itch_v2_01.price.parse = TvbRange.uint
+
 -- Display: Price
 tradelogiq_lynxats_tcplevel2_itch_v2_01.price.display = function(value)
   return "Price: "..value
@@ -1237,7 +1327,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.price.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = tradelogiq_lynxats_tcplevel2_itch_v2_01.price.parse(range)
   local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.price.translate(raw)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.price.display(value, buffer, offset, packet, parent)
 
@@ -1280,6 +1370,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.reject_reason_code = {}
 -- Size: Reject Reason Code
 tradelogiq_lynxats_tcplevel2_itch_v2_01.reject_reason_code.size = 1
 
+-- Parse: Reject Reason Code
+tradelogiq_lynxats_tcplevel2_itch_v2_01.reject_reason_code.parse = TvbRange.string
+
 -- Display: Reject Reason Code
 tradelogiq_lynxats_tcplevel2_itch_v2_01.reject_reason_code.labels = {
   ["A"] = "Reject Reason Code: Not Authorized (A)",
@@ -1294,7 +1387,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.reject_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.reject_reason_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.reject_reason_code.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.reject_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.reject_reason_code, range, value, display)
@@ -1369,6 +1462,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_1 = {}
 -- Size: Reserved 1
 tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_1.size = 1
 
+-- Parse: Reserved 1
+tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -1378,7 +1474,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_1.parse(range):tohex(false, " ")
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.reserved_1, range, range:raw(), display)
@@ -1392,6 +1488,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_2 = {}
 -- Size: Reserved 2
 tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_2.size = 2
 
+-- Parse: Reserved 2
+tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_2.parse = TvbRange.bytes
+
 -- Display: Reserved 2
 tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_2.display = function(value)
   return "Reserved 2: "..value
@@ -1401,7 +1500,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_2.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_2.parse(range):tohex(false, " ")
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.reserved_2, range, range:raw(), display)
@@ -1415,6 +1514,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_3 = {}
 -- Size: Reserved 3
 tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_3.size = 3
 
+-- Parse: Reserved 3
+tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_3.parse = TvbRange.bytes
+
 -- Display: Reserved 3
 tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_3.display = function(value)
   return "Reserved 3: "..value
@@ -1424,7 +1526,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_3.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_3.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_3.parse(range):tohex(false, " ")
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.reserved_3, range, range:raw(), display)
@@ -1438,6 +1540,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_9 = {}
 -- Size: Reserved 9
 tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_9.size = 9
 
+-- Parse: Reserved 9
+tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_9.parse = TvbRange.bytes
+
 -- Display: Reserved 9
 tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_9.display = function(value)
   return "Reserved 9: "..value
@@ -1447,7 +1552,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_9.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_9.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_9.parse(range):tohex(false, " ")
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.reserved_9.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.reserved_9, range, range:raw(), display)
@@ -1460,6 +1565,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.security_type = {}
 
 -- Size: Security Type
 tradelogiq_lynxats_tcplevel2_itch_v2_01.security_type.size = 1
+
+-- Parse: Security Type
+tradelogiq_lynxats_tcplevel2_itch_v2_01.security_type.parse = TvbRange.string
 
 -- Display: Security Type
 tradelogiq_lynxats_tcplevel2_itch_v2_01.security_type.labels = {
@@ -1478,7 +1586,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.security_type.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.security_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.security_type.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.security_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.security_type, range, value, display)
@@ -1492,6 +1600,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.sell_broker_id = {}
 -- Size: Sell Broker Id
 tradelogiq_lynxats_tcplevel2_itch_v2_01.sell_broker_id.size = 2
 
+-- Parse: Sell Broker Id
+tradelogiq_lynxats_tcplevel2_itch_v2_01.sell_broker_id.parse = TvbRange.uint
+
 -- Display: Sell Broker Id
 tradelogiq_lynxats_tcplevel2_itch_v2_01.sell_broker_id.display = function(value)
   return "Sell Broker Id: "..value
@@ -1501,7 +1612,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.sell_broker_id.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.sell_broker_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.sell_broker_id.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.sell_broker_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.sell_broker_id, range, value, display)
@@ -1514,6 +1625,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.server_packet_type = {}
 
 -- Size: Server Packet Type
 tradelogiq_lynxats_tcplevel2_itch_v2_01.server_packet_type.size = 1
+
+-- Parse: Server Packet Type
+tradelogiq_lynxats_tcplevel2_itch_v2_01.server_packet_type.parse = TvbRange.string
 
 -- Display: Server Packet Type
 tradelogiq_lynxats_tcplevel2_itch_v2_01.server_packet_type.labels = {
@@ -1531,7 +1645,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.server_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.server_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.server_packet_type.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.server_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.server_packet_type, range, value, display)
@@ -1544,6 +1658,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.settlement_type = {}
 
 -- Size: Settlement Type
 tradelogiq_lynxats_tcplevel2_itch_v2_01.settlement_type.size = 1
+
+-- Parse: Settlement Type
+tradelogiq_lynxats_tcplevel2_itch_v2_01.settlement_type.parse = TvbRange.string
 
 -- Display: Settlement Type
 tradelogiq_lynxats_tcplevel2_itch_v2_01.settlement_type.labels = {
@@ -1561,7 +1678,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.settlement_type.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.settlement_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.settlement_type.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.settlement_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.settlement_type, range, value, display)
@@ -1575,6 +1692,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.shares = {}
 -- Size: Shares
 tradelogiq_lynxats_tcplevel2_itch_v2_01.shares.size = 4
 
+-- Parse: Shares
+tradelogiq_lynxats_tcplevel2_itch_v2_01.shares.parse = TvbRange.uint
+
 -- Display: Shares
 tradelogiq_lynxats_tcplevel2_itch_v2_01.shares.display = function(value)
   return "Shares: "..value
@@ -1584,7 +1704,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.shares.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.shares.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.shares.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.shares, range, value, display)
@@ -1597,6 +1717,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.shortable = {}
 
 -- Size: Shortable
 tradelogiq_lynxats_tcplevel2_itch_v2_01.shortable.size = 1
+
+-- Parse: Shortable
+tradelogiq_lynxats_tcplevel2_itch_v2_01.shortable.parse = TvbRange.string
 
 -- Display: Shortable
 tradelogiq_lynxats_tcplevel2_itch_v2_01.shortable.labels = {
@@ -1613,7 +1736,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.shortable.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.shortable.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.shortable.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.shortable.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.shortable, range, value, display)
@@ -1626,6 +1749,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.side = {}
 
 -- Size: Side
 tradelogiq_lynxats_tcplevel2_itch_v2_01.side.size = 1
+
+-- Parse: Side
+tradelogiq_lynxats_tcplevel2_itch_v2_01.side.parse = TvbRange.string
 
 -- Display: Side
 tradelogiq_lynxats_tcplevel2_itch_v2_01.side.labels = {
@@ -1641,7 +1767,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.side.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.side.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.side, range, value, display)
@@ -1678,6 +1804,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.timestamp = {}
 -- Size: Timestamp
 tradelogiq_lynxats_tcplevel2_itch_v2_01.timestamp.size = 8
 
+-- Parse: Timestamp
+tradelogiq_lynxats_tcplevel2_itch_v2_01.timestamp.parse = TvbRange.uint64
+
 -- Display: Timestamp
 tradelogiq_lynxats_tcplevel2_itch_v2_01.timestamp.display = function(value, buffer, offset, packet, parent)
   -- Raw display mode
@@ -1711,7 +1840,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.timestamp.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.timestamp.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.timestamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.timestamp, range, value, display)
@@ -1724,6 +1853,9 @@ tradelogiq_lynxats_tcplevel2_itch_v2_01.trading_state = {}
 
 -- Size: Trading State
 tradelogiq_lynxats_tcplevel2_itch_v2_01.trading_state.size = 1
+
+-- Parse: Trading State
+tradelogiq_lynxats_tcplevel2_itch_v2_01.trading_state.parse = TvbRange.string
 
 -- Display: Trading State
 tradelogiq_lynxats_tcplevel2_itch_v2_01.trading_state.labels = {
@@ -1739,7 +1871,7 @@ end
 tradelogiq_lynxats_tcplevel2_itch_v2_01.trading_state.dissect = function(buffer, offset, packet, parent)
   local length = tradelogiq_lynxats_tcplevel2_itch_v2_01.trading_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tradelogiq_lynxats_tcplevel2_itch_v2_01.trading_state.parse(range)
   local display = tradelogiq_lynxats_tcplevel2_itch_v2_01.trading_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tradelogiq_lynxats_tcplevel2_itch_v2_01.fields.trading_state, range, value, display)

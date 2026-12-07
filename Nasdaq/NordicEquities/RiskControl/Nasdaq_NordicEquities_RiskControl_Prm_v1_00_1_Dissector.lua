@@ -110,10 +110,10 @@ omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.fields.sequenced_data_packet_s
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.experts.not_a_number = ProtoExpert.new("omi.nasdaq.nordicequities.riskcontrol.prm.v1.00.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.experts.undecoded = ProtoExpert.new("omi.nasdaq.nordicequities.riskcontrol.prm.v1.00.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.experts.trailing_bytes = ProtoExpert.new("omi.nasdaq.nordicequities.riskcontrol.prm.v1.00.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.experts.packet_length_too_small = ProtoExpert.new("omi.nasdaq.nordicequities.riskcontrol.prm.v1.00.1.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.experts.not_a_number = ProtoExpert.new("nasdaq.nordicequities.riskcontrol.prm.v1.00.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.experts.undecoded = ProtoExpert.new("nasdaq.nordicequities.riskcontrol.prm.v1.00.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.experts.trailing_bytes = ProtoExpert.new("nasdaq.nordicequities.riskcontrol.prm.v1.00.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.experts.packet_length_too_small = ProtoExpert.new("nasdaq.nordicequities.riskcontrol.prm.v1.00.1.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Nasdaq NordicEquities RiskControl Prm 1.00.1 Formatting
@@ -348,6 +348,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.block_and_cancel = {}
 -- Size: Block And Cancel
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.block_and_cancel.size = 1
 
+-- Parse: Block And Cancel
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.block_and_cancel.parse = TvbRange.string
+
 -- Display: Block And Cancel
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.block_and_cancel.labels = {
   ["B"] = "Block And Cancel: Block (B)",
@@ -364,7 +367,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.block_and_cancel.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.block_and_cancel.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.block_and_cancel.parse(range)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.block_and_cancel.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.fields.block_and_cancel, range, value, display)
@@ -377,6 +380,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.blow_through_protection = {}
 
 -- Size: Blow Through Protection
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.blow_through_protection.size = 1
+
+-- Parse: Blow Through Protection
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.blow_through_protection.parse = TvbRange.string
 
 -- Display: Blow Through Protection
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.blow_through_protection.labels = {
@@ -393,7 +399,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.blow_through_protection.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.blow_through_protection.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.blow_through_protection.parse(range)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.blow_through_protection.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.fields.blow_through_protection, range, value, display)
@@ -406,6 +412,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.client_packet_type = {}
 
 -- Size: Client Packet Type
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.client_packet_type.size = 1
+
+-- Parse: Client Packet Type
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.client_packet_type.parse = TvbRange.string
 
 -- Display: Client Packet Type
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.client_packet_type.labels = {
@@ -424,7 +433,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.client_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.client_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.client_packet_type.parse(range)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.client_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.fields.client_packet_type, range, value, display)
@@ -480,6 +489,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.in_auction_fat_finger_protection =
 -- Size: In Auction Fat Finger Protection
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.in_auction_fat_finger_protection.size = 1
 
+-- Parse: In Auction Fat Finger Protection
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.in_auction_fat_finger_protection.parse = TvbRange.string
+
 -- Display: In Auction Fat Finger Protection
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.in_auction_fat_finger_protection.labels = {
   ["Y"] = "In Auction Fat Finger Protection: Enabled (Y)",
@@ -495,7 +507,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.in_auction_fat_finger_protection.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.in_auction_fat_finger_protection.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.in_auction_fat_finger_protection.parse(range)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.in_auction_fat_finger_protection.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.fields.in_auction_fat_finger_protection, range, value, display)
@@ -508,6 +520,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.in_auction_market_order_prevention
 
 -- Size: In Auction Market Order Prevention
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.in_auction_market_order_prevention.size = 1
+
+-- Parse: In Auction Market Order Prevention
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.in_auction_market_order_prevention.parse = TvbRange.string
 
 -- Display: In Auction Market Order Prevention
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.in_auction_market_order_prevention.labels = {
@@ -524,7 +539,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.in_auction_market_order_prevention.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.in_auction_market_order_prevention.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.in_auction_market_order_prevention.parse(range)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.in_auction_market_order_prevention.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.fields.in_auction_market_order_prevention, range, value, display)
@@ -537,6 +552,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.in_auction_market_order_protection
 
 -- Size: In Auction Market Order Protection
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.in_auction_market_order_protection.size = 1
+
+-- Parse: In Auction Market Order Protection
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.in_auction_market_order_protection.parse = TvbRange.string
 
 -- Display: In Auction Market Order Protection
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.in_auction_market_order_protection.labels = {
@@ -553,7 +571,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.in_auction_market_order_protection.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.in_auction_market_order_protection.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.in_auction_market_order_protection.parse(range)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.in_auction_market_order_protection.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.fields.in_auction_market_order_protection, range, value, display)
@@ -567,6 +585,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.last_update_time = {}
 -- Size: Last Update Time
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.last_update_time.size = 8
 
+-- Parse: Last Update Time
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.last_update_time.parse = TvbRange.uint64
+
 -- Display: Last Update Time
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.last_update_time.display = function(value)
   return "Last Update Time: "..value
@@ -576,7 +597,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.last_update_time.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.last_update_time.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.last_update_time.parse(range)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.last_update_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.fields.last_update_time, range, value, display)
@@ -590,6 +611,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.market_segment = {}
 -- Size: Market Segment
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.market_segment.size = 2
 
+-- Parse: Market Segment
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.market_segment.parse = TvbRange.uint
+
 -- Display: Market Segment
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.market_segment.display = function(value)
   return "Market Segment: "..value
@@ -599,7 +623,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.market_segment.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.market_segment.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.market_segment.parse(range)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.market_segment.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.fields.market_segment, range, value, display)
@@ -613,6 +637,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_quantity = {}
 -- Size: Max Quantity
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_quantity.size = 8
 
+-- Parse: Max Quantity
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_quantity.parse = TvbRange.int64
+
 -- Display: Max Quantity
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_quantity.display = function(value)
   return "Max Quantity: "..value
@@ -622,7 +649,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_quantity.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_quantity.parse(range)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.fields.max_quantity, range, value, display)
@@ -636,6 +663,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_quantity_auction = {}
 -- Size: Max Quantity Auction
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_quantity_auction.size = 8
 
+-- Parse: Max Quantity Auction
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_quantity_auction.parse = TvbRange.int64
+
 -- Display: Max Quantity Auction
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_quantity_auction.display = function(value)
   return "Max Quantity Auction: "..value
@@ -645,7 +675,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_quantity_auction.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_quantity_auction.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_quantity_auction.parse(range)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_quantity_auction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.fields.max_quantity_auction, range, value, display)
@@ -658,6 +688,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_value = {}
 
 -- Size: Max Value
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_value.size = 8
+
+-- Parse: Max Value
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_value.parse = TvbRange.int64
 
 -- Display: Max Value
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_value.display = function(value)
@@ -673,7 +706,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_value.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_value.parse(range)
   local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_value.translate(raw)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_value.display(value, buffer, offset, packet, parent)
 
@@ -687,6 +720,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_value_auction = {}
 
 -- Size: Max Value Auction
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_value_auction.size = 8
+
+-- Parse: Max Value Auction
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_value_auction.parse = TvbRange.int64
 
 -- Display: Max Value Auction
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_value_auction.display = function(value)
@@ -702,7 +738,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_value_auction.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_value_auction.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_value_auction.parse(range)
   local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_value_auction.translate(raw)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.max_value_auction.display(value, buffer, offset, packet, parent)
 
@@ -716,6 +752,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.open_order_buy_value = {}
 
 -- Size: Open Order Buy Value
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.open_order_buy_value.size = 8
+
+-- Parse: Open Order Buy Value
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.open_order_buy_value.parse = TvbRange.int64
 
 -- Display: Open Order Buy Value
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.open_order_buy_value.display = function(value)
@@ -731,7 +770,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.open_order_buy_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.open_order_buy_value.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.open_order_buy_value.parse(range)
   local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.open_order_buy_value.translate(raw)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.open_order_buy_value.display(value, buffer, offset, packet, parent)
 
@@ -745,6 +784,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.open_order_net_value = {}
 
 -- Size: Open Order Net Value
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.open_order_net_value.size = 8
+
+-- Parse: Open Order Net Value
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.open_order_net_value.parse = TvbRange.int64
 
 -- Display: Open Order Net Value
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.open_order_net_value.display = function(value)
@@ -760,7 +802,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.open_order_net_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.open_order_net_value.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.open_order_net_value.parse(range)
   local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.open_order_net_value.translate(raw)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.open_order_net_value.display(value, buffer, offset, packet, parent)
 
@@ -774,6 +816,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.open_order_sell_value = {}
 
 -- Size: Open Order Sell Value
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.open_order_sell_value.size = 8
+
+-- Parse: Open Order Sell Value
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.open_order_sell_value.parse = TvbRange.int64
 
 -- Display: Open Order Sell Value
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.open_order_sell_value.display = function(value)
@@ -789,7 +834,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.open_order_sell_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.open_order_sell_value.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.open_order_sell_value.parse(range)
   local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.open_order_sell_value.translate(raw)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.open_order_sell_value.display(value, buffer, offset, packet, parent)
 
@@ -804,6 +849,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.order_book = {}
 -- Size: Order Book
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.order_book.size = 4
 
+-- Parse: Order Book
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.order_book.parse = TvbRange.uint
+
 -- Display: Order Book
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.order_book.display = function(value)
   return "Order Book: "..value
@@ -813,7 +861,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.order_book.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.order_book.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.order_book.parse(range)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.order_book.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.fields.order_book, range, value, display)
@@ -827,6 +875,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.orders_buy_value = {}
 -- Size: Orders Buy Value
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.orders_buy_value.size = 8
 
+-- Parse: Orders Buy Value
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.orders_buy_value.parse = TvbRange.uint64
+
 -- Display: Orders Buy Value
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.orders_buy_value.display = function(value)
   return "Orders Buy Value: "..value
@@ -836,7 +887,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.orders_buy_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.orders_buy_value.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.orders_buy_value.parse(range)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.orders_buy_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.fields.orders_buy_value, range, value, display)
@@ -850,6 +901,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.orders_sell_value = {}
 -- Size: Orders Sell Value
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.orders_sell_value.size = 8
 
+-- Parse: Orders Sell Value
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.orders_sell_value.parse = TvbRange.uint64
+
 -- Display: Orders Sell Value
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.orders_sell_value.display = function(value)
   return "Orders Sell Value: "..value
@@ -859,7 +913,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.orders_sell_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.orders_sell_value.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.orders_sell_value.parse(range)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.orders_sell_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.fields.orders_sell_value, range, value, display)
@@ -873,6 +927,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.orders_total_value = {}
 -- Size: Orders Total Value
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.orders_total_value.size = 8
 
+-- Parse: Orders Total Value
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.orders_total_value.parse = TvbRange.uint64
+
 -- Display: Orders Total Value
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.orders_total_value.display = function(value)
   return "Orders Total Value: "..value
@@ -882,7 +939,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.orders_total_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.orders_total_value.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.orders_total_value.parse(range)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.orders_total_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.fields.orders_total_value, range, value, display)
@@ -896,6 +953,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.packet_length = {}
 -- Size: Packet Length
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.packet_length.size = 2
 
+-- Parse: Packet Length
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.packet_length.parse = TvbRange.uint
+
 -- Display: Packet Length
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -905,7 +965,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.packet_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.packet_length.parse(range)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.fields.packet_length, range, value, display)
@@ -965,6 +1025,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.reason = {}
 -- Size: Reason
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.reason.size = 1
 
+-- Parse: Reason
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.reason.parse = TvbRange.string
+
 -- Display: Reason
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.reason.labels = {
   ["C"] = "Reason: Invalid Currency (C)",
@@ -981,7 +1044,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.reason.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.reason.parse(range)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.fields.reason, range, value, display)
@@ -994,6 +1057,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.reject_all_flag = {}
 
 -- Size: Reject All Flag
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.reject_all_flag.size = 1
+
+-- Parse: Reject All Flag
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.reject_all_flag.parse = TvbRange.string
 
 -- Display: Reject All Flag
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.reject_all_flag.labels = {
@@ -1010,7 +1076,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.reject_all_flag.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.reject_all_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.reject_all_flag.parse(range)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.reject_all_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.fields.reject_all_flag, range, value, display)
@@ -1023,6 +1089,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.reject_reason_code = {}
 
 -- Size: Reject Reason Code
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.reject_reason_code.size = 1
+
+-- Parse: Reject Reason Code
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.reject_reason_code.parse = TvbRange.string
 
 -- Display: Reject Reason Code
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.reject_reason_code.labels = {
@@ -1038,7 +1107,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.reject_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.reject_reason_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.reject_reason_code.parse(range)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.reject_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.fields.reject_reason_code, range, value, display)
@@ -1052,6 +1121,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.repeated_order_generation = {}
 -- Size: Repeated Order Generation
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.repeated_order_generation.size = 4
 
+-- Parse: Repeated Order Generation
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.repeated_order_generation.parse = TvbRange.int
+
 -- Display: Repeated Order Generation
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.repeated_order_generation.display = function(value)
   return "Repeated Order Generation: "..value
@@ -1061,7 +1133,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.repeated_order_generation.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.repeated_order_generation.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.repeated_order_generation.parse(range)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.repeated_order_generation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.fields.repeated_order_generation, range, value, display)
@@ -1136,6 +1208,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.risk_total_value = {}
 -- Size: Risk Total Value
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.risk_total_value.size = 8
 
+-- Parse: Risk Total Value
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.risk_total_value.parse = TvbRange.uint64
+
 -- Display: Risk Total Value
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.risk_total_value.display = function(value)
   return "Risk Total Value: "..value
@@ -1145,7 +1220,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.risk_total_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.risk_total_value.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.risk_total_value.parse(range)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.risk_total_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.fields.risk_total_value, range, value, display)
@@ -1158,6 +1233,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.sequenced_message_type.size = 1
+
+-- Parse: Sequenced Message Type
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.sequenced_message_type.parse = TvbRange.string
 
 -- Display: Sequenced Message Type
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.sequenced_message_type.labels = {
@@ -1181,7 +1259,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.sequenced_message_type.parse(range)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.fields.sequenced_message_type, range, value, display)
@@ -1194,6 +1272,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.server_packet_type = {}
 
 -- Size: Server Packet Type
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.server_packet_type.size = 1
+
+-- Parse: Server Packet Type
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.server_packet_type.parse = TvbRange.string
 
 -- Display: Server Packet Type
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.server_packet_type.labels = {
@@ -1213,7 +1294,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.server_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.server_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.server_packet_type.parse(range)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.server_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.fields.server_packet_type, range, value, display)
@@ -1226,6 +1307,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.state = {}
 
 -- Size: State
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.state.size = 1
+
+-- Parse: State
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.state.parse = TvbRange.string
 
 -- Display: State
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.state.labels = {
@@ -1242,7 +1326,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.state.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.state.parse(range)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.fields.state, range, value, display)
@@ -1255,6 +1339,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.timestamp = {}
 
 -- Size: Timestamp
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.timestamp.size = 8
+
+-- Parse: Timestamp
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.timestamp.parse = TvbRange.uint64
 
 -- Display: Timestamp
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.timestamp.display = function(value, buffer, offset, packet, parent)
@@ -1289,7 +1376,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.timestamp.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.timestamp.parse(range)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.timestamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.fields.timestamp, range, value, display)
@@ -1302,6 +1389,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.total_risk_value = {}
 
 -- Size: Total Risk Value
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.total_risk_value.size = 8
+
+-- Parse: Total Risk Value
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.total_risk_value.parse = TvbRange.int64
 
 -- Display: Total Risk Value
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.total_risk_value.display = function(value)
@@ -1317,7 +1407,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.total_risk_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.total_risk_value.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.total_risk_value.parse(range)
   local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.total_risk_value.translate(raw)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.total_risk_value.display(value, buffer, offset, packet, parent)
 
@@ -1331,6 +1421,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trade_buy_value = {}
 
 -- Size: Trade Buy Value
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trade_buy_value.size = 8
+
+-- Parse: Trade Buy Value
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trade_buy_value.parse = TvbRange.int64
 
 -- Display: Trade Buy Value
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trade_buy_value.display = function(value)
@@ -1346,7 +1439,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trade_buy_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trade_buy_value.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trade_buy_value.parse(range)
   local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trade_buy_value.translate(raw)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trade_buy_value.display(value, buffer, offset, packet, parent)
 
@@ -1360,6 +1453,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trade_net_value = {}
 
 -- Size: Trade Net Value
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trade_net_value.size = 8
+
+-- Parse: Trade Net Value
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trade_net_value.parse = TvbRange.int64
 
 -- Display: Trade Net Value
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trade_net_value.display = function(value)
@@ -1375,7 +1471,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trade_net_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trade_net_value.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trade_net_value.parse(range)
   local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trade_net_value.translate(raw)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trade_net_value.display(value, buffer, offset, packet, parent)
 
@@ -1389,6 +1485,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trade_sell_value = {}
 
 -- Size: Trade Sell Value
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trade_sell_value.size = 8
+
+-- Parse: Trade Sell Value
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trade_sell_value.parse = TvbRange.int64
 
 -- Display: Trade Sell Value
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trade_sell_value.display = function(value)
@@ -1404,7 +1503,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trade_sell_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trade_sell_value.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trade_sell_value.parse(range)
   local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trade_sell_value.translate(raw)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trade_sell_value.display(value, buffer, offset, packet, parent)
 
@@ -1419,6 +1518,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trades_buy_value = {}
 -- Size: Trades Buy Value
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trades_buy_value.size = 8
 
+-- Parse: Trades Buy Value
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trades_buy_value.parse = TvbRange.uint64
+
 -- Display: Trades Buy Value
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trades_buy_value.display = function(value)
   return "Trades Buy Value: "..value
@@ -1428,7 +1530,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trades_buy_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trades_buy_value.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trades_buy_value.parse(range)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trades_buy_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.fields.trades_buy_value, range, value, display)
@@ -1442,6 +1544,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trades_sell_value = {}
 -- Size: Trades Sell Value
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trades_sell_value.size = 8
 
+-- Parse: Trades Sell Value
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trades_sell_value.parse = TvbRange.uint64
+
 -- Display: Trades Sell Value
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trades_sell_value.display = function(value)
   return "Trades Sell Value: "..value
@@ -1451,7 +1556,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trades_sell_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trades_sell_value.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trades_sell_value.parse(range)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trades_sell_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.fields.trades_sell_value, range, value, display)
@@ -1465,6 +1570,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trades_total_value = {}
 -- Size: Trades Total Value
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trades_total_value.size = 8
 
+-- Parse: Trades Total Value
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trades_total_value.parse = TvbRange.uint64
+
 -- Display: Trades Total Value
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trades_total_value.display = function(value)
   return "Trades Total Value: "..value
@@ -1474,7 +1582,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trades_total_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trades_total_value.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trades_total_value.parse(range)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trades_total_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.fields.trades_total_value, range, value, display)
@@ -1487,6 +1595,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trigger_restrict_symbol_on_repeate
 
 -- Size: Trigger Restrict Symbol On Repeated Order Generation
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trigger_restrict_symbol_on_repeated_order_generation.size = 1
+
+-- Parse: Trigger Restrict Symbol On Repeated Order Generation
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trigger_restrict_symbol_on_repeated_order_generation.parse = TvbRange.string
 
 -- Display: Trigger Restrict Symbol On Repeated Order Generation
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trigger_restrict_symbol_on_repeated_order_generation.labels = {
@@ -1503,7 +1614,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trigger_restrict_symbol_on_repeated_order_generation.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trigger_restrict_symbol_on_repeated_order_generation.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trigger_restrict_symbol_on_repeated_order_generation.parse(range)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.trigger_restrict_symbol_on_repeated_order_generation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.fields.trigger_restrict_symbol_on_repeated_order_generation, range, value, display)
@@ -1516,6 +1627,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.unsequenced_message_type.size = 1
+
+-- Parse: Unsequenced Message Type
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.unsequenced_message_type.parse = TvbRange.string
 
 -- Display: Unsequenced Message Type
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.unsequenced_message_type.labels = {
@@ -1535,7 +1649,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.unsequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.unsequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.unsequenced_message_type.parse(range)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.fields.unsequenced_message_type, range, value, display)
@@ -1549,6 +1663,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.unused = {}
 -- Size: Unused
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.unused.size = 8
 
+-- Parse: Unused
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.unused.parse = TvbRange.uint64
+
 -- Display: Unused
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.unused.display = function(value)
   return "Unused: "..value
@@ -1558,7 +1675,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.unused.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.unused.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.unused.parse(range)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.unused.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.fields.unused, range, value, display)
@@ -1572,6 +1689,9 @@ nasdaq_nordicequities_riskcontrol_prm_v1_00_1.user_ref_num = {}
 -- Size: User Ref Num
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.user_ref_num.size = 4
 
+-- Parse: User Ref Num
+nasdaq_nordicequities_riskcontrol_prm_v1_00_1.user_ref_num.parse = TvbRange.uint
+
 -- Display: User Ref Num
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.user_ref_num.display = function(value)
   return "User Ref Num: "..value
@@ -1581,7 +1701,7 @@ end
 nasdaq_nordicequities_riskcontrol_prm_v1_00_1.user_ref_num.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.user_ref_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.user_ref_num.parse(range)
   local display = nasdaq_nordicequities_riskcontrol_prm_v1_00_1.user_ref_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nordicequities_riskcontrol_prm_v1_00_1.fields.user_ref_num, range, value, display)

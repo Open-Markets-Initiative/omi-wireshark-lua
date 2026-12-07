@@ -101,10 +101,10 @@ omi_odx_odxsecuritytoken_pts_itch_v1_2.fields.timestamp = ProtoField.new("Timest
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_odx_odxsecuritytoken_pts_itch_v1_2.experts.not_a_number = ProtoExpert.new("omi.odx.odxsecuritytoken.pts.itch.v1.2.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_odx_odxsecuritytoken_pts_itch_v1_2.experts.undecoded = ProtoExpert.new("omi.odx.odxsecuritytoken.pts.itch.v1.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_odx_odxsecuritytoken_pts_itch_v1_2.experts.trailing_bytes = ProtoExpert.new("omi.odx.odxsecuritytoken.pts.itch.v1.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_odx_odxsecuritytoken_pts_itch_v1_2.experts.packet_length_too_small = ProtoExpert.new("omi.odx.odxsecuritytoken.pts.itch.v1.2.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_odx_odxsecuritytoken_pts_itch_v1_2.experts.not_a_number = ProtoExpert.new("odx.odxsecuritytoken.pts.itch.v1.2.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_odx_odxsecuritytoken_pts_itch_v1_2.experts.undecoded = ProtoExpert.new("odx.odxsecuritytoken.pts.itch.v1.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_odx_odxsecuritytoken_pts_itch_v1_2.experts.trailing_bytes = ProtoExpert.new("odx.odxsecuritytoken.pts.itch.v1.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_odx_odxsecuritytoken_pts_itch_v1_2.experts.packet_length_too_small = ProtoExpert.new("odx.odxsecuritytoken.pts.itch.v1.2.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Odx OdxSecurityToken Pts Itch 1.2 Formatting
@@ -339,6 +339,9 @@ odx_odxsecuritytoken_pts_itch_v1_2.attention_flag = {}
 -- Size: Attention Flag
 odx_odxsecuritytoken_pts_itch_v1_2.attention_flag.size = 1
 
+-- Parse: Attention Flag
+odx_odxsecuritytoken_pts_itch_v1_2.attention_flag.parse = TvbRange.string
+
 -- Display: Attention Flag
 odx_odxsecuritytoken_pts_itch_v1_2.attention_flag.labels = {
   ["Y"] = "Attention Flag: True (Y)",
@@ -353,7 +356,7 @@ end
 odx_odxsecuritytoken_pts_itch_v1_2.attention_flag.dissect = function(buffer, offset, packet, parent)
   local length = odx_odxsecuritytoken_pts_itch_v1_2.attention_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = odx_odxsecuritytoken_pts_itch_v1_2.attention_flag.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_2.attention_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_2.fields.attention_flag, range, value, display)
@@ -366,6 +369,9 @@ odx_odxsecuritytoken_pts_itch_v1_2.buy_sell_indicator = {}
 
 -- Size: Buy Sell Indicator
 odx_odxsecuritytoken_pts_itch_v1_2.buy_sell_indicator.size = 1
+
+-- Parse: Buy Sell Indicator
+odx_odxsecuritytoken_pts_itch_v1_2.buy_sell_indicator.parse = TvbRange.string
 
 -- Display: Buy Sell Indicator
 odx_odxsecuritytoken_pts_itch_v1_2.buy_sell_indicator.labels = {
@@ -381,7 +387,7 @@ end
 odx_odxsecuritytoken_pts_itch_v1_2.buy_sell_indicator.dissect = function(buffer, offset, packet, parent)
   local length = odx_odxsecuritytoken_pts_itch_v1_2.buy_sell_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = odx_odxsecuritytoken_pts_itch_v1_2.buy_sell_indicator.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_2.buy_sell_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_2.fields.buy_sell_indicator, range, value, display)
@@ -394,6 +400,9 @@ odx_odxsecuritytoken_pts_itch_v1_2.client_packet_type = {}
 
 -- Size: Client Packet Type
 odx_odxsecuritytoken_pts_itch_v1_2.client_packet_type.size = 1
+
+-- Parse: Client Packet Type
+odx_odxsecuritytoken_pts_itch_v1_2.client_packet_type.parse = TvbRange.string
 
 -- Display: Client Packet Type
 odx_odxsecuritytoken_pts_itch_v1_2.client_packet_type.labels = {
@@ -412,7 +421,7 @@ end
 odx_odxsecuritytoken_pts_itch_v1_2.client_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = odx_odxsecuritytoken_pts_itch_v1_2.client_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = odx_odxsecuritytoken_pts_itch_v1_2.client_packet_type.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_2.client_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_2.fields.client_packet_type, range, value, display)
@@ -445,6 +454,9 @@ odx_odxsecuritytoken_pts_itch_v1_2.equilibrium_price = {}
 -- Size: Equilibrium Price
 odx_odxsecuritytoken_pts_itch_v1_2.equilibrium_price.size = 4
 
+-- Parse: Equilibrium Price
+odx_odxsecuritytoken_pts_itch_v1_2.equilibrium_price.parse = TvbRange.uint
+
 -- Display: Equilibrium Price
 odx_odxsecuritytoken_pts_itch_v1_2.equilibrium_price.display = function(raw, value)
   -- Check null sentinel value
@@ -469,7 +481,7 @@ end
 odx_odxsecuritytoken_pts_itch_v1_2.equilibrium_price.dissect = function(buffer, offset, packet, parent)
   local length = odx_odxsecuritytoken_pts_itch_v1_2.equilibrium_price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = odx_odxsecuritytoken_pts_itch_v1_2.equilibrium_price.parse(range)
   local value = odx_odxsecuritytoken_pts_itch_v1_2.equilibrium_price.translate(raw)
   local display = odx_odxsecuritytoken_pts_itch_v1_2.equilibrium_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -507,6 +519,9 @@ odx_odxsecuritytoken_pts_itch_v1_2.executed_quantity = {}
 -- Size: Executed Quantity
 odx_odxsecuritytoken_pts_itch_v1_2.executed_quantity.size = 4
 
+-- Parse: Executed Quantity
+odx_odxsecuritytoken_pts_itch_v1_2.executed_quantity.parse = TvbRange.uint
+
 -- Display: Executed Quantity
 odx_odxsecuritytoken_pts_itch_v1_2.executed_quantity.display = function(value)
   return "Executed Quantity: "..value
@@ -516,7 +531,7 @@ end
 odx_odxsecuritytoken_pts_itch_v1_2.executed_quantity.dissect = function(buffer, offset, packet, parent)
   local length = odx_odxsecuritytoken_pts_itch_v1_2.executed_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = odx_odxsecuritytoken_pts_itch_v1_2.executed_quantity.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_2.executed_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_2.fields.executed_quantity, range, value, display)
@@ -553,6 +568,9 @@ odx_odxsecuritytoken_pts_itch_v1_2.lower_price_limit = {}
 -- Size: Lower Price Limit
 odx_odxsecuritytoken_pts_itch_v1_2.lower_price_limit.size = 4
 
+-- Parse: Lower Price Limit
+odx_odxsecuritytoken_pts_itch_v1_2.lower_price_limit.parse = TvbRange.uint
+
 -- Display: Lower Price Limit
 odx_odxsecuritytoken_pts_itch_v1_2.lower_price_limit.display = function(value)
   return "Lower Price Limit: "..value
@@ -567,7 +585,7 @@ end
 odx_odxsecuritytoken_pts_itch_v1_2.lower_price_limit.dissect = function(buffer, offset, packet, parent)
   local length = odx_odxsecuritytoken_pts_itch_v1_2.lower_price_limit.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = odx_odxsecuritytoken_pts_itch_v1_2.lower_price_limit.parse(range)
   local value = odx_odxsecuritytoken_pts_itch_v1_2.lower_price_limit.translate(raw)
   local display = odx_odxsecuritytoken_pts_itch_v1_2.lower_price_limit.display(value, buffer, offset, packet, parent)
 
@@ -582,6 +600,9 @@ odx_odxsecuritytoken_pts_itch_v1_2.match_number = {}
 -- Size: Match Number
 odx_odxsecuritytoken_pts_itch_v1_2.match_number.size = 8
 
+-- Parse: Match Number
+odx_odxsecuritytoken_pts_itch_v1_2.match_number.parse = TvbRange.uint64
+
 -- Display: Match Number
 odx_odxsecuritytoken_pts_itch_v1_2.match_number.display = function(value)
   return "Match Number: "..value
@@ -591,7 +612,7 @@ end
 odx_odxsecuritytoken_pts_itch_v1_2.match_number.dissect = function(buffer, offset, packet, parent)
   local length = odx_odxsecuritytoken_pts_itch_v1_2.match_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = odx_odxsecuritytoken_pts_itch_v1_2.match_number.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_2.match_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_2.fields.match_number, range, value, display)
@@ -605,6 +626,9 @@ odx_odxsecuritytoken_pts_itch_v1_2.nanoseconds = {}
 -- Size: Nanoseconds
 odx_odxsecuritytoken_pts_itch_v1_2.nanoseconds.size = 4
 
+-- Parse: Nanoseconds
+odx_odxsecuritytoken_pts_itch_v1_2.nanoseconds.parse = TvbRange.uint
+
 -- Display: Nanoseconds
 odx_odxsecuritytoken_pts_itch_v1_2.nanoseconds.display = function(value)
   return "Nanoseconds: "..value
@@ -614,7 +638,7 @@ end
 odx_odxsecuritytoken_pts_itch_v1_2.nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = odx_odxsecuritytoken_pts_itch_v1_2.nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = odx_odxsecuritytoken_pts_itch_v1_2.nanoseconds.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_2.nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_2.fields.nanoseconds, range, value, display)
@@ -628,6 +652,9 @@ odx_odxsecuritytoken_pts_itch_v1_2.new_order_number = {}
 -- Size: New Order Number
 odx_odxsecuritytoken_pts_itch_v1_2.new_order_number.size = 8
 
+-- Parse: New Order Number
+odx_odxsecuritytoken_pts_itch_v1_2.new_order_number.parse = TvbRange.uint64
+
 -- Display: New Order Number
 odx_odxsecuritytoken_pts_itch_v1_2.new_order_number.display = function(value)
   return "New Order Number: "..value
@@ -637,7 +664,7 @@ end
 odx_odxsecuritytoken_pts_itch_v1_2.new_order_number.dissect = function(buffer, offset, packet, parent)
   local length = odx_odxsecuritytoken_pts_itch_v1_2.new_order_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = odx_odxsecuritytoken_pts_itch_v1_2.new_order_number.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_2.new_order_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_2.fields.new_order_number, range, value, display)
@@ -650,6 +677,9 @@ odx_odxsecuritytoken_pts_itch_v1_2.occurred_as_cross = {}
 
 -- Size: Occurred As Cross
 odx_odxsecuritytoken_pts_itch_v1_2.occurred_as_cross.size = 1
+
+-- Parse: Occurred As Cross
+odx_odxsecuritytoken_pts_itch_v1_2.occurred_as_cross.parse = TvbRange.string
 
 -- Display: Occurred As Cross
 odx_odxsecuritytoken_pts_itch_v1_2.occurred_as_cross.labels = {
@@ -664,7 +694,7 @@ end
 odx_odxsecuritytoken_pts_itch_v1_2.occurred_as_cross.dissect = function(buffer, offset, packet, parent)
   local length = odx_odxsecuritytoken_pts_itch_v1_2.occurred_as_cross.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = odx_odxsecuritytoken_pts_itch_v1_2.occurred_as_cross.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_2.occurred_as_cross.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_2.fields.occurred_as_cross, range, value, display)
@@ -678,6 +708,9 @@ odx_odxsecuritytoken_pts_itch_v1_2.order_number = {}
 -- Size: Order Number
 odx_odxsecuritytoken_pts_itch_v1_2.order_number.size = 8
 
+-- Parse: Order Number
+odx_odxsecuritytoken_pts_itch_v1_2.order_number.parse = TvbRange.uint64
+
 -- Display: Order Number
 odx_odxsecuritytoken_pts_itch_v1_2.order_number.display = function(value)
   return "Order Number: "..value
@@ -687,7 +720,7 @@ end
 odx_odxsecuritytoken_pts_itch_v1_2.order_number.dissect = function(buffer, offset, packet, parent)
   local length = odx_odxsecuritytoken_pts_itch_v1_2.order_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = odx_odxsecuritytoken_pts_itch_v1_2.order_number.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_2.order_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_2.fields.order_number, range, value, display)
@@ -747,6 +780,9 @@ odx_odxsecuritytoken_pts_itch_v1_2.original_order_number = {}
 -- Size: Original Order Number
 odx_odxsecuritytoken_pts_itch_v1_2.original_order_number.size = 8
 
+-- Parse: Original Order Number
+odx_odxsecuritytoken_pts_itch_v1_2.original_order_number.parse = TvbRange.uint64
+
 -- Display: Original Order Number
 odx_odxsecuritytoken_pts_itch_v1_2.original_order_number.display = function(value)
   return "Original Order Number: "..value
@@ -756,7 +792,7 @@ end
 odx_odxsecuritytoken_pts_itch_v1_2.original_order_number.dissect = function(buffer, offset, packet, parent)
   local length = odx_odxsecuritytoken_pts_itch_v1_2.original_order_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = odx_odxsecuritytoken_pts_itch_v1_2.original_order_number.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_2.original_order_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_2.fields.original_order_number, range, value, display)
@@ -770,6 +806,9 @@ odx_odxsecuritytoken_pts_itch_v1_2.packet_length = {}
 -- Size: Packet Length
 odx_odxsecuritytoken_pts_itch_v1_2.packet_length.size = 2
 
+-- Parse: Packet Length
+odx_odxsecuritytoken_pts_itch_v1_2.packet_length.parse = TvbRange.uint
+
 -- Display: Packet Length
 odx_odxsecuritytoken_pts_itch_v1_2.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -779,7 +818,7 @@ end
 odx_odxsecuritytoken_pts_itch_v1_2.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = odx_odxsecuritytoken_pts_itch_v1_2.packet_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = odx_odxsecuritytoken_pts_itch_v1_2.packet_length.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_2.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_2.fields.packet_length, range, value, display)
@@ -816,6 +855,9 @@ odx_odxsecuritytoken_pts_itch_v1_2.price = {}
 -- Size: Price
 odx_odxsecuritytoken_pts_itch_v1_2.price.size = 4
 
+-- Parse: Price
+odx_odxsecuritytoken_pts_itch_v1_2.price.parse = TvbRange.uint
+
 -- Display: Price
 odx_odxsecuritytoken_pts_itch_v1_2.price.display = function(raw, value)
   -- Check null sentinel value
@@ -840,7 +882,7 @@ end
 odx_odxsecuritytoken_pts_itch_v1_2.price.dissect = function(buffer, offset, packet, parent)
   local length = odx_odxsecuritytoken_pts_itch_v1_2.price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = odx_odxsecuritytoken_pts_itch_v1_2.price.parse(range)
   local value = odx_odxsecuritytoken_pts_itch_v1_2.price.translate(raw)
   local display = odx_odxsecuritytoken_pts_itch_v1_2.price.display(raw, value, buffer, offset, packet, parent)
 
@@ -855,6 +897,9 @@ odx_odxsecuritytoken_pts_itch_v1_2.price_decimals = {}
 -- Size: Price Decimals
 odx_odxsecuritytoken_pts_itch_v1_2.price_decimals.size = 4
 
+-- Parse: Price Decimals
+odx_odxsecuritytoken_pts_itch_v1_2.price_decimals.parse = TvbRange.uint
+
 -- Display: Price Decimals
 odx_odxsecuritytoken_pts_itch_v1_2.price_decimals.display = function(value)
   return "Price Decimals: "..value
@@ -864,7 +909,7 @@ end
 odx_odxsecuritytoken_pts_itch_v1_2.price_decimals.dissect = function(buffer, offset, packet, parent)
   local length = odx_odxsecuritytoken_pts_itch_v1_2.price_decimals.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = odx_odxsecuritytoken_pts_itch_v1_2.price_decimals.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_2.price_decimals.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_2.fields.price_decimals, range, value, display)
@@ -877,6 +922,9 @@ odx_odxsecuritytoken_pts_itch_v1_2.price_start = {}
 
 -- Size: Price Start
 odx_odxsecuritytoken_pts_itch_v1_2.price_start.size = 4
+
+-- Parse: Price Start
+odx_odxsecuritytoken_pts_itch_v1_2.price_start.parse = TvbRange.uint
 
 -- Display: Price Start
 odx_odxsecuritytoken_pts_itch_v1_2.price_start.display = function(value)
@@ -892,7 +940,7 @@ end
 odx_odxsecuritytoken_pts_itch_v1_2.price_start.dissect = function(buffer, offset, packet, parent)
   local length = odx_odxsecuritytoken_pts_itch_v1_2.price_start.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = odx_odxsecuritytoken_pts_itch_v1_2.price_start.parse(range)
   local value = odx_odxsecuritytoken_pts_itch_v1_2.price_start.translate(raw)
   local display = odx_odxsecuritytoken_pts_itch_v1_2.price_start.display(value, buffer, offset, packet, parent)
 
@@ -906,6 +954,9 @@ odx_odxsecuritytoken_pts_itch_v1_2.price_tick_size = {}
 
 -- Size: Price Tick Size
 odx_odxsecuritytoken_pts_itch_v1_2.price_tick_size.size = 4
+
+-- Parse: Price Tick Size
+odx_odxsecuritytoken_pts_itch_v1_2.price_tick_size.parse = TvbRange.uint
 
 -- Display: Price Tick Size
 odx_odxsecuritytoken_pts_itch_v1_2.price_tick_size.display = function(value)
@@ -921,7 +972,7 @@ end
 odx_odxsecuritytoken_pts_itch_v1_2.price_tick_size.dissect = function(buffer, offset, packet, parent)
   local length = odx_odxsecuritytoken_pts_itch_v1_2.price_tick_size.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = odx_odxsecuritytoken_pts_itch_v1_2.price_tick_size.parse(range)
   local value = odx_odxsecuritytoken_pts_itch_v1_2.price_tick_size.translate(raw)
   local display = odx_odxsecuritytoken_pts_itch_v1_2.price_tick_size.display(value, buffer, offset, packet, parent)
 
@@ -936,6 +987,9 @@ odx_odxsecuritytoken_pts_itch_v1_2.price_tick_size_table_id = {}
 -- Size: Price Tick Size Table Id
 odx_odxsecuritytoken_pts_itch_v1_2.price_tick_size_table_id.size = 4
 
+-- Parse: Price Tick Size Table Id
+odx_odxsecuritytoken_pts_itch_v1_2.price_tick_size_table_id.parse = TvbRange.uint
+
 -- Display: Price Tick Size Table Id
 odx_odxsecuritytoken_pts_itch_v1_2.price_tick_size_table_id.display = function(value)
   return "Price Tick Size Table Id: "..value
@@ -945,7 +999,7 @@ end
 odx_odxsecuritytoken_pts_itch_v1_2.price_tick_size_table_id.dissect = function(buffer, offset, packet, parent)
   local length = odx_odxsecuritytoken_pts_itch_v1_2.price_tick_size_table_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = odx_odxsecuritytoken_pts_itch_v1_2.price_tick_size_table_id.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_2.price_tick_size_table_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_2.fields.price_tick_size_table_id, range, value, display)
@@ -959,6 +1013,9 @@ odx_odxsecuritytoken_pts_itch_v1_2.quantity = {}
 -- Size: Quantity
 odx_odxsecuritytoken_pts_itch_v1_2.quantity.size = 4
 
+-- Parse: Quantity
+odx_odxsecuritytoken_pts_itch_v1_2.quantity.parse = TvbRange.uint
+
 -- Display: Quantity
 odx_odxsecuritytoken_pts_itch_v1_2.quantity.display = function(value)
   return "Quantity: "..value
@@ -968,7 +1025,7 @@ end
 odx_odxsecuritytoken_pts_itch_v1_2.quantity.dissect = function(buffer, offset, packet, parent)
   local length = odx_odxsecuritytoken_pts_itch_v1_2.quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = odx_odxsecuritytoken_pts_itch_v1_2.quantity.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_2.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_2.fields.quantity, range, value, display)
@@ -981,6 +1038,9 @@ odx_odxsecuritytoken_pts_itch_v1_2.reject_reason_code = {}
 
 -- Size: Reject Reason Code
 odx_odxsecuritytoken_pts_itch_v1_2.reject_reason_code.size = 1
+
+-- Parse: Reject Reason Code
+odx_odxsecuritytoken_pts_itch_v1_2.reject_reason_code.parse = TvbRange.string
 
 -- Display: Reject Reason Code
 odx_odxsecuritytoken_pts_itch_v1_2.reject_reason_code.labels = {
@@ -996,7 +1056,7 @@ end
 odx_odxsecuritytoken_pts_itch_v1_2.reject_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = odx_odxsecuritytoken_pts_itch_v1_2.reject_reason_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = odx_odxsecuritytoken_pts_itch_v1_2.reject_reason_code.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_2.reject_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_2.fields.reject_reason_code, range, value, display)
@@ -1071,6 +1131,9 @@ odx_odxsecuritytoken_pts_itch_v1_2.restriction_of_market_order = {}
 -- Size: Restriction Of Market Order
 odx_odxsecuritytoken_pts_itch_v1_2.restriction_of_market_order.size = 1
 
+-- Parse: Restriction Of Market Order
+odx_odxsecuritytoken_pts_itch_v1_2.restriction_of_market_order.parse = TvbRange.string
+
 -- Display: Restriction Of Market Order
 odx_odxsecuritytoken_pts_itch_v1_2.restriction_of_market_order.labels = {
   ["Y"] = "Restriction Of Market Order: True (Y)",
@@ -1085,7 +1148,7 @@ end
 odx_odxsecuritytoken_pts_itch_v1_2.restriction_of_market_order.dissect = function(buffer, offset, packet, parent)
   local length = odx_odxsecuritytoken_pts_itch_v1_2.restriction_of_market_order.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = odx_odxsecuritytoken_pts_itch_v1_2.restriction_of_market_order.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_2.restriction_of_market_order.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_2.fields.restriction_of_market_order, range, value, display)
@@ -1099,6 +1162,9 @@ odx_odxsecuritytoken_pts_itch_v1_2.round_lot_size = {}
 -- Size: Round Lot Size
 odx_odxsecuritytoken_pts_itch_v1_2.round_lot_size.size = 4
 
+-- Parse: Round Lot Size
+odx_odxsecuritytoken_pts_itch_v1_2.round_lot_size.parse = TvbRange.uint
+
 -- Display: Round Lot Size
 odx_odxsecuritytoken_pts_itch_v1_2.round_lot_size.display = function(value)
   return "Round Lot Size: "..value
@@ -1108,7 +1174,7 @@ end
 odx_odxsecuritytoken_pts_itch_v1_2.round_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = odx_odxsecuritytoken_pts_itch_v1_2.round_lot_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = odx_odxsecuritytoken_pts_itch_v1_2.round_lot_size.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_2.round_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_2.fields.round_lot_size, range, value, display)
@@ -1121,6 +1187,9 @@ odx_odxsecuritytoken_pts_itch_v1_2.seconds = {}
 
 -- Size: Seconds
 odx_odxsecuritytoken_pts_itch_v1_2.seconds.size = 4
+
+-- Parse: Seconds
+odx_odxsecuritytoken_pts_itch_v1_2.seconds.parse = TvbRange.uint
 
 -- Store: Seconds
 odx_odxsecuritytoken_pts_itch_v1_2.seconds.current = nil
@@ -1141,7 +1210,7 @@ end
 odx_odxsecuritytoken_pts_itch_v1_2.seconds.dissect = function(buffer, offset, packet, parent)
   local length = odx_odxsecuritytoken_pts_itch_v1_2.seconds.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = odx_odxsecuritytoken_pts_itch_v1_2.seconds.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_2.seconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_2.fields.seconds, range, value, display)
@@ -1154,6 +1223,9 @@ odx_odxsecuritytoken_pts_itch_v1_2.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
 odx_odxsecuritytoken_pts_itch_v1_2.sequenced_message_type.size = 1
+
+-- Parse: Sequenced Message Type
+odx_odxsecuritytoken_pts_itch_v1_2.sequenced_message_type.parse = TvbRange.string
 
 -- Display: Sequenced Message Type
 odx_odxsecuritytoken_pts_itch_v1_2.sequenced_message_type.labels = {
@@ -1178,7 +1250,7 @@ end
 odx_odxsecuritytoken_pts_itch_v1_2.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = odx_odxsecuritytoken_pts_itch_v1_2.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = odx_odxsecuritytoken_pts_itch_v1_2.sequenced_message_type.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_2.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_2.fields.sequenced_message_type, range, value, display)
@@ -1191,6 +1263,9 @@ odx_odxsecuritytoken_pts_itch_v1_2.server_packet_type = {}
 
 -- Size: Server Packet Type
 odx_odxsecuritytoken_pts_itch_v1_2.server_packet_type.size = 1
+
+-- Parse: Server Packet Type
+odx_odxsecuritytoken_pts_itch_v1_2.server_packet_type.parse = TvbRange.string
 
 -- Display: Server Packet Type
 odx_odxsecuritytoken_pts_itch_v1_2.server_packet_type.labels = {
@@ -1210,7 +1285,7 @@ end
 odx_odxsecuritytoken_pts_itch_v1_2.server_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = odx_odxsecuritytoken_pts_itch_v1_2.server_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = odx_odxsecuritytoken_pts_itch_v1_2.server_packet_type.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_2.server_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_2.fields.server_packet_type, range, value, display)
@@ -1258,6 +1333,9 @@ odx_odxsecuritytoken_pts_itch_v1_2.system_event = {}
 -- Size: System Event
 odx_odxsecuritytoken_pts_itch_v1_2.system_event.size = 1
 
+-- Parse: System Event
+odx_odxsecuritytoken_pts_itch_v1_2.system_event.parse = TvbRange.string
+
 -- Display: System Event
 odx_odxsecuritytoken_pts_itch_v1_2.system_event.labels = {
   ["O"] = "System Event: Start Of Messages (O)",
@@ -1272,7 +1350,7 @@ end
 odx_odxsecuritytoken_pts_itch_v1_2.system_event.dissect = function(buffer, offset, packet, parent)
   local length = odx_odxsecuritytoken_pts_itch_v1_2.system_event.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = odx_odxsecuritytoken_pts_itch_v1_2.system_event.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_2.system_event.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_2.fields.system_event, range, value, display)
@@ -1285,6 +1363,9 @@ odx_odxsecuritytoken_pts_itch_v1_2.termination_flag = {}
 
 -- Size: Termination Flag
 odx_odxsecuritytoken_pts_itch_v1_2.termination_flag.size = 1
+
+-- Parse: Termination Flag
+odx_odxsecuritytoken_pts_itch_v1_2.termination_flag.parse = TvbRange.string
 
 -- Display: Termination Flag
 odx_odxsecuritytoken_pts_itch_v1_2.termination_flag.labels = {
@@ -1300,7 +1381,7 @@ end
 odx_odxsecuritytoken_pts_itch_v1_2.termination_flag.dissect = function(buffer, offset, packet, parent)
   local length = odx_odxsecuritytoken_pts_itch_v1_2.termination_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = odx_odxsecuritytoken_pts_itch_v1_2.termination_flag.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_2.termination_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_2.fields.termination_flag, range, value, display)
@@ -1313,6 +1394,9 @@ odx_odxsecuritytoken_pts_itch_v1_2.trade_price = {}
 
 -- Size: Trade Price
 odx_odxsecuritytoken_pts_itch_v1_2.trade_price.size = 4
+
+-- Parse: Trade Price
+odx_odxsecuritytoken_pts_itch_v1_2.trade_price.parse = TvbRange.uint
 
 -- Display: Trade Price
 odx_odxsecuritytoken_pts_itch_v1_2.trade_price.display = function(value)
@@ -1328,7 +1412,7 @@ end
 odx_odxsecuritytoken_pts_itch_v1_2.trade_price.dissect = function(buffer, offset, packet, parent)
   local length = odx_odxsecuritytoken_pts_itch_v1_2.trade_price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = odx_odxsecuritytoken_pts_itch_v1_2.trade_price.parse(range)
   local value = odx_odxsecuritytoken_pts_itch_v1_2.trade_price.translate(raw)
   local display = odx_odxsecuritytoken_pts_itch_v1_2.trade_price.display(value, buffer, offset, packet, parent)
 
@@ -1342,6 +1426,9 @@ odx_odxsecuritytoken_pts_itch_v1_2.trading_state = {}
 
 -- Size: Trading State
 odx_odxsecuritytoken_pts_itch_v1_2.trading_state.size = 1
+
+-- Parse: Trading State
+odx_odxsecuritytoken_pts_itch_v1_2.trading_state.parse = TvbRange.string
 
 -- Display: Trading State
 odx_odxsecuritytoken_pts_itch_v1_2.trading_state.labels = {
@@ -1357,7 +1444,7 @@ end
 odx_odxsecuritytoken_pts_itch_v1_2.trading_state.dissect = function(buffer, offset, packet, parent)
   local length = odx_odxsecuritytoken_pts_itch_v1_2.trading_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = odx_odxsecuritytoken_pts_itch_v1_2.trading_state.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_2.trading_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_2.fields.trading_state, range, value, display)
@@ -1390,6 +1477,9 @@ odx_odxsecuritytoken_pts_itch_v1_2.unsequenced_message_type = {}
 -- Size: Unsequenced Message Type
 odx_odxsecuritytoken_pts_itch_v1_2.unsequenced_message_type.size = 1
 
+-- Parse: Unsequenced Message Type
+odx_odxsecuritytoken_pts_itch_v1_2.unsequenced_message_type.parse = TvbRange.string
+
 -- Display: Unsequenced Message Type
 odx_odxsecuritytoken_pts_itch_v1_2.unsequenced_message_type.display = function(value)
   return "Unsequenced Message Type: "..value
@@ -1399,7 +1489,7 @@ end
 odx_odxsecuritytoken_pts_itch_v1_2.unsequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = odx_odxsecuritytoken_pts_itch_v1_2.unsequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = odx_odxsecuritytoken_pts_itch_v1_2.unsequenced_message_type.parse(range)
   local display = odx_odxsecuritytoken_pts_itch_v1_2.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_odx_odxsecuritytoken_pts_itch_v1_2.fields.unsequenced_message_type, range, value, display)
@@ -1412,6 +1502,9 @@ odx_odxsecuritytoken_pts_itch_v1_2.upper_price_limit = {}
 
 -- Size: Upper Price Limit
 odx_odxsecuritytoken_pts_itch_v1_2.upper_price_limit.size = 4
+
+-- Parse: Upper Price Limit
+odx_odxsecuritytoken_pts_itch_v1_2.upper_price_limit.parse = TvbRange.uint
 
 -- Display: Upper Price Limit
 odx_odxsecuritytoken_pts_itch_v1_2.upper_price_limit.display = function(value)
@@ -1427,7 +1520,7 @@ end
 odx_odxsecuritytoken_pts_itch_v1_2.upper_price_limit.dissect = function(buffer, offset, packet, parent)
   local length = odx_odxsecuritytoken_pts_itch_v1_2.upper_price_limit.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = odx_odxsecuritytoken_pts_itch_v1_2.upper_price_limit.parse(range)
   local value = odx_odxsecuritytoken_pts_itch_v1_2.upper_price_limit.translate(raw)
   local display = odx_odxsecuritytoken_pts_itch_v1_2.upper_price_limit.display(value, buffer, offset, packet, parent)
 

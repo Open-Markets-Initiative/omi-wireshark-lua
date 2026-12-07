@@ -168,6 +168,9 @@ otcmarkets_overnight_topofbook_link_v1_0.ask_price = {}
 -- Size: Ask Price
 otcmarkets_overnight_topofbook_link_v1_0.ask_price.size = 8
 
+-- Parse: Ask Price
+otcmarkets_overnight_topofbook_link_v1_0.ask_price.parse = TvbRange.uint64
+
 -- Display: Ask Price
 otcmarkets_overnight_topofbook_link_v1_0.ask_price.display = function(value)
   return "Ask Price: "..value
@@ -182,7 +185,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.ask_price.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.ask_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = otcmarkets_overnight_topofbook_link_v1_0.ask_price.parse(range)
   local value = otcmarkets_overnight_topofbook_link_v1_0.ask_price.translate(raw)
   local display = otcmarkets_overnight_topofbook_link_v1_0.ask_price.display(value, buffer, offset, packet, parent)
 
@@ -197,6 +200,9 @@ otcmarkets_overnight_topofbook_link_v1_0.ask_volume = {}
 -- Size: Ask Volume
 otcmarkets_overnight_topofbook_link_v1_0.ask_volume.size = 4
 
+-- Parse: Ask Volume
+otcmarkets_overnight_topofbook_link_v1_0.ask_volume.parse = TvbRange.uint
+
 -- Display: Ask Volume
 otcmarkets_overnight_topofbook_link_v1_0.ask_volume.display = function(value)
   return "Ask Volume: "..value
@@ -206,7 +212,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.ask_volume.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.ask_volume.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.ask_volume.parse(range)
   local display = otcmarkets_overnight_topofbook_link_v1_0.ask_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_overnight_topofbook_link_v1_0.fields.ask_volume, range, value, display)
@@ -219,6 +225,9 @@ otcmarkets_overnight_topofbook_link_v1_0.asset_class = {}
 
 -- Size: Asset Class
 otcmarkets_overnight_topofbook_link_v1_0.asset_class.size = 1
+
+-- Parse: Asset Class
+otcmarkets_overnight_topofbook_link_v1_0.asset_class.parse = TvbRange.uint
 
 -- Display: Asset Class
 otcmarkets_overnight_topofbook_link_v1_0.asset_class.labels = {
@@ -234,7 +243,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.asset_class.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.asset_class.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.asset_class.parse(range)
   local display = otcmarkets_overnight_topofbook_link_v1_0.asset_class.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_overnight_topofbook_link_v1_0.fields.asset_class, range, value, display)
@@ -247,6 +256,9 @@ otcmarkets_overnight_topofbook_link_v1_0.bid_price = {}
 
 -- Size: Bid Price
 otcmarkets_overnight_topofbook_link_v1_0.bid_price.size = 8
+
+-- Parse: Bid Price
+otcmarkets_overnight_topofbook_link_v1_0.bid_price.parse = TvbRange.uint64
 
 -- Display: Bid Price
 otcmarkets_overnight_topofbook_link_v1_0.bid_price.display = function(value)
@@ -262,7 +274,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.bid_price.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.bid_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = otcmarkets_overnight_topofbook_link_v1_0.bid_price.parse(range)
   local value = otcmarkets_overnight_topofbook_link_v1_0.bid_price.translate(raw)
   local display = otcmarkets_overnight_topofbook_link_v1_0.bid_price.display(value, buffer, offset, packet, parent)
 
@@ -277,6 +289,9 @@ otcmarkets_overnight_topofbook_link_v1_0.bid_volume = {}
 -- Size: Bid Volume
 otcmarkets_overnight_topofbook_link_v1_0.bid_volume.size = 4
 
+-- Parse: Bid Volume
+otcmarkets_overnight_topofbook_link_v1_0.bid_volume.parse = TvbRange.uint
+
 -- Display: Bid Volume
 otcmarkets_overnight_topofbook_link_v1_0.bid_volume.display = function(value)
   return "Bid Volume: "..value
@@ -286,7 +301,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.bid_volume.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.bid_volume.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.bid_volume.parse(range)
   local display = otcmarkets_overnight_topofbook_link_v1_0.bid_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_overnight_topofbook_link_v1_0.fields.bid_volume, range, value, display)
@@ -299,6 +314,9 @@ otcmarkets_overnight_topofbook_link_v1_0.current_inside_closing_price = {}
 
 -- Size: Current Inside Closing Price
 otcmarkets_overnight_topofbook_link_v1_0.current_inside_closing_price.size = 8
+
+-- Parse: Current Inside Closing Price
+otcmarkets_overnight_topofbook_link_v1_0.current_inside_closing_price.parse = TvbRange.uint64
 
 -- Display: Current Inside Closing Price
 otcmarkets_overnight_topofbook_link_v1_0.current_inside_closing_price.display = function(value)
@@ -314,7 +332,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.current_inside_closing_price.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.current_inside_closing_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = otcmarkets_overnight_topofbook_link_v1_0.current_inside_closing_price.parse(range)
   local value = otcmarkets_overnight_topofbook_link_v1_0.current_inside_closing_price.translate(raw)
   local display = otcmarkets_overnight_topofbook_link_v1_0.current_inside_closing_price.display(value, buffer, offset, packet, parent)
 
@@ -329,6 +347,9 @@ otcmarkets_overnight_topofbook_link_v1_0.current_inside_imbalance_quantity = {}
 -- Size: Current Inside Imbalance Quantity
 otcmarkets_overnight_topofbook_link_v1_0.current_inside_imbalance_quantity.size = 4
 
+-- Parse: Current Inside Imbalance Quantity
+otcmarkets_overnight_topofbook_link_v1_0.current_inside_imbalance_quantity.parse = TvbRange.uint
+
 -- Display: Current Inside Imbalance Quantity
 otcmarkets_overnight_topofbook_link_v1_0.current_inside_imbalance_quantity.display = function(value)
   return "Current Inside Imbalance Quantity: "..value
@@ -338,7 +359,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.current_inside_imbalance_quantity.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.current_inside_imbalance_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.current_inside_imbalance_quantity.parse(range)
   local display = otcmarkets_overnight_topofbook_link_v1_0.current_inside_imbalance_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_overnight_topofbook_link_v1_0.fields.current_inside_imbalance_quantity, range, value, display)
@@ -351,6 +372,9 @@ otcmarkets_overnight_topofbook_link_v1_0.current_inside_imbalance_side = {}
 
 -- Size: Current Inside Imbalance Side
 otcmarkets_overnight_topofbook_link_v1_0.current_inside_imbalance_side.size = 1
+
+-- Parse: Current Inside Imbalance Side
+otcmarkets_overnight_topofbook_link_v1_0.current_inside_imbalance_side.parse = TvbRange.string
 
 -- Display: Current Inside Imbalance Side
 otcmarkets_overnight_topofbook_link_v1_0.current_inside_imbalance_side.labels = {
@@ -368,7 +392,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.current_inside_imbalance_side.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.current_inside_imbalance_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.current_inside_imbalance_side.parse(range)
   local display = otcmarkets_overnight_topofbook_link_v1_0.current_inside_imbalance_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_overnight_topofbook_link_v1_0.fields.current_inside_imbalance_side, range, value, display)
@@ -382,6 +406,9 @@ otcmarkets_overnight_topofbook_link_v1_0.current_inside_paired_shares = {}
 -- Size: Current Inside Paired Shares
 otcmarkets_overnight_topofbook_link_v1_0.current_inside_paired_shares.size = 4
 
+-- Parse: Current Inside Paired Shares
+otcmarkets_overnight_topofbook_link_v1_0.current_inside_paired_shares.parse = TvbRange.uint
+
 -- Display: Current Inside Paired Shares
 otcmarkets_overnight_topofbook_link_v1_0.current_inside_paired_shares.display = function(value)
   return "Current Inside Paired Shares: "..value
@@ -391,7 +418,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.current_inside_paired_shares.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.current_inside_paired_shares.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.current_inside_paired_shares.parse(range)
   local display = otcmarkets_overnight_topofbook_link_v1_0.current_inside_paired_shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_overnight_topofbook_link_v1_0.fields.current_inside_paired_shares, range, value, display)
@@ -405,6 +432,9 @@ otcmarkets_overnight_topofbook_link_v1_0.deprecated = {}
 -- Size: Deprecated
 otcmarkets_overnight_topofbook_link_v1_0.deprecated.size = 4
 
+-- Parse: Deprecated
+otcmarkets_overnight_topofbook_link_v1_0.deprecated.parse = TvbRange.uint
+
 -- Display: Deprecated
 otcmarkets_overnight_topofbook_link_v1_0.deprecated.display = function(value)
   return "Deprecated: "..value
@@ -414,7 +444,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.deprecated.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.deprecated.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.deprecated.parse(range)
   local display = otcmarkets_overnight_topofbook_link_v1_0.deprecated.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_overnight_topofbook_link_v1_0.fields.deprecated, range, value, display)
@@ -427,6 +457,9 @@ otcmarkets_overnight_topofbook_link_v1_0.full_closing_price = {}
 
 -- Size: Full Closing Price
 otcmarkets_overnight_topofbook_link_v1_0.full_closing_price.size = 8
+
+-- Parse: Full Closing Price
+otcmarkets_overnight_topofbook_link_v1_0.full_closing_price.parse = TvbRange.uint64
 
 -- Display: Full Closing Price
 otcmarkets_overnight_topofbook_link_v1_0.full_closing_price.display = function(value)
@@ -442,7 +475,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.full_closing_price.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.full_closing_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = otcmarkets_overnight_topofbook_link_v1_0.full_closing_price.parse(range)
   local value = otcmarkets_overnight_topofbook_link_v1_0.full_closing_price.translate(raw)
   local display = otcmarkets_overnight_topofbook_link_v1_0.full_closing_price.display(value, buffer, offset, packet, parent)
 
@@ -457,11 +490,14 @@ otcmarkets_overnight_topofbook_link_v1_0.last_update_milli = {}
 -- Size: Last Update Milli
 otcmarkets_overnight_topofbook_link_v1_0.last_update_milli.size = 8
 
+-- Parse: Last Update Milli
+otcmarkets_overnight_topofbook_link_v1_0.last_update_milli.parse = TvbRange.uint64
+
 -- Dissect: Last Update Milli
 otcmarkets_overnight_topofbook_link_v1_0.last_update_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.last_update_milli.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.last_update_milli.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_overnight_topofbook_link_v1_0.fields.last_update_milli
@@ -480,6 +516,9 @@ otcmarkets_overnight_topofbook_link_v1_0.message_count = {}
 -- Size: Message Count
 otcmarkets_overnight_topofbook_link_v1_0.message_count.size = 1
 
+-- Parse: Message Count
+otcmarkets_overnight_topofbook_link_v1_0.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 otcmarkets_overnight_topofbook_link_v1_0.message_count.display = function(value)
   return "Message Count: "..value
@@ -489,7 +528,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.message_count.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.message_count.parse(range)
   local display = otcmarkets_overnight_topofbook_link_v1_0.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_overnight_topofbook_link_v1_0.fields.message_count, range, value, display)
@@ -503,6 +542,9 @@ otcmarkets_overnight_topofbook_link_v1_0.message_size = {}
 -- Size: Message Size
 otcmarkets_overnight_topofbook_link_v1_0.message_size.size = 2
 
+-- Parse: Message Size
+otcmarkets_overnight_topofbook_link_v1_0.message_size.parse = TvbRange.uint
+
 -- Display: Message Size
 otcmarkets_overnight_topofbook_link_v1_0.message_size.display = function(value)
   return "Message Size: "..value
@@ -512,7 +554,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.message_size.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.message_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.message_size.parse(range)
   local display = otcmarkets_overnight_topofbook_link_v1_0.message_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_overnight_topofbook_link_v1_0.fields.message_size, range, value, display)
@@ -525,6 +567,9 @@ otcmarkets_overnight_topofbook_link_v1_0.message_type = {}
 
 -- Size: Message Type
 otcmarkets_overnight_topofbook_link_v1_0.message_type.size = 1
+
+-- Parse: Message Type
+otcmarkets_overnight_topofbook_link_v1_0.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 otcmarkets_overnight_topofbook_link_v1_0.message_type.labels = {
@@ -545,7 +590,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.message_type.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.message_type.parse(range)
   local display = otcmarkets_overnight_topofbook_link_v1_0.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_overnight_topofbook_link_v1_0.fields.message_type, range, value, display)
@@ -558,6 +603,9 @@ otcmarkets_overnight_topofbook_link_v1_0.moc_shares_unmatched = {}
 
 -- Size: Moc Shares Unmatched
 otcmarkets_overnight_topofbook_link_v1_0.moc_shares_unmatched.size = 1
+
+-- Parse: Moc Shares Unmatched
+otcmarkets_overnight_topofbook_link_v1_0.moc_shares_unmatched.parse = TvbRange.string
 
 -- Display: Moc Shares Unmatched
 otcmarkets_overnight_topofbook_link_v1_0.moc_shares_unmatched.labels = {
@@ -574,7 +622,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.moc_shares_unmatched.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.moc_shares_unmatched.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.moc_shares_unmatched.parse(range)
   local display = otcmarkets_overnight_topofbook_link_v1_0.moc_shares_unmatched.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_overnight_topofbook_link_v1_0.fields.moc_shares_unmatched, range, value, display)
@@ -588,6 +636,9 @@ otcmarkets_overnight_topofbook_link_v1_0.next_sequence_number = {}
 -- Size: Next Sequence Number
 otcmarkets_overnight_topofbook_link_v1_0.next_sequence_number.size = 4
 
+-- Parse: Next Sequence Number
+otcmarkets_overnight_topofbook_link_v1_0.next_sequence_number.parse = TvbRange.uint
+
 -- Display: Next Sequence Number
 otcmarkets_overnight_topofbook_link_v1_0.next_sequence_number.display = function(value)
   return "Next Sequence Number: "..value
@@ -597,7 +648,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.next_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.next_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.next_sequence_number.parse(range)
   local display = otcmarkets_overnight_topofbook_link_v1_0.next_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_overnight_topofbook_link_v1_0.fields.next_sequence_number, range, value, display)
@@ -610,6 +661,9 @@ otcmarkets_overnight_topofbook_link_v1_0.ocio_only_closing_price = {}
 
 -- Size: Ocio Only Closing Price
 otcmarkets_overnight_topofbook_link_v1_0.ocio_only_closing_price.size = 8
+
+-- Parse: Ocio Only Closing Price
+otcmarkets_overnight_topofbook_link_v1_0.ocio_only_closing_price.parse = TvbRange.uint64
 
 -- Display: Ocio Only Closing Price
 otcmarkets_overnight_topofbook_link_v1_0.ocio_only_closing_price.display = function(value)
@@ -625,7 +679,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.ocio_only_closing_price.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.ocio_only_closing_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = otcmarkets_overnight_topofbook_link_v1_0.ocio_only_closing_price.parse(range)
   local value = otcmarkets_overnight_topofbook_link_v1_0.ocio_only_closing_price.translate(raw)
   local display = otcmarkets_overnight_topofbook_link_v1_0.ocio_only_closing_price.display(value, buffer, offset, packet, parent)
 
@@ -639,6 +693,9 @@ otcmarkets_overnight_topofbook_link_v1_0.packet_milli = {}
 
 -- Size: Packet Milli
 otcmarkets_overnight_topofbook_link_v1_0.packet_milli.size = 4
+
+-- Parse: Packet Milli
+otcmarkets_overnight_topofbook_link_v1_0.packet_milli.parse = TvbRange.uint
 
 -- Display: Packet Milli
 otcmarkets_overnight_topofbook_link_v1_0.packet_milli.display = function(value, buffer, offset, packet, parent)
@@ -680,7 +737,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.packet_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.packet_milli.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.packet_milli.parse(range)
   local display = otcmarkets_overnight_topofbook_link_v1_0.packet_milli.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_overnight_topofbook_link_v1_0.fields.packet_milli, range, value, display)
@@ -694,6 +751,9 @@ otcmarkets_overnight_topofbook_link_v1_0.packet_size = {}
 -- Size: Packet Size
 otcmarkets_overnight_topofbook_link_v1_0.packet_size.size = 2
 
+-- Parse: Packet Size
+otcmarkets_overnight_topofbook_link_v1_0.packet_size.parse = TvbRange.uint
+
 -- Display: Packet Size
 otcmarkets_overnight_topofbook_link_v1_0.packet_size.display = function(value)
   return "Packet Size: "..value
@@ -703,7 +763,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.packet_size.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.packet_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.packet_size.parse(range)
   local display = otcmarkets_overnight_topofbook_link_v1_0.packet_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_overnight_topofbook_link_v1_0.fields.packet_size, range, value, display)
@@ -717,11 +777,14 @@ otcmarkets_overnight_topofbook_link_v1_0.recovery_start_time = {}
 -- Size: Recovery Start Time
 otcmarkets_overnight_topofbook_link_v1_0.recovery_start_time.size = 8
 
+-- Parse: Recovery Start Time
+otcmarkets_overnight_topofbook_link_v1_0.recovery_start_time.parse = TvbRange.uint64
+
 -- Dissect: Recovery Start Time
 otcmarkets_overnight_topofbook_link_v1_0.recovery_start_time.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.recovery_start_time.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.recovery_start_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_overnight_topofbook_link_v1_0.fields.recovery_start_time
@@ -740,6 +803,9 @@ otcmarkets_overnight_topofbook_link_v1_0.recovery_type = {}
 -- Size: Recovery Type
 otcmarkets_overnight_topofbook_link_v1_0.recovery_type.size = 1
 
+-- Parse: Recovery Type
+otcmarkets_overnight_topofbook_link_v1_0.recovery_type.parse = TvbRange.uint
+
 -- Display: Recovery Type
 otcmarkets_overnight_topofbook_link_v1_0.recovery_type.labels = {
   [83] = "Recovery Type: Scheduling Start (83)",
@@ -754,7 +820,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.recovery_type.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.recovery_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.recovery_type.parse(range)
   local display = otcmarkets_overnight_topofbook_link_v1_0.recovery_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_overnight_topofbook_link_v1_0.fields.recovery_type, range, value, display)
@@ -767,6 +833,9 @@ otcmarkets_overnight_topofbook_link_v1_0.reporting_status = {}
 
 -- Size: Reporting Status
 otcmarkets_overnight_topofbook_link_v1_0.reporting_status.size = 1
+
+-- Parse: Reporting Status
+otcmarkets_overnight_topofbook_link_v1_0.reporting_status.parse = TvbRange.string
 
 -- Display: Reporting Status
 otcmarkets_overnight_topofbook_link_v1_0.reporting_status.labels = {
@@ -790,7 +859,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.reporting_status.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.reporting_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.reporting_status.parse(range)
   local display = otcmarkets_overnight_topofbook_link_v1_0.reporting_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_overnight_topofbook_link_v1_0.fields.reporting_status, range, value, display)
@@ -803,6 +872,9 @@ otcmarkets_overnight_topofbook_link_v1_0.security_action = {}
 
 -- Size: Security Action
 otcmarkets_overnight_topofbook_link_v1_0.security_action.size = 1
+
+-- Parse: Security Action
+otcmarkets_overnight_topofbook_link_v1_0.security_action.parse = TvbRange.uint
 
 -- Display: Security Action
 otcmarkets_overnight_topofbook_link_v1_0.security_action.labels = {
@@ -820,7 +892,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.security_action.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.security_action.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.security_action.parse(range)
   local display = otcmarkets_overnight_topofbook_link_v1_0.security_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_overnight_topofbook_link_v1_0.fields.security_action, range, value, display)
@@ -834,6 +906,9 @@ otcmarkets_overnight_topofbook_link_v1_0.security_id = {}
 -- Size: Security Id
 otcmarkets_overnight_topofbook_link_v1_0.security_id.size = 4
 
+-- Parse: Security Id
+otcmarkets_overnight_topofbook_link_v1_0.security_id.parse = TvbRange.uint
+
 -- Display: Security Id
 otcmarkets_overnight_topofbook_link_v1_0.security_id.display = function(value)
   return "Security Id: "..value
@@ -843,7 +918,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.security_id.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.security_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.security_id.parse(range)
   local display = otcmarkets_overnight_topofbook_link_v1_0.security_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_overnight_topofbook_link_v1_0.fields.security_id, range, value, display)
@@ -856,6 +931,9 @@ otcmarkets_overnight_topofbook_link_v1_0.security_status = {}
 
 -- Size: Security Status
 otcmarkets_overnight_topofbook_link_v1_0.security_status.size = 1
+
+-- Parse: Security Status
+otcmarkets_overnight_topofbook_link_v1_0.security_status.parse = TvbRange.string
 
 -- Display: Security Status
 otcmarkets_overnight_topofbook_link_v1_0.security_status.labels = {
@@ -877,7 +955,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.security_status.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.security_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.security_status.parse(range)
   local display = otcmarkets_overnight_topofbook_link_v1_0.security_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_overnight_topofbook_link_v1_0.fields.security_status, range, value, display)
@@ -891,6 +969,9 @@ otcmarkets_overnight_topofbook_link_v1_0.seq_num = {}
 -- Size: Seq Num
 otcmarkets_overnight_topofbook_link_v1_0.seq_num.size = 4
 
+-- Parse: Seq Num
+otcmarkets_overnight_topofbook_link_v1_0.seq_num.parse = TvbRange.uint
+
 -- Display: Seq Num
 otcmarkets_overnight_topofbook_link_v1_0.seq_num.display = function(value)
   return "Seq Num: "..value
@@ -900,7 +981,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.seq_num.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.seq_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.seq_num.parse(range)
   local display = otcmarkets_overnight_topofbook_link_v1_0.seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_overnight_topofbook_link_v1_0.fields.seq_num, range, value, display)
@@ -914,11 +995,14 @@ otcmarkets_overnight_topofbook_link_v1_0.session_time = {}
 -- Size: Session Time
 otcmarkets_overnight_topofbook_link_v1_0.session_time.size = 8
 
+-- Parse: Session Time
+otcmarkets_overnight_topofbook_link_v1_0.session_time.parse = TvbRange.uint64
+
 -- Dissect: Session Time
 otcmarkets_overnight_topofbook_link_v1_0.session_time.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.session_time.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.session_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_overnight_topofbook_link_v1_0.fields.session_time
@@ -937,11 +1021,14 @@ otcmarkets_overnight_topofbook_link_v1_0.spin_end_time_milli = {}
 -- Size: Spin End Time Milli
 otcmarkets_overnight_topofbook_link_v1_0.spin_end_time_milli.size = 8
 
+-- Parse: Spin End Time Milli
+otcmarkets_overnight_topofbook_link_v1_0.spin_end_time_milli.parse = TvbRange.uint64
+
 -- Dissect: Spin End Time Milli
 otcmarkets_overnight_topofbook_link_v1_0.spin_end_time_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.spin_end_time_milli.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.spin_end_time_milli.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_overnight_topofbook_link_v1_0.fields.spin_end_time_milli
@@ -960,6 +1047,9 @@ otcmarkets_overnight_topofbook_link_v1_0.spin_last_seq_num = {}
 -- Size: Spin Last Seq Num
 otcmarkets_overnight_topofbook_link_v1_0.spin_last_seq_num.size = 4
 
+-- Parse: Spin Last Seq Num
+otcmarkets_overnight_topofbook_link_v1_0.spin_last_seq_num.parse = TvbRange.uint
+
 -- Display: Spin Last Seq Num
 otcmarkets_overnight_topofbook_link_v1_0.spin_last_seq_num.display = function(value)
   return "Spin Last Seq Num: "..value
@@ -969,7 +1059,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.spin_last_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.spin_last_seq_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.spin_last_seq_num.parse(range)
   local display = otcmarkets_overnight_topofbook_link_v1_0.spin_last_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_overnight_topofbook_link_v1_0.fields.spin_last_seq_num, range, value, display)
@@ -983,6 +1073,9 @@ otcmarkets_overnight_topofbook_link_v1_0.spin_msg_ct = {}
 -- Size: Spin Msg Ct
 otcmarkets_overnight_topofbook_link_v1_0.spin_msg_ct.size = 4
 
+-- Parse: Spin Msg Ct
+otcmarkets_overnight_topofbook_link_v1_0.spin_msg_ct.parse = TvbRange.uint
+
 -- Display: Spin Msg Ct
 otcmarkets_overnight_topofbook_link_v1_0.spin_msg_ct.display = function(value)
   return "Spin Msg Ct: "..value
@@ -992,7 +1085,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.spin_msg_ct.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.spin_msg_ct.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.spin_msg_ct.parse(range)
   local display = otcmarkets_overnight_topofbook_link_v1_0.spin_msg_ct.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_overnight_topofbook_link_v1_0.fields.spin_msg_ct, range, value, display)
@@ -1006,11 +1099,14 @@ otcmarkets_overnight_topofbook_link_v1_0.spin_start_time_milli = {}
 -- Size: Spin Start Time Milli
 otcmarkets_overnight_topofbook_link_v1_0.spin_start_time_milli.size = 8
 
+-- Parse: Spin Start Time Milli
+otcmarkets_overnight_topofbook_link_v1_0.spin_start_time_milli.parse = TvbRange.uint64
+
 -- Dissect: Spin Start Time Milli
 otcmarkets_overnight_topofbook_link_v1_0.spin_start_time_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.spin_start_time_milli.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.spin_start_time_milli.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_overnight_topofbook_link_v1_0.fields.spin_start_time_milli
@@ -1029,6 +1125,9 @@ otcmarkets_overnight_topofbook_link_v1_0.spin_type = {}
 -- Size: Spin Type
 otcmarkets_overnight_topofbook_link_v1_0.spin_type.size = 1
 
+-- Parse: Spin Type
+otcmarkets_overnight_topofbook_link_v1_0.spin_type.parse = TvbRange.uint
+
 -- Display: Spin Type
 otcmarkets_overnight_topofbook_link_v1_0.spin_type.labels = {
   [1] = "Spin Type: Reference (1)",
@@ -1042,7 +1141,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.spin_type.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.spin_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.spin_type.parse(range)
   local display = otcmarkets_overnight_topofbook_link_v1_0.spin_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_overnight_topofbook_link_v1_0.fields.spin_type, range, value, display)
@@ -1056,6 +1155,9 @@ otcmarkets_overnight_topofbook_link_v1_0.symbol = {}
 -- Size: Symbol
 otcmarkets_overnight_topofbook_link_v1_0.symbol.size = 14
 
+-- Parse: Symbol
+otcmarkets_overnight_topofbook_link_v1_0.symbol.parse = TvbRange.string
+
 -- Display: Symbol
 otcmarkets_overnight_topofbook_link_v1_0.symbol.display = function(value)
   return "Symbol: "..value
@@ -1065,7 +1167,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.symbol.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.symbol.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.symbol.parse(range)
   local display = otcmarkets_overnight_topofbook_link_v1_0.symbol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_overnight_topofbook_link_v1_0.fields.symbol, range, value, display)
@@ -1078,6 +1180,9 @@ otcmarkets_overnight_topofbook_link_v1_0.tier = {}
 
 -- Size: Tier
 otcmarkets_overnight_topofbook_link_v1_0.tier.size = 1
+
+-- Parse: Tier
+otcmarkets_overnight_topofbook_link_v1_0.tier.parse = TvbRange.uint
 
 -- Display: Tier
 otcmarkets_overnight_topofbook_link_v1_0.tier.labels = {
@@ -1100,7 +1205,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.tier.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.tier.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.tier.parse(range)
   local display = otcmarkets_overnight_topofbook_link_v1_0.tier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_overnight_topofbook_link_v1_0.fields.tier, range, value, display)
@@ -1113,6 +1218,9 @@ otcmarkets_overnight_topofbook_link_v1_0.time = {}
 
 -- Size: Time
 otcmarkets_overnight_topofbook_link_v1_0.time.size = 4
+
+-- Parse: Time
+otcmarkets_overnight_topofbook_link_v1_0.time.parse = TvbRange.uint
 
 -- Display: Time
 otcmarkets_overnight_topofbook_link_v1_0.time.display = function(value, buffer, offset, packet, parent)
@@ -1154,7 +1262,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.time.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.time.parse(range)
   local display = otcmarkets_overnight_topofbook_link_v1_0.time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_overnight_topofbook_link_v1_0.fields.time, range, value, display)
@@ -1167,6 +1275,9 @@ otcmarkets_overnight_topofbook_link_v1_0.trading_session = {}
 
 -- Size: Trading Session
 otcmarkets_overnight_topofbook_link_v1_0.trading_session.size = 1
+
+-- Parse: Trading Session
+otcmarkets_overnight_topofbook_link_v1_0.trading_session.parse = TvbRange.uint
 
 -- Display: Trading Session
 otcmarkets_overnight_topofbook_link_v1_0.trading_session.labels = {
@@ -1183,7 +1294,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.trading_session.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.trading_session.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.trading_session.parse(range)
   local display = otcmarkets_overnight_topofbook_link_v1_0.trading_session.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_overnight_topofbook_link_v1_0.fields.trading_session, range, value, display)
@@ -1196,6 +1307,9 @@ otcmarkets_overnight_topofbook_link_v1_0.unsolicited = {}
 
 -- Size: Unsolicited
 otcmarkets_overnight_topofbook_link_v1_0.unsolicited.size = 1
+
+-- Parse: Unsolicited
+otcmarkets_overnight_topofbook_link_v1_0.unsolicited.parse = TvbRange.string
 
 -- Display: Unsolicited
 otcmarkets_overnight_topofbook_link_v1_0.unsolicited.labels = {
@@ -1211,7 +1325,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.unsolicited.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_overnight_topofbook_link_v1_0.unsolicited.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.unsolicited.parse(range)
   local display = otcmarkets_overnight_topofbook_link_v1_0.unsolicited.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_overnight_topofbook_link_v1_0.fields.unsolicited, range, value, display)
@@ -1418,6 +1532,9 @@ otcmarkets_overnight_topofbook_link_v1_0.security_flags = {}
 -- Size: Security Flags
 otcmarkets_overnight_topofbook_link_v1_0.security_flags.size = 2
 
+-- Parse: Security Flags
+otcmarkets_overnight_topofbook_link_v1_0.security_flags.parse = TvbRange.uint
+
 -- Display: Security Flags
 otcmarkets_overnight_topofbook_link_v1_0.security_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -1472,7 +1589,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.security_flags.dissect = function(buffer, offset, packet, parent)
   local size = otcmarkets_overnight_topofbook_link_v1_0.security_flags.size
   local range = buffer(offset, size)
-  local value = range:uint()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.security_flags.parse(range)
   local display = otcmarkets_overnight_topofbook_link_v1_0.security_flags.display(range, value, packet, parent)
   local element = parent:add(omi_otcmarkets_overnight_topofbook_link_v1_0.fields.security_flags, range, display)
 
@@ -1884,6 +2001,9 @@ otcmarkets_overnight_topofbook_link_v1_0.packet_flag = {}
 -- Size: Packet Flag
 otcmarkets_overnight_topofbook_link_v1_0.packet_flag.size = 1
 
+-- Parse: Packet Flag
+otcmarkets_overnight_topofbook_link_v1_0.packet_flag.parse = TvbRange.le_uint
+
 -- Display: Packet Flag
 otcmarkets_overnight_topofbook_link_v1_0.packet_flag.display = function(range, value, packet, parent)
   local flags = {}
@@ -1931,7 +2051,7 @@ end
 otcmarkets_overnight_topofbook_link_v1_0.packet_flag.dissect = function(buffer, offset, packet, parent)
   local size = otcmarkets_overnight_topofbook_link_v1_0.packet_flag.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = otcmarkets_overnight_topofbook_link_v1_0.packet_flag.parse(range)
   local display = otcmarkets_overnight_topofbook_link_v1_0.packet_flag.display(range, value, packet, parent)
   local element = parent:add(omi_otcmarkets_overnight_topofbook_link_v1_0.fields.packet_flag, range, display)
 

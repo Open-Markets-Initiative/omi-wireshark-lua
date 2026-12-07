@@ -142,9 +142,9 @@ omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.trade_message = ProtoF
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.experts.undecoded = ProtoExpert.new("omi.miax.pearloptions.clearingtradedrop.ctd.v1.2.c.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.experts.trailing_bytes = ProtoExpert.new("omi.miax.pearloptions.clearingtradedrop.ctd.v1.2.c.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.experts.sesm_packet_length_too_small = ProtoExpert.new("omi.miax.pearloptions.clearingtradedrop.ctd.v1.2.c.sesmpacketlengthtoosmall", "Sesm Packet Length too small to reach the end of its Sesm Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.experts.undecoded = ProtoExpert.new("miax.pearloptions.clearingtradedrop.ctd.v1.2.c.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.experts.trailing_bytes = ProtoExpert.new("miax.pearloptions.clearingtradedrop.ctd.v1.2.c.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.experts.sesm_packet_length_too_small = ProtoExpert.new("miax.pearloptions.clearingtradedrop.ctd.v1.2.c.sesmpacketlengthtoosmall", "Sesm Packet Length too small to reach the end of its Sesm Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Miax PearlOptions ClearingTradeDrop Ctd 1.2.c Formatting
@@ -290,6 +290,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.bulk_liquidity_index = {}
 -- Size: Bulk Liquidity Index
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.bulk_liquidity_index.size = 1
 
+-- Parse: Bulk Liquidity Index
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.bulk_liquidity_index.parse = TvbRange.uint
+
 -- Display: Bulk Liquidity Index
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.bulk_liquidity_index.display = function(value)
   return "Bulk Liquidity Index: "..value
@@ -299,7 +302,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.bulk_liquidity_index.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.bulk_liquidity_index.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.bulk_liquidity_index.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.bulk_liquidity_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.bulk_liquidity_index, range, value, display)
@@ -312,6 +315,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.call_or_put = {}
 
 -- Size: Call Or Put
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.call_or_put.size = 1
+
+-- Parse: Call Or Put
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.call_or_put.parse = TvbRange.string
 
 -- Display: Call Or Put
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.call_or_put.labels = {
@@ -327,7 +333,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.call_or_put.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.call_or_put.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.call_or_put.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.call_or_put.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.call_or_put, range, value, display)
@@ -340,6 +346,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.class_fee_type = {}
 
 -- Size: Class Fee Type
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.class_fee_type.size = 1
+
+-- Parse: Class Fee Type
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.class_fee_type.parse = TvbRange.string
 
 -- Display: Class Fee Type
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.class_fee_type.labels = {
@@ -354,7 +363,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.class_fee_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.class_fee_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.class_fee_type.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.class_fee_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.class_fee_type, range, value, display)
@@ -391,6 +400,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.clearing_number = {}
 -- Size: Clearing Number
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.clearing_number.size = 4
 
+-- Parse: Clearing Number
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.clearing_number.parse = TvbRange.le_uint
+
 -- Display: Clearing Number
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.clearing_number.display = function(value)
   return "Clearing Number: "..value
@@ -400,7 +412,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.clearing_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.clearing_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.clearing_number.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.clearing_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.clearing_number, range, value, display)
@@ -414,6 +426,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.client_message_id = {}
 -- Size: Client Message Id
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.client_message_id.size = 4
 
+-- Parse: Client Message Id
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.client_message_id.parse = TvbRange.le_uint
+
 -- Display: Client Message Id
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.client_message_id.display = function(value)
   return "Client Message Id: "..value
@@ -423,7 +438,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.client_message_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.client_message_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.client_message_id.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.client_message_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.client_message_id, range, value, display)
@@ -437,6 +452,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.client_order_id = {}
 -- Size: Client Order Id
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.client_order_id.size = 4
 
+-- Parse: Client Order Id
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.client_order_id.parse = TvbRange.le_uint
+
 -- Display: Client Order Id
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.client_order_id.display = function(value)
   return "Client Order Id: "..value
@@ -446,7 +464,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.client_order_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.client_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.client_order_id.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.client_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.client_order_id, range, value, display)
@@ -460,6 +478,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.cmta = {}
 -- Size: Cmta
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.cmta.size = 4
 
+-- Parse: Cmta
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.cmta.parse = TvbRange.le_uint
+
 -- Display: Cmta
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.cmta.display = function(value)
   return "Cmta: "..value
@@ -469,7 +490,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.cmta.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.cmta.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.cmta.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.cmta.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.cmta, range, value, display)
@@ -506,6 +527,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.configured_counting_time_period =
 -- Size: Configured Counting Time Period
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.configured_counting_time_period.size = 4
 
+-- Parse: Configured Counting Time Period
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.configured_counting_time_period.parse = TvbRange.le_uint
+
 -- Display: Configured Counting Time Period
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.configured_counting_time_period.display = function(value)
   return "Configured Counting Time Period: "..value
@@ -515,7 +539,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.configured_counting_time_period.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.configured_counting_time_period.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.configured_counting_time_period.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.configured_counting_time_period.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.configured_counting_time_period, range, value, display)
@@ -529,6 +553,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.configured_max_quantity = {}
 -- Size: Configured Max Quantity
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.configured_max_quantity.size = 4
 
+-- Parse: Configured Max Quantity
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.configured_max_quantity.parse = TvbRange.le_uint
+
 -- Display: Configured Max Quantity
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.configured_max_quantity.display = function(value)
   return "Configured Max Quantity: "..value
@@ -538,7 +565,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.configured_max_quantity.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.configured_max_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.configured_max_quantity.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.configured_max_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.configured_max_quantity, range, value, display)
@@ -552,6 +579,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_clearing_number = {}
 -- Size: Contra Clearing Number
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_clearing_number.size = 4
 
+-- Parse: Contra Clearing Number
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_clearing_number.parse = TvbRange.le_uint
+
 -- Display: Contra Clearing Number
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_clearing_number.display = function(value)
   return "Contra Clearing Number: "..value
@@ -561,7 +591,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_clearing_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_clearing_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_clearing_number.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_clearing_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.contra_clearing_number, range, value, display)
@@ -575,6 +605,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_cmta = {}
 -- Size: Contra Cmta
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_cmta.size = 4
 
+-- Parse: Contra Cmta
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_cmta.parse = TvbRange.le_uint
+
 -- Display: Contra Cmta
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_cmta.display = function(value)
   return "Contra Cmta: "..value
@@ -584,7 +617,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_cmta.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_cmta.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_cmta.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_cmta.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.contra_cmta, range, value, display)
@@ -597,6 +630,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_member_type = {}
 
 -- Size: Contra Member Type
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_member_type.size = 1
+
+-- Parse: Contra Member Type
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_member_type.parse = TvbRange.string
 
 -- Display: Contra Member Type
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_member_type.labels = {
@@ -613,7 +649,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_member_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_member_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_member_type.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_member_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.contra_member_type, range, value, display)
@@ -626,6 +662,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_origin = {}
 
 -- Size: Contra Origin
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_origin.size = 1
+
+-- Parse: Contra Origin
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_origin.parse = TvbRange.string
 
 -- Display: Contra Origin
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_origin.labels = {
@@ -645,7 +684,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_origin.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_origin.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_origin.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_origin.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.contra_origin, range, value, display)
@@ -658,6 +697,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_time_in_force = {}
 
 -- Size: Contra Time In Force
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_time_in_force.size = 1
+
+-- Parse: Contra Time In Force
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_time_in_force.parse = TvbRange.string
 
 -- Display: Contra Time In Force
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_time_in_force.labels = {
@@ -675,7 +717,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_time_in_force.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_time_in_force.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_time_in_force.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.contra_time_in_force.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.contra_time_in_force, range, value, display)
@@ -689,6 +731,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.correction_number = {}
 -- Size: Correction Number
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.correction_number.size = 1
 
+-- Parse: Correction Number
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.correction_number.parse = TvbRange.uint
+
 -- Display: Correction Number
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.correction_number.display = function(value)
   return "Correction Number: "..value
@@ -698,7 +743,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.correction_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.correction_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.correction_number.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.correction_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.correction_number, range, value, display)
@@ -711,6 +756,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.correction_type = {}
 
 -- Size: Correction Type
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.correction_type.size = 1
+
+-- Parse: Correction Type
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.correction_type.parse = TvbRange.string
 
 -- Display: Correction Type
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.correction_type.labels = {
@@ -729,7 +777,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.correction_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.correction_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.correction_type.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.correction_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.correction_type, range, value, display)
@@ -766,6 +814,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.current_quantity = {}
 -- Size: Current Quantity
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.current_quantity.size = 4
 
+-- Parse: Current Quantity
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.current_quantity.parse = TvbRange.le_uint
+
 -- Display: Current Quantity
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.current_quantity.display = function(value)
   return "Current Quantity: "..value
@@ -775,7 +826,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.current_quantity.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.current_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.current_quantity.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.current_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.current_quantity, range, value, display)
@@ -789,6 +840,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.end_sequence_number = {}
 -- Size: End Sequence Number
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.end_sequence_number.size = 8
 
+-- Parse: End Sequence Number
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.end_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: End Sequence Number
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.end_sequence_number.display = function(value)
   return "End Sequence Number: "..value
@@ -798,7 +852,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.end_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.end_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.end_sequence_number.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.end_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.end_sequence_number, range, value, display)
@@ -812,6 +866,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.event_id = {}
 -- Size: Event Id
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.event_id.size = 4
 
+-- Parse: Event Id
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.event_id.parse = TvbRange.le_uint
+
 -- Display: Event Id
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.event_id.display = function(value)
   return "Event Id: "..value
@@ -821,7 +878,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.event_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.event_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.event_id.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.event_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.event_id, range, value, display)
@@ -834,6 +891,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.event_type = {}
 
 -- Size: Event Type
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.event_type.size = 1
+
+-- Parse: Event Type
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.event_type.parse = TvbRange.string
 
 -- Display: Event Type
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.event_type.labels = {
@@ -856,7 +916,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.event_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.event_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.event_type.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.event_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.event_type, range, value, display)
@@ -892,6 +952,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.execution_exchange = {}
 
 -- Size: Execution Exchange
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.execution_exchange.size = 1
+
+-- Parse: Execution Exchange
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.execution_exchange.parse = TvbRange.string
 
 -- Display: Execution Exchange
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.execution_exchange.display = function(value)
@@ -954,7 +1017,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.execution_exchange.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.execution_exchange.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.execution_exchange.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.execution_exchange.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.execution_exchange, range, value, display)
@@ -968,6 +1031,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.execution_id = {}
 -- Size: Execution Id
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.execution_id.size = 8
 
+-- Parse: Execution Id
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.execution_id.parse = TvbRange.le_uint64
+
 -- Display: Execution Id
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.execution_id.display = function(value)
   return "Execution Id: "..value
@@ -977,7 +1043,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.execution_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.execution_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.execution_id.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.execution_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.execution_id, range, value, display)
@@ -991,6 +1057,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.expiration_date = {}
 -- Size: Expiration Date
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.expiration_date.size = 4
 
+-- Parse: Expiration Date
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.expiration_date.parse = TvbRange.le_uint
+
 -- Display: Expiration Date
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.expiration_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -1003,7 +1072,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.expiration_date.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.expiration_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.expiration_date.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.expiration_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.expiration_date, range, value, display)
@@ -1050,6 +1119,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.free_trading_condition = {}
 -- Size: Free Trading Condition
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.free_trading_condition.size = 1
 
+-- Parse: Free Trading Condition
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.free_trading_condition.parse = TvbRange.string
+
 -- Display: Free Trading Condition
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.free_trading_condition.display = function(value)
   if value == "1" then
@@ -1072,7 +1144,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.free_trading_condition.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.free_trading_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.free_trading_condition.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.free_trading_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.free_trading_condition, range, value, display)
@@ -1085,6 +1157,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.goodbye_reason = {}
 
 -- Size: Goodbye Reason
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.goodbye_reason.size = 1
+
+-- Parse: Goodbye Reason
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.goodbye_reason.parse = TvbRange.string
 
 -- Display: Goodbye Reason
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.goodbye_reason.labels = {
@@ -1101,7 +1176,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.goodbye_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.goodbye_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.goodbye_reason.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.goodbye_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.goodbye_reason, range, value, display)
@@ -1115,6 +1190,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.highest_sequence_number = {}
 -- Size: Highest Sequence Number
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.highest_sequence_number.size = 8
 
+-- Parse: Highest Sequence Number
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.highest_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Highest Sequence Number
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.highest_sequence_number.display = function(value)
   return "Highest Sequence Number: "..value
@@ -1124,7 +1202,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.highest_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.highest_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.highest_sequence_number.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.highest_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.highest_sequence_number, range, value, display)
@@ -1137,6 +1215,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.liquidity_indicator = {}
 
 -- Size: Liquidity Indicator
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.liquidity_indicator.size = 1
+
+-- Parse: Liquidity Indicator
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.liquidity_indicator.parse = TvbRange.string
 
 -- Display: Liquidity Indicator
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.liquidity_indicator.display = function(value)
@@ -1157,7 +1238,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.liquidity_indicator.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.liquidity_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.liquidity_indicator.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.liquidity_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.liquidity_indicator, range, value, display)
@@ -1170,6 +1251,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.liquidity_type = {}
 
 -- Size: Liquidity Type
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.liquidity_type.size = 1
+
+-- Parse: Liquidity Type
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.liquidity_type.parse = TvbRange.string
 
 -- Display: Liquidity Type
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.liquidity_type.display = function(value)
@@ -1193,7 +1277,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.liquidity_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.liquidity_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.liquidity_type.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.liquidity_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.liquidity_type, range, value, display)
@@ -1206,6 +1290,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.login_status = {}
 
 -- Size: Login Status
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.login_status.size = 1
+
+-- Parse: Login Status
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.login_status.parse = TvbRange.string
 
 -- Display: Login Status
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.login_status.display = function(value)
@@ -1238,7 +1325,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.login_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.login_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.login_status.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.login_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.login_status, range, value, display)
@@ -1251,6 +1338,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.logout_reason = {}
 
 -- Size: Logout Reason
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.logout_reason.size = 1
+
+-- Parse: Logout Reason
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.logout_reason.parse = TvbRange.string
 
 -- Display: Logout Reason
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.logout_reason.display = function(value)
@@ -1274,7 +1364,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.logout_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.logout_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.logout_reason.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.logout_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.logout_reason, range, value, display)
@@ -1307,6 +1397,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.market_state = {}
 -- Size: Market State
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.market_state.size = 1
 
+-- Parse: Market State
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.market_state.parse = TvbRange.string
+
 -- Display: Market State
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.market_state.display = function(value)
   if value == "T" then
@@ -1329,7 +1422,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.market_state.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.market_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.market_state.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.market_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.market_state, range, value, display)
@@ -1343,6 +1436,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.max_peak_quantity = {}
 -- Size: Max Peak Quantity
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.max_peak_quantity.size = 4
 
+-- Parse: Max Peak Quantity
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.max_peak_quantity.parse = TvbRange.le_uint
+
 -- Display: Max Peak Quantity
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.max_peak_quantity.display = function(value)
   return "Max Peak Quantity: "..value
@@ -1352,7 +1448,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.max_peak_quantity.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.max_peak_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.max_peak_quantity.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.max_peak_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.max_peak_quantity, range, value, display)
@@ -1365,6 +1461,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.member_type = {}
 
 -- Size: Member Type
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.member_type.size = 1
+
+-- Parse: Member Type
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.member_type.parse = TvbRange.string
 
 -- Display: Member Type
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.member_type.labels = {
@@ -1381,7 +1480,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.member_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.member_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.member_type.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.member_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.member_type, range, value, display)
@@ -1418,6 +1517,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.metric_type = {}
 -- Size: Metric Type
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.metric_type.size = 1
 
+-- Parse: Metric Type
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.metric_type.parse = TvbRange.string
+
 -- Display: Metric Type
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.metric_type.labels = {
   ["C"] = "Metric Type: Rate Of Executed Order Contracts (C)",
@@ -1433,7 +1535,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.metric_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.metric_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.metric_type.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.metric_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.metric_type, range, value, display)
@@ -1516,6 +1618,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.notification_time = {}
 -- Size: Notification Time
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.notification_time.size = 8
 
+-- Parse: Notification Time
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.notification_time.parse = TvbRange.le_uint64
+
 -- Display: Notification Time
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.notification_time.display = function(value, buffer, offset, packet, parent)
   -- Raw display mode
@@ -1556,7 +1661,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.notification_time.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.notification_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.notification_time.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.notification_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.notification_time, range, value, display)
@@ -1569,6 +1674,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.open_close_indicator = {}
 
 -- Size: Open Close Indicator
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.open_close_indicator.size = 1
+
+-- Parse: Open Close Indicator
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.open_close_indicator.parse = TvbRange.string
 
 -- Display: Open Close Indicator
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.open_close_indicator.labels = {
@@ -1584,7 +1692,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.open_close_indicator.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.open_close_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.open_close_indicator.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.open_close_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.open_close_indicator, range, value, display)
@@ -1597,6 +1705,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.order_date = {}
 
 -- Size: Order Date
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.order_date.size = 4
+
+-- Parse: Order Date
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.order_date.parse = TvbRange.le_uint
 
 -- Display: Order Date
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.order_date.display = function(value)
@@ -1615,7 +1726,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.order_date.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.order_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.order_date.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.order_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.order_date, range, value, display)
@@ -1628,6 +1739,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.origin = {}
 
 -- Size: Origin
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.origin.size = 1
+
+-- Parse: Origin
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.origin.parse = TvbRange.string
 
 -- Display: Origin
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.origin.labels = {
@@ -1647,7 +1761,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.origin.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.origin.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.origin.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.origin.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.origin, range, value, display)
@@ -1660,6 +1774,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.pearl_bbo_posting_increment_indic
 
 -- Size: Pearl Bbo Posting Increment Indicator
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.pearl_bbo_posting_increment_indicator.size = 1
+
+-- Parse: Pearl Bbo Posting Increment Indicator
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.pearl_bbo_posting_increment_indicator.parse = TvbRange.string
 
 -- Display: Pearl Bbo Posting Increment Indicator
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.pearl_bbo_posting_increment_indicator.labels = {
@@ -1676,7 +1793,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.pearl_bbo_posting_increment_indicator.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.pearl_bbo_posting_increment_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.pearl_bbo_posting_increment_indicator.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.pearl_bbo_posting_increment_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.pearl_bbo_posting_increment_indicator, range, value, display)
@@ -1690,6 +1807,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.percentage_level = {}
 -- Size: Percentage Level
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.percentage_level.size = 1
 
+-- Parse: Percentage Level
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.percentage_level.parse = TvbRange.uint
+
 -- Display: Percentage Level
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.percentage_level.display = function(value)
   return "Percentage Level: "..value
@@ -1699,7 +1819,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.percentage_level.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.percentage_level.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.percentage_level.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.percentage_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.percentage_level, range, value, display)
@@ -1712,6 +1832,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.price = {}
 
 -- Size: Price
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.price.size = 4
+
+-- Parse: Price
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.price.parse = TvbRange.le_uint
 
 -- Display: Price
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.price.display = function(value)
@@ -1727,7 +1850,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.price.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.price.parse(range)
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.price.translate(raw)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.price.display(value, buffer, offset, packet, parent)
 
@@ -1741,6 +1864,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.processing_time = {}
 
 -- Size: Processing Time
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.processing_time.size = 8
+
+-- Parse: Processing Time
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.processing_time.parse = TvbRange.le_uint64
 
 -- Display: Processing Time
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.processing_time.display = function(value, buffer, offset, packet, parent)
@@ -1782,7 +1908,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.processing_time.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.processing_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.processing_time.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.processing_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.processing_time, range, value, display)
@@ -1796,6 +1922,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.product_id = {}
 -- Size: Product Id
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.product_id.size = 4
 
+-- Parse: Product Id
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.product_id.parse = TvbRange.le_uint
+
 -- Display: Product Id
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.product_id.display = function(value)
   return "Product Id: "..value
@@ -1805,7 +1934,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.product_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.product_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.product_id.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.product_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.product_id, range, value, display)
@@ -1818,6 +1947,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.protection_type = {}
 
 -- Size: Protection Type
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.protection_type.size = 1
+
+-- Parse: Protection Type
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.protection_type.parse = TvbRange.string
 
 -- Display: Protection Type
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.protection_type.labels = {
@@ -1835,7 +1967,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.protection_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.protection_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.protection_type.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.protection_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.protection_type, range, value, display)
@@ -1849,6 +1981,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_correction_number = {}
 -- Size: Reference Correction Number
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_correction_number.size = 1
 
+-- Parse: Reference Correction Number
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_correction_number.parse = TvbRange.uint
+
 -- Display: Reference Correction Number
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_correction_number.display = function(value)
   return "Reference Correction Number: "..value
@@ -1858,7 +1993,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_correction_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_correction_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_correction_number.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_correction_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.reference_correction_number, range, value, display)
@@ -1872,6 +2007,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_trade_id = {}
 -- Size: Reference Trade Id
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_trade_id.size = 4
 
+-- Parse: Reference Trade Id
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_trade_id.parse = TvbRange.le_uint
+
 -- Display: Reference Trade Id
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_trade_id.display = function(value)
   return "Reference Trade Id: "..value
@@ -1881,7 +2019,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_trade_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_trade_id.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.reference_trade_id, range, value, display)
@@ -1894,6 +2032,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_trade_time = {}
 
 -- Size: Reference Trade Time
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_trade_time.size = 8
+
+-- Parse: Reference Trade Time
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_trade_time.parse = TvbRange.le_uint64
 
 -- Display: Reference Trade Time
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_trade_time.display = function(value, buffer, offset, packet, parent)
@@ -1935,7 +2076,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_trade_time.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_trade_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_trade_time.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reference_trade_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.reference_trade_time, range, value, display)
@@ -1949,6 +2090,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.requested_sequence_number = {}
 -- Size: Requested Sequence Number
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.requested_sequence_number.size = 8
 
+-- Parse: Requested Sequence Number
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.requested_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Requested Sequence Number
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.requested_sequence_number.display = function(value)
   return "Requested Sequence Number: "..value
@@ -1958,7 +2102,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.requested_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.requested_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.requested_sequence_number.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.requested_sequence_number, range, value, display)
@@ -1972,6 +2116,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.requested_session = {}
 -- Size: Requested Session
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.requested_session.size = 1
 
+-- Parse: Requested Session
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.requested_session.parse = TvbRange.uint
+
 -- Display: Requested Session
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.requested_session.display = function(value)
   return "Requested Session: "..value
@@ -1981,7 +2128,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.requested_session.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.requested_session.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.requested_session.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.requested_session.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.requested_session, range, value, display)
@@ -1995,6 +2142,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_15 = {}
 -- Size: Reserved 15
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_15.size = 15
 
+-- Parse: Reserved 15
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_15.parse = TvbRange.bytes
+
 -- Display: Reserved 15
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_15.display = function(value)
   return "Reserved 15: "..value
@@ -2004,7 +2154,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_15.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_15.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_15.parse(range):tohex(false, " ")
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_15.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.reserved_15, range, range:raw(), display)
@@ -2018,6 +2168,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_16 = {}
 -- Size: Reserved 16
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_16.size = 16
 
+-- Parse: Reserved 16
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_16.parse = TvbRange.bytes
+
 -- Display: Reserved 16
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_16.display = function(value)
   return "Reserved 16: "..value
@@ -2027,7 +2180,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_16.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_16.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_16.parse(range):tohex(false, " ")
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_16.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.reserved_16, range, range:raw(), display)
@@ -2041,6 +2194,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_20 = {}
 -- Size: Reserved 20
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_20.size = 20
 
+-- Parse: Reserved 20
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_20.parse = TvbRange.bytes
+
 -- Display: Reserved 20
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_20.display = function(value)
   return "Reserved 20: "..value
@@ -2050,7 +2206,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_20.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_20.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_20.parse(range):tohex(false, " ")
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_20.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.reserved_20, range, range:raw(), display)
@@ -2064,6 +2220,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_32 = {}
 -- Size: Reserved 32
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_32.size = 32
 
+-- Parse: Reserved 32
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_32.parse = TvbRange.bytes
+
 -- Display: Reserved 32
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_32.display = function(value)
   return "Reserved 32: "..value
@@ -2073,7 +2232,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_32.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_32.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_32.parse(range):tohex(false, " ")
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_32.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.reserved_32, range, range:raw(), display)
@@ -2087,6 +2246,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_8 = {}
 -- Size: Reserved 8
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_8.size = 8
 
+-- Parse: Reserved 8
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_8.parse = TvbRange.bytes
+
 -- Display: Reserved 8
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_8.display = function(value)
   return "Reserved 8: "..value
@@ -2096,7 +2258,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_8.parse(range):tohex(false, " ")
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.reserved_8, range, range:raw(), display)
@@ -2133,6 +2295,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.routed_order_quantity = {}
 -- Size: Routed Order Quantity
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.routed_order_quantity.size = 4
 
+-- Parse: Routed Order Quantity
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.routed_order_quantity.parse = TvbRange.le_uint
+
 -- Display: Routed Order Quantity
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.routed_order_quantity.display = function(value)
   return "Routed Order Quantity: "..value
@@ -2142,7 +2307,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.routed_order_quantity.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.routed_order_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.routed_order_quantity.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.routed_order_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.routed_order_quantity, range, value, display)
@@ -2156,6 +2321,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.second_reserved_20 = {}
 -- Size: Second Reserved 20
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.second_reserved_20.size = 20
 
+-- Parse: Second Reserved 20
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.second_reserved_20.parse = TvbRange.bytes
+
 -- Display: Second Reserved 20
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.second_reserved_20.display = function(value)
   return "Second Reserved 20: "..value
@@ -2165,7 +2333,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.second_reserved_20.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.second_reserved_20.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.second_reserved_20.parse(range):tohex(false, " ")
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.second_reserved_20.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.second_reserved_20, range, range:raw(), display)
@@ -2179,6 +2347,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.second_reserved_8 = {}
 -- Size: Second Reserved 8
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.second_reserved_8.size = 8
 
+-- Parse: Second Reserved 8
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.second_reserved_8.parse = TvbRange.bytes
+
 -- Display: Second Reserved 8
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.second_reserved_8.display = function(value)
   return "Second Reserved 8: "..value
@@ -2188,7 +2359,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.second_reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.second_reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.second_reserved_8.parse(range):tohex(false, " ")
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.second_reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.second_reserved_8, range, range:raw(), display)
@@ -2225,6 +2396,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sequence_number = {}
 -- Size: Sequence Number
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sequence_number.size = 8
 
+-- Parse: Sequence Number
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Sequence Number
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -2234,7 +2408,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sequence_number.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.sequence_number, range, value, display)
@@ -2247,6 +2421,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sequenced_message_type.size = 1
+
+-- Parse: Sequenced Message Type
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sequenced_message_type.parse = TvbRange.string
 
 -- Display: Sequenced Message Type
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sequenced_message_type.labels = {
@@ -2263,7 +2440,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sequenced_message_type.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.sequenced_message_type, range, value, display)
@@ -2277,6 +2454,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_packet_length = {}
 -- Size: Sesm Packet Length
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_packet_length.size = 2
 
+-- Parse: Sesm Packet Length
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_packet_length.parse = TvbRange.le_uint
+
 -- Display: Sesm Packet Length
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_packet_length.display = function(value)
   return "Sesm Packet Length: "..value
@@ -2286,7 +2466,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_packet_length.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_packet_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_packet_length.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.sesm_packet_length, range, value, display)
@@ -2299,6 +2479,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_packet_type = {}
 
 -- Size: Sesm Packet Type
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_packet_type.size = 1
+
+-- Parse: Sesm Packet Type
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_packet_type.parse = TvbRange.string
 
 -- Display: Sesm Packet Type
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_packet_type.labels = {
@@ -2324,7 +2507,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_packet_type.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.sesm_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.sesm_packet_type, range, value, display)
@@ -2361,6 +2544,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.session_id = {}
 -- Size: Session Id
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.session_id.size = 1
 
+-- Parse: Session Id
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.session_id.parse = TvbRange.uint
+
 -- Display: Session Id
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.session_id.display = function(value)
   return "Session Id: "..value
@@ -2370,7 +2556,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.session_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.session_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.session_id.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.session_id, range, value, display)
@@ -2383,6 +2569,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.side = {}
 
 -- Size: Side
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.side.size = 1
+
+-- Parse: Side
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.side.parse = TvbRange.string
 
 -- Display: Side
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.side.labels = {
@@ -2398,7 +2587,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.side.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.side.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.side, range, value, display)
@@ -2412,6 +2601,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.size = {}
 -- Size: Size
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.size.size = 4
 
+-- Parse: Size
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.size.parse = TvbRange.le_uint
+
 -- Display: Size
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.size.display = function(value)
   return "Size: "..value
@@ -2421,7 +2613,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.size.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.size.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.size, range, value, display)
@@ -2435,6 +2627,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.start_sequence_number = {}
 -- Size: Start Sequence Number
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.start_sequence_number.size = 8
 
+-- Parse: Start Sequence Number
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.start_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Start Sequence Number
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.start_sequence_number.display = function(value)
   return "Start Sequence Number: "..value
@@ -2444,7 +2639,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.start_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.start_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.start_sequence_number.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.start_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.start_sequence_number, range, value, display)
@@ -2457,6 +2652,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.strike_price = {}
 
 -- Size: Strike Price
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.strike_price.size = 4
+
+-- Parse: Strike Price
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.strike_price.parse = TvbRange.le_uint
 
 -- Display: Strike Price
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.strike_price.display = function(value)
@@ -2472,7 +2670,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.strike_price.parse(range)
   local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.strike_price.translate(raw)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.strike_price.display(value, buffer, offset, packet, parent)
 
@@ -2510,6 +2708,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.system_status = {}
 -- Size: System Status
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.system_status.size = 1
 
+-- Parse: System Status
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.system_status.parse = TvbRange.string
+
 -- Display: System Status
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.system_status.labels = {
   ["C"] = "System Status: End Of Application Messages (C)",
@@ -2525,7 +2726,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.system_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.system_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.system_status.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.system_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.system_status, range, value, display)
@@ -2558,6 +2759,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.third_reserved_20 = {}
 -- Size: Third Reserved 20
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.third_reserved_20.size = 20
 
+-- Parse: Third Reserved 20
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.third_reserved_20.parse = TvbRange.bytes
+
 -- Display: Third Reserved 20
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.third_reserved_20.display = function(value)
   return "Third Reserved 20: "..value
@@ -2567,7 +2771,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.third_reserved_20.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.third_reserved_20.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.third_reserved_20.parse(range):tohex(false, " ")
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.third_reserved_20.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.third_reserved_20, range, range:raw(), display)
@@ -2580,6 +2784,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.time_in_force = {}
 
 -- Size: Time In Force
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.time_in_force.size = 1
+
+-- Parse: Time In Force
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.time_in_force.parse = TvbRange.string
 
 -- Display: Time In Force
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.time_in_force.labels = {
@@ -2597,7 +2804,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.time_in_force.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.time_in_force.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.time_in_force.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.time_in_force.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.time_in_force, range, value, display)
@@ -2610,6 +2817,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_action = {}
 
 -- Size: Trade Action
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_action.size = 1
+
+-- Parse: Trade Action
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_action.parse = TvbRange.string
 
 -- Display: Trade Action
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_action.labels = {
@@ -2626,7 +2836,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_action.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_action.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.trade_action, range, value, display)
@@ -2639,6 +2849,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_as_of_date = {}
 
 -- Size: Trade As Of Date
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_as_of_date.size = 4
+
+-- Parse: Trade As Of Date
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_as_of_date.parse = TvbRange.le_uint
 
 -- Display: Trade As Of Date
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_as_of_date.display = function(value)
@@ -2657,7 +2870,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_as_of_date.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_as_of_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_as_of_date.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_as_of_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.trade_as_of_date, range, value, display)
@@ -2670,6 +2883,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_condition = {}
 
 -- Size: Trade Condition
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_condition.size = 1
+
+-- Parse: Trade Condition
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_condition.parse = TvbRange.string
 
 -- Display: Trade Condition
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_condition.display = function(value)
@@ -2807,7 +3023,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_condition.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_condition.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.trade_condition, range, value, display)
@@ -2821,6 +3037,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_id = {}
 -- Size: Trade Id
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_id.size = 4
 
+-- Parse: Trade Id
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_id.parse = TvbRange.le_uint
+
 -- Display: Trade Id
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -2830,7 +3049,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_id.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.trade_id, range, value, display)
@@ -2843,6 +3062,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_time = {}
 
 -- Size: Trade Time
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_time.size = 8
+
+-- Parse: Trade Time
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_time.parse = TvbRange.le_uint64
 
 -- Display: Trade Time
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_time.display = function(value, buffer, offset, packet, parent)
@@ -2884,7 +3106,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_time.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_time.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.trade_time, range, value, display)
@@ -2897,6 +3119,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_type = {}
 
 -- Size: Trade Type
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_type.size = 1
+
+-- Parse: Trade Type
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_type.parse = TvbRange.string
 
 -- Display: Trade Type
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_type.labels = {
@@ -2912,7 +3137,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_type.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trade_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.trade_type, range, value, display)
@@ -2926,6 +3151,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trading_session_id = {}
 -- Size: Trading Session Id
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trading_session_id.size = 4
 
+-- Parse: Trading Session Id
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trading_session_id.parse = TvbRange.le_uint
+
 -- Display: Trading Session Id
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trading_session_id.display = function(value)
   return "Session Id: "..value
@@ -2935,7 +3163,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trading_session_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trading_session_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trading_session_id.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.trading_session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.trading_session_id, range, value, display)
@@ -2949,6 +3177,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.transaction_id = {}
 -- Size: Transaction Id
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.transaction_id.size = 4
 
+-- Parse: Transaction Id
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.transaction_id.parse = TvbRange.le_uint
+
 -- Display: Transaction Id
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.transaction_id.display = function(value)
   return "Transaction Id: "..value
@@ -2958,7 +3189,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.transaction_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.transaction_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.transaction_id.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.transaction_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.transaction_id, range, value, display)
@@ -2995,6 +3226,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.underlying_type = {}
 -- Size: Underlying Type
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.underlying_type.size = 1
 
+-- Parse: Underlying Type
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.underlying_type.parse = TvbRange.string
+
 -- Display: Underlying Type
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.underlying_type.labels = {
   ["F"] = "Underlying Type: Etf (F)",
@@ -3010,7 +3244,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.underlying_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.underlying_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.underlying_type.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.underlying_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.underlying_type, range, value, display)
@@ -3023,6 +3257,9 @@ miax_pearloptions_clearingtradedrop_ctd_v1_2_c.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.unsequenced_message_type.size = 1
+
+-- Parse: Unsequenced Message Type
+miax_pearloptions_clearingtradedrop_ctd_v1_2_c.unsequenced_message_type.parse = TvbRange.string
 
 -- Display: Unsequenced Message Type
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.unsequenced_message_type.labels = {
@@ -3037,7 +3274,7 @@ end
 miax_pearloptions_clearingtradedrop_ctd_v1_2_c.unsequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.unsequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.unsequenced_message_type.parse(range)
   local display = miax_pearloptions_clearingtradedrop_ctd_v1_2_c.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_pearloptions_clearingtradedrop_ctd_v1_2_c.fields.unsequenced_message_type, range, value, display)

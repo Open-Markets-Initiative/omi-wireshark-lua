@@ -200,9 +200,9 @@ omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.security_definition_message_sec_
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.experts.undecoded = ProtoExpert.new("omi.lseg.ndfmatching.marketdata.sbe.v1.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.experts.trailing_bytes = ProtoExpert.new("omi.lseg.ndfmatching.marketdata.sbe.v1.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_lseg_ndfmatching_marketdata_sbe_v1_6.experts.message_length_too_small = ProtoExpert.new("omi.lseg.ndfmatching.marketdata.sbe.v1.6.messagelengthtoosmall", "Message Length too small to reach the end of its Sof Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_lseg_ndfmatching_marketdata_sbe_v1_6.experts.undecoded = ProtoExpert.new("lseg.ndfmatching.marketdata.sbe.v1.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_lseg_ndfmatching_marketdata_sbe_v1_6.experts.trailing_bytes = ProtoExpert.new("lseg.ndfmatching.marketdata.sbe.v1.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_lseg_ndfmatching_marketdata_sbe_v1_6.experts.message_length_too_small = ProtoExpert.new("lseg.ndfmatching.marketdata.sbe.v1.6.messagelengthtoosmall", "Message Length too small to reach the end of its Sof Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Lseg NdfMatching MarketData Sbe 1.6 Formatting
@@ -378,6 +378,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.appl_seq_no = {}
 -- Size: Appl Seq No
 lseg_ndfmatching_marketdata_sbe_v1_6.appl_seq_no.size = 8
 
+-- Parse: Appl Seq No
+lseg_ndfmatching_marketdata_sbe_v1_6.appl_seq_no.parse = TvbRange.uint64
+
 -- Display: Appl Seq No
 lseg_ndfmatching_marketdata_sbe_v1_6.appl_seq_no.display = function(value)
   -- Check if field has value
@@ -392,7 +395,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.appl_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.appl_seq_no.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.appl_seq_no.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.appl_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.appl_seq_no, range, value, display)
@@ -406,6 +409,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.block_length = {}
 -- Size: Block Length
 lseg_ndfmatching_marketdata_sbe_v1_6.block_length.size = 2
 
+-- Parse: Block Length
+lseg_ndfmatching_marketdata_sbe_v1_6.block_length.parse = TvbRange.uint
+
 -- Display: Block Length
 lseg_ndfmatching_marketdata_sbe_v1_6.block_length.display = function(value)
   return "Block Length: "..value
@@ -415,7 +421,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.block_length.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.block_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.block_length.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.block_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.block_length, range, value, display)
@@ -428,6 +434,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.book_depth_price_threshold = {}
 
 -- Size: Book Depth Price Threshold
 lseg_ndfmatching_marketdata_sbe_v1_6.book_depth_price_threshold.size = 8
+
+-- Parse: Book Depth Price Threshold
+lseg_ndfmatching_marketdata_sbe_v1_6.book_depth_price_threshold.parse = TvbRange.int64
 
 -- Display: Book Depth Price Threshold
 lseg_ndfmatching_marketdata_sbe_v1_6.book_depth_price_threshold.display = function(raw, value)
@@ -453,7 +462,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.book_depth_price_threshold.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.book_depth_price_threshold.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = lseg_ndfmatching_marketdata_sbe_v1_6.book_depth_price_threshold.parse(range)
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.book_depth_price_threshold.translate(raw)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.book_depth_price_threshold.display(raw, value, buffer, offset, packet, parent)
 
@@ -467,6 +476,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.book_state_id = {}
 
 -- Size: Book State Id
 lseg_ndfmatching_marketdata_sbe_v1_6.book_state_id.size = 8
+
+-- Parse: Book State Id
+lseg_ndfmatching_marketdata_sbe_v1_6.book_state_id.parse = TvbRange.uint64
 
 -- Display: Book State Id
 lseg_ndfmatching_marketdata_sbe_v1_6.book_state_id.display = function(value)
@@ -482,7 +494,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.book_state_id.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.book_state_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.book_state_id.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.book_state_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.book_state_id, range, value, display)
@@ -496,6 +508,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.conflation_id = {}
 -- Size: Conflation Id
 lseg_ndfmatching_marketdata_sbe_v1_6.conflation_id.size = 8
 
+-- Parse: Conflation Id
+lseg_ndfmatching_marketdata_sbe_v1_6.conflation_id.parse = TvbRange.uint64
+
 -- Display: Conflation Id
 lseg_ndfmatching_marketdata_sbe_v1_6.conflation_id.display = function(value)
   return "Conflation Id: "..value
@@ -505,7 +520,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.conflation_id.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.conflation_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.conflation_id.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.conflation_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.conflation_id, range, value, display)
@@ -518,6 +533,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.conflation_id_optional = {}
 
 -- Size: Conflation Id Optional
 lseg_ndfmatching_marketdata_sbe_v1_6.conflation_id_optional.size = 8
+
+-- Parse: Conflation Id Optional
+lseg_ndfmatching_marketdata_sbe_v1_6.conflation_id_optional.parse = TvbRange.uint64
 
 -- Display: Conflation Id Optional
 lseg_ndfmatching_marketdata_sbe_v1_6.conflation_id_optional.display = function(value)
@@ -533,7 +551,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.conflation_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.conflation_id_optional.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.conflation_id_optional.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.conflation_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.conflation_id_optional, range, value, display)
@@ -591,6 +609,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.credit_state_id = {}
 -- Size: Credit State Id
 lseg_ndfmatching_marketdata_sbe_v1_6.credit_state_id.size = 8
 
+-- Parse: Credit State Id
+lseg_ndfmatching_marketdata_sbe_v1_6.credit_state_id.parse = TvbRange.uint64
+
 -- Display: Credit State Id
 lseg_ndfmatching_marketdata_sbe_v1_6.credit_state_id.display = function(value)
   -- Check if field has value
@@ -605,7 +626,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.credit_state_id.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.credit_state_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.credit_state_id.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.credit_state_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.credit_state_id, range, value, display)
@@ -726,6 +747,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.decryption_key_length = {}
 -- Size: Decryption Key Length
 lseg_ndfmatching_marketdata_sbe_v1_6.decryption_key_length.size = 2
 
+-- Parse: Decryption Key Length
+lseg_ndfmatching_marketdata_sbe_v1_6.decryption_key_length.parse = TvbRange.uint
+
 -- Display: Decryption Key Length
 lseg_ndfmatching_marketdata_sbe_v1_6.decryption_key_length.display = function(value)
   return "Decryption Key Length: "..value
@@ -735,7 +759,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.decryption_key_length.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.decryption_key_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.decryption_key_length.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.decryption_key_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.decryption_key_length, range, value, display)
@@ -748,6 +772,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.depth_of_book = {}
 
 -- Size: Depth Of Book
 lseg_ndfmatching_marketdata_sbe_v1_6.depth_of_book.size = 4
+
+-- Parse: Depth Of Book
+lseg_ndfmatching_marketdata_sbe_v1_6.depth_of_book.parse = TvbRange.uint
 
 -- Display: Depth Of Book
 lseg_ndfmatching_marketdata_sbe_v1_6.depth_of_book.display = function(value)
@@ -763,7 +790,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.depth_of_book.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.depth_of_book.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.depth_of_book.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.depth_of_book.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.depth_of_book, range, value, display)
@@ -776,6 +803,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.encoding_type = {}
 
 -- Size: Encoding Type
 lseg_ndfmatching_marketdata_sbe_v1_6.encoding_type.size = 2
+
+-- Parse: Encoding Type
+lseg_ndfmatching_marketdata_sbe_v1_6.encoding_type.parse = TvbRange.uint
 
 -- Display: Encoding Type
 lseg_ndfmatching_marketdata_sbe_v1_6.encoding_type.labels = {
@@ -790,7 +820,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.encoding_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.encoding_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.encoding_type.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.encoding_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.encoding_type, range, value, display)
@@ -823,6 +853,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.encrypted_payload_length = {}
 -- Size: Encrypted Payload Length
 lseg_ndfmatching_marketdata_sbe_v1_6.encrypted_payload_length.size = 2
 
+-- Parse: Encrypted Payload Length
+lseg_ndfmatching_marketdata_sbe_v1_6.encrypted_payload_length.parse = TvbRange.uint
+
 -- Display: Encrypted Payload Length
 lseg_ndfmatching_marketdata_sbe_v1_6.encrypted_payload_length.display = function(value)
   return "Encrypted Payload Length: "..value
@@ -832,7 +865,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.encrypted_payload_length.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.encrypted_payload_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.encrypted_payload_length.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.encrypted_payload_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.encrypted_payload_length, range, value, display)
@@ -845,6 +878,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.encryption_type = {}
 
 -- Size: Encryption Type
 lseg_ndfmatching_marketdata_sbe_v1_6.encryption_type.size = 1
+
+-- Parse: Encryption Type
+lseg_ndfmatching_marketdata_sbe_v1_6.encryption_type.parse = TvbRange.uint
 
 -- Display: Encryption Type
 lseg_ndfmatching_marketdata_sbe_v1_6.encryption_type.labels = {
@@ -860,7 +896,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.encryption_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.encryption_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.encryption_type.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.encryption_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.encryption_type, range, value, display)
@@ -873,6 +909,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.ex_destination = {}
 
 -- Size: Ex Destination
 lseg_ndfmatching_marketdata_sbe_v1_6.ex_destination.size = 1
+
+-- Parse: Ex Destination
+lseg_ndfmatching_marketdata_sbe_v1_6.ex_destination.parse = TvbRange.uint
 
 -- Display: Ex Destination
 lseg_ndfmatching_marketdata_sbe_v1_6.ex_destination.labels = {
@@ -891,7 +930,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.ex_destination.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.ex_destination.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.ex_destination.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.ex_destination.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.ex_destination, range, value, display)
@@ -904,6 +943,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.fixing_date = {}
 
 -- Size: Fixing Date
 lseg_ndfmatching_marketdata_sbe_v1_6.fixing_date.size = 2
+
+-- Parse: Fixing Date
+lseg_ndfmatching_marketdata_sbe_v1_6.fixing_date.parse = TvbRange.uint
 
 -- Display: Fixing Date
 lseg_ndfmatching_marketdata_sbe_v1_6.fixing_date.display = function(value)
@@ -919,7 +961,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.fixing_date.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.fixing_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.fixing_date.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.fixing_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.fixing_date, range, value, display)
@@ -1026,6 +1068,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.keep_alive_interval = {}
 -- Size: Keep Alive Interval
 lseg_ndfmatching_marketdata_sbe_v1_6.keep_alive_interval.size = 4
 
+-- Parse: Keep Alive Interval
+lseg_ndfmatching_marketdata_sbe_v1_6.keep_alive_interval.parse = TvbRange.uint
+
 -- Display: Keep Alive Interval
 lseg_ndfmatching_marketdata_sbe_v1_6.keep_alive_interval.display = function(value)
   return "Keep Alive Interval: "..value
@@ -1035,7 +1080,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.keep_alive_interval.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.keep_alive_interval.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.keep_alive_interval.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.keep_alive_interval.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.keep_alive_interval, range, value, display)
@@ -1048,6 +1093,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.last_fragment = {}
 
 -- Size: Last Fragment
 lseg_ndfmatching_marketdata_sbe_v1_6.last_fragment.size = 1
+
+-- Parse: Last Fragment
+lseg_ndfmatching_marketdata_sbe_v1_6.last_fragment.parse = TvbRange.uint
 
 -- Display: Last Fragment
 lseg_ndfmatching_marketdata_sbe_v1_6.last_fragment.display = function(value)
@@ -1068,7 +1116,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.last_fragment.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.last_fragment.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.last_fragment.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.last_fragment.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.last_fragment, range, value, display)
@@ -1081,6 +1129,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.last_rpt_requested = {}
 
 -- Size: Last Rpt Requested
 lseg_ndfmatching_marketdata_sbe_v1_6.last_rpt_requested.size = 1
+
+-- Parse: Last Rpt Requested
+lseg_ndfmatching_marketdata_sbe_v1_6.last_rpt_requested.parse = TvbRange.uint
 
 -- Display: Last Rpt Requested
 lseg_ndfmatching_marketdata_sbe_v1_6.last_rpt_requested.display = function(value)
@@ -1101,7 +1152,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.last_rpt_requested.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.last_rpt_requested.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.last_rpt_requested.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.last_rpt_requested.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.last_rpt_requested, range, value, display)
@@ -1115,6 +1166,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.last_seq_no = {}
 -- Size: Last Seq No
 lseg_ndfmatching_marketdata_sbe_v1_6.last_seq_no.size = 8
 
+-- Parse: Last Seq No
+lseg_ndfmatching_marketdata_sbe_v1_6.last_seq_no.parse = TvbRange.uint64
+
 -- Display: Last Seq No
 lseg_ndfmatching_marketdata_sbe_v1_6.last_seq_no.display = function(value)
   return "Last Seq No: "..value
@@ -1124,7 +1178,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.last_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.last_seq_no.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.last_seq_no.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.last_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.last_seq_no, range, value, display)
@@ -1137,6 +1191,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.leg_id = {}
 
 -- Size: Leg Id
 lseg_ndfmatching_marketdata_sbe_v1_6.leg_id.size = 1
+
+-- Parse: Leg Id
+lseg_ndfmatching_marketdata_sbe_v1_6.leg_id.parse = TvbRange.uint
 
 -- Display: Leg Id
 lseg_ndfmatching_marketdata_sbe_v1_6.leg_id.display = function(value)
@@ -1157,7 +1214,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.leg_id.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.leg_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.leg_id.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.leg_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.leg_id, range, value, display)
@@ -1263,6 +1320,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.leg_settl_date = {}
 -- Size: Leg Settl Date
 lseg_ndfmatching_marketdata_sbe_v1_6.leg_settl_date.size = 2
 
+-- Parse: Leg Settl Date
+lseg_ndfmatching_marketdata_sbe_v1_6.leg_settl_date.parse = TvbRange.uint
+
 -- Display: Leg Settl Date
 lseg_ndfmatching_marketdata_sbe_v1_6.leg_settl_date.display = function(value)
   -- Check if field has value
@@ -1277,7 +1337,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.leg_settl_date.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.leg_settl_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.leg_settl_date.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.leg_settl_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.leg_settl_date, range, value, display)
@@ -1335,6 +1395,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.lot_size = {}
 -- Size: Lot Size
 lseg_ndfmatching_marketdata_sbe_v1_6.lot_size.size = 8
 
+-- Parse: Lot Size
+lseg_ndfmatching_marketdata_sbe_v1_6.lot_size.parse = TvbRange.int64
+
 -- Display: Lot Size
 lseg_ndfmatching_marketdata_sbe_v1_6.lot_size.display = function(raw, value)
   -- Check null sentinel value
@@ -1359,7 +1422,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.lot_size.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.lot_size.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = lseg_ndfmatching_marketdata_sbe_v1_6.lot_size.parse(range)
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.lot_size.translate(raw)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.lot_size.display(raw, value, buffer, offset, packet, parent)
 
@@ -1373,6 +1436,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.market_segment_id = {}
 
 -- Size: Market Segment Id
 lseg_ndfmatching_marketdata_sbe_v1_6.market_segment_id.size = 1
+
+-- Parse: Market Segment Id
+lseg_ndfmatching_marketdata_sbe_v1_6.market_segment_id.parse = TvbRange.uint
 
 -- Display: Market Segment Id
 lseg_ndfmatching_marketdata_sbe_v1_6.market_segment_id.labels = {
@@ -1388,7 +1454,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.market_segment_id.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.market_segment_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.market_segment_id.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.market_segment_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.market_segment_id, range, value, display)
@@ -1401,6 +1467,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.max_iceberg_order_tip_size = {}
 
 -- Size: Max Iceberg Order Tip Size
 lseg_ndfmatching_marketdata_sbe_v1_6.max_iceberg_order_tip_size.size = 8
+
+-- Parse: Max Iceberg Order Tip Size
+lseg_ndfmatching_marketdata_sbe_v1_6.max_iceberg_order_tip_size.parse = TvbRange.int64
 
 -- Display: Max Iceberg Order Tip Size
 lseg_ndfmatching_marketdata_sbe_v1_6.max_iceberg_order_tip_size.display = function(raw, value)
@@ -1426,7 +1495,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.max_iceberg_order_tip_size.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.max_iceberg_order_tip_size.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = lseg_ndfmatching_marketdata_sbe_v1_6.max_iceberg_order_tip_size.parse(range)
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.max_iceberg_order_tip_size.translate(raw)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.max_iceberg_order_tip_size.display(raw, value, buffer, offset, packet, parent)
 
@@ -1440,6 +1509,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.max_replenish_delay = {}
 
 -- Size: Max Replenish Delay
 lseg_ndfmatching_marketdata_sbe_v1_6.max_replenish_delay.size = 4
+
+-- Parse: Max Replenish Delay
+lseg_ndfmatching_marketdata_sbe_v1_6.max_replenish_delay.parse = TvbRange.int
 
 -- Display: Max Replenish Delay
 lseg_ndfmatching_marketdata_sbe_v1_6.max_replenish_delay.display = function(value)
@@ -1455,7 +1527,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.max_replenish_delay.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.max_replenish_delay.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.max_replenish_delay.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.max_replenish_delay.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.max_replenish_delay, range, value, display)
@@ -1468,6 +1540,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.maximum_value = {}
 
 -- Size: Maximum Value
 lseg_ndfmatching_marketdata_sbe_v1_6.maximum_value.size = 8
+
+-- Parse: Maximum Value
+lseg_ndfmatching_marketdata_sbe_v1_6.maximum_value.parse = TvbRange.int64
 
 -- Display: Maximum Value
 lseg_ndfmatching_marketdata_sbe_v1_6.maximum_value.display = function(raw, value)
@@ -1493,7 +1568,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.maximum_value.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.maximum_value.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = lseg_ndfmatching_marketdata_sbe_v1_6.maximum_value.parse(range)
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.maximum_value.translate(raw)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.maximum_value.display(raw, value, buffer, offset, packet, parent)
 
@@ -1507,6 +1582,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_calculation_period = {}
 
 -- Size: Md Entry Calculation Period
 lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_calculation_period.size = 4
+
+-- Parse: Md Entry Calculation Period
+lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_calculation_period.parse = TvbRange.int
 
 -- Display: Md Entry Calculation Period
 lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_calculation_period.display = function(value)
@@ -1522,7 +1600,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_calculation_period.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_calculation_period.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_calculation_period.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_calculation_period.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_calculation_period, range, value, display)
@@ -1536,11 +1614,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_closing_time = {}
 -- Size: Md Entry Closing Time
 lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_closing_time.size = 8
 
+-- Parse: Md Entry Closing Time
+lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_closing_time.parse = TvbRange.uint64
+
 -- Dissect: Md Entry Closing Time
 lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_closing_time.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_closing_time.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_closing_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_closing_time
@@ -1610,6 +1691,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_position_no = {}
 -- Size: Md Entry Position No
 lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_position_no.size = 4
 
+-- Parse: Md Entry Position No
+lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_position_no.parse = TvbRange.uint
+
 -- Display: Md Entry Position No
 lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_position_no.display = function(value)
   -- Check if field has value
@@ -1624,7 +1708,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_position_no.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_position_no.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_position_no.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_position_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_position_no, range, value, display)
@@ -1637,6 +1721,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_px = {}
 
 -- Size: Md Entry Px
 lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_px.size = 8
+
+-- Parse: Md Entry Px
+lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_px.parse = TvbRange.int64
 
 -- Display: Md Entry Px
 lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_px.display = function(raw, value)
@@ -1662,7 +1749,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_px.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_px.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_px.parse(range)
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_px.translate(raw)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_px.display(raw, value, buffer, offset, packet, parent)
 
@@ -1676,6 +1763,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_size = {}
 
 -- Size: Md Entry Size
 lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_size.size = 8
+
+-- Parse: Md Entry Size
+lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_size.parse = TvbRange.int64
 
 -- Display: Md Entry Size
 lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_size.display = function(raw, value)
@@ -1701,7 +1791,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_size.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_size.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_size.parse(range)
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_size.translate(raw)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_size.display(raw, value, buffer, offset, packet, parent)
 
@@ -1716,11 +1806,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_time = {}
 -- Size: Md Entry Time
 lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_time.size = 8
 
+-- Parse: Md Entry Time
+lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_time.parse = TvbRange.uint64
+
 -- Dissect: Md Entry Time
 lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_time.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_time.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.md_entry_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_entry_time
@@ -1888,6 +1981,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_halt_reason = {}
 -- Size: Md Halt Reason
 lseg_ndfmatching_marketdata_sbe_v1_6.md_halt_reason.size = 1
 
+-- Parse: Md Halt Reason
+lseg_ndfmatching_marketdata_sbe_v1_6.md_halt_reason.parse = TvbRange.uint
+
 -- Display: Md Halt Reason
 lseg_ndfmatching_marketdata_sbe_v1_6.md_halt_reason.display = function(value)
   if value == 4 then
@@ -1928,7 +2024,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.md_halt_reason.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.md_halt_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.md_halt_reason.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_halt_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_halt_reason, range, value, display)
@@ -1942,6 +2038,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_instance_id = {}
 -- Size: Md Instance Id
 lseg_ndfmatching_marketdata_sbe_v1_6.md_instance_id.size = 1
 
+-- Parse: Md Instance Id
+lseg_ndfmatching_marketdata_sbe_v1_6.md_instance_id.parse = TvbRange.uint
+
 -- Display: Md Instance Id
 lseg_ndfmatching_marketdata_sbe_v1_6.md_instance_id.display = function(value)
   return "Md Instance Id: "..value
@@ -1951,7 +2050,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.md_instance_id.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.md_instance_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.md_instance_id.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_instance_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_instance_id, range, value, display)
@@ -1965,6 +2064,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_partition_id = {}
 -- Size: Md Partition Id
 lseg_ndfmatching_marketdata_sbe_v1_6.md_partition_id.size = 1
 
+-- Parse: Md Partition Id
+lseg_ndfmatching_marketdata_sbe_v1_6.md_partition_id.parse = TvbRange.uint
+
 -- Display: Md Partition Id
 lseg_ndfmatching_marketdata_sbe_v1_6.md_partition_id.display = function(value)
   return "Md Partition Id: "..value
@@ -1974,7 +2076,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.md_partition_id.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.md_partition_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.md_partition_id.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_partition_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_partition_id, range, value, display)
@@ -1987,6 +2089,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_price_level = {}
 
 -- Size: Md Price Level
 lseg_ndfmatching_marketdata_sbe_v1_6.md_price_level.size = 4
+
+-- Parse: Md Price Level
+lseg_ndfmatching_marketdata_sbe_v1_6.md_price_level.parse = TvbRange.uint
 
 -- Display: Md Price Level
 lseg_ndfmatching_marketdata_sbe_v1_6.md_price_level.display = function(value)
@@ -2002,7 +2107,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.md_price_level.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.md_price_level.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.md_price_level.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_price_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_price_level, range, value, display)
@@ -2015,6 +2120,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_primary_port = {}
 
 -- Size: Md Primary Port
 lseg_ndfmatching_marketdata_sbe_v1_6.md_primary_port.size = 2
+
+-- Parse: Md Primary Port
+lseg_ndfmatching_marketdata_sbe_v1_6.md_primary_port.parse = TvbRange.uint
 
 -- Display: Md Primary Port
 lseg_ndfmatching_marketdata_sbe_v1_6.md_primary_port.display = function(value)
@@ -2030,7 +2138,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.md_primary_port.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.md_primary_port.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.md_primary_port.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_primary_port.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_primary_port, range, value, display)
@@ -2102,6 +2210,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_req_rej_reason_length = {}
 -- Size: Md Req Rej Reason Length
 lseg_ndfmatching_marketdata_sbe_v1_6.md_req_rej_reason_length.size = 2
 
+-- Parse: Md Req Rej Reason Length
+lseg_ndfmatching_marketdata_sbe_v1_6.md_req_rej_reason_length.parse = TvbRange.uint
+
 -- Display: Md Req Rej Reason Length
 lseg_ndfmatching_marketdata_sbe_v1_6.md_req_rej_reason_length.display = function(value)
   return "Md Req Rej Reason Length: "..value
@@ -2111,7 +2222,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.md_req_rej_reason_length.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.md_req_rej_reason_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.md_req_rej_reason_length.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_req_rej_reason_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_req_rej_reason_length, range, value, display)
@@ -2124,6 +2235,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_secondary_port = {}
 
 -- Size: Md Secondary Port
 lseg_ndfmatching_marketdata_sbe_v1_6.md_secondary_port.size = 2
+
+-- Parse: Md Secondary Port
+lseg_ndfmatching_marketdata_sbe_v1_6.md_secondary_port.parse = TvbRange.uint
 
 -- Display: Md Secondary Port
 lseg_ndfmatching_marketdata_sbe_v1_6.md_secondary_port.display = function(value)
@@ -2139,7 +2253,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.md_secondary_port.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.md_secondary_port.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.md_secondary_port.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_secondary_port.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_secondary_port, range, value, display)
@@ -2152,6 +2266,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_security_trading_status = {}
 
 -- Size: Md Security Trading Status
 lseg_ndfmatching_marketdata_sbe_v1_6.md_security_trading_status.size = 1
+
+-- Parse: Md Security Trading Status
+lseg_ndfmatching_marketdata_sbe_v1_6.md_security_trading_status.parse = TvbRange.uint
 
 -- Display: Md Security Trading Status
 lseg_ndfmatching_marketdata_sbe_v1_6.md_security_trading_status.labels = {
@@ -2171,7 +2288,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.md_security_trading_status.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.md_security_trading_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.md_security_trading_status.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_security_trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_security_trading_status, range, value, display)
@@ -2184,6 +2301,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_security_trading_status_optional = {}
 
 -- Size: Md Security Trading Status Optional
 lseg_ndfmatching_marketdata_sbe_v1_6.md_security_trading_status_optional.size = 1
+
+-- Parse: Md Security Trading Status Optional
+lseg_ndfmatching_marketdata_sbe_v1_6.md_security_trading_status_optional.parse = TvbRange.uint
 
 -- Display: Md Security Trading Status Optional
 lseg_ndfmatching_marketdata_sbe_v1_6.md_security_trading_status_optional.display = function(value)
@@ -2216,7 +2336,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.md_security_trading_status_optional.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.md_security_trading_status_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.md_security_trading_status_optional.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_security_trading_status_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_security_trading_status_optional, range, value, display)
@@ -2229,6 +2349,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_sub_book_type = {}
 
 -- Size: Md Sub Book Type
 lseg_ndfmatching_marketdata_sbe_v1_6.md_sub_book_type.size = 1
+
+-- Parse: Md Sub Book Type
+lseg_ndfmatching_marketdata_sbe_v1_6.md_sub_book_type.parse = TvbRange.uint
 
 -- Display: Md Sub Book Type
 lseg_ndfmatching_marketdata_sbe_v1_6.md_sub_book_type.labels = {
@@ -2243,7 +2366,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.md_sub_book_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.md_sub_book_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.md_sub_book_type.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_sub_book_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_sub_book_type, range, value, display)
@@ -2256,6 +2379,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.md_sub_book_type_optional = {}
 
 -- Size: Md Sub Book Type Optional
 lseg_ndfmatching_marketdata_sbe_v1_6.md_sub_book_type_optional.size = 1
+
+-- Parse: Md Sub Book Type Optional
+lseg_ndfmatching_marketdata_sbe_v1_6.md_sub_book_type_optional.parse = TvbRange.uint
 
 -- Display: Md Sub Book Type Optional
 lseg_ndfmatching_marketdata_sbe_v1_6.md_sub_book_type_optional.display = function(value)
@@ -2273,7 +2399,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.md_sub_book_type_optional.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.md_sub_book_type_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.md_sub_book_type_optional.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.md_sub_book_type_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.md_sub_book_type_optional, range, value, display)
@@ -2333,6 +2459,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.message_event_source = {}
 -- Size: Message Event Source
 lseg_ndfmatching_marketdata_sbe_v1_6.message_event_source.size = 1
 
+-- Parse: Message Event Source
+lseg_ndfmatching_marketdata_sbe_v1_6.message_event_source.parse = TvbRange.uint
+
 -- Display: Message Event Source
 lseg_ndfmatching_marketdata_sbe_v1_6.message_event_source.display = function(value)
   if value == 0 then
@@ -2358,7 +2487,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.message_event_source.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.message_event_source.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.message_event_source.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.message_event_source.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.message_event_source, range, value, display)
@@ -2372,6 +2501,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.message_length = {}
 -- Size: Message Length
 lseg_ndfmatching_marketdata_sbe_v1_6.message_length.size = 4
 
+-- Parse: Message Length
+lseg_ndfmatching_marketdata_sbe_v1_6.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 lseg_ndfmatching_marketdata_sbe_v1_6.message_length.display = function(value)
   return "Message Length: "..value
@@ -2381,7 +2513,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.message_length.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.message_length.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.message_length, range, value, display)
@@ -2465,6 +2597,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.min_iceberg_order_tip_size = {}
 -- Size: Min Iceberg Order Tip Size
 lseg_ndfmatching_marketdata_sbe_v1_6.min_iceberg_order_tip_size.size = 8
 
+-- Parse: Min Iceberg Order Tip Size
+lseg_ndfmatching_marketdata_sbe_v1_6.min_iceberg_order_tip_size.parse = TvbRange.int64
+
 -- Display: Min Iceberg Order Tip Size
 lseg_ndfmatching_marketdata_sbe_v1_6.min_iceberg_order_tip_size.display = function(raw, value)
   -- Check null sentinel value
@@ -2489,7 +2624,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.min_iceberg_order_tip_size.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.min_iceberg_order_tip_size.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = lseg_ndfmatching_marketdata_sbe_v1_6.min_iceberg_order_tip_size.parse(range)
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.min_iceberg_order_tip_size.translate(raw)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.min_iceberg_order_tip_size.display(raw, value, buffer, offset, packet, parent)
 
@@ -2503,6 +2638,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.min_qty = {}
 
 -- Size: Min Qty
 lseg_ndfmatching_marketdata_sbe_v1_6.min_qty.size = 8
+
+-- Parse: Min Qty
+lseg_ndfmatching_marketdata_sbe_v1_6.min_qty.parse = TvbRange.int64
 
 -- Display: Min Qty
 lseg_ndfmatching_marketdata_sbe_v1_6.min_qty.display = function(raw, value)
@@ -2528,7 +2666,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.min_qty.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.min_qty.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = lseg_ndfmatching_marketdata_sbe_v1_6.min_qty.parse(range)
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.min_qty.translate(raw)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.min_qty.display(raw, value, buffer, offset, packet, parent)
 
@@ -2542,6 +2680,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.min_replenish_delay = {}
 
 -- Size: Min Replenish Delay
 lseg_ndfmatching_marketdata_sbe_v1_6.min_replenish_delay.size = 4
+
+-- Parse: Min Replenish Delay
+lseg_ndfmatching_marketdata_sbe_v1_6.min_replenish_delay.parse = TvbRange.int
 
 -- Display: Min Replenish Delay
 lseg_ndfmatching_marketdata_sbe_v1_6.min_replenish_delay.display = function(value)
@@ -2557,7 +2698,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.min_replenish_delay.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.min_replenish_delay.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.min_replenish_delay.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.min_replenish_delay.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.min_replenish_delay, range, value, display)
@@ -2570,6 +2711,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.minimum_quote_life = {}
 
 -- Size: Minimum Quote Life
 lseg_ndfmatching_marketdata_sbe_v1_6.minimum_quote_life.size = 4
+
+-- Parse: Minimum Quote Life
+lseg_ndfmatching_marketdata_sbe_v1_6.minimum_quote_life.parse = TvbRange.uint
 
 -- Display: Minimum Quote Life
 lseg_ndfmatching_marketdata_sbe_v1_6.minimum_quote_life.display = function(value)
@@ -2585,7 +2729,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.minimum_quote_life.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.minimum_quote_life.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.minimum_quote_life.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.minimum_quote_life.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.minimum_quote_life, range, value, display)
@@ -2598,6 +2742,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.minimum_value = {}
 
 -- Size: Minimum Value
 lseg_ndfmatching_marketdata_sbe_v1_6.minimum_value.size = 8
+
+-- Parse: Minimum Value
+lseg_ndfmatching_marketdata_sbe_v1_6.minimum_value.parse = TvbRange.int64
 
 -- Display: Minimum Value
 lseg_ndfmatching_marketdata_sbe_v1_6.minimum_value.display = function(raw, value)
@@ -2623,7 +2770,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.minimum_value.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.minimum_value.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = lseg_ndfmatching_marketdata_sbe_v1_6.minimum_value.parse(range)
   local value = lseg_ndfmatching_marketdata_sbe_v1_6.minimum_value.translate(raw)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.minimum_value.display(raw, value, buffer, offset, packet, parent)
 
@@ -2682,6 +2829,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.next_seq_no = {}
 -- Size: Next Seq No
 lseg_ndfmatching_marketdata_sbe_v1_6.next_seq_no.size = 8
 
+-- Parse: Next Seq No
+lseg_ndfmatching_marketdata_sbe_v1_6.next_seq_no.parse = TvbRange.uint64
+
 -- Display: Next Seq No
 lseg_ndfmatching_marketdata_sbe_v1_6.next_seq_no.display = function(value)
   return "Next Seq No: "..value
@@ -2691,7 +2841,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.next_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.next_seq_no.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.next_seq_no.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.next_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.next_seq_no, range, value, display)
@@ -2705,6 +2855,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.nonce = {}
 -- Size: Nonce
 lseg_ndfmatching_marketdata_sbe_v1_6.nonce.size = 16
 
+-- Parse: Nonce
+lseg_ndfmatching_marketdata_sbe_v1_6.nonce.parse = TvbRange.bytes
+
 -- Display: Nonce
 lseg_ndfmatching_marketdata_sbe_v1_6.nonce.display = function(value)
   return "Nonce: "..value
@@ -2714,7 +2867,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.nonce.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.nonce.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.nonce.parse(range):tohex(false, " ")
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.nonce.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.nonce, range, range:raw(), display)
@@ -2728,6 +2881,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.num_groups = {}
 -- Size: Num Groups
 lseg_ndfmatching_marketdata_sbe_v1_6.num_groups.size = 2
 
+-- Parse: Num Groups
+lseg_ndfmatching_marketdata_sbe_v1_6.num_groups.parse = TvbRange.uint
+
 -- Display: Num Groups
 lseg_ndfmatching_marketdata_sbe_v1_6.num_groups.display = function(value)
   return "Num Groups: "..value
@@ -2737,7 +2893,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.num_groups.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.num_groups.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.num_groups.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.num_groups.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.num_groups, range, value, display)
@@ -2751,6 +2907,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.num_in_group = {}
 -- Size: Num In Group
 lseg_ndfmatching_marketdata_sbe_v1_6.num_in_group.size = 2
 
+-- Parse: Num In Group
+lseg_ndfmatching_marketdata_sbe_v1_6.num_in_group.parse = TvbRange.uint
+
 -- Display: Num In Group
 lseg_ndfmatching_marketdata_sbe_v1_6.num_in_group.display = function(value)
   return "Num In Group: "..value
@@ -2760,7 +2919,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.num_in_group.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.num_in_group.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.num_in_group.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.num_in_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.num_in_group, range, value, display)
@@ -2774,6 +2933,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.num_var_data_fields = {}
 -- Size: Num Var Data Fields
 lseg_ndfmatching_marketdata_sbe_v1_6.num_var_data_fields.size = 2
 
+-- Parse: Num Var Data Fields
+lseg_ndfmatching_marketdata_sbe_v1_6.num_var_data_fields.parse = TvbRange.uint
+
 -- Display: Num Var Data Fields
 lseg_ndfmatching_marketdata_sbe_v1_6.num_var_data_fields.display = function(value)
   return "Num Var Data Fields: "..value
@@ -2783,7 +2945,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.num_var_data_fields.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.num_var_data_fields.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.num_var_data_fields.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.num_var_data_fields.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.num_var_data_fields, range, value, display)
@@ -2796,6 +2958,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.number_of_orders = {}
 
 -- Size: Number Of Orders
 lseg_ndfmatching_marketdata_sbe_v1_6.number_of_orders.size = 4
+
+-- Parse: Number Of Orders
+lseg_ndfmatching_marketdata_sbe_v1_6.number_of_orders.parse = TvbRange.uint
 
 -- Display: Number Of Orders
 lseg_ndfmatching_marketdata_sbe_v1_6.number_of_orders.display = function(value)
@@ -2811,7 +2976,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.number_of_orders.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.number_of_orders.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.number_of_orders.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.number_of_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.number_of_orders, range, value, display)
@@ -2824,6 +2989,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.ord_p_fill = {}
 
 -- Size: Ord P Fill
 lseg_ndfmatching_marketdata_sbe_v1_6.ord_p_fill.size = 1
+
+-- Parse: Ord P Fill
+lseg_ndfmatching_marketdata_sbe_v1_6.ord_p_fill.parse = TvbRange.uint
 
 -- Display: Ord P Fill
 lseg_ndfmatching_marketdata_sbe_v1_6.ord_p_fill.display = function(value)
@@ -2844,7 +3012,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.ord_p_fill.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.ord_p_fill.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.ord_p_fill.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.ord_p_fill.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.ord_p_fill, range, value, display)
@@ -2950,6 +3118,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.party_role = {}
 -- Size: Party Role
 lseg_ndfmatching_marketdata_sbe_v1_6.party_role.size = 1
 
+-- Parse: Party Role
+lseg_ndfmatching_marketdata_sbe_v1_6.party_role.parse = TvbRange.uint
+
 -- Display: Party Role
 lseg_ndfmatching_marketdata_sbe_v1_6.party_role.display = function(value)
   if value == 1 then
@@ -2966,7 +3137,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.party_role.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.party_role.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.party_role.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.party_role.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.party_role, range, value, display)
@@ -3024,6 +3195,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.rate_precision = {}
 -- Size: Rate Precision
 lseg_ndfmatching_marketdata_sbe_v1_6.rate_precision.size = 8
 
+-- Parse: Rate Precision
+lseg_ndfmatching_marketdata_sbe_v1_6.rate_precision.parse = TvbRange.int64
+
 -- Display: Rate Precision
 lseg_ndfmatching_marketdata_sbe_v1_6.rate_precision.display = function(value)
   -- Check if field has value
@@ -3038,7 +3212,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.rate_precision.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.rate_precision.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.rate_precision.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.rate_precision.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.rate_precision, range, value, display)
@@ -3071,6 +3245,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.reason_length = {}
 -- Size: Reason Length
 lseg_ndfmatching_marketdata_sbe_v1_6.reason_length.size = 2
 
+-- Parse: Reason Length
+lseg_ndfmatching_marketdata_sbe_v1_6.reason_length.parse = TvbRange.uint
+
 -- Display: Reason Length
 lseg_ndfmatching_marketdata_sbe_v1_6.reason_length.display = function(value)
   return "Reason Length: "..value
@@ -3080,7 +3257,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.reason_length.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.reason_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.reason_length.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.reason_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.reason_length, range, value, display)
@@ -3155,6 +3332,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.right_dps = {}
 -- Size: Right Dps
 lseg_ndfmatching_marketdata_sbe_v1_6.right_dps.size = 1
 
+-- Parse: Right Dps
+lseg_ndfmatching_marketdata_sbe_v1_6.right_dps.parse = TvbRange.uint
+
 -- Display: Right Dps
 lseg_ndfmatching_marketdata_sbe_v1_6.right_dps.display = function(value)
   -- Check if field has value
@@ -3169,7 +3349,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.right_dps.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.right_dps.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.right_dps.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.right_dps.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.right_dps, range, value, display)
@@ -3182,6 +3362,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.schema_id = {}
 
 -- Size: Schema Id
 lseg_ndfmatching_marketdata_sbe_v1_6.schema_id.size = 2
+
+-- Parse: Schema Id
+lseg_ndfmatching_marketdata_sbe_v1_6.schema_id.parse = TvbRange.uint
 
 -- Display: Schema Id
 lseg_ndfmatching_marketdata_sbe_v1_6.schema_id.display = function(value)
@@ -3196,7 +3379,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.schema_id.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.schema_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.schema_id.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.schema_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.schema_id, range, value, display)
@@ -3209,6 +3392,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.screened_md_request_type = {}
 
 -- Size: Screened Md Request Type
 lseg_ndfmatching_marketdata_sbe_v1_6.screened_md_request_type.size = 1
+
+-- Parse: Screened Md Request Type
+lseg_ndfmatching_marketdata_sbe_v1_6.screened_md_request_type.parse = TvbRange.uint
 
 -- Display: Screened Md Request Type
 lseg_ndfmatching_marketdata_sbe_v1_6.screened_md_request_type.display = function(value)
@@ -3232,7 +3418,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.screened_md_request_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.screened_md_request_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.screened_md_request_type.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.screened_md_request_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.screened_md_request_type, range, value, display)
@@ -3245,6 +3431,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.screened_md_type = {}
 
 -- Size: Screened Md Type
 lseg_ndfmatching_marketdata_sbe_v1_6.screened_md_type.size = 1
+
+-- Parse: Screened Md Type
+lseg_ndfmatching_marketdata_sbe_v1_6.screened_md_type.parse = TvbRange.uint
 
 -- Display: Screened Md Type
 lseg_ndfmatching_marketdata_sbe_v1_6.screened_md_type.display = function(value)
@@ -3268,7 +3457,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.screened_md_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.screened_md_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.screened_md_type.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.screened_md_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.screened_md_type, range, value, display)
@@ -3796,6 +3985,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.settl_date = {}
 -- Size: Settl Date
 lseg_ndfmatching_marketdata_sbe_v1_6.settl_date.size = 2
 
+-- Parse: Settl Date
+lseg_ndfmatching_marketdata_sbe_v1_6.settl_date.parse = TvbRange.uint
+
 -- Display: Settl Date
 lseg_ndfmatching_marketdata_sbe_v1_6.settl_date.display = function(value)
   -- Check if field has value
@@ -3810,7 +4002,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.settl_date.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.settl_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.settl_date.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.settl_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.settl_date, range, value, display)
@@ -4004,6 +4196,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.template_id = {}
 -- Size: Template Id
 lseg_ndfmatching_marketdata_sbe_v1_6.template_id.size = 2
 
+-- Parse: Template Id
+lseg_ndfmatching_marketdata_sbe_v1_6.template_id.parse = TvbRange.uint
+
 -- Display: Template Id
 lseg_ndfmatching_marketdata_sbe_v1_6.template_id.labels = {
   [500] = "Template Id: Negotiate Message (500)",
@@ -4033,7 +4228,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.template_id.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.template_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.template_id.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.template_id, range, value, display)
@@ -4096,6 +4291,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.timed_order_max_duration = {}
 -- Size: Timed Order Max Duration
 lseg_ndfmatching_marketdata_sbe_v1_6.timed_order_max_duration.size = 4
 
+-- Parse: Timed Order Max Duration
+lseg_ndfmatching_marketdata_sbe_v1_6.timed_order_max_duration.parse = TvbRange.uint
+
 -- Display: Timed Order Max Duration
 lseg_ndfmatching_marketdata_sbe_v1_6.timed_order_max_duration.display = function(value)
   -- Check if field has value
@@ -4110,7 +4308,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.timed_order_max_duration.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.timed_order_max_duration.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.timed_order_max_duration.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.timed_order_max_duration.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.timed_order_max_duration, range, value, display)
@@ -4123,6 +4321,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.timed_order_min_duration = {}
 
 -- Size: Timed Order Min Duration
 lseg_ndfmatching_marketdata_sbe_v1_6.timed_order_min_duration.size = 4
+
+-- Parse: Timed Order Min Duration
+lseg_ndfmatching_marketdata_sbe_v1_6.timed_order_min_duration.parse = TvbRange.uint
 
 -- Display: Timed Order Min Duration
 lseg_ndfmatching_marketdata_sbe_v1_6.timed_order_min_duration.display = function(value)
@@ -4138,7 +4339,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.timed_order_min_duration.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.timed_order_min_duration.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.timed_order_min_duration.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.timed_order_min_duration.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.timed_order_min_duration, range, value, display)
@@ -4152,11 +4353,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.timestamp = {}
 -- Size: Timestamp
 lseg_ndfmatching_marketdata_sbe_v1_6.timestamp.size = 8
 
+-- Parse: Timestamp
+lseg_ndfmatching_marketdata_sbe_v1_6.timestamp.parse = TvbRange.uint64
+
 -- Dissect: Timestamp
 lseg_ndfmatching_marketdata_sbe_v1_6.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.timestamp.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.timestamp
@@ -4175,11 +4379,14 @@ lseg_ndfmatching_marketdata_sbe_v1_6.transact_time = {}
 -- Size: Transact Time
 lseg_ndfmatching_marketdata_sbe_v1_6.transact_time.size = 8
 
+-- Parse: Transact Time
+lseg_ndfmatching_marketdata_sbe_v1_6.transact_time.parse = TvbRange.uint64
+
 -- Dissect: Transact Time
 lseg_ndfmatching_marketdata_sbe_v1_6.transact_time.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.transact_time.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.transact_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.transact_time
@@ -4237,6 +4444,9 @@ lseg_ndfmatching_marketdata_sbe_v1_6.version = {}
 -- Size: Version
 lseg_ndfmatching_marketdata_sbe_v1_6.version.size = 2
 
+-- Parse: Version
+lseg_ndfmatching_marketdata_sbe_v1_6.version.parse = TvbRange.uint
+
 -- Display: Version
 lseg_ndfmatching_marketdata_sbe_v1_6.version.display = function(value)
   if value == 52 then
@@ -4250,7 +4460,7 @@ end
 lseg_ndfmatching_marketdata_sbe_v1_6.version.dissect = function(buffer, offset, packet, parent)
   local length = lseg_ndfmatching_marketdata_sbe_v1_6.version.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_ndfmatching_marketdata_sbe_v1_6.version.parse(range)
   local display = lseg_ndfmatching_marketdata_sbe_v1_6.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_ndfmatching_marketdata_sbe_v1_6.fields.version, range, value, display)

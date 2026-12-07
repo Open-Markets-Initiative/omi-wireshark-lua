@@ -116,9 +116,9 @@ omi_otcmarkets_moonats_retransmission_link_v1_3.fields.trading_session_message =
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_otcmarkets_moonats_retransmission_link_v1_3.experts.undecoded = ProtoExpert.new("omi.otcmarkets.moonats.retransmission.link.v1.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_otcmarkets_moonats_retransmission_link_v1_3.experts.trailing_bytes = ProtoExpert.new("omi.otcmarkets.moonats.retransmission.link.v1.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_otcmarkets_moonats_retransmission_link_v1_3.experts.message_size_too_small = ProtoExpert.new("omi.otcmarkets.moonats.retransmission.link.v1.3.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_otcmarkets_moonats_retransmission_link_v1_3.experts.undecoded = ProtoExpert.new("otcmarkets.moonats.retransmission.link.v1.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_otcmarkets_moonats_retransmission_link_v1_3.experts.trailing_bytes = ProtoExpert.new("otcmarkets.moonats.retransmission.link.v1.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_otcmarkets_moonats_retransmission_link_v1_3.experts.message_size_too_small = ProtoExpert.new("otcmarkets.moonats.retransmission.link.v1.3.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- OtcMarkets MoonAts Retransmission Link 1.3 Formatting
@@ -197,6 +197,9 @@ otcmarkets_moonats_retransmission_link_v1_3.ask_price = {}
 -- Size: Ask Price
 otcmarkets_moonats_retransmission_link_v1_3.ask_price.size = 8
 
+-- Parse: Ask Price
+otcmarkets_moonats_retransmission_link_v1_3.ask_price.parse = TvbRange.uint64
+
 -- Display: Ask Price
 otcmarkets_moonats_retransmission_link_v1_3.ask_price.display = function(value)
   return "Ask Price: "..value
@@ -211,7 +214,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.ask_price.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.ask_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = otcmarkets_moonats_retransmission_link_v1_3.ask_price.parse(range)
   local value = otcmarkets_moonats_retransmission_link_v1_3.ask_price.translate(raw)
   local display = otcmarkets_moonats_retransmission_link_v1_3.ask_price.display(value, buffer, offset, packet, parent)
 
@@ -226,6 +229,9 @@ otcmarkets_moonats_retransmission_link_v1_3.ask_volume = {}
 -- Size: Ask Volume
 otcmarkets_moonats_retransmission_link_v1_3.ask_volume.size = 4
 
+-- Parse: Ask Volume
+otcmarkets_moonats_retransmission_link_v1_3.ask_volume.parse = TvbRange.uint
+
 -- Display: Ask Volume
 otcmarkets_moonats_retransmission_link_v1_3.ask_volume.display = function(value)
   return "Ask Volume: "..value
@@ -235,7 +241,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.ask_volume.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.ask_volume.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.ask_volume.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.ask_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.ask_volume, range, value, display)
@@ -248,6 +254,9 @@ otcmarkets_moonats_retransmission_link_v1_3.asset_class = {}
 
 -- Size: Asset Class
 otcmarkets_moonats_retransmission_link_v1_3.asset_class.size = 1
+
+-- Parse: Asset Class
+otcmarkets_moonats_retransmission_link_v1_3.asset_class.parse = TvbRange.uint
 
 -- Display: Asset Class
 otcmarkets_moonats_retransmission_link_v1_3.asset_class.labels = {
@@ -263,7 +272,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.asset_class.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.asset_class.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.asset_class.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.asset_class.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.asset_class, range, value, display)
@@ -276,6 +285,9 @@ otcmarkets_moonats_retransmission_link_v1_3.bid_price = {}
 
 -- Size: Bid Price
 otcmarkets_moonats_retransmission_link_v1_3.bid_price.size = 8
+
+-- Parse: Bid Price
+otcmarkets_moonats_retransmission_link_v1_3.bid_price.parse = TvbRange.uint64
 
 -- Display: Bid Price
 otcmarkets_moonats_retransmission_link_v1_3.bid_price.display = function(value)
@@ -291,7 +303,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.bid_price.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.bid_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = otcmarkets_moonats_retransmission_link_v1_3.bid_price.parse(range)
   local value = otcmarkets_moonats_retransmission_link_v1_3.bid_price.translate(raw)
   local display = otcmarkets_moonats_retransmission_link_v1_3.bid_price.display(value, buffer, offset, packet, parent)
 
@@ -306,6 +318,9 @@ otcmarkets_moonats_retransmission_link_v1_3.bid_volume = {}
 -- Size: Bid Volume
 otcmarkets_moonats_retransmission_link_v1_3.bid_volume.size = 4
 
+-- Parse: Bid Volume
+otcmarkets_moonats_retransmission_link_v1_3.bid_volume.parse = TvbRange.uint
+
 -- Display: Bid Volume
 otcmarkets_moonats_retransmission_link_v1_3.bid_volume.display = function(value)
   return "Bid Volume: "..value
@@ -315,7 +330,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.bid_volume.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.bid_volume.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.bid_volume.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.bid_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.bid_volume, range, value, display)
@@ -329,6 +344,9 @@ otcmarkets_moonats_retransmission_link_v1_3.client_identifier = {}
 -- Size: Client Identifier
 otcmarkets_moonats_retransmission_link_v1_3.client_identifier.size = 4
 
+-- Parse: Client Identifier
+otcmarkets_moonats_retransmission_link_v1_3.client_identifier.parse = TvbRange.uint
+
 -- Display: Client Identifier
 otcmarkets_moonats_retransmission_link_v1_3.client_identifier.display = function(value)
   return "Client Identifier: "..value
@@ -338,7 +356,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.client_identifier.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.client_identifier.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.client_identifier.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.client_identifier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.client_identifier, range, value, display)
@@ -351,6 +369,9 @@ otcmarkets_moonats_retransmission_link_v1_3.current_inside_closing_price = {}
 
 -- Size: Current Inside Closing Price
 otcmarkets_moonats_retransmission_link_v1_3.current_inside_closing_price.size = 8
+
+-- Parse: Current Inside Closing Price
+otcmarkets_moonats_retransmission_link_v1_3.current_inside_closing_price.parse = TvbRange.uint64
 
 -- Display: Current Inside Closing Price
 otcmarkets_moonats_retransmission_link_v1_3.current_inside_closing_price.display = function(value)
@@ -366,7 +387,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.current_inside_closing_price.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.current_inside_closing_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = otcmarkets_moonats_retransmission_link_v1_3.current_inside_closing_price.parse(range)
   local value = otcmarkets_moonats_retransmission_link_v1_3.current_inside_closing_price.translate(raw)
   local display = otcmarkets_moonats_retransmission_link_v1_3.current_inside_closing_price.display(value, buffer, offset, packet, parent)
 
@@ -381,6 +402,9 @@ otcmarkets_moonats_retransmission_link_v1_3.current_inside_imbalance_quantity = 
 -- Size: Current Inside Imbalance Quantity
 otcmarkets_moonats_retransmission_link_v1_3.current_inside_imbalance_quantity.size = 4
 
+-- Parse: Current Inside Imbalance Quantity
+otcmarkets_moonats_retransmission_link_v1_3.current_inside_imbalance_quantity.parse = TvbRange.uint
+
 -- Display: Current Inside Imbalance Quantity
 otcmarkets_moonats_retransmission_link_v1_3.current_inside_imbalance_quantity.display = function(value)
   return "Current Inside Imbalance Quantity: "..value
@@ -390,7 +414,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.current_inside_imbalance_quantity.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.current_inside_imbalance_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.current_inside_imbalance_quantity.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.current_inside_imbalance_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.current_inside_imbalance_quantity, range, value, display)
@@ -403,6 +427,9 @@ otcmarkets_moonats_retransmission_link_v1_3.current_inside_imbalance_side = {}
 
 -- Size: Current Inside Imbalance Side
 otcmarkets_moonats_retransmission_link_v1_3.current_inside_imbalance_side.size = 1
+
+-- Parse: Current Inside Imbalance Side
+otcmarkets_moonats_retransmission_link_v1_3.current_inside_imbalance_side.parse = TvbRange.string
 
 -- Display: Current Inside Imbalance Side
 otcmarkets_moonats_retransmission_link_v1_3.current_inside_imbalance_side.labels = {
@@ -420,7 +447,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.current_inside_imbalance_side.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.current_inside_imbalance_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.current_inside_imbalance_side.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.current_inside_imbalance_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.current_inside_imbalance_side, range, value, display)
@@ -434,6 +461,9 @@ otcmarkets_moonats_retransmission_link_v1_3.current_inside_paired_shares = {}
 -- Size: Current Inside Paired Shares
 otcmarkets_moonats_retransmission_link_v1_3.current_inside_paired_shares.size = 4
 
+-- Parse: Current Inside Paired Shares
+otcmarkets_moonats_retransmission_link_v1_3.current_inside_paired_shares.parse = TvbRange.uint
+
 -- Display: Current Inside Paired Shares
 otcmarkets_moonats_retransmission_link_v1_3.current_inside_paired_shares.display = function(value)
   return "Current Inside Paired Shares: "..value
@@ -443,7 +473,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.current_inside_paired_shares.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.current_inside_paired_shares.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.current_inside_paired_shares.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.current_inside_paired_shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.current_inside_paired_shares, range, value, display)
@@ -457,6 +487,9 @@ otcmarkets_moonats_retransmission_link_v1_3.deprecated = {}
 -- Size: Deprecated
 otcmarkets_moonats_retransmission_link_v1_3.deprecated.size = 4
 
+-- Parse: Deprecated
+otcmarkets_moonats_retransmission_link_v1_3.deprecated.parse = TvbRange.uint
+
 -- Display: Deprecated
 otcmarkets_moonats_retransmission_link_v1_3.deprecated.display = function(value)
   return "Deprecated: "..value
@@ -466,7 +499,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.deprecated.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.deprecated.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.deprecated.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.deprecated.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.deprecated, range, value, display)
@@ -479,6 +512,9 @@ otcmarkets_moonats_retransmission_link_v1_3.enhanced_spin_status = {}
 
 -- Size: Enhanced Spin Status
 otcmarkets_moonats_retransmission_link_v1_3.enhanced_spin_status.size = 1
+
+-- Parse: Enhanced Spin Status
+otcmarkets_moonats_retransmission_link_v1_3.enhanced_spin_status.parse = TvbRange.uint
 
 -- Display: Enhanced Spin Status
 otcmarkets_moonats_retransmission_link_v1_3.enhanced_spin_status.labels = {
@@ -494,7 +530,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.enhanced_spin_status.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.enhanced_spin_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.enhanced_spin_status.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.enhanced_spin_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.enhanced_spin_status, range, value, display)
@@ -508,6 +544,9 @@ otcmarkets_moonats_retransmission_link_v1_3.executed_quantity = {}
 -- Size: Executed Quantity
 otcmarkets_moonats_retransmission_link_v1_3.executed_quantity.size = 4
 
+-- Parse: Executed Quantity
+otcmarkets_moonats_retransmission_link_v1_3.executed_quantity.parse = TvbRange.uint
+
 -- Display: Executed Quantity
 otcmarkets_moonats_retransmission_link_v1_3.executed_quantity.display = function(value)
   return "Executed Quantity: "..value
@@ -517,7 +556,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.executed_quantity.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.executed_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.executed_quantity.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.executed_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.executed_quantity, range, value, display)
@@ -531,6 +570,9 @@ otcmarkets_moonats_retransmission_link_v1_3.execution_id = {}
 -- Size: Execution Id
 otcmarkets_moonats_retransmission_link_v1_3.execution_id.size = 8
 
+-- Parse: Execution Id
+otcmarkets_moonats_retransmission_link_v1_3.execution_id.parse = TvbRange.uint64
+
 -- Display: Execution Id
 otcmarkets_moonats_retransmission_link_v1_3.execution_id.display = function(value)
   return "Execution Id: "..value
@@ -540,7 +582,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.execution_id.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.execution_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.execution_id.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.execution_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.execution_id, range, value, display)
@@ -554,6 +596,9 @@ otcmarkets_moonats_retransmission_link_v1_3.firm_id = {}
 -- Size: Firm Id
 otcmarkets_moonats_retransmission_link_v1_3.firm_id.size = 4
 
+-- Parse: Firm Id
+otcmarkets_moonats_retransmission_link_v1_3.firm_id.parse = TvbRange.string
+
 -- Display: Firm Id
 otcmarkets_moonats_retransmission_link_v1_3.firm_id.display = function(value)
   return "Firm Id: "..value
@@ -563,7 +608,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.firm_id.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.firm_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.firm_id.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.firm_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.firm_id, range, value, display)
@@ -576,6 +621,9 @@ otcmarkets_moonats_retransmission_link_v1_3.full_closing_price = {}
 
 -- Size: Full Closing Price
 otcmarkets_moonats_retransmission_link_v1_3.full_closing_price.size = 8
+
+-- Parse: Full Closing Price
+otcmarkets_moonats_retransmission_link_v1_3.full_closing_price.parse = TvbRange.uint64
 
 -- Display: Full Closing Price
 otcmarkets_moonats_retransmission_link_v1_3.full_closing_price.display = function(value)
@@ -591,7 +639,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.full_closing_price.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.full_closing_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = otcmarkets_moonats_retransmission_link_v1_3.full_closing_price.parse(range)
   local value = otcmarkets_moonats_retransmission_link_v1_3.full_closing_price.translate(raw)
   local display = otcmarkets_moonats_retransmission_link_v1_3.full_closing_price.display(value, buffer, offset, packet, parent)
 
@@ -606,6 +654,9 @@ otcmarkets_moonats_retransmission_link_v1_3.last_seq_num = {}
 -- Size: Last Seq Num
 otcmarkets_moonats_retransmission_link_v1_3.last_seq_num.size = 4
 
+-- Parse: Last Seq Num
+otcmarkets_moonats_retransmission_link_v1_3.last_seq_num.parse = TvbRange.uint
+
 -- Display: Last Seq Num
 otcmarkets_moonats_retransmission_link_v1_3.last_seq_num.display = function(value)
   return "Last Seq Num: "..value
@@ -615,7 +666,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.last_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.last_seq_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.last_seq_num.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.last_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.last_seq_num, range, value, display)
@@ -629,11 +680,14 @@ otcmarkets_moonats_retransmission_link_v1_3.last_update_milli = {}
 -- Size: Last Update Milli
 otcmarkets_moonats_retransmission_link_v1_3.last_update_milli.size = 8
 
+-- Parse: Last Update Milli
+otcmarkets_moonats_retransmission_link_v1_3.last_update_milli.parse = TvbRange.uint64
+
 -- Dissect: Last Update Milli
 otcmarkets_moonats_retransmission_link_v1_3.last_update_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.last_update_milli.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.last_update_milli.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_moonats_retransmission_link_v1_3.fields.last_update_milli
@@ -652,6 +706,9 @@ otcmarkets_moonats_retransmission_link_v1_3.login_status = {}
 -- Size: Login Status
 otcmarkets_moonats_retransmission_link_v1_3.login_status.size = 1
 
+-- Parse: Login Status
+otcmarkets_moonats_retransmission_link_v1_3.login_status.parse = TvbRange.uint
+
 -- Display: Login Status
 otcmarkets_moonats_retransmission_link_v1_3.login_status.labels = {
   [89] = "Login Status: Accepted (89)",
@@ -665,7 +722,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.login_status.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.login_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.login_status.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.login_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.login_status, range, value, display)
@@ -679,6 +736,9 @@ otcmarkets_moonats_retransmission_link_v1_3.message_size = {}
 -- Size: Message Size
 otcmarkets_moonats_retransmission_link_v1_3.message_size.size = 2
 
+-- Parse: Message Size
+otcmarkets_moonats_retransmission_link_v1_3.message_size.parse = TvbRange.uint
+
 -- Display: Message Size
 otcmarkets_moonats_retransmission_link_v1_3.message_size.display = function(value)
   return "Message Size: "..value
@@ -688,7 +748,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.message_size.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.message_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.message_size.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.message_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.message_size, range, value, display)
@@ -701,6 +761,9 @@ otcmarkets_moonats_retransmission_link_v1_3.message_type = {}
 
 -- Size: Message Type
 otcmarkets_moonats_retransmission_link_v1_3.message_type.size = 1
+
+-- Parse: Message Type
+otcmarkets_moonats_retransmission_link_v1_3.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 otcmarkets_moonats_retransmission_link_v1_3.message_type.labels = {
@@ -736,7 +799,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.message_type.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.message_type.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.message_type, range, value, display)
@@ -749,6 +812,9 @@ otcmarkets_moonats_retransmission_link_v1_3.moc_shares_unmatched = {}
 
 -- Size: Moc Shares Unmatched
 otcmarkets_moonats_retransmission_link_v1_3.moc_shares_unmatched.size = 1
+
+-- Parse: Moc Shares Unmatched
+otcmarkets_moonats_retransmission_link_v1_3.moc_shares_unmatched.parse = TvbRange.string
 
 -- Display: Moc Shares Unmatched
 otcmarkets_moonats_retransmission_link_v1_3.moc_shares_unmatched.labels = {
@@ -765,7 +831,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.moc_shares_unmatched.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.moc_shares_unmatched.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.moc_shares_unmatched.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.moc_shares_unmatched.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.moc_shares_unmatched, range, value, display)
@@ -779,6 +845,9 @@ otcmarkets_moonats_retransmission_link_v1_3.next_sequence_number = {}
 -- Size: Next Sequence Number
 otcmarkets_moonats_retransmission_link_v1_3.next_sequence_number.size = 4
 
+-- Parse: Next Sequence Number
+otcmarkets_moonats_retransmission_link_v1_3.next_sequence_number.parse = TvbRange.uint
+
 -- Display: Next Sequence Number
 otcmarkets_moonats_retransmission_link_v1_3.next_sequence_number.display = function(value)
   return "Next Sequence Number: "..value
@@ -788,7 +857,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.next_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.next_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.next_sequence_number.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.next_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.next_sequence_number, range, value, display)
@@ -802,6 +871,9 @@ otcmarkets_moonats_retransmission_link_v1_3.number_of_messages = {}
 -- Size: Number Of Messages
 otcmarkets_moonats_retransmission_link_v1_3.number_of_messages.size = 4
 
+-- Parse: Number Of Messages
+otcmarkets_moonats_retransmission_link_v1_3.number_of_messages.parse = TvbRange.uint
+
 -- Display: Number Of Messages
 otcmarkets_moonats_retransmission_link_v1_3.number_of_messages.display = function(value)
   return "Number Of Messages: "..value
@@ -811,7 +883,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.number_of_messages.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.number_of_messages.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.number_of_messages.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.number_of_messages.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.number_of_messages, range, value, display)
@@ -824,6 +896,9 @@ otcmarkets_moonats_retransmission_link_v1_3.ocio_only_closing_price = {}
 
 -- Size: Ocio Only Closing Price
 otcmarkets_moonats_retransmission_link_v1_3.ocio_only_closing_price.size = 8
+
+-- Parse: Ocio Only Closing Price
+otcmarkets_moonats_retransmission_link_v1_3.ocio_only_closing_price.parse = TvbRange.uint64
 
 -- Display: Ocio Only Closing Price
 otcmarkets_moonats_retransmission_link_v1_3.ocio_only_closing_price.display = function(value)
@@ -839,7 +914,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.ocio_only_closing_price.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.ocio_only_closing_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = otcmarkets_moonats_retransmission_link_v1_3.ocio_only_closing_price.parse(range)
   local value = otcmarkets_moonats_retransmission_link_v1_3.ocio_only_closing_price.translate(raw)
   local display = otcmarkets_moonats_retransmission_link_v1_3.ocio_only_closing_price.display(value, buffer, offset, packet, parent)
 
@@ -854,6 +929,9 @@ otcmarkets_moonats_retransmission_link_v1_3.order_flags = {}
 -- Size: Order Flags
 otcmarkets_moonats_retransmission_link_v1_3.order_flags.size = 2
 
+-- Parse: Order Flags
+otcmarkets_moonats_retransmission_link_v1_3.order_flags.parse = TvbRange.uint
+
 -- Display: Order Flags
 otcmarkets_moonats_retransmission_link_v1_3.order_flags.display = function(value)
   return "Order Flags: "..value
@@ -863,7 +941,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.order_flags.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.order_flags.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.order_flags.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.order_flags.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.order_flags, range, value, display)
@@ -877,6 +955,9 @@ otcmarkets_moonats_retransmission_link_v1_3.order_id = {}
 -- Size: Order Id
 otcmarkets_moonats_retransmission_link_v1_3.order_id.size = 14
 
+-- Parse: Order Id
+otcmarkets_moonats_retransmission_link_v1_3.order_id.parse = TvbRange.string
+
 -- Display: Order Id
 otcmarkets_moonats_retransmission_link_v1_3.order_id.display = function(value)
   return "Order Id: "..value
@@ -886,7 +967,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.order_id.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.order_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.order_id.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.order_id, range, value, display)
@@ -900,6 +981,9 @@ otcmarkets_moonats_retransmission_link_v1_3.password = {}
 -- Size: Password
 otcmarkets_moonats_retransmission_link_v1_3.password.size = 16
 
+-- Parse: Password
+otcmarkets_moonats_retransmission_link_v1_3.password.parse = TvbRange.string
+
 -- Display: Password
 otcmarkets_moonats_retransmission_link_v1_3.password.display = function(value)
   return "Password: "..value
@@ -909,7 +993,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.password.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.password.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.password.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.password.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.password, range, value, display)
@@ -922,6 +1006,9 @@ otcmarkets_moonats_retransmission_link_v1_3.price = {}
 
 -- Size: Price
 otcmarkets_moonats_retransmission_link_v1_3.price.size = 8
+
+-- Parse: Price
+otcmarkets_moonats_retransmission_link_v1_3.price.parse = TvbRange.uint64
 
 -- Display: Price
 otcmarkets_moonats_retransmission_link_v1_3.price.display = function(value)
@@ -937,7 +1024,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.price.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = otcmarkets_moonats_retransmission_link_v1_3.price.parse(range)
   local value = otcmarkets_moonats_retransmission_link_v1_3.price.translate(raw)
   local display = otcmarkets_moonats_retransmission_link_v1_3.price.display(value, buffer, offset, packet, parent)
 
@@ -952,6 +1039,9 @@ otcmarkets_moonats_retransmission_link_v1_3.quantity = {}
 -- Size: Quantity
 otcmarkets_moonats_retransmission_link_v1_3.quantity.size = 4
 
+-- Parse: Quantity
+otcmarkets_moonats_retransmission_link_v1_3.quantity.parse = TvbRange.uint
+
 -- Display: Quantity
 otcmarkets_moonats_retransmission_link_v1_3.quantity.display = function(value)
   return "Quantity: "..value
@@ -961,7 +1051,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.quantity.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.quantity.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.quantity, range, value, display)
@@ -975,11 +1065,14 @@ otcmarkets_moonats_retransmission_link_v1_3.recovery_start_time = {}
 -- Size: Recovery Start Time
 otcmarkets_moonats_retransmission_link_v1_3.recovery_start_time.size = 8
 
+-- Parse: Recovery Start Time
+otcmarkets_moonats_retransmission_link_v1_3.recovery_start_time.parse = TvbRange.uint64
+
 -- Dissect: Recovery Start Time
 otcmarkets_moonats_retransmission_link_v1_3.recovery_start_time.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.recovery_start_time.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.recovery_start_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_moonats_retransmission_link_v1_3.fields.recovery_start_time
@@ -998,6 +1091,9 @@ otcmarkets_moonats_retransmission_link_v1_3.recovery_type = {}
 -- Size: Recovery Type
 otcmarkets_moonats_retransmission_link_v1_3.recovery_type.size = 1
 
+-- Parse: Recovery Type
+otcmarkets_moonats_retransmission_link_v1_3.recovery_type.parse = TvbRange.uint
+
 -- Display: Recovery Type
 otcmarkets_moonats_retransmission_link_v1_3.recovery_type.labels = {
   [83] = "Recovery Type: Scheduling Start (83)",
@@ -1012,7 +1108,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.recovery_type.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.recovery_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.recovery_type.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.recovery_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.recovery_type, range, value, display)
@@ -1026,6 +1122,9 @@ otcmarkets_moonats_retransmission_link_v1_3.remaining_quantity = {}
 -- Size: Remaining Quantity
 otcmarkets_moonats_retransmission_link_v1_3.remaining_quantity.size = 4
 
+-- Parse: Remaining Quantity
+otcmarkets_moonats_retransmission_link_v1_3.remaining_quantity.parse = TvbRange.uint
+
 -- Display: Remaining Quantity
 otcmarkets_moonats_retransmission_link_v1_3.remaining_quantity.display = function(value)
   return "Remaining Quantity: "..value
@@ -1035,7 +1134,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.remaining_quantity.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.remaining_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.remaining_quantity.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.remaining_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.remaining_quantity, range, value, display)
@@ -1048,6 +1147,9 @@ otcmarkets_moonats_retransmission_link_v1_3.reporting_status = {}
 
 -- Size: Reporting Status
 otcmarkets_moonats_retransmission_link_v1_3.reporting_status.size = 1
+
+-- Parse: Reporting Status
+otcmarkets_moonats_retransmission_link_v1_3.reporting_status.parse = TvbRange.string
 
 -- Display: Reporting Status
 otcmarkets_moonats_retransmission_link_v1_3.reporting_status.labels = {
@@ -1071,7 +1173,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.reporting_status.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.reporting_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.reporting_status.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.reporting_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.reporting_status, range, value, display)
@@ -1085,6 +1187,9 @@ otcmarkets_moonats_retransmission_link_v1_3.reserved_binary_long_8 = {}
 -- Size: Reserved Binary Long 8
 otcmarkets_moonats_retransmission_link_v1_3.reserved_binary_long_8.size = 8
 
+-- Parse: Reserved Binary Long 8
+otcmarkets_moonats_retransmission_link_v1_3.reserved_binary_long_8.parse = TvbRange.uint64
+
 -- Display: Reserved Binary Long 8
 otcmarkets_moonats_retransmission_link_v1_3.reserved_binary_long_8.display = function(value)
   return "Reserved Binary Long 8: "..value
@@ -1094,7 +1199,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.reserved_binary_long_8.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.reserved_binary_long_8.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.reserved_binary_long_8.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.reserved_binary_long_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.reserved_binary_long_8, range, value, display)
@@ -1107,6 +1212,9 @@ otcmarkets_moonats_retransmission_link_v1_3.retran_via_tcp = {}
 
 -- Size: Retran Via Tcp
 otcmarkets_moonats_retransmission_link_v1_3.retran_via_tcp.size = 1
+
+-- Parse: Retran Via Tcp
+otcmarkets_moonats_retransmission_link_v1_3.retran_via_tcp.parse = TvbRange.uint
 
 -- Display: Retran Via Tcp
 otcmarkets_moonats_retransmission_link_v1_3.retran_via_tcp.labels = {
@@ -1121,7 +1229,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.retran_via_tcp.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.retran_via_tcp.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.retran_via_tcp.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.retran_via_tcp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.retran_via_tcp, range, value, display)
@@ -1134,6 +1242,9 @@ otcmarkets_moonats_retransmission_link_v1_3.retransmission_status = {}
 
 -- Size: Retransmission Status
 otcmarkets_moonats_retransmission_link_v1_3.retransmission_status.size = 1
+
+-- Parse: Retransmission Status
+otcmarkets_moonats_retransmission_link_v1_3.retransmission_status.parse = TvbRange.uint
 
 -- Display: Retransmission Status
 otcmarkets_moonats_retransmission_link_v1_3.retransmission_status.labels = {
@@ -1149,7 +1260,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.retransmission_status.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.retransmission_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.retransmission_status.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.retransmission_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.retransmission_status, range, value, display)
@@ -1162,6 +1273,9 @@ otcmarkets_moonats_retransmission_link_v1_3.security_action = {}
 
 -- Size: Security Action
 otcmarkets_moonats_retransmission_link_v1_3.security_action.size = 1
+
+-- Parse: Security Action
+otcmarkets_moonats_retransmission_link_v1_3.security_action.parse = TvbRange.uint
 
 -- Display: Security Action
 otcmarkets_moonats_retransmission_link_v1_3.security_action.labels = {
@@ -1179,7 +1293,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.security_action.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.security_action.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.security_action.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.security_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.security_action, range, value, display)
@@ -1193,6 +1307,9 @@ otcmarkets_moonats_retransmission_link_v1_3.security_id = {}
 -- Size: Security Id
 otcmarkets_moonats_retransmission_link_v1_3.security_id.size = 4
 
+-- Parse: Security Id
+otcmarkets_moonats_retransmission_link_v1_3.security_id.parse = TvbRange.uint
+
 -- Display: Security Id
 otcmarkets_moonats_retransmission_link_v1_3.security_id.display = function(value)
   return "Security Id: "..value
@@ -1202,7 +1319,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.security_id.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.security_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.security_id.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.security_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.security_id, range, value, display)
@@ -1215,6 +1332,9 @@ otcmarkets_moonats_retransmission_link_v1_3.security_status = {}
 
 -- Size: Security Status
 otcmarkets_moonats_retransmission_link_v1_3.security_status.size = 1
+
+-- Parse: Security Status
+otcmarkets_moonats_retransmission_link_v1_3.security_status.parse = TvbRange.string
 
 -- Display: Security Status
 otcmarkets_moonats_retransmission_link_v1_3.security_status.labels = {
@@ -1236,7 +1356,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.security_status.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.security_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.security_status.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.security_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.security_status, range, value, display)
@@ -1250,11 +1370,14 @@ otcmarkets_moonats_retransmission_link_v1_3.session_time = {}
 -- Size: Session Time
 otcmarkets_moonats_retransmission_link_v1_3.session_time.size = 8
 
+-- Parse: Session Time
+otcmarkets_moonats_retransmission_link_v1_3.session_time.parse = TvbRange.uint64
+
 -- Dissect: Session Time
 otcmarkets_moonats_retransmission_link_v1_3.session_time.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.session_time.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.session_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_moonats_retransmission_link_v1_3.fields.session_time
@@ -1273,6 +1396,9 @@ otcmarkets_moonats_retransmission_link_v1_3.side_indicator = {}
 -- Size: Side Indicator
 otcmarkets_moonats_retransmission_link_v1_3.side_indicator.size = 1
 
+-- Parse: Side Indicator
+otcmarkets_moonats_retransmission_link_v1_3.side_indicator.parse = TvbRange.string
+
 -- Display: Side Indicator
 otcmarkets_moonats_retransmission_link_v1_3.side_indicator.labels = {
   ["B"] = "Side Indicator: Buy Order (B)",
@@ -1287,7 +1413,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.side_indicator.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.side_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.side_indicator.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.side_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.side_indicator, range, value, display)
@@ -1301,11 +1427,14 @@ otcmarkets_moonats_retransmission_link_v1_3.spin_end_time_milli = {}
 -- Size: Spin End Time Milli
 otcmarkets_moonats_retransmission_link_v1_3.spin_end_time_milli.size = 8
 
+-- Parse: Spin End Time Milli
+otcmarkets_moonats_retransmission_link_v1_3.spin_end_time_milli.parse = TvbRange.uint64
+
 -- Dissect: Spin End Time Milli
 otcmarkets_moonats_retransmission_link_v1_3.spin_end_time_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.spin_end_time_milli.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.spin_end_time_milli.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_moonats_retransmission_link_v1_3.fields.spin_end_time_milli
@@ -1324,6 +1453,9 @@ otcmarkets_moonats_retransmission_link_v1_3.spin_last_seq_num = {}
 -- Size: Spin Last Seq Num
 otcmarkets_moonats_retransmission_link_v1_3.spin_last_seq_num.size = 4
 
+-- Parse: Spin Last Seq Num
+otcmarkets_moonats_retransmission_link_v1_3.spin_last_seq_num.parse = TvbRange.uint
+
 -- Display: Spin Last Seq Num
 otcmarkets_moonats_retransmission_link_v1_3.spin_last_seq_num.display = function(value)
   return "Spin Last Seq Num: "..value
@@ -1333,7 +1465,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.spin_last_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.spin_last_seq_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.spin_last_seq_num.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.spin_last_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.spin_last_seq_num, range, value, display)
@@ -1347,6 +1479,9 @@ otcmarkets_moonats_retransmission_link_v1_3.spin_msg_ct = {}
 -- Size: Spin Msg Ct
 otcmarkets_moonats_retransmission_link_v1_3.spin_msg_ct.size = 4
 
+-- Parse: Spin Msg Ct
+otcmarkets_moonats_retransmission_link_v1_3.spin_msg_ct.parse = TvbRange.uint
+
 -- Display: Spin Msg Ct
 otcmarkets_moonats_retransmission_link_v1_3.spin_msg_ct.display = function(value)
   return "Spin Msg Ct: "..value
@@ -1356,7 +1491,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.spin_msg_ct.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.spin_msg_ct.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.spin_msg_ct.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.spin_msg_ct.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.spin_msg_ct, range, value, display)
@@ -1370,11 +1505,14 @@ otcmarkets_moonats_retransmission_link_v1_3.spin_start_time_milli = {}
 -- Size: Spin Start Time Milli
 otcmarkets_moonats_retransmission_link_v1_3.spin_start_time_milli.size = 8
 
+-- Parse: Spin Start Time Milli
+otcmarkets_moonats_retransmission_link_v1_3.spin_start_time_milli.parse = TvbRange.uint64
+
 -- Dissect: Spin Start Time Milli
 otcmarkets_moonats_retransmission_link_v1_3.spin_start_time_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.spin_start_time_milli.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.spin_start_time_milli.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_moonats_retransmission_link_v1_3.fields.spin_start_time_milli
@@ -1393,6 +1531,9 @@ otcmarkets_moonats_retransmission_link_v1_3.spin_status = {}
 -- Size: Spin Status
 otcmarkets_moonats_retransmission_link_v1_3.spin_status.size = 1
 
+-- Parse: Spin Status
+otcmarkets_moonats_retransmission_link_v1_3.spin_status.parse = TvbRange.uint
+
 -- Display: Spin Status
 otcmarkets_moonats_retransmission_link_v1_3.spin_status.labels = {
   [83] = "Spin Status: Start Of Spin (83)",
@@ -1407,7 +1548,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.spin_status.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.spin_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.spin_status.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.spin_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.spin_status, range, value, display)
@@ -1420,6 +1561,9 @@ otcmarkets_moonats_retransmission_link_v1_3.spin_type = {}
 
 -- Size: Spin Type
 otcmarkets_moonats_retransmission_link_v1_3.spin_type.size = 1
+
+-- Parse: Spin Type
+otcmarkets_moonats_retransmission_link_v1_3.spin_type.parse = TvbRange.uint
 
 -- Display: Spin Type
 otcmarkets_moonats_retransmission_link_v1_3.spin_type.labels = {
@@ -1434,7 +1578,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.spin_type.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.spin_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.spin_type.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.spin_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.spin_type, range, value, display)
@@ -1448,6 +1592,9 @@ otcmarkets_moonats_retransmission_link_v1_3.start_sequence = {}
 -- Size: Start Sequence
 otcmarkets_moonats_retransmission_link_v1_3.start_sequence.size = 4
 
+-- Parse: Start Sequence
+otcmarkets_moonats_retransmission_link_v1_3.start_sequence.parse = TvbRange.uint
+
 -- Display: Start Sequence
 otcmarkets_moonats_retransmission_link_v1_3.start_sequence.display = function(value)
   return "Start Sequence: "..value
@@ -1457,7 +1604,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.start_sequence.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.start_sequence.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.start_sequence.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.start_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.start_sequence, range, value, display)
@@ -1471,6 +1618,9 @@ otcmarkets_moonats_retransmission_link_v1_3.symbol = {}
 -- Size: Symbol
 otcmarkets_moonats_retransmission_link_v1_3.symbol.size = 14
 
+-- Parse: Symbol
+otcmarkets_moonats_retransmission_link_v1_3.symbol.parse = TvbRange.string
+
 -- Display: Symbol
 otcmarkets_moonats_retransmission_link_v1_3.symbol.display = function(value)
   return "Symbol: "..value
@@ -1480,7 +1630,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.symbol.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.symbol.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.symbol.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.symbol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.symbol, range, value, display)
@@ -1493,6 +1643,9 @@ otcmarkets_moonats_retransmission_link_v1_3.tier = {}
 
 -- Size: Tier
 otcmarkets_moonats_retransmission_link_v1_3.tier.size = 1
+
+-- Parse: Tier
+otcmarkets_moonats_retransmission_link_v1_3.tier.parse = TvbRange.uint
 
 -- Display: Tier
 otcmarkets_moonats_retransmission_link_v1_3.tier.labels = {
@@ -1507,7 +1660,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.tier.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.tier.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.tier.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.tier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.tier, range, value, display)
@@ -1520,6 +1673,9 @@ otcmarkets_moonats_retransmission_link_v1_3.time = {}
 
 -- Size: Time
 otcmarkets_moonats_retransmission_link_v1_3.time.size = 4
+
+-- Parse: Time
+otcmarkets_moonats_retransmission_link_v1_3.time.parse = TvbRange.uint
 
 -- Display: Time
 otcmarkets_moonats_retransmission_link_v1_3.time.display = function(value, buffer, offset, packet, parent)
@@ -1561,7 +1717,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.time.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.time.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.time, range, value, display)
@@ -1574,6 +1730,9 @@ otcmarkets_moonats_retransmission_link_v1_3.trading_session = {}
 
 -- Size: Trading Session
 otcmarkets_moonats_retransmission_link_v1_3.trading_session.size = 1
+
+-- Parse: Trading Session
+otcmarkets_moonats_retransmission_link_v1_3.trading_session.parse = TvbRange.uint
 
 -- Display: Trading Session
 otcmarkets_moonats_retransmission_link_v1_3.trading_session.labels = {
@@ -1590,7 +1749,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.trading_session.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.trading_session.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.trading_session.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.trading_session.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.trading_session, range, value, display)
@@ -1603,6 +1762,9 @@ otcmarkets_moonats_retransmission_link_v1_3.unsolicited = {}
 
 -- Size: Unsolicited
 otcmarkets_moonats_retransmission_link_v1_3.unsolicited.size = 1
+
+-- Parse: Unsolicited
+otcmarkets_moonats_retransmission_link_v1_3.unsolicited.parse = TvbRange.string
 
 -- Display: Unsolicited
 otcmarkets_moonats_retransmission_link_v1_3.unsolicited.labels = {
@@ -1618,7 +1780,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.unsolicited.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.unsolicited.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.unsolicited.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.unsolicited.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.unsolicited, range, value, display)
@@ -1632,6 +1794,9 @@ otcmarkets_moonats_retransmission_link_v1_3.user_id = {}
 -- Size: User Id
 otcmarkets_moonats_retransmission_link_v1_3.user_id.size = 16
 
+-- Parse: User Id
+otcmarkets_moonats_retransmission_link_v1_3.user_id.parse = TvbRange.string
+
 -- Display: User Id
 otcmarkets_moonats_retransmission_link_v1_3.user_id.display = function(value)
   return "User Id: "..value
@@ -1641,7 +1806,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.user_id.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_moonats_retransmission_link_v1_3.user_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.user_id.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.user_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.user_id, range, value, display)
@@ -2596,6 +2761,9 @@ otcmarkets_moonats_retransmission_link_v1_3.security_flags = {}
 -- Size: Security Flags
 otcmarkets_moonats_retransmission_link_v1_3.security_flags.size = 2
 
+-- Parse: Security Flags
+otcmarkets_moonats_retransmission_link_v1_3.security_flags.parse = TvbRange.uint
+
 -- Display: Security Flags
 otcmarkets_moonats_retransmission_link_v1_3.security_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -2650,7 +2818,7 @@ end
 otcmarkets_moonats_retransmission_link_v1_3.security_flags.dissect = function(buffer, offset, packet, parent)
   local size = otcmarkets_moonats_retransmission_link_v1_3.security_flags.size
   local range = buffer(offset, size)
-  local value = range:uint()
+  local value = otcmarkets_moonats_retransmission_link_v1_3.security_flags.parse(range)
   local display = otcmarkets_moonats_retransmission_link_v1_3.security_flags.display(range, value, packet, parent)
   local element = parent:add(omi_otcmarkets_moonats_retransmission_link_v1_3.fields.security_flags, range, display)
 

@@ -150,10 +150,10 @@ omi_nasdaq_nomoptions_itto_itch_v4_0.fields.sequenced_data_packet_sequence_numbe
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nasdaq_nomoptions_itto_itch_v4_0.experts.not_a_number = ProtoExpert.new("omi.nasdaq.nomoptions.itto.itch.v4.0.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_nasdaq_nomoptions_itto_itch_v4_0.experts.undecoded = ProtoExpert.new("omi.nasdaq.nomoptions.itto.itch.v4.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nasdaq_nomoptions_itto_itch_v4_0.experts.trailing_bytes = ProtoExpert.new("omi.nasdaq.nomoptions.itto.itch.v4.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_nasdaq_nomoptions_itto_itch_v4_0.experts.packet_length_too_small = ProtoExpert.new("omi.nasdaq.nomoptions.itto.itch.v4.0.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_nomoptions_itto_itch_v4_0.experts.not_a_number = ProtoExpert.new("nasdaq.nomoptions.itto.itch.v4.0.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nasdaq_nomoptions_itto_itch_v4_0.experts.undecoded = ProtoExpert.new("nasdaq.nomoptions.itto.itch.v4.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_nomoptions_itto_itch_v4_0.experts.trailing_bytes = ProtoExpert.new("nasdaq.nomoptions.itto.itch.v4.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nasdaq_nomoptions_itto_itch_v4_0.experts.packet_length_too_small = ProtoExpert.new("nasdaq.nomoptions.itto.itch.v4.0.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Nasdaq NomOptions Itto Itch 4.0 Formatting
@@ -399,6 +399,9 @@ nasdaq_nomoptions_itto_itch_v4_0.ask = {}
 -- Size: Ask
 nasdaq_nomoptions_itto_itch_v4_0.ask.size = 4
 
+-- Parse: Ask
+nasdaq_nomoptions_itto_itch_v4_0.ask.parse = TvbRange.uint
+
 -- Display: Ask
 nasdaq_nomoptions_itto_itch_v4_0.ask.display = function(value)
   return "Ask: "..value
@@ -413,7 +416,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.ask.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.ask.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_nomoptions_itto_itch_v4_0.ask.parse(range)
   local value = nasdaq_nomoptions_itto_itch_v4_0.ask.translate(raw)
   local display = nasdaq_nomoptions_itto_itch_v4_0.ask.display(value, buffer, offset, packet, parent)
 
@@ -427,6 +430,9 @@ nasdaq_nomoptions_itto_itch_v4_0.ask_price_long = {}
 
 -- Size: Ask Price Long
 nasdaq_nomoptions_itto_itch_v4_0.ask_price_long.size = 4
+
+-- Parse: Ask Price Long
+nasdaq_nomoptions_itto_itch_v4_0.ask_price_long.parse = TvbRange.int
 
 -- Display: Ask Price Long
 nasdaq_nomoptions_itto_itch_v4_0.ask_price_long.display = function(value)
@@ -442,7 +448,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.ask_price_long.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.ask_price_long.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nasdaq_nomoptions_itto_itch_v4_0.ask_price_long.parse(range)
   local value = nasdaq_nomoptions_itto_itch_v4_0.ask_price_long.translate(raw)
   local display = nasdaq_nomoptions_itto_itch_v4_0.ask_price_long.display(value, buffer, offset, packet, parent)
 
@@ -456,6 +462,9 @@ nasdaq_nomoptions_itto_itch_v4_0.ask_price_short = {}
 
 -- Size: Ask Price Short
 nasdaq_nomoptions_itto_itch_v4_0.ask_price_short.size = 2
+
+-- Parse: Ask Price Short
+nasdaq_nomoptions_itto_itch_v4_0.ask_price_short.parse = TvbRange.uint
 
 -- Display: Ask Price Short
 nasdaq_nomoptions_itto_itch_v4_0.ask_price_short.display = function(value)
@@ -471,7 +480,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.ask_price_short.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.ask_price_short.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_nomoptions_itto_itch_v4_0.ask_price_short.parse(range)
   local value = nasdaq_nomoptions_itto_itch_v4_0.ask_price_short.translate(raw)
   local display = nasdaq_nomoptions_itto_itch_v4_0.ask_price_short.display(value, buffer, offset, packet, parent)
 
@@ -486,6 +495,9 @@ nasdaq_nomoptions_itto_itch_v4_0.ask_reference_number = {}
 -- Size: Ask Reference Number
 nasdaq_nomoptions_itto_itch_v4_0.ask_reference_number.size = 8
 
+-- Parse: Ask Reference Number
+nasdaq_nomoptions_itto_itch_v4_0.ask_reference_number.parse = TvbRange.uint64
+
 -- Display: Ask Reference Number
 nasdaq_nomoptions_itto_itch_v4_0.ask_reference_number.display = function(value)
   return "Ask Reference Number: "..value
@@ -495,7 +507,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.ask_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.ask_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.ask_reference_number.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.ask_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.ask_reference_number, range, value, display)
@@ -509,6 +521,9 @@ nasdaq_nomoptions_itto_itch_v4_0.ask_size_long = {}
 -- Size: Ask Size Long
 nasdaq_nomoptions_itto_itch_v4_0.ask_size_long.size = 4
 
+-- Parse: Ask Size Long
+nasdaq_nomoptions_itto_itch_v4_0.ask_size_long.parse = TvbRange.uint
+
 -- Display: Ask Size Long
 nasdaq_nomoptions_itto_itch_v4_0.ask_size_long.display = function(value)
   return "Ask Size Long: "..value
@@ -518,7 +533,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.ask_size_long.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.ask_size_long.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.ask_size_long.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.ask_size_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.ask_size_long, range, value, display)
@@ -532,6 +547,9 @@ nasdaq_nomoptions_itto_itch_v4_0.ask_size_short = {}
 -- Size: Ask Size Short
 nasdaq_nomoptions_itto_itch_v4_0.ask_size_short.size = 2
 
+-- Parse: Ask Size Short
+nasdaq_nomoptions_itto_itch_v4_0.ask_size_short.parse = TvbRange.uint
+
 -- Display: Ask Size Short
 nasdaq_nomoptions_itto_itch_v4_0.ask_size_short.display = function(value)
   return "Ask Size Short: "..value
@@ -541,7 +559,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.ask_size_short.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.ask_size_short.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.ask_size_short.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.ask_size_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.ask_size_short, range, value, display)
@@ -555,6 +573,9 @@ nasdaq_nomoptions_itto_itch_v4_0.auction_id = {}
 -- Size: Auction Id
 nasdaq_nomoptions_itto_itch_v4_0.auction_id.size = 4
 
+-- Parse: Auction Id
+nasdaq_nomoptions_itto_itch_v4_0.auction_id.parse = TvbRange.uint
+
 -- Display: Auction Id
 nasdaq_nomoptions_itto_itch_v4_0.auction_id.display = function(value)
   return "Auction Id: "..value
@@ -564,7 +585,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.auction_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.auction_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.auction_id.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.auction_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.auction_id, range, value, display)
@@ -577,6 +598,9 @@ nasdaq_nomoptions_itto_itch_v4_0.auction_type = {}
 
 -- Size: Auction Type
 nasdaq_nomoptions_itto_itch_v4_0.auction_type.size = 1
+
+-- Parse: Auction Type
+nasdaq_nomoptions_itto_itch_v4_0.auction_type.parse = TvbRange.string
 
 -- Display: Auction Type
 nasdaq_nomoptions_itto_itch_v4_0.auction_type.labels = {
@@ -594,7 +618,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.auction_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.auction_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.auction_type.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.auction_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.auction_type, range, value, display)
@@ -607,6 +631,9 @@ nasdaq_nomoptions_itto_itch_v4_0.bid = {}
 
 -- Size: Bid
 nasdaq_nomoptions_itto_itch_v4_0.bid.size = 4
+
+-- Parse: Bid
+nasdaq_nomoptions_itto_itch_v4_0.bid.parse = TvbRange.uint
 
 -- Display: Bid
 nasdaq_nomoptions_itto_itch_v4_0.bid.display = function(value)
@@ -622,7 +649,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.bid.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.bid.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_nomoptions_itto_itch_v4_0.bid.parse(range)
   local value = nasdaq_nomoptions_itto_itch_v4_0.bid.translate(raw)
   local display = nasdaq_nomoptions_itto_itch_v4_0.bid.display(value, buffer, offset, packet, parent)
 
@@ -636,6 +663,9 @@ nasdaq_nomoptions_itto_itch_v4_0.bid_price_long = {}
 
 -- Size: Bid Price Long
 nasdaq_nomoptions_itto_itch_v4_0.bid_price_long.size = 4
+
+-- Parse: Bid Price Long
+nasdaq_nomoptions_itto_itch_v4_0.bid_price_long.parse = TvbRange.int
 
 -- Display: Bid Price Long
 nasdaq_nomoptions_itto_itch_v4_0.bid_price_long.display = function(value)
@@ -651,7 +681,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.bid_price_long.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.bid_price_long.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nasdaq_nomoptions_itto_itch_v4_0.bid_price_long.parse(range)
   local value = nasdaq_nomoptions_itto_itch_v4_0.bid_price_long.translate(raw)
   local display = nasdaq_nomoptions_itto_itch_v4_0.bid_price_long.display(value, buffer, offset, packet, parent)
 
@@ -665,6 +695,9 @@ nasdaq_nomoptions_itto_itch_v4_0.bid_price_short = {}
 
 -- Size: Bid Price Short
 nasdaq_nomoptions_itto_itch_v4_0.bid_price_short.size = 2
+
+-- Parse: Bid Price Short
+nasdaq_nomoptions_itto_itch_v4_0.bid_price_short.parse = TvbRange.uint
 
 -- Display: Bid Price Short
 nasdaq_nomoptions_itto_itch_v4_0.bid_price_short.display = function(value)
@@ -680,7 +713,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.bid_price_short.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.bid_price_short.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_nomoptions_itto_itch_v4_0.bid_price_short.parse(range)
   local value = nasdaq_nomoptions_itto_itch_v4_0.bid_price_short.translate(raw)
   local display = nasdaq_nomoptions_itto_itch_v4_0.bid_price_short.display(value, buffer, offset, packet, parent)
 
@@ -695,6 +728,9 @@ nasdaq_nomoptions_itto_itch_v4_0.bid_reference_number = {}
 -- Size: Bid Reference Number
 nasdaq_nomoptions_itto_itch_v4_0.bid_reference_number.size = 8
 
+-- Parse: Bid Reference Number
+nasdaq_nomoptions_itto_itch_v4_0.bid_reference_number.parse = TvbRange.uint64
+
 -- Display: Bid Reference Number
 nasdaq_nomoptions_itto_itch_v4_0.bid_reference_number.display = function(value)
   return "Bid Reference Number: "..value
@@ -704,7 +740,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.bid_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.bid_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.bid_reference_number.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.bid_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.bid_reference_number, range, value, display)
@@ -718,6 +754,9 @@ nasdaq_nomoptions_itto_itch_v4_0.bid_size_long = {}
 -- Size: Bid Size Long
 nasdaq_nomoptions_itto_itch_v4_0.bid_size_long.size = 4
 
+-- Parse: Bid Size Long
+nasdaq_nomoptions_itto_itch_v4_0.bid_size_long.parse = TvbRange.uint
+
 -- Display: Bid Size Long
 nasdaq_nomoptions_itto_itch_v4_0.bid_size_long.display = function(value)
   return "Bid Size Long: "..value
@@ -727,7 +766,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.bid_size_long.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.bid_size_long.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.bid_size_long.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.bid_size_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.bid_size_long, range, value, display)
@@ -741,6 +780,9 @@ nasdaq_nomoptions_itto_itch_v4_0.bid_size_short = {}
 -- Size: Bid Size Short
 nasdaq_nomoptions_itto_itch_v4_0.bid_size_short.size = 2
 
+-- Parse: Bid Size Short
+nasdaq_nomoptions_itto_itch_v4_0.bid_size_short.parse = TvbRange.uint
+
 -- Display: Bid Size Short
 nasdaq_nomoptions_itto_itch_v4_0.bid_size_short.display = function(value)
   return "Bid Size Short: "..value
@@ -750,7 +792,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.bid_size_short.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.bid_size_short.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.bid_size_short.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.bid_size_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.bid_size_short, range, value, display)
@@ -763,6 +805,9 @@ nasdaq_nomoptions_itto_itch_v4_0.buy_sell_indicator = {}
 
 -- Size: Buy Sell Indicator
 nasdaq_nomoptions_itto_itch_v4_0.buy_sell_indicator.size = 1
+
+-- Parse: Buy Sell Indicator
+nasdaq_nomoptions_itto_itch_v4_0.buy_sell_indicator.parse = TvbRange.string
 
 -- Display: Buy Sell Indicator
 nasdaq_nomoptions_itto_itch_v4_0.buy_sell_indicator.labels = {
@@ -778,7 +823,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.buy_sell_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.buy_sell_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.buy_sell_indicator.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.buy_sell_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.buy_sell_indicator, range, value, display)
@@ -792,6 +837,9 @@ nasdaq_nomoptions_itto_itch_v4_0.cancelled_contracts = {}
 -- Size: Cancelled Contracts
 nasdaq_nomoptions_itto_itch_v4_0.cancelled_contracts.size = 4
 
+-- Parse: Cancelled Contracts
+nasdaq_nomoptions_itto_itch_v4_0.cancelled_contracts.parse = TvbRange.uint
+
 -- Display: Cancelled Contracts
 nasdaq_nomoptions_itto_itch_v4_0.cancelled_contracts.display = function(value)
   return "Cancelled Contracts: "..value
@@ -801,7 +849,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.cancelled_contracts.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.cancelled_contracts.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.cancelled_contracts.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.cancelled_contracts.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.cancelled_contracts, range, value, display)
@@ -814,6 +862,9 @@ nasdaq_nomoptions_itto_itch_v4_0.change_reason = {}
 
 -- Size: Change Reason
 nasdaq_nomoptions_itto_itch_v4_0.change_reason.size = 1
+
+-- Parse: Change Reason
+nasdaq_nomoptions_itto_itch_v4_0.change_reason.parse = TvbRange.string
 
 -- Display: Change Reason
 nasdaq_nomoptions_itto_itch_v4_0.change_reason.labels = {
@@ -830,7 +881,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.change_reason.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.change_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.change_reason.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.change_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.change_reason, range, value, display)
@@ -843,6 +894,9 @@ nasdaq_nomoptions_itto_itch_v4_0.client_packet_type = {}
 
 -- Size: Client Packet Type
 nasdaq_nomoptions_itto_itch_v4_0.client_packet_type.size = 1
+
+-- Parse: Client Packet Type
+nasdaq_nomoptions_itto_itch_v4_0.client_packet_type.parse = TvbRange.string
 
 -- Display: Client Packet Type
 nasdaq_nomoptions_itto_itch_v4_0.client_packet_type.labels = {
@@ -861,7 +915,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.client_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.client_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.client_packet_type.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.client_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.client_packet_type, range, value, display)
@@ -875,6 +929,9 @@ nasdaq_nomoptions_itto_itch_v4_0.cross_number = {}
 -- Size: Cross Number
 nasdaq_nomoptions_itto_itch_v4_0.cross_number.size = 4
 
+-- Parse: Cross Number
+nasdaq_nomoptions_itto_itch_v4_0.cross_number.parse = TvbRange.uint
+
 -- Display: Cross Number
 nasdaq_nomoptions_itto_itch_v4_0.cross_number.display = function(value)
   return "Cross Number: "..value
@@ -884,7 +941,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.cross_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.cross_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.cross_number.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.cross_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.cross_number, range, value, display)
@@ -897,6 +954,9 @@ nasdaq_nomoptions_itto_itch_v4_0.cross_type = {}
 
 -- Size: Cross Type
 nasdaq_nomoptions_itto_itch_v4_0.cross_type.size = 1
+
+-- Parse: Cross Type
+nasdaq_nomoptions_itto_itch_v4_0.cross_type.parse = TvbRange.string
 
 -- Display: Cross Type
 nasdaq_nomoptions_itto_itch_v4_0.cross_type.labels = {
@@ -912,7 +972,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.cross_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.cross_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.cross_type.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.cross_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.cross_type, range, value, display)
@@ -925,6 +985,9 @@ nasdaq_nomoptions_itto_itch_v4_0.current_trading_state = {}
 
 -- Size: Current Trading State
 nasdaq_nomoptions_itto_itch_v4_0.current_trading_state.size = 1
+
+-- Parse: Current Trading State
+nasdaq_nomoptions_itto_itch_v4_0.current_trading_state.parse = TvbRange.string
 
 -- Display: Current Trading State
 nasdaq_nomoptions_itto_itch_v4_0.current_trading_state.labels = {
@@ -942,7 +1005,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.current_trading_state.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.current_trading_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.current_trading_state.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.current_trading_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.current_trading_state, range, value, display)
@@ -955,6 +1018,9 @@ nasdaq_nomoptions_itto_itch_v4_0.customer_firm_indicator = {}
 
 -- Size: Customer Firm Indicator
 nasdaq_nomoptions_itto_itch_v4_0.customer_firm_indicator.size = 1
+
+-- Parse: Customer Firm Indicator
+nasdaq_nomoptions_itto_itch_v4_0.customer_firm_indicator.parse = TvbRange.string
 
 -- Display: Customer Firm Indicator
 nasdaq_nomoptions_itto_itch_v4_0.customer_firm_indicator.labels = {
@@ -973,7 +1039,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.customer_firm_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.customer_firm_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.customer_firm_indicator.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.customer_firm_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.customer_firm_indicator, range, value, display)
@@ -1006,6 +1072,9 @@ nasdaq_nomoptions_itto_itch_v4_0.event_code = {}
 -- Size: Event Code
 nasdaq_nomoptions_itto_itch_v4_0.event_code.size = 1
 
+-- Parse: Event Code
+nasdaq_nomoptions_itto_itch_v4_0.event_code.parse = TvbRange.string
+
 -- Display: Event Code
 nasdaq_nomoptions_itto_itch_v4_0.event_code.labels = {
   ["O"] = "Event Code: Start Of Messages (O)",
@@ -1025,7 +1094,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.event_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.event_code.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.event_code, range, value, display)
@@ -1039,6 +1108,9 @@ nasdaq_nomoptions_itto_itch_v4_0.executed_contracts = {}
 -- Size: Executed Contracts
 nasdaq_nomoptions_itto_itch_v4_0.executed_contracts.size = 4
 
+-- Parse: Executed Contracts
+nasdaq_nomoptions_itto_itch_v4_0.executed_contracts.parse = TvbRange.uint
+
 -- Display: Executed Contracts
 nasdaq_nomoptions_itto_itch_v4_0.executed_contracts.display = function(value)
   return "Executed Contracts: "..value
@@ -1048,7 +1120,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.executed_contracts.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.executed_contracts.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.executed_contracts.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.executed_contracts.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.executed_contracts, range, value, display)
@@ -1062,6 +1134,9 @@ nasdaq_nomoptions_itto_itch_v4_0.expiration_date = {}
 -- Size: Expiration Date
 nasdaq_nomoptions_itto_itch_v4_0.expiration_date.size = 1
 
+-- Parse: Expiration Date
+nasdaq_nomoptions_itto_itch_v4_0.expiration_date.parse = TvbRange.uint
+
 -- Display: Expiration Date
 nasdaq_nomoptions_itto_itch_v4_0.expiration_date.display = function(value)
   return "Expiration Date: "..value
@@ -1071,7 +1146,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.expiration_date.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.expiration_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.expiration_date.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.expiration_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.expiration_date, range, value, display)
@@ -1085,6 +1160,9 @@ nasdaq_nomoptions_itto_itch_v4_0.expiration_month = {}
 -- Size: Expiration Month
 nasdaq_nomoptions_itto_itch_v4_0.expiration_month.size = 1
 
+-- Parse: Expiration Month
+nasdaq_nomoptions_itto_itch_v4_0.expiration_month.parse = TvbRange.uint
+
 -- Display: Expiration Month
 nasdaq_nomoptions_itto_itch_v4_0.expiration_month.display = function(value)
   return "Expiration Month: "..value
@@ -1094,7 +1172,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.expiration_month.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.expiration_month.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.expiration_month.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.expiration_month.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.expiration_month, range, value, display)
@@ -1108,6 +1186,9 @@ nasdaq_nomoptions_itto_itch_v4_0.expiration_year = {}
 -- Size: Expiration Year
 nasdaq_nomoptions_itto_itch_v4_0.expiration_year.size = 1
 
+-- Parse: Expiration Year
+nasdaq_nomoptions_itto_itch_v4_0.expiration_year.parse = TvbRange.uint
+
 -- Display: Expiration Year
 nasdaq_nomoptions_itto_itch_v4_0.expiration_year.display = function(value)
   return "Expiration Year: "..value
@@ -1117,7 +1198,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.expiration_year.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.expiration_year.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.expiration_year.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.expiration_year.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.expiration_year, range, value, display)
@@ -1130,6 +1211,9 @@ nasdaq_nomoptions_itto_itch_v4_0.explicit_strike_price = {}
 
 -- Size: Explicit Strike Price
 nasdaq_nomoptions_itto_itch_v4_0.explicit_strike_price.size = 4
+
+-- Parse: Explicit Strike Price
+nasdaq_nomoptions_itto_itch_v4_0.explicit_strike_price.parse = TvbRange.int
 
 -- Display: Explicit Strike Price
 nasdaq_nomoptions_itto_itch_v4_0.explicit_strike_price.display = function(value)
@@ -1145,7 +1229,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.explicit_strike_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.explicit_strike_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nasdaq_nomoptions_itto_itch_v4_0.explicit_strike_price.parse(range)
   local value = nasdaq_nomoptions_itto_itch_v4_0.explicit_strike_price.translate(raw)
   local display = nasdaq_nomoptions_itto_itch_v4_0.explicit_strike_price.display(value, buffer, offset, packet, parent)
 
@@ -1159,6 +1243,9 @@ nasdaq_nomoptions_itto_itch_v4_0.imbalance_direction = {}
 
 -- Size: Imbalance Direction
 nasdaq_nomoptions_itto_itch_v4_0.imbalance_direction.size = 1
+
+-- Parse: Imbalance Direction
+nasdaq_nomoptions_itto_itch_v4_0.imbalance_direction.parse = TvbRange.string
 
 -- Display: Imbalance Direction
 nasdaq_nomoptions_itto_itch_v4_0.imbalance_direction.labels = {
@@ -1174,7 +1261,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.imbalance_direction.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.imbalance_direction.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.imbalance_direction.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.imbalance_direction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.imbalance_direction, range, value, display)
@@ -1187,6 +1274,9 @@ nasdaq_nomoptions_itto_itch_v4_0.imbalance_price = {}
 
 -- Size: Imbalance Price
 nasdaq_nomoptions_itto_itch_v4_0.imbalance_price.size = 4
+
+-- Parse: Imbalance Price
+nasdaq_nomoptions_itto_itch_v4_0.imbalance_price.parse = TvbRange.int
 
 -- Display: Imbalance Price
 nasdaq_nomoptions_itto_itch_v4_0.imbalance_price.display = function(value)
@@ -1202,7 +1292,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.imbalance_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.imbalance_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nasdaq_nomoptions_itto_itch_v4_0.imbalance_price.parse(range)
   local value = nasdaq_nomoptions_itto_itch_v4_0.imbalance_price.translate(raw)
   local display = nasdaq_nomoptions_itto_itch_v4_0.imbalance_price.display(value, buffer, offset, packet, parent)
 
@@ -1217,6 +1307,9 @@ nasdaq_nomoptions_itto_itch_v4_0.imbalance_volume = {}
 -- Size: Imbalance Volume
 nasdaq_nomoptions_itto_itch_v4_0.imbalance_volume.size = 4
 
+-- Parse: Imbalance Volume
+nasdaq_nomoptions_itto_itch_v4_0.imbalance_volume.parse = TvbRange.uint
+
 -- Display: Imbalance Volume
 nasdaq_nomoptions_itto_itch_v4_0.imbalance_volume.display = function(value)
   return "Imbalance Volume: "..value
@@ -1226,7 +1319,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.imbalance_volume.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.imbalance_volume.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.imbalance_volume.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.imbalance_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.imbalance_volume, range, value, display)
@@ -1239,6 +1332,9 @@ nasdaq_nomoptions_itto_itch_v4_0.market_side = {}
 
 -- Size: Market Side
 nasdaq_nomoptions_itto_itch_v4_0.market_side.size = 1
+
+-- Parse: Market Side
+nasdaq_nomoptions_itto_itch_v4_0.market_side.parse = TvbRange.string
 
 -- Display: Market Side
 nasdaq_nomoptions_itto_itch_v4_0.market_side.labels = {
@@ -1254,7 +1350,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.market_side.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.market_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.market_side.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.market_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.market_side, range, value, display)
@@ -1268,6 +1364,9 @@ nasdaq_nomoptions_itto_itch_v4_0.match_number = {}
 -- Size: Match Number
 nasdaq_nomoptions_itto_itch_v4_0.match_number.size = 4
 
+-- Parse: Match Number
+nasdaq_nomoptions_itto_itch_v4_0.match_number.parse = TvbRange.uint
+
 -- Display: Match Number
 nasdaq_nomoptions_itto_itch_v4_0.match_number.display = function(value)
   return "Match Number: "..value
@@ -1277,7 +1376,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.match_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.match_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.match_number.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.match_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.match_number, range, value, display)
@@ -1291,6 +1390,9 @@ nasdaq_nomoptions_itto_itch_v4_0.message_count = {}
 -- Size: Message Count
 nasdaq_nomoptions_itto_itch_v4_0.message_count.size = 2
 
+-- Parse: Message Count
+nasdaq_nomoptions_itto_itch_v4_0.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 nasdaq_nomoptions_itto_itch_v4_0.message_count.display = function(value)
   return "Message Count: "..value
@@ -1300,7 +1402,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.message_count.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.message_count.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.message_count, range, value, display)
@@ -1314,6 +1416,9 @@ nasdaq_nomoptions_itto_itch_v4_0.message_length = {}
 -- Size: Message Length
 nasdaq_nomoptions_itto_itch_v4_0.message_length.size = 2
 
+-- Parse: Message Length
+nasdaq_nomoptions_itto_itch_v4_0.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 nasdaq_nomoptions_itto_itch_v4_0.message_length.display = function(value)
   return "Message Length: "..value
@@ -1323,7 +1428,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.message_length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.message_length.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.message_length, range, value, display)
@@ -1336,6 +1441,9 @@ nasdaq_nomoptions_itto_itch_v4_0.message_type = {}
 
 -- Size: Message Type
 nasdaq_nomoptions_itto_itch_v4_0.message_type.size = 1
+
+-- Parse: Message Type
+nasdaq_nomoptions_itto_itch_v4_0.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 nasdaq_nomoptions_itto_itch_v4_0.message_type.labels = {
@@ -1371,7 +1479,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.message_type.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.message_type, range, value, display)
@@ -1384,6 +1492,9 @@ nasdaq_nomoptions_itto_itch_v4_0.mpv = {}
 
 -- Size: Mpv
 nasdaq_nomoptions_itto_itch_v4_0.mpv.size = 1
+
+-- Parse: Mpv
+nasdaq_nomoptions_itto_itch_v4_0.mpv.parse = TvbRange.string
 
 -- Display: Mpv
 nasdaq_nomoptions_itto_itch_v4_0.mpv.labels = {
@@ -1400,7 +1511,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.mpv.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.mpv.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.mpv.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.mpv.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.mpv, range, value, display)
@@ -1414,6 +1525,9 @@ nasdaq_nomoptions_itto_itch_v4_0.new_reference_number = {}
 -- Size: New Reference Number
 nasdaq_nomoptions_itto_itch_v4_0.new_reference_number.size = 8
 
+-- Parse: New Reference Number
+nasdaq_nomoptions_itto_itch_v4_0.new_reference_number.parse = TvbRange.uint64
+
 -- Display: New Reference Number
 nasdaq_nomoptions_itto_itch_v4_0.new_reference_number.display = function(value)
   return "New Reference Number: "..value
@@ -1423,7 +1537,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.new_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.new_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.new_reference_number.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.new_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.new_reference_number, range, value, display)
@@ -1436,6 +1550,9 @@ nasdaq_nomoptions_itto_itch_v4_0.open_state = {}
 
 -- Size: Open State
 nasdaq_nomoptions_itto_itch_v4_0.open_state.size = 1
+
+-- Parse: Open State
+nasdaq_nomoptions_itto_itch_v4_0.open_state.parse = TvbRange.string
 
 -- Display: Open State
 nasdaq_nomoptions_itto_itch_v4_0.open_state.labels = {
@@ -1451,7 +1568,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.open_state.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.open_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.open_state.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.open_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.open_state, range, value, display)
@@ -1465,6 +1582,9 @@ nasdaq_nomoptions_itto_itch_v4_0.option_id = {}
 -- Size: Option Id
 nasdaq_nomoptions_itto_itch_v4_0.option_id.size = 4
 
+-- Parse: Option Id
+nasdaq_nomoptions_itto_itch_v4_0.option_id.parse = TvbRange.uint
+
 -- Display: Option Id
 nasdaq_nomoptions_itto_itch_v4_0.option_id.display = function(value)
   return "Option Id: "..value
@@ -1474,7 +1594,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.option_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.option_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.option_id.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.option_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.option_id, range, value, display)
@@ -1487,6 +1607,9 @@ nasdaq_nomoptions_itto_itch_v4_0.option_type = {}
 
 -- Size: Option Type
 nasdaq_nomoptions_itto_itch_v4_0.option_type.size = 1
+
+-- Parse: Option Type
+nasdaq_nomoptions_itto_itch_v4_0.option_type.parse = TvbRange.string
 
 -- Display: Option Type
 nasdaq_nomoptions_itto_itch_v4_0.option_type.labels = {
@@ -1502,7 +1625,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.option_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.option_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.option_type.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.option_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.option_type, range, value, display)
@@ -1515,6 +1638,9 @@ nasdaq_nomoptions_itto_itch_v4_0.options_closing_type = {}
 
 -- Size: Options Closing Type
 nasdaq_nomoptions_itto_itch_v4_0.options_closing_type.size = 1
+
+-- Parse: Options Closing Type
+nasdaq_nomoptions_itto_itch_v4_0.options_closing_type.parse = TvbRange.string
 
 -- Display: Options Closing Type
 nasdaq_nomoptions_itto_itch_v4_0.options_closing_type.labels = {
@@ -1530,7 +1656,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.options_closing_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.options_closing_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.options_closing_type.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.options_closing_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.options_closing_type, range, value, display)
@@ -1544,6 +1670,9 @@ nasdaq_nomoptions_itto_itch_v4_0.order_reference_number = {}
 -- Size: Order Reference Number
 nasdaq_nomoptions_itto_itch_v4_0.order_reference_number.size = 8
 
+-- Parse: Order Reference Number
+nasdaq_nomoptions_itto_itch_v4_0.order_reference_number.parse = TvbRange.uint64
+
 -- Display: Order Reference Number
 nasdaq_nomoptions_itto_itch_v4_0.order_reference_number.display = function(value)
   return "Order Reference Number: "..value
@@ -1553,7 +1682,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.order_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.order_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.order_reference_number.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.order_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.order_reference_number, range, value, display)
@@ -1567,6 +1696,9 @@ nasdaq_nomoptions_itto_itch_v4_0.original_ask_reference_number = {}
 -- Size: Original Ask Reference Number
 nasdaq_nomoptions_itto_itch_v4_0.original_ask_reference_number.size = 8
 
+-- Parse: Original Ask Reference Number
+nasdaq_nomoptions_itto_itch_v4_0.original_ask_reference_number.parse = TvbRange.uint64
+
 -- Display: Original Ask Reference Number
 nasdaq_nomoptions_itto_itch_v4_0.original_ask_reference_number.display = function(value)
   return "Original Ask Reference Number: "..value
@@ -1576,7 +1708,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.original_ask_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.original_ask_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.original_ask_reference_number.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.original_ask_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.original_ask_reference_number, range, value, display)
@@ -1590,6 +1722,9 @@ nasdaq_nomoptions_itto_itch_v4_0.original_bid_reference_number = {}
 -- Size: Original Bid Reference Number
 nasdaq_nomoptions_itto_itch_v4_0.original_bid_reference_number.size = 8
 
+-- Parse: Original Bid Reference Number
+nasdaq_nomoptions_itto_itch_v4_0.original_bid_reference_number.parse = TvbRange.uint64
+
 -- Display: Original Bid Reference Number
 nasdaq_nomoptions_itto_itch_v4_0.original_bid_reference_number.display = function(value)
   return "Original Bid Reference Number: "..value
@@ -1599,7 +1734,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.original_bid_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.original_bid_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.original_bid_reference_number.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.original_bid_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.original_bid_reference_number, range, value, display)
@@ -1613,6 +1748,9 @@ nasdaq_nomoptions_itto_itch_v4_0.original_reference_number = {}
 -- Size: Original Reference Number
 nasdaq_nomoptions_itto_itch_v4_0.original_reference_number.size = 8
 
+-- Parse: Original Reference Number
+nasdaq_nomoptions_itto_itch_v4_0.original_reference_number.parse = TvbRange.uint64
+
 -- Display: Original Reference Number
 nasdaq_nomoptions_itto_itch_v4_0.original_reference_number.display = function(value)
   return "Original Reference Number: "..value
@@ -1622,7 +1760,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.original_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.original_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.original_reference_number.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.original_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.original_reference_number, range, value, display)
@@ -1636,6 +1774,9 @@ nasdaq_nomoptions_itto_itch_v4_0.packet_length = {}
 -- Size: Packet Length
 nasdaq_nomoptions_itto_itch_v4_0.packet_length.size = 2
 
+-- Parse: Packet Length
+nasdaq_nomoptions_itto_itch_v4_0.packet_length.parse = TvbRange.uint
+
 -- Display: Packet Length
 nasdaq_nomoptions_itto_itch_v4_0.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -1645,7 +1786,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.packet_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.packet_length.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.packet_length, range, value, display)
@@ -1659,6 +1800,9 @@ nasdaq_nomoptions_itto_itch_v4_0.paired_contracts = {}
 -- Size: Paired Contracts
 nasdaq_nomoptions_itto_itch_v4_0.paired_contracts.size = 4
 
+-- Parse: Paired Contracts
+nasdaq_nomoptions_itto_itch_v4_0.paired_contracts.parse = TvbRange.uint
+
 -- Display: Paired Contracts
 nasdaq_nomoptions_itto_itch_v4_0.paired_contracts.display = function(value)
   return "Paired Contracts: "..value
@@ -1668,7 +1812,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.paired_contracts.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.paired_contracts.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.paired_contracts.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.paired_contracts.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.paired_contracts, range, value, display)
@@ -1705,6 +1849,9 @@ nasdaq_nomoptions_itto_itch_v4_0.price_long = {}
 -- Size: Price Long
 nasdaq_nomoptions_itto_itch_v4_0.price_long.size = 4
 
+-- Parse: Price Long
+nasdaq_nomoptions_itto_itch_v4_0.price_long.parse = TvbRange.int
+
 -- Display: Price Long
 nasdaq_nomoptions_itto_itch_v4_0.price_long.display = function(value)
   return "Price Long: "..value
@@ -1719,7 +1866,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.price_long.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.price_long.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nasdaq_nomoptions_itto_itch_v4_0.price_long.parse(range)
   local value = nasdaq_nomoptions_itto_itch_v4_0.price_long.translate(raw)
   local display = nasdaq_nomoptions_itto_itch_v4_0.price_long.display(value, buffer, offset, packet, parent)
 
@@ -1733,6 +1880,9 @@ nasdaq_nomoptions_itto_itch_v4_0.price_short = {}
 
 -- Size: Price Short
 nasdaq_nomoptions_itto_itch_v4_0.price_short.size = 2
+
+-- Parse: Price Short
+nasdaq_nomoptions_itto_itch_v4_0.price_short.parse = TvbRange.uint
 
 -- Display: Price Short
 nasdaq_nomoptions_itto_itch_v4_0.price_short.display = function(value)
@@ -1748,7 +1898,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.price_short.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.price_short.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_nomoptions_itto_itch_v4_0.price_short.parse(range)
   local value = nasdaq_nomoptions_itto_itch_v4_0.price_short.translate(raw)
   local display = nasdaq_nomoptions_itto_itch_v4_0.price_short.display(value, buffer, offset, packet, parent)
 
@@ -1762,6 +1912,9 @@ nasdaq_nomoptions_itto_itch_v4_0.printable = {}
 
 -- Size: Printable
 nasdaq_nomoptions_itto_itch_v4_0.printable.size = 1
+
+-- Parse: Printable
+nasdaq_nomoptions_itto_itch_v4_0.printable.parse = TvbRange.string
 
 -- Display: Printable
 nasdaq_nomoptions_itto_itch_v4_0.printable.labels = {
@@ -1777,7 +1930,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.printable.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.printable.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.printable.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.printable.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.printable, range, value, display)
@@ -1791,6 +1944,9 @@ nasdaq_nomoptions_itto_itch_v4_0.reference_number = {}
 -- Size: Reference Number
 nasdaq_nomoptions_itto_itch_v4_0.reference_number.size = 8
 
+-- Parse: Reference Number
+nasdaq_nomoptions_itto_itch_v4_0.reference_number.parse = TvbRange.uint64
+
 -- Display: Reference Number
 nasdaq_nomoptions_itto_itch_v4_0.reference_number.display = function(value)
   return "Reference Number: "..value
@@ -1800,7 +1956,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.reference_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.reference_number.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.reference_number, range, value, display)
@@ -1813,6 +1969,9 @@ nasdaq_nomoptions_itto_itch_v4_0.reject_reason_code = {}
 
 -- Size: Reject Reason Code
 nasdaq_nomoptions_itto_itch_v4_0.reject_reason_code.size = 1
+
+-- Parse: Reject Reason Code
+nasdaq_nomoptions_itto_itch_v4_0.reject_reason_code.parse = TvbRange.string
 
 -- Display: Reject Reason Code
 nasdaq_nomoptions_itto_itch_v4_0.reject_reason_code.labels = {
@@ -1828,7 +1987,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.reject_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.reject_reason_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.reject_reason_code.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.reject_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.reject_reason_code, range, value, display)
@@ -1903,6 +2062,9 @@ nasdaq_nomoptions_itto_itch_v4_0.reserved_3 = {}
 -- Size: Reserved 3
 nasdaq_nomoptions_itto_itch_v4_0.reserved_3.size = 3
 
+-- Parse: Reserved 3
+nasdaq_nomoptions_itto_itch_v4_0.reserved_3.parse = TvbRange.bytes
+
 -- Display: Reserved 3
 nasdaq_nomoptions_itto_itch_v4_0.reserved_3.display = function(value)
   return "Reserved 3: "..value
@@ -1912,7 +2074,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.reserved_3.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.reserved_3.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nasdaq_nomoptions_itto_itch_v4_0.reserved_3.parse(range):tohex(false, " ")
   local display = nasdaq_nomoptions_itto_itch_v4_0.reserved_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.reserved_3, range, range:raw(), display)
@@ -1949,6 +2111,9 @@ nasdaq_nomoptions_itto_itch_v4_0.sequence_number = {}
 -- Size: Sequence Number
 nasdaq_nomoptions_itto_itch_v4_0.sequence_number.size = 8
 
+-- Parse: Sequence Number
+nasdaq_nomoptions_itto_itch_v4_0.sequence_number.parse = TvbRange.uint64
+
 -- Display: Sequence Number
 nasdaq_nomoptions_itto_itch_v4_0.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1958,7 +2123,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.sequence_number.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.sequence_number, range, value, display)
@@ -1971,6 +2136,9 @@ nasdaq_nomoptions_itto_itch_v4_0.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
 nasdaq_nomoptions_itto_itch_v4_0.sequenced_message_type.size = 1
+
+-- Parse: Sequenced Message Type
+nasdaq_nomoptions_itto_itch_v4_0.sequenced_message_type.parse = TvbRange.string
 
 -- Display: Sequenced Message Type
 nasdaq_nomoptions_itto_itch_v4_0.sequenced_message_type.labels = {
@@ -2006,7 +2174,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.sequenced_message_type.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.sequenced_message_type, range, value, display)
@@ -2019,6 +2187,9 @@ nasdaq_nomoptions_itto_itch_v4_0.server_packet_type = {}
 
 -- Size: Server Packet Type
 nasdaq_nomoptions_itto_itch_v4_0.server_packet_type.size = 1
+
+-- Parse: Server Packet Type
+nasdaq_nomoptions_itto_itch_v4_0.server_packet_type.parse = TvbRange.string
 
 -- Display: Server Packet Type
 nasdaq_nomoptions_itto_itch_v4_0.server_packet_type.labels = {
@@ -2038,7 +2209,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.server_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.server_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.server_packet_type.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.server_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.server_packet_type, range, value, display)
@@ -2091,6 +2262,9 @@ nasdaq_nomoptions_itto_itch_v4_0.source = {}
 -- Size: Source
 nasdaq_nomoptions_itto_itch_v4_0.source.size = 1
 
+-- Parse: Source
+nasdaq_nomoptions_itto_itch_v4_0.source.parse = TvbRange.uint
+
 -- Display: Source
 nasdaq_nomoptions_itto_itch_v4_0.source.display = function(value)
   return "Source: "..value
@@ -2100,7 +2274,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.source.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.source.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.source.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.source.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.source, range, value, display)
@@ -2113,6 +2287,9 @@ nasdaq_nomoptions_itto_itch_v4_0.timestamp = {}
 
 -- Size: Timestamp
 nasdaq_nomoptions_itto_itch_v4_0.timestamp.size = 6
+
+-- Parse: Timestamp
+nasdaq_nomoptions_itto_itch_v4_0.timestamp.parse = TvbRange.uint64
 
 -- Display: Timestamp
 nasdaq_nomoptions_itto_itch_v4_0.timestamp.display = function(value, buffer, offset, packet, parent)
@@ -2154,7 +2331,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.timestamp.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.timestamp.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.timestamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.timestamp, range, value, display)
@@ -2168,6 +2345,9 @@ nasdaq_nomoptions_itto_itch_v4_0.tracking_number = {}
 -- Size: Tracking Number
 nasdaq_nomoptions_itto_itch_v4_0.tracking_number.size = 2
 
+-- Parse: Tracking Number
+nasdaq_nomoptions_itto_itch_v4_0.tracking_number.parse = TvbRange.uint
+
 -- Display: Tracking Number
 nasdaq_nomoptions_itto_itch_v4_0.tracking_number.display = function(value)
   return "Tracking Number: "..value
@@ -2177,7 +2357,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.tracking_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.tracking_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.tracking_number.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.tracking_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.tracking_number, range, value, display)
@@ -2190,6 +2370,9 @@ nasdaq_nomoptions_itto_itch_v4_0.tradable = {}
 
 -- Size: Tradable
 nasdaq_nomoptions_itto_itch_v4_0.tradable.size = 1
+
+-- Parse: Tradable
+nasdaq_nomoptions_itto_itch_v4_0.tradable.parse = TvbRange.string
 
 -- Display: Tradable
 nasdaq_nomoptions_itto_itch_v4_0.tradable.labels = {
@@ -2205,7 +2388,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.tradable.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.tradable.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.tradable.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.tradable.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.tradable, range, value, display)
@@ -2261,6 +2444,9 @@ nasdaq_nomoptions_itto_itch_v4_0.unsequenced_message_type = {}
 -- Size: Unsequenced Message Type
 nasdaq_nomoptions_itto_itch_v4_0.unsequenced_message_type.size = 1
 
+-- Parse: Unsequenced Message Type
+nasdaq_nomoptions_itto_itch_v4_0.unsequenced_message_type.parse = TvbRange.string
+
 -- Display: Unsequenced Message Type
 nasdaq_nomoptions_itto_itch_v4_0.unsequenced_message_type.display = function(value)
   return "Unsequenced Message Type: "..value
@@ -2270,7 +2456,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.unsequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.unsequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.unsequenced_message_type.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.unsequenced_message_type, range, value, display)
@@ -2307,6 +2493,9 @@ nasdaq_nomoptions_itto_itch_v4_0.volume_long = {}
 -- Size: Volume Long
 nasdaq_nomoptions_itto_itch_v4_0.volume_long.size = 4
 
+-- Parse: Volume Long
+nasdaq_nomoptions_itto_itch_v4_0.volume_long.parse = TvbRange.uint
+
 -- Display: Volume Long
 nasdaq_nomoptions_itto_itch_v4_0.volume_long.display = function(value)
   return "Volume Long: "..value
@@ -2316,7 +2505,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.volume_long.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.volume_long.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.volume_long.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.volume_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.volume_long, range, value, display)
@@ -2330,6 +2519,9 @@ nasdaq_nomoptions_itto_itch_v4_0.volume_short = {}
 -- Size: Volume Short
 nasdaq_nomoptions_itto_itch_v4_0.volume_short.size = 2
 
+-- Parse: Volume Short
+nasdaq_nomoptions_itto_itch_v4_0.volume_short.parse = TvbRange.uint
+
 -- Display: Volume Short
 nasdaq_nomoptions_itto_itch_v4_0.volume_short.display = function(value)
   return "Volume Short: "..value
@@ -2339,7 +2531,7 @@ end
 nasdaq_nomoptions_itto_itch_v4_0.volume_short.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nomoptions_itto_itch_v4_0.volume_short.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_nomoptions_itto_itch_v4_0.volume_short.parse(range)
   local display = nasdaq_nomoptions_itto_itch_v4_0.volume_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nomoptions_itto_itch_v4_0.fields.volume_short, range, value, display)

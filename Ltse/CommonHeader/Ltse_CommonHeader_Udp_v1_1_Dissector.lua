@@ -46,8 +46,8 @@ omi_ltse_commonheader_udp_v1_1.fields.message_index = ProtoField.new("Message In
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_ltse_commonheader_udp_v1_1.experts.undecoded = ProtoExpert.new("omi.ltse.commonheader.udp.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_ltse_commonheader_udp_v1_1.experts.trailing_bytes = ProtoExpert.new("omi.ltse.commonheader.udp.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_ltse_commonheader_udp_v1_1.experts.undecoded = ProtoExpert.new("ltse.commonheader.udp.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_ltse_commonheader_udp_v1_1.experts.trailing_bytes = ProtoExpert.new("ltse.commonheader.udp.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -104,6 +104,9 @@ ltse_commonheader_udp_v1_1.block_length = {}
 -- Size: Block Length
 ltse_commonheader_udp_v1_1.block_length.size = 2
 
+-- Parse: Block Length
+ltse_commonheader_udp_v1_1.block_length.parse = TvbRange.uint
+
 -- Display: Block Length
 ltse_commonheader_udp_v1_1.block_length.display = function(value)
   return "Block Length: "..value
@@ -113,7 +116,7 @@ end
 ltse_commonheader_udp_v1_1.block_length.dissect = function(buffer, offset, packet, parent)
   local length = ltse_commonheader_udp_v1_1.block_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ltse_commonheader_udp_v1_1.block_length.parse(range)
   local display = ltse_commonheader_udp_v1_1.block_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ltse_commonheader_udp_v1_1.fields.block_length, range, value, display)
@@ -127,6 +130,9 @@ ltse_commonheader_udp_v1_1.header_length = {}
 -- Size: Header Length
 ltse_commonheader_udp_v1_1.header_length.size = 1
 
+-- Parse: Header Length
+ltse_commonheader_udp_v1_1.header_length.parse = TvbRange.uint
+
 -- Display: Header Length
 ltse_commonheader_udp_v1_1.header_length.display = function(value)
   return "Header Length: "..value
@@ -136,7 +142,7 @@ end
 ltse_commonheader_udp_v1_1.header_length.dissect = function(buffer, offset, packet, parent)
   local length = ltse_commonheader_udp_v1_1.header_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ltse_commonheader_udp_v1_1.header_length.parse(range)
   local display = ltse_commonheader_udp_v1_1.header_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ltse_commonheader_udp_v1_1.fields.header_length, range, value, display)
@@ -150,6 +156,9 @@ ltse_commonheader_udp_v1_1.message_count = {}
 -- Size: Message Count
 ltse_commonheader_udp_v1_1.message_count.size = 2
 
+-- Parse: Message Count
+ltse_commonheader_udp_v1_1.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 ltse_commonheader_udp_v1_1.message_count.display = function(value)
   return "Message Count: "..value
@@ -159,7 +168,7 @@ end
 ltse_commonheader_udp_v1_1.message_count.dissect = function(buffer, offset, packet, parent)
   local length = ltse_commonheader_udp_v1_1.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ltse_commonheader_udp_v1_1.message_count.parse(range)
   local display = ltse_commonheader_udp_v1_1.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ltse_commonheader_udp_v1_1.fields.message_count, range, value, display)
@@ -173,6 +182,9 @@ ltse_commonheader_udp_v1_1.message_length = {}
 -- Size: Message Length
 ltse_commonheader_udp_v1_1.message_length.size = 2
 
+-- Parse: Message Length
+ltse_commonheader_udp_v1_1.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 ltse_commonheader_udp_v1_1.message_length.display = function(value)
   return "Message Length: "..value
@@ -182,7 +194,7 @@ end
 ltse_commonheader_udp_v1_1.message_length.dissect = function(buffer, offset, packet, parent)
   local length = ltse_commonheader_udp_v1_1.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ltse_commonheader_udp_v1_1.message_length.parse(range)
   local display = ltse_commonheader_udp_v1_1.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ltse_commonheader_udp_v1_1.fields.message_length, range, value, display)
@@ -195,6 +207,9 @@ ltse_commonheader_udp_v1_1.message_type = {}
 
 -- Size: Message Type
 ltse_commonheader_udp_v1_1.message_type.size = 1
+
+-- Parse: Message Type
+ltse_commonheader_udp_v1_1.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 ltse_commonheader_udp_v1_1.message_type.labels = {
@@ -211,7 +226,7 @@ end
 ltse_commonheader_udp_v1_1.message_type.dissect = function(buffer, offset, packet, parent)
   local length = ltse_commonheader_udp_v1_1.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ltse_commonheader_udp_v1_1.message_type.parse(range)
   local display = ltse_commonheader_udp_v1_1.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ltse_commonheader_udp_v1_1.fields.message_type, range, value, display)
@@ -244,6 +259,9 @@ ltse_commonheader_udp_v1_1.schema_id = {}
 -- Size: Schema Id
 ltse_commonheader_udp_v1_1.schema_id.size = 1
 
+-- Parse: Schema Id
+ltse_commonheader_udp_v1_1.schema_id.parse = TvbRange.uint
+
 -- Display: Schema Id
 ltse_commonheader_udp_v1_1.schema_id.display = function(value)
   return "Schema Id: "..value
@@ -253,7 +271,7 @@ end
 ltse_commonheader_udp_v1_1.schema_id.dissect = function(buffer, offset, packet, parent)
   local length = ltse_commonheader_udp_v1_1.schema_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ltse_commonheader_udp_v1_1.schema_id.parse(range)
   local display = ltse_commonheader_udp_v1_1.schema_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ltse_commonheader_udp_v1_1.fields.schema_id, range, value, display)
@@ -267,6 +285,9 @@ ltse_commonheader_udp_v1_1.sequence_number = {}
 -- Size: Sequence Number
 ltse_commonheader_udp_v1_1.sequence_number.size = 8
 
+-- Parse: Sequence Number
+ltse_commonheader_udp_v1_1.sequence_number.parse = TvbRange.uint64
+
 -- Display: Sequence Number
 ltse_commonheader_udp_v1_1.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -276,7 +297,7 @@ end
 ltse_commonheader_udp_v1_1.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = ltse_commonheader_udp_v1_1.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = ltse_commonheader_udp_v1_1.sequence_number.parse(range)
   local display = ltse_commonheader_udp_v1_1.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ltse_commonheader_udp_v1_1.fields.sequence_number, range, value, display)
@@ -290,6 +311,9 @@ ltse_commonheader_udp_v1_1.session_id = {}
 -- Size: Session Id
 ltse_commonheader_udp_v1_1.session_id.size = 8
 
+-- Parse: Session Id
+ltse_commonheader_udp_v1_1.session_id.parse = TvbRange.uint64
+
 -- Display: Session Id
 ltse_commonheader_udp_v1_1.session_id.display = function(value)
   return "Session Id: "..value
@@ -299,7 +323,7 @@ end
 ltse_commonheader_udp_v1_1.session_id.dissect = function(buffer, offset, packet, parent)
   local length = ltse_commonheader_udp_v1_1.session_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = ltse_commonheader_udp_v1_1.session_id.parse(range)
   local display = ltse_commonheader_udp_v1_1.session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ltse_commonheader_udp_v1_1.fields.session_id, range, value, display)
@@ -313,6 +337,9 @@ ltse_commonheader_udp_v1_1.template_id = {}
 -- Size: Template Id
 ltse_commonheader_udp_v1_1.template_id.size = 1
 
+-- Parse: Template Id
+ltse_commonheader_udp_v1_1.template_id.parse = TvbRange.uint
+
 -- Display: Template Id
 ltse_commonheader_udp_v1_1.template_id.display = function(value)
   return "Template Id: "..value
@@ -322,7 +349,7 @@ end
 ltse_commonheader_udp_v1_1.template_id.dissect = function(buffer, offset, packet, parent)
   local length = ltse_commonheader_udp_v1_1.template_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ltse_commonheader_udp_v1_1.template_id.parse(range)
   local display = ltse_commonheader_udp_v1_1.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ltse_commonheader_udp_v1_1.fields.template_id, range, value, display)
@@ -336,6 +363,9 @@ ltse_commonheader_udp_v1_1.version = {}
 -- Size: Version
 ltse_commonheader_udp_v1_1.version.size = 2
 
+-- Parse: Version
+ltse_commonheader_udp_v1_1.version.parse = TvbRange.uint
+
 -- Display: Version
 ltse_commonheader_udp_v1_1.version.display = function(value)
   return "Version: "..value
@@ -345,7 +375,7 @@ end
 ltse_commonheader_udp_v1_1.version.dissect = function(buffer, offset, packet, parent)
   local length = ltse_commonheader_udp_v1_1.version.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = ltse_commonheader_udp_v1_1.version.parse(range)
   local display = ltse_commonheader_udp_v1_1.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_ltse_commonheader_udp_v1_1.fields.version, range, value, display)

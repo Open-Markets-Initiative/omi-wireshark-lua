@@ -208,6 +208,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_price_2 = {}
 -- Size: Ask Price 2
 nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_price_2.size = 2
 
+-- Parse: Ask Price 2
+nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_price_2.parse = TvbRange.uint
+
 -- Display: Ask Price 2
 nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_price_2.display = function(value)
   return "Ask Price 2: "..value
@@ -222,7 +225,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_price_2.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_price_2.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_price_2.parse(range)
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_price_2.translate(raw)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_price_2.display(value, buffer, offset, packet, parent)
 
@@ -236,6 +239,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_price_4 = {}
 
 -- Size: Ask Price 4
 nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_price_4.size = 4
+
+-- Parse: Ask Price 4
+nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_price_4.parse = TvbRange.uint
 
 -- Display: Ask Price 4
 nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_price_4.display = function(value)
@@ -251,7 +257,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_price_4.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_price_4.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_price_4.parse(range)
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_price_4.translate(raw)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_price_4.display(value, buffer, offset, packet, parent)
 
@@ -266,6 +272,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_size_2 = {}
 -- Size: Ask Size 2
 nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_size_2.size = 2
 
+-- Parse: Ask Size 2
+nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_size_2.parse = TvbRange.uint
+
 -- Display: Ask Size 2
 nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_size_2.display = function(value)
   return "Ask Size 2: "..value
@@ -275,7 +284,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_size_2.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_size_2.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_size_2.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_size_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.ask_size_2, range, value, display)
@@ -289,6 +298,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_size_4 = {}
 -- Size: Ask Size 4
 nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_size_4.size = 4
 
+-- Parse: Ask Size 4
+nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_size_4.parse = TvbRange.uint
+
 -- Display: Ask Size 4
 nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_size_4.display = function(value)
   return "Ask Size 4: "..value
@@ -298,7 +310,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_size_4.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_size_4.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_size_4.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.ask_size_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.ask_size_4, range, value, display)
@@ -311,6 +323,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_price_2 = {}
 
 -- Size: Bid Price 2
 nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_price_2.size = 2
+
+-- Parse: Bid Price 2
+nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_price_2.parse = TvbRange.uint
 
 -- Display: Bid Price 2
 nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_price_2.display = function(value)
@@ -326,7 +341,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_price_2.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_price_2.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_price_2.parse(range)
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_price_2.translate(raw)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_price_2.display(value, buffer, offset, packet, parent)
 
@@ -340,6 +355,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_price_4 = {}
 
 -- Size: Bid Price 4
 nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_price_4.size = 4
+
+-- Parse: Bid Price 4
+nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_price_4.parse = TvbRange.uint
 
 -- Display: Bid Price 4
 nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_price_4.display = function(value)
@@ -355,7 +373,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_price_4.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_price_4.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_price_4.parse(range)
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_price_4.translate(raw)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_price_4.display(value, buffer, offset, packet, parent)
 
@@ -370,6 +388,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_size_2 = {}
 -- Size: Bid Size 2
 nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_size_2.size = 2
 
+-- Parse: Bid Size 2
+nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_size_2.parse = TvbRange.uint
+
 -- Display: Bid Size 2
 nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_size_2.display = function(value)
   return "Bid Size 2: "..value
@@ -379,7 +400,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_size_2.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_size_2.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_size_2.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_size_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.bid_size_2, range, value, display)
@@ -393,6 +414,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_size_4 = {}
 -- Size: Bid Size 4
 nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_size_4.size = 4
 
+-- Parse: Bid Size 4
+nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_size_4.parse = TvbRange.uint
+
 -- Display: Bid Size 4
 nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_size_4.display = function(value)
   return "Bid Size 4: "..value
@@ -402,7 +426,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_size_4.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_size_4.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_size_4.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.bid_size_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.bid_size_4, range, value, display)
@@ -416,6 +440,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.cross_id = {}
 -- Size: Cross Id
 nasdaq_phlxoptions_topofmarket_itch_v3_3.cross_id.size = 4
 
+-- Parse: Cross Id
+nasdaq_phlxoptions_topofmarket_itch_v3_3.cross_id.parse = TvbRange.uint
+
 -- Display: Cross Id
 nasdaq_phlxoptions_topofmarket_itch_v3_3.cross_id.display = function(value)
   return "Cross Id: "..value
@@ -425,7 +452,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.cross_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.cross_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.cross_id.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.cross_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.cross_id, range, value, display)
@@ -438,6 +465,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.current_trading_state = {}
 
 -- Size: Current Trading State
 nasdaq_phlxoptions_topofmarket_itch_v3_3.current_trading_state.size = 1
+
+-- Parse: Current Trading State
+nasdaq_phlxoptions_topofmarket_itch_v3_3.current_trading_state.parse = TvbRange.string
 
 -- Display: Current Trading State
 nasdaq_phlxoptions_topofmarket_itch_v3_3.current_trading_state.labels = {
@@ -453,7 +483,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.current_trading_state.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.current_trading_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.current_trading_state.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.current_trading_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.current_trading_state, range, value, display)
@@ -466,6 +496,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.event_code = {}
 
 -- Size: Event Code
 nasdaq_phlxoptions_topofmarket_itch_v3_3.event_code.size = 1
+
+-- Parse: Event Code
+nasdaq_phlxoptions_topofmarket_itch_v3_3.event_code.parse = TvbRange.string
 
 -- Display: Event Code
 nasdaq_phlxoptions_topofmarket_itch_v3_3.event_code.labels = {
@@ -487,7 +520,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.event_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.event_code.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.event_code, range, value, display)
@@ -501,6 +534,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_day = {}
 -- Size: Expiration Day
 nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_day.size = 1
 
+-- Parse: Expiration Day
+nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_day.parse = TvbRange.uint
+
 -- Display: Expiration Day
 nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_day.display = function(value)
   return "Expiration Day: "..value
@@ -510,7 +546,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_day.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_day.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_day.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_day.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.expiration_day, range, value, display)
@@ -524,6 +560,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_month = {}
 -- Size: Expiration Month
 nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_month.size = 1
 
+-- Parse: Expiration Month
+nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_month.parse = TvbRange.uint
+
 -- Display: Expiration Month
 nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_month.display = function(value)
   return "Expiration Month: "..value
@@ -533,7 +572,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_month.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_month.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_month.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_month.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.expiration_month, range, value, display)
@@ -547,6 +586,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_year = {}
 -- Size: Expiration Year
 nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_year.size = 1
 
+-- Parse: Expiration Year
+nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_year.parse = TvbRange.uint
+
 -- Display: Expiration Year
 nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_year.display = function(value)
   return "Expiration Year: "..value
@@ -556,7 +598,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_year.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_year.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_year.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.expiration_year.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.expiration_year, range, value, display)
@@ -570,6 +612,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.message_count = {}
 -- Size: Message Count
 nasdaq_phlxoptions_topofmarket_itch_v3_3.message_count.size = 2
 
+-- Parse: Message Count
+nasdaq_phlxoptions_topofmarket_itch_v3_3.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 nasdaq_phlxoptions_topofmarket_itch_v3_3.message_count.display = function(value)
   return "Message Count: "..value
@@ -579,7 +624,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.message_count.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.message_count.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.message_count, range, value, display)
@@ -593,6 +638,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.message_length = {}
 -- Size: Message Length
 nasdaq_phlxoptions_topofmarket_itch_v3_3.message_length.size = 2
 
+-- Parse: Message Length
+nasdaq_phlxoptions_topofmarket_itch_v3_3.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 nasdaq_phlxoptions_topofmarket_itch_v3_3.message_length.display = function(value)
   return "Message Length: "..value
@@ -602,7 +650,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.message_length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.message_length.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.message_length, range, value, display)
@@ -615,6 +663,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.message_type = {}
 
 -- Size: Message Type
 nasdaq_phlxoptions_topofmarket_itch_v3_3.message_type.size = 1
+
+-- Parse: Message Type
+nasdaq_phlxoptions_topofmarket_itch_v3_3.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 nasdaq_phlxoptions_topofmarket_itch_v3_3.message_type.labels = {
@@ -641,7 +692,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.message_type.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.message_type, range, value, display)
@@ -654,6 +705,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.mpv = {}
 
 -- Size: Mpv
 nasdaq_phlxoptions_topofmarket_itch_v3_3.mpv.size = 1
+
+-- Parse: Mpv
+nasdaq_phlxoptions_topofmarket_itch_v3_3.mpv.parse = TvbRange.string
 
 -- Display: Mpv
 nasdaq_phlxoptions_topofmarket_itch_v3_3.mpv.labels = {
@@ -670,7 +724,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.mpv.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.mpv.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.mpv.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.mpv.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.mpv, range, value, display)
@@ -684,6 +738,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.nanoseconds = {}
 -- Size: Nanoseconds
 nasdaq_phlxoptions_topofmarket_itch_v3_3.nanoseconds.size = 4
 
+-- Parse: Nanoseconds
+nasdaq_phlxoptions_topofmarket_itch_v3_3.nanoseconds.parse = TvbRange.uint
+
 -- Display: Nanoseconds
 nasdaq_phlxoptions_topofmarket_itch_v3_3.nanoseconds.display = function(value)
   return "Nanoseconds: "..value
@@ -693,7 +750,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.nanoseconds.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.nanoseconds, range, value, display)
@@ -706,6 +763,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.open_state = {}
 
 -- Size: Open State
 nasdaq_phlxoptions_topofmarket_itch_v3_3.open_state.size = 1
+
+-- Parse: Open State
+nasdaq_phlxoptions_topofmarket_itch_v3_3.open_state.parse = TvbRange.string
 
 -- Display: Open State
 nasdaq_phlxoptions_topofmarket_itch_v3_3.open_state.labels = {
@@ -721,7 +781,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.open_state.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.open_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.open_state.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.open_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.open_state, range, value, display)
@@ -734,6 +794,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.option_closing_type = {}
 
 -- Size: Option Closing Type
 nasdaq_phlxoptions_topofmarket_itch_v3_3.option_closing_type.size = 1
+
+-- Parse: Option Closing Type
+nasdaq_phlxoptions_topofmarket_itch_v3_3.option_closing_type.parse = TvbRange.string
 
 -- Display: Option Closing Type
 nasdaq_phlxoptions_topofmarket_itch_v3_3.option_closing_type.labels = {
@@ -750,7 +813,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.option_closing_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.option_closing_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.option_closing_type.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.option_closing_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.option_closing_type, range, value, display)
@@ -764,6 +827,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.option_id = {}
 -- Size: Option Id
 nasdaq_phlxoptions_topofmarket_itch_v3_3.option_id.size = 4
 
+-- Parse: Option Id
+nasdaq_phlxoptions_topofmarket_itch_v3_3.option_id.parse = TvbRange.uint
+
 -- Display: Option Id
 nasdaq_phlxoptions_topofmarket_itch_v3_3.option_id.display = function(value)
   return "Option Id: "..value
@@ -773,7 +839,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.option_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.option_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.option_id.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.option_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.option_id, range, value, display)
@@ -786,6 +852,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.option_type = {}
 
 -- Size: Option Type
 nasdaq_phlxoptions_topofmarket_itch_v3_3.option_type.size = 1
+
+-- Parse: Option Type
+nasdaq_phlxoptions_topofmarket_itch_v3_3.option_type.parse = TvbRange.string
 
 -- Display: Option Type
 nasdaq_phlxoptions_topofmarket_itch_v3_3.option_type.labels = {
@@ -801,7 +870,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.option_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.option_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.option_type.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.option_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.option_type, range, value, display)
@@ -815,6 +884,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.original_cross_id = {}
 -- Size: Original Cross Id
 nasdaq_phlxoptions_topofmarket_itch_v3_3.original_cross_id.size = 4
 
+-- Parse: Original Cross Id
+nasdaq_phlxoptions_topofmarket_itch_v3_3.original_cross_id.parse = TvbRange.uint
+
 -- Display: Original Cross Id
 nasdaq_phlxoptions_topofmarket_itch_v3_3.original_cross_id.display = function(value)
   return "Original Cross Id: "..value
@@ -824,7 +896,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.original_cross_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.original_cross_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.original_cross_id.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.original_cross_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.original_cross_id, range, value, display)
@@ -837,6 +909,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.original_price = {}
 
 -- Size: Original Price
 nasdaq_phlxoptions_topofmarket_itch_v3_3.original_price.size = 4
+
+-- Parse: Original Price
+nasdaq_phlxoptions_topofmarket_itch_v3_3.original_price.parse = TvbRange.uint
 
 -- Display: Original Price
 nasdaq_phlxoptions_topofmarket_itch_v3_3.original_price.display = function(value)
@@ -852,7 +927,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.original_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.original_price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_phlxoptions_topofmarket_itch_v3_3.original_price.parse(range)
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.original_price.translate(raw)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.original_price.display(value, buffer, offset, packet, parent)
 
@@ -867,6 +942,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.original_volume = {}
 -- Size: Original Volume
 nasdaq_phlxoptions_topofmarket_itch_v3_3.original_volume.size = 4
 
+-- Parse: Original Volume
+nasdaq_phlxoptions_topofmarket_itch_v3_3.original_volume.parse = TvbRange.uint
+
 -- Display: Original Volume
 nasdaq_phlxoptions_topofmarket_itch_v3_3.original_volume.display = function(value)
   return "Original Volume: "..value
@@ -876,7 +954,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.original_volume.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.original_volume.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.original_volume.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.original_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.original_volume, range, value, display)
@@ -889,6 +967,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.price_2 = {}
 
 -- Size: Price 2
 nasdaq_phlxoptions_topofmarket_itch_v3_3.price_2.size = 2
+
+-- Parse: Price 2
+nasdaq_phlxoptions_topofmarket_itch_v3_3.price_2.parse = TvbRange.uint
 
 -- Display: Price 2
 nasdaq_phlxoptions_topofmarket_itch_v3_3.price_2.display = function(value)
@@ -904,7 +985,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.price_2.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.price_2.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_phlxoptions_topofmarket_itch_v3_3.price_2.parse(range)
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.price_2.translate(raw)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.price_2.display(value, buffer, offset, packet, parent)
 
@@ -918,6 +999,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.price_4 = {}
 
 -- Size: Price 4
 nasdaq_phlxoptions_topofmarket_itch_v3_3.price_4.size = 4
+
+-- Parse: Price 4
+nasdaq_phlxoptions_topofmarket_itch_v3_3.price_4.parse = TvbRange.uint
 
 -- Display: Price 4
 nasdaq_phlxoptions_topofmarket_itch_v3_3.price_4.display = function(value)
@@ -933,7 +1017,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.price_4.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.price_4.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_phlxoptions_topofmarket_itch_v3_3.price_4.parse(range)
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.price_4.translate(raw)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.price_4.display(value, buffer, offset, packet, parent)
 
@@ -947,6 +1031,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.quote_condition = {}
 
 -- Size: Quote Condition
 nasdaq_phlxoptions_topofmarket_itch_v3_3.quote_condition.size = 1
+
+-- Parse: Quote Condition
+nasdaq_phlxoptions_topofmarket_itch_v3_3.quote_condition.parse = TvbRange.string
 
 -- Display: Quote Condition
 nasdaq_phlxoptions_topofmarket_itch_v3_3.quote_condition.display = function(value)
@@ -973,7 +1060,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.quote_condition.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.quote_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.quote_condition.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.quote_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.quote_condition, range, value, display)
@@ -986,6 +1073,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.second = {}
 
 -- Size: Second
 nasdaq_phlxoptions_topofmarket_itch_v3_3.second.size = 4
+
+-- Parse: Second
+nasdaq_phlxoptions_topofmarket_itch_v3_3.second.parse = TvbRange.uint
 
 -- Store: Second
 nasdaq_phlxoptions_topofmarket_itch_v3_3.second.current = nil
@@ -1006,7 +1096,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.second.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.second.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.second.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.second.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.second, range, value, display)
@@ -1043,6 +1133,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.sequence_number = {}
 -- Size: Sequence Number
 nasdaq_phlxoptions_topofmarket_itch_v3_3.sequence_number.size = 8
 
+-- Parse: Sequence Number
+nasdaq_phlxoptions_topofmarket_itch_v3_3.sequence_number.parse = TvbRange.uint64
+
 -- Display: Sequence Number
 nasdaq_phlxoptions_topofmarket_itch_v3_3.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1052,7 +1145,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.sequence_number.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.sequence_number, range, value, display)
@@ -1105,6 +1198,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.size_2 = {}
 -- Size: Size 2
 nasdaq_phlxoptions_topofmarket_itch_v3_3.size_2.size = 2
 
+-- Parse: Size 2
+nasdaq_phlxoptions_topofmarket_itch_v3_3.size_2.parse = TvbRange.uint
+
 -- Display: Size 2
 nasdaq_phlxoptions_topofmarket_itch_v3_3.size_2.display = function(value)
   return "Size 2: "..value
@@ -1114,7 +1210,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.size_2.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.size_2.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.size_2.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.size_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.size_2, range, value, display)
@@ -1128,6 +1224,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.size_4 = {}
 -- Size: Size 4
 nasdaq_phlxoptions_topofmarket_itch_v3_3.size_4.size = 4
 
+-- Parse: Size 4
+nasdaq_phlxoptions_topofmarket_itch_v3_3.size_4.parse = TvbRange.uint
+
 -- Display: Size 4
 nasdaq_phlxoptions_topofmarket_itch_v3_3.size_4.display = function(value)
   return "Size 4: "..value
@@ -1137,7 +1236,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.size_4.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.size_4.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.size_4.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.size_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.size_4, range, value, display)
@@ -1151,6 +1250,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.source = {}
 -- Size: Source
 nasdaq_phlxoptions_topofmarket_itch_v3_3.source.size = 1
 
+-- Parse: Source
+nasdaq_phlxoptions_topofmarket_itch_v3_3.source.parse = TvbRange.uint
+
 -- Display: Source
 nasdaq_phlxoptions_topofmarket_itch_v3_3.source.display = function(value)
   return "Source: "..value
@@ -1160,7 +1262,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.source.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.source.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.source.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.source.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.source, range, value, display)
@@ -1173,6 +1275,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.strike_price = {}
 
 -- Size: Strike Price
 nasdaq_phlxoptions_topofmarket_itch_v3_3.strike_price.size = 4
+
+-- Parse: Strike Price
+nasdaq_phlxoptions_topofmarket_itch_v3_3.strike_price.parse = TvbRange.uint
 
 -- Display: Strike Price
 nasdaq_phlxoptions_topofmarket_itch_v3_3.strike_price.display = function(value)
@@ -1188,7 +1293,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_phlxoptions_topofmarket_itch_v3_3.strike_price.parse(range)
   local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.strike_price.translate(raw)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.strike_price.display(value, buffer, offset, packet, parent)
 
@@ -1203,6 +1308,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.sub_version = {}
 -- Size: Sub Version
 nasdaq_phlxoptions_topofmarket_itch_v3_3.sub_version.size = 1
 
+-- Parse: Sub Version
+nasdaq_phlxoptions_topofmarket_itch_v3_3.sub_version.parse = TvbRange.uint
+
 -- Display: Sub Version
 nasdaq_phlxoptions_topofmarket_itch_v3_3.sub_version.display = function(value)
   return "Sub Version: "..value
@@ -1212,7 +1320,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.sub_version.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.sub_version.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.sub_version.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.sub_version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.sub_version, range, value, display)
@@ -1225,6 +1333,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.tradable = {}
 
 -- Size: Tradable
 nasdaq_phlxoptions_topofmarket_itch_v3_3.tradable.size = 1
+
+-- Parse: Tradable
+nasdaq_phlxoptions_topofmarket_itch_v3_3.tradable.parse = TvbRange.string
 
 -- Display: Tradable
 nasdaq_phlxoptions_topofmarket_itch_v3_3.tradable.labels = {
@@ -1240,7 +1351,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.tradable.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.tradable.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.tradable.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.tradable.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.tradable, range, value, display)
@@ -1254,6 +1365,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.trade_condition = {}
 -- Size: Trade Condition
 nasdaq_phlxoptions_topofmarket_itch_v3_3.trade_condition.size = 1
 
+-- Parse: Trade Condition
+nasdaq_phlxoptions_topofmarket_itch_v3_3.trade_condition.parse = TvbRange.string
+
 -- Display: Trade Condition
 nasdaq_phlxoptions_topofmarket_itch_v3_3.trade_condition.display = function(value)
   return "Trade Condition: "..value
@@ -1263,7 +1377,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.trade_condition.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.trade_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.trade_condition.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.trade_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.trade_condition, range, value, display)
@@ -1300,6 +1414,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.version = {}
 -- Size: Version
 nasdaq_phlxoptions_topofmarket_itch_v3_3.version.size = 1
 
+-- Parse: Version
+nasdaq_phlxoptions_topofmarket_itch_v3_3.version.parse = TvbRange.uint
+
 -- Display: Version
 nasdaq_phlxoptions_topofmarket_itch_v3_3.version.display = function(value)
   return "Version: "..value
@@ -1309,7 +1426,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.version.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.version.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.version.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.version, range, value, display)
@@ -1323,6 +1440,9 @@ nasdaq_phlxoptions_topofmarket_itch_v3_3.volume = {}
 -- Size: Volume
 nasdaq_phlxoptions_topofmarket_itch_v3_3.volume.size = 4
 
+-- Parse: Volume
+nasdaq_phlxoptions_topofmarket_itch_v3_3.volume.parse = TvbRange.uint
+
 -- Display: Volume
 nasdaq_phlxoptions_topofmarket_itch_v3_3.volume.display = function(value)
   return "Volume: "..value
@@ -1332,7 +1452,7 @@ end
 nasdaq_phlxoptions_topofmarket_itch_v3_3.volume.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_phlxoptions_topofmarket_itch_v3_3.volume.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_phlxoptions_topofmarket_itch_v3_3.volume.parse(range)
   local display = nasdaq_phlxoptions_topofmarket_itch_v3_3.volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_phlxoptions_topofmarket_itch_v3_3.fields.volume, range, value, display)

@@ -89,10 +89,10 @@ omi_lseg_turquoise_analytics_gtp_v24_4.fields.message_sequence_number = ProtoFie
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_lseg_turquoise_analytics_gtp_v24_4.experts.undecoded = ProtoExpert.new("omi.lseg.turquoise.analytics.gtp.v24.4.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_lseg_turquoise_analytics_gtp_v24_4.experts.trailing_bytes = ProtoExpert.new("omi.lseg.turquoise.analytics.gtp.v24.4.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_lseg_turquoise_analytics_gtp_v24_4.experts.message_length_too_small = ProtoExpert.new("omi.lseg.turquoise.analytics.gtp.v24.4.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
-omi_lseg_turquoise_analytics_gtp_v24_4.experts.uncounted = ProtoExpert.new("omi.lseg.turquoise.analytics.gtp.v24.4.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
+omi_lseg_turquoise_analytics_gtp_v24_4.experts.undecoded = ProtoExpert.new("lseg.turquoise.analytics.gtp.v24.4.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_lseg_turquoise_analytics_gtp_v24_4.experts.trailing_bytes = ProtoExpert.new("lseg.turquoise.analytics.gtp.v24.4.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_lseg_turquoise_analytics_gtp_v24_4.experts.message_length_too_small = ProtoExpert.new("lseg.turquoise.analytics.gtp.v24.4.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_lseg_turquoise_analytics_gtp_v24_4.experts.uncounted = ProtoExpert.new("lseg.turquoise.analytics.gtp.v24.4.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Lseg Turquoise Analytics Gtp 24.4 Formatting
@@ -273,6 +273,9 @@ lseg_turquoise_analytics_gtp_v24_4.buy_limit_order_cancellations = {}
 -- Size: Buy Limit Order Cancellations
 lseg_turquoise_analytics_gtp_v24_4.buy_limit_order_cancellations.size = 4
 
+-- Parse: Buy Limit Order Cancellations
+lseg_turquoise_analytics_gtp_v24_4.buy_limit_order_cancellations.parse = TvbRange.le_uint
+
 -- Display: Buy Limit Order Cancellations
 lseg_turquoise_analytics_gtp_v24_4.buy_limit_order_cancellations.display = function(value)
   return "Buy Limit Order Cancellations: "..value
@@ -282,7 +285,7 @@ end
 lseg_turquoise_analytics_gtp_v24_4.buy_limit_order_cancellations.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_analytics_gtp_v24_4.buy_limit_order_cancellations.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_turquoise_analytics_gtp_v24_4.buy_limit_order_cancellations.parse(range)
   local display = lseg_turquoise_analytics_gtp_v24_4.buy_limit_order_cancellations.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_analytics_gtp_v24_4.fields.buy_limit_order_cancellations, range, value, display)
@@ -296,6 +299,9 @@ lseg_turquoise_analytics_gtp_v24_4.buy_market_order_cancellations = {}
 -- Size: Buy Market Order Cancellations
 lseg_turquoise_analytics_gtp_v24_4.buy_market_order_cancellations.size = 4
 
+-- Parse: Buy Market Order Cancellations
+lseg_turquoise_analytics_gtp_v24_4.buy_market_order_cancellations.parse = TvbRange.le_uint
+
 -- Display: Buy Market Order Cancellations
 lseg_turquoise_analytics_gtp_v24_4.buy_market_order_cancellations.display = function(value)
   return "Buy Market Order Cancellations: "..value
@@ -305,7 +311,7 @@ end
 lseg_turquoise_analytics_gtp_v24_4.buy_market_order_cancellations.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_analytics_gtp_v24_4.buy_market_order_cancellations.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_turquoise_analytics_gtp_v24_4.buy_market_order_cancellations.parse(range)
   local display = lseg_turquoise_analytics_gtp_v24_4.buy_market_order_cancellations.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_analytics_gtp_v24_4.fields.buy_market_order_cancellations, range, value, display)
@@ -319,6 +325,9 @@ lseg_turquoise_analytics_gtp_v24_4.buy_order_cancellations = {}
 -- Size: Buy Order Cancellations
 lseg_turquoise_analytics_gtp_v24_4.buy_order_cancellations.size = 4
 
+-- Parse: Buy Order Cancellations
+lseg_turquoise_analytics_gtp_v24_4.buy_order_cancellations.parse = TvbRange.le_uint
+
 -- Display: Buy Order Cancellations
 lseg_turquoise_analytics_gtp_v24_4.buy_order_cancellations.display = function(value)
   return "Buy Order Cancellations: "..value
@@ -328,7 +337,7 @@ end
 lseg_turquoise_analytics_gtp_v24_4.buy_order_cancellations.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_analytics_gtp_v24_4.buy_order_cancellations.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_turquoise_analytics_gtp_v24_4.buy_order_cancellations.parse(range)
   local display = lseg_turquoise_analytics_gtp_v24_4.buy_order_cancellations.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_analytics_gtp_v24_4.fields.buy_order_cancellations, range, value, display)
@@ -342,6 +351,9 @@ lseg_turquoise_analytics_gtp_v24_4.buy_order_count = {}
 -- Size: Buy Order Count
 lseg_turquoise_analytics_gtp_v24_4.buy_order_count.size = 4
 
+-- Parse: Buy Order Count
+lseg_turquoise_analytics_gtp_v24_4.buy_order_count.parse = TvbRange.le_uint
+
 -- Display: Buy Order Count
 lseg_turquoise_analytics_gtp_v24_4.buy_order_count.display = function(value)
   return "Buy Order Count: "..value
@@ -351,7 +363,7 @@ end
 lseg_turquoise_analytics_gtp_v24_4.buy_order_count.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_analytics_gtp_v24_4.buy_order_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_turquoise_analytics_gtp_v24_4.buy_order_count.parse(range)
   local display = lseg_turquoise_analytics_gtp_v24_4.buy_order_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_analytics_gtp_v24_4.fields.buy_order_count, range, value, display)
@@ -364,6 +376,9 @@ lseg_turquoise_analytics_gtp_v24_4.buy_order_size = {}
 
 -- Size: Buy Order Size
 lseg_turquoise_analytics_gtp_v24_4.buy_order_size.size = 8
+
+-- Parse: Buy Order Size
+lseg_turquoise_analytics_gtp_v24_4.buy_order_size.parse = TvbRange.le_uint64
 
 -- Display: Buy Order Size
 lseg_turquoise_analytics_gtp_v24_4.buy_order_size.display = function(value)
@@ -379,7 +394,7 @@ end
 lseg_turquoise_analytics_gtp_v24_4.buy_order_size.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_analytics_gtp_v24_4.buy_order_size.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = lseg_turquoise_analytics_gtp_v24_4.buy_order_size.parse(range)
   local value = lseg_turquoise_analytics_gtp_v24_4.buy_order_size.translate(raw)
   local display = lseg_turquoise_analytics_gtp_v24_4.buy_order_size.display(value, buffer, offset, packet, parent)
 
@@ -456,11 +471,14 @@ lseg_turquoise_analytics_gtp_v24_4.end_time = {}
 -- Size: End Time
 lseg_turquoise_analytics_gtp_v24_4.end_time.size = 8
 
+-- Parse: End Time
+lseg_turquoise_analytics_gtp_v24_4.end_time.parse = TvbRange.le_uint64
+
 -- Dissect: End Time
 lseg_turquoise_analytics_gtp_v24_4.end_time.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_analytics_gtp_v24_4.end_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lseg_turquoise_analytics_gtp_v24_4.end_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_lseg_turquoise_analytics_gtp_v24_4.fields.end_time
@@ -527,6 +545,9 @@ lseg_turquoise_analytics_gtp_v24_4.instrument = {}
 -- Size: Instrument
 lseg_turquoise_analytics_gtp_v24_4.instrument.size = 8
 
+-- Parse: Instrument
+lseg_turquoise_analytics_gtp_v24_4.instrument.parse = TvbRange.le_uint64
+
 -- Display: Instrument
 lseg_turquoise_analytics_gtp_v24_4.instrument.display = function(value)
   return "Instrument: "..value
@@ -536,7 +557,7 @@ end
 lseg_turquoise_analytics_gtp_v24_4.instrument.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_analytics_gtp_v24_4.instrument.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lseg_turquoise_analytics_gtp_v24_4.instrument.parse(range)
   local display = lseg_turquoise_analytics_gtp_v24_4.instrument.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_analytics_gtp_v24_4.fields.instrument, range, value, display)
@@ -583,6 +604,9 @@ lseg_turquoise_analytics_gtp_v24_4.length = {}
 -- Size: Length
 lseg_turquoise_analytics_gtp_v24_4.length.size = 2
 
+-- Parse: Length
+lseg_turquoise_analytics_gtp_v24_4.length.parse = TvbRange.le_uint
+
 -- Display: Length
 lseg_turquoise_analytics_gtp_v24_4.length.display = function(value)
   return "Length: "..value
@@ -592,7 +616,7 @@ end
 lseg_turquoise_analytics_gtp_v24_4.length.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_analytics_gtp_v24_4.length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_turquoise_analytics_gtp_v24_4.length.parse(range)
   local display = lseg_turquoise_analytics_gtp_v24_4.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_analytics_gtp_v24_4.fields.length, range, value, display)
@@ -606,6 +630,9 @@ lseg_turquoise_analytics_gtp_v24_4.market_data_group = {}
 -- Size: Market Data Group
 lseg_turquoise_analytics_gtp_v24_4.market_data_group.size = 1
 
+-- Parse: Market Data Group
+lseg_turquoise_analytics_gtp_v24_4.market_data_group.parse = TvbRange.string
+
 -- Display: Market Data Group
 lseg_turquoise_analytics_gtp_v24_4.market_data_group.display = function(value)
   return "Market Data Group: "..value
@@ -615,7 +642,7 @@ end
 lseg_turquoise_analytics_gtp_v24_4.market_data_group.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_analytics_gtp_v24_4.market_data_group.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lseg_turquoise_analytics_gtp_v24_4.market_data_group.parse(range)
   local display = lseg_turquoise_analytics_gtp_v24_4.market_data_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_analytics_gtp_v24_4.fields.market_data_group, range, value, display)
@@ -629,6 +656,9 @@ lseg_turquoise_analytics_gtp_v24_4.message_count = {}
 -- Size: Message Count
 lseg_turquoise_analytics_gtp_v24_4.message_count.size = 1
 
+-- Parse: Message Count
+lseg_turquoise_analytics_gtp_v24_4.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 lseg_turquoise_analytics_gtp_v24_4.message_count.display = function(value)
   return "Message Count: "..value
@@ -638,7 +668,7 @@ end
 lseg_turquoise_analytics_gtp_v24_4.message_count.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_analytics_gtp_v24_4.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_turquoise_analytics_gtp_v24_4.message_count.parse(range)
   local display = lseg_turquoise_analytics_gtp_v24_4.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_analytics_gtp_v24_4.fields.message_count, range, value, display)
@@ -652,6 +682,9 @@ lseg_turquoise_analytics_gtp_v24_4.message_length = {}
 -- Size: Message Length
 lseg_turquoise_analytics_gtp_v24_4.message_length.size = 2
 
+-- Parse: Message Length
+lseg_turquoise_analytics_gtp_v24_4.message_length.parse = TvbRange.le_uint
+
 -- Display: Message Length
 lseg_turquoise_analytics_gtp_v24_4.message_length.display = function(value)
   return "Message Length: "..value
@@ -661,7 +694,7 @@ end
 lseg_turquoise_analytics_gtp_v24_4.message_length.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_analytics_gtp_v24_4.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_turquoise_analytics_gtp_v24_4.message_length.parse(range)
   local display = lseg_turquoise_analytics_gtp_v24_4.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_analytics_gtp_v24_4.fields.message_length, range, value, display)
@@ -674,6 +707,9 @@ lseg_turquoise_analytics_gtp_v24_4.message_type = {}
 
 -- Size: Message Type
 lseg_turquoise_analytics_gtp_v24_4.message_type.size = 1
+
+-- Parse: Message Type
+lseg_turquoise_analytics_gtp_v24_4.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 lseg_turquoise_analytics_gtp_v24_4.message_type.display = function(value)
@@ -697,7 +733,7 @@ end
 lseg_turquoise_analytics_gtp_v24_4.message_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_analytics_gtp_v24_4.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_turquoise_analytics_gtp_v24_4.message_type.parse(range)
   local display = lseg_turquoise_analytics_gtp_v24_4.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_analytics_gtp_v24_4.fields.message_type, range, value, display)
@@ -748,6 +784,9 @@ lseg_turquoise_analytics_gtp_v24_4.order_book_type = {}
 -- Size: Order Book Type
 lseg_turquoise_analytics_gtp_v24_4.order_book_type.size = 1
 
+-- Parse: Order Book Type
+lseg_turquoise_analytics_gtp_v24_4.order_book_type.parse = TvbRange.uint
+
 -- Display: Order Book Type
 lseg_turquoise_analytics_gtp_v24_4.order_book_type.labels = {
   [3] = "Order Book Type: Electronic (3)",
@@ -761,7 +800,7 @@ end
 lseg_turquoise_analytics_gtp_v24_4.order_book_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_analytics_gtp_v24_4.order_book_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_turquoise_analytics_gtp_v24_4.order_book_type.parse(range)
   local display = lseg_turquoise_analytics_gtp_v24_4.order_book_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_analytics_gtp_v24_4.fields.order_book_type, range, value, display)
@@ -804,6 +843,9 @@ lseg_turquoise_analytics_gtp_v24_4.reserved_1 = {}
 -- Size: Reserved 1
 lseg_turquoise_analytics_gtp_v24_4.reserved_1.size = 1
 
+-- Parse: Reserved 1
+lseg_turquoise_analytics_gtp_v24_4.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 lseg_turquoise_analytics_gtp_v24_4.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -813,7 +855,7 @@ end
 lseg_turquoise_analytics_gtp_v24_4.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_analytics_gtp_v24_4.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_turquoise_analytics_gtp_v24_4.reserved_1.parse(range):tohex(false, " ")
   local display = lseg_turquoise_analytics_gtp_v24_4.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_analytics_gtp_v24_4.fields.reserved_1, range, range:raw(), display)
@@ -827,6 +869,9 @@ lseg_turquoise_analytics_gtp_v24_4.reserved_11 = {}
 -- Size: Reserved 11
 lseg_turquoise_analytics_gtp_v24_4.reserved_11.size = 11
 
+-- Parse: Reserved 11
+lseg_turquoise_analytics_gtp_v24_4.reserved_11.parse = TvbRange.bytes
+
 -- Display: Reserved 11
 lseg_turquoise_analytics_gtp_v24_4.reserved_11.display = function(value)
   return "Reserved 11: "..value
@@ -836,7 +881,7 @@ end
 lseg_turquoise_analytics_gtp_v24_4.reserved_11.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_analytics_gtp_v24_4.reserved_11.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_turquoise_analytics_gtp_v24_4.reserved_11.parse(range):tohex(false, " ")
   local display = lseg_turquoise_analytics_gtp_v24_4.reserved_11.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_analytics_gtp_v24_4.fields.reserved_11, range, range:raw(), display)
@@ -850,6 +895,9 @@ lseg_turquoise_analytics_gtp_v24_4.reserved_12 = {}
 -- Size: Reserved 12
 lseg_turquoise_analytics_gtp_v24_4.reserved_12.size = 12
 
+-- Parse: Reserved 12
+lseg_turquoise_analytics_gtp_v24_4.reserved_12.parse = TvbRange.bytes
+
 -- Display: Reserved 12
 lseg_turquoise_analytics_gtp_v24_4.reserved_12.display = function(value)
   return "Reserved 12: "..value
@@ -859,7 +907,7 @@ end
 lseg_turquoise_analytics_gtp_v24_4.reserved_12.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_analytics_gtp_v24_4.reserved_12.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_turquoise_analytics_gtp_v24_4.reserved_12.parse(range):tohex(false, " ")
   local display = lseg_turquoise_analytics_gtp_v24_4.reserved_12.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_analytics_gtp_v24_4.fields.reserved_12, range, range:raw(), display)
@@ -873,6 +921,9 @@ lseg_turquoise_analytics_gtp_v24_4.reserved_4 = {}
 -- Size: Reserved 4
 lseg_turquoise_analytics_gtp_v24_4.reserved_4.size = 4
 
+-- Parse: Reserved 4
+lseg_turquoise_analytics_gtp_v24_4.reserved_4.parse = TvbRange.bytes
+
 -- Display: Reserved 4
 lseg_turquoise_analytics_gtp_v24_4.reserved_4.display = function(value)
   return "Reserved 4: "..value
@@ -882,7 +933,7 @@ end
 lseg_turquoise_analytics_gtp_v24_4.reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_analytics_gtp_v24_4.reserved_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_turquoise_analytics_gtp_v24_4.reserved_4.parse(range):tohex(false, " ")
   local display = lseg_turquoise_analytics_gtp_v24_4.reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_analytics_gtp_v24_4.fields.reserved_4, range, range:raw(), display)
@@ -896,6 +947,9 @@ lseg_turquoise_analytics_gtp_v24_4.reserved_8 = {}
 -- Size: Reserved 8
 lseg_turquoise_analytics_gtp_v24_4.reserved_8.size = 8
 
+-- Parse: Reserved 8
+lseg_turquoise_analytics_gtp_v24_4.reserved_8.parse = TvbRange.bytes
+
 -- Display: Reserved 8
 lseg_turquoise_analytics_gtp_v24_4.reserved_8.display = function(value)
   return "Reserved 8: "..value
@@ -905,7 +959,7 @@ end
 lseg_turquoise_analytics_gtp_v24_4.reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_analytics_gtp_v24_4.reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_turquoise_analytics_gtp_v24_4.reserved_8.parse(range):tohex(false, " ")
   local display = lseg_turquoise_analytics_gtp_v24_4.reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_analytics_gtp_v24_4.fields.reserved_8, range, range:raw(), display)
@@ -919,6 +973,9 @@ lseg_turquoise_analytics_gtp_v24_4.second_reserved_1 = {}
 -- Size: Second Reserved 1
 lseg_turquoise_analytics_gtp_v24_4.second_reserved_1.size = 1
 
+-- Parse: Second Reserved 1
+lseg_turquoise_analytics_gtp_v24_4.second_reserved_1.parse = TvbRange.bytes
+
 -- Display: Second Reserved 1
 lseg_turquoise_analytics_gtp_v24_4.second_reserved_1.display = function(value)
   return "Second Reserved 1: "..value
@@ -928,7 +985,7 @@ end
 lseg_turquoise_analytics_gtp_v24_4.second_reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_analytics_gtp_v24_4.second_reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_turquoise_analytics_gtp_v24_4.second_reserved_1.parse(range):tohex(false, " ")
   local display = lseg_turquoise_analytics_gtp_v24_4.second_reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_analytics_gtp_v24_4.fields.second_reserved_1, range, range:raw(), display)
@@ -942,6 +999,9 @@ lseg_turquoise_analytics_gtp_v24_4.second_reserved_8 = {}
 -- Size: Second Reserved 8
 lseg_turquoise_analytics_gtp_v24_4.second_reserved_8.size = 8
 
+-- Parse: Second Reserved 8
+lseg_turquoise_analytics_gtp_v24_4.second_reserved_8.parse = TvbRange.bytes
+
 -- Display: Second Reserved 8
 lseg_turquoise_analytics_gtp_v24_4.second_reserved_8.display = function(value)
   return "Second Reserved 8: "..value
@@ -951,7 +1011,7 @@ end
 lseg_turquoise_analytics_gtp_v24_4.second_reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_analytics_gtp_v24_4.second_reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_turquoise_analytics_gtp_v24_4.second_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_turquoise_analytics_gtp_v24_4.second_reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_analytics_gtp_v24_4.fields.second_reserved_8, range, range:raw(), display)
@@ -998,6 +1058,9 @@ lseg_turquoise_analytics_gtp_v24_4.sell_limit_order_cancellations = {}
 -- Size: Sell Limit Order Cancellations
 lseg_turquoise_analytics_gtp_v24_4.sell_limit_order_cancellations.size = 4
 
+-- Parse: Sell Limit Order Cancellations
+lseg_turquoise_analytics_gtp_v24_4.sell_limit_order_cancellations.parse = TvbRange.le_uint
+
 -- Display: Sell Limit Order Cancellations
 lseg_turquoise_analytics_gtp_v24_4.sell_limit_order_cancellations.display = function(value)
   return "Sell Limit Order Cancellations: "..value
@@ -1007,7 +1070,7 @@ end
 lseg_turquoise_analytics_gtp_v24_4.sell_limit_order_cancellations.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_analytics_gtp_v24_4.sell_limit_order_cancellations.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_turquoise_analytics_gtp_v24_4.sell_limit_order_cancellations.parse(range)
   local display = lseg_turquoise_analytics_gtp_v24_4.sell_limit_order_cancellations.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_analytics_gtp_v24_4.fields.sell_limit_order_cancellations, range, value, display)
@@ -1021,6 +1084,9 @@ lseg_turquoise_analytics_gtp_v24_4.sell_market_order_cancellations = {}
 -- Size: Sell Market Order Cancellations
 lseg_turquoise_analytics_gtp_v24_4.sell_market_order_cancellations.size = 4
 
+-- Parse: Sell Market Order Cancellations
+lseg_turquoise_analytics_gtp_v24_4.sell_market_order_cancellations.parse = TvbRange.le_uint
+
 -- Display: Sell Market Order Cancellations
 lseg_turquoise_analytics_gtp_v24_4.sell_market_order_cancellations.display = function(value)
   return "Sell Market Order Cancellations: "..value
@@ -1030,7 +1096,7 @@ end
 lseg_turquoise_analytics_gtp_v24_4.sell_market_order_cancellations.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_analytics_gtp_v24_4.sell_market_order_cancellations.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_turquoise_analytics_gtp_v24_4.sell_market_order_cancellations.parse(range)
   local display = lseg_turquoise_analytics_gtp_v24_4.sell_market_order_cancellations.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_analytics_gtp_v24_4.fields.sell_market_order_cancellations, range, value, display)
@@ -1044,6 +1110,9 @@ lseg_turquoise_analytics_gtp_v24_4.sell_order_cancellations = {}
 -- Size: Sell Order Cancellations
 lseg_turquoise_analytics_gtp_v24_4.sell_order_cancellations.size = 4
 
+-- Parse: Sell Order Cancellations
+lseg_turquoise_analytics_gtp_v24_4.sell_order_cancellations.parse = TvbRange.le_uint
+
 -- Display: Sell Order Cancellations
 lseg_turquoise_analytics_gtp_v24_4.sell_order_cancellations.display = function(value)
   return "Sell Order Cancellations: "..value
@@ -1053,7 +1122,7 @@ end
 lseg_turquoise_analytics_gtp_v24_4.sell_order_cancellations.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_analytics_gtp_v24_4.sell_order_cancellations.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_turquoise_analytics_gtp_v24_4.sell_order_cancellations.parse(range)
   local display = lseg_turquoise_analytics_gtp_v24_4.sell_order_cancellations.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_analytics_gtp_v24_4.fields.sell_order_cancellations, range, value, display)
@@ -1067,6 +1136,9 @@ lseg_turquoise_analytics_gtp_v24_4.sell_order_count = {}
 -- Size: Sell Order Count
 lseg_turquoise_analytics_gtp_v24_4.sell_order_count.size = 4
 
+-- Parse: Sell Order Count
+lseg_turquoise_analytics_gtp_v24_4.sell_order_count.parse = TvbRange.le_uint
+
 -- Display: Sell Order Count
 lseg_turquoise_analytics_gtp_v24_4.sell_order_count.display = function(value)
   return "Sell Order Count: "..value
@@ -1076,7 +1148,7 @@ end
 lseg_turquoise_analytics_gtp_v24_4.sell_order_count.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_analytics_gtp_v24_4.sell_order_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_turquoise_analytics_gtp_v24_4.sell_order_count.parse(range)
   local display = lseg_turquoise_analytics_gtp_v24_4.sell_order_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_analytics_gtp_v24_4.fields.sell_order_count, range, value, display)
@@ -1089,6 +1161,9 @@ lseg_turquoise_analytics_gtp_v24_4.sell_order_size = {}
 
 -- Size: Sell Order Size
 lseg_turquoise_analytics_gtp_v24_4.sell_order_size.size = 8
+
+-- Parse: Sell Order Size
+lseg_turquoise_analytics_gtp_v24_4.sell_order_size.parse = TvbRange.le_uint64
 
 -- Display: Sell Order Size
 lseg_turquoise_analytics_gtp_v24_4.sell_order_size.display = function(value)
@@ -1104,7 +1179,7 @@ end
 lseg_turquoise_analytics_gtp_v24_4.sell_order_size.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_analytics_gtp_v24_4.sell_order_size.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = lseg_turquoise_analytics_gtp_v24_4.sell_order_size.parse(range)
   local value = lseg_turquoise_analytics_gtp_v24_4.sell_order_size.translate(raw)
   local display = lseg_turquoise_analytics_gtp_v24_4.sell_order_size.display(value, buffer, offset, packet, parent)
 
@@ -1119,6 +1194,9 @@ lseg_turquoise_analytics_gtp_v24_4.sequence_number = {}
 -- Size: Sequence Number
 lseg_turquoise_analytics_gtp_v24_4.sequence_number.size = 4
 
+-- Parse: Sequence Number
+lseg_turquoise_analytics_gtp_v24_4.sequence_number.parse = TvbRange.le_uint
+
 -- Display: Sequence Number
 lseg_turquoise_analytics_gtp_v24_4.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1128,7 +1206,7 @@ end
 lseg_turquoise_analytics_gtp_v24_4.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_analytics_gtp_v24_4.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_turquoise_analytics_gtp_v24_4.sequence_number.parse(range)
   local display = lseg_turquoise_analytics_gtp_v24_4.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_analytics_gtp_v24_4.fields.sequence_number, range, value, display)
@@ -1141,6 +1219,9 @@ lseg_turquoise_analytics_gtp_v24_4.session_change_reason = {}
 
 -- Size: Session Change Reason
 lseg_turquoise_analytics_gtp_v24_4.session_change_reason.size = 1
+
+-- Parse: Session Change Reason
+lseg_turquoise_analytics_gtp_v24_4.session_change_reason.parse = TvbRange.uint
 
 -- Display: Session Change Reason
 lseg_turquoise_analytics_gtp_v24_4.session_change_reason.labels = {
@@ -1161,7 +1242,7 @@ end
 lseg_turquoise_analytics_gtp_v24_4.session_change_reason.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_analytics_gtp_v24_4.session_change_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_turquoise_analytics_gtp_v24_4.session_change_reason.parse(range)
   local display = lseg_turquoise_analytics_gtp_v24_4.session_change_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_analytics_gtp_v24_4.fields.session_change_reason, range, value, display)
@@ -1174,6 +1255,9 @@ lseg_turquoise_analytics_gtp_v24_4.source_venue = {}
 
 -- Size: Source Venue
 lseg_turquoise_analytics_gtp_v24_4.source_venue.size = 2
+
+-- Parse: Source Venue
+lseg_turquoise_analytics_gtp_v24_4.source_venue.parse = TvbRange.le_uint
 
 -- Display: Source Venue
 lseg_turquoise_analytics_gtp_v24_4.source_venue.labels = {
@@ -1193,7 +1277,7 @@ end
 lseg_turquoise_analytics_gtp_v24_4.source_venue.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_analytics_gtp_v24_4.source_venue.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_turquoise_analytics_gtp_v24_4.source_venue.parse(range)
   local display = lseg_turquoise_analytics_gtp_v24_4.source_venue.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_analytics_gtp_v24_4.fields.source_venue, range, value, display)
@@ -1207,11 +1291,14 @@ lseg_turquoise_analytics_gtp_v24_4.start_time = {}
 -- Size: Start Time
 lseg_turquoise_analytics_gtp_v24_4.start_time.size = 8
 
+-- Parse: Start Time
+lseg_turquoise_analytics_gtp_v24_4.start_time.parse = TvbRange.le_uint64
+
 -- Dissect: Start Time
 lseg_turquoise_analytics_gtp_v24_4.start_time.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_analytics_gtp_v24_4.start_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lseg_turquoise_analytics_gtp_v24_4.start_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_lseg_turquoise_analytics_gtp_v24_4.fields.start_time
@@ -1259,6 +1346,9 @@ lseg_turquoise_analytics_gtp_v24_4.third_reserved_8 = {}
 -- Size: Third Reserved 8
 lseg_turquoise_analytics_gtp_v24_4.third_reserved_8.size = 8
 
+-- Parse: Third Reserved 8
+lseg_turquoise_analytics_gtp_v24_4.third_reserved_8.parse = TvbRange.bytes
+
 -- Display: Third Reserved 8
 lseg_turquoise_analytics_gtp_v24_4.third_reserved_8.display = function(value)
   return "Third Reserved 8: "..value
@@ -1268,7 +1358,7 @@ end
 lseg_turquoise_analytics_gtp_v24_4.third_reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_analytics_gtp_v24_4.third_reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_turquoise_analytics_gtp_v24_4.third_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_turquoise_analytics_gtp_v24_4.third_reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_analytics_gtp_v24_4.fields.third_reserved_8, range, range:raw(), display)
@@ -1315,11 +1405,14 @@ lseg_turquoise_analytics_gtp_v24_4.timestamp = {}
 -- Size: Timestamp
 lseg_turquoise_analytics_gtp_v24_4.timestamp.size = 8
 
+-- Parse: Timestamp
+lseg_turquoise_analytics_gtp_v24_4.timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Timestamp
 lseg_turquoise_analytics_gtp_v24_4.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_analytics_gtp_v24_4.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lseg_turquoise_analytics_gtp_v24_4.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_lseg_turquoise_analytics_gtp_v24_4.fields.timestamp
@@ -1675,6 +1768,9 @@ lseg_turquoise_analytics_gtp_v24_4.allowed_book_types = {}
 -- Size: Allowed Book Types
 lseg_turquoise_analytics_gtp_v24_4.allowed_book_types.size = 1
 
+-- Parse: Allowed Book Types
+lseg_turquoise_analytics_gtp_v24_4.allowed_book_types.parse = TvbRange.le_uint
+
 -- Display: Allowed Book Types
 lseg_turquoise_analytics_gtp_v24_4.allowed_book_types.display = function(range, value, packet, parent)
   local flags = {}
@@ -1704,7 +1800,7 @@ end
 lseg_turquoise_analytics_gtp_v24_4.allowed_book_types.dissect = function(buffer, offset, packet, parent)
   local size = lseg_turquoise_analytics_gtp_v24_4.allowed_book_types.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = lseg_turquoise_analytics_gtp_v24_4.allowed_book_types.parse(range)
   local display = lseg_turquoise_analytics_gtp_v24_4.allowed_book_types.display(range, value, packet, parent)
   local element = parent:add(omi_lseg_turquoise_analytics_gtp_v24_4.fields.allowed_book_types, range, display)
 

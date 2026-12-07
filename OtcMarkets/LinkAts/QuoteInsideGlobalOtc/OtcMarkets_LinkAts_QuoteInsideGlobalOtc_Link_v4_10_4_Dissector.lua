@@ -177,6 +177,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.ask_num_priced_mp = {}
 -- Size: Ask Num Priced Mp
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.ask_num_priced_mp.size = 1
 
+-- Parse: Ask Num Priced Mp
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.ask_num_priced_mp.parse = TvbRange.uint
+
 -- Display: Ask Num Priced Mp
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.ask_num_priced_mp.display = function(value)
   return "Ask Num Priced Mp: "..value
@@ -186,7 +189,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.ask_num_priced_mp.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.ask_num_priced_mp.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.ask_num_priced_mp.parse(range)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.ask_num_priced_mp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.ask_num_priced_mp, range, value, display)
@@ -199,6 +202,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.ask_price = {}
 
 -- Size: Ask Price
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.ask_price.size = 8
+
+-- Parse: Ask Price
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.ask_price.parse = TvbRange.uint64
 
 -- Display: Ask Price
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.ask_price.display = function(value)
@@ -214,7 +220,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.ask_price.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.ask_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.ask_price.parse(range)
   local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.ask_price.translate(raw)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.ask_price.display(value, buffer, offset, packet, parent)
 
@@ -229,6 +235,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.ask_size = {}
 -- Size: Ask Size
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.ask_size.size = 4
 
+-- Parse: Ask Size
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.ask_size.parse = TvbRange.uint
+
 -- Display: Ask Size
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.ask_size.display = function(value)
   return "Ask Size: "..value
@@ -238,7 +247,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.ask_size.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.ask_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.ask_size.parse(range)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.ask_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.ask_size, range, value, display)
@@ -252,6 +261,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.ask_time_milli = {}
 -- Size: Ask Time Milli
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.ask_time_milli.size = 8
 
+-- Parse: Ask Time Milli
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.ask_time_milli.parse = TvbRange.uint64
+
 -- Display: Ask Time Milli
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.ask_time_milli.display = function(value)
   return "Ask Time Milli: "..value
@@ -261,7 +273,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.ask_time_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.ask_time_milli.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.ask_time_milli.parse(range)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.ask_time_milli.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.ask_time_milli, range, value, display)
@@ -274,6 +286,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.asset_class = {}
 
 -- Size: Asset Class
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.asset_class.size = 1
+
+-- Parse: Asset Class
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.asset_class.parse = TvbRange.uint
 
 -- Display: Asset Class
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.asset_class.labels = {
@@ -289,7 +304,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.asset_class.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.asset_class.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.asset_class.parse(range)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.asset_class.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.asset_class, range, value, display)
@@ -303,6 +318,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.bid_num_priced_mp = {}
 -- Size: Bid Num Priced Mp
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.bid_num_priced_mp.size = 1
 
+-- Parse: Bid Num Priced Mp
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.bid_num_priced_mp.parse = TvbRange.uint
+
 -- Display: Bid Num Priced Mp
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.bid_num_priced_mp.display = function(value)
   return "Bid Num Priced Mp: "..value
@@ -312,7 +330,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.bid_num_priced_mp.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.bid_num_priced_mp.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.bid_num_priced_mp.parse(range)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.bid_num_priced_mp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.bid_num_priced_mp, range, value, display)
@@ -325,6 +343,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.bid_price = {}
 
 -- Size: Bid Price
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.bid_price.size = 8
+
+-- Parse: Bid Price
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.bid_price.parse = TvbRange.uint64
 
 -- Display: Bid Price
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.bid_price.display = function(value)
@@ -340,7 +361,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.bid_price.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.bid_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.bid_price.parse(range)
   local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.bid_price.translate(raw)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.bid_price.display(value, buffer, offset, packet, parent)
 
@@ -355,6 +376,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.bid_size = {}
 -- Size: Bid Size
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.bid_size.size = 4
 
+-- Parse: Bid Size
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.bid_size.parse = TvbRange.uint
+
 -- Display: Bid Size
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.bid_size.display = function(value)
   return "Bid Size: "..value
@@ -364,7 +388,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.bid_size.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.bid_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.bid_size.parse(range)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.bid_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.bid_size, range, value, display)
@@ -378,6 +402,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.bid_time_milli = {}
 -- Size: Bid Time Milli
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.bid_time_milli.size = 8
 
+-- Parse: Bid Time Milli
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.bid_time_milli.parse = TvbRange.uint64
+
 -- Display: Bid Time Milli
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.bid_time_milli.display = function(value)
   return "Bid Time Milli: "..value
@@ -387,7 +414,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.bid_time_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.bid_time_milli.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.bid_time_milli.parse(range)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.bid_time_milli.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.bid_time_milli, range, value, display)
@@ -401,6 +428,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.channel_seq_num = {}
 -- Size: Channel Seq Num
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.channel_seq_num.size = 4
 
+-- Parse: Channel Seq Num
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.channel_seq_num.parse = TvbRange.uint
+
 -- Display: Channel Seq Num
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.channel_seq_num.display = function(value)
   return "Channel Seq Num: "..value
@@ -410,7 +440,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.channel_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.channel_seq_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.channel_seq_num.parse(range)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.channel_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.channel_seq_num, range, value, display)
@@ -423,6 +453,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.inside_action = {}
 
 -- Size: Inside Action
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.inside_action.size = 1
+
+-- Parse: Inside Action
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.inside_action.parse = TvbRange.uint
 
 -- Display: Inside Action
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.inside_action.labels = {
@@ -439,7 +472,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.inside_action.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.inside_action.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.inside_action.parse(range)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.inside_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.inside_action, range, value, display)
@@ -453,6 +486,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.inside_id = {}
 -- Size: Inside Id
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.inside_id.size = 4
 
+-- Parse: Inside Id
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.inside_id.parse = TvbRange.uint
+
 -- Display: Inside Id
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.inside_id.display = function(value)
   return "Inside Id: "..value
@@ -462,7 +498,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.inside_id.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.inside_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.inside_id.parse(range)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.inside_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.inside_id, range, value, display)
@@ -476,6 +512,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.inside_time_milli = {}
 -- Size: Inside Time Milli
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.inside_time_milli.size = 8
 
+-- Parse: Inside Time Milli
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.inside_time_milli.parse = TvbRange.uint64
+
 -- Display: Inside Time Milli
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.inside_time_milli.display = function(value)
   return "Inside Time Milli: "..value
@@ -485,7 +524,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.inside_time_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.inside_time_milli.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.inside_time_milli.parse(range)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.inside_time_milli.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.inside_time_milli, range, value, display)
@@ -499,6 +538,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.last_update_milli = {}
 -- Size: Last Update Milli
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.last_update_milli.size = 8
 
+-- Parse: Last Update Milli
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.last_update_milli.parse = TvbRange.uint64
+
 -- Display: Last Update Milli
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.last_update_milli.display = function(value)
   return "Last Update Milli: "..value
@@ -508,7 +550,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.last_update_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.last_update_milli.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.last_update_milli.parse(range)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.last_update_milli.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.last_update_milli, range, value, display)
@@ -522,11 +564,14 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.market_close = {}
 -- Size: Market Close
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.market_close.size = 8
 
+-- Parse: Market Close
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.market_close.parse = TvbRange.uint64
+
 -- Dissect: Market Close
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.market_close.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.market_close.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.market_close.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.market_close
@@ -545,11 +590,14 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.market_close_time_milli = {
 -- Size: Market Close Time Milli
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.market_close_time_milli.size = 8
 
+-- Parse: Market Close Time Milli
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.market_close_time_milli.parse = TvbRange.uint64
+
 -- Dissect: Market Close Time Milli
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.market_close_time_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.market_close_time_milli.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.market_close_time_milli.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.market_close_time_milli
@@ -568,6 +616,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.market_msg_ct = {}
 -- Size: Market Msg Ct
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.market_msg_ct.size = 4
 
+-- Parse: Market Msg Ct
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.market_msg_ct.parse = TvbRange.uint
+
 -- Display: Market Msg Ct
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.market_msg_ct.display = function(value)
   return "Market Msg Ct: "..value
@@ -577,7 +628,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.market_msg_ct.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.market_msg_ct.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.market_msg_ct.parse(range)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.market_msg_ct.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.market_msg_ct, range, value, display)
@@ -591,11 +642,14 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.market_open = {}
 -- Size: Market Open
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.market_open.size = 8
 
+-- Parse: Market Open
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.market_open.parse = TvbRange.uint64
+
 -- Dissect: Market Open
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.market_open.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.market_open.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.market_open.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.market_open
@@ -614,6 +668,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.message_count = {}
 -- Size: Message Count
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.message_count.size = 1
 
+-- Parse: Message Count
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.message_count.display = function(value)
   return "Message Count: "..value
@@ -623,7 +680,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.message_count.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.message_count.parse(range)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.message_count, range, value, display)
@@ -637,6 +694,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.message_size = {}
 -- Size: Message Size
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.message_size.size = 2
 
+-- Parse: Message Size
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.message_size.parse = TvbRange.uint
+
 -- Display: Message Size
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.message_size.display = function(value)
   return "Message Size: "..value
@@ -646,7 +706,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.message_size.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.message_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.message_size.parse(range)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.message_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.message_size, range, value, display)
@@ -659,6 +719,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.message_type = {}
 
 -- Size: Message Type
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.message_type.size = 1
+
+-- Parse: Message Type
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.message_type.labels = {
@@ -679,7 +742,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.message_type.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.message_type.parse(range)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.message_type, range, value, display)
@@ -693,6 +756,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.num_priced_mp = {}
 -- Size: Num Priced Mp
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.num_priced_mp.size = 1
 
+-- Parse: Num Priced Mp
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.num_priced_mp.parse = TvbRange.uint
+
 -- Display: Num Priced Mp
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.num_priced_mp.display = function(value)
   return "Num Priced Mp: "..value
@@ -702,7 +768,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.num_priced_mp.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.num_priced_mp.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.num_priced_mp.parse(range)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.num_priced_mp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.num_priced_mp, range, value, display)
@@ -715,6 +781,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.packet_milli = {}
 
 -- Size: Packet Milli
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.packet_milli.size = 4
+
+-- Parse: Packet Milli
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.packet_milli.parse = TvbRange.uint
 
 -- Display: Packet Milli
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.packet_milli.display = function(value, buffer, offset, packet, parent)
@@ -756,7 +825,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.packet_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.packet_milli.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.packet_milli.parse(range)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.packet_milli.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.packet_milli, range, value, display)
@@ -770,6 +839,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.packet_size = {}
 -- Size: Packet Size
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.packet_size.size = 2
 
+-- Parse: Packet Size
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.packet_size.parse = TvbRange.uint
+
 -- Display: Packet Size
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.packet_size.display = function(value)
   return "Packet Size: "..value
@@ -779,7 +851,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.packet_size.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.packet_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.packet_size.parse(range)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.packet_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.packet_size, range, value, display)
@@ -792,6 +864,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.price = {}
 
 -- Size: Price
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.price.size = 8
+
+-- Parse: Price
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.price.parse = TvbRange.uint64
 
 -- Display: Price
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.price.display = function(value)
@@ -807,7 +882,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.price.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.price.parse(range)
   local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.price.translate(raw)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.price.display(value, buffer, offset, packet, parent)
 
@@ -821,6 +896,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.reporting_status = {}
 
 -- Size: Reporting Status
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.reporting_status.size = 1
+
+-- Parse: Reporting Status
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.reporting_status.parse = TvbRange.string
 
 -- Display: Reporting Status
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.reporting_status.labels = {
@@ -845,7 +923,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.reporting_status.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.reporting_status.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_UTF_8)
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.reporting_status.parse(range, ENC_UTF_8)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.reporting_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.reporting_status, range, value, display)
@@ -858,6 +936,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.security_action = {}
 
 -- Size: Security Action
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.security_action.size = 1
+
+-- Parse: Security Action
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.security_action.parse = TvbRange.uint
 
 -- Display: Security Action
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.security_action.labels = {
@@ -875,7 +956,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.security_action.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.security_action.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.security_action.parse(range)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.security_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.security_action, range, value, display)
@@ -889,6 +970,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.security_id = {}
 -- Size: Security Id
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.security_id.size = 4
 
+-- Parse: Security Id
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.security_id.parse = TvbRange.uint
+
 -- Display: Security Id
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.security_id.display = function(value)
   return "Security Id: "..value
@@ -898,7 +982,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.security_id.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.security_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.security_id.parse(range)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.security_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.security_id, range, value, display)
@@ -911,6 +995,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.security_status = {}
 
 -- Size: Security Status
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.security_status.size = 1
+
+-- Parse: Security Status
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.security_status.parse = TvbRange.string
 
 -- Display: Security Status
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.security_status.labels = {
@@ -931,7 +1018,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.security_status.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.security_status.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_UTF_8)
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.security_status.parse(range, ENC_UTF_8)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.security_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.security_status, range, value, display)
@@ -945,6 +1032,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.seq_num = {}
 -- Size: Seq Num
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.seq_num.size = 4
 
+-- Parse: Seq Num
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.seq_num.parse = TvbRange.uint
+
 -- Display: Seq Num
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.seq_num.display = function(value)
   return "Seq Num: "..value
@@ -954,7 +1044,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.seq_num.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.seq_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.seq_num.parse(range)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.seq_num, range, value, display)
@@ -968,6 +1058,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.size = {}
 -- Size: Size
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.size.size = 4
 
+-- Parse: Size
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.size.parse = TvbRange.uint
+
 -- Display: Size
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.size.display = function(value)
   return "Size: "..value
@@ -977,7 +1070,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.size.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.size.parse(range)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.size, range, value, display)
@@ -991,6 +1084,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_end_time_milli = {}
 -- Size: Spin End Time Milli
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_end_time_milli.size = 8
 
+-- Parse: Spin End Time Milli
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_end_time_milli.parse = TvbRange.uint64
+
 -- Display: Spin End Time Milli
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_end_time_milli.display = function(value)
   return "Spin End Time Milli: "..value
@@ -1000,7 +1096,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_end_time_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_end_time_milli.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_end_time_milli.parse(range)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_end_time_milli.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.spin_end_time_milli, range, value, display)
@@ -1014,6 +1110,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_last_seq_num = {}
 -- Size: Spin Last Seq Num
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_last_seq_num.size = 4
 
+-- Parse: Spin Last Seq Num
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_last_seq_num.parse = TvbRange.uint
+
 -- Display: Spin Last Seq Num
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_last_seq_num.display = function(value)
   return "Spin Last Seq Num: "..value
@@ -1023,7 +1122,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_last_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_last_seq_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_last_seq_num.parse(range)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_last_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.spin_last_seq_num, range, value, display)
@@ -1037,6 +1136,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_msg_ct = {}
 -- Size: Spin Msg Ct
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_msg_ct.size = 4
 
+-- Parse: Spin Msg Ct
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_msg_ct.parse = TvbRange.uint
+
 -- Display: Spin Msg Ct
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_msg_ct.display = function(value)
   return "Spin Msg Ct: "..value
@@ -1046,7 +1148,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_msg_ct.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_msg_ct.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_msg_ct.parse(range)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_msg_ct.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.spin_msg_ct, range, value, display)
@@ -1060,6 +1162,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_start_time_milli = {}
 -- Size: Spin Start Time Milli
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_start_time_milli.size = 8
 
+-- Parse: Spin Start Time Milli
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_start_time_milli.parse = TvbRange.uint64
+
 -- Display: Spin Start Time Milli
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_start_time_milli.display = function(value)
   return "Spin Start Time Milli: "..value
@@ -1069,7 +1174,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_start_time_milli.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_start_time_milli.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_start_time_milli.parse(range)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_start_time_milli.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.spin_start_time_milli, range, value, display)
@@ -1082,6 +1187,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_type = {}
 
 -- Size: Spin Type
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_type.size = 1
+
+-- Parse: Spin Type
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_type.parse = TvbRange.uint
 
 -- Display: Spin Type
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_type.labels = {
@@ -1098,7 +1206,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_type.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_type.parse(range)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.spin_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.spin_type, range, value, display)
@@ -1112,6 +1220,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.symbol = {}
 -- Size: Symbol
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.symbol.size = 10
 
+-- Parse: Symbol
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.symbol.parse = TvbRange.string
+
 -- Display: Symbol
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.symbol.display = function(value)
   return "Symbol: "..value
@@ -1121,7 +1232,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.symbol.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.symbol.size
   local range = buffer(offset, length)
-  local value = range:string(ENC_UTF_8)
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.symbol.parse(range, ENC_UTF_8)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.symbol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.symbol, range, value, display)
@@ -1134,6 +1245,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.tier = {}
 
 -- Size: Tier
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.tier.size = 1
+
+-- Parse: Tier
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.tier.parse = TvbRange.uint
 
 -- Display: Tier
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.tier.labels = {
@@ -1160,7 +1274,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.tier.dissect = function(buffer, offset, packet, parent)
   local length = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.tier.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.tier.parse(range)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.tier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.tier, range, value, display)
@@ -1178,6 +1292,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.quote_flags = {}
 
 -- Size: Quote Flags
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.quote_flags.size = 1
+
+-- Parse: Quote Flags
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.quote_flags.parse = TvbRange.le_uint
 
 -- Display: Quote Flags
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.quote_flags.display = function(range, value, packet, parent)
@@ -1243,7 +1360,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.quote_flags.dissect = function(buffer, offset, packet, parent)
   local size = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.quote_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.quote_flags.parse(range)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.quote_flags.display(range, value, packet, parent)
   local element = parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.quote_flags, range, display)
 
@@ -1412,6 +1529,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.security_flags = {}
 -- Size: Security Flags
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.security_flags.size = 1
 
+-- Parse: Security Flags
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.security_flags.parse = TvbRange.le_uint
+
 -- Display: Security Flags
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.security_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -1484,7 +1604,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.security_flags.dissect = function(buffer, offset, packet, parent)
   local size = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.security_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.security_flags.parse(range)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.security_flags.display(range, value, packet, parent)
   local element = parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.security_flags, range, display)
 
@@ -1960,6 +2080,9 @@ otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.packet_flag = {}
 -- Size: Packet Flag
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.packet_flag.size = 1
 
+-- Parse: Packet Flag
+otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.packet_flag.parse = TvbRange.le_uint
+
 -- Display: Packet Flag
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.packet_flag.display = function(range, value, packet, parent)
   local flags = {}
@@ -2007,7 +2130,7 @@ end
 otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.packet_flag.dissect = function(buffer, offset, packet, parent)
   local size = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.packet_flag.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.packet_flag.parse(range)
   local display = otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.packet_flag.display(range, value, packet, parent)
   local element = parent:add(omi_otcmarkets_linkats_quoteinsideglobalotc_link_v4_10_4.fields.packet_flag, range, display)
 

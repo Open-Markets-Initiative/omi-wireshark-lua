@@ -168,8 +168,8 @@ omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.sbe_message_index
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.experts.undecoded = ProtoExpert.new("omi.coinbase.coinbasederivatives.marketdataapi.sbe.v1.7.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.experts.trailing_bytes = ProtoExpert.new("omi.coinbase.coinbasederivatives.marketdataapi.sbe.v1.7.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.experts.undecoded = ProtoExpert.new("coinbase.coinbasederivatives.marketdataapi.sbe.v1.7.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.experts.trailing_bytes = ProtoExpert.new("coinbase.coinbasederivatives.marketdataapi.sbe.v1.7.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Coinbase CoinbaseDerivatives MarketDataApi Sbe 1.7 Formatting
@@ -250,6 +250,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.active_instrument_count = {}
 -- Size: Active Instrument Count
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.active_instrument_count.size = 4
 
+-- Parse: Active Instrument Count
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.active_instrument_count.parse = TvbRange.le_int
+
 -- Display: Active Instrument Count
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.active_instrument_count.display = function(value)
   return "Active Instrument Count: "..value
@@ -259,7 +262,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.active_instrument_count.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.active_instrument_count.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.active_instrument_count.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.active_instrument_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.active_instrument_count, range, value, display)
@@ -273,6 +276,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.aggressor_order_id = {}
 -- Size: Aggressor Order Id
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.aggressor_order_id.size = 8
 
+-- Parse: Aggressor Order Id
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.aggressor_order_id.parse = TvbRange.le_int64
+
 -- Display: Aggressor Order Id
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.aggressor_order_id.display = function(value)
   return "Aggressor Order Id: "..value
@@ -282,7 +288,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.aggressor_order_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.aggressor_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.aggressor_order_id.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.aggressor_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.aggressor_order_id, range, value, display)
@@ -296,11 +302,14 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.aggressor_receive_time = {}
 -- Size: Aggressor Receive Time
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.aggressor_receive_time.size = 8
 
+-- Parse: Aggressor Receive Time
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.aggressor_receive_time.parse = TvbRange.le_int64
+
 -- Dissect: Aggressor Receive Time
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.aggressor_receive_time.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.aggressor_receive_time.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.aggressor_receive_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.aggressor_receive_time
@@ -319,6 +328,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.begin_seq_num = {}
 -- Size: Begin Seq Num
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.begin_seq_num.size = 8
 
+-- Parse: Begin Seq Num
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.begin_seq_num.parse = TvbRange.le_int64
+
 -- Display: Begin Seq Num
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.begin_seq_num.display = function(value)
   return "Begin Seq Num: "..value
@@ -328,7 +340,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.begin_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.begin_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.begin_seq_num.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.begin_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.begin_seq_num, range, value, display)
@@ -341,6 +353,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_ask_implied_price = {}
 
 -- Size: Best Ask Implied Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_ask_implied_price.size = 8
+
+-- Parse: Best Ask Implied Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_ask_implied_price.parse = TvbRange.le_int64
 
 -- Display: Best Ask Implied Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_ask_implied_price.display = function(raw, value)
@@ -366,7 +381,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_ask_implied_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_ask_implied_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_ask_implied_price.parse(range)
   local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_ask_implied_price.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_ask_implied_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -380,6 +395,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_ask_implied_qty = {}
 
 -- Size: Best Ask Implied Qty
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_ask_implied_qty.size = 4
+
+-- Parse: Best Ask Implied Qty
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_ask_implied_qty.parse = TvbRange.le_int
 
 -- Display: Best Ask Implied Qty
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_ask_implied_qty.display = function(value)
@@ -395,7 +413,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_ask_implied_qty.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_ask_implied_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_ask_implied_qty.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_ask_implied_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.best_ask_implied_qty, range, value, display)
@@ -408,6 +426,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_bid_implied_price = {}
 
 -- Size: Best Bid Implied Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_bid_implied_price.size = 8
+
+-- Parse: Best Bid Implied Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_bid_implied_price.parse = TvbRange.le_int64
 
 -- Display: Best Bid Implied Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_bid_implied_price.display = function(raw, value)
@@ -433,7 +454,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_bid_implied_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_bid_implied_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_bid_implied_price.parse(range)
   local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_bid_implied_price.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_bid_implied_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -447,6 +468,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_bid_implied_qty = {}
 
 -- Size: Best Bid Implied Qty
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_bid_implied_qty.size = 4
+
+-- Parse: Best Bid Implied Qty
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_bid_implied_qty.parse = TvbRange.le_int
 
 -- Display: Best Bid Implied Qty
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_bid_implied_qty.display = function(value)
@@ -462,7 +486,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_bid_implied_qty.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_bid_implied_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_bid_implied_qty.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_bid_implied_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.best_bid_implied_qty, range, value, display)
@@ -475,6 +499,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_price = {}
 
 -- Size: Best Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_price.size = 8
+
+-- Parse: Best Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_price.parse = TvbRange.le_int64
 
 -- Display: Best Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_price.display = function(raw, value)
@@ -500,7 +527,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_price.parse(range)
   local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_price.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -515,6 +542,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_qty = {}
 -- Size: Best Qty
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_qty.size = 4
 
+-- Parse: Best Qty
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_qty.parse = TvbRange.le_int
+
 -- Display: Best Qty
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_qty.display = function(value)
   return "Best Qty: "..value
@@ -524,7 +554,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_qty.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_qty.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.best_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.best_qty, range, value, display)
@@ -538,6 +568,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.block_length = {}
 -- Size: Block Length
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.block_length.size = 2
 
+-- Parse: Block Length
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.block_length.parse = TvbRange.le_uint
+
 -- Display: Block Length
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.block_length.display = function(value)
   return "Block Length: "..value
@@ -547,7 +580,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.block_length.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.block_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.block_length.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.block_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.block_length, range, value, display)
@@ -560,6 +593,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.buy_order_id = {}
 
 -- Size: Buy Order Id
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.buy_order_id.size = 8
+
+-- Parse: Buy Order Id
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.buy_order_id.parse = TvbRange.le_int64
 
 -- Display: Buy Order Id
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.buy_order_id.display = function(value)
@@ -575,7 +611,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.buy_order_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.buy_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.buy_order_id.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.buy_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.buy_order_id, range, value, display)
@@ -628,6 +664,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.channel_id = {}
 -- Size: Channel Id
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.channel_id.size = 2
 
+-- Parse: Channel Id
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.channel_id.parse = TvbRange.le_uint
+
 -- Display: Channel Id
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.channel_id.display = function(value)
   return "Channel Id: "..value
@@ -637,7 +676,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.channel_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.channel_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.channel_id.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.channel_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.channel_id, range, value, display)
@@ -650,6 +689,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.close_price = {}
 
 -- Size: Close Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.close_price.size = 8
+
+-- Parse: Close Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.close_price.parse = TvbRange.le_int64
 
 -- Display: Close Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.close_price.display = function(raw, value)
@@ -675,7 +717,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.close_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.close_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.close_price.parse(range)
   local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.close_price.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.close_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -689,6 +731,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.contract_size = {}
 
 -- Size: Contract Size
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.contract_size.size = 8
+
+-- Parse: Contract Size
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.contract_size.parse = TvbRange.le_int64
 
 -- Display: Contract Size
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.contract_size.display = function(value)
@@ -704,7 +749,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.contract_size.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.contract_size.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.contract_size.parse(range)
   local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.contract_size.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.contract_size.display(value, buffer, offset, packet, parent)
 
@@ -758,6 +803,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.day_of_month = {}
 -- Size: Day Of Month
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.day_of_month.size = 2
 
+-- Parse: Day Of Month
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.day_of_month.parse = TvbRange.le_int
+
 -- Display: Day Of Month
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.day_of_month.display = function(value)
   -- Check if field has value
@@ -772,7 +820,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.day_of_month.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.day_of_month.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.day_of_month.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.day_of_month.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.day_of_month, range, value, display)
@@ -785,6 +833,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.day_open_price = {}
 
 -- Size: Day Open Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.day_open_price.size = 8
+
+-- Parse: Day Open Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.day_open_price.parse = TvbRange.le_int64
 
 -- Display: Day Open Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.day_open_price.display = function(raw, value)
@@ -810,7 +861,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.day_open_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.day_open_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.day_open_price.parse(range)
   local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.day_open_price.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.day_open_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -824,6 +875,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.deepest_price = {}
 
 -- Size: Deepest Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.deepest_price.size = 8
+
+-- Parse: Deepest Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.deepest_price.parse = TvbRange.le_int64
 
 -- Display: Deepest Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.deepest_price.display = function(value)
@@ -839,7 +893,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.deepest_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.deepest_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.deepest_price.parse(range)
   local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.deepest_price.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.deepest_price.display(value, buffer, offset, packet, parent)
 
@@ -932,6 +986,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.first_trading_session_date =
 -- Size: First Trading Session Date
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.first_trading_session_date.size = 2
 
+-- Parse: First Trading Session Date
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.first_trading_session_date.parse = TvbRange.le_uint
+
 -- Display: First Trading Session Date
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.first_trading_session_date.display = function(value)
   return string.format("First Trading Session Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -941,7 +998,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.first_trading_session_date.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.first_trading_session_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.first_trading_session_date.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.first_trading_session_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.first_trading_session_date, range, value, display)
@@ -955,6 +1012,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.frame_length = {}
 -- Size: Frame Length
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.frame_length.size = 2
 
+-- Parse: Frame Length
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.frame_length.parse = TvbRange.le_uint
+
 -- Display: Frame Length
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.frame_length.display = function(value)
   return "Frame Length: "..value
@@ -964,7 +1024,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.frame_length.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.frame_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.frame_length.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.frame_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.frame_length, range, value, display)
@@ -977,6 +1037,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.high_price = {}
 
 -- Size: High Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.high_price.size = 8
+
+-- Parse: High Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.high_price.parse = TvbRange.le_int64
 
 -- Display: High Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.high_price.display = function(raw, value)
@@ -1002,7 +1065,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.high_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.high_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.high_price.parse(range)
   local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.high_price.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.high_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -1016,6 +1079,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.indicative_open_price = {}
 
 -- Size: Indicative Open Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.indicative_open_price.size = 8
+
+-- Parse: Indicative Open Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.indicative_open_price.parse = TvbRange.le_int64
 
 -- Display: Indicative Open Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.indicative_open_price.display = function(raw, value)
@@ -1041,7 +1107,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.indicative_open_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.indicative_open_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.indicative_open_price.parse(range)
   local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.indicative_open_price.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.indicative_open_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -1056,6 +1122,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.instr_seq_num = {}
 -- Size: Instr Seq Num
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.instr_seq_num.size = 4
 
+-- Parse: Instr Seq Num
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.instr_seq_num.parse = TvbRange.le_uint
+
 -- Display: Instr Seq Num
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.instr_seq_num.display = function(value)
   return "Instr Seq Num: "..value
@@ -1065,7 +1134,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.instr_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.instr_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.instr_seq_num.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.instr_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.instr_seq_num, range, value, display)
@@ -1079,6 +1148,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.instrument_flags = {}
 -- Size: Instrument Flags
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.instrument_flags.size = 1
 
+-- Parse: Instrument Flags
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.instrument_flags.parse = TvbRange.uint
+
 -- Display: Instrument Flags
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.instrument_flags.display = function(value)
   return "Instrument Flags: "..value
@@ -1088,7 +1160,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.instrument_flags.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.instrument_flags.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.instrument_flags.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.instrument_flags.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.instrument_flags, range, value, display)
@@ -1102,6 +1174,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.instrument_id = {}
 -- Size: Instrument Id
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.instrument_id.size = 4
 
+-- Parse: Instrument Id
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.instrument_id.parse = TvbRange.le_int
+
 -- Display: Instrument Id
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.instrument_id.display = function(value)
   return "Instrument Id: "..value
@@ -1111,7 +1186,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.instrument_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.instrument_id.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.instrument_id, range, value, display)
@@ -1124,6 +1199,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.instrument_side = {}
 
 -- Size: Instrument Side
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.instrument_side.size = 1
+
+-- Parse: Instrument Side
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.instrument_side.parse = TvbRange.int
 
 -- Display: Instrument Side
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.instrument_side.display = function(value)
@@ -1147,7 +1225,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.instrument_side.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.instrument_side.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.instrument_side.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.instrument_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.instrument_side, range, value, display)
@@ -1160,6 +1238,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.large_tick = {}
 
 -- Size: Large Tick
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.large_tick.size = 8
+
+-- Parse: Large Tick
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.large_tick.parse = TvbRange.le_int64
 
 -- Display: Large Tick
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.large_tick.display = function(value)
@@ -1175,7 +1256,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.large_tick.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.large_tick.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.large_tick.parse(range)
   local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.large_tick.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.large_tick.display(value, buffer, offset, packet, parent)
 
@@ -1189,6 +1270,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.large_tick_threshold = {}
 
 -- Size: Large Tick Threshold
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.large_tick_threshold.size = 8
+
+-- Parse: Large Tick Threshold
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.large_tick_threshold.parse = TvbRange.le_int64
 
 -- Display: Large Tick Threshold
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.large_tick_threshold.display = function(value)
@@ -1204,7 +1288,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.large_tick_threshold.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.large_tick_threshold.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.large_tick_threshold.parse(range)
   local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.large_tick_threshold.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.large_tick_threshold.display(value, buffer, offset, packet, parent)
 
@@ -1219,6 +1303,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_instr_seq_num = {}
 -- Size: Last Instr Seq Num
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_instr_seq_num.size = 4
 
+-- Parse: Last Instr Seq Num
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_instr_seq_num.parse = TvbRange.le_uint
+
 -- Display: Last Instr Seq Num
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_instr_seq_num.display = function(value)
   return "Last Instr Seq Num: "..value
@@ -1228,7 +1315,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_instr_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_instr_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_instr_seq_num.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_instr_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.last_instr_seq_num, range, value, display)
@@ -1241,6 +1328,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_trade_price = {}
 
 -- Size: Last Trade Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_trade_price.size = 8
+
+-- Parse: Last Trade Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_trade_price.parse = TvbRange.le_int64
 
 -- Display: Last Trade Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_trade_price.display = function(raw, value)
@@ -1266,7 +1356,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_trade_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_trade_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_trade_price.parse(range)
   local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_trade_price.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_trade_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -1280,6 +1370,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_trade_qty = {}
 
 -- Size: Last Trade Qty
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_trade_qty.size = 4
+
+-- Parse: Last Trade Qty
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_trade_qty.parse = TvbRange.le_int
 
 -- Display: Last Trade Qty
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_trade_qty.display = function(value)
@@ -1295,7 +1388,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_trade_qty.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_trade_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_trade_qty.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_trade_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.last_trade_qty, range, value, display)
@@ -1309,11 +1402,14 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_trade_time = {}
 -- Size: Last Trade Time
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_trade_time.size = 8
 
+-- Parse: Last Trade Time
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_trade_time.parse = TvbRange.le_int64
+
 -- Dissect: Last Trade Time
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_trade_time.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_trade_time.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_trade_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.last_trade_time
@@ -1339,6 +1435,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_trading_session_date = 
 -- Size: Last Trading Session Date
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_trading_session_date.size = 2
 
+-- Parse: Last Trading Session Date
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_trading_session_date.parse = TvbRange.le_uint
+
 -- Display: Last Trading Session Date
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_trading_session_date.display = function(value)
   return string.format("Last Trading Session Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -1348,7 +1447,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_trading_session_date.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_trading_session_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_trading_session_date.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.last_trading_session_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.last_trading_session_date, range, value, display)
@@ -1362,6 +1461,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.leg_1_instrument_id = {}
 -- Size: Leg 1 Instrument Id
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.leg_1_instrument_id.size = 4
 
+-- Parse: Leg 1 Instrument Id
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.leg_1_instrument_id.parse = TvbRange.le_int
+
 -- Display: Leg 1 Instrument Id
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.leg_1_instrument_id.display = function(value)
   return "Leg 1 Instrument Id: "..value
@@ -1371,7 +1473,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.leg_1_instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.leg_1_instrument_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.leg_1_instrument_id.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.leg_1_instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.leg_1_instrument_id, range, value, display)
@@ -1385,6 +1487,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.leg_2_instrument_id = {}
 -- Size: Leg 2 Instrument Id
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.leg_2_instrument_id.size = 4
 
+-- Parse: Leg 2 Instrument Id
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.leg_2_instrument_id.parse = TvbRange.le_int
+
 -- Display: Leg 2 Instrument Id
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.leg_2_instrument_id.display = function(value)
   return "Leg 2 Instrument Id: "..value
@@ -1394,7 +1499,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.leg_2_instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.leg_2_instrument_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.leg_2_instrument_id.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.leg_2_instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.leg_2_instrument_id, range, value, display)
@@ -1407,6 +1512,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.limit_down_price = {}
 
 -- Size: Limit Down Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.limit_down_price.size = 8
+
+-- Parse: Limit Down Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.limit_down_price.parse = TvbRange.le_int64
 
 -- Display: Limit Down Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.limit_down_price.display = function(value)
@@ -1422,7 +1530,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.limit_down_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.limit_down_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.limit_down_price.parse(range)
   local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.limit_down_price.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.limit_down_price.display(value, buffer, offset, packet, parent)
 
@@ -1436,6 +1544,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.limit_up_price = {}
 
 -- Size: Limit Up Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.limit_up_price.size = 8
+
+-- Parse: Limit Up Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.limit_up_price.parse = TvbRange.le_int64
 
 -- Display: Limit Up Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.limit_up_price.display = function(value)
@@ -1451,7 +1562,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.limit_up_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.limit_up_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.limit_up_price.parse(range)
   local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.limit_up_price.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.limit_up_price.display(value, buffer, offset, packet, parent)
 
@@ -1465,6 +1576,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.low_price = {}
 
 -- Size: Low Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.low_price.size = 8
+
+-- Parse: Low Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.low_price.parse = TvbRange.le_int64
 
 -- Display: Low Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.low_price.display = function(raw, value)
@@ -1490,7 +1604,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.low_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.low_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.low_price.parse(range)
   local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.low_price.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.low_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -1505,6 +1619,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.match_id = {}
 -- Size: Match Id
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.match_id.size = 8
 
+-- Parse: Match Id
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.match_id.parse = TvbRange.le_int64
+
 -- Display: Match Id
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.match_id.display = function(value)
   return "Match Id: "..value
@@ -1514,7 +1631,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.match_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.match_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.match_id.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.match_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.match_id, range, value, display)
@@ -1528,6 +1645,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.message_count = {}
 -- Size: Message Count
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.message_count.size = 1
 
+-- Parse: Message Count
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.message_count.display = function(value)
   return "Message Count: "..value
@@ -1537,7 +1657,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.message_count.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.message_count.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.message_count, range, value, display)
@@ -1550,6 +1670,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.month = {}
 
 -- Size: Month
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.month.size = 2
+
+-- Parse: Month
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.month.parse = TvbRange.le_int
 
 -- Display: Month
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.month.display = function(value)
@@ -1565,7 +1688,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.month.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.month.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.month.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.month.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.month, range, value, display)
@@ -1578,6 +1701,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.new_leg_1_price = {}
 
 -- Size: New Leg 1 Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.new_leg_1_price.size = 8
+
+-- Parse: New Leg 1 Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.new_leg_1_price.parse = TvbRange.le_int64
 
 -- Display: New Leg 1 Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.new_leg_1_price.display = function(value)
@@ -1593,7 +1719,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.new_leg_1_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.new_leg_1_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.new_leg_1_price.parse(range)
   local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.new_leg_1_price.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.new_leg_1_price.display(value, buffer, offset, packet, parent)
 
@@ -1607,6 +1733,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.new_leg_2_price = {}
 
 -- Size: New Leg 2 Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.new_leg_2_price.size = 8
+
+-- Parse: New Leg 2 Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.new_leg_2_price.parse = TvbRange.le_int64
 
 -- Display: New Leg 2 Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.new_leg_2_price.display = function(value)
@@ -1622,7 +1751,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.new_leg_2_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.new_leg_2_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.new_leg_2_price.parse(range)
   local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.new_leg_2_price.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.new_leg_2_price.display(value, buffer, offset, packet, parent)
 
@@ -1636,6 +1765,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.new_price = {}
 
 -- Size: New Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.new_price.size = 8
+
+-- Parse: New Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.new_price.parse = TvbRange.le_int64
 
 -- Display: New Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.new_price.display = function(value)
@@ -1651,7 +1783,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.new_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.new_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.new_price.parse(range)
   local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.new_price.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.new_price.display(value, buffer, offset, packet, parent)
 
@@ -1665,6 +1797,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_ask_implied_price = {}
 
 -- Size: Next Ask Implied Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_ask_implied_price.size = 8
+
+-- Parse: Next Ask Implied Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_ask_implied_price.parse = TvbRange.le_int64
 
 -- Display: Next Ask Implied Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_ask_implied_price.display = function(raw, value)
@@ -1690,7 +1825,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_ask_implied_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_ask_implied_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_ask_implied_price.parse(range)
   local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_ask_implied_price.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_ask_implied_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -1704,6 +1839,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_ask_implied_qty = {}
 
 -- Size: Next Ask Implied Qty
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_ask_implied_qty.size = 4
+
+-- Parse: Next Ask Implied Qty
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_ask_implied_qty.parse = TvbRange.le_int
 
 -- Display: Next Ask Implied Qty
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_ask_implied_qty.display = function(value)
@@ -1719,7 +1857,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_ask_implied_qty.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_ask_implied_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_ask_implied_qty.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_ask_implied_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.next_ask_implied_qty, range, value, display)
@@ -1732,6 +1870,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_bid_implied_price = {}
 
 -- Size: Next Bid Implied Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_bid_implied_price.size = 8
+
+-- Parse: Next Bid Implied Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_bid_implied_price.parse = TvbRange.le_int64
 
 -- Display: Next Bid Implied Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_bid_implied_price.display = function(raw, value)
@@ -1757,7 +1898,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_bid_implied_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_bid_implied_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_bid_implied_price.parse(range)
   local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_bid_implied_price.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_bid_implied_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -1771,6 +1912,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_bid_implied_qty = {}
 
 -- Size: Next Bid Implied Qty
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_bid_implied_qty.size = 4
+
+-- Parse: Next Bid Implied Qty
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_bid_implied_qty.parse = TvbRange.le_int
 
 -- Display: Next Bid Implied Qty
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_bid_implied_qty.display = function(value)
@@ -1786,7 +1930,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_bid_implied_qty.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_bid_implied_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_bid_implied_qty.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_bid_implied_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.next_bid_implied_qty, range, value, display)
@@ -1799,6 +1943,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_price = {}
 
 -- Size: Next Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_price.size = 8
+
+-- Parse: Next Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_price.parse = TvbRange.le_int64
 
 -- Display: Next Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_price.display = function(raw, value)
@@ -1824,7 +1971,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_price.parse(range)
   local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_price.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -1839,6 +1986,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_qty = {}
 -- Size: Next Qty
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_qty.size = 4
 
+-- Parse: Next Qty
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_qty.parse = TvbRange.le_int
+
 -- Display: Next Qty
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_qty.display = function(value)
   return "Next Qty: "..value
@@ -1848,7 +1998,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_qty.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_qty.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.next_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.next_qty, range, value, display)
@@ -1862,6 +2012,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_contract_size = {}
 -- Size: Old Contract Size
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_contract_size.size = 4
 
+-- Parse: Old Contract Size
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_contract_size.parse = TvbRange.le_int
+
 -- Display: Old Contract Size
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_contract_size.display = function(value)
   return "Old Contract Size: "..value
@@ -1871,7 +2024,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_contract_size.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_contract_size.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_contract_size.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_contract_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.old_contract_size, range, value, display)
@@ -1884,6 +2037,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_leg_1_price = {}
 
 -- Size: Old Leg 1 Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_leg_1_price.size = 8
+
+-- Parse: Old Leg 1 Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_leg_1_price.parse = TvbRange.le_int64
 
 -- Display: Old Leg 1 Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_leg_1_price.display = function(value)
@@ -1899,7 +2055,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_leg_1_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_leg_1_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_leg_1_price.parse(range)
   local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_leg_1_price.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_leg_1_price.display(value, buffer, offset, packet, parent)
 
@@ -1913,6 +2069,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_leg_2_price = {}
 
 -- Size: Old Leg 2 Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_leg_2_price.size = 8
+
+-- Parse: Old Leg 2 Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_leg_2_price.parse = TvbRange.le_int64
 
 -- Display: Old Leg 2 Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_leg_2_price.display = function(value)
@@ -1928,7 +2087,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_leg_2_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_leg_2_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_leg_2_price.parse(range)
   local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_leg_2_price.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_leg_2_price.display(value, buffer, offset, packet, parent)
 
@@ -1942,6 +2101,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_price = {}
 
 -- Size: Old Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_price.size = 8
+
+-- Parse: Old Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_price.parse = TvbRange.le_int64
 
 -- Display: Old Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_price.display = function(value)
@@ -1957,7 +2119,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_price.parse(range)
   local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_price.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.old_price.display(value, buffer, offset, packet, parent)
 
@@ -1971,6 +2133,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.open_interest = {}
 
 -- Size: Open Interest
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.open_interest.size = 4
+
+-- Parse: Open Interest
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.open_interest.parse = TvbRange.le_int
 
 -- Display: Open Interest
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.open_interest.display = function(value)
@@ -1986,7 +2151,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.open_interest.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.open_interest.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.open_interest.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.open_interest.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.open_interest, range, value, display)
@@ -1999,6 +2164,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.option_expiry_type = {}
 
 -- Size: Option Expiry Type
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.option_expiry_type.size = 1
+
+-- Parse: Option Expiry Type
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.option_expiry_type.parse = TvbRange.int
 
 -- Display: Option Expiry Type
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.option_expiry_type.labels = {
@@ -2014,7 +2182,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.option_expiry_type.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.option_expiry_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.option_expiry_type.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.option_expiry_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.option_expiry_type, range, value, display)
@@ -2028,6 +2196,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.order_count = {}
 -- Size: Order Count
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.order_count.size = 4
 
+-- Parse: Order Count
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.order_count.parse = TvbRange.le_int
+
 -- Display: Order Count
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.order_count.display = function(value)
   return "Order Count: "..value
@@ -2037,7 +2208,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.order_count.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.order_count.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.order_count.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.order_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.order_count, range, value, display)
@@ -2051,6 +2222,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.order_id = {}
 -- Size: Order Id
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.order_id.size = 8
 
+-- Parse: Order Id
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.order_id.parse = TvbRange.le_int64
+
 -- Display: Order Id
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.order_id.display = function(value)
   return "Order Id: "..value
@@ -2060,7 +2234,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.order_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.order_id.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.order_id, range, value, display)
@@ -2093,6 +2267,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.price = {}
 -- Size: Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.price.size = 8
 
+-- Parse: Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.price.parse = TvbRange.le_int64
+
 -- Display: Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.price.display = function(value)
   return "Price: "..value
@@ -2107,7 +2284,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.price.parse(range)
   local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.price.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.price.display(value, buffer, offset, packet, parent)
 
@@ -2121,6 +2298,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.prior_settlement_price = {}
 
 -- Size: Prior Settlement Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.prior_settlement_price.size = 8
+
+-- Parse: Prior Settlement Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.prior_settlement_price.parse = TvbRange.le_int64
 
 -- Display: Prior Settlement Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.prior_settlement_price.display = function(value)
@@ -2136,7 +2316,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.prior_settlement_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.prior_settlement_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.prior_settlement_price.parse(range)
   local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.prior_settlement_price.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.prior_settlement_price.display(value, buffer, offset, packet, parent)
 
@@ -2150,6 +2330,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.prior_settlement_price_optio
 
 -- Size: Prior Settlement Price Optional
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.prior_settlement_price_optional.size = 8
+
+-- Parse: Prior Settlement Price Optional
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.prior_settlement_price_optional.parse = TvbRange.le_int64
 
 -- Display: Prior Settlement Price Optional
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.prior_settlement_price_optional.display = function(raw, value)
@@ -2175,7 +2358,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.prior_settlement_price_optional.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.prior_settlement_price_optional.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.prior_settlement_price_optional.parse(range)
   local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.prior_settlement_price_optional.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.prior_settlement_price_optional.display(raw, value, buffer, offset, packet, parent)
 
@@ -2229,6 +2412,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.product_group = {}
 -- Size: Product Group
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.product_group.size = 1
 
+-- Parse: Product Group
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.product_group.parse = TvbRange.int
+
 -- Display: Product Group
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.product_group.labels = {
   [0] = "Product Group: Currency (0)",
@@ -2248,7 +2434,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.product_group.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.product_group.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.product_group.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.product_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.product_group, range, value, display)
@@ -2262,6 +2448,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.product_id = {}
 -- Size: Product Id
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.product_id.size = 4
 
+-- Parse: Product Id
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.product_id.parse = TvbRange.le_int
+
 -- Display: Product Id
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.product_id.display = function(value)
   return "Product Id: "..value
@@ -2271,7 +2460,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.product_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.product_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.product_id.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.product_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.product_id, range, value, display)
@@ -2285,6 +2474,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.quantity = {}
 -- Size: Quantity
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.quantity.size = 4
 
+-- Parse: Quantity
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.quantity.parse = TvbRange.le_int
+
 -- Display: Quantity
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.quantity.display = function(value)
   return "Quantity: "..value
@@ -2294,7 +2486,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.quantity.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.quantity.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.quantity.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.quantity, range, value, display)
@@ -2307,6 +2499,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.reason = {}
 
 -- Size: Reason
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.reason.size = 1
+
+-- Parse: Reason
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.reason.parse = TvbRange.int
 
 -- Display: Reason
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.reason.labels = {
@@ -2324,7 +2519,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.reason.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.reason.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.reason.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.reason, range, value, display)
@@ -2338,6 +2533,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.reserved = {}
 -- Size: Reserved
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.reserved.size = 2
 
+-- Parse: Reserved
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.reserved.parse = TvbRange.le_int
+
 -- Display: Reserved
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.reserved.display = function(value)
   return "Reserved: "..value
@@ -2347,7 +2545,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.reserved.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.reserved.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.reserved.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.reserved.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.reserved, range, value, display)
@@ -2361,6 +2559,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.retry_delay_nanos = {}
 -- Size: Retry Delay Nanos
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.retry_delay_nanos.size = 8
 
+-- Parse: Retry Delay Nanos
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.retry_delay_nanos.parse = TvbRange.le_int64
+
 -- Display: Retry Delay Nanos
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.retry_delay_nanos.display = function(value)
   return "Retry Delay Nanos: "..value
@@ -2370,7 +2571,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.retry_delay_nanos.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.retry_delay_nanos.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.retry_delay_nanos.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.retry_delay_nanos.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.retry_delay_nanos, range, value, display)
@@ -2383,6 +2584,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.schema_id = {}
 
 -- Size: Schema Id
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.schema_id.size = 2
+
+-- Parse: Schema Id
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.schema_id.parse = TvbRange.le_uint
 
 -- Display: Schema Id
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.schema_id.display = function(value)
@@ -2397,7 +2601,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.schema_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.schema_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.schema_id.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.schema_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.schema_id, range, value, display)
@@ -2410,6 +2614,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.sell_order_id = {}
 
 -- Size: Sell Order Id
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.sell_order_id.size = 8
+
+-- Parse: Sell Order Id
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.sell_order_id.parse = TvbRange.le_int64
 
 -- Display: Sell Order Id
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.sell_order_id.display = function(value)
@@ -2425,7 +2632,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.sell_order_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.sell_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.sell_order_id.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.sell_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.sell_order_id, range, value, display)
@@ -2439,11 +2646,14 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.sending_time = {}
 -- Size: Sending Time
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.sending_time.size = 8
 
+-- Parse: Sending Time
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.sending_time.parse = TvbRange.le_int64
+
 -- Dissect: Sending Time
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.sending_time.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.sending_time.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.sending_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.sending_time
@@ -2462,6 +2672,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.seq_num = {}
 -- Size: Seq Num
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.seq_num.size = 8
 
+-- Parse: Seq Num
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.seq_num.parse = TvbRange.le_int64
+
 -- Display: Seq Num
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.seq_num.display = function(value)
   return "Seq Num: "..value
@@ -2471,7 +2684,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.seq_num.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.seq_num.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.seq_num, range, value, display)
@@ -2484,6 +2697,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.settlement_price = {}
 
 -- Size: Settlement Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.settlement_price.size = 8
+
+-- Parse: Settlement Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.settlement_price.parse = TvbRange.le_int64
 
 -- Display: Settlement Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.settlement_price.display = function(raw, value)
@@ -2509,7 +2725,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.settlement_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.settlement_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.settlement_price.parse(range)
   local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.settlement_price.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.settlement_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -2523,6 +2739,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.small_tick = {}
 
 -- Size: Small Tick
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.small_tick.size = 8
+
+-- Parse: Small Tick
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.small_tick.parse = TvbRange.le_int64
 
 -- Display: Small Tick
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.small_tick.display = function(value)
@@ -2538,7 +2757,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.small_tick.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.small_tick.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.small_tick.parse(range)
   local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.small_tick.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.small_tick.display(value, buffer, offset, packet, parent)
 
@@ -2553,6 +2772,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.snapshot_instrument_id = {}
 -- Size: Snapshot Instrument Id
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.snapshot_instrument_id.size = 4
 
+-- Parse: Snapshot Instrument Id
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.snapshot_instrument_id.parse = TvbRange.le_int
+
 -- Display: Snapshot Instrument Id
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.snapshot_instrument_id.display = function(value)
   return "Snapshot Instrument Id: "..value
@@ -2562,7 +2784,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.snapshot_instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.snapshot_instrument_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.snapshot_instrument_id.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.snapshot_instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.snapshot_instrument_id, range, value, display)
@@ -2576,6 +2798,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.snapshot_seq_num = {}
 -- Size: Snapshot Seq Num
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.snapshot_seq_num.size = 2
 
+-- Parse: Snapshot Seq Num
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.snapshot_seq_num.parse = TvbRange.le_uint
+
 -- Display: Snapshot Seq Num
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.snapshot_seq_num.display = function(value)
   return "Snapshot Seq Num: "..value
@@ -2585,7 +2810,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.snapshot_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.snapshot_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.snapshot_seq_num.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.snapshot_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.snapshot_seq_num, range, value, display)
@@ -2598,6 +2823,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.spread_buy_convention = {}
 
 -- Size: Spread Buy Convention
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.spread_buy_convention.size = 1
+
+-- Parse: Spread Buy Convention
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.spread_buy_convention.parse = TvbRange.int
 
 -- Display: Spread Buy Convention
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.spread_buy_convention.labels = {
@@ -2613,7 +2841,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.spread_buy_convention.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.spread_buy_convention.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.spread_buy_convention.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.spread_buy_convention.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.spread_buy_convention, range, value, display)
@@ -2685,6 +2913,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.strike_price = {}
 -- Size: Strike Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.strike_price.size = 8
 
+-- Parse: Strike Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.strike_price.parse = TvbRange.le_int64
+
 -- Display: Strike Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.strike_price.display = function(value)
   return "Strike Price: "..value
@@ -2699,7 +2930,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.strike_price.parse(range)
   local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.strike_price.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.strike_price.display(value, buffer, offset, packet, parent)
 
@@ -2753,6 +2984,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.template_id = {}
 -- Size: Template Id
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.template_id.size = 2
 
+-- Parse: Template Id
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.template_id.parse = TvbRange.le_uint
+
 -- Display: Template Id
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.template_id.labels = {
   [10] = "Template Id: Outright Instrument Definition Message (10)",
@@ -2788,7 +3022,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.template_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.template_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.template_id.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.template_id, range, value, display)
@@ -2801,6 +3035,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.tick_size = {}
 
 -- Size: Tick Size
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.tick_size.size = 8
+
+-- Parse: Tick Size
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.tick_size.parse = TvbRange.le_int64
 
 -- Display: Tick Size
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.tick_size.display = function(value)
@@ -2816,7 +3053,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.tick_size.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.tick_size.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.tick_size.parse(range)
   local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.tick_size.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.tick_size.display(value, buffer, offset, packet, parent)
 
@@ -2831,6 +3068,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.trade_volume = {}
 -- Size: Trade Volume
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.trade_volume.size = 4
 
+-- Parse: Trade Volume
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.trade_volume.parse = TvbRange.le_int
+
 -- Display: Trade Volume
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.trade_volume.display = function(value)
   return "Trade Volume: "..value
@@ -2840,7 +3080,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.trade_volume.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.trade_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.trade_volume.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.trade_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.trade_volume, range, value, display)
@@ -2854,6 +3094,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.trading_session_date = {}
 -- Size: Trading Session Date
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.trading_session_date.size = 2
 
+-- Parse: Trading Session Date
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.trading_session_date.parse = TvbRange.le_uint
+
 -- Display: Trading Session Date
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.trading_session_date.display = function(value)
   return string.format("Trading Session Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -2863,7 +3106,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.trading_session_date.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.trading_session_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.trading_session_date.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.trading_session_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.trading_session_date, range, value, display)
@@ -2876,6 +3119,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.trading_status = {}
 
 -- Size: Trading Status
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.trading_status.size = 1
+
+-- Parse: Trading Status
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.trading_status.parse = TvbRange.int
 
 -- Display: Trading Status
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.trading_status.labels = {
@@ -2896,7 +3142,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.trading_status.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.trading_status.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.trading_status.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.trading_status, range, value, display)
@@ -2910,11 +3156,14 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.transact_time = {}
 -- Size: Transact Time
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.transact_time.size = 8
 
+-- Parse: Transact Time
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.transact_time.parse = TvbRange.le_int64
+
 -- Dissect: Transact Time
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.transact_time.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.transact_time.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.transact_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.transact_time
@@ -2933,6 +3182,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.underlying_instrument_id = {
 -- Size: Underlying Instrument Id
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.underlying_instrument_id.size = 4
 
+-- Parse: Underlying Instrument Id
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.underlying_instrument_id.parse = TvbRange.le_int
+
 -- Display: Underlying Instrument Id
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.underlying_instrument_id.display = function(value)
   return "Underlying Instrument Id: "..value
@@ -2942,7 +3194,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.underlying_instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.underlying_instrument_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.underlying_instrument_id.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.underlying_instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.underlying_instrument_id, range, value, display)
@@ -2955,6 +3207,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.version = {}
 
 -- Size: Version
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.version.size = 2
+
+-- Parse: Version
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.version.parse = TvbRange.le_uint
 
 -- Display: Version
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.version.display = function(value)
@@ -2969,7 +3224,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.version.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.version.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.version.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.version, range, value, display)
@@ -2982,6 +3237,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.vwap_price = {}
 
 -- Size: Vwap Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.vwap_price.size = 8
+
+-- Parse: Vwap Price
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.vwap_price.parse = TvbRange.le_int64
 
 -- Display: Vwap Price
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.vwap_price.display = function(value)
@@ -2997,7 +3255,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.vwap_price.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.vwap_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.vwap_price.parse(range)
   local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.vwap_price.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.vwap_price.display(value, buffer, offset, packet, parent)
 
@@ -3011,6 +3269,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.vwap_price_optional = {}
 
 -- Size: Vwap Price Optional
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.vwap_price_optional.size = 8
+
+-- Parse: Vwap Price Optional
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.vwap_price_optional.parse = TvbRange.le_int64
 
 -- Display: Vwap Price Optional
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.vwap_price_optional.display = function(raw, value)
@@ -3036,7 +3297,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.vwap_price_optional.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.vwap_price_optional.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.vwap_price_optional.parse(range)
   local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.vwap_price_optional.translate(raw)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.vwap_price_optional.display(raw, value, buffer, offset, packet, parent)
 
@@ -3050,6 +3311,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.week_of_month = {}
 
 -- Size: Week Of Month
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.week_of_month.size = 2
+
+-- Parse: Week Of Month
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.week_of_month.parse = TvbRange.le_int
 
 -- Display: Week Of Month
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.week_of_month.display = function(value)
@@ -3065,7 +3329,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.week_of_month.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.week_of_month.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.week_of_month.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.week_of_month.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.week_of_month, range, value, display)
@@ -3078,6 +3342,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.year = {}
 
 -- Size: Year
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.year.size = 2
+
+-- Parse: Year
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.year.parse = TvbRange.le_int
 
 -- Display: Year
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.year.display = function(value)
@@ -3093,7 +3360,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.year.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.year.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.year.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.year.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.year, range, value, display)
@@ -3244,6 +3511,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.definition_flags = {}
 -- Size: Definition Flags
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.definition_flags.size = 2
 
+-- Parse: Definition Flags
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.definition_flags.parse = TvbRange.le_uint
+
 -- Display: Definition Flags
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.definition_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -3291,7 +3561,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.definition_flags.dissect = function(buffer, offset, packet, parent)
   local size = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.definition_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.definition_flags.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.definition_flags.display(range, value, packet, parent)
   local element = parent:add_le(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.definition_flags, range, display)
 
@@ -5146,6 +5416,9 @@ coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.packet_flags = {}
 -- Size: Packet Flags
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.packet_flags.size = 1
 
+-- Parse: Packet Flags
+coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.packet_flags.parse = TvbRange.le_uint
+
 -- Display: Packet Flags
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.packet_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -5186,7 +5459,7 @@ end
 coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.packet_flags.dissect = function(buffer, offset, packet, parent)
   local size = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.packet_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.packet_flags.parse(range)
   local display = coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.packet_flags.display(range, value, packet, parent)
   local element = parent:add(omi_coinbase_coinbasederivatives_marketdataapi_sbe_v1_7.fields.packet_flags, range, display)
 

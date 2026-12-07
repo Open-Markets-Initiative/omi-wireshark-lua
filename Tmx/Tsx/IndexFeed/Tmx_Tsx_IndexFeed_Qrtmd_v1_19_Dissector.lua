@@ -54,7 +54,7 @@ omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.s_and_p_tsx_official_index_level_messag
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number = ProtoExpert.new("omi.tmx.tsx.indexfeed.qrtmd.v1.19.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_tmx_tsx_indexfeed_qrtmd_v1_19.experts.not_a_number = ProtoExpert.new("tmx.tsx.indexfeed.qrtmd.v1.19.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -286,6 +286,9 @@ tmx_tsx_indexfeed_qrtmd_v1_19.continuation_identifier = {}
 -- Size: Continuation Identifier
 tmx_tsx_indexfeed_qrtmd_v1_19.continuation_identifier.size = 1
 
+-- Parse: Continuation Identifier
+tmx_tsx_indexfeed_qrtmd_v1_19.continuation_identifier.parse = TvbRange.string
+
 -- Display: Continuation Identifier
 tmx_tsx_indexfeed_qrtmd_v1_19.continuation_identifier.labels = {
   ["0"] = "Continuation Identifier: Stand Alone Message (0)",
@@ -299,7 +302,7 @@ end
 tmx_tsx_indexfeed_qrtmd_v1_19.continuation_identifier.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_indexfeed_qrtmd_v1_19.continuation_identifier.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsx_indexfeed_qrtmd_v1_19.continuation_identifier.parse(range)
   local display = tmx_tsx_indexfeed_qrtmd_v1_19.continuation_identifier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.continuation_identifier, range, value, display)
@@ -500,6 +503,9 @@ tmx_tsx_indexfeed_qrtmd_v1_19.markers = {}
 -- Size: Markers
 tmx_tsx_indexfeed_qrtmd_v1_19.markers.size = 1
 
+-- Parse: Markers
+tmx_tsx_indexfeed_qrtmd_v1_19.markers.parse = TvbRange.string
+
 -- Display: Markers
 tmx_tsx_indexfeed_qrtmd_v1_19.markers.labels = {
   ["C"] = "Markers: Close (C)",
@@ -513,7 +519,7 @@ end
 tmx_tsx_indexfeed_qrtmd_v1_19.markers.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_indexfeed_qrtmd_v1_19.markers.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsx_indexfeed_qrtmd_v1_19.markers.parse(range)
   local display = tmx_tsx_indexfeed_qrtmd_v1_19.markers.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.markers, range, value, display)
@@ -773,6 +779,9 @@ tmx_tsx_indexfeed_qrtmd_v1_19.qrtmd_etx = {}
 -- Size: Qrtmd Etx
 tmx_tsx_indexfeed_qrtmd_v1_19.qrtmd_etx.size = 1
 
+-- Parse: Qrtmd Etx
+tmx_tsx_indexfeed_qrtmd_v1_19.qrtmd_etx.parse = TvbRange.uint
+
 -- Display: Qrtmd Etx
 tmx_tsx_indexfeed_qrtmd_v1_19.qrtmd_etx.display = function(value)
   return "Qrtmd Etx: "..value
@@ -782,7 +791,7 @@ end
 tmx_tsx_indexfeed_qrtmd_v1_19.qrtmd_etx.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_indexfeed_qrtmd_v1_19.qrtmd_etx.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tmx_tsx_indexfeed_qrtmd_v1_19.qrtmd_etx.parse(range)
   local display = tmx_tsx_indexfeed_qrtmd_v1_19.qrtmd_etx.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.qrtmd_etx, range, value, display)
@@ -795,6 +804,9 @@ tmx_tsx_indexfeed_qrtmd_v1_19.qrtmd_stx = {}
 
 -- Size: Qrtmd Stx
 tmx_tsx_indexfeed_qrtmd_v1_19.qrtmd_stx.size = 1
+
+-- Parse: Qrtmd Stx
+tmx_tsx_indexfeed_qrtmd_v1_19.qrtmd_stx.parse = TvbRange.uint
 
 -- Display: Qrtmd Stx
 tmx_tsx_indexfeed_qrtmd_v1_19.qrtmd_stx.display = function(value)
@@ -809,7 +821,7 @@ end
 tmx_tsx_indexfeed_qrtmd_v1_19.qrtmd_stx.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_indexfeed_qrtmd_v1_19.qrtmd_stx.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tmx_tsx_indexfeed_qrtmd_v1_19.qrtmd_stx.parse(range)
   local display = tmx_tsx_indexfeed_qrtmd_v1_19.qrtmd_stx.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.qrtmd_stx, range, value, display)
@@ -822,6 +834,9 @@ tmx_tsx_indexfeed_qrtmd_v1_19.retransmission_identifier = {}
 
 -- Size: Retransmission Identifier
 tmx_tsx_indexfeed_qrtmd_v1_19.retransmission_identifier.size = 1
+
+-- Parse: Retransmission Identifier
+tmx_tsx_indexfeed_qrtmd_v1_19.retransmission_identifier.parse = TvbRange.string
 
 -- Display: Retransmission Identifier
 tmx_tsx_indexfeed_qrtmd_v1_19.retransmission_identifier.labels = {
@@ -836,7 +851,7 @@ end
 tmx_tsx_indexfeed_qrtmd_v1_19.retransmission_identifier.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_indexfeed_qrtmd_v1_19.retransmission_identifier.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsx_indexfeed_qrtmd_v1_19.retransmission_identifier.parse(range)
   local display = tmx_tsx_indexfeed_qrtmd_v1_19.retransmission_identifier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.retransmission_identifier, range, value, display)
@@ -1013,6 +1028,9 @@ tmx_tsx_indexfeed_qrtmd_v1_19.time = {}
 -- Size: Time
 tmx_tsx_indexfeed_qrtmd_v1_19.time.size = 6
 
+-- Parse: Time
+tmx_tsx_indexfeed_qrtmd_v1_19.time.parse = TvbRange.string
+
 -- Display: Time
 tmx_tsx_indexfeed_qrtmd_v1_19.time.display = function(value)
   if #value < 6 then
@@ -1026,7 +1044,7 @@ end
 tmx_tsx_indexfeed_qrtmd_v1_19.time.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsx_indexfeed_qrtmd_v1_19.time.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsx_indexfeed_qrtmd_v1_19.time.parse(range)
   local display = tmx_tsx_indexfeed_qrtmd_v1_19.time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsx_indexfeed_qrtmd_v1_19.fields.time, range, value, display)

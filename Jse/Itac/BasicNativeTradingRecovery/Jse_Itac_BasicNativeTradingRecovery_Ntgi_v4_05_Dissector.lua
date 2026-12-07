@@ -97,9 +97,9 @@ omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.transmission_complete_
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.experts.undecoded = ProtoExpert.new("omi.jse.itac.basicnativetradingrecovery.ntgi.v4.05.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.experts.trailing_bytes = ProtoExpert.new("omi.jse.itac.basicnativetradingrecovery.ntgi.v4.05.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.experts.message_length_too_small = ProtoExpert.new("omi.jse.itac.basicnativetradingrecovery.ntgi.v4.05.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.experts.undecoded = ProtoExpert.new("jse.itac.basicnativetradingrecovery.ntgi.v4.05.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.experts.trailing_bytes = ProtoExpert.new("jse.itac.basicnativetradingrecovery.ntgi.v4.05.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.experts.message_length_too_small = ProtoExpert.new("jse.itac.basicnativetradingrecovery.ntgi.v4.05.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Jse Itac BasicNativeTradingRecovery Ntgi 4.05 Formatting
@@ -351,6 +351,9 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.cross_type = {}
 -- Size: Cross Type
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.cross_type.size = 1
 
+-- Parse: Cross Type
+jse_itac_basicnativetradingrecovery_ntgi_v4_05.cross_type.parse = TvbRange.uint
+
 -- Display: Cross Type
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.cross_type.labels = {
   [5] = "Cross Type: Internal Cross (5)",
@@ -365,7 +368,7 @@ end
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.cross_type.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_basicnativetradingrecovery_ntgi_v4_05.cross_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jse_itac_basicnativetradingrecovery_ntgi_v4_05.cross_type.parse(range)
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.cross_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.cross_type, range, value, display)
@@ -379,6 +382,9 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.display_quantity = {}
 -- Size: Display Quantity
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.display_quantity.size = 4
 
+-- Parse: Display Quantity
+jse_itac_basicnativetradingrecovery_ntgi_v4_05.display_quantity.parse = TvbRange.le_int
+
 -- Display: Display Quantity
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.display_quantity.display = function(value)
   return "Display Quantity: "..value
@@ -388,7 +394,7 @@ end
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.display_quantity.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_basicnativetradingrecovery_ntgi_v4_05.display_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = jse_itac_basicnativetradingrecovery_ntgi_v4_05.display_quantity.parse(range)
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.display_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.display_quantity, range, value, display)
@@ -401,6 +407,9 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.executed_price = {}
 
 -- Size: Executed Price
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.executed_price.size = 8
+
+-- Parse: Executed Price
+jse_itac_basicnativetradingrecovery_ntgi_v4_05.executed_price.parse = TvbRange.le_int64
 
 -- Display: Executed Price
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.executed_price.display = function(value)
@@ -416,7 +425,7 @@ end
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.executed_price.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_basicnativetradingrecovery_ntgi_v4_05.executed_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = jse_itac_basicnativetradingrecovery_ntgi_v4_05.executed_price.parse(range)
   local value = jse_itac_basicnativetradingrecovery_ntgi_v4_05.executed_price.translate(raw)
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.executed_price.display(value, buffer, offset, packet, parent)
 
@@ -431,6 +440,9 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.executed_quantity = {}
 -- Size: Executed Quantity
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.executed_quantity.size = 4
 
+-- Parse: Executed Quantity
+jse_itac_basicnativetradingrecovery_ntgi_v4_05.executed_quantity.parse = TvbRange.le_int
+
 -- Display: Executed Quantity
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.executed_quantity.display = function(value)
   return "Executed Quantity: "..value
@@ -440,7 +452,7 @@ end
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.executed_quantity.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_basicnativetradingrecovery_ntgi_v4_05.executed_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = jse_itac_basicnativetradingrecovery_ntgi_v4_05.executed_quantity.parse(range)
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.executed_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.executed_quantity, range, value, display)
@@ -498,6 +510,9 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.execution_instruction = {}
 -- Size: Execution Instruction
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.execution_instruction.size = 1
 
+-- Parse: Execution Instruction
+jse_itac_basicnativetradingrecovery_ntgi_v4_05.execution_instruction.parse = TvbRange.int
+
 -- Display: Execution Instruction
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.execution_instruction.labels = {
   [0] = "Execution Instruction: None (0)",
@@ -512,7 +527,7 @@ end
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.execution_instruction.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_basicnativetradingrecovery_ntgi_v4_05.execution_instruction.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = jse_itac_basicnativetradingrecovery_ntgi_v4_05.execution_instruction.parse(range)
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.execution_instruction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.execution_instruction, range, value, display)
@@ -733,6 +748,9 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.is_market_ops_request = {}
 -- Size: Is Market Ops Request
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.is_market_ops_request.size = 1
 
+-- Parse: Is Market Ops Request
+jse_itac_basicnativetradingrecovery_ntgi_v4_05.is_market_ops_request.parse = TvbRange.uint
+
 -- Display: Is Market Ops Request
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.is_market_ops_request.labels = {
   [0] = "Is Market Ops Request: No (0)",
@@ -747,7 +765,7 @@ end
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.is_market_ops_request.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_basicnativetradingrecovery_ntgi_v4_05.is_market_ops_request.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jse_itac_basicnativetradingrecovery_ntgi_v4_05.is_market_ops_request.parse(range)
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.is_market_ops_request.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.is_market_ops_request, range, value, display)
@@ -761,6 +779,9 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.leaves_quantity = {}
 -- Size: Leaves Quantity
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.leaves_quantity.size = 4
 
+-- Parse: Leaves Quantity
+jse_itac_basicnativetradingrecovery_ntgi_v4_05.leaves_quantity.parse = TvbRange.le_int
+
 -- Display: Leaves Quantity
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.leaves_quantity.display = function(value)
   return "Leaves Quantity: "..value
@@ -770,7 +791,7 @@ end
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.leaves_quantity.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_basicnativetradingrecovery_ntgi_v4_05.leaves_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = jse_itac_basicnativetradingrecovery_ntgi_v4_05.leaves_quantity.parse(range)
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.leaves_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.leaves_quantity, range, value, display)
@@ -783,6 +804,9 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.liquidity_indicator = {}
 
 -- Size: Liquidity Indicator
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.liquidity_indicator.size = 1
+
+-- Parse: Liquidity Indicator
+jse_itac_basicnativetradingrecovery_ntgi_v4_05.liquidity_indicator.parse = TvbRange.uint
 
 -- Display: Liquidity Indicator
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.liquidity_indicator.labels = {
@@ -800,7 +824,7 @@ end
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.liquidity_indicator.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_basicnativetradingrecovery_ntgi_v4_05.liquidity_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jse_itac_basicnativetradingrecovery_ntgi_v4_05.liquidity_indicator.parse(range)
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.liquidity_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.liquidity_indicator, range, value, display)
@@ -813,6 +837,9 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.mass_cancel_status = {}
 
 -- Size: Mass Cancel Status
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.mass_cancel_status.size = 1
+
+-- Parse: Mass Cancel Status
+jse_itac_basicnativetradingrecovery_ntgi_v4_05.mass_cancel_status.parse = TvbRange.uint
 
 -- Display: Mass Cancel Status
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.mass_cancel_status.labels = {
@@ -828,7 +855,7 @@ end
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.mass_cancel_status.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_basicnativetradingrecovery_ntgi_v4_05.mass_cancel_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jse_itac_basicnativetradingrecovery_ntgi_v4_05.mass_cancel_status.parse(range)
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.mass_cancel_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.mass_cancel_status, range, value, display)
@@ -842,6 +869,9 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.message_length = {}
 -- Size: Message Length
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.message_length.size = 2
 
+-- Parse: Message Length
+jse_itac_basicnativetradingrecovery_ntgi_v4_05.message_length.parse = TvbRange.le_uint
+
 -- Display: Message Length
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.message_length.display = function(value)
   return "Message Length: "..value
@@ -851,7 +881,7 @@ end
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.message_length.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_basicnativetradingrecovery_ntgi_v4_05.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = jse_itac_basicnativetradingrecovery_ntgi_v4_05.message_length.parse(range)
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.message_length, range, value, display)
@@ -864,6 +894,9 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.message_type = {}
 
 -- Size: Message Type
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.message_type.size = 1
+
+-- Parse: Message Type
+jse_itac_basicnativetradingrecovery_ntgi_v4_05.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.message_type.labels = {
@@ -891,7 +924,7 @@ end
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.message_type.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_basicnativetradingrecovery_ntgi_v4_05.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jse_itac_basicnativetradingrecovery_ntgi_v4_05.message_type.parse(range)
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.message_type, range, value, display)
@@ -904,6 +937,9 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.missed_message_status = {}
 
 -- Size: Missed Message Status
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.missed_message_status.size = 1
+
+-- Parse: Missed Message Status
+jse_itac_basicnativetradingrecovery_ntgi_v4_05.missed_message_status.parse = TvbRange.uint
 
 -- Display: Missed Message Status
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.missed_message_status.labels = {
@@ -921,7 +957,7 @@ end
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.missed_message_status.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_basicnativetradingrecovery_ntgi_v4_05.missed_message_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jse_itac_basicnativetradingrecovery_ntgi_v4_05.missed_message_status.parse(range)
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.missed_message_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.missed_message_status, range, value, display)
@@ -979,6 +1015,9 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.order_book = {}
 -- Size: Order Book
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.order_book.size = 1
 
+-- Parse: Order Book
+jse_itac_basicnativetradingrecovery_ntgi_v4_05.order_book.parse = TvbRange.uint
+
 -- Display: Order Book
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.order_book.labels = {
   [1] = "Order Book: Regular (1)",
@@ -992,7 +1031,7 @@ end
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.order_book.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_basicnativetradingrecovery_ntgi_v4_05.order_book.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jse_itac_basicnativetradingrecovery_ntgi_v4_05.order_book.parse(range)
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.order_book.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.order_book, range, value, display)
@@ -1050,6 +1089,9 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.order_status = {}
 -- Size: Order Status
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.order_status.size = 1
 
+-- Parse: Order Status
+jse_itac_basicnativetradingrecovery_ntgi_v4_05.order_status.parse = TvbRange.uint
+
 -- Display: Order Status
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.order_status.labels = {
   [0] = "Order Status: New (0)",
@@ -1069,7 +1111,7 @@ end
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.order_status.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_basicnativetradingrecovery_ntgi_v4_05.order_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jse_itac_basicnativetradingrecovery_ntgi_v4_05.order_status.parse(range)
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.order_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.order_status, range, value, display)
@@ -1127,6 +1169,9 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.partition_id = {}
 -- Size: Partition Id
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.partition_id.size = 1
 
+-- Parse: Partition Id
+jse_itac_basicnativetradingrecovery_ntgi_v4_05.partition_id.parse = TvbRange.uint
+
 -- Display: Partition Id
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.partition_id.display = function(value)
   return "Partition Id: "..value
@@ -1136,7 +1181,7 @@ end
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.partition_id.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_basicnativetradingrecovery_ntgi_v4_05.partition_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jse_itac_basicnativetradingrecovery_ntgi_v4_05.partition_id.parse(range)
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.partition_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.partition_id, range, value, display)
@@ -1194,6 +1239,9 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.password_expiry = {}
 -- Size: Password Expiry
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.password_expiry.size = 4
 
+-- Parse: Password Expiry
+jse_itac_basicnativetradingrecovery_ntgi_v4_05.password_expiry.parse = TvbRange.le_int
+
 -- Display: Password Expiry
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.password_expiry.display = function(value)
   return "Password Expiry: "..value
@@ -1203,7 +1251,7 @@ end
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.password_expiry.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_basicnativetradingrecovery_ntgi_v4_05.password_expiry.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = jse_itac_basicnativetradingrecovery_ntgi_v4_05.password_expiry.parse(range)
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.password_expiry.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.password_expiry, range, value, display)
@@ -1217,6 +1265,9 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.protocol_version = {}
 -- Size: Protocol Version
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.protocol_version.size = 4
 
+-- Parse: Protocol Version
+jse_itac_basicnativetradingrecovery_ntgi_v4_05.protocol_version.parse = TvbRange.le_int
+
 -- Display: Protocol Version
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.protocol_version.display = function(value)
   return "Protocol Version: "..value
@@ -1226,7 +1277,7 @@ end
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.protocol_version.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_basicnativetradingrecovery_ntgi_v4_05.protocol_version.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = jse_itac_basicnativetradingrecovery_ntgi_v4_05.protocol_version.parse(range)
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.protocol_version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.protocol_version, range, value, display)
@@ -1328,6 +1379,9 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.reject_code = {}
 -- Size: Reject Code
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.reject_code.size = 4
 
+-- Parse: Reject Code
+jse_itac_basicnativetradingrecovery_ntgi_v4_05.reject_code.parse = TvbRange.le_int
+
 -- Display: Reject Code
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.reject_code.display = function(value)
   return "Reject Code: "..value
@@ -1337,7 +1391,7 @@ end
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.reject_code.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_basicnativetradingrecovery_ntgi_v4_05.reject_code.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = jse_itac_basicnativetradingrecovery_ntgi_v4_05.reject_code.parse(range)
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.reject_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.reject_code, range, value, display)
@@ -1395,6 +1449,9 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.security_id = {}
 -- Size: Security Id
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.security_id.size = 4
 
+-- Parse: Security Id
+jse_itac_basicnativetradingrecovery_ntgi_v4_05.security_id.parse = TvbRange.le_int
+
 -- Display: Security Id
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.security_id.display = function(value)
   return "Security Id: "..value
@@ -1404,7 +1461,7 @@ end
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.security_id.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_basicnativetradingrecovery_ntgi_v4_05.security_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = jse_itac_basicnativetradingrecovery_ntgi_v4_05.security_id.parse(range)
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.security_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.security_id, range, value, display)
@@ -1462,6 +1519,9 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.sequence_number = {}
 -- Size: Sequence Number
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.sequence_number.size = 4
 
+-- Parse: Sequence Number
+jse_itac_basicnativetradingrecovery_ntgi_v4_05.sequence_number.parse = TvbRange.le_int
+
 -- Display: Sequence Number
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1471,7 +1531,7 @@ end
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_basicnativetradingrecovery_ntgi_v4_05.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = jse_itac_basicnativetradingrecovery_ntgi_v4_05.sequence_number.parse(range)
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.sequence_number, range, value, display)
@@ -1484,6 +1544,9 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.side = {}
 
 -- Size: Side
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.side.size = 1
+
+-- Parse: Side
+jse_itac_basicnativetradingrecovery_ntgi_v4_05.side.parse = TvbRange.uint
 
 -- Display: Side
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.side.labels = {
@@ -1499,7 +1562,7 @@ end
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.side.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_basicnativetradingrecovery_ntgi_v4_05.side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jse_itac_basicnativetradingrecovery_ntgi_v4_05.side.parse(range)
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.side, range, value, display)
@@ -1513,6 +1576,9 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.start_of_message = {}
 -- Size: Start Of Message
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.start_of_message.size = 1
 
+-- Parse: Start Of Message
+jse_itac_basicnativetradingrecovery_ntgi_v4_05.start_of_message.parse = TvbRange.uint
+
 -- Display: Start Of Message
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.start_of_message.display = function(value)
   return "Start Of Message: "..value
@@ -1522,7 +1588,7 @@ end
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.start_of_message.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_basicnativetradingrecovery_ntgi_v4_05.start_of_message.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jse_itac_basicnativetradingrecovery_ntgi_v4_05.start_of_message.parse(range)
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.start_of_message.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.start_of_message, range, value, display)
@@ -1535,6 +1601,9 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.system_status = {}
 
 -- Size: System Status
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.system_status.size = 1
+
+-- Parse: System Status
+jse_itac_basicnativetradingrecovery_ntgi_v4_05.system_status.parse = TvbRange.uint
 
 -- Display: System Status
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.system_status.labels = {
@@ -1551,7 +1620,7 @@ end
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.system_status.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_basicnativetradingrecovery_ntgi_v4_05.system_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jse_itac_basicnativetradingrecovery_ntgi_v4_05.system_status.parse(range)
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.system_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.system_status, range, value, display)
@@ -1653,6 +1722,9 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.transact_time_nanoseconds = {}
 -- Size: Transact Time Nanoseconds
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.transact_time_nanoseconds.size = 4
 
+-- Parse: Transact Time Nanoseconds
+jse_itac_basicnativetradingrecovery_ntgi_v4_05.transact_time_nanoseconds.parse = TvbRange.le_uint
+
 -- Display: Transact Time Nanoseconds
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.transact_time_nanoseconds.display = function(value)
   return "Transact Time Nanoseconds: "..value
@@ -1662,7 +1734,7 @@ end
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.transact_time_nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_basicnativetradingrecovery_ntgi_v4_05.transact_time_nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = jse_itac_basicnativetradingrecovery_ntgi_v4_05.transact_time_nanoseconds.parse(range)
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.transact_time_nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.transact_time_nanoseconds, range, value, display)
@@ -1676,11 +1748,14 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.transact_time_seconds = {}
 -- Size: Transact Time Seconds
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.transact_time_seconds.size = 4
 
+-- Parse: Transact Time Seconds
+jse_itac_basicnativetradingrecovery_ntgi_v4_05.transact_time_seconds.parse = TvbRange.le_uint
+
 -- Dissect: Transact Time Seconds
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.transact_time_seconds.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_basicnativetradingrecovery_ntgi_v4_05.transact_time_seconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = jse_itac_basicnativetradingrecovery_ntgi_v4_05.transact_time_seconds.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.transact_time_seconds
@@ -1699,6 +1774,9 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.transmission_status = {}
 -- Size: Transmission Status
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.transmission_status.size = 1
 
+-- Parse: Transmission Status
+jse_itac_basicnativetradingrecovery_ntgi_v4_05.transmission_status.parse = TvbRange.uint
+
 -- Display: Transmission Status
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.transmission_status.labels = {
   [0] = "Transmission Status: All Messages Transmitted (0)",
@@ -1714,7 +1792,7 @@ end
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.transmission_status.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_basicnativetradingrecovery_ntgi_v4_05.transmission_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jse_itac_basicnativetradingrecovery_ntgi_v4_05.transmission_status.parse(range)
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.transmission_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.transmission_status, range, value, display)
@@ -1727,6 +1805,9 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.type_of_trade = {}
 
 -- Size: Type Of Trade
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.type_of_trade.size = 1
+
+-- Parse: Type Of Trade
+jse_itac_basicnativetradingrecovery_ntgi_v4_05.type_of_trade.parse = TvbRange.uint
 
 -- Display: Type Of Trade
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.type_of_trade.labels = {
@@ -1744,7 +1825,7 @@ end
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.type_of_trade.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_basicnativetradingrecovery_ntgi_v4_05.type_of_trade.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jse_itac_basicnativetradingrecovery_ntgi_v4_05.type_of_trade.parse(range)
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.type_of_trade.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.type_of_trade, range, value, display)
@@ -1802,6 +1883,9 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.urgency = {}
 -- Size: Urgency
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.urgency.size = 1
 
+-- Parse: Urgency
+jse_itac_basicnativetradingrecovery_ntgi_v4_05.urgency.parse = TvbRange.string
+
 -- Display: Urgency
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.urgency.labels = {
   ["0"] = "Urgency: Regular (0)",
@@ -1817,7 +1901,7 @@ end
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.urgency.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_basicnativetradingrecovery_ntgi_v4_05.urgency.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = jse_itac_basicnativetradingrecovery_ntgi_v4_05.urgency.parse(range)
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.urgency.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.urgency, range, value, display)
@@ -1875,6 +1959,9 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.working_indicator = {}
 -- Size: Working Indicator
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.working_indicator.size = 1
 
+-- Parse: Working Indicator
+jse_itac_basicnativetradingrecovery_ntgi_v4_05.working_indicator.parse = TvbRange.uint
+
 -- Display: Working Indicator
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.working_indicator.labels = {
   [0] = "Working Indicator: Unset (0)",
@@ -1890,7 +1977,7 @@ end
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.working_indicator.dissect = function(buffer, offset, packet, parent)
   local length = jse_itac_basicnativetradingrecovery_ntgi_v4_05.working_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = jse_itac_basicnativetradingrecovery_ntgi_v4_05.working_indicator.parse(range)
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.working_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.working_indicator, range, value, display)
@@ -2234,6 +2321,9 @@ jse_itac_basicnativetradingrecovery_ntgi_v4_05.indicator_flags = {}
 -- Size: Indicator Flags
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.indicator_flags.size = 1
 
+-- Parse: Indicator Flags
+jse_itac_basicnativetradingrecovery_ntgi_v4_05.indicator_flags.parse = TvbRange.le_uint
+
 -- Display: Indicator Flags
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.indicator_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -2260,7 +2350,7 @@ end
 jse_itac_basicnativetradingrecovery_ntgi_v4_05.indicator_flags.dissect = function(buffer, offset, packet, parent)
   local size = jse_itac_basicnativetradingrecovery_ntgi_v4_05.indicator_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = jse_itac_basicnativetradingrecovery_ntgi_v4_05.indicator_flags.parse(range)
   local display = jse_itac_basicnativetradingrecovery_ntgi_v4_05.indicator_flags.display(range, value, packet, parent)
   local element = parent:add(omi_jse_itac_basicnativetradingrecovery_ntgi_v4_05.fields.indicator_flags, range, display)
 

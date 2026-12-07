@@ -177,10 +177,10 @@ omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.timestamp = ProtoField.
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nsekenya_nairobiequities_realtime_mitch_v1_22.experts.undecoded = ProtoExpert.new("omi.nsekenya.nairobiequities.realtime.mitch.v1.22.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nsekenya_nairobiequities_realtime_mitch_v1_22.experts.trailing_bytes = ProtoExpert.new("omi.nsekenya.nairobiequities.realtime.mitch.v1.22.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_nsekenya_nairobiequities_realtime_mitch_v1_22.experts.message_length_too_small = ProtoExpert.new("omi.nsekenya.nairobiequities.realtime.mitch.v1.22.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nsekenya_nairobiequities_realtime_mitch_v1_22.experts.uncounted = ProtoExpert.new("omi.nsekenya.nairobiequities.realtime.mitch.v1.22.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nsekenya_nairobiequities_realtime_mitch_v1_22.experts.undecoded = ProtoExpert.new("nsekenya.nairobiequities.realtime.mitch.v1.22.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nsekenya_nairobiequities_realtime_mitch_v1_22.experts.trailing_bytes = ProtoExpert.new("nsekenya.nairobiequities.realtime.mitch.v1.22.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nsekenya_nairobiequities_realtime_mitch_v1_22.experts.message_length_too_small = ProtoExpert.new("nsekenya.nairobiequities.realtime.mitch.v1.22.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nsekenya_nairobiequities_realtime_mitch_v1_22.experts.uncounted = ProtoExpert.new("nsekenya.nairobiequities.realtime.mitch.v1.22.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- NseKenya NairobiEquities RealTime Mitch 1.22 Formatting
@@ -309,6 +309,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.action_type = {}
 -- Size: Action Type
 nsekenya_nairobiequities_realtime_mitch_v1_22.action_type.size = 1
 
+-- Parse: Action Type
+nsekenya_nairobiequities_realtime_mitch_v1_22.action_type.parse = TvbRange.string
+
 -- Display: Action Type
 nsekenya_nairobiequities_realtime_mitch_v1_22.action_type.labels = {
   ["C"] = "Action Type: Cancelled Trade (C)",
@@ -324,7 +327,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.action_type.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.action_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.action_type.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.action_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.action_type, range, value, display)
@@ -337,6 +340,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.aon_status = {}
 
 -- Size: Aon Status
 nsekenya_nairobiequities_realtime_mitch_v1_22.aon_status.size = 1
+
+-- Parse: Aon Status
+nsekenya_nairobiequities_realtime_mitch_v1_22.aon_status.parse = TvbRange.string
 
 -- Display: Aon Status
 nsekenya_nairobiequities_realtime_mitch_v1_22.aon_status.labels = {
@@ -355,7 +361,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.aon_status.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.aon_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.aon_status.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.aon_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.aon_status, range, value, display)
@@ -392,6 +398,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.auction_trade_type = {}
 -- Size: Auction Trade Type
 nsekenya_nairobiequities_realtime_mitch_v1_22.auction_trade_type.size = 1
 
+-- Parse: Auction Trade Type
+nsekenya_nairobiequities_realtime_mitch_v1_22.auction_trade_type.parse = TvbRange.string
+
 -- Display: Auction Trade Type
 nsekenya_nairobiequities_realtime_mitch_v1_22.auction_trade_type.labels = {
   ["B"] = "Auction Trade Type: Bulk Trade (B)",
@@ -406,7 +415,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.auction_trade_type.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.auction_trade_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.auction_trade_type.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.auction_trade_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.auction_trade_type, range, value, display)
@@ -419,6 +428,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.auction_type = {}
 
 -- Size: Auction Type
 nsekenya_nairobiequities_realtime_mitch_v1_22.auction_type.size = 1
+
+-- Parse: Auction Type
+nsekenya_nairobiequities_realtime_mitch_v1_22.auction_type.parse = TvbRange.string
 
 -- Display: Auction Type
 nsekenya_nairobiequities_realtime_mitch_v1_22.auction_type.display = function(value)
@@ -445,7 +457,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.auction_type.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.auction_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.auction_type.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.auction_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.auction_type, range, value, display)
@@ -458,6 +470,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.book_type = {}
 
 -- Size: Book Type
 nsekenya_nairobiequities_realtime_mitch_v1_22.book_type.size = 1
+
+-- Parse: Book Type
+nsekenya_nairobiequities_realtime_mitch_v1_22.book_type.parse = TvbRange.string
 
 -- Display: Book Type
 nsekenya_nairobiequities_realtime_mitch_v1_22.book_type.labels = {
@@ -473,7 +488,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.book_type.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.book_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.book_type.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.book_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.book_type, range, value, display)
@@ -533,6 +548,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.coupon = {}
 -- Size: Coupon
 nsekenya_nairobiequities_realtime_mitch_v1_22.coupon.size = 4
 
+-- Parse: Coupon
+nsekenya_nairobiequities_realtime_mitch_v1_22.coupon.parse = TvbRange.le_int
+
 -- Display: Coupon
 nsekenya_nairobiequities_realtime_mitch_v1_22.coupon.display = function(value)
   return "Coupon: "..value
@@ -547,7 +565,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.coupon.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.coupon.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = nsekenya_nairobiequities_realtime_mitch_v1_22.coupon.parse(range)
   local value = nsekenya_nairobiequities_realtime_mitch_v1_22.coupon.translate(raw)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.coupon.display(value, buffer, offset, packet, parent)
 
@@ -561,6 +579,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.daily_foreign_buy_value = {}
 
 -- Size: Daily Foreign Buy Value
 nsekenya_nairobiequities_realtime_mitch_v1_22.daily_foreign_buy_value.size = 8
+
+-- Parse: Daily Foreign Buy Value
+nsekenya_nairobiequities_realtime_mitch_v1_22.daily_foreign_buy_value.parse = TvbRange.le_int64
 
 -- Display: Daily Foreign Buy Value
 nsekenya_nairobiequities_realtime_mitch_v1_22.daily_foreign_buy_value.display = function(value)
@@ -576,7 +597,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.daily_foreign_buy_value.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.daily_foreign_buy_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = nsekenya_nairobiequities_realtime_mitch_v1_22.daily_foreign_buy_value.parse(range)
   local value = nsekenya_nairobiequities_realtime_mitch_v1_22.daily_foreign_buy_value.translate(raw)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.daily_foreign_buy_value.display(value, buffer, offset, packet, parent)
 
@@ -590,6 +611,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.daily_foreign_sell_value = {}
 
 -- Size: Daily Foreign Sell Value
 nsekenya_nairobiequities_realtime_mitch_v1_22.daily_foreign_sell_value.size = 8
+
+-- Parse: Daily Foreign Sell Value
+nsekenya_nairobiequities_realtime_mitch_v1_22.daily_foreign_sell_value.parse = TvbRange.le_int64
 
 -- Display: Daily Foreign Sell Value
 nsekenya_nairobiequities_realtime_mitch_v1_22.daily_foreign_sell_value.display = function(value)
@@ -605,7 +629,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.daily_foreign_sell_value.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.daily_foreign_sell_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = nsekenya_nairobiequities_realtime_mitch_v1_22.daily_foreign_sell_value.parse(range)
   local value = nsekenya_nairobiequities_realtime_mitch_v1_22.daily_foreign_sell_value.translate(raw)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.daily_foreign_sell_value.display(value, buffer, offset, packet, parent)
 
@@ -657,6 +681,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.display_quantity = {}
 -- Size: Display Quantity
 nsekenya_nairobiequities_realtime_mitch_v1_22.display_quantity.size = 4
 
+-- Parse: Display Quantity
+nsekenya_nairobiequities_realtime_mitch_v1_22.display_quantity.parse = TvbRange.le_uint
+
 -- Display: Display Quantity
 nsekenya_nairobiequities_realtime_mitch_v1_22.display_quantity.display = function(value)
   return "Display Quantity: "..value
@@ -666,7 +693,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.display_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.display_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.display_quantity.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.display_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.display_quantity, range, value, display)
@@ -679,6 +706,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.event_code = {}
 
 -- Size: Event Code
 nsekenya_nairobiequities_realtime_mitch_v1_22.event_code.size = 1
+
+-- Parse: Event Code
+nsekenya_nairobiequities_realtime_mitch_v1_22.event_code.parse = TvbRange.string
 
 -- Display: Event Code
 nsekenya_nairobiequities_realtime_mitch_v1_22.event_code.labels = {
@@ -694,7 +724,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.event_code.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.event_code.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.event_code, range, value, display)
@@ -708,6 +738,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.executed_quantity = {}
 -- Size: Executed Quantity
 nsekenya_nairobiequities_realtime_mitch_v1_22.executed_quantity.size = 4
 
+-- Parse: Executed Quantity
+nsekenya_nairobiequities_realtime_mitch_v1_22.executed_quantity.parse = TvbRange.le_uint
+
 -- Display: Executed Quantity
 nsekenya_nairobiequities_realtime_mitch_v1_22.executed_quantity.display = function(value)
   return "Executed Quantity: "..value
@@ -717,7 +750,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.executed_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.executed_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.executed_quantity.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.executed_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.executed_quantity, range, value, display)
@@ -830,6 +863,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.high_price = {}
 -- Size: High Price
 nsekenya_nairobiequities_realtime_mitch_v1_22.high_price.size = 4
 
+-- Parse: High Price
+nsekenya_nairobiequities_realtime_mitch_v1_22.high_price.parse = TvbRange.le_int
+
 -- Display: High Price
 nsekenya_nairobiequities_realtime_mitch_v1_22.high_price.display = function(value)
   return "High Price: "..value
@@ -844,7 +880,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.high_price.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.high_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = nsekenya_nairobiequities_realtime_mitch_v1_22.high_price.parse(range)
   local value = nsekenya_nairobiequities_realtime_mitch_v1_22.high_price.translate(raw)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.high_price.display(value, buffer, offset, packet, parent)
 
@@ -882,6 +918,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.imbalance_direction = {}
 -- Size: Imbalance Direction
 nsekenya_nairobiequities_realtime_mitch_v1_22.imbalance_direction.size = 1
 
+-- Parse: Imbalance Direction
+nsekenya_nairobiequities_realtime_mitch_v1_22.imbalance_direction.parse = TvbRange.string
+
 -- Display: Imbalance Direction
 nsekenya_nairobiequities_realtime_mitch_v1_22.imbalance_direction.labels = {
   ["B"] = "Imbalance Direction: Buy Imbalance (B)",
@@ -898,7 +937,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.imbalance_direction.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.imbalance_direction.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.imbalance_direction.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.imbalance_direction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.imbalance_direction, range, value, display)
@@ -912,6 +951,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.imbalance_quantity = {}
 -- Size: Imbalance Quantity
 nsekenya_nairobiequities_realtime_mitch_v1_22.imbalance_quantity.size = 4
 
+-- Parse: Imbalance Quantity
+nsekenya_nairobiequities_realtime_mitch_v1_22.imbalance_quantity.parse = TvbRange.le_uint
+
 -- Display: Imbalance Quantity
 nsekenya_nairobiequities_realtime_mitch_v1_22.imbalance_quantity.display = function(value)
   return "Imbalance Quantity: "..value
@@ -921,7 +963,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.imbalance_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.imbalance_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.imbalance_quantity.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.imbalance_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.imbalance_quantity, range, value, display)
@@ -934,6 +976,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.index_value = {}
 
 -- Size: Index Value
 nsekenya_nairobiequities_realtime_mitch_v1_22.index_value.size = 4
+
+-- Parse: Index Value
+nsekenya_nairobiequities_realtime_mitch_v1_22.index_value.parse = TvbRange.le_int
 
 -- Display: Index Value
 nsekenya_nairobiequities_realtime_mitch_v1_22.index_value.display = function(value)
@@ -949,7 +994,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.index_value.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.index_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = nsekenya_nairobiequities_realtime_mitch_v1_22.index_value.parse(range)
   local value = nsekenya_nairobiequities_realtime_mitch_v1_22.index_value.translate(raw)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.index_value.display(value, buffer, offset, packet, parent)
 
@@ -987,6 +1032,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.interest_rate = {}
 -- Size: Interest Rate
 nsekenya_nairobiequities_realtime_mitch_v1_22.interest_rate.size = 4
 
+-- Parse: Interest Rate
+nsekenya_nairobiequities_realtime_mitch_v1_22.interest_rate.parse = TvbRange.le_int
+
 -- Display: Interest Rate
 nsekenya_nairobiequities_realtime_mitch_v1_22.interest_rate.display = function(value)
   return "Interest Rate: "..value
@@ -1001,7 +1049,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.interest_rate.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.interest_rate.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = nsekenya_nairobiequities_realtime_mitch_v1_22.interest_rate.parse(range)
   local value = nsekenya_nairobiequities_realtime_mitch_v1_22.interest_rate.translate(raw)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.interest_rate.display(value, buffer, offset, packet, parent)
 
@@ -1053,6 +1101,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.issued_quantity = {}
 -- Size: Issued Quantity
 nsekenya_nairobiequities_realtime_mitch_v1_22.issued_quantity.size = 8
 
+-- Parse: Issued Quantity
+nsekenya_nairobiequities_realtime_mitch_v1_22.issued_quantity.parse = TvbRange.le_int64
+
 -- Display: Issued Quantity
 nsekenya_nairobiequities_realtime_mitch_v1_22.issued_quantity.display = function(value)
   return "Issued Quantity: "..value
@@ -1067,7 +1118,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.issued_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.issued_quantity.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = nsekenya_nairobiequities_realtime_mitch_v1_22.issued_quantity.parse(range)
   local value = nsekenya_nairobiequities_realtime_mitch_v1_22.issued_quantity.translate(raw)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.issued_quantity.display(value, buffer, offset, packet, parent)
 
@@ -1105,6 +1156,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.last_opt_px = {}
 -- Size: Last Opt Px
 nsekenya_nairobiequities_realtime_mitch_v1_22.last_opt_px.size = 8
 
+-- Parse: Last Opt Px
+nsekenya_nairobiequities_realtime_mitch_v1_22.last_opt_px.parse = TvbRange.le_int64
+
 -- Display: Last Opt Px
 nsekenya_nairobiequities_realtime_mitch_v1_22.last_opt_px.display = function(value)
   return "Last Opt Px: "..value
@@ -1119,7 +1173,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.last_opt_px.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.last_opt_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = nsekenya_nairobiequities_realtime_mitch_v1_22.last_opt_px.parse(range)
   local value = nsekenya_nairobiequities_realtime_mitch_v1_22.last_opt_px.translate(raw)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.last_opt_px.display(value, buffer, offset, packet, parent)
 
@@ -1134,6 +1188,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.length = {}
 -- Size: Length
 nsekenya_nairobiequities_realtime_mitch_v1_22.length.size = 2
 
+-- Parse: Length
+nsekenya_nairobiequities_realtime_mitch_v1_22.length.parse = TvbRange.le_uint
+
 -- Display: Length
 nsekenya_nairobiequities_realtime_mitch_v1_22.length.display = function(value)
   return "Length: "..value
@@ -1143,7 +1200,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.length.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.length.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.length, range, value, display)
@@ -1156,6 +1213,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.low_price = {}
 
 -- Size: Low Price
 nsekenya_nairobiequities_realtime_mitch_v1_22.low_price.size = 4
+
+-- Parse: Low Price
+nsekenya_nairobiequities_realtime_mitch_v1_22.low_price.parse = TvbRange.le_int
 
 -- Display: Low Price
 nsekenya_nairobiequities_realtime_mitch_v1_22.low_price.display = function(value)
@@ -1171,7 +1231,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.low_price.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.low_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = nsekenya_nairobiequities_realtime_mitch_v1_22.low_price.parse(range)
   local value = nsekenya_nairobiequities_realtime_mitch_v1_22.low_price.translate(raw)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.low_price.display(value, buffer, offset, packet, parent)
 
@@ -1185,6 +1245,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.market_capitalization = {}
 
 -- Size: Market Capitalization
 nsekenya_nairobiequities_realtime_mitch_v1_22.market_capitalization.size = 8
+
+-- Parse: Market Capitalization
+nsekenya_nairobiequities_realtime_mitch_v1_22.market_capitalization.parse = TvbRange.le_int64
 
 -- Display: Market Capitalization
 nsekenya_nairobiequities_realtime_mitch_v1_22.market_capitalization.display = function(value)
@@ -1200,7 +1263,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.market_capitalization.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.market_capitalization.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = nsekenya_nairobiequities_realtime_mitch_v1_22.market_capitalization.parse(range)
   local value = nsekenya_nairobiequities_realtime_mitch_v1_22.market_capitalization.translate(raw)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.market_capitalization.display(value, buffer, offset, packet, parent)
 
@@ -1215,6 +1278,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.market_data_group = {}
 -- Size: Market Data Group
 nsekenya_nairobiequities_realtime_mitch_v1_22.market_data_group.size = 1
 
+-- Parse: Market Data Group
+nsekenya_nairobiequities_realtime_mitch_v1_22.market_data_group.parse = TvbRange.string
+
 -- Display: Market Data Group
 nsekenya_nairobiequities_realtime_mitch_v1_22.market_data_group.display = function(value)
   return "Market Data Group: "..value
@@ -1224,7 +1290,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.market_data_group.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.market_data_group.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.market_data_group.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.market_data_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.market_data_group, range, value, display)
@@ -1238,6 +1304,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.market_order_quantity = {}
 -- Size: Market Order Quantity
 nsekenya_nairobiequities_realtime_mitch_v1_22.market_order_quantity.size = 4
 
+-- Parse: Market Order Quantity
+nsekenya_nairobiequities_realtime_mitch_v1_22.market_order_quantity.parse = TvbRange.le_uint
+
 -- Display: Market Order Quantity
 nsekenya_nairobiequities_realtime_mitch_v1_22.market_order_quantity.display = function(value)
   return "Market Order Quantity: "..value
@@ -1247,7 +1316,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.market_order_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.market_order_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.market_order_quantity.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.market_order_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.market_order_quantity, range, value, display)
@@ -1261,6 +1330,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.message_count = {}
 -- Size: Message Count
 nsekenya_nairobiequities_realtime_mitch_v1_22.message_count.size = 1
 
+-- Parse: Message Count
+nsekenya_nairobiequities_realtime_mitch_v1_22.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 nsekenya_nairobiequities_realtime_mitch_v1_22.message_count.display = function(value)
   return "Message Count: "..value
@@ -1270,7 +1342,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.message_count.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.message_count.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.message_count, range, value, display)
@@ -1284,6 +1356,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.message_length = {}
 -- Size: Message Length
 nsekenya_nairobiequities_realtime_mitch_v1_22.message_length.size = 2
 
+-- Parse: Message Length
+nsekenya_nairobiequities_realtime_mitch_v1_22.message_length.parse = TvbRange.le_uint
+
 -- Display: Message Length
 nsekenya_nairobiequities_realtime_mitch_v1_22.message_length.display = function(value)
   return "Message Length: "..value
@@ -1293,7 +1368,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.message_length.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.message_length.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.message_length, range, value, display)
@@ -1306,6 +1381,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.message_type = {}
 
 -- Size: Message Type
 nsekenya_nairobiequities_realtime_mitch_v1_22.message_type.size = 1
+
+-- Parse: Message Type
+nsekenya_nairobiequities_realtime_mitch_v1_22.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 nsekenya_nairobiequities_realtime_mitch_v1_22.message_type.display = function(value)
@@ -1398,7 +1476,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.message_type.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.message_type, range, value, display)
@@ -1412,6 +1490,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.nanosecond = {}
 -- Size: Nanosecond
 nsekenya_nairobiequities_realtime_mitch_v1_22.nanosecond.size = 4
 
+-- Parse: Nanosecond
+nsekenya_nairobiequities_realtime_mitch_v1_22.nanosecond.parse = TvbRange.le_uint
+
 -- Display: Nanosecond
 nsekenya_nairobiequities_realtime_mitch_v1_22.nanosecond.display = function(value)
   return "Nanosecond: "..value
@@ -1421,7 +1502,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.nanosecond.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.nanosecond.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.nanosecond.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.nanosecond.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.nanosecond, range, value, display)
@@ -1435,6 +1516,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.new_end_time = {}
 -- Size: New End Time
 nsekenya_nairobiequities_realtime_mitch_v1_22.new_end_time.size = 8
 
+-- Parse: New End Time
+nsekenya_nairobiequities_realtime_mitch_v1_22.new_end_time.parse = TvbRange.string
+
 -- Display: New End Time
 nsekenya_nairobiequities_realtime_mitch_v1_22.new_end_time.display = function(value)
   return "New End Time: "..value
@@ -1444,7 +1528,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.new_end_time.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.new_end_time.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.new_end_time.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.new_end_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.new_end_time, range, value, display)
@@ -1457,6 +1541,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.new_price = {}
 
 -- Size: New Price
 nsekenya_nairobiequities_realtime_mitch_v1_22.new_price.size = 4
+
+-- Parse: New Price
+nsekenya_nairobiequities_realtime_mitch_v1_22.new_price.parse = TvbRange.le_int
 
 -- Display: New Price
 nsekenya_nairobiequities_realtime_mitch_v1_22.new_price.display = function(value)
@@ -1472,7 +1559,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.new_price.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.new_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = nsekenya_nairobiequities_realtime_mitch_v1_22.new_price.parse(range)
   local value = nsekenya_nairobiequities_realtime_mitch_v1_22.new_price.translate(raw)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.new_price.display(value, buffer, offset, packet, parent)
 
@@ -1487,6 +1574,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.new_quantity = {}
 -- Size: New Quantity
 nsekenya_nairobiequities_realtime_mitch_v1_22.new_quantity.size = 4
 
+-- Parse: New Quantity
+nsekenya_nairobiequities_realtime_mitch_v1_22.new_quantity.parse = TvbRange.le_uint
+
 -- Display: New Quantity
 nsekenya_nairobiequities_realtime_mitch_v1_22.new_quantity.display = function(value)
   return "New Quantity: "..value
@@ -1496,7 +1586,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.new_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.new_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.new_quantity.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.new_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.new_quantity, range, value, display)
@@ -1509,6 +1599,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.notional_delta_exposure = {}
 
 -- Size: Notional Delta Exposure
 nsekenya_nairobiequities_realtime_mitch_v1_22.notional_delta_exposure.size = 8
+
+-- Parse: Notional Delta Exposure
+nsekenya_nairobiequities_realtime_mitch_v1_22.notional_delta_exposure.parse = TvbRange.le_int64
 
 -- Display: Notional Delta Exposure
 nsekenya_nairobiequities_realtime_mitch_v1_22.notional_delta_exposure.display = function(value)
@@ -1524,7 +1617,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.notional_delta_exposure.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.notional_delta_exposure.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = nsekenya_nairobiequities_realtime_mitch_v1_22.notional_delta_exposure.parse(range)
   local value = nsekenya_nairobiequities_realtime_mitch_v1_22.notional_delta_exposure.translate(raw)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.notional_delta_exposure.display(value, buffer, offset, packet, parent)
 
@@ -1538,6 +1631,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.notional_exposure = {}
 
 -- Size: Notional Exposure
 nsekenya_nairobiequities_realtime_mitch_v1_22.notional_exposure.size = 8
+
+-- Parse: Notional Exposure
+nsekenya_nairobiequities_realtime_mitch_v1_22.notional_exposure.parse = TvbRange.le_int64
 
 -- Display: Notional Exposure
 nsekenya_nairobiequities_realtime_mitch_v1_22.notional_exposure.display = function(value)
@@ -1553,7 +1649,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.notional_exposure.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.notional_exposure.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = nsekenya_nairobiequities_realtime_mitch_v1_22.notional_exposure.parse(range)
   local value = nsekenya_nairobiequities_realtime_mitch_v1_22.notional_exposure.translate(raw)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.notional_exposure.display(value, buffer, offset, packet, parent)
 
@@ -1607,6 +1703,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.open_close_indicator = {}
 -- Size: Open Close Indicator
 nsekenya_nairobiequities_realtime_mitch_v1_22.open_close_indicator.size = 1
 
+-- Parse: Open Close Indicator
+nsekenya_nairobiequities_realtime_mitch_v1_22.open_close_indicator.parse = TvbRange.string
+
 -- Display: Open Close Indicator
 nsekenya_nairobiequities_realtime_mitch_v1_22.open_close_indicator.labels = {
   ["A"] = "Open Close Indicator: Auction Trade (A)",
@@ -1634,7 +1733,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.open_close_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.open_close_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.open_close_indicator.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.open_close_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.open_close_indicator, range, value, display)
@@ -1647,6 +1746,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.option_type = {}
 
 -- Size: Option Type
 nsekenya_nairobiequities_realtime_mitch_v1_22.option_type.size = 1
+
+-- Parse: Option Type
+nsekenya_nairobiequities_realtime_mitch_v1_22.option_type.parse = TvbRange.string
 
 -- Display: Option Type
 nsekenya_nairobiequities_realtime_mitch_v1_22.option_type.display = function(value)
@@ -1667,7 +1769,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.option_type.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.option_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.option_type.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.option_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.option_type, range, value, display)
@@ -1681,6 +1783,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.order_id = {}
 -- Size: Order Id
 nsekenya_nairobiequities_realtime_mitch_v1_22.order_id.size = 8
 
+-- Parse: Order Id
+nsekenya_nairobiequities_realtime_mitch_v1_22.order_id.parse = TvbRange.le_uint64
+
 -- Display: Order Id
 nsekenya_nairobiequities_realtime_mitch_v1_22.order_id.display = function(value)
   return "Order Id: "..value
@@ -1690,7 +1795,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.order_id.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.order_id.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.order_id, range, value, display)
@@ -1704,6 +1809,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.paired_quantity = {}
 -- Size: Paired Quantity
 nsekenya_nairobiequities_realtime_mitch_v1_22.paired_quantity.size = 4
 
+-- Parse: Paired Quantity
+nsekenya_nairobiequities_realtime_mitch_v1_22.paired_quantity.parse = TvbRange.le_uint
+
 -- Display: Paired Quantity
 nsekenya_nairobiequities_realtime_mitch_v1_22.paired_quantity.display = function(value)
   return "Paired Quantity: "..value
@@ -1713,7 +1821,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.paired_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.paired_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.paired_quantity.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.paired_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.paired_quantity, range, value, display)
@@ -1726,6 +1834,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.perctg_diff_from_closing = {}
 
 -- Size: Perctg Diff From Closing
 nsekenya_nairobiequities_realtime_mitch_v1_22.perctg_diff_from_closing.size = 4
+
+-- Parse: Perctg Diff From Closing
+nsekenya_nairobiequities_realtime_mitch_v1_22.perctg_diff_from_closing.parse = TvbRange.le_int
 
 -- Display: Perctg Diff From Closing
 nsekenya_nairobiequities_realtime_mitch_v1_22.perctg_diff_from_closing.display = function(value)
@@ -1741,7 +1852,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.perctg_diff_from_closing.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.perctg_diff_from_closing.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = nsekenya_nairobiequities_realtime_mitch_v1_22.perctg_diff_from_closing.parse(range)
   local value = nsekenya_nairobiequities_realtime_mitch_v1_22.perctg_diff_from_closing.translate(raw)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.perctg_diff_from_closing.display(value, buffer, offset, packet, parent)
 
@@ -1755,6 +1866,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.price = {}
 
 -- Size: Price
 nsekenya_nairobiequities_realtime_mitch_v1_22.price.size = 4
+
+-- Parse: Price
+nsekenya_nairobiequities_realtime_mitch_v1_22.price.parse = TvbRange.le_int
 
 -- Display: Price
 nsekenya_nairobiequities_realtime_mitch_v1_22.price.display = function(value)
@@ -1770,7 +1884,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.price.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = nsekenya_nairobiequities_realtime_mitch_v1_22.price.parse(range)
   local value = nsekenya_nairobiequities_realtime_mitch_v1_22.price.translate(raw)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.price.display(value, buffer, offset, packet, parent)
 
@@ -1785,6 +1899,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.price_level = {}
 -- Size: Price Level
 nsekenya_nairobiequities_realtime_mitch_v1_22.price_level.size = 1
 
+-- Parse: Price Level
+nsekenya_nairobiequities_realtime_mitch_v1_22.price_level.parse = TvbRange.uint
+
 -- Display: Price Level
 nsekenya_nairobiequities_realtime_mitch_v1_22.price_level.display = function(value)
   return "Price Level: "..value
@@ -1794,7 +1911,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.price_level.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.price_level.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.price_level.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.price_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.price_level, range, value, display)
@@ -1807,6 +1924,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.price_point_action = {}
 
 -- Size: Price Point Action
 nsekenya_nairobiequities_realtime_mitch_v1_22.price_point_action.size = 1
+
+-- Parse: Price Point Action
+nsekenya_nairobiequities_realtime_mitch_v1_22.price_point_action.parse = TvbRange.string
 
 -- Display: Price Point Action
 nsekenya_nairobiequities_realtime_mitch_v1_22.price_point_action.labels = {
@@ -1822,7 +1942,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.price_point_action.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.price_point_action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.price_point_action.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.price_point_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.price_point_action, range, value, display)
@@ -1835,6 +1955,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.printable = {}
 
 -- Size: Printable
 nsekenya_nairobiequities_realtime_mitch_v1_22.printable.size = 1
+
+-- Parse: Printable
+nsekenya_nairobiequities_realtime_mitch_v1_22.printable.parse = TvbRange.string
 
 -- Display: Printable
 nsekenya_nairobiequities_realtime_mitch_v1_22.printable.labels = {
@@ -1850,7 +1973,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.printable.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.printable.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.printable.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.printable.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.printable, range, value, display)
@@ -1864,6 +1987,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.quantity = {}
 -- Size: Quantity
 nsekenya_nairobiequities_realtime_mitch_v1_22.quantity.size = 4
 
+-- Parse: Quantity
+nsekenya_nairobiequities_realtime_mitch_v1_22.quantity.parse = TvbRange.le_uint
+
 -- Display: Quantity
 nsekenya_nairobiequities_realtime_mitch_v1_22.quantity.display = function(value)
   return "Quantity: "..value
@@ -1873,7 +1999,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.quantity.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.quantity.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.quantity, range, value, display)
@@ -1887,6 +2013,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.reserved_1 = {}
 -- Size: Reserved 1
 nsekenya_nairobiequities_realtime_mitch_v1_22.reserved_1.size = 1
 
+-- Parse: Reserved 1
+nsekenya_nairobiequities_realtime_mitch_v1_22.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 nsekenya_nairobiequities_realtime_mitch_v1_22.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -1896,7 +2025,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.reserved_1.parse(range):tohex(false, " ")
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.reserved_1, range, range:raw(), display)
@@ -1910,6 +2039,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.reserved_2 = {}
 -- Size: Reserved 2
 nsekenya_nairobiequities_realtime_mitch_v1_22.reserved_2.size = 2
 
+-- Parse: Reserved 2
+nsekenya_nairobiequities_realtime_mitch_v1_22.reserved_2.parse = TvbRange.bytes
+
 -- Display: Reserved 2
 nsekenya_nairobiequities_realtime_mitch_v1_22.reserved_2.display = function(value)
   return "Reserved 2: "..value
@@ -1919,7 +2051,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.reserved_2.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.reserved_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.reserved_2.parse(range):tohex(false, " ")
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.reserved_2, range, range:raw(), display)
@@ -1933,6 +2065,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.reserved_8 = {}
 -- Size: Reserved 8
 nsekenya_nairobiequities_realtime_mitch_v1_22.reserved_8.size = 8
 
+-- Parse: Reserved 8
+nsekenya_nairobiequities_realtime_mitch_v1_22.reserved_8.parse = TvbRange.bytes
+
 -- Display: Reserved 8
 nsekenya_nairobiequities_realtime_mitch_v1_22.reserved_8.display = function(value)
   return "Reserved 8: "..value
@@ -1942,7 +2077,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.reserved_8.parse(range):tohex(false, " ")
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.reserved_8, range, range:raw(), display)
@@ -1955,6 +2090,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.seconds = {}
 
 -- Size: Seconds
 nsekenya_nairobiequities_realtime_mitch_v1_22.seconds.size = 4
+
+-- Parse: Seconds
+nsekenya_nairobiequities_realtime_mitch_v1_22.seconds.parse = TvbRange.le_uint
 
 -- Store: Seconds
 nsekenya_nairobiequities_realtime_mitch_v1_22.seconds.current = nil
@@ -1975,7 +2113,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.seconds.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.seconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.seconds.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.seconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.seconds, range, value, display)
@@ -2055,6 +2193,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.sequence_number = {}
 -- Size: Sequence Number
 nsekenya_nairobiequities_realtime_mitch_v1_22.sequence_number.size = 4
 
+-- Parse: Sequence Number
+nsekenya_nairobiequities_realtime_mitch_v1_22.sequence_number.parse = TvbRange.le_uint
+
 -- Display: Sequence Number
 nsekenya_nairobiequities_realtime_mitch_v1_22.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -2064,7 +2205,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.sequence_number.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.sequence_number, range, value, display)
@@ -2077,6 +2218,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.session_change_reason = {}
 
 -- Size: Session Change Reason
 nsekenya_nairobiequities_realtime_mitch_v1_22.session_change_reason.size = 1
+
+-- Parse: Session Change Reason
+nsekenya_nairobiequities_realtime_mitch_v1_22.session_change_reason.parse = TvbRange.uint
 
 -- Display: Session Change Reason
 nsekenya_nairobiequities_realtime_mitch_v1_22.session_change_reason.labels = {
@@ -2097,7 +2241,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.session_change_reason.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.session_change_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.session_change_reason.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.session_change_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.session_change_reason, range, value, display)
@@ -2110,6 +2254,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.settlement_type = {}
 
 -- Size: Settlement Type
 nsekenya_nairobiequities_realtime_mitch_v1_22.settlement_type.size = 1
+
+-- Parse: Settlement Type
+nsekenya_nairobiequities_realtime_mitch_v1_22.settlement_type.parse = TvbRange.string
 
 -- Display: Settlement Type
 nsekenya_nairobiequities_realtime_mitch_v1_22.settlement_type.labels = {
@@ -2127,7 +2274,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.settlement_type.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.settlement_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.settlement_type.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.settlement_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.settlement_type, range, value, display)
@@ -2140,6 +2287,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.side = {}
 
 -- Size: Side
 nsekenya_nairobiequities_realtime_mitch_v1_22.side.size = 1
+
+-- Parse: Side
+nsekenya_nairobiequities_realtime_mitch_v1_22.side.parse = TvbRange.string
 
 -- Display: Side
 nsekenya_nairobiequities_realtime_mitch_v1_22.side.labels = {
@@ -2155,7 +2305,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.side.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.side.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.side, range, value, display)
@@ -2169,6 +2319,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.splits = {}
 -- Size: Splits
 nsekenya_nairobiequities_realtime_mitch_v1_22.splits.size = 4
 
+-- Parse: Splits
+nsekenya_nairobiequities_realtime_mitch_v1_22.splits.parse = TvbRange.le_uint
+
 -- Display: Splits
 nsekenya_nairobiequities_realtime_mitch_v1_22.splits.display = function(value)
   return "Splits: "..value
@@ -2178,7 +2331,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.splits.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.splits.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.splits.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.splits.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.splits, range, value, display)
@@ -2191,6 +2344,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.statistic_type = {}
 
 -- Size: Statistic Type
 nsekenya_nairobiequities_realtime_mitch_v1_22.statistic_type.size = 1
+
+-- Parse: Statistic Type
+nsekenya_nairobiequities_realtime_mitch_v1_22.statistic_type.parse = TvbRange.string
 
 -- Display: Statistic Type
 nsekenya_nairobiequities_realtime_mitch_v1_22.statistic_type.labels = {
@@ -2207,7 +2363,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.statistic_type.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.statistic_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.statistic_type.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.statistic_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.statistic_type, range, value, display)
@@ -2220,6 +2376,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.statistics_type = {}
 
 -- Size: Statistics Type
 nsekenya_nairobiequities_realtime_mitch_v1_22.statistics_type.size = 1
+
+-- Parse: Statistics Type
+nsekenya_nairobiequities_realtime_mitch_v1_22.statistics_type.parse = TvbRange.uint
 
 -- Display: Statistics Type
 nsekenya_nairobiequities_realtime_mitch_v1_22.statistics_type.labels = {
@@ -2236,7 +2395,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.statistics_type.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.statistics_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.statistics_type.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.statistics_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.statistics_type, range, value, display)
@@ -2249,6 +2408,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.strike_price = {}
 
 -- Size: Strike Price
 nsekenya_nairobiequities_realtime_mitch_v1_22.strike_price.size = 4
+
+-- Parse: Strike Price
+nsekenya_nairobiequities_realtime_mitch_v1_22.strike_price.parse = TvbRange.le_int
 
 -- Display: Strike Price
 nsekenya_nairobiequities_realtime_mitch_v1_22.strike_price.display = function(value)
@@ -2264,7 +2426,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = nsekenya_nairobiequities_realtime_mitch_v1_22.strike_price.parse(range)
   local value = nsekenya_nairobiequities_realtime_mitch_v1_22.strike_price.translate(raw)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.strike_price.display(value, buffer, offset, packet, parent)
 
@@ -2278,6 +2440,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.sub_book = {}
 
 -- Size: Sub Book
 nsekenya_nairobiequities_realtime_mitch_v1_22.sub_book.size = 1
+
+-- Parse: Sub Book
+nsekenya_nairobiequities_realtime_mitch_v1_22.sub_book.parse = TvbRange.uint
 
 -- Display: Sub Book
 nsekenya_nairobiequities_realtime_mitch_v1_22.sub_book.labels = {
@@ -2299,7 +2464,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.sub_book.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.sub_book.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.sub_book.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.sub_book.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.sub_book, range, value, display)
@@ -2346,6 +2511,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.symbol_status = {}
 -- Size: Symbol Status
 nsekenya_nairobiequities_realtime_mitch_v1_22.symbol_status.size = 1
 
+-- Parse: Symbol Status
+nsekenya_nairobiequities_realtime_mitch_v1_22.symbol_status.parse = TvbRange.string
+
 -- Display: Symbol Status
 nsekenya_nairobiequities_realtime_mitch_v1_22.symbol_status.display = function(value)
   if value == "H" then
@@ -2368,7 +2536,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.symbol_status.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.symbol_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.symbol_status.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.symbol_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.symbol_status, range, value, display)
@@ -2382,6 +2550,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.term = {}
 -- Size: Term
 nsekenya_nairobiequities_realtime_mitch_v1_22.term.size = 1
 
+-- Parse: Term
+nsekenya_nairobiequities_realtime_mitch_v1_22.term.parse = TvbRange.uint
+
 -- Display: Term
 nsekenya_nairobiequities_realtime_mitch_v1_22.term.display = function(value)
   return "Term: "..value
@@ -2391,7 +2562,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.term.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.term.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.term.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.term.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.term, range, value, display)
@@ -2428,6 +2599,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.time = {}
 -- Size: Time
 nsekenya_nairobiequities_realtime_mitch_v1_22.time.size = 8
 
+-- Parse: Time
+nsekenya_nairobiequities_realtime_mitch_v1_22.time.parse = TvbRange.string
+
 -- Display: Time
 nsekenya_nairobiequities_realtime_mitch_v1_22.time.display = function(value)
   return "Time: "..value
@@ -2437,7 +2611,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.time.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.time.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.time.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.time, range, value, display)
@@ -2450,6 +2624,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.top_of_book_action = {}
 
 -- Size: Top Of Book Action
 nsekenya_nairobiequities_realtime_mitch_v1_22.top_of_book_action.size = 1
+
+-- Parse: Top Of Book Action
+nsekenya_nairobiequities_realtime_mitch_v1_22.top_of_book_action.parse = TvbRange.string
 
 -- Display: Top Of Book Action
 nsekenya_nairobiequities_realtime_mitch_v1_22.top_of_book_action.labels = {
@@ -2465,7 +2642,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.top_of_book_action.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.top_of_book_action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.top_of_book_action.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.top_of_book_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.top_of_book_action, range, value, display)
@@ -2516,6 +2693,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.trade_id = {}
 -- Size: Trade Id
 nsekenya_nairobiequities_realtime_mitch_v1_22.trade_id.size = 8
 
+-- Parse: Trade Id
+nsekenya_nairobiequities_realtime_mitch_v1_22.trade_id.parse = TvbRange.le_uint64
+
 -- Display: Trade Id
 nsekenya_nairobiequities_realtime_mitch_v1_22.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -2525,7 +2705,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.trade_id.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.trade_id, range, value, display)
@@ -2539,6 +2719,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.trade_time = {}
 -- Size: Trade Time
 nsekenya_nairobiequities_realtime_mitch_v1_22.trade_time.size = 8
 
+-- Parse: Trade Time
+nsekenya_nairobiequities_realtime_mitch_v1_22.trade_time.parse = TvbRange.string
+
 -- Display: Trade Time
 nsekenya_nairobiequities_realtime_mitch_v1_22.trade_time.display = function(value)
   return "Trade Time: "..value
@@ -2548,7 +2731,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.trade_time.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.trade_time.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.trade_time.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.trade_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.trade_time, range, value, display)
@@ -2561,6 +2744,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.trade_type = {}
 
 -- Size: Trade Type
 nsekenya_nairobiequities_realtime_mitch_v1_22.trade_type.size = 1
+
+-- Parse: Trade Type
+nsekenya_nairobiequities_realtime_mitch_v1_22.trade_type.parse = TvbRange.string
 
 -- Display: Trade Type
 nsekenya_nairobiequities_realtime_mitch_v1_22.trade_type.labels = {
@@ -2576,7 +2762,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.trade_type.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.trade_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.trade_type.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.trade_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.trade_type, range, value, display)
@@ -2590,6 +2776,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.trades = {}
 -- Size: Trades
 nsekenya_nairobiequities_realtime_mitch_v1_22.trades.size = 4
 
+-- Parse: Trades
+nsekenya_nairobiequities_realtime_mitch_v1_22.trades.parse = TvbRange.le_uint
+
 -- Display: Trades
 nsekenya_nairobiequities_realtime_mitch_v1_22.trades.display = function(value)
   return "Trades: "..value
@@ -2599,7 +2788,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.trades.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.trades.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.trades.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.trades.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.trades, range, value, display)
@@ -2612,6 +2801,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.trading_status = {}
 
 -- Size: Trading Status
 nsekenya_nairobiequities_realtime_mitch_v1_22.trading_status.size = 1
+
+-- Parse: Trading Status
+nsekenya_nairobiequities_realtime_mitch_v1_22.trading_status.parse = TvbRange.string
 
 -- Display: Trading Status
 nsekenya_nairobiequities_realtime_mitch_v1_22.trading_status.labels = {
@@ -2647,7 +2839,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.trading_status.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.trading_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.trading_status.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.trading_status, range, value, display)
@@ -2660,6 +2852,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.turnover = {}
 
 -- Size: Turnover
 nsekenya_nairobiequities_realtime_mitch_v1_22.turnover.size = 8
+
+-- Parse: Turnover
+nsekenya_nairobiequities_realtime_mitch_v1_22.turnover.parse = TvbRange.le_int64
 
 -- Display: Turnover
 nsekenya_nairobiequities_realtime_mitch_v1_22.turnover.display = function(value)
@@ -2675,7 +2870,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.turnover.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.turnover.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = nsekenya_nairobiequities_realtime_mitch_v1_22.turnover.parse(range)
   local value = nsekenya_nairobiequities_realtime_mitch_v1_22.turnover.translate(raw)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.turnover.display(value, buffer, offset, packet, parent)
 
@@ -2723,6 +2918,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.underlying_reference_price = {}
 -- Size: Underlying Reference Price
 nsekenya_nairobiequities_realtime_mitch_v1_22.underlying_reference_price.size = 8
 
+-- Parse: Underlying Reference Price
+nsekenya_nairobiequities_realtime_mitch_v1_22.underlying_reference_price.parse = TvbRange.le_int64
+
 -- Display: Underlying Reference Price
 nsekenya_nairobiequities_realtime_mitch_v1_22.underlying_reference_price.display = function(value)
   return "Underlying Reference Price: "..value
@@ -2737,7 +2935,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.underlying_reference_price.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.underlying_reference_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = nsekenya_nairobiequities_realtime_mitch_v1_22.underlying_reference_price.parse(range)
   local value = nsekenya_nairobiequities_realtime_mitch_v1_22.underlying_reference_price.translate(raw)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.underlying_reference_price.display(value, buffer, offset, packet, parent)
 
@@ -2775,6 +2973,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.update_type = {}
 -- Size: Update Type
 nsekenya_nairobiequities_realtime_mitch_v1_22.update_type.size = 1
 
+-- Parse: Update Type
+nsekenya_nairobiequities_realtime_mitch_v1_22.update_type.parse = TvbRange.uint
+
 -- Display: Update Type
 nsekenya_nairobiequities_realtime_mitch_v1_22.update_type.labels = {
   [0] = "Update Type: Intra Day (0)",
@@ -2793,7 +2994,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.update_type.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.update_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.update_type.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.update_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.update_type, range, value, display)
@@ -2806,6 +3007,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.urgency = {}
 
 -- Size: Urgency
 nsekenya_nairobiequities_realtime_mitch_v1_22.urgency.size = 1
+
+-- Parse: Urgency
+nsekenya_nairobiequities_realtime_mitch_v1_22.urgency.parse = TvbRange.string
 
 -- Display: Urgency
 nsekenya_nairobiequities_realtime_mitch_v1_22.urgency.labels = {
@@ -2822,7 +3026,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.urgency.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.urgency.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.urgency.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.urgency.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.urgency, range, value, display)
@@ -2835,6 +3039,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.volatility = {}
 
 -- Size: Volatility
 nsekenya_nairobiequities_realtime_mitch_v1_22.volatility.size = 8
+
+-- Parse: Volatility
+nsekenya_nairobiequities_realtime_mitch_v1_22.volatility.parse = TvbRange.le_int64
 
 -- Display: Volatility
 nsekenya_nairobiequities_realtime_mitch_v1_22.volatility.display = function(value)
@@ -2850,7 +3057,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.volatility.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.volatility.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = nsekenya_nairobiequities_realtime_mitch_v1_22.volatility.parse(range)
   local value = nsekenya_nairobiequities_realtime_mitch_v1_22.volatility.translate(raw)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.volatility.display(value, buffer, offset, packet, parent)
 
@@ -2865,6 +3072,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.volume = {}
 -- Size: Volume
 nsekenya_nairobiequities_realtime_mitch_v1_22.volume.size = 4
 
+-- Parse: Volume
+nsekenya_nairobiequities_realtime_mitch_v1_22.volume.parse = TvbRange.le_uint
+
 -- Display: Volume
 nsekenya_nairobiequities_realtime_mitch_v1_22.volume.display = function(value)
   return "Volume: "..value
@@ -2874,7 +3084,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.volume.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.volume.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.volume, range, value, display)
@@ -2887,6 +3097,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.vwap = {}
 
 -- Size: Vwap
 nsekenya_nairobiequities_realtime_mitch_v1_22.vwap.size = 4
+
+-- Parse: Vwap
+nsekenya_nairobiequities_realtime_mitch_v1_22.vwap.parse = TvbRange.le_int
 
 -- Display: Vwap
 nsekenya_nairobiequities_realtime_mitch_v1_22.vwap.display = function(value)
@@ -2902,7 +3115,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.vwap.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobiequities_realtime_mitch_v1_22.vwap.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = nsekenya_nairobiequities_realtime_mitch_v1_22.vwap.parse(range)
   local value = nsekenya_nairobiequities_realtime_mitch_v1_22.vwap.translate(raw)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.vwap.display(value, buffer, offset, packet, parent)
 
@@ -2989,6 +3202,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.price_point_sub_book_flags = {}
 -- Size: Price Point Sub Book Flags
 nsekenya_nairobiequities_realtime_mitch_v1_22.price_point_sub_book_flags.size = 1
 
+-- Parse: Price Point Sub Book Flags
+nsekenya_nairobiequities_realtime_mitch_v1_22.price_point_sub_book_flags.parse = TvbRange.le_uint
+
 -- Display: Price Point Sub Book Flags
 nsekenya_nairobiequities_realtime_mitch_v1_22.price_point_sub_book_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -3053,7 +3269,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.price_point_sub_book_flags.dissect = function(buffer, offset, packet, parent)
   local size = nsekenya_nairobiequities_realtime_mitch_v1_22.price_point_sub_book_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.price_point_sub_book_flags.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.price_point_sub_book_flags.display(range, value, packet, parent)
   local element = parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.price_point_sub_book_flags, range, display)
 
@@ -3210,6 +3426,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.update_price_point_flags = {}
 -- Size: Update Price Point Flags
 nsekenya_nairobiequities_realtime_mitch_v1_22.update_price_point_flags.size = 1
 
+-- Parse: Update Price Point Flags
+nsekenya_nairobiequities_realtime_mitch_v1_22.update_price_point_flags.parse = TvbRange.le_uint
+
 -- Display: Update Price Point Flags
 nsekenya_nairobiequities_realtime_mitch_v1_22.update_price_point_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -3239,7 +3458,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.update_price_point_flags.dissect = function(buffer, offset, packet, parent)
   local size = nsekenya_nairobiequities_realtime_mitch_v1_22.update_price_point_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.update_price_point_flags.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.update_price_point_flags.display(range, value, packet, parent)
   local element = parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.update_price_point_flags, range, display)
 
@@ -4480,6 +4699,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.order_modified_flags = {}
 -- Size: Order Modified Flags
 nsekenya_nairobiequities_realtime_mitch_v1_22.order_modified_flags.size = 1
 
+-- Parse: Order Modified Flags
+nsekenya_nairobiequities_realtime_mitch_v1_22.order_modified_flags.parse = TvbRange.le_uint
+
 -- Display: Order Modified Flags
 nsekenya_nairobiequities_realtime_mitch_v1_22.order_modified_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -4506,7 +4728,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.order_modified_flags.dissect = function(buffer, offset, packet, parent)
   local size = nsekenya_nairobiequities_realtime_mitch_v1_22.order_modified_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.order_modified_flags.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.order_modified_flags.display(range, value, packet, parent)
   local element = parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.order_modified_flags, range, display)
 
@@ -4635,6 +4857,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.add_attributed_order_flags = {}
 -- Size: Add Attributed Order Flags
 nsekenya_nairobiequities_realtime_mitch_v1_22.add_attributed_order_flags.size = 1
 
+-- Parse: Add Attributed Order Flags
+nsekenya_nairobiequities_realtime_mitch_v1_22.add_attributed_order_flags.parse = TvbRange.le_uint
+
 -- Display: Add Attributed Order Flags
 nsekenya_nairobiequities_realtime_mitch_v1_22.add_attributed_order_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -4664,7 +4889,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.add_attributed_order_flags.dissect = function(buffer, offset, packet, parent)
   local size = nsekenya_nairobiequities_realtime_mitch_v1_22.add_attributed_order_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.add_attributed_order_flags.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.add_attributed_order_flags.display(range, value, packet, parent)
   local element = parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.add_attributed_order_flags, range, display)
 
@@ -4753,6 +4978,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.add_order_flags = {}
 -- Size: Add Order Flags
 nsekenya_nairobiequities_realtime_mitch_v1_22.add_order_flags.size = 1
 
+-- Parse: Add Order Flags
+nsekenya_nairobiequities_realtime_mitch_v1_22.add_order_flags.parse = TvbRange.le_uint
+
 -- Display: Add Order Flags
 nsekenya_nairobiequities_realtime_mitch_v1_22.add_order_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -4789,7 +5017,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.add_order_flags.dissect = function(buffer, offset, packet, parent)
   local size = nsekenya_nairobiequities_realtime_mitch_v1_22.add_order_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.add_order_flags.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.add_order_flags.display(range, value, packet, parent)
   local element = parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.add_order_flags, range, display)
 
@@ -4886,6 +5114,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.symbol_status_flags = {}
 -- Size: Symbol Status Flags
 nsekenya_nairobiequities_realtime_mitch_v1_22.symbol_status_flags.size = 1
 
+-- Parse: Symbol Status Flags
+nsekenya_nairobiequities_realtime_mitch_v1_22.symbol_status_flags.parse = TvbRange.le_uint
+
 -- Display: Symbol Status Flags
 nsekenya_nairobiequities_realtime_mitch_v1_22.symbol_status_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -4905,7 +5136,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.symbol_status_flags.dissect = function(buffer, offset, packet, parent)
   local size = nsekenya_nairobiequities_realtime_mitch_v1_22.symbol_status_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.symbol_status_flags.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.symbol_status_flags.display(range, value, packet, parent)
   local element = parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.symbol_status_flags, range, display)
 
@@ -4990,6 +5221,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.sub_book_flags = {}
 -- Size: Sub Book Flags
 nsekenya_nairobiequities_realtime_mitch_v1_22.sub_book_flags.size = 1
 
+-- Parse: Sub Book Flags
+nsekenya_nairobiequities_realtime_mitch_v1_22.sub_book_flags.parse = TvbRange.le_uint
+
 -- Display: Sub Book Flags
 nsekenya_nairobiequities_realtime_mitch_v1_22.sub_book_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -5062,7 +5296,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.sub_book_flags.dissect = function(buffer, offset, packet, parent)
   local size = nsekenya_nairobiequities_realtime_mitch_v1_22.sub_book_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.sub_book_flags.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.sub_book_flags.display(range, value, packet, parent)
   local element = parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.sub_book_flags, range, display)
 
@@ -5078,6 +5312,9 @@ nsekenya_nairobiequities_realtime_mitch_v1_22.symbol_directory_flags = {}
 
 -- Size: Symbol Directory Flags
 nsekenya_nairobiequities_realtime_mitch_v1_22.symbol_directory_flags.size = 1
+
+-- Parse: Symbol Directory Flags
+nsekenya_nairobiequities_realtime_mitch_v1_22.symbol_directory_flags.parse = TvbRange.le_uint
 
 -- Display: Symbol Directory Flags
 nsekenya_nairobiequities_realtime_mitch_v1_22.symbol_directory_flags.display = function(range, value, packet, parent)
@@ -5105,7 +5342,7 @@ end
 nsekenya_nairobiequities_realtime_mitch_v1_22.symbol_directory_flags.dissect = function(buffer, offset, packet, parent)
   local size = nsekenya_nairobiequities_realtime_mitch_v1_22.symbol_directory_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = nsekenya_nairobiequities_realtime_mitch_v1_22.symbol_directory_flags.parse(range)
   local display = nsekenya_nairobiequities_realtime_mitch_v1_22.symbol_directory_flags.display(range, value, packet, parent)
   local element = parent:add(omi_nsekenya_nairobiequities_realtime_mitch_v1_22.fields.symbol_directory_flags, range, display)
 

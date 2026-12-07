@@ -62,8 +62,8 @@ omi_nasdaq_nsmequities_nois_itch_v2_2_2026.fields.message_sequence_number = Prot
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nasdaq_nsmequities_nois_itch_v2_2_2026.experts.message_after_end_of_session = ProtoExpert.new("omi.nasdaq.nsmequities.nois.itch.v2.2.2026.messageafterendofsession", "Message after the end of session, which must be the last block of its packet", expert.group.SEQUENCE, expert.severity.WARN)
-omi_nasdaq_nsmequities_nois_itch_v2_2_2026.experts.not_a_number = ProtoExpert.new("omi.nasdaq.nsmequities.nois.itch.v2.2.2026.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nasdaq_nsmequities_nois_itch_v2_2_2026.experts.message_after_end_of_session = ProtoExpert.new("nasdaq.nsmequities.nois.itch.v2.2.2026.messageafterendofsession", "Message after the end of session, which must be the last block of its packet", expert.group.SEQUENCE, expert.severity.WARN)
+omi_nasdaq_nsmequities_nois_itch_v2_2_2026.experts.not_a_number = ProtoExpert.new("nasdaq.nsmequities.nois.itch.v2.2.2026.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nasdaq NsmEquities Nois Itch 2.2.2026 Formatting
@@ -218,6 +218,9 @@ nasdaq_nsmequities_nois_itch_v2_2_2026.cross_type = {}
 -- Size: Cross Type
 nasdaq_nsmequities_nois_itch_v2_2_2026.cross_type.size = 1
 
+-- Parse: Cross Type
+nasdaq_nsmequities_nois_itch_v2_2_2026.cross_type.parse = TvbRange.string
+
 -- Display: Cross Type
 nasdaq_nsmequities_nois_itch_v2_2_2026.cross_type.labels = {
   ["O"] = "Cross Type: Open Cross (O)",
@@ -233,7 +236,7 @@ end
 nasdaq_nsmequities_nois_itch_v2_2_2026.cross_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_nois_itch_v2_2_2026.cross_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_nois_itch_v2_2_2026.cross_type.parse(range)
   local display = nasdaq_nsmequities_nois_itch_v2_2_2026.cross_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2_2026.fields.cross_type, range, value, display)
@@ -292,6 +295,9 @@ nasdaq_nsmequities_nois_itch_v2_2_2026.event_code = {}
 -- Size: Event Code
 nasdaq_nsmequities_nois_itch_v2_2_2026.event_code.size = 1
 
+-- Parse: Event Code
+nasdaq_nsmequities_nois_itch_v2_2_2026.event_code.parse = TvbRange.string
+
 -- Display: Event Code
 nasdaq_nsmequities_nois_itch_v2_2_2026.event_code.labels = {
   ["O"] = "Event Code: Start Of Messages (O)",
@@ -310,7 +316,7 @@ end
 nasdaq_nsmequities_nois_itch_v2_2_2026.event_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_nois_itch_v2_2_2026.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_nois_itch_v2_2_2026.event_code.parse(range)
   local display = nasdaq_nsmequities_nois_itch_v2_2_2026.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2_2026.fields.event_code, range, value, display)
@@ -323,6 +329,9 @@ nasdaq_nsmequities_nois_itch_v2_2_2026.imbalance_direction = {}
 
 -- Size: Imbalance Direction
 nasdaq_nsmequities_nois_itch_v2_2_2026.imbalance_direction.size = 1
+
+-- Parse: Imbalance Direction
+nasdaq_nsmequities_nois_itch_v2_2_2026.imbalance_direction.parse = TvbRange.string
 
 -- Display: Imbalance Direction
 nasdaq_nsmequities_nois_itch_v2_2_2026.imbalance_direction.labels = {
@@ -340,7 +349,7 @@ end
 nasdaq_nsmequities_nois_itch_v2_2_2026.imbalance_direction.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_nois_itch_v2_2_2026.imbalance_direction.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_nois_itch_v2_2_2026.imbalance_direction.parse(range)
   local display = nasdaq_nsmequities_nois_itch_v2_2_2026.imbalance_direction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2_2026.fields.imbalance_direction, range, value, display)
@@ -392,6 +401,9 @@ nasdaq_nsmequities_nois_itch_v2_2_2026.issue_classification = {}
 -- Size: Issue Classification
 nasdaq_nsmequities_nois_itch_v2_2_2026.issue_classification.size = 1
 
+-- Parse: Issue Classification
+nasdaq_nsmequities_nois_itch_v2_2_2026.issue_classification.parse = TvbRange.string
+
 -- Display: Issue Classification
 nasdaq_nsmequities_nois_itch_v2_2_2026.issue_classification.labels = {
   ["A"] = "Issue Classification: American Depositary Share (A)",
@@ -420,7 +432,7 @@ end
 nasdaq_nsmequities_nois_itch_v2_2_2026.issue_classification.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_nois_itch_v2_2_2026.issue_classification.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_nois_itch_v2_2_2026.issue_classification.parse(range)
   local display = nasdaq_nsmequities_nois_itch_v2_2_2026.issue_classification.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2_2026.fields.issue_classification, range, value, display)
@@ -518,6 +530,9 @@ nasdaq_nsmequities_nois_itch_v2_2_2026.market_category = {}
 -- Size: Market Category
 nasdaq_nsmequities_nois_itch_v2_2_2026.market_category.size = 1
 
+-- Parse: Market Category
+nasdaq_nsmequities_nois_itch_v2_2_2026.market_category.parse = TvbRange.string
+
 -- Display: Market Category
 nasdaq_nsmequities_nois_itch_v2_2_2026.market_category.labels = {
   ["Q"] = "Market Category: Nasdaq Global Select Market (Q)",
@@ -540,7 +555,7 @@ end
 nasdaq_nsmequities_nois_itch_v2_2_2026.market_category.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_nois_itch_v2_2_2026.market_category.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_nois_itch_v2_2_2026.market_category.parse(range)
   local display = nasdaq_nsmequities_nois_itch_v2_2_2026.market_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2_2026.fields.market_category, range, value, display)
@@ -554,6 +569,9 @@ nasdaq_nsmequities_nois_itch_v2_2_2026.message_count = {}
 -- Size: Message Count
 nasdaq_nsmequities_nois_itch_v2_2_2026.message_count.size = 2
 
+-- Parse: Message Count
+nasdaq_nsmequities_nois_itch_v2_2_2026.message_count.parse = TvbRange.le_uint
+
 -- Display: Message Count
 nasdaq_nsmequities_nois_itch_v2_2_2026.message_count.display = function(value)
   return "Message Count: "..value
@@ -563,7 +581,7 @@ end
 nasdaq_nsmequities_nois_itch_v2_2_2026.message_count.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_nois_itch_v2_2_2026.message_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nasdaq_nsmequities_nois_itch_v2_2_2026.message_count.parse(range)
   local display = nasdaq_nsmequities_nois_itch_v2_2_2026.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2_2026.fields.message_count, range, value, display)
@@ -577,6 +595,9 @@ nasdaq_nsmequities_nois_itch_v2_2_2026.message_length = {}
 -- Size: Message Length
 nasdaq_nsmequities_nois_itch_v2_2_2026.message_length.size = 2
 
+-- Parse: Message Length
+nasdaq_nsmequities_nois_itch_v2_2_2026.message_length.parse = TvbRange.le_uint
+
 -- Display: Message Length
 nasdaq_nsmequities_nois_itch_v2_2_2026.message_length.display = function(value)
   return "Message Length: "..value
@@ -586,7 +607,7 @@ end
 nasdaq_nsmequities_nois_itch_v2_2_2026.message_length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_nois_itch_v2_2_2026.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nasdaq_nsmequities_nois_itch_v2_2_2026.message_length.parse(range)
   local display = nasdaq_nsmequities_nois_itch_v2_2_2026.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2_2026.fields.message_length, range, value, display)
@@ -599,6 +620,9 @@ nasdaq_nsmequities_nois_itch_v2_2_2026.message_type = {}
 
 -- Size: Message Type
 nasdaq_nsmequities_nois_itch_v2_2_2026.message_type.size = 1
+
+-- Parse: Message Type
+nasdaq_nsmequities_nois_itch_v2_2_2026.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 nasdaq_nsmequities_nois_itch_v2_2_2026.message_type.labels = {
@@ -616,7 +640,7 @@ end
 nasdaq_nsmequities_nois_itch_v2_2_2026.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_nois_itch_v2_2_2026.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_nois_itch_v2_2_2026.message_type.parse(range)
   local display = nasdaq_nsmequities_nois_itch_v2_2_2026.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2_2026.fields.message_type, range, value, display)
@@ -675,6 +699,9 @@ nasdaq_nsmequities_nois_itch_v2_2_2026.reason = {}
 -- Size: Reason
 nasdaq_nsmequities_nois_itch_v2_2_2026.reason.size = 1
 
+-- Parse: Reason
+nasdaq_nsmequities_nois_itch_v2_2_2026.reason.parse = TvbRange.string
+
 -- Display: Reason
 nasdaq_nsmequities_nois_itch_v2_2_2026.reason.display = function(value)
   return "Reason: "..value
@@ -684,7 +711,7 @@ end
 nasdaq_nsmequities_nois_itch_v2_2_2026.reason.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_nois_itch_v2_2_2026.reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_nois_itch_v2_2_2026.reason.parse(range)
   local display = nasdaq_nsmequities_nois_itch_v2_2_2026.reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2_2026.fields.reason, range, value, display)
@@ -698,6 +725,9 @@ nasdaq_nsmequities_nois_itch_v2_2_2026.rfu = {}
 -- Size: Rfu
 nasdaq_nsmequities_nois_itch_v2_2_2026.rfu.size = 1
 
+-- Parse: Rfu
+nasdaq_nsmequities_nois_itch_v2_2_2026.rfu.parse = TvbRange.string
+
 -- Display: Rfu
 nasdaq_nsmequities_nois_itch_v2_2_2026.rfu.display = function(value)
   return "Rfu: "..value
@@ -707,7 +737,7 @@ end
 nasdaq_nsmequities_nois_itch_v2_2_2026.rfu.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_nois_itch_v2_2_2026.rfu.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_nois_itch_v2_2_2026.rfu.parse(range)
   local display = nasdaq_nsmequities_nois_itch_v2_2_2026.rfu.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2_2026.fields.rfu, range, value, display)
@@ -759,6 +789,9 @@ nasdaq_nsmequities_nois_itch_v2_2_2026.round_lots_only = {}
 -- Size: Round Lots Only
 nasdaq_nsmequities_nois_itch_v2_2_2026.round_lots_only.size = 1
 
+-- Parse: Round Lots Only
+nasdaq_nsmequities_nois_itch_v2_2_2026.round_lots_only.parse = TvbRange.string
+
 -- Display: Round Lots Only
 nasdaq_nsmequities_nois_itch_v2_2_2026.round_lots_only.labels = {
   ["Y"] = "Round Lots Only: Round Lots Only (Y)",
@@ -773,7 +806,7 @@ end
 nasdaq_nsmequities_nois_itch_v2_2_2026.round_lots_only.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_nois_itch_v2_2_2026.round_lots_only.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_nois_itch_v2_2_2026.round_lots_only.parse(range)
   local display = nasdaq_nsmequities_nois_itch_v2_2_2026.round_lots_only.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2_2026.fields.round_lots_only, range, value, display)
@@ -787,6 +820,9 @@ nasdaq_nsmequities_nois_itch_v2_2_2026.sequence_number = {}
 -- Size: Sequence Number
 nasdaq_nsmequities_nois_itch_v2_2_2026.sequence_number.size = 4
 
+-- Parse: Sequence Number
+nasdaq_nsmequities_nois_itch_v2_2_2026.sequence_number.parse = TvbRange.le_uint
+
 -- Display: Sequence Number
 nasdaq_nsmequities_nois_itch_v2_2_2026.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -796,7 +832,7 @@ end
 nasdaq_nsmequities_nois_itch_v2_2_2026.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_nois_itch_v2_2_2026.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nasdaq_nsmequities_nois_itch_v2_2_2026.sequence_number.parse(range)
   local display = nasdaq_nsmequities_nois_itch_v2_2_2026.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2_2026.fields.sequence_number, range, value, display)
@@ -872,6 +908,9 @@ nasdaq_nsmequities_nois_itch_v2_2_2026.timestamp = {}
 -- Size: Timestamp
 nasdaq_nsmequities_nois_itch_v2_2_2026.timestamp.size = 8
 
+-- Parse: Timestamp
+nasdaq_nsmequities_nois_itch_v2_2_2026.timestamp.parse = TvbRange.uint64
+
 -- Display: Timestamp
 nasdaq_nsmequities_nois_itch_v2_2_2026.timestamp.display = function(value, buffer, offset, packet, parent)
   -- Raw display mode
@@ -912,7 +951,7 @@ end
 nasdaq_nsmequities_nois_itch_v2_2_2026.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_nois_itch_v2_2_2026.timestamp.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_nsmequities_nois_itch_v2_2_2026.timestamp.parse(range)
   local display = nasdaq_nsmequities_nois_itch_v2_2_2026.timestamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2_2026.fields.timestamp, range, value, display)
@@ -925,6 +964,9 @@ nasdaq_nsmequities_nois_itch_v2_2_2026.trading_state = {}
 
 -- Size: Trading State
 nasdaq_nsmequities_nois_itch_v2_2_2026.trading_state.size = 1
+
+-- Parse: Trading State
+nasdaq_nsmequities_nois_itch_v2_2_2026.trading_state.parse = TvbRange.string
 
 -- Display: Trading State
 nasdaq_nsmequities_nois_itch_v2_2_2026.trading_state.labels = {
@@ -942,7 +984,7 @@ end
 nasdaq_nsmequities_nois_itch_v2_2_2026.trading_state.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_nois_itch_v2_2_2026.trading_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_nois_itch_v2_2_2026.trading_state.parse(range)
   local display = nasdaq_nsmequities_nois_itch_v2_2_2026.trading_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_nois_itch_v2_2_2026.fields.trading_state, range, value, display)

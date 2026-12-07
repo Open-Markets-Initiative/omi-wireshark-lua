@@ -168,6 +168,9 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.ask = {}
 -- Size: Ask
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.ask.size = 8
 
+-- Parse: Ask
+lme_lmeselect_referencepricessnapshot_lmesource_v4_18.ask.parse = TvbRange.le_int64
+
 -- Display: Ask
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.ask.display = function(value)
   return "Ask: "..value
@@ -182,7 +185,7 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.ask.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.ask.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.ask.parse(range)
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.ask.translate(raw)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.ask.display(value, buffer, offset, packet, parent)
 
@@ -196,6 +199,9 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.atm = {}
 
 -- Size: Atm
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.atm.size = 1
+
+-- Parse: Atm
+lme_lmeselect_referencepricessnapshot_lmesource_v4_18.atm.parse = TvbRange.uint
 
 -- Display: Atm
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.atm.labels = {
@@ -211,7 +217,7 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.atm.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.atm.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.atm.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.atm.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.atm, range, value, display)
@@ -248,6 +254,9 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.bid = {}
 -- Size: Bid
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.bid.size = 8
 
+-- Parse: Bid
+lme_lmeselect_referencepricessnapshot_lmesource_v4_18.bid.parse = TvbRange.le_int64
+
 -- Display: Bid
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.bid.display = function(value)
   return "Bid: "..value
@@ -262,7 +271,7 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.bid.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.bid.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.bid.parse(range)
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.bid.translate(raw)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.bid.display(value, buffer, offset, packet, parent)
 
@@ -277,6 +286,9 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.business_date = {}
 -- Size: Business Date
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.business_date.size = 4
 
+-- Parse: Business Date
+lme_lmeselect_referencepricessnapshot_lmesource_v4_18.business_date.parse = TvbRange.le_uint
+
 -- Display: Business Date
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.business_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -289,7 +301,7 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.business_date.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.business_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.business_date.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.business_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.business_date, range, value, display)
@@ -302,6 +314,9 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.call_premium = {}
 
 -- Size: Call Premium
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.call_premium.size = 8
+
+-- Parse: Call Premium
+lme_lmeselect_referencepricessnapshot_lmesource_v4_18.call_premium.parse = TvbRange.le_int64
 
 -- Display: Call Premium
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.call_premium.display = function(value)
@@ -317,7 +332,7 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.call_premium.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.call_premium.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.call_premium.parse(range)
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.call_premium.translate(raw)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.call_premium.display(value, buffer, offset, packet, parent)
 
@@ -331,6 +346,9 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.call_volatility = {}
 
 -- Size: Call Volatility
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.call_volatility.size = 8
+
+-- Parse: Call Volatility
+lme_lmeselect_referencepricessnapshot_lmesource_v4_18.call_volatility.parse = TvbRange.le_int64
 
 -- Display: Call Volatility
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.call_volatility.display = function(value)
@@ -346,7 +364,7 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.call_volatility.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.call_volatility.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.call_volatility.parse(range)
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.call_volatility.translate(raw)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.call_volatility.display(value, buffer, offset, packet, parent)
 
@@ -384,6 +402,9 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.conversion_rate = {}
 -- Size: Conversion Rate
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.conversion_rate.size = 8
 
+-- Parse: Conversion Rate
+lme_lmeselect_referencepricessnapshot_lmesource_v4_18.conversion_rate.parse = TvbRange.le_int64
+
 -- Display: Conversion Rate
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.conversion_rate.display = function(value)
   return "Conversion Rate: "..value
@@ -398,7 +419,7 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.conversion_rate.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.conversion_rate.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.conversion_rate.parse(range)
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.conversion_rate.translate(raw)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.conversion_rate.display(value, buffer, offset, packet, parent)
 
@@ -436,6 +457,9 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.delta = {}
 -- Size: Delta
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.delta.size = 8
 
+-- Parse: Delta
+lme_lmeselect_referencepricessnapshot_lmesource_v4_18.delta.parse = TvbRange.le_int64
+
 -- Display: Delta
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.delta.display = function(value)
   return "Delta: "..value
@@ -450,7 +474,7 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.delta.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.delta.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.delta.parse(range)
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.delta.translate(raw)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.delta.display(value, buffer, offset, packet, parent)
 
@@ -464,6 +488,9 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.expiry_date = {}
 
 -- Size: Expiry Date
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.expiry_date.size = 4
+
+-- Parse: Expiry Date
+lme_lmeselect_referencepricessnapshot_lmesource_v4_18.expiry_date.parse = TvbRange.le_uint
 
 -- Display: Expiry Date
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.expiry_date.display = function(value)
@@ -482,7 +509,7 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.expiry_date.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.expiry_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.expiry_date.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.expiry_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.expiry_date, range, value, display)
@@ -496,6 +523,9 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.filler = {}
 -- Size: Filler
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.filler.size = 1
 
+-- Parse: Filler
+lme_lmeselect_referencepricessnapshot_lmesource_v4_18.filler.parse = TvbRange.string
+
 -- Display: Filler
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.filler.display = function(value)
   return "Filler: "..value
@@ -505,7 +535,7 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.filler.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.filler.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.filler.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.filler.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.filler, range, value, display)
@@ -518,6 +548,9 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fx_rate_category = {}
 
 -- Size: Fx Rate Category
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fx_rate_category.size = 1
+
+-- Parse: Fx Rate Category
+lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fx_rate_category.parse = TvbRange.string
 
 -- Display: Fx Rate Category
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fx_rate_category.labels = {
@@ -533,7 +566,7 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fx_rate_category.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fx_rate_category.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fx_rate_category.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fx_rate_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.fx_rate_category, range, value, display)
@@ -576,6 +609,9 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.instrument_id = {}
 -- Size: Instrument Id
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.instrument_id.size = 8
 
+-- Parse: Instrument Id
+lme_lmeselect_referencepricessnapshot_lmesource_v4_18.instrument_id.parse = TvbRange.le_uint64
+
 -- Display: Instrument Id
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.instrument_id.display = function(value)
   -- Check if field has value
@@ -590,7 +626,7 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.instrument_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.instrument_id.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.instrument_id, range, value, display)
@@ -604,6 +640,9 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.last_seq_num = {}
 -- Size: Last Seq Num
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.last_seq_num.size = 4
 
+-- Parse: Last Seq Num
+lme_lmeselect_referencepricessnapshot_lmesource_v4_18.last_seq_num.parse = TvbRange.le_uint
+
 -- Display: Last Seq Num
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.last_seq_num.display = function(value)
   return "Last Seq Num: "..value
@@ -613,7 +652,7 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.last_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.last_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.last_seq_num.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.last_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.last_seq_num, range, value, display)
@@ -627,6 +666,9 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.maturity_date = {}
 -- Size: Maturity Date
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.maturity_date.size = 4
 
+-- Parse: Maturity Date
+lme_lmeselect_referencepricessnapshot_lmesource_v4_18.maturity_date.parse = TvbRange.le_uint
+
 -- Display: Maturity Date
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.maturity_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -639,7 +681,7 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.maturity_date.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.maturity_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.maturity_date.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.maturity_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.maturity_date, range, value, display)
@@ -653,6 +695,9 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_count = {}
 -- Size: Msg Count
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_count.size = 1
 
+-- Parse: Msg Count
+lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_count.parse = TvbRange.uint
+
 -- Display: Msg Count
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_count.display = function(value)
   return "Msg Count: "..value
@@ -662,7 +707,7 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_count.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_count.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.msg_count, range, value, display)
@@ -676,6 +721,9 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_size = {}
 -- Size: Msg Size
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_size.size = 2
 
+-- Parse: Msg Size
+lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_size.parse = TvbRange.le_uint
+
 -- Display: Msg Size
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_size.display = function(value)
   return "Msg Size: "..value
@@ -685,7 +733,7 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_size.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_size.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.msg_size, range, value, display)
@@ -698,6 +746,9 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_type = {}
 
 -- Size: Msg Type
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_type.size = 2
+
+-- Parse: Msg Type
+lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_type.parse = TvbRange.le_uint
 
 -- Display: Msg Type
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_type.labels = {
@@ -717,7 +768,7 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_type.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_type.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.msg_type, range, value, display)
@@ -731,6 +782,9 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.new_seq_no = {}
 -- Size: New Seq No
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.new_seq_no.size = 4
 
+-- Parse: New Seq No
+lme_lmeselect_referencepricessnapshot_lmesource_v4_18.new_seq_no.parse = TvbRange.le_uint
+
 -- Display: New Seq No
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.new_seq_no.display = function(value)
   return "New Seq No: "..value
@@ -740,7 +794,7 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.new_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.new_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.new_seq_no.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.new_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.new_seq_no, range, value, display)
@@ -754,6 +808,9 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.pkt_size = {}
 -- Size: Pkt Size
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.pkt_size.size = 2
 
+-- Parse: Pkt Size
+lme_lmeselect_referencepricessnapshot_lmesource_v4_18.pkt_size.parse = TvbRange.le_uint
+
 -- Display: Pkt Size
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.pkt_size.display = function(value)
   return "Pkt Size: "..value
@@ -763,7 +820,7 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.pkt_size.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.pkt_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.pkt_size.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.pkt_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.pkt_size, range, value, display)
@@ -776,6 +833,9 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.price = {}
 
 -- Size: Price
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.price.size = 8
+
+-- Parse: Price
+lme_lmeselect_referencepricessnapshot_lmesource_v4_18.price.parse = TvbRange.le_int64
 
 -- Display: Price
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.price.display = function(raw, value)
@@ -801,7 +861,7 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.price.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.price.parse(range)
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.price.translate(raw)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.price.display(raw, value, buffer, offset, packet, parent)
 
@@ -869,6 +929,9 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.prompt_date_1 = {}
 -- Size: Prompt Date 1
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.prompt_date_1.size = 4
 
+-- Parse: Prompt Date 1
+lme_lmeselect_referencepricessnapshot_lmesource_v4_18.prompt_date_1.parse = TvbRange.le_uint
+
 -- Display: Prompt Date 1
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.prompt_date_1.display = function(value)
   local year = math.floor(value / 10000)
@@ -881,7 +944,7 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.prompt_date_1.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.prompt_date_1.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.prompt_date_1.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.prompt_date_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.prompt_date_1, range, value, display)
@@ -894,6 +957,9 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.prompt_date_2 = {}
 
 -- Size: Prompt Date 2
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.prompt_date_2.size = 4
+
+-- Parse: Prompt Date 2
+lme_lmeselect_referencepricessnapshot_lmesource_v4_18.prompt_date_2.parse = TvbRange.le_uint
 
 -- Display: Prompt Date 2
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.prompt_date_2.display = function(value)
@@ -912,7 +978,7 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.prompt_date_2.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.prompt_date_2.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.prompt_date_2.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.prompt_date_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.prompt_date_2, range, value, display)
@@ -982,6 +1048,9 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.put_premium = {}
 -- Size: Put Premium
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.put_premium.size = 8
 
+-- Parse: Put Premium
+lme_lmeselect_referencepricessnapshot_lmesource_v4_18.put_premium.parse = TvbRange.le_int64
+
 -- Display: Put Premium
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.put_premium.display = function(value)
   return "Put Premium: "..value
@@ -996,7 +1065,7 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.put_premium.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.put_premium.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.put_premium.parse(range)
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.put_premium.translate(raw)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.put_premium.display(value, buffer, offset, packet, parent)
 
@@ -1010,6 +1079,9 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.put_volatility = {}
 
 -- Size: Put Volatility
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.put_volatility.size = 8
+
+-- Parse: Put Volatility
+lme_lmeselect_referencepricessnapshot_lmesource_v4_18.put_volatility.parse = TvbRange.le_int64
 
 -- Display: Put Volatility
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.put_volatility.display = function(value)
@@ -1025,7 +1097,7 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.put_volatility.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.put_volatility.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.put_volatility.parse(range)
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.put_volatility.translate(raw)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.put_volatility.display(value, buffer, offset, packet, parent)
 
@@ -1040,6 +1112,9 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.record_count = {}
 -- Size: Record Count
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.record_count.size = 2
 
+-- Parse: Record Count
+lme_lmeselect_referencepricessnapshot_lmesource_v4_18.record_count.parse = TvbRange.le_uint
+
 -- Display: Record Count
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.record_count.display = function(value)
   return "Record Count: "..value
@@ -1049,7 +1124,7 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.record_count.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.record_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.record_count.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.record_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.record_count, range, value, display)
@@ -1062,6 +1137,9 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_price_category =
 
 -- Size: Reference Price Category
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_price_category.size = 1
+
+-- Parse: Reference Price Category
+lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_price_category.parse = TvbRange.string
 
 -- Display: Reference Price Category
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_price_category.labels = {
@@ -1077,7 +1155,7 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_price_category.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_price_category.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_price_category.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.reference_price_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.reference_price_category, range, value, display)
@@ -1121,6 +1199,9 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.remaining_records = {}
 -- Size: Remaining Records
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.remaining_records.size = 2
 
+-- Parse: Remaining Records
+lme_lmeselect_referencepricessnapshot_lmesource_v4_18.remaining_records.parse = TvbRange.le_uint
+
 -- Display: Remaining Records
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.remaining_records.display = function(value)
   return "Remaining Records: "..value
@@ -1130,7 +1211,7 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.remaining_records.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.remaining_records.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.remaining_records.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.remaining_records.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.remaining_records, range, value, display)
@@ -1144,11 +1225,14 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.send_time = {}
 -- Size: Send Time
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.send_time.size = 8
 
+-- Parse: Send Time
+lme_lmeselect_referencepricessnapshot_lmesource_v4_18.send_time.parse = TvbRange.le_uint64
+
 -- Dissect: Send Time
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.send_time.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.send_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.send_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.send_time
@@ -1167,6 +1251,9 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.seq_num = {}
 -- Size: Seq Num
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.seq_num.size = 4
 
+-- Parse: Seq Num
+lme_lmeselect_referencepricessnapshot_lmesource_v4_18.seq_num.parse = TvbRange.le_uint
+
 -- Display: Seq Num
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.seq_num.display = function(value)
   return "Seq Num: "..value
@@ -1176,7 +1263,7 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.seq_num.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.seq_num.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.seq_num, range, value, display)
@@ -1189,6 +1276,9 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.strike_price = {}
 
 -- Size: Strike Price
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.strike_price.size = 8
+
+-- Parse: Strike Price
+lme_lmeselect_referencepricessnapshot_lmesource_v4_18.strike_price.parse = TvbRange.le_int64
 
 -- Display: Strike Price
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.strike_price.display = function(raw, value)
@@ -1214,7 +1304,7 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.strike_price.parse(range)
   local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.strike_price.translate(raw)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.strike_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -1228,6 +1318,9 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.surface_domain = {}
 
 -- Size: Surface Domain
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.surface_domain.size = 1
+
+-- Parse: Surface Domain
+lme_lmeselect_referencepricessnapshot_lmesource_v4_18.surface_domain.parse = TvbRange.string
 
 -- Display: Surface Domain
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.surface_domain.labels = {
@@ -1243,7 +1336,7 @@ end
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.surface_domain.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.surface_domain.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.surface_domain.parse(range)
   local display = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.surface_domain.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.surface_domain, range, value, display)
@@ -1280,11 +1373,14 @@ lme_lmeselect_referencepricessnapshot_lmesource_v4_18.time_of_event = {}
 -- Size: Time Of Event
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.time_of_event.size = 8
 
+-- Parse: Time Of Event
+lme_lmeselect_referencepricessnapshot_lmesource_v4_18.time_of_event.parse = TvbRange.le_uint64
+
 -- Dissect: Time Of Event
 lme_lmeselect_referencepricessnapshot_lmesource_v4_18.time_of_event.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.time_of_event.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lme_lmeselect_referencepricessnapshot_lmesource_v4_18.time_of_event.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_lme_lmeselect_referencepricessnapshot_lmesource_v4_18.fields.time_of_event

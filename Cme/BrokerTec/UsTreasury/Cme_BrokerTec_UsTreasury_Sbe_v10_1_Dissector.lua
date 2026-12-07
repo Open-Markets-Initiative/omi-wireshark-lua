@@ -74,9 +74,9 @@ omi_cme_brokertec_ustreasury_sbe_v10_1.fields.incremental_refresh_btec_group_ind
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_cme_brokertec_ustreasury_sbe_v10_1.experts.undecoded = ProtoExpert.new("omi.cme.brokertec.ustreasury.sbe.v10.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cme_brokertec_ustreasury_sbe_v10_1.experts.trailing_bytes = ProtoExpert.new("omi.cme.brokertec.ustreasury.sbe.v10.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_cme_brokertec_ustreasury_sbe_v10_1.experts.message_size_too_small = ProtoExpert.new("omi.cme.brokertec.ustreasury.sbe.v10.1.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cme_brokertec_ustreasury_sbe_v10_1.experts.undecoded = ProtoExpert.new("cme.brokertec.ustreasury.sbe.v10.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cme_brokertec_ustreasury_sbe_v10_1.experts.trailing_bytes = ProtoExpert.new("cme.brokertec.ustreasury.sbe.v10.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_cme_brokertec_ustreasury_sbe_v10_1.experts.message_size_too_small = ProtoExpert.new("cme.brokertec.ustreasury.sbe.v10.1.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Cme BrokerTec UsTreasury Sbe 10.1 Formatting
@@ -162,6 +162,9 @@ cme_brokertec_ustreasury_sbe_v10_1.block_length = {}
 -- Size: Block Length
 cme_brokertec_ustreasury_sbe_v10_1.block_length.size = 2
 
+-- Parse: Block Length
+cme_brokertec_ustreasury_sbe_v10_1.block_length.parse = TvbRange.le_uint
+
 -- Display: Block Length
 cme_brokertec_ustreasury_sbe_v10_1.block_length.display = function(value)
   return "Block Length: "..value
@@ -171,7 +174,7 @@ end
 cme_brokertec_ustreasury_sbe_v10_1.block_length.dissect = function(buffer, offset, packet, parent)
   local length = cme_brokertec_ustreasury_sbe_v10_1.block_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_brokertec_ustreasury_sbe_v10_1.block_length.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.block_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.block_length, range, value, display)
@@ -184,6 +187,9 @@ cme_brokertec_ustreasury_sbe_v10_1.encoding_type = {}
 
 -- Size: Encoding Type
 cme_brokertec_ustreasury_sbe_v10_1.encoding_type.size = 2
+
+-- Parse: Encoding Type
+cme_brokertec_ustreasury_sbe_v10_1.encoding_type.parse = TvbRange.le_uint
 
 -- Display: Encoding Type
 cme_brokertec_ustreasury_sbe_v10_1.encoding_type.display = function(value)
@@ -198,7 +204,7 @@ end
 cme_brokertec_ustreasury_sbe_v10_1.encoding_type.dissect = function(buffer, offset, packet, parent)
   local length = cme_brokertec_ustreasury_sbe_v10_1.encoding_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_brokertec_ustreasury_sbe_v10_1.encoding_type.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.encoding_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.encoding_type, range, value, display)
@@ -211,6 +217,9 @@ cme_brokertec_ustreasury_sbe_v10_1.exponent = {}
 
 -- Size: Exponent
 cme_brokertec_ustreasury_sbe_v10_1.exponent.size = 1
+
+-- Parse: Exponent
+cme_brokertec_ustreasury_sbe_v10_1.exponent.parse = TvbRange.int
 
 -- Display: Exponent
 cme_brokertec_ustreasury_sbe_v10_1.exponent.display = function(value)
@@ -226,7 +235,7 @@ end
 cme_brokertec_ustreasury_sbe_v10_1.exponent.dissect = function(buffer, offset, packet, parent)
   local length = cme_brokertec_ustreasury_sbe_v10_1.exponent.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cme_brokertec_ustreasury_sbe_v10_1.exponent.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.exponent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.exponent, range, value, display)
@@ -239,6 +248,9 @@ cme_brokertec_ustreasury_sbe_v10_1.mantissa = {}
 
 -- Size: Mantissa
 cme_brokertec_ustreasury_sbe_v10_1.mantissa.size = 8
+
+-- Parse: Mantissa
+cme_brokertec_ustreasury_sbe_v10_1.mantissa.parse = TvbRange.le_int64
 
 -- Display: Mantissa
 cme_brokertec_ustreasury_sbe_v10_1.mantissa.display = function(value)
@@ -254,7 +266,7 @@ end
 cme_brokertec_ustreasury_sbe_v10_1.mantissa.dissect = function(buffer, offset, packet, parent)
   local length = cme_brokertec_ustreasury_sbe_v10_1.mantissa.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = cme_brokertec_ustreasury_sbe_v10_1.mantissa.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.mantissa.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.mantissa, range, value, display)
@@ -267,6 +279,9 @@ cme_brokertec_ustreasury_sbe_v10_1.mantissa_32 = {}
 
 -- Size: Mantissa 32
 cme_brokertec_ustreasury_sbe_v10_1.mantissa_32.size = 4
+
+-- Parse: Mantissa 32
+cme_brokertec_ustreasury_sbe_v10_1.mantissa_32.parse = TvbRange.le_int
 
 -- Display: Mantissa 32
 cme_brokertec_ustreasury_sbe_v10_1.mantissa_32.display = function(value)
@@ -282,7 +297,7 @@ end
 cme_brokertec_ustreasury_sbe_v10_1.mantissa_32.dissect = function(buffer, offset, packet, parent)
   local length = cme_brokertec_ustreasury_sbe_v10_1.mantissa_32.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = cme_brokertec_ustreasury_sbe_v10_1.mantissa_32.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.mantissa_32.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.mantissa_32, range, value, display)
@@ -295,6 +310,9 @@ cme_brokertec_ustreasury_sbe_v10_1.maturity_date = {}
 
 -- Size: Maturity Date
 cme_brokertec_ustreasury_sbe_v10_1.maturity_date.size = 2
+
+-- Parse: Maturity Date
+cme_brokertec_ustreasury_sbe_v10_1.maturity_date.parse = TvbRange.le_uint
 
 -- Display: Maturity Date
 cme_brokertec_ustreasury_sbe_v10_1.maturity_date.display = function(value)
@@ -310,7 +328,7 @@ end
 cme_brokertec_ustreasury_sbe_v10_1.maturity_date.dissect = function(buffer, offset, packet, parent)
   local length = cme_brokertec_ustreasury_sbe_v10_1.maturity_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_brokertec_ustreasury_sbe_v10_1.maturity_date.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.maturity_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.maturity_date, range, value, display)
@@ -323,6 +341,9 @@ cme_brokertec_ustreasury_sbe_v10_1.md_entry_size = {}
 
 -- Size: Md Entry Size
 cme_brokertec_ustreasury_sbe_v10_1.md_entry_size.size = 4
+
+-- Parse: Md Entry Size
+cme_brokertec_ustreasury_sbe_v10_1.md_entry_size.parse = TvbRange.le_uint
 
 -- Display: Md Entry Size
 cme_brokertec_ustreasury_sbe_v10_1.md_entry_size.display = function(value)
@@ -338,7 +359,7 @@ end
 cme_brokertec_ustreasury_sbe_v10_1.md_entry_size.dissect = function(buffer, offset, packet, parent)
   local length = cme_brokertec_ustreasury_sbe_v10_1.md_entry_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_brokertec_ustreasury_sbe_v10_1.md_entry_size.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.md_entry_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.md_entry_size, range, value, display)
@@ -422,6 +443,9 @@ cme_brokertec_ustreasury_sbe_v10_1.md_price_level = {}
 -- Size: Md Price Level
 cme_brokertec_ustreasury_sbe_v10_1.md_price_level.size = 1
 
+-- Parse: Md Price Level
+cme_brokertec_ustreasury_sbe_v10_1.md_price_level.parse = TvbRange.uint
+
 -- Display: Md Price Level
 cme_brokertec_ustreasury_sbe_v10_1.md_price_level.display = function(value)
   -- Check if field has value
@@ -436,7 +460,7 @@ end
 cme_brokertec_ustreasury_sbe_v10_1.md_price_level.dissect = function(buffer, offset, packet, parent)
   local length = cme_brokertec_ustreasury_sbe_v10_1.md_price_level.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_brokertec_ustreasury_sbe_v10_1.md_price_level.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.md_price_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.md_price_level, range, value, display)
@@ -449,6 +473,9 @@ cme_brokertec_ustreasury_sbe_v10_1.md_update_action = {}
 
 -- Size: Md Update Action
 cme_brokertec_ustreasury_sbe_v10_1.md_update_action.size = 1
+
+-- Parse: Md Update Action
+cme_brokertec_ustreasury_sbe_v10_1.md_update_action.parse = TvbRange.uint
 
 -- Display: Md Update Action
 cme_brokertec_ustreasury_sbe_v10_1.md_update_action.labels = {
@@ -465,7 +492,7 @@ end
 cme_brokertec_ustreasury_sbe_v10_1.md_update_action.dissect = function(buffer, offset, packet, parent)
   local length = cme_brokertec_ustreasury_sbe_v10_1.md_update_action.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_brokertec_ustreasury_sbe_v10_1.md_update_action.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.md_update_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.md_update_action, range, value, display)
@@ -479,6 +506,9 @@ cme_brokertec_ustreasury_sbe_v10_1.message_sequence_number = {}
 -- Size: Message Sequence Number
 cme_brokertec_ustreasury_sbe_v10_1.message_sequence_number.size = 4
 
+-- Parse: Message Sequence Number
+cme_brokertec_ustreasury_sbe_v10_1.message_sequence_number.parse = TvbRange.le_uint
+
 -- Display: Message Sequence Number
 cme_brokertec_ustreasury_sbe_v10_1.message_sequence_number.display = function(value)
   return "Message Sequence Number: "..value
@@ -488,7 +518,7 @@ end
 cme_brokertec_ustreasury_sbe_v10_1.message_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = cme_brokertec_ustreasury_sbe_v10_1.message_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_brokertec_ustreasury_sbe_v10_1.message_sequence_number.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.message_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.message_sequence_number, range, value, display)
@@ -502,6 +532,9 @@ cme_brokertec_ustreasury_sbe_v10_1.message_size = {}
 -- Size: Message Size
 cme_brokertec_ustreasury_sbe_v10_1.message_size.size = 2
 
+-- Parse: Message Size
+cme_brokertec_ustreasury_sbe_v10_1.message_size.parse = TvbRange.le_uint
+
 -- Display: Message Size
 cme_brokertec_ustreasury_sbe_v10_1.message_size.display = function(value)
   return "Message Size: "..value
@@ -511,7 +544,7 @@ end
 cme_brokertec_ustreasury_sbe_v10_1.message_size.dissect = function(buffer, offset, packet, parent)
   local length = cme_brokertec_ustreasury_sbe_v10_1.message_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_brokertec_ustreasury_sbe_v10_1.message_size.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.message_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.message_size, range, value, display)
@@ -525,6 +558,9 @@ cme_brokertec_ustreasury_sbe_v10_1.num_in_group = {}
 -- Size: Num In Group
 cme_brokertec_ustreasury_sbe_v10_1.num_in_group.size = 1
 
+-- Parse: Num In Group
+cme_brokertec_ustreasury_sbe_v10_1.num_in_group.parse = TvbRange.uint
+
 -- Display: Num In Group
 cme_brokertec_ustreasury_sbe_v10_1.num_in_group.display = function(value)
   return "Num In Group: "..value
@@ -534,7 +570,7 @@ end
 cme_brokertec_ustreasury_sbe_v10_1.num_in_group.dissect = function(buffer, offset, packet, parent)
   local length = cme_brokertec_ustreasury_sbe_v10_1.num_in_group.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_brokertec_ustreasury_sbe_v10_1.num_in_group.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.num_in_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.num_in_group, range, value, display)
@@ -548,6 +584,9 @@ cme_brokertec_ustreasury_sbe_v10_1.packet_sequence_number = {}
 -- Size: Packet Sequence Number
 cme_brokertec_ustreasury_sbe_v10_1.packet_sequence_number.size = 4
 
+-- Parse: Packet Sequence Number
+cme_brokertec_ustreasury_sbe_v10_1.packet_sequence_number.parse = TvbRange.le_uint
+
 -- Display: Packet Sequence Number
 cme_brokertec_ustreasury_sbe_v10_1.packet_sequence_number.display = function(value)
   return "Packet Sequence Number: "..value
@@ -557,7 +596,7 @@ end
 cme_brokertec_ustreasury_sbe_v10_1.packet_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = cme_brokertec_ustreasury_sbe_v10_1.packet_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_brokertec_ustreasury_sbe_v10_1.packet_sequence_number.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.packet_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.packet_sequence_number, range, value, display)
@@ -570,6 +609,9 @@ cme_brokertec_ustreasury_sbe_v10_1.price_type = {}
 
 -- Size: Price Type
 cme_brokertec_ustreasury_sbe_v10_1.price_type.size = 1
+
+-- Parse: Price Type
+cme_brokertec_ustreasury_sbe_v10_1.price_type.parse = TvbRange.uint
 
 -- Display: Price Type
 cme_brokertec_ustreasury_sbe_v10_1.price_type.display = function(value)
@@ -585,7 +627,7 @@ end
 cme_brokertec_ustreasury_sbe_v10_1.price_type.dissect = function(buffer, offset, packet, parent)
   local length = cme_brokertec_ustreasury_sbe_v10_1.price_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cme_brokertec_ustreasury_sbe_v10_1.price_type.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.price_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.price_type, range, value, display)
@@ -598,6 +640,9 @@ cme_brokertec_ustreasury_sbe_v10_1.schema_id = {}
 
 -- Size: Schema Id
 cme_brokertec_ustreasury_sbe_v10_1.schema_id.size = 2
+
+-- Parse: Schema Id
+cme_brokertec_ustreasury_sbe_v10_1.schema_id.parse = TvbRange.le_uint
 
 -- Display: Schema Id
 cme_brokertec_ustreasury_sbe_v10_1.schema_id.display = function(value)
@@ -612,7 +657,7 @@ end
 cme_brokertec_ustreasury_sbe_v10_1.schema_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_brokertec_ustreasury_sbe_v10_1.schema_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_brokertec_ustreasury_sbe_v10_1.schema_id.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.schema_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.schema_id, range, value, display)
@@ -701,11 +746,14 @@ cme_brokertec_ustreasury_sbe_v10_1.sending_time = {}
 -- Size: Sending Time
 cme_brokertec_ustreasury_sbe_v10_1.sending_time.size = 8
 
+-- Parse: Sending Time
+cme_brokertec_ustreasury_sbe_v10_1.sending_time.parse = TvbRange.le_uint64
+
 -- Dissect: Sending Time
 cme_brokertec_ustreasury_sbe_v10_1.sending_time.dissect = function(buffer, offset, packet, parent)
   local length = cme_brokertec_ustreasury_sbe_v10_1.sending_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_brokertec_ustreasury_sbe_v10_1.sending_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cme_brokertec_ustreasury_sbe_v10_1.fields.sending_time
@@ -763,6 +811,9 @@ cme_brokertec_ustreasury_sbe_v10_1.tcp_sending_time = {}
 -- Size: Tcp Sending Time
 cme_brokertec_ustreasury_sbe_v10_1.tcp_sending_time.size = 8
 
+-- Parse: Tcp Sending Time
+cme_brokertec_ustreasury_sbe_v10_1.tcp_sending_time.parse = TvbRange.le_uint64
+
 -- Display: Tcp Sending Time
 cme_brokertec_ustreasury_sbe_v10_1.tcp_sending_time.display = function(value)
   return "Tcp Sending Time: "..value
@@ -772,7 +823,7 @@ end
 cme_brokertec_ustreasury_sbe_v10_1.tcp_sending_time.dissect = function(buffer, offset, packet, parent)
   local length = cme_brokertec_ustreasury_sbe_v10_1.tcp_sending_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_brokertec_ustreasury_sbe_v10_1.tcp_sending_time.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.tcp_sending_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.tcp_sending_time, range, value, display)
@@ -785,6 +836,9 @@ cme_brokertec_ustreasury_sbe_v10_1.template_id = {}
 
 -- Size: Template Id
 cme_brokertec_ustreasury_sbe_v10_1.template_id.size = 2
+
+-- Parse: Template Id
+cme_brokertec_ustreasury_sbe_v10_1.template_id.parse = TvbRange.le_uint
 
 -- Display: Template Id
 cme_brokertec_ustreasury_sbe_v10_1.template_id.labels = {
@@ -800,7 +854,7 @@ end
 cme_brokertec_ustreasury_sbe_v10_1.template_id.dissect = function(buffer, offset, packet, parent)
   local length = cme_brokertec_ustreasury_sbe_v10_1.template_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_brokertec_ustreasury_sbe_v10_1.template_id.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.template_id, range, value, display)
@@ -850,6 +904,9 @@ cme_brokertec_ustreasury_sbe_v10_1.trade_date = {}
 -- Size: Trade Date
 cme_brokertec_ustreasury_sbe_v10_1.trade_date.size = 2
 
+-- Parse: Trade Date
+cme_brokertec_ustreasury_sbe_v10_1.trade_date.parse = TvbRange.le_uint
+
 -- Display: Trade Date
 cme_brokertec_ustreasury_sbe_v10_1.trade_date.display = function(value)
   -- Check if field has value
@@ -864,7 +921,7 @@ end
 cme_brokertec_ustreasury_sbe_v10_1.trade_date.dissect = function(buffer, offset, packet, parent)
   local length = cme_brokertec_ustreasury_sbe_v10_1.trade_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_brokertec_ustreasury_sbe_v10_1.trade_date.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.trade_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.trade_date, range, value, display)
@@ -877,6 +934,9 @@ cme_brokertec_ustreasury_sbe_v10_1.trade_volume = {}
 
 -- Size: Trade Volume
 cme_brokertec_ustreasury_sbe_v10_1.trade_volume.size = 4
+
+-- Parse: Trade Volume
+cme_brokertec_ustreasury_sbe_v10_1.trade_volume.parse = TvbRange.le_uint
 
 -- Display: Trade Volume
 cme_brokertec_ustreasury_sbe_v10_1.trade_volume.display = function(value)
@@ -892,7 +952,7 @@ end
 cme_brokertec_ustreasury_sbe_v10_1.trade_volume.dissect = function(buffer, offset, packet, parent)
   local length = cme_brokertec_ustreasury_sbe_v10_1.trade_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_brokertec_ustreasury_sbe_v10_1.trade_volume.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.trade_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.trade_volume, range, value, display)
@@ -906,11 +966,14 @@ cme_brokertec_ustreasury_sbe_v10_1.transact_time = {}
 -- Size: Transact Time
 cme_brokertec_ustreasury_sbe_v10_1.transact_time.size = 8
 
+-- Parse: Transact Time
+cme_brokertec_ustreasury_sbe_v10_1.transact_time.parse = TvbRange.le_uint64
+
 -- Dissect: Transact Time
 cme_brokertec_ustreasury_sbe_v10_1.transact_time.dissect = function(buffer, offset, packet, parent)
   local length = cme_brokertec_ustreasury_sbe_v10_1.transact_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cme_brokertec_ustreasury_sbe_v10_1.transact_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cme_brokertec_ustreasury_sbe_v10_1.fields.transact_time
@@ -929,6 +992,9 @@ cme_brokertec_ustreasury_sbe_v10_1.version = {}
 -- Size: Version
 cme_brokertec_ustreasury_sbe_v10_1.version.size = 2
 
+-- Parse: Version
+cme_brokertec_ustreasury_sbe_v10_1.version.parse = TvbRange.le_uint
+
 -- Display: Version
 cme_brokertec_ustreasury_sbe_v10_1.version.display = function(value)
   if value == 1 then
@@ -942,7 +1008,7 @@ end
 cme_brokertec_ustreasury_sbe_v10_1.version.dissect = function(buffer, offset, packet, parent)
   local length = cme_brokertec_ustreasury_sbe_v10_1.version.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cme_brokertec_ustreasury_sbe_v10_1.version.parse(range)
   local display = cme_brokertec_ustreasury_sbe_v10_1.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cme_brokertec_ustreasury_sbe_v10_1.fields.version, range, value, display)

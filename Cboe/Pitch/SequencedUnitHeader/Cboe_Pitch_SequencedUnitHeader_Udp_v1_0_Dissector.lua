@@ -74,6 +74,9 @@ cboe_pitch_sequencedunitheader_udp_v1_0.length = {}
 -- Size: Length
 cboe_pitch_sequencedunitheader_udp_v1_0.length.size = 2
 
+-- Parse: Length
+cboe_pitch_sequencedunitheader_udp_v1_0.length.parse = TvbRange.le_uint
+
 -- Display: Length
 cboe_pitch_sequencedunitheader_udp_v1_0.length.display = function(value)
   return "Length: "..value
@@ -83,7 +86,7 @@ end
 cboe_pitch_sequencedunitheader_udp_v1_0.length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_pitch_sequencedunitheader_udp_v1_0.length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_pitch_sequencedunitheader_udp_v1_0.length.parse(range)
   local display = cboe_pitch_sequencedunitheader_udp_v1_0.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_pitch_sequencedunitheader_udp_v1_0.fields.length, range, value, display)
@@ -97,6 +100,9 @@ cboe_pitch_sequencedunitheader_udp_v1_0.message_count = {}
 -- Size: Message Count
 cboe_pitch_sequencedunitheader_udp_v1_0.message_count.size = 1
 
+-- Parse: Message Count
+cboe_pitch_sequencedunitheader_udp_v1_0.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 cboe_pitch_sequencedunitheader_udp_v1_0.message_count.display = function(value)
   return "Message Count: "..value
@@ -106,7 +112,7 @@ end
 cboe_pitch_sequencedunitheader_udp_v1_0.message_count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_pitch_sequencedunitheader_udp_v1_0.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_pitch_sequencedunitheader_udp_v1_0.message_count.parse(range)
   local display = cboe_pitch_sequencedunitheader_udp_v1_0.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_pitch_sequencedunitheader_udp_v1_0.fields.message_count, range, value, display)
@@ -120,6 +126,9 @@ cboe_pitch_sequencedunitheader_udp_v1_0.message_length = {}
 -- Size: Message Length
 cboe_pitch_sequencedunitheader_udp_v1_0.message_length.size = 1
 
+-- Parse: Message Length
+cboe_pitch_sequencedunitheader_udp_v1_0.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 cboe_pitch_sequencedunitheader_udp_v1_0.message_length.display = function(value)
   return "Message Length: "..value
@@ -129,7 +138,7 @@ end
 cboe_pitch_sequencedunitheader_udp_v1_0.message_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_pitch_sequencedunitheader_udp_v1_0.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_pitch_sequencedunitheader_udp_v1_0.message_length.parse(range)
   local display = cboe_pitch_sequencedunitheader_udp_v1_0.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_pitch_sequencedunitheader_udp_v1_0.fields.message_length, range, value, display)
@@ -143,6 +152,9 @@ cboe_pitch_sequencedunitheader_udp_v1_0.message_type = {}
 -- Size: Message Type
 cboe_pitch_sequencedunitheader_udp_v1_0.message_type.size = 1
 
+-- Parse: Message Type
+cboe_pitch_sequencedunitheader_udp_v1_0.message_type.parse = TvbRange.uint
+
 -- Display: Message Type
 cboe_pitch_sequencedunitheader_udp_v1_0.message_type.display = function(value)
   return "Message Type: "..value
@@ -152,7 +164,7 @@ end
 cboe_pitch_sequencedunitheader_udp_v1_0.message_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_pitch_sequencedunitheader_udp_v1_0.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_pitch_sequencedunitheader_udp_v1_0.message_type.parse(range)
   local display = cboe_pitch_sequencedunitheader_udp_v1_0.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_pitch_sequencedunitheader_udp_v1_0.fields.message_type, range, value, display)
@@ -185,6 +197,9 @@ cboe_pitch_sequencedunitheader_udp_v1_0.sequence = {}
 -- Size: Sequence
 cboe_pitch_sequencedunitheader_udp_v1_0.sequence.size = 4
 
+-- Parse: Sequence
+cboe_pitch_sequencedunitheader_udp_v1_0.sequence.parse = TvbRange.le_uint
+
 -- Display: Sequence
 cboe_pitch_sequencedunitheader_udp_v1_0.sequence.display = function(value)
   return "Sequence: "..value
@@ -194,7 +209,7 @@ end
 cboe_pitch_sequencedunitheader_udp_v1_0.sequence.dissect = function(buffer, offset, packet, parent)
   local length = cboe_pitch_sequencedunitheader_udp_v1_0.sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_pitch_sequencedunitheader_udp_v1_0.sequence.parse(range)
   local display = cboe_pitch_sequencedunitheader_udp_v1_0.sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_pitch_sequencedunitheader_udp_v1_0.fields.sequence, range, value, display)
@@ -208,6 +223,9 @@ cboe_pitch_sequencedunitheader_udp_v1_0.unit = {}
 -- Size: Unit
 cboe_pitch_sequencedunitheader_udp_v1_0.unit.size = 1
 
+-- Parse: Unit
+cboe_pitch_sequencedunitheader_udp_v1_0.unit.parse = TvbRange.uint
+
 -- Display: Unit
 cboe_pitch_sequencedunitheader_udp_v1_0.unit.display = function(value)
   return "Unit: "..value
@@ -217,7 +235,7 @@ end
 cboe_pitch_sequencedunitheader_udp_v1_0.unit.dissect = function(buffer, offset, packet, parent)
   local length = cboe_pitch_sequencedunitheader_udp_v1_0.unit.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_pitch_sequencedunitheader_udp_v1_0.unit.parse(range)
   local display = cboe_pitch_sequencedunitheader_udp_v1_0.unit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_pitch_sequencedunitheader_udp_v1_0.fields.unit, range, value, display)

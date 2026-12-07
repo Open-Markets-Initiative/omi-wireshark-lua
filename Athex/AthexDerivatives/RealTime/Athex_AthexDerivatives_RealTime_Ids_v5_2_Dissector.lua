@@ -136,7 +136,7 @@ omi_athex_athexderivatives_realtime_ids_v5_2.fields.quote_level_index = ProtoFie
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number = ProtoExpert.new("omi.athex.athexderivatives.realtime.ids.v5.2.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_athex_athexderivatives_realtime_ids_v5_2.experts.not_a_number = ProtoExpert.new("athex.athexderivatives.realtime.ids.v5.2.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Athex AthexDerivatives RealTime Ids 5.2 Formatting
@@ -589,6 +589,9 @@ athex_athexderivatives_realtime_ids_v5_2.board_id = {}
 -- Size: Board Id
 athex_athexderivatives_realtime_ids_v5_2.board_id.size = 1
 
+-- Parse: Board Id
+athex_athexderivatives_realtime_ids_v5_2.board_id.parse = TvbRange.string
+
 -- Display: Board Id
 athex_athexderivatives_realtime_ids_v5_2.board_id.labels = {
   ["M"] = "Board Id: Main Board (M)",
@@ -606,7 +609,7 @@ end
 athex_athexderivatives_realtime_ids_v5_2.board_id.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexderivatives_realtime_ids_v5_2.board_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexderivatives_realtime_ids_v5_2.board_id.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.board_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.board_id, range, value, display)
@@ -619,6 +622,9 @@ athex_athexderivatives_realtime_ids_v5_2.buy_algo_flag = {}
 
 -- Size: Buy Algo Flag
 athex_athexderivatives_realtime_ids_v5_2.buy_algo_flag.size = 1
+
+-- Parse: Buy Algo Flag
+athex_athexderivatives_realtime_ids_v5_2.buy_algo_flag.parse = TvbRange.string
 
 -- Display: Buy Algo Flag
 athex_athexderivatives_realtime_ids_v5_2.buy_algo_flag.labels = {
@@ -633,7 +639,7 @@ end
 athex_athexderivatives_realtime_ids_v5_2.buy_algo_flag.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexderivatives_realtime_ids_v5_2.buy_algo_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexderivatives_realtime_ids_v5_2.buy_algo_flag.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.buy_algo_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.buy_algo_flag, range, value, display)
@@ -712,6 +718,9 @@ athex_athexderivatives_realtime_ids_v5_2.buy_order_type = {}
 -- Size: Buy Order Type
 athex_athexderivatives_realtime_ids_v5_2.buy_order_type.size = 1
 
+-- Parse: Buy Order Type
+athex_athexderivatives_realtime_ids_v5_2.buy_order_type.parse = TvbRange.string
+
 -- Display: Buy Order Type
 athex_athexderivatives_realtime_ids_v5_2.buy_order_type.labels = {
   ["B"] = "Buy Order Type: Strategy (B)",
@@ -727,7 +736,7 @@ end
 athex_athexderivatives_realtime_ids_v5_2.buy_order_type.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexderivatives_realtime_ids_v5_2.buy_order_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexderivatives_realtime_ids_v5_2.buy_order_type.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.buy_order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.buy_order_type, range, value, display)
@@ -1011,6 +1020,9 @@ athex_athexderivatives_realtime_ids_v5_2.dupl_flag = {}
 -- Size: Dupl Flag
 athex_athexderivatives_realtime_ids_v5_2.dupl_flag.size = 1
 
+-- Parse: Dupl Flag
+athex_athexderivatives_realtime_ids_v5_2.dupl_flag.parse = TvbRange.string
+
 -- Display: Dupl Flag
 athex_athexderivatives_realtime_ids_v5_2.dupl_flag.labels = {
   ["Y"] = "Dupl Flag: Flag On (Y)",
@@ -1024,7 +1036,7 @@ end
 athex_athexderivatives_realtime_ids_v5_2.dupl_flag.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexderivatives_realtime_ids_v5_2.dupl_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexderivatives_realtime_ids_v5_2.dupl_flag.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.dupl_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.dupl_flag, range, value, display)
@@ -1057,6 +1069,9 @@ athex_athexderivatives_realtime_ids_v5_2.etx = {}
 -- Size: Etx
 athex_athexderivatives_realtime_ids_v5_2.etx.size = 1
 
+-- Parse: Etx
+athex_athexderivatives_realtime_ids_v5_2.etx.parse = TvbRange.uint
+
 -- Display: Etx
 athex_athexderivatives_realtime_ids_v5_2.etx.display = function(value)
   if value == 3 then
@@ -1070,7 +1085,7 @@ end
 athex_athexderivatives_realtime_ids_v5_2.etx.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexderivatives_realtime_ids_v5_2.etx.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = athex_athexderivatives_realtime_ids_v5_2.etx.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.etx.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.etx, range, value, display)
@@ -1148,6 +1163,9 @@ athex_athexderivatives_realtime_ids_v5_2.halt_suspend_reason = {}
 -- Size: Halt Suspend Reason
 athex_athexderivatives_realtime_ids_v5_2.halt_suspend_reason.size = 1
 
+-- Parse: Halt Suspend Reason
+athex_athexderivatives_realtime_ids_v5_2.halt_suspend_reason.parse = TvbRange.string
+
 -- Display: Halt Suspend Reason
 athex_athexderivatives_realtime_ids_v5_2.halt_suspend_reason.display = function(value)
   if value == " " then
@@ -1167,7 +1185,7 @@ end
 athex_athexderivatives_realtime_ids_v5_2.halt_suspend_reason.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexderivatives_realtime_ids_v5_2.halt_suspend_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexderivatives_realtime_ids_v5_2.halt_suspend_reason.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.halt_suspend_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.halt_suspend_reason, range, value, display)
@@ -1271,6 +1289,9 @@ athex_athexderivatives_realtime_ids_v5_2.instrument_status = {}
 -- Size: Instrument Status
 athex_athexderivatives_realtime_ids_v5_2.instrument_status.size = 1
 
+-- Parse: Instrument Status
+athex_athexderivatives_realtime_ids_v5_2.instrument_status.parse = TvbRange.string
+
 -- Display: Instrument Status
 athex_athexderivatives_realtime_ids_v5_2.instrument_status.labels = {
   ["A"] = "Instrument Status: Active (A)",
@@ -1287,7 +1308,7 @@ end
 athex_athexderivatives_realtime_ids_v5_2.instrument_status.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexderivatives_realtime_ids_v5_2.instrument_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexderivatives_realtime_ids_v5_2.instrument_status.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.instrument_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.instrument_status, range, value, display)
@@ -1437,6 +1458,9 @@ athex_athexderivatives_realtime_ids_v5_2.lrc = {}
 -- Size: Lrc
 athex_athexderivatives_realtime_ids_v5_2.lrc.size = 1
 
+-- Parse: Lrc
+athex_athexderivatives_realtime_ids_v5_2.lrc.parse = TvbRange.uint
+
 -- Display: Lrc
 athex_athexderivatives_realtime_ids_v5_2.lrc.display = function(value)
   return "Lrc: "..value
@@ -1446,7 +1470,7 @@ end
 athex_athexderivatives_realtime_ids_v5_2.lrc.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexderivatives_realtime_ids_v5_2.lrc.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = athex_athexderivatives_realtime_ids_v5_2.lrc.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.lrc.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.lrc, range, value, display)
@@ -1460,6 +1484,9 @@ athex_athexderivatives_realtime_ids_v5_2.market_id = {}
 -- Size: Market Id
 athex_athexderivatives_realtime_ids_v5_2.market_id.size = 1
 
+-- Parse: Market Id
+athex_athexderivatives_realtime_ids_v5_2.market_id.parse = TvbRange.string
+
 -- Display: Market Id
 athex_athexderivatives_realtime_ids_v5_2.market_id.display = function(value)
   return "Market Id: "..value
@@ -1469,7 +1496,7 @@ end
 athex_athexderivatives_realtime_ids_v5_2.market_id.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexderivatives_realtime_ids_v5_2.market_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexderivatives_realtime_ids_v5_2.market_id.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.market_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.market_id, range, value, display)
@@ -1482,6 +1509,9 @@ athex_athexderivatives_realtime_ids_v5_2.market_status = {}
 
 -- Size: Market Status
 athex_athexderivatives_realtime_ids_v5_2.market_status.size = 1
+
+-- Parse: Market Status
+athex_athexderivatives_realtime_ids_v5_2.market_status.parse = TvbRange.string
 
 -- Display: Market Status
 athex_athexderivatives_realtime_ids_v5_2.market_status.labels = {
@@ -1502,7 +1532,7 @@ end
 athex_athexderivatives_realtime_ids_v5_2.market_status.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexderivatives_realtime_ids_v5_2.market_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexderivatives_realtime_ids_v5_2.market_status.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.market_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.market_status, range, value, display)
@@ -1561,6 +1591,9 @@ athex_athexderivatives_realtime_ids_v5_2.message_category = {}
 -- Size: Message Category
 athex_athexderivatives_realtime_ids_v5_2.message_category.size = 1
 
+-- Parse: Message Category
+athex_athexderivatives_realtime_ids_v5_2.message_category.parse = TvbRange.string
+
 -- Display: Message Category
 athex_athexderivatives_realtime_ids_v5_2.message_category.labels = {
   ["K"] = "Message Category: Control Message (K)",
@@ -1587,7 +1620,7 @@ end
 athex_athexderivatives_realtime_ids_v5_2.message_category.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexderivatives_realtime_ids_v5_2.message_category.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexderivatives_realtime_ids_v5_2.message_category.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.message_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.message_category, range, value, display)
@@ -1639,6 +1672,9 @@ athex_athexderivatives_realtime_ids_v5_2.message_subcategory = {}
 -- Size: Message Subcategory
 athex_athexderivatives_realtime_ids_v5_2.message_subcategory.size = 1
 
+-- Parse: Message Subcategory
+athex_athexderivatives_realtime_ids_v5_2.message_subcategory.parse = TvbRange.string
+
 -- Display: Message Subcategory
 athex_athexderivatives_realtime_ids_v5_2.message_subcategory.display = function(value)
   if value == " " then
@@ -1682,7 +1718,7 @@ end
 athex_athexderivatives_realtime_ids_v5_2.message_subcategory.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexderivatives_realtime_ids_v5_2.message_subcategory.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexderivatives_realtime_ids_v5_2.message_subcategory.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.message_subcategory.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.message_subcategory, range, value, display)
@@ -1695,6 +1731,9 @@ athex_athexderivatives_realtime_ids_v5_2.message_type = {}
 
 -- Size: Message Type
 athex_athexderivatives_realtime_ids_v5_2.message_type.size = 1
+
+-- Parse: Message Type
+athex_athexderivatives_realtime_ids_v5_2.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 athex_athexderivatives_realtime_ids_v5_2.message_type.labels = {
@@ -1712,7 +1751,7 @@ end
 athex_athexderivatives_realtime_ids_v5_2.message_type.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexderivatives_realtime_ids_v5_2.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexderivatives_realtime_ids_v5_2.message_type.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.message_type, range, value, display)
@@ -1927,6 +1966,9 @@ athex_athexderivatives_realtime_ids_v5_2.order_lifetime = {}
 -- Size: Order Lifetime
 athex_athexderivatives_realtime_ids_v5_2.order_lifetime.size = 1
 
+-- Parse: Order Lifetime
+athex_athexderivatives_realtime_ids_v5_2.order_lifetime.parse = TvbRange.string
+
 -- Display: Order Lifetime
 athex_athexderivatives_realtime_ids_v5_2.order_lifetime.labels = {
   ["D"] = "Order Lifetime: Day (D)",
@@ -1942,7 +1984,7 @@ end
 athex_athexderivatives_realtime_ids_v5_2.order_lifetime.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexderivatives_realtime_ids_v5_2.order_lifetime.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexderivatives_realtime_ids_v5_2.order_lifetime.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.order_lifetime.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.order_lifetime, range, value, display)
@@ -2021,6 +2063,9 @@ athex_athexderivatives_realtime_ids_v5_2.order_release_time = {}
 -- Size: Order Release Time
 athex_athexderivatives_realtime_ids_v5_2.order_release_time.size = 12
 
+-- Parse: Order Release Time
+athex_athexderivatives_realtime_ids_v5_2.order_release_time.parse = TvbRange.string
+
 -- Display: Order Release Time
 athex_athexderivatives_realtime_ids_v5_2.order_release_time.display = function(value)
   if #value < 12 then
@@ -2034,7 +2079,7 @@ end
 athex_athexderivatives_realtime_ids_v5_2.order_release_time.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexderivatives_realtime_ids_v5_2.order_release_time.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexderivatives_realtime_ids_v5_2.order_release_time.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.order_release_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.order_release_time, range, value, display)
@@ -2078,6 +2123,9 @@ athex_athexderivatives_realtime_ids_v5_2.order_type = {}
 -- Size: Order Type
 athex_athexderivatives_realtime_ids_v5_2.order_type.size = 1
 
+-- Parse: Order Type
+athex_athexderivatives_realtime_ids_v5_2.order_type.parse = TvbRange.string
+
 -- Display: Order Type
 athex_athexderivatives_realtime_ids_v5_2.order_type.labels = {
   ["B"] = "Order Type: Strategy (B)",
@@ -2093,7 +2141,7 @@ end
 athex_athexderivatives_realtime_ids_v5_2.order_type.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexderivatives_realtime_ids_v5_2.order_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexderivatives_realtime_ids_v5_2.order_type.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.order_type, range, value, display)
@@ -2106,6 +2154,9 @@ athex_athexderivatives_realtime_ids_v5_2.original_price_type = {}
 
 -- Size: Original Price Type
 athex_athexderivatives_realtime_ids_v5_2.original_price_type.size = 1
+
+-- Parse: Original Price Type
+athex_athexderivatives_realtime_ids_v5_2.original_price_type.parse = TvbRange.string
 
 -- Display: Original Price Type
 athex_athexderivatives_realtime_ids_v5_2.original_price_type.labels = {
@@ -2123,7 +2174,7 @@ end
 athex_athexderivatives_realtime_ids_v5_2.original_price_type.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexderivatives_realtime_ids_v5_2.original_price_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexderivatives_realtime_ids_v5_2.original_price_type.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.original_price_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.original_price_type, range, value, display)
@@ -2136,6 +2187,9 @@ athex_athexderivatives_realtime_ids_v5_2.phase_id = {}
 
 -- Size: Phase Id
 athex_athexderivatives_realtime_ids_v5_2.phase_id.size = 1
+
+-- Parse: Phase Id
+athex_athexderivatives_realtime_ids_v5_2.phase_id.parse = TvbRange.string
 
 -- Display: Phase Id
 athex_athexderivatives_realtime_ids_v5_2.phase_id.display = function(value)
@@ -2165,7 +2219,7 @@ end
 athex_athexderivatives_realtime_ids_v5_2.phase_id.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexderivatives_realtime_ids_v5_2.phase_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexderivatives_realtime_ids_v5_2.phase_id.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.phase_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.phase_id, range, value, display)
@@ -2224,6 +2278,9 @@ athex_athexderivatives_realtime_ids_v5_2.price_flag = {}
 -- Size: Price Flag
 athex_athexderivatives_realtime_ids_v5_2.price_flag.size = 1
 
+-- Parse: Price Flag
+athex_athexderivatives_realtime_ids_v5_2.price_flag.parse = TvbRange.string
+
 -- Display: Price Flag
 athex_athexderivatives_realtime_ids_v5_2.price_flag.labels = {
   ["0"] = "Price Flag: Projected Auction Price (0)",
@@ -2239,7 +2296,7 @@ end
 athex_athexderivatives_realtime_ids_v5_2.price_flag.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexderivatives_realtime_ids_v5_2.price_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexderivatives_realtime_ids_v5_2.price_flag.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.price_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.price_flag, range, value, display)
@@ -2340,6 +2397,9 @@ athex_athexderivatives_realtime_ids_v5_2.sdiv_flag = {}
 -- Size: Sdiv Flag
 athex_athexderivatives_realtime_ids_v5_2.sdiv_flag.size = 1
 
+-- Parse: Sdiv Flag
+athex_athexderivatives_realtime_ids_v5_2.sdiv_flag.parse = TvbRange.string
+
 -- Display: Sdiv Flag
 athex_athexderivatives_realtime_ids_v5_2.sdiv_flag.labels = {
   ["Y"] = "Sdiv Flag: Flag On (Y)",
@@ -2353,7 +2413,7 @@ end
 athex_athexderivatives_realtime_ids_v5_2.sdiv_flag.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexderivatives_realtime_ids_v5_2.sdiv_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexderivatives_realtime_ids_v5_2.sdiv_flag.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.sdiv_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.sdiv_flag, range, value, display)
@@ -2366,6 +2426,9 @@ athex_athexderivatives_realtime_ids_v5_2.sell_algo_flag = {}
 
 -- Size: Sell Algo Flag
 athex_athexderivatives_realtime_ids_v5_2.sell_algo_flag.size = 1
+
+-- Parse: Sell Algo Flag
+athex_athexderivatives_realtime_ids_v5_2.sell_algo_flag.parse = TvbRange.string
 
 -- Display: Sell Algo Flag
 athex_athexderivatives_realtime_ids_v5_2.sell_algo_flag.labels = {
@@ -2380,7 +2443,7 @@ end
 athex_athexderivatives_realtime_ids_v5_2.sell_algo_flag.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexderivatives_realtime_ids_v5_2.sell_algo_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexderivatives_realtime_ids_v5_2.sell_algo_flag.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.sell_algo_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.sell_algo_flag, range, value, display)
@@ -2459,6 +2522,9 @@ athex_athexderivatives_realtime_ids_v5_2.sell_order_type = {}
 -- Size: Sell Order Type
 athex_athexderivatives_realtime_ids_v5_2.sell_order_type.size = 1
 
+-- Parse: Sell Order Type
+athex_athexderivatives_realtime_ids_v5_2.sell_order_type.parse = TvbRange.string
+
 -- Display: Sell Order Type
 athex_athexderivatives_realtime_ids_v5_2.sell_order_type.labels = {
   ["B"] = "Sell Order Type: Strategy (B)",
@@ -2474,7 +2540,7 @@ end
 athex_athexderivatives_realtime_ids_v5_2.sell_order_type.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexderivatives_realtime_ids_v5_2.sell_order_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexderivatives_realtime_ids_v5_2.sell_order_type.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.sell_order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.sell_order_type, range, value, display)
@@ -2487,6 +2553,9 @@ athex_athexderivatives_realtime_ids_v5_2.side = {}
 
 -- Size: Side
 athex_athexderivatives_realtime_ids_v5_2.side.size = 1
+
+-- Parse: Side
+athex_athexderivatives_realtime_ids_v5_2.side.parse = TvbRange.string
 
 -- Display: Side
 athex_athexderivatives_realtime_ids_v5_2.side.labels = {
@@ -2502,7 +2571,7 @@ end
 athex_athexderivatives_realtime_ids_v5_2.side.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexderivatives_realtime_ids_v5_2.side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexderivatives_realtime_ids_v5_2.side.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.side, range, value, display)
@@ -2515,6 +2584,9 @@ athex_athexderivatives_realtime_ids_v5_2.soh = {}
 
 -- Size: Soh
 athex_athexderivatives_realtime_ids_v5_2.soh.size = 1
+
+-- Parse: Soh
+athex_athexderivatives_realtime_ids_v5_2.soh.parse = TvbRange.uint
 
 -- Display: Soh
 athex_athexderivatives_realtime_ids_v5_2.soh.display = function(value)
@@ -2529,7 +2601,7 @@ end
 athex_athexderivatives_realtime_ids_v5_2.soh.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexderivatives_realtime_ids_v5_2.soh.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = athex_athexderivatives_realtime_ids_v5_2.soh.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.soh.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.soh, range, value, display)
@@ -2542,6 +2614,9 @@ athex_athexderivatives_realtime_ids_v5_2.special_conditions = {}
 
 -- Size: Special Conditions
 athex_athexderivatives_realtime_ids_v5_2.special_conditions.size = 1
+
+-- Parse: Special Conditions
+athex_athexderivatives_realtime_ids_v5_2.special_conditions.parse = TvbRange.string
 
 -- Display: Special Conditions
 athex_athexderivatives_realtime_ids_v5_2.special_conditions.labels = {
@@ -2563,7 +2638,7 @@ end
 athex_athexderivatives_realtime_ids_v5_2.special_conditions.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexderivatives_realtime_ids_v5_2.special_conditions.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexderivatives_realtime_ids_v5_2.special_conditions.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.special_conditions.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.special_conditions, range, value, display)
@@ -2898,6 +2973,9 @@ athex_athexderivatives_realtime_ids_v5_2.trade_source = {}
 -- Size: Trade Source
 athex_athexderivatives_realtime_ids_v5_2.trade_source.size = 1
 
+-- Parse: Trade Source
+athex_athexderivatives_realtime_ids_v5_2.trade_source.parse = TvbRange.string
+
 -- Display: Trade Source
 athex_athexderivatives_realtime_ids_v5_2.trade_source.labels = {
   ["T"] = "Trade Source: Trading Platform (T)",
@@ -2912,7 +2990,7 @@ end
 athex_athexderivatives_realtime_ids_v5_2.trade_source.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexderivatives_realtime_ids_v5_2.trade_source.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexderivatives_realtime_ids_v5_2.trade_source.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.trade_source.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.trade_source, range, value, display)
@@ -2925,6 +3003,9 @@ athex_athexderivatives_realtime_ids_v5_2.trade_type = {}
 
 -- Size: Trade Type
 athex_athexderivatives_realtime_ids_v5_2.trade_type.size = 1
+
+-- Parse: Trade Type
+athex_athexderivatives_realtime_ids_v5_2.trade_type.parse = TvbRange.string
 
 -- Display: Trade Type
 athex_athexderivatives_realtime_ids_v5_2.trade_type.labels = {
@@ -2941,7 +3022,7 @@ end
 athex_athexderivatives_realtime_ids_v5_2.trade_type.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexderivatives_realtime_ids_v5_2.trade_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexderivatives_realtime_ids_v5_2.trade_type.parse(range)
   local display = athex_athexderivatives_realtime_ids_v5_2.trade_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexderivatives_realtime_ids_v5_2.fields.trade_type, range, value, display)
@@ -3583,6 +3664,9 @@ athex_athexderivatives_realtime_ids_v5_2.sell_waiver_indicator = {}
 -- Size: Sell Waiver Indicator
 athex_athexderivatives_realtime_ids_v5_2.sell_waiver_indicator.size = 4
 
+-- Parse: Sell Waiver Indicator
+athex_athexderivatives_realtime_ids_v5_2.sell_waiver_indicator.parse = TvbRange.string
+
 -- Display: Sell Waiver Indicator
 athex_athexderivatives_realtime_ids_v5_2.sell_waiver_indicator.display = function(range, value, packet, parent)
   local flags = {}
@@ -3641,7 +3725,7 @@ end
 athex_athexderivatives_realtime_ids_v5_2.sell_waiver_indicator.dissect = function(buffer, offset, packet, parent)
   local size = athex_athexderivatives_realtime_ids_v5_2.sell_waiver_indicator.size
   local range = buffer(offset, size)
-  local value = tonumber(range:string())
+  local value = tonumber(athex_athexderivatives_realtime_ids_v5_2.sell_waiver_indicator.parse(range))
 
   if value == nil then
     -- Digits that are no number: label it so, flag the protocol expert, add no bits
@@ -3664,6 +3748,9 @@ athex_athexderivatives_realtime_ids_v5_2.buy_waiver_indicator = {}
 
 -- Size: Buy Waiver Indicator
 athex_athexderivatives_realtime_ids_v5_2.buy_waiver_indicator.size = 4
+
+-- Parse: Buy Waiver Indicator
+athex_athexderivatives_realtime_ids_v5_2.buy_waiver_indicator.parse = TvbRange.string
 
 -- Display: Buy Waiver Indicator
 athex_athexderivatives_realtime_ids_v5_2.buy_waiver_indicator.display = function(range, value, packet, parent)
@@ -3723,7 +3810,7 @@ end
 athex_athexderivatives_realtime_ids_v5_2.buy_waiver_indicator.dissect = function(buffer, offset, packet, parent)
   local size = athex_athexderivatives_realtime_ids_v5_2.buy_waiver_indicator.size
   local range = buffer(offset, size)
-  local value = tonumber(range:string())
+  local value = tonumber(athex_athexderivatives_realtime_ids_v5_2.buy_waiver_indicator.parse(range))
 
   if value == nil then
     -- Digits that are no number: label it so, flag the protocol expert, add no bits

@@ -91,7 +91,7 @@ omi_athex_athexsecurities_relaxed_ids_v5_2.fields.apa_pre_trade_message = ProtoF
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_athex_athexsecurities_relaxed_ids_v5_2.experts.not_a_number = ProtoExpert.new("omi.athex.athexsecurities.relaxed.ids.v5.2.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_athex_athexsecurities_relaxed_ids_v5_2.experts.not_a_number = ProtoExpert.new("athex.athexsecurities.relaxed.ids.v5.2.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Athex AthexSecurities Relaxed Ids 5.2 Formatting
@@ -217,6 +217,9 @@ athex_athexsecurities_relaxed_ids_v5_2.coaf = {}
 -- Size: Coaf
 athex_athexsecurities_relaxed_ids_v5_2.coaf.size = 1
 
+-- Parse: Coaf
+athex_athexsecurities_relaxed_ids_v5_2.coaf.parse = TvbRange.string
+
 -- Display: Coaf
 athex_athexsecurities_relaxed_ids_v5_2.coaf.labels = {
   ["0"] = "Coaf: False (0)",
@@ -231,7 +234,7 @@ end
 athex_athexsecurities_relaxed_ids_v5_2.coaf.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexsecurities_relaxed_ids_v5_2.coaf.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexsecurities_relaxed_ids_v5_2.coaf.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.coaf.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.coaf, range, value, display)
@@ -244,6 +247,9 @@ athex_athexsecurities_relaxed_ids_v5_2.datf = {}
 
 -- Size: Datf
 athex_athexsecurities_relaxed_ids_v5_2.datf.size = 1
+
+-- Parse: Datf
+athex_athexsecurities_relaxed_ids_v5_2.datf.parse = TvbRange.string
 
 -- Display: Datf
 athex_athexsecurities_relaxed_ids_v5_2.datf.labels = {
@@ -259,7 +265,7 @@ end
 athex_athexsecurities_relaxed_ids_v5_2.datf.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexsecurities_relaxed_ids_v5_2.datf.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexsecurities_relaxed_ids_v5_2.datf.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.datf.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.datf, range, value, display)
@@ -272,6 +278,9 @@ athex_athexsecurities_relaxed_ids_v5_2.deferral_indicator = {}
 
 -- Size: Deferral Indicator
 athex_athexsecurities_relaxed_ids_v5_2.deferral_indicator.size = 1
+
+-- Parse: Deferral Indicator
+athex_athexsecurities_relaxed_ids_v5_2.deferral_indicator.parse = TvbRange.string
 
 -- Display: Deferral Indicator
 athex_athexsecurities_relaxed_ids_v5_2.deferral_indicator.labels = {
@@ -287,7 +296,7 @@ end
 athex_athexsecurities_relaxed_ids_v5_2.deferral_indicator.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexsecurities_relaxed_ids_v5_2.deferral_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexsecurities_relaxed_ids_v5_2.deferral_indicator.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.deferral_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.deferral_indicator, range, value, display)
@@ -330,6 +339,9 @@ athex_athexsecurities_relaxed_ids_v5_2.etx = {}
 -- Size: Etx
 athex_athexsecurities_relaxed_ids_v5_2.etx.size = 1
 
+-- Parse: Etx
+athex_athexsecurities_relaxed_ids_v5_2.etx.parse = TvbRange.uint
+
 -- Display: Etx
 athex_athexsecurities_relaxed_ids_v5_2.etx.display = function(value)
   if value == 3 then
@@ -343,7 +355,7 @@ end
 athex_athexsecurities_relaxed_ids_v5_2.etx.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexsecurities_relaxed_ids_v5_2.etx.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = athex_athexsecurities_relaxed_ids_v5_2.etx.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.etx.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.etx, range, value, display)
@@ -433,6 +445,9 @@ athex_athexsecurities_relaxed_ids_v5_2.fula = {}
 -- Size: Fula
 athex_athexsecurities_relaxed_ids_v5_2.fula.size = 1
 
+-- Parse: Fula
+athex_athexsecurities_relaxed_ids_v5_2.fula.parse = TvbRange.string
+
 -- Display: Fula
 athex_athexsecurities_relaxed_ids_v5_2.fula.labels = {
   ["0"] = "Fula: False (0)",
@@ -447,7 +462,7 @@ end
 athex_athexsecurities_relaxed_ids_v5_2.fula.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexsecurities_relaxed_ids_v5_2.fula.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexsecurities_relaxed_ids_v5_2.fula.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.fula.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.fula, range, value, display)
@@ -460,6 +475,9 @@ athex_athexsecurities_relaxed_ids_v5_2.fulf = {}
 
 -- Size: Fulf
 athex_athexsecurities_relaxed_ids_v5_2.fulf.size = 1
+
+-- Parse: Fulf
+athex_athexsecurities_relaxed_ids_v5_2.fulf.parse = TvbRange.string
 
 -- Display: Fulf
 athex_athexsecurities_relaxed_ids_v5_2.fulf.labels = {
@@ -475,7 +493,7 @@ end
 athex_athexsecurities_relaxed_ids_v5_2.fulf.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexsecurities_relaxed_ids_v5_2.fulf.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexsecurities_relaxed_ids_v5_2.fulf.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.fulf.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.fulf, range, value, display)
@@ -488,6 +506,9 @@ athex_athexsecurities_relaxed_ids_v5_2.fulj = {}
 
 -- Size: Fulj
 athex_athexsecurities_relaxed_ids_v5_2.fulj.size = 1
+
+-- Parse: Fulj
+athex_athexsecurities_relaxed_ids_v5_2.fulj.parse = TvbRange.string
 
 -- Display: Fulj
 athex_athexsecurities_relaxed_ids_v5_2.fulj.labels = {
@@ -503,7 +524,7 @@ end
 athex_athexsecurities_relaxed_ids_v5_2.fulj.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexsecurities_relaxed_ids_v5_2.fulj.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexsecurities_relaxed_ids_v5_2.fulj.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.fulj.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.fulj, range, value, display)
@@ -516,6 +537,9 @@ athex_athexsecurities_relaxed_ids_v5_2.fulv = {}
 
 -- Size: Fulv
 athex_athexsecurities_relaxed_ids_v5_2.fulv.size = 1
+
+-- Parse: Fulv
+athex_athexsecurities_relaxed_ids_v5_2.fulv.parse = TvbRange.string
 
 -- Display: Fulv
 athex_athexsecurities_relaxed_ids_v5_2.fulv.labels = {
@@ -531,7 +555,7 @@ end
 athex_athexsecurities_relaxed_ids_v5_2.fulv.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexsecurities_relaxed_ids_v5_2.fulv.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexsecurities_relaxed_ids_v5_2.fulv.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.fulv.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.fulv, range, value, display)
@@ -544,6 +568,9 @@ athex_athexsecurities_relaxed_ids_v5_2.fwaf = {}
 
 -- Size: Fwaf
 athex_athexsecurities_relaxed_ids_v5_2.fwaf.size = 1
+
+-- Parse: Fwaf
+athex_athexsecurities_relaxed_ids_v5_2.fwaf.parse = TvbRange.string
 
 -- Display: Fwaf
 athex_athexsecurities_relaxed_ids_v5_2.fwaf.labels = {
@@ -559,7 +586,7 @@ end
 athex_athexsecurities_relaxed_ids_v5_2.fwaf.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexsecurities_relaxed_ids_v5_2.fwaf.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexsecurities_relaxed_ids_v5_2.fwaf.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.fwaf.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.fwaf, range, value, display)
@@ -572,6 +599,9 @@ athex_athexsecurities_relaxed_ids_v5_2.idaf = {}
 
 -- Size: Idaf
 athex_athexsecurities_relaxed_ids_v5_2.idaf.size = 1
+
+-- Parse: Idaf
+athex_athexsecurities_relaxed_ids_v5_2.idaf.parse = TvbRange.string
 
 -- Display: Idaf
 athex_athexsecurities_relaxed_ids_v5_2.idaf.labels = {
@@ -587,7 +617,7 @@ end
 athex_athexsecurities_relaxed_ids_v5_2.idaf.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexsecurities_relaxed_ids_v5_2.idaf.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexsecurities_relaxed_ids_v5_2.idaf.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.idaf.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.idaf, range, value, display)
@@ -698,6 +728,9 @@ athex_athexsecurities_relaxed_ids_v5_2.lmtf = {}
 -- Size: Lmtf
 athex_athexsecurities_relaxed_ids_v5_2.lmtf.size = 1
 
+-- Parse: Lmtf
+athex_athexsecurities_relaxed_ids_v5_2.lmtf.parse = TvbRange.string
+
 -- Display: Lmtf
 athex_athexsecurities_relaxed_ids_v5_2.lmtf.labels = {
   ["0"] = "Lmtf: False (0)",
@@ -712,7 +745,7 @@ end
 athex_athexsecurities_relaxed_ids_v5_2.lmtf.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexsecurities_relaxed_ids_v5_2.lmtf.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexsecurities_relaxed_ids_v5_2.lmtf.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.lmtf.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.lmtf, range, value, display)
@@ -726,6 +759,9 @@ athex_athexsecurities_relaxed_ids_v5_2.lrc = {}
 -- Size: Lrc
 athex_athexsecurities_relaxed_ids_v5_2.lrc.size = 1
 
+-- Parse: Lrc
+athex_athexsecurities_relaxed_ids_v5_2.lrc.parse = TvbRange.uint
+
 -- Display: Lrc
 athex_athexsecurities_relaxed_ids_v5_2.lrc.display = function(value)
   return "Lrc: "..value
@@ -735,7 +771,7 @@ end
 athex_athexsecurities_relaxed_ids_v5_2.lrc.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexsecurities_relaxed_ids_v5_2.lrc.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = athex_athexsecurities_relaxed_ids_v5_2.lrc.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.lrc.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.lrc, range, value, display)
@@ -776,6 +812,9 @@ athex_athexsecurities_relaxed_ids_v5_2.message_category = {}
 -- Size: Message Category
 athex_athexsecurities_relaxed_ids_v5_2.message_category.size = 1
 
+-- Parse: Message Category
+athex_athexsecurities_relaxed_ids_v5_2.message_category.parse = TvbRange.string
+
 -- Display: Message Category
 athex_athexsecurities_relaxed_ids_v5_2.message_category.labels = {
   ["U"] = "Message Category: Apa Post Trade Message (U)",
@@ -790,7 +829,7 @@ end
 athex_athexsecurities_relaxed_ids_v5_2.message_category.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexsecurities_relaxed_ids_v5_2.message_category.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexsecurities_relaxed_ids_v5_2.message_category.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.message_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.message_category, range, value, display)
@@ -842,6 +881,9 @@ athex_athexsecurities_relaxed_ids_v5_2.message_subcategory = {}
 -- Size: Message Subcategory
 athex_athexsecurities_relaxed_ids_v5_2.message_subcategory.size = 1
 
+-- Parse: Message Subcategory
+athex_athexsecurities_relaxed_ids_v5_2.message_subcategory.parse = TvbRange.string
+
 -- Display: Message Subcategory
 athex_athexsecurities_relaxed_ids_v5_2.message_subcategory.display = function(value)
   if value == " " then
@@ -885,7 +927,7 @@ end
 athex_athexsecurities_relaxed_ids_v5_2.message_subcategory.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexsecurities_relaxed_ids_v5_2.message_subcategory.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexsecurities_relaxed_ids_v5_2.message_subcategory.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.message_subcategory.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.message_subcategory, range, value, display)
@@ -1383,6 +1425,9 @@ athex_athexsecurities_relaxed_ids_v5_2.quote_liquidity = {}
 -- Size: Quote Liquidity
 athex_athexsecurities_relaxed_ids_v5_2.quote_liquidity.size = 1
 
+-- Parse: Quote Liquidity
+athex_athexsecurities_relaxed_ids_v5_2.quote_liquidity.parse = TvbRange.string
+
 -- Display: Quote Liquidity
 athex_athexsecurities_relaxed_ids_v5_2.quote_liquidity.labels = {
   ["1"] = "Quote Liquidity: Liquid Market (1)",
@@ -1397,7 +1442,7 @@ end
 athex_athexsecurities_relaxed_ids_v5_2.quote_liquidity.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexsecurities_relaxed_ids_v5_2.quote_liquidity.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexsecurities_relaxed_ids_v5_2.quote_liquidity.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.quote_liquidity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.quote_liquidity, range, value, display)
@@ -1410,6 +1455,9 @@ athex_athexsecurities_relaxed_ids_v5_2.quote_type = {}
 
 -- Size: Quote Type
 athex_athexsecurities_relaxed_ids_v5_2.quote_type.size = 1
+
+-- Parse: Quote Type
+athex_athexsecurities_relaxed_ids_v5_2.quote_type.parse = TvbRange.string
 
 -- Display: Quote Type
 athex_athexsecurities_relaxed_ids_v5_2.quote_type.labels = {
@@ -1425,7 +1473,7 @@ end
 athex_athexsecurities_relaxed_ids_v5_2.quote_type.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexsecurities_relaxed_ids_v5_2.quote_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexsecurities_relaxed_ids_v5_2.quote_type.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.quote_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.quote_type, range, value, display)
@@ -1468,6 +1516,9 @@ athex_athexsecurities_relaxed_ids_v5_2.soh = {}
 -- Size: Soh
 athex_athexsecurities_relaxed_ids_v5_2.soh.size = 1
 
+-- Parse: Soh
+athex_athexsecurities_relaxed_ids_v5_2.soh.parse = TvbRange.uint
+
 -- Display: Soh
 athex_athexsecurities_relaxed_ids_v5_2.soh.display = function(value)
   if value == 1 then
@@ -1481,7 +1532,7 @@ end
 athex_athexsecurities_relaxed_ids_v5_2.soh.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexsecurities_relaxed_ids_v5_2.soh.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = athex_athexsecurities_relaxed_ids_v5_2.soh.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.soh.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.soh, range, value, display)
@@ -1657,6 +1708,9 @@ athex_athexsecurities_relaxed_ids_v5_2.trade_id_indicator = {}
 -- Size: Trade Id Indicator
 athex_athexsecurities_relaxed_ids_v5_2.trade_id_indicator.size = 1
 
+-- Parse: Trade Id Indicator
+athex_athexsecurities_relaxed_ids_v5_2.trade_id_indicator.parse = TvbRange.string
+
 -- Display: Trade Id Indicator
 athex_athexsecurities_relaxed_ids_v5_2.trade_id_indicator.labels = {
   ["1"] = "Trade Id Indicator: Oasis Trade Id (1)",
@@ -1671,7 +1725,7 @@ end
 athex_athexsecurities_relaxed_ids_v5_2.trade_id_indicator.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexsecurities_relaxed_ids_v5_2.trade_id_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexsecurities_relaxed_ids_v5_2.trade_id_indicator.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.trade_id_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.trade_id_indicator, range, value, display)
@@ -1734,6 +1788,9 @@ athex_athexsecurities_relaxed_ids_v5_2.transaction_to_be_cleared = {}
 -- Size: Transaction To Be Cleared
 athex_athexsecurities_relaxed_ids_v5_2.transaction_to_be_cleared.size = 1
 
+-- Parse: Transaction To Be Cleared
+athex_athexsecurities_relaxed_ids_v5_2.transaction_to_be_cleared.parse = TvbRange.string
+
 -- Display: Transaction To Be Cleared
 athex_athexsecurities_relaxed_ids_v5_2.transaction_to_be_cleared.labels = {
   ["0"] = "Transaction To Be Cleared: False (0)",
@@ -1748,7 +1805,7 @@ end
 athex_athexsecurities_relaxed_ids_v5_2.transaction_to_be_cleared.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexsecurities_relaxed_ids_v5_2.transaction_to_be_cleared.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexsecurities_relaxed_ids_v5_2.transaction_to_be_cleared.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.transaction_to_be_cleared.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.transaction_to_be_cleared, range, value, display)
@@ -1931,6 +1988,9 @@ athex_athexsecurities_relaxed_ids_v5_2.volo = {}
 -- Size: Volo
 athex_athexsecurities_relaxed_ids_v5_2.volo.size = 1
 
+-- Parse: Volo
+athex_athexsecurities_relaxed_ids_v5_2.volo.parse = TvbRange.string
+
 -- Display: Volo
 athex_athexsecurities_relaxed_ids_v5_2.volo.labels = {
   ["0"] = "Volo: False (0)",
@@ -1945,7 +2005,7 @@ end
 athex_athexsecurities_relaxed_ids_v5_2.volo.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexsecurities_relaxed_ids_v5_2.volo.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexsecurities_relaxed_ids_v5_2.volo.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.volo.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.volo, range, value, display)
@@ -1958,6 +2018,9 @@ athex_athexsecurities_relaxed_ids_v5_2.volw = {}
 
 -- Size: Volw
 athex_athexsecurities_relaxed_ids_v5_2.volw.size = 1
+
+-- Parse: Volw
+athex_athexsecurities_relaxed_ids_v5_2.volw.parse = TvbRange.string
 
 -- Display: Volw
 athex_athexsecurities_relaxed_ids_v5_2.volw.labels = {
@@ -1973,7 +2036,7 @@ end
 athex_athexsecurities_relaxed_ids_v5_2.volw.dissect = function(buffer, offset, packet, parent)
   local length = athex_athexsecurities_relaxed_ids_v5_2.volw.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = athex_athexsecurities_relaxed_ids_v5_2.volw.parse(range)
   local display = athex_athexsecurities_relaxed_ids_v5_2.volw.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_athex_athexsecurities_relaxed_ids_v5_2.fields.volw, range, value, display)

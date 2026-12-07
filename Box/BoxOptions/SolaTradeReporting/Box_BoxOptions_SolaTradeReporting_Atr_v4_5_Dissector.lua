@@ -105,9 +105,9 @@ omi_box_boxoptions_solatradereporting_atr_v4_5.fields.scaled_strike_price = Prot
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number = ProtoExpert.new("omi.box.boxoptions.solatradereporting.atr.v4.5.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_box_boxoptions_solatradereporting_atr_v4_5.experts.undecoded = ProtoExpert.new("omi.box.boxoptions.solatradereporting.atr.v4.5.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_box_boxoptions_solatradereporting_atr_v4_5.experts.trailing_bytes = ProtoExpert.new("omi.box.boxoptions.solatradereporting.atr.v4.5.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_box_boxoptions_solatradereporting_atr_v4_5.experts.not_a_number = ProtoExpert.new("box.boxoptions.solatradereporting.atr.v4.5.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_box_boxoptions_solatradereporting_atr_v4_5.experts.undecoded = ProtoExpert.new("box.boxoptions.solatradereporting.atr.v4.5.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_box_boxoptions_solatradereporting_atr_v4_5.experts.trailing_bytes = ProtoExpert.new("box.boxoptions.solatradereporting.atr.v4.5.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Box BoxOptions SolaTradeReporting Atr 4.5 Formatting
@@ -284,6 +284,9 @@ box_boxoptions_solatradereporting_atr_v4_5.account_type = {}
 -- Size: Account Type
 box_boxoptions_solatradereporting_atr_v4_5.account_type.size = 1
 
+-- Parse: Account Type
+box_boxoptions_solatradereporting_atr_v4_5.account_type.parse = TvbRange.string
+
 -- Display: Account Type
 box_boxoptions_solatradereporting_atr_v4_5.account_type.labels = {
   ["6"] = "Account Type: Public Customer (6)",
@@ -305,7 +308,7 @@ end
 box_boxoptions_solatradereporting_atr_v4_5.account_type.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solatradereporting_atr_v4_5.account_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solatradereporting_atr_v4_5.account_type.parse(range)
   local display = box_boxoptions_solatradereporting_atr_v4_5.account_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.account_type, range, value, display)
@@ -319,6 +322,9 @@ box_boxoptions_solatradereporting_atr_v4_5.acknowledgement_sequence_number = {}
 -- Size: Acknowledgement Sequence Number
 box_boxoptions_solatradereporting_atr_v4_5.acknowledgement_sequence_number.size = 8
 
+-- Parse: Acknowledgement Sequence Number
+box_boxoptions_solatradereporting_atr_v4_5.acknowledgement_sequence_number.parse = TvbRange.string
+
 -- Display: Acknowledgement Sequence Number
 box_boxoptions_solatradereporting_atr_v4_5.acknowledgement_sequence_number.display = function(value)
   return "Acknowledgement Sequence Number: "..value
@@ -328,7 +334,7 @@ end
 box_boxoptions_solatradereporting_atr_v4_5.acknowledgement_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solatradereporting_atr_v4_5.acknowledgement_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solatradereporting_atr_v4_5.acknowledgement_sequence_number.parse(range)
   local display = box_boxoptions_solatradereporting_atr_v4_5.acknowledgement_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.acknowledgement_sequence_number, range, value, display)
@@ -510,6 +516,9 @@ box_boxoptions_solatradereporting_atr_v4_5.control_byte = {}
 -- Size: Control Byte
 box_boxoptions_solatradereporting_atr_v4_5.control_byte.size = 1
 
+-- Parse: Control Byte
+box_boxoptions_solatradereporting_atr_v4_5.control_byte.parse = TvbRange.string
+
 -- Display: Control Byte
 box_boxoptions_solatradereporting_atr_v4_5.control_byte.display = function(value)
   return "Control Byte: "..value
@@ -519,7 +528,7 @@ end
 box_boxoptions_solatradereporting_atr_v4_5.control_byte.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solatradereporting_atr_v4_5.control_byte.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solatradereporting_atr_v4_5.control_byte.parse(range)
   local display = box_boxoptions_solatradereporting_atr_v4_5.control_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.control_byte, range, value, display)
@@ -833,6 +842,9 @@ box_boxoptions_solatradereporting_atr_v4_5.liquidity_status = {}
 -- Size: Liquidity Status
 box_boxoptions_solatradereporting_atr_v4_5.liquidity_status.size = 1
 
+-- Parse: Liquidity Status
+box_boxoptions_solatradereporting_atr_v4_5.liquidity_status.parse = TvbRange.string
+
 -- Display: Liquidity Status
 box_boxoptions_solatradereporting_atr_v4_5.liquidity_status.labels = {
   ["M"] = "Liquidity Status: Maker (M)",
@@ -847,7 +859,7 @@ end
 box_boxoptions_solatradereporting_atr_v4_5.liquidity_status.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solatradereporting_atr_v4_5.liquidity_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solatradereporting_atr_v4_5.liquidity_status.parse(range)
   local display = box_boxoptions_solatradereporting_atr_v4_5.liquidity_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.liquidity_status, range, value, display)
@@ -899,6 +911,9 @@ box_boxoptions_solatradereporting_atr_v4_5.message_flag = {}
 -- Size: Message Flag
 box_boxoptions_solatradereporting_atr_v4_5.message_flag.size = 1
 
+-- Parse: Message Flag
+box_boxoptions_solatradereporting_atr_v4_5.message_flag.parse = TvbRange.string
+
 -- Display: Message Flag
 box_boxoptions_solatradereporting_atr_v4_5.message_flag.labels = {
   ["R"] = "Message Flag: Retransmitted Message (R)",
@@ -913,7 +928,7 @@ end
 box_boxoptions_solatradereporting_atr_v4_5.message_flag.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solatradereporting_atr_v4_5.message_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solatradereporting_atr_v4_5.message_flag.parse(range)
   local display = box_boxoptions_solatradereporting_atr_v4_5.message_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.message_flag, range, value, display)
@@ -926,6 +941,9 @@ box_boxoptions_solatradereporting_atr_v4_5.message_type = {}
 
 -- Size: Message Type
 box_boxoptions_solatradereporting_atr_v4_5.message_type.size = 2
+
+-- Parse: Message Type
+box_boxoptions_solatradereporting_atr_v4_5.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 box_boxoptions_solatradereporting_atr_v4_5.message_type.labels = {
@@ -962,7 +980,7 @@ end
 box_boxoptions_solatradereporting_atr_v4_5.message_type.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solatradereporting_atr_v4_5.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solatradereporting_atr_v4_5.message_type.parse(range)
   local display = box_boxoptions_solatradereporting_atr_v4_5.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.message_type, range, value, display)
@@ -975,6 +993,9 @@ box_boxoptions_solatradereporting_atr_v4_5.open_close = {}
 
 -- Size: Open Close
 box_boxoptions_solatradereporting_atr_v4_5.open_close.size = 1
+
+-- Parse: Open Close
+box_boxoptions_solatradereporting_atr_v4_5.open_close.parse = TvbRange.string
 
 -- Display: Open Close
 box_boxoptions_solatradereporting_atr_v4_5.open_close.labels = {
@@ -990,7 +1011,7 @@ end
 box_boxoptions_solatradereporting_atr_v4_5.open_close.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solatradereporting_atr_v4_5.open_close.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solatradereporting_atr_v4_5.open_close.parse(range)
   local display = box_boxoptions_solatradereporting_atr_v4_5.open_close.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.open_close, range, value, display)
@@ -1003,6 +1024,9 @@ box_boxoptions_solatradereporting_atr_v4_5.opposite_account_type = {}
 
 -- Size: Opposite Account Type
 box_boxoptions_solatradereporting_atr_v4_5.opposite_account_type.size = 1
+
+-- Parse: Opposite Account Type
+box_boxoptions_solatradereporting_atr_v4_5.opposite_account_type.parse = TvbRange.string
 
 -- Display: Opposite Account Type
 box_boxoptions_solatradereporting_atr_v4_5.opposite_account_type.labels = {
@@ -1025,7 +1049,7 @@ end
 box_boxoptions_solatradereporting_atr_v4_5.opposite_account_type.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solatradereporting_atr_v4_5.opposite_account_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solatradereporting_atr_v4_5.opposite_account_type.parse(range)
   local display = box_boxoptions_solatradereporting_atr_v4_5.opposite_account_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.opposite_account_type, range, value, display)
@@ -1077,6 +1101,9 @@ box_boxoptions_solatradereporting_atr_v4_5.option_type = {}
 -- Size: Option Type
 box_boxoptions_solatradereporting_atr_v4_5.option_type.size = 1
 
+-- Parse: Option Type
+box_boxoptions_solatradereporting_atr_v4_5.option_type.parse = TvbRange.string
+
 -- Display: Option Type
 box_boxoptions_solatradereporting_atr_v4_5.option_type.labels = {
   ["C"] = "Option Type: Call (C)",
@@ -1091,7 +1118,7 @@ end
 box_boxoptions_solatradereporting_atr_v4_5.option_type.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solatradereporting_atr_v4_5.option_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solatradereporting_atr_v4_5.option_type.parse(range)
   local display = box_boxoptions_solatradereporting_atr_v4_5.option_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.option_type, range, value, display)
@@ -1166,6 +1193,9 @@ box_boxoptions_solatradereporting_atr_v4_5.password_md_5_encryption = {}
 -- Size: Password Md 5 Encryption
 box_boxoptions_solatradereporting_atr_v4_5.password_md_5_encryption.size = 8
 
+-- Parse: Password Md 5 Encryption
+box_boxoptions_solatradereporting_atr_v4_5.password_md_5_encryption.parse = TvbRange.string
+
 -- Display: Password Md 5 Encryption
 box_boxoptions_solatradereporting_atr_v4_5.password_md_5_encryption.display = function(value)
   return "Password Md 5 Encryption: "..value
@@ -1175,7 +1205,7 @@ end
 box_boxoptions_solatradereporting_atr_v4_5.password_md_5_encryption.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solatradereporting_atr_v4_5.password_md_5_encryption.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solatradereporting_atr_v4_5.password_md_5_encryption.parse(range)
   local display = box_boxoptions_solatradereporting_atr_v4_5.password_md_5_encryption.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.password_md_5_encryption, range, value, display)
@@ -1394,6 +1424,9 @@ box_boxoptions_solatradereporting_atr_v4_5.sola_message_end = {}
 -- Size: Sola Message End
 box_boxoptions_solatradereporting_atr_v4_5.sola_message_end.size = 1
 
+-- Parse: Sola Message End
+box_boxoptions_solatradereporting_atr_v4_5.sola_message_end.parse = TvbRange.uint
+
 -- Display: Sola Message End
 box_boxoptions_solatradereporting_atr_v4_5.sola_message_end.display = function(value)
   if value == 3 then
@@ -1407,7 +1440,7 @@ end
 box_boxoptions_solatradereporting_atr_v4_5.sola_message_end.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solatradereporting_atr_v4_5.sola_message_end.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = box_boxoptions_solatradereporting_atr_v4_5.sola_message_end.parse(range)
   local display = box_boxoptions_solatradereporting_atr_v4_5.sola_message_end.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.sola_message_end, range, value, display)
@@ -1482,6 +1515,9 @@ box_boxoptions_solatradereporting_atr_v4_5.strike_price_fraction_indicator = {}
 -- Size: Strike Price Fraction Indicator
 box_boxoptions_solatradereporting_atr_v4_5.strike_price_fraction_indicator.size = 1
 
+-- Parse: Strike Price Fraction Indicator
+box_boxoptions_solatradereporting_atr_v4_5.strike_price_fraction_indicator.parse = TvbRange.string
+
 -- Display: Strike Price Fraction Indicator
 box_boxoptions_solatradereporting_atr_v4_5.strike_price_fraction_indicator.labels = {
   ["0"] = "Strike Price Fraction Indicator: Whole (0)",
@@ -1511,7 +1547,7 @@ end
 box_boxoptions_solatradereporting_atr_v4_5.strike_price_fraction_indicator.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solatradereporting_atr_v4_5.strike_price_fraction_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solatradereporting_atr_v4_5.strike_price_fraction_indicator.parse(range)
   local display = box_boxoptions_solatradereporting_atr_v4_5.strike_price_fraction_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.strike_price_fraction_indicator, range, value, display)
@@ -1571,6 +1607,9 @@ box_boxoptions_solatradereporting_atr_v4_5.time = {}
 -- Size: Time
 box_boxoptions_solatradereporting_atr_v4_5.time.size = 6
 
+-- Parse: Time
+box_boxoptions_solatradereporting_atr_v4_5.time.parse = TvbRange.string
+
 -- Display: Time
 box_boxoptions_solatradereporting_atr_v4_5.time.display = function(value)
   if #value < 6 then
@@ -1584,7 +1623,7 @@ end
 box_boxoptions_solatradereporting_atr_v4_5.time.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solatradereporting_atr_v4_5.time.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solatradereporting_atr_v4_5.time.parse(range)
   local display = box_boxoptions_solatradereporting_atr_v4_5.time.display(value, buffer, offset, packet, parent)
 
   -- Blank digits hold no value
@@ -1653,6 +1692,9 @@ box_boxoptions_solatradereporting_atr_v4_5.trade_type = {}
 -- Size: Trade Type
 box_boxoptions_solatradereporting_atr_v4_5.trade_type.size = 1
 
+-- Parse: Trade Type
+box_boxoptions_solatradereporting_atr_v4_5.trade_type.parse = TvbRange.string
+
 -- Display: Trade Type
 box_boxoptions_solatradereporting_atr_v4_5.trade_type.labels = {
   ["O"] = "Trade Type: Crossed Orders A Trade With The Same Firm Id On Both Sides (O)",
@@ -1676,7 +1718,7 @@ end
 box_boxoptions_solatradereporting_atr_v4_5.trade_type.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solatradereporting_atr_v4_5.trade_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solatradereporting_atr_v4_5.trade_type.parse(range)
   local display = box_boxoptions_solatradereporting_atr_v4_5.trade_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.trade_type, range, value, display)
@@ -1689,6 +1731,9 @@ box_boxoptions_solatradereporting_atr_v4_5.transaction_type = {}
 
 -- Size: Transaction Type
 box_boxoptions_solatradereporting_atr_v4_5.transaction_type.size = 1
+
+-- Parse: Transaction Type
+box_boxoptions_solatradereporting_atr_v4_5.transaction_type.parse = TvbRange.string
 
 -- Display: Transaction Type
 box_boxoptions_solatradereporting_atr_v4_5.transaction_type.labels = {
@@ -1704,7 +1749,7 @@ end
 box_boxoptions_solatradereporting_atr_v4_5.transaction_type.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solatradereporting_atr_v4_5.transaction_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solatradereporting_atr_v4_5.transaction_type.parse(range)
   local display = box_boxoptions_solatradereporting_atr_v4_5.transaction_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.transaction_type, range, value, display)
@@ -1756,6 +1801,9 @@ box_boxoptions_solatradereporting_atr_v4_5.username = {}
 -- Size: Username
 box_boxoptions_solatradereporting_atr_v4_5.username.size = 8
 
+-- Parse: Username
+box_boxoptions_solatradereporting_atr_v4_5.username.parse = TvbRange.string
+
 -- Display: Username
 box_boxoptions_solatradereporting_atr_v4_5.username.display = function(value)
   return "Username: "..value
@@ -1765,7 +1813,7 @@ end
 box_boxoptions_solatradereporting_atr_v4_5.username.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_solatradereporting_atr_v4_5.username.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_solatradereporting_atr_v4_5.username.parse(range)
   local display = box_boxoptions_solatradereporting_atr_v4_5.username.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_solatradereporting_atr_v4_5.fields.username, range, value, display)

@@ -150,9 +150,9 @@ omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.instrument_l
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.experts.undecoded = ProtoExpert.new("omi.miax.onyxfutures.depthofmarketretransmission.sesm.v1.3.a.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.experts.trailing_bytes = ProtoExpert.new("omi.miax.onyxfutures.depthofmarketretransmission.sesm.v1.3.a.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.experts.sesm_packet_length_too_small = ProtoExpert.new("omi.miax.onyxfutures.depthofmarketretransmission.sesm.v1.3.a.sesmpacketlengthtoosmall", "Sesm Packet Length too small to reach the end of its Sesm Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.experts.undecoded = ProtoExpert.new("miax.onyxfutures.depthofmarketretransmission.sesm.v1.3.a.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.experts.trailing_bytes = ProtoExpert.new("miax.onyxfutures.depthofmarketretransmission.sesm.v1.3.a.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.experts.sesm_packet_length_too_small = ProtoExpert.new("miax.onyxfutures.depthofmarketretransmission.sesm.v1.3.a.sesmpacketlengthtoosmall", "Sesm Packet Length too small to reach the end of its Sesm Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Miax OnyxFutures DepthOfMarketRetransmission SesM 1.3.a Formatting
@@ -254,6 +254,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.aggressor_side = {}
 -- Size: Aggressor Side
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.aggressor_side.size = 1
 
+-- Parse: Aggressor Side
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.aggressor_side.parse = TvbRange.string
+
 -- Display: Aggressor Side
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.aggressor_side.labels = {
   ["B"] = "Aggressor Side: Buy Side (B)",
@@ -269,7 +272,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.aggressor_side.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.aggressor_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.aggressor_side.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.aggressor_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.aggressor_side, range, value, display)
@@ -282,6 +285,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.anticipated_opening_pri
 
 -- Size: Anticipated Opening Price
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.anticipated_opening_price.size = 8
+
+-- Parse: Anticipated Opening Price
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.anticipated_opening_price.parse = TvbRange.le_int64
 
 -- Display: Anticipated Opening Price
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.anticipated_opening_price.display = function(raw, value)
@@ -307,7 +313,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.anticipated_opening_price.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.anticipated_opening_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.anticipated_opening_price.parse(range)
   local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.anticipated_opening_price.translate(raw)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.anticipated_opening_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -322,6 +328,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.application_protocol = 
 -- Size: Application Protocol
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.application_protocol.size = 8
 
+-- Parse: Application Protocol
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.application_protocol.parse = TvbRange.string
+
 -- Display: Application Protocol
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.application_protocol.display = function(value)
   return "Application Protocol: "..value
@@ -331,7 +340,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.application_protocol.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.application_protocol.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.application_protocol.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.application_protocol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.application_protocol, range, value, display)
@@ -345,6 +354,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.buy_order_id = {}
 -- Size: Buy Order Id
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.buy_order_id.size = 8
 
+-- Parse: Buy Order Id
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.buy_order_id.parse = TvbRange.le_uint64
+
 -- Display: Buy Order Id
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.buy_order_id.display = function(value)
   return "Buy Order Id: "..value
@@ -354,7 +366,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.buy_order_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.buy_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.buy_order_id.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.buy_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.buy_order_id, range, value, display)
@@ -368,6 +380,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.complex_trade_id = {}
 -- Size: Complex Trade Id
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.complex_trade_id.size = 8
 
+-- Parse: Complex Trade Id
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.complex_trade_id.parse = TvbRange.le_uint64
+
 -- Display: Complex Trade Id
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.complex_trade_id.display = function(value)
   return "Complex Trade Id: "..value
@@ -377,7 +392,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.complex_trade_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.complex_trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.complex_trade_id.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.complex_trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.complex_trade_id, range, value, display)
@@ -414,6 +429,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.contract_date = {}
 -- Size: Contract Date
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.contract_date.size = 4
 
+-- Parse: Contract Date
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.contract_date.parse = TvbRange.le_uint
+
 -- Display: Contract Date
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.contract_date.display = function(value)
   return "Contract Date: "..value
@@ -423,7 +441,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.contract_date.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.contract_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.contract_date.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.contract_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.contract_date, range, value, display)
@@ -437,6 +455,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.correction_number = {}
 -- Size: Correction Number
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.correction_number.size = 1
 
+-- Parse: Correction Number
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.correction_number.parse = TvbRange.uint
+
 -- Display: Correction Number
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.correction_number.display = function(value)
   return "Correction Number: "..value
@@ -446,7 +467,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.correction_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.correction_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.correction_number.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.correction_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.correction_number, range, value, display)
@@ -459,6 +480,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.currency = {}
 
 -- Size: Currency
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.currency.size = 1
+
+-- Parse: Currency
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.currency.parse = TvbRange.string
 
 -- Display: Currency
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.currency.labels = {
@@ -473,7 +497,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.currency.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.currency.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.currency.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.currency.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.currency, range, value, display)
@@ -510,6 +534,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.end_sequence_number = {
 -- Size: End Sequence Number
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.end_sequence_number.size = 8
 
+-- Parse: End Sequence Number
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.end_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: End Sequence Number
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.end_sequence_number.display = function(value)
   return "End Sequence Number: "..value
@@ -519,7 +546,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.end_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.end_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.end_sequence_number.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.end_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.end_sequence_number, range, value, display)
@@ -561,6 +588,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.first_delivery_date = {
 -- Size: First Delivery Date
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.first_delivery_date.size = 2
 
+-- Parse: First Delivery Date
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.first_delivery_date.parse = TvbRange.le_uint
+
 -- Display: First Delivery Date
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.first_delivery_date.display = function(value)
   return string.format("First Delivery Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -570,7 +600,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.first_delivery_date.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.first_delivery_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.first_delivery_date.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.first_delivery_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.first_delivery_date, range, value, display)
@@ -584,6 +614,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.first_notice_date = {}
 -- Size: First Notice Date
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.first_notice_date.size = 2
 
+-- Parse: First Notice Date
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.first_notice_date.parse = TvbRange.le_uint
+
 -- Display: First Notice Date
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.first_notice_date.display = function(value)
   return string.format("First Notice Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -593,7 +626,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.first_notice_date.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.first_notice_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.first_notice_date.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.first_notice_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.first_notice_date, range, value, display)
@@ -607,6 +640,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.first_trade_date = {}
 -- Size: First Trade Date
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.first_trade_date.size = 2
 
+-- Parse: First Trade Date
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.first_trade_date.parse = TvbRange.le_uint
+
 -- Display: First Trade Date
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.first_trade_date.display = function(value)
   return string.format("First Trade Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -616,7 +652,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.first_trade_date.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.first_trade_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.first_trade_date.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.first_trade_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.first_trade_date, range, value, display)
@@ -629,6 +665,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.high_limit_price = {}
 
 -- Size: High Limit Price
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.high_limit_price.size = 8
+
+-- Parse: High Limit Price
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.high_limit_price.parse = TvbRange.le_int64
 
 -- Display: High Limit Price
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.high_limit_price.display = function(raw, value)
@@ -654,7 +693,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.high_limit_price.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.high_limit_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.high_limit_price.parse(range)
   local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.high_limit_price.translate(raw)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.high_limit_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -669,6 +708,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.highest_sequence_number
 -- Size: Highest Sequence Number
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.highest_sequence_number.size = 8
 
+-- Parse: Highest Sequence Number
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.highest_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Highest Sequence Number
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.highest_sequence_number.display = function(value)
   return "Highest Sequence Number: "..value
@@ -678,7 +720,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.highest_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.highest_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.highest_sequence_number.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.highest_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.highest_sequence_number, range, value, display)
@@ -692,6 +734,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_id = {}
 -- Size: Instrument Id
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_id.size = 4
 
+-- Parse: Instrument Id
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_id.parse = TvbRange.le_uint
+
 -- Display: Instrument Id
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_id.display = function(value)
   return "Instrument Id: "..value
@@ -701,7 +746,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_id.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.instrument_id, range, value, display)
@@ -715,6 +760,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_id_formerly_
 -- Size: Instrument Id Formerly Known As Strategy Id
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_id_formerly_known_as_strategy_id.size = 4
 
+-- Parse: Instrument Id Formerly Known As Strategy Id
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_id_formerly_known_as_strategy_id.parse = TvbRange.le_uint
+
 -- Display: Instrument Id Formerly Known As Strategy Id
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_id_formerly_known_as_strategy_id.display = function(value)
   return "Instrument Id Formerly Known As Strategy Id: "..value
@@ -724,7 +772,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_id_formerly_known_as_strategy_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_id_formerly_known_as_strategy_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_id_formerly_known_as_strategy_id.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_id_formerly_known_as_strategy_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.instrument_id_formerly_known_as_strategy_id, range, value, display)
@@ -737,6 +785,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_id_source = 
 
 -- Size: Instrument Id Source
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_id_source.size = 1
+
+-- Parse: Instrument Id Source
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_id_source.parse = TvbRange.string
 
 -- Display: Instrument Id Source
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_id_source.labels = {
@@ -751,7 +802,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_id_source.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_id_source.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_id_source.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_id_source.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.instrument_id_source, range, value, display)
@@ -764,6 +815,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_listing_stat
 
 -- Size: Instrument Listing Status
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_listing_status.size = 1
+
+-- Parse: Instrument Listing Status
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_listing_status.parse = TvbRange.string
 
 -- Display: Instrument Listing Status
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_listing_status.labels = {
@@ -779,7 +833,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_listing_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_listing_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_listing_status.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_listing_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.instrument_listing_status, range, value, display)
@@ -792,6 +846,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_type = {}
 
 -- Size: Instrument Type
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_type.size = 1
+
+-- Parse: Instrument Type
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_type.parse = TvbRange.string
 
 -- Display: Instrument Type
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_type.labels = {
@@ -809,7 +866,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_type.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.instrument_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.instrument_type, range, value, display)
@@ -823,6 +880,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.last_delivery_date = {}
 -- Size: Last Delivery Date
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.last_delivery_date.size = 2
 
+-- Parse: Last Delivery Date
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.last_delivery_date.parse = TvbRange.le_uint
+
 -- Display: Last Delivery Date
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.last_delivery_date.display = function(value)
   return string.format("Last Delivery Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -832,7 +892,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.last_delivery_date.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.last_delivery_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.last_delivery_date.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.last_delivery_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.last_delivery_date, range, value, display)
@@ -846,6 +906,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.last_notice_date = {}
 -- Size: Last Notice Date
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.last_notice_date.size = 2
 
+-- Parse: Last Notice Date
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.last_notice_date.parse = TvbRange.le_uint
+
 -- Display: Last Notice Date
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.last_notice_date.display = function(value)
   return string.format("Last Notice Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -855,7 +918,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.last_notice_date.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.last_notice_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.last_notice_date.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.last_notice_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.last_notice_date, range, value, display)
@@ -869,6 +932,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.last_trade_date = {}
 -- Size: Last Trade Date
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.last_trade_date.size = 2
 
+-- Parse: Last Trade Date
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.last_trade_date.parse = TvbRange.le_uint
+
 -- Display: Last Trade Date
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.last_trade_date.display = function(value)
   return string.format("Last Trade Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -878,7 +944,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.last_trade_date.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.last_trade_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.last_trade_date.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.last_trade_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.last_trade_date, range, value, display)
@@ -892,6 +958,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.leg_ratio_and_side = {}
 -- Size: Leg Ratio And Side
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.leg_ratio_and_side.size = 4
 
+-- Parse: Leg Ratio And Side
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.leg_ratio_and_side.parse = TvbRange.le_int
+
 -- Display: Leg Ratio And Side
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.leg_ratio_and_side.display = function(value)
   return "Leg Ratio And Side: "..value
@@ -901,7 +970,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.leg_ratio_and_side.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.leg_ratio_and_side.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.leg_ratio_and_side.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.leg_ratio_and_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.leg_ratio_and_side, range, value, display)
@@ -914,6 +983,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.login_status = {}
 
 -- Size: Login Status
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.login_status.size = 1
+
+-- Parse: Login Status
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.login_status.parse = TvbRange.string
 
 -- Display: Login Status
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.login_status.display = function(value)
@@ -946,7 +1018,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.login_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.login_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.login_status.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.login_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.login_status, range, value, display)
@@ -959,6 +1031,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.logout_reason = {}
 
 -- Size: Logout Reason
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.logout_reason.size = 1
+
+-- Parse: Logout Reason
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.logout_reason.parse = TvbRange.string
 
 -- Display: Logout Reason
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.logout_reason.display = function(value)
@@ -982,7 +1057,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.logout_reason.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.logout_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.logout_reason.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.logout_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.logout_reason, range, value, display)
@@ -1015,6 +1090,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.low_limit_price = {}
 -- Size: Low Limit Price
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.low_limit_price.size = 8
 
+-- Parse: Low Limit Price
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.low_limit_price.parse = TvbRange.le_int64
+
 -- Display: Low Limit Price
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.low_limit_price.display = function(raw, value)
   -- Check null sentinel value
@@ -1039,7 +1117,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.low_limit_price.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.low_limit_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.low_limit_price.parse(range)
   local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.low_limit_price.translate(raw)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.low_limit_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -1053,6 +1131,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.market_state = {}
 
 -- Size: Market State
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.market_state.size = 1
+
+-- Parse: Market State
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.market_state.parse = TvbRange.uint
 
 -- Display: Market State
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.market_state.labels = {
@@ -1070,7 +1151,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.market_state.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.market_state.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.market_state.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.market_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.market_state, range, value, display)
@@ -1083,6 +1164,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.match_algorithm = {}
 
 -- Size: Match Algorithm
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.match_algorithm.size = 1
+
+-- Parse: Match Algorithm
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.match_algorithm.parse = TvbRange.string
 
 -- Display: Match Algorithm
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.match_algorithm.labels = {
@@ -1097,7 +1181,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.match_algorithm.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.match_algorithm.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.match_algorithm.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.match_algorithm.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.match_algorithm, range, value, display)
@@ -1111,6 +1195,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.maturity_date = {}
 -- Size: Maturity Date
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.maturity_date.size = 2
 
+-- Parse: Maturity Date
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.maturity_date.parse = TvbRange.le_uint
+
 -- Display: Maturity Date
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.maturity_date.display = function(value)
   return string.format("Maturity Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -1120,7 +1207,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.maturity_date.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.maturity_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.maturity_date.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.maturity_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.maturity_date, range, value, display)
@@ -1134,6 +1221,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.maximum_size = {}
 -- Size: Maximum Size
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.maximum_size.size = 4
 
+-- Parse: Maximum Size
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.maximum_size.parse = TvbRange.le_uint
+
 -- Display: Maximum Size
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.maximum_size.display = function(value)
   return "Maximum Size: "..value
@@ -1143,7 +1233,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.maximum_size.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.maximum_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.maximum_size.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.maximum_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.maximum_size, range, value, display)
@@ -1156,6 +1246,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.message_type = {}
 
 -- Size: Message Type
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.message_type.size = 1
+
+-- Parse: Message Type
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.message_type.labels = {
@@ -1184,7 +1277,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.message_type.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.message_type, range, value, display)
@@ -1198,6 +1291,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.minimum_size = {}
 -- Size: Minimum Size
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.minimum_size.size = 4
 
+-- Parse: Minimum Size
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.minimum_size.parse = TvbRange.le_uint
+
 -- Display: Minimum Size
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.minimum_size.display = function(value)
   return "Minimum Size: "..value
@@ -1207,7 +1303,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.minimum_size.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.minimum_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.minimum_size.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.minimum_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.minimum_size, range, value, display)
@@ -1221,6 +1317,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.number_of_legs = {}
 -- Size: Number Of Legs
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.number_of_legs.size = 1
 
+-- Parse: Number Of Legs
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.number_of_legs.parse = TvbRange.uint
+
 -- Display: Number Of Legs
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.number_of_legs.display = function(value)
   return "Number Of Legs: "..value
@@ -1230,7 +1329,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.number_of_legs.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.number_of_legs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.number_of_legs.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.number_of_legs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.number_of_legs, range, value, display)
@@ -1244,6 +1343,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.open_interest_quantity 
 -- Size: Open Interest Quantity
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.open_interest_quantity.size = 4
 
+-- Parse: Open Interest Quantity
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.open_interest_quantity.parse = TvbRange.le_uint
+
 -- Display: Open Interest Quantity
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.open_interest_quantity.display = function(value)
   return "Open Interest Quantity: "..value
@@ -1253,7 +1355,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.open_interest_quantity.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.open_interest_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.open_interest_quantity.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.open_interest_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.open_interest_quantity, range, value, display)
@@ -1267,6 +1369,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.opening_match_quantity 
 -- Size: Opening Match Quantity
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.opening_match_quantity.size = 4
 
+-- Parse: Opening Match Quantity
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.opening_match_quantity.parse = TvbRange.le_uint
+
 -- Display: Opening Match Quantity
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.opening_match_quantity.display = function(value)
   return "Opening Match Quantity: "..value
@@ -1276,7 +1381,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.opening_match_quantity.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.opening_match_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.opening_match_quantity.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.opening_match_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.opening_match_quantity, range, value, display)
@@ -1289,6 +1394,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.option_expiration_type 
 
 -- Size: Option Expiration Type
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.option_expiration_type.size = 1
+
+-- Parse: Option Expiration Type
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.option_expiration_type.parse = TvbRange.string
 
 -- Display: Option Expiration Type
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.option_expiration_type.labels = {
@@ -1305,7 +1413,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.option_expiration_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.option_expiration_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.option_expiration_type.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.option_expiration_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.option_expiration_type, range, value, display)
@@ -1318,6 +1426,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.option_strike_currency 
 
 -- Size: Option Strike Currency
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.option_strike_currency.size = 1
+
+-- Parse: Option Strike Currency
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.option_strike_currency.parse = TvbRange.string
 
 -- Display: Option Strike Currency
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.option_strike_currency.labels = {
@@ -1333,7 +1444,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.option_strike_currency.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.option_strike_currency.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.option_strike_currency.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.option_strike_currency.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.option_strike_currency, range, value, display)
@@ -1346,6 +1457,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.option_strike_price = {
 
 -- Size: Option Strike Price
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.option_strike_price.size = 8
+
+-- Parse: Option Strike Price
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.option_strike_price.parse = TvbRange.le_int64
 
 -- Display: Option Strike Price
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.option_strike_price.display = function(raw, value)
@@ -1371,7 +1485,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.option_strike_price.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.option_strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.option_strike_price.parse(range)
   local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.option_strike_price.translate(raw)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.option_strike_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -1385,6 +1499,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.option_type = {}
 
 -- Size: Option Type
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.option_type.size = 1
+
+-- Parse: Option Type
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.option_type.parse = TvbRange.string
 
 -- Display: Option Type
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.option_type.labels = {
@@ -1401,7 +1518,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.option_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.option_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.option_type.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.option_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.option_type, range, value, display)
@@ -1415,6 +1532,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.order_id = {}
 -- Size: Order Id
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.order_id.size = 8
 
+-- Parse: Order Id
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.order_id.parse = TvbRange.le_uint64
+
 -- Display: Order Id
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.order_id.display = function(value)
   return "Order Id: "..value
@@ -1424,7 +1544,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.order_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.order_id.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.order_id, range, value, display)
@@ -1437,6 +1557,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.order_side = {}
 
 -- Size: Order Side
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.order_side.size = 1
+
+-- Parse: Order Side
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.order_side.parse = TvbRange.string
 
 -- Display: Order Side
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.order_side.labels = {
@@ -1452,7 +1575,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.order_side.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.order_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.order_side.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.order_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.order_side, range, value, display)
@@ -1465,6 +1588,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.order_type = {}
 
 -- Size: Order Type
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.order_type.size = 1
+
+-- Parse: Order Type
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.order_type.parse = TvbRange.string
 
 -- Display: Order Type
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.order_type.labels = {
@@ -1481,7 +1607,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.order_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.order_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.order_type.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.order_type, range, value, display)
@@ -1494,6 +1620,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.price = {}
 
 -- Size: Price
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.price.size = 8
+
+-- Parse: Price
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.price.parse = TvbRange.le_int64
 
 -- Display: Price
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.price.display = function(value)
@@ -1509,7 +1638,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.price.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.price.parse(range)
   local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.price.translate(raw)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.price.display(value, buffer, offset, packet, parent)
 
@@ -1570,6 +1699,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.refresh_message_type = 
 -- Size: Refresh Message Type
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.refresh_message_type.size = 1
 
+-- Parse: Refresh Message Type
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.refresh_message_type.parse = TvbRange.string
+
 -- Display: Refresh Message Type
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.refresh_message_type.labels = {
   ["I"] = "Refresh Message Type: Simple Complex Instrument Definition Refresh (I)",
@@ -1586,7 +1718,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.refresh_message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.refresh_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.refresh_message_type.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.refresh_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.refresh_message_type, range, value, display)
@@ -1599,6 +1731,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.refresh_type = {}
 
 -- Size: Refresh Type
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.refresh_type.size = 1
+
+-- Parse: Refresh Type
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.refresh_type.parse = TvbRange.string
 
 -- Display: Refresh Type
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.refresh_type.labels = {
@@ -1615,7 +1750,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.refresh_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.refresh_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.refresh_type.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.refresh_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.refresh_type, range, value, display)
@@ -1629,6 +1764,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.requested_sequence_numb
 -- Size: Requested Sequence Number
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.requested_sequence_number.size = 8
 
+-- Parse: Requested Sequence Number
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.requested_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Requested Sequence Number
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.requested_sequence_number.display = function(value)
   return "Requested Sequence Number: "..value
@@ -1638,7 +1776,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.requested_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.requested_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.requested_sequence_number.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.requested_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.requested_sequence_number, range, value, display)
@@ -1652,6 +1790,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.requested_session = {}
 -- Size: Requested Session
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.requested_session.size = 1
 
+-- Parse: Requested Session
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.requested_session.parse = TvbRange.uint
+
 -- Display: Requested Session
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.requested_session.display = function(value)
   return "Requested Session: "..value
@@ -1661,7 +1802,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.requested_session.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.requested_session.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.requested_session.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.requested_session.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.requested_session, range, value, display)
@@ -1675,6 +1816,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_16 = {}
 -- Size: Reserved 16
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_16.size = 16
 
+-- Parse: Reserved 16
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_16.parse = TvbRange.bytes
+
 -- Display: Reserved 16
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_16.display = function(value)
   return "Reserved 16: "..value
@@ -1684,7 +1828,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_16.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_16.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_16.parse(range):tohex(false, " ")
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_16.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.reserved_16, range, range:raw(), display)
@@ -1698,6 +1842,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_3 = {}
 -- Size: Reserved 3
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_3.size = 3
 
+-- Parse: Reserved 3
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_3.parse = TvbRange.bytes
+
 -- Display: Reserved 3
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_3.display = function(value)
   return "Reserved 3: "..value
@@ -1707,7 +1854,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_3.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_3.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_3.parse(range):tohex(false, " ")
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.reserved_3, range, range:raw(), display)
@@ -1721,6 +1868,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_32 = {}
 -- Size: Reserved 32
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_32.size = 32
 
+-- Parse: Reserved 32
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_32.parse = TvbRange.bytes
+
 -- Display: Reserved 32
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_32.display = function(value)
   return "Reserved 32: "..value
@@ -1730,7 +1880,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_32.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_32.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_32.parse(range):tohex(false, " ")
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_32.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.reserved_32, range, range:raw(), display)
@@ -1744,6 +1894,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_4 = {}
 -- Size: Reserved 4
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_4.size = 4
 
+-- Parse: Reserved 4
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_4.parse = TvbRange.bytes
+
 -- Display: Reserved 4
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_4.display = function(value)
   return "Reserved 4: "..value
@@ -1753,7 +1906,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_4.parse(range):tohex(false, " ")
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.reserved_4, range, range:raw(), display)
@@ -1767,6 +1920,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_6 = {}
 -- Size: Reserved 6
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_6.size = 6
 
+-- Parse: Reserved 6
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_6.parse = TvbRange.bytes
+
 -- Display: Reserved 6
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_6.display = function(value)
   return "Reserved 6: "..value
@@ -1776,7 +1932,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_6.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_6.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_6.parse(range):tohex(false, " ")
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_6.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.reserved_6, range, range:raw(), display)
@@ -1790,6 +1946,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_64 = {}
 -- Size: Reserved 64
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_64.size = 64
 
+-- Parse: Reserved 64
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_64.parse = TvbRange.bytes
+
 -- Display: Reserved 64
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_64.display = function(value)
   return "Reserved 64: "..value
@@ -1799,7 +1958,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_64.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_64.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_64.parse(range):tohex(false, " ")
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.reserved_64.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.reserved_64, range, range:raw(), display)
@@ -1813,6 +1972,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.sell_order_id = {}
 -- Size: Sell Order Id
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.sell_order_id.size = 8
 
+-- Parse: Sell Order Id
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.sell_order_id.parse = TvbRange.le_uint64
+
 -- Display: Sell Order Id
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.sell_order_id.display = function(value)
   return "Sell Order Id: "..value
@@ -1822,7 +1984,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.sell_order_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.sell_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.sell_order_id.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.sell_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.sell_order_id, range, value, display)
@@ -1836,6 +1998,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.sequence_number = {}
 -- Size: Sequence Number
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.sequence_number.size = 8
 
+-- Parse: Sequence Number
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Sequence Number
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1845,7 +2010,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.sequence_number.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.sequence_number, range, value, display)
@@ -1859,6 +2024,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.sesm_packet_length = {}
 -- Size: Sesm Packet Length
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.sesm_packet_length.size = 2
 
+-- Parse: Sesm Packet Length
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.sesm_packet_length.parse = TvbRange.le_uint
+
 -- Display: Sesm Packet Length
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.sesm_packet_length.display = function(value)
   return "Sesm Packet Length: "..value
@@ -1868,7 +2036,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.sesm_packet_length.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.sesm_packet_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.sesm_packet_length.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.sesm_packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.sesm_packet_length, range, value, display)
@@ -1881,6 +2049,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.sesm_packet_type = {}
 
 -- Size: Sesm Packet Type
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.sesm_packet_type.size = 1
+
+-- Parse: Sesm Packet Type
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.sesm_packet_type.parse = TvbRange.string
 
 -- Display: Sesm Packet Type
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.sesm_packet_type.labels = {
@@ -1905,7 +2076,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.sesm_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.sesm_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.sesm_packet_type.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.sesm_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.sesm_packet_type, range, value, display)
@@ -1942,6 +2113,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.session_id = {}
 -- Size: Session Id
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.session_id.size = 1
 
+-- Parse: Session Id
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.session_id.parse = TvbRange.uint
+
 -- Display: Session Id
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.session_id.display = function(value)
   return "Session Id: "..value
@@ -1951,7 +2125,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.session_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.session_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.session_id.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.session_id, range, value, display)
@@ -1964,6 +2138,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.settlement_currency = {
 
 -- Size: Settlement Currency
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.settlement_currency.size = 1
+
+-- Parse: Settlement Currency
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.settlement_currency.parse = TvbRange.string
 
 -- Display: Settlement Currency
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.settlement_currency.labels = {
@@ -1978,7 +2155,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.settlement_currency.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.settlement_currency.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.settlement_currency.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.settlement_currency.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.settlement_currency, range, value, display)
@@ -1991,6 +2168,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.settlement_price = {}
 
 -- Size: Settlement Price
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.settlement_price.size = 8
+
+-- Parse: Settlement Price
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.settlement_price.parse = TvbRange.le_int64
 
 -- Display: Settlement Price
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.settlement_price.display = function(value)
@@ -2006,7 +2186,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.settlement_price.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.settlement_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.settlement_price.parse(range)
   local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.settlement_price.translate(raw)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.settlement_price.display(value, buffer, offset, packet, parent)
 
@@ -2020,6 +2200,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.settlement_price_type =
 
 -- Size: Settlement Price Type
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.settlement_price_type.size = 1
+
+-- Parse: Settlement Price Type
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.settlement_price_type.parse = TvbRange.string
 
 -- Display: Settlement Price Type
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.settlement_price_type.labels = {
@@ -2035,7 +2218,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.settlement_price_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.settlement_price_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.settlement_price_type.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.settlement_price_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.settlement_price_type, range, value, display)
@@ -2048,6 +2231,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.settlement_price_type_c
 
 -- Size: Settlement Price Type Calc Method
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.settlement_price_type_calc_method.size = 1
+
+-- Parse: Settlement Price Type Calc Method
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.settlement_price_type_calc_method.parse = TvbRange.string
 
 -- Display: Settlement Price Type Calc Method
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.settlement_price_type_calc_method.labels = {
@@ -2063,7 +2249,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.settlement_price_type_calc_method.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.settlement_price_type_calc_method.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.settlement_price_type_calc_method.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.settlement_price_type_calc_method.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.settlement_price_type_calc_method, range, value, display)
@@ -2077,6 +2263,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.size = {}
 -- Size: Size
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.size.size = 4
 
+-- Parse: Size
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.size.parse = TvbRange.le_uint
+
 -- Display: Size
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.size.display = function(value)
   return "Size: "..value
@@ -2086,7 +2275,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.size.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.size.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.size, range, value, display)
@@ -2100,6 +2289,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.size_flags = {}
 -- Size: Size Flags
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.size_flags.size = 4
 
+-- Parse: Size Flags
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.size_flags.parse = TvbRange.le_uint
+
 -- Display: Size Flags
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.size_flags.display = function(value)
   return "Size Flags: "..value
@@ -2109,7 +2301,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.size_flags.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.size_flags.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.size_flags.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.size_flags.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.size_flags, range, value, display)
@@ -2122,6 +2314,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.spread_type = {}
 
 -- Size: Spread Type
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.spread_type.size = 1
+
+-- Parse: Spread Type
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.spread_type.parse = TvbRange.string
 
 -- Display: Spread Type
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.spread_type.labels = {
@@ -2139,7 +2334,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.spread_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.spread_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.spread_type.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.spread_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.spread_type, range, value, display)
@@ -2153,6 +2348,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.start_sequence_number =
 -- Size: Start Sequence Number
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.start_sequence_number.size = 8
 
+-- Parse: Start Sequence Number
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.start_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Start Sequence Number
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.start_sequence_number.display = function(value)
   return "Start Sequence Number: "..value
@@ -2162,7 +2360,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.start_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.start_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.start_sequence_number.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.start_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.start_sequence_number, range, value, display)
@@ -2175,6 +2373,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.system_status = {}
 
 -- Size: System Status
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.system_status.size = 1
+
+-- Parse: System Status
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.system_status.parse = TvbRange.string
 
 -- Display: System Status
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.system_status.labels = {
@@ -2192,7 +2393,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.system_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.system_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.system_status.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.system_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.system_status, range, value, display)
@@ -2205,6 +2406,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.tick = {}
 
 -- Size: Tick
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.tick.size = 8
+
+-- Parse: Tick
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.tick.parse = TvbRange.le_int64
 
 -- Display: Tick
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.tick.display = function(value)
@@ -2220,7 +2424,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.tick.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.tick.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.tick.parse(range)
   local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.tick.translate(raw)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.tick.display(value, buffer, offset, packet, parent)
 
@@ -2235,11 +2439,14 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.timestamp = {}
 -- Size: Timestamp
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.timestamp.size = 8
 
+-- Parse: Timestamp
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Timestamp
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.timestamp
@@ -2258,6 +2465,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.total_volume = {}
 -- Size: Total Volume
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.total_volume.size = 4
 
+-- Parse: Total Volume
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.total_volume.parse = TvbRange.le_uint
+
 -- Display: Total Volume
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.total_volume.display = function(value)
   return "Total Volume: "..value
@@ -2267,7 +2477,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.total_volume.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.total_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.total_volume.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.total_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.total_volume, range, value, display)
@@ -2281,6 +2491,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trade_date = {}
 -- Size: Trade Date
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trade_date.size = 2
 
+-- Parse: Trade Date
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trade_date.parse = TvbRange.le_uint
+
 -- Display: Trade Date
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trade_date.display = function(value)
   return string.format("Trade Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -2290,7 +2503,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trade_date.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trade_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trade_date.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trade_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.trade_date, range, value, display)
@@ -2304,6 +2517,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trade_id = {}
 -- Size: Trade Id
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trade_id.size = 8
 
+-- Parse: Trade Id
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trade_id.parse = TvbRange.le_uint64
+
 -- Display: Trade Id
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -2313,7 +2529,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trade_id.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.trade_id, range, value, display)
@@ -2326,6 +2542,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trade_type = {}
 
 -- Size: Trade Type
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trade_type.size = 1
+
+-- Parse: Trade Type
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trade_type.parse = TvbRange.string
 
 -- Display: Trade Type
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trade_type.labels = {
@@ -2345,7 +2564,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trade_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trade_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trade_type.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trade_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.trade_type, range, value, display)
@@ -2358,6 +2577,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trading_collar_variatio
 
 -- Size: Trading Collar Variation
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trading_collar_variation.size = 8
+
+-- Parse: Trading Collar Variation
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trading_collar_variation.parse = TvbRange.le_int64
 
 -- Display: Trading Collar Variation
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trading_collar_variation.display = function(value)
@@ -2373,7 +2595,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trading_collar_variation.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trading_collar_variation.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trading_collar_variation.parse(range)
   local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trading_collar_variation.translate(raw)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trading_collar_variation.display(value, buffer, offset, packet, parent)
 
@@ -2387,6 +2609,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trading_collar_variatio
 
 -- Size: Trading Collar Variation Type
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trading_collar_variation_type.size = 1
+
+-- Parse: Trading Collar Variation Type
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trading_collar_variation_type.parse = TvbRange.string
 
 -- Display: Trading Collar Variation Type
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trading_collar_variation_type.labels = {
@@ -2403,7 +2628,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trading_collar_variation_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trading_collar_variation_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trading_collar_variation_type.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trading_collar_variation_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.trading_collar_variation_type, range, value, display)
@@ -2416,6 +2641,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trading_status = {}
 
 -- Size: Trading Status
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trading_status.size = 1
+
+-- Parse: Trading Status
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trading_status.parse = TvbRange.uint
 
 -- Display: Trading Status
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trading_status.labels = {
@@ -2435,7 +2663,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trading_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trading_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trading_status.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.trading_status, range, value, display)
@@ -2495,6 +2723,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.underlying_asset_type =
 -- Size: Underlying Asset Type
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.underlying_asset_type.size = 1
 
+-- Parse: Underlying Asset Type
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.underlying_asset_type.parse = TvbRange.string
+
 -- Display: Underlying Asset Type
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.underlying_asset_type.labels = {
   ["E"] = "Underlying Asset Type: Equity Index (E)",
@@ -2511,7 +2742,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.underlying_asset_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.underlying_asset_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.underlying_asset_type.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.underlying_asset_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.underlying_asset_type, range, value, display)
@@ -2525,6 +2756,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.underlying_future_instr
 -- Size: Underlying Future Instrument Id
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.underlying_future_instrument_id.size = 4
 
+-- Parse: Underlying Future Instrument Id
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.underlying_future_instrument_id.parse = TvbRange.le_uint
+
 -- Display: Underlying Future Instrument Id
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.underlying_future_instrument_id.display = function(value)
   return "Underlying Future Instrument Id: "..value
@@ -2534,7 +2768,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.underlying_future_instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.underlying_future_instrument_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.underlying_future_instrument_id.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.underlying_future_instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.underlying_future_instrument_id, range, value, display)
@@ -2597,6 +2831,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.unit_of_measure_quantit
 -- Size: Unit Of Measure Quantity
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.unit_of_measure_quantity.size = 4
 
+-- Parse: Unit Of Measure Quantity
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.unit_of_measure_quantity.parse = TvbRange.le_uint
+
 -- Display: Unit Of Measure Quantity
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.unit_of_measure_quantity.display = function(value)
   return "Unit Of Measure Quantity: "..value
@@ -2606,7 +2843,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.unit_of_measure_quantity.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.unit_of_measure_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.unit_of_measure_quantity.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.unit_of_measure_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.unit_of_measure_quantity, range, value, display)
@@ -2643,6 +2880,9 @@ miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.valuation_date = {}
 -- Size: Valuation Date
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.valuation_date.size = 2
 
+-- Parse: Valuation Date
+miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.valuation_date.parse = TvbRange.le_uint
+
 -- Display: Valuation Date
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.valuation_date.display = function(value)
   return string.format("Valuation Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -2652,7 +2892,7 @@ end
 miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.valuation_date.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.valuation_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.valuation_date.parse(range)
   local display = miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.valuation_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarketretransmission_sesm_v1_3_a.fields.valuation_date, range, value, display)

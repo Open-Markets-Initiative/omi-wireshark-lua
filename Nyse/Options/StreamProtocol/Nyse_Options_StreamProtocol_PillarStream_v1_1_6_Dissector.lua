@@ -62,7 +62,7 @@ omi_nyse_options_streamprotocol_pillarstream_v1_1_6.fields.stream_avail = ProtoF
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nyse_options_streamprotocol_pillarstream_v1_1_6.experts.msg_length_too_small = ProtoExpert.new("omi.nyse.options.streamprotocol.pillarstream.v1.1.6.msglengthtoosmall", "Msg Length too small to reach the end of its Msg Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nyse_options_streamprotocol_pillarstream_v1_1_6.experts.msg_length_too_small = ProtoExpert.new("nyse.options.streamprotocol.pillarstream.v1.1.6.msglengthtoosmall", "Msg Length too small to reach the end of its Msg Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Nyse Options StreamProtocol PillarStream 1.1.6 Formatting
@@ -135,6 +135,9 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.access = {}
 -- Size: Access
 nyse_options_streamprotocol_pillarstream_v1_1_6.access.size = 1
 
+-- Parse: Access
+nyse_options_streamprotocol_pillarstream_v1_1_6.access.parse = TvbRange.uint
+
 -- Display: Access
 nyse_options_streamprotocol_pillarstream_v1_1_6.access.display = function(value)
   return "Access: "..value
@@ -144,7 +147,7 @@ end
 nyse_options_streamprotocol_pillarstream_v1_1_6.access.dissect = function(buffer, offset, packet, parent)
   local length = nyse_options_streamprotocol_pillarstream_v1_1_6.access.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_options_streamprotocol_pillarstream_v1_1_6.access.parse(range)
   local display = nyse_options_streamprotocol_pillarstream_v1_1_6.access.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_6.fields.access, range, value, display)
@@ -177,6 +180,9 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.end_seq = {}
 -- Size: End Seq
 nyse_options_streamprotocol_pillarstream_v1_1_6.end_seq.size = 8
 
+-- Parse: End Seq
+nyse_options_streamprotocol_pillarstream_v1_1_6.end_seq.parse = TvbRange.le_uint64
+
 -- Display: End Seq
 nyse_options_streamprotocol_pillarstream_v1_1_6.end_seq.display = function(value)
   return "End Seq: "..value
@@ -186,7 +192,7 @@ end
 nyse_options_streamprotocol_pillarstream_v1_1_6.end_seq.dissect = function(buffer, offset, packet, parent)
   local length = nyse_options_streamprotocol_pillarstream_v1_1_6.end_seq.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_options_streamprotocol_pillarstream_v1_1_6.end_seq.parse(range)
   local display = nyse_options_streamprotocol_pillarstream_v1_1_6.end_seq.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_6.fields.end_seq, range, value, display)
@@ -239,6 +245,9 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.mode = {}
 -- Size: Mode
 nyse_options_streamprotocol_pillarstream_v1_1_6.mode.size = 1
 
+-- Parse: Mode
+nyse_options_streamprotocol_pillarstream_v1_1_6.mode.parse = TvbRange.uint
+
 -- Display: Mode
 nyse_options_streamprotocol_pillarstream_v1_1_6.mode.display = function(value)
   return "Mode: "..value
@@ -248,7 +257,7 @@ end
 nyse_options_streamprotocol_pillarstream_v1_1_6.mode.dissect = function(buffer, offset, packet, parent)
   local length = nyse_options_streamprotocol_pillarstream_v1_1_6.mode.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_options_streamprotocol_pillarstream_v1_1_6.mode.parse(range)
   local display = nyse_options_streamprotocol_pillarstream_v1_1_6.mode.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_6.fields.mode, range, value, display)
@@ -262,6 +271,9 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.msg_length = {}
 -- Size: Msg Length
 nyse_options_streamprotocol_pillarstream_v1_1_6.msg_length.size = 2
 
+-- Parse: Msg Length
+nyse_options_streamprotocol_pillarstream_v1_1_6.msg_length.parse = TvbRange.le_uint
+
 -- Display: Msg Length
 nyse_options_streamprotocol_pillarstream_v1_1_6.msg_length.display = function(value)
   return "Msg Length: "..value
@@ -271,7 +283,7 @@ end
 nyse_options_streamprotocol_pillarstream_v1_1_6.msg_length.dissect = function(buffer, offset, packet, parent)
   local length = nyse_options_streamprotocol_pillarstream_v1_1_6.msg_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_options_streamprotocol_pillarstream_v1_1_6.msg_length.parse(range)
   local display = nyse_options_streamprotocol_pillarstream_v1_1_6.msg_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_6.fields.msg_length, range, value, display)
@@ -284,6 +296,9 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.msg_type = {}
 
 -- Size: Msg Type
 nyse_options_streamprotocol_pillarstream_v1_1_6.msg_type.size = 2
+
+-- Parse: Msg Type
+nyse_options_streamprotocol_pillarstream_v1_1_6.msg_type.parse = TvbRange.le_uint
 
 -- Display: Msg Type
 nyse_options_streamprotocol_pillarstream_v1_1_6.msg_type.display = function(value)
@@ -322,7 +337,7 @@ end
 nyse_options_streamprotocol_pillarstream_v1_1_6.msg_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_options_streamprotocol_pillarstream_v1_1_6.msg_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_options_streamprotocol_pillarstream_v1_1_6.msg_type.parse(range)
   local display = nyse_options_streamprotocol_pillarstream_v1_1_6.msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_6.fields.msg_type, range, value, display)
@@ -336,6 +351,9 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.next_seq = {}
 -- Size: Next Seq
 nyse_options_streamprotocol_pillarstream_v1_1_6.next_seq.size = 8
 
+-- Parse: Next Seq
+nyse_options_streamprotocol_pillarstream_v1_1_6.next_seq.parse = TvbRange.le_uint64
+
 -- Display: Next Seq
 nyse_options_streamprotocol_pillarstream_v1_1_6.next_seq.display = function(value)
   return "Next Seq: "..value
@@ -345,7 +363,7 @@ end
 nyse_options_streamprotocol_pillarstream_v1_1_6.next_seq.dissect = function(buffer, offset, packet, parent)
   local length = nyse_options_streamprotocol_pillarstream_v1_1_6.next_seq.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_options_streamprotocol_pillarstream_v1_1_6.next_seq.parse(range)
   local display = nyse_options_streamprotocol_pillarstream_v1_1_6.next_seq.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_6.fields.next_seq, range, value, display)
@@ -398,6 +416,9 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.reserved_4 = {}
 -- Size: Reserved 4
 nyse_options_streamprotocol_pillarstream_v1_1_6.reserved_4.size = 4
 
+-- Parse: Reserved 4
+nyse_options_streamprotocol_pillarstream_v1_1_6.reserved_4.parse = TvbRange.le_uint
+
 -- Display: Reserved 4
 nyse_options_streamprotocol_pillarstream_v1_1_6.reserved_4.display = function(value)
   return "Reserved 4: "..value
@@ -407,7 +428,7 @@ end
 nyse_options_streamprotocol_pillarstream_v1_1_6.reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = nyse_options_streamprotocol_pillarstream_v1_1_6.reserved_4.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_options_streamprotocol_pillarstream_v1_1_6.reserved_4.parse(range)
   local display = nyse_options_streamprotocol_pillarstream_v1_1_6.reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_6.fields.reserved_4, range, value, display)
@@ -421,6 +442,9 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.seq = {}
 -- Size: Seq
 nyse_options_streamprotocol_pillarstream_v1_1_6.seq.size = 8
 
+-- Parse: Seq
+nyse_options_streamprotocol_pillarstream_v1_1_6.seq.parse = TvbRange.le_uint64
+
 -- Display: Seq
 nyse_options_streamprotocol_pillarstream_v1_1_6.seq.display = function(value)
   return "Seq: "..value
@@ -430,7 +454,7 @@ end
 nyse_options_streamprotocol_pillarstream_v1_1_6.seq.dissect = function(buffer, offset, packet, parent)
   local length = nyse_options_streamprotocol_pillarstream_v1_1_6.seq.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_options_streamprotocol_pillarstream_v1_1_6.seq.parse(range)
   local display = nyse_options_streamprotocol_pillarstream_v1_1_6.seq.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_6.fields.seq, range, value, display)
@@ -444,6 +468,9 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.seq_msg_length = {}
 -- Size: Seq Msg Length
 nyse_options_streamprotocol_pillarstream_v1_1_6.seq_msg_length.size = 2
 
+-- Parse: Seq Msg Length
+nyse_options_streamprotocol_pillarstream_v1_1_6.seq_msg_length.parse = TvbRange.le_uint
+
 -- Display: Seq Msg Length
 nyse_options_streamprotocol_pillarstream_v1_1_6.seq_msg_length.display = function(value)
   return "Seq Msg Length: "..value
@@ -453,7 +480,7 @@ end
 nyse_options_streamprotocol_pillarstream_v1_1_6.seq_msg_length.dissect = function(buffer, offset, packet, parent)
   local length = nyse_options_streamprotocol_pillarstream_v1_1_6.seq_msg_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_options_streamprotocol_pillarstream_v1_1_6.seq_msg_length.parse(range)
   local display = nyse_options_streamprotocol_pillarstream_v1_1_6.seq_msg_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_6.fields.seq_msg_length, range, value, display)
@@ -467,6 +494,9 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.seq_msg_type = {}
 -- Size: Seq Msg Type
 nyse_options_streamprotocol_pillarstream_v1_1_6.seq_msg_type.size = 2
 
+-- Parse: Seq Msg Type
+nyse_options_streamprotocol_pillarstream_v1_1_6.seq_msg_type.parse = TvbRange.le_uint
+
 -- Display: Seq Msg Type
 nyse_options_streamprotocol_pillarstream_v1_1_6.seq_msg_type.display = function(value)
   return "Seq Msg Type: "..value
@@ -476,7 +506,7 @@ end
 nyse_options_streamprotocol_pillarstream_v1_1_6.seq_msg_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_options_streamprotocol_pillarstream_v1_1_6.seq_msg_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_options_streamprotocol_pillarstream_v1_1_6.seq_msg_type.parse(range)
   local display = nyse_options_streamprotocol_pillarstream_v1_1_6.seq_msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_6.fields.seq_msg_type, range, value, display)
@@ -509,6 +539,9 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.sess = {}
 -- Size: Sess
 nyse_options_streamprotocol_pillarstream_v1_1_6.sess.size = 4
 
+-- Parse: Sess
+nyse_options_streamprotocol_pillarstream_v1_1_6.sess.parse = TvbRange.le_uint
+
 -- Display: Sess
 nyse_options_streamprotocol_pillarstream_v1_1_6.sess.display = function(value)
   return "Sess: "..value
@@ -518,7 +551,7 @@ end
 nyse_options_streamprotocol_pillarstream_v1_1_6.sess.dissect = function(buffer, offset, packet, parent)
   local length = nyse_options_streamprotocol_pillarstream_v1_1_6.sess.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_options_streamprotocol_pillarstream_v1_1_6.sess.parse(range)
   local display = nyse_options_streamprotocol_pillarstream_v1_1_6.sess.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_6.fields.sess, range, value, display)
@@ -532,6 +565,9 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.start_seq = {}
 -- Size: Start Seq
 nyse_options_streamprotocol_pillarstream_v1_1_6.start_seq.size = 8
 
+-- Parse: Start Seq
+nyse_options_streamprotocol_pillarstream_v1_1_6.start_seq.parse = TvbRange.le_uint64
+
 -- Display: Start Seq
 nyse_options_streamprotocol_pillarstream_v1_1_6.start_seq.display = function(value)
   return "Start Seq: "..value
@@ -541,7 +577,7 @@ end
 nyse_options_streamprotocol_pillarstream_v1_1_6.start_seq.dissect = function(buffer, offset, packet, parent)
   local length = nyse_options_streamprotocol_pillarstream_v1_1_6.start_seq.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_options_streamprotocol_pillarstream_v1_1_6.start_seq.parse(range)
   local display = nyse_options_streamprotocol_pillarstream_v1_1_6.start_seq.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_6.fields.start_seq, range, value, display)
@@ -554,6 +590,9 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.status = {}
 
 -- Size: Status
 nyse_options_streamprotocol_pillarstream_v1_1_6.status.size = 1
+
+-- Parse: Status
+nyse_options_streamprotocol_pillarstream_v1_1_6.status.parse = TvbRange.uint
 
 -- Display: Status
 nyse_options_streamprotocol_pillarstream_v1_1_6.status.labels = {
@@ -569,7 +608,7 @@ end
 nyse_options_streamprotocol_pillarstream_v1_1_6.status.dissect = function(buffer, offset, packet, parent)
   local length = nyse_options_streamprotocol_pillarstream_v1_1_6.status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_options_streamprotocol_pillarstream_v1_1_6.status.parse(range)
   local display = nyse_options_streamprotocol_pillarstream_v1_1_6.status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_6.fields.status, range, value, display)
@@ -583,11 +622,14 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.timestamp = {}
 -- Size: Timestamp
 nyse_options_streamprotocol_pillarstream_v1_1_6.timestamp.size = 8
 
+-- Parse: Timestamp
+nyse_options_streamprotocol_pillarstream_v1_1_6.timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Timestamp
 nyse_options_streamprotocol_pillarstream_v1_1_6.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = nyse_options_streamprotocol_pillarstream_v1_1_6.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_options_streamprotocol_pillarstream_v1_1_6.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nyse_options_streamprotocol_pillarstream_v1_1_6.fields.timestamp
@@ -606,6 +648,9 @@ nyse_options_streamprotocol_pillarstream_v1_1_6.user = {}
 -- Size: User
 nyse_options_streamprotocol_pillarstream_v1_1_6.user.size = 4
 
+-- Parse: User
+nyse_options_streamprotocol_pillarstream_v1_1_6.user.parse = TvbRange.le_uint
+
 -- Display: User
 nyse_options_streamprotocol_pillarstream_v1_1_6.user.display = function(value)
   return "User: "..value
@@ -615,7 +660,7 @@ end
 nyse_options_streamprotocol_pillarstream_v1_1_6.user.dissect = function(buffer, offset, packet, parent)
   local length = nyse_options_streamprotocol_pillarstream_v1_1_6.user.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_options_streamprotocol_pillarstream_v1_1_6.user.parse(range)
   local display = nyse_options_streamprotocol_pillarstream_v1_1_6.user.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_options_streamprotocol_pillarstream_v1_1_6.fields.user, range, value, display)

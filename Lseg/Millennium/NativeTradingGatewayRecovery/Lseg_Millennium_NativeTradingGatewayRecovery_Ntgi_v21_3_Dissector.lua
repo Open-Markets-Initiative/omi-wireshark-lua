@@ -171,9 +171,9 @@ omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.heartbeat_mes
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.experts.undecoded = ProtoExpert.new("omi.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.experts.trailing_bytes = ProtoExpert.new("omi.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.experts.message_length_too_small = ProtoExpert.new("omi.lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.experts.undecoded = ProtoExpert.new("lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.experts.trailing_bytes = ProtoExpert.new("lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.experts.message_length_too_small = ProtoExpert.new("lseg.millennium.nativetradinggatewayrecovery.ntgi.v21.3.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Lseg Millennium NativeTradingGatewayRecovery Ntgi 21.3 Formatting
@@ -254,6 +254,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.account_type = {}
 -- Size: Account Type
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.account_type.size = 1
 
+-- Parse: Account Type
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.account_type.parse = TvbRange.uint
+
 -- Display: Account Type
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.account_type.labels = {
   [1] = "Account Type: Client (1)",
@@ -267,7 +270,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.account_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.account_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.account_type.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.account_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.account_type, range, value, display)
@@ -280,6 +283,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.app_id = {}
 
 -- Size: App Id
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.app_id.size = 1
+
+-- Parse: App Id
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.app_id.parse = TvbRange.uint
 
 -- Display: App Id
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.app_id.labels = {
@@ -298,7 +304,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.app_id.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.app_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.app_id.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.app_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.app_id, range, value, display)
@@ -311,6 +317,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.app_status = {}
 
 -- Size: App Status
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.app_status.size = 1
+
+-- Parse: App Status
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.app_status.parse = TvbRange.uint
 
 -- Display: App Status
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.app_status.labels = {
@@ -327,7 +336,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.app_status.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.app_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.app_status.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.app_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.app_status, range, value, display)
@@ -340,6 +349,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.auto_cancel = {}
 
 -- Size: Auto Cancel
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.auto_cancel.size = 1
+
+-- Parse: Auto Cancel
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.auto_cancel.parse = TvbRange.uint
 
 -- Display: Auto Cancel
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.auto_cancel.labels = {
@@ -355,7 +367,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.auto_cancel.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.auto_cancel.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.auto_cancel.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.auto_cancel.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.auto_cancel, range, value, display)
@@ -368,6 +380,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.auto_rfq_exec_strategy =
 
 -- Size: Auto Rfq Exec Strategy
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.auto_rfq_exec_strategy.size = 1
+
+-- Parse: Auto Rfq Exec Strategy
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.auto_rfq_exec_strategy.parse = TvbRange.uint
 
 -- Display: Auto Rfq Exec Strategy
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.auto_rfq_exec_strategy.labels = {
@@ -383,7 +398,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.auto_rfq_exec_strategy.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.auto_rfq_exec_strategy.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.auto_rfq_exec_strategy.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.auto_rfq_exec_strategy.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.auto_rfq_exec_strategy, range, value, display)
@@ -396,6 +411,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.avg_px = {}
 
 -- Size: Avg Px
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.avg_px.size = 8
+
+-- Parse: Avg Px
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.avg_px.parse = TvbRange.le_int64
 
 -- Display: Avg Px
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.avg_px.display = function(value)
@@ -411,7 +429,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.avg_px.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.avg_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.avg_px.parse(range)
   local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.avg_px.translate(raw)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.avg_px.display(value, buffer, offset, packet, parent)
 
@@ -470,6 +488,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.bid_price = {}
 -- Size: Bid Price
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.bid_price.size = 8
 
+-- Parse: Bid Price
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.bid_price.parse = TvbRange.le_int64
+
 -- Display: Bid Price
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.bid_price.display = function(value)
   return "Bid Price: "..value
@@ -484,7 +505,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.bid_price.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.bid_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.bid_price.parse(range)
   local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.bid_price.translate(raw)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.bid_price.display(value, buffer, offset, packet, parent)
 
@@ -499,6 +520,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.bid_quantity = {}
 -- Size: Bid Quantity
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.bid_quantity.size = 4
 
+-- Parse: Bid Quantity
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.bid_quantity.parse = TvbRange.le_int
+
 -- Display: Bid Quantity
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.bid_quantity.display = function(value)
   return "Bid Quantity: "..value
@@ -508,7 +532,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.bid_quantity.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.bid_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.bid_quantity.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.bid_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.bid_quantity, range, value, display)
@@ -521,6 +545,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.capacity = {}
 
 -- Size: Capacity
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.capacity.size = 1
+
+-- Parse: Capacity
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.capacity.parse = TvbRange.uint
 
 -- Display: Capacity
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.capacity.labels = {
@@ -537,7 +564,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.capacity.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.capacity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.capacity.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.capacity, range, value, display)
@@ -550,6 +577,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.clearing_account = {}
 
 -- Size: Clearing Account
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.clearing_account.size = 1
+
+-- Parse: Clearing Account
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.clearing_account.parse = TvbRange.uint
 
 -- Display: Clearing Account
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.clearing_account.labels = {
@@ -565,7 +595,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.clearing_account.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.clearing_account.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.clearing_account.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.clearing_account.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.clearing_account, range, value, display)
@@ -578,6 +608,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.client_id = {}
 
 -- Size: Client Id
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.client_id.size = 4
+
+-- Parse: Client Id
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.client_id.parse = TvbRange.le_uint
 
 -- Display: Client Id
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.client_id.labels = {
@@ -594,7 +627,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.client_id.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.client_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.client_id.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.client_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.client_id, range, value, display)
@@ -696,6 +729,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.contra_order_book = {}
 -- Size: Contra Order Book
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.contra_order_book.size = 1
 
+-- Parse: Contra Order Book
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.contra_order_book.parse = TvbRange.uint
+
 -- Display: Contra Order Book
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.contra_order_book.labels = {
   [1] = "Contra Order Book: Regular (1)",
@@ -709,7 +745,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.contra_order_book.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.contra_order_book.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.contra_order_book.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.contra_order_book.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.contra_order_book, range, value, display)
@@ -811,6 +847,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.display_qty = {}
 -- Size: Display Qty
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.display_qty.size = 4
 
+-- Parse: Display Qty
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.display_qty.parse = TvbRange.le_int
+
 -- Display: Display Qty
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.display_qty.display = function(value)
   return "Display Qty: "..value
@@ -820,7 +859,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.display_qty.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.display_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.display_qty.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.display_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.display_qty, range, value, display)
@@ -833,6 +872,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.exec_type = {}
 
 -- Size: Exec Type
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.exec_type.size = 1
+
+-- Parse: Exec Type
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.exec_type.parse = TvbRange.string
 
 -- Display: Exec Type
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.exec_type.labels = {
@@ -855,7 +897,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.exec_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.exec_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.exec_type.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.exec_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.exec_type, range, value, display)
@@ -868,6 +910,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.executed_price = {}
 
 -- Size: Executed Price
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.executed_price.size = 8
+
+-- Parse: Executed Price
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.executed_price.parse = TvbRange.le_int64
 
 -- Display: Executed Price
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.executed_price.display = function(value)
@@ -883,7 +928,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.executed_price.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.executed_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.executed_price.parse(range)
   local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.executed_price.translate(raw)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.executed_price.display(value, buffer, offset, packet, parent)
 
@@ -898,6 +943,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.executed_qty = {}
 -- Size: Executed Qty
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.executed_qty.size = 4
 
+-- Parse: Executed Qty
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.executed_qty.parse = TvbRange.le_int
+
 -- Display: Executed Qty
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.executed_qty.display = function(value)
   return "Executed Qty: "..value
@@ -907,7 +955,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.executed_qty.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.executed_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.executed_qty.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.executed_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.executed_qty, range, value, display)
@@ -921,6 +969,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.executed_quantity = {}
 -- Size: Executed Quantity
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.executed_quantity.size = 4
 
+-- Parse: Executed Quantity
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.executed_quantity.parse = TvbRange.le_int
+
 -- Display: Executed Quantity
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.executed_quantity.display = function(value)
   return "Executed Quantity: "..value
@@ -930,7 +981,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.executed_quantity.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.executed_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.executed_quantity.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.executed_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.executed_quantity, range, value, display)
@@ -943,6 +994,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.executing_trader = {}
 
 -- Size: Executing Trader
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.executing_trader.size = 4
+
+-- Parse: Executing Trader
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.executing_trader.parse = TvbRange.le_uint
 
 -- Display: Executing Trader
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.executing_trader.labels = {
@@ -957,7 +1011,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.executing_trader.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.executing_trader.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.executing_trader.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.executing_trader.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.executing_trader, range, value, display)
@@ -1015,6 +1069,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.execution_report_order_s
 -- Size: Execution Report Order Status
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.execution_report_order_status.size = 1
 
+-- Parse: Execution Report Order Status
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.execution_report_order_status.parse = TvbRange.uint
+
 -- Display: Execution Report Order Status
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.execution_report_order_status.labels = {
   [0] = "Execution Report Order Status: New (0)",
@@ -1034,7 +1091,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.execution_report_order_status.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.execution_report_order_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.execution_report_order_status.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.execution_report_order_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.execution_report_order_status, range, value, display)
@@ -1047,6 +1104,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.execution_report_pegged_
 
 -- Size: Execution Report Pegged Exec Inst
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.execution_report_pegged_exec_inst.size = 1
+
+-- Parse: Execution Report Pegged Exec Inst
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.execution_report_pegged_exec_inst.parse = TvbRange.uint
 
 -- Display: Execution Report Pegged Exec Inst
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.execution_report_pegged_exec_inst.labels = {
@@ -1062,7 +1122,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.execution_report_pegged_exec_inst.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.execution_report_pegged_exec_inst.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.execution_report_pegged_exec_inst.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.execution_report_pegged_exec_inst.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.execution_report_pegged_exec_inst, range, value, display)
@@ -1120,6 +1180,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.execution_type = {}
 -- Size: Execution Type
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.execution_type.size = 1
 
+-- Parse: Execution Type
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.execution_type.parse = TvbRange.string
+
 -- Display: Execution Type
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.execution_type.labels = {
   ["4"] = "Execution Type: Cancelled (4)",
@@ -1137,7 +1200,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.execution_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.execution_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.execution_type.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.execution_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.execution_type, range, value, display)
@@ -1151,11 +1214,14 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.expire_time = {}
 -- Size: Expire Time
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.expire_time.size = 4
 
+-- Parse: Expire Time
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.expire_time.parse = TvbRange.le_uint
+
 -- Dissect: Expire Time
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.expire_time.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.expire_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.expire_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.expire_time
@@ -1181,6 +1247,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.expire_time_milliseconds
 -- Size: Expire Time Milliseconds
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.expire_time_milliseconds.size = 4
 
+-- Parse: Expire Time Milliseconds
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.expire_time_milliseconds.parse = TvbRange.le_uint
+
 -- Display: Expire Time Milliseconds
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.expire_time_milliseconds.display = function(value)
   return "Expire Time Milliseconds: "..value
@@ -1190,7 +1259,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.expire_time_milliseconds.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.expire_time_milliseconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.expire_time_milliseconds.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.expire_time_milliseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.expire_time_milliseconds, range, value, display)
@@ -1204,6 +1273,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fourth_reserved_8 = {}
 -- Size: Fourth Reserved 8
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fourth_reserved_8.size = 8
 
+-- Parse: Fourth Reserved 8
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fourth_reserved_8.parse = TvbRange.bytes
+
 -- Display: Fourth Reserved 8
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fourth_reserved_8.display = function(value)
   return "Fourth Reserved 8: "..value
@@ -1213,7 +1285,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fourth_reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fourth_reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fourth_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fourth_reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.fourth_reserved_8, range, range:raw(), display)
@@ -1227,6 +1299,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.instrument_id = {}
 -- Size: Instrument Id
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.instrument_id.size = 4
 
+-- Parse: Instrument Id
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.instrument_id.parse = TvbRange.le_int
+
 -- Display: Instrument Id
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.instrument_id.display = function(value)
   return "Instrument Id: "..value
@@ -1236,7 +1311,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.instrument_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.instrument_id.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.instrument_id, range, value, display)
@@ -1249,6 +1324,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.investment_decision_make
 
 -- Size: Investment Decision Maker
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.investment_decision_maker.size = 4
+
+-- Parse: Investment Decision Maker
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.investment_decision_maker.parse = TvbRange.le_uint
 
 -- Display: Investment Decision Maker
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.investment_decision_maker.labels = {
@@ -1263,7 +1341,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.investment_decision_maker.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.investment_decision_maker.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.investment_decision_maker.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.investment_decision_maker.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.investment_decision_maker, range, value, display)
@@ -1276,6 +1354,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.last_market = {}
 
 -- Size: Last Market
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.last_market.size = 1
+
+-- Parse: Last Market
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.last_market.parse = TvbRange.uint
 
 -- Display: Last Market
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.last_market.labels = {
@@ -1292,7 +1373,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.last_market.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.last_market.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.last_market.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.last_market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.last_market, range, value, display)
@@ -1306,6 +1387,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.last_msg_seq_num = {}
 -- Size: Last Msg Seq Num
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.last_msg_seq_num.size = 4
 
+-- Parse: Last Msg Seq Num
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.last_msg_seq_num.parse = TvbRange.le_int
+
 -- Display: Last Msg Seq Num
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.last_msg_seq_num.display = function(value)
   return "Last Msg Seq Num: "..value
@@ -1315,7 +1399,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.last_msg_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.last_msg_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.last_msg_seq_num.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.last_msg_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.last_msg_seq_num, range, value, display)
@@ -1329,6 +1413,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.leaves_qty = {}
 -- Size: Leaves Qty
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.leaves_qty.size = 4
 
+-- Parse: Leaves Qty
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.leaves_qty.parse = TvbRange.le_int
+
 -- Display: Leaves Qty
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.leaves_qty.display = function(value)
   return "Leaves Qty: "..value
@@ -1338,7 +1425,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.leaves_qty.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.leaves_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.leaves_qty.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.leaves_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.leaves_qty, range, value, display)
@@ -1352,6 +1439,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.leaves_quantity = {}
 -- Size: Leaves Quantity
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.leaves_quantity.size = 4
 
+-- Parse: Leaves Quantity
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.leaves_quantity.parse = TvbRange.le_int
+
 -- Display: Leaves Quantity
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.leaves_quantity.display = function(value)
   return "Leaves Quantity: "..value
@@ -1361,7 +1451,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.leaves_quantity.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.leaves_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.leaves_quantity.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.leaves_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.leaves_quantity, range, value, display)
@@ -1374,6 +1464,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.limit_price = {}
 
 -- Size: Limit Price
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.limit_price.size = 8
+
+-- Parse: Limit Price
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.limit_price.parse = TvbRange.le_int64
 
 -- Display: Limit Price
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.limit_price.display = function(value)
@@ -1389,7 +1482,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.limit_price.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.limit_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.limit_price.parse(range)
   local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.limit_price.translate(raw)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.limit_price.display(value, buffer, offset, packet, parent)
 
@@ -1492,6 +1585,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.market_maker_rank = {}
 -- Size: Market Maker Rank
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.market_maker_rank.size = 1
 
+-- Parse: Market Maker Rank
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.market_maker_rank.parse = TvbRange.uint
+
 -- Display: Market Maker Rank
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.market_maker_rank.display = function(value)
   return "Market Maker Rank: "..value
@@ -1501,7 +1597,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.market_maker_rank.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.market_maker_rank.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.market_maker_rank.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.market_maker_rank.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.market_maker_rank, range, value, display)
@@ -1559,6 +1655,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.mass_cancel_reject_reaso
 -- Size: Mass Cancel Reject Reason
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.mass_cancel_reject_reason.size = 4
 
+-- Parse: Mass Cancel Reject Reason
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.mass_cancel_reject_reason.parse = TvbRange.le_int
+
 -- Display: Mass Cancel Reject Reason
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.mass_cancel_reject_reason.display = function(value)
   return "Mass Cancel Reject Reason: "..value
@@ -1568,7 +1667,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.mass_cancel_reject_reason.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.mass_cancel_reject_reason.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.mass_cancel_reject_reason.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.mass_cancel_reject_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.mass_cancel_reject_reason, range, value, display)
@@ -1581,6 +1680,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.mass_cancel_response = {
 
 -- Size: Mass Cancel Response
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.mass_cancel_response.size = 1
+
+-- Parse: Mass Cancel Response
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.mass_cancel_response.parse = TvbRange.uint
 
 -- Display: Mass Cancel Response
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.mass_cancel_response.labels = {
@@ -1596,7 +1698,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.mass_cancel_response.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.mass_cancel_response.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.mass_cancel_response.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.mass_cancel_response.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.mass_cancel_response, range, value, display)
@@ -1610,6 +1712,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.message_length = {}
 -- Size: Message Length
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.message_length.size = 2
 
+-- Parse: Message Length
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.message_length.parse = TvbRange.le_int
+
 -- Display: Message Length
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.message_length.display = function(value)
   return "Message Length: "..value
@@ -1619,7 +1724,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.message_length.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.message_length.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.message_length, range, value, display)
@@ -1632,6 +1737,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.message_type = {}
 
 -- Size: Message Type
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.message_type.size = 1
+
+-- Parse: Message Type
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.message_type.labels = {
@@ -1663,7 +1771,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.message_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.message_type.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.message_type, range, value, display)
@@ -1677,6 +1785,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.message_version = {}
 -- Size: Message Version
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.message_version.size = 1
 
+-- Parse: Message Version
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.message_version.parse = TvbRange.uint
+
 -- Display: Message Version
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.message_version.display = function(value)
   return "Message Version: "..value
@@ -1686,7 +1797,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.message_version.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.message_version.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.message_version.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.message_version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.message_version, range, value, display)
@@ -1700,6 +1811,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.minimum_quantity = {}
 -- Size: Minimum Quantity
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.minimum_quantity.size = 4
 
+-- Parse: Minimum Quantity
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.minimum_quantity.parse = TvbRange.le_int
+
 -- Display: Minimum Quantity
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.minimum_quantity.display = function(value)
   return "Minimum Quantity: "..value
@@ -1709,7 +1823,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.minimum_quantity.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.minimum_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.minimum_quantity.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.minimum_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.minimum_quantity, range, value, display)
@@ -1722,6 +1836,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.missed_message_report_re
 
 -- Size: Missed Message Report Response Type
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.missed_message_report_response_type.size = 1
+
+-- Parse: Missed Message Report Response Type
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.missed_message_report_response_type.parse = TvbRange.uint
 
 -- Display: Missed Message Report Response Type
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.missed_message_report_response_type.labels = {
@@ -1738,7 +1855,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.missed_message_report_response_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.missed_message_report_response_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.missed_message_report_response_type.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.missed_message_report_response_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.missed_message_report_response_type, range, value, display)
@@ -1751,6 +1868,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.missed_message_request_a
 
 -- Size: Missed Message Request Ack Response Type
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.missed_message_request_ack_response_type.size = 1
+
+-- Parse: Missed Message Request Ack Response Type
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.missed_message_request_ack_response_type.parse = TvbRange.uint
 
 -- Display: Missed Message Request Ack Response Type
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.missed_message_request_ack_response_type.labels = {
@@ -1768,7 +1888,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.missed_message_request_ack_response_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.missed_message_request_ack_response_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.missed_message_request_ack_response_type.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.missed_message_request_ack_response_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.missed_message_request_ack_response_type, range, value, display)
@@ -1782,6 +1902,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.nanoseconds = {}
 -- Size: Nanoseconds
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.nanoseconds.size = 4
 
+-- Parse: Nanoseconds
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.nanoseconds.parse = TvbRange.le_uint
+
 -- Display: Nanoseconds
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.nanoseconds.display = function(value)
   return "Nanoseconds: "..value
@@ -1791,7 +1914,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.nanoseconds.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.nanoseconds, range, value, display)
@@ -1849,6 +1972,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.num_of_competitors = {}
 -- Size: Num Of Competitors
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.num_of_competitors.size = 1
 
+-- Parse: Num Of Competitors
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.num_of_competitors.parse = TvbRange.uint
+
 -- Display: Num Of Competitors
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.num_of_competitors.display = function(value)
   return "Num Of Competitors: "..value
@@ -1858,7 +1984,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.num_of_competitors.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.num_of_competitors.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.num_of_competitors.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.num_of_competitors.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.num_of_competitors, range, value, display)
@@ -1916,6 +2042,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.offer_price = {}
 -- Size: Offer Price
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.offer_price.size = 8
 
+-- Parse: Offer Price
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.offer_price.parse = TvbRange.le_int64
+
 -- Display: Offer Price
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.offer_price.display = function(value)
   return "Offer Price: "..value
@@ -1930,7 +2059,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.offer_price.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.offer_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.offer_price.parse(range)
   local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.offer_price.translate(raw)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.offer_price.display(value, buffer, offset, packet, parent)
 
@@ -1945,6 +2074,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.offer_quantity = {}
 -- Size: Offer Quantity
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.offer_quantity.size = 4
 
+-- Parse: Offer Quantity
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.offer_quantity.parse = TvbRange.le_int
+
 -- Display: Offer Quantity
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.offer_quantity.display = function(value)
   return "Offer Quantity: "..value
@@ -1954,7 +2086,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.offer_quantity.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.offer_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.offer_quantity.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.offer_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.offer_quantity, range, value, display)
@@ -1967,6 +2099,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.order_book = {}
 
 -- Size: Order Book
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.order_book.size = 1
+
+-- Parse: Order Book
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.order_book.parse = TvbRange.uint
 
 -- Display: Order Book
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.order_book.labels = {
@@ -1981,7 +2116,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.order_book.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.order_book.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.order_book.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.order_book.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.order_book, range, value, display)
@@ -1994,6 +2129,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.order_capacity = {}
 
 -- Size: Order Capacity
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.order_capacity.size = 1
+
+-- Parse: Order Capacity
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.order_capacity.parse = TvbRange.uint
 
 -- Display: Order Capacity
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.order_capacity.labels = {
@@ -2010,7 +2148,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.order_capacity.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.order_capacity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.order_capacity.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.order_capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.order_capacity, range, value, display)
@@ -2068,6 +2206,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.order_quantity = {}
 -- Size: Order Quantity
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.order_quantity.size = 4
 
+-- Parse: Order Quantity
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.order_quantity.parse = TvbRange.le_int
+
 -- Display: Order Quantity
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.order_quantity.display = function(value)
   return "Order Quantity: "..value
@@ -2077,7 +2218,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.order_quantity.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.order_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.order_quantity.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.order_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.order_quantity, range, value, display)
@@ -2091,6 +2232,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.order_reject_code = {}
 -- Size: Order Reject Code
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.order_reject_code.size = 4
 
+-- Parse: Order Reject Code
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.order_reject_code.parse = TvbRange.le_int
+
 -- Display: Order Reject Code
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.order_reject_code.display = function(value)
   return "Order Reject Code: "..value
@@ -2100,7 +2244,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.order_reject_code.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.order_reject_code.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.order_reject_code.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.order_reject_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.order_reject_code, range, value, display)
@@ -2113,6 +2257,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.owner_type = {}
 
 -- Size: Owner Type
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.owner_type.size = 1
+
+-- Parse: Owner Type
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.owner_type.parse = TvbRange.uint
 
 -- Display: Owner Type
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.owner_type.labels = {
@@ -2129,7 +2276,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.owner_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.owner_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.owner_type.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.owner_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.owner_type, range, value, display)
@@ -2143,6 +2290,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.partition_id = {}
 -- Size: Partition Id
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.partition_id.size = 1
 
+-- Parse: Partition Id
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.partition_id.parse = TvbRange.uint
+
 -- Display: Partition Id
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.partition_id.display = function(value)
   return "Partition Id: "..value
@@ -2152,7 +2302,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.partition_id.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.partition_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.partition_id.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.partition_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.partition_id, range, value, display)
@@ -2254,6 +2404,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.price = {}
 -- Size: Price
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.price.size = 8
 
+-- Parse: Price
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.price.parse = TvbRange.le_int64
+
 -- Display: Price
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.price.display = function(value)
   return "Price: "..value
@@ -2268,7 +2421,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.price.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.price.parse(range)
   local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.price.translate(raw)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.price.display(value, buffer, offset, packet, parent)
 
@@ -2283,6 +2436,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.private_quote = {}
 -- Size: Private Quote
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.private_quote.size = 1
 
+-- Parse: Private Quote
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.private_quote.parse = TvbRange.uint
+
 -- Display: Private Quote
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.private_quote.labels = {
   [2] = "Private Quote: Private Quote (2)",
@@ -2296,7 +2452,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.private_quote.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.private_quote.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.private_quote.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.private_quote.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.private_quote, range, value, display)
@@ -2354,6 +2510,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.quote_ack_status = {}
 -- Size: Quote Ack Status
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.quote_ack_status.size = 1
 
+-- Parse: Quote Ack Status
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.quote_ack_status.parse = TvbRange.uint
+
 -- Display: Quote Ack Status
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.quote_ack_status.labels = {
   [1] = "Quote Ack Status: Accepted (1)",
@@ -2368,7 +2527,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.quote_ack_status.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.quote_ack_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.quote_ack_status.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.quote_ack_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.quote_ack_status, range, value, display)
@@ -2470,6 +2629,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.quote_request_type = {}
 -- Size: Quote Request Type
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.quote_request_type.size = 1
 
+-- Parse: Quote Request Type
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.quote_request_type.parse = TvbRange.uint
+
 -- Display: Quote Request Type
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.quote_request_type.labels = {
   [0] = "Quote Request Type: Manual Named If Any Market Maker I Ds Are Specified Else Anonymous (0)",
@@ -2488,7 +2650,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.quote_request_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.quote_request_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.quote_request_type.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.quote_request_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.quote_request_type, range, value, display)
@@ -2501,6 +2663,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.quote_resp_type = {}
 
 -- Size: Quote Resp Type
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.quote_resp_type.size = 1
+
+-- Parse: Quote Resp Type
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.quote_resp_type.parse = TvbRange.uint
 
 -- Display: Quote Resp Type
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.quote_resp_type.labels = {
@@ -2522,7 +2687,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.quote_resp_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.quote_resp_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.quote_resp_type.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.quote_resp_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.quote_resp_type, range, value, display)
@@ -2535,6 +2700,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.quote_status = {}
 
 -- Size: Quote Status
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.quote_status.size = 1
+
+-- Parse: Quote Status
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.quote_status.parse = TvbRange.uint
 
 -- Display: Quote Status
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.quote_status.labels = {
@@ -2550,7 +2718,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.quote_status.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.quote_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.quote_status.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.quote_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.quote_status, range, value, display)
@@ -2608,6 +2776,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reject_code = {}
 -- Size: Reject Code
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reject_code.size = 4
 
+-- Parse: Reject Code
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reject_code.parse = TvbRange.le_int
+
 -- Display: Reject Code
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reject_code.labels = {
   [0] = "Reject Code: Accepted (0)",
@@ -2624,7 +2795,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reject_code.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reject_code.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reject_code.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reject_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.reject_code, range, value, display)
@@ -2682,6 +2853,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rejected_message_type = 
 -- Size: Rejected Message Type
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rejected_message_type.size = 1
 
+-- Parse: Rejected Message Type
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rejected_message_type.parse = TvbRange.string
+
 -- Display: Rejected Message Type
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rejected_message_type.display = function(value)
   return "Rejected Message Type: "..value
@@ -2691,7 +2865,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rejected_message_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rejected_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rejected_message_type.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rejected_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.rejected_message_type, range, value, display)
@@ -2705,6 +2879,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_1 = {}
 -- Size: Reserved 1
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_1.size = 1
 
+-- Parse: Reserved 1
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -2714,7 +2891,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_1.parse(range):tohex(false, " ")
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.reserved_1, range, range:raw(), display)
@@ -2728,6 +2905,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_10 = {}
 -- Size: Reserved 10
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_10.size = 10
 
+-- Parse: Reserved 10
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_10.parse = TvbRange.bytes
+
 -- Display: Reserved 10
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_10.display = function(value)
   return "Reserved 10: "..value
@@ -2737,7 +2917,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_10.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_10.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_10.parse(range):tohex(false, " ")
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_10.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.reserved_10, range, range:raw(), display)
@@ -2751,6 +2931,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_4 = {}
 -- Size: Reserved 4
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_4.size = 4
 
+-- Parse: Reserved 4
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_4.parse = TvbRange.bytes
+
 -- Display: Reserved 4
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_4.display = function(value)
   return "Reserved 4: "..value
@@ -2760,7 +2943,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_4.parse(range):tohex(false, " ")
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.reserved_4, range, range:raw(), display)
@@ -2774,6 +2957,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_7 = {}
 -- Size: Reserved 7
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_7.size = 7
 
+-- Parse: Reserved 7
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_7.parse = TvbRange.bytes
+
 -- Display: Reserved 7
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_7.display = function(value)
   return "Reserved 7: "..value
@@ -2783,7 +2969,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_7.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_7.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_7.parse(range):tohex(false, " ")
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_7.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.reserved_7, range, range:raw(), display)
@@ -2797,6 +2983,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_8 = {}
 -- Size: Reserved 8
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_8.size = 8
 
+-- Parse: Reserved 8
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_8.parse = TvbRange.bytes
+
 -- Display: Reserved 8
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_8.display = function(value)
   return "Reserved 8: "..value
@@ -2806,7 +2995,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_8.parse(range):tohex(false, " ")
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.reserved_8, range, range:raw(), display)
@@ -2820,6 +3009,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.restatement_reason = {}
 -- Size: Restatement Reason
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.restatement_reason.size = 1
 
+-- Parse: Restatement Reason
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.restatement_reason.parse = TvbRange.uint
+
 -- Display: Restatement Reason
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.restatement_reason.display = function(value)
   return "Restatement Reason: "..value
@@ -2829,7 +3021,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.restatement_reason.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.restatement_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.restatement_reason.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.restatement_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.restatement_reason, range, value, display)
@@ -2842,6 +3034,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rfq_disclose_side = {}
 
 -- Size: Rfq Disclose Side
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rfq_disclose_side.size = 1
+
+-- Parse: Rfq Disclose Side
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rfq_disclose_side.parse = TvbRange.uint
 
 -- Display: Rfq Disclose Side
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rfq_disclose_side.labels = {
@@ -2857,7 +3052,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rfq_disclose_side.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rfq_disclose_side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rfq_disclose_side.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rfq_disclose_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.rfq_disclose_side, range, value, display)
@@ -2871,6 +3066,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rfq_execution_delay = {}
 -- Size: Rfq Execution Delay
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rfq_execution_delay.size = 1
 
+-- Parse: Rfq Execution Delay
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rfq_execution_delay.parse = TvbRange.uint
+
 -- Display: Rfq Execution Delay
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rfq_execution_delay.display = function(value)
   return "Rfq Execution Delay: "..value
@@ -2880,7 +3078,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rfq_execution_delay.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rfq_execution_delay.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rfq_execution_delay.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rfq_execution_delay.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.rfq_execution_delay, range, value, display)
@@ -2893,6 +3091,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rfq_execution_report_ord
 
 -- Size: Rfq Execution Report Order Status
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rfq_execution_report_order_status.size = 1
+
+-- Parse: Rfq Execution Report Order Status
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rfq_execution_report_order_status.parse = TvbRange.uint
 
 -- Display: Rfq Execution Report Order Status
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rfq_execution_report_order_status.labels = {
@@ -2910,7 +3111,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rfq_execution_report_order_status.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rfq_execution_report_order_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rfq_execution_report_order_status.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rfq_execution_report_order_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.rfq_execution_report_order_status, range, value, display)
@@ -2968,6 +3169,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rfq_min_quotes = {}
 -- Size: Rfq Min Quotes
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rfq_min_quotes.size = 1
 
+-- Parse: Rfq Min Quotes
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rfq_min_quotes.parse = TvbRange.uint
+
 -- Display: Rfq Min Quotes
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rfq_min_quotes.display = function(value)
   return "Rfq Min Quotes: "..value
@@ -2977,7 +3181,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rfq_min_quotes.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rfq_min_quotes.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rfq_min_quotes.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.rfq_min_quotes.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.rfq_min_quotes, range, value, display)
@@ -2991,6 +3195,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.second_reserved_8 = {}
 -- Size: Second Reserved 8
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.second_reserved_8.size = 8
 
+-- Parse: Second Reserved 8
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.second_reserved_8.parse = TvbRange.bytes
+
 -- Display: Second Reserved 8
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.second_reserved_8.display = function(value)
   return "Second Reserved 8: "..value
@@ -3000,7 +3207,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.second_reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.second_reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.second_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.second_reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.second_reserved_8, range, range:raw(), display)
@@ -3014,11 +3221,14 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.seconds = {}
 -- Size: Seconds
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.seconds.size = 4
 
+-- Parse: Seconds
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.seconds.parse = TvbRange.le_uint
+
 -- Dissect: Seconds
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.seconds.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.seconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.seconds.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.seconds
@@ -3037,6 +3247,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.sequence_no = {}
 -- Size: Sequence No
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.sequence_no.size = 4
 
+-- Parse: Sequence No
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.sequence_no.parse = TvbRange.le_int
+
 -- Display: Sequence No
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.sequence_no.display = function(value)
   return "Sequence No: "..value
@@ -3046,7 +3259,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.sequence_no.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.sequence_no.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.sequence_no.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.sequence_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.sequence_no, range, value, display)
@@ -3060,6 +3273,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.sequence_number = {}
 -- Size: Sequence Number
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.sequence_number.size = 4
 
+-- Parse: Sequence Number
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.sequence_number.parse = TvbRange.le_int
+
 -- Display: Sequence Number
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -3069,7 +3285,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.sequence_number.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.sequence_number, range, value, display)
@@ -3082,6 +3298,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.side = {}
 
 -- Size: Side
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.side.size = 1
+
+-- Parse: Side
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.side.parse = TvbRange.uint
 
 -- Display: Side
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.side.labels = {
@@ -3098,7 +3317,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.side.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.side.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.side, range, value, display)
@@ -3111,6 +3330,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.start_of_message = {}
 
 -- Size: Start Of Message
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.start_of_message.size = 1
+
+-- Parse: Start Of Message
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.start_of_message.parse = TvbRange.int
 
 -- Display: Start Of Message
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.start_of_message.display = function(value)
@@ -3125,7 +3347,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.start_of_message.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.start_of_message.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.start_of_message.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.start_of_message.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.start_of_message, range, value, display)
@@ -3139,6 +3361,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.third_reserved_8 = {}
 -- Size: Third Reserved 8
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.third_reserved_8.size = 8
 
+-- Parse: Third Reserved 8
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.third_reserved_8.parse = TvbRange.bytes
+
 -- Display: Third Reserved 8
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.third_reserved_8.display = function(value)
   return "Third Reserved 8: "..value
@@ -3148,7 +3373,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.third_reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.third_reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.third_reserved_8.parse(range):tohex(false, " ")
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.third_reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.third_reserved_8, range, range:raw(), display)
@@ -3161,6 +3386,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.trade_liquidity_indicato
 
 -- Size: Trade Liquidity Indicator
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.trade_liquidity_indicator.size = 1
+
+-- Parse: Trade Liquidity Indicator
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.trade_liquidity_indicator.parse = TvbRange.string
 
 -- Display: Trade Liquidity Indicator
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.trade_liquidity_indicator.labels = {
@@ -3177,7 +3405,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.trade_liquidity_indicator.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.trade_liquidity_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.trade_liquidity_indicator.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.trade_liquidity_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.trade_liquidity_indicator, range, value, display)
@@ -3191,6 +3419,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.trade_match_id = {}
 -- Size: Trade Match Id
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.trade_match_id.size = 8
 
+-- Parse: Trade Match Id
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.trade_match_id.parse = TvbRange.le_uint64
+
 -- Display: Trade Match Id
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.trade_match_id.display = function(value)
   return "Trade Match Id: "..value
@@ -3200,7 +3431,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.trade_match_id.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.trade_match_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.trade_match_id.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.trade_match_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.trade_match_id, range, value, display)
@@ -3213,6 +3444,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.type_of_trade = {}
 
 -- Size: Type Of Trade
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.type_of_trade.size = 1
+
+-- Parse: Type Of Trade
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.type_of_trade.parse = TvbRange.uint
 
 -- Display: Type Of Trade
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.type_of_trade.labels = {
@@ -3229,7 +3463,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.type_of_trade.dissect = function(buffer, offset, packet, parent)
   local length = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.type_of_trade.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.type_of_trade.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.type_of_trade.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.type_of_trade, range, value, display)
@@ -3292,6 +3526,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.waiver_flags = {}
 -- Size: Waiver Flags
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.waiver_flags.size = 1
 
+-- Parse: Waiver Flags
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.waiver_flags.parse = TvbRange.le_uint
+
 -- Display: Waiver Flags
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.waiver_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -3321,7 +3558,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.waiver_flags.dissect = function(buffer, offset, packet, parent)
   local size = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.waiver_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.waiver_flags.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.waiver_flags.display(range, value, packet, parent)
   local element = parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.waiver_flags, range, display)
 
@@ -3735,6 +3972,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.party_role_qualifiers = 
 -- Size: Party Role Qualifiers
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.party_role_qualifiers.size = 1
 
+-- Parse: Party Role Qualifiers
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.party_role_qualifiers.parse = TvbRange.le_uint
+
 -- Display: Party Role Qualifiers
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.party_role_qualifiers.display = function(range, value, packet, parent)
   local flags = {}
@@ -3769,7 +4009,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.party_role_qualifiers.dissect = function(buffer, offset, packet, parent)
   local size = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.party_role_qualifiers.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.party_role_qualifiers.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.party_role_qualifiers.display(range, value, packet, parent)
   local element = parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.party_role_qualifiers, range, display)
 
@@ -3785,6 +4025,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.mi_fid_flags = {}
 
 -- Size: Mi Fid Flags
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.mi_fid_flags.size = 1
+
+-- Parse: Mi Fid Flags
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.mi_fid_flags.parse = TvbRange.le_uint
 
 -- Display: Mi Fid Flags
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.mi_fid_flags.display = function(range, value, packet, parent)
@@ -3826,7 +4069,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.mi_fid_flags.dissect = function(buffer, offset, packet, parent)
   local size = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.mi_fid_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.mi_fid_flags.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.mi_fid_flags.display(range, value, packet, parent)
   local element = parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.mi_fid_flags, range, display)
 
@@ -4359,6 +4602,9 @@ lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.waiver_flags_post_trade_
 -- Size: Waiver Flags Post Trade Flags
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.waiver_flags_post_trade_flags.size = 1
 
+-- Parse: Waiver Flags Post Trade Flags
+lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.waiver_flags_post_trade_flags.parse = TvbRange.le_uint
+
 -- Display: Waiver Flags Post Trade Flags
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.waiver_flags_post_trade_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -4408,7 +4654,7 @@ end
 lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.waiver_flags_post_trade_flags.dissect = function(buffer, offset, packet, parent)
   local size = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.waiver_flags_post_trade_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.waiver_flags_post_trade_flags.parse(range)
   local display = lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.waiver_flags_post_trade_flags.display(range, value, packet, parent)
   local element = parent:add(omi_lseg_millennium_nativetradinggatewayrecovery_ntgi_v21_3.fields.waiver_flags_post_trade_flags, range, display)
 

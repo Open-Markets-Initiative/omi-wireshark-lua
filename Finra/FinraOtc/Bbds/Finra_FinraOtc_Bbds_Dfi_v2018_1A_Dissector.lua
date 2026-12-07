@@ -89,7 +89,7 @@ omi_finra_finraotc_bbds_dfi_v2018_1a.fields.trading_action_message = ProtoField.
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number = ProtoExpert.new("omi.finra.finraotc.bbds.dfi.v2018.1a.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_finra_finraotc_bbds_dfi_v2018_1a.experts.not_a_number = ProtoExpert.new("finra.finraotc.bbds.dfi.v2018.1a.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -168,6 +168,9 @@ finra_finraotc_bbds_dfi_v2018_1a.action = {}
 -- Size: Action
 finra_finraotc_bbds_dfi_v2018_1a.action.size = 1
 
+-- Parse: Action
+finra_finraotc_bbds_dfi_v2018_1a.action.parse = TvbRange.string
+
 -- Display: Action
 finra_finraotc_bbds_dfi_v2018_1a.action.labels = {
   ["H"] = "Action: Trading Halt (H)",
@@ -183,7 +186,7 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.action.dissect = function(buffer, offset, packet, parent)
   local length = finra_finraotc_bbds_dfi_v2018_1a.action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = finra_finraotc_bbds_dfi_v2018_1a.action.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.action, range, value, display)
@@ -196,6 +199,9 @@ finra_finraotc_bbds_dfi_v2018_1a.administrative_message_type = {}
 
 -- Size: Administrative Message Type
 finra_finraotc_bbds_dfi_v2018_1a.administrative_message_type.size = 1
+
+-- Parse: Administrative Message Type
+finra_finraotc_bbds_dfi_v2018_1a.administrative_message_type.parse = TvbRange.string
 
 -- Display: Administrative Message Type
 finra_finraotc_bbds_dfi_v2018_1a.administrative_message_type.labels = {
@@ -211,7 +217,7 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.administrative_message_type.dissect = function(buffer, offset, packet, parent)
   local length = finra_finraotc_bbds_dfi_v2018_1a.administrative_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = finra_finraotc_bbds_dfi_v2018_1a.administrative_message_type.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.administrative_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.administrative_message_type, range, value, display)
@@ -263,6 +269,9 @@ finra_finraotc_bbds_dfi_v2018_1a.ask_price_denominator = {}
 -- Size: Ask Price Denominator
 finra_finraotc_bbds_dfi_v2018_1a.ask_price_denominator.size = 1
 
+-- Parse: Ask Price Denominator
+finra_finraotc_bbds_dfi_v2018_1a.ask_price_denominator.parse = TvbRange.string
+
 -- Display: Ask Price Denominator
 finra_finraotc_bbds_dfi_v2018_1a.ask_price_denominator.display = function(value)
   return "Ask Price Denominator: "..value
@@ -272,7 +281,7 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.ask_price_denominator.dissect = function(buffer, offset, packet, parent)
   local length = finra_finraotc_bbds_dfi_v2018_1a.ask_price_denominator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = finra_finraotc_bbds_dfi_v2018_1a.ask_price_denominator.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.ask_price_denominator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.ask_price_denominator, range, value, display)
@@ -362,6 +371,9 @@ finra_finraotc_bbds_dfi_v2018_1a.bid_price_denominator = {}
 -- Size: Bid Price Denominator
 finra_finraotc_bbds_dfi_v2018_1a.bid_price_denominator.size = 1
 
+-- Parse: Bid Price Denominator
+finra_finraotc_bbds_dfi_v2018_1a.bid_price_denominator.parse = TvbRange.string
+
 -- Display: Bid Price Denominator
 finra_finraotc_bbds_dfi_v2018_1a.bid_price_denominator.display = function(value)
   return "Bid Price Denominator: "..value
@@ -371,7 +383,7 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.bid_price_denominator.dissect = function(buffer, offset, packet, parent)
   local length = finra_finraotc_bbds_dfi_v2018_1a.bid_price_denominator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = finra_finraotc_bbds_dfi_v2018_1a.bid_price_denominator.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.bid_price_denominator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.bid_price_denominator, range, value, display)
@@ -423,6 +435,9 @@ finra_finraotc_bbds_dfi_v2018_1a.block_soh = {}
 -- Size: Block Soh
 finra_finraotc_bbds_dfi_v2018_1a.block_soh.size = 1
 
+-- Parse: Block Soh
+finra_finraotc_bbds_dfi_v2018_1a.block_soh.parse = TvbRange.uint
+
 -- Display: Block Soh
 finra_finraotc_bbds_dfi_v2018_1a.block_soh.display = function(value)
   if value == 1 then
@@ -436,7 +451,7 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.block_soh.dissect = function(buffer, offset, packet, parent)
   local length = finra_finraotc_bbds_dfi_v2018_1a.block_soh.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = finra_finraotc_bbds_dfi_v2018_1a.block_soh.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.block_soh.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.block_soh, range, value, display)
@@ -449,6 +464,9 @@ finra_finraotc_bbds_dfi_v2018_1a.control_message_type = {}
 
 -- Size: Control Message Type
 finra_finraotc_bbds_dfi_v2018_1a.control_message_type.size = 1
+
+-- Parse: Control Message Type
+finra_finraotc_bbds_dfi_v2018_1a.control_message_type.parse = TvbRange.string
 
 -- Display: Control Message Type
 finra_finraotc_bbds_dfi_v2018_1a.control_message_type.labels = {
@@ -471,7 +489,7 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.control_message_type.dissect = function(buffer, offset, packet, parent)
   local length = finra_finraotc_bbds_dfi_v2018_1a.control_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = finra_finraotc_bbds_dfi_v2018_1a.control_message_type.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.control_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.control_message_type, range, value, display)
@@ -507,6 +525,9 @@ finra_finraotc_bbds_dfi_v2018_1a.day = {}
 
 -- Size: Day
 finra_finraotc_bbds_dfi_v2018_1a.day.size = 1
+
+-- Parse: Day
+finra_finraotc_bbds_dfi_v2018_1a.day.parse = TvbRange.uint
 
 -- Display: Day
 finra_finraotc_bbds_dfi_v2018_1a.day.labels = {
@@ -551,7 +572,7 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.day.dissect = function(buffer, offset, packet, parent)
   local length = finra_finraotc_bbds_dfi_v2018_1a.day.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = finra_finraotc_bbds_dfi_v2018_1a.day.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.day.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.day, range, value, display)
@@ -564,6 +585,9 @@ finra_finraotc_bbds_dfi_v2018_1a.hour = {}
 
 -- Size: Hour
 finra_finraotc_bbds_dfi_v2018_1a.hour.size = 1
+
+-- Parse: Hour
+finra_finraotc_bbds_dfi_v2018_1a.hour.parse = TvbRange.uint
 
 -- Display: Hour
 finra_finraotc_bbds_dfi_v2018_1a.hour.labels = {
@@ -601,7 +625,7 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.hour.dissect = function(buffer, offset, packet, parent)
   local length = finra_finraotc_bbds_dfi_v2018_1a.hour.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = finra_finraotc_bbds_dfi_v2018_1a.hour.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.hour.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.hour, range, value, display)
@@ -697,6 +721,9 @@ finra_finraotc_bbds_dfi_v2018_1a.inside_ask_price_denominator = {}
 -- Size: Inside Ask Price Denominator
 finra_finraotc_bbds_dfi_v2018_1a.inside_ask_price_denominator.size = 1
 
+-- Parse: Inside Ask Price Denominator
+finra_finraotc_bbds_dfi_v2018_1a.inside_ask_price_denominator.parse = TvbRange.string
+
 -- Display: Inside Ask Price Denominator
 finra_finraotc_bbds_dfi_v2018_1a.inside_ask_price_denominator.display = function(value)
   return "Inside Ask Price Denominator: "..value
@@ -706,7 +733,7 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.inside_ask_price_denominator.dissect = function(buffer, offset, packet, parent)
   local length = finra_finraotc_bbds_dfi_v2018_1a.inside_ask_price_denominator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = finra_finraotc_bbds_dfi_v2018_1a.inside_ask_price_denominator.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.inside_ask_price_denominator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_ask_price_denominator, range, value, display)
@@ -796,6 +823,9 @@ finra_finraotc_bbds_dfi_v2018_1a.inside_bid_price_denominator = {}
 -- Size: Inside Bid Price Denominator
 finra_finraotc_bbds_dfi_v2018_1a.inside_bid_price_denominator.size = 1
 
+-- Parse: Inside Bid Price Denominator
+finra_finraotc_bbds_dfi_v2018_1a.inside_bid_price_denominator.parse = TvbRange.string
+
 -- Display: Inside Bid Price Denominator
 finra_finraotc_bbds_dfi_v2018_1a.inside_bid_price_denominator.display = function(value)
   return "Inside Bid Price Denominator: "..value
@@ -805,7 +835,7 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.inside_bid_price_denominator.dissect = function(buffer, offset, packet, parent)
   local length = finra_finraotc_bbds_dfi_v2018_1a.inside_bid_price_denominator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = finra_finraotc_bbds_dfi_v2018_1a.inside_bid_price_denominator.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.inside_bid_price_denominator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_bid_price_denominator, range, value, display)
@@ -857,6 +887,9 @@ finra_finraotc_bbds_dfi_v2018_1a.inside_quote_condition = {}
 -- Size: Inside Quote Condition
 finra_finraotc_bbds_dfi_v2018_1a.inside_quote_condition.size = 1
 
+-- Parse: Inside Quote Condition
+finra_finraotc_bbds_dfi_v2018_1a.inside_quote_condition.parse = TvbRange.string
+
 -- Display: Inside Quote Condition
 finra_finraotc_bbds_dfi_v2018_1a.inside_quote_condition.labels = {
   ["O"] = "Inside Quote Condition: Open (O)",
@@ -871,7 +904,7 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.inside_quote_condition.dissect = function(buffer, offset, packet, parent)
   local length = finra_finraotc_bbds_dfi_v2018_1a.inside_quote_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = finra_finraotc_bbds_dfi_v2018_1a.inside_quote_condition.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.inside_quote_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.inside_quote_condition, range, value, display)
@@ -884,6 +917,9 @@ finra_finraotc_bbds_dfi_v2018_1a.market_center_originator_id = {}
 
 -- Size: Market Center Originator Id
 finra_finraotc_bbds_dfi_v2018_1a.market_center_originator_id.size = 1
+
+-- Parse: Market Center Originator Id
+finra_finraotc_bbds_dfi_v2018_1a.market_center_originator_id.parse = TvbRange.string
 
 -- Display: Market Center Originator Id
 finra_finraotc_bbds_dfi_v2018_1a.market_center_originator_id.labels = {
@@ -900,7 +936,7 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.market_center_originator_id.dissect = function(buffer, offset, packet, parent)
   local length = finra_finraotc_bbds_dfi_v2018_1a.market_center_originator_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = finra_finraotc_bbds_dfi_v2018_1a.market_center_originator_id.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.market_center_originator_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.market_center_originator_id, range, value, display)
@@ -914,6 +950,9 @@ finra_finraotc_bbds_dfi_v2018_1a.market_participant_identifier = {}
 -- Size: Market Participant Identifier
 finra_finraotc_bbds_dfi_v2018_1a.market_participant_identifier.size = 1
 
+-- Parse: Market Participant Identifier
+finra_finraotc_bbds_dfi_v2018_1a.market_participant_identifier.parse = TvbRange.string
+
 -- Display: Market Participant Identifier
 finra_finraotc_bbds_dfi_v2018_1a.market_participant_identifier.display = function(value)
   return "Market Participant Identifier: "..value
@@ -923,7 +962,7 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.market_participant_identifier.dissect = function(buffer, offset, packet, parent)
   local length = finra_finraotc_bbds_dfi_v2018_1a.market_participant_identifier.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = finra_finraotc_bbds_dfi_v2018_1a.market_participant_identifier.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.market_participant_identifier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.market_participant_identifier, range, value, display)
@@ -937,6 +976,9 @@ finra_finraotc_bbds_dfi_v2018_1a.market_participant_location_id = {}
 -- Size: Market Participant Location Id
 finra_finraotc_bbds_dfi_v2018_1a.market_participant_location_id.size = 1
 
+-- Parse: Market Participant Location Id
+finra_finraotc_bbds_dfi_v2018_1a.market_participant_location_id.parse = TvbRange.string
+
 -- Display: Market Participant Location Id
 finra_finraotc_bbds_dfi_v2018_1a.market_participant_location_id.display = function(value)
   return "Market Participant Location Id: "..value
@@ -946,7 +988,7 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.market_participant_location_id.dissect = function(buffer, offset, packet, parent)
   local length = finra_finraotc_bbds_dfi_v2018_1a.market_participant_location_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = finra_finraotc_bbds_dfi_v2018_1a.market_participant_location_id.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.market_participant_location_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.market_participant_location_id, range, value, display)
@@ -959,6 +1001,9 @@ finra_finraotc_bbds_dfi_v2018_1a.market_participant_quote_condition = {}
 
 -- Size: Market Participant Quote Condition
 finra_finraotc_bbds_dfi_v2018_1a.market_participant_quote_condition.size = 1
+
+-- Parse: Market Participant Quote Condition
+finra_finraotc_bbds_dfi_v2018_1a.market_participant_quote_condition.parse = TvbRange.string
 
 -- Display: Market Participant Quote Condition
 finra_finraotc_bbds_dfi_v2018_1a.market_participant_quote_condition.labels = {
@@ -977,7 +1022,7 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.market_participant_quote_condition.dissect = function(buffer, offset, packet, parent)
   local length = finra_finraotc_bbds_dfi_v2018_1a.market_participant_quote_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = finra_finraotc_bbds_dfi_v2018_1a.market_participant_quote_condition.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.market_participant_quote_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.market_participant_quote_condition, range, value, display)
@@ -990,6 +1035,9 @@ finra_finraotc_bbds_dfi_v2018_1a.market_participant_status = {}
 
 -- Size: Market Participant Status
 finra_finraotc_bbds_dfi_v2018_1a.market_participant_status.size = 1
+
+-- Parse: Market Participant Status
+finra_finraotc_bbds_dfi_v2018_1a.market_participant_status.parse = TvbRange.string
 
 -- Display: Market Participant Status
 finra_finraotc_bbds_dfi_v2018_1a.market_participant_status.labels = {
@@ -1008,7 +1056,7 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.market_participant_status.dissect = function(buffer, offset, packet, parent)
   local length = finra_finraotc_bbds_dfi_v2018_1a.market_participant_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = finra_finraotc_bbds_dfi_v2018_1a.market_participant_status.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.market_participant_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.market_participant_status, range, value, display)
@@ -1021,6 +1069,9 @@ finra_finraotc_bbds_dfi_v2018_1a.message_category = {}
 
 -- Size: Message Category
 finra_finraotc_bbds_dfi_v2018_1a.message_category.size = 1
+
+-- Parse: Message Category
+finra_finraotc_bbds_dfi_v2018_1a.message_category.parse = TvbRange.string
 
 -- Display: Message Category
 finra_finraotc_bbds_dfi_v2018_1a.message_category.labels = {
@@ -1037,7 +1088,7 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.message_category.dissect = function(buffer, offset, packet, parent)
   local length = finra_finraotc_bbds_dfi_v2018_1a.message_category.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = finra_finraotc_bbds_dfi_v2018_1a.message_category.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.message_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.message_category, range, value, display)
@@ -1050,6 +1101,9 @@ finra_finraotc_bbds_dfi_v2018_1a.message_separator = {}
 
 -- Size: Message Separator
 finra_finraotc_bbds_dfi_v2018_1a.message_separator.size = 1
+
+-- Parse: Message Separator
+finra_finraotc_bbds_dfi_v2018_1a.message_separator.parse = TvbRange.uint
 
 -- Display: Message Separator
 finra_finraotc_bbds_dfi_v2018_1a.message_separator.labels = {
@@ -1065,7 +1119,7 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.message_separator.dissect = function(buffer, offset, packet, parent)
   local length = finra_finraotc_bbds_dfi_v2018_1a.message_separator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = finra_finraotc_bbds_dfi_v2018_1a.message_separator.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.message_separator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.message_separator, range, value, display)
@@ -1116,6 +1170,9 @@ finra_finraotc_bbds_dfi_v2018_1a.minute = {}
 
 -- Size: Minute
 finra_finraotc_bbds_dfi_v2018_1a.minute.size = 1
+
+-- Parse: Minute
+finra_finraotc_bbds_dfi_v2018_1a.minute.parse = TvbRange.uint
 
 -- Display: Minute
 finra_finraotc_bbds_dfi_v2018_1a.minute.labels = {
@@ -1189,7 +1246,7 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.minute.dissect = function(buffer, offset, packet, parent)
   local length = finra_finraotc_bbds_dfi_v2018_1a.minute.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = finra_finraotc_bbds_dfi_v2018_1a.minute.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.minute.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.minute, range, value, display)
@@ -1202,6 +1259,9 @@ finra_finraotc_bbds_dfi_v2018_1a.month = {}
 
 -- Size: Month
 finra_finraotc_bbds_dfi_v2018_1a.month.size = 1
+
+-- Parse: Month
+finra_finraotc_bbds_dfi_v2018_1a.month.parse = TvbRange.uint
 
 -- Display: Month
 finra_finraotc_bbds_dfi_v2018_1a.month.labels = {
@@ -1227,7 +1287,7 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.month.dissect = function(buffer, offset, packet, parent)
   local length = finra_finraotc_bbds_dfi_v2018_1a.month.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = finra_finraotc_bbds_dfi_v2018_1a.month.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.month.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.month, range, value, display)
@@ -1264,6 +1324,9 @@ finra_finraotc_bbds_dfi_v2018_1a.otcbb_type = {}
 -- Size: Otcbb Type
 finra_finraotc_bbds_dfi_v2018_1a.otcbb_type.size = 1
 
+-- Parse: Otcbb Type
+finra_finraotc_bbds_dfi_v2018_1a.otcbb_type.parse = TvbRange.string
+
 -- Display: Otcbb Type
 finra_finraotc_bbds_dfi_v2018_1a.otcbb_type.display = function(value)
   return "Otcbb Type: "..value
@@ -1273,7 +1336,7 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.otcbb_type.dissect = function(buffer, offset, packet, parent)
   local length = finra_finraotc_bbds_dfi_v2018_1a.otcbb_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = finra_finraotc_bbds_dfi_v2018_1a.otcbb_type.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.otcbb_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.otcbb_type, range, value, display)
@@ -1286,6 +1349,9 @@ finra_finraotc_bbds_dfi_v2018_1a.quotation_message_type = {}
 
 -- Size: Quotation Message Type
 finra_finraotc_bbds_dfi_v2018_1a.quotation_message_type.size = 1
+
+-- Parse: Quotation Message Type
+finra_finraotc_bbds_dfi_v2018_1a.quotation_message_type.parse = TvbRange.string
 
 -- Display: Quotation Message Type
 finra_finraotc_bbds_dfi_v2018_1a.quotation_message_type.labels = {
@@ -1300,7 +1366,7 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.quotation_message_type.dissect = function(buffer, offset, packet, parent)
   local length = finra_finraotc_bbds_dfi_v2018_1a.quotation_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = finra_finraotc_bbds_dfi_v2018_1a.quotation_message_type.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.quotation_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.quotation_message_type, range, value, display)
@@ -1383,6 +1449,9 @@ finra_finraotc_bbds_dfi_v2018_1a.reserved_1 = {}
 -- Size: Reserved 1
 finra_finraotc_bbds_dfi_v2018_1a.reserved_1.size = 1
 
+-- Parse: Reserved 1
+finra_finraotc_bbds_dfi_v2018_1a.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 finra_finraotc_bbds_dfi_v2018_1a.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -1392,7 +1461,7 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = finra_finraotc_bbds_dfi_v2018_1a.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = finra_finraotc_bbds_dfi_v2018_1a.reserved_1.parse(range):tohex(false, " ")
   local display = finra_finraotc_bbds_dfi_v2018_1a.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.reserved_1, range, range:raw(), display)
@@ -1428,6 +1497,9 @@ finra_finraotc_bbds_dfi_v2018_1a.second = {}
 
 -- Size: Second
 finra_finraotc_bbds_dfi_v2018_1a.second.size = 1
+
+-- Parse: Second
+finra_finraotc_bbds_dfi_v2018_1a.second.parse = TvbRange.uint
 
 -- Display: Second
 finra_finraotc_bbds_dfi_v2018_1a.second.labels = {
@@ -1501,7 +1573,7 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.second.dissect = function(buffer, offset, packet, parent)
   local length = finra_finraotc_bbds_dfi_v2018_1a.second.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = finra_finraotc_bbds_dfi_v2018_1a.second.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.second.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.second, range, value, display)
@@ -1514,6 +1586,9 @@ finra_finraotc_bbds_dfi_v2018_1a.session_identifier = {}
 
 -- Size: Session Identifier
 finra_finraotc_bbds_dfi_v2018_1a.session_identifier.size = 1
+
+-- Parse: Session Identifier
+finra_finraotc_bbds_dfi_v2018_1a.session_identifier.parse = TvbRange.string
 
 -- Display: Session Identifier
 finra_finraotc_bbds_dfi_v2018_1a.session_identifier.labels = {
@@ -1529,7 +1604,7 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.session_identifier.dissect = function(buffer, offset, packet, parent)
   local length = finra_finraotc_bbds_dfi_v2018_1a.session_identifier.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = finra_finraotc_bbds_dfi_v2018_1a.session_identifier.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.session_identifier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.session_identifier, range, value, display)
@@ -1606,6 +1681,9 @@ finra_finraotc_bbds_dfi_v2018_1a.unsolicited_indicator = {}
 -- Size: Unsolicited Indicator
 finra_finraotc_bbds_dfi_v2018_1a.unsolicited_indicator.size = 1
 
+-- Parse: Unsolicited Indicator
+finra_finraotc_bbds_dfi_v2018_1a.unsolicited_indicator.parse = TvbRange.string
+
 -- Display: Unsolicited Indicator
 finra_finraotc_bbds_dfi_v2018_1a.unsolicited_indicator.display = function(value)
   if value == "A" then
@@ -1628,7 +1706,7 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.unsolicited_indicator.dissect = function(buffer, offset, packet, parent)
   local length = finra_finraotc_bbds_dfi_v2018_1a.unsolicited_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = finra_finraotc_bbds_dfi_v2018_1a.unsolicited_indicator.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.unsolicited_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.unsolicited_indicator, range, value, display)
@@ -1641,6 +1719,9 @@ finra_finraotc_bbds_dfi_v2018_1a.wanted_indicator = {}
 
 -- Size: Wanted Indicator
 finra_finraotc_bbds_dfi_v2018_1a.wanted_indicator.size = 1
+
+-- Parse: Wanted Indicator
+finra_finraotc_bbds_dfi_v2018_1a.wanted_indicator.parse = TvbRange.string
 
 -- Display: Wanted Indicator
 finra_finraotc_bbds_dfi_v2018_1a.wanted_indicator.labels = {
@@ -1658,7 +1739,7 @@ end
 finra_finraotc_bbds_dfi_v2018_1a.wanted_indicator.dissect = function(buffer, offset, packet, parent)
   local length = finra_finraotc_bbds_dfi_v2018_1a.wanted_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = finra_finraotc_bbds_dfi_v2018_1a.wanted_indicator.parse(range)
   local display = finra_finraotc_bbds_dfi_v2018_1a.wanted_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_finra_finraotc_bbds_dfi_v2018_1a.fields.wanted_indicator, range, value, display)

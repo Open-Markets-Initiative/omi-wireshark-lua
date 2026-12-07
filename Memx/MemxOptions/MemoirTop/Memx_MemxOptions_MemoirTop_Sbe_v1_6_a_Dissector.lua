@@ -103,8 +103,8 @@ omi_memx_memxoptions_memoirtop_sbe_v1_6_a.fields.message_sequence_number = Proto
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_memx_memxoptions_memoirtop_sbe_v1_6_a.experts.undecoded = ProtoExpert.new("omi.memx.memxoptions.memoirtop.sbe.v1.6.a.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_memx_memxoptions_memoirtop_sbe_v1_6_a.experts.trailing_bytes = ProtoExpert.new("omi.memx.memxoptions.memoirtop.sbe.v1.6.a.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_memx_memxoptions_memoirtop_sbe_v1_6_a.experts.undecoded = ProtoExpert.new("memx.memxoptions.memoirtop.sbe.v1.6.a.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_memx_memxoptions_memoirtop_sbe_v1_6_a.experts.trailing_bytes = ProtoExpert.new("memx.memxoptions.memoirtop.sbe.v1.6.a.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Memx MemxOptions MemoirTop Sbe 1.6.a Formatting
@@ -190,6 +190,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.as_of_sequence_number = {}
 -- Size: As Of Sequence Number
 memx_memxoptions_memoirtop_sbe_v1_6_a.as_of_sequence_number.size = 8
 
+-- Parse: As Of Sequence Number
+memx_memxoptions_memoirtop_sbe_v1_6_a.as_of_sequence_number.parse = TvbRange.uint64
+
 -- Display: As Of Sequence Number
 memx_memxoptions_memoirtop_sbe_v1_6_a.as_of_sequence_number.display = function(value)
   return "As Of Sequence Number: "..value
@@ -199,7 +202,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.as_of_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.as_of_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = memx_memxoptions_memoirtop_sbe_v1_6_a.as_of_sequence_number.parse(range)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.as_of_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memoirtop_sbe_v1_6_a.fields.as_of_sequence_number, range, value, display)
@@ -212,6 +215,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.bid_price = {}
 
 -- Size: Bid Price
 memx_memxoptions_memoirtop_sbe_v1_6_a.bid_price.size = 8
+
+-- Parse: Bid Price
+memx_memxoptions_memoirtop_sbe_v1_6_a.bid_price.parse = TvbRange.uint64
 
 -- Display: Bid Price
 memx_memxoptions_memoirtop_sbe_v1_6_a.bid_price.display = function(value)
@@ -227,7 +233,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.bid_price.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.bid_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = memx_memxoptions_memoirtop_sbe_v1_6_a.bid_price.parse(range)
   local value = memx_memxoptions_memoirtop_sbe_v1_6_a.bid_price.translate(raw)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.bid_price.display(value, buffer, offset, packet, parent)
 
@@ -241,6 +247,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.bid_price_short = {}
 
 -- Size: Bid Price Short
 memx_memxoptions_memoirtop_sbe_v1_6_a.bid_price_short.size = 2
+
+-- Parse: Bid Price Short
+memx_memxoptions_memoirtop_sbe_v1_6_a.bid_price_short.parse = TvbRange.uint
 
 -- Display: Bid Price Short
 memx_memxoptions_memoirtop_sbe_v1_6_a.bid_price_short.display = function(value)
@@ -256,7 +265,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.bid_price_short.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.bid_price_short.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = memx_memxoptions_memoirtop_sbe_v1_6_a.bid_price_short.parse(range)
   local value = memx_memxoptions_memoirtop_sbe_v1_6_a.bid_price_short.translate(raw)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.bid_price_short.display(value, buffer, offset, packet, parent)
 
@@ -271,6 +280,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.block_length = {}
 -- Size: Block Length
 memx_memxoptions_memoirtop_sbe_v1_6_a.block_length.size = 2
 
+-- Parse: Block Length
+memx_memxoptions_memoirtop_sbe_v1_6_a.block_length.parse = TvbRange.uint
+
 -- Display: Block Length
 memx_memxoptions_memoirtop_sbe_v1_6_a.block_length.display = function(value)
   return "Block Length: "..value
@@ -280,7 +292,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.block_length.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.block_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memoirtop_sbe_v1_6_a.block_length.parse(range)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.block_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memoirtop_sbe_v1_6_a.fields.block_length, range, value, display)
@@ -337,6 +349,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.closing_only = {}
 -- Size: Closing Only
 memx_memxoptions_memoirtop_sbe_v1_6_a.closing_only.size = 1
 
+-- Parse: Closing Only
+memx_memxoptions_memoirtop_sbe_v1_6_a.closing_only.parse = TvbRange.uint
+
 -- Display: Closing Only
 memx_memxoptions_memoirtop_sbe_v1_6_a.closing_only.labels = {
   [0] = "Closing Only: False (0)",
@@ -351,7 +366,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.closing_only.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.closing_only.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memoirtop_sbe_v1_6_a.closing_only.parse(range)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.closing_only.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memoirtop_sbe_v1_6_a.fields.closing_only, range, value, display)
@@ -365,11 +380,14 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.closing_time = {}
 -- Size: Closing Time
 memx_memxoptions_memoirtop_sbe_v1_6_a.closing_time.size = 8
 
+-- Parse: Closing Time
+memx_memxoptions_memoirtop_sbe_v1_6_a.closing_time.parse = TvbRange.uint64
+
 -- Dissect: Closing Time
 memx_memxoptions_memoirtop_sbe_v1_6_a.closing_time.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.closing_time.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = memx_memxoptions_memoirtop_sbe_v1_6_a.closing_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_memx_memxoptions_memoirtop_sbe_v1_6_a.fields.closing_time
@@ -388,6 +406,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.corrected_price = {}
 -- Size: Corrected Price
 memx_memxoptions_memoirtop_sbe_v1_6_a.corrected_price.size = 8
 
+-- Parse: Corrected Price
+memx_memxoptions_memoirtop_sbe_v1_6_a.corrected_price.parse = TvbRange.uint64
+
 -- Display: Corrected Price
 memx_memxoptions_memoirtop_sbe_v1_6_a.corrected_price.display = function(value)
   return "Corrected Price: "..value
@@ -402,7 +423,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.corrected_price.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.corrected_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = memx_memxoptions_memoirtop_sbe_v1_6_a.corrected_price.parse(range)
   local value = memx_memxoptions_memoirtop_sbe_v1_6_a.corrected_price.translate(raw)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.corrected_price.display(value, buffer, offset, packet, parent)
 
@@ -417,6 +438,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.corrected_quantity = {}
 -- Size: Corrected Quantity
 memx_memxoptions_memoirtop_sbe_v1_6_a.corrected_quantity.size = 4
 
+-- Parse: Corrected Quantity
+memx_memxoptions_memoirtop_sbe_v1_6_a.corrected_quantity.parse = TvbRange.uint
+
 -- Display: Corrected Quantity
 memx_memxoptions_memoirtop_sbe_v1_6_a.corrected_quantity.display = function(value)
   return "Corrected Quantity: "..value
@@ -426,7 +450,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.corrected_quantity.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.corrected_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memoirtop_sbe_v1_6_a.corrected_quantity.parse(range)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.corrected_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memoirtop_sbe_v1_6_a.fields.corrected_quantity, range, value, display)
@@ -440,6 +464,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.cust_bid_size = {}
 -- Size: Cust Bid Size
 memx_memxoptions_memoirtop_sbe_v1_6_a.cust_bid_size.size = 4
 
+-- Parse: Cust Bid Size
+memx_memxoptions_memoirtop_sbe_v1_6_a.cust_bid_size.parse = TvbRange.uint
+
 -- Display: Cust Bid Size
 memx_memxoptions_memoirtop_sbe_v1_6_a.cust_bid_size.display = function(value)
   return "Cust Bid Size: "..value
@@ -449,7 +476,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.cust_bid_size.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.cust_bid_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memoirtop_sbe_v1_6_a.cust_bid_size.parse(range)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.cust_bid_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memoirtop_sbe_v1_6_a.fields.cust_bid_size, range, value, display)
@@ -463,6 +490,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.cust_bid_size_short = {}
 -- Size: Cust Bid Size Short
 memx_memxoptions_memoirtop_sbe_v1_6_a.cust_bid_size_short.size = 2
 
+-- Parse: Cust Bid Size Short
+memx_memxoptions_memoirtop_sbe_v1_6_a.cust_bid_size_short.parse = TvbRange.uint
+
 -- Display: Cust Bid Size Short
 memx_memxoptions_memoirtop_sbe_v1_6_a.cust_bid_size_short.display = function(value)
   return "Cust Bid Size Short: "..value
@@ -472,7 +502,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.cust_bid_size_short.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.cust_bid_size_short.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memoirtop_sbe_v1_6_a.cust_bid_size_short.parse(range)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.cust_bid_size_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memoirtop_sbe_v1_6_a.fields.cust_bid_size_short, range, value, display)
@@ -486,6 +516,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.cust_offer_size = {}
 -- Size: Cust Offer Size
 memx_memxoptions_memoirtop_sbe_v1_6_a.cust_offer_size.size = 4
 
+-- Parse: Cust Offer Size
+memx_memxoptions_memoirtop_sbe_v1_6_a.cust_offer_size.parse = TvbRange.uint
+
 -- Display: Cust Offer Size
 memx_memxoptions_memoirtop_sbe_v1_6_a.cust_offer_size.display = function(value)
   return "Cust Offer Size: "..value
@@ -495,7 +528,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.cust_offer_size.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.cust_offer_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memoirtop_sbe_v1_6_a.cust_offer_size.parse(range)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.cust_offer_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memoirtop_sbe_v1_6_a.fields.cust_offer_size, range, value, display)
@@ -509,6 +542,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.cust_offer_size_short = {}
 -- Size: Cust Offer Size Short
 memx_memxoptions_memoirtop_sbe_v1_6_a.cust_offer_size_short.size = 2
 
+-- Parse: Cust Offer Size Short
+memx_memxoptions_memoirtop_sbe_v1_6_a.cust_offer_size_short.parse = TvbRange.uint
+
 -- Display: Cust Offer Size Short
 memx_memxoptions_memoirtop_sbe_v1_6_a.cust_offer_size_short.display = function(value)
   return "Cust Offer Size Short: "..value
@@ -518,7 +554,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.cust_offer_size_short.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.cust_offer_size_short.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memoirtop_sbe_v1_6_a.cust_offer_size_short.parse(range)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.cust_offer_size_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memoirtop_sbe_v1_6_a.fields.cust_offer_size_short, range, value, display)
@@ -532,6 +568,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.cust_quantity = {}
 -- Size: Cust Quantity
 memx_memxoptions_memoirtop_sbe_v1_6_a.cust_quantity.size = 4
 
+-- Parse: Cust Quantity
+memx_memxoptions_memoirtop_sbe_v1_6_a.cust_quantity.parse = TvbRange.uint
+
 -- Display: Cust Quantity
 memx_memxoptions_memoirtop_sbe_v1_6_a.cust_quantity.display = function(value)
   return "Cust Quantity: "..value
@@ -541,7 +580,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.cust_quantity.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.cust_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memoirtop_sbe_v1_6_a.cust_quantity.parse(range)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.cust_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memoirtop_sbe_v1_6_a.fields.cust_quantity, range, value, display)
@@ -555,6 +594,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.header_length = {}
 -- Size: Header Length
 memx_memxoptions_memoirtop_sbe_v1_6_a.header_length.size = 1
 
+-- Parse: Header Length
+memx_memxoptions_memoirtop_sbe_v1_6_a.header_length.parse = TvbRange.uint
+
 -- Display: Header Length
 memx_memxoptions_memoirtop_sbe_v1_6_a.header_length.display = function(value)
   return "Header Length: "..value
@@ -564,7 +606,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.header_length.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.header_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memoirtop_sbe_v1_6_a.header_length.parse(range)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.header_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memoirtop_sbe_v1_6_a.fields.header_length, range, value, display)
@@ -664,6 +706,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.is_test_symbol = {}
 -- Size: Is Test Symbol
 memx_memxoptions_memoirtop_sbe_v1_6_a.is_test_symbol.size = 1
 
+-- Parse: Is Test Symbol
+memx_memxoptions_memoirtop_sbe_v1_6_a.is_test_symbol.parse = TvbRange.uint
+
 -- Display: Is Test Symbol
 memx_memxoptions_memoirtop_sbe_v1_6_a.is_test_symbol.labels = {
   [0] = "Is Test Symbol: False (0)",
@@ -678,7 +723,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.is_test_symbol.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.is_test_symbol.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memoirtop_sbe_v1_6_a.is_test_symbol.parse(range)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.is_test_symbol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memoirtop_sbe_v1_6_a.fields.is_test_symbol, range, value, display)
@@ -731,6 +776,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.message_count = {}
 -- Size: Message Count
 memx_memxoptions_memoirtop_sbe_v1_6_a.message_count.size = 2
 
+-- Parse: Message Count
+memx_memxoptions_memoirtop_sbe_v1_6_a.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 memx_memxoptions_memoirtop_sbe_v1_6_a.message_count.display = function(value)
   return "Message Count: "..value
@@ -740,7 +788,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.message_count.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memoirtop_sbe_v1_6_a.message_count.parse(range)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memoirtop_sbe_v1_6_a.fields.message_count, range, value, display)
@@ -754,6 +802,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.message_length = {}
 -- Size: Message Length
 memx_memxoptions_memoirtop_sbe_v1_6_a.message_length.size = 2
 
+-- Parse: Message Length
+memx_memxoptions_memoirtop_sbe_v1_6_a.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 memx_memxoptions_memoirtop_sbe_v1_6_a.message_length.display = function(value)
   return "Message Length: "..value
@@ -763,7 +814,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.message_length.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memoirtop_sbe_v1_6_a.message_length.parse(range)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memoirtop_sbe_v1_6_a.fields.message_length, range, value, display)
@@ -776,6 +827,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.message_type = {}
 
 -- Size: Message Type
 memx_memxoptions_memoirtop_sbe_v1_6_a.message_type.size = 1
+
+-- Parse: Message Type
+memx_memxoptions_memoirtop_sbe_v1_6_a.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 memx_memxoptions_memoirtop_sbe_v1_6_a.message_type.labels = {
@@ -792,7 +846,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.message_type.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memoirtop_sbe_v1_6_a.message_type.parse(range)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memoirtop_sbe_v1_6_a.fields.message_type, range, value, display)
@@ -805,6 +859,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.offer_price = {}
 
 -- Size: Offer Price
 memx_memxoptions_memoirtop_sbe_v1_6_a.offer_price.size = 8
+
+-- Parse: Offer Price
+memx_memxoptions_memoirtop_sbe_v1_6_a.offer_price.parse = TvbRange.uint64
 
 -- Display: Offer Price
 memx_memxoptions_memoirtop_sbe_v1_6_a.offer_price.display = function(value)
@@ -820,7 +877,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.offer_price.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.offer_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = memx_memxoptions_memoirtop_sbe_v1_6_a.offer_price.parse(range)
   local value = memx_memxoptions_memoirtop_sbe_v1_6_a.offer_price.translate(raw)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.offer_price.display(value, buffer, offset, packet, parent)
 
@@ -834,6 +891,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.offer_price_short = {}
 
 -- Size: Offer Price Short
 memx_memxoptions_memoirtop_sbe_v1_6_a.offer_price_short.size = 2
+
+-- Parse: Offer Price Short
+memx_memxoptions_memoirtop_sbe_v1_6_a.offer_price_short.parse = TvbRange.uint
 
 -- Display: Offer Price Short
 memx_memxoptions_memoirtop_sbe_v1_6_a.offer_price_short.display = function(value)
@@ -849,7 +909,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.offer_price_short.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.offer_price_short.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = memx_memxoptions_memoirtop_sbe_v1_6_a.offer_price_short.parse(range)
   local value = memx_memxoptions_memoirtop_sbe_v1_6_a.offer_price_short.translate(raw)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.offer_price_short.display(value, buffer, offset, packet, parent)
 
@@ -863,6 +923,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.options_product_type = {}
 
 -- Size: Options Product Type
 memx_memxoptions_memoirtop_sbe_v1_6_a.options_product_type.size = 1
+
+-- Parse: Options Product Type
+memx_memxoptions_memoirtop_sbe_v1_6_a.options_product_type.parse = TvbRange.uint
 
 -- Display: Options Product Type
 memx_memxoptions_memoirtop_sbe_v1_6_a.options_product_type.labels = {
@@ -878,7 +941,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.options_product_type.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.options_product_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memoirtop_sbe_v1_6_a.options_product_type.parse(range)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.options_product_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memoirtop_sbe_v1_6_a.fields.options_product_type, range, value, display)
@@ -891,6 +954,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.original_price = {}
 
 -- Size: Original Price
 memx_memxoptions_memoirtop_sbe_v1_6_a.original_price.size = 8
+
+-- Parse: Original Price
+memx_memxoptions_memoirtop_sbe_v1_6_a.original_price.parse = TvbRange.uint64
 
 -- Display: Original Price
 memx_memxoptions_memoirtop_sbe_v1_6_a.original_price.display = function(value)
@@ -906,7 +972,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.original_price.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.original_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = memx_memxoptions_memoirtop_sbe_v1_6_a.original_price.parse(range)
   local value = memx_memxoptions_memoirtop_sbe_v1_6_a.original_price.translate(raw)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.original_price.display(value, buffer, offset, packet, parent)
 
@@ -921,6 +987,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.original_quantity = {}
 -- Size: Original Quantity
 memx_memxoptions_memoirtop_sbe_v1_6_a.original_quantity.size = 4
 
+-- Parse: Original Quantity
+memx_memxoptions_memoirtop_sbe_v1_6_a.original_quantity.parse = TvbRange.uint
+
 -- Display: Original Quantity
 memx_memxoptions_memoirtop_sbe_v1_6_a.original_quantity.display = function(value)
   return "Original Quantity: "..value
@@ -930,7 +999,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.original_quantity.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.original_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memoirtop_sbe_v1_6_a.original_quantity.parse(range)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.original_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memoirtop_sbe_v1_6_a.fields.original_quantity, range, value, display)
@@ -983,6 +1052,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.price = {}
 -- Size: Price
 memx_memxoptions_memoirtop_sbe_v1_6_a.price.size = 8
 
+-- Parse: Price
+memx_memxoptions_memoirtop_sbe_v1_6_a.price.parse = TvbRange.uint64
+
 -- Display: Price
 memx_memxoptions_memoirtop_sbe_v1_6_a.price.display = function(value)
   return "Price: "..value
@@ -997,7 +1069,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.price.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = memx_memxoptions_memoirtop_sbe_v1_6_a.price.parse(range)
   local value = memx_memxoptions_memoirtop_sbe_v1_6_a.price.translate(raw)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.price.display(value, buffer, offset, packet, parent)
 
@@ -1012,6 +1084,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.quantity = {}
 -- Size: Quantity
 memx_memxoptions_memoirtop_sbe_v1_6_a.quantity.size = 4
 
+-- Parse: Quantity
+memx_memxoptions_memoirtop_sbe_v1_6_a.quantity.parse = TvbRange.uint
+
 -- Display: Quantity
 memx_memxoptions_memoirtop_sbe_v1_6_a.quantity.display = function(value)
   return "Quantity: "..value
@@ -1021,7 +1096,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.quantity.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memoirtop_sbe_v1_6_a.quantity.parse(range)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memoirtop_sbe_v1_6_a.fields.quantity, range, value, display)
@@ -1034,6 +1109,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.schema_id = {}
 
 -- Size: Schema Id
 memx_memxoptions_memoirtop_sbe_v1_6_a.schema_id.size = 1
+
+-- Parse: Schema Id
+memx_memxoptions_memoirtop_sbe_v1_6_a.schema_id.parse = TvbRange.uint
 
 -- Display: Schema Id
 memx_memxoptions_memoirtop_sbe_v1_6_a.schema_id.display = function(value)
@@ -1048,7 +1126,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.schema_id.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.schema_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memoirtop_sbe_v1_6_a.schema_id.parse(range)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.schema_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memoirtop_sbe_v1_6_a.fields.schema_id, range, value, display)
@@ -1062,6 +1140,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.sequence_number = {}
 -- Size: Sequence Number
 memx_memxoptions_memoirtop_sbe_v1_6_a.sequence_number.size = 8
 
+-- Parse: Sequence Number
+memx_memxoptions_memoirtop_sbe_v1_6_a.sequence_number.parse = TvbRange.uint64
+
 -- Display: Sequence Number
 memx_memxoptions_memoirtop_sbe_v1_6_a.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1071,7 +1152,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = memx_memxoptions_memoirtop_sbe_v1_6_a.sequence_number.parse(range)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memoirtop_sbe_v1_6_a.fields.sequence_number, range, value, display)
@@ -1085,6 +1166,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.session_id = {}
 -- Size: Session Id
 memx_memxoptions_memoirtop_sbe_v1_6_a.session_id.size = 8
 
+-- Parse: Session Id
+memx_memxoptions_memoirtop_sbe_v1_6_a.session_id.parse = TvbRange.uint64
+
 -- Display: Session Id
 memx_memxoptions_memoirtop_sbe_v1_6_a.session_id.display = function(value)
   return "Session Id: "..value
@@ -1094,7 +1178,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.session_id.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.session_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = memx_memxoptions_memoirtop_sbe_v1_6_a.session_id.parse(range)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memoirtop_sbe_v1_6_a.fields.session_id, range, value, display)
@@ -1151,6 +1235,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.strike_price = {}
 -- Size: Strike Price
 memx_memxoptions_memoirtop_sbe_v1_6_a.strike_price.size = 8
 
+-- Parse: Strike Price
+memx_memxoptions_memoirtop_sbe_v1_6_a.strike_price.parse = TvbRange.uint64
+
 -- Display: Strike Price
 memx_memxoptions_memoirtop_sbe_v1_6_a.strike_price.display = function(value)
   return "Strike Price: "..value
@@ -1165,7 +1252,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:uint64()
+  local raw = memx_memxoptions_memoirtop_sbe_v1_6_a.strike_price.parse(range)
   local value = memx_memxoptions_memoirtop_sbe_v1_6_a.strike_price.translate(raw)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.strike_price.display(value, buffer, offset, packet, parent)
 
@@ -1179,6 +1266,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.strike_put_or_call = {}
 
 -- Size: Strike Put Or Call
 memx_memxoptions_memoirtop_sbe_v1_6_a.strike_put_or_call.size = 1
+
+-- Parse: Strike Put Or Call
+memx_memxoptions_memoirtop_sbe_v1_6_a.strike_put_or_call.parse = TvbRange.uint
 
 -- Display: Strike Put Or Call
 memx_memxoptions_memoirtop_sbe_v1_6_a.strike_put_or_call.labels = {
@@ -1194,7 +1284,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.strike_put_or_call.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.strike_put_or_call.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memoirtop_sbe_v1_6_a.strike_put_or_call.parse(range)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.strike_put_or_call.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memoirtop_sbe_v1_6_a.fields.strike_put_or_call, range, value, display)
@@ -1247,6 +1337,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.template_id = {}
 -- Size: Template Id
 memx_memxoptions_memoirtop_sbe_v1_6_a.template_id.size = 1
 
+-- Parse: Template Id
+memx_memxoptions_memoirtop_sbe_v1_6_a.template_id.parse = TvbRange.uint
+
 -- Display: Template Id
 memx_memxoptions_memoirtop_sbe_v1_6_a.template_id.labels = {
   [1] = "Template Id: Instrument Directory Message (1)",
@@ -1272,7 +1365,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.template_id.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.template_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memoirtop_sbe_v1_6_a.template_id.parse(range)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memoirtop_sbe_v1_6_a.fields.template_id, range, value, display)
@@ -1286,11 +1379,14 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.timestamp = {}
 -- Size: Timestamp
 memx_memxoptions_memoirtop_sbe_v1_6_a.timestamp.size = 8
 
+-- Parse: Timestamp
+memx_memxoptions_memoirtop_sbe_v1_6_a.timestamp.parse = TvbRange.uint64
+
 -- Dissect: Timestamp
 memx_memxoptions_memoirtop_sbe_v1_6_a.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.timestamp.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = memx_memxoptions_memoirtop_sbe_v1_6_a.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_memx_memxoptions_memoirtop_sbe_v1_6_a.fields.timestamp
@@ -1309,6 +1405,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.total_bid_size = {}
 -- Size: Total Bid Size
 memx_memxoptions_memoirtop_sbe_v1_6_a.total_bid_size.size = 4
 
+-- Parse: Total Bid Size
+memx_memxoptions_memoirtop_sbe_v1_6_a.total_bid_size.parse = TvbRange.uint
+
 -- Display: Total Bid Size
 memx_memxoptions_memoirtop_sbe_v1_6_a.total_bid_size.display = function(value)
   return "Total Bid Size: "..value
@@ -1318,7 +1417,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.total_bid_size.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.total_bid_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memoirtop_sbe_v1_6_a.total_bid_size.parse(range)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.total_bid_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memoirtop_sbe_v1_6_a.fields.total_bid_size, range, value, display)
@@ -1332,6 +1431,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.total_bid_size_short = {}
 -- Size: Total Bid Size Short
 memx_memxoptions_memoirtop_sbe_v1_6_a.total_bid_size_short.size = 2
 
+-- Parse: Total Bid Size Short
+memx_memxoptions_memoirtop_sbe_v1_6_a.total_bid_size_short.parse = TvbRange.uint
+
 -- Display: Total Bid Size Short
 memx_memxoptions_memoirtop_sbe_v1_6_a.total_bid_size_short.display = function(value)
   return "Total Bid Size Short: "..value
@@ -1341,7 +1443,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.total_bid_size_short.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.total_bid_size_short.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memoirtop_sbe_v1_6_a.total_bid_size_short.parse(range)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.total_bid_size_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memoirtop_sbe_v1_6_a.fields.total_bid_size_short, range, value, display)
@@ -1355,6 +1457,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.total_offer_size = {}
 -- Size: Total Offer Size
 memx_memxoptions_memoirtop_sbe_v1_6_a.total_offer_size.size = 4
 
+-- Parse: Total Offer Size
+memx_memxoptions_memoirtop_sbe_v1_6_a.total_offer_size.parse = TvbRange.uint
+
 -- Display: Total Offer Size
 memx_memxoptions_memoirtop_sbe_v1_6_a.total_offer_size.display = function(value)
   return "Total Offer Size: "..value
@@ -1364,7 +1469,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.total_offer_size.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.total_offer_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memoirtop_sbe_v1_6_a.total_offer_size.parse(range)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.total_offer_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memoirtop_sbe_v1_6_a.fields.total_offer_size, range, value, display)
@@ -1378,6 +1483,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.total_offer_size_short = {}
 -- Size: Total Offer Size Short
 memx_memxoptions_memoirtop_sbe_v1_6_a.total_offer_size_short.size = 2
 
+-- Parse: Total Offer Size Short
+memx_memxoptions_memoirtop_sbe_v1_6_a.total_offer_size_short.parse = TvbRange.uint
+
 -- Display: Total Offer Size Short
 memx_memxoptions_memoirtop_sbe_v1_6_a.total_offer_size_short.display = function(value)
   return "Total Offer Size Short: "..value
@@ -1387,7 +1495,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.total_offer_size_short.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.total_offer_size_short.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memoirtop_sbe_v1_6_a.total_offer_size_short.parse(range)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.total_offer_size_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memoirtop_sbe_v1_6_a.fields.total_offer_size_short, range, value, display)
@@ -1401,6 +1509,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.trade_id = {}
 -- Size: Trade Id
 memx_memxoptions_memoirtop_sbe_v1_6_a.trade_id.size = 8
 
+-- Parse: Trade Id
+memx_memxoptions_memoirtop_sbe_v1_6_a.trade_id.parse = TvbRange.uint64
+
 -- Display: Trade Id
 memx_memxoptions_memoirtop_sbe_v1_6_a.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -1410,7 +1521,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.trade_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = memx_memxoptions_memoirtop_sbe_v1_6_a.trade_id.parse(range)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memoirtop_sbe_v1_6_a.fields.trade_id, range, value, display)
@@ -1506,6 +1617,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.version = {}
 -- Size: Version
 memx_memxoptions_memoirtop_sbe_v1_6_a.version.size = 2
 
+-- Parse: Version
+memx_memxoptions_memoirtop_sbe_v1_6_a.version.parse = TvbRange.uint
+
 -- Display: Version
 memx_memxoptions_memoirtop_sbe_v1_6_a.version.display = function(value)
   if value == 262 then
@@ -1519,7 +1633,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.version.dissect = function(buffer, offset, packet, parent)
   local length = memx_memxoptions_memoirtop_sbe_v1_6_a.version.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = memx_memxoptions_memoirtop_sbe_v1_6_a.version.parse(range)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_memx_memxoptions_memoirtop_sbe_v1_6_a.fields.version, range, value, display)
@@ -1582,6 +1696,9 @@ memx_memxoptions_memoirtop_sbe_v1_6_a.trade_conditions = {}
 -- Size: Trade Conditions
 memx_memxoptions_memoirtop_sbe_v1_6_a.trade_conditions.size = 1
 
+-- Parse: Trade Conditions
+memx_memxoptions_memoirtop_sbe_v1_6_a.trade_conditions.parse = TvbRange.le_uint
+
 -- Display: Trade Conditions
 memx_memxoptions_memoirtop_sbe_v1_6_a.trade_conditions.display = function(range, value, packet, parent)
   local flags = {}
@@ -1608,7 +1725,7 @@ end
 memx_memxoptions_memoirtop_sbe_v1_6_a.trade_conditions.dissect = function(buffer, offset, packet, parent)
   local size = memx_memxoptions_memoirtop_sbe_v1_6_a.trade_conditions.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = memx_memxoptions_memoirtop_sbe_v1_6_a.trade_conditions.parse(range)
   local display = memx_memxoptions_memoirtop_sbe_v1_6_a.trade_conditions.display(range, value, packet, parent)
   local element = parent:add(omi_memx_memxoptions_memoirtop_sbe_v1_6_a.fields.trade_conditions, range, display)
 

@@ -52,9 +52,9 @@ omi_nasdaq_ntxequities_drop_asciidrop_v2_1.fields.previous_execution_broken_mess
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nasdaq_ntxequities_drop_asciidrop_v2_1.experts.not_a_number = ProtoExpert.new("omi.nasdaq.ntxequities.drop.asciidrop.v2.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_nasdaq_ntxequities_drop_asciidrop_v2_1.experts.undecoded = ProtoExpert.new("omi.nasdaq.ntxequities.drop.asciidrop.v2.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nasdaq_ntxequities_drop_asciidrop_v2_1.experts.trailing_bytes = ProtoExpert.new("omi.nasdaq.ntxequities.drop.asciidrop.v2.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nasdaq_ntxequities_drop_asciidrop_v2_1.experts.not_a_number = ProtoExpert.new("nasdaq.ntxequities.drop.asciidrop.v2.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nasdaq_ntxequities_drop_asciidrop_v2_1.experts.undecoded = ProtoExpert.new("nasdaq.ntxequities.drop.asciidrop.v2.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_ntxequities_drop_asciidrop_v2_1.experts.trailing_bytes = ProtoExpert.new("nasdaq.ntxequities.drop.asciidrop.v2.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -193,6 +193,9 @@ nasdaq_ntxequities_drop_asciidrop_v2_1.buy_sell = {}
 -- Size: Buy Sell
 nasdaq_ntxequities_drop_asciidrop_v2_1.buy_sell.size = 1
 
+-- Parse: Buy Sell
+nasdaq_ntxequities_drop_asciidrop_v2_1.buy_sell.parse = TvbRange.string
+
 -- Display: Buy Sell
 nasdaq_ntxequities_drop_asciidrop_v2_1.buy_sell.labels = {
   ["B"] = "Buy Sell: Bought (B)",
@@ -209,7 +212,7 @@ end
 nasdaq_ntxequities_drop_asciidrop_v2_1.buy_sell.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxequities_drop_asciidrop_v2_1.buy_sell.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxequities_drop_asciidrop_v2_1.buy_sell.parse(range)
   local display = nasdaq_ntxequities_drop_asciidrop_v2_1.buy_sell.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_1.fields.buy_sell, range, value, display)
@@ -222,6 +225,9 @@ nasdaq_ntxequities_drop_asciidrop_v2_1.capacity = {}
 
 -- Size: Capacity
 nasdaq_ntxequities_drop_asciidrop_v2_1.capacity.size = 1
+
+-- Parse: Capacity
+nasdaq_ntxequities_drop_asciidrop_v2_1.capacity.parse = TvbRange.string
 
 -- Display: Capacity
 nasdaq_ntxequities_drop_asciidrop_v2_1.capacity.labels = {
@@ -238,7 +244,7 @@ end
 nasdaq_ntxequities_drop_asciidrop_v2_1.capacity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxequities_drop_asciidrop_v2_1.capacity.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxequities_drop_asciidrop_v2_1.capacity.parse(range)
   local display = nasdaq_ntxequities_drop_asciidrop_v2_1.capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_1.fields.capacity, range, value, display)
@@ -251,6 +257,9 @@ nasdaq_ntxequities_drop_asciidrop_v2_1.clearing_code = {}
 
 -- Size: Clearing Code
 nasdaq_ntxequities_drop_asciidrop_v2_1.clearing_code.size = 1
+
+-- Parse: Clearing Code
+nasdaq_ntxequities_drop_asciidrop_v2_1.clearing_code.parse = TvbRange.string
 
 -- Display: Clearing Code
 nasdaq_ntxequities_drop_asciidrop_v2_1.clearing_code.labels = {
@@ -265,7 +274,7 @@ end
 nasdaq_ntxequities_drop_asciidrop_v2_1.clearing_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxequities_drop_asciidrop_v2_1.clearing_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxequities_drop_asciidrop_v2_1.clearing_code.parse(range)
   local display = nasdaq_ntxequities_drop_asciidrop_v2_1.clearing_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_1.fields.clearing_code, range, value, display)
@@ -279,6 +288,9 @@ nasdaq_ntxequities_drop_asciidrop_v2_1.comma = {}
 -- Size: Comma
 nasdaq_ntxequities_drop_asciidrop_v2_1.comma.size = 1
 
+-- Parse: Comma
+nasdaq_ntxequities_drop_asciidrop_v2_1.comma.parse = TvbRange.string
+
 -- Display: Comma
 nasdaq_ntxequities_drop_asciidrop_v2_1.comma.display = function(value)
   return "Comma: "..value
@@ -288,7 +300,7 @@ end
 nasdaq_ntxequities_drop_asciidrop_v2_1.comma.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxequities_drop_asciidrop_v2_1.comma.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxequities_drop_asciidrop_v2_1.comma.parse(range)
   local display = nasdaq_ntxequities_drop_asciidrop_v2_1.comma.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_1.fields.comma, range, value, display)
@@ -301,6 +313,9 @@ nasdaq_ntxequities_drop_asciidrop_v2_1.cr = {}
 
 -- Size: Cr
 nasdaq_ntxequities_drop_asciidrop_v2_1.cr.size = 1
+
+-- Parse: Cr
+nasdaq_ntxequities_drop_asciidrop_v2_1.cr.parse = TvbRange.uint
 
 -- Display: Cr
 nasdaq_ntxequities_drop_asciidrop_v2_1.cr.display = function(value)
@@ -315,7 +330,7 @@ end
 nasdaq_ntxequities_drop_asciidrop_v2_1.cr.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxequities_drop_asciidrop_v2_1.cr.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxequities_drop_asciidrop_v2_1.cr.parse(range)
   local display = nasdaq_ntxequities_drop_asciidrop_v2_1.cr.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_1.fields.cr, range, value, display)
@@ -352,6 +367,9 @@ nasdaq_ntxequities_drop_asciidrop_v2_1.lf = {}
 -- Size: Lf
 nasdaq_ntxequities_drop_asciidrop_v2_1.lf.size = 1
 
+-- Parse: Lf
+nasdaq_ntxequities_drop_asciidrop_v2_1.lf.parse = TvbRange.uint
+
 -- Display: Lf
 nasdaq_ntxequities_drop_asciidrop_v2_1.lf.display = function(value)
   if value == 10 then
@@ -365,7 +383,7 @@ end
 nasdaq_ntxequities_drop_asciidrop_v2_1.lf.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxequities_drop_asciidrop_v2_1.lf.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxequities_drop_asciidrop_v2_1.lf.parse(range)
   local display = nasdaq_ntxequities_drop_asciidrop_v2_1.lf.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_1.fields.lf, range, value, display)
@@ -378,6 +396,9 @@ nasdaq_ntxequities_drop_asciidrop_v2_1.liquidity_code = {}
 
 -- Size: Liquidity Code
 nasdaq_ntxequities_drop_asciidrop_v2_1.liquidity_code.size = 1
+
+-- Parse: Liquidity Code
+nasdaq_ntxequities_drop_asciidrop_v2_1.liquidity_code.parse = TvbRange.string
 
 -- Display: Liquidity Code
 nasdaq_ntxequities_drop_asciidrop_v2_1.liquidity_code.labels = {
@@ -416,7 +437,7 @@ end
 nasdaq_ntxequities_drop_asciidrop_v2_1.liquidity_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxequities_drop_asciidrop_v2_1.liquidity_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxequities_drop_asciidrop_v2_1.liquidity_code.parse(range)
   local display = nasdaq_ntxequities_drop_asciidrop_v2_1.liquidity_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_1.fields.liquidity_code, range, value, display)
@@ -468,6 +489,9 @@ nasdaq_ntxequities_drop_asciidrop_v2_1.message_type = {}
 -- Size: Message Type
 nasdaq_ntxequities_drop_asciidrop_v2_1.message_type.size = 1
 
+-- Parse: Message Type
+nasdaq_ntxequities_drop_asciidrop_v2_1.message_type.parse = TvbRange.string
+
 -- Display: Message Type
 nasdaq_ntxequities_drop_asciidrop_v2_1.message_type.labels = {
   ["A"] = "Message Type: New Order Accepted Message (A)",
@@ -485,7 +509,7 @@ end
 nasdaq_ntxequities_drop_asciidrop_v2_1.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxequities_drop_asciidrop_v2_1.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxequities_drop_asciidrop_v2_1.message_type.parse(range)
   local display = nasdaq_ntxequities_drop_asciidrop_v2_1.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxequities_drop_asciidrop_v2_1.fields.message_type, range, value, display)

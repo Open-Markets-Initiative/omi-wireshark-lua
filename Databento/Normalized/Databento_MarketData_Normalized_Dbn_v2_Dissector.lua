@@ -245,9 +245,9 @@ omi_databento_marketdata_normalized_dbn_v2.fields.symbol_mapping_index = ProtoFi
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_databento_marketdata_normalized_dbn_v2.experts.undecoded = ProtoExpert.new("omi.databento.marketdata.normalized.dbn.v2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_databento_marketdata_normalized_dbn_v2.experts.trailing_bytes = ProtoExpert.new("omi.databento.marketdata.normalized.dbn.v2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_databento_marketdata_normalized_dbn_v2.experts.record_length_too_small = ProtoExpert.new("omi.databento.marketdata.normalized.dbn.v2.recordlengthtoosmall", "Record Length too small to reach the end of its Record Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_databento_marketdata_normalized_dbn_v2.experts.undecoded = ProtoExpert.new("databento.marketdata.normalized.dbn.v2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_databento_marketdata_normalized_dbn_v2.experts.trailing_bytes = ProtoExpert.new("databento.marketdata.normalized.dbn.v2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_databento_marketdata_normalized_dbn_v2.experts.record_length_too_small = ProtoExpert.new("databento.marketdata.normalized.dbn.v2.recordlengthtoosmall", "Record Length too small to reach the end of its Record Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Databento MarketData Normalized Dbn 2 Formatting
@@ -408,6 +408,9 @@ databento_marketdata_normalized_dbn_v2.action = {}
 -- Size: Action
 databento_marketdata_normalized_dbn_v2.action.size = 1
 
+-- Parse: Action
+databento_marketdata_normalized_dbn_v2.action.parse = TvbRange.string
+
 -- Display: Action
 databento_marketdata_normalized_dbn_v2.action.labels = {
   ["A"] = "Action: Add (A)",
@@ -427,7 +430,7 @@ end
 databento_marketdata_normalized_dbn_v2.action.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = databento_marketdata_normalized_dbn_v2.action.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.action, range, value, display)
@@ -441,11 +444,14 @@ databento_marketdata_normalized_dbn_v2.activation = {}
 -- Size: Activation
 databento_marketdata_normalized_dbn_v2.activation.size = 8
 
+-- Parse: Activation
+databento_marketdata_normalized_dbn_v2.activation.parse = TvbRange.le_uint64
+
 -- Dissect: Activation
 databento_marketdata_normalized_dbn_v2.activation.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.activation.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = databento_marketdata_normalized_dbn_v2.activation.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_databento_marketdata_normalized_dbn_v2.fields.activation
@@ -471,6 +477,9 @@ databento_marketdata_normalized_dbn_v2.appl_id = {}
 -- Size: Appl Id
 databento_marketdata_normalized_dbn_v2.appl_id.size = 2
 
+-- Parse: Appl Id
+databento_marketdata_normalized_dbn_v2.appl_id.parse = TvbRange.le_int
+
 -- Display: Appl Id
 databento_marketdata_normalized_dbn_v2.appl_id.display = function(value)
   return "Appl Id: "..value
@@ -480,7 +489,7 @@ end
 databento_marketdata_normalized_dbn_v2.appl_id.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.appl_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = databento_marketdata_normalized_dbn_v2.appl_id.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.appl_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.appl_id, range, value, display)
@@ -494,6 +503,9 @@ databento_marketdata_normalized_dbn_v2.ask_ct = {}
 -- Size: Ask Ct
 databento_marketdata_normalized_dbn_v2.ask_ct.size = 4
 
+-- Parse: Ask Ct
+databento_marketdata_normalized_dbn_v2.ask_ct.parse = TvbRange.le_uint
+
 -- Display: Ask Ct
 databento_marketdata_normalized_dbn_v2.ask_ct.display = function(value)
   return "Ask Ct: "..value
@@ -503,7 +515,7 @@ end
 databento_marketdata_normalized_dbn_v2.ask_ct.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.ask_ct.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.ask_ct.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.ask_ct.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.ask_ct, range, value, display)
@@ -517,6 +529,9 @@ databento_marketdata_normalized_dbn_v2.ask_pb = {}
 -- Size: Ask Pb
 databento_marketdata_normalized_dbn_v2.ask_pb.size = 2
 
+-- Parse: Ask Pb
+databento_marketdata_normalized_dbn_v2.ask_pb.parse = TvbRange.le_uint
+
 -- Display: Ask Pb
 databento_marketdata_normalized_dbn_v2.ask_pb.display = function(value)
   return "Ask Pb: "..value
@@ -526,7 +541,7 @@ end
 databento_marketdata_normalized_dbn_v2.ask_pb.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.ask_pb.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.ask_pb.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.ask_pb.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.ask_pb, range, value, display)
@@ -539,6 +554,9 @@ databento_marketdata_normalized_dbn_v2.ask_px = {}
 
 -- Size: Ask Px
 databento_marketdata_normalized_dbn_v2.ask_px.size = 8
+
+-- Parse: Ask Px
+databento_marketdata_normalized_dbn_v2.ask_px.parse = TvbRange.le_int64
 
 -- Display: Ask Px
 databento_marketdata_normalized_dbn_v2.ask_px.display = function(raw, value)
@@ -564,7 +582,7 @@ end
 databento_marketdata_normalized_dbn_v2.ask_px.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.ask_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = databento_marketdata_normalized_dbn_v2.ask_px.parse(range)
   local value = databento_marketdata_normalized_dbn_v2.ask_px.translate(raw)
   local display = databento_marketdata_normalized_dbn_v2.ask_px.display(raw, value, buffer, offset, packet, parent)
 
@@ -579,6 +597,9 @@ databento_marketdata_normalized_dbn_v2.ask_sz = {}
 -- Size: Ask Sz
 databento_marketdata_normalized_dbn_v2.ask_sz.size = 4
 
+-- Parse: Ask Sz
+databento_marketdata_normalized_dbn_v2.ask_sz.parse = TvbRange.le_uint
+
 -- Display: Ask Sz
 databento_marketdata_normalized_dbn_v2.ask_sz.display = function(value)
   return "Ask Sz: "..value
@@ -588,7 +609,7 @@ end
 databento_marketdata_normalized_dbn_v2.ask_sz.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.ask_sz.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.ask_sz.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.ask_sz.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.ask_sz, range, value, display)
@@ -641,6 +662,9 @@ databento_marketdata_normalized_dbn_v2.auct_interest_clr_price = {}
 -- Size: Auct Interest Clr Price
 databento_marketdata_normalized_dbn_v2.auct_interest_clr_price.size = 8
 
+-- Parse: Auct Interest Clr Price
+databento_marketdata_normalized_dbn_v2.auct_interest_clr_price.parse = TvbRange.le_int64
+
 -- Display: Auct Interest Clr Price
 databento_marketdata_normalized_dbn_v2.auct_interest_clr_price.display = function(raw, value)
   -- Check null sentinel value
@@ -665,7 +689,7 @@ end
 databento_marketdata_normalized_dbn_v2.auct_interest_clr_price.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.auct_interest_clr_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = databento_marketdata_normalized_dbn_v2.auct_interest_clr_price.parse(range)
   local value = databento_marketdata_normalized_dbn_v2.auct_interest_clr_price.translate(raw)
   local display = databento_marketdata_normalized_dbn_v2.auct_interest_clr_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -680,6 +704,9 @@ databento_marketdata_normalized_dbn_v2.auction_status = {}
 -- Size: Auction Status
 databento_marketdata_normalized_dbn_v2.auction_status.size = 1
 
+-- Parse: Auction Status
+databento_marketdata_normalized_dbn_v2.auction_status.parse = TvbRange.uint
+
 -- Display: Auction Status
 databento_marketdata_normalized_dbn_v2.auction_status.display = function(value)
   return "Auction Status: "..value
@@ -689,7 +716,7 @@ end
 databento_marketdata_normalized_dbn_v2.auction_status.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.auction_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = databento_marketdata_normalized_dbn_v2.auction_status.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.auction_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.auction_status, range, value, display)
@@ -703,11 +730,14 @@ databento_marketdata_normalized_dbn_v2.auction_time = {}
 -- Size: Auction Time
 databento_marketdata_normalized_dbn_v2.auction_time.size = 8
 
+-- Parse: Auction Time
+databento_marketdata_normalized_dbn_v2.auction_time.parse = TvbRange.le_uint64
+
 -- Dissect: Auction Time
 databento_marketdata_normalized_dbn_v2.auction_time.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.auction_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = databento_marketdata_normalized_dbn_v2.auction_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_databento_marketdata_normalized_dbn_v2.fields.auction_time
@@ -733,6 +763,9 @@ databento_marketdata_normalized_dbn_v2.auction_type = {}
 -- Size: Auction Type
 databento_marketdata_normalized_dbn_v2.auction_type.size = 1
 
+-- Parse: Auction Type
+databento_marketdata_normalized_dbn_v2.auction_type.parse = TvbRange.string
+
 -- Display: Auction Type
 databento_marketdata_normalized_dbn_v2.auction_type.display = function(value)
   return "Auction Type: "..value
@@ -742,7 +775,7 @@ end
 databento_marketdata_normalized_dbn_v2.auction_type.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.auction_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = databento_marketdata_normalized_dbn_v2.auction_type.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.auction_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.auction_type, range, value, display)
@@ -756,6 +789,9 @@ databento_marketdata_normalized_dbn_v2.bid_ct = {}
 -- Size: Bid Ct
 databento_marketdata_normalized_dbn_v2.bid_ct.size = 4
 
+-- Parse: Bid Ct
+databento_marketdata_normalized_dbn_v2.bid_ct.parse = TvbRange.le_uint
+
 -- Display: Bid Ct
 databento_marketdata_normalized_dbn_v2.bid_ct.display = function(value)
   return "Bid Ct: "..value
@@ -765,7 +801,7 @@ end
 databento_marketdata_normalized_dbn_v2.bid_ct.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.bid_ct.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.bid_ct.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.bid_ct.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.bid_ct, range, value, display)
@@ -779,6 +815,9 @@ databento_marketdata_normalized_dbn_v2.bid_pb = {}
 -- Size: Bid Pb
 databento_marketdata_normalized_dbn_v2.bid_pb.size = 2
 
+-- Parse: Bid Pb
+databento_marketdata_normalized_dbn_v2.bid_pb.parse = TvbRange.le_uint
+
 -- Display: Bid Pb
 databento_marketdata_normalized_dbn_v2.bid_pb.display = function(value)
   return "Bid Pb: "..value
@@ -788,7 +827,7 @@ end
 databento_marketdata_normalized_dbn_v2.bid_pb.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.bid_pb.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.bid_pb.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.bid_pb.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.bid_pb, range, value, display)
@@ -801,6 +840,9 @@ databento_marketdata_normalized_dbn_v2.bid_px = {}
 
 -- Size: Bid Px
 databento_marketdata_normalized_dbn_v2.bid_px.size = 8
+
+-- Parse: Bid Px
+databento_marketdata_normalized_dbn_v2.bid_px.parse = TvbRange.le_int64
 
 -- Display: Bid Px
 databento_marketdata_normalized_dbn_v2.bid_px.display = function(raw, value)
@@ -826,7 +868,7 @@ end
 databento_marketdata_normalized_dbn_v2.bid_px.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.bid_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = databento_marketdata_normalized_dbn_v2.bid_px.parse(range)
   local value = databento_marketdata_normalized_dbn_v2.bid_px.translate(raw)
   local display = databento_marketdata_normalized_dbn_v2.bid_px.display(raw, value, buffer, offset, packet, parent)
 
@@ -841,6 +883,9 @@ databento_marketdata_normalized_dbn_v2.bid_sz = {}
 -- Size: Bid Sz
 databento_marketdata_normalized_dbn_v2.bid_sz.size = 4
 
+-- Parse: Bid Sz
+databento_marketdata_normalized_dbn_v2.bid_sz.parse = TvbRange.le_uint
+
 -- Display: Bid Sz
 databento_marketdata_normalized_dbn_v2.bid_sz.display = function(value)
   return "Bid Sz: "..value
@@ -850,7 +895,7 @@ end
 databento_marketdata_normalized_dbn_v2.bid_sz.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.bid_sz.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.bid_sz.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.bid_sz.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.bid_sz, range, value, display)
@@ -903,6 +948,9 @@ databento_marketdata_normalized_dbn_v2.channel = {}
 -- Size: Channel
 databento_marketdata_normalized_dbn_v2.channel.size = 2
 
+-- Parse: Channel
+databento_marketdata_normalized_dbn_v2.channel.parse = TvbRange.le_uint
+
 -- Display: Channel
 databento_marketdata_normalized_dbn_v2.channel.display = function(value)
   return "Channel: "..value
@@ -912,7 +960,7 @@ end
 databento_marketdata_normalized_dbn_v2.channel.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.channel.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.channel.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.channel.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.channel, range, value, display)
@@ -926,6 +974,9 @@ databento_marketdata_normalized_dbn_v2.channel_id = {}
 -- Size: Channel Id
 databento_marketdata_normalized_dbn_v2.channel_id.size = 1
 
+-- Parse: Channel Id
+databento_marketdata_normalized_dbn_v2.channel_id.parse = TvbRange.uint
+
 -- Display: Channel Id
 databento_marketdata_normalized_dbn_v2.channel_id.display = function(value)
   return "Channel Id: "..value
@@ -935,7 +986,7 @@ end
 databento_marketdata_normalized_dbn_v2.channel_id.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.channel_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = databento_marketdata_normalized_dbn_v2.channel_id.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.channel_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.channel_id, range, value, display)
@@ -948,6 +999,9 @@ databento_marketdata_normalized_dbn_v2.close = {}
 
 -- Size: Close
 databento_marketdata_normalized_dbn_v2.close.size = 8
+
+-- Parse: Close
+databento_marketdata_normalized_dbn_v2.close.parse = TvbRange.le_int64
 
 -- Display: Close
 databento_marketdata_normalized_dbn_v2.close.display = function(raw, value)
@@ -973,7 +1027,7 @@ end
 databento_marketdata_normalized_dbn_v2.close.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.close.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = databento_marketdata_normalized_dbn_v2.close.parse(range)
   local value = databento_marketdata_normalized_dbn_v2.close.translate(raw)
   local display = databento_marketdata_normalized_dbn_v2.close.display(raw, value, buffer, offset, packet, parent)
 
@@ -987,6 +1041,9 @@ databento_marketdata_normalized_dbn_v2.cont_book_clr_price = {}
 
 -- Size: Cont Book Clr Price
 databento_marketdata_normalized_dbn_v2.cont_book_clr_price.size = 8
+
+-- Parse: Cont Book Clr Price
+databento_marketdata_normalized_dbn_v2.cont_book_clr_price.parse = TvbRange.le_int64
 
 -- Display: Cont Book Clr Price
 databento_marketdata_normalized_dbn_v2.cont_book_clr_price.display = function(raw, value)
@@ -1012,7 +1069,7 @@ end
 databento_marketdata_normalized_dbn_v2.cont_book_clr_price.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.cont_book_clr_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = databento_marketdata_normalized_dbn_v2.cont_book_clr_price.parse(range)
   local value = databento_marketdata_normalized_dbn_v2.cont_book_clr_price.translate(raw)
   local display = databento_marketdata_normalized_dbn_v2.cont_book_clr_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -1027,6 +1084,9 @@ databento_marketdata_normalized_dbn_v2.contract_multiplier = {}
 -- Size: Contract Multiplier
 databento_marketdata_normalized_dbn_v2.contract_multiplier.size = 4
 
+-- Parse: Contract Multiplier
+databento_marketdata_normalized_dbn_v2.contract_multiplier.parse = TvbRange.le_int
+
 -- Display: Contract Multiplier
 databento_marketdata_normalized_dbn_v2.contract_multiplier.display = function(value)
   return "Contract Multiplier: "..value
@@ -1036,7 +1096,7 @@ end
 databento_marketdata_normalized_dbn_v2.contract_multiplier.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.contract_multiplier.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = databento_marketdata_normalized_dbn_v2.contract_multiplier.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.contract_multiplier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.contract_multiplier, range, value, display)
@@ -1050,6 +1110,9 @@ databento_marketdata_normalized_dbn_v2.contract_multiplier_unit = {}
 -- Size: Contract Multiplier Unit
 databento_marketdata_normalized_dbn_v2.contract_multiplier_unit.size = 1
 
+-- Parse: Contract Multiplier Unit
+databento_marketdata_normalized_dbn_v2.contract_multiplier_unit.parse = TvbRange.int
+
 -- Display: Contract Multiplier Unit
 databento_marketdata_normalized_dbn_v2.contract_multiplier_unit.display = function(value)
   return "Contract Multiplier Unit: "..value
@@ -1059,7 +1122,7 @@ end
 databento_marketdata_normalized_dbn_v2.contract_multiplier_unit.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.contract_multiplier_unit.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = databento_marketdata_normalized_dbn_v2.contract_multiplier_unit.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.contract_multiplier_unit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.contract_multiplier_unit, range, value, display)
@@ -1202,6 +1265,9 @@ databento_marketdata_normalized_dbn_v2.decay_quantity = {}
 -- Size: Decay Quantity
 databento_marketdata_normalized_dbn_v2.decay_quantity.size = 4
 
+-- Parse: Decay Quantity
+databento_marketdata_normalized_dbn_v2.decay_quantity.parse = TvbRange.le_int
+
 -- Display: Decay Quantity
 databento_marketdata_normalized_dbn_v2.decay_quantity.display = function(value)
   return "Decay Quantity: "..value
@@ -1211,7 +1277,7 @@ end
 databento_marketdata_normalized_dbn_v2.decay_quantity.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.decay_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = databento_marketdata_normalized_dbn_v2.decay_quantity.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.decay_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.decay_quantity, range, value, display)
@@ -1225,6 +1291,9 @@ databento_marketdata_normalized_dbn_v2.decay_start_date = {}
 -- Size: Decay Start Date
 databento_marketdata_normalized_dbn_v2.decay_start_date.size = 2
 
+-- Parse: Decay Start Date
+databento_marketdata_normalized_dbn_v2.decay_start_date.parse = TvbRange.le_uint
+
 -- Display: Decay Start Date
 databento_marketdata_normalized_dbn_v2.decay_start_date.display = function(value)
   return "Decay Start Date: "..value
@@ -1234,7 +1303,7 @@ end
 databento_marketdata_normalized_dbn_v2.decay_start_date.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.decay_start_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.decay_start_date.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.decay_start_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.decay_start_date, range, value, display)
@@ -1248,6 +1317,9 @@ databento_marketdata_normalized_dbn_v2.depth = {}
 -- Size: Depth
 databento_marketdata_normalized_dbn_v2.depth.size = 1
 
+-- Parse: Depth
+databento_marketdata_normalized_dbn_v2.depth.parse = TvbRange.uint
+
 -- Display: Depth
 databento_marketdata_normalized_dbn_v2.depth.display = function(value)
   return "Depth: "..value
@@ -1257,7 +1329,7 @@ end
 databento_marketdata_normalized_dbn_v2.depth.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.depth.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = databento_marketdata_normalized_dbn_v2.depth.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.depth.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.depth, range, value, display)
@@ -1270,6 +1342,9 @@ databento_marketdata_normalized_dbn_v2.display_factor = {}
 
 -- Size: Display Factor
 databento_marketdata_normalized_dbn_v2.display_factor.size = 8
+
+-- Parse: Display Factor
+databento_marketdata_normalized_dbn_v2.display_factor.parse = TvbRange.le_int64
 
 -- Display: Display Factor
 databento_marketdata_normalized_dbn_v2.display_factor.display = function(raw, value)
@@ -1295,7 +1370,7 @@ end
 databento_marketdata_normalized_dbn_v2.display_factor.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.display_factor.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = databento_marketdata_normalized_dbn_v2.display_factor.parse(range)
   local value = databento_marketdata_normalized_dbn_v2.display_factor.translate(raw)
   local display = databento_marketdata_normalized_dbn_v2.display_factor.display(raw, value, buffer, offset, packet, parent)
 
@@ -1310,11 +1385,14 @@ databento_marketdata_normalized_dbn_v2.end_ = {}
 -- Size: End
 databento_marketdata_normalized_dbn_v2.end_.size = 8
 
+-- Parse: End
+databento_marketdata_normalized_dbn_v2.end_.parse = TvbRange.le_uint64
+
 -- Dissect: End
 databento_marketdata_normalized_dbn_v2.end_.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.end_.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = databento_marketdata_normalized_dbn_v2.end_.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_databento_marketdata_normalized_dbn_v2.fields.end_
@@ -1340,6 +1418,9 @@ databento_marketdata_normalized_dbn_v2.end_date = {}
 -- Size: End Date
 databento_marketdata_normalized_dbn_v2.end_date.size = 4
 
+-- Parse: End Date
+databento_marketdata_normalized_dbn_v2.end_date.parse = TvbRange.le_uint
+
 -- Display: End Date
 databento_marketdata_normalized_dbn_v2.end_date.display = function(value)
   return "End Date: "..value
@@ -1349,7 +1430,7 @@ end
 databento_marketdata_normalized_dbn_v2.end_date.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.end_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.end_date.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.end_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.end_date, range, value, display)
@@ -1363,11 +1444,14 @@ databento_marketdata_normalized_dbn_v2.end_ts = {}
 -- Size: End Ts
 databento_marketdata_normalized_dbn_v2.end_ts.size = 8
 
+-- Parse: End Ts
+databento_marketdata_normalized_dbn_v2.end_ts.parse = TvbRange.le_uint64
+
 -- Dissect: End Ts
 databento_marketdata_normalized_dbn_v2.end_ts.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.end_ts.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = databento_marketdata_normalized_dbn_v2.end_ts.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_databento_marketdata_normalized_dbn_v2.fields.end_ts
@@ -1432,6 +1516,9 @@ databento_marketdata_normalized_dbn_v2.error_code = {}
 -- Size: Error Code
 databento_marketdata_normalized_dbn_v2.error_code.size = 1
 
+-- Parse: Error Code
+databento_marketdata_normalized_dbn_v2.error_code.parse = TvbRange.uint
+
 -- Display: Error Code
 databento_marketdata_normalized_dbn_v2.error_code.labels = {
   [1] = "Error Code: Auth Failed (1)",
@@ -1453,7 +1540,7 @@ end
 databento_marketdata_normalized_dbn_v2.error_code.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.error_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = databento_marketdata_normalized_dbn_v2.error_code.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.error_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.error_code, range, value, display)
@@ -1506,11 +1593,14 @@ databento_marketdata_normalized_dbn_v2.expiration = {}
 -- Size: Expiration
 databento_marketdata_normalized_dbn_v2.expiration.size = 8
 
+-- Parse: Expiration
+databento_marketdata_normalized_dbn_v2.expiration.parse = TvbRange.le_uint64
+
 -- Dissect: Expiration
 databento_marketdata_normalized_dbn_v2.expiration.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.expiration.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = databento_marketdata_normalized_dbn_v2.expiration.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_databento_marketdata_normalized_dbn_v2.fields.expiration
@@ -1536,6 +1626,9 @@ databento_marketdata_normalized_dbn_v2.flow_schedule_type = {}
 -- Size: Flow Schedule Type
 databento_marketdata_normalized_dbn_v2.flow_schedule_type.size = 1
 
+-- Parse: Flow Schedule Type
+databento_marketdata_normalized_dbn_v2.flow_schedule_type.parse = TvbRange.int
+
 -- Display: Flow Schedule Type
 databento_marketdata_normalized_dbn_v2.flow_schedule_type.display = function(value)
   return "Flow Schedule Type: "..value
@@ -1545,7 +1638,7 @@ end
 databento_marketdata_normalized_dbn_v2.flow_schedule_type.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.flow_schedule_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = databento_marketdata_normalized_dbn_v2.flow_schedule_type.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.flow_schedule_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.flow_schedule_type, range, value, display)
@@ -1559,6 +1652,9 @@ databento_marketdata_normalized_dbn_v2.freeze_status = {}
 -- Size: Freeze Status
 databento_marketdata_normalized_dbn_v2.freeze_status.size = 1
 
+-- Parse: Freeze Status
+databento_marketdata_normalized_dbn_v2.freeze_status.parse = TvbRange.uint
+
 -- Display: Freeze Status
 databento_marketdata_normalized_dbn_v2.freeze_status.display = function(value)
   return "Freeze Status: "..value
@@ -1568,7 +1664,7 @@ end
 databento_marketdata_normalized_dbn_v2.freeze_status.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.freeze_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = databento_marketdata_normalized_dbn_v2.freeze_status.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.freeze_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.freeze_status, range, value, display)
@@ -1621,6 +1717,9 @@ databento_marketdata_normalized_dbn_v2.high = {}
 -- Size: High
 databento_marketdata_normalized_dbn_v2.high.size = 8
 
+-- Parse: High
+databento_marketdata_normalized_dbn_v2.high.parse = TvbRange.le_int64
+
 -- Display: High
 databento_marketdata_normalized_dbn_v2.high.display = function(raw, value)
   -- Check null sentinel value
@@ -1645,7 +1744,7 @@ end
 databento_marketdata_normalized_dbn_v2.high.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.high.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = databento_marketdata_normalized_dbn_v2.high.parse(range)
   local value = databento_marketdata_normalized_dbn_v2.high.translate(raw)
   local display = databento_marketdata_normalized_dbn_v2.high.display(raw, value, buffer, offset, packet, parent)
 
@@ -1659,6 +1758,9 @@ databento_marketdata_normalized_dbn_v2.high_limit_price = {}
 
 -- Size: High Limit Price
 databento_marketdata_normalized_dbn_v2.high_limit_price.size = 8
+
+-- Parse: High Limit Price
+databento_marketdata_normalized_dbn_v2.high_limit_price.parse = TvbRange.le_int64
 
 -- Display: High Limit Price
 databento_marketdata_normalized_dbn_v2.high_limit_price.display = function(raw, value)
@@ -1684,7 +1786,7 @@ end
 databento_marketdata_normalized_dbn_v2.high_limit_price.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.high_limit_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = databento_marketdata_normalized_dbn_v2.high_limit_price.parse(range)
   local value = databento_marketdata_normalized_dbn_v2.high_limit_price.translate(raw)
   local display = databento_marketdata_normalized_dbn_v2.high_limit_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -1698,6 +1800,9 @@ databento_marketdata_normalized_dbn_v2.ind_match_price = {}
 
 -- Size: Ind Match Price
 databento_marketdata_normalized_dbn_v2.ind_match_price.size = 8
+
+-- Parse: Ind Match Price
+databento_marketdata_normalized_dbn_v2.ind_match_price.parse = TvbRange.le_int64
 
 -- Display: Ind Match Price
 databento_marketdata_normalized_dbn_v2.ind_match_price.display = function(raw, value)
@@ -1723,7 +1828,7 @@ end
 databento_marketdata_normalized_dbn_v2.ind_match_price.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.ind_match_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = databento_marketdata_normalized_dbn_v2.ind_match_price.parse(range)
   local value = databento_marketdata_normalized_dbn_v2.ind_match_price.translate(raw)
   local display = databento_marketdata_normalized_dbn_v2.ind_match_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -1738,6 +1843,9 @@ databento_marketdata_normalized_dbn_v2.inst_attrib_value = {}
 -- Size: Inst Attrib Value
 databento_marketdata_normalized_dbn_v2.inst_attrib_value.size = 4
 
+-- Parse: Inst Attrib Value
+databento_marketdata_normalized_dbn_v2.inst_attrib_value.parse = TvbRange.le_int
+
 -- Display: Inst Attrib Value
 databento_marketdata_normalized_dbn_v2.inst_attrib_value.display = function(value)
   return "Inst Attrib Value: "..value
@@ -1747,7 +1855,7 @@ end
 databento_marketdata_normalized_dbn_v2.inst_attrib_value.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.inst_attrib_value.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = databento_marketdata_normalized_dbn_v2.inst_attrib_value.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.inst_attrib_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.inst_attrib_value, range, value, display)
@@ -1760,6 +1868,9 @@ databento_marketdata_normalized_dbn_v2.instrument_class = {}
 
 -- Size: Instrument Class
 databento_marketdata_normalized_dbn_v2.instrument_class.size = 1
+
+-- Parse: Instrument Class
+databento_marketdata_normalized_dbn_v2.instrument_class.parse = TvbRange.string
 
 -- Display: Instrument Class
 databento_marketdata_normalized_dbn_v2.instrument_class.labels = {
@@ -1784,7 +1895,7 @@ end
 databento_marketdata_normalized_dbn_v2.instrument_class.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.instrument_class.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = databento_marketdata_normalized_dbn_v2.instrument_class.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.instrument_class.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.instrument_class, range, value, display)
@@ -1798,6 +1909,9 @@ databento_marketdata_normalized_dbn_v2.instrument_id = {}
 -- Size: Instrument Id
 databento_marketdata_normalized_dbn_v2.instrument_id.size = 4
 
+-- Parse: Instrument Id
+databento_marketdata_normalized_dbn_v2.instrument_id.parse = TvbRange.le_uint
+
 -- Display: Instrument Id
 databento_marketdata_normalized_dbn_v2.instrument_id.display = function(value)
   return "Instrument Id: "..value
@@ -1807,7 +1921,7 @@ end
 databento_marketdata_normalized_dbn_v2.instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.instrument_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.instrument_id.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.instrument_id, range, value, display)
@@ -1821,6 +1935,9 @@ databento_marketdata_normalized_dbn_v2.interval_count = {}
 -- Size: Interval Count
 databento_marketdata_normalized_dbn_v2.interval_count.size = 4
 
+-- Parse: Interval Count
+databento_marketdata_normalized_dbn_v2.interval_count.parse = TvbRange.le_uint
+
 -- Display: Interval Count
 databento_marketdata_normalized_dbn_v2.interval_count.display = function(value)
   return "Interval Count: "..value
@@ -1830,7 +1947,7 @@ end
 databento_marketdata_normalized_dbn_v2.interval_count.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.interval_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.interval_count.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.interval_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.interval_count, range, value, display)
@@ -1844,6 +1961,9 @@ databento_marketdata_normalized_dbn_v2.is_last = {}
 -- Size: Is Last
 databento_marketdata_normalized_dbn_v2.is_last.size = 1
 
+-- Parse: Is Last
+databento_marketdata_normalized_dbn_v2.is_last.parse = TvbRange.uint
+
 -- Display: Is Last
 databento_marketdata_normalized_dbn_v2.is_last.display = function(value)
   return "Is Last: "..value
@@ -1853,7 +1973,7 @@ end
 databento_marketdata_normalized_dbn_v2.is_last.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.is_last.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = databento_marketdata_normalized_dbn_v2.is_last.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.is_last.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.is_last, range, value, display)
@@ -1866,6 +1986,9 @@ databento_marketdata_normalized_dbn_v2.is_quoting = {}
 
 -- Size: Is Quoting
 databento_marketdata_normalized_dbn_v2.is_quoting.size = 1
+
+-- Parse: Is Quoting
+databento_marketdata_normalized_dbn_v2.is_quoting.parse = TvbRange.string
 
 -- Display: Is Quoting
 databento_marketdata_normalized_dbn_v2.is_quoting.labels = {
@@ -1882,7 +2005,7 @@ end
 databento_marketdata_normalized_dbn_v2.is_quoting.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.is_quoting.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = databento_marketdata_normalized_dbn_v2.is_quoting.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.is_quoting.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.is_quoting, range, value, display)
@@ -1895,6 +2018,9 @@ databento_marketdata_normalized_dbn_v2.is_short_sell_restricted = {}
 
 -- Size: Is Short Sell Restricted
 databento_marketdata_normalized_dbn_v2.is_short_sell_restricted.size = 1
+
+-- Parse: Is Short Sell Restricted
+databento_marketdata_normalized_dbn_v2.is_short_sell_restricted.parse = TvbRange.string
 
 -- Display: Is Short Sell Restricted
 databento_marketdata_normalized_dbn_v2.is_short_sell_restricted.labels = {
@@ -1911,7 +2037,7 @@ end
 databento_marketdata_normalized_dbn_v2.is_short_sell_restricted.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.is_short_sell_restricted.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = databento_marketdata_normalized_dbn_v2.is_short_sell_restricted.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.is_short_sell_restricted.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.is_short_sell_restricted, range, value, display)
@@ -1924,6 +2050,9 @@ databento_marketdata_normalized_dbn_v2.is_trading = {}
 
 -- Size: Is Trading
 databento_marketdata_normalized_dbn_v2.is_trading.size = 1
+
+-- Parse: Is Trading
+databento_marketdata_normalized_dbn_v2.is_trading.parse = TvbRange.string
 
 -- Display: Is Trading
 databento_marketdata_normalized_dbn_v2.is_trading.labels = {
@@ -1940,7 +2069,7 @@ end
 databento_marketdata_normalized_dbn_v2.is_trading.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.is_trading.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = databento_marketdata_normalized_dbn_v2.is_trading.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.is_trading.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.is_trading, range, value, display)
@@ -1953,6 +2082,9 @@ databento_marketdata_normalized_dbn_v2.limit = {}
 
 -- Size: Limit
 databento_marketdata_normalized_dbn_v2.limit.size = 8
+
+-- Parse: Limit
+databento_marketdata_normalized_dbn_v2.limit.parse = TvbRange.le_uint64
 
 -- Display: Limit
 databento_marketdata_normalized_dbn_v2.limit.display = function(value)
@@ -1968,7 +2100,7 @@ end
 databento_marketdata_normalized_dbn_v2.limit.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.limit.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = databento_marketdata_normalized_dbn_v2.limit.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.limit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.limit, range, value, display)
@@ -1981,6 +2113,9 @@ databento_marketdata_normalized_dbn_v2.low = {}
 
 -- Size: Low
 databento_marketdata_normalized_dbn_v2.low.size = 8
+
+-- Parse: Low
+databento_marketdata_normalized_dbn_v2.low.parse = TvbRange.le_int64
 
 -- Display: Low
 databento_marketdata_normalized_dbn_v2.low.display = function(raw, value)
@@ -2006,7 +2141,7 @@ end
 databento_marketdata_normalized_dbn_v2.low.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.low.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = databento_marketdata_normalized_dbn_v2.low.parse(range)
   local value = databento_marketdata_normalized_dbn_v2.low.translate(raw)
   local display = databento_marketdata_normalized_dbn_v2.low.display(raw, value, buffer, offset, packet, parent)
 
@@ -2020,6 +2155,9 @@ databento_marketdata_normalized_dbn_v2.low_limit_price = {}
 
 -- Size: Low Limit Price
 databento_marketdata_normalized_dbn_v2.low_limit_price.size = 8
+
+-- Parse: Low Limit Price
+databento_marketdata_normalized_dbn_v2.low_limit_price.parse = TvbRange.le_int64
 
 -- Display: Low Limit Price
 databento_marketdata_normalized_dbn_v2.low_limit_price.display = function(raw, value)
@@ -2045,7 +2183,7 @@ end
 databento_marketdata_normalized_dbn_v2.low_limit_price.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.low_limit_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = databento_marketdata_normalized_dbn_v2.low_limit_price.parse(range)
   local value = databento_marketdata_normalized_dbn_v2.low_limit_price.translate(raw)
   local display = databento_marketdata_normalized_dbn_v2.low_limit_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -2059,6 +2197,9 @@ databento_marketdata_normalized_dbn_v2.lower_collar = {}
 
 -- Size: Lower Collar
 databento_marketdata_normalized_dbn_v2.lower_collar.size = 8
+
+-- Parse: Lower Collar
+databento_marketdata_normalized_dbn_v2.lower_collar.parse = TvbRange.le_int64
 
 -- Display: Lower Collar
 databento_marketdata_normalized_dbn_v2.lower_collar.display = function(raw, value)
@@ -2084,7 +2225,7 @@ end
 databento_marketdata_normalized_dbn_v2.lower_collar.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.lower_collar.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = databento_marketdata_normalized_dbn_v2.lower_collar.parse(range)
   local value = databento_marketdata_normalized_dbn_v2.lower_collar.translate(raw)
   local display = databento_marketdata_normalized_dbn_v2.lower_collar.display(raw, value, buffer, offset, packet, parent)
 
@@ -2138,6 +2279,9 @@ databento_marketdata_normalized_dbn_v2.main_fraction = {}
 -- Size: Main Fraction
 databento_marketdata_normalized_dbn_v2.main_fraction.size = 1
 
+-- Parse: Main Fraction
+databento_marketdata_normalized_dbn_v2.main_fraction.parse = TvbRange.uint
+
 -- Display: Main Fraction
 databento_marketdata_normalized_dbn_v2.main_fraction.display = function(value)
   return "Main Fraction: "..value
@@ -2147,7 +2291,7 @@ end
 databento_marketdata_normalized_dbn_v2.main_fraction.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.main_fraction.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = databento_marketdata_normalized_dbn_v2.main_fraction.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.main_fraction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.main_fraction, range, value, display)
@@ -2200,6 +2344,9 @@ databento_marketdata_normalized_dbn_v2.mappings_count = {}
 -- Size: Mappings Count
 databento_marketdata_normalized_dbn_v2.mappings_count.size = 4
 
+-- Parse: Mappings Count
+databento_marketdata_normalized_dbn_v2.mappings_count.parse = TvbRange.le_uint
+
 -- Display: Mappings Count
 databento_marketdata_normalized_dbn_v2.mappings_count.display = function(value)
   return "Mappings Count: "..value
@@ -2209,7 +2356,7 @@ end
 databento_marketdata_normalized_dbn_v2.mappings_count.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.mappings_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.mappings_count.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.mappings_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.mappings_count, range, value, display)
@@ -2223,6 +2370,9 @@ databento_marketdata_normalized_dbn_v2.market_depth = {}
 -- Size: Market Depth
 databento_marketdata_normalized_dbn_v2.market_depth.size = 4
 
+-- Parse: Market Depth
+databento_marketdata_normalized_dbn_v2.market_depth.parse = TvbRange.le_int
+
 -- Display: Market Depth
 databento_marketdata_normalized_dbn_v2.market_depth.display = function(value)
   return "Market Depth: "..value
@@ -2232,7 +2382,7 @@ end
 databento_marketdata_normalized_dbn_v2.market_depth.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.market_depth.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = databento_marketdata_normalized_dbn_v2.market_depth.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.market_depth.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.market_depth, range, value, display)
@@ -2246,6 +2396,9 @@ databento_marketdata_normalized_dbn_v2.market_depth_implied = {}
 -- Size: Market Depth Implied
 databento_marketdata_normalized_dbn_v2.market_depth_implied.size = 4
 
+-- Parse: Market Depth Implied
+databento_marketdata_normalized_dbn_v2.market_depth_implied.parse = TvbRange.le_int
+
 -- Display: Market Depth Implied
 databento_marketdata_normalized_dbn_v2.market_depth_implied.display = function(value)
   return "Market Depth Implied: "..value
@@ -2255,7 +2408,7 @@ end
 databento_marketdata_normalized_dbn_v2.market_depth_implied.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.market_depth_implied.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = databento_marketdata_normalized_dbn_v2.market_depth_implied.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.market_depth_implied.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.market_depth_implied, range, value, display)
@@ -2269,6 +2422,9 @@ databento_marketdata_normalized_dbn_v2.market_imbalance_qty = {}
 -- Size: Market Imbalance Qty
 databento_marketdata_normalized_dbn_v2.market_imbalance_qty.size = 4
 
+-- Parse: Market Imbalance Qty
+databento_marketdata_normalized_dbn_v2.market_imbalance_qty.parse = TvbRange.le_uint
+
 -- Display: Market Imbalance Qty
 databento_marketdata_normalized_dbn_v2.market_imbalance_qty.display = function(value)
   return "Market Imbalance Qty: "..value
@@ -2278,7 +2434,7 @@ end
 databento_marketdata_normalized_dbn_v2.market_imbalance_qty.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.market_imbalance_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.market_imbalance_qty.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.market_imbalance_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.market_imbalance_qty, range, value, display)
@@ -2292,6 +2448,9 @@ databento_marketdata_normalized_dbn_v2.market_segment_id = {}
 -- Size: Market Segment Id
 databento_marketdata_normalized_dbn_v2.market_segment_id.size = 4
 
+-- Parse: Market Segment Id
+databento_marketdata_normalized_dbn_v2.market_segment_id.parse = TvbRange.le_uint
+
 -- Display: Market Segment Id
 databento_marketdata_normalized_dbn_v2.market_segment_id.display = function(value)
   return "Market Segment Id: "..value
@@ -2301,7 +2460,7 @@ end
 databento_marketdata_normalized_dbn_v2.market_segment_id.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.market_segment_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.market_segment_id.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.market_segment_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.market_segment_id, range, value, display)
@@ -2314,6 +2473,9 @@ databento_marketdata_normalized_dbn_v2.match_algorithm = {}
 
 -- Size: Match Algorithm
 databento_marketdata_normalized_dbn_v2.match_algorithm.size = 1
+
+-- Parse: Match Algorithm
+databento_marketdata_normalized_dbn_v2.match_algorithm.parse = TvbRange.string
 
 -- Display: Match Algorithm
 databento_marketdata_normalized_dbn_v2.match_algorithm.display = function(value)
@@ -2361,7 +2523,7 @@ end
 databento_marketdata_normalized_dbn_v2.match_algorithm.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.match_algorithm.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = databento_marketdata_normalized_dbn_v2.match_algorithm.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.match_algorithm.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.match_algorithm, range, value, display)
@@ -2375,6 +2537,9 @@ databento_marketdata_normalized_dbn_v2.maturity_day = {}
 -- Size: Maturity Day
 databento_marketdata_normalized_dbn_v2.maturity_day.size = 1
 
+-- Parse: Maturity Day
+databento_marketdata_normalized_dbn_v2.maturity_day.parse = TvbRange.uint
+
 -- Display: Maturity Day
 databento_marketdata_normalized_dbn_v2.maturity_day.display = function(value)
   return "Maturity Day: "..value
@@ -2384,7 +2549,7 @@ end
 databento_marketdata_normalized_dbn_v2.maturity_day.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.maturity_day.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = databento_marketdata_normalized_dbn_v2.maturity_day.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.maturity_day.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.maturity_day, range, value, display)
@@ -2398,6 +2563,9 @@ databento_marketdata_normalized_dbn_v2.maturity_month = {}
 -- Size: Maturity Month
 databento_marketdata_normalized_dbn_v2.maturity_month.size = 1
 
+-- Parse: Maturity Month
+databento_marketdata_normalized_dbn_v2.maturity_month.parse = TvbRange.uint
+
 -- Display: Maturity Month
 databento_marketdata_normalized_dbn_v2.maturity_month.display = function(value)
   return "Maturity Month: "..value
@@ -2407,7 +2575,7 @@ end
 databento_marketdata_normalized_dbn_v2.maturity_month.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.maturity_month.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = databento_marketdata_normalized_dbn_v2.maturity_month.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.maturity_month.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.maturity_month, range, value, display)
@@ -2421,6 +2589,9 @@ databento_marketdata_normalized_dbn_v2.maturity_week = {}
 -- Size: Maturity Week
 databento_marketdata_normalized_dbn_v2.maturity_week.size = 1
 
+-- Parse: Maturity Week
+databento_marketdata_normalized_dbn_v2.maturity_week.parse = TvbRange.uint
+
 -- Display: Maturity Week
 databento_marketdata_normalized_dbn_v2.maturity_week.display = function(value)
   return "Maturity Week: "..value
@@ -2430,7 +2601,7 @@ end
 databento_marketdata_normalized_dbn_v2.maturity_week.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.maturity_week.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = databento_marketdata_normalized_dbn_v2.maturity_week.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.maturity_week.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.maturity_week, range, value, display)
@@ -2444,6 +2615,9 @@ databento_marketdata_normalized_dbn_v2.maturity_year = {}
 -- Size: Maturity Year
 databento_marketdata_normalized_dbn_v2.maturity_year.size = 2
 
+-- Parse: Maturity Year
+databento_marketdata_normalized_dbn_v2.maturity_year.parse = TvbRange.le_uint
+
 -- Display: Maturity Year
 databento_marketdata_normalized_dbn_v2.maturity_year.display = function(value)
   return "Maturity Year: "..value
@@ -2453,7 +2627,7 @@ end
 databento_marketdata_normalized_dbn_v2.maturity_year.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.maturity_year.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.maturity_year.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.maturity_year.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.maturity_year, range, value, display)
@@ -2466,6 +2640,9 @@ databento_marketdata_normalized_dbn_v2.max_price_variation = {}
 
 -- Size: Max Price Variation
 databento_marketdata_normalized_dbn_v2.max_price_variation.size = 8
+
+-- Parse: Max Price Variation
+databento_marketdata_normalized_dbn_v2.max_price_variation.parse = TvbRange.le_int64
 
 -- Display: Max Price Variation
 databento_marketdata_normalized_dbn_v2.max_price_variation.display = function(raw, value)
@@ -2491,7 +2668,7 @@ end
 databento_marketdata_normalized_dbn_v2.max_price_variation.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.max_price_variation.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = databento_marketdata_normalized_dbn_v2.max_price_variation.parse(range)
   local value = databento_marketdata_normalized_dbn_v2.max_price_variation.translate(raw)
   local display = databento_marketdata_normalized_dbn_v2.max_price_variation.display(raw, value, buffer, offset, packet, parent)
 
@@ -2506,6 +2683,9 @@ databento_marketdata_normalized_dbn_v2.max_trade_vol = {}
 -- Size: Max Trade Vol
 databento_marketdata_normalized_dbn_v2.max_trade_vol.size = 4
 
+-- Parse: Max Trade Vol
+databento_marketdata_normalized_dbn_v2.max_trade_vol.parse = TvbRange.le_uint
+
 -- Display: Max Trade Vol
 databento_marketdata_normalized_dbn_v2.max_trade_vol.display = function(value)
   return "Max Trade Vol: "..value
@@ -2515,7 +2695,7 @@ end
 databento_marketdata_normalized_dbn_v2.max_trade_vol.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.max_trade_vol.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.max_trade_vol.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.max_trade_vol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.max_trade_vol, range, value, display)
@@ -2529,6 +2709,9 @@ databento_marketdata_normalized_dbn_v2.md_security_trading_status = {}
 -- Size: Md Security Trading Status
 databento_marketdata_normalized_dbn_v2.md_security_trading_status.size = 1
 
+-- Parse: Md Security Trading Status
+databento_marketdata_normalized_dbn_v2.md_security_trading_status.parse = TvbRange.uint
+
 -- Display: Md Security Trading Status
 databento_marketdata_normalized_dbn_v2.md_security_trading_status.display = function(value)
   return "Md Security Trading Status: "..value
@@ -2538,7 +2721,7 @@ end
 databento_marketdata_normalized_dbn_v2.md_security_trading_status.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.md_security_trading_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = databento_marketdata_normalized_dbn_v2.md_security_trading_status.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.md_security_trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.md_security_trading_status, range, value, display)
@@ -2552,6 +2735,9 @@ databento_marketdata_normalized_dbn_v2.metadata_length = {}
 -- Size: Metadata Length
 databento_marketdata_normalized_dbn_v2.metadata_length.size = 4
 
+-- Parse: Metadata Length
+databento_marketdata_normalized_dbn_v2.metadata_length.parse = TvbRange.le_uint
+
 -- Display: Metadata Length
 databento_marketdata_normalized_dbn_v2.metadata_length.display = function(value)
   return "Metadata Length: "..value
@@ -2561,7 +2747,7 @@ end
 databento_marketdata_normalized_dbn_v2.metadata_length.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.metadata_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.metadata_length.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.metadata_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.metadata_length, range, value, display)
@@ -2594,6 +2780,9 @@ databento_marketdata_normalized_dbn_v2.metadata_reserved = {}
 -- Size: Metadata Reserved
 databento_marketdata_normalized_dbn_v2.metadata_reserved.size = 53
 
+-- Parse: Metadata Reserved
+databento_marketdata_normalized_dbn_v2.metadata_reserved.parse = TvbRange.bytes
+
 -- Display: Metadata Reserved
 databento_marketdata_normalized_dbn_v2.metadata_reserved.display = function(value)
   return "Metadata Reserved: "..value
@@ -2603,7 +2792,7 @@ end
 databento_marketdata_normalized_dbn_v2.metadata_reserved.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.metadata_reserved.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = databento_marketdata_normalized_dbn_v2.metadata_reserved.parse(range):tohex(false, " ")
   local display = databento_marketdata_normalized_dbn_v2.metadata_reserved.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.metadata_reserved, range, range:raw(), display)
@@ -2617,6 +2806,9 @@ databento_marketdata_normalized_dbn_v2.min_lot_size = {}
 -- Size: Min Lot Size
 databento_marketdata_normalized_dbn_v2.min_lot_size.size = 4
 
+-- Parse: Min Lot Size
+databento_marketdata_normalized_dbn_v2.min_lot_size.parse = TvbRange.le_int
+
 -- Display: Min Lot Size
 databento_marketdata_normalized_dbn_v2.min_lot_size.display = function(value)
   return "Min Lot Size: "..value
@@ -2626,7 +2818,7 @@ end
 databento_marketdata_normalized_dbn_v2.min_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.min_lot_size.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = databento_marketdata_normalized_dbn_v2.min_lot_size.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.min_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.min_lot_size, range, value, display)
@@ -2640,6 +2832,9 @@ databento_marketdata_normalized_dbn_v2.min_lot_size_block = {}
 -- Size: Min Lot Size Block
 databento_marketdata_normalized_dbn_v2.min_lot_size_block.size = 4
 
+-- Parse: Min Lot Size Block
+databento_marketdata_normalized_dbn_v2.min_lot_size_block.parse = TvbRange.le_int
+
 -- Display: Min Lot Size Block
 databento_marketdata_normalized_dbn_v2.min_lot_size_block.display = function(value)
   return "Min Lot Size Block: "..value
@@ -2649,7 +2844,7 @@ end
 databento_marketdata_normalized_dbn_v2.min_lot_size_block.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.min_lot_size_block.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = databento_marketdata_normalized_dbn_v2.min_lot_size_block.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.min_lot_size_block.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.min_lot_size_block, range, value, display)
@@ -2663,6 +2858,9 @@ databento_marketdata_normalized_dbn_v2.min_lot_size_round_lot = {}
 -- Size: Min Lot Size Round Lot
 databento_marketdata_normalized_dbn_v2.min_lot_size_round_lot.size = 4
 
+-- Parse: Min Lot Size Round Lot
+databento_marketdata_normalized_dbn_v2.min_lot_size_round_lot.parse = TvbRange.le_int
+
 -- Display: Min Lot Size Round Lot
 databento_marketdata_normalized_dbn_v2.min_lot_size_round_lot.display = function(value)
   return "Min Lot Size Round Lot: "..value
@@ -2672,7 +2870,7 @@ end
 databento_marketdata_normalized_dbn_v2.min_lot_size_round_lot.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.min_lot_size_round_lot.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = databento_marketdata_normalized_dbn_v2.min_lot_size_round_lot.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.min_lot_size_round_lot.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.min_lot_size_round_lot, range, value, display)
@@ -2685,6 +2883,9 @@ databento_marketdata_normalized_dbn_v2.min_price_increment = {}
 
 -- Size: Min Price Increment
 databento_marketdata_normalized_dbn_v2.min_price_increment.size = 8
+
+-- Parse: Min Price Increment
+databento_marketdata_normalized_dbn_v2.min_price_increment.parse = TvbRange.le_int64
 
 -- Display: Min Price Increment
 databento_marketdata_normalized_dbn_v2.min_price_increment.display = function(raw, value)
@@ -2710,7 +2911,7 @@ end
 databento_marketdata_normalized_dbn_v2.min_price_increment.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.min_price_increment.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = databento_marketdata_normalized_dbn_v2.min_price_increment.parse(range)
   local value = databento_marketdata_normalized_dbn_v2.min_price_increment.translate(raw)
   local display = databento_marketdata_normalized_dbn_v2.min_price_increment.display(raw, value, buffer, offset, packet, parent)
 
@@ -2724,6 +2925,9 @@ databento_marketdata_normalized_dbn_v2.min_price_increment_amount = {}
 
 -- Size: Min Price Increment Amount
 databento_marketdata_normalized_dbn_v2.min_price_increment_amount.size = 8
+
+-- Parse: Min Price Increment Amount
+databento_marketdata_normalized_dbn_v2.min_price_increment_amount.parse = TvbRange.le_int64
 
 -- Display: Min Price Increment Amount
 databento_marketdata_normalized_dbn_v2.min_price_increment_amount.display = function(raw, value)
@@ -2749,7 +2953,7 @@ end
 databento_marketdata_normalized_dbn_v2.min_price_increment_amount.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.min_price_increment_amount.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = databento_marketdata_normalized_dbn_v2.min_price_increment_amount.parse(range)
   local value = databento_marketdata_normalized_dbn_v2.min_price_increment_amount.translate(raw)
   local display = databento_marketdata_normalized_dbn_v2.min_price_increment_amount.display(raw, value, buffer, offset, packet, parent)
 
@@ -2764,6 +2968,9 @@ databento_marketdata_normalized_dbn_v2.min_trade_vol = {}
 -- Size: Min Trade Vol
 databento_marketdata_normalized_dbn_v2.min_trade_vol.size = 4
 
+-- Parse: Min Trade Vol
+databento_marketdata_normalized_dbn_v2.min_trade_vol.parse = TvbRange.le_uint
+
 -- Display: Min Trade Vol
 databento_marketdata_normalized_dbn_v2.min_trade_vol.display = function(value)
   return "Min Trade Vol: "..value
@@ -2773,7 +2980,7 @@ end
 databento_marketdata_normalized_dbn_v2.min_trade_vol.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.min_trade_vol.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.min_trade_vol.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.min_trade_vol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.min_trade_vol, range, value, display)
@@ -2826,6 +3033,9 @@ databento_marketdata_normalized_dbn_v2.not_found_count = {}
 -- Size: Not Found Count
 databento_marketdata_normalized_dbn_v2.not_found_count.size = 4
 
+-- Parse: Not Found Count
+databento_marketdata_normalized_dbn_v2.not_found_count.parse = TvbRange.le_uint
+
 -- Display: Not Found Count
 databento_marketdata_normalized_dbn_v2.not_found_count.display = function(value)
   return "Not Found Count: "..value
@@ -2835,7 +3045,7 @@ end
 databento_marketdata_normalized_dbn_v2.not_found_count.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.not_found_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.not_found_count.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.not_found_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.not_found_count, range, value, display)
@@ -2888,6 +3098,9 @@ databento_marketdata_normalized_dbn_v2.num_extensions = {}
 -- Size: Num Extensions
 databento_marketdata_normalized_dbn_v2.num_extensions.size = 1
 
+-- Parse: Num Extensions
+databento_marketdata_normalized_dbn_v2.num_extensions.parse = TvbRange.uint
+
 -- Display: Num Extensions
 databento_marketdata_normalized_dbn_v2.num_extensions.display = function(value)
   return "Num Extensions: "..value
@@ -2897,7 +3110,7 @@ end
 databento_marketdata_normalized_dbn_v2.num_extensions.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.num_extensions.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = databento_marketdata_normalized_dbn_v2.num_extensions.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.num_extensions.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.num_extensions, range, value, display)
@@ -2910,6 +3123,9 @@ databento_marketdata_normalized_dbn_v2.open = {}
 
 -- Size: Open
 databento_marketdata_normalized_dbn_v2.open.size = 8
+
+-- Parse: Open
+databento_marketdata_normalized_dbn_v2.open.parse = TvbRange.le_int64
 
 -- Display: Open
 databento_marketdata_normalized_dbn_v2.open.display = function(raw, value)
@@ -2935,7 +3151,7 @@ end
 databento_marketdata_normalized_dbn_v2.open.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.open.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = databento_marketdata_normalized_dbn_v2.open.parse(range)
   local value = databento_marketdata_normalized_dbn_v2.open.translate(raw)
   local display = databento_marketdata_normalized_dbn_v2.open.display(raw, value, buffer, offset, packet, parent)
 
@@ -2950,6 +3166,9 @@ databento_marketdata_normalized_dbn_v2.order_id = {}
 -- Size: Order Id
 databento_marketdata_normalized_dbn_v2.order_id.size = 8
 
+-- Parse: Order Id
+databento_marketdata_normalized_dbn_v2.order_id.parse = TvbRange.le_uint64
+
 -- Display: Order Id
 databento_marketdata_normalized_dbn_v2.order_id.display = function(value)
   return "Order Id: "..value
@@ -2959,7 +3178,7 @@ end
 databento_marketdata_normalized_dbn_v2.order_id.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = databento_marketdata_normalized_dbn_v2.order_id.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.order_id, range, value, display)
@@ -2973,6 +3192,9 @@ databento_marketdata_normalized_dbn_v2.original_contract_size = {}
 -- Size: Original Contract Size
 databento_marketdata_normalized_dbn_v2.original_contract_size.size = 4
 
+-- Parse: Original Contract Size
+databento_marketdata_normalized_dbn_v2.original_contract_size.parse = TvbRange.le_int
+
 -- Display: Original Contract Size
 databento_marketdata_normalized_dbn_v2.original_contract_size.display = function(value)
   return "Original Contract Size: "..value
@@ -2982,7 +3204,7 @@ end
 databento_marketdata_normalized_dbn_v2.original_contract_size.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.original_contract_size.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = databento_marketdata_normalized_dbn_v2.original_contract_size.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.original_contract_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.original_contract_size, range, value, display)
@@ -2996,6 +3218,9 @@ databento_marketdata_normalized_dbn_v2.paired_qty = {}
 -- Size: Paired Qty
 databento_marketdata_normalized_dbn_v2.paired_qty.size = 4
 
+-- Parse: Paired Qty
+databento_marketdata_normalized_dbn_v2.paired_qty.parse = TvbRange.le_uint
+
 -- Display: Paired Qty
 databento_marketdata_normalized_dbn_v2.paired_qty.display = function(value)
   return "Paired Qty: "..value
@@ -3005,7 +3230,7 @@ end
 databento_marketdata_normalized_dbn_v2.paired_qty.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.paired_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.paired_qty.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.paired_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.paired_qty, range, value, display)
@@ -3019,6 +3244,9 @@ databento_marketdata_normalized_dbn_v2.partial_count = {}
 -- Size: Partial Count
 databento_marketdata_normalized_dbn_v2.partial_count.size = 4
 
+-- Parse: Partial Count
+databento_marketdata_normalized_dbn_v2.partial_count.parse = TvbRange.le_uint
+
 -- Display: Partial Count
 databento_marketdata_normalized_dbn_v2.partial_count.display = function(value)
   return "Partial Count: "..value
@@ -3028,7 +3256,7 @@ end
 databento_marketdata_normalized_dbn_v2.partial_count.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.partial_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.partial_count.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.partial_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.partial_count, range, value, display)
@@ -3081,6 +3309,9 @@ databento_marketdata_normalized_dbn_v2.price = {}
 -- Size: Price
 databento_marketdata_normalized_dbn_v2.price.size = 8
 
+-- Parse: Price
+databento_marketdata_normalized_dbn_v2.price.parse = TvbRange.le_int64
+
 -- Display: Price
 databento_marketdata_normalized_dbn_v2.price.display = function(raw, value)
   -- Check null sentinel value
@@ -3105,7 +3336,7 @@ end
 databento_marketdata_normalized_dbn_v2.price.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = databento_marketdata_normalized_dbn_v2.price.parse(range)
   local value = databento_marketdata_normalized_dbn_v2.price.translate(raw)
   local display = databento_marketdata_normalized_dbn_v2.price.display(raw, value, buffer, offset, packet, parent)
 
@@ -3120,6 +3351,9 @@ databento_marketdata_normalized_dbn_v2.price_display_format = {}
 -- Size: Price Display Format
 databento_marketdata_normalized_dbn_v2.price_display_format.size = 1
 
+-- Parse: Price Display Format
+databento_marketdata_normalized_dbn_v2.price_display_format.parse = TvbRange.uint
+
 -- Display: Price Display Format
 databento_marketdata_normalized_dbn_v2.price_display_format.display = function(value)
   return "Price Display Format: "..value
@@ -3129,7 +3363,7 @@ end
 databento_marketdata_normalized_dbn_v2.price_display_format.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.price_display_format.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = databento_marketdata_normalized_dbn_v2.price_display_format.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.price_display_format.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.price_display_format, range, value, display)
@@ -3142,6 +3376,9 @@ databento_marketdata_normalized_dbn_v2.price_ratio = {}
 
 -- Size: Price Ratio
 databento_marketdata_normalized_dbn_v2.price_ratio.size = 8
+
+-- Parse: Price Ratio
+databento_marketdata_normalized_dbn_v2.price_ratio.parse = TvbRange.le_int64
 
 -- Display: Price Ratio
 databento_marketdata_normalized_dbn_v2.price_ratio.display = function(raw, value)
@@ -3167,7 +3404,7 @@ end
 databento_marketdata_normalized_dbn_v2.price_ratio.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.price_ratio.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = databento_marketdata_normalized_dbn_v2.price_ratio.parse(range)
   local value = databento_marketdata_normalized_dbn_v2.price_ratio.translate(raw)
   local display = databento_marketdata_normalized_dbn_v2.price_ratio.display(raw, value, buffer, offset, packet, parent)
 
@@ -3182,6 +3419,9 @@ databento_marketdata_normalized_dbn_v2.publisher_id = {}
 -- Size: Publisher Id
 databento_marketdata_normalized_dbn_v2.publisher_id.size = 2
 
+-- Parse: Publisher Id
+databento_marketdata_normalized_dbn_v2.publisher_id.parse = TvbRange.le_uint
+
 -- Display: Publisher Id
 databento_marketdata_normalized_dbn_v2.publisher_id.display = function(value)
   return "Publisher Id: "..value
@@ -3191,7 +3431,7 @@ end
 databento_marketdata_normalized_dbn_v2.publisher_id.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.publisher_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.publisher_id.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.publisher_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.publisher_id, range, value, display)
@@ -3204,6 +3444,9 @@ databento_marketdata_normalized_dbn_v2.quantity = {}
 
 -- Size: Quantity
 databento_marketdata_normalized_dbn_v2.quantity.size = 4
+
+-- Parse: Quantity
+databento_marketdata_normalized_dbn_v2.quantity.parse = TvbRange.le_int
 
 -- Display: Quantity
 databento_marketdata_normalized_dbn_v2.quantity.display = function(value)
@@ -3219,7 +3462,7 @@ end
 databento_marketdata_normalized_dbn_v2.quantity.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.quantity.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = databento_marketdata_normalized_dbn_v2.quantity.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.quantity, range, value, display)
@@ -3233,6 +3476,9 @@ databento_marketdata_normalized_dbn_v2.raw_instrument_id = {}
 -- Size: Raw Instrument Id
 databento_marketdata_normalized_dbn_v2.raw_instrument_id.size = 4
 
+-- Parse: Raw Instrument Id
+databento_marketdata_normalized_dbn_v2.raw_instrument_id.parse = TvbRange.le_uint
+
 -- Display: Raw Instrument Id
 databento_marketdata_normalized_dbn_v2.raw_instrument_id.display = function(value)
   return "Raw Instrument Id: "..value
@@ -3242,7 +3488,7 @@ end
 databento_marketdata_normalized_dbn_v2.raw_instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.raw_instrument_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.raw_instrument_id.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.raw_instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.raw_instrument_id, range, value, display)
@@ -3334,6 +3580,9 @@ databento_marketdata_normalized_dbn_v2.record_length = {}
 -- Size: Record Length
 databento_marketdata_normalized_dbn_v2.record_length.size = 1
 
+-- Parse: Record Length
+databento_marketdata_normalized_dbn_v2.record_length.parse = TvbRange.uint
+
 -- Display: Record Length
 databento_marketdata_normalized_dbn_v2.record_length.display = function(value)
   return "Record Length: "..value
@@ -3343,7 +3592,7 @@ end
 databento_marketdata_normalized_dbn_v2.record_length.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.record_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = databento_marketdata_normalized_dbn_v2.record_length.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.record_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.record_length, range, value, display)
@@ -3356,6 +3605,9 @@ databento_marketdata_normalized_dbn_v2.ref_price = {}
 
 -- Size: Ref Price
 databento_marketdata_normalized_dbn_v2.ref_price.size = 8
+
+-- Parse: Ref Price
+databento_marketdata_normalized_dbn_v2.ref_price.parse = TvbRange.le_int64
 
 -- Display: Ref Price
 databento_marketdata_normalized_dbn_v2.ref_price.display = function(raw, value)
@@ -3381,7 +3633,7 @@ end
 databento_marketdata_normalized_dbn_v2.ref_price.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.ref_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = databento_marketdata_normalized_dbn_v2.ref_price.parse(range)
   local value = databento_marketdata_normalized_dbn_v2.ref_price.translate(raw)
   local display = databento_marketdata_normalized_dbn_v2.ref_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -3396,6 +3648,9 @@ databento_marketdata_normalized_dbn_v2.reserved_1 = {}
 -- Size: Reserved 1
 databento_marketdata_normalized_dbn_v2.reserved_1.size = 1
 
+-- Parse: Reserved 1
+databento_marketdata_normalized_dbn_v2.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 databento_marketdata_normalized_dbn_v2.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -3405,7 +3660,7 @@ end
 databento_marketdata_normalized_dbn_v2.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = databento_marketdata_normalized_dbn_v2.reserved_1.parse(range):tohex(false, " ")
   local display = databento_marketdata_normalized_dbn_v2.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.reserved_1, range, range:raw(), display)
@@ -3419,6 +3674,9 @@ databento_marketdata_normalized_dbn_v2.reserved_10 = {}
 -- Size: Reserved 10
 databento_marketdata_normalized_dbn_v2.reserved_10.size = 10
 
+-- Parse: Reserved 10
+databento_marketdata_normalized_dbn_v2.reserved_10.parse = TvbRange.bytes
+
 -- Display: Reserved 10
 databento_marketdata_normalized_dbn_v2.reserved_10.display = function(value)
   return "Reserved 10: "..value
@@ -3428,7 +3686,7 @@ end
 databento_marketdata_normalized_dbn_v2.reserved_10.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.reserved_10.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = databento_marketdata_normalized_dbn_v2.reserved_10.parse(range):tohex(false, " ")
   local display = databento_marketdata_normalized_dbn_v2.reserved_10.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.reserved_10, range, range:raw(), display)
@@ -3442,6 +3700,9 @@ databento_marketdata_normalized_dbn_v2.reserved_2 = {}
 -- Size: Reserved 2
 databento_marketdata_normalized_dbn_v2.reserved_2.size = 2
 
+-- Parse: Reserved 2
+databento_marketdata_normalized_dbn_v2.reserved_2.parse = TvbRange.bytes
+
 -- Display: Reserved 2
 databento_marketdata_normalized_dbn_v2.reserved_2.display = function(value)
   return "Reserved 2: "..value
@@ -3451,7 +3712,7 @@ end
 databento_marketdata_normalized_dbn_v2.reserved_2.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.reserved_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = databento_marketdata_normalized_dbn_v2.reserved_2.parse(range):tohex(false, " ")
   local display = databento_marketdata_normalized_dbn_v2.reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.reserved_2, range, range:raw(), display)
@@ -3465,6 +3726,9 @@ databento_marketdata_normalized_dbn_v2.reserved_4 = {}
 -- Size: Reserved 4
 databento_marketdata_normalized_dbn_v2.reserved_4.size = 4
 
+-- Parse: Reserved 4
+databento_marketdata_normalized_dbn_v2.reserved_4.parse = TvbRange.bytes
+
 -- Display: Reserved 4
 databento_marketdata_normalized_dbn_v2.reserved_4.display = function(value)
   return "Reserved 4: "..value
@@ -3474,7 +3738,7 @@ end
 databento_marketdata_normalized_dbn_v2.reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.reserved_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = databento_marketdata_normalized_dbn_v2.reserved_4.parse(range):tohex(false, " ")
   local display = databento_marketdata_normalized_dbn_v2.reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.reserved_4, range, range:raw(), display)
@@ -3488,6 +3752,9 @@ databento_marketdata_normalized_dbn_v2.reserved_6 = {}
 -- Size: Reserved 6
 databento_marketdata_normalized_dbn_v2.reserved_6.size = 6
 
+-- Parse: Reserved 6
+databento_marketdata_normalized_dbn_v2.reserved_6.parse = TvbRange.bytes
+
 -- Display: Reserved 6
 databento_marketdata_normalized_dbn_v2.reserved_6.display = function(value)
   return "Reserved 6: "..value
@@ -3497,7 +3764,7 @@ end
 databento_marketdata_normalized_dbn_v2.reserved_6.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.reserved_6.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = databento_marketdata_normalized_dbn_v2.reserved_6.parse(range):tohex(false, " ")
   local display = databento_marketdata_normalized_dbn_v2.reserved_6.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.reserved_6, range, range:raw(), display)
@@ -3511,6 +3778,9 @@ databento_marketdata_normalized_dbn_v2.reserved_7 = {}
 -- Size: Reserved 7
 databento_marketdata_normalized_dbn_v2.reserved_7.size = 7
 
+-- Parse: Reserved 7
+databento_marketdata_normalized_dbn_v2.reserved_7.parse = TvbRange.bytes
+
 -- Display: Reserved 7
 databento_marketdata_normalized_dbn_v2.reserved_7.display = function(value)
   return "Reserved 7: "..value
@@ -3520,7 +3790,7 @@ end
 databento_marketdata_normalized_dbn_v2.reserved_7.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.reserved_7.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = databento_marketdata_normalized_dbn_v2.reserved_7.parse(range):tohex(false, " ")
   local display = databento_marketdata_normalized_dbn_v2.reserved_7.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.reserved_7, range, range:raw(), display)
@@ -3534,6 +3804,9 @@ databento_marketdata_normalized_dbn_v2.reserved_8 = {}
 -- Size: Reserved 8
 databento_marketdata_normalized_dbn_v2.reserved_8.size = 8
 
+-- Parse: Reserved 8
+databento_marketdata_normalized_dbn_v2.reserved_8.parse = TvbRange.bytes
+
 -- Display: Reserved 8
 databento_marketdata_normalized_dbn_v2.reserved_8.display = function(value)
   return "Reserved 8: "..value
@@ -3543,7 +3816,7 @@ end
 databento_marketdata_normalized_dbn_v2.reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = databento_marketdata_normalized_dbn_v2.reserved_8.parse(range):tohex(false, " ")
   local display = databento_marketdata_normalized_dbn_v2.reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.reserved_8, range, range:raw(), display)
@@ -3556,6 +3829,9 @@ databento_marketdata_normalized_dbn_v2.rtype = {}
 
 -- Size: Rtype
 databento_marketdata_normalized_dbn_v2.rtype.size = 1
+
+-- Parse: Rtype
+databento_marketdata_normalized_dbn_v2.rtype.parse = TvbRange.uint
 
 -- Display: Rtype
 databento_marketdata_normalized_dbn_v2.rtype.labels = {
@@ -3592,7 +3868,7 @@ end
 databento_marketdata_normalized_dbn_v2.rtype.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.rtype.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = databento_marketdata_normalized_dbn_v2.rtype.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.rtype.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.rtype, range, value, display)
@@ -3605,6 +3881,9 @@ databento_marketdata_normalized_dbn_v2.schema = {}
 
 -- Size: Schema
 databento_marketdata_normalized_dbn_v2.schema.size = 2
+
+-- Parse: Schema
+databento_marketdata_normalized_dbn_v2.schema.parse = TvbRange.le_uint
 
 -- Display: Schema
 databento_marketdata_normalized_dbn_v2.schema.display = function(value)
@@ -3679,7 +3958,7 @@ end
 databento_marketdata_normalized_dbn_v2.schema.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.schema.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.schema.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.schema.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.schema, range, value, display)
@@ -3712,6 +3991,9 @@ databento_marketdata_normalized_dbn_v2.schema_definition_length = {}
 -- Size: Schema Definition Length
 databento_marketdata_normalized_dbn_v2.schema_definition_length.size = 4
 
+-- Parse: Schema Definition Length
+databento_marketdata_normalized_dbn_v2.schema_definition_length.parse = TvbRange.le_uint
+
 -- Display: Schema Definition Length
 databento_marketdata_normalized_dbn_v2.schema_definition_length.display = function(value)
   return "Schema Definition Length: "..value
@@ -3721,7 +4003,7 @@ end
 databento_marketdata_normalized_dbn_v2.schema_definition_length.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.schema_definition_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.schema_definition_length.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.schema_definition_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.schema_definition_length, range, value, display)
@@ -3735,6 +4017,9 @@ databento_marketdata_normalized_dbn_v2.second_reserved_1 = {}
 -- Size: Second Reserved 1
 databento_marketdata_normalized_dbn_v2.second_reserved_1.size = 1
 
+-- Parse: Second Reserved 1
+databento_marketdata_normalized_dbn_v2.second_reserved_1.parse = TvbRange.bytes
+
 -- Display: Second Reserved 1
 databento_marketdata_normalized_dbn_v2.second_reserved_1.display = function(value)
   return "Second Reserved 1: "..value
@@ -3744,7 +4029,7 @@ end
 databento_marketdata_normalized_dbn_v2.second_reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.second_reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = databento_marketdata_normalized_dbn_v2.second_reserved_1.parse(range):tohex(false, " ")
   local display = databento_marketdata_normalized_dbn_v2.second_reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.second_reserved_1, range, range:raw(), display)
@@ -3758,6 +4043,9 @@ databento_marketdata_normalized_dbn_v2.second_reserved_2 = {}
 -- Size: Second Reserved 2
 databento_marketdata_normalized_dbn_v2.second_reserved_2.size = 2
 
+-- Parse: Second Reserved 2
+databento_marketdata_normalized_dbn_v2.second_reserved_2.parse = TvbRange.bytes
+
 -- Display: Second Reserved 2
 databento_marketdata_normalized_dbn_v2.second_reserved_2.display = function(value)
   return "Second Reserved 2: "..value
@@ -3767,7 +4055,7 @@ end
 databento_marketdata_normalized_dbn_v2.second_reserved_2.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.second_reserved_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = databento_marketdata_normalized_dbn_v2.second_reserved_2.parse(range):tohex(false, " ")
   local display = databento_marketdata_normalized_dbn_v2.second_reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.second_reserved_2, range, range:raw(), display)
@@ -3859,6 +4147,9 @@ databento_marketdata_normalized_dbn_v2.security_update_action = {}
 -- Size: Security Update Action
 databento_marketdata_normalized_dbn_v2.security_update_action.size = 1
 
+-- Parse: Security Update Action
+databento_marketdata_normalized_dbn_v2.security_update_action.parse = TvbRange.string
+
 -- Display: Security Update Action
 databento_marketdata_normalized_dbn_v2.security_update_action.labels = {
   ["A"] = "Security Update Action: Add (A)",
@@ -3875,7 +4166,7 @@ end
 databento_marketdata_normalized_dbn_v2.security_update_action.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.security_update_action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = databento_marketdata_normalized_dbn_v2.security_update_action.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.security_update_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.security_update_action, range, value, display)
@@ -3889,6 +4180,9 @@ databento_marketdata_normalized_dbn_v2.sequence = {}
 -- Size: Sequence
 databento_marketdata_normalized_dbn_v2.sequence.size = 4
 
+-- Parse: Sequence
+databento_marketdata_normalized_dbn_v2.sequence.parse = TvbRange.le_uint
+
 -- Display: Sequence
 databento_marketdata_normalized_dbn_v2.sequence.display = function(value)
   return "Sequence: "..value
@@ -3898,7 +4192,7 @@ end
 databento_marketdata_normalized_dbn_v2.sequence.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.sequence.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.sequence, range, value, display)
@@ -3951,6 +4245,9 @@ databento_marketdata_normalized_dbn_v2.settl_price_type = {}
 -- Size: Settl Price Type
 databento_marketdata_normalized_dbn_v2.settl_price_type.size = 1
 
+-- Parse: Settl Price Type
+databento_marketdata_normalized_dbn_v2.settl_price_type.parse = TvbRange.uint
+
 -- Display: Settl Price Type
 databento_marketdata_normalized_dbn_v2.settl_price_type.display = function(value)
   return "Settl Price Type: "..value
@@ -3960,7 +4257,7 @@ end
 databento_marketdata_normalized_dbn_v2.settl_price_type.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.settl_price_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = databento_marketdata_normalized_dbn_v2.settl_price_type.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.settl_price_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.settl_price_type, range, value, display)
@@ -3973,6 +4270,9 @@ databento_marketdata_normalized_dbn_v2.side = {}
 
 -- Size: Side
 databento_marketdata_normalized_dbn_v2.side.size = 1
+
+-- Parse: Side
+databento_marketdata_normalized_dbn_v2.side.parse = TvbRange.string
 
 -- Display: Side
 databento_marketdata_normalized_dbn_v2.side.labels = {
@@ -3989,7 +4289,7 @@ end
 databento_marketdata_normalized_dbn_v2.side.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = databento_marketdata_normalized_dbn_v2.side.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.side, range, value, display)
@@ -4003,6 +4303,9 @@ databento_marketdata_normalized_dbn_v2.significant_imbalance = {}
 -- Size: Significant Imbalance
 databento_marketdata_normalized_dbn_v2.significant_imbalance.size = 1
 
+-- Parse: Significant Imbalance
+databento_marketdata_normalized_dbn_v2.significant_imbalance.parse = TvbRange.string
+
 -- Display: Significant Imbalance
 databento_marketdata_normalized_dbn_v2.significant_imbalance.display = function(value)
   return "Significant Imbalance: "..value
@@ -4012,7 +4315,7 @@ end
 databento_marketdata_normalized_dbn_v2.significant_imbalance.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.significant_imbalance.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = databento_marketdata_normalized_dbn_v2.significant_imbalance.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.significant_imbalance.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.significant_imbalance, range, value, display)
@@ -4026,6 +4329,9 @@ databento_marketdata_normalized_dbn_v2.size = {}
 -- Size: Size
 databento_marketdata_normalized_dbn_v2.size.size = 4
 
+-- Parse: Size
+databento_marketdata_normalized_dbn_v2.size.parse = TvbRange.le_uint
+
 -- Display: Size
 databento_marketdata_normalized_dbn_v2.size.display = function(value)
   return "Size: "..value
@@ -4035,7 +4341,7 @@ end
 databento_marketdata_normalized_dbn_v2.size.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.size.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.size, range, value, display)
@@ -4048,6 +4354,9 @@ databento_marketdata_normalized_dbn_v2.ssr_filling_price = {}
 
 -- Size: Ssr Filling Price
 databento_marketdata_normalized_dbn_v2.ssr_filling_price.size = 8
+
+-- Parse: Ssr Filling Price
+databento_marketdata_normalized_dbn_v2.ssr_filling_price.parse = TvbRange.le_int64
 
 -- Display: Ssr Filling Price
 databento_marketdata_normalized_dbn_v2.ssr_filling_price.display = function(raw, value)
@@ -4073,7 +4382,7 @@ end
 databento_marketdata_normalized_dbn_v2.ssr_filling_price.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.ssr_filling_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = databento_marketdata_normalized_dbn_v2.ssr_filling_price.parse(range)
   local value = databento_marketdata_normalized_dbn_v2.ssr_filling_price.translate(raw)
   local display = databento_marketdata_normalized_dbn_v2.ssr_filling_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -4088,11 +4397,14 @@ databento_marketdata_normalized_dbn_v2.start = {}
 -- Size: Start
 databento_marketdata_normalized_dbn_v2.start.size = 8
 
+-- Parse: Start
+databento_marketdata_normalized_dbn_v2.start.parse = TvbRange.le_uint64
+
 -- Dissect: Start
 databento_marketdata_normalized_dbn_v2.start.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.start.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = databento_marketdata_normalized_dbn_v2.start.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_databento_marketdata_normalized_dbn_v2.fields.start
@@ -4111,6 +4423,9 @@ databento_marketdata_normalized_dbn_v2.start_date = {}
 -- Size: Start Date
 databento_marketdata_normalized_dbn_v2.start_date.size = 4
 
+-- Parse: Start Date
+databento_marketdata_normalized_dbn_v2.start_date.parse = TvbRange.le_uint
+
 -- Display: Start Date
 databento_marketdata_normalized_dbn_v2.start_date.display = function(value)
   return "Start Date: "..value
@@ -4120,7 +4435,7 @@ end
 databento_marketdata_normalized_dbn_v2.start_date.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.start_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.start_date.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.start_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.start_date, range, value, display)
@@ -4134,11 +4449,14 @@ databento_marketdata_normalized_dbn_v2.start_ts = {}
 -- Size: Start Ts
 databento_marketdata_normalized_dbn_v2.start_ts.size = 8
 
+-- Parse: Start Ts
+databento_marketdata_normalized_dbn_v2.start_ts.parse = TvbRange.le_uint64
+
 -- Dissect: Start Ts
 databento_marketdata_normalized_dbn_v2.start_ts.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.start_ts.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = databento_marketdata_normalized_dbn_v2.start_ts.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_databento_marketdata_normalized_dbn_v2.fields.start_ts
@@ -4164,6 +4482,9 @@ databento_marketdata_normalized_dbn_v2.stat_flags = {}
 -- Size: Stat Flags
 databento_marketdata_normalized_dbn_v2.stat_flags.size = 1
 
+-- Parse: Stat Flags
+databento_marketdata_normalized_dbn_v2.stat_flags.parse = TvbRange.uint
+
 -- Display: Stat Flags
 databento_marketdata_normalized_dbn_v2.stat_flags.display = function(value)
   return "Stat Flags: "..value
@@ -4173,7 +4494,7 @@ end
 databento_marketdata_normalized_dbn_v2.stat_flags.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.stat_flags.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = databento_marketdata_normalized_dbn_v2.stat_flags.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.stat_flags.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.stat_flags, range, value, display)
@@ -4186,6 +4507,9 @@ databento_marketdata_normalized_dbn_v2.stat_type = {}
 
 -- Size: Stat Type
 databento_marketdata_normalized_dbn_v2.stat_type.size = 2
+
+-- Parse: Stat Type
+databento_marketdata_normalized_dbn_v2.stat_type.parse = TvbRange.le_uint
 
 -- Display: Stat Type
 databento_marketdata_normalized_dbn_v2.stat_type.labels = {
@@ -4227,7 +4551,7 @@ end
 databento_marketdata_normalized_dbn_v2.stat_type.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.stat_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.stat_type.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.stat_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.stat_type, range, value, display)
@@ -4240,6 +4564,9 @@ databento_marketdata_normalized_dbn_v2.status_action = {}
 
 -- Size: Status Action
 databento_marketdata_normalized_dbn_v2.status_action.size = 2
+
+-- Parse: Status Action
+databento_marketdata_normalized_dbn_v2.status_action.parse = TvbRange.le_uint
 
 -- Display: Status Action
 databento_marketdata_normalized_dbn_v2.status_action.labels = {
@@ -4269,7 +4596,7 @@ end
 databento_marketdata_normalized_dbn_v2.status_action.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.status_action.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.status_action.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.status_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.status_action, range, value, display)
@@ -4282,6 +4609,9 @@ databento_marketdata_normalized_dbn_v2.status_reason = {}
 
 -- Size: Status Reason
 databento_marketdata_normalized_dbn_v2.status_reason.size = 2
+
+-- Parse: Status Reason
+databento_marketdata_normalized_dbn_v2.status_reason.parse = TvbRange.le_uint
 
 -- Display: Status Reason
 databento_marketdata_normalized_dbn_v2.status_reason.labels = {
@@ -4329,7 +4659,7 @@ end
 databento_marketdata_normalized_dbn_v2.status_reason.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.status_reason.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.status_reason.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.status_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.status_reason, range, value, display)
@@ -4342,6 +4672,9 @@ databento_marketdata_normalized_dbn_v2.strike_price = {}
 
 -- Size: Strike Price
 databento_marketdata_normalized_dbn_v2.strike_price.size = 8
+
+-- Parse: Strike Price
+databento_marketdata_normalized_dbn_v2.strike_price.parse = TvbRange.le_int64
 
 -- Display: Strike Price
 databento_marketdata_normalized_dbn_v2.strike_price.display = function(raw, value)
@@ -4367,7 +4700,7 @@ end
 databento_marketdata_normalized_dbn_v2.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = databento_marketdata_normalized_dbn_v2.strike_price.parse(range)
   local value = databento_marketdata_normalized_dbn_v2.strike_price.translate(raw)
   local display = databento_marketdata_normalized_dbn_v2.strike_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -4420,6 +4753,9 @@ databento_marketdata_normalized_dbn_v2.stype_in = {}
 
 -- Size: Stype In
 databento_marketdata_normalized_dbn_v2.stype_in.size = 1
+
+-- Parse: Stype In
+databento_marketdata_normalized_dbn_v2.stype_in.parse = TvbRange.uint
 
 -- Display: Stype In
 databento_marketdata_normalized_dbn_v2.stype_in.display = function(value)
@@ -4482,7 +4818,7 @@ end
 databento_marketdata_normalized_dbn_v2.stype_in.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.stype_in.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = databento_marketdata_normalized_dbn_v2.stype_in.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.stype_in.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.stype_in, range, value, display)
@@ -4535,6 +4871,9 @@ databento_marketdata_normalized_dbn_v2.stype_out = {}
 -- Size: Stype Out
 databento_marketdata_normalized_dbn_v2.stype_out.size = 1
 
+-- Parse: Stype Out
+databento_marketdata_normalized_dbn_v2.stype_out.parse = TvbRange.uint
+
 -- Display: Stype Out
 databento_marketdata_normalized_dbn_v2.stype_out.labels = {
   [0] = "Stype Out: Instrument Id (0)",
@@ -4563,7 +4902,7 @@ end
 databento_marketdata_normalized_dbn_v2.stype_out.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.stype_out.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = databento_marketdata_normalized_dbn_v2.stype_out.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.stype_out.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.stype_out, range, value, display)
@@ -4616,6 +4955,9 @@ databento_marketdata_normalized_dbn_v2.sub_fraction = {}
 -- Size: Sub Fraction
 databento_marketdata_normalized_dbn_v2.sub_fraction.size = 1
 
+-- Parse: Sub Fraction
+databento_marketdata_normalized_dbn_v2.sub_fraction.parse = TvbRange.uint
+
 -- Display: Sub Fraction
 databento_marketdata_normalized_dbn_v2.sub_fraction.display = function(value)
   return "Sub Fraction: "..value
@@ -4625,7 +4967,7 @@ end
 databento_marketdata_normalized_dbn_v2.sub_fraction.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.sub_fraction.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = databento_marketdata_normalized_dbn_v2.sub_fraction.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.sub_fraction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.sub_fraction, range, value, display)
@@ -4678,6 +5020,9 @@ databento_marketdata_normalized_dbn_v2.symbol_cstr_len = {}
 -- Size: Symbol Cstr Len
 databento_marketdata_normalized_dbn_v2.symbol_cstr_len.size = 2
 
+-- Parse: Symbol Cstr Len
+databento_marketdata_normalized_dbn_v2.symbol_cstr_len.parse = TvbRange.le_uint
+
 -- Display: Symbol Cstr Len
 databento_marketdata_normalized_dbn_v2.symbol_cstr_len.display = function(value)
   return "Symbol Cstr Len: "..value
@@ -4687,7 +5032,7 @@ end
 databento_marketdata_normalized_dbn_v2.symbol_cstr_len.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.symbol_cstr_len.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.symbol_cstr_len.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.symbol_cstr_len.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.symbol_cstr_len, range, value, display)
@@ -4701,6 +5046,9 @@ databento_marketdata_normalized_dbn_v2.symbols_count = {}
 -- Size: Symbols Count
 databento_marketdata_normalized_dbn_v2.symbols_count.size = 4
 
+-- Parse: Symbols Count
+databento_marketdata_normalized_dbn_v2.symbols_count.parse = TvbRange.le_uint
+
 -- Display: Symbols Count
 databento_marketdata_normalized_dbn_v2.symbols_count.display = function(value)
   return "Symbols Count: "..value
@@ -4710,7 +5058,7 @@ end
 databento_marketdata_normalized_dbn_v2.symbols_count.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.symbols_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.symbols_count.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.symbols_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.symbols_count, range, value, display)
@@ -4723,6 +5071,9 @@ databento_marketdata_normalized_dbn_v2.system_code = {}
 
 -- Size: System Code
 databento_marketdata_normalized_dbn_v2.system_code.size = 1
+
+-- Parse: System Code
+databento_marketdata_normalized_dbn_v2.system_code.parse = TvbRange.uint
 
 -- Display: System Code
 databento_marketdata_normalized_dbn_v2.system_code.labels = {
@@ -4743,7 +5094,7 @@ end
 databento_marketdata_normalized_dbn_v2.system_code.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.system_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = databento_marketdata_normalized_dbn_v2.system_code.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.system_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.system_code, range, value, display)
@@ -4757,6 +5108,9 @@ databento_marketdata_normalized_dbn_v2.tick_rule = {}
 -- Size: Tick Rule
 databento_marketdata_normalized_dbn_v2.tick_rule.size = 1
 
+-- Parse: Tick Rule
+databento_marketdata_normalized_dbn_v2.tick_rule.parse = TvbRange.uint
+
 -- Display: Tick Rule
 databento_marketdata_normalized_dbn_v2.tick_rule.display = function(value)
   return "Tick Rule: "..value
@@ -4766,7 +5120,7 @@ end
 databento_marketdata_normalized_dbn_v2.tick_rule.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.tick_rule.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = databento_marketdata_normalized_dbn_v2.tick_rule.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.tick_rule.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.tick_rule, range, value, display)
@@ -4780,6 +5134,9 @@ databento_marketdata_normalized_dbn_v2.total_imbalance_qty = {}
 -- Size: Total Imbalance Qty
 databento_marketdata_normalized_dbn_v2.total_imbalance_qty.size = 4
 
+-- Parse: Total Imbalance Qty
+databento_marketdata_normalized_dbn_v2.total_imbalance_qty.parse = TvbRange.le_uint
+
 -- Display: Total Imbalance Qty
 databento_marketdata_normalized_dbn_v2.total_imbalance_qty.display = function(value)
   return "Total Imbalance Qty: "..value
@@ -4789,7 +5146,7 @@ end
 databento_marketdata_normalized_dbn_v2.total_imbalance_qty.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.total_imbalance_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.total_imbalance_qty.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.total_imbalance_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.total_imbalance_qty, range, value, display)
@@ -4802,6 +5159,9 @@ databento_marketdata_normalized_dbn_v2.trading_event = {}
 
 -- Size: Trading Event
 databento_marketdata_normalized_dbn_v2.trading_event.size = 2
+
+-- Parse: Trading Event
+databento_marketdata_normalized_dbn_v2.trading_event.parse = TvbRange.le_uint
 
 -- Display: Trading Event
 databento_marketdata_normalized_dbn_v2.trading_event.labels = {
@@ -4820,7 +5180,7 @@ end
 databento_marketdata_normalized_dbn_v2.trading_event.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.trading_event.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.trading_event.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.trading_event.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.trading_event, range, value, display)
@@ -4834,6 +5194,9 @@ databento_marketdata_normalized_dbn_v2.trading_reference_date = {}
 -- Size: Trading Reference Date
 databento_marketdata_normalized_dbn_v2.trading_reference_date.size = 2
 
+-- Parse: Trading Reference Date
+databento_marketdata_normalized_dbn_v2.trading_reference_date.parse = TvbRange.le_uint
+
 -- Display: Trading Reference Date
 databento_marketdata_normalized_dbn_v2.trading_reference_date.display = function(value)
   return "Trading Reference Date: "..value
@@ -4843,7 +5206,7 @@ end
 databento_marketdata_normalized_dbn_v2.trading_reference_date.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.trading_reference_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.trading_reference_date.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.trading_reference_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.trading_reference_date, range, value, display)
@@ -4856,6 +5219,9 @@ databento_marketdata_normalized_dbn_v2.trading_reference_price = {}
 
 -- Size: Trading Reference Price
 databento_marketdata_normalized_dbn_v2.trading_reference_price.size = 8
+
+-- Parse: Trading Reference Price
+databento_marketdata_normalized_dbn_v2.trading_reference_price.parse = TvbRange.le_int64
 
 -- Display: Trading Reference Price
 databento_marketdata_normalized_dbn_v2.trading_reference_price.display = function(raw, value)
@@ -4881,7 +5247,7 @@ end
 databento_marketdata_normalized_dbn_v2.trading_reference_price.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.trading_reference_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = databento_marketdata_normalized_dbn_v2.trading_reference_price.parse(range)
   local value = databento_marketdata_normalized_dbn_v2.trading_reference_price.translate(raw)
   local display = databento_marketdata_normalized_dbn_v2.trading_reference_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -4896,11 +5262,14 @@ databento_marketdata_normalized_dbn_v2.ts_event = {}
 -- Size: Ts Event
 databento_marketdata_normalized_dbn_v2.ts_event.size = 8
 
+-- Parse: Ts Event
+databento_marketdata_normalized_dbn_v2.ts_event.parse = TvbRange.le_uint64
+
 -- Dissect: Ts Event
 databento_marketdata_normalized_dbn_v2.ts_event.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.ts_event.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = databento_marketdata_normalized_dbn_v2.ts_event.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_databento_marketdata_normalized_dbn_v2.fields.ts_event
@@ -4926,6 +5295,9 @@ databento_marketdata_normalized_dbn_v2.ts_in_delta = {}
 -- Size: Ts In Delta
 databento_marketdata_normalized_dbn_v2.ts_in_delta.size = 4
 
+-- Parse: Ts In Delta
+databento_marketdata_normalized_dbn_v2.ts_in_delta.parse = TvbRange.le_int
+
 -- Display: Ts In Delta
 databento_marketdata_normalized_dbn_v2.ts_in_delta.display = function(value)
   return "Ts In Delta: "..value
@@ -4935,7 +5307,7 @@ end
 databento_marketdata_normalized_dbn_v2.ts_in_delta.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.ts_in_delta.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = databento_marketdata_normalized_dbn_v2.ts_in_delta.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.ts_in_delta.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.ts_in_delta, range, value, display)
@@ -4948,6 +5320,9 @@ databento_marketdata_normalized_dbn_v2.ts_out = {}
 
 -- Size: Ts Out
 databento_marketdata_normalized_dbn_v2.ts_out.size = 1
+
+-- Parse: Ts Out
+databento_marketdata_normalized_dbn_v2.ts_out.parse = TvbRange.uint
 
 -- Store: Ts Out
 databento_marketdata_normalized_dbn_v2.ts_out.current = nil
@@ -4973,7 +5348,7 @@ end
 databento_marketdata_normalized_dbn_v2.ts_out.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.ts_out.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = databento_marketdata_normalized_dbn_v2.ts_out.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.ts_out.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.ts_out, range, value, display)
@@ -4987,11 +5362,14 @@ databento_marketdata_normalized_dbn_v2.ts_out_time = {}
 -- Size: Ts Out Time
 databento_marketdata_normalized_dbn_v2.ts_out_time.size = 8
 
+-- Parse: Ts Out Time
+databento_marketdata_normalized_dbn_v2.ts_out_time.parse = TvbRange.le_uint64
+
 -- Dissect: Ts Out Time
 databento_marketdata_normalized_dbn_v2.ts_out_time.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.ts_out_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = databento_marketdata_normalized_dbn_v2.ts_out_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_databento_marketdata_normalized_dbn_v2.fields.ts_out_time
@@ -5010,11 +5388,14 @@ databento_marketdata_normalized_dbn_v2.ts_recv = {}
 -- Size: Ts Recv
 databento_marketdata_normalized_dbn_v2.ts_recv.size = 8
 
+-- Parse: Ts Recv
+databento_marketdata_normalized_dbn_v2.ts_recv.parse = TvbRange.le_uint64
+
 -- Dissect: Ts Recv
 databento_marketdata_normalized_dbn_v2.ts_recv.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.ts_recv.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = databento_marketdata_normalized_dbn_v2.ts_recv.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_databento_marketdata_normalized_dbn_v2.fields.ts_recv
@@ -5040,11 +5421,14 @@ databento_marketdata_normalized_dbn_v2.ts_ref = {}
 -- Size: Ts Ref
 databento_marketdata_normalized_dbn_v2.ts_ref.size = 8
 
+-- Parse: Ts Ref
+databento_marketdata_normalized_dbn_v2.ts_ref.parse = TvbRange.le_uint64
+
 -- Dissect: Ts Ref
 databento_marketdata_normalized_dbn_v2.ts_ref.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.ts_ref.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = databento_marketdata_normalized_dbn_v2.ts_ref.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_databento_marketdata_normalized_dbn_v2.fields.ts_ref
@@ -5109,6 +5493,9 @@ databento_marketdata_normalized_dbn_v2.underlying_id = {}
 -- Size: Underlying Id
 databento_marketdata_normalized_dbn_v2.underlying_id.size = 4
 
+-- Parse: Underlying Id
+databento_marketdata_normalized_dbn_v2.underlying_id.parse = TvbRange.le_uint
+
 -- Display: Underlying Id
 databento_marketdata_normalized_dbn_v2.underlying_id.display = function(value)
   return "Underlying Id: "..value
@@ -5118,7 +5505,7 @@ end
 databento_marketdata_normalized_dbn_v2.underlying_id.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.underlying_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.underlying_id.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.underlying_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.underlying_id, range, value, display)
@@ -5132,6 +5519,9 @@ databento_marketdata_normalized_dbn_v2.underlying_product = {}
 -- Size: Underlying Product
 databento_marketdata_normalized_dbn_v2.underlying_product.size = 1
 
+-- Parse: Underlying Product
+databento_marketdata_normalized_dbn_v2.underlying_product.parse = TvbRange.uint
+
 -- Display: Underlying Product
 databento_marketdata_normalized_dbn_v2.underlying_product.display = function(value)
   return "Underlying Product: "..value
@@ -5141,7 +5531,7 @@ end
 databento_marketdata_normalized_dbn_v2.underlying_product.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.underlying_product.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = databento_marketdata_normalized_dbn_v2.underlying_product.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.underlying_product.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.underlying_product, range, value, display)
@@ -5194,6 +5584,9 @@ databento_marketdata_normalized_dbn_v2.unit_of_measure_qty = {}
 -- Size: Unit Of Measure Qty
 databento_marketdata_normalized_dbn_v2.unit_of_measure_qty.size = 8
 
+-- Parse: Unit Of Measure Qty
+databento_marketdata_normalized_dbn_v2.unit_of_measure_qty.parse = TvbRange.le_int64
+
 -- Display: Unit Of Measure Qty
 databento_marketdata_normalized_dbn_v2.unit_of_measure_qty.display = function(raw, value)
   -- Check null sentinel value
@@ -5218,7 +5611,7 @@ end
 databento_marketdata_normalized_dbn_v2.unit_of_measure_qty.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.unit_of_measure_qty.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = databento_marketdata_normalized_dbn_v2.unit_of_measure_qty.parse(range)
   local value = databento_marketdata_normalized_dbn_v2.unit_of_measure_qty.translate(raw)
   local display = databento_marketdata_normalized_dbn_v2.unit_of_measure_qty.display(raw, value, buffer, offset, packet, parent)
 
@@ -5233,6 +5626,9 @@ databento_marketdata_normalized_dbn_v2.unpaired_qty = {}
 -- Size: Unpaired Qty
 databento_marketdata_normalized_dbn_v2.unpaired_qty.size = 4
 
+-- Parse: Unpaired Qty
+databento_marketdata_normalized_dbn_v2.unpaired_qty.parse = TvbRange.le_uint
+
 -- Display: Unpaired Qty
 databento_marketdata_normalized_dbn_v2.unpaired_qty.display = function(value)
   return "Unpaired Qty: "..value
@@ -5242,7 +5638,7 @@ end
 databento_marketdata_normalized_dbn_v2.unpaired_qty.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.unpaired_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.unpaired_qty.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.unpaired_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.unpaired_qty, range, value, display)
@@ -5255,6 +5651,9 @@ databento_marketdata_normalized_dbn_v2.unpaired_side = {}
 
 -- Size: Unpaired Side
 databento_marketdata_normalized_dbn_v2.unpaired_side.size = 1
+
+-- Parse: Unpaired Side
+databento_marketdata_normalized_dbn_v2.unpaired_side.parse = TvbRange.string
 
 -- Display: Unpaired Side
 databento_marketdata_normalized_dbn_v2.unpaired_side.labels = {
@@ -5271,7 +5670,7 @@ end
 databento_marketdata_normalized_dbn_v2.unpaired_side.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.unpaired_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = databento_marketdata_normalized_dbn_v2.unpaired_side.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.unpaired_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.unpaired_side, range, value, display)
@@ -5284,6 +5683,9 @@ databento_marketdata_normalized_dbn_v2.update_action = {}
 
 -- Size: Update Action
 databento_marketdata_normalized_dbn_v2.update_action.size = 1
+
+-- Parse: Update Action
+databento_marketdata_normalized_dbn_v2.update_action.parse = TvbRange.uint
 
 -- Display: Update Action
 databento_marketdata_normalized_dbn_v2.update_action.labels = {
@@ -5299,7 +5701,7 @@ end
 databento_marketdata_normalized_dbn_v2.update_action.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.update_action.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = databento_marketdata_normalized_dbn_v2.update_action.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.update_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.update_action, range, value, display)
@@ -5312,6 +5714,9 @@ databento_marketdata_normalized_dbn_v2.upper_collar = {}
 
 -- Size: Upper Collar
 databento_marketdata_normalized_dbn_v2.upper_collar.size = 8
+
+-- Parse: Upper Collar
+databento_marketdata_normalized_dbn_v2.upper_collar.parse = TvbRange.le_int64
 
 -- Display: Upper Collar
 databento_marketdata_normalized_dbn_v2.upper_collar.display = function(raw, value)
@@ -5337,7 +5742,7 @@ end
 databento_marketdata_normalized_dbn_v2.upper_collar.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.upper_collar.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = databento_marketdata_normalized_dbn_v2.upper_collar.parse(range)
   local value = databento_marketdata_normalized_dbn_v2.upper_collar.translate(raw)
   local display = databento_marketdata_normalized_dbn_v2.upper_collar.display(raw, value, buffer, offset, packet, parent)
 
@@ -5351,6 +5756,9 @@ databento_marketdata_normalized_dbn_v2.user_defined_instrument = {}
 
 -- Size: User Defined Instrument
 databento_marketdata_normalized_dbn_v2.user_defined_instrument.size = 1
+
+-- Parse: User Defined Instrument
+databento_marketdata_normalized_dbn_v2.user_defined_instrument.parse = TvbRange.string
 
 -- Display: User Defined Instrument
 databento_marketdata_normalized_dbn_v2.user_defined_instrument.labels = {
@@ -5366,7 +5774,7 @@ end
 databento_marketdata_normalized_dbn_v2.user_defined_instrument.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.user_defined_instrument.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = databento_marketdata_normalized_dbn_v2.user_defined_instrument.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.user_defined_instrument.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.user_defined_instrument, range, value, display)
@@ -5380,6 +5788,9 @@ databento_marketdata_normalized_dbn_v2.version = {}
 -- Size: Version
 databento_marketdata_normalized_dbn_v2.version.size = 1
 
+-- Parse: Version
+databento_marketdata_normalized_dbn_v2.version.parse = TvbRange.uint
+
 -- Display: Version
 databento_marketdata_normalized_dbn_v2.version.display = function(value)
   return "Version: "..value
@@ -5389,7 +5800,7 @@ end
 databento_marketdata_normalized_dbn_v2.version.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.version.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = databento_marketdata_normalized_dbn_v2.version.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.version, range, value, display)
@@ -5403,6 +5814,9 @@ databento_marketdata_normalized_dbn_v2.volume = {}
 -- Size: Volume
 databento_marketdata_normalized_dbn_v2.volume.size = 8
 
+-- Parse: Volume
+databento_marketdata_normalized_dbn_v2.volume.parse = TvbRange.le_uint64
+
 -- Display: Volume
 databento_marketdata_normalized_dbn_v2.volume.display = function(value)
   return "Volume: "..value
@@ -5412,7 +5826,7 @@ end
 databento_marketdata_normalized_dbn_v2.volume.dissect = function(buffer, offset, packet, parent)
   local length = databento_marketdata_normalized_dbn_v2.volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = databento_marketdata_normalized_dbn_v2.volume.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.volume, range, value, display)
@@ -5604,6 +6018,9 @@ databento_marketdata_normalized_dbn_v2.flags = {}
 -- Size: Flags
 databento_marketdata_normalized_dbn_v2.flags.size = 1
 
+-- Parse: Flags
+databento_marketdata_normalized_dbn_v2.flags.parse = TvbRange.le_uint
+
 -- Display: Flags
 databento_marketdata_normalized_dbn_v2.flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -5676,7 +6093,7 @@ end
 databento_marketdata_normalized_dbn_v2.flags.dissect = function(buffer, offset, packet, parent)
   local size = databento_marketdata_normalized_dbn_v2.flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = databento_marketdata_normalized_dbn_v2.flags.parse(range)
   local display = databento_marketdata_normalized_dbn_v2.flags.display(range, value, packet, parent)
   local element = parent:add(omi_databento_marketdata_normalized_dbn_v2.fields.flags, range, display)
 

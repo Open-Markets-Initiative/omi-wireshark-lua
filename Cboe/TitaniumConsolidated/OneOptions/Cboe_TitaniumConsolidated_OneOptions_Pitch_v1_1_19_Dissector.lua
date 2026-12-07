@@ -164,6 +164,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.cboe_cumulative_executed_volu
 -- Size: Cboe Cumulative Executed Volume Long
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.cboe_cumulative_executed_volume_long.size = 8
 
+-- Parse: Cboe Cumulative Executed Volume Long
+cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.cboe_cumulative_executed_volume_long.parse = TvbRange.le_uint64
+
 -- Display: Cboe Cumulative Executed Volume Long
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.cboe_cumulative_executed_volume_long.display = function(value)
   return "Cboe Cumulative Executed Volume Long: "..value
@@ -173,7 +176,7 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.cboe_cumulative_executed_volume_long.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.cboe_cumulative_executed_volume_long.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.cboe_cumulative_executed_volume_long.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.cboe_cumulative_executed_volume_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.fields.cboe_cumulative_executed_volume_long, range, value, display)
@@ -187,6 +190,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.cboe_cumulative_executed_volu
 -- Size: Cboe Cumulative Executed Volume Short
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.cboe_cumulative_executed_volume_short.size = 4
 
+-- Parse: Cboe Cumulative Executed Volume Short
+cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.cboe_cumulative_executed_volume_short.parse = TvbRange.le_uint
+
 -- Display: Cboe Cumulative Executed Volume Short
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.cboe_cumulative_executed_volume_short.display = function(value)
   return "Cboe Cumulative Executed Volume Short: "..value
@@ -196,7 +202,7 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.cboe_cumulative_executed_volume_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.cboe_cumulative_executed_volume_short.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.cboe_cumulative_executed_volume_short.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.cboe_cumulative_executed_volume_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.fields.cboe_cumulative_executed_volume_short, range, value, display)
@@ -209,6 +215,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_price_l
 
 -- Size: Consolidated Best Ask Price Long
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_price_long.size = 8
+
+-- Parse: Consolidated Best Ask Price Long
+cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_price_long.parse = TvbRange.le_uint64
 
 -- Display: Consolidated Best Ask Price Long
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_price_long.display = function(value)
@@ -224,7 +233,7 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_price_long.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_price_long.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_price_long.parse(range)
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_price_long.translate(raw)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_price_long.display(value, buffer, offset, packet, parent)
 
@@ -238,6 +247,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_price_s
 
 -- Size: Consolidated Best Ask Price Short
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_price_short.size = 4
+
+-- Parse: Consolidated Best Ask Price Short
+cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_price_short.parse = TvbRange.le_uint
 
 -- Display: Consolidated Best Ask Price Short
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_price_short.display = function(value)
@@ -253,7 +265,7 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_price_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_price_short.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_price_short.parse(range)
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_price_short.translate(raw)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_price_short.display(value, buffer, offset, packet, parent)
 
@@ -268,6 +280,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_quantit
 -- Size: Consolidated Best Ask Quantity Long
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_quantity_long.size = 8
 
+-- Parse: Consolidated Best Ask Quantity Long
+cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_quantity_long.parse = TvbRange.le_uint64
+
 -- Display: Consolidated Best Ask Quantity Long
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_quantity_long.display = function(value)
   return "Consolidated Best Ask Quantity Long: "..value
@@ -277,7 +292,7 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_quantity_long.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_quantity_long.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_quantity_long.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_quantity_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.fields.consolidated_best_ask_quantity_long, range, value, display)
@@ -291,6 +306,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_quantit
 -- Size: Consolidated Best Ask Quantity Short
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_quantity_short.size = 4
 
+-- Parse: Consolidated Best Ask Quantity Short
+cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_quantity_short.parse = TvbRange.le_uint
+
 -- Display: Consolidated Best Ask Quantity Short
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_quantity_short.display = function(value)
   return "Consolidated Best Ask Quantity Short: "..value
@@ -300,7 +318,7 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_quantity_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_quantity_short.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_quantity_short.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_ask_quantity_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.fields.consolidated_best_ask_quantity_short, range, value, display)
@@ -313,6 +331,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_price_l
 
 -- Size: Consolidated Best Bid Price Long
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_price_long.size = 8
+
+-- Parse: Consolidated Best Bid Price Long
+cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_price_long.parse = TvbRange.le_uint64
 
 -- Display: Consolidated Best Bid Price Long
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_price_long.display = function(value)
@@ -328,7 +349,7 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_price_long.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_price_long.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_price_long.parse(range)
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_price_long.translate(raw)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_price_long.display(value, buffer, offset, packet, parent)
 
@@ -342,6 +363,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_price_s
 
 -- Size: Consolidated Best Bid Price Short
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_price_short.size = 4
+
+-- Parse: Consolidated Best Bid Price Short
+cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_price_short.parse = TvbRange.le_uint
 
 -- Display: Consolidated Best Bid Price Short
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_price_short.display = function(value)
@@ -357,7 +381,7 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_price_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_price_short.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_price_short.parse(range)
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_price_short.translate(raw)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_price_short.display(value, buffer, offset, packet, parent)
 
@@ -372,6 +396,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_quantit
 -- Size: Consolidated Best Bid Quantity Long
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_quantity_long.size = 8
 
+-- Parse: Consolidated Best Bid Quantity Long
+cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_quantity_long.parse = TvbRange.le_uint64
+
 -- Display: Consolidated Best Bid Quantity Long
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_quantity_long.display = function(value)
   return "Consolidated Best Bid Quantity Long: "..value
@@ -381,7 +408,7 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_quantity_long.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_quantity_long.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_quantity_long.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_quantity_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.fields.consolidated_best_bid_quantity_long, range, value, display)
@@ -395,6 +422,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_quantit
 -- Size: Consolidated Best Bid Quantity Short
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_quantity_short.size = 4
 
+-- Parse: Consolidated Best Bid Quantity Short
+cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_quantity_short.parse = TvbRange.le_uint
+
 -- Display: Consolidated Best Bid Quantity Short
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_quantity_short.display = function(value)
   return "Consolidated Best Bid Quantity Short: "..value
@@ -404,7 +434,7 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_quantity_short.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_quantity_short.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_quantity_short.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_bid_quantity_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.fields.consolidated_best_bid_quantity_short, range, value, display)
@@ -417,6 +447,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_quote_price
 
 -- Size: Consolidated Best Quote Price
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_quote_price.size = 8
+
+-- Parse: Consolidated Best Quote Price
+cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_quote_price.parse = TvbRange.le_uint64
 
 -- Display: Consolidated Best Quote Price
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_quote_price.display = function(value)
@@ -432,7 +465,7 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_quote_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_quote_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_quote_price.parse(range)
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_quote_price.translate(raw)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_best_quote_price.display(value, buffer, offset, packet, parent)
 
@@ -447,6 +480,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_quote_quantity =
 -- Size: Consolidated Quote Quantity
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_quote_quantity.size = 8
 
+-- Parse: Consolidated Quote Quantity
+cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_quote_quantity.parse = TvbRange.le_uint64
+
 -- Display: Consolidated Quote Quantity
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_quote_quantity.display = function(value)
   return "Consolidated Quote Quantity: "..value
@@ -456,7 +492,7 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_quote_quantity.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_quote_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_quote_quantity.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.consolidated_quote_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.fields.consolidated_quote_quantity, range, value, display)
@@ -469,6 +505,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.halt_status = {}
 
 -- Size: Halt Status
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.halt_status.size = 1
+
+-- Parse: Halt Status
+cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.halt_status.parse = TvbRange.string
 
 -- Display: Halt Status
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.halt_status.labels = {
@@ -486,7 +525,7 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.halt_status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.halt_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.halt_status.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.halt_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.fields.halt_status, range, value, display)
@@ -499,6 +538,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.last_price = {}
 
 -- Size: Last Price
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.last_price.size = 8
+
+-- Parse: Last Price
+cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.last_price.parse = TvbRange.le_uint64
 
 -- Display: Last Price
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.last_price.display = function(value)
@@ -514,7 +556,7 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.last_price.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.last_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.last_price.parse(range)
   local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.last_price.translate(raw)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.last_price.display(value, buffer, offset, packet, parent)
 
@@ -529,6 +571,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.last_quantity = {}
 -- Size: Last Quantity
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.last_quantity.size = 8
 
+-- Parse: Last Quantity
+cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.last_quantity.parse = TvbRange.le_uint64
+
 -- Display: Last Quantity
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.last_quantity.display = function(value)
   return "Last Quantity: "..value
@@ -538,7 +583,7 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.last_quantity.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.last_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.last_quantity.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.last_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.fields.last_quantity, range, value, display)
@@ -551,6 +596,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.last_update_timestamp = {}
 
 -- Size: Last Update Timestamp
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.last_update_timestamp.size = 8
+
+-- Parse: Last Update Timestamp
+cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.last_update_timestamp.parse = TvbRange.le_uint64
 
 -- Display: Last Update Timestamp
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.last_update_timestamp.display = function(value, buffer, offset, packet, parent)
@@ -592,7 +640,7 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.last_update_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.last_update_timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.last_update_timestamp.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.last_update_timestamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.fields.last_update_timestamp, range, value, display)
@@ -606,6 +654,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.length = {}
 -- Size: Length
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.length.size = 2
 
+-- Parse: Length
+cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.length.parse = TvbRange.le_uint
+
 -- Display: Length
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.length.display = function(value)
   return "Length: "..value
@@ -615,7 +666,7 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.length.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.fields.length, range, value, display)
@@ -628,6 +679,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.market_center = {}
 
 -- Size: Market Center
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.market_center.size = 1
+
+-- Parse: Market Center
+cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.market_center.parse = TvbRange.string
 
 -- Display: Market Center
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.market_center.labels = {
@@ -645,7 +699,7 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.market_center.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.market_center.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.market_center.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.market_center.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.fields.market_center, range, value, display)
@@ -659,6 +713,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.market_center_execution_id = 
 -- Size: Market Center Execution Id
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.market_center_execution_id.size = 8
 
+-- Parse: Market Center Execution Id
+cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.market_center_execution_id.parse = TvbRange.le_uint64
+
 -- Display: Market Center Execution Id
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.market_center_execution_id.display = function(value)
   return "Market Center Execution Id: "..value
@@ -668,7 +725,7 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.market_center_execution_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.market_center_execution_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.market_center_execution_id.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.market_center_execution_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.fields.market_center_execution_id, range, value, display)
@@ -681,6 +738,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.market_status = {}
 
 -- Size: Market Status
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.market_status.size = 1
+
+-- Parse: Market Status
+cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.market_status.parse = TvbRange.string
 
 -- Display: Market Status
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.market_status.labels = {
@@ -697,7 +757,7 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.market_status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.market_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.market_status.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.market_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.fields.market_status, range, value, display)
@@ -711,6 +771,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.message_count = {}
 -- Size: Message Count
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.message_count.size = 1
 
+-- Parse: Message Count
+cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.message_count.display = function(value)
   return "Message Count: "..value
@@ -720,7 +783,7 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.message_count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.message_count.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.fields.message_count, range, value, display)
@@ -734,6 +797,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.message_length = {}
 -- Size: Message Length
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.message_length.size = 1
 
+-- Parse: Message Length
+cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.message_length.display = function(value)
   return "Message Length: "..value
@@ -743,7 +809,7 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.message_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.message_length.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.fields.message_length, range, value, display)
@@ -756,6 +822,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.message_type = {}
 
 -- Size: Message Type
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.message_type.size = 1
+
+-- Parse: Message Type
+cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.message_type.display = function(value)
@@ -788,7 +857,7 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.message_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.message_type.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.fields.message_type, range, value, display)
@@ -802,6 +871,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_1 = {}
 -- Size: Reserved 1
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_1.size = 1
 
+-- Parse: Reserved 1
+cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -811,7 +883,7 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_1.parse(range):tohex(false, " ")
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.fields.reserved_1, range, range:raw(), display)
@@ -825,6 +897,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_5 = {}
 -- Size: Reserved 5
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_5.size = 5
 
+-- Parse: Reserved 5
+cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_5.parse = TvbRange.bytes
+
 -- Display: Reserved 5
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_5.display = function(value)
   return "Reserved 5: "..value
@@ -834,7 +909,7 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_5.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_5.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_5.parse(range):tohex(false, " ")
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_5.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.fields.reserved_5, range, range:raw(), display)
@@ -848,6 +923,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_8 = {}
 -- Size: Reserved 8
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_8.size = 8
 
+-- Parse: Reserved 8
+cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_8.parse = TvbRange.bytes
+
 -- Display: Reserved 8
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_8.display = function(value)
   return "Reserved 8: "..value
@@ -857,7 +935,7 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_8.parse(range):tohex(false, " ")
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.fields.reserved_8, range, range:raw(), display)
@@ -871,6 +949,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_9 = {}
 -- Size: Reserved 9
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_9.size = 9
 
+-- Parse: Reserved 9
+cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_9.parse = TvbRange.bytes
+
 -- Display: Reserved 9
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_9.display = function(value)
   return "Reserved 9: "..value
@@ -880,7 +961,7 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_9.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_9.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_9.parse(range):tohex(false, " ")
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.reserved_9.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.fields.reserved_9, range, range:raw(), display)
@@ -894,6 +975,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.sequence = {}
 -- Size: Sequence
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.sequence.size = 4
 
+-- Parse: Sequence
+cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.sequence.parse = TvbRange.le_uint
+
 -- Display: Sequence
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.sequence.display = function(value)
   return "Sequence: "..value
@@ -903,7 +987,7 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.sequence.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.sequence.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.fields.sequence, range, value, display)
@@ -916,6 +1000,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.side_indicator = {}
 
 -- Size: Side Indicator
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.side_indicator.size = 1
+
+-- Parse: Side Indicator
+cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.side_indicator.parse = TvbRange.string
 
 -- Display: Side Indicator
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.side_indicator.labels = {
@@ -931,7 +1018,7 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.side_indicator.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.side_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.side_indicator.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.side_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.fields.side_indicator, range, value, display)
@@ -967,6 +1054,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.timestamp = {}
 
 -- Size: Timestamp
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.timestamp.size = 8
+
+-- Parse: Timestamp
+cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.timestamp.parse = TvbRange.le_uint64
 
 -- Display: Timestamp
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.timestamp.display = function(value, buffer, offset, packet, parent)
@@ -1008,7 +1098,7 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.timestamp.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.timestamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.fields.timestamp, range, value, display)
@@ -1021,6 +1111,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.trade_condition = {}
 
 -- Size: Trade Condition
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.trade_condition.size = 1
+
+-- Parse: Trade Condition
+cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.trade_condition.parse = TvbRange.string
 
 -- Display: Trade Condition
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.trade_condition.labels = {
@@ -1059,7 +1152,7 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.trade_condition.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.trade_condition.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.trade_condition.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.trade_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.fields.trade_condition, range, value, display)
@@ -1072,6 +1165,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.transaction_time = {}
 
 -- Size: Transaction Time
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.transaction_time.size = 8
+
+-- Parse: Transaction Time
+cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.transaction_time.parse = TvbRange.le_uint64
 
 -- Display: Transaction Time
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.transaction_time.display = function(value, buffer, offset, packet, parent)
@@ -1113,7 +1209,7 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.transaction_time.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.transaction_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.transaction_time.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.transaction_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.fields.transaction_time, range, value, display)
@@ -1127,6 +1223,9 @@ cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.unit = {}
 -- Size: Unit
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.unit.size = 1
 
+-- Parse: Unit
+cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.unit.parse = TvbRange.uint
+
 -- Display: Unit
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.unit.display = function(value)
   return "Unit: "..value
@@ -1136,7 +1235,7 @@ end
 cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.unit.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.unit.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.unit.parse(range)
   local display = cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.unit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_oneoptions_pitch_v1_1_19.fields.unit, range, value, display)

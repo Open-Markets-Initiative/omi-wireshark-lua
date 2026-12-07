@@ -221,10 +221,10 @@ omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.message_time = Pro
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.undecoded = ProtoExpert.new("omi.box.boxoptions.binaryretransmission.boxbinary.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.trailing_bytes = ProtoExpert.new("omi.box.boxoptions.binaryretransmission.boxbinary.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.block_size_too_small = ProtoExpert.new("omi.box.boxoptions.binaryretransmission.boxbinary.v1.0.blocksizetoosmall", "Block Size too small to reach the end of its Binary Block Header", expert.group.MALFORMED, expert.severity.ERROR)
-omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.message_length_too_small = ProtoExpert.new("omi.box.boxoptions.binaryretransmission.boxbinary.v1.0.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.undecoded = ProtoExpert.new("box.boxoptions.binaryretransmission.boxbinary.v1.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.trailing_bytes = ProtoExpert.new("box.boxoptions.binaryretransmission.boxbinary.v1.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.block_size_too_small = ProtoExpert.new("box.boxoptions.binaryretransmission.boxbinary.v1.0.blocksizetoosmall", "Block Size too small to reach the end of its Binary Block Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.experts.message_length_too_small = ProtoExpert.new("box.boxoptions.binaryretransmission.boxbinary.v1.0.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Box BoxOptions BinaryRetransmission BoxBinary 1.0 Formatting
@@ -352,6 +352,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_price_long = {}
 -- Size: Ask Price Long
 box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_price_long.size = 8
 
+-- Parse: Ask Price Long
+box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_price_long.parse = TvbRange.le_int64
+
 -- Display: Ask Price Long
 box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_price_long.display = function(value)
   return "Ask Price Long: "..value
@@ -366,7 +369,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_price_long.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_price_long.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_price_long.parse(range)
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_price_long.translate(raw)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_price_long.display(value, buffer, offset, packet, parent)
 
@@ -380,6 +383,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_price_short = {}
 
 -- Size: Ask Price Short
 box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_price_short.size = 2
+
+-- Parse: Ask Price Short
+box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_price_short.parse = TvbRange.le_uint
 
 -- Display: Ask Price Short
 box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_price_short.display = function(value)
@@ -395,7 +401,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_price_short.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_price_short.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_price_short.parse(range)
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_price_short.translate(raw)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_price_short.display(value, buffer, offset, packet, parent)
 
@@ -410,6 +416,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_public_customer_size_long
 -- Size: Ask Public Customer Size Long
 box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_public_customer_size_long.size = 4
 
+-- Parse: Ask Public Customer Size Long
+box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_public_customer_size_long.parse = TvbRange.le_uint
+
 -- Display: Ask Public Customer Size Long
 box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_public_customer_size_long.display = function(value)
   return "Ask Public Customer Size Long: "..value
@@ -419,7 +428,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_public_customer_size_long.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_public_customer_size_long.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_public_customer_size_long.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_public_customer_size_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.ask_public_customer_size_long, range, value, display)
@@ -433,6 +442,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_public_customer_size_shor
 -- Size: Ask Public Customer Size Short
 box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_public_customer_size_short.size = 2
 
+-- Parse: Ask Public Customer Size Short
+box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_public_customer_size_short.parse = TvbRange.le_uint
+
 -- Display: Ask Public Customer Size Short
 box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_public_customer_size_short.display = function(value)
   return "Ask Public Customer Size Short: "..value
@@ -442,7 +454,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_public_customer_size_short.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_public_customer_size_short.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_public_customer_size_short.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_public_customer_size_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.ask_public_customer_size_short, range, value, display)
@@ -456,6 +468,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_size_long = {}
 -- Size: Ask Size Long
 box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_size_long.size = 4
 
+-- Parse: Ask Size Long
+box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_size_long.parse = TvbRange.le_uint
+
 -- Display: Ask Size Long
 box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_size_long.display = function(value)
   return "Ask Size Long: "..value
@@ -465,7 +480,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_size_long.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_size_long.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_size_long.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_size_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.ask_size_long, range, value, display)
@@ -479,6 +494,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_size_short = {}
 -- Size: Ask Size Short
 box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_size_short.size = 2
 
+-- Parse: Ask Size Short
+box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_size_short.parse = TvbRange.le_uint
+
 -- Display: Ask Size Short
 box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_size_short.display = function(value)
   return "Ask Size Short: "..value
@@ -488,7 +506,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_size_short.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_size_short.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_size_short.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.ask_size_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.ask_size_short, range, value, display)
@@ -502,6 +520,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_id = {}
 -- Size: Auction Id
 box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_id.size = 4
 
+-- Parse: Auction Id
+box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_id.parse = TvbRange.le_uint
+
 -- Display: Auction Id
 box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_id.display = function(value)
   return "Auction Id: "..value
@@ -511,7 +532,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_id.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_id.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.auction_id, range, value, display)
@@ -525,6 +546,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_id_or_order_id = {}
 -- Size: Auction Id Or Order Id
 box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_id_or_order_id.size = 4
 
+-- Parse: Auction Id Or Order Id
+box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_id_or_order_id.parse = TvbRange.le_uint
+
 -- Display: Auction Id Or Order Id
 box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_id_or_order_id.display = function(value)
   return "Auction Id Or Order Id: "..value
@@ -534,7 +558,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_id_or_order_id.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_id_or_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_id_or_order_id.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_id_or_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.auction_id_or_order_id, range, value, display)
@@ -547,6 +571,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_status = {}
 
 -- Size: Auction Status
 box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_status.size = 1
+
+-- Parse: Auction Status
+box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_status.parse = TvbRange.uint
 
 -- Display: Auction Status
 box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_status.labels = {
@@ -562,7 +589,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_status.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_status.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.auction_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.auction_status, range, value, display)
@@ -575,6 +602,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_price_long = {}
 
 -- Size: Bid Price Long
 box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_price_long.size = 8
+
+-- Parse: Bid Price Long
+box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_price_long.parse = TvbRange.le_int64
 
 -- Display: Bid Price Long
 box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_price_long.display = function(value)
@@ -590,7 +620,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_price_long.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_price_long.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_price_long.parse(range)
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_price_long.translate(raw)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_price_long.display(value, buffer, offset, packet, parent)
 
@@ -604,6 +634,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_price_short = {}
 
 -- Size: Bid Price Short
 box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_price_short.size = 2
+
+-- Parse: Bid Price Short
+box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_price_short.parse = TvbRange.le_uint
 
 -- Display: Bid Price Short
 box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_price_short.display = function(value)
@@ -619,7 +652,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_price_short.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_price_short.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_price_short.parse(range)
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_price_short.translate(raw)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_price_short.display(value, buffer, offset, packet, parent)
 
@@ -634,6 +667,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_public_customer_size_long
 -- Size: Bid Public Customer Size Long
 box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_public_customer_size_long.size = 4
 
+-- Parse: Bid Public Customer Size Long
+box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_public_customer_size_long.parse = TvbRange.le_uint
+
 -- Display: Bid Public Customer Size Long
 box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_public_customer_size_long.display = function(value)
   return "Bid Public Customer Size Long: "..value
@@ -643,7 +679,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_public_customer_size_long.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_public_customer_size_long.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_public_customer_size_long.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_public_customer_size_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.bid_public_customer_size_long, range, value, display)
@@ -657,6 +693,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_public_customer_size_shor
 -- Size: Bid Public Customer Size Short
 box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_public_customer_size_short.size = 2
 
+-- Parse: Bid Public Customer Size Short
+box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_public_customer_size_short.parse = TvbRange.le_uint
+
 -- Display: Bid Public Customer Size Short
 box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_public_customer_size_short.display = function(value)
   return "Bid Public Customer Size Short: "..value
@@ -666,7 +705,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_public_customer_size_short.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_public_customer_size_short.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_public_customer_size_short.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_public_customer_size_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.bid_public_customer_size_short, range, value, display)
@@ -680,6 +719,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_size_long = {}
 -- Size: Bid Size Long
 box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_size_long.size = 4
 
+-- Parse: Bid Size Long
+box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_size_long.parse = TvbRange.le_uint
+
 -- Display: Bid Size Long
 box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_size_long.display = function(value)
   return "Bid Size Long: "..value
@@ -689,7 +731,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_size_long.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_size_long.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_size_long.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_size_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.bid_size_long, range, value, display)
@@ -703,6 +745,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_size_short = {}
 -- Size: Bid Size Short
 box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_size_short.size = 2
 
+-- Parse: Bid Size Short
+box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_size_short.parse = TvbRange.le_uint
+
 -- Display: Bid Size Short
 box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_size_short.display = function(value)
   return "Bid Size Short: "..value
@@ -712,7 +757,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_size_short.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_size_short.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_size_short.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.bid_size_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.bid_size_short, range, value, display)
@@ -726,6 +771,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.block_header_filler = {}
 -- Size: Block Header Filler
 box_boxoptions_binaryretransmission_boxbinary_v1_0.block_header_filler.size = 7
 
+-- Parse: Block Header Filler
+box_boxoptions_binaryretransmission_boxbinary_v1_0.block_header_filler.parse = TvbRange.bytes
+
 -- Display: Block Header Filler
 box_boxoptions_binaryretransmission_boxbinary_v1_0.block_header_filler.display = function(value)
   return "Block Header Filler: "..value
@@ -735,7 +783,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.block_header_filler.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.block_header_filler.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.block_header_filler.parse(range):tohex(false, " ")
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.block_header_filler.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.block_header_filler, range, range:raw(), display)
@@ -749,6 +797,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.block_size = {}
 -- Size: Block Size
 box_boxoptions_binaryretransmission_boxbinary_v1_0.block_size.size = 2
 
+-- Parse: Block Size
+box_boxoptions_binaryretransmission_boxbinary_v1_0.block_size.parse = TvbRange.le_uint
+
 -- Display: Block Size
 box_boxoptions_binaryretransmission_boxbinary_v1_0.block_size.display = function(value)
   return "Block Size: "..value
@@ -758,7 +809,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.block_size.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.block_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.block_size.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.block_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.block_size, range, value, display)
@@ -771,6 +822,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.call_put_code = {}
 
 -- Size: Call Put Code
 box_boxoptions_binaryretransmission_boxbinary_v1_0.call_put_code.size = 1
+
+-- Parse: Call Put Code
+box_boxoptions_binaryretransmission_boxbinary_v1_0.call_put_code.parse = TvbRange.uint
 
 -- Display: Call Put Code
 box_boxoptions_binaryretransmission_boxbinary_v1_0.call_put_code.labels = {
@@ -786,7 +840,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.call_put_code.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.call_put_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.call_put_code.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.call_put_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.call_put_code, range, value, display)
@@ -823,6 +877,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.current_trading_session = {}
 -- Size: Current Trading Session
 box_boxoptions_binaryretransmission_boxbinary_v1_0.current_trading_session.size = 1
 
+-- Parse: Current Trading Session
+box_boxoptions_binaryretransmission_boxbinary_v1_0.current_trading_session.parse = TvbRange.uint
+
 -- Display: Current Trading Session
 box_boxoptions_binaryretransmission_boxbinary_v1_0.current_trading_session.labels = {
   [0] = "Current Trading Session: No Trading (0)",
@@ -837,7 +894,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.current_trading_session.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.current_trading_session.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.current_trading_session.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.current_trading_session.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.current_trading_session, range, value, display)
@@ -850,6 +907,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_indicator = {}
 
 -- Size: Customer Indicator
 box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_indicator.size = 1
+
+-- Parse: Customer Indicator
+box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_indicator.parse = TvbRange.uint
 
 -- Display: Customer Indicator
 box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_indicator.labels = {
@@ -865,7 +925,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_indicator.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_indicator.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.customer_indicator, range, value, display)
@@ -879,6 +939,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_size_long = {}
 -- Size: Customer Size Long
 box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_size_long.size = 4
 
+-- Parse: Customer Size Long
+box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_size_long.parse = TvbRange.le_uint
+
 -- Display: Customer Size Long
 box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_size_long.display = function(value)
   return "Customer Size Long: "..value
@@ -888,7 +951,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_size_long.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_size_long.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_size_long.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_size_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.customer_size_long, range, value, display)
@@ -902,6 +965,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_size_short = {}
 -- Size: Customer Size Short
 box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_size_short.size = 2
 
+-- Parse: Customer Size Short
+box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_size_short.parse = TvbRange.le_uint
+
 -- Display: Customer Size Short
 box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_size_short.display = function(value)
   return "Customer Size Short: "..value
@@ -911,7 +977,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_size_short.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_size_short.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_size_short.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.customer_size_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.customer_size_short, range, value, display)
@@ -925,6 +991,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.end_message_sequence_number =
 -- Size: End Message Sequence Number
 box_boxoptions_binaryretransmission_boxbinary_v1_0.end_message_sequence_number.size = 8
 
+-- Parse: End Message Sequence Number
+box_boxoptions_binaryretransmission_boxbinary_v1_0.end_message_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: End Message Sequence Number
 box_boxoptions_binaryretransmission_boxbinary_v1_0.end_message_sequence_number.display = function(value)
   return "End Message Sequence Number: "..value
@@ -934,7 +1003,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.end_message_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.end_message_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.end_message_sequence_number.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.end_message_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.end_message_sequence_number, range, value, display)
@@ -948,11 +1017,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.end_time = {}
 -- Size: End Time
 box_boxoptions_binaryretransmission_boxbinary_v1_0.end_time.size = 8
 
+-- Parse: End Time
+box_boxoptions_binaryretransmission_boxbinary_v1_0.end_time.parse = TvbRange.le_uint64
+
 -- Dissect: End Time
 box_boxoptions_binaryretransmission_boxbinary_v1_0.end_time.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.end_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.end_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.end_time
@@ -970,6 +1042,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.error_code = {}
 
 -- Size: Error Code
 box_boxoptions_binaryretransmission_boxbinary_v1_0.error_code.size = 1
+
+-- Parse: Error Code
+box_boxoptions_binaryretransmission_boxbinary_v1_0.error_code.parse = TvbRange.uint
 
 -- Display: Error Code
 box_boxoptions_binaryretransmission_boxbinary_v1_0.error_code.labels = {
@@ -991,7 +1066,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.error_code.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.error_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.error_code.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.error_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.error_code, range, value, display)
@@ -1005,6 +1080,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.error_text = {}
 -- Size: Error Text
 box_boxoptions_binaryretransmission_boxbinary_v1_0.error_text.size = 80
 
+-- Parse: Error Text
+box_boxoptions_binaryretransmission_boxbinary_v1_0.error_text.parse = TvbRange.string
+
 -- Display: Error Text
 box_boxoptions_binaryretransmission_boxbinary_v1_0.error_text.display = function(value)
   return "Error Text: "..value
@@ -1014,7 +1092,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.error_text.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.error_text.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.error_text.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.error_text.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.error_text, range, value, display)
@@ -1028,6 +1106,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_day = {}
 -- Size: Expiration Day
 box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_day.size = 1
 
+-- Parse: Expiration Day
+box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_day.parse = TvbRange.uint
+
 -- Display: Expiration Day
 box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_day.display = function(value)
   return "Expiration Day: "..value
@@ -1037,7 +1118,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_day.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_day.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_day.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_day.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.expiration_day, range, value, display)
@@ -1051,6 +1132,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_month = {}
 -- Size: Expiration Month
 box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_month.size = 1
 
+-- Parse: Expiration Month
+box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_month.parse = TvbRange.uint
+
 -- Display: Expiration Month
 box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_month.display = function(value)
   return "Expiration Month: "..value
@@ -1060,7 +1144,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_month.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_month.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_month.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_month.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.expiration_month, range, value, display)
@@ -1074,6 +1158,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_year = {}
 -- Size: Expiration Year
 box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_year.size = 2
 
+-- Parse: Expiration Year
+box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_year.parse = TvbRange.le_uint
+
 -- Display: Expiration Year
 box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_year.display = function(value)
   return "Expiration Year: "..value
@@ -1083,7 +1170,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_year.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_year.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_year.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.expiration_year.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.expiration_year, range, value, display)
@@ -1097,6 +1184,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_1 = {}
 -- Size: Filler 1
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_1.size = 1
 
+-- Parse: Filler 1
+box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_1.parse = TvbRange.bytes
+
 -- Display: Filler 1
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_1.display = function(value)
   return "Filler 1: "..value
@@ -1106,7 +1196,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_1.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_1.parse(range):tohex(false, " ")
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.filler_1, range, range:raw(), display)
@@ -1120,6 +1210,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_11 = {}
 -- Size: Filler 11
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_11.size = 11
 
+-- Parse: Filler 11
+box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_11.parse = TvbRange.bytes
+
 -- Display: Filler 11
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_11.display = function(value)
   return "Filler 11: "..value
@@ -1129,7 +1222,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_11.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_11.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_11.parse(range):tohex(false, " ")
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_11.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.filler_11, range, range:raw(), display)
@@ -1143,6 +1236,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_12 = {}
 -- Size: Filler 12
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_12.size = 12
 
+-- Parse: Filler 12
+box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_12.parse = TvbRange.bytes
+
 -- Display: Filler 12
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_12.display = function(value)
   return "Filler 12: "..value
@@ -1152,7 +1248,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_12.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_12.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_12.parse(range):tohex(false, " ")
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_12.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.filler_12, range, range:raw(), display)
@@ -1166,6 +1262,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_2 = {}
 -- Size: Filler 2
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_2.size = 2
 
+-- Parse: Filler 2
+box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_2.parse = TvbRange.bytes
+
 -- Display: Filler 2
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_2.display = function(value)
   return "Filler 2: "..value
@@ -1175,7 +1274,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_2.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_2.parse(range):tohex(false, " ")
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.filler_2, range, range:raw(), display)
@@ -1189,6 +1288,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_4 = {}
 -- Size: Filler 4
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_4.size = 4
 
+-- Parse: Filler 4
+box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_4.parse = TvbRange.bytes
+
 -- Display: Filler 4
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_4.display = function(value)
   return "Filler 4: "..value
@@ -1198,7 +1300,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_4.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_4.parse(range):tohex(false, " ")
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.filler_4, range, range:raw(), display)
@@ -1212,6 +1314,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_5 = {}
 -- Size: Filler 5
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_5.size = 5
 
+-- Parse: Filler 5
+box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_5.parse = TvbRange.bytes
+
 -- Display: Filler 5
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_5.display = function(value)
   return "Filler 5: "..value
@@ -1221,7 +1326,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_5.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_5.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_5.parse(range):tohex(false, " ")
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_5.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.filler_5, range, range:raw(), display)
@@ -1235,6 +1340,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_6 = {}
 -- Size: Filler 6
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_6.size = 6
 
+-- Parse: Filler 6
+box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_6.parse = TvbRange.bytes
+
 -- Display: Filler 6
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_6.display = function(value)
   return "Filler 6: "..value
@@ -1244,7 +1352,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_6.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_6.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_6.parse(range):tohex(false, " ")
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_6.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.filler_6, range, range:raw(), display)
@@ -1258,6 +1366,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_7 = {}
 -- Size: Filler 7
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_7.size = 7
 
+-- Parse: Filler 7
+box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_7.parse = TvbRange.bytes
+
 -- Display: Filler 7
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_7.display = function(value)
   return "Filler 7: "..value
@@ -1267,7 +1378,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_7.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_7.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_7.parse(range):tohex(false, " ")
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_7.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.filler_7, range, range:raw(), display)
@@ -1281,6 +1392,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_9 = {}
 -- Size: Filler 9
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_9.size = 9
 
+-- Parse: Filler 9
+box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_9.parse = TvbRange.bytes
+
 -- Display: Filler 9
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_9.display = function(value)
   return "Filler 9: "..value
@@ -1290,7 +1404,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_9.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_9.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_9.parse(range):tohex(false, " ")
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.filler_9.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.filler_9, range, range:raw(), display)
@@ -1304,6 +1418,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.firm_id = {}
 -- Size: Firm Id
 box_boxoptions_binaryretransmission_boxbinary_v1_0.firm_id.size = 2
 
+-- Parse: Firm Id
+box_boxoptions_binaryretransmission_boxbinary_v1_0.firm_id.parse = TvbRange.le_uint
+
 -- Display: Firm Id
 box_boxoptions_binaryretransmission_boxbinary_v1_0.firm_id.display = function(value)
   return "Firm Id: "..value
@@ -1313,7 +1430,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.firm_id.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.firm_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.firm_id.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.firm_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.firm_id, range, value, display)
@@ -1327,6 +1444,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.group = {}
 -- Size: Group
 box_boxoptions_binaryretransmission_boxbinary_v1_0.group.size = 2
 
+-- Parse: Group
+box_boxoptions_binaryretransmission_boxbinary_v1_0.group.parse = TvbRange.string
+
 -- Display: Group
 box_boxoptions_binaryretransmission_boxbinary_v1_0.group.display = function(value)
   return "Group: "..value
@@ -1336,7 +1456,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.group.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.group.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.group.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.group, range, value, display)
@@ -1350,6 +1470,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.instrument_id = {}
 -- Size: Instrument Id
 box_boxoptions_binaryretransmission_boxbinary_v1_0.instrument_id.size = 4
 
+-- Parse: Instrument Id
+box_boxoptions_binaryretransmission_boxbinary_v1_0.instrument_id.parse = TvbRange.string
+
 -- Display: Instrument Id
 box_boxoptions_binaryretransmission_boxbinary_v1_0.instrument_id.display = function(value)
   return "Instrument Id: "..value
@@ -1359,7 +1482,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.instrument_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.instrument_id.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.instrument_id, range, value, display)
@@ -1373,6 +1496,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.last_message_sequence_number 
 -- Size: Last Message Sequence Number
 box_boxoptions_binaryretransmission_boxbinary_v1_0.last_message_sequence_number.size = 8
 
+-- Parse: Last Message Sequence Number
+box_boxoptions_binaryretransmission_boxbinary_v1_0.last_message_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Last Message Sequence Number
 box_boxoptions_binaryretransmission_boxbinary_v1_0.last_message_sequence_number.display = function(value)
   return "Last Message Sequence Number: "..value
@@ -1382,7 +1508,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.last_message_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.last_message_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.last_message_sequence_number.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.last_message_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.last_message_sequence_number, range, value, display)
@@ -1396,6 +1522,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.leg_product_id = {}
 -- Size: Leg Product Id
 box_boxoptions_binaryretransmission_boxbinary_v1_0.leg_product_id.size = 4
 
+-- Parse: Leg Product Id
+box_boxoptions_binaryretransmission_boxbinary_v1_0.leg_product_id.parse = TvbRange.le_uint
+
 -- Display: Leg Product Id
 box_boxoptions_binaryretransmission_boxbinary_v1_0.leg_product_id.display = function(value)
   return "Leg Product Id: "..value
@@ -1405,7 +1534,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.leg_product_id.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.leg_product_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.leg_product_id.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.leg_product_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.leg_product_id, range, value, display)
@@ -1419,6 +1548,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.leg_ratio = {}
 -- Size: Leg Ratio
 box_boxoptions_binaryretransmission_boxbinary_v1_0.leg_ratio.size = 4
 
+-- Parse: Leg Ratio
+box_boxoptions_binaryretransmission_boxbinary_v1_0.leg_ratio.parse = TvbRange.le_int
+
 -- Display: Leg Ratio
 box_boxoptions_binaryretransmission_boxbinary_v1_0.leg_ratio.display = function(value)
   return "Leg Ratio: "..value
@@ -1428,7 +1560,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.leg_ratio.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.leg_ratio.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.leg_ratio.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.leg_ratio.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.leg_ratio, range, value, display)
@@ -1441,6 +1573,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.line_name = {}
 
 -- Size: Line Name
 box_boxoptions_binaryretransmission_boxbinary_v1_0.line_name.size = 1
+
+-- Parse: Line Name
+box_boxoptions_binaryretransmission_boxbinary_v1_0.line_name.parse = TvbRange.string
 
 -- Display: Line Name
 box_boxoptions_binaryretransmission_boxbinary_v1_0.line_name.labels = {
@@ -1461,7 +1596,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.line_name.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.line_name.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.line_name.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.line_name.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.line_name, range, value, display)
@@ -1474,6 +1609,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.market_level = {}
 
 -- Size: Market Level
 box_boxoptions_binaryretransmission_boxbinary_v1_0.market_level.size = 1
+
+-- Parse: Market Level
+box_boxoptions_binaryretransmission_boxbinary_v1_0.market_level.parse = TvbRange.uint
 
 -- Display: Market Level
 box_boxoptions_binaryretransmission_boxbinary_v1_0.market_level.labels = {
@@ -1494,7 +1632,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.market_level.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.market_level.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.market_level.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.market_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.market_level, range, value, display)
@@ -1508,6 +1646,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.market_on_opening_ask_size = 
 -- Size: Market On Opening Ask Size
 box_boxoptions_binaryretransmission_boxbinary_v1_0.market_on_opening_ask_size.size = 4
 
+-- Parse: Market On Opening Ask Size
+box_boxoptions_binaryretransmission_boxbinary_v1_0.market_on_opening_ask_size.parse = TvbRange.le_uint
+
 -- Display: Market On Opening Ask Size
 box_boxoptions_binaryretransmission_boxbinary_v1_0.market_on_opening_ask_size.display = function(value)
   return "Market On Opening Ask Size: "..value
@@ -1517,7 +1658,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.market_on_opening_ask_size.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.market_on_opening_ask_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.market_on_opening_ask_size.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.market_on_opening_ask_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.market_on_opening_ask_size, range, value, display)
@@ -1531,6 +1672,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.market_on_opening_bid_size = 
 -- Size: Market On Opening Bid Size
 box_boxoptions_binaryretransmission_boxbinary_v1_0.market_on_opening_bid_size.size = 4
 
+-- Parse: Market On Opening Bid Size
+box_boxoptions_binaryretransmission_boxbinary_v1_0.market_on_opening_bid_size.parse = TvbRange.le_uint
+
 -- Display: Market On Opening Bid Size
 box_boxoptions_binaryretransmission_boxbinary_v1_0.market_on_opening_bid_size.display = function(value)
   return "Market On Opening Bid Size: "..value
@@ -1540,7 +1684,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.market_on_opening_bid_size.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.market_on_opening_bid_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.market_on_opening_bid_size.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.market_on_opening_bid_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.market_on_opening_bid_size, range, value, display)
@@ -1554,6 +1698,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.match_number = {}
 -- Size: Match Number
 box_boxoptions_binaryretransmission_boxbinary_v1_0.match_number.size = 8
 
+-- Parse: Match Number
+box_boxoptions_binaryretransmission_boxbinary_v1_0.match_number.parse = TvbRange.string
+
 -- Display: Match Number
 box_boxoptions_binaryretransmission_boxbinary_v1_0.match_number.display = function(value)
   return "Match Number: "..value
@@ -1563,7 +1710,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.match_number.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.match_number.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.match_number.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.match_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.match_number, range, value, display)
@@ -1576,6 +1723,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.maximum_price_limit = {}
 
 -- Size: Maximum Price Limit
 box_boxoptions_binaryretransmission_boxbinary_v1_0.maximum_price_limit.size = 8
+
+-- Parse: Maximum Price Limit
+box_boxoptions_binaryretransmission_boxbinary_v1_0.maximum_price_limit.parse = TvbRange.le_int64
 
 -- Display: Maximum Price Limit
 box_boxoptions_binaryretransmission_boxbinary_v1_0.maximum_price_limit.display = function(value)
@@ -1591,7 +1741,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.maximum_price_limit.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.maximum_price_limit.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = box_boxoptions_binaryretransmission_boxbinary_v1_0.maximum_price_limit.parse(range)
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.maximum_price_limit.translate(raw)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.maximum_price_limit.display(value, buffer, offset, packet, parent)
 
@@ -1606,6 +1756,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.message_header_filler = {}
 -- Size: Message Header Filler
 box_boxoptions_binaryretransmission_boxbinary_v1_0.message_header_filler.size = 1
 
+-- Parse: Message Header Filler
+box_boxoptions_binaryretransmission_boxbinary_v1_0.message_header_filler.parse = TvbRange.bytes
+
 -- Display: Message Header Filler
 box_boxoptions_binaryretransmission_boxbinary_v1_0.message_header_filler.display = function(value)
   return "Message Header Filler: "..value
@@ -1615,7 +1768,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.message_header_filler.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.message_header_filler.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.message_header_filler.parse(range):tohex(false, " ")
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.message_header_filler.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.message_header_filler, range, range:raw(), display)
@@ -1629,6 +1782,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.message_length = {}
 -- Size: Message Length
 box_boxoptions_binaryretransmission_boxbinary_v1_0.message_length.size = 2
 
+-- Parse: Message Length
+box_boxoptions_binaryretransmission_boxbinary_v1_0.message_length.parse = TvbRange.le_uint
+
 -- Display: Message Length
 box_boxoptions_binaryretransmission_boxbinary_v1_0.message_length.display = function(value)
   return "Message Length: "..value
@@ -1638,7 +1794,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.message_length.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.message_length.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.message_length, range, value, display)
@@ -1652,6 +1808,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.message_sequence_number = {}
 -- Size: Message Sequence Number
 box_boxoptions_binaryretransmission_boxbinary_v1_0.message_sequence_number.size = 8
 
+-- Parse: Message Sequence Number
+box_boxoptions_binaryretransmission_boxbinary_v1_0.message_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Message Sequence Number
 box_boxoptions_binaryretransmission_boxbinary_v1_0.message_sequence_number.display = function(value)
   return "Message Sequence Number: "..value
@@ -1661,7 +1820,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.message_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.message_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.message_sequence_number.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.message_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.message_sequence_number, range, value, display)
@@ -1674,6 +1833,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.message_type = {}
 
 -- Size: Message Type
 box_boxoptions_binaryretransmission_boxbinary_v1_0.message_type.size = 1
+
+-- Parse: Message Type
+box_boxoptions_binaryretransmission_boxbinary_v1_0.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 box_boxoptions_binaryretransmission_boxbinary_v1_0.message_type.labels = {
@@ -1722,7 +1884,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.message_type.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.message_type.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.message_type, range, value, display)
@@ -1736,6 +1898,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.message_type_in_error = {}
 -- Size: Message Type In Error
 box_boxoptions_binaryretransmission_boxbinary_v1_0.message_type_in_error.size = 1
 
+-- Parse: Message Type In Error
+box_boxoptions_binaryretransmission_boxbinary_v1_0.message_type_in_error.parse = TvbRange.uint
+
 -- Display: Message Type In Error
 box_boxoptions_binaryretransmission_boxbinary_v1_0.message_type_in_error.display = function(value)
   return "Message Type In Error: "..value
@@ -1745,7 +1910,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.message_type_in_error.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.message_type_in_error.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.message_type_in_error.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.message_type_in_error.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.message_type_in_error, range, value, display)
@@ -1758,6 +1923,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.minimum_price_limit = {}
 
 -- Size: Minimum Price Limit
 box_boxoptions_binaryretransmission_boxbinary_v1_0.minimum_price_limit.size = 8
+
+-- Parse: Minimum Price Limit
+box_boxoptions_binaryretransmission_boxbinary_v1_0.minimum_price_limit.parse = TvbRange.le_int64
 
 -- Display: Minimum Price Limit
 box_boxoptions_binaryretransmission_boxbinary_v1_0.minimum_price_limit.display = function(value)
@@ -1773,7 +1941,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.minimum_price_limit.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.minimum_price_limit.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = box_boxoptions_binaryretransmission_boxbinary_v1_0.minimum_price_limit.parse(range)
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.minimum_price_limit.translate(raw)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.minimum_price_limit.display(value, buffer, offset, packet, parent)
 
@@ -1788,6 +1956,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_ask_orders_long = {
 -- Size: Number Of Ask Orders Long
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_ask_orders_long.size = 4
 
+-- Parse: Number Of Ask Orders Long
+box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_ask_orders_long.parse = TvbRange.le_uint
+
 -- Display: Number Of Ask Orders Long
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_ask_orders_long.display = function(value)
   return "Number Of Ask Orders Long: "..value
@@ -1797,7 +1968,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_ask_orders_long.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_ask_orders_long.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_ask_orders_long.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_ask_orders_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.number_of_ask_orders_long, range, value, display)
@@ -1811,6 +1982,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_ask_orders_short = 
 -- Size: Number Of Ask Orders Short
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_ask_orders_short.size = 2
 
+-- Parse: Number Of Ask Orders Short
+box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_ask_orders_short.parse = TvbRange.le_uint
+
 -- Display: Number Of Ask Orders Short
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_ask_orders_short.display = function(value)
   return "Number Of Ask Orders Short: "..value
@@ -1820,7 +1994,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_ask_orders_short.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_ask_orders_short.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_ask_orders_short.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_ask_orders_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.number_of_ask_orders_short, range, value, display)
@@ -1834,6 +2008,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_bid_orders_long = {
 -- Size: Number Of Bid Orders Long
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_bid_orders_long.size = 4
 
+-- Parse: Number Of Bid Orders Long
+box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_bid_orders_long.parse = TvbRange.le_uint
+
 -- Display: Number Of Bid Orders Long
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_bid_orders_long.display = function(value)
   return "Number Of Bid Orders Long: "..value
@@ -1843,7 +2020,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_bid_orders_long.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_bid_orders_long.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_bid_orders_long.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_bid_orders_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.number_of_bid_orders_long, range, value, display)
@@ -1857,6 +2034,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_bid_orders_short = 
 -- Size: Number Of Bid Orders Short
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_bid_orders_short.size = 2
 
+-- Parse: Number Of Bid Orders Short
+box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_bid_orders_short.parse = TvbRange.le_uint
+
 -- Display: Number Of Bid Orders Short
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_bid_orders_short.display = function(value)
   return "Number Of Bid Orders Short: "..value
@@ -1866,7 +2046,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_bid_orders_short.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_bid_orders_short.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_bid_orders_short.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_bid_orders_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.number_of_bid_orders_short, range, value, display)
@@ -1880,6 +2060,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_legs = {}
 -- Size: Number Of Legs
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_legs.size = 1
 
+-- Parse: Number Of Legs
+box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_legs.parse = TvbRange.uint
+
 -- Display: Number Of Legs
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_legs.display = function(value)
   return "Number Of Legs: "..value
@@ -1889,7 +2072,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_legs.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_legs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_legs.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_legs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.number_of_legs, range, value, display)
@@ -1903,6 +2086,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_levels = {}
 -- Size: Number Of Levels
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_levels.size = 1
 
+-- Parse: Number Of Levels
+box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_levels.parse = TvbRange.uint
+
 -- Display: Number Of Levels
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_levels.display = function(value)
   return "Number Of Levels: "..value
@@ -1912,7 +2098,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_levels.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_levels.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_levels.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_levels.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.number_of_levels, range, value, display)
@@ -1926,6 +2112,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_lines = {}
 -- Size: Number Of Lines
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_lines.size = 1
 
+-- Parse: Number Of Lines
+box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_lines.parse = TvbRange.uint
+
 -- Display: Number Of Lines
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_lines.display = function(value)
   return "Number Of Lines: "..value
@@ -1935,7 +2124,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_lines.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_lines.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_lines.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_lines.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.number_of_lines, range, value, display)
@@ -1949,6 +2138,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_messages_in_block =
 -- Size: Number Of Messages In Block
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_messages_in_block.size = 2
 
+-- Parse: Number Of Messages In Block
+box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_messages_in_block.parse = TvbRange.le_uint
+
 -- Display: Number Of Messages In Block
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_messages_in_block.display = function(value)
   return "Number Of Messages In Block: "..value
@@ -1958,7 +2150,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_messages_in_block.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_messages_in_block.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_messages_in_block.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_messages_in_block.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.number_of_messages_in_block, range, value, display)
@@ -1972,6 +2164,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_orders_long = {}
 -- Size: Number Of Orders Long
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_orders_long.size = 4
 
+-- Parse: Number Of Orders Long
+box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_orders_long.parse = TvbRange.le_uint
+
 -- Display: Number Of Orders Long
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_orders_long.display = function(value)
   return "Number Of Orders Long: "..value
@@ -1981,7 +2176,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_orders_long.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_orders_long.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_orders_long.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_orders_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.number_of_orders_long, range, value, display)
@@ -1995,6 +2190,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_orders_short = {}
 -- Size: Number Of Orders Short
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_orders_short.size = 2
 
+-- Parse: Number Of Orders Short
+box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_orders_short.parse = TvbRange.le_uint
+
 -- Display: Number Of Orders Short
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_orders_short.display = function(value)
   return "Number Of Orders Short: "..value
@@ -2004,7 +2202,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_orders_short.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_orders_short.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_orders_short.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.number_of_orders_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.number_of_orders_short, range, value, display)
@@ -2017,6 +2215,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_price = {}
 
 -- Size: Opening Price
 box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_price.size = 8
+
+-- Parse: Opening Price
+box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_price.parse = TvbRange.le_int64
 
 -- Display: Opening Price
 box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_price.display = function(value)
@@ -2032,7 +2233,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_price.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_price.parse(range)
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_price.translate(raw)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_price.display(value, buffer, offset, packet, parent)
 
@@ -2046,6 +2247,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_type = {}
 
 -- Size: Opening Type
 box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_type.size = 1
+
+-- Parse: Opening Type
+box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_type.parse = TvbRange.uint
 
 -- Display: Opening Type
 box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_type.labels = {
@@ -2061,7 +2265,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_type.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_type.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.opening_type, range, value, display)
@@ -2074,6 +2278,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.option_type = {}
 
 -- Size: Option Type
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_type.size = 1
+
+-- Parse: Option Type
+box_boxoptions_binaryretransmission_boxbinary_v1_0.option_type.parse = TvbRange.uint
 
 -- Display: Option Type
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_type.labels = {
@@ -2092,7 +2299,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.option_type.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_type.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.option_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.option_type, range, value, display)
@@ -2106,6 +2313,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.password = {}
 -- Size: Password
 box_boxoptions_binaryretransmission_boxbinary_v1_0.password.size = 16
 
+-- Parse: Password
+box_boxoptions_binaryretransmission_boxbinary_v1_0.password.parse = TvbRange.string
+
 -- Display: Password
 box_boxoptions_binaryretransmission_boxbinary_v1_0.password.display = function(value)
   return "Password: "..value
@@ -2115,7 +2325,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.password.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.password.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.password.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.password.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.password, range, value, display)
@@ -2128,6 +2338,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.posting_action = {}
 
 -- Size: Posting Action
 box_boxoptions_binaryretransmission_boxbinary_v1_0.posting_action.size = 1
+
+-- Parse: Posting Action
+box_boxoptions_binaryretransmission_boxbinary_v1_0.posting_action.parse = TvbRange.uint
 
 -- Display: Posting Action
 box_boxoptions_binaryretransmission_boxbinary_v1_0.posting_action.labels = {
@@ -2143,7 +2356,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.posting_action.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.posting_action.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.posting_action.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.posting_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.posting_action, range, value, display)
@@ -2156,6 +2369,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.price_long = {}
 
 -- Size: Price Long
 box_boxoptions_binaryretransmission_boxbinary_v1_0.price_long.size = 8
+
+-- Parse: Price Long
+box_boxoptions_binaryretransmission_boxbinary_v1_0.price_long.parse = TvbRange.le_int64
 
 -- Display: Price Long
 box_boxoptions_binaryretransmission_boxbinary_v1_0.price_long.display = function(value)
@@ -2171,7 +2387,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.price_long.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.price_long.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = box_boxoptions_binaryretransmission_boxbinary_v1_0.price_long.parse(range)
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.price_long.translate(raw)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.price_long.display(value, buffer, offset, packet, parent)
 
@@ -2185,6 +2401,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.price_short = {}
 
 -- Size: Price Short
 box_boxoptions_binaryretransmission_boxbinary_v1_0.price_short.size = 2
+
+-- Parse: Price Short
+box_boxoptions_binaryretransmission_boxbinary_v1_0.price_short.parse = TvbRange.le_uint
 
 -- Display: Price Short
 box_boxoptions_binaryretransmission_boxbinary_v1_0.price_short.display = function(value)
@@ -2200,7 +2419,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.price_short.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.price_short.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = box_boxoptions_binaryretransmission_boxbinary_v1_0.price_short.parse(range)
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.price_short.translate(raw)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.price_short.display(value, buffer, offset, packet, parent)
 
@@ -2215,6 +2434,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.product_id = {}
 -- Size: Product Id
 box_boxoptions_binaryretransmission_boxbinary_v1_0.product_id.size = 4
 
+-- Parse: Product Id
+box_boxoptions_binaryretransmission_boxbinary_v1_0.product_id.parse = TvbRange.le_uint
+
 -- Display: Product Id
 box_boxoptions_binaryretransmission_boxbinary_v1_0.product_id.display = function(value)
   return "Product Id: "..value
@@ -2224,7 +2446,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.product_id.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.product_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.product_id.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.product_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.product_id, range, value, display)
@@ -2238,6 +2460,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.public_customer_ask_size = {}
 -- Size: Public Customer Ask Size
 box_boxoptions_binaryretransmission_boxbinary_v1_0.public_customer_ask_size.size = 4
 
+-- Parse: Public Customer Ask Size
+box_boxoptions_binaryretransmission_boxbinary_v1_0.public_customer_ask_size.parse = TvbRange.le_uint
+
 -- Display: Public Customer Ask Size
 box_boxoptions_binaryretransmission_boxbinary_v1_0.public_customer_ask_size.display = function(value)
   return "Public Customer Ask Size: "..value
@@ -2247,7 +2472,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.public_customer_ask_size.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.public_customer_ask_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.public_customer_ask_size.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.public_customer_ask_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.public_customer_ask_size, range, value, display)
@@ -2261,6 +2486,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.public_customer_bid_size = {}
 -- Size: Public Customer Bid Size
 box_boxoptions_binaryretransmission_boxbinary_v1_0.public_customer_bid_size.size = 4
 
+-- Parse: Public Customer Bid Size
+box_boxoptions_binaryretransmission_boxbinary_v1_0.public_customer_bid_size.parse = TvbRange.le_uint
+
 -- Display: Public Customer Bid Size
 box_boxoptions_binaryretransmission_boxbinary_v1_0.public_customer_bid_size.display = function(value)
   return "Public Customer Bid Size: "..value
@@ -2270,7 +2498,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.public_customer_bid_size.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.public_customer_bid_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.public_customer_bid_size.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.public_customer_bid_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.public_customer_bid_size, range, value, display)
@@ -2283,6 +2511,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.quoting_width = {}
 
 -- Size: Quoting Width
 box_boxoptions_binaryretransmission_boxbinary_v1_0.quoting_width.size = 2
+
+-- Parse: Quoting Width
+box_boxoptions_binaryretransmission_boxbinary_v1_0.quoting_width.parse = TvbRange.le_uint
 
 -- Display: Quoting Width
 box_boxoptions_binaryretransmission_boxbinary_v1_0.quoting_width.display = function(value)
@@ -2298,7 +2529,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.quoting_width.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.quoting_width.size
   local range = buffer(offset, length)
-  local raw = range:le_uint()
+  local raw = box_boxoptions_binaryretransmission_boxbinary_v1_0.quoting_width.parse(range)
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.quoting_width.translate(raw)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.quoting_width.display(value, buffer, offset, packet, parent)
 
@@ -2312,6 +2543,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.quoting_width_type = {}
 
 -- Size: Quoting Width Type
 box_boxoptions_binaryretransmission_boxbinary_v1_0.quoting_width_type.size = 1
+
+-- Parse: Quoting Width Type
+box_boxoptions_binaryretransmission_boxbinary_v1_0.quoting_width_type.parse = TvbRange.uint
 
 -- Display: Quoting Width Type
 box_boxoptions_binaryretransmission_boxbinary_v1_0.quoting_width_type.labels = {
@@ -2327,7 +2561,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.quoting_width_type.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.quoting_width_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.quoting_width_type.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.quoting_width_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.quoting_width_type, range, value, display)
@@ -2340,6 +2574,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.reference_timestamp = {}
 
 -- Size: Reference Timestamp
 box_boxoptions_binaryretransmission_boxbinary_v1_0.reference_timestamp.size = 8
+
+-- Parse: Reference Timestamp
+box_boxoptions_binaryretransmission_boxbinary_v1_0.reference_timestamp.parse = TvbRange.le_uint64
 
 -- Store: Reference Timestamp
 box_boxoptions_binaryretransmission_boxbinary_v1_0.reference_timestamp.current = nil
@@ -2357,7 +2594,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.reference_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.reference_timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.reference_timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.reference_timestamp
@@ -2399,11 +2636,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.scheduled_opening_time = {}
 -- Size: Scheduled Opening Time
 box_boxoptions_binaryretransmission_boxbinary_v1_0.scheduled_opening_time.size = 8
 
+-- Parse: Scheduled Opening Time
+box_boxoptions_binaryretransmission_boxbinary_v1_0.scheduled_opening_time.parse = TvbRange.le_uint64
+
 -- Dissect: Scheduled Opening Time
 box_boxoptions_binaryretransmission_boxbinary_v1_0.scheduled_opening_time.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.scheduled_opening_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.scheduled_opening_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.scheduled_opening_time
@@ -2429,6 +2669,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.second_filler_4 = {}
 -- Size: Second Filler 4
 box_boxoptions_binaryretransmission_boxbinary_v1_0.second_filler_4.size = 4
 
+-- Parse: Second Filler 4
+box_boxoptions_binaryretransmission_boxbinary_v1_0.second_filler_4.parse = TvbRange.bytes
+
 -- Display: Second Filler 4
 box_boxoptions_binaryretransmission_boxbinary_v1_0.second_filler_4.display = function(value)
   return "Second Filler 4: "..value
@@ -2438,7 +2681,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.second_filler_4.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.second_filler_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.second_filler_4.parse(range):tohex(false, " ")
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.second_filler_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.second_filler_4, range, range:raw(), display)
@@ -2451,6 +2694,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.side = {}
 
 -- Size: Side
 box_boxoptions_binaryretransmission_boxbinary_v1_0.side.size = 1
+
+-- Parse: Side
+box_boxoptions_binaryretransmission_boxbinary_v1_0.side.parse = TvbRange.uint
 
 -- Display: Side
 box_boxoptions_binaryretransmission_boxbinary_v1_0.side.labels = {
@@ -2466,7 +2712,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.side.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.side.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.side, range, value, display)
@@ -2480,6 +2726,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.size_long = {}
 -- Size: Size Long
 box_boxoptions_binaryretransmission_boxbinary_v1_0.size_long.size = 4
 
+-- Parse: Size Long
+box_boxoptions_binaryretransmission_boxbinary_v1_0.size_long.parse = TvbRange.le_uint
+
 -- Display: Size Long
 box_boxoptions_binaryretransmission_boxbinary_v1_0.size_long.display = function(value)
   return "Size Long: "..value
@@ -2489,7 +2738,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.size_long.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.size_long.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.size_long.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.size_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.size_long, range, value, display)
@@ -2503,6 +2752,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.size_short = {}
 -- Size: Size Short
 box_boxoptions_binaryretransmission_boxbinary_v1_0.size_short.size = 2
 
+-- Parse: Size Short
+box_boxoptions_binaryretransmission_boxbinary_v1_0.size_short.parse = TvbRange.le_uint
+
 -- Display: Size Short
 box_boxoptions_binaryretransmission_boxbinary_v1_0.size_short.display = function(value)
   return "Size Short: "..value
@@ -2512,7 +2764,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.size_short.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.size_short.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.size_short.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.size_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.size_short, range, value, display)
@@ -2526,6 +2778,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.start_message_sequence_number
 -- Size: Start Message Sequence Number
 box_boxoptions_binaryretransmission_boxbinary_v1_0.start_message_sequence_number.size = 8
 
+-- Parse: Start Message Sequence Number
+box_boxoptions_binaryretransmission_boxbinary_v1_0.start_message_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Start Message Sequence Number
 box_boxoptions_binaryretransmission_boxbinary_v1_0.start_message_sequence_number.display = function(value)
   return "Start Message Sequence Number: "..value
@@ -2535,7 +2790,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.start_message_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.start_message_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.start_message_sequence_number.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.start_message_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.start_message_sequence_number, range, value, display)
@@ -2548,6 +2803,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.status = {}
 
 -- Size: Status
 box_boxoptions_binaryretransmission_boxbinary_v1_0.status.size = 1
+
+-- Parse: Status
+box_boxoptions_binaryretransmission_boxbinary_v1_0.status.parse = TvbRange.uint
 
 -- Display: Status
 box_boxoptions_binaryretransmission_boxbinary_v1_0.status.labels = {
@@ -2571,7 +2829,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.status.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.status.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.status, range, value, display)
@@ -2584,6 +2842,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.strike_price = {}
 
 -- Size: Strike Price
 box_boxoptions_binaryretransmission_boxbinary_v1_0.strike_price.size = 8
+
+-- Parse: Strike Price
+box_boxoptions_binaryretransmission_boxbinary_v1_0.strike_price.parse = TvbRange.le_int64
 
 -- Display: Strike Price
 box_boxoptions_binaryretransmission_boxbinary_v1_0.strike_price.display = function(value)
@@ -2599,7 +2860,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = box_boxoptions_binaryretransmission_boxbinary_v1_0.strike_price.parse(range)
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.strike_price.translate(raw)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.strike_price.display(value, buffer, offset, packet, parent)
 
@@ -2613,6 +2874,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.tick_increment_indicator = {}
 
 -- Size: Tick Increment Indicator
 box_boxoptions_binaryretransmission_boxbinary_v1_0.tick_increment_indicator.size = 2
+
+-- Parse: Tick Increment Indicator
+box_boxoptions_binaryretransmission_boxbinary_v1_0.tick_increment_indicator.parse = TvbRange.string
 
 -- Display: Tick Increment Indicator
 box_boxoptions_binaryretransmission_boxbinary_v1_0.tick_increment_indicator.labels = {
@@ -2629,7 +2893,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.tick_increment_indicator.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.tick_increment_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.tick_increment_indicator.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.tick_increment_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.tick_increment_indicator, range, value, display)
@@ -2643,11 +2907,14 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.time = {}
 -- Size: Time
 box_boxoptions_binaryretransmission_boxbinary_v1_0.time.size = 8
 
+-- Parse: Time
+box_boxoptions_binaryretransmission_boxbinary_v1_0.time.parse = TvbRange.le_uint64
+
 -- Dissect: Time
 box_boxoptions_binaryretransmission_boxbinary_v1_0.time.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.time
@@ -2666,6 +2933,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.time_offset_from_reference_ti
 -- Size: Time Offset From Reference Time
 box_boxoptions_binaryretransmission_boxbinary_v1_0.time_offset_from_reference_time.size = 4
 
+-- Parse: Time Offset From Reference Time
+box_boxoptions_binaryretransmission_boxbinary_v1_0.time_offset_from_reference_time.parse = TvbRange.le_uint
+
 -- Display: Time Offset From Reference Time
 box_boxoptions_binaryretransmission_boxbinary_v1_0.time_offset_from_reference_time.display = function(value)
   return "Time Offset From Reference Time: "..value
@@ -2675,7 +2945,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.time_offset_from_reference_time.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.time_offset_from_reference_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.time_offset_from_reference_time.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.time_offset_from_reference_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.time_offset_from_reference_time, range, value, display)
@@ -2689,6 +2959,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.total_number_of_ask_orders = 
 -- Size: Total Number Of Ask Orders
 box_boxoptions_binaryretransmission_boxbinary_v1_0.total_number_of_ask_orders.size = 4
 
+-- Parse: Total Number Of Ask Orders
+box_boxoptions_binaryretransmission_boxbinary_v1_0.total_number_of_ask_orders.parse = TvbRange.le_uint
+
 -- Display: Total Number Of Ask Orders
 box_boxoptions_binaryretransmission_boxbinary_v1_0.total_number_of_ask_orders.display = function(value)
   return "Total Number Of Ask Orders: "..value
@@ -2698,7 +2971,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.total_number_of_ask_orders.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.total_number_of_ask_orders.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.total_number_of_ask_orders.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.total_number_of_ask_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.total_number_of_ask_orders, range, value, display)
@@ -2712,6 +2985,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.total_number_of_bid_orders = 
 -- Size: Total Number Of Bid Orders
 box_boxoptions_binaryretransmission_boxbinary_v1_0.total_number_of_bid_orders.size = 4
 
+-- Parse: Total Number Of Bid Orders
+box_boxoptions_binaryretransmission_boxbinary_v1_0.total_number_of_bid_orders.parse = TvbRange.le_uint
+
 -- Display: Total Number Of Bid Orders
 box_boxoptions_binaryretransmission_boxbinary_v1_0.total_number_of_bid_orders.display = function(value)
   return "Total Number Of Bid Orders: "..value
@@ -2721,7 +2997,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.total_number_of_bid_orders.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.total_number_of_bid_orders.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.total_number_of_bid_orders.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.total_number_of_bid_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.total_number_of_bid_orders, range, value, display)
@@ -2734,6 +3010,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_indicator_opra_code = {
 
 -- Size: Trade Indicator Opra Code
 box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_indicator_opra_code.size = 1
+
+-- Parse: Trade Indicator Opra Code
+box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_indicator_opra_code.parse = TvbRange.string
 
 -- Display: Trade Indicator Opra Code
 box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_indicator_opra_code.labels = {
@@ -2761,7 +3040,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_indicator_opra_code.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_indicator_opra_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_indicator_opra_code.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_indicator_opra_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.trade_indicator_opra_code, range, value, display)
@@ -2775,6 +3054,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_number = {}
 -- Size: Trade Number
 box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_number.size = 4
 
+-- Parse: Trade Number
+box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_number.parse = TvbRange.le_uint
+
 -- Display: Trade Number
 box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_number.display = function(value)
   return "Trade Number: "..value
@@ -2784,7 +3066,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_number.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_number.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.trade_number, range, value, display)
@@ -2797,6 +3079,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_price = {}
 
 -- Size: Trade Price
 box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_price.size = 8
+
+-- Parse: Trade Price
+box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_price.parse = TvbRange.le_int64
 
 -- Display: Trade Price
 box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_price.display = function(value)
@@ -2812,7 +3097,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_price.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_price.parse(range)
   local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_price.translate(raw)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_price.display(value, buffer, offset, packet, parent)
 
@@ -2827,6 +3112,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_volume = {}
 -- Size: Trade Volume
 box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_volume.size = 4
 
+-- Parse: Trade Volume
+box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_volume.parse = TvbRange.le_uint
+
 -- Display: Trade Volume
 box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_volume.display = function(value)
   return "Trade Volume: "..value
@@ -2836,7 +3124,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_volume.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_volume.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.trade_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.trade_volume, range, value, display)
@@ -2849,6 +3137,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.type = {}
 
 -- Size: Type
 box_boxoptions_binaryretransmission_boxbinary_v1_0.type.size = 1
+
+-- Parse: Type
+box_boxoptions_binaryretransmission_boxbinary_v1_0.type.parse = TvbRange.uint
 
 -- Display: Type
 box_boxoptions_binaryretransmission_boxbinary_v1_0.type.labels = {
@@ -2866,7 +3157,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.type.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.type.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.type, range, value, display)
@@ -2903,6 +3194,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.unique_group_id = {}
 -- Size: Unique Group Id
 box_boxoptions_binaryretransmission_boxbinary_v1_0.unique_group_id.size = 2
 
+-- Parse: Unique Group Id
+box_boxoptions_binaryretransmission_boxbinary_v1_0.unique_group_id.parse = TvbRange.le_uint
+
 -- Display: Unique Group Id
 box_boxoptions_binaryretransmission_boxbinary_v1_0.unique_group_id.display = function(value)
   return "Unique Group Id: "..value
@@ -2912,7 +3206,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.unique_group_id.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.unique_group_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.unique_group_id.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.unique_group_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.unique_group_id, range, value, display)
@@ -2926,6 +3220,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.user = {}
 -- Size: User
 box_boxoptions_binaryretransmission_boxbinary_v1_0.user.size = 16
 
+-- Parse: User
+box_boxoptions_binaryretransmission_boxbinary_v1_0.user.parse = TvbRange.string
+
 -- Display: User
 box_boxoptions_binaryretransmission_boxbinary_v1_0.user.display = function(value)
   return "User: "..value
@@ -2935,7 +3232,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.user.dissect = function(buffer, offset, packet, parent)
   local length = box_boxoptions_binaryretransmission_boxbinary_v1_0.user.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.user.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.user.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.user, range, value, display)
@@ -3002,6 +3299,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.group_trading_eligibility = {
 -- Size: Group Trading Eligibility
 box_boxoptions_binaryretransmission_boxbinary_v1_0.group_trading_eligibility.size = 1
 
+-- Parse: Group Trading Eligibility
+box_boxoptions_binaryretransmission_boxbinary_v1_0.group_trading_eligibility.parse = TvbRange.le_uint
+
 -- Display: Group Trading Eligibility
 box_boxoptions_binaryretransmission_boxbinary_v1_0.group_trading_eligibility.display = function(range, value, packet, parent)
   local flags = {}
@@ -3028,7 +3328,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.group_trading_eligibility.dissect = function(buffer, offset, packet, parent)
   local size = box_boxoptions_binaryretransmission_boxbinary_v1_0.group_trading_eligibility.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.group_trading_eligibility.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.group_trading_eligibility.display(range, value, packet, parent)
   local element = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.group_trading_eligibility, range, display)
 
@@ -3885,6 +4185,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.quote_indicator_bitfield = {}
 -- Size: Quote Indicator Bitfield
 box_boxoptions_binaryretransmission_boxbinary_v1_0.quote_indicator_bitfield.size = 1
 
+-- Parse: Quote Indicator Bitfield
+box_boxoptions_binaryretransmission_boxbinary_v1_0.quote_indicator_bitfield.parse = TvbRange.le_uint
+
 -- Display: Quote Indicator Bitfield
 box_boxoptions_binaryretransmission_boxbinary_v1_0.quote_indicator_bitfield.display = function(range, value, packet, parent)
   local flags = {}
@@ -3957,7 +4260,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.quote_indicator_bitfield.dissect = function(buffer, offset, packet, parent)
   local size = box_boxoptions_binaryretransmission_boxbinary_v1_0.quote_indicator_bitfield.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.quote_indicator_bitfield.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.quote_indicator_bitfield.display(range, value, packet, parent)
   local element = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.quote_indicator_bitfield, range, display)
 
@@ -4514,6 +4817,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.market_level_bitfield = {}
 -- Size: Market Level Bitfield
 box_boxoptions_binaryretransmission_boxbinary_v1_0.market_level_bitfield.size = 1
 
+-- Parse: Market Level Bitfield
+box_boxoptions_binaryretransmission_boxbinary_v1_0.market_level_bitfield.parse = TvbRange.le_uint
+
 -- Display: Market Level Bitfield
 box_boxoptions_binaryretransmission_boxbinary_v1_0.market_level_bitfield.display = function(range, value, packet, parent)
   local flags = {}
@@ -4586,7 +4892,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.market_level_bitfield.dissect = function(buffer, offset, packet, parent)
   local size = box_boxoptions_binaryretransmission_boxbinary_v1_0.market_level_bitfield.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.market_level_bitfield.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.market_level_bitfield.display(range, value, packet, parent)
   local element = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.market_level_bitfield, range, display)
 
@@ -4986,6 +5292,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_price_bit_field = {}
 -- Size: Opening Price Bit Field
 box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_price_bit_field.size = 1
 
+-- Parse: Opening Price Bit Field
+box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_price_bit_field.parse = TvbRange.le_uint
+
 -- Display: Opening Price Bit Field
 box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_price_bit_field.display = function(range, value, packet, parent)
   local flags = {}
@@ -5033,7 +5342,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_price_bit_field.dissect = function(buffer, offset, packet, parent)
   local size = box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_price_bit_field.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_price_bit_field.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.opening_price_bit_field.display(range, value, packet, parent)
   local element = parent:add(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.opening_price_bit_field, range, display)
 
@@ -6173,6 +6482,9 @@ box_boxoptions_binaryretransmission_boxbinary_v1_0.block_content_bit_field = {}
 -- Size: Block Content Bit Field
 box_boxoptions_binaryretransmission_boxbinary_v1_0.block_content_bit_field.size = 4
 
+-- Parse: Block Content Bit Field
+box_boxoptions_binaryretransmission_boxbinary_v1_0.block_content_bit_field.parse = TvbRange.le_uint
+
 -- Display: Block Content Bit Field
 box_boxoptions_binaryretransmission_boxbinary_v1_0.block_content_bit_field.display = function(range, value, packet, parent)
   local flags = {}
@@ -6297,7 +6609,7 @@ end
 box_boxoptions_binaryretransmission_boxbinary_v1_0.block_content_bit_field.dissect = function(buffer, offset, packet, parent)
   local size = box_boxoptions_binaryretransmission_boxbinary_v1_0.block_content_bit_field.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = box_boxoptions_binaryretransmission_boxbinary_v1_0.block_content_bit_field.parse(range)
   local display = box_boxoptions_binaryretransmission_boxbinary_v1_0.block_content_bit_field.display(range, value, packet, parent)
   local element = parent:add_le(omi_box_boxoptions_binaryretransmission_boxbinary_v1_0.fields.block_content_bit_field, range, display)
 

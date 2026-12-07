@@ -126,9 +126,9 @@ omi_iex_iexoptions_marketdata_sbe_v1_03.fields.sequenced_packet_message_messages
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_iex_iexoptions_marketdata_sbe_v1_03.experts.undecoded = ProtoExpert.new("omi.iex.iexoptions.marketdata.sbe.v1.03.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_iex_iexoptions_marketdata_sbe_v1_03.experts.trailing_bytes = ProtoExpert.new("omi.iex.iexoptions.marketdata.sbe.v1.03.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_iex_iexoptions_marketdata_sbe_v1_03.experts.packet_length_too_small = ProtoExpert.new("omi.iex.iexoptions.marketdata.sbe.v1.03.packetlengthtoosmall", "Packet Length too small to cover itself", expert.group.MALFORMED, expert.severity.ERROR)
+omi_iex_iexoptions_marketdata_sbe_v1_03.experts.undecoded = ProtoExpert.new("iex.iexoptions.marketdata.sbe.v1.03.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_iex_iexoptions_marketdata_sbe_v1_03.experts.trailing_bytes = ProtoExpert.new("iex.iexoptions.marketdata.sbe.v1.03.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_iex_iexoptions_marketdata_sbe_v1_03.experts.packet_length_too_small = ProtoExpert.new("iex.iexoptions.marketdata.sbe.v1.03.packetlengthtoosmall", "Packet Length too small to cover itself", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Iex IexOptions MarketData Sbe 1.03 Formatting
@@ -214,6 +214,9 @@ iex_iexoptions_marketdata_sbe_v1_03.as_of_sequence_number = {}
 -- Size: As Of Sequence Number
 iex_iexoptions_marketdata_sbe_v1_03.as_of_sequence_number.size = 8
 
+-- Parse: As Of Sequence Number
+iex_iexoptions_marketdata_sbe_v1_03.as_of_sequence_number.parse = TvbRange.le_uint64
+
 -- Display: As Of Sequence Number
 iex_iexoptions_marketdata_sbe_v1_03.as_of_sequence_number.display = function(value)
   return "As Of Sequence Number: "..value
@@ -223,7 +226,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.as_of_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.as_of_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.as_of_sequence_number.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.as_of_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.as_of_sequence_number, range, value, display)
@@ -237,6 +240,9 @@ iex_iexoptions_marketdata_sbe_v1_03.ask_customer_size = {}
 -- Size: Ask Customer Size
 iex_iexoptions_marketdata_sbe_v1_03.ask_customer_size.size = 4
 
+-- Parse: Ask Customer Size
+iex_iexoptions_marketdata_sbe_v1_03.ask_customer_size.parse = TvbRange.le_uint
+
 -- Display: Ask Customer Size
 iex_iexoptions_marketdata_sbe_v1_03.ask_customer_size.display = function(value)
   return "Ask Customer Size: "..value
@@ -246,7 +252,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.ask_customer_size.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.ask_customer_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.ask_customer_size.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.ask_customer_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.ask_customer_size, range, value, display)
@@ -259,6 +265,9 @@ iex_iexoptions_marketdata_sbe_v1_03.ask_price = {}
 
 -- Size: Ask Price
 iex_iexoptions_marketdata_sbe_v1_03.ask_price.size = 8
+
+-- Parse: Ask Price
+iex_iexoptions_marketdata_sbe_v1_03.ask_price.parse = TvbRange.le_int64
 
 -- Display: Ask Price
 iex_iexoptions_marketdata_sbe_v1_03.ask_price.display = function(value)
@@ -274,7 +283,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.ask_price.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.ask_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = iex_iexoptions_marketdata_sbe_v1_03.ask_price.parse(range)
   local value = iex_iexoptions_marketdata_sbe_v1_03.ask_price.translate(raw)
   local display = iex_iexoptions_marketdata_sbe_v1_03.ask_price.display(value, buffer, offset, packet, parent)
 
@@ -289,6 +298,9 @@ iex_iexoptions_marketdata_sbe_v1_03.ask_size = {}
 -- Size: Ask Size
 iex_iexoptions_marketdata_sbe_v1_03.ask_size.size = 4
 
+-- Parse: Ask Size
+iex_iexoptions_marketdata_sbe_v1_03.ask_size.parse = TvbRange.le_uint
+
 -- Display: Ask Size
 iex_iexoptions_marketdata_sbe_v1_03.ask_size.display = function(value)
   return "Ask Size: "..value
@@ -298,7 +310,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.ask_size.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.ask_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.ask_size.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.ask_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.ask_size, range, value, display)
@@ -311,6 +323,9 @@ iex_iexoptions_marketdata_sbe_v1_03.auction_summary_type = {}
 
 -- Size: Auction Summary Type
 iex_iexoptions_marketdata_sbe_v1_03.auction_summary_type.size = 1
+
+-- Parse: Auction Summary Type
+iex_iexoptions_marketdata_sbe_v1_03.auction_summary_type.parse = TvbRange.int
 
 -- Display: Auction Summary Type
 iex_iexoptions_marketdata_sbe_v1_03.auction_summary_type.labels = {
@@ -326,7 +341,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.auction_summary_type.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.auction_summary_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.auction_summary_type.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.auction_summary_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.auction_summary_type, range, value, display)
@@ -340,6 +355,9 @@ iex_iexoptions_marketdata_sbe_v1_03.begin_sequence = {}
 -- Size: Begin Sequence
 iex_iexoptions_marketdata_sbe_v1_03.begin_sequence.size = 8
 
+-- Parse: Begin Sequence
+iex_iexoptions_marketdata_sbe_v1_03.begin_sequence.parse = TvbRange.le_uint64
+
 -- Display: Begin Sequence
 iex_iexoptions_marketdata_sbe_v1_03.begin_sequence.display = function(value)
   return "Begin Sequence: "..value
@@ -349,7 +367,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.begin_sequence.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.begin_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.begin_sequence.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.begin_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.begin_sequence, range, value, display)
@@ -363,6 +381,9 @@ iex_iexoptions_marketdata_sbe_v1_03.bid_customer_size = {}
 -- Size: Bid Customer Size
 iex_iexoptions_marketdata_sbe_v1_03.bid_customer_size.size = 4
 
+-- Parse: Bid Customer Size
+iex_iexoptions_marketdata_sbe_v1_03.bid_customer_size.parse = TvbRange.le_uint
+
 -- Display: Bid Customer Size
 iex_iexoptions_marketdata_sbe_v1_03.bid_customer_size.display = function(value)
   return "Bid Customer Size: "..value
@@ -372,7 +393,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.bid_customer_size.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.bid_customer_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.bid_customer_size.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.bid_customer_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.bid_customer_size, range, value, display)
@@ -385,6 +406,9 @@ iex_iexoptions_marketdata_sbe_v1_03.bid_price = {}
 
 -- Size: Bid Price
 iex_iexoptions_marketdata_sbe_v1_03.bid_price.size = 8
+
+-- Parse: Bid Price
+iex_iexoptions_marketdata_sbe_v1_03.bid_price.parse = TvbRange.le_int64
 
 -- Display: Bid Price
 iex_iexoptions_marketdata_sbe_v1_03.bid_price.display = function(value)
@@ -400,7 +424,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.bid_price.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.bid_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = iex_iexoptions_marketdata_sbe_v1_03.bid_price.parse(range)
   local value = iex_iexoptions_marketdata_sbe_v1_03.bid_price.translate(raw)
   local display = iex_iexoptions_marketdata_sbe_v1_03.bid_price.display(value, buffer, offset, packet, parent)
 
@@ -415,6 +439,9 @@ iex_iexoptions_marketdata_sbe_v1_03.bid_size = {}
 -- Size: Bid Size
 iex_iexoptions_marketdata_sbe_v1_03.bid_size.size = 4
 
+-- Parse: Bid Size
+iex_iexoptions_marketdata_sbe_v1_03.bid_size.parse = TvbRange.le_uint
+
 -- Display: Bid Size
 iex_iexoptions_marketdata_sbe_v1_03.bid_size.display = function(value)
   return "Bid Size: "..value
@@ -424,7 +451,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.bid_size.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.bid_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.bid_size.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.bid_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.bid_size, range, value, display)
@@ -438,6 +465,9 @@ iex_iexoptions_marketdata_sbe_v1_03.block_length = {}
 -- Size: Block Length
 iex_iexoptions_marketdata_sbe_v1_03.block_length.size = 2
 
+-- Parse: Block Length
+iex_iexoptions_marketdata_sbe_v1_03.block_length.parse = TvbRange.le_uint
+
 -- Display: Block Length
 iex_iexoptions_marketdata_sbe_v1_03.block_length.display = function(value)
   return "Block Length: "..value
@@ -447,7 +477,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.block_length.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.block_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.block_length.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.block_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.block_length, range, value, display)
@@ -461,6 +491,9 @@ iex_iexoptions_marketdata_sbe_v1_03.block_length_short = {}
 -- Size: Block Length Short
 iex_iexoptions_marketdata_sbe_v1_03.block_length_short.size = 1
 
+-- Parse: Block Length Short
+iex_iexoptions_marketdata_sbe_v1_03.block_length_short.parse = TvbRange.uint
+
 -- Display: Block Length Short
 iex_iexoptions_marketdata_sbe_v1_03.block_length_short.display = function(value)
   return "Block Length Short: "..value
@@ -470,7 +503,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.block_length_short.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.block_length_short.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.block_length_short.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.block_length_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.block_length_short, range, value, display)
@@ -483,6 +516,9 @@ iex_iexoptions_marketdata_sbe_v1_03.capacity = {}
 
 -- Size: Capacity
 iex_iexoptions_marketdata_sbe_v1_03.capacity.size = 1
+
+-- Parse: Capacity
+iex_iexoptions_marketdata_sbe_v1_03.capacity.parse = TvbRange.int
 
 -- Display: Capacity
 iex_iexoptions_marketdata_sbe_v1_03.capacity.labels = {
@@ -503,7 +539,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.capacity.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.capacity.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.capacity.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.capacity, range, value, display)
@@ -517,6 +553,9 @@ iex_iexoptions_marketdata_sbe_v1_03.channel_id = {}
 -- Size: Channel Id
 iex_iexoptions_marketdata_sbe_v1_03.channel_id.size = 4
 
+-- Parse: Channel Id
+iex_iexoptions_marketdata_sbe_v1_03.channel_id.parse = TvbRange.le_uint
+
 -- Display: Channel Id
 iex_iexoptions_marketdata_sbe_v1_03.channel_id.display = function(value)
   return "Channel Id: "..value
@@ -526,7 +565,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.channel_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.channel_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.channel_id.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.channel_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.channel_id, range, value, display)
@@ -539,6 +578,9 @@ iex_iexoptions_marketdata_sbe_v1_03.close_indicator = {}
 
 -- Size: Close Indicator
 iex_iexoptions_marketdata_sbe_v1_03.close_indicator.size = 1
+
+-- Parse: Close Indicator
+iex_iexoptions_marketdata_sbe_v1_03.close_indicator.parse = TvbRange.int
 
 -- Display: Close Indicator
 iex_iexoptions_marketdata_sbe_v1_03.close_indicator.labels = {
@@ -554,7 +596,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.close_indicator.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.close_indicator.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.close_indicator.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.close_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.close_indicator, range, value, display)
@@ -567,6 +609,9 @@ iex_iexoptions_marketdata_sbe_v1_03.closing_only_series = {}
 
 -- Size: Closing Only Series
 iex_iexoptions_marketdata_sbe_v1_03.closing_only_series.size = 1
+
+-- Parse: Closing Only Series
+iex_iexoptions_marketdata_sbe_v1_03.closing_only_series.parse = TvbRange.uint
 
 -- Display: Closing Only Series
 iex_iexoptions_marketdata_sbe_v1_03.closing_only_series.labels = {
@@ -582,7 +627,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.closing_only_series.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.closing_only_series.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.closing_only_series.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.closing_only_series.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.closing_only_series, range, value, display)
@@ -596,6 +641,9 @@ iex_iexoptions_marketdata_sbe_v1_03.contracts = {}
 -- Size: Contracts
 iex_iexoptions_marketdata_sbe_v1_03.contracts.size = 4
 
+-- Parse: Contracts
+iex_iexoptions_marketdata_sbe_v1_03.contracts.parse = TvbRange.le_uint
+
 -- Display: Contracts
 iex_iexoptions_marketdata_sbe_v1_03.contracts.display = function(value)
   return "Contracts: "..value
@@ -605,7 +653,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.contracts.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.contracts.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.contracts.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.contracts.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.contracts, range, value, display)
@@ -619,6 +667,9 @@ iex_iexoptions_marketdata_sbe_v1_03.current_packet_number = {}
 -- Size: Current Packet Number
 iex_iexoptions_marketdata_sbe_v1_03.current_packet_number.size = 4
 
+-- Parse: Current Packet Number
+iex_iexoptions_marketdata_sbe_v1_03.current_packet_number.parse = TvbRange.le_uint
+
 -- Display: Current Packet Number
 iex_iexoptions_marketdata_sbe_v1_03.current_packet_number.display = function(value)
   return "Current Packet Number: "..value
@@ -628,7 +679,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.current_packet_number.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.current_packet_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.current_packet_number.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.current_packet_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.current_packet_number, range, value, display)
@@ -641,6 +692,9 @@ iex_iexoptions_marketdata_sbe_v1_03.customer_indicator = {}
 
 -- Size: Customer Indicator
 iex_iexoptions_marketdata_sbe_v1_03.customer_indicator.size = 1
+
+-- Parse: Customer Indicator
+iex_iexoptions_marketdata_sbe_v1_03.customer_indicator.parse = TvbRange.int
 
 -- Display: Customer Indicator
 iex_iexoptions_marketdata_sbe_v1_03.customer_indicator.labels = {
@@ -656,7 +710,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.customer_indicator.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.customer_indicator.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.customer_indicator.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.customer_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.customer_indicator, range, value, display)
@@ -670,6 +724,9 @@ iex_iexoptions_marketdata_sbe_v1_03.end_sequence = {}
 -- Size: End Sequence
 iex_iexoptions_marketdata_sbe_v1_03.end_sequence.size = 8
 
+-- Parse: End Sequence
+iex_iexoptions_marketdata_sbe_v1_03.end_sequence.parse = TvbRange.le_uint64
+
 -- Display: End Sequence
 iex_iexoptions_marketdata_sbe_v1_03.end_sequence.display = function(value)
   return "End Sequence: "..value
@@ -679,7 +736,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.end_sequence.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.end_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.end_sequence.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.end_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.end_sequence, range, value, display)
@@ -693,6 +750,9 @@ iex_iexoptions_marketdata_sbe_v1_03.event_end_offset = {}
 -- Size: Event End Offset
 iex_iexoptions_marketdata_sbe_v1_03.event_end_offset.size = 4
 
+-- Parse: Event End Offset
+iex_iexoptions_marketdata_sbe_v1_03.event_end_offset.parse = TvbRange.le_uint
+
 -- Display: Event End Offset
 iex_iexoptions_marketdata_sbe_v1_03.event_end_offset.display = function(value)
   return "Event End Offset: "..value
@@ -702,7 +762,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.event_end_offset.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.event_end_offset.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.event_end_offset.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.event_end_offset.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.event_end_offset, range, value, display)
@@ -716,6 +776,9 @@ iex_iexoptions_marketdata_sbe_v1_03.event_id = {}
 -- Size: Event Id
 iex_iexoptions_marketdata_sbe_v1_03.event_id.size = 4
 
+-- Parse: Event Id
+iex_iexoptions_marketdata_sbe_v1_03.event_id.parse = TvbRange.le_uint
+
 -- Display: Event Id
 iex_iexoptions_marketdata_sbe_v1_03.event_id.display = function(value)
   return "Event Id: "..value
@@ -725,7 +788,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.event_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.event_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.event_id.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.event_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.event_id, range, value, display)
@@ -775,6 +838,9 @@ iex_iexoptions_marketdata_sbe_v1_03.executed_contracts = {}
 -- Size: Executed Contracts
 iex_iexoptions_marketdata_sbe_v1_03.executed_contracts.size = 4
 
+-- Parse: Executed Contracts
+iex_iexoptions_marketdata_sbe_v1_03.executed_contracts.parse = TvbRange.le_uint
+
 -- Display: Executed Contracts
 iex_iexoptions_marketdata_sbe_v1_03.executed_contracts.display = function(value)
   return "Executed Contracts: "..value
@@ -784,7 +850,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.executed_contracts.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.executed_contracts.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.executed_contracts.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.executed_contracts.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.executed_contracts, range, value, display)
@@ -797,6 +863,9 @@ iex_iexoptions_marketdata_sbe_v1_03.feed = {}
 
 -- Size: Feed
 iex_iexoptions_marketdata_sbe_v1_03.feed.size = 1
+
+-- Parse: Feed
+iex_iexoptions_marketdata_sbe_v1_03.feed.parse = TvbRange.int
 
 -- Display: Feed
 iex_iexoptions_marketdata_sbe_v1_03.feed.labels = {
@@ -812,7 +881,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.feed.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.feed.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.feed.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.feed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.feed, range, value, display)
@@ -826,6 +895,9 @@ iex_iexoptions_marketdata_sbe_v1_03.instrument_id = {}
 -- Size: Instrument Id
 iex_iexoptions_marketdata_sbe_v1_03.instrument_id.size = 4
 
+-- Parse: Instrument Id
+iex_iexoptions_marketdata_sbe_v1_03.instrument_id.parse = TvbRange.le_uint
+
 -- Display: Instrument Id
 iex_iexoptions_marketdata_sbe_v1_03.instrument_id.display = function(value)
   return "Instrument Id: "..value
@@ -835,7 +907,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.instrument_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.instrument_id.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.instrument_id, range, value, display)
@@ -848,6 +920,9 @@ iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_type = {}
 
 -- Size: Liquidity Event Type
 iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_type.size = 1
+
+-- Parse: Liquidity Event Type
+iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_type.parse = TvbRange.int
 
 -- Display: Liquidity Event Type
 iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_type.labels = {
@@ -862,7 +937,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_type.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_type.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.liquidity_event_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.liquidity_event_type, range, value, display)
@@ -972,6 +1047,9 @@ iex_iexoptions_marketdata_sbe_v1_03.message_length = {}
 -- Size: Message Length
 iex_iexoptions_marketdata_sbe_v1_03.message_length.size = 2
 
+-- Parse: Message Length
+iex_iexoptions_marketdata_sbe_v1_03.message_length.parse = TvbRange.le_uint
+
 -- Display: Message Length
 iex_iexoptions_marketdata_sbe_v1_03.message_length.display = function(value)
   return "Message Length: "..value
@@ -981,7 +1059,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.message_length.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.message_length.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.message_length, range, value, display)
@@ -994,6 +1072,9 @@ iex_iexoptions_marketdata_sbe_v1_03.mod_flag = {}
 
 -- Size: Mod Flag
 iex_iexoptions_marketdata_sbe_v1_03.mod_flag.size = 1
+
+-- Parse: Mod Flag
+iex_iexoptions_marketdata_sbe_v1_03.mod_flag.parse = TvbRange.int
 
 -- Display: Mod Flag
 iex_iexoptions_marketdata_sbe_v1_03.mod_flag.labels = {
@@ -1009,7 +1090,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.mod_flag.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.mod_flag.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.mod_flag.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.mod_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.mod_flag, range, value, display)
@@ -1022,6 +1103,9 @@ iex_iexoptions_marketdata_sbe_v1_03.mpv_group = {}
 
 -- Size: Mpv Group
 iex_iexoptions_marketdata_sbe_v1_03.mpv_group.size = 1
+
+-- Parse: Mpv Group
+iex_iexoptions_marketdata_sbe_v1_03.mpv_group.parse = TvbRange.int
 
 -- Display: Mpv Group
 iex_iexoptions_marketdata_sbe_v1_03.mpv_group.labels = {
@@ -1038,7 +1122,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.mpv_group.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.mpv_group.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.mpv_group.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.mpv_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.mpv_group, range, value, display)
@@ -1052,6 +1136,9 @@ iex_iexoptions_marketdata_sbe_v1_03.num_in_group = {}
 -- Size: Num In Group
 iex_iexoptions_marketdata_sbe_v1_03.num_in_group.size = 1
 
+-- Parse: Num In Group
+iex_iexoptions_marketdata_sbe_v1_03.num_in_group.parse = TvbRange.uint
+
 -- Display: Num In Group
 iex_iexoptions_marketdata_sbe_v1_03.num_in_group.display = function(value)
   return "Num In Group: "..value
@@ -1061,7 +1148,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.num_in_group.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.num_in_group.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.num_in_group.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.num_in_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.num_in_group, range, value, display)
@@ -1074,6 +1161,9 @@ iex_iexoptions_marketdata_sbe_v1_03.option_type = {}
 
 -- Size: Option Type
 iex_iexoptions_marketdata_sbe_v1_03.option_type.size = 1
+
+-- Parse: Option Type
+iex_iexoptions_marketdata_sbe_v1_03.option_type.parse = TvbRange.int
 
 -- Display: Option Type
 iex_iexoptions_marketdata_sbe_v1_03.option_type.labels = {
@@ -1089,7 +1179,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.option_type.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.option_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.option_type.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.option_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.option_type, range, value, display)
@@ -1103,6 +1193,9 @@ iex_iexoptions_marketdata_sbe_v1_03.order_id = {}
 -- Size: Order Id
 iex_iexoptions_marketdata_sbe_v1_03.order_id.size = 8
 
+-- Parse: Order Id
+iex_iexoptions_marketdata_sbe_v1_03.order_id.parse = TvbRange.le_uint64
+
 -- Display: Order Id
 iex_iexoptions_marketdata_sbe_v1_03.order_id.display = function(value)
   return "Order Id: "..value
@@ -1112,7 +1205,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.order_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.order_id.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.order_id, range, value, display)
@@ -1126,6 +1219,9 @@ iex_iexoptions_marketdata_sbe_v1_03.original_trade_id = {}
 -- Size: Original Trade Id
 iex_iexoptions_marketdata_sbe_v1_03.original_trade_id.size = 8
 
+-- Parse: Original Trade Id
+iex_iexoptions_marketdata_sbe_v1_03.original_trade_id.parse = TvbRange.le_uint64
+
 -- Display: Original Trade Id
 iex_iexoptions_marketdata_sbe_v1_03.original_trade_id.display = function(value)
   return "Original Trade Id: "..value
@@ -1135,7 +1231,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.original_trade_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.original_trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.original_trade_id.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.original_trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.original_trade_id, range, value, display)
@@ -1148,6 +1244,9 @@ iex_iexoptions_marketdata_sbe_v1_03.orp_enablement = {}
 
 -- Size: Orp Enablement
 iex_iexoptions_marketdata_sbe_v1_03.orp_enablement.size = 1
+
+-- Parse: Orp Enablement
+iex_iexoptions_marketdata_sbe_v1_03.orp_enablement.parse = TvbRange.int
 
 -- Display: Orp Enablement
 iex_iexoptions_marketdata_sbe_v1_03.orp_enablement.labels = {
@@ -1163,7 +1262,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.orp_enablement.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.orp_enablement.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.orp_enablement.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.orp_enablement.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.orp_enablement, range, value, display)
@@ -1216,6 +1315,9 @@ iex_iexoptions_marketdata_sbe_v1_03.packet_length = {}
 -- Size: Packet Length
 iex_iexoptions_marketdata_sbe_v1_03.packet_length.size = 2
 
+-- Parse: Packet Length
+iex_iexoptions_marketdata_sbe_v1_03.packet_length.parse = TvbRange.le_uint
+
 -- Display: Packet Length
 iex_iexoptions_marketdata_sbe_v1_03.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -1225,7 +1327,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.packet_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.packet_length.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.packet_length, range, value, display)
@@ -1278,6 +1380,9 @@ iex_iexoptions_marketdata_sbe_v1_03.price = {}
 -- Size: Price
 iex_iexoptions_marketdata_sbe_v1_03.price.size = 8
 
+-- Parse: Price
+iex_iexoptions_marketdata_sbe_v1_03.price.parse = TvbRange.le_int64
+
 -- Display: Price
 iex_iexoptions_marketdata_sbe_v1_03.price.display = function(value)
   return "Price: "..value
@@ -1292,7 +1397,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.price.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = iex_iexoptions_marketdata_sbe_v1_03.price.parse(range)
   local value = iex_iexoptions_marketdata_sbe_v1_03.price.translate(raw)
   local display = iex_iexoptions_marketdata_sbe_v1_03.price.display(value, buffer, offset, packet, parent)
 
@@ -1307,6 +1412,9 @@ iex_iexoptions_marketdata_sbe_v1_03.quote_relief_multiplier = {}
 -- Size: Quote Relief Multiplier
 iex_iexoptions_marketdata_sbe_v1_03.quote_relief_multiplier.size = 1
 
+-- Parse: Quote Relief Multiplier
+iex_iexoptions_marketdata_sbe_v1_03.quote_relief_multiplier.parse = TvbRange.uint
+
 -- Display: Quote Relief Multiplier
 iex_iexoptions_marketdata_sbe_v1_03.quote_relief_multiplier.display = function(value)
   return "Quote Relief Multiplier: "..value
@@ -1316,7 +1424,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.quote_relief_multiplier.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.quote_relief_multiplier.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.quote_relief_multiplier.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.quote_relief_multiplier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.quote_relief_multiplier, range, value, display)
@@ -1330,6 +1438,9 @@ iex_iexoptions_marketdata_sbe_v1_03.remaining_contracts = {}
 -- Size: Remaining Contracts
 iex_iexoptions_marketdata_sbe_v1_03.remaining_contracts.size = 4
 
+-- Parse: Remaining Contracts
+iex_iexoptions_marketdata_sbe_v1_03.remaining_contracts.parse = TvbRange.le_uint
+
 -- Display: Remaining Contracts
 iex_iexoptions_marketdata_sbe_v1_03.remaining_contracts.display = function(value)
   return "Remaining Contracts: "..value
@@ -1339,7 +1450,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.remaining_contracts.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.remaining_contracts.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.remaining_contracts.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.remaining_contracts.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.remaining_contracts, range, value, display)
@@ -1353,6 +1464,9 @@ iex_iexoptions_marketdata_sbe_v1_03.request_id = {}
 -- Size: Request Id
 iex_iexoptions_marketdata_sbe_v1_03.request_id.size = 4
 
+-- Parse: Request Id
+iex_iexoptions_marketdata_sbe_v1_03.request_id.parse = TvbRange.le_uint
+
 -- Display: Request Id
 iex_iexoptions_marketdata_sbe_v1_03.request_id.display = function(value)
   return "Request Id: "..value
@@ -1362,7 +1476,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.request_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.request_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.request_id.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.request_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.request_id, range, value, display)
@@ -1375,6 +1489,9 @@ iex_iexoptions_marketdata_sbe_v1_03.schema_id = {}
 
 -- Size: Schema Id
 iex_iexoptions_marketdata_sbe_v1_03.schema_id.size = 2
+
+-- Parse: Schema Id
+iex_iexoptions_marketdata_sbe_v1_03.schema_id.parse = TvbRange.le_uint
 
 -- Display: Schema Id
 iex_iexoptions_marketdata_sbe_v1_03.schema_id.display = function(value)
@@ -1389,7 +1506,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.schema_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.schema_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.schema_id.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.schema_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.schema_id, range, value, display)
@@ -1403,6 +1520,9 @@ iex_iexoptions_marketdata_sbe_v1_03.sequence_number = {}
 -- Size: Sequence Number
 iex_iexoptions_marketdata_sbe_v1_03.sequence_number.size = 8
 
+-- Parse: Sequence Number
+iex_iexoptions_marketdata_sbe_v1_03.sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Sequence Number
 iex_iexoptions_marketdata_sbe_v1_03.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1412,7 +1532,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.sequence_number.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.sequence_number, range, value, display)
@@ -1425,6 +1545,9 @@ iex_iexoptions_marketdata_sbe_v1_03.side = {}
 
 -- Size: Side
 iex_iexoptions_marketdata_sbe_v1_03.side.size = 1
+
+-- Parse: Side
+iex_iexoptions_marketdata_sbe_v1_03.side.parse = TvbRange.int
 
 -- Display: Side
 iex_iexoptions_marketdata_sbe_v1_03.side.labels = {
@@ -1440,7 +1563,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.side.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.side.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.side.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.side, range, value, display)
@@ -1454,6 +1577,9 @@ iex_iexoptions_marketdata_sbe_v1_03.snapshot_id = {}
 -- Size: Snapshot Id
 iex_iexoptions_marketdata_sbe_v1_03.snapshot_id.size = 4
 
+-- Parse: Snapshot Id
+iex_iexoptions_marketdata_sbe_v1_03.snapshot_id.parse = TvbRange.le_uint
+
 -- Display: Snapshot Id
 iex_iexoptions_marketdata_sbe_v1_03.snapshot_id.display = function(value)
   return "Snapshot Id: "..value
@@ -1463,7 +1589,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.snapshot_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.snapshot_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.snapshot_id.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.snapshot_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.snapshot_id, range, value, display)
@@ -1476,6 +1602,9 @@ iex_iexoptions_marketdata_sbe_v1_03.status_retransmission_status_type = {}
 
 -- Size: Status Retransmission Status Type
 iex_iexoptions_marketdata_sbe_v1_03.status_retransmission_status_type.size = 1
+
+-- Parse: Status Retransmission Status Type
+iex_iexoptions_marketdata_sbe_v1_03.status_retransmission_status_type.parse = TvbRange.uint
 
 -- Display: Status Retransmission Status Type
 iex_iexoptions_marketdata_sbe_v1_03.status_retransmission_status_type.labels = {
@@ -1502,7 +1631,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.status_retransmission_status_type.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.status_retransmission_status_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.status_retransmission_status_type.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.status_retransmission_status_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.status_retransmission_status_type, range, value, display)
@@ -1515,6 +1644,9 @@ iex_iexoptions_marketdata_sbe_v1_03.status_status_type = {}
 
 -- Size: Status Status Type
 iex_iexoptions_marketdata_sbe_v1_03.status_status_type.size = 1
+
+-- Parse: Status Status Type
+iex_iexoptions_marketdata_sbe_v1_03.status_status_type.parse = TvbRange.int
 
 -- Display: Status Status Type
 iex_iexoptions_marketdata_sbe_v1_03.status_status_type.labels = {
@@ -1530,7 +1662,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.status_status_type.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.status_status_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.status_status_type.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.status_status_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.status_status_type, range, value, display)
@@ -1543,6 +1675,9 @@ iex_iexoptions_marketdata_sbe_v1_03.strike_price = {}
 
 -- Size: Strike Price
 iex_iexoptions_marketdata_sbe_v1_03.strike_price.size = 8
+
+-- Parse: Strike Price
+iex_iexoptions_marketdata_sbe_v1_03.strike_price.parse = TvbRange.le_int64
 
 -- Display: Strike Price
 iex_iexoptions_marketdata_sbe_v1_03.strike_price.display = function(value)
@@ -1558,7 +1693,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = iex_iexoptions_marketdata_sbe_v1_03.strike_price.parse(range)
   local value = iex_iexoptions_marketdata_sbe_v1_03.strike_price.translate(raw)
   local display = iex_iexoptions_marketdata_sbe_v1_03.strike_price.display(value, buffer, offset, packet, parent)
 
@@ -1572,6 +1707,9 @@ iex_iexoptions_marketdata_sbe_v1_03.template_id = {}
 
 -- Size: Template Id
 iex_iexoptions_marketdata_sbe_v1_03.template_id.size = 2
+
+-- Parse: Template Id
+iex_iexoptions_marketdata_sbe_v1_03.template_id.parse = TvbRange.le_uint
 
 -- Display: Template Id
 iex_iexoptions_marketdata_sbe_v1_03.template_id.labels = {
@@ -1613,7 +1751,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.template_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.template_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.template_id.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.template_id, range, value, display)
@@ -1627,11 +1765,14 @@ iex_iexoptions_marketdata_sbe_v1_03.time = {}
 -- Size: Time
 iex_iexoptions_marketdata_sbe_v1_03.time.size = 8
 
+-- Parse: Time
+iex_iexoptions_marketdata_sbe_v1_03.time.parse = TvbRange.le_uint64
+
 -- Dissect: Time
 iex_iexoptions_marketdata_sbe_v1_03.time.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_iex_iexoptions_marketdata_sbe_v1_03.fields.time
@@ -1650,6 +1791,9 @@ iex_iexoptions_marketdata_sbe_v1_03.total_packet_count = {}
 -- Size: Total Packet Count
 iex_iexoptions_marketdata_sbe_v1_03.total_packet_count.size = 4
 
+-- Parse: Total Packet Count
+iex_iexoptions_marketdata_sbe_v1_03.total_packet_count.parse = TvbRange.le_uint
+
 -- Display: Total Packet Count
 iex_iexoptions_marketdata_sbe_v1_03.total_packet_count.display = function(value)
   return "Total Packet Count: "..value
@@ -1659,7 +1803,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.total_packet_count.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.total_packet_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.total_packet_count.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.total_packet_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.total_packet_count, range, value, display)
@@ -1709,6 +1853,9 @@ iex_iexoptions_marketdata_sbe_v1_03.trade_id = {}
 -- Size: Trade Id
 iex_iexoptions_marketdata_sbe_v1_03.trade_id.size = 8
 
+-- Parse: Trade Id
+iex_iexoptions_marketdata_sbe_v1_03.trade_id.parse = TvbRange.le_uint64
+
 -- Display: Trade Id
 iex_iexoptions_marketdata_sbe_v1_03.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -1718,7 +1865,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.trade_id.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.trade_id, range, value, display)
@@ -1732,6 +1879,9 @@ iex_iexoptions_marketdata_sbe_v1_03.trading_ring = {}
 -- Size: Trading Ring
 iex_iexoptions_marketdata_sbe_v1_03.trading_ring.size = 1
 
+-- Parse: Trading Ring
+iex_iexoptions_marketdata_sbe_v1_03.trading_ring.parse = TvbRange.int
+
 -- Display: Trading Ring
 iex_iexoptions_marketdata_sbe_v1_03.trading_ring.display = function(value)
   return "Trading Ring: "..value
@@ -1741,7 +1891,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.trading_ring.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.trading_ring.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.trading_ring.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.trading_ring.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.trading_ring, range, value, display)
@@ -1754,6 +1904,9 @@ iex_iexoptions_marketdata_sbe_v1_03.trading_status = {}
 
 -- Size: Trading Status
 iex_iexoptions_marketdata_sbe_v1_03.trading_status.size = 1
+
+-- Parse: Trading Status
+iex_iexoptions_marketdata_sbe_v1_03.trading_status.parse = TvbRange.int
 
 -- Display: Trading Status
 iex_iexoptions_marketdata_sbe_v1_03.trading_status.labels = {
@@ -1774,7 +1927,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.trading_status.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.trading_status.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.trading_status.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.trading_status, range, value, display)
@@ -1788,6 +1941,9 @@ iex_iexoptions_marketdata_sbe_v1_03.underlying_id = {}
 -- Size: Underlying Id
 iex_iexoptions_marketdata_sbe_v1_03.underlying_id.size = 4
 
+-- Parse: Underlying Id
+iex_iexoptions_marketdata_sbe_v1_03.underlying_id.parse = TvbRange.le_uint
+
 -- Display: Underlying Id
 iex_iexoptions_marketdata_sbe_v1_03.underlying_id.display = function(value)
   return "Underlying Id: "..value
@@ -1797,7 +1953,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.underlying_id.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.underlying_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.underlying_id.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.underlying_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.underlying_id, range, value, display)
@@ -1850,6 +2006,9 @@ iex_iexoptions_marketdata_sbe_v1_03.version = {}
 -- Size: Version
 iex_iexoptions_marketdata_sbe_v1_03.version.size = 2
 
+-- Parse: Version
+iex_iexoptions_marketdata_sbe_v1_03.version.parse = TvbRange.le_uint
+
 -- Display: Version
 iex_iexoptions_marketdata_sbe_v1_03.version.display = function(value)
   if value == 0 then
@@ -1863,7 +2022,7 @@ end
 iex_iexoptions_marketdata_sbe_v1_03.version.dissect = function(buffer, offset, packet, parent)
   local length = iex_iexoptions_marketdata_sbe_v1_03.version.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = iex_iexoptions_marketdata_sbe_v1_03.version.parse(range)
   local display = iex_iexoptions_marketdata_sbe_v1_03.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_iex_iexoptions_marketdata_sbe_v1_03.fields.version, range, value, display)

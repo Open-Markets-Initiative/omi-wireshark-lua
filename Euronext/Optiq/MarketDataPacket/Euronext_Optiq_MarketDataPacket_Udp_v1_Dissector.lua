@@ -44,9 +44,9 @@ omi_euronext_optiq_marketdatapacket_udp_v1.fields.packet = ProtoField.new("Packe
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_euronext_optiq_marketdatapacket_udp_v1.experts.undecoded = ProtoExpert.new("omi.euronext.optiq.marketdatapacket.udp.v1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_euronext_optiq_marketdatapacket_udp_v1.experts.trailing_bytes = ProtoExpert.new("omi.euronext.optiq.marketdatapacket.udp.v1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_euronext_optiq_marketdatapacket_udp_v1.experts.frame_too_small = ProtoExpert.new("omi.euronext.optiq.marketdatapacket.udp.v1.frametoosmall", "Frame too small to cover itself", expert.group.MALFORMED, expert.severity.ERROR)
+omi_euronext_optiq_marketdatapacket_udp_v1.experts.undecoded = ProtoExpert.new("euronext.optiq.marketdatapacket.udp.v1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_euronext_optiq_marketdatapacket_udp_v1.experts.trailing_bytes = ProtoExpert.new("euronext.optiq.marketdatapacket.udp.v1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_euronext_optiq_marketdatapacket_udp_v1.experts.frame_too_small = ProtoExpert.new("euronext.optiq.marketdatapacket.udp.v1.frametoosmall", "Frame too small to cover itself", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Euronext Optiq MarketDataPacket Udp 1 Formatting
@@ -185,6 +185,9 @@ euronext_optiq_marketdatapacket_udp_v1.block_length = {}
 -- Size: Block Length
 euronext_optiq_marketdatapacket_udp_v1.block_length.size = 2
 
+-- Parse: Block Length
+euronext_optiq_marketdatapacket_udp_v1.block_length.parse = TvbRange.le_uint
+
 -- Display: Block Length
 euronext_optiq_marketdatapacket_udp_v1.block_length.display = function(value)
   return "Block Length: "..value
@@ -194,7 +197,7 @@ end
 euronext_optiq_marketdatapacket_udp_v1.block_length.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatapacket_udp_v1.block_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatapacket_udp_v1.block_length.parse(range)
   local display = euronext_optiq_marketdatapacket_udp_v1.block_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatapacket_udp_v1.fields.block_length, range, value, display)
@@ -208,6 +211,9 @@ euronext_optiq_marketdatapacket_udp_v1.channel_id = {}
 -- Size: Channel Id
 euronext_optiq_marketdatapacket_udp_v1.channel_id.size = 2
 
+-- Parse: Channel Id
+euronext_optiq_marketdatapacket_udp_v1.channel_id.parse = TvbRange.le_uint
+
 -- Display: Channel Id
 euronext_optiq_marketdatapacket_udp_v1.channel_id.display = function(value)
   return "Channel Id: "..value
@@ -217,7 +223,7 @@ end
 euronext_optiq_marketdatapacket_udp_v1.channel_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatapacket_udp_v1.channel_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatapacket_udp_v1.channel_id.parse(range)
   local display = euronext_optiq_marketdatapacket_udp_v1.channel_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatapacket_udp_v1.fields.channel_id, range, value, display)
@@ -231,6 +237,9 @@ euronext_optiq_marketdatapacket_udp_v1.frame = {}
 -- Size: Frame
 euronext_optiq_marketdatapacket_udp_v1.frame.size = 2
 
+-- Parse: Frame
+euronext_optiq_marketdatapacket_udp_v1.frame.parse = TvbRange.le_uint
+
 -- Display: Frame
 euronext_optiq_marketdatapacket_udp_v1.frame.display = function(value)
   return "Frame: "..value
@@ -240,7 +249,7 @@ end
 euronext_optiq_marketdatapacket_udp_v1.frame.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatapacket_udp_v1.frame.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatapacket_udp_v1.frame.parse(range)
   local display = euronext_optiq_marketdatapacket_udp_v1.frame.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatapacket_udp_v1.fields.frame, range, value, display)
@@ -254,6 +263,9 @@ euronext_optiq_marketdatapacket_udp_v1.packet_sequence_number = {}
 -- Size: Packet Sequence Number
 euronext_optiq_marketdatapacket_udp_v1.packet_sequence_number.size = 4
 
+-- Parse: Packet Sequence Number
+euronext_optiq_marketdatapacket_udp_v1.packet_sequence_number.parse = TvbRange.le_uint
+
 -- Display: Packet Sequence Number
 euronext_optiq_marketdatapacket_udp_v1.packet_sequence_number.display = function(value)
   return "Packet Sequence Number: "..value
@@ -263,7 +275,7 @@ end
 euronext_optiq_marketdatapacket_udp_v1.packet_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatapacket_udp_v1.packet_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatapacket_udp_v1.packet_sequence_number.parse(range)
   local display = euronext_optiq_marketdatapacket_udp_v1.packet_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatapacket_udp_v1.fields.packet_sequence_number, range, value, display)
@@ -277,11 +289,14 @@ euronext_optiq_marketdatapacket_udp_v1.packet_time = {}
 -- Size: Packet Time
 euronext_optiq_marketdatapacket_udp_v1.packet_time.size = 8
 
+-- Parse: Packet Time
+euronext_optiq_marketdatapacket_udp_v1.packet_time.parse = TvbRange.le_uint64
+
 -- Dissect: Packet Time
 euronext_optiq_marketdatapacket_udp_v1.packet_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatapacket_udp_v1.packet_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_marketdatapacket_udp_v1.packet_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_marketdatapacket_udp_v1.fields.packet_time
@@ -319,6 +334,9 @@ euronext_optiq_marketdatapacket_udp_v1.schema_id = {}
 -- Size: Schema Id
 euronext_optiq_marketdatapacket_udp_v1.schema_id.size = 2
 
+-- Parse: Schema Id
+euronext_optiq_marketdatapacket_udp_v1.schema_id.parse = TvbRange.le_uint
+
 -- Display: Schema Id
 euronext_optiq_marketdatapacket_udp_v1.schema_id.display = function(value)
   return "Schema Id: "..value
@@ -328,7 +346,7 @@ end
 euronext_optiq_marketdatapacket_udp_v1.schema_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatapacket_udp_v1.schema_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatapacket_udp_v1.schema_id.parse(range)
   local display = euronext_optiq_marketdatapacket_udp_v1.schema_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatapacket_udp_v1.fields.schema_id, range, value, display)
@@ -341,6 +359,9 @@ euronext_optiq_marketdatapacket_udp_v1.template_id = {}
 
 -- Size: Template Id
 euronext_optiq_marketdatapacket_udp_v1.template_id.size = 2
+
+-- Parse: Template Id
+euronext_optiq_marketdatapacket_udp_v1.template_id.parse = TvbRange.le_uint
 
 -- Display: Template Id
 euronext_optiq_marketdatapacket_udp_v1.template_id.labels = {
@@ -355,7 +376,7 @@ end
 euronext_optiq_marketdatapacket_udp_v1.template_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatapacket_udp_v1.template_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatapacket_udp_v1.template_id.parse(range)
   local display = euronext_optiq_marketdatapacket_udp_v1.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatapacket_udp_v1.fields.template_id, range, value, display)
@@ -369,6 +390,9 @@ euronext_optiq_marketdatapacket_udp_v1.version = {}
 -- Size: Version
 euronext_optiq_marketdatapacket_udp_v1.version.size = 2
 
+-- Parse: Version
+euronext_optiq_marketdatapacket_udp_v1.version.parse = TvbRange.le_uint
+
 -- Display: Version
 euronext_optiq_marketdatapacket_udp_v1.version.display = function(value)
   return "Version: "..value
@@ -378,7 +402,7 @@ end
 euronext_optiq_marketdatapacket_udp_v1.version.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_marketdatapacket_udp_v1.version.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatapacket_udp_v1.version.parse(range)
   local display = euronext_optiq_marketdatapacket_udp_v1.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_marketdatapacket_udp_v1.fields.version, range, value, display)
@@ -510,6 +534,9 @@ euronext_optiq_marketdatapacket_udp_v1.packet_flags = {}
 -- Size: Packet Flags
 euronext_optiq_marketdatapacket_udp_v1.packet_flags.size = 2
 
+-- Parse: Packet Flags
+euronext_optiq_marketdatapacket_udp_v1.packet_flags.parse = TvbRange.le_uint
+
 -- Display: Packet Flags
 euronext_optiq_marketdatapacket_udp_v1.packet_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -563,7 +590,7 @@ end
 euronext_optiq_marketdatapacket_udp_v1.packet_flags.dissect = function(buffer, offset, packet, parent)
   local size = euronext_optiq_marketdatapacket_udp_v1.packet_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = euronext_optiq_marketdatapacket_udp_v1.packet_flags.parse(range)
   local display = euronext_optiq_marketdatapacket_udp_v1.packet_flags.display(range, value, packet, parent)
   local element = parent:add_le(omi_euronext_optiq_marketdatapacket_udp_v1.fields.packet_flags, range, display)
 

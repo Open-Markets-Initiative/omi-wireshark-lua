@@ -33,8 +33,8 @@ omi_a2x_a2xequities_udpheader_amd_v1.fields.message_index = ProtoField.new("Mess
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_a2x_a2xequities_udpheader_amd_v1.experts.undecoded = ProtoExpert.new("omi.a2x.a2xequities.udpheader.amd.v1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_a2x_a2xequities_udpheader_amd_v1.experts.trailing_bytes = ProtoExpert.new("omi.a2x.a2xequities.udpheader.amd.v1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_a2x_a2xequities_udpheader_amd_v1.experts.undecoded = ProtoExpert.new("a2x.a2xequities.udpheader.amd.v1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_a2x_a2xequities_udpheader_amd_v1.experts.trailing_bytes = ProtoExpert.new("a2x.a2xequities.udpheader.amd.v1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -91,6 +91,9 @@ a2x_a2xequities_udpheader_amd_v1.message_count = {}
 -- Size: Message Count
 a2x_a2xequities_udpheader_amd_v1.message_count.size = 1
 
+-- Parse: Message Count
+a2x_a2xequities_udpheader_amd_v1.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 a2x_a2xequities_udpheader_amd_v1.message_count.display = function(value)
   return "Message Count: "..value
@@ -100,7 +103,7 @@ end
 a2x_a2xequities_udpheader_amd_v1.message_count.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_udpheader_amd_v1.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = a2x_a2xequities_udpheader_amd_v1.message_count.parse(range)
   local display = a2x_a2xequities_udpheader_amd_v1.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_udpheader_amd_v1.fields.message_count, range, value, display)
@@ -114,6 +117,9 @@ a2x_a2xequities_udpheader_amd_v1.msg_length = {}
 -- Size: Msg Length
 a2x_a2xequities_udpheader_amd_v1.msg_length.size = 1
 
+-- Parse: Msg Length
+a2x_a2xequities_udpheader_amd_v1.msg_length.parse = TvbRange.uint
+
 -- Display: Msg Length
 a2x_a2xequities_udpheader_amd_v1.msg_length.display = function(value)
   return "Msg Length: "..value
@@ -123,7 +129,7 @@ end
 a2x_a2xequities_udpheader_amd_v1.msg_length.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_udpheader_amd_v1.msg_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = a2x_a2xequities_udpheader_amd_v1.msg_length.parse(range)
   local display = a2x_a2xequities_udpheader_amd_v1.msg_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_udpheader_amd_v1.fields.msg_length, range, value, display)
@@ -137,6 +143,9 @@ a2x_a2xequities_udpheader_amd_v1.msg_type = {}
 -- Size: Msg Type
 a2x_a2xequities_udpheader_amd_v1.msg_type.size = 1
 
+-- Parse: Msg Type
+a2x_a2xequities_udpheader_amd_v1.msg_type.parse = TvbRange.uint
+
 -- Display: Msg Type
 a2x_a2xequities_udpheader_amd_v1.msg_type.display = function(value)
   return "Msg Type: "..value
@@ -146,7 +155,7 @@ end
 a2x_a2xequities_udpheader_amd_v1.msg_type.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_udpheader_amd_v1.msg_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = a2x_a2xequities_udpheader_amd_v1.msg_type.parse(range)
   local display = a2x_a2xequities_udpheader_amd_v1.msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_udpheader_amd_v1.fields.msg_type, range, value, display)
@@ -160,6 +169,9 @@ a2x_a2xequities_udpheader_amd_v1.payload = {}
 -- Size: Payload
 a2x_a2xequities_udpheader_amd_v1.payload.size = 0
 
+-- Parse: Payload
+a2x_a2xequities_udpheader_amd_v1.payload.parse = TvbRange.bytes
+
 -- Display: Payload
 a2x_a2xequities_udpheader_amd_v1.payload.display = function(value)
   return "Payload: "..value
@@ -169,7 +181,7 @@ end
 a2x_a2xequities_udpheader_amd_v1.payload.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_udpheader_amd_v1.payload.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = a2x_a2xequities_udpheader_amd_v1.payload.parse(range):tohex(false, " ")
   local display = a2x_a2xequities_udpheader_amd_v1.payload.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_udpheader_amd_v1.fields.payload, range, range:raw(), display)
@@ -183,6 +195,9 @@ a2x_a2xequities_udpheader_amd_v1.seq_no = {}
 -- Size: Seq No
 a2x_a2xequities_udpheader_amd_v1.seq_no.size = 4
 
+-- Parse: Seq No
+a2x_a2xequities_udpheader_amd_v1.seq_no.parse = TvbRange.le_uint
+
 -- Display: Seq No
 a2x_a2xequities_udpheader_amd_v1.seq_no.display = function(value)
   return "Seq No: "..value
@@ -192,7 +207,7 @@ end
 a2x_a2xequities_udpheader_amd_v1.seq_no.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_udpheader_amd_v1.seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_udpheader_amd_v1.seq_no.parse(range)
   local display = a2x_a2xequities_udpheader_amd_v1.seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_udpheader_amd_v1.fields.seq_no, range, value, display)

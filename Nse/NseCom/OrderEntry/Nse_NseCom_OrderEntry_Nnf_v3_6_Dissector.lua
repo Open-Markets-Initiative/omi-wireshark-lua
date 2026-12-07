@@ -466,9 +466,9 @@ omi_nse_nsecom_orderentry_nnf_v3_6.fields.trailer_record_message = ProtoField.ne
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nse_nsecom_orderentry_nnf_v3_6.experts.undecoded = ProtoExpert.new("omi.nse.nsecom.orderentry.nnf.v3.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nse_nsecom_orderentry_nnf_v3_6.experts.trailing_bytes = ProtoExpert.new("omi.nse.nsecom.orderentry.nnf.v3.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_nse_nsecom_orderentry_nnf_v3_6.experts.message_length_too_small = ProtoExpert.new("omi.nse.nsecom.orderentry.nnf.v3.6.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nse_nsecom_orderentry_nnf_v3_6.experts.undecoded = ProtoExpert.new("nse.nsecom.orderentry.nnf.v3.6.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nse_nsecom_orderentry_nnf_v3_6.experts.trailing_bytes = ProtoExpert.new("nse.nsecom.orderentry.nnf.v3.6.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nse_nsecom_orderentry_nnf_v3_6.experts.message_length_too_small = ProtoExpert.new("nse.nsecom.orderentry.nnf.v3.6.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Nse NseCom OrderEntry Nnf 3.6 Formatting
@@ -675,11 +675,14 @@ nse_nsecom_orderentry_nnf_v3_6.activity_time = {}
 -- Size: Activity Time
 nse_nsecom_orderentry_nnf_v3_6.activity_time.size = 4
 
+-- Parse: Activity Time
+nse_nsecom_orderentry_nnf_v3_6.activity_time.parse = TvbRange.int
+
 -- Dissect: Activity Time
 nse_nsecom_orderentry_nnf_v3_6.activity_time.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.activity_time.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.activity_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsecom_orderentry_nnf_v3_6.fields.activity_time
@@ -730,6 +733,9 @@ nse_nsecom_orderentry_nnf_v3_6.algo_id = {}
 -- Size: Algo Id
 nse_nsecom_orderentry_nnf_v3_6.algo_id.size = 4
 
+-- Parse: Algo Id
+nse_nsecom_orderentry_nnf_v3_6.algo_id.parse = TvbRange.int
+
 -- Display: Algo Id
 nse_nsecom_orderentry_nnf_v3_6.algo_id.display = function(value)
   return "Algo Id: "..value
@@ -739,7 +745,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.algo_id.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.algo_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.algo_id.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.algo_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.algo_id, range, value, display)
@@ -781,6 +787,9 @@ nse_nsecom_orderentry_nnf_v3_6.auction = {}
 -- Size: Auction
 nse_nsecom_orderentry_nnf_v3_6.auction.size = 2
 
+-- Parse: Auction
+nse_nsecom_orderentry_nnf_v3_6.auction.parse = TvbRange.int
+
 -- Display: Auction
 nse_nsecom_orderentry_nnf_v3_6.auction.display = function(value)
   return "Auction: "..value
@@ -790,7 +799,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.auction.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.auction.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.auction.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.auction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.auction, range, value, display)
@@ -804,11 +813,14 @@ nse_nsecom_orderentry_nnf_v3_6.batch_2_start_time = {}
 -- Size: Batch 2 Start Time
 nse_nsecom_orderentry_nnf_v3_6.batch_2_start_time.size = 4
 
+-- Parse: Batch 2 Start Time
+nse_nsecom_orderentry_nnf_v3_6.batch_2_start_time.parse = TvbRange.int
+
 -- Dissect: Batch 2 Start Time
 nse_nsecom_orderentry_nnf_v3_6.batch_2_start_time.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.batch_2_start_time.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.batch_2_start_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsecom_orderentry_nnf_v3_6.fields.batch_2_start_time
@@ -836,6 +848,9 @@ nse_nsecom_orderentry_nnf_v3_6.board_lot_quantity = {}
 -- Size: Board Lot Quantity
 nse_nsecom_orderentry_nnf_v3_6.board_lot_quantity.size = 4
 
+-- Parse: Board Lot Quantity
+nse_nsecom_orderentry_nnf_v3_6.board_lot_quantity.parse = TvbRange.int
+
 -- Display: Board Lot Quantity
 nse_nsecom_orderentry_nnf_v3_6.board_lot_quantity.display = function(value)
   return "Board Lot Quantity: "..value
@@ -845,7 +860,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.board_lot_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.board_lot_quantity.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.board_lot_quantity.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.board_lot_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.board_lot_quantity, range, value, display)
@@ -859,6 +874,9 @@ nse_nsecom_orderentry_nnf_v3_6.book = {}
 -- Size: Book
 nse_nsecom_orderentry_nnf_v3_6.book.size = 2
 
+-- Parse: Book
+nse_nsecom_orderentry_nnf_v3_6.book.parse = TvbRange.int
+
 -- Display: Book
 nse_nsecom_orderentry_nnf_v3_6.book.display = function(value)
   return "Book: "..value
@@ -868,7 +886,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.book.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.book.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.book.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.book.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.book, range, value, display)
@@ -882,6 +900,9 @@ nse_nsecom_orderentry_nnf_v3_6.book_type = {}
 -- Size: Book Type
 nse_nsecom_orderentry_nnf_v3_6.book_type.size = 2
 
+-- Parse: Book Type
+nse_nsecom_orderentry_nnf_v3_6.book_type.parse = TvbRange.int
+
 -- Display: Book Type
 nse_nsecom_orderentry_nnf_v3_6.book_type.display = function(value)
   return "Book Type: "..value
@@ -891,7 +912,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.book_type.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.book_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.book_type.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.book_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.book_type, range, value, display)
@@ -905,6 +926,9 @@ nse_nsecom_orderentry_nnf_v3_6.book_type_1 = {}
 -- Size: Book Type 1
 nse_nsecom_orderentry_nnf_v3_6.book_type_1.size = 2
 
+-- Parse: Book Type 1
+nse_nsecom_orderentry_nnf_v3_6.book_type_1.parse = TvbRange.int
+
 -- Display: Book Type 1
 nse_nsecom_orderentry_nnf_v3_6.book_type_1.display = function(value)
   return "Book Type 1: "..value
@@ -914,7 +938,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.book_type_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.book_type_1.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.book_type_1.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.book_type_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.book_type_1, range, value, display)
@@ -928,6 +952,9 @@ nse_nsecom_orderentry_nnf_v3_6.box_id = {}
 -- Size: Box Id
 nse_nsecom_orderentry_nnf_v3_6.box_id.size = 2
 
+-- Parse: Box Id
+nse_nsecom_orderentry_nnf_v3_6.box_id.parse = TvbRange.int
+
 -- Display: Box Id
 nse_nsecom_orderentry_nnf_v3_6.box_id.display = function(value)
   return "Box Id: "..value
@@ -937,7 +964,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.box_id.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.box_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.box_id.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.box_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.box_id, range, value, display)
@@ -951,6 +978,9 @@ nse_nsecom_orderentry_nnf_v3_6.branch_buy_value_limit = {}
 -- Size: Branch Buy Value Limit
 nse_nsecom_orderentry_nnf_v3_6.branch_buy_value_limit.size = 8
 
+-- Parse: Branch Buy Value Limit
+nse_nsecom_orderentry_nnf_v3_6.branch_buy_value_limit.parse = TvbRange.float
+
 -- Display: Branch Buy Value Limit
 nse_nsecom_orderentry_nnf_v3_6.branch_buy_value_limit.display = function(value)
   return "Branch Buy Value Limit: "..string.format("%.0f", value)
@@ -960,7 +990,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.branch_buy_value_limit.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.branch_buy_value_limit.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsecom_orderentry_nnf_v3_6.branch_buy_value_limit.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.branch_buy_value_limit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.branch_buy_value_limit, range, value, display)
@@ -974,6 +1004,9 @@ nse_nsecom_orderentry_nnf_v3_6.branch_id = {}
 -- Size: Branch Id
 nse_nsecom_orderentry_nnf_v3_6.branch_id.size = 2
 
+-- Parse: Branch Id
+nse_nsecom_orderentry_nnf_v3_6.branch_id.parse = TvbRange.int
+
 -- Display: Branch Id
 nse_nsecom_orderentry_nnf_v3_6.branch_id.display = function(value)
   return "Branch Id: "..value
@@ -983,7 +1016,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.branch_id.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.branch_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.branch_id.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.branch_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.branch_id, range, value, display)
@@ -997,6 +1030,9 @@ nse_nsecom_orderentry_nnf_v3_6.branch_id_1 = {}
 -- Size: Branch Id 1
 nse_nsecom_orderentry_nnf_v3_6.branch_id_1.size = 2
 
+-- Parse: Branch Id 1
+nse_nsecom_orderentry_nnf_v3_6.branch_id_1.parse = TvbRange.int
+
 -- Display: Branch Id 1
 nse_nsecom_orderentry_nnf_v3_6.branch_id_1.display = function(value)
   return "Branch Id 1: "..value
@@ -1006,7 +1042,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.branch_id_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.branch_id_1.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.branch_id_1.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.branch_id_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.branch_id_1, range, value, display)
@@ -1020,6 +1056,9 @@ nse_nsecom_orderentry_nnf_v3_6.branch_sell_value_limit = {}
 -- Size: Branch Sell Value Limit
 nse_nsecom_orderentry_nnf_v3_6.branch_sell_value_limit.size = 8
 
+-- Parse: Branch Sell Value Limit
+nse_nsecom_orderentry_nnf_v3_6.branch_sell_value_limit.parse = TvbRange.float
+
 -- Display: Branch Sell Value Limit
 nse_nsecom_orderentry_nnf_v3_6.branch_sell_value_limit.display = function(value)
   return "Branch Sell Value Limit: "..string.format("%.0f", value)
@@ -1029,7 +1068,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.branch_sell_value_limit.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.branch_sell_value_limit.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsecom_orderentry_nnf_v3_6.branch_sell_value_limit.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.branch_sell_value_limit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.branch_sell_value_limit, range, value, display)
@@ -1043,6 +1082,9 @@ nse_nsecom_orderentry_nnf_v3_6.branch_used_buy_value_limit = {}
 -- Size: Branch Used Buy Value Limit
 nse_nsecom_orderentry_nnf_v3_6.branch_used_buy_value_limit.size = 8
 
+-- Parse: Branch Used Buy Value Limit
+nse_nsecom_orderentry_nnf_v3_6.branch_used_buy_value_limit.parse = TvbRange.float
+
 -- Display: Branch Used Buy Value Limit
 nse_nsecom_orderentry_nnf_v3_6.branch_used_buy_value_limit.display = function(value)
   return "Branch Used Buy Value Limit: "..string.format("%.0f", value)
@@ -1052,7 +1094,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.branch_used_buy_value_limit.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.branch_used_buy_value_limit.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsecom_orderentry_nnf_v3_6.branch_used_buy_value_limit.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.branch_used_buy_value_limit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.branch_used_buy_value_limit, range, value, display)
@@ -1066,6 +1108,9 @@ nse_nsecom_orderentry_nnf_v3_6.branch_used_sell_value_limit = {}
 -- Size: Branch Used Sell Value Limit
 nse_nsecom_orderentry_nnf_v3_6.branch_used_sell_value_limit.size = 8
 
+-- Parse: Branch Used Sell Value Limit
+nse_nsecom_orderentry_nnf_v3_6.branch_used_sell_value_limit.parse = TvbRange.float
+
 -- Display: Branch Used Sell Value Limit
 nse_nsecom_orderentry_nnf_v3_6.branch_used_sell_value_limit.display = function(value)
   return "Branch Used Sell Value Limit: "..string.format("%.0f", value)
@@ -1075,7 +1120,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.branch_used_sell_value_limit.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.branch_used_sell_value_limit.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsecom_orderentry_nnf_v3_6.branch_used_sell_value_limit.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.branch_used_sell_value_limit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.branch_used_sell_value_limit, range, value, display)
@@ -1112,6 +1157,9 @@ nse_nsecom_orderentry_nnf_v3_6.broad_cast_message_length = {}
 -- Size: Broad Cast Message Length
 nse_nsecom_orderentry_nnf_v3_6.broad_cast_message_length.size = 2
 
+-- Parse: Broad Cast Message Length
+nse_nsecom_orderentry_nnf_v3_6.broad_cast_message_length.parse = TvbRange.int
+
 -- Display: Broad Cast Message Length
 nse_nsecom_orderentry_nnf_v3_6.broad_cast_message_length.display = function(value)
   return "Broad Cast Message Length: "..value
@@ -1121,7 +1169,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.broad_cast_message_length.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.broad_cast_message_length.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.broad_cast_message_length.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.broad_cast_message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.broad_cast_message_length, range, value, display)
@@ -1311,6 +1359,9 @@ nse_nsecom_orderentry_nnf_v3_6.buy_giveup_flag = {}
 -- Size: Buy Giveup Flag
 nse_nsecom_orderentry_nnf_v3_6.buy_giveup_flag.size = 1
 
+-- Parse: Buy Giveup Flag
+nse_nsecom_orderentry_nnf_v3_6.buy_giveup_flag.parse = TvbRange.string
+
 -- Display: Buy Giveup Flag
 nse_nsecom_orderentry_nnf_v3_6.buy_giveup_flag.display = function(value)
   return "Buy Giveup Flag: "..value
@@ -1320,7 +1371,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.buy_giveup_flag.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.buy_giveup_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecom_orderentry_nnf_v3_6.buy_giveup_flag.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.buy_giveup_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.buy_giveup_flag, range, value, display)
@@ -1334,6 +1385,9 @@ nse_nsecom_orderentry_nnf_v3_6.buy_open_close = {}
 -- Size: Buy Open Close
 nse_nsecom_orderentry_nnf_v3_6.buy_open_close.size = 1
 
+-- Parse: Buy Open Close
+nse_nsecom_orderentry_nnf_v3_6.buy_open_close.parse = TvbRange.string
+
 -- Display: Buy Open Close
 nse_nsecom_orderentry_nnf_v3_6.buy_open_close.display = function(value)
   return "Buy Open Close: "..value
@@ -1343,7 +1397,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.buy_open_close.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.buy_open_close.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecom_orderentry_nnf_v3_6.buy_open_close.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.buy_open_close.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.buy_open_close, range, value, display)
@@ -1403,6 +1457,9 @@ nse_nsecom_orderentry_nnf_v3_6.buy_sell = {}
 -- Size: Buy Sell
 nse_nsecom_orderentry_nnf_v3_6.buy_sell.size = 2
 
+-- Parse: Buy Sell
+nse_nsecom_orderentry_nnf_v3_6.buy_sell.parse = TvbRange.int
+
 -- Display: Buy Sell
 nse_nsecom_orderentry_nnf_v3_6.buy_sell.display = function(value)
   return "Buy Sell: "..value
@@ -1412,7 +1469,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.buy_sell.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.buy_sell.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.buy_sell.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.buy_sell.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.buy_sell, range, value, display)
@@ -1426,6 +1483,9 @@ nse_nsecom_orderentry_nnf_v3_6.buy_sell_1 = {}
 -- Size: Buy Sell 1
 nse_nsecom_orderentry_nnf_v3_6.buy_sell_1.size = 2
 
+-- Parse: Buy Sell 1
+nse_nsecom_orderentry_nnf_v3_6.buy_sell_1.parse = TvbRange.int
+
 -- Display: Buy Sell 1
 nse_nsecom_orderentry_nnf_v3_6.buy_sell_1.display = function(value)
   return "Buy Sell 1: "..value
@@ -1435,7 +1495,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.buy_sell_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.buy_sell_1.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.buy_sell_1.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.buy_sell_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.buy_sell_1, range, value, display)
@@ -1449,6 +1509,9 @@ nse_nsecom_orderentry_nnf_v3_6.buy_sell_2 = {}
 -- Size: Buy Sell 2
 nse_nsecom_orderentry_nnf_v3_6.buy_sell_2.size = 2
 
+-- Parse: Buy Sell 2
+nse_nsecom_orderentry_nnf_v3_6.buy_sell_2.parse = TvbRange.int
+
 -- Display: Buy Sell 2
 nse_nsecom_orderentry_nnf_v3_6.buy_sell_2.display = function(value)
   return "Buy Sell 2: "..value
@@ -1458,7 +1521,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.buy_sell_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.buy_sell_2.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.buy_sell_2.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.buy_sell_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.buy_sell_2, range, value, display)
@@ -1472,6 +1535,9 @@ nse_nsecom_orderentry_nnf_v3_6.buy_sell_indicator = {}
 -- Size: Buy Sell Indicator
 nse_nsecom_orderentry_nnf_v3_6.buy_sell_indicator.size = 2
 
+-- Parse: Buy Sell Indicator
+nse_nsecom_orderentry_nnf_v3_6.buy_sell_indicator.parse = TvbRange.int
+
 -- Display: Buy Sell Indicator
 nse_nsecom_orderentry_nnf_v3_6.buy_sell_indicator.display = function(value)
   return "Buy Sell Indicator: "..value
@@ -1481,7 +1547,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.buy_sell_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.buy_sell_indicator.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.buy_sell_indicator.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.buy_sell_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.buy_sell_indicator, range, value, display)
@@ -1495,6 +1561,9 @@ nse_nsecom_orderentry_nnf_v3_6.c_filler = {}
 -- Size: C Filler
 nse_nsecom_orderentry_nnf_v3_6.c_filler.size = 1
 
+-- Parse: C Filler
+nse_nsecom_orderentry_nnf_v3_6.c_filler.parse = TvbRange.string
+
 -- Display: C Filler
 nse_nsecom_orderentry_nnf_v3_6.c_filler.display = function(value)
   return "C Filler: "..value
@@ -1504,7 +1573,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.c_filler.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.c_filler.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecom_orderentry_nnf_v3_6.c_filler.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.c_filler.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.c_filler, range, value, display)
@@ -1541,6 +1610,9 @@ nse_nsecom_orderentry_nnf_v3_6.ca_level = {}
 -- Size: Ca Level
 nse_nsecom_orderentry_nnf_v3_6.ca_level.size = 2
 
+-- Parse: Ca Level
+nse_nsecom_orderentry_nnf_v3_6.ca_level.parse = TvbRange.int
+
 -- Display: Ca Level
 nse_nsecom_orderentry_nnf_v3_6.ca_level.display = function(value)
   return "Ca Level: "..value
@@ -1550,7 +1622,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.ca_level.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.ca_level.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.ca_level.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.ca_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.ca_level, range, value, display)
@@ -1646,6 +1718,9 @@ nse_nsecom_orderentry_nnf_v3_6.col_user_bit = {}
 -- Size: Col User Bit
 nse_nsecom_orderentry_nnf_v3_6.col_user_bit.size = 1
 
+-- Parse: Col User Bit
+nse_nsecom_orderentry_nnf_v3_6.col_user_bit.parse = TvbRange.string
+
 -- Display: Col User Bit
 nse_nsecom_orderentry_nnf_v3_6.col_user_bit.display = function(value)
   return "Col User Bit: "..value
@@ -1655,7 +1730,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.col_user_bit.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.col_user_bit.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecom_orderentry_nnf_v3_6.col_user_bit.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.col_user_bit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.col_user_bit, range, value, display)
@@ -1702,6 +1777,9 @@ nse_nsecom_orderentry_nnf_v3_6.competitor_period = {}
 -- Size: Competitor Period
 nse_nsecom_orderentry_nnf_v3_6.competitor_period.size = 2
 
+-- Parse: Competitor Period
+nse_nsecom_orderentry_nnf_v3_6.competitor_period.parse = TvbRange.int
+
 -- Display: Competitor Period
 nse_nsecom_orderentry_nnf_v3_6.competitor_period.display = function(value)
   return "Competitor Period: "..value
@@ -1711,7 +1789,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.competitor_period.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.competitor_period.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.competitor_period.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.competitor_period.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.competitor_period, range, value, display)
@@ -1725,6 +1803,9 @@ nse_nsecom_orderentry_nnf_v3_6.competitor_period_1 = {}
 -- Size: Competitor Period 1
 nse_nsecom_orderentry_nnf_v3_6.competitor_period_1.size = 2
 
+-- Parse: Competitor Period 1
+nse_nsecom_orderentry_nnf_v3_6.competitor_period_1.parse = TvbRange.int
+
 -- Display: Competitor Period 1
 nse_nsecom_orderentry_nnf_v3_6.competitor_period_1.display = function(value)
   return "Competitor Period 1: "..value
@@ -1734,7 +1815,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.competitor_period_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.competitor_period_1.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.competitor_period_1.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.competitor_period_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.competitor_period_1, range, value, display)
@@ -1804,6 +1885,9 @@ nse_nsecom_orderentry_nnf_v3_6.counter_trader_order_number = {}
 -- Size: Counter Trader Order Number
 nse_nsecom_orderentry_nnf_v3_6.counter_trader_order_number.size = 8
 
+-- Parse: Counter Trader Order Number
+nse_nsecom_orderentry_nnf_v3_6.counter_trader_order_number.parse = TvbRange.float
+
 -- Display: Counter Trader Order Number
 nse_nsecom_orderentry_nnf_v3_6.counter_trader_order_number.display = function(value)
   return "Counter Trader Order Number: "..string.format("%.0f", value)
@@ -1813,7 +1897,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.counter_trader_order_number.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.counter_trader_order_number.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsecom_orderentry_nnf_v3_6.counter_trader_order_number.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.counter_trader_order_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.counter_trader_order_number, range, value, display)
@@ -1873,6 +1957,9 @@ nse_nsecom_orderentry_nnf_v3_6.cumulative_quantity = {}
 -- Size: Cumulative Quantity
 nse_nsecom_orderentry_nnf_v3_6.cumulative_quantity.size = 4
 
+-- Parse: Cumulative Quantity
+nse_nsecom_orderentry_nnf_v3_6.cumulative_quantity.parse = TvbRange.int
+
 -- Display: Cumulative Quantity
 nse_nsecom_orderentry_nnf_v3_6.cumulative_quantity.display = function(value)
   return "Cumulative Quantity: "..value
@@ -1882,7 +1969,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.cumulative_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.cumulative_quantity.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.cumulative_quantity.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.cumulative_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.cumulative_quantity, range, value, display)
@@ -1896,6 +1983,9 @@ nse_nsecom_orderentry_nnf_v3_6.default_settlement_period_auction = {}
 -- Size: Default Settlement Period Auction
 nse_nsecom_orderentry_nnf_v3_6.default_settlement_period_auction.size = 2
 
+-- Parse: Default Settlement Period Auction
+nse_nsecom_orderentry_nnf_v3_6.default_settlement_period_auction.parse = TvbRange.int
+
 -- Display: Default Settlement Period Auction
 nse_nsecom_orderentry_nnf_v3_6.default_settlement_period_auction.display = function(value)
   return "Default Settlement Period Auction: "..value
@@ -1905,7 +1995,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.default_settlement_period_auction.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.default_settlement_period_auction.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.default_settlement_period_auction.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.default_settlement_period_auction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.default_settlement_period_auction, range, value, display)
@@ -1919,6 +2009,9 @@ nse_nsecom_orderentry_nnf_v3_6.default_settlement_period_normal = {}
 -- Size: Default Settlement Period Normal
 nse_nsecom_orderentry_nnf_v3_6.default_settlement_period_normal.size = 2
 
+-- Parse: Default Settlement Period Normal
+nse_nsecom_orderentry_nnf_v3_6.default_settlement_period_normal.parse = TvbRange.int
+
 -- Display: Default Settlement Period Normal
 nse_nsecom_orderentry_nnf_v3_6.default_settlement_period_normal.display = function(value)
   return "Default Settlement Period Normal: "..value
@@ -1928,7 +2021,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.default_settlement_period_normal.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.default_settlement_period_normal.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.default_settlement_period_normal.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.default_settlement_period_normal.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.default_settlement_period_normal, range, value, display)
@@ -1942,6 +2035,9 @@ nse_nsecom_orderentry_nnf_v3_6.default_settlement_period_spot = {}
 -- Size: Default Settlement Period Spot
 nse_nsecom_orderentry_nnf_v3_6.default_settlement_period_spot.size = 2
 
+-- Parse: Default Settlement Period Spot
+nse_nsecom_orderentry_nnf_v3_6.default_settlement_period_spot.parse = TvbRange.int
+
 -- Display: Default Settlement Period Spot
 nse_nsecom_orderentry_nnf_v3_6.default_settlement_period_spot.display = function(value)
   return "Default Settlement Period Spot: "..value
@@ -1951,7 +2047,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.default_settlement_period_spot.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.default_settlement_period_spot.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.default_settlement_period_spot.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.default_settlement_period_spot.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.default_settlement_period_spot, range, value, display)
@@ -1965,6 +2061,9 @@ nse_nsecom_orderentry_nnf_v3_6.deleted = {}
 -- Size: Deleted
 nse_nsecom_orderentry_nnf_v3_6.deleted.size = 1
 
+-- Parse: Deleted
+nse_nsecom_orderentry_nnf_v3_6.deleted.parse = TvbRange.string
+
 -- Display: Deleted
 nse_nsecom_orderentry_nnf_v3_6.deleted.display = function(value)
   return "Deleted: "..value
@@ -1974,7 +2073,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.deleted.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.deleted.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecom_orderentry_nnf_v3_6.deleted.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.deleted.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.deleted, range, value, display)
@@ -1988,6 +2087,9 @@ nse_nsecom_orderentry_nnf_v3_6.disclosed_quantity_percent_allowed = {}
 -- Size: Disclosed Quantity Percent Allowed
 nse_nsecom_orderentry_nnf_v3_6.disclosed_quantity_percent_allowed.size = 2
 
+-- Parse: Disclosed Quantity Percent Allowed
+nse_nsecom_orderentry_nnf_v3_6.disclosed_quantity_percent_allowed.parse = TvbRange.int
+
 -- Display: Disclosed Quantity Percent Allowed
 nse_nsecom_orderentry_nnf_v3_6.disclosed_quantity_percent_allowed.display = function(value)
   return "Disclosed Quantity Percent Allowed: "..value
@@ -1997,7 +2099,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.disclosed_quantity_percent_allowed.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.disclosed_quantity_percent_allowed.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.disclosed_quantity_percent_allowed.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.disclosed_quantity_percent_allowed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.disclosed_quantity_percent_allowed, range, value, display)
@@ -2011,6 +2113,9 @@ nse_nsecom_orderentry_nnf_v3_6.disclosed_vol_1 = {}
 -- Size: Disclosed Vol 1
 nse_nsecom_orderentry_nnf_v3_6.disclosed_vol_1.size = 4
 
+-- Parse: Disclosed Vol 1
+nse_nsecom_orderentry_nnf_v3_6.disclosed_vol_1.parse = TvbRange.int
+
 -- Display: Disclosed Vol 1
 nse_nsecom_orderentry_nnf_v3_6.disclosed_vol_1.display = function(value)
   return "Disclosed Vol 1: "..value
@@ -2020,7 +2125,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.disclosed_vol_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.disclosed_vol_1.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.disclosed_vol_1.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.disclosed_vol_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.disclosed_vol_1, range, value, display)
@@ -2034,6 +2139,9 @@ nse_nsecom_orderentry_nnf_v3_6.disclosed_vol_2 = {}
 -- Size: Disclosed Vol 2
 nse_nsecom_orderentry_nnf_v3_6.disclosed_vol_2.size = 4
 
+-- Parse: Disclosed Vol 2
+nse_nsecom_orderentry_nnf_v3_6.disclosed_vol_2.parse = TvbRange.int
+
 -- Display: Disclosed Vol 2
 nse_nsecom_orderentry_nnf_v3_6.disclosed_vol_2.display = function(value)
   return "Disclosed Vol 2: "..value
@@ -2043,7 +2151,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.disclosed_vol_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.disclosed_vol_2.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.disclosed_vol_2.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.disclosed_vol_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.disclosed_vol_2, range, value, display)
@@ -2057,6 +2165,9 @@ nse_nsecom_orderentry_nnf_v3_6.disclosed_vol_remaining_1 = {}
 -- Size: Disclosed Vol Remaining 1
 nse_nsecom_orderentry_nnf_v3_6.disclosed_vol_remaining_1.size = 4
 
+-- Parse: Disclosed Vol Remaining 1
+nse_nsecom_orderentry_nnf_v3_6.disclosed_vol_remaining_1.parse = TvbRange.int
+
 -- Display: Disclosed Vol Remaining 1
 nse_nsecom_orderentry_nnf_v3_6.disclosed_vol_remaining_1.display = function(value)
   return "Disclosed Vol Remaining 1: "..value
@@ -2066,7 +2177,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.disclosed_vol_remaining_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.disclosed_vol_remaining_1.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.disclosed_vol_remaining_1.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.disclosed_vol_remaining_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.disclosed_vol_remaining_1, range, value, display)
@@ -2080,6 +2191,9 @@ nse_nsecom_orderentry_nnf_v3_6.disclosed_vol_remaining_2 = {}
 -- Size: Disclosed Vol Remaining 2
 nse_nsecom_orderentry_nnf_v3_6.disclosed_vol_remaining_2.size = 4
 
+-- Parse: Disclosed Vol Remaining 2
+nse_nsecom_orderentry_nnf_v3_6.disclosed_vol_remaining_2.parse = TvbRange.int
+
 -- Display: Disclosed Vol Remaining 2
 nse_nsecom_orderentry_nnf_v3_6.disclosed_vol_remaining_2.display = function(value)
   return "Disclosed Vol Remaining 2: "..value
@@ -2089,7 +2203,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.disclosed_vol_remaining_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.disclosed_vol_remaining_2.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.disclosed_vol_remaining_2.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.disclosed_vol_remaining_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.disclosed_vol_remaining_2, range, value, display)
@@ -2103,6 +2217,9 @@ nse_nsecom_orderentry_nnf_v3_6.disclosed_volume = {}
 -- Size: Disclosed Volume
 nse_nsecom_orderentry_nnf_v3_6.disclosed_volume.size = 4
 
+-- Parse: Disclosed Volume
+nse_nsecom_orderentry_nnf_v3_6.disclosed_volume.parse = TvbRange.int
+
 -- Display: Disclosed Volume
 nse_nsecom_orderentry_nnf_v3_6.disclosed_volume.display = function(value)
   return "Disclosed Volume: "..value
@@ -2112,7 +2229,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.disclosed_volume.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.disclosed_volume.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.disclosed_volume.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.disclosed_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.disclosed_volume, range, value, display)
@@ -2126,6 +2243,9 @@ nse_nsecom_orderentry_nnf_v3_6.disclosed_volume_remaining = {}
 -- Size: Disclosed Volume Remaining
 nse_nsecom_orderentry_nnf_v3_6.disclosed_volume_remaining.size = 4
 
+-- Parse: Disclosed Volume Remaining
+nse_nsecom_orderentry_nnf_v3_6.disclosed_volume_remaining.parse = TvbRange.int
+
 -- Display: Disclosed Volume Remaining
 nse_nsecom_orderentry_nnf_v3_6.disclosed_volume_remaining.display = function(value)
   return "Disclosed Volume Remaining: "..value
@@ -2135,7 +2255,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.disclosed_volume_remaining.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.disclosed_volume_remaining.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.disclosed_volume_remaining.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.disclosed_volume_remaining.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.disclosed_volume_remaining, range, value, display)
@@ -2172,11 +2292,14 @@ nse_nsecom_orderentry_nnf_v3_6.entry_date_time = {}
 -- Size: Entry Date Time
 nse_nsecom_orderentry_nnf_v3_6.entry_date_time.size = 4
 
+-- Parse: Entry Date Time
+nse_nsecom_orderentry_nnf_v3_6.entry_date_time.parse = TvbRange.int
+
 -- Dissect: Entry Date Time
 nse_nsecom_orderentry_nnf_v3_6.entry_date_time.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.entry_date_time.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.entry_date_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsecom_orderentry_nnf_v3_6.fields.entry_date_time
@@ -2204,11 +2327,14 @@ nse_nsecom_orderentry_nnf_v3_6.entry_date_time_1 = {}
 -- Size: Entry Date Time 1
 nse_nsecom_orderentry_nnf_v3_6.entry_date_time_1.size = 4
 
+-- Parse: Entry Date Time 1
+nse_nsecom_orderentry_nnf_v3_6.entry_date_time_1.parse = TvbRange.int
+
 -- Dissect: Entry Date Time 1
 nse_nsecom_orderentry_nnf_v3_6.entry_date_time_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.entry_date_time_1.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.entry_date_time_1.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsecom_orderentry_nnf_v3_6.fields.entry_date_time_1
@@ -2236,6 +2362,9 @@ nse_nsecom_orderentry_nnf_v3_6.error_code = {}
 -- Size: Error Code
 nse_nsecom_orderentry_nnf_v3_6.error_code.size = 2
 
+-- Parse: Error Code
+nse_nsecom_orderentry_nnf_v3_6.error_code.parse = TvbRange.int
+
 -- Display: Error Code
 nse_nsecom_orderentry_nnf_v3_6.error_code.display = function(value)
   -- Check if field has value
@@ -2250,7 +2379,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.error_code.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.error_code.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.error_code.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.error_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.error_code, range, value, display)
@@ -2287,11 +2416,14 @@ nse_nsecom_orderentry_nnf_v3_6.expiry_date = {}
 -- Size: Expiry Date
 nse_nsecom_orderentry_nnf_v3_6.expiry_date.size = 4
 
+-- Parse: Expiry Date
+nse_nsecom_orderentry_nnf_v3_6.expiry_date.parse = TvbRange.int
+
 -- Dissect: Expiry Date
 nse_nsecom_orderentry_nnf_v3_6.expiry_date.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.expiry_date.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.expiry_date.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsecom_orderentry_nnf_v3_6.fields.expiry_date
@@ -2319,6 +2451,9 @@ nse_nsecom_orderentry_nnf_v3_6.fifth_reserved_1 = {}
 -- Size: Fifth Reserved 1
 nse_nsecom_orderentry_nnf_v3_6.fifth_reserved_1.size = 1
 
+-- Parse: Fifth Reserved 1
+nse_nsecom_orderentry_nnf_v3_6.fifth_reserved_1.parse = TvbRange.bytes
+
 -- Display: Fifth Reserved 1
 nse_nsecom_orderentry_nnf_v3_6.fifth_reserved_1.display = function(value)
   return "Fifth Reserved 1: "..value
@@ -2328,7 +2463,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.fifth_reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.fifth_reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.fifth_reserved_1.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.fifth_reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.fifth_reserved_1, range, range:raw(), display)
@@ -2342,6 +2477,9 @@ nse_nsecom_orderentry_nnf_v3_6.fill_number = {}
 -- Size: Fill Number
 nse_nsecom_orderentry_nnf_v3_6.fill_number.size = 4
 
+-- Parse: Fill Number
+nse_nsecom_orderentry_nnf_v3_6.fill_number.parse = TvbRange.int
+
 -- Display: Fill Number
 nse_nsecom_orderentry_nnf_v3_6.fill_number.display = function(value)
   return "Fill Number: "..value
@@ -2351,7 +2489,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.fill_number.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.fill_number.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.fill_number.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.fill_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.fill_number, range, value, display)
@@ -2364,6 +2502,9 @@ nse_nsecom_orderentry_nnf_v3_6.fill_price = {}
 
 -- Size: Fill Price
 nse_nsecom_orderentry_nnf_v3_6.fill_price.size = 4
+
+-- Parse: Fill Price
+nse_nsecom_orderentry_nnf_v3_6.fill_price.parse = TvbRange.int
 
 -- Display: Fill Price
 nse_nsecom_orderentry_nnf_v3_6.fill_price.display = function(value)
@@ -2379,7 +2520,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.fill_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.fill_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsecom_orderentry_nnf_v3_6.fill_price.parse(range)
   local value = nse_nsecom_orderentry_nnf_v3_6.fill_price.translate(raw)
   local display = nse_nsecom_orderentry_nnf_v3_6.fill_price.display(value, buffer, offset, packet, parent)
 
@@ -2394,6 +2535,9 @@ nse_nsecom_orderentry_nnf_v3_6.fill_quantity = {}
 -- Size: Fill Quantity
 nse_nsecom_orderentry_nnf_v3_6.fill_quantity.size = 4
 
+-- Parse: Fill Quantity
+nse_nsecom_orderentry_nnf_v3_6.fill_quantity.parse = TvbRange.int
+
 -- Display: Fill Quantity
 nse_nsecom_orderentry_nnf_v3_6.fill_quantity.display = function(value)
   return "Fill Quantity: "..value
@@ -2403,7 +2547,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.fill_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.fill_quantity.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.fill_quantity.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.fill_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.fill_quantity, range, value, display)
@@ -2417,6 +2561,9 @@ nse_nsecom_orderentry_nnf_v3_6.fill_volume = {}
 -- Size: Fill Volume
 nse_nsecom_orderentry_nnf_v3_6.fill_volume.size = 4
 
+-- Parse: Fill Volume
+nse_nsecom_orderentry_nnf_v3_6.fill_volume.parse = TvbRange.int
+
 -- Display: Fill Volume
 nse_nsecom_orderentry_nnf_v3_6.fill_volume.display = function(value)
   return "Fill Volume: "..value
@@ -2426,7 +2573,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.fill_volume.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.fill_volume.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.fill_volume.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.fill_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.fill_volume, range, value, display)
@@ -2440,6 +2587,9 @@ nse_nsecom_orderentry_nnf_v3_6.filler = {}
 -- Size: Filler
 nse_nsecom_orderentry_nnf_v3_6.filler.size = 1
 
+-- Parse: Filler
+nse_nsecom_orderentry_nnf_v3_6.filler.parse = TvbRange.bytes
+
 -- Display: Filler
 nse_nsecom_orderentry_nnf_v3_6.filler.display = function(value)
   return "Filler: "..value
@@ -2449,7 +2599,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.filler.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.filler.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.filler.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.filler.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.filler, range, range:raw(), display)
@@ -2463,6 +2613,9 @@ nse_nsecom_orderentry_nnf_v3_6.filler_1 = {}
 -- Size: Filler 1
 nse_nsecom_orderentry_nnf_v3_6.filler_1.size = 1
 
+-- Parse: Filler 1
+nse_nsecom_orderentry_nnf_v3_6.filler_1.parse = TvbRange.bytes
+
 -- Display: Filler 1
 nse_nsecom_orderentry_nnf_v3_6.filler_1.display = function(value)
   return "Filler 1: "..value
@@ -2472,7 +2625,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.filler_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.filler_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.filler_1.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.filler_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.filler_1, range, range:raw(), display)
@@ -2486,6 +2639,9 @@ nse_nsecom_orderentry_nnf_v3_6.filler_17 = {}
 -- Size: Filler 17
 nse_nsecom_orderentry_nnf_v3_6.filler_17.size = 1
 
+-- Parse: Filler 17
+nse_nsecom_orderentry_nnf_v3_6.filler_17.parse = TvbRange.bytes
+
 -- Display: Filler 17
 nse_nsecom_orderentry_nnf_v3_6.filler_17.display = function(value)
   return "Filler 17: "..value
@@ -2495,7 +2651,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.filler_17.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.filler_17.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.filler_17.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.filler_17.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.filler_17, range, range:raw(), display)
@@ -2509,6 +2665,9 @@ nse_nsecom_orderentry_nnf_v3_6.filler_18 = {}
 -- Size: Filler 18
 nse_nsecom_orderentry_nnf_v3_6.filler_18.size = 1
 
+-- Parse: Filler 18
+nse_nsecom_orderentry_nnf_v3_6.filler_18.parse = TvbRange.bytes
+
 -- Display: Filler 18
 nse_nsecom_orderentry_nnf_v3_6.filler_18.display = function(value)
   return "Filler 18: "..value
@@ -2518,7 +2677,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.filler_18.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.filler_18.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.filler_18.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.filler_18.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.filler_18, range, range:raw(), display)
@@ -2532,6 +2691,9 @@ nse_nsecom_orderentry_nnf_v3_6.filler_9 = {}
 -- Size: Filler 9
 nse_nsecom_orderentry_nnf_v3_6.filler_9.size = 1
 
+-- Parse: Filler 9
+nse_nsecom_orderentry_nnf_v3_6.filler_9.parse = TvbRange.bytes
+
 -- Display: Filler 9
 nse_nsecom_orderentry_nnf_v3_6.filler_9.display = function(value)
   return "Filler 9: "..value
@@ -2541,7 +2703,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.filler_9.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.filler_9.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.filler_9.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.filler_9.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.filler_9, range, range:raw(), display)
@@ -2555,6 +2717,9 @@ nse_nsecom_orderentry_nnf_v3_6.filler_options_1 = {}
 -- Size: Filler Options 1
 nse_nsecom_orderentry_nnf_v3_6.filler_options_1.size = 3
 
+-- Parse: Filler Options 1
+nse_nsecom_orderentry_nnf_v3_6.filler_options_1.parse = TvbRange.bytes
+
 -- Display: Filler Options 1
 nse_nsecom_orderentry_nnf_v3_6.filler_options_1.display = function(value)
   return "Filler Options 1: "..value
@@ -2564,7 +2729,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.filler_options_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.filler_options_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.filler_options_1.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.filler_options_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.filler_options_1, range, range:raw(), display)
@@ -2578,6 +2743,9 @@ nse_nsecom_orderentry_nnf_v3_6.filler_y = {}
 -- Size: Filler Y
 nse_nsecom_orderentry_nnf_v3_6.filler_y.size = 1
 
+-- Parse: Filler Y
+nse_nsecom_orderentry_nnf_v3_6.filler_y.parse = TvbRange.bytes
+
 -- Display: Filler Y
 nse_nsecom_orderentry_nnf_v3_6.filler_y.display = function(value)
   return "Filler Y: "..value
@@ -2587,7 +2755,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.filler_y.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.filler_y.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.filler_y.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.filler_y.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.filler_y, range, range:raw(), display)
@@ -2601,6 +2769,9 @@ nse_nsecom_orderentry_nnf_v3_6.fillerx_1 = {}
 -- Size: Fillerx 1
 nse_nsecom_orderentry_nnf_v3_6.fillerx_1.size = 1
 
+-- Parse: Fillerx 1
+nse_nsecom_orderentry_nnf_v3_6.fillerx_1.parse = TvbRange.bytes
+
 -- Display: Fillerx 1
 nse_nsecom_orderentry_nnf_v3_6.fillerx_1.display = function(value)
   return "Fillerx 1: "..value
@@ -2610,7 +2781,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.fillerx_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.fillerx_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.fillerx_1.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.fillerx_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.fillerx_1, range, range:raw(), display)
@@ -2624,6 +2795,9 @@ nse_nsecom_orderentry_nnf_v3_6.fillerx_2 = {}
 -- Size: Fillerx 2
 nse_nsecom_orderentry_nnf_v3_6.fillerx_2.size = 1
 
+-- Parse: Fillerx 2
+nse_nsecom_orderentry_nnf_v3_6.fillerx_2.parse = TvbRange.bytes
+
 -- Display: Fillerx 2
 nse_nsecom_orderentry_nnf_v3_6.fillerx_2.display = function(value)
   return "Fillerx 2: "..value
@@ -2633,7 +2807,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.fillerx_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.fillerx_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.fillerx_2.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.fillerx_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.fillerx_2, range, range:raw(), display)
@@ -2647,6 +2821,9 @@ nse_nsecom_orderentry_nnf_v3_6.fillery_1 = {}
 -- Size: Fillery 1
 nse_nsecom_orderentry_nnf_v3_6.fillery_1.size = 1
 
+-- Parse: Fillery 1
+nse_nsecom_orderentry_nnf_v3_6.fillery_1.parse = TvbRange.bytes
+
 -- Display: Fillery 1
 nse_nsecom_orderentry_nnf_v3_6.fillery_1.display = function(value)
   return "Fillery 1: "..value
@@ -2656,7 +2833,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.fillery_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.fillery_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.fillery_1.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.fillery_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.fillery_1, range, range:raw(), display)
@@ -2693,6 +2870,9 @@ nse_nsecom_orderentry_nnf_v3_6.fourth_reserved_1 = {}
 -- Size: Fourth Reserved 1
 nse_nsecom_orderentry_nnf_v3_6.fourth_reserved_1.size = 1
 
+-- Parse: Fourth Reserved 1
+nse_nsecom_orderentry_nnf_v3_6.fourth_reserved_1.parse = TvbRange.bytes
+
 -- Display: Fourth Reserved 1
 nse_nsecom_orderentry_nnf_v3_6.fourth_reserved_1.display = function(value)
   return "Fourth Reserved 1: "..value
@@ -2702,7 +2882,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.fourth_reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.fourth_reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.fourth_reserved_1.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.fourth_reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.fourth_reserved_1, range, range:raw(), display)
@@ -2716,6 +2896,9 @@ nse_nsecom_orderentry_nnf_v3_6.give_up_trade = {}
 -- Size: Give Up Trade
 nse_nsecom_orderentry_nnf_v3_6.give_up_trade.size = 1
 
+-- Parse: Give Up Trade
+nse_nsecom_orderentry_nnf_v3_6.give_up_trade.parse = TvbRange.string
+
 -- Display: Give Up Trade
 nse_nsecom_orderentry_nnf_v3_6.give_up_trade.display = function(value)
   return "Give Up Trade: "..value
@@ -2725,7 +2908,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.give_up_trade.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.give_up_trade.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecom_orderentry_nnf_v3_6.give_up_trade.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.give_up_trade.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.give_up_trade, range, value, display)
@@ -2739,6 +2922,9 @@ nse_nsecom_orderentry_nnf_v3_6.giveup_flag = {}
 -- Size: Giveup Flag
 nse_nsecom_orderentry_nnf_v3_6.giveup_flag.size = 1
 
+-- Parse: Giveup Flag
+nse_nsecom_orderentry_nnf_v3_6.giveup_flag.parse = TvbRange.string
+
 -- Display: Giveup Flag
 nse_nsecom_orderentry_nnf_v3_6.giveup_flag.display = function(value)
   return "Giveup Flag: "..value
@@ -2748,7 +2934,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.giveup_flag.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.giveup_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecom_orderentry_nnf_v3_6.giveup_flag.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.giveup_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.giveup_flag, range, value, display)
@@ -2762,6 +2948,9 @@ nse_nsecom_orderentry_nnf_v3_6.giveup_flag_1 = {}
 -- Size: Giveup Flag 1
 nse_nsecom_orderentry_nnf_v3_6.giveup_flag_1.size = 1
 
+-- Parse: Giveup Flag 1
+nse_nsecom_orderentry_nnf_v3_6.giveup_flag_1.parse = TvbRange.string
+
 -- Display: Giveup Flag 1
 nse_nsecom_orderentry_nnf_v3_6.giveup_flag_1.display = function(value)
   return "Giveup Flag 1: "..value
@@ -2771,7 +2960,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.giveup_flag_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.giveup_flag_1.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecom_orderentry_nnf_v3_6.giveup_flag_1.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.giveup_flag_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.giveup_flag_1, range, value, display)
@@ -2785,6 +2974,9 @@ nse_nsecom_orderentry_nnf_v3_6.giveup_flag_2 = {}
 -- Size: Giveup Flag 2
 nse_nsecom_orderentry_nnf_v3_6.giveup_flag_2.size = 1
 
+-- Parse: Giveup Flag 2
+nse_nsecom_orderentry_nnf_v3_6.giveup_flag_2.parse = TvbRange.string
+
 -- Display: Giveup Flag 2
 nse_nsecom_orderentry_nnf_v3_6.giveup_flag_2.display = function(value)
   return "Giveup Flag 2: "..value
@@ -2794,7 +2986,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.giveup_flag_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.giveup_flag_2.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecom_orderentry_nnf_v3_6.giveup_flag_2.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.giveup_flag_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.giveup_flag_2, range, value, display)
@@ -2808,11 +3000,14 @@ nse_nsecom_orderentry_nnf_v3_6.good_till_date = {}
 -- Size: Good Till Date
 nse_nsecom_orderentry_nnf_v3_6.good_till_date.size = 4
 
+-- Parse: Good Till Date
+nse_nsecom_orderentry_nnf_v3_6.good_till_date.parse = TvbRange.int
+
 -- Dissect: Good Till Date
 nse_nsecom_orderentry_nnf_v3_6.good_till_date.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.good_till_date.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.good_till_date.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsecom_orderentry_nnf_v3_6.fields.good_till_date
@@ -2840,11 +3035,14 @@ nse_nsecom_orderentry_nnf_v3_6.good_till_date_1 = {}
 -- Size: Good Till Date 1
 nse_nsecom_orderentry_nnf_v3_6.good_till_date_1.size = 4
 
+-- Parse: Good Till Date 1
+nse_nsecom_orderentry_nnf_v3_6.good_till_date_1.parse = TvbRange.int
+
 -- Dissect: Good Till Date 1
 nse_nsecom_orderentry_nnf_v3_6.good_till_date_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.good_till_date_1.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.good_till_date_1.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsecom_orderentry_nnf_v3_6.fields.good_till_date_1
@@ -2872,6 +3070,9 @@ nse_nsecom_orderentry_nnf_v3_6.header_timestamp = {}
 -- Size: Header Timestamp
 nse_nsecom_orderentry_nnf_v3_6.header_timestamp.size = 8
 
+-- Parse: Header Timestamp
+nse_nsecom_orderentry_nnf_v3_6.header_timestamp.parse = TvbRange.int64
+
 -- Display: Header Timestamp
 nse_nsecom_orderentry_nnf_v3_6.header_timestamp.display = function(value)
   return "Header Timestamp: "..value
@@ -2881,7 +3082,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.header_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.header_timestamp.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = nse_nsecom_orderentry_nnf_v3_6.header_timestamp.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.header_timestamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.header_timestamp, range, value, display)
@@ -2936,6 +3137,9 @@ nse_nsecom_orderentry_nnf_v3_6.impact_cost = {}
 -- Size: Impact Cost
 nse_nsecom_orderentry_nnf_v3_6.impact_cost.size = 4
 
+-- Parse: Impact Cost
+nse_nsecom_orderentry_nnf_v3_6.impact_cost.parse = TvbRange.int
+
 -- Display: Impact Cost
 nse_nsecom_orderentry_nnf_v3_6.impact_cost.display = function(value)
   return "Impact Cost: "..value
@@ -2945,7 +3149,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.impact_cost.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.impact_cost.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.impact_cost.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.impact_cost.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.impact_cost, range, value, display)
@@ -2959,6 +3163,9 @@ nse_nsecom_orderentry_nnf_v3_6.initiated_by_control = {}
 -- Size: Initiated By Control
 nse_nsecom_orderentry_nnf_v3_6.initiated_by_control.size = 1
 
+-- Parse: Initiated By Control
+nse_nsecom_orderentry_nnf_v3_6.initiated_by_control.parse = TvbRange.string
+
 -- Display: Initiated By Control
 nse_nsecom_orderentry_nnf_v3_6.initiated_by_control.display = function(value)
   return "Initiated By Control: "..value
@@ -2968,7 +3175,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.initiated_by_control.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.initiated_by_control.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecom_orderentry_nnf_v3_6.initiated_by_control.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.initiated_by_control.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.initiated_by_control, range, value, display)
@@ -3051,6 +3258,9 @@ nse_nsecom_orderentry_nnf_v3_6.last_activity_reference = {}
 -- Size: Last Activity Reference
 nse_nsecom_orderentry_nnf_v3_6.last_activity_reference.size = 8
 
+-- Parse: Last Activity Reference
+nse_nsecom_orderentry_nnf_v3_6.last_activity_reference.parse = TvbRange.int64
+
 -- Display: Last Activity Reference
 nse_nsecom_orderentry_nnf_v3_6.last_activity_reference.display = function(value)
   return "Last Activity Reference: "..value
@@ -3060,7 +3270,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.last_activity_reference.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.last_activity_reference.size
   local range = buffer(offset, length)
-  local value = range:int64()
+  local value = nse_nsecom_orderentry_nnf_v3_6.last_activity_reference.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.last_activity_reference.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.last_activity_reference, range, value, display)
@@ -3074,11 +3284,14 @@ nse_nsecom_orderentry_nnf_v3_6.last_modified = {}
 -- Size: Last Modified
 nse_nsecom_orderentry_nnf_v3_6.last_modified.size = 4
 
+-- Parse: Last Modified
+nse_nsecom_orderentry_nnf_v3_6.last_modified.parse = TvbRange.int
+
 -- Dissect: Last Modified
 nse_nsecom_orderentry_nnf_v3_6.last_modified.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.last_modified.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.last_modified.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsecom_orderentry_nnf_v3_6.fields.last_modified
@@ -3106,11 +3319,14 @@ nse_nsecom_orderentry_nnf_v3_6.last_modified_1 = {}
 -- Size: Last Modified 1
 nse_nsecom_orderentry_nnf_v3_6.last_modified_1.size = 4
 
+-- Parse: Last Modified 1
+nse_nsecom_orderentry_nnf_v3_6.last_modified_1.parse = TvbRange.int
+
 -- Dissect: Last Modified 1
 nse_nsecom_orderentry_nnf_v3_6.last_modified_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.last_modified_1.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.last_modified_1.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsecom_orderentry_nnf_v3_6.fields.last_modified_1
@@ -3138,11 +3354,14 @@ nse_nsecom_orderentry_nnf_v3_6.last_modified_date_time = {}
 -- Size: Last Modified Date Time
 nse_nsecom_orderentry_nnf_v3_6.last_modified_date_time.size = 4
 
+-- Parse: Last Modified Date Time
+nse_nsecom_orderentry_nnf_v3_6.last_modified_date_time.parse = TvbRange.int
+
 -- Dissect: Last Modified Date Time
 nse_nsecom_orderentry_nnf_v3_6.last_modified_date_time.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.last_modified_date_time.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.last_modified_date_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsecom_orderentry_nnf_v3_6.fields.last_modified_date_time
@@ -3170,11 +3389,14 @@ nse_nsecom_orderentry_nnf_v3_6.last_password_change_date = {}
 -- Size: Last Password Change Date
 nse_nsecom_orderentry_nnf_v3_6.last_password_change_date.size = 4
 
+-- Parse: Last Password Change Date
+nse_nsecom_orderentry_nnf_v3_6.last_password_change_date.parse = TvbRange.int
+
 -- Dissect: Last Password Change Date
 nse_nsecom_orderentry_nnf_v3_6.last_password_change_date.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.last_password_change_date.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.last_password_change_date.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsecom_orderentry_nnf_v3_6.fields.last_password_change_date
@@ -3202,11 +3424,14 @@ nse_nsecom_orderentry_nnf_v3_6.last_update_index_time = {}
 -- Size: Last Update Index Time
 nse_nsecom_orderentry_nnf_v3_6.last_update_index_time.size = 4
 
+-- Parse: Last Update Index Time
+nse_nsecom_orderentry_nnf_v3_6.last_update_index_time.parse = TvbRange.int
+
 -- Dissect: Last Update Index Time
 nse_nsecom_orderentry_nnf_v3_6.last_update_index_time.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.last_update_index_time.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.last_update_index_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsecom_orderentry_nnf_v3_6.fields.last_update_index_time
@@ -3234,11 +3459,14 @@ nse_nsecom_orderentry_nnf_v3_6.last_update_instrument_time = {}
 -- Size: Last Update Instrument Time
 nse_nsecom_orderentry_nnf_v3_6.last_update_instrument_time.size = 4
 
+-- Parse: Last Update Instrument Time
+nse_nsecom_orderentry_nnf_v3_6.last_update_instrument_time.parse = TvbRange.int
+
 -- Dissect: Last Update Instrument Time
 nse_nsecom_orderentry_nnf_v3_6.last_update_instrument_time.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.last_update_instrument_time.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.last_update_instrument_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsecom_orderentry_nnf_v3_6.fields.last_update_instrument_time
@@ -3266,11 +3494,14 @@ nse_nsecom_orderentry_nnf_v3_6.last_update_participant_time = {}
 -- Size: Last Update Participant Time
 nse_nsecom_orderentry_nnf_v3_6.last_update_participant_time.size = 4
 
+-- Parse: Last Update Participant Time
+nse_nsecom_orderentry_nnf_v3_6.last_update_participant_time.parse = TvbRange.int
+
 -- Dissect: Last Update Participant Time
 nse_nsecom_orderentry_nnf_v3_6.last_update_participant_time.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.last_update_participant_time.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.last_update_participant_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsecom_orderentry_nnf_v3_6.fields.last_update_participant_time
@@ -3298,11 +3529,14 @@ nse_nsecom_orderentry_nnf_v3_6.last_update_portfolio_time = {}
 -- Size: Last Update Portfolio Time
 nse_nsecom_orderentry_nnf_v3_6.last_update_portfolio_time.size = 4
 
+-- Parse: Last Update Portfolio Time
+nse_nsecom_orderentry_nnf_v3_6.last_update_portfolio_time.parse = TvbRange.int
+
 -- Dissect: Last Update Portfolio Time
 nse_nsecom_orderentry_nnf_v3_6.last_update_portfolio_time.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.last_update_portfolio_time.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.last_update_portfolio_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsecom_orderentry_nnf_v3_6.fields.last_update_portfolio_time
@@ -3330,11 +3564,14 @@ nse_nsecom_orderentry_nnf_v3_6.last_update_security_time = {}
 -- Size: Last Update Security Time
 nse_nsecom_orderentry_nnf_v3_6.last_update_security_time.size = 4
 
+-- Parse: Last Update Security Time
+nse_nsecom_orderentry_nnf_v3_6.last_update_security_time.parse = TvbRange.int
+
 -- Dissect: Last Update Security Time
 nse_nsecom_orderentry_nnf_v3_6.last_update_security_time.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.last_update_security_time.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.last_update_security_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsecom_orderentry_nnf_v3_6.fields.last_update_security_time
@@ -3362,11 +3599,14 @@ nse_nsecom_orderentry_nnf_v3_6.log_time = {}
 -- Size: Log Time
 nse_nsecom_orderentry_nnf_v3_6.log_time.size = 4
 
+-- Parse: Log Time
+nse_nsecom_orderentry_nnf_v3_6.log_time.parse = TvbRange.int
+
 -- Dissect: Log Time
 nse_nsecom_orderentry_nnf_v3_6.log_time.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.log_time.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.log_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsecom_orderentry_nnf_v3_6.fields.log_time
@@ -3401,6 +3641,9 @@ nse_nsecom_orderentry_nnf_v3_6.market_index = {}
 -- Size: Market Index
 nse_nsecom_orderentry_nnf_v3_6.market_index.size = 4
 
+-- Parse: Market Index
+nse_nsecom_orderentry_nnf_v3_6.market_index.parse = TvbRange.int
+
 -- Display: Market Index
 nse_nsecom_orderentry_nnf_v3_6.market_index.display = function(value)
   return "Market Index: "..value
@@ -3410,7 +3653,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.market_index.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.market_index.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.market_index.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.market_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.market_index, range, value, display)
@@ -3424,6 +3667,9 @@ nse_nsecom_orderentry_nnf_v3_6.maximum_gtc_days = {}
 -- Size: Maximum Gtc Days
 nse_nsecom_orderentry_nnf_v3_6.maximum_gtc_days.size = 2
 
+-- Parse: Maximum Gtc Days
+nse_nsecom_orderentry_nnf_v3_6.maximum_gtc_days.parse = TvbRange.int
+
 -- Display: Maximum Gtc Days
 nse_nsecom_orderentry_nnf_v3_6.maximum_gtc_days.display = function(value)
   return "Maximum Gtc Days: "..value
@@ -3433,7 +3679,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.maximum_gtc_days.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.maximum_gtc_days.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.maximum_gtc_days.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.maximum_gtc_days.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.maximum_gtc_days, range, value, display)
@@ -3447,6 +3693,9 @@ nse_nsecom_orderentry_nnf_v3_6.member_type = {}
 -- Size: Member Type
 nse_nsecom_orderentry_nnf_v3_6.member_type.size = 2
 
+-- Parse: Member Type
+nse_nsecom_orderentry_nnf_v3_6.member_type.parse = TvbRange.int
+
 -- Display: Member Type
 nse_nsecom_orderentry_nnf_v3_6.member_type.display = function(value)
   return "Member Type: "..value
@@ -3456,7 +3705,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.member_type.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.member_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.member_type.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.member_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.member_type, range, value, display)
@@ -3470,6 +3719,9 @@ nse_nsecom_orderentry_nnf_v3_6.message_length = {}
 -- Size: Message Length
 nse_nsecom_orderentry_nnf_v3_6.message_length.size = 2
 
+-- Parse: Message Length
+nse_nsecom_orderentry_nnf_v3_6.message_length.parse = TvbRange.int
+
 -- Display: Message Length
 nse_nsecom_orderentry_nnf_v3_6.message_length.display = function(value)
   return "Message Length: "..value
@@ -3479,7 +3731,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.message_length.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.message_length.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.message_length.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.message_length, range, value, display)
@@ -3493,6 +3745,9 @@ nse_nsecom_orderentry_nnf_v3_6.message_type = {}
 -- Size: Message Type
 nse_nsecom_orderentry_nnf_v3_6.message_type.size = 1
 
+-- Parse: Message Type
+nse_nsecom_orderentry_nnf_v3_6.message_type.parse = TvbRange.string
+
 -- Display: Message Type
 nse_nsecom_orderentry_nnf_v3_6.message_type.display = function(value)
   return "Message Type: "..value
@@ -3502,7 +3757,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecom_orderentry_nnf_v3_6.message_type.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.message_type, range, value, display)
@@ -3516,6 +3771,9 @@ nse_nsecom_orderentry_nnf_v3_6.min_fill_aon_1 = {}
 -- Size: Min Fill Aon 1
 nse_nsecom_orderentry_nnf_v3_6.min_fill_aon_1.size = 4
 
+-- Parse: Min Fill Aon 1
+nse_nsecom_orderentry_nnf_v3_6.min_fill_aon_1.parse = TvbRange.int
+
 -- Display: Min Fill Aon 1
 nse_nsecom_orderentry_nnf_v3_6.min_fill_aon_1.display = function(value)
   return "Min Fill Aon 1: "..value
@@ -3525,7 +3783,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.min_fill_aon_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.min_fill_aon_1.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.min_fill_aon_1.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.min_fill_aon_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.min_fill_aon_1, range, value, display)
@@ -3539,6 +3797,9 @@ nse_nsecom_orderentry_nnf_v3_6.min_fill_aon_2 = {}
 -- Size: Min Fill Aon 2
 nse_nsecom_orderentry_nnf_v3_6.min_fill_aon_2.size = 4
 
+-- Parse: Min Fill Aon 2
+nse_nsecom_orderentry_nnf_v3_6.min_fill_aon_2.parse = TvbRange.int
+
 -- Display: Min Fill Aon 2
 nse_nsecom_orderentry_nnf_v3_6.min_fill_aon_2.display = function(value)
   return "Min Fill Aon 2: "..value
@@ -3548,7 +3809,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.min_fill_aon_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.min_fill_aon_2.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.min_fill_aon_2.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.min_fill_aon_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.min_fill_aon_2, range, value, display)
@@ -3562,6 +3823,9 @@ nse_nsecom_orderentry_nnf_v3_6.minimum_fill_aon_volume = {}
 -- Size: Minimum Fill Aon Volume
 nse_nsecom_orderentry_nnf_v3_6.minimum_fill_aon_volume.size = 4
 
+-- Parse: Minimum Fill Aon Volume
+nse_nsecom_orderentry_nnf_v3_6.minimum_fill_aon_volume.parse = TvbRange.int
+
 -- Display: Minimum Fill Aon Volume
 nse_nsecom_orderentry_nnf_v3_6.minimum_fill_aon_volume.display = function(value)
   return "Minimum Fill Aon Volume: "..value
@@ -3571,7 +3835,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.minimum_fill_aon_volume.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.minimum_fill_aon_volume.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.minimum_fill_aon_volume.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.minimum_fill_aon_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.minimum_fill_aon_volume, range, value, display)
@@ -3585,6 +3849,9 @@ nse_nsecom_orderentry_nnf_v3_6.mkt_replay = {}
 -- Size: Mkt Replay
 nse_nsecom_orderentry_nnf_v3_6.mkt_replay.size = 8
 
+-- Parse: Mkt Replay
+nse_nsecom_orderentry_nnf_v3_6.mkt_replay.parse = TvbRange.float
+
 -- Display: Mkt Replay
 nse_nsecom_orderentry_nnf_v3_6.mkt_replay.display = function(value)
   return "Mkt Replay: "..string.format("%.0f", value)
@@ -3594,7 +3861,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.mkt_replay.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.mkt_replay.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsecom_orderentry_nnf_v3_6.mkt_replay.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.mkt_replay.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.mkt_replay, range, value, display)
@@ -3608,6 +3875,9 @@ nse_nsecom_orderentry_nnf_v3_6.mkt_type = {}
 -- Size: Mkt Type
 nse_nsecom_orderentry_nnf_v3_6.mkt_type.size = 1
 
+-- Parse: Mkt Type
+nse_nsecom_orderentry_nnf_v3_6.mkt_type.parse = TvbRange.string
+
 -- Display: Mkt Type
 nse_nsecom_orderentry_nnf_v3_6.mkt_type.display = function(value)
   return "Mkt Type: "..value
@@ -3617,7 +3887,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.mkt_type.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.mkt_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecom_orderentry_nnf_v3_6.mkt_type.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.mkt_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.mkt_type, range, value, display)
@@ -3631,6 +3901,9 @@ nse_nsecom_orderentry_nnf_v3_6.mod_cxl_by_1 = {}
 -- Size: Mod Cxl By 1
 nse_nsecom_orderentry_nnf_v3_6.mod_cxl_by_1.size = 1
 
+-- Parse: Mod Cxl By 1
+nse_nsecom_orderentry_nnf_v3_6.mod_cxl_by_1.parse = TvbRange.string
+
 -- Display: Mod Cxl By 1
 nse_nsecom_orderentry_nnf_v3_6.mod_cxl_by_1.display = function(value)
   return "Mod Cxl By 1: "..value
@@ -3640,7 +3913,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.mod_cxl_by_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.mod_cxl_by_1.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecom_orderentry_nnf_v3_6.mod_cxl_by_1.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.mod_cxl_by_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.mod_cxl_by_1, range, value, display)
@@ -3728,6 +4001,9 @@ nse_nsecom_orderentry_nnf_v3_6.new_volume = {}
 -- Size: New Volume
 nse_nsecom_orderentry_nnf_v3_6.new_volume.size = 4
 
+-- Parse: New Volume
+nse_nsecom_orderentry_nnf_v3_6.new_volume.parse = TvbRange.int
+
 -- Display: New Volume
 nse_nsecom_orderentry_nnf_v3_6.new_volume.display = function(value)
   return "New Volume: "..value
@@ -3737,7 +4013,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.new_volume.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.new_volume.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.new_volume.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.new_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.new_volume, range, value, display)
@@ -3751,6 +4027,9 @@ nse_nsecom_orderentry_nnf_v3_6.nnf_field = {}
 -- Size: Nnf Field
 nse_nsecom_orderentry_nnf_v3_6.nnf_field.size = 8
 
+-- Parse: Nnf Field
+nse_nsecom_orderentry_nnf_v3_6.nnf_field.parse = TvbRange.float
+
 -- Display: Nnf Field
 nse_nsecom_orderentry_nnf_v3_6.nnf_field.display = function(value)
   return "Nnf Field: "..string.format("%.0f", value)
@@ -3760,7 +4039,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.nnf_field.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.nnf_field.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsecom_orderentry_nnf_v3_6.nnf_field.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.nnf_field.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.nnf_field, range, value, display)
@@ -3774,6 +4053,9 @@ nse_nsecom_orderentry_nnf_v3_6.no_of_records = {}
 -- Size: No Of Records
 nse_nsecom_orderentry_nnf_v3_6.no_of_records.size = 2
 
+-- Parse: No Of Records
+nse_nsecom_orderentry_nnf_v3_6.no_of_records.parse = TvbRange.int
+
 -- Display: No Of Records
 nse_nsecom_orderentry_nnf_v3_6.no_of_records.display = function(value)
   return "No Of Records: "..value
@@ -3783,7 +4065,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.no_of_records.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.no_of_records.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.no_of_records.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.no_of_records.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.no_of_records, range, value, display)
@@ -3797,6 +4079,9 @@ nse_nsecom_orderentry_nnf_v3_6.normal = {}
 -- Size: Normal
 nse_nsecom_orderentry_nnf_v3_6.normal.size = 2
 
+-- Parse: Normal
+nse_nsecom_orderentry_nnf_v3_6.normal.parse = TvbRange.int
+
 -- Display: Normal
 nse_nsecom_orderentry_nnf_v3_6.normal.display = function(value)
   return "Normal: "..value
@@ -3806,7 +4091,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.normal.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.normal.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.normal.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.normal.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.normal, range, value, display)
@@ -3820,6 +4105,9 @@ nse_nsecom_orderentry_nnf_v3_6.oddlot = {}
 -- Size: Oddlot
 nse_nsecom_orderentry_nnf_v3_6.oddlot.size = 2
 
+-- Parse: Oddlot
+nse_nsecom_orderentry_nnf_v3_6.oddlot.parse = TvbRange.int
+
 -- Display: Oddlot
 nse_nsecom_orderentry_nnf_v3_6.oddlot.display = function(value)
   return "Oddlot: "..value
@@ -3829,7 +4117,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.oddlot.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.oddlot.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.oddlot.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.oddlot.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.oddlot, range, value, display)
@@ -3866,6 +4154,9 @@ nse_nsecom_orderentry_nnf_v3_6.old_open_close = {}
 -- Size: Old Open Close
 nse_nsecom_orderentry_nnf_v3_6.old_open_close.size = 1
 
+-- Parse: Old Open Close
+nse_nsecom_orderentry_nnf_v3_6.old_open_close.parse = TvbRange.string
+
 -- Display: Old Open Close
 nse_nsecom_orderentry_nnf_v3_6.old_open_close.display = function(value)
   return "Old Open Close: "..value
@@ -3875,7 +4166,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.old_open_close.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.old_open_close.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecom_orderentry_nnf_v3_6.old_open_close.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.old_open_close.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.old_open_close, range, value, display)
@@ -3981,6 +4272,9 @@ nse_nsecom_orderentry_nnf_v3_6.open_close = {}
 -- Size: Open Close
 nse_nsecom_orderentry_nnf_v3_6.open_close.size = 1
 
+-- Parse: Open Close
+nse_nsecom_orderentry_nnf_v3_6.open_close.parse = TvbRange.string
+
 -- Display: Open Close
 nse_nsecom_orderentry_nnf_v3_6.open_close.display = function(value)
   return "Open Close: "..value
@@ -3990,7 +4284,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.open_close.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.open_close.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecom_orderentry_nnf_v3_6.open_close.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.open_close.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.open_close, range, value, display)
@@ -4004,6 +4298,9 @@ nse_nsecom_orderentry_nnf_v3_6.open_close_1 = {}
 -- Size: Open Close 1
 nse_nsecom_orderentry_nnf_v3_6.open_close_1.size = 1
 
+-- Parse: Open Close 1
+nse_nsecom_orderentry_nnf_v3_6.open_close_1.parse = TvbRange.string
+
 -- Display: Open Close 1
 nse_nsecom_orderentry_nnf_v3_6.open_close_1.display = function(value)
   return "Open Close 1: "..value
@@ -4013,7 +4310,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.open_close_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.open_close_1.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecom_orderentry_nnf_v3_6.open_close_1.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.open_close_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.open_close_1, range, value, display)
@@ -4027,6 +4324,9 @@ nse_nsecom_orderentry_nnf_v3_6.open_close_2 = {}
 -- Size: Open Close 2
 nse_nsecom_orderentry_nnf_v3_6.open_close_2.size = 1
 
+-- Parse: Open Close 2
+nse_nsecom_orderentry_nnf_v3_6.open_close_2.parse = TvbRange.string
+
 -- Display: Open Close 2
 nse_nsecom_orderentry_nnf_v3_6.open_close_2.display = function(value)
   return "Open Close 2: "..value
@@ -4036,7 +4336,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.open_close_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.open_close_2.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecom_orderentry_nnf_v3_6.open_close_2.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.open_close_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.open_close_2, range, value, display)
@@ -4073,6 +4373,9 @@ nse_nsecom_orderentry_nnf_v3_6.ord_qty_buff = {}
 -- Size: Ord Qty Buff
 nse_nsecom_orderentry_nnf_v3_6.ord_qty_buff.size = 8
 
+-- Parse: Ord Qty Buff
+nse_nsecom_orderentry_nnf_v3_6.ord_qty_buff.parse = TvbRange.float
+
 -- Display: Ord Qty Buff
 nse_nsecom_orderentry_nnf_v3_6.ord_qty_buff.display = function(value)
   return "Ord Qty Buff: "..string.format("%.0f", value)
@@ -4082,7 +4385,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.ord_qty_buff.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.ord_qty_buff.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsecom_orderentry_nnf_v3_6.ord_qty_buff.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.ord_qty_buff.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.ord_qty_buff, range, value, display)
@@ -4096,6 +4399,9 @@ nse_nsecom_orderentry_nnf_v3_6.ord_val_buff = {}
 -- Size: Ord Val Buff
 nse_nsecom_orderentry_nnf_v3_6.ord_val_buff.size = 8
 
+-- Parse: Ord Val Buff
+nse_nsecom_orderentry_nnf_v3_6.ord_val_buff.parse = TvbRange.float
+
 -- Display: Ord Val Buff
 nse_nsecom_orderentry_nnf_v3_6.ord_val_buff.display = function(value)
   return "Ord Val Buff: "..string.format("%.0f", value)
@@ -4105,7 +4411,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.ord_val_buff.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.ord_val_buff.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsecom_orderentry_nnf_v3_6.ord_val_buff.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.ord_val_buff.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.ord_val_buff, range, value, display)
@@ -4119,6 +4425,9 @@ nse_nsecom_orderentry_nnf_v3_6.order_number = {}
 -- Size: Order Number
 nse_nsecom_orderentry_nnf_v3_6.order_number.size = 8
 
+-- Parse: Order Number
+nse_nsecom_orderentry_nnf_v3_6.order_number.parse = TvbRange.float
+
 -- Display: Order Number
 nse_nsecom_orderentry_nnf_v3_6.order_number.display = function(value)
   return "Order Number: "..string.format("%.0f", value)
@@ -4128,7 +4437,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.order_number.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.order_number.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsecom_orderentry_nnf_v3_6.order_number.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.order_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.order_number, range, value, display)
@@ -4142,6 +4451,9 @@ nse_nsecom_orderentry_nnf_v3_6.order_number_1 = {}
 -- Size: Order Number 1
 nse_nsecom_orderentry_nnf_v3_6.order_number_1.size = 8
 
+-- Parse: Order Number 1
+nse_nsecom_orderentry_nnf_v3_6.order_number_1.parse = TvbRange.float
+
 -- Display: Order Number 1
 nse_nsecom_orderentry_nnf_v3_6.order_number_1.display = function(value)
   return "Order Number 1: "..string.format("%.0f", value)
@@ -4151,7 +4463,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.order_number_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.order_number_1.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsecom_orderentry_nnf_v3_6.order_number_1.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.order_number_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.order_number_1, range, value, display)
@@ -4164,6 +4476,9 @@ nse_nsecom_orderentry_nnf_v3_6.order_price = {}
 
 -- Size: Order Price
 nse_nsecom_orderentry_nnf_v3_6.order_price.size = 4
+
+-- Parse: Order Price
+nse_nsecom_orderentry_nnf_v3_6.order_price.parse = TvbRange.int
 
 -- Display: Order Price
 nse_nsecom_orderentry_nnf_v3_6.order_price.display = function(value)
@@ -4179,7 +4494,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.order_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.order_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsecom_orderentry_nnf_v3_6.order_price.parse(range)
   local value = nse_nsecom_orderentry_nnf_v3_6.order_price.translate(raw)
   local display = nse_nsecom_orderentry_nnf_v3_6.order_price.display(value, buffer, offset, packet, parent)
 
@@ -4194,6 +4509,9 @@ nse_nsecom_orderentry_nnf_v3_6.order_qty_limit = {}
 -- Size: Order Qty Limit
 nse_nsecom_orderentry_nnf_v3_6.order_qty_limit.size = 8
 
+-- Parse: Order Qty Limit
+nse_nsecom_orderentry_nnf_v3_6.order_qty_limit.parse = TvbRange.float
+
 -- Display: Order Qty Limit
 nse_nsecom_orderentry_nnf_v3_6.order_qty_limit.display = function(value)
   return "Order Qty Limit: "..string.format("%.0f", value)
@@ -4203,7 +4521,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.order_qty_limit.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.order_qty_limit.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsecom_orderentry_nnf_v3_6.order_qty_limit.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.order_qty_limit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.order_qty_limit, range, value, display)
@@ -4217,6 +4535,9 @@ nse_nsecom_orderentry_nnf_v3_6.order_type = {}
 -- Size: Order Type
 nse_nsecom_orderentry_nnf_v3_6.order_type.size = 2
 
+-- Parse: Order Type
+nse_nsecom_orderentry_nnf_v3_6.order_type.parse = TvbRange.int
+
 -- Display: Order Type
 nse_nsecom_orderentry_nnf_v3_6.order_type.display = function(value)
   return "Order Type: "..value
@@ -4226,7 +4547,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.order_type.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.order_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.order_type.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.order_type, range, value, display)
@@ -4240,6 +4561,9 @@ nse_nsecom_orderentry_nnf_v3_6.order_type_1 = {}
 -- Size: Order Type 1
 nse_nsecom_orderentry_nnf_v3_6.order_type_1.size = 2
 
+-- Parse: Order Type 1
+nse_nsecom_orderentry_nnf_v3_6.order_type_1.parse = TvbRange.int
+
 -- Display: Order Type 1
 nse_nsecom_orderentry_nnf_v3_6.order_type_1.display = function(value)
   return "Order Type 1: "..value
@@ -4249,7 +4573,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.order_type_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.order_type_1.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.order_type_1.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.order_type_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.order_type_1, range, value, display)
@@ -4263,6 +4587,9 @@ nse_nsecom_orderentry_nnf_v3_6.order_type_2 = {}
 -- Size: Order Type 2
 nse_nsecom_orderentry_nnf_v3_6.order_type_2.size = 2
 
+-- Parse: Order Type 2
+nse_nsecom_orderentry_nnf_v3_6.order_type_2.parse = TvbRange.int
+
 -- Display: Order Type 2
 nse_nsecom_orderentry_nnf_v3_6.order_type_2.display = function(value)
   return "Order Type 2: "..value
@@ -4272,7 +4599,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.order_type_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.order_type_2.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.order_type_2.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.order_type_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.order_type_2, range, value, display)
@@ -4286,6 +4613,9 @@ nse_nsecom_orderentry_nnf_v3_6.order_val_limit = {}
 -- Size: Order Val Limit
 nse_nsecom_orderentry_nnf_v3_6.order_val_limit.size = 8
 
+-- Parse: Order Val Limit
+nse_nsecom_orderentry_nnf_v3_6.order_val_limit.parse = TvbRange.float
+
 -- Display: Order Val Limit
 nse_nsecom_orderentry_nnf_v3_6.order_val_limit.display = function(value)
   return "Order Val Limit: "..string.format("%.0f", value)
@@ -4295,7 +4625,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.order_val_limit.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.order_val_limit.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsecom_orderentry_nnf_v3_6.order_val_limit.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.order_val_limit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.order_val_limit, range, value, display)
@@ -4309,6 +4639,9 @@ nse_nsecom_orderentry_nnf_v3_6.original_volume = {}
 -- Size: Original Volume
 nse_nsecom_orderentry_nnf_v3_6.original_volume.size = 4
 
+-- Parse: Original Volume
+nse_nsecom_orderentry_nnf_v3_6.original_volume.parse = TvbRange.int
+
 -- Display: Original Volume
 nse_nsecom_orderentry_nnf_v3_6.original_volume.display = function(value)
   return "Original Volume: "..value
@@ -4318,7 +4651,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.original_volume.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.original_volume.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.original_volume.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.original_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.original_volume, range, value, display)
@@ -4378,6 +4711,9 @@ nse_nsecom_orderentry_nnf_v3_6.participant_type = {}
 -- Size: Participant Type
 nse_nsecom_orderentry_nnf_v3_6.participant_type.size = 1
 
+-- Parse: Participant Type
+nse_nsecom_orderentry_nnf_v3_6.participant_type.parse = TvbRange.string
+
 -- Display: Participant Type
 nse_nsecom_orderentry_nnf_v3_6.participant_type.display = function(value)
   return "Participant Type: "..value
@@ -4387,7 +4723,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.participant_type.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.participant_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecom_orderentry_nnf_v3_6.participant_type.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.participant_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.participant_type, range, value, display)
@@ -4401,6 +4737,9 @@ nse_nsecom_orderentry_nnf_v3_6.participant_type_1 = {}
 -- Size: Participant Type 1
 nse_nsecom_orderentry_nnf_v3_6.participant_type_1.size = 1
 
+-- Parse: Participant Type 1
+nse_nsecom_orderentry_nnf_v3_6.participant_type_1.parse = TvbRange.string
+
 -- Display: Participant Type 1
 nse_nsecom_orderentry_nnf_v3_6.participant_type_1.display = function(value)
   return "Participant Type 1: "..value
@@ -4410,7 +4749,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.participant_type_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.participant_type_1.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecom_orderentry_nnf_v3_6.participant_type_1.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.participant_type_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.participant_type_1, range, value, display)
@@ -4447,6 +4786,9 @@ nse_nsecom_orderentry_nnf_v3_6.port = {}
 -- Size: Port
 nse_nsecom_orderentry_nnf_v3_6.port.size = 4
 
+-- Parse: Port
+nse_nsecom_orderentry_nnf_v3_6.port.parse = TvbRange.int
+
 -- Display: Port
 nse_nsecom_orderentry_nnf_v3_6.port.display = function(value)
   return "Port: "..value
@@ -4456,7 +4798,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.port.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.port.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.port.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.port.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.port, range, value, display)
@@ -4469,6 +4811,9 @@ nse_nsecom_orderentry_nnf_v3_6.price = {}
 
 -- Size: Price
 nse_nsecom_orderentry_nnf_v3_6.price.size = 4
+
+-- Parse: Price
+nse_nsecom_orderentry_nnf_v3_6.price.parse = TvbRange.int
 
 -- Display: Price
 nse_nsecom_orderentry_nnf_v3_6.price.display = function(value)
@@ -4484,7 +4829,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsecom_orderentry_nnf_v3_6.price.parse(range)
   local value = nse_nsecom_orderentry_nnf_v3_6.price.translate(raw)
   local display = nse_nsecom_orderentry_nnf_v3_6.price.display(value, buffer, offset, packet, parent)
 
@@ -4498,6 +4843,9 @@ nse_nsecom_orderentry_nnf_v3_6.price_1 = {}
 
 -- Size: Price 1
 nse_nsecom_orderentry_nnf_v3_6.price_1.size = 4
+
+-- Parse: Price 1
+nse_nsecom_orderentry_nnf_v3_6.price_1.parse = TvbRange.int
 
 -- Display: Price 1
 nse_nsecom_orderentry_nnf_v3_6.price_1.display = function(value)
@@ -4513,7 +4861,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.price_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.price_1.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsecom_orderentry_nnf_v3_6.price_1.parse(range)
   local value = nse_nsecom_orderentry_nnf_v3_6.price_1.translate(raw)
   local display = nse_nsecom_orderentry_nnf_v3_6.price_1.display(value, buffer, offset, packet, parent)
 
@@ -4527,6 +4875,9 @@ nse_nsecom_orderentry_nnf_v3_6.price_2 = {}
 
 -- Size: Price 2
 nse_nsecom_orderentry_nnf_v3_6.price_2.size = 4
+
+-- Parse: Price 2
+nse_nsecom_orderentry_nnf_v3_6.price_2.parse = TvbRange.int
 
 -- Display: Price 2
 nse_nsecom_orderentry_nnf_v3_6.price_2.display = function(value)
@@ -4542,7 +4893,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.price_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.price_2.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsecom_orderentry_nnf_v3_6.price_2.parse(range)
   local value = nse_nsecom_orderentry_nnf_v3_6.price_2.translate(raw)
   local display = nse_nsecom_orderentry_nnf_v3_6.price_2.display(value, buffer, offset, packet, parent)
 
@@ -4556,6 +4907,9 @@ nse_nsecom_orderentry_nnf_v3_6.price_diff = {}
 
 -- Size: Price Diff
 nse_nsecom_orderentry_nnf_v3_6.price_diff.size = 4
+
+-- Parse: Price Diff
+nse_nsecom_orderentry_nnf_v3_6.price_diff.parse = TvbRange.int
 
 -- Display: Price Diff
 nse_nsecom_orderentry_nnf_v3_6.price_diff.display = function(value)
@@ -4571,7 +4925,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.price_diff.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.price_diff.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsecom_orderentry_nnf_v3_6.price_diff.parse(range)
   local value = nse_nsecom_orderentry_nnf_v3_6.price_diff.translate(raw)
   local display = nse_nsecom_orderentry_nnf_v3_6.price_diff.display(value, buffer, offset, packet, parent)
 
@@ -4586,6 +4940,9 @@ nse_nsecom_orderentry_nnf_v3_6.pro_client_1 = {}
 -- Size: Pro Client 1
 nse_nsecom_orderentry_nnf_v3_6.pro_client_1.size = 2
 
+-- Parse: Pro Client 1
+nse_nsecom_orderentry_nnf_v3_6.pro_client_1.parse = TvbRange.int
+
 -- Display: Pro Client 1
 nse_nsecom_orderentry_nnf_v3_6.pro_client_1.display = function(value)
   return "Pro Client 1: "..value
@@ -4595,7 +4952,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.pro_client_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.pro_client_1.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.pro_client_1.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.pro_client_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.pro_client_1, range, value, display)
@@ -4609,6 +4966,9 @@ nse_nsecom_orderentry_nnf_v3_6.pro_client_indicator = {}
 -- Size: Pro Client Indicator
 nse_nsecom_orderentry_nnf_v3_6.pro_client_indicator.size = 2
 
+-- Parse: Pro Client Indicator
+nse_nsecom_orderentry_nnf_v3_6.pro_client_indicator.parse = TvbRange.int
+
 -- Display: Pro Client Indicator
 nse_nsecom_orderentry_nnf_v3_6.pro_client_indicator.display = function(value)
   return "Pro Client Indicator: "..value
@@ -4618,7 +4978,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.pro_client_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.pro_client_indicator.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.pro_client_indicator.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.pro_client_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.pro_client_indicator, range, value, display)
@@ -4632,6 +4992,9 @@ nse_nsecom_orderentry_nnf_v3_6.reason_code = {}
 -- Size: Reason Code
 nse_nsecom_orderentry_nnf_v3_6.reason_code.size = 2
 
+-- Parse: Reason Code
+nse_nsecom_orderentry_nnf_v3_6.reason_code.parse = TvbRange.int
+
 -- Display: Reason Code
 nse_nsecom_orderentry_nnf_v3_6.reason_code.display = function(value)
   return "Reason Code: "..value
@@ -4641,7 +5004,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.reason_code.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.reason_code.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.reason_code.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.reason_code, range, value, display)
@@ -4655,6 +5018,9 @@ nse_nsecom_orderentry_nnf_v3_6.reason_code_1 = {}
 -- Size: Reason Code 1
 nse_nsecom_orderentry_nnf_v3_6.reason_code_1.size = 2
 
+-- Parse: Reason Code 1
+nse_nsecom_orderentry_nnf_v3_6.reason_code_1.parse = TvbRange.int
+
 -- Display: Reason Code 1
 nse_nsecom_orderentry_nnf_v3_6.reason_code_1.display = function(value)
   return "Reason Code 1: "..value
@@ -4664,7 +5030,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.reason_code_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.reason_code_1.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.reason_code_1.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.reason_code_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.reason_code_1, range, value, display)
@@ -4701,6 +5067,9 @@ nse_nsecom_orderentry_nnf_v3_6.remaining_volume = {}
 -- Size: Remaining Volume
 nse_nsecom_orderentry_nnf_v3_6.remaining_volume.size = 4
 
+-- Parse: Remaining Volume
+nse_nsecom_orderentry_nnf_v3_6.remaining_volume.parse = TvbRange.int
+
 -- Display: Remaining Volume
 nse_nsecom_orderentry_nnf_v3_6.remaining_volume.display = function(value)
   return "Remaining Volume: "..value
@@ -4710,7 +5079,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.remaining_volume.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.remaining_volume.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.remaining_volume.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.remaining_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.remaining_volume, range, value, display)
@@ -4724,11 +5093,14 @@ nse_nsecom_orderentry_nnf_v3_6.report_date = {}
 -- Size: Report Date
 nse_nsecom_orderentry_nnf_v3_6.report_date.size = 4
 
+-- Parse: Report Date
+nse_nsecom_orderentry_nnf_v3_6.report_date.parse = TvbRange.int
+
 -- Dissect: Report Date
 nse_nsecom_orderentry_nnf_v3_6.report_date.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.report_date.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.report_date.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsecom_orderentry_nnf_v3_6.fields.report_date
@@ -4756,6 +5128,9 @@ nse_nsecom_orderentry_nnf_v3_6.request_for_open_orders = {}
 -- Size: Request For Open Orders
 nse_nsecom_orderentry_nnf_v3_6.request_for_open_orders.size = 1
 
+-- Parse: Request For Open Orders
+nse_nsecom_orderentry_nnf_v3_6.request_for_open_orders.parse = TvbRange.string
+
 -- Display: Request For Open Orders
 nse_nsecom_orderentry_nnf_v3_6.request_for_open_orders.display = function(value)
   return "Request For Open Orders: "..value
@@ -4765,7 +5140,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.request_for_open_orders.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.request_for_open_orders.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecom_orderentry_nnf_v3_6.request_for_open_orders.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.request_for_open_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.request_for_open_orders, range, value, display)
@@ -4779,6 +5154,9 @@ nse_nsecom_orderentry_nnf_v3_6.requested_by = {}
 -- Size: Requested By
 nse_nsecom_orderentry_nnf_v3_6.requested_by.size = 1
 
+-- Parse: Requested By
+nse_nsecom_orderentry_nnf_v3_6.requested_by.parse = TvbRange.string
+
 -- Display: Requested By
 nse_nsecom_orderentry_nnf_v3_6.requested_by.display = function(value)
   return "Requested By: "..value
@@ -4788,7 +5166,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.requested_by.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.requested_by.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecom_orderentry_nnf_v3_6.requested_by.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.requested_by.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.requested_by, range, value, display)
@@ -4802,6 +5180,9 @@ nse_nsecom_orderentry_nnf_v3_6.reserved_1 = {}
 -- Size: Reserved 1
 nse_nsecom_orderentry_nnf_v3_6.reserved_1.size = 1
 
+-- Parse: Reserved 1
+nse_nsecom_orderentry_nnf_v3_6.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 nse_nsecom_orderentry_nnf_v3_6.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -4811,7 +5192,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.reserved_1.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.reserved_1, range, range:raw(), display)
@@ -4825,6 +5206,9 @@ nse_nsecom_orderentry_nnf_v3_6.reserved_10 = {}
 -- Size: Reserved 10
 nse_nsecom_orderentry_nnf_v3_6.reserved_10.size = 10
 
+-- Parse: Reserved 10
+nse_nsecom_orderentry_nnf_v3_6.reserved_10.parse = TvbRange.bytes
+
 -- Display: Reserved 10
 nse_nsecom_orderentry_nnf_v3_6.reserved_10.display = function(value)
   return "Reserved 10: "..value
@@ -4834,7 +5218,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.reserved_10.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.reserved_10.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.reserved_10.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.reserved_10.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.reserved_10, range, range:raw(), display)
@@ -4848,6 +5232,9 @@ nse_nsecom_orderentry_nnf_v3_6.reserved_14 = {}
 -- Size: Reserved 14
 nse_nsecom_orderentry_nnf_v3_6.reserved_14.size = 14
 
+-- Parse: Reserved 14
+nse_nsecom_orderentry_nnf_v3_6.reserved_14.parse = TvbRange.bytes
+
 -- Display: Reserved 14
 nse_nsecom_orderentry_nnf_v3_6.reserved_14.display = function(value)
   return "Reserved 14: "..value
@@ -4857,7 +5244,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.reserved_14.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.reserved_14.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.reserved_14.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.reserved_14.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.reserved_14, range, range:raw(), display)
@@ -4871,6 +5258,9 @@ nse_nsecom_orderentry_nnf_v3_6.reserved_145 = {}
 -- Size: Reserved 145
 nse_nsecom_orderentry_nnf_v3_6.reserved_145.size = 145
 
+-- Parse: Reserved 145
+nse_nsecom_orderentry_nnf_v3_6.reserved_145.parse = TvbRange.bytes
+
 -- Display: Reserved 145
 nse_nsecom_orderentry_nnf_v3_6.reserved_145.display = function(value)
   return "Reserved 145: "..value
@@ -4880,7 +5270,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.reserved_145.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.reserved_145.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.reserved_145.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.reserved_145.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.reserved_145, range, range:raw(), display)
@@ -4894,6 +5284,9 @@ nse_nsecom_orderentry_nnf_v3_6.reserved_16 = {}
 -- Size: Reserved 16
 nse_nsecom_orderentry_nnf_v3_6.reserved_16.size = 16
 
+-- Parse: Reserved 16
+nse_nsecom_orderentry_nnf_v3_6.reserved_16.parse = TvbRange.bytes
+
 -- Display: Reserved 16
 nse_nsecom_orderentry_nnf_v3_6.reserved_16.display = function(value)
   return "Reserved 16: "..value
@@ -4903,7 +5296,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.reserved_16.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.reserved_16.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.reserved_16.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.reserved_16.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.reserved_16, range, range:raw(), display)
@@ -4917,6 +5310,9 @@ nse_nsecom_orderentry_nnf_v3_6.reserved_2 = {}
 -- Size: Reserved 2
 nse_nsecom_orderentry_nnf_v3_6.reserved_2.size = 2
 
+-- Parse: Reserved 2
+nse_nsecom_orderentry_nnf_v3_6.reserved_2.parse = TvbRange.bytes
+
 -- Display: Reserved 2
 nse_nsecom_orderentry_nnf_v3_6.reserved_2.display = function(value)
   return "Reserved 2: "..value
@@ -4926,7 +5322,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.reserved_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.reserved_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.reserved_2.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.reserved_2, range, range:raw(), display)
@@ -4940,6 +5336,9 @@ nse_nsecom_orderentry_nnf_v3_6.reserved_200 = {}
 -- Size: Reserved 200
 nse_nsecom_orderentry_nnf_v3_6.reserved_200.size = 200
 
+-- Parse: Reserved 200
+nse_nsecom_orderentry_nnf_v3_6.reserved_200.parse = TvbRange.bytes
+
 -- Display: Reserved 200
 nse_nsecom_orderentry_nnf_v3_6.reserved_200.display = function(value)
   return "Reserved 200: "..value
@@ -4949,7 +5348,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.reserved_200.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.reserved_200.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.reserved_200.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.reserved_200.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.reserved_200, range, range:raw(), display)
@@ -4963,6 +5362,9 @@ nse_nsecom_orderentry_nnf_v3_6.reserved_24 = {}
 -- Size: Reserved 24
 nse_nsecom_orderentry_nnf_v3_6.reserved_24.size = 24
 
+-- Parse: Reserved 24
+nse_nsecom_orderentry_nnf_v3_6.reserved_24.parse = TvbRange.bytes
+
 -- Display: Reserved 24
 nse_nsecom_orderentry_nnf_v3_6.reserved_24.display = function(value)
   return "Reserved 24: "..value
@@ -4972,7 +5374,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.reserved_24.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.reserved_24.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.reserved_24.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.reserved_24.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.reserved_24, range, range:raw(), display)
@@ -4986,6 +5388,9 @@ nse_nsecom_orderentry_nnf_v3_6.reserved_25 = {}
 -- Size: Reserved 25
 nse_nsecom_orderentry_nnf_v3_6.reserved_25.size = 25
 
+-- Parse: Reserved 25
+nse_nsecom_orderentry_nnf_v3_6.reserved_25.parse = TvbRange.bytes
+
 -- Display: Reserved 25
 nse_nsecom_orderentry_nnf_v3_6.reserved_25.display = function(value)
   return "Reserved 25: "..value
@@ -4995,7 +5400,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.reserved_25.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.reserved_25.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.reserved_25.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.reserved_25.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.reserved_25, range, range:raw(), display)
@@ -5009,6 +5414,9 @@ nse_nsecom_orderentry_nnf_v3_6.reserved_26 = {}
 -- Size: Reserved 26
 nse_nsecom_orderentry_nnf_v3_6.reserved_26.size = 26
 
+-- Parse: Reserved 26
+nse_nsecom_orderentry_nnf_v3_6.reserved_26.parse = TvbRange.bytes
+
 -- Display: Reserved 26
 nse_nsecom_orderentry_nnf_v3_6.reserved_26.display = function(value)
   return "Reserved 26: "..value
@@ -5018,7 +5426,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.reserved_26.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.reserved_26.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.reserved_26.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.reserved_26.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.reserved_26, range, range:raw(), display)
@@ -5032,6 +5440,9 @@ nse_nsecom_orderentry_nnf_v3_6.reserved_32 = {}
 -- Size: Reserved 32
 nse_nsecom_orderentry_nnf_v3_6.reserved_32.size = 32
 
+-- Parse: Reserved 32
+nse_nsecom_orderentry_nnf_v3_6.reserved_32.parse = TvbRange.bytes
+
 -- Display: Reserved 32
 nse_nsecom_orderentry_nnf_v3_6.reserved_32.display = function(value)
   return "Reserved 32: "..value
@@ -5041,7 +5452,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.reserved_32.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.reserved_32.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.reserved_32.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.reserved_32.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.reserved_32, range, range:raw(), display)
@@ -5055,6 +5466,9 @@ nse_nsecom_orderentry_nnf_v3_6.reserved_36 = {}
 -- Size: Reserved 36
 nse_nsecom_orderentry_nnf_v3_6.reserved_36.size = 36
 
+-- Parse: Reserved 36
+nse_nsecom_orderentry_nnf_v3_6.reserved_36.parse = TvbRange.bytes
+
 -- Display: Reserved 36
 nse_nsecom_orderentry_nnf_v3_6.reserved_36.display = function(value)
   return "Reserved 36: "..value
@@ -5064,7 +5478,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.reserved_36.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.reserved_36.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.reserved_36.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.reserved_36.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.reserved_36, range, range:raw(), display)
@@ -5078,6 +5492,9 @@ nse_nsecom_orderentry_nnf_v3_6.reserved_390 = {}
 -- Size: Reserved 390
 nse_nsecom_orderentry_nnf_v3_6.reserved_390.size = 390
 
+-- Parse: Reserved 390
+nse_nsecom_orderentry_nnf_v3_6.reserved_390.parse = TvbRange.bytes
+
 -- Display: Reserved 390
 nse_nsecom_orderentry_nnf_v3_6.reserved_390.display = function(value)
   return "Reserved 390: "..value
@@ -5087,7 +5504,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.reserved_390.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.reserved_390.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.reserved_390.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.reserved_390.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.reserved_390, range, range:raw(), display)
@@ -5101,6 +5518,9 @@ nse_nsecom_orderentry_nnf_v3_6.reserved_4 = {}
 -- Size: Reserved 4
 nse_nsecom_orderentry_nnf_v3_6.reserved_4.size = 4
 
+-- Parse: Reserved 4
+nse_nsecom_orderentry_nnf_v3_6.reserved_4.parse = TvbRange.bytes
+
 -- Display: Reserved 4
 nse_nsecom_orderentry_nnf_v3_6.reserved_4.display = function(value)
   return "Reserved 4: "..value
@@ -5110,7 +5530,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.reserved_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.reserved_4.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.reserved_4, range, range:raw(), display)
@@ -5124,6 +5544,9 @@ nse_nsecom_orderentry_nnf_v3_6.reserved_5 = {}
 -- Size: Reserved 5
 nse_nsecom_orderentry_nnf_v3_6.reserved_5.size = 5
 
+-- Parse: Reserved 5
+nse_nsecom_orderentry_nnf_v3_6.reserved_5.parse = TvbRange.bytes
+
 -- Display: Reserved 5
 nse_nsecom_orderentry_nnf_v3_6.reserved_5.display = function(value)
   return "Reserved 5: "..value
@@ -5133,7 +5556,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.reserved_5.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.reserved_5.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.reserved_5.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.reserved_5.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.reserved_5, range, range:raw(), display)
@@ -5147,6 +5570,9 @@ nse_nsecom_orderentry_nnf_v3_6.reserved_52 = {}
 -- Size: Reserved 52
 nse_nsecom_orderentry_nnf_v3_6.reserved_52.size = 52
 
+-- Parse: Reserved 52
+nse_nsecom_orderentry_nnf_v3_6.reserved_52.parse = TvbRange.bytes
+
 -- Display: Reserved 52
 nse_nsecom_orderentry_nnf_v3_6.reserved_52.display = function(value)
   return "Reserved 52: "..value
@@ -5156,7 +5582,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.reserved_52.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.reserved_52.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.reserved_52.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.reserved_52.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.reserved_52, range, range:raw(), display)
@@ -5170,6 +5596,9 @@ nse_nsecom_orderentry_nnf_v3_6.reserved_60 = {}
 -- Size: Reserved 60
 nse_nsecom_orderentry_nnf_v3_6.reserved_60.size = 60
 
+-- Parse: Reserved 60
+nse_nsecom_orderentry_nnf_v3_6.reserved_60.parse = TvbRange.bytes
+
 -- Display: Reserved 60
 nse_nsecom_orderentry_nnf_v3_6.reserved_60.display = function(value)
   return "Reserved 60: "..value
@@ -5179,7 +5608,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.reserved_60.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.reserved_60.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.reserved_60.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.reserved_60.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.reserved_60, range, range:raw(), display)
@@ -5193,6 +5622,9 @@ nse_nsecom_orderentry_nnf_v3_6.reserved_64 = {}
 -- Size: Reserved 64
 nse_nsecom_orderentry_nnf_v3_6.reserved_64.size = 64
 
+-- Parse: Reserved 64
+nse_nsecom_orderentry_nnf_v3_6.reserved_64.parse = TvbRange.bytes
+
 -- Display: Reserved 64
 nse_nsecom_orderentry_nnf_v3_6.reserved_64.display = function(value)
   return "Reserved 64: "..value
@@ -5202,7 +5634,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.reserved_64.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.reserved_64.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.reserved_64.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.reserved_64.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.reserved_64, range, range:raw(), display)
@@ -5216,6 +5648,9 @@ nse_nsecom_orderentry_nnf_v3_6.reserved_7 = {}
 -- Size: Reserved 7
 nse_nsecom_orderentry_nnf_v3_6.reserved_7.size = 7
 
+-- Parse: Reserved 7
+nse_nsecom_orderentry_nnf_v3_6.reserved_7.parse = TvbRange.bytes
+
 -- Display: Reserved 7
 nse_nsecom_orderentry_nnf_v3_6.reserved_7.display = function(value)
   return "Reserved 7: "..value
@@ -5225,7 +5660,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.reserved_7.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.reserved_7.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.reserved_7.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.reserved_7.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.reserved_7, range, range:raw(), display)
@@ -5239,6 +5674,9 @@ nse_nsecom_orderentry_nnf_v3_6.reserved_70 = {}
 -- Size: Reserved 70
 nse_nsecom_orderentry_nnf_v3_6.reserved_70.size = 70
 
+-- Parse: Reserved 70
+nse_nsecom_orderentry_nnf_v3_6.reserved_70.parse = TvbRange.bytes
+
 -- Display: Reserved 70
 nse_nsecom_orderentry_nnf_v3_6.reserved_70.display = function(value)
   return "Reserved 70: "..value
@@ -5248,7 +5686,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.reserved_70.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.reserved_70.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.reserved_70.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.reserved_70.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.reserved_70, range, range:raw(), display)
@@ -5262,6 +5700,9 @@ nse_nsecom_orderentry_nnf_v3_6.reserved_8 = {}
 -- Size: Reserved 8
 nse_nsecom_orderentry_nnf_v3_6.reserved_8.size = 8
 
+-- Parse: Reserved 8
+nse_nsecom_orderentry_nnf_v3_6.reserved_8.parse = TvbRange.bytes
+
 -- Display: Reserved 8
 nse_nsecom_orderentry_nnf_v3_6.reserved_8.display = function(value)
   return "Reserved 8: "..value
@@ -5271,7 +5712,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.reserved_8.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.reserved_8, range, range:raw(), display)
@@ -5285,6 +5726,9 @@ nse_nsecom_orderentry_nnf_v3_6.response_order_number = {}
 -- Size: Response Order Number
 nse_nsecom_orderentry_nnf_v3_6.response_order_number.size = 8
 
+-- Parse: Response Order Number
+nse_nsecom_orderentry_nnf_v3_6.response_order_number.parse = TvbRange.float
+
 -- Display: Response Order Number
 nse_nsecom_orderentry_nnf_v3_6.response_order_number.display = function(value)
   return "Response Order Number: "..string.format("%.0f", value)
@@ -5294,7 +5738,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.response_order_number.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.response_order_number.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsecom_orderentry_nnf_v3_6.response_order_number.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.response_order_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.response_order_number, range, value, display)
@@ -5308,6 +5752,9 @@ nse_nsecom_orderentry_nnf_v3_6.risk_free_interest_rate = {}
 -- Size: Risk Free Interest Rate
 nse_nsecom_orderentry_nnf_v3_6.risk_free_interest_rate.size = 4
 
+-- Parse: Risk Free Interest Rate
+nse_nsecom_orderentry_nnf_v3_6.risk_free_interest_rate.parse = TvbRange.int
+
 -- Display: Risk Free Interest Rate
 nse_nsecom_orderentry_nnf_v3_6.risk_free_interest_rate.display = function(value)
   return "Risk Free Interest Rate: "..value
@@ -5317,7 +5764,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.risk_free_interest_rate.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.risk_free_interest_rate.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.risk_free_interest_rate.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.risk_free_interest_rate.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.risk_free_interest_rate, range, value, display)
@@ -5331,6 +5778,9 @@ nse_nsecom_orderentry_nnf_v3_6.second_reserved_1 = {}
 -- Size: Second Reserved 1
 nse_nsecom_orderentry_nnf_v3_6.second_reserved_1.size = 1
 
+-- Parse: Second Reserved 1
+nse_nsecom_orderentry_nnf_v3_6.second_reserved_1.parse = TvbRange.bytes
+
 -- Display: Second Reserved 1
 nse_nsecom_orderentry_nnf_v3_6.second_reserved_1.display = function(value)
   return "Second Reserved 1: "..value
@@ -5340,7 +5790,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.second_reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.second_reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.second_reserved_1.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.second_reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.second_reserved_1, range, range:raw(), display)
@@ -5354,6 +5804,9 @@ nse_nsecom_orderentry_nnf_v3_6.second_reserved_16 = {}
 -- Size: Second Reserved 16
 nse_nsecom_orderentry_nnf_v3_6.second_reserved_16.size = 16
 
+-- Parse: Second Reserved 16
+nse_nsecom_orderentry_nnf_v3_6.second_reserved_16.parse = TvbRange.bytes
+
 -- Display: Second Reserved 16
 nse_nsecom_orderentry_nnf_v3_6.second_reserved_16.display = function(value)
   return "Second Reserved 16: "..value
@@ -5363,7 +5816,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.second_reserved_16.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.second_reserved_16.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.second_reserved_16.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.second_reserved_16.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.second_reserved_16, range, range:raw(), display)
@@ -5377,6 +5830,9 @@ nse_nsecom_orderentry_nnf_v3_6.second_reserved_2 = {}
 -- Size: Second Reserved 2
 nse_nsecom_orderentry_nnf_v3_6.second_reserved_2.size = 2
 
+-- Parse: Second Reserved 2
+nse_nsecom_orderentry_nnf_v3_6.second_reserved_2.parse = TvbRange.bytes
+
 -- Display: Second Reserved 2
 nse_nsecom_orderentry_nnf_v3_6.second_reserved_2.display = function(value)
   return "Second Reserved 2: "..value
@@ -5386,7 +5842,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.second_reserved_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.second_reserved_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.second_reserved_2.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.second_reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.second_reserved_2, range, range:raw(), display)
@@ -5400,6 +5856,9 @@ nse_nsecom_orderentry_nnf_v3_6.second_reserved_8 = {}
 -- Size: Second Reserved 8
 nse_nsecom_orderentry_nnf_v3_6.second_reserved_8.size = 8
 
+-- Parse: Second Reserved 8
+nse_nsecom_orderentry_nnf_v3_6.second_reserved_8.parse = TvbRange.bytes
+
 -- Display: Second Reserved 8
 nse_nsecom_orderentry_nnf_v3_6.second_reserved_8.display = function(value)
   return "Second Reserved 8: "..value
@@ -5409,7 +5868,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.second_reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.second_reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.second_reserved_8.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.second_reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.second_reserved_8, range, range:raw(), display)
@@ -5469,6 +5928,9 @@ nse_nsecom_orderentry_nnf_v3_6.sell_giveup_flag = {}
 -- Size: Sell Giveup Flag
 nse_nsecom_orderentry_nnf_v3_6.sell_giveup_flag.size = 1
 
+-- Parse: Sell Giveup Flag
+nse_nsecom_orderentry_nnf_v3_6.sell_giveup_flag.parse = TvbRange.string
+
 -- Display: Sell Giveup Flag
 nse_nsecom_orderentry_nnf_v3_6.sell_giveup_flag.display = function(value)
   return "Sell Giveup Flag: "..value
@@ -5478,7 +5940,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.sell_giveup_flag.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.sell_giveup_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecom_orderentry_nnf_v3_6.sell_giveup_flag.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.sell_giveup_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.sell_giveup_flag, range, value, display)
@@ -5492,6 +5954,9 @@ nse_nsecom_orderentry_nnf_v3_6.sell_open_close = {}
 -- Size: Sell Open Close
 nse_nsecom_orderentry_nnf_v3_6.sell_open_close.size = 1
 
+-- Parse: Sell Open Close
+nse_nsecom_orderentry_nnf_v3_6.sell_open_close.parse = TvbRange.string
+
 -- Display: Sell Open Close
 nse_nsecom_orderentry_nnf_v3_6.sell_open_close.display = function(value)
   return "Sell Open Close: "..value
@@ -5501,7 +5966,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.sell_open_close.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.sell_open_close.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecom_orderentry_nnf_v3_6.sell_open_close.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.sell_open_close.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.sell_open_close, range, value, display)
@@ -5561,6 +6026,9 @@ nse_nsecom_orderentry_nnf_v3_6.sequence_number = {}
 -- Size: Sequence Number
 nse_nsecom_orderentry_nnf_v3_6.sequence_number.size = 8
 
+-- Parse: Sequence Number
+nse_nsecom_orderentry_nnf_v3_6.sequence_number.parse = TvbRange.float
+
 -- Display: Sequence Number
 nse_nsecom_orderentry_nnf_v3_6.sequence_number.display = function(value)
   return "Sequence Number: "..string.format("%.0f", value)
@@ -5570,7 +6038,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsecom_orderentry_nnf_v3_6.sequence_number.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.sequence_number, range, value, display)
@@ -5607,6 +6075,9 @@ nse_nsecom_orderentry_nnf_v3_6.settlement_period = {}
 -- Size: Settlement Period
 nse_nsecom_orderentry_nnf_v3_6.settlement_period.size = 2
 
+-- Parse: Settlement Period
+nse_nsecom_orderentry_nnf_v3_6.settlement_period.parse = TvbRange.int
+
 -- Display: Settlement Period
 nse_nsecom_orderentry_nnf_v3_6.settlement_period.display = function(value)
   return "Settlement Period: "..value
@@ -5616,7 +6087,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.settlement_period.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.settlement_period.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.settlement_period.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.settlement_period.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.settlement_period, range, value, display)
@@ -5630,6 +6101,9 @@ nse_nsecom_orderentry_nnf_v3_6.settlement_period_1 = {}
 -- Size: Settlement Period 1
 nse_nsecom_orderentry_nnf_v3_6.settlement_period_1.size = 2
 
+-- Parse: Settlement Period 1
+nse_nsecom_orderentry_nnf_v3_6.settlement_period_1.parse = TvbRange.int
+
 -- Display: Settlement Period 1
 nse_nsecom_orderentry_nnf_v3_6.settlement_period_1.display = function(value)
   return "Settlement Period 1: "..value
@@ -5639,7 +6113,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.settlement_period_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.settlement_period_1.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.settlement_period_1.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.settlement_period_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.settlement_period_1, range, value, display)
@@ -5719,6 +6193,9 @@ nse_nsecom_orderentry_nnf_v3_6.show_index = {}
 -- Size: Show Index
 nse_nsecom_orderentry_nnf_v3_6.show_index.size = 1
 
+-- Parse: Show Index
+nse_nsecom_orderentry_nnf_v3_6.show_index.parse = TvbRange.string
+
 -- Display: Show Index
 nse_nsecom_orderentry_nnf_v3_6.show_index.display = function(value)
   return "Show Index: "..value
@@ -5728,7 +6205,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.show_index.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.show_index.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecom_orderentry_nnf_v3_6.show_index.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.show_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.show_index, range, value, display)
@@ -5742,6 +6219,9 @@ nse_nsecom_orderentry_nnf_v3_6.snap_quote_time = {}
 -- Size: Snap Quote Time
 nse_nsecom_orderentry_nnf_v3_6.snap_quote_time.size = 2
 
+-- Parse: Snap Quote Time
+nse_nsecom_orderentry_nnf_v3_6.snap_quote_time.parse = TvbRange.int
+
 -- Display: Snap Quote Time
 nse_nsecom_orderentry_nnf_v3_6.snap_quote_time.display = function(value)
   return "Snap Quote Time: "..value
@@ -5751,7 +6231,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.snap_quote_time.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.snap_quote_time.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.snap_quote_time.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.snap_quote_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.snap_quote_time, range, value, display)
@@ -5765,6 +6245,9 @@ nse_nsecom_orderentry_nnf_v3_6.solicitor_period = {}
 -- Size: Solicitor Period
 nse_nsecom_orderentry_nnf_v3_6.solicitor_period.size = 2
 
+-- Parse: Solicitor Period
+nse_nsecom_orderentry_nnf_v3_6.solicitor_period.parse = TvbRange.int
+
 -- Display: Solicitor Period
 nse_nsecom_orderentry_nnf_v3_6.solicitor_period.display = function(value)
   return "Solicitor Period: "..value
@@ -5774,7 +6257,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.solicitor_period.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.solicitor_period.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.solicitor_period.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.solicitor_period.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.solicitor_period, range, value, display)
@@ -5788,6 +6271,9 @@ nse_nsecom_orderentry_nnf_v3_6.solicitor_period_1 = {}
 -- Size: Solicitor Period 1
 nse_nsecom_orderentry_nnf_v3_6.solicitor_period_1.size = 2
 
+-- Parse: Solicitor Period 1
+nse_nsecom_orderentry_nnf_v3_6.solicitor_period_1.parse = TvbRange.int
+
 -- Display: Solicitor Period 1
 nse_nsecom_orderentry_nnf_v3_6.solicitor_period_1.display = function(value)
   return "Solicitor Period 1: "..value
@@ -5797,7 +6283,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.solicitor_period_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.solicitor_period_1.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.solicitor_period_1.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.solicitor_period_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.solicitor_period_1, range, value, display)
@@ -5811,6 +6297,9 @@ nse_nsecom_orderentry_nnf_v3_6.spd_ord_qty_buff = {}
 -- Size: Spd Ord Qty Buff
 nse_nsecom_orderentry_nnf_v3_6.spd_ord_qty_buff.size = 8
 
+-- Parse: Spd Ord Qty Buff
+nse_nsecom_orderentry_nnf_v3_6.spd_ord_qty_buff.parse = TvbRange.float
+
 -- Display: Spd Ord Qty Buff
 nse_nsecom_orderentry_nnf_v3_6.spd_ord_qty_buff.display = function(value)
   return "Spd Ord Qty Buff: "..string.format("%.0f", value)
@@ -5820,7 +6309,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.spd_ord_qty_buff.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.spd_ord_qty_buff.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsecom_orderentry_nnf_v3_6.spd_ord_qty_buff.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.spd_ord_qty_buff.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.spd_ord_qty_buff, range, value, display)
@@ -5834,6 +6323,9 @@ nse_nsecom_orderentry_nnf_v3_6.spd_ord_val_buff = {}
 -- Size: Spd Ord Val Buff
 nse_nsecom_orderentry_nnf_v3_6.spd_ord_val_buff.size = 8
 
+-- Parse: Spd Ord Val Buff
+nse_nsecom_orderentry_nnf_v3_6.spd_ord_val_buff.parse = TvbRange.float
+
 -- Display: Spd Ord Val Buff
 nse_nsecom_orderentry_nnf_v3_6.spd_ord_val_buff.display = function(value)
   return "Spd Ord Val Buff: "..string.format("%.0f", value)
@@ -5843,7 +6335,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.spd_ord_val_buff.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.spd_ord_val_buff.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsecom_orderentry_nnf_v3_6.spd_ord_val_buff.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.spd_ord_val_buff.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.spd_ord_val_buff, range, value, display)
@@ -5857,6 +6349,9 @@ nse_nsecom_orderentry_nnf_v3_6.spot = {}
 -- Size: Spot
 nse_nsecom_orderentry_nnf_v3_6.spot.size = 2
 
+-- Parse: Spot
+nse_nsecom_orderentry_nnf_v3_6.spot.parse = TvbRange.int
+
 -- Display: Spot
 nse_nsecom_orderentry_nnf_v3_6.spot.display = function(value)
   return "Spot: "..value
@@ -5866,7 +6361,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.spot.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.spot.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.spot.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.spot.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.spot, range, value, display)
@@ -5903,6 +6398,9 @@ nse_nsecom_orderentry_nnf_v3_6.status = {}
 -- Size: Status
 nse_nsecom_orderentry_nnf_v3_6.status.size = 2
 
+-- Parse: Status
+nse_nsecom_orderentry_nnf_v3_6.status.parse = TvbRange.int
+
 -- Display: Status
 nse_nsecom_orderentry_nnf_v3_6.status.display = function(value)
   return "Status: "..value
@@ -5912,7 +6410,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.status.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.status.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.status.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.status, range, value, display)
@@ -5926,6 +6424,9 @@ nse_nsecom_orderentry_nnf_v3_6.stream_number = {}
 -- Size: Stream Number
 nse_nsecom_orderentry_nnf_v3_6.stream_number.size = 2
 
+-- Parse: Stream Number
+nse_nsecom_orderentry_nnf_v3_6.stream_number.parse = TvbRange.int
+
 -- Display: Stream Number
 nse_nsecom_orderentry_nnf_v3_6.stream_number.display = function(value)
   return "Stream Number: "..value
@@ -5935,7 +6436,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.stream_number.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.stream_number.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.stream_number.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.stream_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.stream_number, range, value, display)
@@ -5948,6 +6449,9 @@ nse_nsecom_orderentry_nnf_v3_6.strike_price = {}
 
 -- Size: Strike Price
 nse_nsecom_orderentry_nnf_v3_6.strike_price.size = 4
+
+-- Parse: Strike Price
+nse_nsecom_orderentry_nnf_v3_6.strike_price.parse = TvbRange.int
 
 -- Display: Strike Price
 nse_nsecom_orderentry_nnf_v3_6.strike_price.display = function(value)
@@ -5963,7 +6467,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsecom_orderentry_nnf_v3_6.strike_price.parse(range)
   local value = nse_nsecom_orderentry_nnf_v3_6.strike_price.translate(raw)
   local display = nse_nsecom_orderentry_nnf_v3_6.strike_price.display(value, buffer, offset, packet, parent)
 
@@ -6001,6 +6505,9 @@ nse_nsecom_orderentry_nnf_v3_6.third_reserved_1 = {}
 -- Size: Third Reserved 1
 nse_nsecom_orderentry_nnf_v3_6.third_reserved_1.size = 1
 
+-- Parse: Third Reserved 1
+nse_nsecom_orderentry_nnf_v3_6.third_reserved_1.parse = TvbRange.bytes
+
 -- Display: Third Reserved 1
 nse_nsecom_orderentry_nnf_v3_6.third_reserved_1.display = function(value)
   return "Third Reserved 1: "..value
@@ -6010,7 +6517,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.third_reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.third_reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.third_reserved_1.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.third_reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.third_reserved_1, range, range:raw(), display)
@@ -6024,6 +6531,9 @@ nse_nsecom_orderentry_nnf_v3_6.third_reserved_16 = {}
 -- Size: Third Reserved 16
 nse_nsecom_orderentry_nnf_v3_6.third_reserved_16.size = 16
 
+-- Parse: Third Reserved 16
+nse_nsecom_orderentry_nnf_v3_6.third_reserved_16.parse = TvbRange.bytes
+
 -- Display: Third Reserved 16
 nse_nsecom_orderentry_nnf_v3_6.third_reserved_16.display = function(value)
   return "Third Reserved 16: "..value
@@ -6033,7 +6543,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.third_reserved_16.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.third_reserved_16.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nse_nsecom_orderentry_nnf_v3_6.third_reserved_16.parse(range):tohex(false, " ")
   local display = nse_nsecom_orderentry_nnf_v3_6.third_reserved_16.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.third_reserved_16, range, range:raw(), display)
@@ -6047,6 +6557,9 @@ nse_nsecom_orderentry_nnf_v3_6.tick_size = {}
 -- Size: Tick Size
 nse_nsecom_orderentry_nnf_v3_6.tick_size.size = 4
 
+-- Parse: Tick Size
+nse_nsecom_orderentry_nnf_v3_6.tick_size.parse = TvbRange.int
+
 -- Display: Tick Size
 nse_nsecom_orderentry_nnf_v3_6.tick_size.display = function(value)
   return "Tick Size: "..value
@@ -6056,7 +6569,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.tick_size.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.tick_size.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.tick_size.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.tick_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.tick_size, range, value, display)
@@ -6070,11 +6583,14 @@ nse_nsecom_orderentry_nnf_v3_6.time_stamp_1 = {}
 -- Size: Time Stamp 1
 nse_nsecom_orderentry_nnf_v3_6.time_stamp_1.size = 8
 
+-- Parse: Time Stamp 1
+nse_nsecom_orderentry_nnf_v3_6.time_stamp_1.parse = TvbRange.uint64
+
 -- Dissect: Time Stamp 1
 nse_nsecom_orderentry_nnf_v3_6.time_stamp_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.time_stamp_1.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nse_nsecom_orderentry_nnf_v3_6.time_stamp_1.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsecom_orderentry_nnf_v3_6.fields.time_stamp_1
@@ -6118,6 +6634,9 @@ nse_nsecom_orderentry_nnf_v3_6.time_stamp_2 = {}
 -- Size: Time Stamp 2
 nse_nsecom_orderentry_nnf_v3_6.time_stamp_2.size = 8
 
+-- Parse: Time Stamp 2
+nse_nsecom_orderentry_nnf_v3_6.time_stamp_2.parse = TvbRange.uint64
+
 -- Display: Time Stamp 2
 nse_nsecom_orderentry_nnf_v3_6.time_stamp_2.display = function(value)
   -- Check if field has value
@@ -6135,7 +6654,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.time_stamp_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.time_stamp_2.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nse_nsecom_orderentry_nnf_v3_6.time_stamp_2.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.time_stamp_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.time_stamp_2, range, value, display)
@@ -6149,6 +6668,9 @@ nse_nsecom_orderentry_nnf_v3_6.token = {}
 -- Size: Token
 nse_nsecom_orderentry_nnf_v3_6.token.size = 4
 
+-- Parse: Token
+nse_nsecom_orderentry_nnf_v3_6.token.parse = TvbRange.int
+
 -- Display: Token
 nse_nsecom_orderentry_nnf_v3_6.token.display = function(value)
   return "Token: "..value
@@ -6158,7 +6680,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.token.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.token.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.token.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.token.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.token, range, value, display)
@@ -6172,6 +6694,9 @@ nse_nsecom_orderentry_nnf_v3_6.token_1 = {}
 -- Size: Token 1
 nse_nsecom_orderentry_nnf_v3_6.token_1.size = 4
 
+-- Parse: Token 1
+nse_nsecom_orderentry_nnf_v3_6.token_1.parse = TvbRange.int
+
 -- Display: Token 1
 nse_nsecom_orderentry_nnf_v3_6.token_1.display = function(value)
   return "Token 1: "..value
@@ -6181,7 +6706,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.token_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.token_1.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.token_1.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.token_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.token_1, range, value, display)
@@ -6195,6 +6720,9 @@ nse_nsecom_orderentry_nnf_v3_6.token_2 = {}
 -- Size: Token 2
 nse_nsecom_orderentry_nnf_v3_6.token_2.size = 4
 
+-- Parse: Token 2
+nse_nsecom_orderentry_nnf_v3_6.token_2.parse = TvbRange.int
+
 -- Display: Token 2
 nse_nsecom_orderentry_nnf_v3_6.token_2.display = function(value)
   return "Token 2: "..value
@@ -6204,7 +6732,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.token_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.token_2.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.token_2.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.token_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.token_2, range, value, display)
@@ -6218,6 +6746,9 @@ nse_nsecom_orderentry_nnf_v3_6.token_no = {}
 -- Size: Token No
 nse_nsecom_orderentry_nnf_v3_6.token_no.size = 4
 
+-- Parse: Token No
+nse_nsecom_orderentry_nnf_v3_6.token_no.parse = TvbRange.int
+
 -- Display: Token No
 nse_nsecom_orderentry_nnf_v3_6.token_no.display = function(value)
   return "Token No: "..value
@@ -6227,7 +6758,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.token_no.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.token_no.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.token_no.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.token_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.token_no, range, value, display)
@@ -6241,6 +6772,9 @@ nse_nsecom_orderentry_nnf_v3_6.total_value = {}
 -- Size: Total Value
 nse_nsecom_orderentry_nnf_v3_6.total_value.size = 8
 
+-- Parse: Total Value
+nse_nsecom_orderentry_nnf_v3_6.total_value.parse = TvbRange.float
+
 -- Display: Total Value
 nse_nsecom_orderentry_nnf_v3_6.total_value.display = function(value)
   return "Total Value: "..string.format("%.0f", value)
@@ -6250,7 +6784,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.total_value.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.total_value.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsecom_orderentry_nnf_v3_6.total_value.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.total_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.total_value, range, value, display)
@@ -6264,6 +6798,9 @@ nse_nsecom_orderentry_nnf_v3_6.total_vol_remaining_1 = {}
 -- Size: Total Vol Remaining 1
 nse_nsecom_orderentry_nnf_v3_6.total_vol_remaining_1.size = 4
 
+-- Parse: Total Vol Remaining 1
+nse_nsecom_orderentry_nnf_v3_6.total_vol_remaining_1.parse = TvbRange.int
+
 -- Display: Total Vol Remaining 1
 nse_nsecom_orderentry_nnf_v3_6.total_vol_remaining_1.display = function(value)
   return "Total Vol Remaining 1: "..value
@@ -6273,7 +6810,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.total_vol_remaining_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.total_vol_remaining_1.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.total_vol_remaining_1.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.total_vol_remaining_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.total_vol_remaining_1, range, value, display)
@@ -6287,6 +6824,9 @@ nse_nsecom_orderentry_nnf_v3_6.total_vol_remaining_2 = {}
 -- Size: Total Vol Remaining 2
 nse_nsecom_orderentry_nnf_v3_6.total_vol_remaining_2.size = 4
 
+-- Parse: Total Vol Remaining 2
+nse_nsecom_orderentry_nnf_v3_6.total_vol_remaining_2.parse = TvbRange.int
+
 -- Display: Total Vol Remaining 2
 nse_nsecom_orderentry_nnf_v3_6.total_vol_remaining_2.display = function(value)
   return "Total Vol Remaining 2: "..value
@@ -6296,7 +6836,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.total_vol_remaining_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.total_vol_remaining_2.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.total_vol_remaining_2.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.total_vol_remaining_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.total_vol_remaining_2, range, value, display)
@@ -6310,6 +6850,9 @@ nse_nsecom_orderentry_nnf_v3_6.total_volume_remaining = {}
 -- Size: Total Volume Remaining
 nse_nsecom_orderentry_nnf_v3_6.total_volume_remaining.size = 4
 
+-- Parse: Total Volume Remaining
+nse_nsecom_orderentry_nnf_v3_6.total_volume_remaining.parse = TvbRange.int
+
 -- Display: Total Volume Remaining
 nse_nsecom_orderentry_nnf_v3_6.total_volume_remaining.display = function(value)
   return "Total Volume Remaining: "..value
@@ -6319,7 +6862,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.total_volume_remaining.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.total_volume_remaining.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.total_volume_remaining.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.total_volume_remaining.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.total_volume_remaining, range, value, display)
@@ -6333,6 +6876,9 @@ nse_nsecom_orderentry_nnf_v3_6.trade_book_type = {}
 -- Size: Trade Book Type
 nse_nsecom_orderentry_nnf_v3_6.trade_book_type.size = 1
 
+-- Parse: Trade Book Type
+nse_nsecom_orderentry_nnf_v3_6.trade_book_type.parse = TvbRange.string
+
 -- Display: Trade Book Type
 nse_nsecom_orderentry_nnf_v3_6.trade_book_type.display = function(value)
   return "Trade Book Type: "..value
@@ -6342,7 +6888,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.trade_book_type.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.trade_book_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecom_orderentry_nnf_v3_6.trade_book_type.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.trade_book_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.trade_book_type, range, value, display)
@@ -6356,6 +6902,9 @@ nse_nsecom_orderentry_nnf_v3_6.trader_id = {}
 -- Size: Trader Id
 nse_nsecom_orderentry_nnf_v3_6.trader_id.size = 4
 
+-- Parse: Trader Id
+nse_nsecom_orderentry_nnf_v3_6.trader_id.parse = TvbRange.int
+
 -- Display: Trader Id
 nse_nsecom_orderentry_nnf_v3_6.trader_id.display = function(value)
   return "Trader Id: "..value
@@ -6365,7 +6914,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.trader_id.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.trader_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.trader_id.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.trader_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.trader_id, range, value, display)
@@ -6379,6 +6928,9 @@ nse_nsecom_orderentry_nnf_v3_6.trader_id_1 = {}
 -- Size: Trader Id 1
 nse_nsecom_orderentry_nnf_v3_6.trader_id_1.size = 4
 
+-- Parse: Trader Id 1
+nse_nsecom_orderentry_nnf_v3_6.trader_id_1.parse = TvbRange.int
+
 -- Display: Trader Id 1
 nse_nsecom_orderentry_nnf_v3_6.trader_id_1.display = function(value)
   return "Trader Id 1: "..value
@@ -6388,7 +6940,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.trader_id_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.trader_id_1.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.trader_id_1.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.trader_id_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.trader_id_1, range, value, display)
@@ -6435,6 +6987,9 @@ nse_nsecom_orderentry_nnf_v3_6.trader_number = {}
 -- Size: Trader Number
 nse_nsecom_orderentry_nnf_v3_6.trader_number.size = 4
 
+-- Parse: Trader Number
+nse_nsecom_orderentry_nnf_v3_6.trader_number.parse = TvbRange.int
+
 -- Display: Trader Number
 nse_nsecom_orderentry_nnf_v3_6.trader_number.display = function(value)
   return "Trader Number: "..value
@@ -6444,7 +6999,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.trader_number.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.trader_number.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.trader_number.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.trader_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.trader_number, range, value, display)
@@ -6457,6 +7012,9 @@ nse_nsecom_orderentry_nnf_v3_6.transaction_code = {}
 
 -- Size: Transaction Code
 nse_nsecom_orderentry_nnf_v3_6.transaction_code.size = 2
+
+-- Parse: Transaction Code
+nse_nsecom_orderentry_nnf_v3_6.transaction_code.parse = TvbRange.int
 
 -- Display: Transaction Code
 nse_nsecom_orderentry_nnf_v3_6.transaction_code.labels = {
@@ -6580,7 +7138,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.transaction_code.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.transaction_code.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.transaction_code.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.transaction_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.transaction_code, range, value, display)
@@ -6594,6 +7152,9 @@ nse_nsecom_orderentry_nnf_v3_6.trd_mod_cxl_bit = {}
 -- Size: Trd Mod Cxl Bit
 nse_nsecom_orderentry_nnf_v3_6.trd_mod_cxl_bit.size = 1
 
+-- Parse: Trd Mod Cxl Bit
+nse_nsecom_orderentry_nnf_v3_6.trd_mod_cxl_bit.parse = TvbRange.string
+
 -- Display: Trd Mod Cxl Bit
 nse_nsecom_orderentry_nnf_v3_6.trd_mod_cxl_bit.display = function(value)
   return "Trd Mod Cxl Bit: "..value
@@ -6603,7 +7164,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.trd_mod_cxl_bit.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.trd_mod_cxl_bit.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecom_orderentry_nnf_v3_6.trd_mod_cxl_bit.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.trd_mod_cxl_bit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.trd_mod_cxl_bit, range, value, display)
@@ -6616,6 +7177,9 @@ nse_nsecom_orderentry_nnf_v3_6.trigger_price = {}
 
 -- Size: Trigger Price
 nse_nsecom_orderentry_nnf_v3_6.trigger_price.size = 4
+
+-- Parse: Trigger Price
+nse_nsecom_orderentry_nnf_v3_6.trigger_price.parse = TvbRange.int
 
 -- Display: Trigger Price
 nse_nsecom_orderentry_nnf_v3_6.trigger_price.display = function(value)
@@ -6631,7 +7195,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.trigger_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.trigger_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsecom_orderentry_nnf_v3_6.trigger_price.parse(range)
   local value = nse_nsecom_orderentry_nnf_v3_6.trigger_price.translate(raw)
   local display = nse_nsecom_orderentry_nnf_v3_6.trigger_price.display(value, buffer, offset, packet, parent)
 
@@ -6645,6 +7209,9 @@ nse_nsecom_orderentry_nnf_v3_6.trigger_price_1 = {}
 
 -- Size: Trigger Price 1
 nse_nsecom_orderentry_nnf_v3_6.trigger_price_1.size = 4
+
+-- Parse: Trigger Price 1
+nse_nsecom_orderentry_nnf_v3_6.trigger_price_1.parse = TvbRange.int
 
 -- Display: Trigger Price 1
 nse_nsecom_orderentry_nnf_v3_6.trigger_price_1.display = function(value)
@@ -6660,7 +7227,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.trigger_price_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.trigger_price_1.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsecom_orderentry_nnf_v3_6.trigger_price_1.parse(range)
   local value = nse_nsecom_orderentry_nnf_v3_6.trigger_price_1.translate(raw)
   local display = nse_nsecom_orderentry_nnf_v3_6.trigger_price_1.display(value, buffer, offset, packet, parent)
 
@@ -6674,6 +7241,9 @@ nse_nsecom_orderentry_nnf_v3_6.trigger_price_2 = {}
 
 -- Size: Trigger Price 2
 nse_nsecom_orderentry_nnf_v3_6.trigger_price_2.size = 4
+
+-- Parse: Trigger Price 2
+nse_nsecom_orderentry_nnf_v3_6.trigger_price_2.parse = TvbRange.int
 
 -- Display: Trigger Price 2
 nse_nsecom_orderentry_nnf_v3_6.trigger_price_2.display = function(value)
@@ -6689,7 +7259,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.trigger_price_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.trigger_price_2.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsecom_orderentry_nnf_v3_6.trigger_price_2.parse(range)
   local value = nse_nsecom_orderentry_nnf_v3_6.trigger_price_2.translate(raw)
   local display = nse_nsecom_orderentry_nnf_v3_6.trigger_price_2.display(value, buffer, offset, packet, parent)
 
@@ -6704,6 +7274,9 @@ nse_nsecom_orderentry_nnf_v3_6.update_portfolio = {}
 -- Size: Update Portfolio
 nse_nsecom_orderentry_nnf_v3_6.update_portfolio.size = 1
 
+-- Parse: Update Portfolio
+nse_nsecom_orderentry_nnf_v3_6.update_portfolio.parse = TvbRange.string
+
 -- Display: Update Portfolio
 nse_nsecom_orderentry_nnf_v3_6.update_portfolio.display = function(value)
   return "Update Portfolio: "..value
@@ -6713,7 +7286,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.update_portfolio.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.update_portfolio.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecom_orderentry_nnf_v3_6.update_portfolio.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.update_portfolio.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.update_portfolio, range, value, display)
@@ -6727,6 +7300,9 @@ nse_nsecom_orderentry_nnf_v3_6.user_id = {}
 -- Size: User Id
 nse_nsecom_orderentry_nnf_v3_6.user_id.size = 4
 
+-- Parse: User Id
+nse_nsecom_orderentry_nnf_v3_6.user_id.parse = TvbRange.int
+
 -- Display: User Id
 nse_nsecom_orderentry_nnf_v3_6.user_id.display = function(value)
   return "User Id: "..value
@@ -6736,7 +7312,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.user_id.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.user_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.user_id.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.user_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.user_id, range, value, display)
@@ -6773,6 +7349,9 @@ nse_nsecom_orderentry_nnf_v3_6.user_order_buy_value_limit = {}
 -- Size: User Order Buy Value Limit
 nse_nsecom_orderentry_nnf_v3_6.user_order_buy_value_limit.size = 8
 
+-- Parse: User Order Buy Value Limit
+nse_nsecom_orderentry_nnf_v3_6.user_order_buy_value_limit.parse = TvbRange.float
+
 -- Display: User Order Buy Value Limit
 nse_nsecom_orderentry_nnf_v3_6.user_order_buy_value_limit.display = function(value)
   return "User Order Buy Value Limit: "..string.format("%.0f", value)
@@ -6782,7 +7361,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.user_order_buy_value_limit.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.user_order_buy_value_limit.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsecom_orderentry_nnf_v3_6.user_order_buy_value_limit.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.user_order_buy_value_limit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.user_order_buy_value_limit, range, value, display)
@@ -6796,6 +7375,9 @@ nse_nsecom_orderentry_nnf_v3_6.user_order_sell_value_limit = {}
 -- Size: User Order Sell Value Limit
 nse_nsecom_orderentry_nnf_v3_6.user_order_sell_value_limit.size = 8
 
+-- Parse: User Order Sell Value Limit
+nse_nsecom_orderentry_nnf_v3_6.user_order_sell_value_limit.parse = TvbRange.float
+
 -- Display: User Order Sell Value Limit
 nse_nsecom_orderentry_nnf_v3_6.user_order_sell_value_limit.display = function(value)
   return "User Order Sell Value Limit: "..string.format("%.0f", value)
@@ -6805,7 +7387,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.user_order_sell_value_limit.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.user_order_sell_value_limit.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsecom_orderentry_nnf_v3_6.user_order_sell_value_limit.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.user_order_sell_value_limit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.user_order_sell_value_limit, range, value, display)
@@ -6819,6 +7401,9 @@ nse_nsecom_orderentry_nnf_v3_6.user_order_used_buy_value_limit = {}
 -- Size: User Order Used Buy Value Limit
 nse_nsecom_orderentry_nnf_v3_6.user_order_used_buy_value_limit.size = 8
 
+-- Parse: User Order Used Buy Value Limit
+nse_nsecom_orderentry_nnf_v3_6.user_order_used_buy_value_limit.parse = TvbRange.float
+
 -- Display: User Order Used Buy Value Limit
 nse_nsecom_orderentry_nnf_v3_6.user_order_used_buy_value_limit.display = function(value)
   return "User Order Used Buy Value Limit: "..string.format("%.0f", value)
@@ -6828,7 +7413,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.user_order_used_buy_value_limit.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.user_order_used_buy_value_limit.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsecom_orderentry_nnf_v3_6.user_order_used_buy_value_limit.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.user_order_used_buy_value_limit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.user_order_used_buy_value_limit, range, value, display)
@@ -6842,6 +7427,9 @@ nse_nsecom_orderentry_nnf_v3_6.user_order_used_sell_value_limit = {}
 -- Size: User Order Used Sell Value Limit
 nse_nsecom_orderentry_nnf_v3_6.user_order_used_sell_value_limit.size = 8
 
+-- Parse: User Order Used Sell Value Limit
+nse_nsecom_orderentry_nnf_v3_6.user_order_used_sell_value_limit.parse = TvbRange.float
+
 -- Display: User Order Used Sell Value Limit
 nse_nsecom_orderentry_nnf_v3_6.user_order_used_sell_value_limit.display = function(value)
   return "User Order Used Sell Value Limit: "..string.format("%.0f", value)
@@ -6851,7 +7439,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.user_order_used_sell_value_limit.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.user_order_used_sell_value_limit.size
   local range = buffer(offset, length)
-  local value = range:float()
+  local value = nse_nsecom_orderentry_nnf_v3_6.user_order_used_sell_value_limit.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.user_order_used_sell_value_limit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.user_order_used_sell_value_limit, range, value, display)
@@ -6865,6 +7453,9 @@ nse_nsecom_orderentry_nnf_v3_6.user_type = {}
 -- Size: User Type
 nse_nsecom_orderentry_nnf_v3_6.user_type.size = 2
 
+-- Parse: User Type
+nse_nsecom_orderentry_nnf_v3_6.user_type.parse = TvbRange.int
+
 -- Display: User Type
 nse_nsecom_orderentry_nnf_v3_6.user_type.display = function(value)
   return "User Type: "..value
@@ -6874,7 +7465,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.user_type.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.user_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.user_type.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.user_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.user_type, range, value, display)
@@ -6888,6 +7479,9 @@ nse_nsecom_orderentry_nnf_v3_6.version_number = {}
 -- Size: Version Number
 nse_nsecom_orderentry_nnf_v3_6.version_number.size = 4
 
+-- Parse: Version Number
+nse_nsecom_orderentry_nnf_v3_6.version_number.parse = TvbRange.int
+
 -- Display: Version Number
 nse_nsecom_orderentry_nnf_v3_6.version_number.display = function(value)
   return "Version Number: "..value
@@ -6897,7 +7491,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.version_number.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.version_number.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.version_number.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.version_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.version_number, range, value, display)
@@ -6911,6 +7505,9 @@ nse_nsecom_orderentry_nnf_v3_6.volume = {}
 -- Size: Volume
 nse_nsecom_orderentry_nnf_v3_6.volume.size = 4
 
+-- Parse: Volume
+nse_nsecom_orderentry_nnf_v3_6.volume.parse = TvbRange.int
+
 -- Display: Volume
 nse_nsecom_orderentry_nnf_v3_6.volume.display = function(value)
   return "Volume: "..value
@@ -6920,7 +7517,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.volume.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.volume.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.volume.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.volume, range, value, display)
@@ -6934,6 +7531,9 @@ nse_nsecom_orderentry_nnf_v3_6.volume_1 = {}
 -- Size: Volume 1
 nse_nsecom_orderentry_nnf_v3_6.volume_1.size = 4
 
+-- Parse: Volume 1
+nse_nsecom_orderentry_nnf_v3_6.volume_1.parse = TvbRange.int
+
 -- Display: Volume 1
 nse_nsecom_orderentry_nnf_v3_6.volume_1.display = function(value)
   return "Volume 1: "..value
@@ -6943,7 +7543,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.volume_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.volume_1.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.volume_1.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.volume_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.volume_1, range, value, display)
@@ -6957,6 +7557,9 @@ nse_nsecom_orderentry_nnf_v3_6.volume_2 = {}
 -- Size: Volume 2
 nse_nsecom_orderentry_nnf_v3_6.volume_2.size = 4
 
+-- Parse: Volume 2
+nse_nsecom_orderentry_nnf_v3_6.volume_2.parse = TvbRange.int
+
 -- Display: Volume 2
 nse_nsecom_orderentry_nnf_v3_6.volume_2.display = function(value)
   return "Volume 2: "..value
@@ -6966,7 +7569,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.volume_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.volume_2.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.volume_2.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.volume_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.volume_2, range, value, display)
@@ -6980,6 +7583,9 @@ nse_nsecom_orderentry_nnf_v3_6.volume_filled_today = {}
 -- Size: Volume Filled Today
 nse_nsecom_orderentry_nnf_v3_6.volume_filled_today.size = 4
 
+-- Parse: Volume Filled Today
+nse_nsecom_orderentry_nnf_v3_6.volume_filled_today.parse = TvbRange.int
+
 -- Display: Volume Filled Today
 nse_nsecom_orderentry_nnf_v3_6.volume_filled_today.display = function(value)
   return "Volume Filled Today: "..value
@@ -6989,7 +7595,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.volume_filled_today.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.volume_filled_today.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.volume_filled_today.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.volume_filled_today.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.volume_filled_today, range, value, display)
@@ -7003,6 +7609,9 @@ nse_nsecom_orderentry_nnf_v3_6.volume_filled_today_1 = {}
 -- Size: Volume Filled Today 1
 nse_nsecom_orderentry_nnf_v3_6.volume_filled_today_1.size = 4
 
+-- Parse: Volume Filled Today 1
+nse_nsecom_orderentry_nnf_v3_6.volume_filled_today_1.parse = TvbRange.int
+
 -- Display: Volume Filled Today 1
 nse_nsecom_orderentry_nnf_v3_6.volume_filled_today_1.display = function(value)
   return "Volume Filled Today 1: "..value
@@ -7012,7 +7621,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.volume_filled_today_1.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.volume_filled_today_1.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.volume_filled_today_1.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.volume_filled_today_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.volume_filled_today_1, range, value, display)
@@ -7026,6 +7635,9 @@ nse_nsecom_orderentry_nnf_v3_6.volume_filled_today_2 = {}
 -- Size: Volume Filled Today 2
 nse_nsecom_orderentry_nnf_v3_6.volume_filled_today_2.size = 4
 
+-- Parse: Volume Filled Today 2
+nse_nsecom_orderentry_nnf_v3_6.volume_filled_today_2.parse = TvbRange.int
+
 -- Display: Volume Filled Today 2
 nse_nsecom_orderentry_nnf_v3_6.volume_filled_today_2.display = function(value)
   return "Volume Filled Today 2: "..value
@@ -7035,7 +7647,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.volume_filled_today_2.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.volume_filled_today_2.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.volume_filled_today_2.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.volume_filled_today_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.volume_filled_today_2, range, value, display)
@@ -7049,6 +7661,9 @@ nse_nsecom_orderentry_nnf_v3_6.volume_freeze_percent = {}
 -- Size: Volume Freeze Percent
 nse_nsecom_orderentry_nnf_v3_6.volume_freeze_percent.size = 2
 
+-- Parse: Volume Freeze Percent
+nse_nsecom_orderentry_nnf_v3_6.volume_freeze_percent.parse = TvbRange.int
+
 -- Display: Volume Freeze Percent
 nse_nsecom_orderentry_nnf_v3_6.volume_freeze_percent.display = function(value)
   return "Volume Freeze Percent: "..value
@@ -7058,7 +7673,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.volume_freeze_percent.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.volume_freeze_percent.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.volume_freeze_percent.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.volume_freeze_percent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.volume_freeze_percent, range, value, display)
@@ -7071,6 +7686,9 @@ nse_nsecom_orderentry_nnf_v3_6.wap = {}
 
 -- Size: Wap
 nse_nsecom_orderentry_nnf_v3_6.wap.size = 4
+
+-- Parse: Wap
+nse_nsecom_orderentry_nnf_v3_6.wap.parse = TvbRange.int
 
 -- Display: Wap
 nse_nsecom_orderentry_nnf_v3_6.wap.display = function(value)
@@ -7086,7 +7704,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.wap.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.wap.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nse_nsecom_orderentry_nnf_v3_6.wap.parse(range)
   local value = nse_nsecom_orderentry_nnf_v3_6.wap.translate(raw)
   local display = nse_nsecom_orderentry_nnf_v3_6.wap.display(value, buffer, offset, packet, parent)
 
@@ -7101,6 +7719,9 @@ nse_nsecom_orderentry_nnf_v3_6.warning_percent = {}
 -- Size: Warning Percent
 nse_nsecom_orderentry_nnf_v3_6.warning_percent.size = 2
 
+-- Parse: Warning Percent
+nse_nsecom_orderentry_nnf_v3_6.warning_percent.parse = TvbRange.int
+
 -- Display: Warning Percent
 nse_nsecom_orderentry_nnf_v3_6.warning_percent.display = function(value)
   return "Warning Percent: "..value
@@ -7110,7 +7731,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.warning_percent.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecom_orderentry_nnf_v3_6.warning_percent.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = nse_nsecom_orderentry_nnf_v3_6.warning_percent.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.warning_percent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.warning_percent, range, value, display)
@@ -8564,6 +9185,9 @@ nse_nsecom_orderentry_nnf_v3_6.st_broker_eligibility_per_mkt = {}
 -- Size: St Broker Eligibility Per Mkt
 nse_nsecom_orderentry_nnf_v3_6.st_broker_eligibility_per_mkt.size = 2
 
+-- Parse: St Broker Eligibility Per Mkt
+nse_nsecom_orderentry_nnf_v3_6.st_broker_eligibility_per_mkt.parse = TvbRange.uint
+
 -- Display: St Broker Eligibility Per Mkt
 nse_nsecom_orderentry_nnf_v3_6.st_broker_eligibility_per_mkt.display = function(range, value, packet, parent)
   local flags = {}
@@ -8611,7 +9235,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.st_broker_eligibility_per_mkt.dissect = function(buffer, offset, packet, parent)
   local size = nse_nsecom_orderentry_nnf_v3_6.st_broker_eligibility_per_mkt.size
   local range = buffer(offset, size)
-  local value = range:uint()
+  local value = nse_nsecom_orderentry_nnf_v3_6.st_broker_eligibility_per_mkt.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.st_broker_eligibility_per_mkt.display(range, value, packet, parent)
   local element = parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.st_broker_eligibility_per_mkt, range, display)
 
@@ -9304,6 +9928,9 @@ nse_nsecom_orderentry_nnf_v3_6.additional_order_flags = {}
 -- Size: Additional Order Flags
 nse_nsecom_orderentry_nnf_v3_6.additional_order_flags.size = 1
 
+-- Parse: Additional Order Flags
+nse_nsecom_orderentry_nnf_v3_6.additional_order_flags.parse = TvbRange.le_uint
+
 -- Display: Additional Order Flags
 nse_nsecom_orderentry_nnf_v3_6.additional_order_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -9350,7 +9977,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.additional_order_flags.dissect = function(buffer, offset, packet, parent)
   local size = nse_nsecom_orderentry_nnf_v3_6.additional_order_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = nse_nsecom_orderentry_nnf_v3_6.additional_order_flags.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.additional_order_flags.display(range, value, packet, parent)
   local element = parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.additional_order_flags, range, display)
 
@@ -9426,6 +10053,9 @@ nse_nsecom_orderentry_nnf_v3_6.st_order_flags = {}
 
 -- Size: St Order Flags
 nse_nsecom_orderentry_nnf_v3_6.st_order_flags.size = 2
+
+-- Parse: St Order Flags
+nse_nsecom_orderentry_nnf_v3_6.st_order_flags.parse = TvbRange.uint
 
 -- Display: St Order Flags
 nse_nsecom_orderentry_nnf_v3_6.st_order_flags.display = function(range, value, packet, parent)
@@ -9537,7 +10167,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.st_order_flags.dissect = function(buffer, offset, packet, parent)
   local size = nse_nsecom_orderentry_nnf_v3_6.st_order_flags.size
   local range = buffer(offset, size)
-  local value = range:uint()
+  local value = nse_nsecom_orderentry_nnf_v3_6.st_order_flags.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.st_order_flags.display(range, value, packet, parent)
   local element = parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.st_order_flags, range, display)
 
@@ -21022,6 +21652,9 @@ nse_nsecom_orderentry_nnf_v3_6.st_stock_eligible_indicators = {}
 -- Size: St Stock Eligible Indicators
 nse_nsecom_orderentry_nnf_v3_6.st_stock_eligible_indicators.size = 2
 
+-- Parse: St Stock Eligible Indicators
+nse_nsecom_orderentry_nnf_v3_6.st_stock_eligible_indicators.parse = TvbRange.uint
+
 -- Display: St Stock Eligible Indicators
 nse_nsecom_orderentry_nnf_v3_6.st_stock_eligible_indicators.display = function(range, value, packet, parent)
   local flags = {}
@@ -21062,7 +21695,7 @@ end
 nse_nsecom_orderentry_nnf_v3_6.st_stock_eligible_indicators.dissect = function(buffer, offset, packet, parent)
   local size = nse_nsecom_orderentry_nnf_v3_6.st_stock_eligible_indicators.size
   local range = buffer(offset, size)
-  local value = range:uint()
+  local value = nse_nsecom_orderentry_nnf_v3_6.st_stock_eligible_indicators.parse(range)
   local display = nse_nsecom_orderentry_nnf_v3_6.st_stock_eligible_indicators.display(range, value, packet, parent)
   local element = parent:add(omi_nse_nsecom_orderentry_nnf_v3_6.fields.st_stock_eligible_indicators, range, display)
 

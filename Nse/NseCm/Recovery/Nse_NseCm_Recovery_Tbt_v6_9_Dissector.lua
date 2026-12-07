@@ -62,11 +62,11 @@ omi_nse_nsecm_recovery_tbt_v6_9.fields.trade_message = ProtoField.new("Trade Mes
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nse_nsecm_recovery_tbt_v6_9.experts.undecoded = ProtoExpert.new("omi.nse.nsecm.recovery.tbt.v6.9.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nse_nsecm_recovery_tbt_v6_9.experts.trailing_bytes = ProtoExpert.new("omi.nse.nsecm.recovery.tbt.v6.9.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_nse_nsecm_recovery_tbt_v6_9.experts.message_length_too_small = ProtoExpert.new("omi.nse.nsecm.recovery.tbt.v6.9.messagelengthtoosmall", "Message Length too small to reach the end of its Stream Header", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nse_nsecm_recovery_tbt_v6_9.experts.message_type_unknown = ProtoExpert.new("omi.nse.nsecm.recovery.tbt.v6.9.messagetypeunknown", "Message Type names nothing Payload dissects", expert.group.UNDECODED, expert.severity.WARN)
-omi_nse_nsecm_recovery_tbt_v6_9.experts.client_message_type_unknown = ProtoExpert.new("omi.nse.nsecm.recovery.tbt.v6.9.clientmessagetypeunknown", "Client Message Type names nothing Client Payload dissects", expert.group.UNDECODED, expert.severity.WARN)
+omi_nse_nsecm_recovery_tbt_v6_9.experts.undecoded = ProtoExpert.new("nse.nsecm.recovery.tbt.v6.9.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nse_nsecm_recovery_tbt_v6_9.experts.trailing_bytes = ProtoExpert.new("nse.nsecm.recovery.tbt.v6.9.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nse_nsecm_recovery_tbt_v6_9.experts.message_length_too_small = ProtoExpert.new("nse.nsecm.recovery.tbt.v6.9.messagelengthtoosmall", "Message Length too small to reach the end of its Stream Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nse_nsecm_recovery_tbt_v6_9.experts.message_type_unknown = ProtoExpert.new("nse.nsecm.recovery.tbt.v6.9.messagetypeunknown", "Message Type names nothing Payload dissects", expert.group.UNDECODED, expert.severity.WARN)
+omi_nse_nsecm_recovery_tbt_v6_9.experts.client_message_type_unknown = ProtoExpert.new("nse.nsecm.recovery.tbt.v6.9.clientmessagetypeunknown", "Client Message Type names nothing Client Payload dissects", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nse NseCm Recovery Tbt 6.9 Formatting
@@ -168,6 +168,9 @@ nse_nsecm_recovery_tbt_v6_9.buy_order_id = {}
 -- Size: Buy Order Id
 nse_nsecm_recovery_tbt_v6_9.buy_order_id.size = 8
 
+-- Parse: Buy Order Id
+nse_nsecm_recovery_tbt_v6_9.buy_order_id.parse = TvbRange.le_float
+
 -- Display: Buy Order Id
 nse_nsecm_recovery_tbt_v6_9.buy_order_id.display = function(value)
   return "Buy Order Id: "..string.format("%.0f", value)
@@ -177,7 +180,7 @@ end
 nse_nsecm_recovery_tbt_v6_9.buy_order_id.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecm_recovery_tbt_v6_9.buy_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nse_nsecm_recovery_tbt_v6_9.buy_order_id.parse(range)
   local display = nse_nsecm_recovery_tbt_v6_9.buy_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_recovery_tbt_v6_9.fields.buy_order_id, range, value, display)
@@ -190,6 +193,9 @@ nse_nsecm_recovery_tbt_v6_9.client_message_type = {}
 
 -- Size: Client Message Type
 nse_nsecm_recovery_tbt_v6_9.client_message_type.size = 1
+
+-- Parse: Client Message Type
+nse_nsecm_recovery_tbt_v6_9.client_message_type.parse = TvbRange.string
 
 -- Display: Client Message Type
 nse_nsecm_recovery_tbt_v6_9.client_message_type.labels = {
@@ -204,7 +210,7 @@ end
 nse_nsecm_recovery_tbt_v6_9.client_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecm_recovery_tbt_v6_9.client_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecm_recovery_tbt_v6_9.client_message_type.parse(range)
   local display = nse_nsecm_recovery_tbt_v6_9.client_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_recovery_tbt_v6_9.fields.client_message_type, range, value, display)
@@ -218,6 +224,9 @@ nse_nsecm_recovery_tbt_v6_9.end_sequence_number = {}
 -- Size: End Sequence Number
 nse_nsecm_recovery_tbt_v6_9.end_sequence_number.size = 4
 
+-- Parse: End Sequence Number
+nse_nsecm_recovery_tbt_v6_9.end_sequence_number.parse = TvbRange.le_uint
+
 -- Display: End Sequence Number
 nse_nsecm_recovery_tbt_v6_9.end_sequence_number.display = function(value)
   return "End Sequence Number: "..value
@@ -227,7 +236,7 @@ end
 nse_nsecm_recovery_tbt_v6_9.end_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecm_recovery_tbt_v6_9.end_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nse_nsecm_recovery_tbt_v6_9.end_sequence_number.parse(range)
   local display = nse_nsecm_recovery_tbt_v6_9.end_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_recovery_tbt_v6_9.fields.end_sequence_number, range, value, display)
@@ -241,6 +250,9 @@ nse_nsecm_recovery_tbt_v6_9.last_sequence_no = {}
 -- Size: Last Sequence No
 nse_nsecm_recovery_tbt_v6_9.last_sequence_no.size = 4
 
+-- Parse: Last Sequence No
+nse_nsecm_recovery_tbt_v6_9.last_sequence_no.parse = TvbRange.le_uint
+
 -- Display: Last Sequence No
 nse_nsecm_recovery_tbt_v6_9.last_sequence_no.display = function(value)
   return "Last Sequence No: "..value
@@ -250,7 +262,7 @@ end
 nse_nsecm_recovery_tbt_v6_9.last_sequence_no.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecm_recovery_tbt_v6_9.last_sequence_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nse_nsecm_recovery_tbt_v6_9.last_sequence_no.parse(range)
   local display = nse_nsecm_recovery_tbt_v6_9.last_sequence_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_recovery_tbt_v6_9.fields.last_sequence_no, range, value, display)
@@ -264,6 +276,9 @@ nse_nsecm_recovery_tbt_v6_9.message_length = {}
 -- Size: Message Length
 nse_nsecm_recovery_tbt_v6_9.message_length.size = 2
 
+-- Parse: Message Length
+nse_nsecm_recovery_tbt_v6_9.message_length.parse = TvbRange.le_int
+
 -- Display: Message Length
 nse_nsecm_recovery_tbt_v6_9.message_length.display = function(value)
   return "Message Length: "..value
@@ -273,7 +288,7 @@ end
 nse_nsecm_recovery_tbt_v6_9.message_length.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecm_recovery_tbt_v6_9.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nse_nsecm_recovery_tbt_v6_9.message_length.parse(range)
   local display = nse_nsecm_recovery_tbt_v6_9.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_recovery_tbt_v6_9.fields.message_length, range, value, display)
@@ -286,6 +301,9 @@ nse_nsecm_recovery_tbt_v6_9.message_type = {}
 
 -- Size: Message Type
 nse_nsecm_recovery_tbt_v6_9.message_type.size = 1
+
+-- Parse: Message Type
+nse_nsecm_recovery_tbt_v6_9.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 nse_nsecm_recovery_tbt_v6_9.message_type.labels = {
@@ -310,7 +328,7 @@ end
 nse_nsecm_recovery_tbt_v6_9.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecm_recovery_tbt_v6_9.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecm_recovery_tbt_v6_9.message_type.parse(range)
   local display = nse_nsecm_recovery_tbt_v6_9.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_recovery_tbt_v6_9.fields.message_type, range, value, display)
@@ -324,6 +342,9 @@ nse_nsecm_recovery_tbt_v6_9.order_id = {}
 -- Size: Order Id
 nse_nsecm_recovery_tbt_v6_9.order_id.size = 8
 
+-- Parse: Order Id
+nse_nsecm_recovery_tbt_v6_9.order_id.parse = TvbRange.le_float
+
 -- Display: Order Id
 nse_nsecm_recovery_tbt_v6_9.order_id.display = function(value)
   return "Order Id: "..string.format("%.0f", value)
@@ -333,7 +354,7 @@ end
 nse_nsecm_recovery_tbt_v6_9.order_id.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecm_recovery_tbt_v6_9.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nse_nsecm_recovery_tbt_v6_9.order_id.parse(range)
   local display = nse_nsecm_recovery_tbt_v6_9.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_recovery_tbt_v6_9.fields.order_id, range, value, display)
@@ -346,6 +367,9 @@ nse_nsecm_recovery_tbt_v6_9.order_type = {}
 
 -- Size: Order Type
 nse_nsecm_recovery_tbt_v6_9.order_type.size = 1
+
+-- Parse: Order Type
+nse_nsecm_recovery_tbt_v6_9.order_type.parse = TvbRange.string
 
 -- Display: Order Type
 nse_nsecm_recovery_tbt_v6_9.order_type.labels = {
@@ -361,7 +385,7 @@ end
 nse_nsecm_recovery_tbt_v6_9.order_type.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecm_recovery_tbt_v6_9.order_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecm_recovery_tbt_v6_9.order_type.parse(range)
   local display = nse_nsecm_recovery_tbt_v6_9.order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_recovery_tbt_v6_9.fields.order_type, range, value, display)
@@ -374,6 +398,9 @@ nse_nsecm_recovery_tbt_v6_9.price = {}
 
 -- Size: Price
 nse_nsecm_recovery_tbt_v6_9.price.size = 4
+
+-- Parse: Price
+nse_nsecm_recovery_tbt_v6_9.price.parse = TvbRange.le_int
 
 -- Display: Price
 nse_nsecm_recovery_tbt_v6_9.price.display = function(value)
@@ -389,7 +416,7 @@ end
 nse_nsecm_recovery_tbt_v6_9.price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecm_recovery_tbt_v6_9.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = nse_nsecm_recovery_tbt_v6_9.price.parse(range)
   local value = nse_nsecm_recovery_tbt_v6_9.price.translate(raw)
   local display = nse_nsecm_recovery_tbt_v6_9.price.display(value, buffer, offset, packet, parent)
 
@@ -404,6 +431,9 @@ nse_nsecm_recovery_tbt_v6_9.quantity = {}
 -- Size: Quantity
 nse_nsecm_recovery_tbt_v6_9.quantity.size = 4
 
+-- Parse: Quantity
+nse_nsecm_recovery_tbt_v6_9.quantity.parse = TvbRange.le_int
+
 -- Display: Quantity
 nse_nsecm_recovery_tbt_v6_9.quantity.display = function(value)
   return "Quantity: "..value
@@ -413,7 +443,7 @@ end
 nse_nsecm_recovery_tbt_v6_9.quantity.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecm_recovery_tbt_v6_9.quantity.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nse_nsecm_recovery_tbt_v6_9.quantity.parse(range)
   local display = nse_nsecm_recovery_tbt_v6_9.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_recovery_tbt_v6_9.fields.quantity, range, value, display)
@@ -426,6 +456,9 @@ nse_nsecm_recovery_tbt_v6_9.request_status = {}
 
 -- Size: Request Status
 nse_nsecm_recovery_tbt_v6_9.request_status.size = 1
+
+-- Parse: Request Status
+nse_nsecm_recovery_tbt_v6_9.request_status.parse = TvbRange.string
 
 -- Display: Request Status
 nse_nsecm_recovery_tbt_v6_9.request_status.labels = {
@@ -441,7 +474,7 @@ end
 nse_nsecm_recovery_tbt_v6_9.request_status.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecm_recovery_tbt_v6_9.request_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nse_nsecm_recovery_tbt_v6_9.request_status.parse(range)
   local display = nse_nsecm_recovery_tbt_v6_9.request_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_recovery_tbt_v6_9.fields.request_status, range, value, display)
@@ -455,6 +488,9 @@ nse_nsecm_recovery_tbt_v6_9.sell_order_id = {}
 -- Size: Sell Order Id
 nse_nsecm_recovery_tbt_v6_9.sell_order_id.size = 8
 
+-- Parse: Sell Order Id
+nse_nsecm_recovery_tbt_v6_9.sell_order_id.parse = TvbRange.le_float
+
 -- Display: Sell Order Id
 nse_nsecm_recovery_tbt_v6_9.sell_order_id.display = function(value)
   return "Sell Order Id: "..string.format("%.0f", value)
@@ -464,7 +500,7 @@ end
 nse_nsecm_recovery_tbt_v6_9.sell_order_id.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecm_recovery_tbt_v6_9.sell_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nse_nsecm_recovery_tbt_v6_9.sell_order_id.parse(range)
   local display = nse_nsecm_recovery_tbt_v6_9.sell_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_recovery_tbt_v6_9.fields.sell_order_id, range, value, display)
@@ -478,6 +514,9 @@ nse_nsecm_recovery_tbt_v6_9.sequence_number = {}
 -- Size: Sequence Number
 nse_nsecm_recovery_tbt_v6_9.sequence_number.size = 4
 
+-- Parse: Sequence Number
+nse_nsecm_recovery_tbt_v6_9.sequence_number.parse = TvbRange.le_uint
+
 -- Display: Sequence Number
 nse_nsecm_recovery_tbt_v6_9.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -487,7 +526,7 @@ end
 nse_nsecm_recovery_tbt_v6_9.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecm_recovery_tbt_v6_9.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nse_nsecm_recovery_tbt_v6_9.sequence_number.parse(range)
   local display = nse_nsecm_recovery_tbt_v6_9.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_recovery_tbt_v6_9.fields.sequence_number, range, value, display)
@@ -501,6 +540,9 @@ nse_nsecm_recovery_tbt_v6_9.start_sequence_number = {}
 -- Size: Start Sequence Number
 nse_nsecm_recovery_tbt_v6_9.start_sequence_number.size = 4
 
+-- Parse: Start Sequence Number
+nse_nsecm_recovery_tbt_v6_9.start_sequence_number.parse = TvbRange.le_uint
+
 -- Display: Start Sequence Number
 nse_nsecm_recovery_tbt_v6_9.start_sequence_number.display = function(value)
   return "Start Sequence Number: "..value
@@ -510,7 +552,7 @@ end
 nse_nsecm_recovery_tbt_v6_9.start_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecm_recovery_tbt_v6_9.start_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nse_nsecm_recovery_tbt_v6_9.start_sequence_number.parse(range)
   local display = nse_nsecm_recovery_tbt_v6_9.start_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_recovery_tbt_v6_9.fields.start_sequence_number, range, value, display)
@@ -524,6 +566,9 @@ nse_nsecm_recovery_tbt_v6_9.stream_id = {}
 -- Size: Stream Id
 nse_nsecm_recovery_tbt_v6_9.stream_id.size = 2
 
+-- Parse: Stream Id
+nse_nsecm_recovery_tbt_v6_9.stream_id.parse = TvbRange.le_int
+
 -- Display: Stream Id
 nse_nsecm_recovery_tbt_v6_9.stream_id.display = function(value)
   return "Stream Id: "..value
@@ -533,7 +578,7 @@ end
 nse_nsecm_recovery_tbt_v6_9.stream_id.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecm_recovery_tbt_v6_9.stream_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nse_nsecm_recovery_tbt_v6_9.stream_id.parse(range)
   local display = nse_nsecm_recovery_tbt_v6_9.stream_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_recovery_tbt_v6_9.fields.stream_id, range, value, display)
@@ -547,11 +592,14 @@ nse_nsecm_recovery_tbt_v6_9.timestamp = {}
 -- Size: Timestamp
 nse_nsecm_recovery_tbt_v6_9.timestamp.size = 8
 
+-- Parse: Timestamp
+nse_nsecm_recovery_tbt_v6_9.timestamp.parse = TvbRange.le_int64
+
 -- Dissect: Timestamp
 nse_nsecm_recovery_tbt_v6_9.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecm_recovery_tbt_v6_9.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nse_nsecm_recovery_tbt_v6_9.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nse_nsecm_recovery_tbt_v6_9.fields.timestamp
@@ -580,6 +628,9 @@ nse_nsecm_recovery_tbt_v6_9.token = {}
 -- Size: Token
 nse_nsecm_recovery_tbt_v6_9.token.size = 4
 
+-- Parse: Token
+nse_nsecm_recovery_tbt_v6_9.token.parse = TvbRange.le_int
+
 -- Display: Token
 nse_nsecm_recovery_tbt_v6_9.token.display = function(value)
   return "Token: "..value
@@ -589,7 +640,7 @@ end
 nse_nsecm_recovery_tbt_v6_9.token.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecm_recovery_tbt_v6_9.token.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nse_nsecm_recovery_tbt_v6_9.token.parse(range)
   local display = nse_nsecm_recovery_tbt_v6_9.token.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_recovery_tbt_v6_9.fields.token, range, value, display)
@@ -602,6 +653,9 @@ nse_nsecm_recovery_tbt_v6_9.trade_price = {}
 
 -- Size: Trade Price
 nse_nsecm_recovery_tbt_v6_9.trade_price.size = 4
+
+-- Parse: Trade Price
+nse_nsecm_recovery_tbt_v6_9.trade_price.parse = TvbRange.le_int
 
 -- Display: Trade Price
 nse_nsecm_recovery_tbt_v6_9.trade_price.display = function(value)
@@ -617,7 +671,7 @@ end
 nse_nsecm_recovery_tbt_v6_9.trade_price.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecm_recovery_tbt_v6_9.trade_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int()
+  local raw = nse_nsecm_recovery_tbt_v6_9.trade_price.parse(range)
   local value = nse_nsecm_recovery_tbt_v6_9.trade_price.translate(raw)
   local display = nse_nsecm_recovery_tbt_v6_9.trade_price.display(value, buffer, offset, packet, parent)
 
@@ -632,6 +686,9 @@ nse_nsecm_recovery_tbt_v6_9.trade_quantity = {}
 -- Size: Trade Quantity
 nse_nsecm_recovery_tbt_v6_9.trade_quantity.size = 4
 
+-- Parse: Trade Quantity
+nse_nsecm_recovery_tbt_v6_9.trade_quantity.parse = TvbRange.le_int
+
 -- Display: Trade Quantity
 nse_nsecm_recovery_tbt_v6_9.trade_quantity.display = function(value)
   return "Trade Quantity: "..value
@@ -641,7 +698,7 @@ end
 nse_nsecm_recovery_tbt_v6_9.trade_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nse_nsecm_recovery_tbt_v6_9.trade_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nse_nsecm_recovery_tbt_v6_9.trade_quantity.parse(range)
   local display = nse_nsecm_recovery_tbt_v6_9.trade_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nse_nsecm_recovery_tbt_v6_9.fields.trade_quantity, range, value, display)

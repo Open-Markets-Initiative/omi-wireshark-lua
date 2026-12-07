@@ -65,8 +65,8 @@ omi_nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.fields.message_sequence_num
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.experts.message_after_end_of_session = ProtoExpert.new("omi.nasdaq.nsmequities.noiview.asciiitch.v2.1.2011.2.messageafterendofsession", "Message after the end of session, which must be the last block of its packet", expert.group.SEQUENCE, expert.severity.WARN)
-omi_nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.experts.not_a_number = ProtoExpert.new("omi.nasdaq.nsmequities.noiview.asciiitch.v2.1.2011.2.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.experts.message_after_end_of_session = ProtoExpert.new("nasdaq.nsmequities.noiview.asciiitch.v2.1.2011.2.messageafterendofsession", "Message after the end of session, which must be the last block of its packet", expert.group.SEQUENCE, expert.severity.WARN)
+omi_nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.experts.not_a_number = ProtoExpert.new("nasdaq.nsmequities.noiview.asciiitch.v2.1.2011.2.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nasdaq NsmEquities NoiView AsciiItch 2.1.2011.2 Formatting
@@ -221,6 +221,9 @@ nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.cross_type = {}
 -- Size: Cross Type
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.cross_type.size = 1
 
+-- Parse: Cross Type
+nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.cross_type.parse = TvbRange.string
+
 -- Display: Cross Type
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.cross_type.labels = {
   ["O"] = "Cross Type: Open Cross (O)",
@@ -236,7 +239,7 @@ end
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.cross_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.cross_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.cross_type.parse(range)
   local display = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.cross_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.fields.cross_type, range, value, display)
@@ -295,6 +298,9 @@ nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.current_trading_state = {}
 -- Size: Current Trading State
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.current_trading_state.size = 1
 
+-- Parse: Current Trading State
+nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.current_trading_state.parse = TvbRange.string
+
 -- Display: Current Trading State
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.current_trading_state.labels = {
   ["H"] = "Current Trading State: Halted Or Paused Across All Us Equity Markets Sr Os (H)",
@@ -312,7 +318,7 @@ end
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.current_trading_state.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.current_trading_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.current_trading_state.parse(range)
   local display = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.current_trading_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.fields.current_trading_state, range, value, display)
@@ -325,6 +331,9 @@ nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.event_code = {}
 
 -- Size: Event Code
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.event_code.size = 1
+
+-- Parse: Event Code
+nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.event_code.parse = TvbRange.string
 
 -- Display: Event Code
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.event_code.labels = {
@@ -345,7 +354,7 @@ end
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.event_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.event_code.parse(range)
   local display = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.fields.event_code, range, value, display)
@@ -404,6 +413,9 @@ nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.financial_status_indicator = {}
 -- Size: Financial Status Indicator
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.financial_status_indicator.size = 1
 
+-- Parse: Financial Status Indicator
+nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.financial_status_indicator.parse = TvbRange.string
+
 -- Display: Financial Status Indicator
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.financial_status_indicator.display = function(value)
   if value == "D" then
@@ -441,7 +453,7 @@ end
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.financial_status_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.financial_status_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.financial_status_indicator.parse(range)
   local display = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.financial_status_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.fields.financial_status_indicator, range, value, display)
@@ -454,6 +466,9 @@ nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.imbalance_direction = {}
 
 -- Size: Imbalance Direction
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.imbalance_direction.size = 1
+
+-- Parse: Imbalance Direction
+nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.imbalance_direction.parse = TvbRange.string
 
 -- Display: Imbalance Direction
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.imbalance_direction.labels = {
@@ -471,7 +486,7 @@ end
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.imbalance_direction.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.imbalance_direction.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.imbalance_direction.parse(range)
   local display = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.imbalance_direction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.fields.imbalance_direction, range, value, display)
@@ -523,6 +538,9 @@ nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.market_category = {}
 -- Size: Market Category
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.market_category.size = 1
 
+-- Parse: Market Category
+nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.market_category.parse = TvbRange.string
+
 -- Display: Market Category
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.market_category.labels = {
   ["N"] = "Market Category: New York Stock Exchange Nyse (N)",
@@ -542,7 +560,7 @@ end
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.market_category.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.market_category.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.market_category.parse(range)
   local display = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.market_category.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.fields.market_category, range, value, display)
@@ -556,6 +574,9 @@ nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.message_count = {}
 -- Size: Message Count
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.message_count.size = 2
 
+-- Parse: Message Count
+nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.message_count.parse = TvbRange.le_uint
+
 -- Display: Message Count
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.message_count.display = function(value)
   return "Message Count: "..value
@@ -565,7 +586,7 @@ end
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.message_count.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.message_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.message_count.parse(range)
   local display = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.fields.message_count, range, value, display)
@@ -579,6 +600,9 @@ nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.message_length = {}
 -- Size: Message Length
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.message_length.size = 2
 
+-- Parse: Message Length
+nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.message_length.parse = TvbRange.le_uint
+
 -- Display: Message Length
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.message_length.display = function(value)
   return "Message Length: "..value
@@ -588,7 +612,7 @@ end
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.message_length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.message_length.parse(range)
   local display = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.fields.message_length, range, value, display)
@@ -601,6 +625,9 @@ nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.message_type = {}
 
 -- Size: Message Type
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.message_type.size = 1
+
+-- Parse: Message Type
+nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.message_type.labels = {
@@ -619,7 +646,7 @@ end
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.message_type.parse(range)
   local display = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.fields.message_type, range, value, display)
@@ -716,6 +743,9 @@ nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.price_variation_indicator = {}
 -- Size: Price Variation Indicator
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.price_variation_indicator.size = 1
 
+-- Parse: Price Variation Indicator
+nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.price_variation_indicator.parse = TvbRange.string
+
 -- Display: Price Variation Indicator
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.price_variation_indicator.display = function(value)
   if value == "L" then
@@ -768,7 +798,7 @@ end
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.price_variation_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.price_variation_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.price_variation_indicator.parse(range)
   local display = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.price_variation_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.fields.price_variation_indicator, range, value, display)
@@ -887,6 +917,9 @@ nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.reg_sho_action = {}
 -- Size: Reg Sho Action
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.reg_sho_action.size = 1
 
+-- Parse: Reg Sho Action
+nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.reg_sho_action.parse = TvbRange.string
+
 -- Display: Reg Sho Action
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.reg_sho_action.labels = {
   ["0"] = "Reg Sho Action: No Price Test In Place (0)",
@@ -902,7 +935,7 @@ end
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.reg_sho_action.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.reg_sho_action.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.reg_sho_action.parse(range)
   local display = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.reg_sho_action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.fields.reg_sho_action, range, value, display)
@@ -954,6 +987,9 @@ nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.round_lots_only = {}
 -- Size: Round Lots Only
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.round_lots_only.size = 1
 
+-- Parse: Round Lots Only
+nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.round_lots_only.parse = TvbRange.string
+
 -- Display: Round Lots Only
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.round_lots_only.labels = {
   ["Y"] = "Round Lots Only: Only Round Lots Are Accepted In This Stock (Y)",
@@ -968,7 +1004,7 @@ end
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.round_lots_only.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.round_lots_only.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.round_lots_only.parse(range)
   local display = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.round_lots_only.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.fields.round_lots_only, range, value, display)
@@ -982,6 +1018,9 @@ nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.sequence_number = {}
 -- Size: Sequence Number
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.sequence_number.size = 4
 
+-- Parse: Sequence Number
+nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.sequence_number.parse = TvbRange.le_uint
+
 -- Display: Sequence Number
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -991,7 +1030,7 @@ end
 nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.sequence_number.parse(range)
   local display = nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_nsmequities_noiview_asciiitch_v2_1_2011_2.fields.sequence_number, range, value, display)

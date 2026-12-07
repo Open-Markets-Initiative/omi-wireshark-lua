@@ -73,11 +73,11 @@ omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.message_index = ProtoField.
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.experts.not_a_number = ProtoExpert.new("omi.cixats.cixaspen.marketdatafeed.aspen.v1.4.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.experts.undecoded = ProtoExpert.new("omi.cixats.cixaspen.marketdatafeed.aspen.v1.4.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.experts.trailing_bytes = ProtoExpert.new("omi.cixats.cixaspen.marketdatafeed.aspen.v1.4.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.experts.length_too_small = ProtoExpert.new("omi.cixats.cixaspen.marketdatafeed.aspen.v1.4.lengthtoosmall", "Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.experts.uncounted = ProtoExpert.new("omi.cixats.cixaspen.marketdatafeed.aspen.v1.4.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
+omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.experts.not_a_number = ProtoExpert.new("cixats.cixaspen.marketdatafeed.aspen.v1.4.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.experts.undecoded = ProtoExpert.new("cixats.cixaspen.marketdatafeed.aspen.v1.4.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.experts.trailing_bytes = ProtoExpert.new("cixats.cixaspen.marketdatafeed.aspen.v1.4.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.experts.length_too_small = ProtoExpert.new("cixats.cixaspen.marketdatafeed.aspen.v1.4.lengthtoosmall", "Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.experts.uncounted = ProtoExpert.new("cixats.cixaspen.marketdatafeed.aspen.v1.4.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- CixAts CixAspen MarketDataFeed Aspen 1.4 Formatting
@@ -169,6 +169,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.board_lot_size = {}
 -- Size: Board Lot Size
 cixats_cixaspen_marketdatafeed_aspen_v1_4.board_lot_size.size = 4
 
+-- Parse: Board Lot Size
+cixats_cixaspen_marketdatafeed_aspen_v1_4.board_lot_size.parse = TvbRange.le_uint
+
 -- Display: Board Lot Size
 cixats_cixaspen_marketdatafeed_aspen_v1_4.board_lot_size.display = function(value)
   return "Board Lot Size: "..value
@@ -178,7 +181,7 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.board_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_marketdatafeed_aspen_v1_4.board_lot_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.board_lot_size.parse(range)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.board_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.board_lot_size, range, value, display)
@@ -238,6 +241,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.corrected_trade_price = {}
 -- Size: Corrected Trade Price
 cixats_cixaspen_marketdatafeed_aspen_v1_4.corrected_trade_price.size = 8
 
+-- Parse: Corrected Trade Price
+cixats_cixaspen_marketdatafeed_aspen_v1_4.corrected_trade_price.parse = TvbRange.le_int64
+
 -- Display: Corrected Trade Price
 cixats_cixaspen_marketdatafeed_aspen_v1_4.corrected_trade_price.display = function(value)
   return "Corrected Trade Price: "..value
@@ -252,7 +258,7 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.corrected_trade_price.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_marketdatafeed_aspen_v1_4.corrected_trade_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cixats_cixaspen_marketdatafeed_aspen_v1_4.corrected_trade_price.parse(range)
   local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.corrected_trade_price.translate(raw)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.corrected_trade_price.display(value, buffer, offset, packet, parent)
 
@@ -266,6 +272,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.corrected_trade_quantity = {}
 
 -- Size: Corrected Trade Quantity
 cixats_cixaspen_marketdatafeed_aspen_v1_4.corrected_trade_quantity.size = 8
+
+-- Parse: Corrected Trade Quantity
+cixats_cixaspen_marketdatafeed_aspen_v1_4.corrected_trade_quantity.parse = TvbRange.le_uint64
 
 -- Display: Corrected Trade Quantity
 cixats_cixaspen_marketdatafeed_aspen_v1_4.corrected_trade_quantity.display = function(value)
@@ -281,7 +290,7 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.corrected_trade_quantity.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_marketdatafeed_aspen_v1_4.corrected_trade_quantity.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cixats_cixaspen_marketdatafeed_aspen_v1_4.corrected_trade_quantity.parse(range)
   local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.corrected_trade_quantity.translate(raw)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.corrected_trade_quantity.display(value, buffer, offset, packet, parent)
 
@@ -296,6 +305,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.count = {}
 -- Size: Count
 cixats_cixaspen_marketdatafeed_aspen_v1_4.count.size = 2
 
+-- Parse: Count
+cixats_cixaspen_marketdatafeed_aspen_v1_4.count.parse = TvbRange.le_uint
+
 -- Display: Count
 cixats_cixaspen_marketdatafeed_aspen_v1_4.count.display = function(value)
   return "Count: "..value
@@ -305,7 +317,7 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.count.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_marketdatafeed_aspen_v1_4.count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.count.parse(range)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.count, range, value, display)
@@ -318,6 +330,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.event = {}
 
 -- Size: Event
 cixats_cixaspen_marketdatafeed_aspen_v1_4.event.size = 1
+
+-- Parse: Event
+cixats_cixaspen_marketdatafeed_aspen_v1_4.event.parse = TvbRange.string
 
 -- Display: Event
 cixats_cixaspen_marketdatafeed_aspen_v1_4.event.labels = {
@@ -336,7 +351,7 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.event.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_marketdatafeed_aspen_v1_4.event.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.event.parse(range)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.event.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.event, range, value, display)
@@ -350,6 +365,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.execution_id = {}
 -- Size: Execution Id
 cixats_cixaspen_marketdatafeed_aspen_v1_4.execution_id.size = 8
 
+-- Parse: Execution Id
+cixats_cixaspen_marketdatafeed_aspen_v1_4.execution_id.parse = TvbRange.le_uint64
+
 -- Display: Execution Id
 cixats_cixaspen_marketdatafeed_aspen_v1_4.execution_id.display = function(value)
   return "Execution Id: "..value
@@ -359,7 +377,7 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.execution_id.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_marketdatafeed_aspen_v1_4.execution_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.execution_id.parse(range)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.execution_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.execution_id, range, value, display)
@@ -372,6 +390,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.feed_identifier = {}
 
 -- Size: Feed Identifier
 cixats_cixaspen_marketdatafeed_aspen_v1_4.feed_identifier.size = 1
+
+-- Parse: Feed Identifier
+cixats_cixaspen_marketdatafeed_aspen_v1_4.feed_identifier.parse = TvbRange.string
 
 -- Display: Feed Identifier
 cixats_cixaspen_marketdatafeed_aspen_v1_4.feed_identifier.labels = {
@@ -391,7 +412,7 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.feed_identifier.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_marketdatafeed_aspen_v1_4.feed_identifier.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.feed_identifier.parse(range)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.feed_identifier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.feed_identifier, range, value, display)
@@ -428,6 +449,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.length = {}
 -- Size: Length
 cixats_cixaspen_marketdatafeed_aspen_v1_4.length.size = 2
 
+-- Parse: Length
+cixats_cixaspen_marketdatafeed_aspen_v1_4.length.parse = TvbRange.le_uint
+
 -- Display: Length
 cixats_cixaspen_marketdatafeed_aspen_v1_4.length.display = function(value)
   return "Length: "..value
@@ -437,7 +461,7 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.length.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_marketdatafeed_aspen_v1_4.length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.length.parse(range)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.length, range, value, display)
@@ -450,6 +474,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.listing_market = {}
 
 -- Size: Listing Market
 cixats_cixaspen_marketdatafeed_aspen_v1_4.listing_market.size = 1
+
+-- Parse: Listing Market
+cixats_cixaspen_marketdatafeed_aspen_v1_4.listing_market.parse = TvbRange.string
 
 -- Display: Listing Market
 cixats_cixaspen_marketdatafeed_aspen_v1_4.listing_market.labels = {
@@ -467,7 +494,7 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.listing_market.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_marketdatafeed_aspen_v1_4.listing_market.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.listing_market.parse(range)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.listing_market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.listing_market, range, value, display)
@@ -519,6 +546,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.message_type = {}
 -- Size: Message Type
 cixats_cixaspen_marketdatafeed_aspen_v1_4.message_type.size = 1
 
+-- Parse: Message Type
+cixats_cixaspen_marketdatafeed_aspen_v1_4.message_type.parse = TvbRange.string
+
 -- Display: Message Type
 cixats_cixaspen_marketdatafeed_aspen_v1_4.message_type.labels = {
   ["A"] = "Message Type: Market Event Message (A)",
@@ -541,7 +571,7 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.message_type.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_marketdatafeed_aspen_v1_4.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.message_type.parse(range)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.message_type, range, value, display)
@@ -555,6 +585,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.order_id = {}
 -- Size: Order Id
 cixats_cixaspen_marketdatafeed_aspen_v1_4.order_id.size = 8
 
+-- Parse: Order Id
+cixats_cixaspen_marketdatafeed_aspen_v1_4.order_id.parse = TvbRange.le_uint64
+
 -- Display: Order Id
 cixats_cixaspen_marketdatafeed_aspen_v1_4.order_id.display = function(value)
   return "Order Id: "..value
@@ -564,7 +597,7 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.order_id.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_marketdatafeed_aspen_v1_4.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.order_id.parse(range)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.order_id, range, value, display)
@@ -578,6 +611,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.original_execution_id = {}
 -- Size: Original Execution Id
 cixats_cixaspen_marketdatafeed_aspen_v1_4.original_execution_id.size = 8
 
+-- Parse: Original Execution Id
+cixats_cixaspen_marketdatafeed_aspen_v1_4.original_execution_id.parse = TvbRange.le_uint64
+
 -- Display: Original Execution Id
 cixats_cixaspen_marketdatafeed_aspen_v1_4.original_execution_id.display = function(value)
   return "Original Execution Id: "..value
@@ -587,7 +623,7 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.original_execution_id.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_marketdatafeed_aspen_v1_4.original_execution_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.original_execution_id.parse(range)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.original_execution_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.original_execution_id, range, value, display)
@@ -600,6 +636,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.original_trade_price = {}
 
 -- Size: Original Trade Price
 cixats_cixaspen_marketdatafeed_aspen_v1_4.original_trade_price.size = 8
+
+-- Parse: Original Trade Price
+cixats_cixaspen_marketdatafeed_aspen_v1_4.original_trade_price.parse = TvbRange.le_int64
 
 -- Display: Original Trade Price
 cixats_cixaspen_marketdatafeed_aspen_v1_4.original_trade_price.display = function(value)
@@ -615,7 +654,7 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.original_trade_price.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_marketdatafeed_aspen_v1_4.original_trade_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cixats_cixaspen_marketdatafeed_aspen_v1_4.original_trade_price.parse(range)
   local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.original_trade_price.translate(raw)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.original_trade_price.display(value, buffer, offset, packet, parent)
 
@@ -629,6 +668,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.original_trade_quantity = {}
 
 -- Size: Original Trade Quantity
 cixats_cixaspen_marketdatafeed_aspen_v1_4.original_trade_quantity.size = 8
+
+-- Parse: Original Trade Quantity
+cixats_cixaspen_marketdatafeed_aspen_v1_4.original_trade_quantity.parse = TvbRange.le_uint64
 
 -- Display: Original Trade Quantity
 cixats_cixaspen_marketdatafeed_aspen_v1_4.original_trade_quantity.display = function(value)
@@ -644,7 +686,7 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.original_trade_quantity.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_marketdatafeed_aspen_v1_4.original_trade_quantity.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cixats_cixaspen_marketdatafeed_aspen_v1_4.original_trade_quantity.parse(range)
   local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.original_trade_quantity.translate(raw)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.original_trade_quantity.display(value, buffer, offset, packet, parent)
 
@@ -658,6 +700,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.price = {}
 
 -- Size: Price
 cixats_cixaspen_marketdatafeed_aspen_v1_4.price.size = 8
+
+-- Parse: Price
+cixats_cixaspen_marketdatafeed_aspen_v1_4.price.parse = TvbRange.le_int64
 
 -- Display: Price
 cixats_cixaspen_marketdatafeed_aspen_v1_4.price.display = function(value)
@@ -673,7 +718,7 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.price.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_marketdatafeed_aspen_v1_4.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = cixats_cixaspen_marketdatafeed_aspen_v1_4.price.parse(range)
   local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.price.translate(raw)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.price.display(value, buffer, offset, packet, parent)
 
@@ -687,6 +732,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.quantity = {}
 
 -- Size: Quantity
 cixats_cixaspen_marketdatafeed_aspen_v1_4.quantity.size = 8
+
+-- Parse: Quantity
+cixats_cixaspen_marketdatafeed_aspen_v1_4.quantity.parse = TvbRange.le_uint64
 
 -- Display: Quantity
 cixats_cixaspen_marketdatafeed_aspen_v1_4.quantity.display = function(value)
@@ -702,7 +750,7 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.quantity.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_marketdatafeed_aspen_v1_4.quantity.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cixats_cixaspen_marketdatafeed_aspen_v1_4.quantity.parse(range)
   local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.quantity.translate(raw)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.quantity.display(value, buffer, offset, packet, parent)
 
@@ -716,6 +764,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.quantity_canceled = {}
 
 -- Size: Quantity Canceled
 cixats_cixaspen_marketdatafeed_aspen_v1_4.quantity_canceled.size = 8
+
+-- Parse: Quantity Canceled
+cixats_cixaspen_marketdatafeed_aspen_v1_4.quantity_canceled.parse = TvbRange.le_uint64
 
 -- Display: Quantity Canceled
 cixats_cixaspen_marketdatafeed_aspen_v1_4.quantity_canceled.display = function(value)
@@ -731,7 +782,7 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.quantity_canceled.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_marketdatafeed_aspen_v1_4.quantity_canceled.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cixats_cixaspen_marketdatafeed_aspen_v1_4.quantity_canceled.parse(range)
   local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.quantity_canceled.translate(raw)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.quantity_canceled.display(value, buffer, offset, packet, parent)
 
@@ -746,6 +797,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.reserved_1 = {}
 -- Size: Reserved 1
 cixats_cixaspen_marketdatafeed_aspen_v1_4.reserved_1.size = 1
 
+-- Parse: Reserved 1
+cixats_cixaspen_marketdatafeed_aspen_v1_4.reserved_1.parse = TvbRange.string
+
 -- Display: Reserved 1
 cixats_cixaspen_marketdatafeed_aspen_v1_4.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -755,7 +809,7 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_marketdatafeed_aspen_v1_4.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.reserved_1.parse(range)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.reserved_1, range, value, display)
@@ -792,6 +846,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.reserved_8 = {}
 -- Size: Reserved 8
 cixats_cixaspen_marketdatafeed_aspen_v1_4.reserved_8.size = 8
 
+-- Parse: Reserved 8
+cixats_cixaspen_marketdatafeed_aspen_v1_4.reserved_8.parse = TvbRange.le_uint64
+
 -- Display: Reserved 8
 cixats_cixaspen_marketdatafeed_aspen_v1_4.reserved_8.display = function(value)
   return "Reserved 8: "..value
@@ -801,7 +858,7 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_marketdatafeed_aspen_v1_4.reserved_8.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.reserved_8.parse(range)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.reserved_8, range, value, display)
@@ -815,6 +872,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.sequence = {}
 -- Size: Sequence
 cixats_cixaspen_marketdatafeed_aspen_v1_4.sequence.size = 8
 
+-- Parse: Sequence
+cixats_cixaspen_marketdatafeed_aspen_v1_4.sequence.parse = TvbRange.le_uint64
+
 -- Display: Sequence
 cixats_cixaspen_marketdatafeed_aspen_v1_4.sequence.display = function(value)
   return "Sequence: "..value
@@ -824,7 +884,7 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.sequence.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_marketdatafeed_aspen_v1_4.sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.sequence.parse(range)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.sequence, range, value, display)
@@ -837,6 +897,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.shares = {}
 
 -- Size: Shares
 cixats_cixaspen_marketdatafeed_aspen_v1_4.shares.size = 8
+
+-- Parse: Shares
+cixats_cixaspen_marketdatafeed_aspen_v1_4.shares.parse = TvbRange.le_uint64
 
 -- Display: Shares
 cixats_cixaspen_marketdatafeed_aspen_v1_4.shares.display = function(value)
@@ -852,7 +915,7 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.shares.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_marketdatafeed_aspen_v1_4.shares.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = cixats_cixaspen_marketdatafeed_aspen_v1_4.shares.parse(range)
   local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.shares.translate(raw)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.shares.display(value, buffer, offset, packet, parent)
 
@@ -866,6 +929,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.side = {}
 
 -- Size: Side
 cixats_cixaspen_marketdatafeed_aspen_v1_4.side.size = 1
+
+-- Parse: Side
+cixats_cixaspen_marketdatafeed_aspen_v1_4.side.parse = TvbRange.string
 
 -- Display: Side
 cixats_cixaspen_marketdatafeed_aspen_v1_4.side.labels = {
@@ -881,7 +947,7 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.side.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_marketdatafeed_aspen_v1_4.side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.side.parse(range)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.side, range, value, display)
@@ -894,6 +960,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.state = {}
 
 -- Size: State
 cixats_cixaspen_marketdatafeed_aspen_v1_4.state.size = 1
+
+-- Parse: State
+cixats_cixaspen_marketdatafeed_aspen_v1_4.state.parse = TvbRange.string
 
 -- Display: State
 cixats_cixaspen_marketdatafeed_aspen_v1_4.state.labels = {
@@ -909,7 +978,7 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.state.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_marketdatafeed_aspen_v1_4.state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.state.parse(range)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.state, range, value, display)
@@ -946,6 +1015,9 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.symbol_id = {}
 -- Size: Symbol Id
 cixats_cixaspen_marketdatafeed_aspen_v1_4.symbol_id.size = 2
 
+-- Parse: Symbol Id
+cixats_cixaspen_marketdatafeed_aspen_v1_4.symbol_id.parse = TvbRange.le_uint
+
 -- Display: Symbol Id
 cixats_cixaspen_marketdatafeed_aspen_v1_4.symbol_id.display = function(value)
   return "Symbol Id: "..value
@@ -955,7 +1027,7 @@ end
 cixats_cixaspen_marketdatafeed_aspen_v1_4.symbol_id.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_marketdatafeed_aspen_v1_4.symbol_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.symbol_id.parse(range)
   local display = cixats_cixaspen_marketdatafeed_aspen_v1_4.symbol_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.symbol_id, range, value, display)
@@ -969,11 +1041,14 @@ cixats_cixaspen_marketdatafeed_aspen_v1_4.timestamp = {}
 -- Size: Timestamp
 cixats_cixaspen_marketdatafeed_aspen_v1_4.timestamp.size = 8
 
+-- Parse: Timestamp
+cixats_cixaspen_marketdatafeed_aspen_v1_4.timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Timestamp
 cixats_cixaspen_marketdatafeed_aspen_v1_4.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_marketdatafeed_aspen_v1_4.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cixats_cixaspen_marketdatafeed_aspen_v1_4.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cixats_cixaspen_marketdatafeed_aspen_v1_4.fields.timestamp

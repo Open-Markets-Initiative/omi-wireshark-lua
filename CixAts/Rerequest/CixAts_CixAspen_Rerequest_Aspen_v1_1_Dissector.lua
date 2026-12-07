@@ -28,7 +28,7 @@ omi_cixats_cixaspen_rerequest_aspen_v1_1.fields.rerequest_header = ProtoField.ne
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_cixats_cixaspen_rerequest_aspen_v1_1.experts.not_a_number = ProtoExpert.new("omi.cixats.cixaspen.rerequest.aspen.v1.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_cixats_cixaspen_rerequest_aspen_v1_1.experts.not_a_number = ProtoExpert.new("cixats.cixaspen.rerequest.aspen.v1.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -67,6 +67,9 @@ cixats_cixaspen_rerequest_aspen_v1_1.count = {}
 -- Size: Count
 cixats_cixaspen_rerequest_aspen_v1_1.count.size = 2
 
+-- Parse: Count
+cixats_cixaspen_rerequest_aspen_v1_1.count.parse = TvbRange.le_uint
+
 -- Display: Count
 cixats_cixaspen_rerequest_aspen_v1_1.count.display = function(value)
   return "Count: "..value
@@ -76,7 +79,7 @@ end
 cixats_cixaspen_rerequest_aspen_v1_1.count.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_rerequest_aspen_v1_1.count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cixats_cixaspen_rerequest_aspen_v1_1.count.parse(range)
   local display = cixats_cixaspen_rerequest_aspen_v1_1.count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cixats_cixaspen_rerequest_aspen_v1_1.fields.count, range, value, display)
@@ -89,6 +92,9 @@ cixats_cixaspen_rerequest_aspen_v1_1.feed_identifier = {}
 
 -- Size: Feed Identifier
 cixats_cixaspen_rerequest_aspen_v1_1.feed_identifier.size = 1
+
+-- Parse: Feed Identifier
+cixats_cixaspen_rerequest_aspen_v1_1.feed_identifier.parse = TvbRange.string
 
 -- Display: Feed Identifier
 cixats_cixaspen_rerequest_aspen_v1_1.feed_identifier.labels = {
@@ -108,7 +114,7 @@ end
 cixats_cixaspen_rerequest_aspen_v1_1.feed_identifier.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_rerequest_aspen_v1_1.feed_identifier.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cixats_cixaspen_rerequest_aspen_v1_1.feed_identifier.parse(range)
   local display = cixats_cixaspen_rerequest_aspen_v1_1.feed_identifier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cixats_cixaspen_rerequest_aspen_v1_1.fields.feed_identifier, range, value, display)
@@ -160,6 +166,9 @@ cixats_cixaspen_rerequest_aspen_v1_1.sequence = {}
 -- Size: Sequence
 cixats_cixaspen_rerequest_aspen_v1_1.sequence.size = 8
 
+-- Parse: Sequence
+cixats_cixaspen_rerequest_aspen_v1_1.sequence.parse = TvbRange.le_uint64
+
 -- Display: Sequence
 cixats_cixaspen_rerequest_aspen_v1_1.sequence.display = function(value)
   return "Sequence: "..value
@@ -169,7 +178,7 @@ end
 cixats_cixaspen_rerequest_aspen_v1_1.sequence.dissect = function(buffer, offset, packet, parent)
   local length = cixats_cixaspen_rerequest_aspen_v1_1.sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cixats_cixaspen_rerequest_aspen_v1_1.sequence.parse(range)
   local display = cixats_cixaspen_rerequest_aspen_v1_1.sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cixats_cixaspen_rerequest_aspen_v1_1.fields.sequence, range, value, display)

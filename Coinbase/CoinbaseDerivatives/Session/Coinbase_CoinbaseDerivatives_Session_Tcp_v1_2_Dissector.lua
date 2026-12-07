@@ -64,9 +64,9 @@ omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.test_request_message = 
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_coinbase_coinbasederivatives_session_tcp_v1_2.experts.undecoded = ProtoExpert.new("omi.coinbase.coinbasederivatives.session.tcp.v1.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_coinbase_coinbasederivatives_session_tcp_v1_2.experts.trailing_bytes = ProtoExpert.new("omi.coinbase.coinbasederivatives.session.tcp.v1.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_coinbase_coinbasederivatives_session_tcp_v1_2.experts.message_length_too_small = ProtoExpert.new("omi.coinbase.coinbasederivatives.session.tcp.v1.2.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_coinbase_coinbasederivatives_session_tcp_v1_2.experts.undecoded = ProtoExpert.new("coinbase.coinbasederivatives.session.tcp.v1.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_coinbase_coinbasederivatives_session_tcp_v1_2.experts.trailing_bytes = ProtoExpert.new("coinbase.coinbasederivatives.session.tcp.v1.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_coinbase_coinbasederivatives_session_tcp_v1_2.experts.message_length_too_small = ProtoExpert.new("coinbase.coinbasederivatives.session.tcp.v1.2.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Coinbase CoinbaseDerivatives Session Tcp 1.2 Formatting
@@ -142,6 +142,9 @@ coinbase_coinbasederivatives_session_tcp_v1_2.block_length = {}
 -- Size: Block Length
 coinbase_coinbasederivatives_session_tcp_v1_2.block_length.size = 2
 
+-- Parse: Block Length
+coinbase_coinbasederivatives_session_tcp_v1_2.block_length.parse = TvbRange.le_uint
+
 -- Display: Block Length
 coinbase_coinbasederivatives_session_tcp_v1_2.block_length.display = function(value)
   return "Block Length: "..value
@@ -151,7 +154,7 @@ end
 coinbase_coinbasederivatives_session_tcp_v1_2.block_length.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_session_tcp_v1_2.block_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_session_tcp_v1_2.block_length.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.block_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.block_length, range, value, display)
@@ -165,6 +168,9 @@ coinbase_coinbasederivatives_session_tcp_v1_2.correlation_id = {}
 -- Size: Correlation Id
 coinbase_coinbasederivatives_session_tcp_v1_2.correlation_id.size = 8
 
+-- Parse: Correlation Id
+coinbase_coinbasederivatives_session_tcp_v1_2.correlation_id.parse = TvbRange.le_int64
+
 -- Display: Correlation Id
 coinbase_coinbasederivatives_session_tcp_v1_2.correlation_id.display = function(value)
   return "Correlation Id: "..value
@@ -174,7 +180,7 @@ end
 coinbase_coinbasederivatives_session_tcp_v1_2.correlation_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_session_tcp_v1_2.correlation_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_coinbasederivatives_session_tcp_v1_2.correlation_id.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.correlation_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.correlation_id, range, value, display)
@@ -227,6 +233,9 @@ coinbase_coinbasederivatives_session_tcp_v1_2.from_sequence_number = {}
 -- Size: From Sequence Number
 coinbase_coinbasederivatives_session_tcp_v1_2.from_sequence_number.size = 4
 
+-- Parse: From Sequence Number
+coinbase_coinbasederivatives_session_tcp_v1_2.from_sequence_number.parse = TvbRange.le_uint
+
 -- Display: From Sequence Number
 coinbase_coinbasederivatives_session_tcp_v1_2.from_sequence_number.display = function(value)
   return "From Sequence Number: "..value
@@ -236,7 +245,7 @@ end
 coinbase_coinbasederivatives_session_tcp_v1_2.from_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_session_tcp_v1_2.from_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_session_tcp_v1_2.from_sequence_number.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.from_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.from_sequence_number, range, value, display)
@@ -250,6 +259,9 @@ coinbase_coinbasederivatives_session_tcp_v1_2.gap_fill_padding = {}
 -- Size: Gap Fill Padding
 coinbase_coinbasederivatives_session_tcp_v1_2.gap_fill_padding.size = 4
 
+-- Parse: Gap Fill Padding
+coinbase_coinbasederivatives_session_tcp_v1_2.gap_fill_padding.parse = TvbRange.le_uint
+
 -- Display: Gap Fill Padding
 coinbase_coinbasederivatives_session_tcp_v1_2.gap_fill_padding.display = function(value)
   return "Gap Fill Padding: "..value
@@ -259,7 +271,7 @@ end
 coinbase_coinbasederivatives_session_tcp_v1_2.gap_fill_padding.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_session_tcp_v1_2.gap_fill_padding.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_session_tcp_v1_2.gap_fill_padding.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.gap_fill_padding.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.gap_fill_padding, range, value, display)
@@ -273,6 +285,9 @@ coinbase_coinbasederivatives_session_tcp_v1_2.heartbeat_interval_seconds = {}
 -- Size: Heartbeat Interval Seconds
 coinbase_coinbasederivatives_session_tcp_v1_2.heartbeat_interval_seconds.size = 4
 
+-- Parse: Heartbeat Interval Seconds
+coinbase_coinbasederivatives_session_tcp_v1_2.heartbeat_interval_seconds.parse = TvbRange.le_int
+
 -- Display: Heartbeat Interval Seconds
 coinbase_coinbasederivatives_session_tcp_v1_2.heartbeat_interval_seconds.display = function(value)
   return "Heartbeat Interval Seconds: "..value
@@ -282,7 +297,7 @@ end
 coinbase_coinbasederivatives_session_tcp_v1_2.heartbeat_interval_seconds.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_session_tcp_v1_2.heartbeat_interval_seconds.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_session_tcp_v1_2.heartbeat_interval_seconds.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.heartbeat_interval_seconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.heartbeat_interval_seconds, range, value, display)
@@ -296,6 +311,9 @@ coinbase_coinbasederivatives_session_tcp_v1_2.last_processed_seq_no = {}
 -- Size: Last Processed Seq No
 coinbase_coinbasederivatives_session_tcp_v1_2.last_processed_seq_no.size = 4
 
+-- Parse: Last Processed Seq No
+coinbase_coinbasederivatives_session_tcp_v1_2.last_processed_seq_no.parse = TvbRange.le_uint
+
 -- Display: Last Processed Seq No
 coinbase_coinbasederivatives_session_tcp_v1_2.last_processed_seq_no.display = function(value)
   return "Last Processed Seq No: "..value
@@ -305,7 +323,7 @@ end
 coinbase_coinbasederivatives_session_tcp_v1_2.last_processed_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_session_tcp_v1_2.last_processed_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_session_tcp_v1_2.last_processed_seq_no.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.last_processed_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.last_processed_seq_no, range, value, display)
@@ -358,6 +376,9 @@ coinbase_coinbasederivatives_session_tcp_v1_2.message_length = {}
 -- Size: Message Length
 coinbase_coinbasederivatives_session_tcp_v1_2.message_length.size = 2
 
+-- Parse: Message Length
+coinbase_coinbasederivatives_session_tcp_v1_2.message_length.parse = TvbRange.le_uint
+
 -- Display: Message Length
 coinbase_coinbasederivatives_session_tcp_v1_2.message_length.display = function(value)
   return "Message Length: "..value
@@ -367,7 +388,7 @@ end
 coinbase_coinbasederivatives_session_tcp_v1_2.message_length.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_session_tcp_v1_2.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_session_tcp_v1_2.message_length.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.message_length, range, value, display)
@@ -381,6 +402,9 @@ coinbase_coinbasederivatives_session_tcp_v1_2.new_sequence_number = {}
 -- Size: New Sequence Number
 coinbase_coinbasederivatives_session_tcp_v1_2.new_sequence_number.size = 4
 
+-- Parse: New Sequence Number
+coinbase_coinbasederivatives_session_tcp_v1_2.new_sequence_number.parse = TvbRange.le_uint
+
 -- Display: New Sequence Number
 coinbase_coinbasederivatives_session_tcp_v1_2.new_sequence_number.display = function(value)
   return "New Sequence Number: "..value
@@ -390,7 +414,7 @@ end
 coinbase_coinbasederivatives_session_tcp_v1_2.new_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_session_tcp_v1_2.new_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_session_tcp_v1_2.new_sequence_number.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.new_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.new_sequence_number, range, value, display)
@@ -462,6 +486,9 @@ coinbase_coinbasederivatives_session_tcp_v1_2.protocol_id = {}
 -- Size: Protocol Id
 coinbase_coinbasederivatives_session_tcp_v1_2.protocol_id.size = 1
 
+-- Parse: Protocol Id
+coinbase_coinbasederivatives_session_tcp_v1_2.protocol_id.parse = TvbRange.uint
+
 -- Display: Protocol Id
 coinbase_coinbasederivatives_session_tcp_v1_2.protocol_id.display = function(value)
   if value == 241 then
@@ -475,7 +502,7 @@ end
 coinbase_coinbasederivatives_session_tcp_v1_2.protocol_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_session_tcp_v1_2.protocol_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = coinbase_coinbasederivatives_session_tcp_v1_2.protocol_id.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.protocol_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.protocol_id, range, value, display)
@@ -489,6 +516,9 @@ coinbase_coinbasederivatives_session_tcp_v1_2.ref_sequence_number = {}
 -- Size: Ref Sequence Number
 coinbase_coinbasederivatives_session_tcp_v1_2.ref_sequence_number.size = 4
 
+-- Parse: Ref Sequence Number
+coinbase_coinbasederivatives_session_tcp_v1_2.ref_sequence_number.parse = TvbRange.le_uint
+
 -- Display: Ref Sequence Number
 coinbase_coinbasederivatives_session_tcp_v1_2.ref_sequence_number.display = function(value)
   return "Ref Sequence Number: "..value
@@ -498,7 +528,7 @@ end
 coinbase_coinbasederivatives_session_tcp_v1_2.ref_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_session_tcp_v1_2.ref_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_session_tcp_v1_2.ref_sequence_number.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.ref_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.ref_sequence_number, range, value, display)
@@ -511,6 +541,9 @@ coinbase_coinbasederivatives_session_tcp_v1_2.reject_reason = {}
 
 -- Size: Reject Reason
 coinbase_coinbasederivatives_session_tcp_v1_2.reject_reason.size = 4
+
+-- Parse: Reject Reason
+coinbase_coinbasederivatives_session_tcp_v1_2.reject_reason.parse = TvbRange.le_int
 
 -- Display: Reject Reason
 coinbase_coinbasederivatives_session_tcp_v1_2.reject_reason.labels = {
@@ -528,7 +561,7 @@ end
 coinbase_coinbasederivatives_session_tcp_v1_2.reject_reason.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_session_tcp_v1_2.reject_reason.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = coinbase_coinbasederivatives_session_tcp_v1_2.reject_reason.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.reject_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.reject_reason, range, value, display)
@@ -542,6 +575,9 @@ coinbase_coinbasederivatives_session_tcp_v1_2.reserved = {}
 -- Size: Reserved
 coinbase_coinbasederivatives_session_tcp_v1_2.reserved.size = 4
 
+-- Parse: Reserved
+coinbase_coinbasederivatives_session_tcp_v1_2.reserved.parse = TvbRange.le_uint
+
 -- Display: Reserved
 coinbase_coinbasederivatives_session_tcp_v1_2.reserved.display = function(value)
   return "Reserved: "..value
@@ -551,7 +587,7 @@ end
 coinbase_coinbasederivatives_session_tcp_v1_2.reserved.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_session_tcp_v1_2.reserved.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_session_tcp_v1_2.reserved.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.reserved.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.reserved, range, value, display)
@@ -564,6 +600,9 @@ coinbase_coinbasederivatives_session_tcp_v1_2.reset_seq_num = {}
 
 -- Size: Reset Seq Num
 coinbase_coinbasederivatives_session_tcp_v1_2.reset_seq_num.size = 1
+
+-- Parse: Reset Seq Num
+coinbase_coinbasederivatives_session_tcp_v1_2.reset_seq_num.parse = TvbRange.int
 
 -- Display: Reset Seq Num
 coinbase_coinbasederivatives_session_tcp_v1_2.reset_seq_num.labels = {
@@ -579,7 +618,7 @@ end
 coinbase_coinbasederivatives_session_tcp_v1_2.reset_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_session_tcp_v1_2.reset_seq_num.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = coinbase_coinbasederivatives_session_tcp_v1_2.reset_seq_num.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.reset_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.reset_seq_num, range, value, display)
@@ -592,6 +631,9 @@ coinbase_coinbasederivatives_session_tcp_v1_2.schema_id = {}
 
 -- Size: Schema Id
 coinbase_coinbasederivatives_session_tcp_v1_2.schema_id.size = 2
+
+-- Parse: Schema Id
+coinbase_coinbasederivatives_session_tcp_v1_2.schema_id.parse = TvbRange.le_uint
 
 -- Display: Schema Id
 coinbase_coinbasederivatives_session_tcp_v1_2.schema_id.display = function(value)
@@ -606,7 +648,7 @@ end
 coinbase_coinbasederivatives_session_tcp_v1_2.schema_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_session_tcp_v1_2.schema_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_session_tcp_v1_2.schema_id.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.schema_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.schema_id, range, value, display)
@@ -620,11 +662,14 @@ coinbase_coinbasederivatives_session_tcp_v1_2.send_time_epoch_nanos = {}
 -- Size: Send Time Epoch Nanos
 coinbase_coinbasederivatives_session_tcp_v1_2.send_time_epoch_nanos.size = 8
 
+-- Parse: Send Time Epoch Nanos
+coinbase_coinbasederivatives_session_tcp_v1_2.send_time_epoch_nanos.parse = TvbRange.le_int64
+
 -- Dissect: Send Time Epoch Nanos
 coinbase_coinbasederivatives_session_tcp_v1_2.send_time_epoch_nanos.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_session_tcp_v1_2.send_time_epoch_nanos.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = coinbase_coinbasederivatives_session_tcp_v1_2.send_time_epoch_nanos.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.send_time_epoch_nanos
@@ -643,6 +688,9 @@ coinbase_coinbasederivatives_session_tcp_v1_2.sequence_number = {}
 -- Size: Sequence Number
 coinbase_coinbasederivatives_session_tcp_v1_2.sequence_number.size = 4
 
+-- Parse: Sequence Number
+coinbase_coinbasederivatives_session_tcp_v1_2.sequence_number.parse = TvbRange.le_uint
+
 -- Display: Sequence Number
 coinbase_coinbasederivatives_session_tcp_v1_2.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -652,7 +700,7 @@ end
 coinbase_coinbasederivatives_session_tcp_v1_2.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_session_tcp_v1_2.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_session_tcp_v1_2.sequence_number.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.sequence_number, range, value, display)
@@ -665,6 +713,9 @@ coinbase_coinbasederivatives_session_tcp_v1_2.template_id = {}
 
 -- Size: Template Id
 coinbase_coinbasederivatives_session_tcp_v1_2.template_id.size = 2
+
+-- Parse: Template Id
+coinbase_coinbasederivatives_session_tcp_v1_2.template_id.parse = TvbRange.le_uint
 
 -- Display: Template Id
 coinbase_coinbasederivatives_session_tcp_v1_2.template_id.labels = {
@@ -687,7 +738,7 @@ end
 coinbase_coinbasederivatives_session_tcp_v1_2.template_id.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_session_tcp_v1_2.template_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_session_tcp_v1_2.template_id.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.template_id, range, value, display)
@@ -701,6 +752,9 @@ coinbase_coinbasederivatives_session_tcp_v1_2.to_sequence_number = {}
 -- Size: To Sequence Number
 coinbase_coinbasederivatives_session_tcp_v1_2.to_sequence_number.size = 4
 
+-- Parse: To Sequence Number
+coinbase_coinbasederivatives_session_tcp_v1_2.to_sequence_number.parse = TvbRange.le_uint
+
 -- Display: To Sequence Number
 coinbase_coinbasederivatives_session_tcp_v1_2.to_sequence_number.display = function(value)
   return "To Sequence Number: "..value
@@ -710,7 +764,7 @@ end
 coinbase_coinbasederivatives_session_tcp_v1_2.to_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_session_tcp_v1_2.to_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_session_tcp_v1_2.to_sequence_number.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.to_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.to_sequence_number, range, value, display)
@@ -763,6 +817,9 @@ coinbase_coinbasederivatives_session_tcp_v1_2.version = {}
 -- Size: Version
 coinbase_coinbasederivatives_session_tcp_v1_2.version.size = 2
 
+-- Parse: Version
+coinbase_coinbasederivatives_session_tcp_v1_2.version.parse = TvbRange.le_uint
+
 -- Display: Version
 coinbase_coinbasederivatives_session_tcp_v1_2.version.display = function(value)
   if value == 2 then
@@ -776,7 +833,7 @@ end
 coinbase_coinbasederivatives_session_tcp_v1_2.version.dissect = function(buffer, offset, packet, parent)
   local length = coinbase_coinbasederivatives_session_tcp_v1_2.version.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_session_tcp_v1_2.version.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.version, range, value, display)
@@ -1205,6 +1262,9 @@ coinbase_coinbasederivatives_session_tcp_v1_2.session_flags = {}
 -- Size: Session Flags
 coinbase_coinbasederivatives_session_tcp_v1_2.session_flags.size = 1
 
+-- Parse: Session Flags
+coinbase_coinbasederivatives_session_tcp_v1_2.session_flags.parse = TvbRange.le_uint
+
 -- Display: Session Flags
 coinbase_coinbasederivatives_session_tcp_v1_2.session_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -1231,7 +1291,7 @@ end
 coinbase_coinbasederivatives_session_tcp_v1_2.session_flags.dissect = function(buffer, offset, packet, parent)
   local size = coinbase_coinbasederivatives_session_tcp_v1_2.session_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = coinbase_coinbasederivatives_session_tcp_v1_2.session_flags.parse(range)
   local display = coinbase_coinbasederivatives_session_tcp_v1_2.session_flags.display(range, value, packet, parent)
   local element = parent:add(omi_coinbase_coinbasederivatives_session_tcp_v1_2.fields.session_flags, range, display)
 

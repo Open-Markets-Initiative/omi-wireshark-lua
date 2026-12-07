@@ -144,10 +144,10 @@ omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.sequence_jump_record_
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.experts.not_a_number = ProtoExpert.new("omi.tmx.tsxalpha.quantumfeedlevel2recovery.xmt.v2.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.experts.undecoded = ProtoExpert.new("omi.tmx.tsxalpha.quantumfeedlevel2recovery.xmt.v2.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.experts.trailing_bytes = ProtoExpert.new("omi.tmx.tsxalpha.quantumfeedlevel2recovery.xmt.v2.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.experts.message_length_too_small = ProtoExpert.new("omi.tmx.tsxalpha.quantumfeedlevel2recovery.xmt.v2.1.messagelengthtoosmall", "Message Length too small to reach the end of its Frame Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.experts.not_a_number = ProtoExpert.new("tmx.tsxalpha.quantumfeedlevel2recovery.xmt.v2.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.experts.undecoded = ProtoExpert.new("tmx.tsxalpha.quantumfeedlevel2recovery.xmt.v2.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.experts.trailing_bytes = ProtoExpert.new("tmx.tsxalpha.quantumfeedlevel2recovery.xmt.v2.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.experts.message_length_too_small = ProtoExpert.new("tmx.tsxalpha.quantumfeedlevel2recovery.xmt.v2.1.messagelengthtoosmall", "Message Length too small to reach the end of its Frame Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Tmx TsxAlpha QuantumFeedLevel2Recovery Xmt 2.1 Formatting
@@ -254,6 +254,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.ack_required_poss_dup = {}
 -- Size: Ack Required Poss Dup
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.ack_required_poss_dup.size = 1
 
+-- Parse: Ack Required Poss Dup
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.ack_required_poss_dup.parse = TvbRange.string
+
 -- Display: Ack Required Poss Dup
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.ack_required_poss_dup.labels = {
   ["A"] = "Ack Required Poss Dup: Ack Required (A)",
@@ -268,7 +271,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.ack_required_poss_dup.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.ack_required_poss_dup.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.ack_required_poss_dup.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.ack_required_poss_dup.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.ack_required_poss_dup, range, value, display)
@@ -282,6 +285,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.admin_id = {}
 -- Size: Admin Id
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.admin_id.size = 1
 
+-- Parse: Admin Id
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.admin_id.parse = TvbRange.uint
+
 -- Display: Admin Id
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.admin_id.display = function(value)
   return "Admin Id: "..value
@@ -291,7 +297,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.admin_id.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.admin_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.admin_id.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.admin_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.admin_id, range, value, display)
@@ -304,6 +310,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.board_lot = {}
 
 -- Size: Board Lot
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.board_lot.size = 2
+
+-- Parse: Board Lot
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.board_lot.parse = TvbRange.le_uint
 
 -- Display: Board Lot
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.board_lot.display = function(value)
@@ -319,7 +328,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.board_lot.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.board_lot.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.board_lot.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.board_lot.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.board_lot, range, value, display)
@@ -332,6 +341,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.broker_number = {}
 
 -- Size: Broker Number
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.broker_number.size = 2
+
+-- Parse: Broker Number
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.broker_number.parse = TvbRange.le_uint
 
 -- Display: Broker Number
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.broker_number.display = function(value)
@@ -347,7 +359,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.broker_number.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.broker_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.broker_number.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.broker_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.broker_number, range, value, display)
@@ -360,6 +372,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.buy_broker_number = {}
 
 -- Size: Buy Broker Number
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.buy_broker_number.size = 2
+
+-- Parse: Buy Broker Number
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.buy_broker_number.parse = TvbRange.le_uint
 
 -- Display: Buy Broker Number
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.buy_broker_number.display = function(value)
@@ -375,7 +390,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.buy_broker_number.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.buy_broker_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.buy_broker_number.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.buy_broker_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.buy_broker_number, range, value, display)
@@ -388,6 +403,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.buy_display_volume = {}
 
 -- Size: Buy Display Volume
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.buy_display_volume.size = 4
+
+-- Parse: Buy Display Volume
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.buy_display_volume.parse = TvbRange.le_uint
 
 -- Display: Buy Display Volume
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.buy_display_volume.display = function(value)
@@ -403,7 +421,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.buy_display_volume.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.buy_display_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.buy_display_volume.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.buy_display_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.buy_display_volume, range, value, display)
@@ -416,6 +434,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.buy_order_id = {}
 
 -- Size: Buy Order Id
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.buy_order_id.size = 8
+
+-- Parse: Buy Order Id
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.buy_order_id.parse = TvbRange.le_uint64
 
 -- Display: Buy Order Id
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.buy_order_id.display = function(value)
@@ -431,7 +452,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.buy_order_id.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.buy_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.buy_order_id.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.buy_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.buy_order_id, range, value, display)
@@ -444,6 +465,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.bypass = {}
 
 -- Size: Bypass
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.bypass.size = 1
+
+-- Parse: Bypass
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.bypass.parse = TvbRange.string
 
 -- Display: Bypass
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.bypass.labels = {
@@ -459,7 +483,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.bypass.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.bypass.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.bypass.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.bypass.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.bypass, range, value, display)
@@ -496,6 +520,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.credits = {}
 -- Size: Credits
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.credits.size = 2
 
+-- Parse: Credits
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.credits.parse = TvbRange.le_uint
+
 -- Display: Credits
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.credits.display = function(value)
   if value == 0 then
@@ -509,7 +536,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.credits.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.credits.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.credits.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.credits.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.credits, range, value, display)
@@ -522,6 +549,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.cross_type = {}
 
 -- Size: Cross Type
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.cross_type.size = 1
+
+-- Parse: Cross Type
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.cross_type.parse = TvbRange.string
 
 -- Display: Cross Type
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.cross_type.display = function(value)
@@ -554,7 +584,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.cross_type.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.cross_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.cross_type.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.cross_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.cross_type, range, value, display)
@@ -567,6 +597,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.currency = {}
 
 -- Size: Currency
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.currency.size = 1
+
+-- Parse: Currency
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.currency.parse = TvbRange.string
 
 -- Display: Currency
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.currency.labels = {
@@ -582,7 +615,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.currency.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.currency.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.currency.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.currency.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.currency, range, value, display)
@@ -619,6 +652,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.face_value = {}
 -- Size: Face Value
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.face_value.size = 8
 
+-- Parse: Face Value
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.face_value.parse = TvbRange.le_uint64
+
 -- Display: Face Value
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.face_value.display = function(raw, value)
   -- Check null sentinel value
@@ -643,7 +679,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.face_value.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.face_value.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.face_value.parse(range)
   local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.face_value.translate(raw)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.face_value.display(raw, value, buffer, offset, packet, parent)
 
@@ -658,6 +694,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.hb_interval = {}
 -- Size: Hb Interval
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.hb_interval.size = 2
 
+-- Parse: Hb Interval
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.hb_interval.parse = TvbRange.le_uint
+
 -- Display: Hb Interval
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.hb_interval.display = function(value)
   return "Hb Interval: "..value
@@ -667,7 +706,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.hb_interval.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.hb_interval.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.hb_interval.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.hb_interval.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.hb_interval, range, value, display)
@@ -680,6 +719,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.initiated_by = {}
 
 -- Size: Initiated By
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.initiated_by.size = 1
+
+-- Parse: Initiated By
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.initiated_by.parse = TvbRange.string
 
 -- Display: Initiated By
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.initiated_by.labels = {
@@ -696,7 +738,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.initiated_by.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.initiated_by.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.initiated_by.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.initiated_by.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.initiated_by, range, value, display)
@@ -710,6 +752,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.is_dark = {}
 -- Size: Is Dark
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.is_dark.size = 1
 
+-- Parse: Is Dark
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.is_dark.parse = TvbRange.string
+
 -- Display: Is Dark
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.is_dark.display = function(value)
   return "Is Dark: "..value
@@ -719,7 +764,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.is_dark.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.is_dark.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.is_dark.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.is_dark.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.is_dark, range, value, display)
@@ -732,6 +777,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.last_sale = {}
 
 -- Size: Last Sale
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.last_sale.size = 8
+
+-- Parse: Last Sale
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.last_sale.parse = TvbRange.le_uint64
 
 -- Display: Last Sale
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.last_sale.display = function(raw, value)
@@ -757,7 +805,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.last_sale.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.last_sale.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.last_sale.parse(range)
   local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.last_sale.translate(raw)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.last_sale.display(raw, value, buffer, offset, packet, parent)
 
@@ -771,6 +819,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.listing_market = {}
 
 -- Size: Listing Market
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.listing_market.size = 1
+
+-- Parse: Listing Market
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.listing_market.parse = TvbRange.string
 
 -- Display: Listing Market
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.listing_market.labels = {
@@ -786,7 +837,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.listing_market.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.listing_market.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.listing_market.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.listing_market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.listing_market, range, value, display)
@@ -799,6 +850,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.market_state = {}
 
 -- Size: Market State
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.market_state.size = 1
+
+-- Parse: Market State
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.market_state.parse = TvbRange.string
 
 -- Display: Market State
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.market_state.labels = {
@@ -823,7 +877,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.market_state.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.market_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.market_state.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.market_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.market_state, range, value, display)
@@ -837,6 +891,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.message_length = {}
 -- Size: Message Length
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.message_length.size = 2
 
+-- Parse: Message Length
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.message_length.parse = TvbRange.le_uint
+
 -- Display: Message Length
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.message_length.display = function(value)
   return "Message Length: "..value
@@ -846,7 +903,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.message_length.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.message_length.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.message_length, range, value, display)
@@ -859,6 +916,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.min_po_qty = {}
 
 -- Size: Min Po Qty
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.min_po_qty.size = 4
+
+-- Parse: Min Po Qty
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.min_po_qty.parse = TvbRange.le_uint
 
 -- Display: Min Po Qty
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.min_po_qty.display = function(value)
@@ -874,7 +934,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.min_po_qty.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.min_po_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.min_po_qty.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.min_po_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.min_po_qty, range, value, display)
@@ -888,6 +948,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.msg_length = {}
 -- Size: Msg Length
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.msg_length.size = 2
 
+-- Parse: Msg Length
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.msg_length.parse = TvbRange.le_uint
+
 -- Display: Msg Length
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.msg_length.display = function(value)
   return "Msg Length: "..value
@@ -897,7 +960,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.msg_length.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.msg_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.msg_length.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.msg_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.msg_length, range, value, display)
@@ -910,6 +973,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.msg_type = {}
 
 -- Size: Msg Type
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.msg_type.size = 1
+
+-- Parse: Msg Type
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.msg_type.parse = TvbRange.string
 
 -- Display: Msg Type
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.msg_type.labels = {
@@ -944,7 +1010,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.msg_type.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.msg_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.msg_type.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.msg_type, range, value, display)
@@ -958,6 +1024,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.msg_version = {}
 -- Size: Msg Version
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.msg_version.size = 1
 
+-- Parse: Msg Version
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.msg_version.parse = TvbRange.uint
+
 -- Display: Msg Version
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.msg_version.display = function(value)
   return "Msg Version: "..value
@@ -967,7 +1036,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.msg_version.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.msg_version.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.msg_version.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.msg_version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.msg_version, range, value, display)
@@ -981,6 +1050,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.num_body = {}
 -- Size: Num Body
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.num_body.size = 1
 
+-- Parse: Num Body
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.num_body.parse = TvbRange.uint
+
 -- Display: Num Body
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.num_body.display = function(value)
   return "Num Body: "..value
@@ -990,7 +1062,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.num_body.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.num_body.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.num_body.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.num_body.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.num_body, range, value, display)
@@ -1003,6 +1075,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.order_id = {}
 
 -- Size: Order Id
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.order_id.size = 8
+
+-- Parse: Order Id
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.order_id.parse = TvbRange.le_uint64
 
 -- Display: Order Id
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.order_id.display = function(value)
@@ -1018,7 +1093,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.order_id.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.order_id.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.order_id, range, value, display)
@@ -1031,6 +1106,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.order_side = {}
 
 -- Size: Order Side
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.order_side.size = 1
+
+-- Parse: Order Side
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.order_side.parse = TvbRange.string
 
 -- Display: Order Side
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.order_side.labels = {
@@ -1046,7 +1124,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.order_side.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.order_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.order_side.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.order_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.order_side, range, value, display)
@@ -1059,6 +1137,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.orig_trade_number = {}
 
 -- Size: Orig Trade Number
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.orig_trade_number.size = 4
+
+-- Parse: Orig Trade Number
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.orig_trade_number.parse = TvbRange.le_uint
 
 -- Display: Orig Trade Number
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.orig_trade_number.display = function(value)
@@ -1074,7 +1155,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.orig_trade_number.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.orig_trade_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.orig_trade_number.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.orig_trade_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.orig_trade_number, range, value, display)
@@ -1087,6 +1168,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.price = {}
 
 -- Size: Price
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.price.size = 8
+
+-- Parse: Price
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.price.parse = TvbRange.le_uint64
 
 -- Display: Price
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.price.display = function(raw, value)
@@ -1112,7 +1196,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.price.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.price.parse(range)
   local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.price.translate(raw)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.price.display(raw, value, buffer, offset, packet, parent)
 
@@ -1127,11 +1211,14 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.priority_time_stamp = {}
 -- Size: Priority Time Stamp
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.priority_time_stamp.size = 8
 
+-- Parse: Priority Time Stamp
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.priority_time_stamp.parse = TvbRange.le_uint64
+
 -- Dissect: Priority Time Stamp
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.priority_time_stamp.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.priority_time_stamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.priority_time_stamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.priority_time_stamp
@@ -1157,6 +1244,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.product_type = {}
 -- Size: Product Type
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.product_type.size = 1
 
+-- Parse: Product Type
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.product_type.parse = TvbRange.string
+
 -- Display: Product Type
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.product_type.labels = {
   ["B"] = "Product Type: Debenture (B)",
@@ -1173,7 +1263,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.product_type.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.product_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.product_type.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.product_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.product_type, range, value, display)
@@ -1186,6 +1276,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.protocol_name = {}
 
 -- Size: Protocol Name
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.protocol_name.size = 1
+
+-- Parse: Protocol Name
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.protocol_name.parse = TvbRange.string
 
 -- Display: Protocol Name
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.protocol_name.display = function(value)
@@ -1200,7 +1293,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.protocol_name.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.protocol_name.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.protocol_name.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.protocol_name.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.protocol_name, range, value, display)
@@ -1252,6 +1345,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.reason_code = {}
 -- Size: Reason Code
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.reason_code.size = 1
 
+-- Parse: Reason Code
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.reason_code.parse = TvbRange.uint
+
 -- Display: Reason Code
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.reason_code.labels = {
   [1] = "Reason Code: Do Not Resend (1)",
@@ -1267,7 +1363,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.reason_code.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.reason_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.reason_code.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.reason_code, range, value, display)
@@ -1280,6 +1376,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.reject_code = {}
 
 -- Size: Reject Code
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.reject_code.size = 1
+
+-- Parse: Reject Code
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.reject_code.parse = TvbRange.uint
 
 -- Display: Reject Code
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.reject_code.labels = {
@@ -1297,7 +1396,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.reject_code.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.reject_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.reject_code.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.reject_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.reject_code, range, value, display)
@@ -1334,6 +1433,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.reject_subcode = {}
 -- Size: Reject Subcode
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.reject_subcode.size = 1
 
+-- Parse: Reject Subcode
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.reject_subcode.parse = TvbRange.uint
+
 -- Display: Reject Subcode
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.reject_subcode.labels = {
   [1] = "Reject Subcode: Invalid Syntax (1)",
@@ -1355,7 +1457,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.reject_subcode.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.reject_subcode.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.reject_subcode.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.reject_subcode.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.reject_subcode, range, value, display)
@@ -1369,6 +1471,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.rejected_msg_length = {}
 -- Size: Rejected Msg Length
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.rejected_msg_length.size = 2
 
+-- Parse: Rejected Msg Length
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.rejected_msg_length.parse = TvbRange.le_uint
+
 -- Display: Rejected Msg Length
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.rejected_msg_length.display = function(value)
   return "Rejected Msg Length: "..value
@@ -1378,7 +1483,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.rejected_msg_length.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.rejected_msg_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.rejected_msg_length.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.rejected_msg_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.rejected_msg_length, range, value, display)
@@ -1392,6 +1497,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.rejected_sequence_1 = {}
 -- Size: Rejected Sequence 1
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.rejected_sequence_1.size = 4
 
+-- Parse: Rejected Sequence 1
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.rejected_sequence_1.parse = TvbRange.le_uint
+
 -- Display: Rejected Sequence 1
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.rejected_sequence_1.display = function(value)
   return "Rejected Sequence 1: "..value
@@ -1401,7 +1509,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.rejected_sequence_1.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.rejected_sequence_1.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.rejected_sequence_1.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.rejected_sequence_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.rejected_sequence_1, range, value, display)
@@ -1415,6 +1523,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.replay_session_id = {}
 -- Size: Replay Session Id
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.replay_session_id.size = 4
 
+-- Parse: Replay Session Id
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.replay_session_id.parse = TvbRange.le_uint
+
 -- Display: Replay Session Id
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.replay_session_id.display = function(value)
   return "Replay Session Id: "..value
@@ -1424,7 +1535,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.replay_session_id.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.replay_session_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.replay_session_id.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.replay_session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.replay_session_id, range, value, display)
@@ -1438,6 +1549,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.replay_win = {}
 -- Size: Replay Win
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.replay_win.size = 1
 
+-- Parse: Replay Win
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.replay_win.parse = TvbRange.uint
+
 -- Display: Replay Win
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.replay_win.display = function(value)
   return "Replay Win: "..value
@@ -1447,7 +1561,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.replay_win.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.replay_win.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.replay_win.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.replay_win.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.replay_win, range, value, display)
@@ -1461,6 +1575,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.replay_win_num = {}
 -- Size: Replay Win Num
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.replay_win_num.size = 2
 
+-- Parse: Replay Win Num
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.replay_win_num.parse = TvbRange.le_uint
+
 -- Display: Replay Win Num
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.replay_win_num.display = function(value)
   return "Replay Win Num: "..value
@@ -1470,7 +1587,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.replay_win_num.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.replay_win_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.replay_win_num.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.replay_win_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.replay_win_num, range, value, display)
@@ -1484,6 +1601,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.replay_win_size = {}
 -- Size: Replay Win Size
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.replay_win_size.size = 2
 
+-- Parse: Replay Win Size
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.replay_win_size.parse = TvbRange.le_uint
+
 -- Display: Replay Win Size
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.replay_win_size.display = function(value)
   return "Replay Win Size: "..value
@@ -1493,7 +1613,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.replay_win_size.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.replay_win_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.replay_win_size.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.replay_win_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.replay_win_size, range, value, display)
@@ -1506,6 +1626,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sell_broker_number = {}
 
 -- Size: Sell Broker Number
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sell_broker_number.size = 2
+
+-- Parse: Sell Broker Number
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sell_broker_number.parse = TvbRange.le_uint
 
 -- Display: Sell Broker Number
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sell_broker_number.display = function(value)
@@ -1521,7 +1644,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sell_broker_number.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sell_broker_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sell_broker_number.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sell_broker_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.sell_broker_number, range, value, display)
@@ -1534,6 +1657,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sell_display_volume = {}
 
 -- Size: Sell Display Volume
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sell_display_volume.size = 4
+
+-- Parse: Sell Display Volume
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sell_display_volume.parse = TvbRange.le_uint
 
 -- Display: Sell Display Volume
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sell_display_volume.display = function(value)
@@ -1549,7 +1675,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sell_display_volume.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sell_display_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sell_display_volume.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sell_display_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.sell_display_volume, range, value, display)
@@ -1562,6 +1688,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sell_order_id = {}
 
 -- Size: Sell Order Id
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sell_order_id.size = 8
+
+-- Parse: Sell Order Id
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sell_order_id.parse = TvbRange.le_uint64
 
 -- Display: Sell Order Id
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sell_order_id.display = function(value)
@@ -1577,7 +1706,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sell_order_id.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sell_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sell_order_id.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sell_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.sell_order_id, range, value, display)
@@ -1590,6 +1719,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_0 = {}
 
 -- Size: Sequence 0
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_0.size = 1
+
+-- Parse: Sequence 0
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_0.parse = TvbRange.uint
 
 -- Display: Sequence 0
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_0.display = function(value)
@@ -1604,7 +1736,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_0.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_0.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_0.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_0.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.sequence_0, range, value, display)
@@ -1618,6 +1750,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1 = {}
 -- Size: Sequence 1
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1.size = 4
 
+-- Parse: Sequence 1
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1.parse = TvbRange.le_uint
+
 -- Display: Sequence 1
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1.display = function(value)
   return "Sequence 1: "..value
@@ -1627,7 +1762,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.sequence_1, range, value, display)
@@ -1641,6 +1776,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1_current = {}
 -- Size: Sequence 1 Current
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1_current.size = 4
 
+-- Parse: Sequence 1 Current
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1_current.parse = TvbRange.le_uint
+
 -- Display: Sequence 1 Current
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1_current.display = function(value)
   return "Sequence 1 Current: "..value
@@ -1650,7 +1788,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1_current.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1_current.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1_current.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1_current.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.sequence_1_current, range, value, display)
@@ -1664,6 +1802,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1_end = {}
 -- Size: Sequence 1 End
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1_end.size = 4
 
+-- Parse: Sequence 1 End
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1_end.parse = TvbRange.le_uint
+
 -- Display: Sequence 1 End
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1_end.display = function(value)
   return "Sequence 1 End: "..value
@@ -1673,7 +1814,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1_end.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1_end.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1_end.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1_end.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.sequence_1_end, range, value, display)
@@ -1687,6 +1828,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1_new = {}
 -- Size: Sequence 1 New
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1_new.size = 4
 
+-- Parse: Sequence 1 New
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1_new.parse = TvbRange.le_uint
+
 -- Display: Sequence 1 New
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1_new.display = function(value)
   return "Sequence 1 New: "..value
@@ -1696,7 +1840,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1_new.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1_new.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1_new.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1_new.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.sequence_1_new, range, value, display)
@@ -1710,6 +1854,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1_start = {}
 -- Size: Sequence 1 Start
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1_start.size = 4
 
+-- Parse: Sequence 1 Start
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1_start.parse = TvbRange.le_uint
+
 -- Display: Sequence 1 Start
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1_start.display = function(value)
   return "Sequence 1 Start: "..value
@@ -1719,7 +1866,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1_start.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1_start.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1_start.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.sequence_1_start.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.sequence_1_start, range, value, display)
@@ -1733,6 +1880,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.session_id = {}
 -- Size: Session Id
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.session_id.size = 4
 
+-- Parse: Session Id
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.session_id.parse = TvbRange.le_uint
+
 -- Display: Session Id
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.session_id.display = function(value)
   return "Session Id: "..value
@@ -1742,7 +1892,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.session_id.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.session_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.session_id.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.session_id, range, value, display)
@@ -1755,6 +1905,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.settlement_date = {}
 
 -- Size: Settlement Date
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.settlement_date.size = 4
+
+-- Parse: Settlement Date
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.settlement_date.parse = TvbRange.le_uint
 
 -- Display: Settlement Date
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.settlement_date.display = function(value)
@@ -1773,7 +1926,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.settlement_date.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.settlement_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.settlement_date.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.settlement_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.settlement_date, range, value, display)
@@ -1786,6 +1939,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.settlement_terms = {}
 
 -- Size: Settlement Terms
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.settlement_terms.size = 1
+
+-- Parse: Settlement Terms
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.settlement_terms.parse = TvbRange.string
 
 -- Display: Settlement Terms
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.settlement_terms.display = function(value)
@@ -1815,7 +1971,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.settlement_terms.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.settlement_terms.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.settlement_terms.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.settlement_terms.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.settlement_terms, range, value, display)
@@ -1828,6 +1984,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.source_id = {}
 
 -- Size: Source Id
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.source_id.size = 1
+
+-- Parse: Source Id
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.source_id.parse = TvbRange.string
 
 -- Display: Source Id
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.source_id.labels = {
@@ -1845,7 +2004,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.source_id.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.source_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.source_id.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.source_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.source_id, range, value, display)
@@ -1858,6 +2017,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.start_of_frame = {}
 
 -- Size: Start Of Frame
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.start_of_frame.size = 1
+
+-- Parse: Start Of Frame
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.start_of_frame.parse = TvbRange.uint
 
 -- Display: Start Of Frame
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.start_of_frame.display = function(value)
@@ -1872,7 +2034,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.start_of_frame.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.start_of_frame.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.start_of_frame.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.start_of_frame.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.start_of_frame, range, value, display)
@@ -1885,6 +2047,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.stock_group = {}
 
 -- Size: Stock Group
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.stock_group.size = 1
+
+-- Parse: Stock Group
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.stock_group.parse = TvbRange.uint
 
 -- Display: Stock Group
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.stock_group.display = function(value)
@@ -1900,7 +2065,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.stock_group.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.stock_group.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.stock_group.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.stock_group.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.stock_group, range, value, display)
@@ -1944,6 +2109,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.stream_id = {}
 -- Size: Stream Id
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.stream_id.size = 2
 
+-- Parse: Stream Id
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.stream_id.parse = TvbRange.le_uint
+
 -- Display: Stream Id
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.stream_id.display = function(value)
   return "Stream Id: "..value
@@ -1953,7 +2121,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.stream_id.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.stream_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.stream_id.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.stream_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.stream_id, range, value, display)
@@ -1990,6 +2158,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.test_symbol = {}
 -- Size: Test Symbol
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.test_symbol.size = 1
 
+-- Parse: Test Symbol
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.test_symbol.parse = TvbRange.string
+
 -- Display: Test Symbol
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.test_symbol.labels = {
   ["Y"] = "Test Symbol: Yes (Y)",
@@ -2004,7 +2175,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.test_symbol.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.test_symbol.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.test_symbol.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.test_symbol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.test_symbol, range, value, display)
@@ -2017,6 +2188,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.trade_number = {}
 
 -- Size: Trade Number
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.trade_number.size = 4
+
+-- Parse: Trade Number
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.trade_number.parse = TvbRange.le_uint
 
 -- Display: Trade Number
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.trade_number.display = function(value)
@@ -2032,7 +2206,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.trade_number.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.trade_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.trade_number.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.trade_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.trade_number, range, value, display)
@@ -2045,6 +2219,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.trade_time_stamp = {}
 
 -- Size: Trade Time Stamp
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.trade_time_stamp.size = 4
+
+-- Parse: Trade Time Stamp
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.trade_time_stamp.parse = TvbRange.le_uint
 
 -- Display: Trade Time Stamp
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.trade_time_stamp.display = function(value)
@@ -2064,7 +2241,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.trade_time_stamp.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.trade_time_stamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.trade_time_stamp.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.trade_time_stamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.trade_time_stamp, range, value, display)
@@ -2078,11 +2255,14 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.trading_system_time_stamp = {}
 -- Size: Trading System Time Stamp
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.trading_system_time_stamp.size = 8
 
+-- Parse: Trading System Time Stamp
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.trading_system_time_stamp.parse = TvbRange.le_uint64
+
 -- Dissect: Trading System Time Stamp
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.trading_system_time_stamp.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.trading_system_time_stamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.trading_system_time_stamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.trading_system_time_stamp
@@ -2108,6 +2288,9 @@ tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.volume = {}
 -- Size: Volume
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.volume.size = 4
 
+-- Parse: Volume
+tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.volume.parse = TvbRange.le_uint
+
 -- Display: Volume
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.volume.display = function(value)
   -- Check if field has value
@@ -2122,7 +2305,7 @@ end
 tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.volume.dissect = function(buffer, offset, packet, parent)
   local length = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.volume.parse(range)
   local display = tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_tmx_tsxalpha_quantumfeedlevel2recovery_xmt_v2_1.fields.volume, range, value, display)

@@ -252,6 +252,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.account = {}
 -- Size: Account
 gpw_wse_orderentry_wats_v1_7_6_20.account.size = 16
 
+-- Parse: Account
+gpw_wse_orderentry_wats_v1_7_6_20.account.parse = TvbRange.string
+
 -- Display: Account
 gpw_wse_orderentry_wats_v1_7_6_20.account.display = function(value)
   return "Account: "..value
@@ -261,7 +264,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.account.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.account.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.account.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.account.display(value, buffer, offset, packet, parent)
 
   -- Holds no value when its first byte is a null character
@@ -280,6 +283,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.account_type = {}
 -- Size: Account Type
 gpw_wse_orderentry_wats_v1_7_6_20.account_type.size = 1
 
+-- Parse: Account Type
+gpw_wse_orderentry_wats_v1_7_6_20.account_type.parse = TvbRange.uint
+
 -- Display: Account Type
 gpw_wse_orderentry_wats_v1_7_6_20.account_type.labels = {
   [1] = "Account Type: Missing (1)",
@@ -295,7 +301,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.account_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.account_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.account_type.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.account_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.account_type, range, value, display)
@@ -308,6 +314,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.action = {}
 
 -- Size: Action
 gpw_wse_orderentry_wats_v1_7_6_20.action.size = 1
+
+-- Parse: Action
+gpw_wse_orderentry_wats_v1_7_6_20.action.parse = TvbRange.uint
 
 -- Display: Action
 gpw_wse_orderentry_wats_v1_7_6_20.action.labels = {
@@ -324,7 +333,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.action.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.action.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.action.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.action, range, value, display)
@@ -337,6 +346,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.algorithmic_trade_indicator = {}
 
 -- Size: Algorithmic Trade Indicator
 gpw_wse_orderentry_wats_v1_7_6_20.algorithmic_trade_indicator.size = 1
+
+-- Parse: Algorithmic Trade Indicator
+gpw_wse_orderentry_wats_v1_7_6_20.algorithmic_trade_indicator.parse = TvbRange.uint
 
 -- Display: Algorithmic Trade Indicator
 gpw_wse_orderentry_wats_v1_7_6_20.algorithmic_trade_indicator.labels = {
@@ -353,7 +365,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.algorithmic_trade_indicator.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.algorithmic_trade_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.algorithmic_trade_indicator.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.algorithmic_trade_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.algorithmic_trade_indicator, range, value, display)
@@ -367,6 +379,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.bid_orders = {}
 -- Size: Bid Orders
 gpw_wse_orderentry_wats_v1_7_6_20.bid_orders.size = 4
 
+-- Parse: Bid Orders
+gpw_wse_orderentry_wats_v1_7_6_20.bid_orders.parse = TvbRange.le_uint
+
 -- Display: Bid Orders
 gpw_wse_orderentry_wats_v1_7_6_20.bid_orders.display = function(value)
   return "Bid Orders: "..value
@@ -376,7 +391,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.bid_orders.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.bid_orders.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.bid_orders.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.bid_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.bid_orders, range, value, display)
@@ -389,6 +404,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.capacity = {}
 
 -- Size: Capacity
 gpw_wse_orderentry_wats_v1_7_6_20.capacity.size = 1
+
+-- Parse: Capacity
+gpw_wse_orderentry_wats_v1_7_6_20.capacity.parse = TvbRange.uint
 
 -- Display: Capacity
 gpw_wse_orderentry_wats_v1_7_6_20.capacity.labels = {
@@ -405,7 +423,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.capacity.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.capacity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.capacity.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.capacity, range, value, display)
@@ -418,6 +436,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.clearing_member_clearing_identifier = {}
 
 -- Size: Clearing Member Clearing Identifier
 gpw_wse_orderentry_wats_v1_7_6_20.clearing_member_clearing_identifier.size = 1
+
+-- Parse: Clearing Member Clearing Identifier
+gpw_wse_orderentry_wats_v1_7_6_20.clearing_member_clearing_identifier.parse = TvbRange.uint
 
 -- Display: Clearing Member Clearing Identifier
 gpw_wse_orderentry_wats_v1_7_6_20.clearing_member_clearing_identifier.labels = {
@@ -434,7 +455,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.clearing_member_clearing_identifier.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.clearing_member_clearing_identifier.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.clearing_member_clearing_identifier.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.clearing_member_clearing_identifier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.clearing_member_clearing_identifier, range, value, display)
@@ -448,6 +469,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.clearing_member_code = {}
 -- Size: Clearing Member Code
 gpw_wse_orderentry_wats_v1_7_6_20.clearing_member_code.size = 20
 
+-- Parse: Clearing Member Code
+gpw_wse_orderentry_wats_v1_7_6_20.clearing_member_code.parse = TvbRange.string
+
 -- Display: Clearing Member Code
 gpw_wse_orderentry_wats_v1_7_6_20.clearing_member_code.display = function(value)
   return "Clearing Member Code: "..value
@@ -457,7 +481,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.clearing_member_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.clearing_member_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.clearing_member_code.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.clearing_member_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.clearing_member_code, range, value, display)
@@ -471,6 +495,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.client_order_id = {}
 -- Size: Client Order Id
 gpw_wse_orderentry_wats_v1_7_6_20.client_order_id.size = 20
 
+-- Parse: Client Order Id
+gpw_wse_orderentry_wats_v1_7_6_20.client_order_id.parse = TvbRange.string
+
 -- Display: Client Order Id
 gpw_wse_orderentry_wats_v1_7_6_20.client_order_id.display = function(value)
   return "Client Order Id: "..value
@@ -480,7 +507,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.client_order_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.client_order_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.client_order_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.client_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.client_order_id, range, value, display)
@@ -493,6 +520,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.command_result = {}
 
 -- Size: Command Result
 gpw_wse_orderentry_wats_v1_7_6_20.command_result.size = 1
+
+-- Parse: Command Result
+gpw_wse_orderentry_wats_v1_7_6_20.command_result.parse = TvbRange.uint
 
 -- Display: Command Result
 gpw_wse_orderentry_wats_v1_7_6_20.command_result.labels = {
@@ -508,7 +538,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.command_result.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.command_result.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.command_result.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.command_result.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.command_result, range, value, display)
@@ -521,6 +551,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.connection_close_reason = {}
 
 -- Size: Connection Close Reason
 gpw_wse_orderentry_wats_v1_7_6_20.connection_close_reason.size = 1
+
+-- Parse: Connection Close Reason
+gpw_wse_orderentry_wats_v1_7_6_20.connection_close_reason.parse = TvbRange.uint
 
 -- Display: Connection Close Reason
 gpw_wse_orderentry_wats_v1_7_6_20.connection_close_reason.labels = {
@@ -542,7 +575,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.connection_close_reason.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.connection_close_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.connection_close_reason.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.connection_close_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.connection_close_reason, range, value, display)
@@ -556,6 +589,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.connection_id = {}
 -- Size: Connection Id
 gpw_wse_orderentry_wats_v1_7_6_20.connection_id.size = 2
 
+-- Parse: Connection Id
+gpw_wse_orderentry_wats_v1_7_6_20.connection_id.parse = TvbRange.le_uint
+
 -- Display: Connection Id
 gpw_wse_orderentry_wats_v1_7_6_20.connection_id.display = function(value)
   return "Connection Id: "..value
@@ -565,7 +601,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.connection_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.connection_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.connection_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.connection_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.connection_id, range, value, display)
@@ -579,6 +615,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.count = {}
 -- Size: Count
 gpw_wse_orderentry_wats_v1_7_6_20.count.size = 1
 
+-- Parse: Count
+gpw_wse_orderentry_wats_v1_7_6_20.count.parse = TvbRange.uint
+
 -- Display: Count
 gpw_wse_orderentry_wats_v1_7_6_20.count.display = function(value)
   return "Count: "..value
@@ -588,7 +627,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.count.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.count.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.count, range, value, display)
@@ -602,6 +641,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.counterparty_code = {}
 -- Size: Counterparty Code
 gpw_wse_orderentry_wats_v1_7_6_20.counterparty_code.size = 16
 
+-- Parse: Counterparty Code
+gpw_wse_orderentry_wats_v1_7_6_20.counterparty_code.parse = TvbRange.string
+
 -- Display: Counterparty Code
 gpw_wse_orderentry_wats_v1_7_6_20.counterparty_code.display = function(value)
   return "Counterparty Code: "..value
@@ -611,7 +653,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.counterparty_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.counterparty_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.counterparty_code.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.counterparty_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.counterparty_code, range, value, display)
@@ -624,6 +666,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.currency = {}
 
 -- Size: Currency
 gpw_wse_orderentry_wats_v1_7_6_20.currency.size = 2
+
+-- Parse: Currency
+gpw_wse_orderentry_wats_v1_7_6_20.currency.parse = TvbRange.le_uint
 
 -- Display: Currency
 gpw_wse_orderentry_wats_v1_7_6_20.currency.labels = {
@@ -817,7 +862,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.currency.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.currency.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.currency.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.currency.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.currency, range, value, display)
@@ -831,6 +876,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.date = {}
 -- Size: Date
 gpw_wse_orderentry_wats_v1_7_6_20.date.size = 4
 
+-- Parse: Date
+gpw_wse_orderentry_wats_v1_7_6_20.date.parse = TvbRange.le_uint
+
 -- Display: Date
 gpw_wse_orderentry_wats_v1_7_6_20.date.display = function(value)
   local year = math.floor(value / 10000)
@@ -843,7 +891,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.date.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.date.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.date, range, value, display)
@@ -857,6 +905,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.display_qty = {}
 -- Size: Display Qty
 gpw_wse_orderentry_wats_v1_7_6_20.display_qty.size = 8
 
+-- Parse: Display Qty
+gpw_wse_orderentry_wats_v1_7_6_20.display_qty.parse = TvbRange.le_uint64
+
 -- Display: Display Qty
 gpw_wse_orderentry_wats_v1_7_6_20.display_qty.display = function(value)
   return "Display Qty: "..value
@@ -866,7 +917,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.display_qty.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.display_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.display_qty.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.display_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.display_qty, range, value, display)
@@ -879,6 +930,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.event_type = {}
 
 -- Size: Event Type
 gpw_wse_orderentry_wats_v1_7_6_20.event_type.size = 1
+
+-- Parse: Event Type
+gpw_wse_orderentry_wats_v1_7_6_20.event_type.parse = TvbRange.uint
 
 -- Display: Event Type
 gpw_wse_orderentry_wats_v1_7_6_20.event_type.labels = {
@@ -895,7 +949,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.event_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.event_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.event_type.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.event_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.event_type, range, value, display)
@@ -908,6 +962,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.exec_type = {}
 
 -- Size: Exec Type
 gpw_wse_orderentry_wats_v1_7_6_20.exec_type.size = 1
+
+-- Parse: Exec Type
+gpw_wse_orderentry_wats_v1_7_6_20.exec_type.parse = TvbRange.uint
 
 -- Display: Exec Type
 gpw_wse_orderentry_wats_v1_7_6_20.exec_type.labels = {
@@ -927,7 +984,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.exec_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.exec_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.exec_type.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.exec_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.exec_type, range, value, display)
@@ -940,6 +997,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.exec_type_reason = {}
 
 -- Size: Exec Type Reason
 gpw_wse_orderentry_wats_v1_7_6_20.exec_type_reason.size = 1
+
+-- Parse: Exec Type Reason
+gpw_wse_orderentry_wats_v1_7_6_20.exec_type_reason.parse = TvbRange.uint
 
 -- Display: Exec Type Reason
 gpw_wse_orderentry_wats_v1_7_6_20.exec_type_reason.labels = {
@@ -974,7 +1034,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.exec_type_reason.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.exec_type_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.exec_type_reason.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.exec_type_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.exec_type_reason, range, value, display)
@@ -988,11 +1048,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.expire = {}
 -- Size: Expire
 gpw_wse_orderentry_wats_v1_7_6_20.expire.size = 8
 
+-- Parse: Expire
+gpw_wse_orderentry_wats_v1_7_6_20.expire.parse = TvbRange.le_uint64
+
 -- Dissect: Expire
 gpw_wse_orderentry_wats_v1_7_6_20.expire.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.expire.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.expire.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.expire
@@ -1011,6 +1074,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.fee_structure_id = {}
 -- Size: Fee Structure Id
 gpw_wse_orderentry_wats_v1_7_6_20.fee_structure_id.size = 1
 
+-- Parse: Fee Structure Id
+gpw_wse_orderentry_wats_v1_7_6_20.fee_structure_id.parse = TvbRange.uint
+
 -- Display: Fee Structure Id
 gpw_wse_orderentry_wats_v1_7_6_20.fee_structure_id.display = function(value)
   return "Fee Structure Id: "..value
@@ -1020,7 +1086,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.fee_structure_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.fee_structure_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.fee_structure_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.fee_structure_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.fee_structure_id, range, value, display)
@@ -1034,6 +1100,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.filled = {}
 -- Size: Filled
 gpw_wse_orderentry_wats_v1_7_6_20.filled.size = 8
 
+-- Parse: Filled
+gpw_wse_orderentry_wats_v1_7_6_20.filled.parse = TvbRange.le_uint64
+
 -- Display: Filled
 gpw_wse_orderentry_wats_v1_7_6_20.filled.display = function(value)
   return "Filled: "..value
@@ -1043,7 +1112,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.filled.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.filled.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.filled.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.filled.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.filled, range, value, display)
@@ -1057,6 +1126,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.instrument_id = {}
 -- Size: Instrument Id
 gpw_wse_orderentry_wats_v1_7_6_20.instrument_id.size = 4
 
+-- Parse: Instrument Id
+gpw_wse_orderentry_wats_v1_7_6_20.instrument_id.parse = TvbRange.le_uint
+
 -- Display: Instrument Id
 gpw_wse_orderentry_wats_v1_7_6_20.instrument_id.display = function(value)
   return "Instrument Id: "..value
@@ -1066,7 +1138,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.instrument_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.instrument_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.instrument_id, range, value, display)
@@ -1080,6 +1152,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.interested_party = {}
 -- Size: Interested Party
 gpw_wse_orderentry_wats_v1_7_6_20.interested_party.size = 8
 
+-- Parse: Interested Party
+gpw_wse_orderentry_wats_v1_7_6_20.interested_party.parse = TvbRange.string
+
 -- Display: Interested Party
 gpw_wse_orderentry_wats_v1_7_6_20.interested_party.display = function(value)
   return "Interested Party: "..value
@@ -1089,7 +1164,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.interested_party.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.interested_party.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.interested_party.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.interested_party.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.interested_party, range, value, display)
@@ -1102,6 +1177,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.last_px = {}
 
 -- Size: Last Px
 gpw_wse_orderentry_wats_v1_7_6_20.last_px.size = 8
+
+-- Parse: Last Px
+gpw_wse_orderentry_wats_v1_7_6_20.last_px.parse = TvbRange.le_int64
 
 -- Display: Last Px
 gpw_wse_orderentry_wats_v1_7_6_20.last_px.display = function(value)
@@ -1117,7 +1195,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.last_px.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.last_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_orderentry_wats_v1_7_6_20.last_px.parse(range)
   local value = gpw_wse_orderentry_wats_v1_7_6_20.last_px.translate(raw)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.last_px.display(value, buffer, offset, packet, parent)
 
@@ -1132,6 +1210,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.last_qty = {}
 -- Size: Last Qty
 gpw_wse_orderentry_wats_v1_7_6_20.last_qty.size = 8
 
+-- Parse: Last Qty
+gpw_wse_orderentry_wats_v1_7_6_20.last_qty.parse = TvbRange.le_uint64
+
 -- Display: Last Qty
 gpw_wse_orderentry_wats_v1_7_6_20.last_qty.display = function(value)
   return "Last Qty: "..value
@@ -1141,7 +1222,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.last_qty.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.last_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.last_qty.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.last_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.last_qty, range, value, display)
@@ -1155,6 +1236,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.last_replay_seq_num = {}
 -- Size: Last Replay Seq Num
 gpw_wse_orderentry_wats_v1_7_6_20.last_replay_seq_num.size = 4
 
+-- Parse: Last Replay Seq Num
+gpw_wse_orderentry_wats_v1_7_6_20.last_replay_seq_num.parse = TvbRange.le_uint
+
 -- Display: Last Replay Seq Num
 gpw_wse_orderentry_wats_v1_7_6_20.last_replay_seq_num.display = function(value)
   return "Last Replay Seq Num: "..value
@@ -1164,7 +1248,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.last_replay_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.last_replay_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.last_replay_seq_num.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.last_replay_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.last_replay_seq_num, range, value, display)
@@ -1178,6 +1262,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.last_sent_seq_num = {}
 -- Size: Last Sent Seq Num
 gpw_wse_orderentry_wats_v1_7_6_20.last_sent_seq_num.size = 4
 
+-- Parse: Last Sent Seq Num
+gpw_wse_orderentry_wats_v1_7_6_20.last_sent_seq_num.parse = TvbRange.le_uint
+
 -- Display: Last Sent Seq Num
 gpw_wse_orderentry_wats_v1_7_6_20.last_sent_seq_num.display = function(value)
   return "Last Sent Seq Num: "..value
@@ -1187,7 +1274,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.last_sent_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.last_sent_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.last_sent_seq_num.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.last_sent_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.last_sent_seq_num, range, value, display)
@@ -1201,6 +1288,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.leaves_qty = {}
 -- Size: Leaves Qty
 gpw_wse_orderentry_wats_v1_7_6_20.leaves_qty.size = 8
 
+-- Parse: Leaves Qty
+gpw_wse_orderentry_wats_v1_7_6_20.leaves_qty.parse = TvbRange.le_uint64
+
 -- Display: Leaves Qty
 gpw_wse_orderentry_wats_v1_7_6_20.leaves_qty.display = function(value)
   return "Leaves Qty: "..value
@@ -1210,7 +1300,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.leaves_qty.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.leaves_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.leaves_qty.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.leaves_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.leaves_qty, range, value, display)
@@ -1223,6 +1313,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.liquidity_indicator = {}
 
 -- Size: Liquidity Indicator
 gpw_wse_orderentry_wats_v1_7_6_20.liquidity_indicator.size = 1
+
+-- Parse: Liquidity Indicator
+gpw_wse_orderentry_wats_v1_7_6_20.liquidity_indicator.parse = TvbRange.uint
 
 -- Display: Liquidity Indicator
 gpw_wse_orderentry_wats_v1_7_6_20.liquidity_indicator.labels = {
@@ -1240,7 +1333,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.liquidity_indicator.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.liquidity_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.liquidity_indicator.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.liquidity_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.liquidity_indicator, range, value, display)
@@ -1253,6 +1346,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.login_result = {}
 
 -- Size: Login Result
 gpw_wse_orderentry_wats_v1_7_6_20.login_result.size = 1
+
+-- Parse: Login Result
+gpw_wse_orderentry_wats_v1_7_6_20.login_result.parse = TvbRange.uint
 
 -- Display: Login Result
 gpw_wse_orderentry_wats_v1_7_6_20.login_result.labels = {
@@ -1275,7 +1371,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.login_result.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.login_result.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.login_result.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.login_result.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.login_result, range, value, display)
@@ -1289,6 +1385,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.market_id = {}
 -- Size: Market Id
 gpw_wse_orderentry_wats_v1_7_6_20.market_id.size = 4
 
+-- Parse: Market Id
+gpw_wse_orderentry_wats_v1_7_6_20.market_id.parse = TvbRange.string
+
 -- Display: Market Id
 gpw_wse_orderentry_wats_v1_7_6_20.market_id.display = function(value)
   return "Market Id: "..value
@@ -1298,7 +1397,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.market_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.market_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.market_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.market_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.market_id, range, value, display)
@@ -1312,6 +1411,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.market_segment_id = {}
 -- Size: Market Segment Id
 gpw_wse_orderentry_wats_v1_7_6_20.market_segment_id.size = 4
 
+-- Parse: Market Segment Id
+gpw_wse_orderentry_wats_v1_7_6_20.market_segment_id.parse = TvbRange.le_uint
+
 -- Display: Market Segment Id
 gpw_wse_orderentry_wats_v1_7_6_20.market_segment_id.display = function(value)
   return "Market Segment Id: "..value
@@ -1321,7 +1423,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.market_segment_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.market_segment_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.market_segment_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.market_segment_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.market_segment_id, range, value, display)
@@ -1334,6 +1436,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_rejection_reason = {}
 
 -- Size: Mass Cancel Rejection Reason
 gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_rejection_reason.size = 2
+
+-- Parse: Mass Cancel Rejection Reason
+gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_rejection_reason.parse = TvbRange.le_uint
 
 -- Display: Mass Cancel Rejection Reason
 gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_rejection_reason.labels = {
@@ -1357,7 +1462,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_rejection_reason.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_rejection_reason.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_rejection_reason.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_rejection_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.mass_cancel_rejection_reason, range, value, display)
@@ -1370,6 +1475,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_request_type = {}
 
 -- Size: Mass Cancel Request Type
 gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_request_type.size = 1
+
+-- Parse: Mass Cancel Request Type
+gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_request_type.parse = TvbRange.uint
 
 -- Display: Mass Cancel Request Type
 gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_request_type.labels = {
@@ -1386,7 +1494,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_request_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_request_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_request_type.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_request_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.mass_cancel_request_type, range, value, display)
@@ -1399,6 +1507,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_rejection_reason = {}
 
 -- Size: Mass Quote Rejection Reason
 gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_rejection_reason.size = 2
+
+-- Parse: Mass Quote Rejection Reason
+gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_rejection_reason.parse = TvbRange.le_uint
 
 -- Display: Mass Quote Rejection Reason
 gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_rejection_reason.labels = {
@@ -1437,7 +1548,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_rejection_reason.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_rejection_reason.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_rejection_reason.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_rejection_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.mass_quote_rejection_reason, range, value, display)
@@ -1450,6 +1561,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_status = {}
 
 -- Size: Mass Quote Status
 gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_status.size = 1
+
+-- Parse: Mass Quote Status
+gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_status.parse = TvbRange.uint
 
 -- Display: Mass Quote Status
 gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_status.labels = {
@@ -1465,7 +1579,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_status.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_status.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.mass_quote_status, range, value, display)
@@ -1479,6 +1593,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.memo = {}
 -- Size: Memo
 gpw_wse_orderentry_wats_v1_7_6_20.memo.size = 18
 
+-- Parse: Memo
+gpw_wse_orderentry_wats_v1_7_6_20.memo.parse = TvbRange.string
+
 -- Display: Memo
 gpw_wse_orderentry_wats_v1_7_6_20.memo.display = function(value)
   return "Memo: "..value
@@ -1488,7 +1605,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.memo.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.memo.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.memo.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.memo.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.memo, range, value, display)
@@ -1502,6 +1619,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.message_length = {}
 -- Size: Message Length
 gpw_wse_orderentry_wats_v1_7_6_20.message_length.size = 2
 
+-- Parse: Message Length
+gpw_wse_orderentry_wats_v1_7_6_20.message_length.parse = TvbRange.le_uint
+
 -- Display: Message Length
 gpw_wse_orderentry_wats_v1_7_6_20.message_length.display = function(value)
   return "Message Length: "..value
@@ -1511,7 +1631,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.message_length.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.message_length.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.message_length, range, value, display)
@@ -1524,6 +1644,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.message_type = {}
 
 -- Size: Message Type
 gpw_wse_orderentry_wats_v1_7_6_20.message_type.size = 2
+
+-- Parse: Message Type
+gpw_wse_orderentry_wats_v1_7_6_20.message_type.parse = TvbRange.le_uint
 
 -- Display: Message Type
 gpw_wse_orderentry_wats_v1_7_6_20.message_type.labels = {
@@ -1567,7 +1690,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.message_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.message_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.message_type.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.message_type, range, value, display)
@@ -1581,6 +1704,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.next_expected_seq_num = {}
 -- Size: Next Expected Seq Num
 gpw_wse_orderentry_wats_v1_7_6_20.next_expected_seq_num.size = 4
 
+-- Parse: Next Expected Seq Num
+gpw_wse_orderentry_wats_v1_7_6_20.next_expected_seq_num.parse = TvbRange.le_uint
+
 -- Display: Next Expected Seq Num
 gpw_wse_orderentry_wats_v1_7_6_20.next_expected_seq_num.display = function(value)
   return "Next Expected Seq Num: "..value
@@ -1590,7 +1716,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.next_expected_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.next_expected_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.next_expected_seq_num.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.next_expected_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.next_expected_seq_num, range, value, display)
@@ -1604,6 +1730,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.offer_orders = {}
 -- Size: Offer Orders
 gpw_wse_orderentry_wats_v1_7_6_20.offer_orders.size = 4
 
+-- Parse: Offer Orders
+gpw_wse_orderentry_wats_v1_7_6_20.offer_orders.parse = TvbRange.le_uint
+
 -- Display: Offer Orders
 gpw_wse_orderentry_wats_v1_7_6_20.offer_orders.display = function(value)
   return "Offer Orders: "..value
@@ -1613,7 +1742,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.offer_orders.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.offer_orders.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.offer_orders.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.offer_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.offer_orders, range, value, display)
@@ -1626,6 +1755,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.order_capacity = {}
 
 -- Size: Order Capacity
 gpw_wse_orderentry_wats_v1_7_6_20.order_capacity.size = 1
+
+-- Parse: Order Capacity
+gpw_wse_orderentry_wats_v1_7_6_20.order_capacity.parse = TvbRange.uint
 
 -- Display: Order Capacity
 gpw_wse_orderentry_wats_v1_7_6_20.order_capacity.labels = {
@@ -1642,7 +1774,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.order_capacity.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.order_capacity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.order_capacity.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.order_capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.order_capacity, range, value, display)
@@ -1655,6 +1787,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.order_rejection_reason = {}
 
 -- Size: Order Rejection Reason
 gpw_wse_orderentry_wats_v1_7_6_20.order_rejection_reason.size = 2
+
+-- Parse: Order Rejection Reason
+gpw_wse_orderentry_wats_v1_7_6_20.order_rejection_reason.parse = TvbRange.le_uint
 
 -- Display: Order Rejection Reason
 gpw_wse_orderentry_wats_v1_7_6_20.order_rejection_reason.labels = {
@@ -1772,7 +1907,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.order_rejection_reason.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.order_rejection_reason.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.order_rejection_reason.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.order_rejection_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.order_rejection_reason, range, value, display)
@@ -1785,6 +1920,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.order_status = {}
 
 -- Size: Order Status
 gpw_wse_orderentry_wats_v1_7_6_20.order_status.size = 1
+
+-- Parse: Order Status
+gpw_wse_orderentry_wats_v1_7_6_20.order_status.parse = TvbRange.uint
 
 -- Display: Order Status
 gpw_wse_orderentry_wats_v1_7_6_20.order_status.labels = {
@@ -1804,7 +1942,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.order_status.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.order_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.order_status.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.order_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.order_status, range, value, display)
@@ -1817,6 +1955,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.order_type = {}
 
 -- Size: Order Type
 gpw_wse_orderentry_wats_v1_7_6_20.order_type.size = 1
+
+-- Parse: Order Type
+gpw_wse_orderentry_wats_v1_7_6_20.order_type.parse = TvbRange.uint
 
 -- Display: Order Type
 gpw_wse_orderentry_wats_v1_7_6_20.order_type.labels = {
@@ -1836,7 +1977,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.order_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.order_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.order_type.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.order_type, range, value, display)
@@ -1849,6 +1990,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.price = {}
 
 -- Size: Price
 gpw_wse_orderentry_wats_v1_7_6_20.price.size = 8
+
+-- Parse: Price
+gpw_wse_orderentry_wats_v1_7_6_20.price.parse = TvbRange.le_int64
 
 -- Display: Price
 gpw_wse_orderentry_wats_v1_7_6_20.price.display = function(value)
@@ -1864,7 +2008,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_orderentry_wats_v1_7_6_20.price.parse(range)
   local value = gpw_wse_orderentry_wats_v1_7_6_20.price.translate(raw)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.price.display(value, buffer, offset, packet, parent)
 
@@ -1878,6 +2022,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.priority_flag = {}
 
 -- Size: Priority Flag
 gpw_wse_orderentry_wats_v1_7_6_20.priority_flag.size = 1
+
+-- Parse: Priority Flag
+gpw_wse_orderentry_wats_v1_7_6_20.priority_flag.parse = TvbRange.uint
 
 -- Display: Priority Flag
 gpw_wse_orderentry_wats_v1_7_6_20.priority_flag.labels = {
@@ -1893,7 +2040,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.priority_flag.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.priority_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.priority_flag.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.priority_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.priority_flag, range, value, display)
@@ -1907,6 +2054,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.public_order_id = {}
 -- Size: Public Order Id
 gpw_wse_orderentry_wats_v1_7_6_20.public_order_id.size = 8
 
+-- Parse: Public Order Id
+gpw_wse_orderentry_wats_v1_7_6_20.public_order_id.parse = TvbRange.le_uint64
+
 -- Display: Public Order Id
 gpw_wse_orderentry_wats_v1_7_6_20.public_order_id.display = function(value)
   return "Public Order Id: "..value
@@ -1916,7 +2066,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.public_order_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.public_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.public_order_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.public_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.public_order_id, range, value, display)
@@ -1929,6 +2079,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.qualifier = {}
 
 -- Size: Qualifier
 gpw_wse_orderentry_wats_v1_7_6_20.qualifier.size = 1
+
+-- Parse: Qualifier
+gpw_wse_orderentry_wats_v1_7_6_20.qualifier.parse = TvbRange.uint
 
 -- Display: Qualifier
 gpw_wse_orderentry_wats_v1_7_6_20.qualifier.labels = {
@@ -1946,7 +2099,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.qualifier.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.qualifier.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.qualifier.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.qualifier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.qualifier, range, value, display)
@@ -1960,6 +2113,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.quantity = {}
 -- Size: Quantity
 gpw_wse_orderentry_wats_v1_7_6_20.quantity.size = 8
 
+-- Parse: Quantity
+gpw_wse_orderentry_wats_v1_7_6_20.quantity.parse = TvbRange.le_uint64
+
 -- Display: Quantity
 gpw_wse_orderentry_wats_v1_7_6_20.quantity.display = function(value)
   return "Quantity: "..value
@@ -1969,7 +2125,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.quantity.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.quantity.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.quantity, range, value, display)
@@ -1983,6 +2139,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.quote_id = {}
 -- Size: Quote Id
 gpw_wse_orderentry_wats_v1_7_6_20.quote_id.size = 20
 
+-- Parse: Quote Id
+gpw_wse_orderentry_wats_v1_7_6_20.quote_id.parse = TvbRange.string
+
 -- Display: Quote Id
 gpw_wse_orderentry_wats_v1_7_6_20.quote_id.display = function(value)
   return "Quote Id: "..value
@@ -1992,7 +2151,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.quote_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.quote_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.quote_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.quote_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.quote_id, range, value, display)
@@ -2006,6 +2165,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.ref_id = {}
 -- Size: Ref Id
 gpw_wse_orderentry_wats_v1_7_6_20.ref_id.size = 4
 
+-- Parse: Ref Id
+gpw_wse_orderentry_wats_v1_7_6_20.ref_id.parse = TvbRange.le_uint
+
 -- Display: Ref Id
 gpw_wse_orderentry_wats_v1_7_6_20.ref_id.display = function(value)
   return "Ref Id: "..value
@@ -2015,7 +2177,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.ref_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.ref_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.ref_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.ref_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.ref_id, range, value, display)
@@ -2029,6 +2191,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.ref_seq_num = {}
 -- Size: Ref Seq Num
 gpw_wse_orderentry_wats_v1_7_6_20.ref_seq_num.size = 4
 
+-- Parse: Ref Seq Num
+gpw_wse_orderentry_wats_v1_7_6_20.ref_seq_num.parse = TvbRange.le_uint
+
 -- Display: Ref Seq Num
 gpw_wse_orderentry_wats_v1_7_6_20.ref_seq_num.display = function(value)
   return "Ref Seq Num: "..value
@@ -2038,7 +2203,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.ref_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.ref_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.ref_seq_num.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.ref_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.ref_seq_num, range, value, display)
@@ -2051,6 +2216,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.reject_reason = {}
 
 -- Size: Reject Reason
 gpw_wse_orderentry_wats_v1_7_6_20.reject_reason.size = 1
+
+-- Parse: Reject Reason
+gpw_wse_orderentry_wats_v1_7_6_20.reject_reason.parse = TvbRange.uint
 
 -- Display: Reject Reason
 gpw_wse_orderentry_wats_v1_7_6_20.reject_reason.labels = {
@@ -2076,7 +2244,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.reject_reason.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.reject_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.reject_reason.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.reject_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.reject_reason, range, value, display)
@@ -2089,6 +2257,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.rejection_code = {}
 
 -- Size: Rejection Code
 gpw_wse_orderentry_wats_v1_7_6_20.rejection_code.size = 2
+
+-- Parse: Rejection Code
+gpw_wse_orderentry_wats_v1_7_6_20.rejection_code.parse = TvbRange.le_uint
 
 -- Display: Rejection Code
 gpw_wse_orderentry_wats_v1_7_6_20.rejection_code.labels = {
@@ -2117,7 +2288,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.rejection_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.rejection_code.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.rejection_code.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.rejection_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.rejection_code, range, value, display)
@@ -2130,6 +2301,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.request_for_execution_reason = {}
 
 -- Size: Request For Execution Reason
 gpw_wse_orderentry_wats_v1_7_6_20.request_for_execution_reason.size = 1
+
+-- Parse: Request For Execution Reason
+gpw_wse_orderentry_wats_v1_7_6_20.request_for_execution_reason.parse = TvbRange.uint
 
 -- Display: Request For Execution Reason
 gpw_wse_orderentry_wats_v1_7_6_20.request_for_execution_reason.labels = {
@@ -2145,7 +2319,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.request_for_execution_reason.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.request_for_execution_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.request_for_execution_reason.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.request_for_execution_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.request_for_execution_reason, range, value, display)
@@ -2159,6 +2333,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.scenario_name = {}
 -- Size: Scenario Name
 gpw_wse_orderentry_wats_v1_7_6_20.scenario_name.size = 200
 
+-- Parse: Scenario Name
+gpw_wse_orderentry_wats_v1_7_6_20.scenario_name.parse = TvbRange.string
+
 -- Display: Scenario Name
 gpw_wse_orderentry_wats_v1_7_6_20.scenario_name.display = function(value)
   return "Scenario Name: "..value
@@ -2168,7 +2345,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.scenario_name.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.scenario_name.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.scenario_name.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.scenario_name.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.scenario_name, range, value, display)
@@ -2182,6 +2359,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.sequence_number = {}
 -- Size: Sequence Number
 gpw_wse_orderentry_wats_v1_7_6_20.sequence_number.size = 4
 
+-- Parse: Sequence Number
+gpw_wse_orderentry_wats_v1_7_6_20.sequence_number.parse = TvbRange.le_uint
+
 -- Display: Sequence Number
 gpw_wse_orderentry_wats_v1_7_6_20.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -2191,7 +2371,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.sequence_number.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.sequence_number, range, value, display)
@@ -2205,6 +2385,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.session_id = {}
 -- Size: Session Id
 gpw_wse_orderentry_wats_v1_7_6_20.session_id.size = 2
 
+-- Parse: Session Id
+gpw_wse_orderentry_wats_v1_7_6_20.session_id.parse = TvbRange.le_uint
+
 -- Display: Session Id
 gpw_wse_orderentry_wats_v1_7_6_20.session_id.display = function(value)
   return "Session Id: "..value
@@ -2214,7 +2397,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.session_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.session_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.session_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.session_id, range, value, display)
@@ -2228,6 +2411,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.settlement_date = {}
 -- Size: Settlement Date
 gpw_wse_orderentry_wats_v1_7_6_20.settlement_date.size = 4
 
+-- Parse: Settlement Date
+gpw_wse_orderentry_wats_v1_7_6_20.settlement_date.parse = TvbRange.le_uint
+
 -- Display: Settlement Date
 gpw_wse_orderentry_wats_v1_7_6_20.settlement_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -2240,7 +2426,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.settlement_date.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.settlement_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.settlement_date.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.settlement_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.settlement_date, range, value, display)
@@ -2254,6 +2440,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.short_code = {}
 -- Size: Short Code
 gpw_wse_orderentry_wats_v1_7_6_20.short_code.size = 4
 
+-- Parse: Short Code
+gpw_wse_orderentry_wats_v1_7_6_20.short_code.parse = TvbRange.le_uint
+
 -- Display: Short Code
 gpw_wse_orderentry_wats_v1_7_6_20.short_code.display = function(value)
   return "Short Code: "..value
@@ -2263,7 +2452,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.short_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.short_code.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.short_code.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.short_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.short_code, range, value, display)
@@ -2276,6 +2465,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.side = {}
 
 -- Size: Side
 gpw_wse_orderentry_wats_v1_7_6_20.side.size = 1
+
+-- Parse: Side
+gpw_wse_orderentry_wats_v1_7_6_20.side.parse = TvbRange.uint
 
 -- Display: Side
 gpw_wse_orderentry_wats_v1_7_6_20.side.labels = {
@@ -2291,7 +2483,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.side.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.side.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.side, range, value, display)
@@ -2305,11 +2497,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.source_timestamp = {}
 -- Size: Source Timestamp
 gpw_wse_orderentry_wats_v1_7_6_20.source_timestamp.size = 8
 
+-- Parse: Source Timestamp
+gpw_wse_orderentry_wats_v1_7_6_20.source_timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Source Timestamp
 gpw_wse_orderentry_wats_v1_7_6_20.source_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.source_timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.source_timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.source_timestamp
@@ -2328,6 +2523,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.stp_id = {}
 -- Size: Stp Id
 gpw_wse_orderentry_wats_v1_7_6_20.stp_id.size = 1
 
+-- Parse: Stp Id
+gpw_wse_orderentry_wats_v1_7_6_20.stp_id.parse = TvbRange.uint
+
 -- Display: Stp Id
 gpw_wse_orderentry_wats_v1_7_6_20.stp_id.display = function(value)
   return "Stp Id: "..value
@@ -2337,7 +2535,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.stp_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.stp_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.stp_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.stp_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.stp_id, range, value, display)
@@ -2351,6 +2549,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.target_party_id = {}
 -- Size: Target Party Id
 gpw_wse_orderentry_wats_v1_7_6_20.target_party_id.size = 4
 
+-- Parse: Target Party Id
+gpw_wse_orderentry_wats_v1_7_6_20.target_party_id.parse = TvbRange.le_uint
+
 -- Display: Target Party Id
 gpw_wse_orderentry_wats_v1_7_6_20.target_party_id.display = function(value)
   return "Target Party Id: "..value
@@ -2360,7 +2561,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.target_party_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.target_party_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.target_party_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.target_party_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.target_party_id, range, value, display)
@@ -2373,6 +2574,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.target_party_role = {}
 
 -- Size: Target Party Role
 gpw_wse_orderentry_wats_v1_7_6_20.target_party_role.size = 1
+
+-- Parse: Target Party Role
+gpw_wse_orderentry_wats_v1_7_6_20.target_party_role.parse = TvbRange.uint
 
 -- Display: Target Party Role
 gpw_wse_orderentry_wats_v1_7_6_20.target_party_role.labels = {
@@ -2393,7 +2597,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.target_party_role.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.target_party_role.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.target_party_role.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.target_party_role.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.target_party_role, range, value, display)
@@ -2407,11 +2611,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.target_timestamp = {}
 -- Size: Target Timestamp
 gpw_wse_orderentry_wats_v1_7_6_20.target_timestamp.size = 8
 
+-- Parse: Target Timestamp
+gpw_wse_orderentry_wats_v1_7_6_20.target_timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Target Timestamp
 gpw_wse_orderentry_wats_v1_7_6_20.target_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.target_timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.target_timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.target_timestamp
@@ -2429,6 +2636,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.tcr_rejection_reason = {}
 
 -- Size: Tcr Rejection Reason
 gpw_wse_orderentry_wats_v1_7_6_20.tcr_rejection_reason.size = 2
+
+-- Parse: Tcr Rejection Reason
+gpw_wse_orderentry_wats_v1_7_6_20.tcr_rejection_reason.parse = TvbRange.le_uint
 
 -- Display: Tcr Rejection Reason
 gpw_wse_orderentry_wats_v1_7_6_20.tcr_rejection_reason.labels = {
@@ -2498,7 +2708,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.tcr_rejection_reason.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.tcr_rejection_reason.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.tcr_rejection_reason.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.tcr_rejection_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.tcr_rejection_reason, range, value, display)
@@ -2511,6 +2721,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.tcr_status = {}
 
 -- Size: Tcr Status
 gpw_wse_orderentry_wats_v1_7_6_20.tcr_status.size = 1
+
+-- Parse: Tcr Status
+gpw_wse_orderentry_wats_v1_7_6_20.tcr_status.parse = TvbRange.uint
 
 -- Display: Tcr Status
 gpw_wse_orderentry_wats_v1_7_6_20.tcr_status.labels = {
@@ -2528,7 +2741,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.tcr_status.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.tcr_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.tcr_status.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.tcr_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.tcr_status, range, value, display)
@@ -2541,6 +2754,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.time_in_force = {}
 
 -- Size: Time In Force
 gpw_wse_orderentry_wats_v1_7_6_20.time_in_force.size = 1
+
+-- Parse: Time In Force
+gpw_wse_orderentry_wats_v1_7_6_20.time_in_force.parse = TvbRange.uint
 
 -- Display: Time In Force
 gpw_wse_orderentry_wats_v1_7_6_20.time_in_force.labels = {
@@ -2562,7 +2778,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.time_in_force.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.time_in_force.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.time_in_force.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.time_in_force.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.time_in_force, range, value, display)
@@ -2576,11 +2792,14 @@ gpw_wse_orderentry_wats_v1_7_6_20.timestamp = {}
 -- Size: Timestamp
 gpw_wse_orderentry_wats_v1_7_6_20.timestamp.size = 8
 
+-- Parse: Timestamp
+gpw_wse_orderentry_wats_v1_7_6_20.timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Timestamp
 gpw_wse_orderentry_wats_v1_7_6_20.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.timestamp
@@ -2599,6 +2818,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.token = {}
 -- Size: Token
 gpw_wse_orderentry_wats_v1_7_6_20.token.size = 8
 
+-- Parse: Token
+gpw_wse_orderentry_wats_v1_7_6_20.token.parse = TvbRange.string
+
 -- Display: Token
 gpw_wse_orderentry_wats_v1_7_6_20.token.display = function(value)
   return "Token: "..value
@@ -2608,7 +2830,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.token.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.token.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.token.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.token.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.token, range, value, display)
@@ -2622,6 +2844,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.total_affected_orders = {}
 -- Size: Total Affected Orders
 gpw_wse_orderentry_wats_v1_7_6_20.total_affected_orders.size = 8
 
+-- Parse: Total Affected Orders
+gpw_wse_orderentry_wats_v1_7_6_20.total_affected_orders.parse = TvbRange.le_uint64
+
 -- Display: Total Affected Orders
 gpw_wse_orderentry_wats_v1_7_6_20.total_affected_orders.display = function(value)
   return "Total Affected Orders: "..value
@@ -2631,7 +2856,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.total_affected_orders.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.total_affected_orders.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.total_affected_orders.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.total_affected_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.total_affected_orders, range, value, display)
@@ -2645,6 +2870,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.total_bid_size = {}
 -- Size: Total Bid Size
 gpw_wse_orderentry_wats_v1_7_6_20.total_bid_size.size = 8
 
+-- Parse: Total Bid Size
+gpw_wse_orderentry_wats_v1_7_6_20.total_bid_size.parse = TvbRange.le_uint64
+
 -- Display: Total Bid Size
 gpw_wse_orderentry_wats_v1_7_6_20.total_bid_size.display = function(value)
   return "Total Bid Size: "..value
@@ -2654,7 +2882,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.total_bid_size.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.total_bid_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.total_bid_size.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.total_bid_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.total_bid_size, range, value, display)
@@ -2668,6 +2896,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.total_offer_size = {}
 -- Size: Total Offer Size
 gpw_wse_orderentry_wats_v1_7_6_20.total_offer_size.size = 8
 
+-- Parse: Total Offer Size
+gpw_wse_orderentry_wats_v1_7_6_20.total_offer_size.parse = TvbRange.le_uint64
+
 -- Display: Total Offer Size
 gpw_wse_orderentry_wats_v1_7_6_20.total_offer_size.display = function(value)
   return "Total Offer Size: "..value
@@ -2677,7 +2908,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.total_offer_size.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.total_offer_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.total_offer_size.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.total_offer_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.total_offer_size, range, value, display)
@@ -2691,6 +2922,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.trade_id = {}
 -- Size: Trade Id
 gpw_wse_orderentry_wats_v1_7_6_20.trade_id.size = 4
 
+-- Parse: Trade Id
+gpw_wse_orderentry_wats_v1_7_6_20.trade_id.parse = TvbRange.le_uint
+
 -- Display: Trade Id
 gpw_wse_orderentry_wats_v1_7_6_20.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -2700,7 +2934,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.trade_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.trade_id, range, value, display)
@@ -2714,6 +2948,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.trade_report_id = {}
 -- Size: Trade Report Id
 gpw_wse_orderentry_wats_v1_7_6_20.trade_report_id.size = 21
 
+-- Parse: Trade Report Id
+gpw_wse_orderentry_wats_v1_7_6_20.trade_report_id.parse = TvbRange.string
+
 -- Display: Trade Report Id
 gpw_wse_orderentry_wats_v1_7_6_20.trade_report_id.display = function(value)
   return "Trade Report Id: "..value
@@ -2723,7 +2960,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.trade_report_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.trade_report_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.trade_report_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.trade_report_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.trade_report_id, range, value, display)
@@ -2737,6 +2974,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.trade_report_ref_id = {}
 -- Size: Trade Report Ref Id
 gpw_wse_orderentry_wats_v1_7_6_20.trade_report_ref_id.size = 21
 
+-- Parse: Trade Report Ref Id
+gpw_wse_orderentry_wats_v1_7_6_20.trade_report_ref_id.parse = TvbRange.string
+
 -- Display: Trade Report Ref Id
 gpw_wse_orderentry_wats_v1_7_6_20.trade_report_ref_id.display = function(value)
   return "Trade Report Ref Id: "..value
@@ -2746,7 +2986,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.trade_report_ref_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.trade_report_ref_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.trade_report_ref_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.trade_report_ref_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.trade_report_ref_id, range, value, display)
@@ -2759,6 +2999,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.trade_report_trans_type = {}
 
 -- Size: Trade Report Trans Type
 gpw_wse_orderentry_wats_v1_7_6_20.trade_report_trans_type.size = 1
+
+-- Parse: Trade Report Trans Type
+gpw_wse_orderentry_wats_v1_7_6_20.trade_report_trans_type.parse = TvbRange.uint
 
 -- Display: Trade Report Trans Type
 gpw_wse_orderentry_wats_v1_7_6_20.trade_report_trans_type.labels = {
@@ -2775,7 +3018,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.trade_report_trans_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.trade_report_trans_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.trade_report_trans_type.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.trade_report_trans_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.trade_report_trans_type, range, value, display)
@@ -2788,6 +3031,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.trade_report_type = {}
 
 -- Size: Trade Report Type
 gpw_wse_orderentry_wats_v1_7_6_20.trade_report_type.size = 1
+
+-- Parse: Trade Report Type
+gpw_wse_orderentry_wats_v1_7_6_20.trade_report_type.parse = TvbRange.uint
 
 -- Display: Trade Report Type
 gpw_wse_orderentry_wats_v1_7_6_20.trade_report_type.labels = {
@@ -2807,7 +3053,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.trade_report_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.trade_report_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.trade_report_type.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.trade_report_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.trade_report_type, range, value, display)
@@ -2820,6 +3066,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.trade_type = {}
 
 -- Size: Trade Type
 gpw_wse_orderentry_wats_v1_7_6_20.trade_type.size = 1
+
+-- Parse: Trade Type
+gpw_wse_orderentry_wats_v1_7_6_20.trade_type.parse = TvbRange.uint
 
 -- Display: Trade Type
 gpw_wse_orderentry_wats_v1_7_6_20.trade_type.labels = {
@@ -2835,7 +3084,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.trade_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.trade_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.trade_type.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.trade_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.trade_type, range, value, display)
@@ -2848,6 +3097,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.trading_session_event = {}
 
 -- Size: Trading Session Event
 gpw_wse_orderentry_wats_v1_7_6_20.trading_session_event.size = 1
+
+-- Parse: Trading Session Event
+gpw_wse_orderentry_wats_v1_7_6_20.trading_session_event.parse = TvbRange.uint
 
 -- Display: Trading Session Event
 gpw_wse_orderentry_wats_v1_7_6_20.trading_session_event.labels = {
@@ -2865,7 +3117,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.trading_session_event.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.trading_session_event.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.trading_session_event.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.trading_session_event.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.trading_session_event, range, value, display)
@@ -2878,6 +3130,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.trigger_price = {}
 
 -- Size: Trigger Price
 gpw_wse_orderentry_wats_v1_7_6_20.trigger_price.size = 8
+
+-- Parse: Trigger Price
+gpw_wse_orderentry_wats_v1_7_6_20.trigger_price.parse = TvbRange.le_int64
 
 -- Display: Trigger Price
 gpw_wse_orderentry_wats_v1_7_6_20.trigger_price.display = function(value)
@@ -2893,7 +3148,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.trigger_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.trigger_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = gpw_wse_orderentry_wats_v1_7_6_20.trigger_price.parse(range)
   local value = gpw_wse_orderentry_wats_v1_7_6_20.trigger_price.translate(raw)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.trigger_price.display(value, buffer, offset, packet, parent)
 
@@ -2907,6 +3162,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.update_type = {}
 
 -- Size: Update Type
 gpw_wse_orderentry_wats_v1_7_6_20.update_type.size = 1
+
+-- Parse: Update Type
+gpw_wse_orderentry_wats_v1_7_6_20.update_type.parse = TvbRange.uint
 
 -- Display: Update Type
 gpw_wse_orderentry_wats_v1_7_6_20.update_type.labels = {
@@ -2922,7 +3180,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.update_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.update_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.update_type.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.update_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.update_type, range, value, display)
@@ -2936,6 +3194,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.version = {}
 -- Size: Version
 gpw_wse_orderentry_wats_v1_7_6_20.version.size = 2
 
+-- Parse: Version
+gpw_wse_orderentry_wats_v1_7_6_20.version.parse = TvbRange.le_uint
+
 -- Display: Version
 gpw_wse_orderentry_wats_v1_7_6_20.version.display = function(value)
   return "Version: "..value
@@ -2945,7 +3206,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.version.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_orderentry_wats_v1_7_6_20.version.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.version.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.version, range, value, display)
@@ -3004,6 +3265,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.secondary_trade_report_id = {}
 -- Size: Secondary Trade Report Id
 gpw_wse_orderentry_wats_v1_7_6_20.secondary_trade_report_id.size = 8
 
+-- Parse: Secondary Trade Report Id
+gpw_wse_orderentry_wats_v1_7_6_20.secondary_trade_report_id.parse = TvbRange.le_uint64
+
 -- Display: Secondary Trade Report Id
 gpw_wse_orderentry_wats_v1_7_6_20.secondary_trade_report_id.display = function(range, value, packet, parent)
   local flags = {}
@@ -3040,7 +3304,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.secondary_trade_report_id.dissect = function(buffer, offset, packet, parent)
   local size = gpw_wse_orderentry_wats_v1_7_6_20.secondary_trade_report_id.size
   local range = buffer(offset, size)
-  local value = range:le_uint64()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.secondary_trade_report_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.secondary_trade_report_id.display(range, value, packet, parent)
   local element = parent:add_le(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.secondary_trade_report_id, range, display)
 
@@ -3297,6 +3561,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.flags = {}
 -- Size: Flags
 gpw_wse_orderentry_wats_v1_7_6_20.flags.size = 1
 
+-- Parse: Flags
+gpw_wse_orderentry_wats_v1_7_6_20.flags.parse = TvbRange.le_uint
+
 -- Display: Flags
 gpw_wse_orderentry_wats_v1_7_6_20.flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -3337,7 +3604,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.flags.dissect = function(buffer, offset, packet, parent)
   local size = gpw_wse_orderentry_wats_v1_7_6_20.flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.flags.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.flags.display(range, value, packet, parent)
   local element = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.flags, range, display)
 
@@ -3974,6 +4241,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.ask_order_id = {}
 -- Size: Ask Order Id
 gpw_wse_orderentry_wats_v1_7_6_20.ask_order_id.size = 8
 
+-- Parse: Ask Order Id
+gpw_wse_orderentry_wats_v1_7_6_20.ask_order_id.parse = TvbRange.le_uint64
+
 -- Display: Ask Order Id
 gpw_wse_orderentry_wats_v1_7_6_20.ask_order_id.display = function(range, value, packet, parent)
   local flags = {}
@@ -4010,7 +4280,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.ask_order_id.dissect = function(buffer, offset, packet, parent)
   local size = gpw_wse_orderentry_wats_v1_7_6_20.ask_order_id.size
   local range = buffer(offset, size)
-  local value = range:le_uint64()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.ask_order_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.ask_order_id.display(range, value, packet, parent)
   local element = parent:add_le(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.ask_order_id, range, display)
 
@@ -4026,6 +4296,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.bid_order_id = {}
 
 -- Size: Bid Order Id
 gpw_wse_orderentry_wats_v1_7_6_20.bid_order_id.size = 8
+
+-- Parse: Bid Order Id
+gpw_wse_orderentry_wats_v1_7_6_20.bid_order_id.parse = TvbRange.le_uint64
 
 -- Display: Bid Order Id
 gpw_wse_orderentry_wats_v1_7_6_20.bid_order_id.display = function(range, value, packet, parent)
@@ -4063,7 +4336,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.bid_order_id.dissect = function(buffer, offset, packet, parent)
   local size = gpw_wse_orderentry_wats_v1_7_6_20.bid_order_id.size
   local range = buffer(offset, size)
-  local value = range:le_uint64()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.bid_order_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.bid_order_id.display(range, value, packet, parent)
   local element = parent:add_le(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.bid_order_id, range, display)
 
@@ -4228,6 +4501,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_id = {}
 -- Size: Mass Quote Id
 gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_id.size = 8
 
+-- Parse: Mass Quote Id
+gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_id.parse = TvbRange.le_uint64
+
 -- Display: Mass Quote Id
 gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_id.display = function(range, value, packet, parent)
   local flags = {}
@@ -4264,7 +4540,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_id.dissect = function(buffer, offset, packet, parent)
   local size = gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_id.size
   local range = buffer(offset, size)
-  local value = range:le_uint64()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.mass_quote_id.display(range, value, packet, parent)
   local element = parent:add_le(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.mass_quote_id, range, display)
 
@@ -4653,6 +4929,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.order_id = {}
 -- Size: Order Id
 gpw_wse_orderentry_wats_v1_7_6_20.order_id.size = 8
 
+-- Parse: Order Id
+gpw_wse_orderentry_wats_v1_7_6_20.order_id.parse = TvbRange.le_uint64
+
 -- Display: Order Id
 gpw_wse_orderentry_wats_v1_7_6_20.order_id.display = function(range, value, packet, parent)
   local flags = {}
@@ -4689,7 +4968,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.order_id.dissect = function(buffer, offset, packet, parent)
   local size = gpw_wse_orderentry_wats_v1_7_6_20.order_id.size
   local range = buffer(offset, size)
-  local value = range:le_uint64()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.order_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.order_id.display(range, value, packet, parent)
   local element = parent:add_le(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.order_id, range, display)
 
@@ -4782,6 +5061,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_id = {}
 -- Size: Mass Cancel Id
 gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_id.size = 8
 
+-- Parse: Mass Cancel Id
+gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_id.parse = TvbRange.le_uint64
+
 -- Display: Mass Cancel Id
 gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_id.display = function(range, value, packet, parent)
   local flags = {}
@@ -4818,7 +5100,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_id.dissect = function(buffer, offset, packet, parent)
   local size = gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_id.size
   local range = buffer(offset, size)
-  local value = range:le_uint64()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_id.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.mass_cancel_id.display(range, value, packet, parent)
   local element = parent:add_le(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.mass_cancel_id, range, display)
 
@@ -5267,6 +5549,9 @@ gpw_wse_orderentry_wats_v1_7_6_20.exec_inst = {}
 -- Size: Exec Inst
 gpw_wse_orderentry_wats_v1_7_6_20.exec_inst.size = 1
 
+-- Parse: Exec Inst
+gpw_wse_orderentry_wats_v1_7_6_20.exec_inst.parse = TvbRange.le_uint
+
 -- Display: Exec Inst
 gpw_wse_orderentry_wats_v1_7_6_20.exec_inst.display = function(range, value, packet, parent)
   local flags = {}
@@ -5293,7 +5578,7 @@ end
 gpw_wse_orderentry_wats_v1_7_6_20.exec_inst.dissect = function(buffer, offset, packet, parent)
   local size = gpw_wse_orderentry_wats_v1_7_6_20.exec_inst.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = gpw_wse_orderentry_wats_v1_7_6_20.exec_inst.parse(range)
   local display = gpw_wse_orderentry_wats_v1_7_6_20.exec_inst.display(range, value, packet, parent)
   local element = parent:add(omi_gpw_wse_orderentry_wats_v1_7_6_20.fields.exec_inst, range, display)
 

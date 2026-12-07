@@ -57,7 +57,7 @@ omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.message_index = ProtoField.
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_cboe_neoequities_spinserver_pitch_v1_0_13.experts.length_too_small = ProtoExpert.new("omi.cboe.neoequities.spinserver.pitch.v1.0.13.lengthtoosmall", "Length too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cboe_neoequities_spinserver_pitch_v1_0_13.experts.length_too_small = ProtoExpert.new("cboe.neoequities.spinserver.pitch.v1.0.13.lengthtoosmall", "Length too small to reach the end of its Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Declare Dissection Options
@@ -145,6 +145,9 @@ cboe_neoequities_spinserver_pitch_v1_0_13.instrument_count = {}
 -- Size: Instrument Count
 cboe_neoequities_spinserver_pitch_v1_0_13.instrument_count.size = 4
 
+-- Parse: Instrument Count
+cboe_neoequities_spinserver_pitch_v1_0_13.instrument_count.parse = TvbRange.le_uint
+
 -- Display: Instrument Count
 cboe_neoequities_spinserver_pitch_v1_0_13.instrument_count.display = function(value)
   return "Instrument Count: "..value
@@ -154,7 +157,7 @@ end
 cboe_neoequities_spinserver_pitch_v1_0_13.instrument_count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_spinserver_pitch_v1_0_13.instrument_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_neoequities_spinserver_pitch_v1_0_13.instrument_count.parse(range)
   local display = cboe_neoequities_spinserver_pitch_v1_0_13.instrument_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.instrument_count, range, value, display)
@@ -168,6 +171,9 @@ cboe_neoequities_spinserver_pitch_v1_0_13.length = {}
 -- Size: Length
 cboe_neoequities_spinserver_pitch_v1_0_13.length.size = 2
 
+-- Parse: Length
+cboe_neoequities_spinserver_pitch_v1_0_13.length.parse = TvbRange.le_uint
+
 -- Display: Length
 cboe_neoequities_spinserver_pitch_v1_0_13.length.display = function(value)
   return "Length: "..value
@@ -177,7 +183,7 @@ end
 cboe_neoequities_spinserver_pitch_v1_0_13.length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_spinserver_pitch_v1_0_13.length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_neoequities_spinserver_pitch_v1_0_13.length.parse(range)
   local display = cboe_neoequities_spinserver_pitch_v1_0_13.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.length, range, value, display)
@@ -191,6 +197,9 @@ cboe_neoequities_spinserver_pitch_v1_0_13.message_count = {}
 -- Size: Message Count
 cboe_neoequities_spinserver_pitch_v1_0_13.message_count.size = 1
 
+-- Parse: Message Count
+cboe_neoequities_spinserver_pitch_v1_0_13.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 cboe_neoequities_spinserver_pitch_v1_0_13.message_count.display = function(value)
   return "Message Count: "..value
@@ -200,7 +209,7 @@ end
 cboe_neoequities_spinserver_pitch_v1_0_13.message_count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_spinserver_pitch_v1_0_13.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_neoequities_spinserver_pitch_v1_0_13.message_count.parse(range)
   local display = cboe_neoequities_spinserver_pitch_v1_0_13.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.message_count, range, value, display)
@@ -214,6 +223,9 @@ cboe_neoequities_spinserver_pitch_v1_0_13.message_length = {}
 -- Size: Message Length
 cboe_neoequities_spinserver_pitch_v1_0_13.message_length.size = 1
 
+-- Parse: Message Length
+cboe_neoequities_spinserver_pitch_v1_0_13.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 cboe_neoequities_spinserver_pitch_v1_0_13.message_length.display = function(value)
   return "Message Length: "..value
@@ -223,7 +235,7 @@ end
 cboe_neoequities_spinserver_pitch_v1_0_13.message_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_spinserver_pitch_v1_0_13.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_neoequities_spinserver_pitch_v1_0_13.message_length.parse(range)
   local display = cboe_neoequities_spinserver_pitch_v1_0_13.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.message_length, range, value, display)
@@ -236,6 +248,9 @@ cboe_neoequities_spinserver_pitch_v1_0_13.message_type = {}
 
 -- Size: Message Type
 cboe_neoequities_spinserver_pitch_v1_0_13.message_type.size = 1
+
+-- Parse: Message Type
+cboe_neoequities_spinserver_pitch_v1_0_13.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 cboe_neoequities_spinserver_pitch_v1_0_13.message_type.display = function(value)
@@ -283,7 +298,7 @@ end
 cboe_neoequities_spinserver_pitch_v1_0_13.message_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_spinserver_pitch_v1_0_13.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_neoequities_spinserver_pitch_v1_0_13.message_type.parse(range)
   local display = cboe_neoequities_spinserver_pitch_v1_0_13.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.message_type, range, value, display)
@@ -297,6 +312,9 @@ cboe_neoequities_spinserver_pitch_v1_0_13.order_count = {}
 -- Size: Order Count
 cboe_neoequities_spinserver_pitch_v1_0_13.order_count.size = 4
 
+-- Parse: Order Count
+cboe_neoequities_spinserver_pitch_v1_0_13.order_count.parse = TvbRange.le_uint
+
 -- Display: Order Count
 cboe_neoequities_spinserver_pitch_v1_0_13.order_count.display = function(value)
   return "Order Count: "..value
@@ -306,7 +324,7 @@ end
 cboe_neoequities_spinserver_pitch_v1_0_13.order_count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_spinserver_pitch_v1_0_13.order_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_neoequities_spinserver_pitch_v1_0_13.order_count.parse(range)
   local display = cboe_neoequities_spinserver_pitch_v1_0_13.order_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.order_count, range, value, display)
@@ -343,6 +361,9 @@ cboe_neoequities_spinserver_pitch_v1_0_13.sequence = {}
 -- Size: Sequence
 cboe_neoequities_spinserver_pitch_v1_0_13.sequence.size = 4
 
+-- Parse: Sequence
+cboe_neoequities_spinserver_pitch_v1_0_13.sequence.parse = TvbRange.le_uint
+
 -- Display: Sequence
 cboe_neoequities_spinserver_pitch_v1_0_13.sequence.display = function(value)
   return "Sequence: "..value
@@ -352,7 +373,7 @@ end
 cboe_neoequities_spinserver_pitch_v1_0_13.sequence.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_spinserver_pitch_v1_0_13.sequence.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = cboe_neoequities_spinserver_pitch_v1_0_13.sequence.parse(range)
   local display = cboe_neoequities_spinserver_pitch_v1_0_13.sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.sequence, range, value, display)
@@ -389,6 +410,9 @@ cboe_neoequities_spinserver_pitch_v1_0_13.status = {}
 -- Size: Status
 cboe_neoequities_spinserver_pitch_v1_0_13.status.size = 1
 
+-- Parse: Status
+cboe_neoequities_spinserver_pitch_v1_0_13.status.parse = TvbRange.string
+
 -- Display: Status
 cboe_neoequities_spinserver_pitch_v1_0_13.status.labels = {
   ["A"] = "Status: Accepted Login Accepted (A)",
@@ -406,7 +430,7 @@ end
 cboe_neoequities_spinserver_pitch_v1_0_13.status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_spinserver_pitch_v1_0_13.status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_neoequities_spinserver_pitch_v1_0_13.status.parse(range)
   local display = cboe_neoequities_spinserver_pitch_v1_0_13.status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.status, range, value, display)
@@ -420,6 +444,9 @@ cboe_neoequities_spinserver_pitch_v1_0_13.trade_count = {}
 -- Size: Trade Count
 cboe_neoequities_spinserver_pitch_v1_0_13.trade_count.size = 8
 
+-- Parse: Trade Count
+cboe_neoequities_spinserver_pitch_v1_0_13.trade_count.parse = TvbRange.le_uint64
+
 -- Display: Trade Count
 cboe_neoequities_spinserver_pitch_v1_0_13.trade_count.display = function(value)
   return "Trade Count: "..value
@@ -429,7 +456,7 @@ end
 cboe_neoequities_spinserver_pitch_v1_0_13.trade_count.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_spinserver_pitch_v1_0_13.trade_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = cboe_neoequities_spinserver_pitch_v1_0_13.trade_count.parse(range)
   local display = cboe_neoequities_spinserver_pitch_v1_0_13.trade_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.trade_count, range, value, display)
@@ -443,6 +470,9 @@ cboe_neoequities_spinserver_pitch_v1_0_13.unit = {}
 -- Size: Unit
 cboe_neoequities_spinserver_pitch_v1_0_13.unit.size = 1
 
+-- Parse: Unit
+cboe_neoequities_spinserver_pitch_v1_0_13.unit.parse = TvbRange.uint
+
 -- Display: Unit
 cboe_neoequities_spinserver_pitch_v1_0_13.unit.display = function(value)
   return "Unit: "..value
@@ -452,7 +482,7 @@ end
 cboe_neoequities_spinserver_pitch_v1_0_13.unit.dissect = function(buffer, offset, packet, parent)
   local length = cboe_neoequities_spinserver_pitch_v1_0_13.unit.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_neoequities_spinserver_pitch_v1_0_13.unit.parse(range)
   local display = cboe_neoequities_spinserver_pitch_v1_0_13.unit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_neoequities_spinserver_pitch_v1_0_13.fields.unit, range, value, display)

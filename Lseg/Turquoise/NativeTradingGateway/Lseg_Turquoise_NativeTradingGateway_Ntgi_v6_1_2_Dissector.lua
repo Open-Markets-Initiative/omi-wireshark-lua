@@ -164,9 +164,9 @@ omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.reject_message = Prot
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.experts.undecoded = ProtoExpert.new("omi.lseg.turquoise.nativetradinggateway.ntgi.v6.1.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.experts.trailing_bytes = ProtoExpert.new("omi.lseg.turquoise.nativetradinggateway.ntgi.v6.1.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.experts.message_length_too_small = ProtoExpert.new("omi.lseg.turquoise.nativetradinggateway.ntgi.v6.1.2.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.experts.undecoded = ProtoExpert.new("lseg.turquoise.nativetradinggateway.ntgi.v6.1.2.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.experts.trailing_bytes = ProtoExpert.new("lseg.turquoise.nativetradinggateway.ntgi.v6.1.2.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.experts.message_length_too_small = ProtoExpert.new("lseg.turquoise.nativetradinggateway.ntgi.v6.1.2.messagelengthtoosmall", "Message Length too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Lseg Turquoise NativeTradingGateway Ntgi 6.1.2 Formatting
@@ -291,6 +291,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.app_id = {}
 -- Size: App Id
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.app_id.size = 1
 
+-- Parse: App Id
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.app_id.parse = TvbRange.int
+
 -- Display: App Id
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.app_id.labels = {
   [0] = "App Id: System Suspended Unknown Instrument (0)",
@@ -307,7 +310,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.app_id.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.app_id.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.app_id.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.app_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.app_id, range, value, display)
@@ -320,6 +323,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.auto_cancel = {}
 
 -- Size: Auto Cancel
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.auto_cancel.size = 1
+
+-- Parse: Auto Cancel
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.auto_cancel.parse = TvbRange.int
 
 -- Display: Auto Cancel
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.auto_cancel.labels = {
@@ -335,7 +341,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.auto_cancel.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.auto_cancel.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.auto_cancel.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.auto_cancel.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.auto_cancel, range, value, display)
@@ -348,6 +354,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_client_id = {}
 
 -- Size: Buy Client Id
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_client_id.size = 4
+
+-- Parse: Buy Client Id
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_client_id.parse = TvbRange.le_uint
 
 -- Display: Buy Client Id
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_client_id.labels = {
@@ -364,7 +373,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_client_id.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_client_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_client_id.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_client_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.buy_client_id, range, value, display)
@@ -377,6 +386,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_executing_trader = {}
 
 -- Size: Buy Executing Trader
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_executing_trader.size = 4
+
+-- Parse: Buy Executing Trader
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_executing_trader.parse = TvbRange.le_uint
 
 -- Display: Buy Executing Trader
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_executing_trader.labels = {
@@ -391,7 +403,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_executing_trader.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_executing_trader.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_executing_trader.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_executing_trader.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.buy_executing_trader, range, value, display)
@@ -404,6 +416,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_investment_decision_maker = 
 
 -- Size: Buy Investment Decision Maker
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_investment_decision_maker.size = 4
+
+-- Parse: Buy Investment Decision Maker
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_investment_decision_maker.parse = TvbRange.le_uint
 
 -- Display: Buy Investment Decision Maker
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_investment_decision_maker.labels = {
@@ -418,7 +433,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_investment_decision_maker.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_investment_decision_maker.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_investment_decision_maker.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_investment_decision_maker.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.buy_investment_decision_maker, range, value, display)
@@ -476,6 +491,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_clearing_account = {}
 -- Size: Buy Side Clearing Account
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_clearing_account.size = 1
 
+-- Parse: Buy Side Clearing Account
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_clearing_account.parse = TvbRange.uint
+
 -- Display: Buy Side Clearing Account
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_clearing_account.labels = {
   [1] = "Buy Side Clearing Account: Client (1)",
@@ -490,7 +508,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_clearing_account.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_clearing_account.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_clearing_account.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_clearing_account.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.buy_side_clearing_account, range, value, display)
@@ -548,6 +566,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_order_capacity = {}
 -- Size: Buy Side Order Capacity
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_order_capacity.size = 1
 
+-- Parse: Buy Side Order Capacity
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_order_capacity.parse = TvbRange.uint
+
 -- Display: Buy Side Order Capacity
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_order_capacity.labels = {
   [1] = "Buy Side Order Capacity: Matched Principal Mtch (1)",
@@ -563,7 +584,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_order_capacity.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_order_capacity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_order_capacity.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_order_capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.buy_side_order_capacity, range, value, display)
@@ -577,6 +598,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_order_quantity = {}
 -- Size: Buy Side Order Quantity
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_order_quantity.size = 4
 
+-- Parse: Buy Side Order Quantity
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_order_quantity.parse = TvbRange.le_int
+
 -- Display: Buy Side Order Quantity
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_order_quantity.display = function(value)
   return "Buy Side Order Quantity: "..value
@@ -586,7 +610,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_order_quantity.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_order_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_order_quantity.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_order_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.buy_side_order_quantity, range, value, display)
@@ -644,6 +668,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_party_role = {}
 -- Size: Buy Side Party Role
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_party_role.size = 1
 
+-- Parse: Buy Side Party Role
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_party_role.parse = TvbRange.uint
+
 -- Display: Buy Side Party Role
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_party_role.labels = {
   [1] = "Buy Side Party Role: Executing Firm (1)",
@@ -658,7 +685,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_party_role.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_party_role.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_party_role.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_side_party_role.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.buy_side_party_role, range, value, display)
@@ -672,6 +699,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.cancel_reject_reason = {}
 -- Size: Cancel Reject Reason
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.cancel_reject_reason.size = 4
 
+-- Parse: Cancel Reject Reason
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.cancel_reject_reason.parse = TvbRange.le_int
+
 -- Display: Cancel Reject Reason
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.cancel_reject_reason.display = function(value)
   return "Cancel Reject Reason: "..value
@@ -681,7 +711,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.cancel_reject_reason.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.cancel_reject_reason.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.cancel_reject_reason.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.cancel_reject_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.cancel_reject_reason, range, value, display)
@@ -694,6 +724,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.capacity = {}
 
 -- Size: Capacity
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.capacity.size = 1
+
+-- Parse: Capacity
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.capacity.parse = TvbRange.int
 
 -- Display: Capacity
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.capacity.labels = {
@@ -710,7 +743,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.capacity.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.capacity.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.capacity.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.capacity, range, value, display)
@@ -768,6 +801,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.clearing_account = {}
 -- Size: Clearing Account
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.clearing_account.size = 1
 
+-- Parse: Clearing Account
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.clearing_account.parse = TvbRange.uint
+
 -- Display: Clearing Account
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.clearing_account.labels = {
   [1] = "Clearing Account: Client (1)",
@@ -782,7 +818,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.clearing_account.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.clearing_account.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.clearing_account.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.clearing_account.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.clearing_account, range, value, display)
@@ -795,6 +831,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.client_id = {}
 
 -- Size: Client Id
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.client_id.size = 4
+
+-- Parse: Client Id
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.client_id.parse = TvbRange.le_uint
 
 -- Display: Client Id
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.client_id.labels = {
@@ -811,7 +850,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.client_id.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.client_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.client_id.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.client_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.client_id, range, value, display)
@@ -1045,6 +1084,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.cross_type = {}
 -- Size: Cross Type
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.cross_type.size = 1
 
+-- Parse: Cross Type
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.cross_type.parse = TvbRange.uint
+
 -- Display: Cross Type
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.cross_type.labels = {
   [6] = "Cross Type: Internal Btf (6)",
@@ -1059,7 +1101,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.cross_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.cross_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.cross_type.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.cross_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.cross_type, range, value, display)
@@ -1073,6 +1115,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.display_qty = {}
 -- Size: Display Qty
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.display_qty.size = 4
 
+-- Parse: Display Qty
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.display_qty.parse = TvbRange.le_int
+
 -- Display: Display Qty
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.display_qty.display = function(value)
   return "Display Qty: "..value
@@ -1082,7 +1127,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.display_qty.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.display_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.display_qty.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.display_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.display_qty, range, value, display)
@@ -1095,6 +1140,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.exec_instruction = {}
 
 -- Size: Exec Instruction
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.exec_instruction.size = 1
+
+-- Parse: Exec Instruction
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.exec_instruction.parse = TvbRange.int
 
 -- Display: Exec Instruction
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.exec_instruction.labels = {
@@ -1113,7 +1161,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.exec_instruction.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.exec_instruction.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.exec_instruction.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.exec_instruction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.exec_instruction, range, value, display)
@@ -1126,6 +1174,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.exec_type = {}
 
 -- Size: Exec Type
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.exec_type.size = 1
+
+-- Parse: Exec Type
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.exec_type.parse = TvbRange.string
 
 -- Display: Exec Type
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.exec_type.labels = {
@@ -1149,7 +1200,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.exec_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.exec_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.exec_type.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.exec_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.exec_type, range, value, display)
@@ -1162,6 +1213,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.executed_price = {}
 
 -- Size: Executed Price
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.executed_price.size = 8
+
+-- Parse: Executed Price
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.executed_price.parse = TvbRange.le_int64
 
 -- Display: Executed Price
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.executed_price.display = function(value)
@@ -1177,7 +1231,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.executed_price.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.executed_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.executed_price.parse(range)
   local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.executed_price.translate(raw)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.executed_price.display(value, buffer, offset, packet, parent)
 
@@ -1192,6 +1246,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.executed_qty = {}
 -- Size: Executed Qty
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.executed_qty.size = 4
 
+-- Parse: Executed Qty
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.executed_qty.parse = TvbRange.le_int
+
 -- Display: Executed Qty
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.executed_qty.display = function(value)
   return "Executed Qty: "..value
@@ -1201,7 +1258,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.executed_qty.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.executed_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.executed_qty.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.executed_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.executed_qty, range, value, display)
@@ -1214,6 +1271,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.executing_within_firm = {}
 
 -- Size: Executing Within Firm
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.executing_within_firm.size = 4
+
+-- Parse: Executing Within Firm
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.executing_within_firm.parse = TvbRange.le_uint
 
 -- Display: Executing Within Firm
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.executing_within_firm.labels = {
@@ -1228,7 +1288,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.executing_within_firm.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.executing_within_firm.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.executing_within_firm.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.executing_within_firm.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.executing_within_firm, range, value, display)
@@ -1330,11 +1390,14 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.expire_date_time = {}
 -- Size: Expire Date Time
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.expire_date_time.size = 4
 
+-- Parse: Expire Date Time
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.expire_date_time.parse = TvbRange.le_uint
+
 -- Dissect: Expire Date Time
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.expire_date_time.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.expire_date_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.expire_date_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.expire_date_time
@@ -1353,6 +1416,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.investment_decision_maker = {}
 -- Size: Investment Decision Maker
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.investment_decision_maker.size = 4
 
+-- Parse: Investment Decision Maker
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.investment_decision_maker.parse = TvbRange.le_uint
+
 -- Display: Investment Decision Maker
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.investment_decision_maker.labels = {
   [0] = "Investment Decision Maker: None (0)",
@@ -1366,7 +1432,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.investment_decision_maker.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.investment_decision_maker.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.investment_decision_maker.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.investment_decision_maker.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.investment_decision_maker, range, value, display)
@@ -1379,6 +1445,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.last_market = {}
 
 -- Size: Last Market
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.last_market.size = 1
+
+-- Parse: Last Market
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.last_market.parse = TvbRange.uint
 
 -- Display: Last Market
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.last_market.labels = {
@@ -1398,7 +1467,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.last_market.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.last_market.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.last_market.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.last_market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.last_market, range, value, display)
@@ -1412,6 +1481,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.leaves_qty = {}
 -- Size: Leaves Qty
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.leaves_qty.size = 4
 
+-- Parse: Leaves Qty
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.leaves_qty.parse = TvbRange.le_int
+
 -- Display: Leaves Qty
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.leaves_qty.display = function(value)
   return "Leaves Qty: "..value
@@ -1421,7 +1493,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.leaves_qty.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.leaves_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.leaves_qty.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.leaves_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.leaves_qty, range, value, display)
@@ -1434,6 +1506,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.limit_price = {}
 
 -- Size: Limit Price
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.limit_price.size = 8
+
+-- Parse: Limit Price
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.limit_price.parse = TvbRange.le_int64
 
 -- Display: Limit Price
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.limit_price.display = function(value)
@@ -1449,7 +1524,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.limit_price.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.limit_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.limit_price.parse(range)
   local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.limit_price.translate(raw)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.limit_price.display(value, buffer, offset, packet, parent)
 
@@ -1508,6 +1583,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mass_cancel_reject_reason = {}
 -- Size: Mass Cancel Reject Reason
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mass_cancel_reject_reason.size = 4
 
+-- Parse: Mass Cancel Reject Reason
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mass_cancel_reject_reason.parse = TvbRange.le_int
+
 -- Display: Mass Cancel Reject Reason
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mass_cancel_reject_reason.display = function(value)
   return "Mass Cancel Reject Reason: "..value
@@ -1517,7 +1595,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mass_cancel_reject_reason.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mass_cancel_reject_reason.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mass_cancel_reject_reason.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mass_cancel_reject_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.mass_cancel_reject_reason, range, value, display)
@@ -1530,6 +1608,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mass_cancel_response = {}
 
 -- Size: Mass Cancel Response
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mass_cancel_response.size = 1
+
+-- Parse: Mass Cancel Response
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mass_cancel_response.parse = TvbRange.int
 
 -- Display: Mass Cancel Response
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mass_cancel_response.labels = {
@@ -1545,7 +1626,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mass_cancel_response.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mass_cancel_response.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mass_cancel_response.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mass_cancel_response.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.mass_cancel_response, range, value, display)
@@ -1558,6 +1639,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mass_cancel_type = {}
 
 -- Size: Mass Cancel Type
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mass_cancel_type.size = 1
+
+-- Parse: Mass Cancel Type
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mass_cancel_type.parse = TvbRange.int
 
 -- Display: Mass Cancel Type
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mass_cancel_type.labels = {
@@ -1577,7 +1661,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mass_cancel_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mass_cancel_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mass_cancel_type.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mass_cancel_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.mass_cancel_type, range, value, display)
@@ -1591,6 +1675,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.message_length = {}
 -- Size: Message Length
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.message_length.size = 2
 
+-- Parse: Message Length
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.message_length.parse = TvbRange.le_int
+
 -- Display: Message Length
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.message_length.display = function(value)
   return "Message Length: "..value
@@ -1600,7 +1687,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.message_length.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.message_length.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.message_length, range, value, display)
@@ -1613,6 +1700,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.message_type = {}
 
 -- Size: Message Type
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.message_type.size = 1
+
+-- Parse: Message Type
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.message_type.labels = {
@@ -1641,7 +1731,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.message_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.message_type.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.message_type, range, value, display)
@@ -1655,6 +1745,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.message_version = {}
 -- Size: Message Version
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.message_version.size = 1
 
+-- Parse: Message Version
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.message_version.parse = TvbRange.int
+
 -- Display: Message Version
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.message_version.display = function(value)
   return "Message Version: "..value
@@ -1664,7 +1757,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.message_version.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.message_version.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.message_version.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.message_version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.message_version, range, value, display)
@@ -1678,6 +1771,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.min_qty = {}
 -- Size: Min Qty
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.min_qty.size = 4
 
+-- Parse: Min Qty
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.min_qty.parse = TvbRange.le_int
+
 -- Display: Min Qty
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.min_qty.display = function(value)
   return "Min Qty: "..value
@@ -1687,7 +1783,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.min_qty.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.min_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.min_qty.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.min_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.min_qty, range, value, display)
@@ -1701,6 +1797,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.minimum_quantity = {}
 -- Size: Minimum Quantity
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.minimum_quantity.size = 4
 
+-- Parse: Minimum Quantity
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.minimum_quantity.parse = TvbRange.le_int
+
 -- Display: Minimum Quantity
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.minimum_quantity.display = function(value)
   return "Minimum Quantity: "..value
@@ -1710,7 +1809,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.minimum_quantity.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.minimum_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.minimum_quantity.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.minimum_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.minimum_quantity, range, value, display)
@@ -1768,6 +1867,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.nanoseconds = {}
 -- Size: Nanoseconds
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.nanoseconds.size = 4
 
+-- Parse: Nanoseconds
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.nanoseconds.parse = TvbRange.le_uint
+
 -- Display: Nanoseconds
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.nanoseconds.display = function(value)
   return "Nanoseconds: "..value
@@ -1777,7 +1879,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.nanoseconds.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.nanoseconds, range, value, display)
@@ -1879,6 +1981,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_qty = {}
 -- Size: Order Qty
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_qty.size = 4
 
+-- Parse: Order Qty
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_qty.parse = TvbRange.le_int
+
 -- Display: Order Qty
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_qty.display = function(value)
   return "Order Qty: "..value
@@ -1888,7 +1993,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_qty.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_qty.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.order_qty, range, value, display)
@@ -1902,6 +2007,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_reject_code = {}
 -- Size: Order Reject Code
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_reject_code.size = 4
 
+-- Parse: Order Reject Code
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_reject_code.parse = TvbRange.le_int
+
 -- Display: Order Reject Code
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_reject_code.display = function(value)
   return "Order Reject Code: "..value
@@ -1911,7 +2019,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_reject_code.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_reject_code.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_reject_code.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_reject_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.order_reject_code, range, value, display)
@@ -1924,6 +2032,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_status = {}
 
 -- Size: Order Status
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_status.size = 1
+
+-- Parse: Order Status
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_status.parse = TvbRange.int
 
 -- Display: Order Status
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_status.labels = {
@@ -1944,7 +2055,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_status.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_status.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_status.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.order_status, range, value, display)
@@ -1957,6 +2068,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_sub_type = {}
 
 -- Size: Order Sub Type
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_sub_type.size = 1
+
+-- Parse: Order Sub Type
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_sub_type.parse = TvbRange.int
 
 -- Display: Order Sub Type
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_sub_type.labels = {
@@ -1975,7 +2089,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_sub_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_sub_type.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_sub_type.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_sub_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.order_sub_type, range, value, display)
@@ -1988,6 +2102,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_type = {}
 
 -- Size: Order Type
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_type.size = 1
+
+-- Parse: Order Type
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_type.parse = TvbRange.uint
 
 -- Display: Order Type
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_type.labels = {
@@ -2003,7 +2120,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_type.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.order_type, range, value, display)
@@ -2105,6 +2222,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.owner_type = {}
 -- Size: Owner Type
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.owner_type.size = 1
 
+-- Parse: Owner Type
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.owner_type.parse = TvbRange.uint
+
 -- Display: Owner Type
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.owner_type.labels = {
   [0] = "Owner Type: Non Retail (0)",
@@ -2120,7 +2240,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.owner_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.owner_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.owner_type.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.owner_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.owner_type, range, value, display)
@@ -2133,6 +2253,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.passive_only_order = {}
 
 -- Size: Passive Only Order
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.passive_only_order.size = 1
+
+-- Parse: Passive Only Order
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.passive_only_order.parse = TvbRange.int
 
 -- Display: Passive Only Order
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.passive_only_order.labels = {
@@ -2153,7 +2276,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.passive_only_order.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.passive_only_order.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.passive_only_order.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.passive_only_order.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.passive_only_order, range, value, display)
@@ -2255,6 +2378,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.peg_price_type = {}
 -- Size: Peg Price Type
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.peg_price_type.size = 1
 
+-- Parse: Peg Price Type
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.peg_price_type.parse = TvbRange.uint
+
 -- Display: Peg Price Type
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.peg_price_type.labels = {
   [0] = "Peg Price Type: Default Midpoint (0)",
@@ -2272,7 +2398,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.peg_price_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.peg_price_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.peg_price_type.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.peg_price_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.peg_price_type, range, value, display)
@@ -2285,6 +2411,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.price = {}
 
 -- Size: Price
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.price.size = 8
+
+-- Parse: Price
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.price.parse = TvbRange.le_int64
 
 -- Display: Price
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.price.display = function(value)
@@ -2300,7 +2429,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.price.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.price.parse(range)
   local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.price.translate(raw)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.price.display(value, buffer, offset, packet, parent)
 
@@ -2359,6 +2488,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reject_code = {}
 -- Size: Reject Code
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reject_code.size = 4
 
+-- Parse: Reject Code
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reject_code.parse = TvbRange.le_int
+
 -- Display: Reject Code
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reject_code.display = function(value)
   return "Reject Code: "..value
@@ -2368,7 +2500,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reject_code.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reject_code.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reject_code.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reject_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.reject_code, range, value, display)
@@ -2426,6 +2558,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.rejected_message_type = {}
 -- Size: Rejected Message Type
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.rejected_message_type.size = 1
 
+-- Parse: Rejected Message Type
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.rejected_message_type.parse = TvbRange.string
+
 -- Display: Rejected Message Type
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.rejected_message_type.display = function(value)
   return "Rejected Message Type: "..value
@@ -2435,7 +2570,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.rejected_message_type.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.rejected_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.rejected_message_type.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.rejected_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.rejected_message_type, range, value, display)
@@ -2449,6 +2584,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reputational_score = {}
 -- Size: Reputational Score
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reputational_score.size = 1
 
+-- Parse: Reputational Score
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reputational_score.parse = TvbRange.int
+
 -- Display: Reputational Score
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reputational_score.display = function(value)
   return "Reputational Score: "..value
@@ -2458,7 +2596,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reputational_score.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reputational_score.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reputational_score.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reputational_score.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.reputational_score, range, value, display)
@@ -2472,6 +2610,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_1 = {}
 -- Size: Reserved 1
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_1.size = 1
 
+-- Parse: Reserved 1
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -2481,7 +2622,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_1.parse(range):tohex(false, " ")
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.reserved_1, range, range:raw(), display)
@@ -2495,6 +2636,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_10 = {}
 -- Size: Reserved 10
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_10.size = 10
 
+-- Parse: Reserved 10
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_10.parse = TvbRange.bytes
+
 -- Display: Reserved 10
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_10.display = function(value)
   return "Reserved 10: "..value
@@ -2504,7 +2648,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_10.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_10.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_10.parse(range):tohex(false, " ")
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_10.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.reserved_10, range, range:raw(), display)
@@ -2518,6 +2662,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_21 = {}
 -- Size: Reserved 21
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_21.size = 21
 
+-- Parse: Reserved 21
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_21.parse = TvbRange.bytes
+
 -- Display: Reserved 21
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_21.display = function(value)
   return "Reserved 21: "..value
@@ -2527,7 +2674,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_21.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_21.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_21.parse(range):tohex(false, " ")
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_21.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.reserved_21, range, range:raw(), display)
@@ -2541,6 +2688,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_3 = {}
 -- Size: Reserved 3
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_3.size = 3
 
+-- Parse: Reserved 3
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_3.parse = TvbRange.bytes
+
 -- Display: Reserved 3
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_3.display = function(value)
   return "Reserved 3: "..value
@@ -2550,7 +2700,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_3.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_3.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_3.parse(range):tohex(false, " ")
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.reserved_3, range, range:raw(), display)
@@ -2564,6 +2714,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_4 = {}
 -- Size: Reserved 4
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_4.size = 4
 
+-- Parse: Reserved 4
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_4.parse = TvbRange.bytes
+
 -- Display: Reserved 4
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_4.display = function(value)
   return "Reserved 4: "..value
@@ -2573,7 +2726,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_4.parse(range):tohex(false, " ")
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.reserved_4, range, range:raw(), display)
@@ -2587,6 +2740,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_8 = {}
 -- Size: Reserved 8
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_8.size = 8
 
+-- Parse: Reserved 8
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_8.parse = TvbRange.bytes
+
 -- Display: Reserved 8
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_8.display = function(value)
   return "Reserved 8: "..value
@@ -2596,7 +2752,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_8.parse(range):tohex(false, " ")
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.reserved_8, range, range:raw(), display)
@@ -2610,6 +2766,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_9 = {}
 -- Size: Reserved 9
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_9.size = 9
 
+-- Parse: Reserved 9
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_9.parse = TvbRange.bytes
+
 -- Display: Reserved 9
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_9.display = function(value)
   return "Reserved 9: "..value
@@ -2619,7 +2778,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_9.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_9.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_9.parse(range):tohex(false, " ")
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.reserved_9.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.reserved_9, range, range:raw(), display)
@@ -2633,6 +2792,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.second_reserved_1 = {}
 -- Size: Second Reserved 1
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.second_reserved_1.size = 1
 
+-- Parse: Second Reserved 1
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.second_reserved_1.parse = TvbRange.bytes
+
 -- Display: Second Reserved 1
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.second_reserved_1.display = function(value)
   return "Second Reserved 1: "..value
@@ -2642,7 +2804,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.second_reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.second_reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.second_reserved_1.parse(range):tohex(false, " ")
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.second_reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.second_reserved_1, range, range:raw(), display)
@@ -2656,6 +2818,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.second_reserved_4 = {}
 -- Size: Second Reserved 4
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.second_reserved_4.size = 4
 
+-- Parse: Second Reserved 4
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.second_reserved_4.parse = TvbRange.bytes
+
 -- Display: Second Reserved 4
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.second_reserved_4.display = function(value)
   return "Second Reserved 4: "..value
@@ -2665,7 +2830,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.second_reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.second_reserved_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.second_reserved_4.parse(range):tohex(false, " ")
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.second_reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.second_reserved_4, range, range:raw(), display)
@@ -2679,6 +2844,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.secondary_order_id = {}
 -- Size: Secondary Order Id
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.secondary_order_id.size = 8
 
+-- Parse: Secondary Order Id
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.secondary_order_id.parse = TvbRange.le_uint64
+
 -- Display: Secondary Order Id
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.secondary_order_id.display = function(value)
   return "Secondary Order Id: "..value
@@ -2688,7 +2856,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.secondary_order_id.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.secondary_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.secondary_order_id.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.secondary_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.secondary_order_id, range, value, display)
@@ -2702,11 +2870,14 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.seconds = {}
 -- Size: Seconds
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.seconds.size = 4
 
+-- Parse: Seconds
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.seconds.parse = TvbRange.le_uint
+
 -- Dissect: Seconds
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.seconds.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.seconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.seconds.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.seconds
@@ -2769,6 +2940,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_client_id = {}
 -- Size: Sell Client Id
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_client_id.size = 4
 
+-- Parse: Sell Client Id
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_client_id.parse = TvbRange.le_uint
+
 -- Display: Sell Client Id
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_client_id.labels = {
   [0] = "Sell Client Id: None (0)",
@@ -2784,7 +2958,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_client_id.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_client_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_client_id.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_client_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.sell_client_id, range, value, display)
@@ -2797,6 +2971,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_executing_trader = {}
 
 -- Size: Sell Executing Trader
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_executing_trader.size = 4
+
+-- Parse: Sell Executing Trader
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_executing_trader.parse = TvbRange.le_uint
 
 -- Display: Sell Executing Trader
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_executing_trader.labels = {
@@ -2811,7 +2988,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_executing_trader.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_executing_trader.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_executing_trader.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_executing_trader.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.sell_executing_trader, range, value, display)
@@ -2824,6 +3001,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_investment_decision_maker =
 
 -- Size: Sell Investment Decision Maker
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_investment_decision_maker.size = 4
+
+-- Parse: Sell Investment Decision Maker
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_investment_decision_maker.parse = TvbRange.le_uint
 
 -- Display: Sell Investment Decision Maker
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_investment_decision_maker.labels = {
@@ -2838,7 +3018,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_investment_decision_maker.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_investment_decision_maker.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_investment_decision_maker.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_investment_decision_maker.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.sell_investment_decision_maker, range, value, display)
@@ -2896,6 +3076,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_clearing_account = {}
 -- Size: Sell Side Clearing Account
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_clearing_account.size = 1
 
+-- Parse: Sell Side Clearing Account
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_clearing_account.parse = TvbRange.uint
+
 -- Display: Sell Side Clearing Account
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_clearing_account.labels = {
   [1] = "Sell Side Clearing Account: Client (1)",
@@ -2910,7 +3093,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_clearing_account.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_clearing_account.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_clearing_account.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_clearing_account.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.sell_side_clearing_account, range, value, display)
@@ -2968,6 +3151,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_order_capacity = {}
 -- Size: Sell Side Order Capacity
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_order_capacity.size = 1
 
+-- Parse: Sell Side Order Capacity
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_order_capacity.parse = TvbRange.uint
+
 -- Display: Sell Side Order Capacity
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_order_capacity.labels = {
   [1] = "Sell Side Order Capacity: Matched Principal Mtch (1)",
@@ -2983,7 +3169,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_order_capacity.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_order_capacity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_order_capacity.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_order_capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.sell_side_order_capacity, range, value, display)
@@ -2997,6 +3183,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_order_quantity = {}
 -- Size: Sell Side Order Quantity
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_order_quantity.size = 4
 
+-- Parse: Sell Side Order Quantity
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_order_quantity.parse = TvbRange.le_int
+
 -- Display: Sell Side Order Quantity
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_order_quantity.display = function(value)
   return "Sell Side Order Quantity: "..value
@@ -3006,7 +3195,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_order_quantity.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_order_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_order_quantity.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_order_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.sell_side_order_quantity, range, value, display)
@@ -3064,6 +3253,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_party_role = {}
 -- Size: Sell Side Party Role
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_party_role.size = 1
 
+-- Parse: Sell Side Party Role
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_party_role.parse = TvbRange.uint
+
 -- Display: Sell Side Party Role
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_party_role.labels = {
   [1] = "Sell Side Party Role: Executing Firm (1)",
@@ -3078,7 +3270,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_party_role.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_party_role.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_party_role.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_side_party_role.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.sell_side_party_role, range, value, display)
@@ -3092,6 +3284,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sequence_no = {}
 -- Size: Sequence No
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sequence_no.size = 4
 
+-- Parse: Sequence No
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sequence_no.parse = TvbRange.le_int
+
 -- Display: Sequence No
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sequence_no.display = function(value)
   return "Sequence No: "..value
@@ -3101,7 +3296,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sequence_no.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sequence_no.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sequence_no.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sequence_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.sequence_no, range, value, display)
@@ -3114,6 +3309,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.side = {}
 
 -- Size: Side
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.side.size = 1
+
+-- Parse: Side
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.side.parse = TvbRange.int
 
 -- Display: Side
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.side.labels = {
@@ -3129,7 +3327,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.side.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.side.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.side.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.side, range, value, display)
@@ -3142,6 +3340,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.start_of_message = {}
 
 -- Size: Start Of Message
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.start_of_message.size = 1
+
+-- Parse: Start Of Message
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.start_of_message.parse = TvbRange.int
 
 -- Display: Start Of Message
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.start_of_message.display = function(value)
@@ -3156,7 +3357,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.start_of_message.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.start_of_message.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.start_of_message.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.start_of_message.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.start_of_message, range, value, display)
@@ -3169,6 +3370,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.target_book = {}
 
 -- Size: Target Book
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.target_book.size = 1
+
+-- Parse: Target Book
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.target_book.parse = TvbRange.uint
 
 -- Display: Target Book
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.target_book.labels = {
@@ -3186,7 +3390,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.target_book.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.target_book.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.target_book.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.target_book.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.target_book, range, value, display)
@@ -3199,6 +3403,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.tif = {}
 
 -- Size: Tif
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.tif.size = 1
+
+-- Parse: Tif
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.tif.parse = TvbRange.uint
 
 -- Display: Tif
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.tif.labels = {
@@ -3217,7 +3424,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.tif.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.tif.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.tif.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.tif.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.tif, range, value, display)
@@ -3230,6 +3437,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.trade_liquidity_indicator = {}
 
 -- Size: Trade Liquidity Indicator
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.trade_liquidity_indicator.size = 1
+
+-- Parse: Trade Liquidity Indicator
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.trade_liquidity_indicator.parse = TvbRange.string
 
 -- Display: Trade Liquidity Indicator
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.trade_liquidity_indicator.labels = {
@@ -3248,7 +3458,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.trade_liquidity_indicator.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.trade_liquidity_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.trade_liquidity_indicator.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.trade_liquidity_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.trade_liquidity_indicator, range, value, display)
@@ -3262,6 +3472,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.trade_match_id = {}
 -- Size: Trade Match Id
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.trade_match_id.size = 8
 
+-- Parse: Trade Match Id
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.trade_match_id.parse = TvbRange.le_uint64
+
 -- Display: Trade Match Id
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.trade_match_id.display = function(value)
   return "Trade Match Id: "..value
@@ -3271,7 +3484,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.trade_match_id.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.trade_match_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.trade_match_id.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.trade_match_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.trade_match_id, range, value, display)
@@ -3329,6 +3542,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.type_of_trade = {}
 -- Size: Type Of Trade
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.type_of_trade.size = 1
 
+-- Parse: Type Of Trade
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.type_of_trade.parse = TvbRange.int
+
 -- Display: Type Of Trade
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.type_of_trade.labels = {
   [0] = "Type Of Trade: Visible (0)",
@@ -3344,7 +3560,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.type_of_trade.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.type_of_trade.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.type_of_trade.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.type_of_trade.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.type_of_trade, range, value, display)
@@ -3358,6 +3574,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.waiver_flags = {}
 -- Size: Waiver Flags
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.waiver_flags.size = 1
 
+-- Parse: Waiver Flags
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.waiver_flags.parse = TvbRange.uint
+
 -- Display: Waiver Flags
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.waiver_flags.display = function(value)
   return "Waiver Flags: "..value
@@ -3367,7 +3586,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.waiver_flags.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.waiver_flags.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.waiver_flags.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.waiver_flags.display(value, buffer, offset, packet, parent)
 
   local item = parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.waiver_flags, range, value, display)
@@ -3382,6 +3601,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.waiver_flags_2 = {}
 -- Size: Waiver Flags 2
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.waiver_flags_2.size = 1
 
+-- Parse: Waiver Flags 2
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.waiver_flags_2.parse = TvbRange.uint
+
 -- Display: Waiver Flags 2
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.waiver_flags_2.display = function(value)
   return "Waiver Flags 2: "..value
@@ -3391,7 +3613,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.waiver_flags_2.dissect = function(buffer, offset, packet, parent)
   local length = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.waiver_flags_2.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.waiver_flags_2.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.waiver_flags_2.display(value, buffer, offset, packet, parent)
 
   local item = parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.waiver_flags_2, range, value, display)
@@ -3629,6 +3851,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_party_role_qualifiers = {}
 -- Size: Sell Party Role Qualifiers
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_party_role_qualifiers.size = 1
 
+-- Parse: Sell Party Role Qualifiers
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_party_role_qualifiers.parse = TvbRange.le_uint
+
 -- Display: Sell Party Role Qualifiers
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_party_role_qualifiers.display = function(range, value, packet, parent)
   local flags = {}
@@ -3663,7 +3888,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_party_role_qualifiers.dissect = function(buffer, offset, packet, parent)
   local size = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_party_role_qualifiers.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_party_role_qualifiers.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_party_role_qualifiers.display(range, value, packet, parent)
   local element = parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.sell_party_role_qualifiers, range, display)
 
@@ -3679,6 +3904,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_mi_fid_flags = {}
 
 -- Size: Sell Mi Fid Flags
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_mi_fid_flags.size = 1
+
+-- Parse: Sell Mi Fid Flags
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_mi_fid_flags.parse = TvbRange.le_uint
 
 -- Display: Sell Mi Fid Flags
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_mi_fid_flags.display = function(range, value, packet, parent)
@@ -3720,7 +3948,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_mi_fid_flags.dissect = function(buffer, offset, packet, parent)
   local size = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_mi_fid_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_mi_fid_flags.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.sell_mi_fid_flags.display(range, value, packet, parent)
   local element = parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.sell_mi_fid_flags, range, display)
 
@@ -3736,6 +3964,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_party_role_qualifiers = {}
 
 -- Size: Buy Party Role Qualifiers
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_party_role_qualifiers.size = 1
+
+-- Parse: Buy Party Role Qualifiers
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_party_role_qualifiers.parse = TvbRange.le_uint
 
 -- Display: Buy Party Role Qualifiers
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_party_role_qualifiers.display = function(range, value, packet, parent)
@@ -3771,7 +4002,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_party_role_qualifiers.dissect = function(buffer, offset, packet, parent)
   local size = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_party_role_qualifiers.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_party_role_qualifiers.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_party_role_qualifiers.display(range, value, packet, parent)
   local element = parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.buy_party_role_qualifiers, range, display)
 
@@ -3787,6 +4018,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_mi_fid_flags = {}
 
 -- Size: Buy Mi Fid Flags
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_mi_fid_flags.size = 1
+
+-- Parse: Buy Mi Fid Flags
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_mi_fid_flags.parse = TvbRange.le_uint
 
 -- Display: Buy Mi Fid Flags
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_mi_fid_flags.display = function(range, value, packet, parent)
@@ -3828,7 +4062,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_mi_fid_flags.dissect = function(buffer, offset, packet, parent)
   local size = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_mi_fid_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_mi_fid_flags.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.buy_mi_fid_flags.display(range, value, packet, parent)
   local element = parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.buy_mi_fid_flags, range, display)
 
@@ -4585,6 +4819,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.party_role_qualifiers = {}
 -- Size: Party Role Qualifiers
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.party_role_qualifiers.size = 1
 
+-- Parse: Party Role Qualifiers
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.party_role_qualifiers.parse = TvbRange.le_uint
+
 -- Display: Party Role Qualifiers
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.party_role_qualifiers.display = function(range, value, packet, parent)
   local flags = {}
@@ -4619,7 +4856,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.party_role_qualifiers.dissect = function(buffer, offset, packet, parent)
   local size = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.party_role_qualifiers.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.party_role_qualifiers.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.party_role_qualifiers.display(range, value, packet, parent)
   local element = parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.party_role_qualifiers, range, display)
 
@@ -4635,6 +4872,9 @@ lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mi_fid_flags = {}
 
 -- Size: Mi Fid Flags
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mi_fid_flags.size = 1
+
+-- Parse: Mi Fid Flags
+lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mi_fid_flags.parse = TvbRange.le_uint
 
 -- Display: Mi Fid Flags
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mi_fid_flags.display = function(range, value, packet, parent)
@@ -4676,7 +4916,7 @@ end
 lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mi_fid_flags.dissect = function(buffer, offset, packet, parent)
   local size = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mi_fid_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mi_fid_flags.parse(range)
   local display = lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.mi_fid_flags.display(range, value, packet, parent)
   local element = parent:add(omi_lseg_turquoise_nativetradinggateway_ntgi_v6_1_2.fields.mi_fid_flags, range, display)
 

@@ -110,10 +110,10 @@ omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.sequenced_data_packet_se
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.experts.not_a_number = ProtoExpert.new("omi.nasdaq.ntxoptions.depthofmarket.glimpse.v2.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.experts.undecoded = ProtoExpert.new("omi.nasdaq.ntxoptions.depthofmarket.glimpse.v2.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.experts.trailing_bytes = ProtoExpert.new("omi.nasdaq.ntxoptions.depthofmarket.glimpse.v2.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.experts.packet_length_too_small = ProtoExpert.new("omi.nasdaq.ntxoptions.depthofmarket.glimpse.v2.1.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.experts.not_a_number = ProtoExpert.new("nasdaq.ntxoptions.depthofmarket.glimpse.v2.1.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.experts.undecoded = ProtoExpert.new("nasdaq.ntxoptions.depthofmarket.glimpse.v2.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.experts.trailing_bytes = ProtoExpert.new("nasdaq.ntxoptions.depthofmarket.glimpse.v2.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.experts.packet_length_too_small = ProtoExpert.new("nasdaq.ntxoptions.depthofmarket.glimpse.v2.1.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Nasdaq NtxOptions DepthOfMarket Glimpse 2.1 Formatting
@@ -349,6 +349,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_price_long = {}
 -- Size: Ask Price Long
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_price_long.size = 4
 
+-- Parse: Ask Price Long
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_price_long.parse = TvbRange.int
+
 -- Display: Ask Price Long
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_price_long.display = function(value)
   return "Ask Price Long: "..value
@@ -363,7 +366,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_price_long.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_price_long.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_price_long.parse(range)
   local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_price_long.translate(raw)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_price_long.display(value, buffer, offset, packet, parent)
 
@@ -377,6 +380,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_price_short = {}
 
 -- Size: Ask Price Short
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_price_short.size = 2
+
+-- Parse: Ask Price Short
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_price_short.parse = TvbRange.uint
 
 -- Display: Ask Price Short
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_price_short.display = function(value)
@@ -392,7 +398,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_price_short.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_price_short.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_price_short.parse(range)
   local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_price_short.translate(raw)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_price_short.display(value, buffer, offset, packet, parent)
 
@@ -407,6 +413,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_reference_number = {}
 -- Size: Ask Reference Number
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_reference_number.size = 8
 
+-- Parse: Ask Reference Number
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_reference_number.parse = TvbRange.uint64
+
 -- Display: Ask Reference Number
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_reference_number.display = function(value)
   return "Ask Reference Number: "..value
@@ -416,7 +425,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_reference_number.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.ask_reference_number, range, value, display)
@@ -430,6 +439,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_size_long = {}
 -- Size: Ask Size Long
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_size_long.size = 4
 
+-- Parse: Ask Size Long
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_size_long.parse = TvbRange.uint
+
 -- Display: Ask Size Long
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_size_long.display = function(value)
   return "Ask Size Long: "..value
@@ -439,7 +451,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_size_long.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_size_long.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_size_long.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_size_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.ask_size_long, range, value, display)
@@ -453,6 +465,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_size_short = {}
 -- Size: Ask Size Short
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_size_short.size = 2
 
+-- Parse: Ask Size Short
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_size_short.parse = TvbRange.uint
+
 -- Display: Ask Size Short
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_size_short.display = function(value)
   return "Ask Size Short: "..value
@@ -462,7 +477,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_size_short.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_size_short.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_size_short.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.ask_size_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.ask_size_short, range, value, display)
@@ -475,6 +490,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_price_long = {}
 
 -- Size: Bid Price Long
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_price_long.size = 4
+
+-- Parse: Bid Price Long
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_price_long.parse = TvbRange.int
 
 -- Display: Bid Price Long
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_price_long.display = function(value)
@@ -490,7 +508,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_price_long.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_price_long.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_price_long.parse(range)
   local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_price_long.translate(raw)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_price_long.display(value, buffer, offset, packet, parent)
 
@@ -504,6 +522,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_price_short = {}
 
 -- Size: Bid Price Short
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_price_short.size = 2
+
+-- Parse: Bid Price Short
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_price_short.parse = TvbRange.uint
 
 -- Display: Bid Price Short
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_price_short.display = function(value)
@@ -519,7 +540,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_price_short.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_price_short.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_price_short.parse(range)
   local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_price_short.translate(raw)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_price_short.display(value, buffer, offset, packet, parent)
 
@@ -534,6 +555,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_reference_number = {}
 -- Size: Bid Reference Number
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_reference_number.size = 8
 
+-- Parse: Bid Reference Number
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_reference_number.parse = TvbRange.uint64
+
 -- Display: Bid Reference Number
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_reference_number.display = function(value)
   return "Bid Reference Number: "..value
@@ -543,7 +567,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_reference_number.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.bid_reference_number, range, value, display)
@@ -557,6 +581,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_size_long = {}
 -- Size: Bid Size Long
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_size_long.size = 4
 
+-- Parse: Bid Size Long
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_size_long.parse = TvbRange.uint
+
 -- Display: Bid Size Long
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_size_long.display = function(value)
   return "Bid Size Long: "..value
@@ -566,7 +593,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_size_long.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_size_long.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_size_long.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_size_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.bid_size_long, range, value, display)
@@ -580,6 +607,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_size_short = {}
 -- Size: Bid Size Short
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_size_short.size = 2
 
+-- Parse: Bid Size Short
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_size_short.parse = TvbRange.uint
+
 -- Display: Bid Size Short
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_size_short.display = function(value)
   return "Bid Size Short: "..value
@@ -589,7 +619,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_size_short.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_size_short.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_size_short.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.bid_size_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.bid_size_short, range, value, display)
@@ -602,6 +632,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.client_packet_type = {}
 
 -- Size: Client Packet Type
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.client_packet_type.size = 1
+
+-- Parse: Client Packet Type
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.client_packet_type.parse = TvbRange.string
 
 -- Display: Client Packet Type
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.client_packet_type.labels = {
@@ -620,7 +653,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.client_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.client_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.client_packet_type.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.client_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.client_packet_type, range, value, display)
@@ -633,6 +666,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.closing_type = {}
 
 -- Size: Closing Type
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.closing_type.size = 1
+
+-- Parse: Closing Type
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.closing_type.parse = TvbRange.string
 
 -- Display: Closing Type
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.closing_type.labels = {
@@ -648,7 +684,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.closing_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.closing_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.closing_type.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.closing_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.closing_type, range, value, display)
@@ -661,6 +697,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.current_trading_state = {}
 
 -- Size: Current Trading State
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.current_trading_state.size = 1
+
+-- Parse: Current Trading State
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.current_trading_state.parse = TvbRange.string
 
 -- Display: Current Trading State
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.current_trading_state.labels = {
@@ -682,7 +721,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.current_trading_state.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.current_trading_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.current_trading_state.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.current_trading_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.current_trading_state, range, value, display)
@@ -715,6 +754,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.event_code = {}
 -- Size: Event Code
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.event_code.size = 1
 
+-- Parse: Event Code
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.event_code.parse = TvbRange.string
+
 -- Display: Event Code
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.event_code.labels = {
   ["O"] = "Event Code: Start Of Messages (O)",
@@ -734,7 +776,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.event_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.event_code.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.event_code, range, value, display)
@@ -748,6 +790,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.expiration_date = {}
 -- Size: Expiration Date
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.expiration_date.size = 1
 
+-- Parse: Expiration Date
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.expiration_date.parse = TvbRange.uint
+
 -- Display: Expiration Date
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.expiration_date.display = function(value)
   return "Expiration Date: "..value
@@ -757,7 +802,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.expiration_date.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.expiration_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.expiration_date.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.expiration_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.expiration_date, range, value, display)
@@ -771,6 +816,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.expiration_month = {}
 -- Size: Expiration Month
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.expiration_month.size = 1
 
+-- Parse: Expiration Month
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.expiration_month.parse = TvbRange.uint
+
 -- Display: Expiration Month
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.expiration_month.display = function(value)
   return "Expiration Month: "..value
@@ -780,7 +828,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.expiration_month.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.expiration_month.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.expiration_month.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.expiration_month.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.expiration_month, range, value, display)
@@ -794,6 +842,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.expiration_year = {}
 -- Size: Expiration Year
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.expiration_year.size = 1
 
+-- Parse: Expiration Year
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.expiration_year.parse = TvbRange.uint
+
 -- Display: Expiration Year
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.expiration_year.display = function(value)
   return "Expiration Year: "..value
@@ -803,7 +854,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.expiration_year.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.expiration_year.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.expiration_year.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.expiration_year.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.expiration_year, range, value, display)
@@ -816,6 +867,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.explicit_strike_price = {}
 
 -- Size: Explicit Strike Price
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.explicit_strike_price.size = 4
+
+-- Parse: Explicit Strike Price
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.explicit_strike_price.parse = TvbRange.int
 
 -- Display: Explicit Strike Price
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.explicit_strike_price.display = function(value)
@@ -831,7 +885,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.explicit_strike_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.explicit_strike_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.explicit_strike_price.parse(range)
   local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.explicit_strike_price.translate(raw)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.explicit_strike_price.display(value, buffer, offset, packet, parent)
 
@@ -846,6 +900,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.financial_product = {}
 -- Size: Financial Product
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.financial_product.size = 2
 
+-- Parse: Financial Product
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.financial_product.parse = TvbRange.uint
+
 -- Display: Financial Product
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.financial_product.display = function(value)
   return "Financial Product: "..value
@@ -855,7 +912,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.financial_product.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.financial_product.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.financial_product.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.financial_product.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.financial_product, range, value, display)
@@ -869,6 +926,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.instrument_id = {}
 -- Size: Instrument Id
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.instrument_id.size = 4
 
+-- Parse: Instrument Id
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.instrument_id.parse = TvbRange.uint
+
 -- Display: Instrument Id
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.instrument_id.display = function(value)
   return "Instrument Id: "..value
@@ -878,7 +938,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.instrument_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.instrument_id.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.instrument_id, range, value, display)
@@ -938,6 +998,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.market_segment_id = {}
 -- Size: Market Segment Id
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.market_segment_id.size = 1
 
+-- Parse: Market Segment Id
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.market_segment_id.parse = TvbRange.string
+
 -- Display: Market Segment Id
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.market_segment_id.display = function(value)
   return "Market Segment Id: "..value
@@ -947,7 +1010,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.market_segment_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.market_segment_id.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.market_segment_id.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.market_segment_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.market_segment_id, range, value, display)
@@ -960,6 +1023,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.market_side = {}
 
 -- Size: Market Side
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.market_side.size = 1
+
+-- Parse: Market Side
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.market_side.parse = TvbRange.string
 
 -- Display: Market Side
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.market_side.labels = {
@@ -977,7 +1043,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.market_side.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.market_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.market_side.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.market_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.market_side, range, value, display)
@@ -1014,6 +1080,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.mpv = {}
 -- Size: Mpv
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.mpv.size = 1
 
+-- Parse: Mpv
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.mpv.parse = TvbRange.string
+
 -- Display: Mpv
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.mpv.labels = {
   ["E"] = "Mpv: Penny Everywhere (E)",
@@ -1029,7 +1098,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.mpv.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.mpv.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.mpv.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.mpv.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.mpv, range, value, display)
@@ -1042,6 +1111,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.option_type = {}
 
 -- Size: Option Type
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.option_type.size = 1
+
+-- Parse: Option Type
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.option_type.parse = TvbRange.string
 
 -- Display: Option Type
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.option_type.labels = {
@@ -1058,7 +1130,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.option_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.option_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.option_type.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.option_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.option_type, range, value, display)
@@ -1072,6 +1144,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.order_capacity = {}
 -- Size: Order Capacity
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.order_capacity.size = 1
 
+-- Parse: Order Capacity
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.order_capacity.parse = TvbRange.string
+
 -- Display: Order Capacity
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.order_capacity.display = function(value)
   return "Order Capacity: "..value
@@ -1081,7 +1156,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.order_capacity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.order_capacity.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.order_capacity.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.order_capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.order_capacity, range, value, display)
@@ -1095,6 +1170,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.order_reference_number = {}
 -- Size: Order Reference Number
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.order_reference_number.size = 8
 
+-- Parse: Order Reference Number
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.order_reference_number.parse = TvbRange.uint64
+
 -- Display: Order Reference Number
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.order_reference_number.display = function(value)
   return "Order Reference Number: "..value
@@ -1104,7 +1182,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.order_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.order_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.order_reference_number.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.order_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.order_reference_number, range, value, display)
@@ -1118,6 +1196,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.packet_length = {}
 -- Size: Packet Length
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.packet_length.size = 2
 
+-- Parse: Packet Length
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.packet_length.parse = TvbRange.uint
+
 -- Display: Packet Length
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -1127,7 +1208,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.packet_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.packet_length.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.packet_length, range, value, display)
@@ -1164,6 +1245,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.price_long = {}
 -- Size: Price Long
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.price_long.size = 4
 
+-- Parse: Price Long
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.price_long.parse = TvbRange.int
+
 -- Display: Price Long
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.price_long.display = function(value)
   return "Price Long: "..value
@@ -1178,7 +1262,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.price_long.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.price_long.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.price_long.parse(range)
   local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.price_long.translate(raw)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.price_long.display(value, buffer, offset, packet, parent)
 
@@ -1193,6 +1277,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.price_notation = {}
 -- Size: Price Notation
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.price_notation.size = 1
 
+-- Parse: Price Notation
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.price_notation.parse = TvbRange.string
+
 -- Display: Price Notation
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.price_notation.display = function(value)
   return "Price Notation: "..value
@@ -1202,7 +1289,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.price_notation.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.price_notation.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.price_notation.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.price_notation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.price_notation, range, value, display)
@@ -1215,6 +1302,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.price_short = {}
 
 -- Size: Price Short
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.price_short.size = 2
+
+-- Parse: Price Short
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.price_short.parse = TvbRange.uint
 
 -- Display: Price Short
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.price_short.display = function(value)
@@ -1230,7 +1320,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.price_short.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.price_short.size
   local range = buffer(offset, length)
-  local raw = range:uint()
+  local raw = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.price_short.parse(range)
   local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.price_short.translate(raw)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.price_short.display(value, buffer, offset, packet, parent)
 
@@ -1245,6 +1335,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.rank = {}
 -- Size: Rank
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.rank.size = 2
 
+-- Parse: Rank
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.rank.parse = TvbRange.uint
+
 -- Display: Rank
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.rank.display = function(value)
   return "Rank: "..value
@@ -1254,7 +1347,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.rank.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.rank.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.rank.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.rank.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.rank, range, value, display)
@@ -1267,6 +1360,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.reject_reason_code = {}
 
 -- Size: Reject Reason Code
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.reject_reason_code.size = 1
+
+-- Parse: Reject Reason Code
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.reject_reason_code.parse = TvbRange.string
 
 -- Display: Reject Reason Code
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.reject_reason_code.labels = {
@@ -1282,7 +1378,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.reject_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.reject_reason_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.reject_reason_code.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.reject_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.reject_reason_code, range, value, display)
@@ -1403,6 +1499,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.sequenced_message_type = {}
 -- Size: Sequenced Message Type
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.sequenced_message_type.size = 1
 
+-- Parse: Sequenced Message Type
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.sequenced_message_type.parse = TvbRange.string
+
 -- Display: Sequenced Message Type
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.sequenced_message_type.labels = {
   ["S"] = "Sequenced Message Type: System Event Message (S)",
@@ -1423,7 +1522,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.sequenced_message_type.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.sequenced_message_type, range, value, display)
@@ -1436,6 +1535,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.server_packet_type = {}
 
 -- Size: Server Packet Type
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.server_packet_type.size = 1
+
+-- Parse: Server Packet Type
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.server_packet_type.parse = TvbRange.string
 
 -- Display: Server Packet Type
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.server_packet_type.labels = {
@@ -1455,7 +1557,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.server_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.server_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.server_packet_type.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.server_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.server_packet_type, range, value, display)
@@ -1469,6 +1571,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.tick_size_table_id = {}
 -- Size: Tick Size Table Id
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.tick_size_table_id.size = 2
 
+-- Parse: Tick Size Table Id
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.tick_size_table_id.parse = TvbRange.uint
+
 -- Display: Tick Size Table Id
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.tick_size_table_id.display = function(value)
   return "Tick Size Table Id: "..value
@@ -1478,7 +1583,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.tick_size_table_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.tick_size_table_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.tick_size_table_id.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.tick_size_table_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.tick_size_table_id, range, value, display)
@@ -1491,6 +1596,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.timestamp = {}
 
 -- Size: Timestamp
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.timestamp.size = 8
+
+-- Parse: Timestamp
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.timestamp.parse = TvbRange.uint64
 
 -- Display: Timestamp
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.timestamp.display = function(value, buffer, offset, packet, parent)
@@ -1532,7 +1640,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.timestamp.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.timestamp.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.timestamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.timestamp, range, value, display)
@@ -1546,6 +1654,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.tracking_number = {}
 -- Size: Tracking Number
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.tracking_number.size = 2
 
+-- Parse: Tracking Number
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.tracking_number.parse = TvbRange.uint
+
 -- Display: Tracking Number
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.tracking_number.display = function(value)
   return "Tracking Number: "..value
@@ -1555,7 +1666,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.tracking_number.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.tracking_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.tracking_number.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.tracking_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.tracking_number, range, value, display)
@@ -1568,6 +1679,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.tradable = {}
 
 -- Size: Tradable
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.tradable.size = 1
+
+-- Parse: Tradable
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.tradable.parse = TvbRange.string
 
 -- Display: Tradable
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.tradable.labels = {
@@ -1583,7 +1697,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.tradable.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.tradable.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.tradable.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.tradable.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.tradable, range, value, display)
@@ -1662,6 +1776,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.unsequenced_message_type = {}
 -- Size: Unsequenced Message Type
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.unsequenced_message_type.size = 1
 
+-- Parse: Unsequenced Message Type
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.unsequenced_message_type.parse = TvbRange.string
+
 -- Display: Unsequenced Message Type
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.unsequenced_message_type.display = function(value)
   return "Unsequenced Message Type: "..value
@@ -1671,7 +1788,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.unsequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.unsequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.unsequenced_message_type.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.unsequenced_message_type, range, value, display)
@@ -1708,6 +1825,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.volume_long = {}
 -- Size: Volume Long
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.volume_long.size = 4
 
+-- Parse: Volume Long
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.volume_long.parse = TvbRange.uint
+
 -- Display: Volume Long
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.volume_long.display = function(value)
   return "Volume Long: "..value
@@ -1717,7 +1837,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.volume_long.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.volume_long.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.volume_long.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.volume_long.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.volume_long, range, value, display)
@@ -1731,6 +1851,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.volume_notation = {}
 -- Size: Volume Notation
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.volume_notation.size = 1
 
+-- Parse: Volume Notation
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.volume_notation.parse = TvbRange.string
+
 -- Display: Volume Notation
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.volume_notation.display = function(value)
   return "Volume Notation: "..value
@@ -1740,7 +1863,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.volume_notation.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.volume_notation.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.volume_notation.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.volume_notation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.volume_notation, range, value, display)
@@ -1754,6 +1877,9 @@ nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.volume_short = {}
 -- Size: Volume Short
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.volume_short.size = 2
 
+-- Parse: Volume Short
+nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.volume_short.parse = TvbRange.uint
+
 -- Display: Volume Short
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.volume_short.display = function(value)
   return "Volume Short: "..value
@@ -1763,7 +1889,7 @@ end
 nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.volume_short.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.volume_short.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.volume_short.parse(range)
   local display = nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.volume_short.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_ntxoptions_depthofmarket_glimpse_v2_1.fields.volume_short, range, value, display)

@@ -260,7 +260,7 @@ omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.stream_avail = Pro
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.experts.msg_length_too_small = ProtoExpert.new("omi.nyse.nyseequities.binarygateway.pillarstream.v5.10.msglengthtoosmall", "Msg Length too small to reach the end of its Msg Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.experts.msg_length_too_small = ProtoExpert.new("nyse.nyseequities.binarygateway.pillarstream.v5.10.msglengthtoosmall", "Msg Length too small to reach the end of its Msg Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Nyse NyseEquities BinaryGateway PillarStream 5.10 Formatting
@@ -359,6 +359,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.access = {}
 -- Size: Access
 nyse_nyseequities_binarygateway_pillarstream_v5_10.access.size = 1
 
+-- Parse: Access
+nyse_nyseequities_binarygateway_pillarstream_v5_10.access.parse = TvbRange.uint
+
 -- Display: Access
 nyse_nyseequities_binarygateway_pillarstream_v5_10.access.display = function(value)
   return "Access: "..value
@@ -368,7 +371,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.access.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.access.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.access.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.access.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.access, range, value, display)
@@ -381,6 +384,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.ack_status = {}
 
 -- Size: Ack Status
 nyse_nyseequities_binarygateway_pillarstream_v5_10.ack_status.size = 1
+
+-- Parse: Ack Status
+nyse_nyseequities_binarygateway_pillarstream_v5_10.ack_status.parse = TvbRange.uint
 
 -- Display: Ack Status
 nyse_nyseequities_binarygateway_pillarstream_v5_10.ack_status.labels = {
@@ -397,7 +403,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.ack_status.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.ack_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.ack_status.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.ack_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.ack_status, range, value, display)
@@ -410,6 +416,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.ack_type = {}
 
 -- Size: Ack Type
 nyse_nyseequities_binarygateway_pillarstream_v5_10.ack_type.size = 1
+
+-- Parse: Ack Type
+nyse_nyseequities_binarygateway_pillarstream_v5_10.ack_type.parse = TvbRange.uint
 
 -- Display: Ack Type
 nyse_nyseequities_binarygateway_pillarstream_v5_10.ack_type.labels = {
@@ -439,7 +448,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.ack_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.ack_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.ack_type.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.ack_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.ack_type, range, value, display)
@@ -453,6 +462,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.adv_risk_range_id = {}
 -- Size: Adv Risk Range Id
 nyse_nyseequities_binarygateway_pillarstream_v5_10.adv_risk_range_id.size = 1
 
+-- Parse: Adv Risk Range Id
+nyse_nyseequities_binarygateway_pillarstream_v5_10.adv_risk_range_id.parse = TvbRange.uint
+
 -- Display: Adv Risk Range Id
 nyse_nyseequities_binarygateway_pillarstream_v5_10.adv_risk_range_id.display = function(value)
   return "Adv Risk Range Id: "..value
@@ -462,7 +474,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.adv_risk_range_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.adv_risk_range_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.adv_risk_range_id.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.adv_risk_range_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.adv_risk_range_id, range, value, display)
@@ -475,6 +487,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.auction_type = {}
 
 -- Size: Auction Type
 nyse_nyseequities_binarygateway_pillarstream_v5_10.auction_type.size = 1
+
+-- Parse: Auction Type
+nyse_nyseequities_binarygateway_pillarstream_v5_10.auction_type.parse = TvbRange.uint
 
 -- Display: Auction Type
 nyse_nyseequities_binarygateway_pillarstream_v5_10.auction_type.labels = {
@@ -491,7 +506,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.auction_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.auction_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.auction_type.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.auction_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.auction_type, range, value, display)
@@ -504,6 +519,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.blocked_by_breach_indicator =
 
 -- Size: Blocked By Breach Indicator
 nyse_nyseequities_binarygateway_pillarstream_v5_10.blocked_by_breach_indicator.size = 1
+
+-- Parse: Blocked By Breach Indicator
+nyse_nyseequities_binarygateway_pillarstream_v5_10.blocked_by_breach_indicator.parse = TvbRange.uint
 
 -- Display: Blocked By Breach Indicator
 nyse_nyseequities_binarygateway_pillarstream_v5_10.blocked_by_breach_indicator.labels = {
@@ -521,7 +539,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.blocked_by_breach_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.blocked_by_breach_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.blocked_by_breach_indicator.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.blocked_by_breach_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.blocked_by_breach_indicator, range, value, display)
@@ -534,6 +552,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.blocked_by_kill_switch_indica
 
 -- Size: Blocked By Kill Switch Indicator
 nyse_nyseequities_binarygateway_pillarstream_v5_10.blocked_by_kill_switch_indicator.size = 1
+
+-- Parse: Blocked By Kill Switch Indicator
+nyse_nyseequities_binarygateway_pillarstream_v5_10.blocked_by_kill_switch_indicator.parse = TvbRange.uint
 
 -- Display: Blocked By Kill Switch Indicator
 nyse_nyseequities_binarygateway_pillarstream_v5_10.blocked_by_kill_switch_indicator.labels = {
@@ -549,7 +570,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.blocked_by_kill_switch_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.blocked_by_kill_switch_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.blocked_by_kill_switch_indicator.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.blocked_by_kill_switch_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.blocked_by_kill_switch_indicator, range, value, display)
@@ -563,6 +584,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.bold_designation = {}
 -- Size: Bold Designation
 nyse_nyseequities_binarygateway_pillarstream_v5_10.bold_designation.size = 1
 
+-- Parse: Bold Designation
+nyse_nyseequities_binarygateway_pillarstream_v5_10.bold_designation.parse = TvbRange.uint
+
 -- Display: Bold Designation
 nyse_nyseequities_binarygateway_pillarstream_v5_10.bold_designation.display = function(value)
   return "Bold Designation: "..value
@@ -572,7 +596,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.bold_designation.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.bold_designation.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.bold_designation.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.bold_designation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.bold_designation, range, value, display)
@@ -609,6 +633,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.breach_action_request = {}
 -- Size: Breach Action Request
 nyse_nyseequities_binarygateway_pillarstream_v5_10.breach_action_request.size = 1
 
+-- Parse: Breach Action Request
+nyse_nyseequities_binarygateway_pillarstream_v5_10.breach_action_request.parse = TvbRange.uint
+
 -- Display: Breach Action Request
 nyse_nyseequities_binarygateway_pillarstream_v5_10.breach_action_request.labels = {
   [0] = "Breach Action Request: Not Applicable (0)",
@@ -625,7 +652,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.breach_action_request.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.breach_action_request.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.breach_action_request.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.breach_action_request.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.breach_action_request, range, value, display)
@@ -638,6 +665,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.breach_action_response = {}
 
 -- Size: Breach Action Response
 nyse_nyseequities_binarygateway_pillarstream_v5_10.breach_action_response.size = 1
+
+-- Parse: Breach Action Response
+nyse_nyseequities_binarygateway_pillarstream_v5_10.breach_action_response.parse = TvbRange.uint
 
 -- Display: Breach Action Response
 nyse_nyseequities_binarygateway_pillarstream_v5_10.breach_action_response.labels = {
@@ -655,7 +685,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.breach_action_response.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.breach_action_response.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.breach_action_response.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.breach_action_response.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.breach_action_response, range, value, display)
@@ -668,6 +698,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.bulk_cancel_type = {}
 
 -- Size: Bulk Cancel Type
 nyse_nyseequities_binarygateway_pillarstream_v5_10.bulk_cancel_type.size = 1
+
+-- Parse: Bulk Cancel Type
+nyse_nyseequities_binarygateway_pillarstream_v5_10.bulk_cancel_type.parse = TvbRange.uint
 
 -- Display: Bulk Cancel Type
 nyse_nyseequities_binarygateway_pillarstream_v5_10.bulk_cancel_type.labels = {
@@ -694,7 +727,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.bulk_cancel_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.bulk_cancel_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.bulk_cancel_type.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.bulk_cancel_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.bulk_cancel_type, range, value, display)
@@ -708,6 +741,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.buy_dmm_available_qty = {}
 -- Size: Buy Dmm Available Qty
 nyse_nyseequities_binarygateway_pillarstream_v5_10.buy_dmm_available_qty.size = 4
 
+-- Parse: Buy Dmm Available Qty
+nyse_nyseequities_binarygateway_pillarstream_v5_10.buy_dmm_available_qty.parse = TvbRange.le_uint
+
 -- Display: Buy Dmm Available Qty
 nyse_nyseequities_binarygateway_pillarstream_v5_10.buy_dmm_available_qty.display = function(value)
   return "Buy Dmm Available Qty: "..value
@@ -717,7 +753,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.buy_dmm_available_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.buy_dmm_available_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.buy_dmm_available_qty.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.buy_dmm_available_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.buy_dmm_available_qty, range, value, display)
@@ -730,6 +766,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.cancel_on_disconnect = {}
 
 -- Size: Cancel On Disconnect
 nyse_nyseequities_binarygateway_pillarstream_v5_10.cancel_on_disconnect.size = 1
+
+-- Parse: Cancel On Disconnect
+nyse_nyseequities_binarygateway_pillarstream_v5_10.cancel_on_disconnect.parse = TvbRange.uint
 
 -- Display: Cancel On Disconnect
 nyse_nyseequities_binarygateway_pillarstream_v5_10.cancel_on_disconnect.labels = {
@@ -746,7 +785,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.cancel_on_disconnect.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.cancel_on_disconnect.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.cancel_on_disconnect.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.cancel_on_disconnect.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.cancel_on_disconnect, range, value, display)
@@ -760,6 +799,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.cl_ord_id = {}
 -- Size: Cl Ord Id
 nyse_nyseequities_binarygateway_pillarstream_v5_10.cl_ord_id.size = 8
 
+-- Parse: Cl Ord Id
+nyse_nyseequities_binarygateway_pillarstream_v5_10.cl_ord_id.parse = TvbRange.le_uint64
+
 -- Display: Cl Ord Id
 nyse_nyseequities_binarygateway_pillarstream_v5_10.cl_ord_id.display = function(value)
   return "Cl Ord Id: "..value
@@ -769,7 +811,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.cl_ord_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.cl_ord_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.cl_ord_id.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.cl_ord_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.cl_ord_id, range, value, display)
@@ -822,6 +864,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.close_on_trade_max_qty = {}
 -- Size: Close On Trade Max Qty
 nyse_nyseequities_binarygateway_pillarstream_v5_10.close_on_trade_max_qty.size = 8
 
+-- Parse: Close On Trade Max Qty
+nyse_nyseequities_binarygateway_pillarstream_v5_10.close_on_trade_max_qty.parse = TvbRange.le_uint64
+
 -- Display: Close On Trade Max Qty
 nyse_nyseequities_binarygateway_pillarstream_v5_10.close_on_trade_max_qty.display = function(value)
   return "Close On Trade Max Qty: "..value
@@ -831,7 +876,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.close_on_trade_max_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.close_on_trade_max_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.close_on_trade_max_qty.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.close_on_trade_max_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.close_on_trade_max_qty, range, value, display)
@@ -845,6 +890,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.count_calculation = {}
 -- Size: Count Calculation
 nyse_nyseequities_binarygateway_pillarstream_v5_10.count_calculation.size = 4
 
+-- Parse: Count Calculation
+nyse_nyseequities_binarygateway_pillarstream_v5_10.count_calculation.parse = TvbRange.le_uint
+
 -- Display: Count Calculation
 nyse_nyseequities_binarygateway_pillarstream_v5_10.count_calculation.display = function(value)
   return "Count Calculation: "..value
@@ -854,7 +902,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.count_calculation.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.count_calculation.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.count_calculation.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.count_calculation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.count_calculation, range, value, display)
@@ -868,6 +916,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.count_limit = {}
 -- Size: Count Limit
 nyse_nyseequities_binarygateway_pillarstream_v5_10.count_limit.size = 4
 
+-- Parse: Count Limit
+nyse_nyseequities_binarygateway_pillarstream_v5_10.count_limit.parse = TvbRange.le_int
+
 -- Display: Count Limit
 nyse_nyseequities_binarygateway_pillarstream_v5_10.count_limit.display = function(value)
   return "Count Limit: "..value
@@ -877,7 +928,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.count_limit.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.count_limit.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.count_limit.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.count_limit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.count_limit, range, value, display)
@@ -891,6 +942,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.cum_qty = {}
 -- Size: Cum Qty
 nyse_nyseequities_binarygateway_pillarstream_v5_10.cum_qty.size = 4
 
+-- Parse: Cum Qty
+nyse_nyseequities_binarygateway_pillarstream_v5_10.cum_qty.parse = TvbRange.le_uint
+
 -- Display: Cum Qty
 nyse_nyseequities_binarygateway_pillarstream_v5_10.cum_qty.display = function(value)
   return "Cum Qty: "..value
@@ -900,7 +954,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.cum_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.cum_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.cum_qty.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.cum_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.cum_qty, range, value, display)
@@ -914,6 +968,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.deal_id = {}
 -- Size: Deal Id
 nyse_nyseequities_binarygateway_pillarstream_v5_10.deal_id.size = 8
 
+-- Parse: Deal Id
+nyse_nyseequities_binarygateway_pillarstream_v5_10.deal_id.parse = TvbRange.le_uint64
+
 -- Display: Deal Id
 nyse_nyseequities_binarygateway_pillarstream_v5_10.deal_id.display = function(value)
   return "Deal Id: "..value
@@ -923,7 +980,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.deal_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.deal_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.deal_id.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.deal_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.deal_id, range, value, display)
@@ -1015,6 +1072,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.dmm_allocated_qty = {}
 -- Size: Dmm Allocated Qty
 nyse_nyseequities_binarygateway_pillarstream_v5_10.dmm_allocated_qty.size = 4
 
+-- Parse: Dmm Allocated Qty
+nyse_nyseequities_binarygateway_pillarstream_v5_10.dmm_allocated_qty.parse = TvbRange.le_uint
+
 -- Display: Dmm Allocated Qty
 nyse_nyseequities_binarygateway_pillarstream_v5_10.dmm_allocated_qty.display = function(value)
   return "Dmm Allocated Qty: "..value
@@ -1024,7 +1084,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.dmm_allocated_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.dmm_allocated_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.dmm_allocated_qty.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.dmm_allocated_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.dmm_allocated_qty, range, value, display)
@@ -1038,6 +1098,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.dmm_available_qty = {}
 -- Size: Dmm Available Qty
 nyse_nyseequities_binarygateway_pillarstream_v5_10.dmm_available_qty.size = 4
 
+-- Parse: Dmm Available Qty
+nyse_nyseequities_binarygateway_pillarstream_v5_10.dmm_available_qty.parse = TvbRange.le_uint
+
 -- Display: Dmm Available Qty
 nyse_nyseequities_binarygateway_pillarstream_v5_10.dmm_available_qty.display = function(value)
   return "Dmm Available Qty: "..value
@@ -1047,7 +1110,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.dmm_available_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.dmm_available_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.dmm_available_qty.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.dmm_available_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.dmm_available_qty, range, value, display)
@@ -1084,6 +1147,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.dmm_requested_qty = {}
 -- Size: Dmm Requested Qty
 nyse_nyseequities_binarygateway_pillarstream_v5_10.dmm_requested_qty.size = 4
 
+-- Parse: Dmm Requested Qty
+nyse_nyseequities_binarygateway_pillarstream_v5_10.dmm_requested_qty.parse = TvbRange.le_uint
+
 -- Display: Dmm Requested Qty
 nyse_nyseequities_binarygateway_pillarstream_v5_10.dmm_requested_qty.display = function(value)
   return "Dmm Requested Qty: "..value
@@ -1093,7 +1159,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.dmm_requested_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.dmm_requested_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.dmm_requested_qty.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.dmm_requested_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.dmm_requested_qty, range, value, display)
@@ -1130,11 +1196,14 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.effective_time = {}
 -- Size: Effective Time
 nyse_nyseequities_binarygateway_pillarstream_v5_10.effective_time.size = 8
 
+-- Parse: Effective Time
+nyse_nyseequities_binarygateway_pillarstream_v5_10.effective_time.parse = TvbRange.le_uint64
+
 -- Dissect: Effective Time
 nyse_nyseequities_binarygateway_pillarstream_v5_10.effective_time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.effective_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.effective_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.effective_time
@@ -1153,6 +1222,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.end_seq = {}
 -- Size: End Seq
 nyse_nyseequities_binarygateway_pillarstream_v5_10.end_seq.size = 8
 
+-- Parse: End Seq
+nyse_nyseequities_binarygateway_pillarstream_v5_10.end_seq.parse = TvbRange.le_uint64
+
 -- Display: End Seq
 nyse_nyseequities_binarygateway_pillarstream_v5_10.end_seq.display = function(value)
   return "End Seq: "..value
@@ -1162,7 +1234,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.end_seq.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.end_seq.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.end_seq.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.end_seq.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.end_seq, range, value, display)
@@ -1175,6 +1247,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.imbalance_side = {}
 
 -- Size: Imbalance Side
 nyse_nyseequities_binarygateway_pillarstream_v5_10.imbalance_side.size = 1
+
+-- Parse: Imbalance Side
+nyse_nyseequities_binarygateway_pillarstream_v5_10.imbalance_side.parse = TvbRange.uint
 
 -- Display: Imbalance Side
 nyse_nyseequities_binarygateway_pillarstream_v5_10.imbalance_side.labels = {
@@ -1191,7 +1266,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.imbalance_side.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.imbalance_side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.imbalance_side.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.imbalance_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.imbalance_side, range, value, display)
@@ -1205,6 +1280,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.imbalance_volume = {}
 -- Size: Imbalance Volume
 nyse_nyseequities_binarygateway_pillarstream_v5_10.imbalance_volume.size = 4
 
+-- Parse: Imbalance Volume
+nyse_nyseequities_binarygateway_pillarstream_v5_10.imbalance_volume.parse = TvbRange.le_uint
+
 -- Display: Imbalance Volume
 nyse_nyseequities_binarygateway_pillarstream_v5_10.imbalance_volume.display = function(value)
   return "Imbalance Volume: "..value
@@ -1214,7 +1292,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.imbalance_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.imbalance_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.imbalance_volume.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.imbalance_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.imbalance_volume, range, value, display)
@@ -1228,6 +1306,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.intraday_sell_short_qty = {}
 -- Size: Intraday Sell Short Qty
 nyse_nyseequities_binarygateway_pillarstream_v5_10.intraday_sell_short_qty.size = 4
 
+-- Parse: Intraday Sell Short Qty
+nyse_nyseequities_binarygateway_pillarstream_v5_10.intraday_sell_short_qty.parse = TvbRange.le_uint
+
 -- Display: Intraday Sell Short Qty
 nyse_nyseequities_binarygateway_pillarstream_v5_10.intraday_sell_short_qty.display = function(value)
   return "Intraday Sell Short Qty: "..value
@@ -1237,7 +1318,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.intraday_sell_short_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.intraday_sell_short_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.intraday_sell_short_qty.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.intraday_sell_short_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.intraday_sell_short_qty, range, value, display)
@@ -1290,6 +1371,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.ioc_attribution = {}
 -- Size: Ioc Attribution
 nyse_nyseequities_binarygateway_pillarstream_v5_10.ioc_attribution.size = 1
 
+-- Parse: Ioc Attribution
+nyse_nyseequities_binarygateway_pillarstream_v5_10.ioc_attribution.parse = TvbRange.uint
+
 -- Display: Ioc Attribution
 nyse_nyseequities_binarygateway_pillarstream_v5_10.ioc_attribution.labels = {
   [0] = "Ioc Attribution: Not Applicable (0)",
@@ -1305,7 +1389,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.ioc_attribution.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.ioc_attribution.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.ioc_attribution.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.ioc_attribution.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.ioc_attribution, range, value, display)
@@ -1318,6 +1402,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.last_px = {}
 
 -- Size: Last Px
 nyse_nyseequities_binarygateway_pillarstream_v5_10.last_px.size = 8
+
+-- Parse: Last Px
+nyse_nyseequities_binarygateway_pillarstream_v5_10.last_px.parse = TvbRange.le_int64
 
 -- Display: Last Px
 nyse_nyseequities_binarygateway_pillarstream_v5_10.last_px.display = function(value)
@@ -1333,7 +1420,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.last_px.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.last_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = nyse_nyseequities_binarygateway_pillarstream_v5_10.last_px.parse(range)
   local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.last_px.translate(raw)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.last_px.display(value, buffer, offset, packet, parent)
 
@@ -1348,6 +1435,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.last_qty = {}
 -- Size: Last Qty
 nyse_nyseequities_binarygateway_pillarstream_v5_10.last_qty.size = 4
 
+-- Parse: Last Qty
+nyse_nyseequities_binarygateway_pillarstream_v5_10.last_qty.parse = TvbRange.le_uint
+
 -- Display: Last Qty
 nyse_nyseequities_binarygateway_pillarstream_v5_10.last_qty.display = function(value)
   return "Last Qty: "..value
@@ -1357,7 +1447,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.last_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.last_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.last_qty.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.last_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.last_qty, range, value, display)
@@ -1371,6 +1461,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.leaves_qty = {}
 -- Size: Leaves Qty
 nyse_nyseequities_binarygateway_pillarstream_v5_10.leaves_qty.size = 4
 
+-- Parse: Leaves Qty
+nyse_nyseequities_binarygateway_pillarstream_v5_10.leaves_qty.parse = TvbRange.le_uint
+
 -- Display: Leaves Qty
 nyse_nyseequities_binarygateway_pillarstream_v5_10.leaves_qty.display = function(value)
   return "Leaves Qty: "..value
@@ -1380,7 +1473,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.leaves_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.leaves_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.leaves_qty.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.leaves_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.leaves_qty, range, value, display)
@@ -1456,6 +1549,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.lmocp = {}
 -- Size: Lmocp
 nyse_nyseequities_binarygateway_pillarstream_v5_10.lmocp.size = 8
 
+-- Parse: Lmocp
+nyse_nyseequities_binarygateway_pillarstream_v5_10.lmocp.parse = TvbRange.le_int64
+
 -- Display: Lmocp
 nyse_nyseequities_binarygateway_pillarstream_v5_10.lmocp.display = function(value)
   return "Lmocp: "..value
@@ -1470,7 +1566,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.lmocp.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.lmocp.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = nyse_nyseequities_binarygateway_pillarstream_v5_10.lmocp.parse(range)
   local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.lmocp.translate(raw)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.lmocp.display(value, buffer, offset, packet, parent)
 
@@ -1524,6 +1620,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.locate_reqd_u_81 = {}
 -- Size: Locate Reqd U 81
 nyse_nyseequities_binarygateway_pillarstream_v5_10.locate_reqd_u_81.size = 1
 
+-- Parse: Locate Reqd U 81
+nyse_nyseequities_binarygateway_pillarstream_v5_10.locate_reqd_u_81.parse = TvbRange.uint
+
 -- Display: Locate Reqd U 81
 nyse_nyseequities_binarygateway_pillarstream_v5_10.locate_reqd_u_81.labels = {
   [0] = "Locate Reqd U 81: No Locate Reqd (0)",
@@ -1538,7 +1637,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.locate_reqd_u_81.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.locate_reqd_u_81.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.locate_reqd_u_81.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.locate_reqd_u_81.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.locate_reqd_u_81, range, value, display)
@@ -1551,6 +1650,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.luldmpv = {}
 
 -- Size: Luldmpv
 nyse_nyseequities_binarygateway_pillarstream_v5_10.luldmpv.size = 8
+
+-- Parse: Luldmpv
+nyse_nyseequities_binarygateway_pillarstream_v5_10.luldmpv.parse = TvbRange.le_int64
 
 -- Display: Luldmpv
 nyse_nyseequities_binarygateway_pillarstream_v5_10.luldmpv.display = function(value)
@@ -1566,7 +1668,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.luldmpv.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.luldmpv.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = nyse_nyseequities_binarygateway_pillarstream_v5_10.luldmpv.parse(range)
   local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.luldmpv.translate(raw)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.luldmpv.display(value, buffer, offset, packet, parent)
 
@@ -1580,6 +1682,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.manual_action_type = {}
 
 -- Size: Manual Action Type
 nyse_nyseequities_binarygateway_pillarstream_v5_10.manual_action_type.size = 1
+
+-- Parse: Manual Action Type
+nyse_nyseequities_binarygateway_pillarstream_v5_10.manual_action_type.parse = TvbRange.uint
 
 -- Display: Manual Action Type
 nyse_nyseequities_binarygateway_pillarstream_v5_10.manual_action_type.labels = {
@@ -1600,7 +1705,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.manual_action_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.manual_action_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.manual_action_type.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.manual_action_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.manual_action_type, range, value, display)
@@ -1613,6 +1718,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.manual_override = {}
 
 -- Size: Manual Override
 nyse_nyseequities_binarygateway_pillarstream_v5_10.manual_override.size = 1
+
+-- Parse: Manual Override
+nyse_nyseequities_binarygateway_pillarstream_v5_10.manual_override.parse = TvbRange.uint
 
 -- Display: Manual Override
 nyse_nyseequities_binarygateway_pillarstream_v5_10.manual_override.labels = {
@@ -1628,7 +1736,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.manual_override.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.manual_override.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.manual_override.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.manual_override.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.manual_override, range, value, display)
@@ -1665,6 +1773,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.manual_response_type = {}
 -- Size: Manual Response Type
 nyse_nyseequities_binarygateway_pillarstream_v5_10.manual_response_type.size = 1
 
+-- Parse: Manual Response Type
+nyse_nyseequities_binarygateway_pillarstream_v5_10.manual_response_type.parse = TvbRange.uint
+
 -- Display: Manual Response Type
 nyse_nyseequities_binarygateway_pillarstream_v5_10.manual_response_type.labels = {
   [1] = "Manual Response Type: Approve Manual Action Request (1)",
@@ -1679,7 +1790,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.manual_response_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.manual_response_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.manual_response_type.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.manual_response_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.manual_response_type, range, value, display)
@@ -1755,6 +1866,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.max_floor = {}
 -- Size: Max Floor
 nyse_nyseequities_binarygateway_pillarstream_v5_10.max_floor.size = 4
 
+-- Parse: Max Floor
+nyse_nyseequities_binarygateway_pillarstream_v5_10.max_floor.parse = TvbRange.le_uint
+
 -- Display: Max Floor
 nyse_nyseequities_binarygateway_pillarstream_v5_10.max_floor.display = function(value)
   return "Max Floor: "..value
@@ -1764,7 +1878,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.max_floor.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.max_floor.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.max_floor.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.max_floor.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.max_floor, range, value, display)
@@ -1778,6 +1892,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.max_order_quantity = {}
 -- Size: Max Order Quantity
 nyse_nyseequities_binarygateway_pillarstream_v5_10.max_order_quantity.size = 4
 
+-- Parse: Max Order Quantity
+nyse_nyseequities_binarygateway_pillarstream_v5_10.max_order_quantity.parse = TvbRange.le_uint
+
 -- Display: Max Order Quantity
 nyse_nyseequities_binarygateway_pillarstream_v5_10.max_order_quantity.display = function(value)
   return "Max Order Quantity: "..value
@@ -1787,7 +1904,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.max_order_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.max_order_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.max_order_quantity.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.max_order_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.max_order_quantity, range, value, display)
@@ -1801,6 +1918,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.median_volume = {}
 -- Size: Median Volume
 nyse_nyseequities_binarygateway_pillarstream_v5_10.median_volume.size = 8
 
+-- Parse: Median Volume
+nyse_nyseequities_binarygateway_pillarstream_v5_10.median_volume.parse = TvbRange.le_uint64
+
 -- Display: Median Volume
 nyse_nyseequities_binarygateway_pillarstream_v5_10.median_volume.display = function(value)
   return "Median Volume: "..value
@@ -1810,7 +1930,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.median_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.median_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.median_volume.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.median_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.median_volume, range, value, display)
@@ -1855,6 +1975,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.min_qty = {}
 -- Size: Min Qty
 nyse_nyseequities_binarygateway_pillarstream_v5_10.min_qty.size = 4
 
+-- Parse: Min Qty
+nyse_nyseequities_binarygateway_pillarstream_v5_10.min_qty.parse = TvbRange.le_uint
+
 -- Display: Min Qty
 nyse_nyseequities_binarygateway_pillarstream_v5_10.min_qty.display = function(value)
   return "Min Qty: "..value
@@ -1864,7 +1987,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.min_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.min_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.min_qty.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.min_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.min_qty, range, value, display)
@@ -1878,6 +2001,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.mmid = {}
 -- Size: Mmid
 nyse_nyseequities_binarygateway_pillarstream_v5_10.mmid.size = 4
 
+-- Parse: Mmid
+nyse_nyseequities_binarygateway_pillarstream_v5_10.mmid.parse = TvbRange.le_uint
+
 -- Display: Mmid
 nyse_nyseequities_binarygateway_pillarstream_v5_10.mmid.display = function(value)
   return "Mmid: "..value
@@ -1887,7 +2013,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.mmid.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.mmid.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.mmid.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.mmid.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.mmid, range, value, display)
@@ -1901,6 +2027,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.mode = {}
 -- Size: Mode
 nyse_nyseequities_binarygateway_pillarstream_v5_10.mode.size = 1
 
+-- Parse: Mode
+nyse_nyseequities_binarygateway_pillarstream_v5_10.mode.parse = TvbRange.uint
+
 -- Display: Mode
 nyse_nyseequities_binarygateway_pillarstream_v5_10.mode.display = function(value)
   return "Mode: "..value
@@ -1910,7 +2039,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.mode.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.mode.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.mode.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.mode.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.mode, range, value, display)
@@ -1963,6 +2092,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.mpid_status = {}
 -- Size: Mpid Status
 nyse_nyseequities_binarygateway_pillarstream_v5_10.mpid_status.size = 1
 
+-- Parse: Mpid Status
+nyse_nyseequities_binarygateway_pillarstream_v5_10.mpid_status.parse = TvbRange.uint
+
 -- Display: Mpid Status
 nyse_nyseequities_binarygateway_pillarstream_v5_10.mpid_status.labels = {
   [1] = "Mpid Status: Active (1)",
@@ -1978,7 +2110,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.mpid_status.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.mpid_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.mpid_status.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.mpid_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.mpid_status, range, value, display)
@@ -1992,6 +2124,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.mpsubid_1 = {}
 -- Size: MPSubID 1
 nyse_nyseequities_binarygateway_pillarstream_v5_10.mpsubid_1.size = 1
 
+-- Parse: MPSubID 1
+nyse_nyseequities_binarygateway_pillarstream_v5_10.mpsubid_1.parse = TvbRange.string
+
 -- Display: MPSubID 1
 nyse_nyseequities_binarygateway_pillarstream_v5_10.mpsubid_1.display = function(value)
   return "MPSubID 1: "..value
@@ -2001,7 +2136,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.mpsubid_1.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.mpsubid_1.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.mpsubid_1.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.mpsubid_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.mpsubid_1, range, value, display)
@@ -2054,6 +2189,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.mpv_class_id = {}
 -- Size: Mpv Class Id
 nyse_nyseequities_binarygateway_pillarstream_v5_10.mpv_class_id.size = 2
 
+-- Parse: Mpv Class Id
+nyse_nyseequities_binarygateway_pillarstream_v5_10.mpv_class_id.parse = TvbRange.le_uint
+
 -- Display: Mpv Class Id
 nyse_nyseequities_binarygateway_pillarstream_v5_10.mpv_class_id.display = function(value)
   return "Mpv Class Id: "..value
@@ -2063,7 +2201,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.mpv_class_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.mpv_class_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.mpv_class_id.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.mpv_class_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.mpv_class_id, range, value, display)
@@ -2123,6 +2261,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.msg_length = {}
 -- Size: Msg Length
 nyse_nyseequities_binarygateway_pillarstream_v5_10.msg_length.size = 2
 
+-- Parse: Msg Length
+nyse_nyseequities_binarygateway_pillarstream_v5_10.msg_length.parse = TvbRange.le_uint
+
 -- Display: Msg Length
 nyse_nyseequities_binarygateway_pillarstream_v5_10.msg_length.display = function(value)
   return "Msg Length: "..value
@@ -2132,7 +2273,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.msg_length.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.msg_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.msg_length.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.msg_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.msg_length, range, value, display)
@@ -2145,6 +2286,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.msg_type = {}
 
 -- Size: Msg Type
 nyse_nyseequities_binarygateway_pillarstream_v5_10.msg_type.size = 2
+
+-- Parse: Msg Type
+nyse_nyseequities_binarygateway_pillarstream_v5_10.msg_type.parse = TvbRange.le_uint
 
 -- Display: Msg Type
 nyse_nyseequities_binarygateway_pillarstream_v5_10.msg_type.display = function(value)
@@ -2183,7 +2327,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.msg_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.msg_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.msg_type.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.msg_type, range, value, display)
@@ -2197,6 +2341,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.next_seq = {}
 -- Size: Next Seq
 nyse_nyseequities_binarygateway_pillarstream_v5_10.next_seq.size = 8
 
+-- Parse: Next Seq
+nyse_nyseequities_binarygateway_pillarstream_v5_10.next_seq.parse = TvbRange.le_uint64
+
 -- Display: Next Seq
 nyse_nyseequities_binarygateway_pillarstream_v5_10.next_seq.display = function(value)
   return "Next Seq: "..value
@@ -2206,7 +2353,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.next_seq.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.next_seq.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.next_seq.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.next_seq.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.next_seq, range, value, display)
@@ -2243,6 +2390,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.offset_price = {}
 -- Size: Offset Price
 nyse_nyseequities_binarygateway_pillarstream_v5_10.offset_price.size = 8
 
+-- Parse: Offset Price
+nyse_nyseequities_binarygateway_pillarstream_v5_10.offset_price.parse = TvbRange.le_int64
+
 -- Display: Offset Price
 nyse_nyseequities_binarygateway_pillarstream_v5_10.offset_price.display = function(value)
   return "Offset Price: "..value
@@ -2257,7 +2407,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.offset_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.offset_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = nyse_nyseequities_binarygateway_pillarstream_v5_10.offset_price.parse(range)
   local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.offset_price.translate(raw)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.offset_price.display(value, buffer, offset, packet, parent)
 
@@ -2272,6 +2422,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.open_on_trade_max_qty = {}
 -- Size: Open On Trade Max Qty
 nyse_nyseequities_binarygateway_pillarstream_v5_10.open_on_trade_max_qty.size = 8
 
+-- Parse: Open On Trade Max Qty
+nyse_nyseequities_binarygateway_pillarstream_v5_10.open_on_trade_max_qty.parse = TvbRange.le_uint64
+
 -- Display: Open On Trade Max Qty
 nyse_nyseequities_binarygateway_pillarstream_v5_10.open_on_trade_max_qty.display = function(value)
   return "Open On Trade Max Qty: "..value
@@ -2281,7 +2434,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.open_on_trade_max_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.open_on_trade_max_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.open_on_trade_max_qty.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.open_on_trade_max_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.open_on_trade_max_qty, range, value, display)
@@ -2295,6 +2448,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.order_id = {}
 -- Size: Order Id
 nyse_nyseequities_binarygateway_pillarstream_v5_10.order_id.size = 8
 
+-- Parse: Order Id
+nyse_nyseequities_binarygateway_pillarstream_v5_10.order_id.parse = TvbRange.le_uint64
+
 -- Display: Order Id
 nyse_nyseequities_binarygateway_pillarstream_v5_10.order_id.display = function(value)
   return "Order Id: "..value
@@ -2304,7 +2460,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.order_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.order_id.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.order_id, range, value, display)
@@ -2317,6 +2473,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.order_priority_update_ack_sub
 
 -- Size: Order Priority Update Ack Subscription
 nyse_nyseequities_binarygateway_pillarstream_v5_10.order_priority_update_ack_subscription.size = 1
+
+-- Parse: Order Priority Update Ack Subscription
+nyse_nyseequities_binarygateway_pillarstream_v5_10.order_priority_update_ack_subscription.parse = TvbRange.uint
 
 -- Display: Order Priority Update Ack Subscription
 nyse_nyseequities_binarygateway_pillarstream_v5_10.order_priority_update_ack_subscription.labels = {
@@ -2332,7 +2491,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.order_priority_update_ack_subscription.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.order_priority_update_ack_subscription.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.order_priority_update_ack_subscription.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.order_priority_update_ack_subscription.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.order_priority_update_ack_subscription, range, value, display)
@@ -2346,6 +2505,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.order_qty = {}
 -- Size: Order Qty
 nyse_nyseequities_binarygateway_pillarstream_v5_10.order_qty.size = 4
 
+-- Parse: Order Qty
+nyse_nyseequities_binarygateway_pillarstream_v5_10.order_qty.parse = TvbRange.le_uint
+
 -- Display: Order Qty
 nyse_nyseequities_binarygateway_pillarstream_v5_10.order_qty.display = function(value)
   return "Order Qty: "..value
@@ -2355,7 +2517,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.order_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.order_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.order_qty.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.order_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.order_qty, range, value, display)
@@ -2369,6 +2531,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.orig_cl_ord_id = {}
 -- Size: Orig Cl Ord Id
 nyse_nyseequities_binarygateway_pillarstream_v5_10.orig_cl_ord_id.size = 8
 
+-- Parse: Orig Cl Ord Id
+nyse_nyseequities_binarygateway_pillarstream_v5_10.orig_cl_ord_id.parse = TvbRange.le_uint64
+
 -- Display: Orig Cl Ord Id
 nyse_nyseequities_binarygateway_pillarstream_v5_10.orig_cl_ord_id.display = function(value)
   return "Orig Cl Ord Id: "..value
@@ -2378,7 +2543,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.orig_cl_ord_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.orig_cl_ord_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.orig_cl_ord_id.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.orig_cl_ord_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.orig_cl_ord_id, range, value, display)
@@ -2392,6 +2557,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.paired_qty = {}
 -- Size: Paired Qty
 nyse_nyseequities_binarygateway_pillarstream_v5_10.paired_qty.size = 4
 
+-- Parse: Paired Qty
+nyse_nyseequities_binarygateway_pillarstream_v5_10.paired_qty.parse = TvbRange.le_uint
+
 -- Display: Paired Qty
 nyse_nyseequities_binarygateway_pillarstream_v5_10.paired_qty.display = function(value)
   return "Paired Qty: "..value
@@ -2401,7 +2569,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.paired_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.paired_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.paired_qty.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.paired_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.paired_qty, range, value, display)
@@ -2414,6 +2582,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.participant_type = {}
 
 -- Size: Participant Type
 nyse_nyseequities_binarygateway_pillarstream_v5_10.participant_type.size = 1
+
+-- Parse: Participant Type
+nyse_nyseequities_binarygateway_pillarstream_v5_10.participant_type.parse = TvbRange.uint
 
 -- Display: Participant Type
 nyse_nyseequities_binarygateway_pillarstream_v5_10.participant_type.labels = {
@@ -2432,7 +2603,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.participant_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.participant_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.participant_type.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.participant_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.participant_type, range, value, display)
@@ -2485,6 +2656,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.percentage_limit = {}
 -- Size: Percentage Limit
 nyse_nyseequities_binarygateway_pillarstream_v5_10.percentage_limit.size = 4
 
+-- Parse: Percentage Limit
+nyse_nyseequities_binarygateway_pillarstream_v5_10.percentage_limit.parse = TvbRange.le_int
+
 -- Display: Percentage Limit
 nyse_nyseequities_binarygateway_pillarstream_v5_10.percentage_limit.display = function(value)
   return "Percentage Limit: "..value
@@ -2494,7 +2668,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.percentage_limit.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.percentage_limit.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.percentage_limit.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.percentage_limit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.percentage_limit, range, value, display)
@@ -2531,6 +2705,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.ppp_1 = {}
 -- Size: Ppp 1
 nyse_nyseequities_binarygateway_pillarstream_v5_10.ppp_1.size = 8
 
+-- Parse: Ppp 1
+nyse_nyseequities_binarygateway_pillarstream_v5_10.ppp_1.parse = TvbRange.le_int64
+
 -- Display: Ppp 1
 nyse_nyseequities_binarygateway_pillarstream_v5_10.ppp_1.display = function(value)
   return "Ppp 1: "..value
@@ -2545,7 +2722,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.ppp_1.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.ppp_1.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = nyse_nyseequities_binarygateway_pillarstream_v5_10.ppp_1.parse(range)
   local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.ppp_1.translate(raw)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.ppp_1.display(value, buffer, offset, packet, parent)
 
@@ -2559,6 +2736,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.ppp_2 = {}
 
 -- Size: Ppp 2
 nyse_nyseequities_binarygateway_pillarstream_v5_10.ppp_2.size = 8
+
+-- Parse: Ppp 2
+nyse_nyseequities_binarygateway_pillarstream_v5_10.ppp_2.parse = TvbRange.le_int64
 
 -- Display: Ppp 2
 nyse_nyseequities_binarygateway_pillarstream_v5_10.ppp_2.display = function(value)
@@ -2574,7 +2754,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.ppp_2.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.ppp_2.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = nyse_nyseequities_binarygateway_pillarstream_v5_10.ppp_2.parse(range)
   local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.ppp_2.translate(raw)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.ppp_2.display(value, buffer, offset, packet, parent)
 
@@ -2588,6 +2768,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.ppp_3 = {}
 
 -- Size: Ppp 3
 nyse_nyseequities_binarygateway_pillarstream_v5_10.ppp_3.size = 8
+
+-- Parse: Ppp 3
+nyse_nyseequities_binarygateway_pillarstream_v5_10.ppp_3.parse = TvbRange.le_int64
 
 -- Display: Ppp 3
 nyse_nyseequities_binarygateway_pillarstream_v5_10.ppp_3.display = function(value)
@@ -2603,7 +2786,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.ppp_3.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.ppp_3.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = nyse_nyseequities_binarygateway_pillarstream_v5_10.ppp_3.parse(range)
   local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.ppp_3.translate(raw)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.ppp_3.display(value, buffer, offset, packet, parent)
 
@@ -2659,6 +2842,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.price = {}
 -- Size: Price
 nyse_nyseequities_binarygateway_pillarstream_v5_10.price.size = 8
 
+-- Parse: Price
+nyse_nyseequities_binarygateway_pillarstream_v5_10.price.parse = TvbRange.le_int64
+
 -- Display: Price
 nyse_nyseequities_binarygateway_pillarstream_v5_10.price.display = function(value)
   return "Price: "..value
@@ -2673,7 +2859,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = nyse_nyseequities_binarygateway_pillarstream_v5_10.price.parse(range)
   local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.price.translate(raw)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.price.display(value, buffer, offset, packet, parent)
 
@@ -2687,6 +2873,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.price_scale = {}
 
 -- Size: Price Scale
 nyse_nyseequities_binarygateway_pillarstream_v5_10.price_scale.size = 1
+
+-- Parse: Price Scale
+nyse_nyseequities_binarygateway_pillarstream_v5_10.price_scale.parse = TvbRange.uint
 
 -- Display: Price Scale
 nyse_nyseequities_binarygateway_pillarstream_v5_10.price_scale.labels = {
@@ -2702,7 +2891,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.price_scale.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.price_scale.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.price_scale.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.price_scale.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.price_scale, range, value, display)
@@ -2715,6 +2904,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.quoting_mpv = {}
 
 -- Size: Quoting Mpv
 nyse_nyseequities_binarygateway_pillarstream_v5_10.quoting_mpv.size = 8
+
+-- Parse: Quoting Mpv
+nyse_nyseequities_binarygateway_pillarstream_v5_10.quoting_mpv.parse = TvbRange.le_int64
 
 -- Display: Quoting Mpv
 nyse_nyseequities_binarygateway_pillarstream_v5_10.quoting_mpv.display = function(value)
@@ -2730,7 +2922,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.quoting_mpv.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.quoting_mpv.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = nyse_nyseequities_binarygateway_pillarstream_v5_10.quoting_mpv.parse(range)
   local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.quoting_mpv.translate(raw)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.quoting_mpv.display(value, buffer, offset, packet, parent)
 
@@ -2745,6 +2937,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.rd_seq = {}
 -- Size: Rd Seq
 nyse_nyseequities_binarygateway_pillarstream_v5_10.rd_seq.size = 8
 
+-- Parse: Rd Seq
+nyse_nyseequities_binarygateway_pillarstream_v5_10.rd_seq.parse = TvbRange.le_uint64
+
 -- Display: Rd Seq
 nyse_nyseequities_binarygateway_pillarstream_v5_10.rd_seq.display = function(value)
   return "Rd Seq: "..value
@@ -2754,7 +2949,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.rd_seq.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.rd_seq.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.rd_seq.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.rd_seq.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.rd_seq, range, value, display)
@@ -2767,6 +2962,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.reason_code = {}
 
 -- Size: Reason Code
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reason_code.size = 2
+
+-- Parse: Reason Code
+nyse_nyseequities_binarygateway_pillarstream_v5_10.reason_code.parse = TvbRange.le_uint
 
 -- Display: Reason Code
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reason_code.labels = {
@@ -3138,7 +3336,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reason_code.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.reason_code.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.reason_code.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.reason_code, range, value, display)
@@ -3152,6 +3350,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.ref_cl_ord_id = {}
 -- Size: Ref Cl Ord Id
 nyse_nyseequities_binarygateway_pillarstream_v5_10.ref_cl_ord_id.size = 8
 
+-- Parse: Ref Cl Ord Id
+nyse_nyseequities_binarygateway_pillarstream_v5_10.ref_cl_ord_id.parse = TvbRange.le_uint64
+
 -- Display: Ref Cl Ord Id
 nyse_nyseequities_binarygateway_pillarstream_v5_10.ref_cl_ord_id.display = function(value)
   return "Ref Cl Ord Id: "..value
@@ -3161,7 +3362,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.ref_cl_ord_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.ref_cl_ord_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.ref_cl_ord_id.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.ref_cl_ord_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.ref_cl_ord_id, range, value, display)
@@ -3174,6 +3375,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.reinstatement_required_by_oth
 
 -- Size: Reinstatement Required By Other
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reinstatement_required_by_other.size = 1
+
+-- Parse: Reinstatement Required By Other
+nyse_nyseequities_binarygateway_pillarstream_v5_10.reinstatement_required_by_other.parse = TvbRange.uint
 
 -- Display: Reinstatement Required By Other
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reinstatement_required_by_other.labels = {
@@ -3189,7 +3393,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reinstatement_required_by_other.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.reinstatement_required_by_other.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.reinstatement_required_by_other.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.reinstatement_required_by_other.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.reinstatement_required_by_other, range, value, display)
@@ -3202,6 +3406,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.reinstatement_required_by_sel
 
 -- Size: Reinstatement Required By Self
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reinstatement_required_by_self.size = 1
+
+-- Parse: Reinstatement Required By Self
+nyse_nyseequities_binarygateway_pillarstream_v5_10.reinstatement_required_by_self.parse = TvbRange.uint
 
 -- Display: Reinstatement Required By Self
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reinstatement_required_by_self.labels = {
@@ -3217,7 +3424,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reinstatement_required_by_self.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.reinstatement_required_by_self.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.reinstatement_required_by_self.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.reinstatement_required_by_self.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.reinstatement_required_by_self, range, value, display)
@@ -3230,6 +3437,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.reject_type = {}
 
 -- Size: Reject Type
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reject_type.size = 1
+
+-- Parse: Reject Type
+nyse_nyseequities_binarygateway_pillarstream_v5_10.reject_type.parse = TvbRange.uint
 
 -- Display: Reject Type
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reject_type.labels = {
@@ -3254,7 +3464,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reject_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.reject_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.reject_type.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.reject_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.reject_type, range, value, display)
@@ -3268,6 +3478,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_100 = {}
 -- Size: Reserved 100
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_100.size = 100
 
+-- Parse: Reserved 100
+nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_100.parse = TvbRange.bytes
+
 -- Display: Reserved 100
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_100.display = function(value)
   return "Reserved 100: "..value
@@ -3277,7 +3490,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_100.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_100.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_100.parse(range):tohex(false, " ")
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_100.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.reserved_100, range, range:raw(), display)
@@ -3291,6 +3504,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_190 = {}
 -- Size: Reserved 190
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_190.size = 190
 
+-- Parse: Reserved 190
+nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_190.parse = TvbRange.bytes
+
 -- Display: Reserved 190
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_190.display = function(value)
   return "Reserved 190: "..value
@@ -3300,7 +3516,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_190.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_190.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_190.parse(range):tohex(false, " ")
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_190.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.reserved_190, range, range:raw(), display)
@@ -3314,6 +3530,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_199 = {}
 -- Size: Reserved 199
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_199.size = 199
 
+-- Parse: Reserved 199
+nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_199.parse = TvbRange.bytes
+
 -- Display: Reserved 199
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_199.display = function(value)
   return "Reserved 199: "..value
@@ -3323,7 +3542,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_199.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_199.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_199.parse(range):tohex(false, " ")
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_199.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.reserved_199, range, range:raw(), display)
@@ -3337,6 +3556,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_200 = {}
 -- Size: Reserved 200
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_200.size = 200
 
+-- Parse: Reserved 200
+nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_200.parse = TvbRange.bytes
+
 -- Display: Reserved 200
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_200.display = function(value)
   return "Reserved 200: "..value
@@ -3346,7 +3568,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_200.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_200.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_200.parse(range):tohex(false, " ")
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_200.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.reserved_200, range, range:raw(), display)
@@ -3360,6 +3582,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_4 = {}
 -- Size: Reserved 4
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_4.size = 4
 
+-- Parse: Reserved 4
+nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_4.parse = TvbRange.bytes
+
 -- Display: Reserved 4
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_4.display = function(value)
   return "Reserved 4: "..value
@@ -3369,7 +3594,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_4.parse(range):tohex(false, " ")
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.reserved_4, range, range:raw(), display)
@@ -3383,6 +3608,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_49 = {}
 -- Size: Reserved 49
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_49.size = 49
 
+-- Parse: Reserved 49
+nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_49.parse = TvbRange.bytes
+
 -- Display: Reserved 49
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_49.display = function(value)
   return "Reserved 49: "..value
@@ -3392,7 +3620,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_49.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_49.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_49.parse(range):tohex(false, " ")
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_49.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.reserved_49, range, range:raw(), display)
@@ -3406,6 +3634,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_50 = {}
 -- Size: Reserved 50
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_50.size = 50
 
+-- Parse: Reserved 50
+nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_50.parse = TvbRange.bytes
+
 -- Display: Reserved 50
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_50.display = function(value)
   return "Reserved 50: "..value
@@ -3415,7 +3646,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_50.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_50.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_50.parse(range):tohex(false, " ")
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_50.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.reserved_50, range, range:raw(), display)
@@ -3429,6 +3660,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_7 = {}
 -- Size: Reserved 7
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_7.size = 7
 
+-- Parse: Reserved 7
+nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_7.parse = TvbRange.bytes
+
 -- Display: Reserved 7
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_7.display = function(value)
   return "Reserved 7: "..value
@@ -3438,7 +3672,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_7.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_7.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_7.parse(range):tohex(false, " ")
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_7.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.reserved_7, range, range:raw(), display)
@@ -3452,6 +3686,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_8 = {}
 -- Size: Reserved 8
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_8.size = 8
 
+-- Parse: Reserved 8
+nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_8.parse = TvbRange.bytes
+
 -- Display: Reserved 8
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_8.display = function(value)
   return "Reserved 8: "..value
@@ -3461,7 +3698,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_8.parse(range):tohex(false, " ")
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.reserved_8, range, range:raw(), display)
@@ -3474,6 +3711,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.ridge_price = {}
 
 -- Size: Ridge Price
 nyse_nyseequities_binarygateway_pillarstream_v5_10.ridge_price.size = 8
+
+-- Parse: Ridge Price
+nyse_nyseequities_binarygateway_pillarstream_v5_10.ridge_price.parse = TvbRange.le_int64
 
 -- Display: Ridge Price
 nyse_nyseequities_binarygateway_pillarstream_v5_10.ridge_price.display = function(value)
@@ -3489,7 +3729,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.ridge_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.ridge_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = nyse_nyseequities_binarygateway_pillarstream_v5_10.ridge_price.parse(range)
   local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.ridge_price.translate(raw)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.ridge_price.display(value, buffer, offset, packet, parent)
 
@@ -3503,6 +3743,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_ack_type = {}
 
 -- Size: Risk Ack Type
 nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_ack_type.size = 1
+
+-- Parse: Risk Ack Type
+nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_ack_type.parse = TvbRange.uint
 
 -- Display: Risk Ack Type
 nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_ack_type.labels = {
@@ -3518,7 +3761,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_ack_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_ack_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_ack_type.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_ack_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.risk_ack_type, range, value, display)
@@ -3531,6 +3774,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_action_type = {}
 
 -- Size: Risk Action Type
 nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_action_type.size = 1
+
+-- Parse: Risk Action Type
+nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_action_type.parse = TvbRange.uint
 
 -- Display: Risk Action Type
 nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_action_type.labels = {
@@ -3555,7 +3801,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_action_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_action_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_action_type.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_action_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.risk_action_type, range, value, display)
@@ -3568,6 +3814,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_control_activation = {}
 
 -- Size: Risk Control Activation
 nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_control_activation.size = 1
+
+-- Parse: Risk Control Activation
+nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_control_activation.parse = TvbRange.uint
 
 -- Display: Risk Control Activation
 nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_control_activation.labels = {
@@ -3583,7 +3832,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_control_activation.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_control_activation.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_control_activation.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_control_activation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.risk_control_activation, range, value, display)
@@ -3596,6 +3845,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_control_type = {}
 
 -- Size: Risk Control Type
 nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_control_type.size = 1
+
+-- Parse: Risk Control Type
+nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_control_type.parse = TvbRange.uint
 
 -- Display: Risk Control Type
 nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_control_type.labels = {
@@ -3638,7 +3890,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_control_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_control_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_control_type.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_control_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.risk_control_type, range, value, display)
@@ -3652,6 +3904,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_minimum_value = {}
 -- Size: Risk Minimum Value
 nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_minimum_value.size = 8
 
+-- Parse: Risk Minimum Value
+nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_minimum_value.parse = TvbRange.le_int64
+
 -- Display: Risk Minimum Value
 nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_minimum_value.display = function(value)
   return "Risk Minimum Value: "..value
@@ -3661,7 +3916,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_minimum_value.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_minimum_value.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_minimum_value.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_minimum_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.risk_minimum_value, range, value, display)
@@ -3675,6 +3930,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_range_id = {}
 -- Size: Risk Range Id
 nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_range_id.size = 1
 
+-- Parse: Risk Range Id
+nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_range_id.parse = TvbRange.uint
+
 -- Display: Risk Range Id
 nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_range_id.display = function(value)
   return "Risk Range Id: "..value
@@ -3684,7 +3942,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_range_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_range_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_range_id.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_range_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.risk_range_id, range, value, display)
@@ -3698,6 +3956,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_user_crd = {}
 -- Size: Risk User Crd
 nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_user_crd.size = 4
 
+-- Parse: Risk User Crd
+nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_user_crd.parse = TvbRange.le_uint
+
 -- Display: Risk User Crd
 nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_user_crd.display = function(value)
   return "Risk User Crd: "..value
@@ -3707,7 +3968,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_user_crd.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_user_crd.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_user_crd.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_user_crd.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.risk_user_crd, range, value, display)
@@ -3720,6 +3981,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_user_type = {}
 
 -- Size: Risk User Type
 nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_user_type.size = 1
+
+-- Parse: Risk User Type
+nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_user_type.parse = TvbRange.string
 
 -- Display: Risk User Type
 nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_user_type.labels = {
@@ -3736,7 +4000,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_user_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_user_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_user_type.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.risk_user_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.risk_user_type, range, value, display)
@@ -3750,6 +4014,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.round_lot_size = {}
 -- Size: Round Lot Size
 nyse_nyseequities_binarygateway_pillarstream_v5_10.round_lot_size.size = 1
 
+-- Parse: Round Lot Size
+nyse_nyseequities_binarygateway_pillarstream_v5_10.round_lot_size.parse = TvbRange.uint
+
 -- Display: Round Lot Size
 nyse_nyseequities_binarygateway_pillarstream_v5_10.round_lot_size.display = function(value)
   return "Round Lot Size: "..value
@@ -3759,7 +4026,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.round_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.round_lot_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.round_lot_size.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.round_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.round_lot_size, range, value, display)
@@ -3772,6 +4039,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.rpimpv = {}
 
 -- Size: Rpimpv
 nyse_nyseequities_binarygateway_pillarstream_v5_10.rpimpv.size = 8
+
+-- Parse: Rpimpv
+nyse_nyseequities_binarygateway_pillarstream_v5_10.rpimpv.parse = TvbRange.le_int64
 
 -- Display: Rpimpv
 nyse_nyseequities_binarygateway_pillarstream_v5_10.rpimpv.display = function(value)
@@ -3787,7 +4057,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.rpimpv.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.rpimpv.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = nyse_nyseequities_binarygateway_pillarstream_v5_10.rpimpv.parse(range)
   local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.rpimpv.translate(raw)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.rpimpv.display(value, buffer, offset, packet, parent)
 
@@ -3801,6 +4071,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.self_trade_prevention = {}
 
 -- Size: Self Trade Prevention
 nyse_nyseequities_binarygateway_pillarstream_v5_10.self_trade_prevention.size = 1
+
+-- Parse: Self Trade Prevention
+nyse_nyseequities_binarygateway_pillarstream_v5_10.self_trade_prevention.parse = TvbRange.uint
 
 -- Display: Self Trade Prevention
 nyse_nyseequities_binarygateway_pillarstream_v5_10.self_trade_prevention.labels = {
@@ -3819,7 +4092,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.self_trade_prevention.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.self_trade_prevention.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.self_trade_prevention.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.self_trade_prevention.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.self_trade_prevention, range, value, display)
@@ -3832,6 +4105,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.self_trade_type_bits = {}
 
 -- Size: Self Trade Type Bits
 nyse_nyseequities_binarygateway_pillarstream_v5_10.self_trade_type_bits.size = 1
+
+-- Parse: Self Trade Type Bits
+nyse_nyseequities_binarygateway_pillarstream_v5_10.self_trade_type_bits.parse = TvbRange.uint
 
 -- Display: Self Trade Type Bits
 nyse_nyseequities_binarygateway_pillarstream_v5_10.self_trade_type_bits.labels = {
@@ -3851,7 +4127,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.self_trade_type_bits.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.self_trade_type_bits.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.self_trade_type_bits.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.self_trade_type_bits.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.self_trade_type_bits, range, value, display)
@@ -3865,6 +4141,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.sell_dmm_available_qty = {}
 -- Size: Sell Dmm Available Qty
 nyse_nyseequities_binarygateway_pillarstream_v5_10.sell_dmm_available_qty.size = 4
 
+-- Parse: Sell Dmm Available Qty
+nyse_nyseequities_binarygateway_pillarstream_v5_10.sell_dmm_available_qty.parse = TvbRange.le_uint
+
 -- Display: Sell Dmm Available Qty
 nyse_nyseequities_binarygateway_pillarstream_v5_10.sell_dmm_available_qty.display = function(value)
   return "Sell Dmm Available Qty: "..value
@@ -3874,7 +4153,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.sell_dmm_available_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.sell_dmm_available_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.sell_dmm_available_qty.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.sell_dmm_available_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.sell_dmm_available_qty, range, value, display)
@@ -3888,6 +4167,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.sell_indicator = {}
 -- Size: Sell Indicator
 nyse_nyseequities_binarygateway_pillarstream_v5_10.sell_indicator.size = 1
 
+-- Parse: Sell Indicator
+nyse_nyseequities_binarygateway_pillarstream_v5_10.sell_indicator.parse = TvbRange.uint
+
 -- Display: Sell Indicator
 nyse_nyseequities_binarygateway_pillarstream_v5_10.sell_indicator.display = function(value)
   return "Sell Indicator: "..value
@@ -3897,7 +4179,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.sell_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.sell_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.sell_indicator.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.sell_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.sell_indicator, range, value, display)
@@ -3911,6 +4193,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.seq = {}
 -- Size: Seq
 nyse_nyseequities_binarygateway_pillarstream_v5_10.seq.size = 8
 
+-- Parse: Seq
+nyse_nyseequities_binarygateway_pillarstream_v5_10.seq.parse = TvbRange.le_uint64
+
 -- Display: Seq
 nyse_nyseequities_binarygateway_pillarstream_v5_10.seq.display = function(value)
   return "Seq: "..value
@@ -3920,7 +4205,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.seq.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.seq.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.seq.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.seq.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.seq, range, value, display)
@@ -3934,6 +4219,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.seq_msg_length = {}
 -- Size: Seq Msg Length
 nyse_nyseequities_binarygateway_pillarstream_v5_10.seq_msg_length.size = 2
 
+-- Parse: Seq Msg Length
+nyse_nyseequities_binarygateway_pillarstream_v5_10.seq_msg_length.parse = TvbRange.le_uint
+
 -- Display: Seq Msg Length
 nyse_nyseequities_binarygateway_pillarstream_v5_10.seq_msg_length.display = function(value)
   return "Seq Msg Length: "..value
@@ -3943,7 +4231,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.seq_msg_length.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.seq_msg_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.seq_msg_length.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.seq_msg_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.seq_msg_length, range, value, display)
@@ -3956,6 +4244,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.seq_msg_type = {}
 
 -- Size: Seq Msg Type
 nyse_nyseequities_binarygateway_pillarstream_v5_10.seq_msg_type.size = 2
+
+-- Parse: Seq Msg Type
+nyse_nyseequities_binarygateway_pillarstream_v5_10.seq_msg_type.parse = TvbRange.le_uint
 
 -- Display: Seq Msg Type
 nyse_nyseequities_binarygateway_pillarstream_v5_10.seq_msg_type.display = function(value)
@@ -4066,7 +4357,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.seq_msg_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.seq_msg_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.seq_msg_type.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.seq_msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.seq_msg_type, range, value, display)
@@ -4080,6 +4371,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.sess = {}
 -- Size: Sess
 nyse_nyseequities_binarygateway_pillarstream_v5_10.sess.size = 4
 
+-- Parse: Sess
+nyse_nyseequities_binarygateway_pillarstream_v5_10.sess.parse = TvbRange.le_uint
+
 -- Display: Sess
 nyse_nyseequities_binarygateway_pillarstream_v5_10.sess.display = function(value)
   return "Sess: "..value
@@ -4089,7 +4383,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.sess.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.sess.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.sess.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.sess.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.sess, range, value, display)
@@ -4154,6 +4448,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.side = {}
 -- Size: Side
 nyse_nyseequities_binarygateway_pillarstream_v5_10.side.size = 1
 
+-- Parse: Side
+nyse_nyseequities_binarygateway_pillarstream_v5_10.side.parse = TvbRange.uint
+
 -- Display: Side
 nyse_nyseequities_binarygateway_pillarstream_v5_10.side.labels = {
   [0] = "Side: No Change In Side (0)",
@@ -4174,7 +4471,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.side.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.side.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.side, range, value, display)
@@ -4187,6 +4484,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.side_of_unpaired_qty = {}
 
 -- Size: Side Of Unpaired Qty
 nyse_nyseequities_binarygateway_pillarstream_v5_10.side_of_unpaired_qty.size = 1
+
+-- Parse: Side Of Unpaired Qty
+nyse_nyseequities_binarygateway_pillarstream_v5_10.side_of_unpaired_qty.parse = TvbRange.uint
 
 -- Display: Side Of Unpaired Qty
 nyse_nyseequities_binarygateway_pillarstream_v5_10.side_of_unpaired_qty.labels = {
@@ -4203,7 +4503,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.side_of_unpaired_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.side_of_unpaired_qty.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.side_of_unpaired_qty.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.side_of_unpaired_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.side_of_unpaired_qty, range, value, display)
@@ -4216,6 +4516,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.ssr_filing_price = {}
 
 -- Size: Ssr Filing Price
 nyse_nyseequities_binarygateway_pillarstream_v5_10.ssr_filing_price.size = 8
+
+-- Parse: Ssr Filing Price
+nyse_nyseequities_binarygateway_pillarstream_v5_10.ssr_filing_price.parse = TvbRange.le_int64
 
 -- Display: Ssr Filing Price
 nyse_nyseequities_binarygateway_pillarstream_v5_10.ssr_filing_price.display = function(value)
@@ -4231,7 +4534,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.ssr_filing_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.ssr_filing_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = nyse_nyseequities_binarygateway_pillarstream_v5_10.ssr_filing_price.parse(range)
   local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.ssr_filing_price.translate(raw)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.ssr_filing_price.display(value, buffer, offset, packet, parent)
 
@@ -4246,6 +4549,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.start_seq = {}
 -- Size: Start Seq
 nyse_nyseequities_binarygateway_pillarstream_v5_10.start_seq.size = 8
 
+-- Parse: Start Seq
+nyse_nyseequities_binarygateway_pillarstream_v5_10.start_seq.parse = TvbRange.le_uint64
+
 -- Display: Start Seq
 nyse_nyseequities_binarygateway_pillarstream_v5_10.start_seq.display = function(value)
   return "Start Seq: "..value
@@ -4255,7 +4561,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.start_seq.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.start_seq.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.start_seq.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.start_seq.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.start_seq, range, value, display)
@@ -4268,6 +4574,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.status = {}
 
 -- Size: Status
 nyse_nyseequities_binarygateway_pillarstream_v5_10.status.size = 1
+
+-- Parse: Status
+nyse_nyseequities_binarygateway_pillarstream_v5_10.status.parse = TvbRange.uint
 
 -- Display: Status
 nyse_nyseequities_binarygateway_pillarstream_v5_10.status.labels = {
@@ -4297,7 +4606,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.status.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.status.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.status, range, value, display)
@@ -4311,6 +4620,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.sub_msg_length = {}
 -- Size: Sub Msg Length
 nyse_nyseequities_binarygateway_pillarstream_v5_10.sub_msg_length.size = 2
 
+-- Parse: Sub Msg Length
+nyse_nyseequities_binarygateway_pillarstream_v5_10.sub_msg_length.parse = TvbRange.le_uint
+
 -- Display: Sub Msg Length
 nyse_nyseequities_binarygateway_pillarstream_v5_10.sub_msg_length.display = function(value)
   return "Sub Msg Length: "..value
@@ -4320,7 +4632,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.sub_msg_length.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.sub_msg_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.sub_msg_length.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.sub_msg_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.sub_msg_length, range, value, display)
@@ -4334,6 +4646,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.sub_msg_type = {}
 -- Size: Sub Msg Type
 nyse_nyseequities_binarygateway_pillarstream_v5_10.sub_msg_type.size = 2
 
+-- Parse: Sub Msg Type
+nyse_nyseequities_binarygateway_pillarstream_v5_10.sub_msg_type.parse = TvbRange.le_uint
+
 -- Display: Sub Msg Type
 nyse_nyseequities_binarygateway_pillarstream_v5_10.sub_msg_type.display = function(value)
   return "Sub Msg Type: "..value
@@ -4343,7 +4658,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.sub_msg_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.sub_msg_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.sub_msg_type.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.sub_msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.sub_msg_type, range, value, display)
@@ -4356,6 +4671,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.subscription_status = {}
 
 -- Size: Subscription Status
 nyse_nyseequities_binarygateway_pillarstream_v5_10.subscription_status.size = 1
+
+-- Parse: Subscription Status
+nyse_nyseequities_binarygateway_pillarstream_v5_10.subscription_status.parse = TvbRange.uint
 
 -- Display: Subscription Status
 nyse_nyseequities_binarygateway_pillarstream_v5_10.subscription_status.labels = {
@@ -4371,7 +4689,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.subscription_status.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.subscription_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.subscription_status.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.subscription_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.subscription_status, range, value, display)
@@ -4384,6 +4702,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.symbol_eligibility = {}
 
 -- Size: Symbol Eligibility
 nyse_nyseequities_binarygateway_pillarstream_v5_10.symbol_eligibility.size = 1
+
+-- Parse: Symbol Eligibility
+nyse_nyseequities_binarygateway_pillarstream_v5_10.symbol_eligibility.parse = TvbRange.uint
 
 -- Display: Symbol Eligibility
 nyse_nyseequities_binarygateway_pillarstream_v5_10.symbol_eligibility.labels = {
@@ -4399,7 +4720,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.symbol_eligibility.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.symbol_eligibility.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.symbol_eligibility.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.symbol_eligibility.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.symbol_eligibility, range, value, display)
@@ -4413,6 +4734,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.symbol_id = {}
 -- Size: Symbol Id
 nyse_nyseequities_binarygateway_pillarstream_v5_10.symbol_id.size = 4
 
+-- Parse: Symbol Id
+nyse_nyseequities_binarygateway_pillarstream_v5_10.symbol_id.parse = TvbRange.le_uint
+
 -- Display: Symbol Id
 nyse_nyseequities_binarygateway_pillarstream_v5_10.symbol_id.display = function(value)
   return "Symbol Id: "..value
@@ -4422,7 +4746,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.symbol_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.symbol_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.symbol_id.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.symbol_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.symbol_id, range, value, display)
@@ -4435,6 +4759,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.test_symbol_indicator = {}
 
 -- Size: Test Symbol Indicator
 nyse_nyseequities_binarygateway_pillarstream_v5_10.test_symbol_indicator.size = 1
+
+-- Parse: Test Symbol Indicator
+nyse_nyseequities_binarygateway_pillarstream_v5_10.test_symbol_indicator.parse = TvbRange.uint
 
 -- Display: Test Symbol Indicator
 nyse_nyseequities_binarygateway_pillarstream_v5_10.test_symbol_indicator.labels = {
@@ -4450,7 +4777,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.test_symbol_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.test_symbol_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.test_symbol_indicator.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.test_symbol_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.test_symbol_indicator, range, value, display)
@@ -4463,6 +4790,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.threshold_breach_level = {}
 
 -- Size: Threshold Breach Level
 nyse_nyseequities_binarygateway_pillarstream_v5_10.threshold_breach_level.size = 1
+
+-- Parse: Threshold Breach Level
+nyse_nyseequities_binarygateway_pillarstream_v5_10.threshold_breach_level.parse = TvbRange.uint
 
 -- Display: Threshold Breach Level
 nyse_nyseequities_binarygateway_pillarstream_v5_10.threshold_breach_level.labels = {
@@ -4481,7 +4811,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.threshold_breach_level.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.threshold_breach_level.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.threshold_breach_level.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.threshold_breach_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.threshold_breach_level, range, value, display)
@@ -4494,6 +4824,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.throttle_preference = {}
 
 -- Size: Throttle Preference
 nyse_nyseequities_binarygateway_pillarstream_v5_10.throttle_preference.size = 1
+
+-- Parse: Throttle Preference
+nyse_nyseequities_binarygateway_pillarstream_v5_10.throttle_preference.parse = TvbRange.uint
 
 -- Display: Throttle Preference
 nyse_nyseequities_binarygateway_pillarstream_v5_10.throttle_preference.labels = {
@@ -4509,7 +4842,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.throttle_preference.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.throttle_preference.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.throttle_preference.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.throttle_preference.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.throttle_preference, range, value, display)
@@ -4523,6 +4856,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.throttle_threshold = {}
 -- Size: Throttle Threshold
 nyse_nyseequities_binarygateway_pillarstream_v5_10.throttle_threshold.size = 2
 
+-- Parse: Throttle Threshold
+nyse_nyseequities_binarygateway_pillarstream_v5_10.throttle_threshold.parse = TvbRange.le_uint
+
 -- Display: Throttle Threshold
 nyse_nyseequities_binarygateway_pillarstream_v5_10.throttle_threshold.display = function(value)
   return "Throttle Threshold: "..value
@@ -4532,7 +4868,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.throttle_threshold.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.throttle_threshold.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.throttle_threshold.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.throttle_threshold.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.throttle_threshold, range, value, display)
@@ -4546,6 +4882,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.throttle_window = {}
 -- Size: Throttle Window
 nyse_nyseequities_binarygateway_pillarstream_v5_10.throttle_window.size = 2
 
+-- Parse: Throttle Window
+nyse_nyseequities_binarygateway_pillarstream_v5_10.throttle_window.parse = TvbRange.le_uint
+
 -- Display: Throttle Window
 nyse_nyseequities_binarygateway_pillarstream_v5_10.throttle_window.display = function(value)
   return "Throttle Window: "..value
@@ -4555,7 +4894,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.throttle_window.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.throttle_window.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.throttle_window.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.throttle_window.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.throttle_window, range, value, display)
@@ -4569,6 +4908,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.time_limit = {}
 -- Size: Time Limit
 nyse_nyseequities_binarygateway_pillarstream_v5_10.time_limit.size = 4
 
+-- Parse: Time Limit
+nyse_nyseequities_binarygateway_pillarstream_v5_10.time_limit.parse = TvbRange.le_int
+
 -- Display: Time Limit
 nyse_nyseequities_binarygateway_pillarstream_v5_10.time_limit.display = function(value)
   return "Time Limit: "..value
@@ -4578,7 +4920,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.time_limit.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.time_limit.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.time_limit.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.time_limit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.time_limit, range, value, display)
@@ -4592,11 +4934,14 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.timestamp = {}
 -- Size: Timestamp
 nyse_nyseequities_binarygateway_pillarstream_v5_10.timestamp.size = 8
 
+-- Parse: Timestamp
+nyse_nyseequities_binarygateway_pillarstream_v5_10.timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Timestamp
 nyse_nyseequities_binarygateway_pillarstream_v5_10.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.timestamp
@@ -4615,6 +4960,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.trading_mpv = {}
 -- Size: Trading Mpv
 nyse_nyseequities_binarygateway_pillarstream_v5_10.trading_mpv.size = 8
 
+-- Parse: Trading Mpv
+nyse_nyseequities_binarygateway_pillarstream_v5_10.trading_mpv.parse = TvbRange.le_int64
+
 -- Display: Trading Mpv
 nyse_nyseequities_binarygateway_pillarstream_v5_10.trading_mpv.display = function(value)
   return "Trading Mpv: "..value
@@ -4629,7 +4977,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.trading_mpv.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.trading_mpv.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = nyse_nyseequities_binarygateway_pillarstream_v5_10.trading_mpv.parse(range)
   local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.trading_mpv.translate(raw)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.trading_mpv.display(value, buffer, offset, packet, parent)
 
@@ -4644,11 +4992,14 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.transact_time = {}
 -- Size: Transact Time
 nyse_nyseequities_binarygateway_pillarstream_v5_10.transact_time.size = 8
 
+-- Parse: Transact Time
+nyse_nyseequities_binarygateway_pillarstream_v5_10.transact_time.parse = TvbRange.le_uint64
+
 -- Dissect: Transact Time
 nyse_nyseequities_binarygateway_pillarstream_v5_10.transact_time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.transact_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.transact_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.transact_time
@@ -4667,6 +5018,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.unpaired_qty = {}
 -- Size: Unpaired Qty
 nyse_nyseequities_binarygateway_pillarstream_v5_10.unpaired_qty.size = 4
 
+-- Parse: Unpaired Qty
+nyse_nyseequities_binarygateway_pillarstream_v5_10.unpaired_qty.parse = TvbRange.le_uint
+
 -- Display: Unpaired Qty
 nyse_nyseequities_binarygateway_pillarstream_v5_10.unpaired_qty.display = function(value)
   return "Unpaired Qty: "..value
@@ -4676,7 +5030,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.unpaired_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.unpaired_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.unpaired_qty.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.unpaired_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.unpaired_qty, range, value, display)
@@ -4690,6 +5044,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_calculation_1 = {}
 -- Size: Usd Calculation 1
 nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_calculation_1.size = 8
 
+-- Parse: Usd Calculation 1
+nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_calculation_1.parse = TvbRange.le_int64
+
 -- Display: Usd Calculation 1
 nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_calculation_1.display = function(value)
   return "Usd Calculation 1: "..value
@@ -4699,7 +5056,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_calculation_1.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_calculation_1.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_calculation_1.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_calculation_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.usd_calculation_1, range, value, display)
@@ -4713,6 +5070,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_calculation_2 = {}
 -- Size: Usd Calculation 2
 nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_calculation_2.size = 8
 
+-- Parse: Usd Calculation 2
+nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_calculation_2.parse = TvbRange.le_int64
+
 -- Display: Usd Calculation 2
 nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_calculation_2.display = function(value)
   return "Usd Calculation 2: "..value
@@ -4722,7 +5082,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_calculation_2.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_calculation_2.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_calculation_2.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_calculation_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.usd_calculation_2, range, value, display)
@@ -4736,6 +5096,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_calculation_3 = {}
 -- Size: Usd Calculation 3
 nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_calculation_3.size = 8
 
+-- Parse: Usd Calculation 3
+nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_calculation_3.parse = TvbRange.le_int64
+
 -- Display: Usd Calculation 3
 nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_calculation_3.display = function(value)
   return "Usd Calculation 3: "..value
@@ -4745,7 +5108,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_calculation_3.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_calculation_3.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_calculation_3.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_calculation_3.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.usd_calculation_3, range, value, display)
@@ -4759,6 +5122,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_calculation_4 = {}
 -- Size: Usd Calculation 4
 nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_calculation_4.size = 8
 
+-- Parse: Usd Calculation 4
+nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_calculation_4.parse = TvbRange.le_int64
+
 -- Display: Usd Calculation 4
 nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_calculation_4.display = function(value)
   return "Usd Calculation 4: "..value
@@ -4768,7 +5134,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_calculation_4.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_calculation_4.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_calculation_4.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_calculation_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.usd_calculation_4, range, value, display)
@@ -4782,6 +5148,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_limit = {}
 -- Size: Usd Limit
 nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_limit.size = 8
 
+-- Parse: Usd Limit
+nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_limit.parse = TvbRange.le_int64
+
 -- Display: Usd Limit
 nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_limit.display = function(value)
   return "Usd Limit: "..value
@@ -4791,7 +5160,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_limit.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_limit.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_limit.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.usd_limit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.usd_limit, range, value, display)
@@ -4844,6 +5213,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.user_session_status = {}
 -- Size: User Session Status
 nyse_nyseequities_binarygateway_pillarstream_v5_10.user_session_status.size = 1
 
+-- Parse: User Session Status
+nyse_nyseequities_binarygateway_pillarstream_v5_10.user_session_status.parse = TvbRange.uint
+
 -- Display: User Session Status
 nyse_nyseequities_binarygateway_pillarstream_v5_10.user_session_status.labels = {
   [1] = "User Session Status: Active (1)",
@@ -4859,7 +5231,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.user_session_status.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.user_session_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.user_session_status.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.user_session_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.user_session_status, range, value, display)
@@ -4872,6 +5244,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.user_session_type = {}
 
 -- Size: User Session Type
 nyse_nyseequities_binarygateway_pillarstream_v5_10.user_session_type.size = 1
+
+-- Parse: User Session Type
+nyse_nyseequities_binarygateway_pillarstream_v5_10.user_session_type.parse = TvbRange.uint
 
 -- Display: User Session Type
 nyse_nyseequities_binarygateway_pillarstream_v5_10.user_session_type.labels = {
@@ -4892,7 +5267,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.user_session_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.user_session_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.user_session_type.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.user_session_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.user_session_type, range, value, display)
@@ -4929,6 +5304,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.value = {}
 -- Size: Value
 nyse_nyseequities_binarygateway_pillarstream_v5_10.value.size = 4
 
+-- Parse: Value
+nyse_nyseequities_binarygateway_pillarstream_v5_10.value.parse = TvbRange.le_uint
+
 -- Display: Value
 nyse_nyseequities_binarygateway_pillarstream_v5_10.value.display = function(value)
   return "Value: "..value
@@ -4938,7 +5316,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.value.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.value.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.value.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.value, range, value, display)
@@ -4991,6 +5369,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.working_away_from_display = {
 -- Size: Working Away From Display
 nyse_nyseequities_binarygateway_pillarstream_v5_10.working_away_from_display.size = 1
 
+-- Parse: Working Away From Display
+nyse_nyseequities_binarygateway_pillarstream_v5_10.working_away_from_display.parse = TvbRange.uint
+
 -- Display: Working Away From Display
 nyse_nyseequities_binarygateway_pillarstream_v5_10.working_away_from_display.labels = {
   [0] = "Working Away From Display: Same As Display (0)",
@@ -5005,7 +5386,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.working_away_from_display.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.working_away_from_display.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.working_away_from_display.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.working_away_from_display.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.working_away_from_display, range, value, display)
@@ -5018,6 +5399,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.working_price = {}
 
 -- Size: Working Price
 nyse_nyseequities_binarygateway_pillarstream_v5_10.working_price.size = 8
+
+-- Parse: Working Price
+nyse_nyseequities_binarygateway_pillarstream_v5_10.working_price.parse = TvbRange.le_int64
 
 -- Display: Working Price
 nyse_nyseequities_binarygateway_pillarstream_v5_10.working_price.display = function(value)
@@ -5033,7 +5417,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.working_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseequities_binarygateway_pillarstream_v5_10.working_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = nyse_nyseequities_binarygateway_pillarstream_v5_10.working_price.parse(range)
   local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.working_price.translate(raw)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.working_price.display(value, buffer, offset, packet, parent)
 
@@ -6289,6 +6673,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.bitfield_flow_indicator = {}
 -- Size: Bitfield Flow Indicator
 nyse_nyseequities_binarygateway_pillarstream_v5_10.bitfield_flow_indicator.size = 1
 
+-- Parse: Bitfield Flow Indicator
+nyse_nyseequities_binarygateway_pillarstream_v5_10.bitfield_flow_indicator.parse = TvbRange.le_uint
+
 -- Display: Bitfield Flow Indicator
 nyse_nyseequities_binarygateway_pillarstream_v5_10.bitfield_flow_indicator.display = function(range, value, packet, parent)
   local flags = {}
@@ -6315,7 +6702,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.bitfield_flow_indicator.dissect = function(buffer, offset, packet, parent)
   local size = nyse_nyseequities_binarygateway_pillarstream_v5_10.bitfield_flow_indicator.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.bitfield_flow_indicator.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.bitfield_flow_indicator.display(range, value, packet, parent)
   local element = parent:add(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.bitfield_flow_indicator, range, display)
 
@@ -6492,6 +6879,9 @@ nyse_nyseequities_binarygateway_pillarstream_v5_10.bitfield_order_instructions =
 -- Size: Bitfield Order Instructions
 nyse_nyseequities_binarygateway_pillarstream_v5_10.bitfield_order_instructions.size = 8
 
+-- Parse: Bitfield Order Instructions
+nyse_nyseequities_binarygateway_pillarstream_v5_10.bitfield_order_instructions.parse = TvbRange.le_uint64
+
 -- Display: Bitfield Order Instructions
 nyse_nyseequities_binarygateway_pillarstream_v5_10.bitfield_order_instructions.display = function(range, value, packet, parent)
   local flags = {}
@@ -6574,7 +6964,7 @@ end
 nyse_nyseequities_binarygateway_pillarstream_v5_10.bitfield_order_instructions.dissect = function(buffer, offset, packet, parent)
   local size = nyse_nyseequities_binarygateway_pillarstream_v5_10.bitfield_order_instructions.size
   local range = buffer(offset, size)
-  local value = range:le_uint64()
+  local value = nyse_nyseequities_binarygateway_pillarstream_v5_10.bitfield_order_instructions.parse(range)
   local display = nyse_nyseequities_binarygateway_pillarstream_v5_10.bitfield_order_instructions.display(range, value, packet, parent)
   local element = parent:add_le(omi_nyse_nyseequities_binarygateway_pillarstream_v5_10.fields.bitfield_order_instructions, range, display)
 

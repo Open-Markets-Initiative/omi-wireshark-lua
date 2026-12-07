@@ -101,6 +101,9 @@ nyse_nyseoptions_commonclient_pillar_v2_6.delivery_flag = {}
 -- Size: Delivery Flag
 nyse_nyseoptions_commonclient_pillar_v2_6.delivery_flag.size = 1
 
+-- Parse: Delivery Flag
+nyse_nyseoptions_commonclient_pillar_v2_6.delivery_flag.parse = TvbRange.uint
+
 -- Display: Delivery Flag
 nyse_nyseoptions_commonclient_pillar_v2_6.delivery_flag.labels = {
   [1] = "Delivery Flag: Heartbeat (1)",
@@ -124,7 +127,7 @@ end
 nyse_nyseoptions_commonclient_pillar_v2_6.delivery_flag.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseoptions_commonclient_pillar_v2_6.delivery_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseoptions_commonclient_pillar_v2_6.delivery_flag.parse(range)
   local display = nyse_nyseoptions_commonclient_pillar_v2_6.delivery_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseoptions_commonclient_pillar_v2_6.fields.delivery_flag, range, value, display)
@@ -138,6 +141,9 @@ nyse_nyseoptions_commonclient_pillar_v2_6.message_size = {}
 -- Size: Message Size
 nyse_nyseoptions_commonclient_pillar_v2_6.message_size.size = 2
 
+-- Parse: Message Size
+nyse_nyseoptions_commonclient_pillar_v2_6.message_size.parse = TvbRange.le_uint
+
 -- Display: Message Size
 nyse_nyseoptions_commonclient_pillar_v2_6.message_size.display = function(value)
   return "Message Size: "..value
@@ -147,7 +153,7 @@ end
 nyse_nyseoptions_commonclient_pillar_v2_6.message_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseoptions_commonclient_pillar_v2_6.message_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseoptions_commonclient_pillar_v2_6.message_size.parse(range)
   local display = nyse_nyseoptions_commonclient_pillar_v2_6.message_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseoptions_commonclient_pillar_v2_6.fields.message_size, range, value, display)
@@ -161,6 +167,9 @@ nyse_nyseoptions_commonclient_pillar_v2_6.message_type = {}
 -- Size: Message Type
 nyse_nyseoptions_commonclient_pillar_v2_6.message_type.size = 2
 
+-- Parse: Message Type
+nyse_nyseoptions_commonclient_pillar_v2_6.message_type.parse = TvbRange.le_uint
+
 -- Display: Message Type
 nyse_nyseoptions_commonclient_pillar_v2_6.message_type.display = function(value)
   return "Message Type: "..value
@@ -170,7 +179,7 @@ end
 nyse_nyseoptions_commonclient_pillar_v2_6.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseoptions_commonclient_pillar_v2_6.message_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseoptions_commonclient_pillar_v2_6.message_type.parse(range)
   local display = nyse_nyseoptions_commonclient_pillar_v2_6.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseoptions_commonclient_pillar_v2_6.fields.message_type, range, value, display)
@@ -184,6 +193,9 @@ nyse_nyseoptions_commonclient_pillar_v2_6.nanoseconds = {}
 -- Size: Nanoseconds
 nyse_nyseoptions_commonclient_pillar_v2_6.nanoseconds.size = 4
 
+-- Parse: Nanoseconds
+nyse_nyseoptions_commonclient_pillar_v2_6.nanoseconds.parse = TvbRange.le_uint
+
 -- Display: Nanoseconds
 nyse_nyseoptions_commonclient_pillar_v2_6.nanoseconds.display = function(value)
   return "Nanoseconds: "..value
@@ -193,7 +205,7 @@ end
 nyse_nyseoptions_commonclient_pillar_v2_6.nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseoptions_commonclient_pillar_v2_6.nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseoptions_commonclient_pillar_v2_6.nanoseconds.parse(range)
   local display = nyse_nyseoptions_commonclient_pillar_v2_6.nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseoptions_commonclient_pillar_v2_6.fields.nanoseconds, range, value, display)
@@ -207,6 +219,9 @@ nyse_nyseoptions_commonclient_pillar_v2_6.number_msgs = {}
 -- Size: Number Msgs
 nyse_nyseoptions_commonclient_pillar_v2_6.number_msgs.size = 1
 
+-- Parse: Number Msgs
+nyse_nyseoptions_commonclient_pillar_v2_6.number_msgs.parse = TvbRange.uint
+
 -- Display: Number Msgs
 nyse_nyseoptions_commonclient_pillar_v2_6.number_msgs.display = function(value)
   return "Number Msgs: "..value
@@ -216,7 +231,7 @@ end
 nyse_nyseoptions_commonclient_pillar_v2_6.number_msgs.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseoptions_commonclient_pillar_v2_6.number_msgs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nyseoptions_commonclient_pillar_v2_6.number_msgs.parse(range)
   local display = nyse_nyseoptions_commonclient_pillar_v2_6.number_msgs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseoptions_commonclient_pillar_v2_6.fields.number_msgs, range, value, display)
@@ -249,6 +264,9 @@ nyse_nyseoptions_commonclient_pillar_v2_6.pkt_size = {}
 -- Size: Pkt Size
 nyse_nyseoptions_commonclient_pillar_v2_6.pkt_size.size = 2
 
+-- Parse: Pkt Size
+nyse_nyseoptions_commonclient_pillar_v2_6.pkt_size.parse = TvbRange.le_uint
+
 -- Display: Pkt Size
 nyse_nyseoptions_commonclient_pillar_v2_6.pkt_size.display = function(value)
   return "Pkt Size: "..value
@@ -258,7 +276,7 @@ end
 nyse_nyseoptions_commonclient_pillar_v2_6.pkt_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseoptions_commonclient_pillar_v2_6.pkt_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseoptions_commonclient_pillar_v2_6.pkt_size.parse(range)
   local display = nyse_nyseoptions_commonclient_pillar_v2_6.pkt_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseoptions_commonclient_pillar_v2_6.fields.pkt_size, range, value, display)
@@ -272,11 +290,14 @@ nyse_nyseoptions_commonclient_pillar_v2_6.seconds = {}
 -- Size: Seconds
 nyse_nyseoptions_commonclient_pillar_v2_6.seconds.size = 4
 
+-- Parse: Seconds
+nyse_nyseoptions_commonclient_pillar_v2_6.seconds.parse = TvbRange.le_uint
+
 -- Dissect: Seconds
 nyse_nyseoptions_commonclient_pillar_v2_6.seconds.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseoptions_commonclient_pillar_v2_6.seconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseoptions_commonclient_pillar_v2_6.seconds.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nyse_nyseoptions_commonclient_pillar_v2_6.fields.seconds
@@ -295,6 +316,9 @@ nyse_nyseoptions_commonclient_pillar_v2_6.seq_num = {}
 -- Size: Seq Num
 nyse_nyseoptions_commonclient_pillar_v2_6.seq_num.size = 4
 
+-- Parse: Seq Num
+nyse_nyseoptions_commonclient_pillar_v2_6.seq_num.parse = TvbRange.le_uint
+
 -- Display: Seq Num
 nyse_nyseoptions_commonclient_pillar_v2_6.seq_num.display = function(value)
   return "Seq Num: "..value
@@ -304,7 +328,7 @@ end
 nyse_nyseoptions_commonclient_pillar_v2_6.seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nyseoptions_commonclient_pillar_v2_6.seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_nyseoptions_commonclient_pillar_v2_6.seq_num.parse(range)
   local display = nyse_nyseoptions_commonclient_pillar_v2_6.seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nyseoptions_commonclient_pillar_v2_6.fields.seq_num, range, value, display)

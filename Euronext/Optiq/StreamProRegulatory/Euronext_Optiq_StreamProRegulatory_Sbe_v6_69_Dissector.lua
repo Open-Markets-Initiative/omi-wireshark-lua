@@ -88,9 +88,9 @@ omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.rts_2_post_trade_transpa
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_euronext_optiq_streamproregulatory_sbe_v6_69.experts.undecoded = ProtoExpert.new("omi.euronext.optiq.streamproregulatory.sbe.v6.69.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_euronext_optiq_streamproregulatory_sbe_v6_69.experts.trailing_bytes = ProtoExpert.new("omi.euronext.optiq.streamproregulatory.sbe.v6.69.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_euronext_optiq_streamproregulatory_sbe_v6_69.experts.frame_too_small = ProtoExpert.new("omi.euronext.optiq.streamproregulatory.sbe.v6.69.frametoosmall", "Frame too small to cover itself", expert.group.MALFORMED, expert.severity.ERROR)
+omi_euronext_optiq_streamproregulatory_sbe_v6_69.experts.undecoded = ProtoExpert.new("euronext.optiq.streamproregulatory.sbe.v6.69.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_euronext_optiq_streamproregulatory_sbe_v6_69.experts.trailing_bytes = ProtoExpert.new("euronext.optiq.streamproregulatory.sbe.v6.69.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_euronext_optiq_streamproregulatory_sbe_v6_69.experts.frame_too_small = ProtoExpert.new("euronext.optiq.streamproregulatory.sbe.v6.69.frametoosmall", "Frame too small to cover itself", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Euronext Optiq StreamProRegulatory Sbe 6.69 Formatting
@@ -278,6 +278,9 @@ euronext_optiq_streamproregulatory_sbe_v6_69.block_length = {}
 -- Size: Block Length
 euronext_optiq_streamproregulatory_sbe_v6_69.block_length.size = 2
 
+-- Parse: Block Length
+euronext_optiq_streamproregulatory_sbe_v6_69.block_length.parse = TvbRange.le_uint
+
 -- Display: Block Length
 euronext_optiq_streamproregulatory_sbe_v6_69.block_length.display = function(value)
   return "Block Length: "..value
@@ -287,7 +290,7 @@ end
 euronext_optiq_streamproregulatory_sbe_v6_69.block_length.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_streamproregulatory_sbe_v6_69.block_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_streamproregulatory_sbe_v6_69.block_length.parse(range)
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.block_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.block_length, range, value, display)
@@ -301,6 +304,9 @@ euronext_optiq_streamproregulatory_sbe_v6_69.channel_id = {}
 -- Size: Channel Id
 euronext_optiq_streamproregulatory_sbe_v6_69.channel_id.size = 2
 
+-- Parse: Channel Id
+euronext_optiq_streamproregulatory_sbe_v6_69.channel_id.parse = TvbRange.le_uint
+
 -- Display: Channel Id
 euronext_optiq_streamproregulatory_sbe_v6_69.channel_id.display = function(value)
   return "Channel Id: "..value
@@ -310,7 +316,7 @@ end
 euronext_optiq_streamproregulatory_sbe_v6_69.channel_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_streamproregulatory_sbe_v6_69.channel_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_streamproregulatory_sbe_v6_69.channel_id.parse(range)
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.channel_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.channel_id, range, value, display)
@@ -323,6 +329,9 @@ euronext_optiq_streamproregulatory_sbe_v6_69.channel_type = {}
 
 -- Size: Channel Type
 euronext_optiq_streamproregulatory_sbe_v6_69.channel_type.size = 1
+
+-- Parse: Channel Type
+euronext_optiq_streamproregulatory_sbe_v6_69.channel_type.parse = TvbRange.uint
 
 -- Display: Channel Type
 euronext_optiq_streamproregulatory_sbe_v6_69.channel_type.display = function(value)
@@ -364,7 +373,7 @@ end
 euronext_optiq_streamproregulatory_sbe_v6_69.channel_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_streamproregulatory_sbe_v6_69.channel_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_streamproregulatory_sbe_v6_69.channel_type.parse(range)
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.channel_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.channel_type, range, value, display)
@@ -417,6 +426,9 @@ euronext_optiq_streamproregulatory_sbe_v6_69.emitter_type = {}
 -- Size: Emitter Type
 euronext_optiq_streamproregulatory_sbe_v6_69.emitter_type.size = 1
 
+-- Parse: Emitter Type
+euronext_optiq_streamproregulatory_sbe_v6_69.emitter_type.parse = TvbRange.uint
+
 -- Display: Emitter Type
 euronext_optiq_streamproregulatory_sbe_v6_69.emitter_type.display = function(value)
   if value == 1 then
@@ -436,7 +448,7 @@ end
 euronext_optiq_streamproregulatory_sbe_v6_69.emitter_type.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_streamproregulatory_sbe_v6_69.emitter_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_streamproregulatory_sbe_v6_69.emitter_type.parse(range)
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.emitter_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.emitter_type, range, value, display)
@@ -449,6 +461,9 @@ euronext_optiq_streamproregulatory_sbe_v6_69.environment = {}
 
 -- Size: Environment
 euronext_optiq_streamproregulatory_sbe_v6_69.environment.size = 1
+
+-- Parse: Environment
+euronext_optiq_streamproregulatory_sbe_v6_69.environment.parse = TvbRange.uint
 
 -- Display: Environment
 euronext_optiq_streamproregulatory_sbe_v6_69.environment.display = function(value)
@@ -475,7 +490,7 @@ end
 euronext_optiq_streamproregulatory_sbe_v6_69.environment.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_streamproregulatory_sbe_v6_69.environment.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_streamproregulatory_sbe_v6_69.environment.parse(range)
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.environment.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.environment, range, value, display)
@@ -533,6 +548,9 @@ euronext_optiq_streamproregulatory_sbe_v6_69.frame = {}
 -- Size: Frame
 euronext_optiq_streamproregulatory_sbe_v6_69.frame.size = 2
 
+-- Parse: Frame
+euronext_optiq_streamproregulatory_sbe_v6_69.frame.parse = TvbRange.le_uint
+
 -- Display: Frame
 euronext_optiq_streamproregulatory_sbe_v6_69.frame.display = function(value)
   return "Frame: "..value
@@ -542,7 +560,7 @@ end
 euronext_optiq_streamproregulatory_sbe_v6_69.frame.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_streamproregulatory_sbe_v6_69.frame.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_streamproregulatory_sbe_v6_69.frame.parse(range)
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.frame.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.frame, range, value, display)
@@ -981,6 +999,9 @@ euronext_optiq_streamproregulatory_sbe_v6_69.optiq_segment = {}
 -- Size: Optiq Segment
 euronext_optiq_streamproregulatory_sbe_v6_69.optiq_segment.size = 1
 
+-- Parse: Optiq Segment
+euronext_optiq_streamproregulatory_sbe_v6_69.optiq_segment.parse = TvbRange.uint
+
 -- Display: Optiq Segment
 euronext_optiq_streamproregulatory_sbe_v6_69.optiq_segment.display = function(value)
   if value == 1 then
@@ -1051,7 +1072,7 @@ end
 euronext_optiq_streamproregulatory_sbe_v6_69.optiq_segment.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_streamproregulatory_sbe_v6_69.optiq_segment.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_streamproregulatory_sbe_v6_69.optiq_segment.parse(range)
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.optiq_segment.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.optiq_segment, range, value, display)
@@ -1065,6 +1086,9 @@ euronext_optiq_streamproregulatory_sbe_v6_69.packet_sequence_number = {}
 -- Size: Packet Sequence Number
 euronext_optiq_streamproregulatory_sbe_v6_69.packet_sequence_number.size = 4
 
+-- Parse: Packet Sequence Number
+euronext_optiq_streamproregulatory_sbe_v6_69.packet_sequence_number.parse = TvbRange.le_uint
+
 -- Display: Packet Sequence Number
 euronext_optiq_streamproregulatory_sbe_v6_69.packet_sequence_number.display = function(value)
   return "Packet Sequence Number: "..value
@@ -1074,7 +1098,7 @@ end
 euronext_optiq_streamproregulatory_sbe_v6_69.packet_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_streamproregulatory_sbe_v6_69.packet_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_streamproregulatory_sbe_v6_69.packet_sequence_number.parse(range)
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.packet_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.packet_sequence_number, range, value, display)
@@ -1088,11 +1112,14 @@ euronext_optiq_streamproregulatory_sbe_v6_69.packet_time = {}
 -- Size: Packet Time
 euronext_optiq_streamproregulatory_sbe_v6_69.packet_time.size = 8
 
+-- Parse: Packet Time
+euronext_optiq_streamproregulatory_sbe_v6_69.packet_time.parse = TvbRange.le_uint64
+
 -- Dissect: Packet Time
 euronext_optiq_streamproregulatory_sbe_v6_69.packet_time.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_streamproregulatory_sbe_v6_69.packet_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = euronext_optiq_streamproregulatory_sbe_v6_69.packet_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.packet_time
@@ -1111,6 +1138,9 @@ euronext_optiq_streamproregulatory_sbe_v6_69.partition_number = {}
 -- Size: Partition Number
 euronext_optiq_streamproregulatory_sbe_v6_69.partition_number.size = 1
 
+-- Parse: Partition Number
+euronext_optiq_streamproregulatory_sbe_v6_69.partition_number.parse = TvbRange.uint
+
 -- Display: Partition Number
 euronext_optiq_streamproregulatory_sbe_v6_69.partition_number.display = function(value)
   -- Check if field has value
@@ -1125,7 +1155,7 @@ end
 euronext_optiq_streamproregulatory_sbe_v6_69.partition_number.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_streamproregulatory_sbe_v6_69.partition_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_streamproregulatory_sbe_v6_69.partition_number.parse(range)
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.partition_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.partition_number, range, value, display)
@@ -1447,6 +1477,9 @@ euronext_optiq_streamproregulatory_sbe_v6_69.schema_id = {}
 -- Size: Schema Id
 euronext_optiq_streamproregulatory_sbe_v6_69.schema_id.size = 2
 
+-- Parse: Schema Id
+euronext_optiq_streamproregulatory_sbe_v6_69.schema_id.parse = TvbRange.le_uint
+
 -- Display: Schema Id
 euronext_optiq_streamproregulatory_sbe_v6_69.schema_id.display = function(value)
   if value == 0 then
@@ -1460,7 +1493,7 @@ end
 euronext_optiq_streamproregulatory_sbe_v6_69.schema_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_streamproregulatory_sbe_v6_69.schema_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_streamproregulatory_sbe_v6_69.schema_id.parse(range)
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.schema_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.schema_id, range, value, display)
@@ -1474,6 +1507,9 @@ euronext_optiq_streamproregulatory_sbe_v6_69.session_trading_day = {}
 -- Size: Session Trading Day
 euronext_optiq_streamproregulatory_sbe_v6_69.session_trading_day.size = 2
 
+-- Parse: Session Trading Day
+euronext_optiq_streamproregulatory_sbe_v6_69.session_trading_day.parse = TvbRange.le_uint
+
 -- Display: Session Trading Day
 euronext_optiq_streamproregulatory_sbe_v6_69.session_trading_day.display = function(value)
   return string.format("Session Trading Day: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -1483,7 +1519,7 @@ end
 euronext_optiq_streamproregulatory_sbe_v6_69.session_trading_day.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_streamproregulatory_sbe_v6_69.session_trading_day.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_streamproregulatory_sbe_v6_69.session_trading_day.parse(range)
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.session_trading_day.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.session_trading_day, range, value, display)
@@ -1540,6 +1576,9 @@ euronext_optiq_streamproregulatory_sbe_v6_69.subsegment = {}
 
 -- Size: Subsegment
 euronext_optiq_streamproregulatory_sbe_v6_69.subsegment.size = 1
+
+-- Parse: Subsegment
+euronext_optiq_streamproregulatory_sbe_v6_69.subsegment.parse = TvbRange.uint
 
 -- Display: Subsegment
 euronext_optiq_streamproregulatory_sbe_v6_69.subsegment.display = function(value)
@@ -1695,7 +1734,7 @@ end
 euronext_optiq_streamproregulatory_sbe_v6_69.subsegment.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_streamproregulatory_sbe_v6_69.subsegment.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = euronext_optiq_streamproregulatory_sbe_v6_69.subsegment.parse(range)
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.subsegment.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.subsegment, range, value, display)
@@ -1708,6 +1747,9 @@ euronext_optiq_streamproregulatory_sbe_v6_69.template_id = {}
 
 -- Size: Template Id
 euronext_optiq_streamproregulatory_sbe_v6_69.template_id.size = 2
+
+-- Parse: Template Id
+euronext_optiq_streamproregulatory_sbe_v6_69.template_id.parse = TvbRange.le_uint
 
 -- Display: Template Id
 euronext_optiq_streamproregulatory_sbe_v6_69.template_id.labels = {
@@ -1726,7 +1768,7 @@ end
 euronext_optiq_streamproregulatory_sbe_v6_69.template_id.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_streamproregulatory_sbe_v6_69.template_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_streamproregulatory_sbe_v6_69.template_id.parse(range)
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.template_id, range, value, display)
@@ -2224,6 +2266,9 @@ euronext_optiq_streamproregulatory_sbe_v6_69.version = {}
 -- Size: Version
 euronext_optiq_streamproregulatory_sbe_v6_69.version.size = 2
 
+-- Parse: Version
+euronext_optiq_streamproregulatory_sbe_v6_69.version.parse = TvbRange.le_uint
+
 -- Display: Version
 euronext_optiq_streamproregulatory_sbe_v6_69.version.display = function(value)
   if value == 369 then
@@ -2237,7 +2282,7 @@ end
 euronext_optiq_streamproregulatory_sbe_v6_69.version.dissect = function(buffer, offset, packet, parent)
   local length = euronext_optiq_streamproregulatory_sbe_v6_69.version.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = euronext_optiq_streamproregulatory_sbe_v6_69.version.parse(range)
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.version, range, value, display)
@@ -2770,6 +2815,9 @@ euronext_optiq_streamproregulatory_sbe_v6_69.packet_flags = {}
 -- Size: Packet Flags
 euronext_optiq_streamproregulatory_sbe_v6_69.packet_flags.size = 2
 
+-- Parse: Packet Flags
+euronext_optiq_streamproregulatory_sbe_v6_69.packet_flags.parse = TvbRange.le_uint
+
 -- Display: Packet Flags
 euronext_optiq_streamproregulatory_sbe_v6_69.packet_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -2823,7 +2871,7 @@ end
 euronext_optiq_streamproregulatory_sbe_v6_69.packet_flags.dissect = function(buffer, offset, packet, parent)
   local size = euronext_optiq_streamproregulatory_sbe_v6_69.packet_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = euronext_optiq_streamproregulatory_sbe_v6_69.packet_flags.parse(range)
   local display = euronext_optiq_streamproregulatory_sbe_v6_69.packet_flags.display(range, value, packet, parent)
   local element = parent:add_le(omi_euronext_optiq_streamproregulatory_sbe_v6_69.fields.packet_flags, range, display)
 

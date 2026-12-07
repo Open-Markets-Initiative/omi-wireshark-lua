@@ -350,9 +350,9 @@ omi_binance_binancespot_fixapi_sbe_v1_1.fields.trigger_price_calculate = ProtoFi
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_binance_binancespot_fixapi_sbe_v1_1.experts.undecoded = ProtoExpert.new("omi.binance.binancespot.fixapi.sbe.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_binance_binancespot_fixapi_sbe_v1_1.experts.trailing_bytes = ProtoExpert.new("omi.binance.binancespot.fixapi.sbe.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_binance_binancespot_fixapi_sbe_v1_1.experts.message_length_too_small = ProtoExpert.new("omi.binance.binancespot.fixapi.sbe.v1.1.messagelengthtoosmall", "Message Length too small to reach the end of its Simple Open Framing Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_binance_binancespot_fixapi_sbe_v1_1.experts.undecoded = ProtoExpert.new("binance.binancespot.fixapi.sbe.v1.1.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_binance_binancespot_fixapi_sbe_v1_1.experts.trailing_bytes = ProtoExpert.new("binance.binancespot.fixapi.sbe.v1.1.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_binance_binancespot_fixapi_sbe_v1_1.experts.message_length_too_small = ProtoExpert.new("binance.binancespot.fixapi.sbe.v1.1.messagelengthtoosmall", "Message Length too small to reach the end of its Simple Open Framing Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Binance BinanceSpot FixApi Sbe 1.1 Formatting
@@ -475,6 +475,9 @@ binance_binancespot_fixapi_sbe_v1_1.aggregated_book = {}
 -- Size: Aggregated Book
 binance_binancespot_fixapi_sbe_v1_1.aggregated_book.size = 1
 
+-- Parse: Aggregated Book
+binance_binancespot_fixapi_sbe_v1_1.aggregated_book.parse = TvbRange.uint
+
 -- Display: Aggregated Book
 binance_binancespot_fixapi_sbe_v1_1.aggregated_book.display = function(value)
   if value == 0 then
@@ -494,7 +497,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.aggregated_book.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.aggregated_book.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.aggregated_book.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.aggregated_book.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.aggregated_book, range, value, display)
@@ -507,6 +510,9 @@ binance_binancespot_fixapi_sbe_v1_1.aggressor_indicator = {}
 
 -- Size: Aggressor Indicator
 binance_binancespot_fixapi_sbe_v1_1.aggressor_indicator.size = 1
+
+-- Parse: Aggressor Indicator
+binance_binancespot_fixapi_sbe_v1_1.aggressor_indicator.parse = TvbRange.uint
 
 -- Display: Aggressor Indicator
 binance_binancespot_fixapi_sbe_v1_1.aggressor_indicator.display = function(value)
@@ -527,7 +533,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.aggressor_indicator.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.aggressor_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.aggressor_indicator.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.aggressor_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.aggressor_indicator, range, value, display)
@@ -595,6 +601,9 @@ binance_binancespot_fixapi_sbe_v1_1.alloc_id = {}
 -- Size: Alloc Id
 binance_binancespot_fixapi_sbe_v1_1.alloc_id.size = 8
 
+-- Parse: Alloc Id
+binance_binancespot_fixapi_sbe_v1_1.alloc_id.parse = TvbRange.le_int64
+
 -- Display: Alloc Id
 binance_binancespot_fixapi_sbe_v1_1.alloc_id.display = function(value)
   -- Check if field has value
@@ -609,7 +618,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.alloc_id.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.alloc_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.alloc_id.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.alloc_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.alloc_id, range, value, display)
@@ -623,6 +632,9 @@ binance_binancespot_fixapi_sbe_v1_1.block_length = {}
 -- Size: Block Length
 binance_binancespot_fixapi_sbe_v1_1.block_length.size = 2
 
+-- Parse: Block Length
+binance_binancespot_fixapi_sbe_v1_1.block_length.parse = TvbRange.le_uint
+
 -- Display: Block Length
 binance_binancespot_fixapi_sbe_v1_1.block_length.display = function(value)
   return "Block Length: "..value
@@ -632,7 +644,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.block_length.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.block_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.block_length.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.block_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.block_length, range, value, display)
@@ -646,6 +658,9 @@ binance_binancespot_fixapi_sbe_v1_1.block_length_uint_16 = {}
 -- Size: Block Length uint 16
 binance_binancespot_fixapi_sbe_v1_1.block_length_uint_16.size = 2
 
+-- Parse: Block Length uint 16
+binance_binancespot_fixapi_sbe_v1_1.block_length_uint_16.parse = TvbRange.le_uint
+
 -- Display: Block Length uint 16
 binance_binancespot_fixapi_sbe_v1_1.block_length_uint_16.display = function(value)
   return "Block Length uint 16: "..value
@@ -655,7 +670,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.block_length_uint_16.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.block_length_uint_16.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.block_length_uint_16.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.block_length_uint_16.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.block_length_uint_16, range, value, display)
@@ -669,6 +684,9 @@ binance_binancespot_fixapi_sbe_v1_1.block_length_uint_8 = {}
 -- Size: Block Length uint 8
 binance_binancespot_fixapi_sbe_v1_1.block_length_uint_8.size = 1
 
+-- Parse: Block Length uint 8
+binance_binancespot_fixapi_sbe_v1_1.block_length_uint_8.parse = TvbRange.uint
+
 -- Display: Block Length uint 8
 binance_binancespot_fixapi_sbe_v1_1.block_length_uint_8.display = function(value)
   return "Block Length uint 8: "..value
@@ -678,7 +696,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.block_length_uint_8.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.block_length_uint_8.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.block_length_uint_8.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.block_length_uint_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.block_length_uint_8, range, value, display)
@@ -711,6 +729,9 @@ binance_binancespot_fixapi_sbe_v1_1.cancel_cl_ord_id_length = {}
 -- Size: Cancel Cl Ord Id Length
 binance_binancespot_fixapi_sbe_v1_1.cancel_cl_ord_id_length.size = 1
 
+-- Parse: Cancel Cl Ord Id Length
+binance_binancespot_fixapi_sbe_v1_1.cancel_cl_ord_id_length.parse = TvbRange.uint
+
 -- Display: Cancel Cl Ord Id Length
 binance_binancespot_fixapi_sbe_v1_1.cancel_cl_ord_id_length.display = function(value)
   return "Cancel Cl Ord Id Length: "..value
@@ -720,7 +741,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.cancel_cl_ord_id_length.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.cancel_cl_ord_id_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.cancel_cl_ord_id_length.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.cancel_cl_ord_id_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.cancel_cl_ord_id_length, range, value, display)
@@ -733,6 +754,9 @@ binance_binancespot_fixapi_sbe_v1_1.cancel_restrictions = {}
 
 -- Size: Cancel Restrictions
 binance_binancespot_fixapi_sbe_v1_1.cancel_restrictions.size = 1
+
+-- Parse: Cancel Restrictions
+binance_binancespot_fixapi_sbe_v1_1.cancel_restrictions.parse = TvbRange.uint
 
 -- Display: Cancel Restrictions
 binance_binancespot_fixapi_sbe_v1_1.cancel_restrictions.display = function(value)
@@ -756,7 +780,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.cancel_restrictions.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.cancel_restrictions.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.cancel_restrictions.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.cancel_restrictions.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.cancel_restrictions, range, value, display)
@@ -769,6 +793,9 @@ binance_binancespot_fixapi_sbe_v1_1.cash_order_qty = {}
 
 -- Size: Cash Order Qty
 binance_binancespot_fixapi_sbe_v1_1.cash_order_qty.size = 8
+
+-- Parse: Cash Order Qty
+binance_binancespot_fixapi_sbe_v1_1.cash_order_qty.parse = TvbRange.le_int64
 
 -- Display: Cash Order Qty
 binance_binancespot_fixapi_sbe_v1_1.cash_order_qty.display = function(value)
@@ -784,7 +811,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.cash_order_qty.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.cash_order_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.cash_order_qty.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.cash_order_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.cash_order_qty, range, value, display)
@@ -817,6 +844,9 @@ binance_binancespot_fixapi_sbe_v1_1.cl_list_id_length = {}
 -- Size: Cl List Id Length
 binance_binancespot_fixapi_sbe_v1_1.cl_list_id_length.size = 1
 
+-- Parse: Cl List Id Length
+binance_binancespot_fixapi_sbe_v1_1.cl_list_id_length.parse = TvbRange.uint
+
 -- Display: Cl List Id Length
 binance_binancespot_fixapi_sbe_v1_1.cl_list_id_length.display = function(value)
   return "Cl List Id Length: "..value
@@ -826,7 +856,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.cl_list_id_length.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.cl_list_id_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.cl_list_id_length.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.cl_list_id_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.cl_list_id_length, range, value, display)
@@ -859,6 +889,9 @@ binance_binancespot_fixapi_sbe_v1_1.cl_ord_id_length = {}
 -- Size: Cl Ord Id Length
 binance_binancespot_fixapi_sbe_v1_1.cl_ord_id_length.size = 1
 
+-- Parse: Cl Ord Id Length
+binance_binancespot_fixapi_sbe_v1_1.cl_ord_id_length.parse = TvbRange.uint
+
 -- Display: Cl Ord Id Length
 binance_binancespot_fixapi_sbe_v1_1.cl_ord_id_length.display = function(value)
   return "Cl Ord Id Length: "..value
@@ -868,7 +901,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.cl_ord_id_length.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.cl_ord_id_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.cl_ord_id_length.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.cl_ord_id_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.cl_ord_id_length, range, value, display)
@@ -881,6 +914,9 @@ binance_binancespot_fixapi_sbe_v1_1.contingency_type = {}
 
 -- Size: Contingency Type
 binance_binancespot_fixapi_sbe_v1_1.contingency_type.size = 1
+
+-- Parse: Contingency Type
+binance_binancespot_fixapi_sbe_v1_1.contingency_type.parse = TvbRange.uint
 
 -- Display: Contingency Type
 binance_binancespot_fixapi_sbe_v1_1.contingency_type.labels = {
@@ -897,7 +933,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.contingency_type.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.contingency_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.contingency_type.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.contingency_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.contingency_type, range, value, display)
@@ -910,6 +946,9 @@ binance_binancespot_fixapi_sbe_v1_1.contingency_type_optional = {}
 
 -- Size: Contingency Type Optional
 binance_binancespot_fixapi_sbe_v1_1.contingency_type_optional.size = 1
+
+-- Parse: Contingency Type Optional
+binance_binancespot_fixapi_sbe_v1_1.contingency_type_optional.parse = TvbRange.uint
 
 -- Display: Contingency Type Optional
 binance_binancespot_fixapi_sbe_v1_1.contingency_type_optional.display = function(value)
@@ -933,7 +972,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.contingency_type_optional.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.contingency_type_optional.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.contingency_type_optional.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.contingency_type_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.contingency_type_optional, range, value, display)
@@ -946,6 +985,9 @@ binance_binancespot_fixapi_sbe_v1_1.counter_order_id = {}
 
 -- Size: Counter Order Id
 binance_binancespot_fixapi_sbe_v1_1.counter_order_id.size = 8
+
+-- Parse: Counter Order Id
+binance_binancespot_fixapi_sbe_v1_1.counter_order_id.parse = TvbRange.le_int64
 
 -- Display: Counter Order Id
 binance_binancespot_fixapi_sbe_v1_1.counter_order_id.display = function(value)
@@ -961,7 +1003,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.counter_order_id.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.counter_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.counter_order_id.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.counter_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.counter_order_id, range, value, display)
@@ -994,6 +1036,9 @@ binance_binancespot_fixapi_sbe_v1_1.counter_symbol_length = {}
 -- Size: Counter Symbol Length
 binance_binancespot_fixapi_sbe_v1_1.counter_symbol_length.size = 1
 
+-- Parse: Counter Symbol Length
+binance_binancespot_fixapi_sbe_v1_1.counter_symbol_length.parse = TvbRange.uint
+
 -- Display: Counter Symbol Length
 binance_binancespot_fixapi_sbe_v1_1.counter_symbol_length.display = function(value)
   return "Counter Symbol Length: "..value
@@ -1003,7 +1048,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.counter_symbol_length.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.counter_symbol_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.counter_symbol_length.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.counter_symbol_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.counter_symbol_length, range, value, display)
@@ -1017,6 +1062,9 @@ binance_binancespot_fixapi_sbe_v1_1.cum_qty = {}
 -- Size: Cum Qty
 binance_binancespot_fixapi_sbe_v1_1.cum_qty.size = 8
 
+-- Parse: Cum Qty
+binance_binancespot_fixapi_sbe_v1_1.cum_qty.parse = TvbRange.le_int64
+
 -- Display: Cum Qty
 binance_binancespot_fixapi_sbe_v1_1.cum_qty.display = function(value)
   return "Cum Qty: "..value
@@ -1026,7 +1074,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.cum_qty.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.cum_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.cum_qty.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.cum_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.cum_qty, range, value, display)
@@ -1039,6 +1087,9 @@ binance_binancespot_fixapi_sbe_v1_1.cum_quote_qty = {}
 
 -- Size: Cum Quote Qty
 binance_binancespot_fixapi_sbe_v1_1.cum_quote_qty.size = 8
+
+-- Parse: Cum Quote Qty
+binance_binancespot_fixapi_sbe_v1_1.cum_quote_qty.parse = TvbRange.le_int64
 
 -- Display: Cum Quote Qty
 binance_binancespot_fixapi_sbe_v1_1.cum_quote_qty.display = function(value)
@@ -1054,7 +1105,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.cum_quote_qty.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.cum_quote_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.cum_quote_qty.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.cum_quote_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.cum_quote_qty, range, value, display)
@@ -1087,6 +1138,9 @@ binance_binancespot_fixapi_sbe_v1_1.currency_length = {}
 -- Size: Currency Length
 binance_binancespot_fixapi_sbe_v1_1.currency_length.size = 1
 
+-- Parse: Currency Length
+binance_binancespot_fixapi_sbe_v1_1.currency_length.parse = TvbRange.uint
+
 -- Display: Currency Length
 binance_binancespot_fixapi_sbe_v1_1.currency_length.display = function(value)
   return "Currency Length: "..value
@@ -1096,7 +1150,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.currency_length.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.currency_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.currency_length.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.currency_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.currency_length, range, value, display)
@@ -1153,6 +1207,9 @@ binance_binancespot_fixapi_sbe_v1_1.drop_copy_flag = {}
 -- Size: Drop Copy Flag
 binance_binancespot_fixapi_sbe_v1_1.drop_copy_flag.size = 1
 
+-- Parse: Drop Copy Flag
+binance_binancespot_fixapi_sbe_v1_1.drop_copy_flag.parse = TvbRange.uint
+
 -- Display: Drop Copy Flag
 binance_binancespot_fixapi_sbe_v1_1.drop_copy_flag.display = function(value)
   if value == 0 then
@@ -1172,7 +1229,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.drop_copy_flag.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.drop_copy_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.drop_copy_flag.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.drop_copy_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.drop_copy_flag, range, value, display)
@@ -1185,6 +1242,9 @@ binance_binancespot_fixapi_sbe_v1_1.encoding_type = {}
 
 -- Size: Encoding Type
 binance_binancespot_fixapi_sbe_v1_1.encoding_type.size = 2
+
+-- Parse: Encoding Type
+binance_binancespot_fixapi_sbe_v1_1.encoding_type.parse = TvbRange.le_uint
 
 -- Display: Encoding Type
 binance_binancespot_fixapi_sbe_v1_1.encoding_type.labels = {
@@ -1199,7 +1259,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.encoding_type.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.encoding_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.encoding_type.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.encoding_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.encoding_type, range, value, display)
@@ -1212,6 +1272,9 @@ binance_binancespot_fixapi_sbe_v1_1.encrypt_method = {}
 
 -- Size: Encrypt Method
 binance_binancespot_fixapi_sbe_v1_1.encrypt_method.size = 1
+
+-- Parse: Encrypt Method
+binance_binancespot_fixapi_sbe_v1_1.encrypt_method.parse = TvbRange.uint
 
 -- Display: Encrypt Method
 binance_binancespot_fixapi_sbe_v1_1.encrypt_method.display = function(value)
@@ -1227,7 +1290,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.encrypt_method.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.encrypt_method.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.encrypt_method.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.encrypt_method.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.encrypt_method, range, value, display)
@@ -1240,6 +1303,9 @@ binance_binancespot_fixapi_sbe_v1_1.end_price_range = {}
 
 -- Size: End Price Range
 binance_binancespot_fixapi_sbe_v1_1.end_price_range.size = 8
+
+-- Parse: End Price Range
+binance_binancespot_fixapi_sbe_v1_1.end_price_range.parse = TvbRange.le_int64
 
 -- Display: End Price Range
 binance_binancespot_fixapi_sbe_v1_1.end_price_range.display = function(value)
@@ -1255,7 +1321,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.end_price_range.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.end_price_range.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.end_price_range.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.end_price_range.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.end_price_range, range, value, display)
@@ -1269,6 +1335,9 @@ binance_binancespot_fixapi_sbe_v1_1.error_code = {}
 -- Size: Error Code
 binance_binancespot_fixapi_sbe_v1_1.error_code.size = 4
 
+-- Parse: Error Code
+binance_binancespot_fixapi_sbe_v1_1.error_code.parse = TvbRange.le_int
+
 -- Display: Error Code
 binance_binancespot_fixapi_sbe_v1_1.error_code.display = function(value)
   return "Error Code: "..value
@@ -1278,7 +1347,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.error_code.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.error_code.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = binance_binancespot_fixapi_sbe_v1_1.error_code.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.error_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.error_code, range, value, display)
@@ -1291,6 +1360,9 @@ binance_binancespot_fixapi_sbe_v1_1.error_code_optional = {}
 
 -- Size: Error Code Optional
 binance_binancespot_fixapi_sbe_v1_1.error_code_optional.size = 4
+
+-- Parse: Error Code Optional
+binance_binancespot_fixapi_sbe_v1_1.error_code_optional.parse = TvbRange.le_int
 
 -- Display: Error Code Optional
 binance_binancespot_fixapi_sbe_v1_1.error_code_optional.display = function(value)
@@ -1306,7 +1378,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.error_code_optional.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.error_code_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = binance_binancespot_fixapi_sbe_v1_1.error_code_optional.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.error_code_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.error_code_optional, range, value, display)
@@ -1339,6 +1411,9 @@ binance_binancespot_fixapi_sbe_v1_1.error_text_length = {}
 -- Size: Error Text Length
 binance_binancespot_fixapi_sbe_v1_1.error_text_length.size = 2
 
+-- Parse: Error Text Length
+binance_binancespot_fixapi_sbe_v1_1.error_text_length.parse = TvbRange.le_uint
+
 -- Display: Error Text Length
 binance_binancespot_fixapi_sbe_v1_1.error_text_length.display = function(value)
   return "Error Text Length: "..value
@@ -1348,7 +1423,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.error_text_length.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.error_text_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.error_text_length.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.error_text_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.error_text_length, range, value, display)
@@ -1361,6 +1436,9 @@ binance_binancespot_fixapi_sbe_v1_1.exec_id = {}
 
 -- Size: Exec Id
 binance_binancespot_fixapi_sbe_v1_1.exec_id.size = 8
+
+-- Parse: Exec Id
+binance_binancespot_fixapi_sbe_v1_1.exec_id.parse = TvbRange.le_int64
 
 -- Display: Exec Id
 binance_binancespot_fixapi_sbe_v1_1.exec_id.display = function(value)
@@ -1376,7 +1454,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.exec_id.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.exec_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.exec_id.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.exec_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.exec_id, range, value, display)
@@ -1499,6 +1577,9 @@ binance_binancespot_fixapi_sbe_v1_1.execution_report_type = {}
 -- Size: Execution Report Type
 binance_binancespot_fixapi_sbe_v1_1.execution_report_type.size = 1
 
+-- Parse: Execution Report Type
+binance_binancespot_fixapi_sbe_v1_1.execution_report_type.parse = TvbRange.uint
+
 -- Display: Execution Report Type
 binance_binancespot_fixapi_sbe_v1_1.execution_report_type.display = function(value)
   if value == 1 then
@@ -1521,7 +1602,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.execution_report_type.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.execution_report_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.execution_report_type.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.execution_report_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.execution_report_type, range, value, display)
@@ -1534,6 +1615,9 @@ binance_binancespot_fixapi_sbe_v1_1.expiry_reason = {}
 
 -- Size: Expiry Reason
 binance_binancespot_fixapi_sbe_v1_1.expiry_reason.size = 1
+
+-- Parse: Expiry Reason
+binance_binancespot_fixapi_sbe_v1_1.expiry_reason.parse = TvbRange.uint
 
 -- Display: Expiry Reason
 binance_binancespot_fixapi_sbe_v1_1.expiry_reason.display = function(value)
@@ -1575,7 +1659,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.expiry_reason.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.expiry_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.expiry_reason.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.expiry_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.expiry_reason, range, value, display)
@@ -1588,6 +1672,9 @@ binance_binancespot_fixapi_sbe_v1_1.exponent = {}
 
 -- Size: Exponent
 binance_binancespot_fixapi_sbe_v1_1.exponent.size = 1
+
+-- Parse: Exponent
+binance_binancespot_fixapi_sbe_v1_1.exponent.parse = TvbRange.int
 
 -- Store: Exponent
 binance_binancespot_fixapi_sbe_v1_1.exponent.current = nil
@@ -1608,7 +1695,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.exponent.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.exponent.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = binance_binancespot_fixapi_sbe_v1_1.exponent.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.exponent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.exponent, range, value, display)
@@ -1622,6 +1709,9 @@ binance_binancespot_fixapi_sbe_v1_1.first_book_update_id = {}
 -- Size: First Book Update Id
 binance_binancespot_fixapi_sbe_v1_1.first_book_update_id.size = 8
 
+-- Parse: First Book Update Id
+binance_binancespot_fixapi_sbe_v1_1.first_book_update_id.parse = TvbRange.le_int64
+
 -- Display: First Book Update Id
 binance_binancespot_fixapi_sbe_v1_1.first_book_update_id.display = function(value)
   return "First Book Update Id: "..value
@@ -1631,7 +1721,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.first_book_update_id.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.first_book_update_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.first_book_update_id.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.first_book_update_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.first_book_update_id, range, value, display)
@@ -1664,6 +1754,9 @@ binance_binancespot_fixapi_sbe_v1_1.headline_length = {}
 -- Size: Headline Length
 binance_binancespot_fixapi_sbe_v1_1.headline_length.size = 2
 
+-- Parse: Headline Length
+binance_binancespot_fixapi_sbe_v1_1.headline_length.parse = TvbRange.le_uint
+
 -- Display: Headline Length
 binance_binancespot_fixapi_sbe_v1_1.headline_length.display = function(value)
   return "Headline Length: "..value
@@ -1673,7 +1766,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.headline_length.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.headline_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.headline_length.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.headline_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.headline_length, range, value, display)
@@ -1687,6 +1780,9 @@ binance_binancespot_fixapi_sbe_v1_1.heart_bt_int = {}
 -- Size: Heart Bt Int
 binance_binancespot_fixapi_sbe_v1_1.heart_bt_int.size = 4
 
+-- Parse: Heart Bt Int
+binance_binancespot_fixapi_sbe_v1_1.heart_bt_int.parse = TvbRange.le_uint
+
 -- Display: Heart Bt Int
 binance_binancespot_fixapi_sbe_v1_1.heart_bt_int.display = function(value)
   return "Heart Bt Int: "..value
@@ -1696,7 +1792,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.heart_bt_int.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.heart_bt_int.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.heart_bt_int.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.heart_bt_int.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.heart_bt_int, range, value, display)
@@ -1709,6 +1805,9 @@ binance_binancespot_fixapi_sbe_v1_1.instrument_list_request_type = {}
 
 -- Size: Instrument List Request Type
 binance_binancespot_fixapi_sbe_v1_1.instrument_list_request_type.size = 1
+
+-- Parse: Instrument List Request Type
+binance_binancespot_fixapi_sbe_v1_1.instrument_list_request_type.parse = TvbRange.uint
 
 -- Display: Instrument List Request Type
 binance_binancespot_fixapi_sbe_v1_1.instrument_list_request_type.labels = {
@@ -1725,7 +1824,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.instrument_list_request_type.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.instrument_list_request_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.instrument_list_request_type.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.instrument_list_request_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.instrument_list_request_type, range, value, display)
@@ -1758,6 +1857,9 @@ binance_binancespot_fixapi_sbe_v1_1.instrument_req_id_length = {}
 -- Size: Instrument Req Id Length
 binance_binancespot_fixapi_sbe_v1_1.instrument_req_id_length.size = 1
 
+-- Parse: Instrument Req Id Length
+binance_binancespot_fixapi_sbe_v1_1.instrument_req_id_length.parse = TvbRange.uint
+
 -- Display: Instrument Req Id Length
 binance_binancespot_fixapi_sbe_v1_1.instrument_req_id_length.display = function(value)
   return "Instrument Req Id Length: "..value
@@ -1767,7 +1869,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.instrument_req_id_length.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.instrument_req_id_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.instrument_req_id_length.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.instrument_req_id_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.instrument_req_id_length, range, value, display)
@@ -1781,6 +1883,9 @@ binance_binancespot_fixapi_sbe_v1_1.last_book_update_id = {}
 -- Size: Last Book Update Id
 binance_binancespot_fixapi_sbe_v1_1.last_book_update_id.size = 8
 
+-- Parse: Last Book Update Id
+binance_binancespot_fixapi_sbe_v1_1.last_book_update_id.parse = TvbRange.le_int64
+
 -- Display: Last Book Update Id
 binance_binancespot_fixapi_sbe_v1_1.last_book_update_id.display = function(value)
   return "Last Book Update Id: "..value
@@ -1790,7 +1895,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.last_book_update_id.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.last_book_update_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.last_book_update_id.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.last_book_update_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.last_book_update_id, range, value, display)
@@ -1803,6 +1908,9 @@ binance_binancespot_fixapi_sbe_v1_1.last_book_update_id_optional = {}
 
 -- Size: Last Book Update Id Optional
 binance_binancespot_fixapi_sbe_v1_1.last_book_update_id_optional.size = 8
+
+-- Parse: Last Book Update Id Optional
+binance_binancespot_fixapi_sbe_v1_1.last_book_update_id_optional.parse = TvbRange.le_int64
 
 -- Display: Last Book Update Id Optional
 binance_binancespot_fixapi_sbe_v1_1.last_book_update_id_optional.display = function(value)
@@ -1818,7 +1926,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.last_book_update_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.last_book_update_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.last_book_update_id_optional.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.last_book_update_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.last_book_update_id_optional, range, value, display)
@@ -1831,6 +1939,9 @@ binance_binancespot_fixapi_sbe_v1_1.last_prevented_qty = {}
 
 -- Size: Last Prevented Qty
 binance_binancespot_fixapi_sbe_v1_1.last_prevented_qty.size = 8
+
+-- Parse: Last Prevented Qty
+binance_binancespot_fixapi_sbe_v1_1.last_prevented_qty.parse = TvbRange.le_int64
 
 -- Display: Last Prevented Qty
 binance_binancespot_fixapi_sbe_v1_1.last_prevented_qty.display = function(value)
@@ -1846,7 +1957,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.last_prevented_qty.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.last_prevented_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.last_prevented_qty.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.last_prevented_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.last_prevented_qty, range, value, display)
@@ -1859,6 +1970,9 @@ binance_binancespot_fixapi_sbe_v1_1.last_px = {}
 
 -- Size: Last Px
 binance_binancespot_fixapi_sbe_v1_1.last_px.size = 8
+
+-- Parse: Last Px
+binance_binancespot_fixapi_sbe_v1_1.last_px.parse = TvbRange.le_int64
 
 -- Display: Last Px
 binance_binancespot_fixapi_sbe_v1_1.last_px.display = function(value)
@@ -1874,7 +1988,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.last_px.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.last_px.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.last_px.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.last_px.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.last_px, range, value, display)
@@ -1888,6 +2002,9 @@ binance_binancespot_fixapi_sbe_v1_1.last_qty = {}
 -- Size: Last Qty
 binance_binancespot_fixapi_sbe_v1_1.last_qty.size = 8
 
+-- Parse: Last Qty
+binance_binancespot_fixapi_sbe_v1_1.last_qty.parse = TvbRange.le_int64
+
 -- Display: Last Qty
 binance_binancespot_fixapi_sbe_v1_1.last_qty.display = function(value)
   return "Last Qty: "..value
@@ -1897,7 +2014,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.last_qty.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.last_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.last_qty.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.last_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.last_qty, range, value, display)
@@ -1910,6 +2027,9 @@ binance_binancespot_fixapi_sbe_v1_1.leaves_qty = {}
 
 -- Size: Leaves Qty
 binance_binancespot_fixapi_sbe_v1_1.leaves_qty.size = 8
+
+-- Parse: Leaves Qty
+binance_binancespot_fixapi_sbe_v1_1.leaves_qty.parse = TvbRange.le_int64
 
 -- Display: Leaves Qty
 binance_binancespot_fixapi_sbe_v1_1.leaves_qty.display = function(value)
@@ -1925,7 +2045,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.leaves_qty.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.leaves_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.leaves_qty.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.leaves_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.leaves_qty, range, value, display)
@@ -1939,6 +2059,9 @@ binance_binancespot_fixapi_sbe_v1_1.limit_count = {}
 -- Size: Limit Count
 binance_binancespot_fixapi_sbe_v1_1.limit_count.size = 8
 
+-- Parse: Limit Count
+binance_binancespot_fixapi_sbe_v1_1.limit_count.parse = TvbRange.le_uint64
+
 -- Display: Limit Count
 binance_binancespot_fixapi_sbe_v1_1.limit_count.display = function(value)
   return "Limit Count: "..value
@@ -1948,7 +2071,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.limit_count.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.limit_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.limit_count.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.limit_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.limit_count, range, value, display)
@@ -1962,6 +2085,9 @@ binance_binancespot_fixapi_sbe_v1_1.limit_max = {}
 -- Size: Limit Max
 binance_binancespot_fixapi_sbe_v1_1.limit_max.size = 8
 
+-- Parse: Limit Max
+binance_binancespot_fixapi_sbe_v1_1.limit_max.parse = TvbRange.le_uint64
+
 -- Display: Limit Max
 binance_binancespot_fixapi_sbe_v1_1.limit_max.display = function(value)
   return "Limit Max: "..value
@@ -1971,7 +2097,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.limit_max.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.limit_max.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.limit_max.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.limit_max.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.limit_max, range, value, display)
@@ -1984,6 +2110,9 @@ binance_binancespot_fixapi_sbe_v1_1.limit_reset_interval = {}
 
 -- Size: Limit Reset Interval
 binance_binancespot_fixapi_sbe_v1_1.limit_reset_interval.size = 4
+
+-- Parse: Limit Reset Interval
+binance_binancespot_fixapi_sbe_v1_1.limit_reset_interval.parse = TvbRange.le_uint
 
 -- Display: Limit Reset Interval
 binance_binancespot_fixapi_sbe_v1_1.limit_reset_interval.display = function(value)
@@ -1999,7 +2128,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.limit_reset_interval.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.limit_reset_interval.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.limit_reset_interval.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.limit_reset_interval.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.limit_reset_interval, range, value, display)
@@ -2122,6 +2251,9 @@ binance_binancespot_fixapi_sbe_v1_1.list_id = {}
 -- Size: List Id
 binance_binancespot_fixapi_sbe_v1_1.list_id.size = 8
 
+-- Parse: List Id
+binance_binancespot_fixapi_sbe_v1_1.list_id.parse = TvbRange.le_int64
+
 -- Display: List Id
 binance_binancespot_fixapi_sbe_v1_1.list_id.display = function(value)
   -- Check if field has value
@@ -2136,7 +2268,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.list_id.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.list_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.list_id.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.list_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_id, range, value, display)
@@ -2149,6 +2281,9 @@ binance_binancespot_fixapi_sbe_v1_1.list_order_status = {}
 
 -- Size: List Order Status
 binance_binancespot_fixapi_sbe_v1_1.list_order_status.size = 1
+
+-- Parse: List Order Status
+binance_binancespot_fixapi_sbe_v1_1.list_order_status.parse = TvbRange.uint
 
 -- Display: List Order Status
 binance_binancespot_fixapi_sbe_v1_1.list_order_status.labels = {
@@ -2166,7 +2301,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.list_order_status.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.list_order_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.list_order_status.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.list_order_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_order_status, range, value, display)
@@ -2179,6 +2314,9 @@ binance_binancespot_fixapi_sbe_v1_1.list_reject_reason = {}
 
 -- Size: List Reject Reason
 binance_binancespot_fixapi_sbe_v1_1.list_reject_reason.size = 1
+
+-- Parse: List Reject Reason
+binance_binancespot_fixapi_sbe_v1_1.list_reject_reason.parse = TvbRange.uint
 
 -- Display: List Reject Reason
 binance_binancespot_fixapi_sbe_v1_1.list_reject_reason.display = function(value)
@@ -2199,7 +2337,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.list_reject_reason.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.list_reject_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.list_reject_reason.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.list_reject_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_reject_reason, range, value, display)
@@ -2212,6 +2350,9 @@ binance_binancespot_fixapi_sbe_v1_1.list_status_type = {}
 
 -- Size: List Status Type
 binance_binancespot_fixapi_sbe_v1_1.list_status_type.size = 1
+
+-- Parse: List Status Type
+binance_binancespot_fixapi_sbe_v1_1.list_status_type.parse = TvbRange.uint
 
 -- Display: List Status Type
 binance_binancespot_fixapi_sbe_v1_1.list_status_type.labels = {
@@ -2230,7 +2371,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.list_status_type.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.list_status_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.list_status_type.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.list_status_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_status_type, range, value, display)
@@ -2290,6 +2431,9 @@ binance_binancespot_fixapi_sbe_v1_1.list_trigger_trigger_index = {}
 -- Size: List Trigger Trigger Index
 binance_binancespot_fixapi_sbe_v1_1.list_trigger_trigger_index.size = 1
 
+-- Parse: List Trigger Trigger Index
+binance_binancespot_fixapi_sbe_v1_1.list_trigger_trigger_index.parse = TvbRange.uint
+
 -- Display: List Trigger Trigger Index
 binance_binancespot_fixapi_sbe_v1_1.list_trigger_trigger_index.display = function(value)
   return "List Trigger Trigger Index: "..value
@@ -2299,7 +2443,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.list_trigger_trigger_index.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.list_trigger_trigger_index.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.list_trigger_trigger_index.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.list_trigger_trigger_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.list_trigger_trigger_index, range, value, display)
@@ -2362,6 +2506,9 @@ binance_binancespot_fixapi_sbe_v1_1.market_depth = {}
 -- Size: Market Depth
 binance_binancespot_fixapi_sbe_v1_1.market_depth.size = 2
 
+-- Parse: Market Depth
+binance_binancespot_fixapi_sbe_v1_1.market_depth.parse = TvbRange.le_uint
+
 -- Display: Market Depth
 binance_binancespot_fixapi_sbe_v1_1.market_depth.display = function(value)
   -- Check if field has value
@@ -2376,7 +2523,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.market_depth.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.market_depth.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.market_depth.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.market_depth.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_depth, range, value, display)
@@ -2389,6 +2536,9 @@ binance_binancespot_fixapi_sbe_v1_1.market_max_trade_vol = {}
 
 -- Size: Market Max Trade Vol
 binance_binancespot_fixapi_sbe_v1_1.market_max_trade_vol.size = 8
+
+-- Parse: Market Max Trade Vol
+binance_binancespot_fixapi_sbe_v1_1.market_max_trade_vol.parse = TvbRange.le_int64
 
 -- Display: Market Max Trade Vol
 binance_binancespot_fixapi_sbe_v1_1.market_max_trade_vol.display = function(value)
@@ -2404,7 +2554,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.market_max_trade_vol.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.market_max_trade_vol.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.market_max_trade_vol.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.market_max_trade_vol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_max_trade_vol, range, value, display)
@@ -2417,6 +2567,9 @@ binance_binancespot_fixapi_sbe_v1_1.market_min_qty_increment = {}
 
 -- Size: Market Min Qty Increment
 binance_binancespot_fixapi_sbe_v1_1.market_min_qty_increment.size = 8
+
+-- Parse: Market Min Qty Increment
+binance_binancespot_fixapi_sbe_v1_1.market_min_qty_increment.parse = TvbRange.le_int64
 
 -- Display: Market Min Qty Increment
 binance_binancespot_fixapi_sbe_v1_1.market_min_qty_increment.display = function(value)
@@ -2432,7 +2585,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.market_min_qty_increment.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.market_min_qty_increment.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.market_min_qty_increment.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.market_min_qty_increment.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_min_qty_increment, range, value, display)
@@ -2445,6 +2598,9 @@ binance_binancespot_fixapi_sbe_v1_1.market_min_trade_vol = {}
 
 -- Size: Market Min Trade Vol
 binance_binancespot_fixapi_sbe_v1_1.market_min_trade_vol.size = 8
+
+-- Parse: Market Min Trade Vol
+binance_binancespot_fixapi_sbe_v1_1.market_min_trade_vol.parse = TvbRange.le_int64
 
 -- Display: Market Min Trade Vol
 binance_binancespot_fixapi_sbe_v1_1.market_min_trade_vol.display = function(value)
@@ -2460,7 +2616,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.market_min_trade_vol.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.market_min_trade_vol.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.market_min_trade_vol.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.market_min_trade_vol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.market_min_trade_vol, range, value, display)
@@ -2473,6 +2629,9 @@ binance_binancespot_fixapi_sbe_v1_1.mass_cancel_reject_reason = {}
 
 -- Size: Mass Cancel Reject Reason
 binance_binancespot_fixapi_sbe_v1_1.mass_cancel_reject_reason.size = 1
+
+-- Parse: Mass Cancel Reject Reason
+binance_binancespot_fixapi_sbe_v1_1.mass_cancel_reject_reason.parse = TvbRange.uint
 
 -- Display: Mass Cancel Reject Reason
 binance_binancespot_fixapi_sbe_v1_1.mass_cancel_reject_reason.display = function(value)
@@ -2493,7 +2652,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.mass_cancel_reject_reason.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.mass_cancel_reject_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.mass_cancel_reject_reason.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.mass_cancel_reject_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.mass_cancel_reject_reason, range, value, display)
@@ -2650,6 +2809,9 @@ binance_binancespot_fixapi_sbe_v1_1.max_floor = {}
 -- Size: Max Floor
 binance_binancespot_fixapi_sbe_v1_1.max_floor.size = 8
 
+-- Parse: Max Floor
+binance_binancespot_fixapi_sbe_v1_1.max_floor.parse = TvbRange.le_int64
+
 -- Display: Max Floor
 binance_binancespot_fixapi_sbe_v1_1.max_floor.display = function(value)
   -- Check if field has value
@@ -2664,7 +2826,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.max_floor.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.max_floor.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.max_floor.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.max_floor.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.max_floor, range, value, display)
@@ -2677,6 +2839,9 @@ binance_binancespot_fixapi_sbe_v1_1.max_trade_vol = {}
 
 -- Size: Max Trade Vol
 binance_binancespot_fixapi_sbe_v1_1.max_trade_vol.size = 8
+
+-- Parse: Max Trade Vol
+binance_binancespot_fixapi_sbe_v1_1.max_trade_vol.parse = TvbRange.le_int64
 
 -- Display: Max Trade Vol
 binance_binancespot_fixapi_sbe_v1_1.max_trade_vol.display = function(value)
@@ -2692,7 +2857,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.max_trade_vol.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.max_trade_vol.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.max_trade_vol.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.max_trade_vol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.max_trade_vol, range, value, display)
@@ -2706,6 +2871,9 @@ binance_binancespot_fixapi_sbe_v1_1.md_entry_px = {}
 -- Size: Md Entry Px
 binance_binancespot_fixapi_sbe_v1_1.md_entry_px.size = 8
 
+-- Parse: Md Entry Px
+binance_binancespot_fixapi_sbe_v1_1.md_entry_px.parse = TvbRange.le_int64
+
 -- Display: Md Entry Px
 binance_binancespot_fixapi_sbe_v1_1.md_entry_px.display = function(value)
   return "Md Entry Px: "..value
@@ -2715,7 +2883,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.md_entry_px.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.md_entry_px.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.md_entry_px.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.md_entry_px.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.md_entry_px, range, value, display)
@@ -2729,6 +2897,9 @@ binance_binancespot_fixapi_sbe_v1_1.md_entry_size = {}
 -- Size: Md Entry Size
 binance_binancespot_fixapi_sbe_v1_1.md_entry_size.size = 8
 
+-- Parse: Md Entry Size
+binance_binancespot_fixapi_sbe_v1_1.md_entry_size.parse = TvbRange.le_int64
+
 -- Display: Md Entry Size
 binance_binancespot_fixapi_sbe_v1_1.md_entry_size.display = function(value)
   return "Md Entry Size: "..value
@@ -2738,7 +2909,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.md_entry_size.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.md_entry_size.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.md_entry_size.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.md_entry_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.md_entry_size, range, value, display)
@@ -2751,6 +2922,9 @@ binance_binancespot_fixapi_sbe_v1_1.md_entry_size_optional = {}
 
 -- Size: Md Entry Size Optional
 binance_binancespot_fixapi_sbe_v1_1.md_entry_size_optional.size = 8
+
+-- Parse: Md Entry Size Optional
+binance_binancespot_fixapi_sbe_v1_1.md_entry_size_optional.parse = TvbRange.le_int64
 
 -- Display: Md Entry Size Optional
 binance_binancespot_fixapi_sbe_v1_1.md_entry_size_optional.display = function(value)
@@ -2766,7 +2940,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.md_entry_size_optional.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.md_entry_size_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.md_entry_size_optional.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.md_entry_size_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.md_entry_size_optional, range, value, display)
@@ -2848,6 +3022,9 @@ binance_binancespot_fixapi_sbe_v1_1.md_req_id_length = {}
 -- Size: Md Req Id Length
 binance_binancespot_fixapi_sbe_v1_1.md_req_id_length.size = 1
 
+-- Parse: Md Req Id Length
+binance_binancespot_fixapi_sbe_v1_1.md_req_id_length.parse = TvbRange.uint
+
 -- Display: Md Req Id Length
 binance_binancespot_fixapi_sbe_v1_1.md_req_id_length.display = function(value)
   return "Md Req Id Length: "..value
@@ -2857,7 +3034,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.md_req_id_length.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.md_req_id_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.md_req_id_length.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.md_req_id_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.md_req_id_length, range, value, display)
@@ -2925,6 +3102,9 @@ binance_binancespot_fixapi_sbe_v1_1.message_handling = {}
 -- Size: Message Handling
 binance_binancespot_fixapi_sbe_v1_1.message_handling.size = 1
 
+-- Parse: Message Handling
+binance_binancespot_fixapi_sbe_v1_1.message_handling.parse = TvbRange.uint
+
 -- Display: Message Handling
 binance_binancespot_fixapi_sbe_v1_1.message_handling.display = function(value)
   if value == 1 then
@@ -2947,7 +3127,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.message_handling.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.message_handling.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.message_handling.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.message_handling.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.message_handling, range, value, display)
@@ -2961,6 +3141,9 @@ binance_binancespot_fixapi_sbe_v1_1.message_length = {}
 -- Size: Message Length
 binance_binancespot_fixapi_sbe_v1_1.message_length.size = 4
 
+-- Parse: Message Length
+binance_binancespot_fixapi_sbe_v1_1.message_length.parse = TvbRange.le_uint
+
 -- Display: Message Length
 binance_binancespot_fixapi_sbe_v1_1.message_length.display = function(value)
   return "Message Length: "..value
@@ -2970,7 +3153,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.message_length.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.message_length.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.message_length, range, value, display)
@@ -2983,6 +3166,9 @@ binance_binancespot_fixapi_sbe_v1_1.min_price_increment = {}
 
 -- Size: Min Price Increment
 binance_binancespot_fixapi_sbe_v1_1.min_price_increment.size = 8
+
+-- Parse: Min Price Increment
+binance_binancespot_fixapi_sbe_v1_1.min_price_increment.parse = TvbRange.le_int64
 
 -- Display: Min Price Increment
 binance_binancespot_fixapi_sbe_v1_1.min_price_increment.display = function(value)
@@ -2998,7 +3184,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.min_price_increment.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.min_price_increment.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.min_price_increment.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.min_price_increment.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.min_price_increment, range, value, display)
@@ -3011,6 +3197,9 @@ binance_binancespot_fixapi_sbe_v1_1.min_qty_increment = {}
 
 -- Size: Min Qty Increment
 binance_binancespot_fixapi_sbe_v1_1.min_qty_increment.size = 8
+
+-- Parse: Min Qty Increment
+binance_binancespot_fixapi_sbe_v1_1.min_qty_increment.parse = TvbRange.le_int64
 
 -- Display: Min Qty Increment
 binance_binancespot_fixapi_sbe_v1_1.min_qty_increment.display = function(value)
@@ -3026,7 +3215,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.min_qty_increment.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.min_qty_increment.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.min_qty_increment.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.min_qty_increment.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.min_qty_increment, range, value, display)
@@ -3039,6 +3228,9 @@ binance_binancespot_fixapi_sbe_v1_1.min_trade_vol = {}
 
 -- Size: Min Trade Vol
 binance_binancespot_fixapi_sbe_v1_1.min_trade_vol.size = 8
+
+-- Parse: Min Trade Vol
+binance_binancespot_fixapi_sbe_v1_1.min_trade_vol.parse = TvbRange.le_int64
 
 -- Display: Min Trade Vol
 binance_binancespot_fixapi_sbe_v1_1.min_trade_vol.display = function(value)
@@ -3054,7 +3246,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.min_trade_vol.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.min_trade_vol.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.min_trade_vol.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.min_trade_vol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.min_trade_vol, range, value, display)
@@ -3068,6 +3260,9 @@ binance_binancespot_fixapi_sbe_v1_1.misc_fee_amt = {}
 -- Size: Misc Fee Amt
 binance_binancespot_fixapi_sbe_v1_1.misc_fee_amt.size = 8
 
+-- Parse: Misc Fee Amt
+binance_binancespot_fixapi_sbe_v1_1.misc_fee_amt.parse = TvbRange.le_int64
+
 -- Display: Misc Fee Amt
 binance_binancespot_fixapi_sbe_v1_1.misc_fee_amt.display = function(value)
   return "Misc Fee Amt: "..value
@@ -3077,7 +3272,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.misc_fee_amt.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.misc_fee_amt.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.misc_fee_amt.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.misc_fee_amt.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.misc_fee_amt, range, value, display)
@@ -3110,6 +3305,9 @@ binance_binancespot_fixapi_sbe_v1_1.misc_fee_curr_length = {}
 -- Size: Misc Fee Curr Length
 binance_binancespot_fixapi_sbe_v1_1.misc_fee_curr_length.size = 1
 
+-- Parse: Misc Fee Curr Length
+binance_binancespot_fixapi_sbe_v1_1.misc_fee_curr_length.parse = TvbRange.uint
+
 -- Display: Misc Fee Curr Length
 binance_binancespot_fixapi_sbe_v1_1.misc_fee_curr_length.display = function(value)
   return "Misc Fee Curr Length: "..value
@@ -3119,7 +3317,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.misc_fee_curr_length.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.misc_fee_curr_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.misc_fee_curr_length.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.misc_fee_curr_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.misc_fee_curr_length, range, value, display)
@@ -3132,6 +3330,9 @@ binance_binancespot_fixapi_sbe_v1_1.misc_fee_type = {}
 
 -- Size: Misc Fee Type
 binance_binancespot_fixapi_sbe_v1_1.misc_fee_type.size = 1
+
+-- Parse: Misc Fee Type
+binance_binancespot_fixapi_sbe_v1_1.misc_fee_type.parse = TvbRange.uint
 
 -- Display: Misc Fee Type
 binance_binancespot_fixapi_sbe_v1_1.misc_fee_type.labels = {
@@ -3147,7 +3348,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.misc_fee_type.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.misc_fee_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.misc_fee_type.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.misc_fee_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.misc_fee_type, range, value, display)
@@ -3161,6 +3362,9 @@ binance_binancespot_fixapi_sbe_v1_1.num_in_group_uint_16 = {}
 -- Size: Num In Group uint 16
 binance_binancespot_fixapi_sbe_v1_1.num_in_group_uint_16.size = 2
 
+-- Parse: Num In Group uint 16
+binance_binancespot_fixapi_sbe_v1_1.num_in_group_uint_16.parse = TvbRange.le_uint
+
 -- Display: Num In Group uint 16
 binance_binancespot_fixapi_sbe_v1_1.num_in_group_uint_16.display = function(value)
   return "Num In Group uint 16: "..value
@@ -3170,7 +3374,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.num_in_group_uint_16.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.num_in_group_uint_16.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.num_in_group_uint_16.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.num_in_group_uint_16.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.num_in_group_uint_16, range, value, display)
@@ -3184,6 +3388,9 @@ binance_binancespot_fixapi_sbe_v1_1.num_in_group_uint_32 = {}
 -- Size: Num In Group uint 32
 binance_binancespot_fixapi_sbe_v1_1.num_in_group_uint_32.size = 4
 
+-- Parse: Num In Group uint 32
+binance_binancespot_fixapi_sbe_v1_1.num_in_group_uint_32.parse = TvbRange.le_uint
+
 -- Display: Num In Group uint 32
 binance_binancespot_fixapi_sbe_v1_1.num_in_group_uint_32.display = function(value)
   return "Num In Group uint 32: "..value
@@ -3193,7 +3400,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.num_in_group_uint_32.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.num_in_group_uint_32.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.num_in_group_uint_32.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.num_in_group_uint_32.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.num_in_group_uint_32, range, value, display)
@@ -3207,6 +3414,9 @@ binance_binancespot_fixapi_sbe_v1_1.num_in_group_uint_8 = {}
 -- Size: Num In Group uint 8
 binance_binancespot_fixapi_sbe_v1_1.num_in_group_uint_8.size = 1
 
+-- Parse: Num In Group uint 8
+binance_binancespot_fixapi_sbe_v1_1.num_in_group_uint_8.parse = TvbRange.uint
+
 -- Display: Num In Group uint 8
 binance_binancespot_fixapi_sbe_v1_1.num_in_group_uint_8.display = function(value)
   return "Num In Group uint 8: "..value
@@ -3216,7 +3426,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.num_in_group_uint_8.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.num_in_group_uint_8.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.num_in_group_uint_8.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.num_in_group_uint_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.num_in_group_uint_8, range, value, display)
@@ -3229,6 +3439,9 @@ binance_binancespot_fixapi_sbe_v1_1.opo = {}
 
 -- Size: Opo
 binance_binancespot_fixapi_sbe_v1_1.opo.size = 1
+
+-- Parse: Opo
+binance_binancespot_fixapi_sbe_v1_1.opo.parse = TvbRange.uint
 
 -- Display: Opo
 binance_binancespot_fixapi_sbe_v1_1.opo.display = function(value)
@@ -3249,7 +3462,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.opo.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.opo.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.opo.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.opo.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.opo, range, value, display)
@@ -3262,6 +3475,9 @@ binance_binancespot_fixapi_sbe_v1_1.ord_rej_reason = {}
 
 -- Size: Ord Rej Reason
 binance_binancespot_fixapi_sbe_v1_1.ord_rej_reason.size = 1
+
+-- Parse: Ord Rej Reason
+binance_binancespot_fixapi_sbe_v1_1.ord_rej_reason.parse = TvbRange.uint
 
 -- Display: Ord Rej Reason
 binance_binancespot_fixapi_sbe_v1_1.ord_rej_reason.display = function(value)
@@ -3282,7 +3498,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.ord_rej_reason.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.ord_rej_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.ord_rej_reason.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.ord_rej_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.ord_rej_reason, range, value, display)
@@ -3415,6 +3631,9 @@ binance_binancespot_fixapi_sbe_v1_1.order_cancel_request_and_new_order_single_mo
 -- Size: Order Cancel Request And New Order Single Mode
 binance_binancespot_fixapi_sbe_v1_1.order_cancel_request_and_new_order_single_mode.size = 1
 
+-- Parse: Order Cancel Request And New Order Single Mode
+binance_binancespot_fixapi_sbe_v1_1.order_cancel_request_and_new_order_single_mode.parse = TvbRange.uint
+
 -- Display: Order Cancel Request And New Order Single Mode
 binance_binancespot_fixapi_sbe_v1_1.order_cancel_request_and_new_order_single_mode.labels = {
   [1] = "Order Cancel Request And New Order Single Mode: Stop On Failure (1)",
@@ -3430,7 +3649,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.order_cancel_request_and_new_order_single_mode.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.order_cancel_request_and_new_order_single_mode.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.order_cancel_request_and_new_order_single_mode.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.order_cancel_request_and_new_order_single_mode.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.order_cancel_request_and_new_order_single_mode, range, value, display)
@@ -3498,11 +3717,14 @@ binance_binancespot_fixapi_sbe_v1_1.order_creation_time = {}
 -- Size: Order Creation Time
 binance_binancespot_fixapi_sbe_v1_1.order_creation_time.size = 8
 
+-- Parse: Order Creation Time
+binance_binancespot_fixapi_sbe_v1_1.order_creation_time.parse = TvbRange.le_int64
+
 -- Dissect: Order Creation Time
 binance_binancespot_fixapi_sbe_v1_1.order_creation_time.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.order_creation_time.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.order_creation_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_binance_binancespot_fixapi_sbe_v1_1.fields.order_creation_time
@@ -3528,6 +3750,9 @@ binance_binancespot_fixapi_sbe_v1_1.order_id = {}
 -- Size: Order Id
 binance_binancespot_fixapi_sbe_v1_1.order_id.size = 8
 
+-- Parse: Order Id
+binance_binancespot_fixapi_sbe_v1_1.order_id.parse = TvbRange.le_int64
+
 -- Display: Order Id
 binance_binancespot_fixapi_sbe_v1_1.order_id.display = function(value)
   -- Check if field has value
@@ -3542,7 +3767,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.order_id.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.order_id.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.order_id, range, value, display)
@@ -3556,6 +3781,9 @@ binance_binancespot_fixapi_sbe_v1_1.order_qty = {}
 -- Size: Order Qty
 binance_binancespot_fixapi_sbe_v1_1.order_qty.size = 8
 
+-- Parse: Order Qty
+binance_binancespot_fixapi_sbe_v1_1.order_qty.parse = TvbRange.le_int64
+
 -- Display: Order Qty
 binance_binancespot_fixapi_sbe_v1_1.order_qty.display = function(value)
   return "Order Qty: "..value
@@ -3565,7 +3793,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.order_qty.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.order_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.order_qty.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.order_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.order_qty, range, value, display)
@@ -3578,6 +3806,9 @@ binance_binancespot_fixapi_sbe_v1_1.order_qty_optional = {}
 
 -- Size: Order Qty Optional
 binance_binancespot_fixapi_sbe_v1_1.order_qty_optional.size = 8
+
+-- Parse: Order Qty Optional
+binance_binancespot_fixapi_sbe_v1_1.order_qty_optional.parse = TvbRange.le_int64
 
 -- Display: Order Qty Optional
 binance_binancespot_fixapi_sbe_v1_1.order_qty_optional.display = function(value)
@@ -3593,7 +3824,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.order_qty_optional.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.order_qty_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.order_qty_optional.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.order_qty_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.order_qty_optional, range, value, display)
@@ -3606,6 +3837,9 @@ binance_binancespot_fixapi_sbe_v1_1.order_rate_limit_exceeded_mode = {}
 
 -- Size: Order Rate Limit Exceeded Mode
 binance_binancespot_fixapi_sbe_v1_1.order_rate_limit_exceeded_mode.size = 1
+
+-- Parse: Order Rate Limit Exceeded Mode
+binance_binancespot_fixapi_sbe_v1_1.order_rate_limit_exceeded_mode.parse = TvbRange.uint
 
 -- Display: Order Rate Limit Exceeded Mode
 binance_binancespot_fixapi_sbe_v1_1.order_rate_limit_exceeded_mode.display = function(value)
@@ -3629,7 +3863,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.order_rate_limit_exceeded_mode.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.order_rate_limit_exceeded_mode.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.order_rate_limit_exceeded_mode.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.order_rate_limit_exceeded_mode.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.order_rate_limit_exceeded_mode, range, value, display)
@@ -3662,6 +3896,9 @@ binance_binancespot_fixapi_sbe_v1_1.orig_cl_list_id_length = {}
 -- Size: Orig Cl List Id Length
 binance_binancespot_fixapi_sbe_v1_1.orig_cl_list_id_length.size = 1
 
+-- Parse: Orig Cl List Id Length
+binance_binancespot_fixapi_sbe_v1_1.orig_cl_list_id_length.parse = TvbRange.uint
+
 -- Display: Orig Cl List Id Length
 binance_binancespot_fixapi_sbe_v1_1.orig_cl_list_id_length.display = function(value)
   return "Orig Cl List Id Length: "..value
@@ -3671,7 +3908,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.orig_cl_list_id_length.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.orig_cl_list_id_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.orig_cl_list_id_length.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.orig_cl_list_id_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.orig_cl_list_id_length, range, value, display)
@@ -3704,6 +3941,9 @@ binance_binancespot_fixapi_sbe_v1_1.orig_cl_ord_id_length = {}
 -- Size: Orig Cl Ord Id Length
 binance_binancespot_fixapi_sbe_v1_1.orig_cl_ord_id_length.size = 1
 
+-- Parse: Orig Cl Ord Id Length
+binance_binancespot_fixapi_sbe_v1_1.orig_cl_ord_id_length.parse = TvbRange.uint
+
 -- Display: Orig Cl Ord Id Length
 binance_binancespot_fixapi_sbe_v1_1.orig_cl_ord_id_length.display = function(value)
   return "Orig Cl Ord Id Length: "..value
@@ -3713,7 +3953,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.orig_cl_ord_id_length.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.orig_cl_ord_id_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.orig_cl_ord_id_length.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.orig_cl_ord_id_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.orig_cl_ord_id_length, range, value, display)
@@ -3726,6 +3966,9 @@ binance_binancespot_fixapi_sbe_v1_1.peg_move_type = {}
 
 -- Size: Peg Move Type
 binance_binancespot_fixapi_sbe_v1_1.peg_move_type.size = 1
+
+-- Parse: Peg Move Type
+binance_binancespot_fixapi_sbe_v1_1.peg_move_type.parse = TvbRange.uint
 
 -- Display: Peg Move Type
 binance_binancespot_fixapi_sbe_v1_1.peg_move_type.display = function(value)
@@ -3746,7 +3989,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.peg_move_type.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.peg_move_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.peg_move_type.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.peg_move_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.peg_move_type, range, value, display)
@@ -3811,6 +4054,9 @@ binance_binancespot_fixapi_sbe_v1_1.peg_offset_value = {}
 -- Size: Peg Offset Value
 binance_binancespot_fixapi_sbe_v1_1.peg_offset_value.size = 1
 
+-- Parse: Peg Offset Value
+binance_binancespot_fixapi_sbe_v1_1.peg_offset_value.parse = TvbRange.uint
+
 -- Display: Peg Offset Value
 binance_binancespot_fixapi_sbe_v1_1.peg_offset_value.display = function(value)
   -- Check if field has value
@@ -3825,7 +4071,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.peg_offset_value.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.peg_offset_value.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.peg_offset_value.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.peg_offset_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.peg_offset_value, range, value, display)
@@ -3893,6 +4139,9 @@ binance_binancespot_fixapi_sbe_v1_1.pegged_price = {}
 -- Size: Pegged Price
 binance_binancespot_fixapi_sbe_v1_1.pegged_price.size = 8
 
+-- Parse: Pegged Price
+binance_binancespot_fixapi_sbe_v1_1.pegged_price.parse = TvbRange.le_int64
+
 -- Display: Pegged Price
 binance_binancespot_fixapi_sbe_v1_1.pegged_price.display = function(value)
   -- Check if field has value
@@ -3907,7 +4156,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.pegged_price.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.pegged_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.pegged_price.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.pegged_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.pegged_price, range, value, display)
@@ -3920,6 +4169,9 @@ binance_binancespot_fixapi_sbe_v1_1.prevented_execution_price = {}
 
 -- Size: Prevented Execution Price
 binance_binancespot_fixapi_sbe_v1_1.prevented_execution_price.size = 8
+
+-- Parse: Prevented Execution Price
+binance_binancespot_fixapi_sbe_v1_1.prevented_execution_price.parse = TvbRange.le_int64
 
 -- Display: Prevented Execution Price
 binance_binancespot_fixapi_sbe_v1_1.prevented_execution_price.display = function(value)
@@ -3935,7 +4187,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.prevented_execution_price.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.prevented_execution_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.prevented_execution_price.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.prevented_execution_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.prevented_execution_price, range, value, display)
@@ -3948,6 +4200,9 @@ binance_binancespot_fixapi_sbe_v1_1.prevented_execution_qty = {}
 
 -- Size: Prevented Execution Qty
 binance_binancespot_fixapi_sbe_v1_1.prevented_execution_qty.size = 8
+
+-- Parse: Prevented Execution Qty
+binance_binancespot_fixapi_sbe_v1_1.prevented_execution_qty.parse = TvbRange.le_int64
 
 -- Display: Prevented Execution Qty
 binance_binancespot_fixapi_sbe_v1_1.prevented_execution_qty.display = function(value)
@@ -3963,7 +4218,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.prevented_execution_qty.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.prevented_execution_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.prevented_execution_qty.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.prevented_execution_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.prevented_execution_qty, range, value, display)
@@ -3976,6 +4231,9 @@ binance_binancespot_fixapi_sbe_v1_1.prevented_match_id = {}
 
 -- Size: Prevented Match Id
 binance_binancespot_fixapi_sbe_v1_1.prevented_match_id.size = 8
+
+-- Parse: Prevented Match Id
+binance_binancespot_fixapi_sbe_v1_1.prevented_match_id.parse = TvbRange.le_int64
 
 -- Display: Prevented Match Id
 binance_binancespot_fixapi_sbe_v1_1.prevented_match_id.display = function(value)
@@ -3991,7 +4249,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.prevented_match_id.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.prevented_match_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.prevented_match_id.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.prevented_match_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.prevented_match_id, range, value, display)
@@ -4004,6 +4262,9 @@ binance_binancespot_fixapi_sbe_v1_1.prevented_qty = {}
 
 -- Size: Prevented Qty
 binance_binancespot_fixapi_sbe_v1_1.prevented_qty.size = 8
+
+-- Parse: Prevented Qty
+binance_binancespot_fixapi_sbe_v1_1.prevented_qty.parse = TvbRange.le_int64
 
 -- Display: Prevented Qty
 binance_binancespot_fixapi_sbe_v1_1.prevented_qty.display = function(value)
@@ -4019,7 +4280,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.prevented_qty.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.prevented_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.prevented_qty.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.prevented_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.prevented_qty, range, value, display)
@@ -4032,6 +4293,9 @@ binance_binancespot_fixapi_sbe_v1_1.price = {}
 
 -- Size: Price
 binance_binancespot_fixapi_sbe_v1_1.price.size = 8
+
+-- Parse: Price
+binance_binancespot_fixapi_sbe_v1_1.price.parse = TvbRange.le_int64
 
 -- Display: Price
 binance_binancespot_fixapi_sbe_v1_1.price.display = function(value)
@@ -4047,7 +4311,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.price.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.price.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.price, range, value, display)
@@ -4060,6 +4324,9 @@ binance_binancespot_fixapi_sbe_v1_1.price_exponent = {}
 
 -- Size: Price Exponent
 binance_binancespot_fixapi_sbe_v1_1.price_exponent.size = 1
+
+-- Parse: Price Exponent
+binance_binancespot_fixapi_sbe_v1_1.price_exponent.parse = TvbRange.int
 
 -- Store: Price Exponent
 binance_binancespot_fixapi_sbe_v1_1.price_exponent.current = nil
@@ -4080,7 +4347,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.price_exponent.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.price_exponent.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = binance_binancespot_fixapi_sbe_v1_1.price_exponent.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.price_exponent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.price_exponent, range, value, display)
@@ -4093,6 +4360,9 @@ binance_binancespot_fixapi_sbe_v1_1.qty_exponent = {}
 
 -- Size: Qty Exponent
 binance_binancespot_fixapi_sbe_v1_1.qty_exponent.size = 1
+
+-- Parse: Qty Exponent
+binance_binancespot_fixapi_sbe_v1_1.qty_exponent.parse = TvbRange.int
 
 -- Store: Qty Exponent
 binance_binancespot_fixapi_sbe_v1_1.qty_exponent.current = nil
@@ -4113,7 +4383,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.qty_exponent.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.qty_exponent.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = binance_binancespot_fixapi_sbe_v1_1.qty_exponent.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.qty_exponent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.qty_exponent, range, value, display)
@@ -4146,6 +4416,9 @@ binance_binancespot_fixapi_sbe_v1_1.raw_data_length = {}
 -- Size: Raw Data Length
 binance_binancespot_fixapi_sbe_v1_1.raw_data_length.size = 2
 
+-- Parse: Raw Data Length
+binance_binancespot_fixapi_sbe_v1_1.raw_data_length.parse = TvbRange.le_uint
+
 -- Display: Raw Data Length
 binance_binancespot_fixapi_sbe_v1_1.raw_data_length.display = function(value)
   return "Raw Data Length: "..value
@@ -4155,7 +4428,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.raw_data_length.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.raw_data_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.raw_data_length.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.raw_data_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.raw_data_length, range, value, display)
@@ -4168,6 +4441,9 @@ binance_binancespot_fixapi_sbe_v1_1.recv_window = {}
 
 -- Size: Recv Window
 binance_binancespot_fixapi_sbe_v1_1.recv_window.size = 4
+
+-- Parse: Recv Window
+binance_binancespot_fixapi_sbe_v1_1.recv_window.parse = TvbRange.le_uint
 
 -- Display: Recv Window
 binance_binancespot_fixapi_sbe_v1_1.recv_window.display = function(value)
@@ -4183,7 +4459,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.recv_window.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.recv_window.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.recv_window.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.recv_window.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.recv_window, range, value, display)
@@ -4216,6 +4492,9 @@ binance_binancespot_fixapi_sbe_v1_1.ref_msg_type_length = {}
 -- Size: Ref Msg Type Length
 binance_binancespot_fixapi_sbe_v1_1.ref_msg_type_length.size = 1
 
+-- Parse: Ref Msg Type Length
+binance_binancespot_fixapi_sbe_v1_1.ref_msg_type_length.parse = TvbRange.uint
+
 -- Display: Ref Msg Type Length
 binance_binancespot_fixapi_sbe_v1_1.ref_msg_type_length.display = function(value)
   return "Ref Msg Type Length: "..value
@@ -4225,7 +4504,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.ref_msg_type_length.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.ref_msg_type_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.ref_msg_type_length.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.ref_msg_type_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.ref_msg_type_length, range, value, display)
@@ -4238,6 +4517,9 @@ binance_binancespot_fixapi_sbe_v1_1.ref_seq_num = {}
 
 -- Size: Ref Seq Num
 binance_binancespot_fixapi_sbe_v1_1.ref_seq_num.size = 4
+
+-- Parse: Ref Seq Num
+binance_binancespot_fixapi_sbe_v1_1.ref_seq_num.parse = TvbRange.le_uint
 
 -- Display: Ref Seq Num
 binance_binancespot_fixapi_sbe_v1_1.ref_seq_num.display = function(value)
@@ -4253,7 +4535,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.ref_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.ref_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.ref_seq_num.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.ref_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.ref_seq_num, range, value, display)
@@ -4266,6 +4548,9 @@ binance_binancespot_fixapi_sbe_v1_1.ref_tag_id = {}
 
 -- Size: Ref Tag Id
 binance_binancespot_fixapi_sbe_v1_1.ref_tag_id.size = 4
+
+-- Parse: Ref Tag Id
+binance_binancespot_fixapi_sbe_v1_1.ref_tag_id.parse = TvbRange.le_uint
 
 -- Display: Ref Tag Id
 binance_binancespot_fixapi_sbe_v1_1.ref_tag_id.display = function(value)
@@ -4281,7 +4566,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.ref_tag_id.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.ref_tag_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.ref_tag_id.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.ref_tag_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.ref_tag_id, range, value, display)
@@ -4314,6 +4599,9 @@ binance_binancespot_fixapi_sbe_v1_1.req_id_length = {}
 -- Size: Req Id Length
 binance_binancespot_fixapi_sbe_v1_1.req_id_length.size = 1
 
+-- Parse: Req Id Length
+binance_binancespot_fixapi_sbe_v1_1.req_id_length.parse = TvbRange.uint
+
 -- Display: Req Id Length
 binance_binancespot_fixapi_sbe_v1_1.req_id_length.display = function(value)
   return "Req Id Length: "..value
@@ -4323,7 +4611,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.req_id_length.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.req_id_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.req_id_length.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.req_id_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.req_id_length, range, value, display)
@@ -4336,6 +4624,9 @@ binance_binancespot_fixapi_sbe_v1_1.reset_seq_num_flag = {}
 
 -- Size: Reset Seq Num Flag
 binance_binancespot_fixapi_sbe_v1_1.reset_seq_num_flag.size = 1
+
+-- Parse: Reset Seq Num Flag
+binance_binancespot_fixapi_sbe_v1_1.reset_seq_num_flag.parse = TvbRange.uint
 
 -- Display: Reset Seq Num Flag
 binance_binancespot_fixapi_sbe_v1_1.reset_seq_num_flag.display = function(value)
@@ -4356,7 +4647,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.reset_seq_num_flag.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.reset_seq_num_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.reset_seq_num_flag.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.reset_seq_num_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.reset_seq_num_flag, range, value, display)
@@ -4369,6 +4660,9 @@ binance_binancespot_fixapi_sbe_v1_1.response_mode = {}
 
 -- Size: Response Mode
 binance_binancespot_fixapi_sbe_v1_1.response_mode.size = 1
+
+-- Parse: Response Mode
+binance_binancespot_fixapi_sbe_v1_1.response_mode.parse = TvbRange.uint
 
 -- Display: Response Mode
 binance_binancespot_fixapi_sbe_v1_1.response_mode.display = function(value)
@@ -4392,7 +4686,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.response_mode.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.response_mode.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.response_mode.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.response_mode.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.response_mode, range, value, display)
@@ -4405,6 +4699,9 @@ binance_binancespot_fixapi_sbe_v1_1.sbe_schema_id_version_deprecated = {}
 
 -- Size: Sbe Schema Id Version Deprecated
 binance_binancespot_fixapi_sbe_v1_1.sbe_schema_id_version_deprecated.size = 1
+
+-- Parse: Sbe Schema Id Version Deprecated
+binance_binancespot_fixapi_sbe_v1_1.sbe_schema_id_version_deprecated.parse = TvbRange.uint
 
 -- Display: Sbe Schema Id Version Deprecated
 binance_binancespot_fixapi_sbe_v1_1.sbe_schema_id_version_deprecated.labels = {
@@ -4420,7 +4717,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.sbe_schema_id_version_deprecated.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.sbe_schema_id_version_deprecated.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.sbe_schema_id_version_deprecated.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.sbe_schema_id_version_deprecated.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.sbe_schema_id_version_deprecated, range, value, display)
@@ -4433,6 +4730,9 @@ binance_binancespot_fixapi_sbe_v1_1.schema_id = {}
 
 -- Size: Schema Id
 binance_binancespot_fixapi_sbe_v1_1.schema_id.size = 2
+
+-- Parse: Schema Id
+binance_binancespot_fixapi_sbe_v1_1.schema_id.parse = TvbRange.le_uint
 
 -- Display: Schema Id
 binance_binancespot_fixapi_sbe_v1_1.schema_id.display = function(value)
@@ -4447,7 +4747,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.schema_id.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.schema_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.schema_id.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.schema_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.schema_id, range, value, display)
@@ -4460,6 +4760,9 @@ binance_binancespot_fixapi_sbe_v1_1.secondary_external_account_id = {}
 
 -- Size: Secondary External Account Id
 binance_binancespot_fixapi_sbe_v1_1.secondary_external_account_id.size = 8
+
+-- Parse: Secondary External Account Id
+binance_binancespot_fixapi_sbe_v1_1.secondary_external_account_id.parse = TvbRange.le_int64
 
 -- Display: Secondary External Account Id
 binance_binancespot_fixapi_sbe_v1_1.secondary_external_account_id.display = function(value)
@@ -4475,7 +4778,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.secondary_external_account_id.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.secondary_external_account_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.secondary_external_account_id.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.secondary_external_account_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.secondary_external_account_id, range, value, display)
@@ -4488,6 +4791,9 @@ binance_binancespot_fixapi_sbe_v1_1.secondary_order_id = {}
 
 -- Size: Secondary Order Id
 binance_binancespot_fixapi_sbe_v1_1.secondary_order_id.size = 8
+
+-- Parse: Secondary Order Id
+binance_binancespot_fixapi_sbe_v1_1.secondary_order_id.parse = TvbRange.le_int64
 
 -- Display: Secondary Order Id
 binance_binancespot_fixapi_sbe_v1_1.secondary_order_id.display = function(value)
@@ -4503,7 +4809,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.secondary_order_id.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.secondary_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.secondary_order_id.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.secondary_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.secondary_order_id, range, value, display)
@@ -4536,6 +4842,9 @@ binance_binancespot_fixapi_sbe_v1_1.secondary_symbol_length = {}
 -- Size: Secondary Symbol Length
 binance_binancespot_fixapi_sbe_v1_1.secondary_symbol_length.size = 1
 
+-- Parse: Secondary Symbol Length
+binance_binancespot_fixapi_sbe_v1_1.secondary_symbol_length.parse = TvbRange.uint
+
 -- Display: Secondary Symbol Length
 binance_binancespot_fixapi_sbe_v1_1.secondary_symbol_length.display = function(value)
   return "Secondary Symbol Length: "..value
@@ -4545,7 +4854,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.secondary_symbol_length.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.secondary_symbol_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.secondary_symbol_length.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.secondary_symbol_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.secondary_symbol_length, range, value, display)
@@ -4644,6 +4953,9 @@ binance_binancespot_fixapi_sbe_v1_1.sender_comp_id_length = {}
 -- Size: Sender Comp Id Length
 binance_binancespot_fixapi_sbe_v1_1.sender_comp_id_length.size = 1
 
+-- Parse: Sender Comp Id Length
+binance_binancespot_fixapi_sbe_v1_1.sender_comp_id_length.parse = TvbRange.uint
+
 -- Display: Sender Comp Id Length
 binance_binancespot_fixapi_sbe_v1_1.sender_comp_id_length.display = function(value)
   return "Sender Comp Id Length: "..value
@@ -4653,7 +4965,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.sender_comp_id_length.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.sender_comp_id_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.sender_comp_id_length.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.sender_comp_id_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.sender_comp_id_length, range, value, display)
@@ -4667,11 +4979,14 @@ binance_binancespot_fixapi_sbe_v1_1.sending_time = {}
 -- Size: Sending Time
 binance_binancespot_fixapi_sbe_v1_1.sending_time.size = 8
 
+-- Parse: Sending Time
+binance_binancespot_fixapi_sbe_v1_1.sending_time.parse = TvbRange.le_int64
+
 -- Dissect: Sending Time
 binance_binancespot_fixapi_sbe_v1_1.sending_time.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.sending_time.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.sending_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_binance_binancespot_fixapi_sbe_v1_1.fields.sending_time
@@ -4690,6 +5005,9 @@ binance_binancespot_fixapi_sbe_v1_1.seq_num = {}
 -- Size: Seq Num
 binance_binancespot_fixapi_sbe_v1_1.seq_num.size = 4
 
+-- Parse: Seq Num
+binance_binancespot_fixapi_sbe_v1_1.seq_num.parse = TvbRange.le_uint
+
 -- Display: Seq Num
 binance_binancespot_fixapi_sbe_v1_1.seq_num.display = function(value)
   return "Seq Num: "..value
@@ -4699,7 +5017,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.seq_num.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.seq_num.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.seq_num, range, value, display)
@@ -4712,6 +5030,9 @@ binance_binancespot_fixapi_sbe_v1_1.session_reject_reason = {}
 
 -- Size: Session Reject Reason
 binance_binancespot_fixapi_sbe_v1_1.session_reject_reason.size = 1
+
+-- Parse: Session Reject Reason
+binance_binancespot_fixapi_sbe_v1_1.session_reject_reason.parse = TvbRange.uint
 
 -- Display: Session Reject Reason
 binance_binancespot_fixapi_sbe_v1_1.session_reject_reason.display = function(value)
@@ -4768,7 +5089,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.session_reject_reason.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.session_reject_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.session_reject_reason.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.session_reject_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.session_reject_reason, range, value, display)
@@ -4828,6 +5149,9 @@ binance_binancespot_fixapi_sbe_v1_1.sor = {}
 -- Size: Sor
 binance_binancespot_fixapi_sbe_v1_1.sor.size = 1
 
+-- Parse: Sor
+binance_binancespot_fixapi_sbe_v1_1.sor.parse = TvbRange.uint
+
 -- Display: Sor
 binance_binancespot_fixapi_sbe_v1_1.sor.display = function(value)
   if value == 0 then
@@ -4847,7 +5171,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.sor.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.sor.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.sor.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.sor.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.sor, range, value, display)
@@ -4860,6 +5184,9 @@ binance_binancespot_fixapi_sbe_v1_1.start_price_range = {}
 
 -- Size: Start Price Range
 binance_binancespot_fixapi_sbe_v1_1.start_price_range.size = 8
+
+-- Parse: Start Price Range
+binance_binancespot_fixapi_sbe_v1_1.start_price_range.parse = TvbRange.le_int64
 
 -- Display: Start Price Range
 binance_binancespot_fixapi_sbe_v1_1.start_price_range.display = function(value)
@@ -4875,7 +5202,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.start_price_range.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.start_price_range.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.start_price_range.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.start_price_range.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.start_price_range, range, value, display)
@@ -4888,6 +5215,9 @@ binance_binancespot_fixapi_sbe_v1_1.strategy_id = {}
 
 -- Size: Strategy Id
 binance_binancespot_fixapi_sbe_v1_1.strategy_id.size = 8
+
+-- Parse: Strategy Id
+binance_binancespot_fixapi_sbe_v1_1.strategy_id.parse = TvbRange.le_int64
 
 -- Display: Strategy Id
 binance_binancespot_fixapi_sbe_v1_1.strategy_id.display = function(value)
@@ -4903,7 +5233,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.strategy_id.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.strategy_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.strategy_id.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.strategy_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.strategy_id, range, value, display)
@@ -4982,6 +5312,9 @@ binance_binancespot_fixapi_sbe_v1_1.symbol_length = {}
 -- Size: Symbol Length
 binance_binancespot_fixapi_sbe_v1_1.symbol_length.size = 1
 
+-- Parse: Symbol Length
+binance_binancespot_fixapi_sbe_v1_1.symbol_length.parse = TvbRange.uint
+
 -- Display: Symbol Length
 binance_binancespot_fixapi_sbe_v1_1.symbol_length.display = function(value)
   return "Symbol Length: "..value
@@ -4991,7 +5324,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.symbol_length.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.symbol_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.symbol_length.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.symbol_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.symbol_length, range, value, display)
@@ -5024,6 +5357,9 @@ binance_binancespot_fixapi_sbe_v1_1.target_comp_id_length = {}
 -- Size: Target Comp Id Length
 binance_binancespot_fixapi_sbe_v1_1.target_comp_id_length.size = 1
 
+-- Parse: Target Comp Id Length
+binance_binancespot_fixapi_sbe_v1_1.target_comp_id_length.parse = TvbRange.uint
+
 -- Display: Target Comp Id Length
 binance_binancespot_fixapi_sbe_v1_1.target_comp_id_length.display = function(value)
   return "Target Comp Id Length: "..value
@@ -5033,7 +5369,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.target_comp_id_length.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.target_comp_id_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.target_comp_id_length.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.target_comp_id_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.target_comp_id_length, range, value, display)
@@ -5046,6 +5382,9 @@ binance_binancespot_fixapi_sbe_v1_1.target_strategy = {}
 
 -- Size: Target Strategy
 binance_binancespot_fixapi_sbe_v1_1.target_strategy.size = 4
+
+-- Parse: Target Strategy
+binance_binancespot_fixapi_sbe_v1_1.target_strategy.parse = TvbRange.le_int
 
 -- Display: Target Strategy
 binance_binancespot_fixapi_sbe_v1_1.target_strategy.display = function(value)
@@ -5061,7 +5400,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.target_strategy.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.target_strategy.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = binance_binancespot_fixapi_sbe_v1_1.target_strategy.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.target_strategy.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.target_strategy, range, value, display)
@@ -5074,6 +5413,9 @@ binance_binancespot_fixapi_sbe_v1_1.template_id = {}
 
 -- Size: Template Id
 binance_binancespot_fixapi_sbe_v1_1.template_id.size = 2
+
+-- Parse: Template Id
+binance_binancespot_fixapi_sbe_v1_1.template_id.parse = TvbRange.le_uint
 
 -- Display: Template Id
 binance_binancespot_fixapi_sbe_v1_1.template_id.labels = {
@@ -5116,7 +5458,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.template_id.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.template_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.template_id.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.template_id, range, value, display)
@@ -5149,6 +5491,9 @@ binance_binancespot_fixapi_sbe_v1_1.test_req_id_length = {}
 -- Size: Test Req Id Length
 binance_binancespot_fixapi_sbe_v1_1.test_req_id_length.size = 1
 
+-- Parse: Test Req Id Length
+binance_binancespot_fixapi_sbe_v1_1.test_req_id_length.parse = TvbRange.uint
+
 -- Display: Test Req Id Length
 binance_binancespot_fixapi_sbe_v1_1.test_req_id_length.display = function(value)
   return "Test Req Id Length: "..value
@@ -5158,7 +5503,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.test_req_id_length.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.test_req_id_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.test_req_id_length.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.test_req_id_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.test_req_id_length, range, value, display)
@@ -5191,6 +5536,9 @@ binance_binancespot_fixapi_sbe_v1_1.text_length = {}
 -- Size: Text Length
 binance_binancespot_fixapi_sbe_v1_1.text_length.size = 2
 
+-- Parse: Text Length
+binance_binancespot_fixapi_sbe_v1_1.text_length.parse = TvbRange.le_uint
+
 -- Display: Text Length
 binance_binancespot_fixapi_sbe_v1_1.text_length.display = function(value)
   return "Text Length: "..value
@@ -5200,7 +5548,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.text_length.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.text_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.text_length.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.text_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.text_length, range, value, display)
@@ -5271,6 +5619,9 @@ binance_binancespot_fixapi_sbe_v1_1.total_affected_orders = {}
 -- Size: Total Affected Orders
 binance_binancespot_fixapi_sbe_v1_1.total_affected_orders.size = 8
 
+-- Parse: Total Affected Orders
+binance_binancespot_fixapi_sbe_v1_1.total_affected_orders.parse = TvbRange.le_int64
+
 -- Display: Total Affected Orders
 binance_binancespot_fixapi_sbe_v1_1.total_affected_orders.display = function(value)
   -- Check if field has value
@@ -5285,7 +5636,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.total_affected_orders.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.total_affected_orders.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.total_affected_orders.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.total_affected_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.total_affected_orders, range, value, display)
@@ -5298,6 +5649,9 @@ binance_binancespot_fixapi_sbe_v1_1.trade_group_id = {}
 
 -- Size: Trade Group Id
 binance_binancespot_fixapi_sbe_v1_1.trade_group_id.size = 8
+
+-- Parse: Trade Group Id
+binance_binancespot_fixapi_sbe_v1_1.trade_group_id.parse = TvbRange.le_int64
 
 -- Display: Trade Group Id
 binance_binancespot_fixapi_sbe_v1_1.trade_group_id.display = function(value)
@@ -5313,7 +5667,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.trade_group_id.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.trade_group_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.trade_group_id.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.trade_group_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.trade_group_id, range, value, display)
@@ -5327,6 +5681,9 @@ binance_binancespot_fixapi_sbe_v1_1.trade_id = {}
 -- Size: Trade Id
 binance_binancespot_fixapi_sbe_v1_1.trade_id.size = 8
 
+-- Parse: Trade Id
+binance_binancespot_fixapi_sbe_v1_1.trade_id.parse = TvbRange.le_int64
+
 -- Display: Trade Id
 binance_binancespot_fixapi_sbe_v1_1.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -5336,7 +5693,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.trade_id.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.trade_id, range, value, display)
@@ -5349,6 +5706,9 @@ binance_binancespot_fixapi_sbe_v1_1.trade_id_optional = {}
 
 -- Size: Trade Id Optional
 binance_binancespot_fixapi_sbe_v1_1.trade_id_optional.size = 8
+
+-- Parse: Trade Id Optional
+binance_binancespot_fixapi_sbe_v1_1.trade_id_optional.parse = TvbRange.le_int64
 
 -- Display: Trade Id Optional
 binance_binancespot_fixapi_sbe_v1_1.trade_id_optional.display = function(value)
@@ -5364,7 +5724,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.trade_id_optional.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.trade_id_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.trade_id_optional.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.trade_id_optional.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.trade_id_optional, range, value, display)
@@ -5378,11 +5738,14 @@ binance_binancespot_fixapi_sbe_v1_1.trailing_time = {}
 -- Size: Trailing Time
 binance_binancespot_fixapi_sbe_v1_1.trailing_time.size = 8
 
+-- Parse: Trailing Time
+binance_binancespot_fixapi_sbe_v1_1.trailing_time.parse = TvbRange.le_int64
+
 -- Dissect: Trailing Time
 binance_binancespot_fixapi_sbe_v1_1.trailing_time.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.trailing_time.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.trailing_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_binance_binancespot_fixapi_sbe_v1_1.fields.trailing_time
@@ -5408,11 +5771,14 @@ binance_binancespot_fixapi_sbe_v1_1.transact_time = {}
 -- Size: Transact Time
 binance_binancespot_fixapi_sbe_v1_1.transact_time.size = 8
 
+-- Parse: Transact Time
+binance_binancespot_fixapi_sbe_v1_1.transact_time.parse = TvbRange.le_int64
+
 -- Dissect: Transact Time
 binance_binancespot_fixapi_sbe_v1_1.transact_time.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.transact_time.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.transact_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_binance_binancespot_fixapi_sbe_v1_1.fields.transact_time
@@ -5431,11 +5797,14 @@ binance_binancespot_fixapi_sbe_v1_1.transact_time_optional = {}
 -- Size: Transact Time Optional
 binance_binancespot_fixapi_sbe_v1_1.transact_time_optional.size = 8
 
+-- Parse: Transact Time Optional
+binance_binancespot_fixapi_sbe_v1_1.transact_time_optional.parse = TvbRange.le_int64
+
 -- Dissect: Transact Time Optional
 binance_binancespot_fixapi_sbe_v1_1.transact_time_optional.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.transact_time_optional.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.transact_time_optional.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_binance_binancespot_fixapi_sbe_v1_1.fields.transact_time_optional
@@ -5512,6 +5881,9 @@ binance_binancespot_fixapi_sbe_v1_1.trigger_price = {}
 -- Size: Trigger Price
 binance_binancespot_fixapi_sbe_v1_1.trigger_price.size = 8
 
+-- Parse: Trigger Price
+binance_binancespot_fixapi_sbe_v1_1.trigger_price.parse = TvbRange.le_int64
+
 -- Display: Trigger Price
 binance_binancespot_fixapi_sbe_v1_1.trigger_price.display = function(value)
   -- Check if field has value
@@ -5526,7 +5898,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.trigger_price.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.trigger_price.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.trigger_price.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.trigger_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.trigger_price, range, value, display)
@@ -5645,6 +6017,9 @@ binance_binancespot_fixapi_sbe_v1_1.trigger_trailing_delta_bips = {}
 -- Size: Trigger Trailing Delta Bips
 binance_binancespot_fixapi_sbe_v1_1.trigger_trailing_delta_bips.size = 8
 
+-- Parse: Trigger Trailing Delta Bips
+binance_binancespot_fixapi_sbe_v1_1.trigger_trailing_delta_bips.parse = TvbRange.le_uint64
+
 -- Display: Trigger Trailing Delta Bips
 binance_binancespot_fixapi_sbe_v1_1.trigger_trailing_delta_bips.display = function(value)
   -- Check if field has value
@@ -5659,7 +6034,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.trigger_trailing_delta_bips.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.trigger_trailing_delta_bips.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.trigger_trailing_delta_bips.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.trigger_trailing_delta_bips.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.trigger_trailing_delta_bips, range, value, display)
@@ -5743,6 +6118,9 @@ binance_binancespot_fixapi_sbe_v1_1.username_length = {}
 -- Size: Username Length
 binance_binancespot_fixapi_sbe_v1_1.username_length.size = 2
 
+-- Parse: Username Length
+binance_binancespot_fixapi_sbe_v1_1.username_length.parse = TvbRange.le_uint
+
 -- Display: Username Length
 binance_binancespot_fixapi_sbe_v1_1.username_length.display = function(value)
   return "Username Length: "..value
@@ -5752,7 +6130,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.username_length.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.username_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.username_length.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.username_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.username_length, range, value, display)
@@ -5785,6 +6163,9 @@ binance_binancespot_fixapi_sbe_v1_1.uuid_length = {}
 -- Size: Uuid Length
 binance_binancespot_fixapi_sbe_v1_1.uuid_length.size = 1
 
+-- Parse: Uuid Length
+binance_binancespot_fixapi_sbe_v1_1.uuid_length.parse = TvbRange.uint
+
 -- Display: Uuid Length
 binance_binancespot_fixapi_sbe_v1_1.uuid_length.display = function(value)
   return "Uuid Length: "..value
@@ -5794,7 +6175,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.uuid_length.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.uuid_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.uuid_length.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.uuid_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.uuid_length, range, value, display)
@@ -5807,6 +6188,9 @@ binance_binancespot_fixapi_sbe_v1_1.version = {}
 
 -- Size: Version
 binance_binancespot_fixapi_sbe_v1_1.version.size = 2
+
+-- Parse: Version
+binance_binancespot_fixapi_sbe_v1_1.version.parse = TvbRange.le_uint
 
 -- Display: Version
 binance_binancespot_fixapi_sbe_v1_1.version.display = function(value)
@@ -5821,7 +6205,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.version.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.version.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.version.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.version, range, value, display)
@@ -5834,6 +6218,9 @@ binance_binancespot_fixapi_sbe_v1_1.working_floor = {}
 
 -- Size: Working Floor
 binance_binancespot_fixapi_sbe_v1_1.working_floor.size = 1
+
+-- Parse: Working Floor
+binance_binancespot_fixapi_sbe_v1_1.working_floor.parse = TvbRange.uint
 
 -- Display: Working Floor
 binance_binancespot_fixapi_sbe_v1_1.working_floor.display = function(value)
@@ -5860,7 +6247,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.working_floor.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.working_floor.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.working_floor.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.working_floor.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.working_floor, range, value, display)
@@ -5873,6 +6260,9 @@ binance_binancespot_fixapi_sbe_v1_1.working_indicator = {}
 
 -- Size: Working Indicator
 binance_binancespot_fixapi_sbe_v1_1.working_indicator.size = 1
+
+-- Parse: Working Indicator
+binance_binancespot_fixapi_sbe_v1_1.working_indicator.parse = TvbRange.uint
 
 -- Display: Working Indicator
 binance_binancespot_fixapi_sbe_v1_1.working_indicator.display = function(value)
@@ -5893,7 +6283,7 @@ end
 binance_binancespot_fixapi_sbe_v1_1.working_indicator.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.working_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = binance_binancespot_fixapi_sbe_v1_1.working_indicator.parse(range)
   local display = binance_binancespot_fixapi_sbe_v1_1.working_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_binance_binancespot_fixapi_sbe_v1_1.fields.working_indicator, range, value, display)
@@ -5907,11 +6297,14 @@ binance_binancespot_fixapi_sbe_v1_1.working_time = {}
 -- Size: Working Time
 binance_binancespot_fixapi_sbe_v1_1.working_time.size = 8
 
+-- Parse: Working Time
+binance_binancespot_fixapi_sbe_v1_1.working_time.parse = TvbRange.le_int64
+
 -- Dissect: Working Time
 binance_binancespot_fixapi_sbe_v1_1.working_time.dissect = function(buffer, offset, packet, parent)
   local length = binance_binancespot_fixapi_sbe_v1_1.working_time.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = binance_binancespot_fixapi_sbe_v1_1.working_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_binance_binancespot_fixapi_sbe_v1_1.fields.working_time

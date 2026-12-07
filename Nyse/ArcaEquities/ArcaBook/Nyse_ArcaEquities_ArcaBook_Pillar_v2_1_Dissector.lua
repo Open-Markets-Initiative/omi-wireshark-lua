@@ -179,6 +179,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.auction_time = {}
 -- Size: Auction Time
 nyse_arcaequities_arcabook_pillar_v2_1.auction_time.size = 2
 
+-- Parse: Auction Time
+nyse_arcaequities_arcabook_pillar_v2_1.auction_time.parse = TvbRange.le_uint
+
 -- Display: Auction Time
 nyse_arcaequities_arcabook_pillar_v2_1.auction_time.display = function(value)
   local hour = math.floor(value / 100)
@@ -191,7 +194,7 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.auction_time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaequities_arcabook_pillar_v2_1.auction_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaequities_arcabook_pillar_v2_1.auction_time.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.auction_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.auction_time, range, value, display)
@@ -254,6 +257,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.closing_only_clearing_price = {}
 -- Size: Closing Only Clearing Price
 nyse_arcaequities_arcabook_pillar_v2_1.closing_only_clearing_price.size = 4
 
+-- Parse: Closing Only Clearing Price
+nyse_arcaequities_arcabook_pillar_v2_1.closing_only_clearing_price.parse = TvbRange.le_uint
+
 -- Display: Closing Only Clearing Price
 nyse_arcaequities_arcabook_pillar_v2_1.closing_only_clearing_price.display = function(value)
   return "Closing Only Clearing Price: "..value
@@ -263,7 +269,7 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.closing_only_clearing_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaequities_arcabook_pillar_v2_1.closing_only_clearing_price.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaequities_arcabook_pillar_v2_1.closing_only_clearing_price.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.closing_only_clearing_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.closing_only_clearing_price, range, value, display)
@@ -277,6 +283,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.continuous_book_clearing_price = {}
 -- Size: Continuous Book Clearing Price
 nyse_arcaequities_arcabook_pillar_v2_1.continuous_book_clearing_price.size = 4
 
+-- Parse: Continuous Book Clearing Price
+nyse_arcaequities_arcabook_pillar_v2_1.continuous_book_clearing_price.parse = TvbRange.le_uint
+
 -- Display: Continuous Book Clearing Price
 nyse_arcaequities_arcabook_pillar_v2_1.continuous_book_clearing_price.display = function(value)
   return "Continuous Book Clearing Price: "..value
@@ -286,7 +295,7 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.continuous_book_clearing_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaequities_arcabook_pillar_v2_1.continuous_book_clearing_price.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaequities_arcabook_pillar_v2_1.continuous_book_clearing_price.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.continuous_book_clearing_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.continuous_book_clearing_price, range, value, display)
@@ -299,6 +308,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.delete_reason_code = {}
 
 -- Size: Delete Reason Code
 nyse_arcaequities_arcabook_pillar_v2_1.delete_reason_code.size = 1
+
+-- Parse: Delete Reason Code
+nyse_arcaequities_arcabook_pillar_v2_1.delete_reason_code.parse = TvbRange.uint
 
 -- Display: Delete Reason Code
 nyse_arcaequities_arcabook_pillar_v2_1.delete_reason_code.labels = {
@@ -316,7 +328,7 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.delete_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaequities_arcabook_pillar_v2_1.delete_reason_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaequities_arcabook_pillar_v2_1.delete_reason_code.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.delete_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.delete_reason_code, range, value, display)
@@ -329,6 +341,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.delivery_flag = {}
 
 -- Size: Delivery Flag
 nyse_arcaequities_arcabook_pillar_v2_1.delivery_flag.size = 1
+
+-- Parse: Delivery Flag
+nyse_arcaequities_arcabook_pillar_v2_1.delivery_flag.parse = TvbRange.uint
 
 -- Display: Delivery Flag
 nyse_arcaequities_arcabook_pillar_v2_1.delivery_flag.labels = {
@@ -353,7 +368,7 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.delivery_flag.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaequities_arcabook_pillar_v2_1.delivery_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaequities_arcabook_pillar_v2_1.delivery_flag.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.delivery_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.delivery_flag, range, value, display)
@@ -366,6 +381,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.execution_reason_code = {}
 
 -- Size: Execution Reason Code
 nyse_arcaequities_arcabook_pillar_v2_1.execution_reason_code.size = 1
+
+-- Parse: Execution Reason Code
+nyse_arcaequities_arcabook_pillar_v2_1.execution_reason_code.parse = TvbRange.uint
 
 -- Display: Execution Reason Code
 nyse_arcaequities_arcabook_pillar_v2_1.execution_reason_code.labels = {
@@ -382,7 +400,7 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.execution_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaequities_arcabook_pillar_v2_1.execution_reason_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaequities_arcabook_pillar_v2_1.execution_reason_code.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.execution_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.execution_reason_code, range, value, display)
@@ -396,6 +414,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.firm_id = {}
 -- Size: Firm Id
 nyse_arcaequities_arcabook_pillar_v2_1.firm_id.size = 5
 
+-- Parse: Firm Id
+nyse_arcaequities_arcabook_pillar_v2_1.firm_id.parse = TvbRange.bytes
+
 -- Display: Firm Id
 nyse_arcaequities_arcabook_pillar_v2_1.firm_id.display = function(value)
   return "Firm Id: "..value
@@ -405,7 +426,7 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.firm_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaequities_arcabook_pillar_v2_1.firm_id.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_arcaequities_arcabook_pillar_v2_1.firm_id.parse(range):tohex(false, " ")
   local display = nyse_arcaequities_arcabook_pillar_v2_1.firm_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.firm_id, range, range:raw(), display)
@@ -455,6 +476,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.indicative_match_price = {}
 -- Size: Indicative Match Price
 nyse_arcaequities_arcabook_pillar_v2_1.indicative_match_price.size = 4
 
+-- Parse: Indicative Match Price
+nyse_arcaequities_arcabook_pillar_v2_1.indicative_match_price.parse = TvbRange.le_uint
+
 -- Display: Indicative Match Price
 nyse_arcaequities_arcabook_pillar_v2_1.indicative_match_price.display = function(value)
   return "Indicative Match Price: "..value
@@ -464,7 +488,7 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.indicative_match_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaequities_arcabook_pillar_v2_1.indicative_match_price.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaequities_arcabook_pillar_v2_1.indicative_match_price.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.indicative_match_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.indicative_match_price, range, value, display)
@@ -478,6 +502,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.market_imbalance_qty = {}
 -- Size: Market Imbalance Qty
 nyse_arcaequities_arcabook_pillar_v2_1.market_imbalance_qty.size = 4
 
+-- Parse: Market Imbalance Qty
+nyse_arcaequities_arcabook_pillar_v2_1.market_imbalance_qty.parse = TvbRange.le_int
+
 -- Display: Market Imbalance Qty
 nyse_arcaequities_arcabook_pillar_v2_1.market_imbalance_qty.display = function(value)
   return "Market Imbalance Qty: "..value
@@ -487,7 +514,7 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.market_imbalance_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaequities_arcabook_pillar_v2_1.market_imbalance_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_arcaequities_arcabook_pillar_v2_1.market_imbalance_qty.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.market_imbalance_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.market_imbalance_qty, range, value, display)
@@ -501,6 +528,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.message_size = {}
 -- Size: Message Size
 nyse_arcaequities_arcabook_pillar_v2_1.message_size.size = 2
 
+-- Parse: Message Size
+nyse_arcaequities_arcabook_pillar_v2_1.message_size.parse = TvbRange.le_uint
+
 -- Display: Message Size
 nyse_arcaequities_arcabook_pillar_v2_1.message_size.display = function(value)
   return "Message Size: "..value
@@ -510,7 +540,7 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.message_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaequities_arcabook_pillar_v2_1.message_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaequities_arcabook_pillar_v2_1.message_size.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.message_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.message_size, range, value, display)
@@ -523,6 +553,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.message_type = {}
 
 -- Size: Message Type
 nyse_arcaequities_arcabook_pillar_v2_1.message_type.size = 2
+
+-- Parse: Message Type
+nyse_arcaequities_arcabook_pillar_v2_1.message_type.parse = TvbRange.le_uint
 
 -- Display: Message Type
 nyse_arcaequities_arcabook_pillar_v2_1.message_type.labels = {
@@ -544,7 +577,7 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaequities_arcabook_pillar_v2_1.message_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaequities_arcabook_pillar_v2_1.message_type.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.message_type, range, value, display)
@@ -557,6 +590,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.modify_reason_code = {}
 
 -- Size: Modify Reason Code
 nyse_arcaequities_arcabook_pillar_v2_1.modify_reason_code.size = 1
+
+-- Parse: Modify Reason Code
+nyse_arcaequities_arcabook_pillar_v2_1.modify_reason_code.parse = TvbRange.uint
 
 -- Display: Modify Reason Code
 nyse_arcaequities_arcabook_pillar_v2_1.modify_reason_code.labels = {
@@ -574,7 +610,7 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.modify_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaequities_arcabook_pillar_v2_1.modify_reason_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaequities_arcabook_pillar_v2_1.modify_reason_code.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.modify_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.modify_reason_code, range, value, display)
@@ -588,6 +624,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.nanoseconds = {}
 -- Size: Nanoseconds
 nyse_arcaequities_arcabook_pillar_v2_1.nanoseconds.size = 4
 
+-- Parse: Nanoseconds
+nyse_arcaequities_arcabook_pillar_v2_1.nanoseconds.parse = TvbRange.le_uint
+
 -- Display: Nanoseconds
 nyse_arcaequities_arcabook_pillar_v2_1.nanoseconds.display = function(value)
   return "Nanoseconds: "..value
@@ -597,7 +636,7 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaequities_arcabook_pillar_v2_1.nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaequities_arcabook_pillar_v2_1.nanoseconds.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.nanoseconds, range, value, display)
@@ -611,6 +650,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.number_msgs = {}
 -- Size: Number Msgs
 nyse_arcaequities_arcabook_pillar_v2_1.number_msgs.size = 1
 
+-- Parse: Number Msgs
+nyse_arcaequities_arcabook_pillar_v2_1.number_msgs.parse = TvbRange.uint
+
 -- Display: Number Msgs
 nyse_arcaequities_arcabook_pillar_v2_1.number_msgs.display = function(value)
   return "Number Msgs: "..value
@@ -620,7 +662,7 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.number_msgs.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaequities_arcabook_pillar_v2_1.number_msgs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaequities_arcabook_pillar_v2_1.number_msgs.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.number_msgs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.number_msgs, range, value, display)
@@ -634,6 +676,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.order_id = {}
 -- Size: Order Id
 nyse_arcaequities_arcabook_pillar_v2_1.order_id.size = 4
 
+-- Parse: Order Id
+nyse_arcaequities_arcabook_pillar_v2_1.order_id.parse = TvbRange.le_uint
+
 -- Display: Order Id
 nyse_arcaequities_arcabook_pillar_v2_1.order_id.display = function(value)
   return "Order Id: "..value
@@ -643,7 +688,7 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.order_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaequities_arcabook_pillar_v2_1.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaequities_arcabook_pillar_v2_1.order_id.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.order_id, range, value, display)
@@ -656,6 +701,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.order_idgtc_indicator = {}
 
 -- Size: Order Idgtc Indicator
 nyse_arcaequities_arcabook_pillar_v2_1.order_idgtc_indicator.size = 1
+
+-- Parse: Order Idgtc Indicator
+nyse_arcaequities_arcabook_pillar_v2_1.order_idgtc_indicator.parse = TvbRange.uint
 
 -- Display: Order Idgtc Indicator
 nyse_arcaequities_arcabook_pillar_v2_1.order_idgtc_indicator.labels = {
@@ -671,7 +719,7 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.order_idgtc_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaequities_arcabook_pillar_v2_1.order_idgtc_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaequities_arcabook_pillar_v2_1.order_idgtc_indicator.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.order_idgtc_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.order_idgtc_indicator, range, value, display)
@@ -685,6 +733,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.paired_qty = {}
 -- Size: Paired Qty
 nyse_arcaequities_arcabook_pillar_v2_1.paired_qty.size = 4
 
+-- Parse: Paired Qty
+nyse_arcaequities_arcabook_pillar_v2_1.paired_qty.parse = TvbRange.le_uint
+
 -- Display: Paired Qty
 nyse_arcaequities_arcabook_pillar_v2_1.paired_qty.display = function(value)
   return "Paired Qty: "..value
@@ -694,7 +745,7 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.paired_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaequities_arcabook_pillar_v2_1.paired_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaequities_arcabook_pillar_v2_1.paired_qty.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.paired_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.paired_qty, range, value, display)
@@ -708,6 +759,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.pkt_size = {}
 -- Size: Pkt Size
 nyse_arcaequities_arcabook_pillar_v2_1.pkt_size.size = 2
 
+-- Parse: Pkt Size
+nyse_arcaequities_arcabook_pillar_v2_1.pkt_size.parse = TvbRange.le_uint
+
 -- Display: Pkt Size
 nyse_arcaequities_arcabook_pillar_v2_1.pkt_size.display = function(value)
   return "Pkt Size: "..value
@@ -717,7 +771,7 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.pkt_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaequities_arcabook_pillar_v2_1.pkt_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaequities_arcabook_pillar_v2_1.pkt_size.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.pkt_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.pkt_size, range, value, display)
@@ -731,6 +785,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.price = {}
 -- Size: Price
 nyse_arcaequities_arcabook_pillar_v2_1.price.size = 4
 
+-- Parse: Price
+nyse_arcaequities_arcabook_pillar_v2_1.price.parse = TvbRange.le_uint
+
 -- Display: Price
 nyse_arcaequities_arcabook_pillar_v2_1.price.display = function(value)
   return "Price: "..value
@@ -740,7 +797,7 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaequities_arcabook_pillar_v2_1.price.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaequities_arcabook_pillar_v2_1.price.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.price, range, value, display)
@@ -754,11 +811,14 @@ nyse_arcaequities_arcabook_pillar_v2_1.seconds = {}
 -- Size: Seconds
 nyse_arcaequities_arcabook_pillar_v2_1.seconds.size = 4
 
+-- Parse: Seconds
+nyse_arcaequities_arcabook_pillar_v2_1.seconds.parse = TvbRange.le_uint
+
 -- Dissect: Seconds
 nyse_arcaequities_arcabook_pillar_v2_1.seconds.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaequities_arcabook_pillar_v2_1.seconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaequities_arcabook_pillar_v2_1.seconds.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.seconds
@@ -777,6 +837,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.seq_num = {}
 -- Size: Seq Num
 nyse_arcaequities_arcabook_pillar_v2_1.seq_num.size = 4
 
+-- Parse: Seq Num
+nyse_arcaequities_arcabook_pillar_v2_1.seq_num.parse = TvbRange.le_uint
+
 -- Display: Seq Num
 nyse_arcaequities_arcabook_pillar_v2_1.seq_num.display = function(value)
   return "Seq Num: "..value
@@ -786,7 +849,7 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaequities_arcabook_pillar_v2_1.seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaequities_arcabook_pillar_v2_1.seq_num.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.seq_num, range, value, display)
@@ -843,6 +906,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.source_time = {}
 -- Size: Source Time
 nyse_arcaequities_arcabook_pillar_v2_1.source_time.size = 4
 
+-- Parse: Source Time
+nyse_arcaequities_arcabook_pillar_v2_1.source_time.parse = TvbRange.le_uint
+
 -- Store: Source Time
 nyse_arcaequities_arcabook_pillar_v2_1.source_time.current = nil
 
@@ -859,7 +925,7 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.source_time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaequities_arcabook_pillar_v2_1.source_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaequities_arcabook_pillar_v2_1.source_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.source_time
@@ -878,6 +944,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.source_time_ns = {}
 -- Size: Source Time Ns
 nyse_arcaequities_arcabook_pillar_v2_1.source_time_ns.size = 4
 
+-- Parse: Source Time Ns
+nyse_arcaequities_arcabook_pillar_v2_1.source_time_ns.parse = TvbRange.le_uint
+
 -- Display: Source Time Ns
 nyse_arcaequities_arcabook_pillar_v2_1.source_time_ns.display = function(value)
   return "Source Time Ns: "..value
@@ -887,7 +956,7 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.source_time_ns.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaequities_arcabook_pillar_v2_1.source_time_ns.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaequities_arcabook_pillar_v2_1.source_time_ns.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.source_time_ns.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.source_time_ns, range, value, display)
@@ -901,6 +970,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.ssr_filing_price = {}
 -- Size: Ssr Filing Price
 nyse_arcaequities_arcabook_pillar_v2_1.ssr_filing_price.size = 4
 
+-- Parse: Ssr Filing Price
+nyse_arcaequities_arcabook_pillar_v2_1.ssr_filing_price.parse = TvbRange.le_uint
+
 -- Display: Ssr Filing Price
 nyse_arcaequities_arcabook_pillar_v2_1.ssr_filing_price.display = function(value)
   return "Ssr Filing Price: "..value
@@ -910,7 +982,7 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.ssr_filing_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaequities_arcabook_pillar_v2_1.ssr_filing_price.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaequities_arcabook_pillar_v2_1.ssr_filing_price.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.ssr_filing_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.ssr_filing_price, range, value, display)
@@ -924,6 +996,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.symbol_index = {}
 -- Size: Symbol Index
 nyse_arcaequities_arcabook_pillar_v2_1.symbol_index.size = 4
 
+-- Parse: Symbol Index
+nyse_arcaequities_arcabook_pillar_v2_1.symbol_index.parse = TvbRange.le_uint
+
 -- Display: Symbol Index
 nyse_arcaequities_arcabook_pillar_v2_1.symbol_index.display = function(value)
   return "Symbol Index: "..value
@@ -933,7 +1008,7 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.symbol_index.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaequities_arcabook_pillar_v2_1.symbol_index.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaequities_arcabook_pillar_v2_1.symbol_index.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.symbol_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.symbol_index, range, value, display)
@@ -947,6 +1022,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.symbol_seq_num = {}
 -- Size: Symbol Seq Num
 nyse_arcaequities_arcabook_pillar_v2_1.symbol_seq_num.size = 4
 
+-- Parse: Symbol Seq Num
+nyse_arcaequities_arcabook_pillar_v2_1.symbol_seq_num.parse = TvbRange.le_uint
+
 -- Display: Symbol Seq Num
 nyse_arcaequities_arcabook_pillar_v2_1.symbol_seq_num.display = function(value)
   return "Symbol Seq Num: "..value
@@ -956,7 +1034,7 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.symbol_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaequities_arcabook_pillar_v2_1.symbol_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaequities_arcabook_pillar_v2_1.symbol_seq_num.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.symbol_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.symbol_seq_num, range, value, display)
@@ -970,6 +1048,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.total_imbalance_qty = {}
 -- Size: Total Imbalance Qty
 nyse_arcaequities_arcabook_pillar_v2_1.total_imbalance_qty.size = 4
 
+-- Parse: Total Imbalance Qty
+nyse_arcaequities_arcabook_pillar_v2_1.total_imbalance_qty.parse = TvbRange.le_int
+
 -- Display: Total Imbalance Qty
 nyse_arcaequities_arcabook_pillar_v2_1.total_imbalance_qty.display = function(value)
   return "Total Imbalance Qty: "..value
@@ -979,7 +1060,7 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.total_imbalance_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaequities_arcabook_pillar_v2_1.total_imbalance_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_arcaequities_arcabook_pillar_v2_1.total_imbalance_qty.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.total_imbalance_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.total_imbalance_qty, range, value, display)
@@ -993,6 +1074,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.trade_id = {}
 -- Size: Trade Id
 nyse_arcaequities_arcabook_pillar_v2_1.trade_id.size = 4
 
+-- Parse: Trade Id
+nyse_arcaequities_arcabook_pillar_v2_1.trade_id.parse = TvbRange.le_uint
+
 -- Display: Trade Id
 nyse_arcaequities_arcabook_pillar_v2_1.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -1002,7 +1086,7 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaequities_arcabook_pillar_v2_1.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaequities_arcabook_pillar_v2_1.trade_id.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.trade_id, range, value, display)
@@ -1015,6 +1099,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.trade_session = {}
 
 -- Size: Trade Session
 nyse_arcaequities_arcabook_pillar_v2_1.trade_session.size = 1
+
+-- Parse: Trade Session
+nyse_arcaequities_arcabook_pillar_v2_1.trade_session.parse = TvbRange.uint
 
 -- Display: Trade Session
 nyse_arcaequities_arcabook_pillar_v2_1.trade_session.labels = {
@@ -1034,7 +1121,7 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.trade_session.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaequities_arcabook_pillar_v2_1.trade_session.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_arcaequities_arcabook_pillar_v2_1.trade_session.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.trade_session.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.trade_session, range, value, display)
@@ -1048,6 +1135,9 @@ nyse_arcaequities_arcabook_pillar_v2_1.volume = {}
 -- Size: Volume
 nyse_arcaequities_arcabook_pillar_v2_1.volume.size = 4
 
+-- Parse: Volume
+nyse_arcaequities_arcabook_pillar_v2_1.volume.parse = TvbRange.le_uint
+
 -- Display: Volume
 nyse_arcaequities_arcabook_pillar_v2_1.volume.display = function(value)
   return "Volume: "..value
@@ -1057,7 +1147,7 @@ end
 nyse_arcaequities_arcabook_pillar_v2_1.volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_arcaequities_arcabook_pillar_v2_1.volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_arcaequities_arcabook_pillar_v2_1.volume.parse(range)
   local display = nyse_arcaequities_arcabook_pillar_v2_1.volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_arcaequities_arcabook_pillar_v2_1.fields.volume, range, value, display)

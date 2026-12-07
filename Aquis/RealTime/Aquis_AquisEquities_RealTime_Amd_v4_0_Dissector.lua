@@ -108,8 +108,8 @@ omi_aquis_aquisequities_realtime_amd_v4_0.fields.message_index = ProtoField.new(
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_aquis_aquisequities_realtime_amd_v4_0.experts.undecoded = ProtoExpert.new("omi.aquis.aquisequities.realtime.amd.v4.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_aquis_aquisequities_realtime_amd_v4_0.experts.trailing_bytes = ProtoExpert.new("omi.aquis.aquisequities.realtime.amd.v4.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_aquis_aquisequities_realtime_amd_v4_0.experts.undecoded = ProtoExpert.new("aquis.aquisequities.realtime.amd.v4.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_aquis_aquisequities_realtime_amd_v4_0.experts.trailing_bytes = ProtoExpert.new("aquis.aquisequities.realtime.amd.v4.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Aquis AquisEquities RealTime Amd 4.0 Formatting
@@ -195,6 +195,9 @@ aquis_aquisequities_realtime_amd_v4_0.closing_buy_qty = {}
 -- Size: Closing Buy Qty
 aquis_aquisequities_realtime_amd_v4_0.closing_buy_qty.size = 4
 
+-- Parse: Closing Buy Qty
+aquis_aquisequities_realtime_amd_v4_0.closing_buy_qty.parse = TvbRange.le_uint
+
 -- Display: Closing Buy Qty
 aquis_aquisequities_realtime_amd_v4_0.closing_buy_qty.display = function(value)
   -- Check if field has value
@@ -209,7 +212,7 @@ end
 aquis_aquisequities_realtime_amd_v4_0.closing_buy_qty.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_realtime_amd_v4_0.closing_buy_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_realtime_amd_v4_0.closing_buy_qty.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.closing_buy_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.closing_buy_qty, range, value, display)
@@ -222,6 +225,9 @@ aquis_aquisequities_realtime_amd_v4_0.closing_sell_qty = {}
 
 -- Size: Closing Sell Qty
 aquis_aquisequities_realtime_amd_v4_0.closing_sell_qty.size = 4
+
+-- Parse: Closing Sell Qty
+aquis_aquisequities_realtime_amd_v4_0.closing_sell_qty.parse = TvbRange.le_uint
 
 -- Display: Closing Sell Qty
 aquis_aquisequities_realtime_amd_v4_0.closing_sell_qty.display = function(value)
@@ -237,7 +243,7 @@ end
 aquis_aquisequities_realtime_amd_v4_0.closing_sell_qty.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_realtime_amd_v4_0.closing_sell_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_realtime_amd_v4_0.closing_sell_qty.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.closing_sell_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.closing_sell_qty, range, value, display)
@@ -290,6 +296,9 @@ aquis_aquisequities_realtime_amd_v4_0.execution_price = {}
 -- Size: Execution Price
 aquis_aquisequities_realtime_amd_v4_0.execution_price.size = 8
 
+-- Parse: Execution Price
+aquis_aquisequities_realtime_amd_v4_0.execution_price.parse = TvbRange.le_uint64
+
 -- Display: Execution Price
 aquis_aquisequities_realtime_amd_v4_0.execution_price.display = function(value)
   return "Price: "..value
@@ -304,7 +313,7 @@ end
 aquis_aquisequities_realtime_amd_v4_0.execution_price.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_realtime_amd_v4_0.execution_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = aquis_aquisequities_realtime_amd_v4_0.execution_price.parse(range)
   local value = aquis_aquisequities_realtime_amd_v4_0.execution_price.translate(raw)
   local display = aquis_aquisequities_realtime_amd_v4_0.execution_price.display(value, buffer, offset, packet, parent)
 
@@ -318,6 +327,9 @@ aquis_aquisequities_realtime_amd_v4_0.indicative_price = {}
 
 -- Size: Indicative Price
 aquis_aquisequities_realtime_amd_v4_0.indicative_price.size = 8
+
+-- Parse: Indicative Price
+aquis_aquisequities_realtime_amd_v4_0.indicative_price.parse = TvbRange.le_uint64
 
 -- Display: Indicative Price
 aquis_aquisequities_realtime_amd_v4_0.indicative_price.display = function(value)
@@ -333,7 +345,7 @@ end
 aquis_aquisequities_realtime_amd_v4_0.indicative_price.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_realtime_amd_v4_0.indicative_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = aquis_aquisequities_realtime_amd_v4_0.indicative_price.parse(range)
   local value = aquis_aquisequities_realtime_amd_v4_0.indicative_price.translate(raw)
   local display = aquis_aquisequities_realtime_amd_v4_0.indicative_price.display(value, buffer, offset, packet, parent)
 
@@ -387,6 +399,9 @@ aquis_aquisequities_realtime_amd_v4_0.lot_size = {}
 -- Size: Lot Size
 aquis_aquisequities_realtime_amd_v4_0.lot_size.size = 8
 
+-- Parse: Lot Size
+aquis_aquisequities_realtime_amd_v4_0.lot_size.parse = TvbRange.le_uint64
+
 -- Display: Lot Size
 aquis_aquisequities_realtime_amd_v4_0.lot_size.display = function(value)
   return "Lot Size: "..value
@@ -396,7 +411,7 @@ end
 aquis_aquisequities_realtime_amd_v4_0.lot_size.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_realtime_amd_v4_0.lot_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = aquis_aquisequities_realtime_amd_v4_0.lot_size.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.lot_size, range, value, display)
@@ -410,6 +425,9 @@ aquis_aquisequities_realtime_amd_v4_0.lot_size_decimal = {}
 -- Size: Lot Size Decimal
 aquis_aquisequities_realtime_amd_v4_0.lot_size_decimal.size = 1
 
+-- Parse: Lot Size Decimal
+aquis_aquisequities_realtime_amd_v4_0.lot_size_decimal.parse = TvbRange.uint
+
 -- Display: Lot Size Decimal
 aquis_aquisequities_realtime_amd_v4_0.lot_size_decimal.display = function(value)
   return "Lot Size Decimal: "..value
@@ -419,7 +437,7 @@ end
 aquis_aquisequities_realtime_amd_v4_0.lot_size_decimal.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_realtime_amd_v4_0.lot_size_decimal.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aquis_aquisequities_realtime_amd_v4_0.lot_size_decimal.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.lot_size_decimal.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.lot_size_decimal, range, value, display)
@@ -433,6 +451,9 @@ aquis_aquisequities_realtime_amd_v4_0.match_vol = {}
 -- Size: Match Vol
 aquis_aquisequities_realtime_amd_v4_0.match_vol.size = 4
 
+-- Parse: Match Vol
+aquis_aquisequities_realtime_amd_v4_0.match_vol.parse = TvbRange.le_uint
+
 -- Display: Match Vol
 aquis_aquisequities_realtime_amd_v4_0.match_vol.display = function(value)
   return "Match Vol: "..value
@@ -442,7 +463,7 @@ end
 aquis_aquisequities_realtime_amd_v4_0.match_vol.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_realtime_amd_v4_0.match_vol.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_realtime_amd_v4_0.match_vol.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.match_vol.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.match_vol, range, value, display)
@@ -456,6 +477,9 @@ aquis_aquisequities_realtime_amd_v4_0.message_count = {}
 -- Size: Message Count
 aquis_aquisequities_realtime_amd_v4_0.message_count.size = 1
 
+-- Parse: Message Count
+aquis_aquisequities_realtime_amd_v4_0.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 aquis_aquisequities_realtime_amd_v4_0.message_count.display = function(value)
   return "Message Count: "..value
@@ -465,7 +489,7 @@ end
 aquis_aquisequities_realtime_amd_v4_0.message_count.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_realtime_amd_v4_0.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aquis_aquisequities_realtime_amd_v4_0.message_count.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.message_count, range, value, display)
@@ -518,6 +542,9 @@ aquis_aquisequities_realtime_amd_v4_0.msg_length = {}
 -- Size: Msg Length
 aquis_aquisequities_realtime_amd_v4_0.msg_length.size = 1
 
+-- Parse: Msg Length
+aquis_aquisequities_realtime_amd_v4_0.msg_length.parse = TvbRange.uint
+
 -- Display: Msg Length
 aquis_aquisequities_realtime_amd_v4_0.msg_length.display = function(value)
   return "Msg Length: "..value
@@ -527,7 +554,7 @@ end
 aquis_aquisequities_realtime_amd_v4_0.msg_length.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_realtime_amd_v4_0.msg_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aquis_aquisequities_realtime_amd_v4_0.msg_length.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.msg_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.msg_length, range, value, display)
@@ -540,6 +567,9 @@ aquis_aquisequities_realtime_amd_v4_0.msg_type = {}
 
 -- Size: Msg Type
 aquis_aquisequities_realtime_amd_v4_0.msg_type.size = 1
+
+-- Parse: Msg Type
+aquis_aquisequities_realtime_amd_v4_0.msg_type.parse = TvbRange.uint
 
 -- Display: Msg Type
 aquis_aquisequities_realtime_amd_v4_0.msg_type.labels = {
@@ -564,7 +594,7 @@ end
 aquis_aquisequities_realtime_amd_v4_0.msg_type.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_realtime_amd_v4_0.msg_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aquis_aquisequities_realtime_amd_v4_0.msg_type.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.msg_type, range, value, display)
@@ -617,6 +647,9 @@ aquis_aquisequities_realtime_amd_v4_0.order_ref = {}
 -- Size: Order Ref
 aquis_aquisequities_realtime_amd_v4_0.order_ref.size = 4
 
+-- Parse: Order Ref
+aquis_aquisequities_realtime_amd_v4_0.order_ref.parse = TvbRange.le_uint
+
 -- Display: Order Ref
 aquis_aquisequities_realtime_amd_v4_0.order_ref.display = function(value)
   -- Check if field has value
@@ -631,7 +664,7 @@ end
 aquis_aquisequities_realtime_amd_v4_0.order_ref.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_realtime_amd_v4_0.order_ref.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_realtime_amd_v4_0.order_ref.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.order_ref.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.order_ref, range, value, display)
@@ -644,6 +677,9 @@ aquis_aquisequities_realtime_amd_v4_0.price = {}
 
 -- Size: Price
 aquis_aquisequities_realtime_amd_v4_0.price.size = 8
+
+-- Parse: Price
+aquis_aquisequities_realtime_amd_v4_0.price.parse = TvbRange.le_uint64
 
 -- Display: Price
 aquis_aquisequities_realtime_amd_v4_0.price.display = function(value)
@@ -659,7 +695,7 @@ end
 aquis_aquisequities_realtime_amd_v4_0.price.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_realtime_amd_v4_0.price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = aquis_aquisequities_realtime_amd_v4_0.price.parse(range)
   local value = aquis_aquisequities_realtime_amd_v4_0.price.translate(raw)
   local display = aquis_aquisequities_realtime_amd_v4_0.price.display(value, buffer, offset, packet, parent)
 
@@ -674,6 +710,9 @@ aquis_aquisequities_realtime_amd_v4_0.quantity = {}
 -- Size: Quantity
 aquis_aquisequities_realtime_amd_v4_0.quantity.size = 4
 
+-- Parse: Quantity
+aquis_aquisequities_realtime_amd_v4_0.quantity.parse = TvbRange.le_uint
+
 -- Display: Quantity
 aquis_aquisequities_realtime_amd_v4_0.quantity.display = function(value)
   return "Quantity: "..value
@@ -683,7 +722,7 @@ end
 aquis_aquisequities_realtime_amd_v4_0.quantity.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_realtime_amd_v4_0.quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_realtime_amd_v4_0.quantity.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.quantity, range, value, display)
@@ -697,6 +736,9 @@ aquis_aquisequities_realtime_amd_v4_0.remaining_quantity = {}
 -- Size: Remaining Quantity
 aquis_aquisequities_realtime_amd_v4_0.remaining_quantity.size = 4
 
+-- Parse: Remaining Quantity
+aquis_aquisequities_realtime_amd_v4_0.remaining_quantity.parse = TvbRange.le_uint
+
 -- Display: Remaining Quantity
 aquis_aquisequities_realtime_amd_v4_0.remaining_quantity.display = function(value)
   return "Quantity: "..value
@@ -706,7 +748,7 @@ end
 aquis_aquisequities_realtime_amd_v4_0.remaining_quantity.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_realtime_amd_v4_0.remaining_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_realtime_amd_v4_0.remaining_quantity.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.remaining_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.remaining_quantity, range, value, display)
@@ -720,6 +762,9 @@ aquis_aquisequities_realtime_amd_v4_0.reserved_20 = {}
 -- Size: Reserved 20
 aquis_aquisequities_realtime_amd_v4_0.reserved_20.size = 20
 
+-- Parse: Reserved 20
+aquis_aquisequities_realtime_amd_v4_0.reserved_20.parse = TvbRange.bytes
+
 -- Display: Reserved 20
 aquis_aquisequities_realtime_amd_v4_0.reserved_20.display = function(value)
   return "Reserved 20: "..value
@@ -729,7 +774,7 @@ end
 aquis_aquisequities_realtime_amd_v4_0.reserved_20.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_realtime_amd_v4_0.reserved_20.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = aquis_aquisequities_realtime_amd_v4_0.reserved_20.parse(range):tohex(false, " ")
   local display = aquis_aquisequities_realtime_amd_v4_0.reserved_20.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.reserved_20, range, range:raw(), display)
@@ -743,6 +788,9 @@ aquis_aquisequities_realtime_amd_v4_0.security_id = {}
 -- Size: Security Id
 aquis_aquisequities_realtime_amd_v4_0.security_id.size = 2
 
+-- Parse: Security Id
+aquis_aquisequities_realtime_amd_v4_0.security_id.parse = TvbRange.le_uint
+
 -- Display: Security Id
 aquis_aquisequities_realtime_amd_v4_0.security_id.display = function(value)
   return "Security Id: "..value
@@ -752,7 +800,7 @@ end
 aquis_aquisequities_realtime_amd_v4_0.security_id.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_realtime_amd_v4_0.security_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_realtime_amd_v4_0.security_id.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.security_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.security_id, range, value, display)
@@ -766,6 +814,9 @@ aquis_aquisequities_realtime_amd_v4_0.seq_no = {}
 -- Size: Seq No
 aquis_aquisequities_realtime_amd_v4_0.seq_no.size = 4
 
+-- Parse: Seq No
+aquis_aquisequities_realtime_amd_v4_0.seq_no.parse = TvbRange.le_uint
+
 -- Display: Seq No
 aquis_aquisequities_realtime_amd_v4_0.seq_no.display = function(value)
   return "Seq No: "..value
@@ -775,7 +826,7 @@ end
 aquis_aquisequities_realtime_amd_v4_0.seq_no.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_realtime_amd_v4_0.seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_realtime_amd_v4_0.seq_no.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.seq_no, range, value, display)
@@ -788,6 +839,9 @@ aquis_aquisequities_realtime_amd_v4_0.side = {}
 
 -- Size: Side
 aquis_aquisequities_realtime_amd_v4_0.side.size = 1
+
+-- Parse: Side
+aquis_aquisequities_realtime_amd_v4_0.side.parse = TvbRange.uint
 
 -- Display: Side
 aquis_aquisequities_realtime_amd_v4_0.side.labels = {
@@ -803,7 +857,7 @@ end
 aquis_aquisequities_realtime_amd_v4_0.side.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_realtime_amd_v4_0.side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aquis_aquisequities_realtime_amd_v4_0.side.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.side, range, value, display)
@@ -816,6 +870,9 @@ aquis_aquisequities_realtime_amd_v4_0.threshold = {}
 
 -- Size: Threshold
 aquis_aquisequities_realtime_amd_v4_0.threshold.size = 8
+
+-- Parse: Threshold
+aquis_aquisequities_realtime_amd_v4_0.threshold.parse = TvbRange.le_uint64
 
 -- Display: Threshold
 aquis_aquisequities_realtime_amd_v4_0.threshold.display = function(value)
@@ -831,7 +888,7 @@ end
 aquis_aquisequities_realtime_amd_v4_0.threshold.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_realtime_amd_v4_0.threshold.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = aquis_aquisequities_realtime_amd_v4_0.threshold.parse(range)
   local value = aquis_aquisequities_realtime_amd_v4_0.threshold.translate(raw)
   local display = aquis_aquisequities_realtime_amd_v4_0.threshold.display(value, buffer, offset, packet, parent)
 
@@ -845,6 +902,9 @@ aquis_aquisequities_realtime_amd_v4_0.tick_size = {}
 
 -- Size: Tick Size
 aquis_aquisequities_realtime_amd_v4_0.tick_size.size = 8
+
+-- Parse: Tick Size
+aquis_aquisequities_realtime_amd_v4_0.tick_size.parse = TvbRange.le_uint64
 
 -- Display: Tick Size
 aquis_aquisequities_realtime_amd_v4_0.tick_size.display = function(value)
@@ -860,7 +920,7 @@ end
 aquis_aquisequities_realtime_amd_v4_0.tick_size.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_realtime_amd_v4_0.tick_size.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = aquis_aquisequities_realtime_amd_v4_0.tick_size.parse(range)
   local value = aquis_aquisequities_realtime_amd_v4_0.tick_size.translate(raw)
   local display = aquis_aquisequities_realtime_amd_v4_0.tick_size.display(value, buffer, offset, packet, parent)
 
@@ -875,6 +935,9 @@ aquis_aquisequities_realtime_amd_v4_0.tick_table_id = {}
 -- Size: Tick Table Id
 aquis_aquisequities_realtime_amd_v4_0.tick_table_id.size = 1
 
+-- Parse: Tick Table Id
+aquis_aquisequities_realtime_amd_v4_0.tick_table_id.parse = TvbRange.uint
+
 -- Display: Tick Table Id
 aquis_aquisequities_realtime_amd_v4_0.tick_table_id.display = function(value)
   return "Tick Table Id: "..value
@@ -884,7 +947,7 @@ end
 aquis_aquisequities_realtime_amd_v4_0.tick_table_id.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_realtime_amd_v4_0.tick_table_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aquis_aquisequities_realtime_amd_v4_0.tick_table_id.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.tick_table_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.tick_table_id, range, value, display)
@@ -898,11 +961,14 @@ aquis_aquisequities_realtime_amd_v4_0.timestamp = {}
 -- Size: Timestamp
 aquis_aquisequities_realtime_amd_v4_0.timestamp.size = 8
 
+-- Parse: Timestamp
+aquis_aquisequities_realtime_amd_v4_0.timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Timestamp
 aquis_aquisequities_realtime_amd_v4_0.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_realtime_amd_v4_0.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = aquis_aquisequities_realtime_amd_v4_0.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_aquis_aquisequities_realtime_amd_v4_0.fields.timestamp
@@ -921,6 +987,9 @@ aquis_aquisequities_realtime_amd_v4_0.trade_ref = {}
 -- Size: Trade Ref
 aquis_aquisequities_realtime_amd_v4_0.trade_ref.size = 4
 
+-- Parse: Trade Ref
+aquis_aquisequities_realtime_amd_v4_0.trade_ref.parse = TvbRange.le_uint
+
 -- Display: Trade Ref
 aquis_aquisequities_realtime_amd_v4_0.trade_ref.display = function(value)
   return "Trade Ref: "..value
@@ -930,7 +999,7 @@ end
 aquis_aquisequities_realtime_amd_v4_0.trade_ref.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_realtime_amd_v4_0.trade_ref.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_realtime_amd_v4_0.trade_ref.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.trade_ref.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.trade_ref, range, value, display)
@@ -943,6 +1012,9 @@ aquis_aquisequities_realtime_amd_v4_0.trade_type = {}
 
 -- Size: Trade Type
 aquis_aquisequities_realtime_amd_v4_0.trade_type.size = 1
+
+-- Parse: Trade Type
+aquis_aquisequities_realtime_amd_v4_0.trade_type.parse = TvbRange.uint
 
 -- Display: Trade Type
 aquis_aquisequities_realtime_amd_v4_0.trade_type.labels = {
@@ -963,7 +1035,7 @@ end
 aquis_aquisequities_realtime_amd_v4_0.trade_type.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_realtime_amd_v4_0.trade_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aquis_aquisequities_realtime_amd_v4_0.trade_type.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.trade_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.trade_type, range, value, display)
@@ -977,6 +1049,9 @@ aquis_aquisequities_realtime_amd_v4_0.traded_quantity = {}
 -- Size: Traded Quantity
 aquis_aquisequities_realtime_amd_v4_0.traded_quantity.size = 4
 
+-- Parse: Traded Quantity
+aquis_aquisequities_realtime_amd_v4_0.traded_quantity.parse = TvbRange.le_uint
+
 -- Display: Traded Quantity
 aquis_aquisequities_realtime_amd_v4_0.traded_quantity.display = function(value)
   return "Quantity: "..value
@@ -986,7 +1061,7 @@ end
 aquis_aquisequities_realtime_amd_v4_0.traded_quantity.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_realtime_amd_v4_0.traded_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_realtime_amd_v4_0.traded_quantity.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.traded_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.traded_quantity, range, value, display)
@@ -999,6 +1074,9 @@ aquis_aquisequities_realtime_amd_v4_0.trading_phase = {}
 
 -- Size: Trading Phase
 aquis_aquisequities_realtime_amd_v4_0.trading_phase.size = 1
+
+-- Parse: Trading Phase
+aquis_aquisequities_realtime_amd_v4_0.trading_phase.parse = TvbRange.uint
 
 -- Display: Trading Phase
 aquis_aquisequities_realtime_amd_v4_0.trading_phase.labels = {
@@ -1014,7 +1092,7 @@ end
 aquis_aquisequities_realtime_amd_v4_0.trading_phase.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_realtime_amd_v4_0.trading_phase.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aquis_aquisequities_realtime_amd_v4_0.trading_phase.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.trading_phase.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.trading_phase, range, value, display)
@@ -1027,6 +1105,9 @@ aquis_aquisequities_realtime_amd_v4_0.trading_status = {}
 
 -- Size: Trading Status
 aquis_aquisequities_realtime_amd_v4_0.trading_status.size = 1
+
+-- Parse: Trading Status
+aquis_aquisequities_realtime_amd_v4_0.trading_status.parse = TvbRange.uint
 
 -- Display: Trading Status
 aquis_aquisequities_realtime_amd_v4_0.trading_status.labels = {
@@ -1045,7 +1126,7 @@ end
 aquis_aquisequities_realtime_amd_v4_0.trading_status.dissect = function(buffer, offset, packet, parent)
   local length = aquis_aquisequities_realtime_amd_v4_0.trading_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = aquis_aquisequities_realtime_amd_v4_0.trading_status.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.trading_status, range, value, display)
@@ -1211,6 +1292,9 @@ aquis_aquisequities_realtime_amd_v4_0.market_flags = {}
 -- Size: Market Flags
 aquis_aquisequities_realtime_amd_v4_0.market_flags.size = 1
 
+-- Parse: Market Flags
+aquis_aquisequities_realtime_amd_v4_0.market_flags.parse = TvbRange.le_uint
+
 -- Display: Market Flags
 aquis_aquisequities_realtime_amd_v4_0.market_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -1251,7 +1335,7 @@ end
 aquis_aquisequities_realtime_amd_v4_0.market_flags.dissect = function(buffer, offset, packet, parent)
   local size = aquis_aquisequities_realtime_amd_v4_0.market_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_realtime_amd_v4_0.market_flags.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.market_flags.display(range, value, packet, parent)
   local element = parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.market_flags, range, display)
 
@@ -1375,6 +1459,9 @@ aquis_aquisequities_realtime_amd_v4_0.flags = {}
 -- Size: Flags
 aquis_aquisequities_realtime_amd_v4_0.flags.size = 2
 
+-- Parse: Flags
+aquis_aquisequities_realtime_amd_v4_0.flags.parse = TvbRange.le_uint
+
 -- Display: Flags
 aquis_aquisequities_realtime_amd_v4_0.flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -1435,7 +1522,7 @@ end
 aquis_aquisequities_realtime_amd_v4_0.flags.dissect = function(buffer, offset, packet, parent)
   local size = aquis_aquisequities_realtime_amd_v4_0.flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_realtime_amd_v4_0.flags.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.flags.display(range, value, packet, parent)
   local element = parent:add_le(omi_aquis_aquisequities_realtime_amd_v4_0.fields.flags, range, display)
 
@@ -1580,6 +1667,9 @@ aquis_aquisequities_realtime_amd_v4_0.binary_mmt = {}
 -- Size: Binary Mmt
 aquis_aquisequities_realtime_amd_v4_0.binary_mmt.size = 4
 
+-- Parse: Binary Mmt
+aquis_aquisequities_realtime_amd_v4_0.binary_mmt.parse = TvbRange.le_uint
+
 -- Display: Binary Mmt
 aquis_aquisequities_realtime_amd_v4_0.binary_mmt.display = function(range, value, packet, parent)
   local flags = {}
@@ -1661,7 +1751,7 @@ end
 aquis_aquisequities_realtime_amd_v4_0.binary_mmt.dissect = function(buffer, offset, packet, parent)
   local size = aquis_aquisequities_realtime_amd_v4_0.binary_mmt.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_realtime_amd_v4_0.binary_mmt.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.binary_mmt.display(range, value, packet, parent)
   local element = parent:add_le(omi_aquis_aquisequities_realtime_amd_v4_0.fields.binary_mmt, range, display)
 
@@ -1738,6 +1828,9 @@ aquis_aquisequities_realtime_amd_v4_0.md_flags = {}
 -- Size: Md Flags
 aquis_aquisequities_realtime_amd_v4_0.md_flags.size = 1
 
+-- Parse: Md Flags
+aquis_aquisequities_realtime_amd_v4_0.md_flags.parse = TvbRange.le_uint
+
 -- Display: Md Flags
 aquis_aquisequities_realtime_amd_v4_0.md_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -1764,7 +1857,7 @@ end
 aquis_aquisequities_realtime_amd_v4_0.md_flags.dissect = function(buffer, offset, packet, parent)
   local size = aquis_aquisequities_realtime_amd_v4_0.md_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = aquis_aquisequities_realtime_amd_v4_0.md_flags.parse(range)
   local display = aquis_aquisequities_realtime_amd_v4_0.md_flags.display(range, value, packet, parent)
   local element = parent:add(omi_aquis_aquisequities_realtime_amd_v4_0.fields.md_flags, range, display)
 

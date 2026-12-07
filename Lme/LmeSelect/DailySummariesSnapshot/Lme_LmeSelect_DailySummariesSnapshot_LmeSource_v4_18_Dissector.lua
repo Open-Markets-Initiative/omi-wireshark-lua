@@ -172,6 +172,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.band_count = {}
 -- Size: Band Count
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.band_count.size = 4
 
+-- Parse: Band Count
+lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.band_count.parse = TvbRange.le_uint
+
 -- Display: Band Count
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.band_count.display = function(value)
   return "Band Count: "..value
@@ -181,7 +184,7 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.band_count.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.band_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.band_count.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.band_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.band_count, range, value, display)
@@ -195,6 +198,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.business_date = {}
 -- Size: Business Date
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.business_date.size = 4
 
+-- Parse: Business Date
+lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.business_date.parse = TvbRange.le_uint
+
 -- Display: Business Date
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.business_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -207,7 +213,7 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.business_date.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.business_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.business_date.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.business_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.business_date, range, value, display)
@@ -220,6 +226,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.calculation_type = {}
 
 -- Size: Calculation Type
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.calculation_type.size = 1
+
+-- Parse: Calculation Type
+lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.calculation_type.parse = TvbRange.string
 
 -- Display: Calculation Type
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.calculation_type.labels = {
@@ -235,7 +244,7 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.calculation_type.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.calculation_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.calculation_type.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.calculation_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.calculation_type, range, value, display)
@@ -272,6 +281,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.contract_type = {}
 -- Size: Contract Type
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.contract_type.size = 1
 
+-- Parse: Contract Type
+lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.contract_type.parse = TvbRange.string
+
 -- Display: Contract Type
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.contract_type.labels = {
   ["F"] = "Contract Type: Future (F)",
@@ -286,7 +298,7 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.contract_type.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.contract_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.contract_type.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.contract_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.contract_type, range, value, display)
@@ -323,6 +335,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.date_band_count = {}
 -- Size: Date Band Count
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.date_band_count.size = 4
 
+-- Parse: Date Band Count
+lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.date_band_count.parse = TvbRange.le_uint
+
 -- Display: Date Band Count
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.date_band_count.display = function(value)
   return "Date Band Count: "..value
@@ -332,7 +347,7 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.date_band_count.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.date_band_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.date_band_count.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.date_band_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.date_band_count, range, value, display)
@@ -345,6 +360,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.expiry_date = {}
 
 -- Size: Expiry Date
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.expiry_date.size = 4
+
+-- Parse: Expiry Date
+lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.expiry_date.parse = TvbRange.le_uint
 
 -- Display: Expiry Date
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.expiry_date.display = function(value)
@@ -363,7 +381,7 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.expiry_date.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.expiry_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.expiry_date.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.expiry_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.expiry_date, range, value, display)
@@ -377,6 +395,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.filler = {}
 -- Size: Filler
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.filler.size = 1
 
+-- Parse: Filler
+lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.filler.parse = TvbRange.string
+
 -- Display: Filler
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.filler.display = function(value)
   return "Filler: "..value
@@ -386,7 +407,7 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.filler.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.filler.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.filler.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.filler.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.filler, range, value, display)
@@ -400,6 +421,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.from_date = {}
 -- Size: From Date
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.from_date.size = 4
 
+-- Parse: From Date
+lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.from_date.parse = TvbRange.le_uint
+
 -- Display: From Date
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.from_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -412,7 +436,7 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.from_date.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.from_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.from_date.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.from_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.from_date, range, value, display)
@@ -425,6 +449,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.instrument_id = {}
 
 -- Size: Instrument Id
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.instrument_id.size = 8
+
+-- Parse: Instrument Id
+lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.instrument_id.parse = TvbRange.le_uint64
 
 -- Display: Instrument Id
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.instrument_id.display = function(value)
@@ -440,7 +467,7 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.instrument_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.instrument_id.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.instrument_id, range, value, display)
@@ -454,6 +481,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.last_seq_num = {}
 -- Size: Last Seq Num
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.last_seq_num.size = 4
 
+-- Parse: Last Seq Num
+lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.last_seq_num.parse = TvbRange.le_uint
+
 -- Display: Last Seq Num
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.last_seq_num.display = function(value)
   return "Last Seq Num: "..value
@@ -463,7 +493,7 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.last_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.last_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.last_seq_num.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.last_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.last_seq_num, range, value, display)
@@ -477,6 +507,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_band_count = 
 -- Size: Long Position Band Count
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_band_count.size = 4
 
+-- Parse: Long Position Band Count
+lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_band_count.parse = TvbRange.le_uint
+
 -- Display: Long Position Band Count
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_band_count.display = function(value)
   return "Long Position Band Count: "..value
@@ -486,7 +519,7 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_band_count.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_band_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_band_count.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_band_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.long_position_band_count, range, value, display)
@@ -499,6 +532,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_lower_value =
 
 -- Size: Long Position Lower Value
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_lower_value.size = 8
+
+-- Parse: Long Position Lower Value
+lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_lower_value.parse = TvbRange.le_int64
 
 -- Display: Long Position Lower Value
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_lower_value.display = function(value)
@@ -514,7 +550,7 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_lower_value.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_lower_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_lower_value.parse(range)
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_lower_value.translate(raw)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_lower_value.display(value, buffer, offset, packet, parent)
 
@@ -529,6 +565,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_prompt_date_c
 -- Size: Long Position Prompt Date Count
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_prompt_date_count.size = 4
 
+-- Parse: Long Position Prompt Date Count
+lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_prompt_date_count.parse = TvbRange.le_uint
+
 -- Display: Long Position Prompt Date Count
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_prompt_date_count.display = function(value)
   return "Long Position Prompt Date Count: "..value
@@ -538,7 +577,7 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_prompt_date_count.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_prompt_date_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_prompt_date_count.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_prompt_date_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.long_position_prompt_date_count, range, value, display)
@@ -551,6 +590,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_upper_value =
 
 -- Size: Long Position Upper Value
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_upper_value.size = 8
+
+-- Parse: Long Position Upper Value
+lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_upper_value.parse = TvbRange.le_int64
 
 -- Display: Long Position Upper Value
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_upper_value.display = function(value)
@@ -566,7 +608,7 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_upper_value.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_upper_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_upper_value.parse(range)
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_upper_value.translate(raw)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.long_position_upper_value.display(value, buffer, offset, packet, parent)
 
@@ -580,6 +622,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.lower_value = {}
 
 -- Size: Lower Value
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.lower_value.size = 8
+
+-- Parse: Lower Value
+lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.lower_value.parse = TvbRange.le_int64
 
 -- Display: Lower Value
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.lower_value.display = function(value)
@@ -595,7 +640,7 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.lower_value.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.lower_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.lower_value.parse(range)
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.lower_value.translate(raw)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.lower_value.display(value, buffer, offset, packet, parent)
 
@@ -610,6 +655,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_count = {}
 -- Size: Msg Count
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_count.size = 1
 
+-- Parse: Msg Count
+lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_count.parse = TvbRange.uint
+
 -- Display: Msg Count
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_count.display = function(value)
   return "Msg Count: "..value
@@ -619,7 +667,7 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_count.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_count.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.msg_count, range, value, display)
@@ -633,6 +681,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_size = {}
 -- Size: Msg Size
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_size.size = 2
 
+-- Parse: Msg Size
+lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_size.parse = TvbRange.le_uint
+
 -- Display: Msg Size
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_size.display = function(value)
   return "Msg Size: "..value
@@ -642,7 +693,7 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_size.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_size.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.msg_size, range, value, display)
@@ -655,6 +706,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_type = {}
 
 -- Size: Msg Type
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_type.size = 2
+
+-- Parse: Msg Type
+lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_type.parse = TvbRange.le_uint
 
 -- Display: Msg Type
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_type.labels = {
@@ -675,7 +729,7 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_type.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_type.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.msg_type, range, value, display)
@@ -689,6 +743,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.new_seq_no = {}
 -- Size: New Seq No
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.new_seq_no.size = 4
 
+-- Parse: New Seq No
+lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.new_seq_no.parse = TvbRange.le_uint
+
 -- Display: New Seq No
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.new_seq_no.display = function(value)
   return "New Seq No: "..value
@@ -698,7 +755,7 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.new_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.new_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.new_seq_no.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.new_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.new_seq_no, range, value, display)
@@ -711,6 +768,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.open_interest_type = {}
 
 -- Size: Open Interest Type
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.open_interest_type.size = 1
+
+-- Parse: Open Interest Type
+lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.open_interest_type.parse = TvbRange.string
 
 -- Display: Open Interest Type
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.open_interest_type.labels = {
@@ -726,7 +786,7 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.open_interest_type.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.open_interest_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.open_interest_type.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.open_interest_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.open_interest_type, range, value, display)
@@ -740,6 +800,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.participant_count = {}
 -- Size: Participant Count
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.participant_count.size = 4
 
+-- Parse: Participant Count
+lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.participant_count.parse = TvbRange.le_uint
+
 -- Display: Participant Count
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.participant_count.display = function(value)
   return "Participant Count: "..value
@@ -749,7 +812,7 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.participant_count.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.participant_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.participant_count.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.participant_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.participant_count, range, value, display)
@@ -763,6 +826,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.pkt_size = {}
 -- Size: Pkt Size
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.pkt_size.size = 2
 
+-- Parse: Pkt Size
+lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.pkt_size.parse = TvbRange.le_uint
+
 -- Display: Pkt Size
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.pkt_size.display = function(value)
   return "Pkt Size: "..value
@@ -772,7 +838,7 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.pkt_size.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.pkt_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.pkt_size.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.pkt_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.pkt_size, range, value, display)
@@ -842,11 +908,14 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.send_time = {}
 -- Size: Send Time
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.send_time.size = 8
 
+-- Parse: Send Time
+lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.send_time.parse = TvbRange.le_uint64
+
 -- Dissect: Send Time
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.send_time.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.send_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.send_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.send_time
@@ -865,6 +934,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.seq_num = {}
 -- Size: Seq Num
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.seq_num.size = 4
 
+-- Parse: Seq Num
+lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.seq_num.parse = TvbRange.le_uint
+
 -- Display: Seq Num
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.seq_num.display = function(value)
   return "Seq Num: "..value
@@ -874,7 +946,7 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.seq_num.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.seq_num.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.seq_num, range, value, display)
@@ -888,6 +960,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_band_count =
 -- Size: Short Position Band Count
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_band_count.size = 4
 
+-- Parse: Short Position Band Count
+lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_band_count.parse = TvbRange.le_uint
+
 -- Display: Short Position Band Count
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_band_count.display = function(value)
   return "Short Position Band Count: "..value
@@ -897,7 +972,7 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_band_count.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_band_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_band_count.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_band_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.short_position_band_count, range, value, display)
@@ -910,6 +985,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_lower_value 
 
 -- Size: Short Position Lower Value
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_lower_value.size = 8
+
+-- Parse: Short Position Lower Value
+lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_lower_value.parse = TvbRange.le_int64
 
 -- Display: Short Position Lower Value
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_lower_value.display = function(value)
@@ -925,7 +1003,7 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_lower_value.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_lower_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_lower_value.parse(range)
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_lower_value.translate(raw)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_lower_value.display(value, buffer, offset, packet, parent)
 
@@ -940,6 +1018,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_prompt_date_
 -- Size: Short Position Prompt Date Count
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_prompt_date_count.size = 4
 
+-- Parse: Short Position Prompt Date Count
+lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_prompt_date_count.parse = TvbRange.le_uint
+
 -- Display: Short Position Prompt Date Count
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_prompt_date_count.display = function(value)
   return "Short Position Prompt Date Count: "..value
@@ -949,7 +1030,7 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_prompt_date_count.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_prompt_date_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_prompt_date_count.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_prompt_date_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.short_position_prompt_date_count, range, value, display)
@@ -962,6 +1043,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_upper_value 
 
 -- Size: Short Position Upper Value
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_upper_value.size = 8
+
+-- Parse: Short Position Upper Value
+lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_upper_value.parse = TvbRange.le_int64
 
 -- Display: Short Position Upper Value
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_upper_value.display = function(value)
@@ -977,7 +1061,7 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_upper_value.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_upper_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_upper_value.parse(range)
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_upper_value.translate(raw)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.short_position_upper_value.display(value, buffer, offset, packet, parent)
 
@@ -992,6 +1076,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.to_date = {}
 -- Size: To Date
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.to_date.size = 4
 
+-- Parse: To Date
+lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.to_date.parse = TvbRange.le_uint
+
 -- Display: To Date
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.to_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -1004,7 +1091,7 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.to_date.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.to_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.to_date.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.to_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.to_date, range, value, display)
@@ -1018,6 +1105,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.trade_date = {}
 -- Size: Trade Date
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.trade_date.size = 4
 
+-- Parse: Trade Date
+lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.trade_date.parse = TvbRange.le_uint
+
 -- Display: Trade Date
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.trade_date.display = function(value)
   local year = math.floor(value / 10000)
@@ -1030,7 +1120,7 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.trade_date.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.trade_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.trade_date.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.trade_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.trade_date, range, value, display)
@@ -1043,6 +1133,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.unreported_warrants = {}
 
 -- Size: Unreported Warrants
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.unreported_warrants.size = 8
+
+-- Parse: Unreported Warrants
+lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.unreported_warrants.parse = TvbRange.le_int64
 
 -- Display: Unreported Warrants
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.unreported_warrants.display = function(raw, value)
@@ -1068,7 +1161,7 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.unreported_warrants.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.unreported_warrants.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.unreported_warrants.parse(range)
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.unreported_warrants.translate(raw)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.unreported_warrants.display(raw, value, buffer, offset, packet, parent)
 
@@ -1082,6 +1175,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.upper_value = {}
 
 -- Size: Upper Value
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.upper_value.size = 8
+
+-- Parse: Upper Value
+lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.upper_value.parse = TvbRange.le_int64
 
 -- Display: Upper Value
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.upper_value.display = function(raw, value)
@@ -1107,7 +1203,7 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.upper_value.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.upper_value.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.upper_value.parse(range)
   local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.upper_value.translate(raw)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.upper_value.display(raw, value, buffer, offset, packet, parent)
 
@@ -1121,6 +1217,9 @@ lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.volume = {}
 
 -- Size: Volume
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.volume.size = 4
+
+-- Parse: Volume
+lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.volume.parse = TvbRange.le_uint
 
 -- Display: Volume
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.volume.display = function(value)
@@ -1136,7 +1235,7 @@ end
 lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.volume.dissect = function(buffer, offset, packet, parent)
   local length = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.volume.parse(range)
   local display = lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_lme_lmeselect_dailysummariessnapshot_lmesource_v4_18.fields.volume, range, value, display)

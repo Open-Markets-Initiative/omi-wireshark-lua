@@ -210,10 +210,10 @@ omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.sequenced_data_packet_sequence_nu
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nasdaq_gemxoptions_quoting_sqf_v9_0.experts.not_a_number = ProtoExpert.new("omi.nasdaq.gemxoptions.quoting.sqf.v9.0.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_nasdaq_gemxoptions_quoting_sqf_v9_0.experts.undecoded = ProtoExpert.new("omi.nasdaq.gemxoptions.quoting.sqf.v9.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nasdaq_gemxoptions_quoting_sqf_v9_0.experts.trailing_bytes = ProtoExpert.new("omi.nasdaq.gemxoptions.quoting.sqf.v9.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_nasdaq_gemxoptions_quoting_sqf_v9_0.experts.packet_length_too_small = ProtoExpert.new("omi.nasdaq.gemxoptions.quoting.sqf.v9.0.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_gemxoptions_quoting_sqf_v9_0.experts.not_a_number = ProtoExpert.new("nasdaq.gemxoptions.quoting.sqf.v9.0.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_nasdaq_gemxoptions_quoting_sqf_v9_0.experts.undecoded = ProtoExpert.new("nasdaq.gemxoptions.quoting.sqf.v9.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nasdaq_gemxoptions_quoting_sqf_v9_0.experts.trailing_bytes = ProtoExpert.new("nasdaq.gemxoptions.quoting.sqf.v9.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nasdaq_gemxoptions_quoting_sqf_v9_0.experts.packet_length_too_small = ProtoExpert.new("nasdaq.gemxoptions.quoting.sqf.v9.0.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Nasdaq GemxOptions Quoting Sqf 9.0 Formatting
@@ -461,6 +461,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.active_counter_value = {}
 -- Size: Active Counter Value
 nasdaq_gemxoptions_quoting_sqf_v9_0.active_counter_value.size = 4
 
+-- Parse: Active Counter Value
+nasdaq_gemxoptions_quoting_sqf_v9_0.active_counter_value.parse = TvbRange.uint
+
 -- Display: Active Counter Value
 nasdaq_gemxoptions_quoting_sqf_v9_0.active_counter_value.display = function(value)
   return "Active Counter Value: "..value
@@ -470,7 +473,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.active_counter_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.active_counter_value.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.active_counter_value.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.active_counter_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.active_counter_value, range, value, display)
@@ -483,6 +486,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.ask_price = {}
 
 -- Size: Ask Price
 nasdaq_gemxoptions_quoting_sqf_v9_0.ask_price.size = 4
+
+-- Parse: Ask Price
+nasdaq_gemxoptions_quoting_sqf_v9_0.ask_price.parse = TvbRange.int
 
 -- Display: Ask Price
 nasdaq_gemxoptions_quoting_sqf_v9_0.ask_price.display = function(value)
@@ -498,7 +504,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.ask_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.ask_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nasdaq_gemxoptions_quoting_sqf_v9_0.ask_price.parse(range)
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.ask_price.translate(raw)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.ask_price.display(value, buffer, offset, packet, parent)
 
@@ -513,6 +519,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.ask_sequence = {}
 -- Size: Ask Sequence
 nasdaq_gemxoptions_quoting_sqf_v9_0.ask_sequence.size = 8
 
+-- Parse: Ask Sequence
+nasdaq_gemxoptions_quoting_sqf_v9_0.ask_sequence.parse = TvbRange.uint64
+
 -- Display: Ask Sequence
 nasdaq_gemxoptions_quoting_sqf_v9_0.ask_sequence.display = function(value)
   return "Ask Sequence: "..value
@@ -522,7 +531,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.ask_sequence.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.ask_sequence.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.ask_sequence.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.ask_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.ask_sequence, range, value, display)
@@ -536,6 +545,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.ask_size = {}
 -- Size: Ask Size
 nasdaq_gemxoptions_quoting_sqf_v9_0.ask_size.size = 4
 
+-- Parse: Ask Size
+nasdaq_gemxoptions_quoting_sqf_v9_0.ask_size.parse = TvbRange.uint
+
 -- Display: Ask Size
 nasdaq_gemxoptions_quoting_sqf_v9_0.ask_size.display = function(value)
   return "Ask Size: "..value
@@ -545,7 +557,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.ask_size.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.ask_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.ask_size.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.ask_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.ask_size, range, value, display)
@@ -559,6 +571,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.auction_duration = {}
 -- Size: Auction Duration
 nasdaq_gemxoptions_quoting_sqf_v9_0.auction_duration.size = 4
 
+-- Parse: Auction Duration
+nasdaq_gemxoptions_quoting_sqf_v9_0.auction_duration.parse = TvbRange.uint
+
 -- Display: Auction Duration
 nasdaq_gemxoptions_quoting_sqf_v9_0.auction_duration.display = function(value)
   return "Auction Duration: "..value
@@ -568,7 +583,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.auction_duration.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.auction_duration.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.auction_duration.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.auction_duration.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.auction_duration, range, value, display)
@@ -581,6 +596,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.auction_event = {}
 
 -- Size: Auction Event
 nasdaq_gemxoptions_quoting_sqf_v9_0.auction_event.size = 1
+
+-- Parse: Auction Event
+nasdaq_gemxoptions_quoting_sqf_v9_0.auction_event.parse = TvbRange.string
 
 -- Display: Auction Event
 nasdaq_gemxoptions_quoting_sqf_v9_0.auction_event.labels = {
@@ -597,7 +615,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.auction_event.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.auction_event.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.auction_event.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.auction_event.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.auction_event, range, value, display)
@@ -611,6 +629,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.auction_id = {}
 -- Size: Auction Id
 nasdaq_gemxoptions_quoting_sqf_v9_0.auction_id.size = 4
 
+-- Parse: Auction Id
+nasdaq_gemxoptions_quoting_sqf_v9_0.auction_id.parse = TvbRange.uint
+
 -- Display: Auction Id
 nasdaq_gemxoptions_quoting_sqf_v9_0.auction_id.display = function(value)
   return "Auction Id: "..value
@@ -620,7 +641,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.auction_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.auction_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.auction_id.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.auction_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.auction_id, range, value, display)
@@ -633,6 +654,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.auction_type = {}
 
 -- Size: Auction Type
 nasdaq_gemxoptions_quoting_sqf_v9_0.auction_type.size = 1
+
+-- Parse: Auction Type
+nasdaq_gemxoptions_quoting_sqf_v9_0.auction_type.parse = TvbRange.string
 
 -- Display: Auction Type
 nasdaq_gemxoptions_quoting_sqf_v9_0.auction_type.labels = {
@@ -653,7 +677,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.auction_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.auction_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.auction_type.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.auction_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.auction_type, range, value, display)
@@ -690,6 +714,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.best_response_price = {}
 -- Size: Best Response Price
 nasdaq_gemxoptions_quoting_sqf_v9_0.best_response_price.size = 4
 
+-- Parse: Best Response Price
+nasdaq_gemxoptions_quoting_sqf_v9_0.best_response_price.parse = TvbRange.int
+
 -- Display: Best Response Price
 nasdaq_gemxoptions_quoting_sqf_v9_0.best_response_price.display = function(value)
   return "Best Response Price: "..value
@@ -704,7 +731,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.best_response_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.best_response_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nasdaq_gemxoptions_quoting_sqf_v9_0.best_response_price.parse(range)
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.best_response_price.translate(raw)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.best_response_price.display(value, buffer, offset, packet, parent)
 
@@ -719,6 +746,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.best_response_size = {}
 -- Size: Best Response Size
 nasdaq_gemxoptions_quoting_sqf_v9_0.best_response_size.size = 4
 
+-- Parse: Best Response Size
+nasdaq_gemxoptions_quoting_sqf_v9_0.best_response_size.parse = TvbRange.uint
+
 -- Display: Best Response Size
 nasdaq_gemxoptions_quoting_sqf_v9_0.best_response_size.display = function(value)
   return "Best Response Size: "..value
@@ -728,7 +758,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.best_response_size.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.best_response_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.best_response_size.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.best_response_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.best_response_size, range, value, display)
@@ -741,6 +771,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.bid_price = {}
 
 -- Size: Bid Price
 nasdaq_gemxoptions_quoting_sqf_v9_0.bid_price.size = 4
+
+-- Parse: Bid Price
+nasdaq_gemxoptions_quoting_sqf_v9_0.bid_price.parse = TvbRange.int
 
 -- Display: Bid Price
 nasdaq_gemxoptions_quoting_sqf_v9_0.bid_price.display = function(value)
@@ -756,7 +789,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.bid_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.bid_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nasdaq_gemxoptions_quoting_sqf_v9_0.bid_price.parse(range)
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.bid_price.translate(raw)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.bid_price.display(value, buffer, offset, packet, parent)
 
@@ -771,6 +804,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.bid_sequence = {}
 -- Size: Bid Sequence
 nasdaq_gemxoptions_quoting_sqf_v9_0.bid_sequence.size = 8
 
+-- Parse: Bid Sequence
+nasdaq_gemxoptions_quoting_sqf_v9_0.bid_sequence.parse = TvbRange.uint64
+
 -- Display: Bid Sequence
 nasdaq_gemxoptions_quoting_sqf_v9_0.bid_sequence.display = function(value)
   return "Bid Sequence: "..value
@@ -780,7 +816,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.bid_sequence.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.bid_sequence.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.bid_sequence.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.bid_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.bid_sequence, range, value, display)
@@ -794,6 +830,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.bid_size = {}
 -- Size: Bid Size
 nasdaq_gemxoptions_quoting_sqf_v9_0.bid_size.size = 4
 
+-- Parse: Bid Size
+nasdaq_gemxoptions_quoting_sqf_v9_0.bid_size.parse = TvbRange.uint
+
 -- Display: Bid Size
 nasdaq_gemxoptions_quoting_sqf_v9_0.bid_size.display = function(value)
   return "Bid Size: "..value
@@ -803,7 +842,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.bid_size.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.bid_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.bid_size.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.bid_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.bid_size, range, value, display)
@@ -816,6 +855,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.block_status_code = {}
 
 -- Size: Block Status Code
 nasdaq_gemxoptions_quoting_sqf_v9_0.block_status_code.size = 1
+
+-- Parse: Block Status Code
+nasdaq_gemxoptions_quoting_sqf_v9_0.block_status_code.parse = TvbRange.string
 
 -- Display: Block Status Code
 nasdaq_gemxoptions_quoting_sqf_v9_0.block_status_code.display = function(value)
@@ -893,7 +935,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.block_status_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.block_status_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.block_status_code.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.block_status_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.block_status_code, range, value, display)
@@ -906,6 +948,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.client_packet_type = {}
 
 -- Size: Client Packet Type
 nasdaq_gemxoptions_quoting_sqf_v9_0.client_packet_type.size = 1
+
+-- Parse: Client Packet Type
+nasdaq_gemxoptions_quoting_sqf_v9_0.client_packet_type.parse = TvbRange.string
 
 -- Display: Client Packet Type
 nasdaq_gemxoptions_quoting_sqf_v9_0.client_packet_type.labels = {
@@ -924,7 +969,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.client_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.client_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.client_packet_type.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.client_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.client_packet_type, range, value, display)
@@ -937,6 +982,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.closing_type = {}
 
 -- Size: Closing Type
 nasdaq_gemxoptions_quoting_sqf_v9_0.closing_type.size = 1
+
+-- Parse: Closing Type
+nasdaq_gemxoptions_quoting_sqf_v9_0.closing_type.parse = TvbRange.string
 
 -- Display: Closing Type
 nasdaq_gemxoptions_quoting_sqf_v9_0.closing_type.labels = {
@@ -953,7 +1001,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.closing_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.closing_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.closing_type.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.closing_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.closing_type, range, value, display)
@@ -967,6 +1015,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.cmta = {}
 -- Size: Cmta
 nasdaq_gemxoptions_quoting_sqf_v9_0.cmta.size = 4
 
+-- Parse: Cmta
+nasdaq_gemxoptions_quoting_sqf_v9_0.cmta.parse = TvbRange.uint
+
 -- Display: Cmta
 nasdaq_gemxoptions_quoting_sqf_v9_0.cmta.display = function(value)
   return "Cmta: "..value
@@ -976,7 +1027,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.cmta.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.cmta.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.cmta.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.cmta.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.cmta, range, value, display)
@@ -990,6 +1041,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.contracts = {}
 -- Size: Contracts
 nasdaq_gemxoptions_quoting_sqf_v9_0.contracts.size = 4
 
+-- Parse: Contracts
+nasdaq_gemxoptions_quoting_sqf_v9_0.contracts.parse = TvbRange.uint
+
 -- Display: Contracts
 nasdaq_gemxoptions_quoting_sqf_v9_0.contracts.display = function(value)
   return "Contracts: "..value
@@ -999,7 +1053,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.contracts.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.contracts.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.contracts.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.contracts.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.contracts, range, value, display)
@@ -1013,6 +1067,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.cross_id = {}
 -- Size: Cross Id
 nasdaq_gemxoptions_quoting_sqf_v9_0.cross_id.size = 4
 
+-- Parse: Cross Id
+nasdaq_gemxoptions_quoting_sqf_v9_0.cross_id.parse = TvbRange.uint
+
 -- Display: Cross Id
 nasdaq_gemxoptions_quoting_sqf_v9_0.cross_id.display = function(value)
   return "Cross Id: "..value
@@ -1022,7 +1079,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.cross_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.cross_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.cross_id.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.cross_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.cross_id, range, value, display)
@@ -1036,6 +1093,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.cum_qty = {}
 -- Size: Cum Qty
 nasdaq_gemxoptions_quoting_sqf_v9_0.cum_qty.size = 4
 
+-- Parse: Cum Qty
+nasdaq_gemxoptions_quoting_sqf_v9_0.cum_qty.parse = TvbRange.uint
+
 -- Display: Cum Qty
 nasdaq_gemxoptions_quoting_sqf_v9_0.cum_qty.display = function(value)
   return "Cum Qty: "..value
@@ -1045,7 +1105,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.cum_qty.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.cum_qty.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.cum_qty.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.cum_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.cum_qty, range, value, display)
@@ -1058,6 +1118,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.debit_credit = {}
 
 -- Size: Debit Credit
 nasdaq_gemxoptions_quoting_sqf_v9_0.debit_credit.size = 1
+
+-- Parse: Debit Credit
+nasdaq_gemxoptions_quoting_sqf_v9_0.debit_credit.parse = TvbRange.string
 
 -- Display: Debit Credit
 nasdaq_gemxoptions_quoting_sqf_v9_0.debit_credit.display = function(value)
@@ -1078,7 +1141,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.debit_credit.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.debit_credit.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.debit_credit.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.debit_credit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.debit_credit, range, value, display)
@@ -1111,6 +1174,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.delta = {}
 -- Size: Delta
 nasdaq_gemxoptions_quoting_sqf_v9_0.delta.size = 4
 
+-- Parse: Delta
+nasdaq_gemxoptions_quoting_sqf_v9_0.delta.parse = TvbRange.uint
+
 -- Display: Delta
 nasdaq_gemxoptions_quoting_sqf_v9_0.delta.display = function(value)
   return "Delta: "..value
@@ -1120,7 +1186,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.delta.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.delta.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.delta.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.delta.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.delta, range, value, display)
@@ -1133,6 +1199,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.event_code = {}
 
 -- Size: Event Code
 nasdaq_gemxoptions_quoting_sqf_v9_0.event_code.size = 1
+
+-- Parse: Event Code
+nasdaq_gemxoptions_quoting_sqf_v9_0.event_code.parse = TvbRange.string
 
 -- Display: Event Code
 nasdaq_gemxoptions_quoting_sqf_v9_0.event_code.labels = {
@@ -1155,7 +1224,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.event_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.event_code.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.event_code, range, value, display)
@@ -1168,6 +1237,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.exec_flag = {}
 
 -- Size: Exec Flag
 nasdaq_gemxoptions_quoting_sqf_v9_0.exec_flag.size = 1
+
+-- Parse: Exec Flag
+nasdaq_gemxoptions_quoting_sqf_v9_0.exec_flag.parse = TvbRange.string
 
 -- Display: Exec Flag
 nasdaq_gemxoptions_quoting_sqf_v9_0.exec_flag.labels = {
@@ -1183,7 +1255,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.exec_flag.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.exec_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.exec_flag.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.exec_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.exec_flag, range, value, display)
@@ -1197,6 +1269,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.expiration = {}
 -- Size: Expiration
 nasdaq_gemxoptions_quoting_sqf_v9_0.expiration.size = 2
 
+-- Parse: Expiration
+nasdaq_gemxoptions_quoting_sqf_v9_0.expiration.parse = TvbRange.uint
+
 -- Display: Expiration
 nasdaq_gemxoptions_quoting_sqf_v9_0.expiration.display = function(value)
   return "Expiration: "..value
@@ -1206,7 +1281,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.expiration.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.expiration.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.expiration.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.expiration.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.expiration, range, value, display)
@@ -1291,6 +1366,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.instrument_id = {}
 -- Size: Instrument Id
 nasdaq_gemxoptions_quoting_sqf_v9_0.instrument_id.size = 4
 
+-- Parse: Instrument Id
+nasdaq_gemxoptions_quoting_sqf_v9_0.instrument_id.parse = TvbRange.uint
+
 -- Display: Instrument Id
 nasdaq_gemxoptions_quoting_sqf_v9_0.instrument_id.display = function(value)
   return "Instrument Id: "..value
@@ -1300,7 +1378,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.instrument_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.instrument_id.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.instrument_id, range, value, display)
@@ -1313,6 +1391,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.instrument_type = {}
 
 -- Size: Instrument Type
 nasdaq_gemxoptions_quoting_sqf_v9_0.instrument_type.size = 1
+
+-- Parse: Instrument Type
+nasdaq_gemxoptions_quoting_sqf_v9_0.instrument_type.parse = TvbRange.string
 
 -- Display: Instrument Type
 nasdaq_gemxoptions_quoting_sqf_v9_0.instrument_type.labels = {
@@ -1329,7 +1410,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.instrument_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.instrument_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.instrument_type.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.instrument_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.instrument_type, range, value, display)
@@ -1343,6 +1424,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.interval = {}
 -- Size: Interval
 nasdaq_gemxoptions_quoting_sqf_v9_0.interval.size = 2
 
+-- Parse: Interval
+nasdaq_gemxoptions_quoting_sqf_v9_0.interval.parse = TvbRange.uint
+
 -- Display: Interval
 nasdaq_gemxoptions_quoting_sqf_v9_0.interval.display = function(value)
   return "Interval: "..value
@@ -1352,7 +1436,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.interval.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.interval.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.interval.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.interval.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.interval, range, value, display)
@@ -1366,6 +1450,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.leg_id = {}
 -- Size: Leg Id
 nasdaq_gemxoptions_quoting_sqf_v9_0.leg_id.size = 1
 
+-- Parse: Leg Id
+nasdaq_gemxoptions_quoting_sqf_v9_0.leg_id.parse = TvbRange.uint
+
 -- Display: Leg Id
 nasdaq_gemxoptions_quoting_sqf_v9_0.leg_id.display = function(value)
   return "Leg Id: "..value
@@ -1375,7 +1462,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.leg_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.leg_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.leg_id.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.leg_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.leg_id, range, value, display)
@@ -1389,6 +1476,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.leg_instrument_id = {}
 -- Size: Leg Instrument Id
 nasdaq_gemxoptions_quoting_sqf_v9_0.leg_instrument_id.size = 4
 
+-- Parse: Leg Instrument Id
+nasdaq_gemxoptions_quoting_sqf_v9_0.leg_instrument_id.parse = TvbRange.uint
+
 -- Display: Leg Instrument Id
 nasdaq_gemxoptions_quoting_sqf_v9_0.leg_instrument_id.display = function(value)
   return "Leg Instrument Id: "..value
@@ -1398,7 +1488,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.leg_instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.leg_instrument_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.leg_instrument_id.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.leg_instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.leg_instrument_id, range, value, display)
@@ -1412,6 +1502,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.leg_ratio = {}
 -- Size: Leg Ratio
 nasdaq_gemxoptions_quoting_sqf_v9_0.leg_ratio.size = 4
 
+-- Parse: Leg Ratio
+nasdaq_gemxoptions_quoting_sqf_v9_0.leg_ratio.parse = TvbRange.uint
+
 -- Display: Leg Ratio
 nasdaq_gemxoptions_quoting_sqf_v9_0.leg_ratio.display = function(value)
   return "Leg Ratio: "..value
@@ -1421,7 +1514,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.leg_ratio.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.leg_ratio.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.leg_ratio.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.leg_ratio.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.leg_ratio, range, value, display)
@@ -1434,6 +1527,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.leg_side = {}
 
 -- Size: Leg Side
 nasdaq_gemxoptions_quoting_sqf_v9_0.leg_side.size = 1
+
+-- Parse: Leg Side
+nasdaq_gemxoptions_quoting_sqf_v9_0.leg_side.parse = TvbRange.string
 
 -- Display: Leg Side
 nasdaq_gemxoptions_quoting_sqf_v9_0.leg_side.labels = {
@@ -1449,7 +1545,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.leg_side.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.leg_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.leg_side.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.leg_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.leg_side, range, value, display)
@@ -1462,6 +1558,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.liquidity_indicator = {}
 
 -- Size: Liquidity Indicator
 nasdaq_gemxoptions_quoting_sqf_v9_0.liquidity_indicator.size = 1
+
+-- Parse: Liquidity Indicator
+nasdaq_gemxoptions_quoting_sqf_v9_0.liquidity_indicator.parse = TvbRange.uint
 
 -- Display: Liquidity Indicator
 nasdaq_gemxoptions_quoting_sqf_v9_0.liquidity_indicator.labels = {
@@ -1548,7 +1647,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.liquidity_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.liquidity_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.liquidity_indicator.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.liquidity_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.liquidity_indicator, range, value, display)
@@ -1562,6 +1661,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.match_id = {}
 -- Size: Match Id
 nasdaq_gemxoptions_quoting_sqf_v9_0.match_id.size = 4
 
+-- Parse: Match Id
+nasdaq_gemxoptions_quoting_sqf_v9_0.match_id.parse = TvbRange.uint
+
 -- Display: Match Id
 nasdaq_gemxoptions_quoting_sqf_v9_0.match_id.display = function(value)
   return "Match Id: "..value
@@ -1571,7 +1673,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.match_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.match_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.match_id.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.match_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.match_id, range, value, display)
@@ -1585,6 +1687,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.matched_volume = {}
 -- Size: Matched Volume
 nasdaq_gemxoptions_quoting_sqf_v9_0.matched_volume.size = 4
 
+-- Parse: Matched Volume
+nasdaq_gemxoptions_quoting_sqf_v9_0.matched_volume.parse = TvbRange.uint
+
 -- Display: Matched Volume
 nasdaq_gemxoptions_quoting_sqf_v9_0.matched_volume.display = function(value)
   return "Matched Volume: "..value
@@ -1594,7 +1699,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.matched_volume.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.matched_volume.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.matched_volume.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.matched_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.matched_volume, range, value, display)
@@ -1608,6 +1713,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.message_id = {}
 -- Size: Message Id
 nasdaq_gemxoptions_quoting_sqf_v9_0.message_id.size = 8
 
+-- Parse: Message Id
+nasdaq_gemxoptions_quoting_sqf_v9_0.message_id.parse = TvbRange.uint64
+
 -- Display: Message Id
 nasdaq_gemxoptions_quoting_sqf_v9_0.message_id.display = function(value)
   return "Message Id: "..value
@@ -1617,7 +1725,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.message_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.message_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.message_id.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.message_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.message_id, range, value, display)
@@ -1630,6 +1738,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.mpv = {}
 
 -- Size: Mpv
 nasdaq_gemxoptions_quoting_sqf_v9_0.mpv.size = 1
+
+-- Parse: Mpv
+nasdaq_gemxoptions_quoting_sqf_v9_0.mpv.parse = TvbRange.string
 
 -- Display: Mpv
 nasdaq_gemxoptions_quoting_sqf_v9_0.mpv.labels = {
@@ -1646,7 +1757,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.mpv.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.mpv.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.mpv.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.mpv.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.mpv, range, value, display)
@@ -1659,6 +1770,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.msar_type = {}
 
 -- Size: Msar Type
 nasdaq_gemxoptions_quoting_sqf_v9_0.msar_type.size = 1
+
+-- Parse: Msar Type
+nasdaq_gemxoptions_quoting_sqf_v9_0.msar_type.parse = TvbRange.string
 
 -- Display: Msar Type
 nasdaq_gemxoptions_quoting_sqf_v9_0.msar_type.labels = {
@@ -1674,7 +1788,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.msar_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.msar_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.msar_type.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.msar_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.msar_type, range, value, display)
@@ -1688,6 +1802,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.multiplier = {}
 -- Size: Multiplier
 nasdaq_gemxoptions_quoting_sqf_v9_0.multiplier.size = 1
 
+-- Parse: Multiplier
+nasdaq_gemxoptions_quoting_sqf_v9_0.multiplier.parse = TvbRange.uint
+
 -- Display: Multiplier
 nasdaq_gemxoptions_quoting_sqf_v9_0.multiplier.display = function(value)
   return "Multiplier: "..value
@@ -1697,7 +1814,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.multiplier.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.multiplier.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.multiplier.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.multiplier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.multiplier, range, value, display)
@@ -1711,6 +1828,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.nanoseconds = {}
 -- Size: Nanoseconds
 nasdaq_gemxoptions_quoting_sqf_v9_0.nanoseconds.size = 4
 
+-- Parse: Nanoseconds
+nasdaq_gemxoptions_quoting_sqf_v9_0.nanoseconds.parse = TvbRange.uint
+
 -- Display: Nanoseconds
 nasdaq_gemxoptions_quoting_sqf_v9_0.nanoseconds.display = function(value)
   return "Nanoseconds: "..value
@@ -1720,7 +1840,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.nanoseconds.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.nanoseconds, range, value, display)
@@ -1733,6 +1853,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.notification_type = {}
 
 -- Size: Notification Type
 nasdaq_gemxoptions_quoting_sqf_v9_0.notification_type.size = 1
+
+-- Parse: Notification Type
+nasdaq_gemxoptions_quoting_sqf_v9_0.notification_type.parse = TvbRange.string
 
 -- Display: Notification Type
 nasdaq_gemxoptions_quoting_sqf_v9_0.notification_type.labels = {
@@ -1748,7 +1871,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.notification_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.notification_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.notification_type.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.notification_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.notification_type, range, value, display)
@@ -1762,6 +1885,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.number_of_flex_dac_legs = {}
 -- Size: Number Of Flex Dac Legs
 nasdaq_gemxoptions_quoting_sqf_v9_0.number_of_flex_dac_legs.size = 1
 
+-- Parse: Number Of Flex Dac Legs
+nasdaq_gemxoptions_quoting_sqf_v9_0.number_of_flex_dac_legs.parse = TvbRange.uint
+
 -- Display: Number Of Flex Dac Legs
 nasdaq_gemxoptions_quoting_sqf_v9_0.number_of_flex_dac_legs.display = function(value)
   return "Number Of Flex Dac Legs: "..value
@@ -1771,7 +1897,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.number_of_flex_dac_legs.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.number_of_flex_dac_legs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.number_of_flex_dac_legs.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.number_of_flex_dac_legs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.number_of_flex_dac_legs, range, value, display)
@@ -1785,6 +1911,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.number_of_legs = {}
 -- Size: Number Of Legs
 nasdaq_gemxoptions_quoting_sqf_v9_0.number_of_legs.size = 1
 
+-- Parse: Number Of Legs
+nasdaq_gemxoptions_quoting_sqf_v9_0.number_of_legs.parse = TvbRange.uint
+
 -- Display: Number Of Legs
 nasdaq_gemxoptions_quoting_sqf_v9_0.number_of_legs.display = function(value)
   return "Number Of Legs: "..value
@@ -1794,7 +1923,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.number_of_legs.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.number_of_legs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.number_of_legs.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.number_of_legs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.number_of_legs, range, value, display)
@@ -1808,6 +1937,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.occ_account = {}
 -- Size: Occ Account
 nasdaq_gemxoptions_quoting_sqf_v9_0.occ_account.size = 4
 
+-- Parse: Occ Account
+nasdaq_gemxoptions_quoting_sqf_v9_0.occ_account.parse = TvbRange.uint
+
 -- Display: Occ Account
 nasdaq_gemxoptions_quoting_sqf_v9_0.occ_account.display = function(value)
   return "Occ Account: "..value
@@ -1817,7 +1949,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.occ_account.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.occ_account.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.occ_account.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.occ_account.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.occ_account, range, value, display)
@@ -1830,6 +1962,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.option_type = {}
 
 -- Size: Option Type
 nasdaq_gemxoptions_quoting_sqf_v9_0.option_type.size = 1
+
+-- Parse: Option Type
+nasdaq_gemxoptions_quoting_sqf_v9_0.option_type.parse = TvbRange.string
 
 -- Display: Option Type
 nasdaq_gemxoptions_quoting_sqf_v9_0.option_type.labels = {
@@ -1845,7 +1980,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.option_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.option_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.option_type.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.option_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.option_type, range, value, display)
@@ -1858,6 +1993,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.order_capacity = {}
 
 -- Size: Order Capacity
 nasdaq_gemxoptions_quoting_sqf_v9_0.order_capacity.size = 1
+
+-- Parse: Order Capacity
+nasdaq_gemxoptions_quoting_sqf_v9_0.order_capacity.parse = TvbRange.string
 
 -- Display: Order Capacity
 nasdaq_gemxoptions_quoting_sqf_v9_0.order_capacity.display = function(value)
@@ -1890,7 +2028,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.order_capacity.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.order_capacity.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.order_capacity.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.order_capacity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.order_capacity, range, value, display)
@@ -1903,6 +2041,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.order_type = {}
 
 -- Size: Order Type
 nasdaq_gemxoptions_quoting_sqf_v9_0.order_type.size = 1
+
+-- Parse: Order Type
+nasdaq_gemxoptions_quoting_sqf_v9_0.order_type.parse = TvbRange.string
 
 -- Display: Order Type
 nasdaq_gemxoptions_quoting_sqf_v9_0.order_type.labels = {
@@ -1919,7 +2060,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.order_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.order_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.order_type.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.order_type, range, value, display)
@@ -1933,6 +2074,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.packet_length = {}
 -- Size: Packet Length
 nasdaq_gemxoptions_quoting_sqf_v9_0.packet_length.size = 2
 
+-- Parse: Packet Length
+nasdaq_gemxoptions_quoting_sqf_v9_0.packet_length.parse = TvbRange.uint
+
 -- Display: Packet Length
 nasdaq_gemxoptions_quoting_sqf_v9_0.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -1942,7 +2086,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.packet_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.packet_length.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.packet_length, range, value, display)
@@ -1979,6 +2123,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.percentage = {}
 -- Size: Percentage
 nasdaq_gemxoptions_quoting_sqf_v9_0.percentage.size = 2
 
+-- Parse: Percentage
+nasdaq_gemxoptions_quoting_sqf_v9_0.percentage.parse = TvbRange.uint
+
 -- Display: Percentage
 nasdaq_gemxoptions_quoting_sqf_v9_0.percentage.display = function(value)
   return "Percentage: "..value
@@ -1988,7 +2135,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.percentage.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.percentage.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.percentage.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.percentage.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.percentage, range, value, display)
@@ -2001,6 +2148,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.permitted = {}
 
 -- Size: Permitted
 nasdaq_gemxoptions_quoting_sqf_v9_0.permitted.size = 1
+
+-- Parse: Permitted
+nasdaq_gemxoptions_quoting_sqf_v9_0.permitted.parse = TvbRange.string
 
 -- Display: Permitted
 nasdaq_gemxoptions_quoting_sqf_v9_0.permitted.labels = {
@@ -2016,7 +2166,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.permitted.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.permitted.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.permitted.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.permitted.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.permitted, range, value, display)
@@ -2029,6 +2179,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.price = {}
 
 -- Size: Price
 nasdaq_gemxoptions_quoting_sqf_v9_0.price.size = 4
+
+-- Parse: Price
+nasdaq_gemxoptions_quoting_sqf_v9_0.price.parse = TvbRange.int
 
 -- Display: Price
 nasdaq_gemxoptions_quoting_sqf_v9_0.price.display = function(value)
@@ -2044,7 +2197,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nasdaq_gemxoptions_quoting_sqf_v9_0.price.parse(range)
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.price.translate(raw)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.price.display(value, buffer, offset, packet, parent)
 
@@ -2058,6 +2211,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.price_6 = {}
 
 -- Size: Price 6
 nasdaq_gemxoptions_quoting_sqf_v9_0.price_6.size = 8
+
+-- Parse: Price 6
+nasdaq_gemxoptions_quoting_sqf_v9_0.price_6.parse = TvbRange.int64
 
 -- Display: Price 6
 nasdaq_gemxoptions_quoting_sqf_v9_0.price_6.display = function(value)
@@ -2073,7 +2229,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.price_6.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.price_6.size
   local range = buffer(offset, length)
-  local raw = range:int64()
+  local raw = nasdaq_gemxoptions_quoting_sqf_v9_0.price_6.parse(range)
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.price_6.translate(raw)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.price_6.display(value, buffer, offset, packet, parent)
 
@@ -2087,6 +2243,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.price_protection = {}
 
 -- Size: Price Protection
 nasdaq_gemxoptions_quoting_sqf_v9_0.price_protection.size = 1
+
+-- Parse: Price Protection
+nasdaq_gemxoptions_quoting_sqf_v9_0.price_protection.parse = TvbRange.string
 
 -- Display: Price Protection
 nasdaq_gemxoptions_quoting_sqf_v9_0.price_protection.labels = {
@@ -2102,7 +2261,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.price_protection.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.price_protection.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.price_protection.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.price_protection.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.price_protection, range, value, display)
@@ -2115,6 +2274,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.purge_reason = {}
 
 -- Size: Purge Reason
 nasdaq_gemxoptions_quoting_sqf_v9_0.purge_reason.size = 1
+
+-- Parse: Purge Reason
+nasdaq_gemxoptions_quoting_sqf_v9_0.purge_reason.parse = TvbRange.string
 
 -- Display: Purge Reason
 nasdaq_gemxoptions_quoting_sqf_v9_0.purge_reason.labels = {
@@ -2136,7 +2298,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.purge_reason.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.purge_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.purge_reason.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.purge_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.purge_reason, range, value, display)
@@ -2150,6 +2312,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.quote_count = {}
 -- Size: Quote Count
 nasdaq_gemxoptions_quoting_sqf_v9_0.quote_count.size = 2
 
+-- Parse: Quote Count
+nasdaq_gemxoptions_quoting_sqf_v9_0.quote_count.parse = TvbRange.uint
+
 -- Display: Quote Count
 nasdaq_gemxoptions_quoting_sqf_v9_0.quote_count.display = function(value)
   return "Quote Count: "..value
@@ -2159,7 +2324,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.quote_count.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.quote_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.quote_count.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.quote_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.quote_count, range, value, display)
@@ -2173,6 +2338,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.quote_id = {}
 -- Size: Quote Id
 nasdaq_gemxoptions_quoting_sqf_v9_0.quote_id.size = 8
 
+-- Parse: Quote Id
+nasdaq_gemxoptions_quoting_sqf_v9_0.quote_id.parse = TvbRange.uint64
+
 -- Display: Quote Id
 nasdaq_gemxoptions_quoting_sqf_v9_0.quote_id.display = function(value)
   return "Quote Id: "..value
@@ -2182,7 +2350,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.quote_id.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.quote_id.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.quote_id.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.quote_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.quote_id, range, value, display)
@@ -2195,6 +2363,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.quote_status_code = {}
 
 -- Size: Quote Status Code
 nasdaq_gemxoptions_quoting_sqf_v9_0.quote_status_code.size = 1
+
+-- Parse: Quote Status Code
+nasdaq_gemxoptions_quoting_sqf_v9_0.quote_status_code.parse = TvbRange.string
 
 -- Display: Quote Status Code
 nasdaq_gemxoptions_quoting_sqf_v9_0.quote_status_code.display = function(value)
@@ -2272,7 +2443,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.quote_status_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.quote_status_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.quote_status_code.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.quote_status_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.quote_status_code, range, value, display)
@@ -2285,6 +2456,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.reentry_indicator = {}
 
 -- Size: Reentry Indicator
 nasdaq_gemxoptions_quoting_sqf_v9_0.reentry_indicator.size = 1
+
+-- Parse: Reentry Indicator
+nasdaq_gemxoptions_quoting_sqf_v9_0.reentry_indicator.parse = TvbRange.string
 
 -- Display: Reentry Indicator
 nasdaq_gemxoptions_quoting_sqf_v9_0.reentry_indicator.labels = {
@@ -2300,7 +2474,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.reentry_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.reentry_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.reentry_indicator.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.reentry_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.reentry_indicator, range, value, display)
@@ -2313,6 +2487,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.reentry_scope = {}
 
 -- Size: Reentry Scope
 nasdaq_gemxoptions_quoting_sqf_v9_0.reentry_scope.size = 1
+
+-- Parse: Reentry Scope
+nasdaq_gemxoptions_quoting_sqf_v9_0.reentry_scope.parse = TvbRange.string
 
 -- Display: Reentry Scope
 nasdaq_gemxoptions_quoting_sqf_v9_0.reentry_scope.labels = {
@@ -2329,7 +2506,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.reentry_scope.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.reentry_scope.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.reentry_scope.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.reentry_scope.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.reentry_scope, range, value, display)
@@ -2342,6 +2519,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.reject_reason_code = {}
 
 -- Size: Reject Reason Code
 nasdaq_gemxoptions_quoting_sqf_v9_0.reject_reason_code.size = 1
+
+-- Parse: Reject Reason Code
+nasdaq_gemxoptions_quoting_sqf_v9_0.reject_reason_code.parse = TvbRange.string
 
 -- Display: Reject Reason Code
 nasdaq_gemxoptions_quoting_sqf_v9_0.reject_reason_code.labels = {
@@ -2357,7 +2537,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.reject_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.reject_reason_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.reject_reason_code.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.reject_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.reject_reason_code, range, value, display)
@@ -2371,6 +2551,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.replenishment_value = {}
 -- Size: Replenishment Value
 nasdaq_gemxoptions_quoting_sqf_v9_0.replenishment_value.size = 4
 
+-- Parse: Replenishment Value
+nasdaq_gemxoptions_quoting_sqf_v9_0.replenishment_value.parse = TvbRange.uint
+
 -- Display: Replenishment Value
 nasdaq_gemxoptions_quoting_sqf_v9_0.replenishment_value.display = function(value)
   return "Replenishment Value: "..value
@@ -2380,7 +2563,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.replenishment_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.replenishment_value.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.replenishment_value.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.replenishment_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.replenishment_value, range, value, display)
@@ -2394,6 +2577,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.requested_replenishment_value = {}
 -- Size: Requested Replenishment Value
 nasdaq_gemxoptions_quoting_sqf_v9_0.requested_replenishment_value.size = 4
 
+-- Parse: Requested Replenishment Value
+nasdaq_gemxoptions_quoting_sqf_v9_0.requested_replenishment_value.parse = TvbRange.uint
+
 -- Display: Requested Replenishment Value
 nasdaq_gemxoptions_quoting_sqf_v9_0.requested_replenishment_value.display = function(value)
   return "Requested Replenishment Value: "..value
@@ -2403,7 +2589,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.requested_replenishment_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.requested_replenishment_value.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.requested_replenishment_value.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.requested_replenishment_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.requested_replenishment_value, range, value, display)
@@ -2478,6 +2664,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_1 = {}
 -- Size: Reserved 1
 nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_1.size = 1
 
+-- Parse: Reserved 1
+nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -2487,7 +2676,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_1.parse(range):tohex(false, " ")
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.reserved_1, range, range:raw(), display)
@@ -2501,6 +2690,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_16 = {}
 -- Size: Reserved 16
 nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_16.size = 16
 
+-- Parse: Reserved 16
+nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_16.parse = TvbRange.bytes
+
 -- Display: Reserved 16
 nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_16.display = function(value)
   return "Reserved 16: "..value
@@ -2510,7 +2702,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_16.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_16.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_16.parse(range):tohex(false, " ")
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_16.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.reserved_16, range, range:raw(), display)
@@ -2524,6 +2716,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_32 = {}
 -- Size: Reserved 32
 nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_32.size = 32
 
+-- Parse: Reserved 32
+nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_32.parse = TvbRange.bytes
+
 -- Display: Reserved 32
 nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_32.display = function(value)
   return "Reserved 32: "..value
@@ -2533,7 +2728,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_32.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_32.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_32.parse(range):tohex(false, " ")
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_32.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.reserved_32, range, range:raw(), display)
@@ -2547,6 +2742,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_4 = {}
 -- Size: Reserved 4
 nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_4.size = 4
 
+-- Parse: Reserved 4
+nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_4.parse = TvbRange.bytes
+
 -- Display: Reserved 4
 nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_4.display = function(value)
   return "Reserved 4: "..value
@@ -2556,7 +2754,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_4.parse(range):tohex(false, " ")
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.reserved_4, range, range:raw(), display)
@@ -2570,6 +2768,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_8 = {}
 -- Size: Reserved 8
 nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_8.size = 8
 
+-- Parse: Reserved 8
+nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_8.parse = TvbRange.bytes
+
 -- Display: Reserved 8
 nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_8.display = function(value)
   return "Reserved 8: "..value
@@ -2579,7 +2780,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_8.parse(range):tohex(false, " ")
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.reserved_8, range, range:raw(), display)
@@ -2593,6 +2794,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_9 = {}
 -- Size: Reserved 9
 nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_9.size = 9
 
+-- Parse: Reserved 9
+nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_9.parse = TvbRange.bytes
+
 -- Display: Reserved 9
 nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_9.display = function(value)
   return "Reserved 9: "..value
@@ -2602,7 +2806,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_9.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_9.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_9.parse(range):tohex(false, " ")
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.reserved_9.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.reserved_9, range, range:raw(), display)
@@ -2616,6 +2820,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.seconds = {}
 -- Size: Seconds
 nasdaq_gemxoptions_quoting_sqf_v9_0.seconds.size = 4
 
+-- Parse: Seconds
+nasdaq_gemxoptions_quoting_sqf_v9_0.seconds.parse = TvbRange.uint
+
 -- Display: Seconds
 nasdaq_gemxoptions_quoting_sqf_v9_0.seconds.display = function(value)
   return "Seconds: "..value
@@ -2625,7 +2832,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.seconds.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.seconds.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.seconds.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.seconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.seconds, range, value, display)
@@ -2662,11 +2869,14 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.sent_timestamp = {}
 -- Size: Sent Timestamp
 nasdaq_gemxoptions_quoting_sqf_v9_0.sent_timestamp.size = 8
 
+-- Parse: Sent Timestamp
+nasdaq_gemxoptions_quoting_sqf_v9_0.sent_timestamp.parse = TvbRange.uint64
+
 -- Dissect: Sent Timestamp
 nasdaq_gemxoptions_quoting_sqf_v9_0.sent_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.sent_timestamp.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.sent_timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.sent_timestamp
@@ -2685,6 +2895,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.sequence = {}
 -- Size: Sequence
 nasdaq_gemxoptions_quoting_sqf_v9_0.sequence.size = 8
 
+-- Parse: Sequence
+nasdaq_gemxoptions_quoting_sqf_v9_0.sequence.parse = TvbRange.uint64
+
 -- Display: Sequence
 nasdaq_gemxoptions_quoting_sqf_v9_0.sequence.display = function(value)
   return "Sequence: "..value
@@ -2694,7 +2907,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.sequence.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.sequence.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.sequence.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.sequence, range, value, display)
@@ -2707,6 +2920,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.sequenced_message_type = {}
 
 -- Size: Sequenced Message Type
 nasdaq_gemxoptions_quoting_sqf_v9_0.sequenced_message_type.size = 2
+
+-- Parse: Sequenced Message Type
+nasdaq_gemxoptions_quoting_sqf_v9_0.sequenced_message_type.parse = TvbRange.string
 
 -- Display: Sequenced Message Type
 nasdaq_gemxoptions_quoting_sqf_v9_0.sequenced_message_type.labels = {
@@ -2739,7 +2955,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.sequenced_message_type.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.sequenced_message_type, range, value, display)
@@ -2752,6 +2968,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.server_packet_type = {}
 
 -- Size: Server Packet Type
 nasdaq_gemxoptions_quoting_sqf_v9_0.server_packet_type.size = 1
+
+-- Parse: Server Packet Type
+nasdaq_gemxoptions_quoting_sqf_v9_0.server_packet_type.parse = TvbRange.string
 
 -- Display: Server Packet Type
 nasdaq_gemxoptions_quoting_sqf_v9_0.server_packet_type.labels = {
@@ -2772,7 +2991,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.server_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.server_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.server_packet_type.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.server_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.server_packet_type, range, value, display)
@@ -2785,6 +3004,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.server_unsequenced_message_type = {}
 
 -- Size: Server Unsequenced Message Type
 nasdaq_gemxoptions_quoting_sqf_v9_0.server_unsequenced_message_type.size = 2
+
+-- Parse: Server Unsequenced Message Type
+nasdaq_gemxoptions_quoting_sqf_v9_0.server_unsequenced_message_type.parse = TvbRange.string
 
 -- Display: Server Unsequenced Message Type
 nasdaq_gemxoptions_quoting_sqf_v9_0.server_unsequenced_message_type.labels = {
@@ -2811,7 +3033,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.server_unsequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.server_unsequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.server_unsequenced_message_type.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.server_unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.server_unsequenced_message_type, range, value, display)
@@ -2825,6 +3047,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.set_contract_limit = {}
 -- Size: Set Contract Limit
 nasdaq_gemxoptions_quoting_sqf_v9_0.set_contract_limit.size = 4
 
+-- Parse: Set Contract Limit
+nasdaq_gemxoptions_quoting_sqf_v9_0.set_contract_limit.parse = TvbRange.uint
+
 -- Display: Set Contract Limit
 nasdaq_gemxoptions_quoting_sqf_v9_0.set_contract_limit.display = function(value)
   return "Set Contract Limit: "..value
@@ -2834,7 +3059,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.set_contract_limit.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.set_contract_limit.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.set_contract_limit.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.set_contract_limit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.set_contract_limit, range, value, display)
@@ -2848,6 +3073,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.set_value = {}
 -- Size: Set Value
 nasdaq_gemxoptions_quoting_sqf_v9_0.set_value.size = 4
 
+-- Parse: Set Value
+nasdaq_gemxoptions_quoting_sqf_v9_0.set_value.parse = TvbRange.uint
+
 -- Display: Set Value
 nasdaq_gemxoptions_quoting_sqf_v9_0.set_value.display = function(value)
   return "Set Value: "..value
@@ -2857,7 +3085,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.set_value.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.set_value.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.set_value.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.set_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.set_value, range, value, display)
@@ -2870,6 +3098,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.side = {}
 
 -- Size: Side
 nasdaq_gemxoptions_quoting_sqf_v9_0.side.size = 1
+
+-- Parse: Side
+nasdaq_gemxoptions_quoting_sqf_v9_0.side.parse = TvbRange.string
 
 -- Display: Side
 nasdaq_gemxoptions_quoting_sqf_v9_0.side.labels = {
@@ -2890,7 +3121,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.side.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.side.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.side, range, value, display)
@@ -2903,6 +3134,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.status_code = {}
 
 -- Size: Status Code
 nasdaq_gemxoptions_quoting_sqf_v9_0.status_code.size = 1
+
+-- Parse: Status Code
+nasdaq_gemxoptions_quoting_sqf_v9_0.status_code.parse = TvbRange.string
 
 -- Display: Status Code
 nasdaq_gemxoptions_quoting_sqf_v9_0.status_code.display = function(value)
@@ -2980,7 +3214,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.status_code.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.status_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.status_code.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.status_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.status_code, range, value, display)
@@ -2993,6 +3227,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.stock_leg_short_sale = {}
 
 -- Size: Stock Leg Short Sale
 nasdaq_gemxoptions_quoting_sqf_v9_0.stock_leg_short_sale.size = 1
+
+-- Parse: Stock Leg Short Sale
+nasdaq_gemxoptions_quoting_sqf_v9_0.stock_leg_short_sale.parse = TvbRange.string
 
 -- Display: Stock Leg Short Sale
 nasdaq_gemxoptions_quoting_sqf_v9_0.stock_leg_short_sale.labels = {
@@ -3009,7 +3246,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.stock_leg_short_sale.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.stock_leg_short_sale.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.stock_leg_short_sale.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.stock_leg_short_sale.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.stock_leg_short_sale, range, value, display)
@@ -3022,6 +3259,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.strike_price = {}
 
 -- Size: Strike Price
 nasdaq_gemxoptions_quoting_sqf_v9_0.strike_price.size = 4
+
+-- Parse: Strike Price
+nasdaq_gemxoptions_quoting_sqf_v9_0.strike_price.parse = TvbRange.int
 
 -- Display: Strike Price
 nasdaq_gemxoptions_quoting_sqf_v9_0.strike_price.display = function(value)
@@ -3037,7 +3277,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.strike_price.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.strike_price.size
   local range = buffer(offset, length)
-  local raw = range:int()
+  local raw = nasdaq_gemxoptions_quoting_sqf_v9_0.strike_price.parse(range)
   local value = nasdaq_gemxoptions_quoting_sqf_v9_0.strike_price.translate(raw)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.strike_price.display(value, buffer, offset, packet, parent)
 
@@ -3052,6 +3292,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.sub_version = {}
 -- Size: Sub Version
 nasdaq_gemxoptions_quoting_sqf_v9_0.sub_version.size = 1
 
+-- Parse: Sub Version
+nasdaq_gemxoptions_quoting_sqf_v9_0.sub_version.parse = TvbRange.uint
+
 -- Display: Sub Version
 nasdaq_gemxoptions_quoting_sqf_v9_0.sub_version.display = function(value)
   return "Sub Version: "..value
@@ -3061,7 +3304,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.sub_version.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.sub_version.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.sub_version.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.sub_version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.sub_version, range, value, display)
@@ -3098,6 +3341,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.tradable = {}
 -- Size: Tradable
 nasdaq_gemxoptions_quoting_sqf_v9_0.tradable.size = 1
 
+-- Parse: Tradable
+nasdaq_gemxoptions_quoting_sqf_v9_0.tradable.parse = TvbRange.string
+
 -- Display: Tradable
 nasdaq_gemxoptions_quoting_sqf_v9_0.tradable.labels = {
   ["Y"] = "Tradable: Tradable (Y)",
@@ -3112,7 +3358,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.tradable.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.tradable.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.tradable.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.tradable.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.tradable, range, value, display)
@@ -3125,6 +3371,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.trading_state = {}
 
 -- Size: Trading State
 nasdaq_gemxoptions_quoting_sqf_v9_0.trading_state.size = 1
+
+-- Parse: Trading State
+nasdaq_gemxoptions_quoting_sqf_v9_0.trading_state.parse = TvbRange.string
 
 -- Display: Trading State
 nasdaq_gemxoptions_quoting_sqf_v9_0.trading_state.labels = {
@@ -3140,7 +3389,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.trading_state.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.trading_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.trading_state.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.trading_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.trading_state, range, value, display)
@@ -3200,6 +3449,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.unsequenced_message_type = {}
 -- Size: Unsequenced Message Type
 nasdaq_gemxoptions_quoting_sqf_v9_0.unsequenced_message_type.size = 2
 
+-- Parse: Unsequenced Message Type
+nasdaq_gemxoptions_quoting_sqf_v9_0.unsequenced_message_type.parse = TvbRange.string
+
 -- Display: Unsequenced Message Type
 nasdaq_gemxoptions_quoting_sqf_v9_0.unsequenced_message_type.labels = {
   ["AB"] = "Unsequenced Message Type: Notification Subscription Request Message (AB)",
@@ -3227,7 +3479,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.unsequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.unsequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.unsequenced_message_type.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.unsequenced_message_type, range, value, display)
@@ -3264,6 +3516,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.valid_quote_count = {}
 -- Size: Valid Quote Count
 nasdaq_gemxoptions_quoting_sqf_v9_0.valid_quote_count.size = 2
 
+-- Parse: Valid Quote Count
+nasdaq_gemxoptions_quoting_sqf_v9_0.valid_quote_count.parse = TvbRange.uint
+
 -- Display: Valid Quote Count
 nasdaq_gemxoptions_quoting_sqf_v9_0.valid_quote_count.display = function(value)
   return "Valid Quote Count: "..value
@@ -3273,7 +3528,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.valid_quote_count.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.valid_quote_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.valid_quote_count.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.valid_quote_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.valid_quote_count, range, value, display)
@@ -3287,6 +3542,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.vega = {}
 -- Size: Vega
 nasdaq_gemxoptions_quoting_sqf_v9_0.vega.size = 4
 
+-- Parse: Vega
+nasdaq_gemxoptions_quoting_sqf_v9_0.vega.parse = TvbRange.uint
+
 -- Display: Vega
 nasdaq_gemxoptions_quoting_sqf_v9_0.vega.display = function(value)
   return "Vega: "..value
@@ -3296,7 +3554,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.vega.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.vega.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.vega.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.vega.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.vega, range, value, display)
@@ -3310,6 +3568,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.version = {}
 -- Size: Version
 nasdaq_gemxoptions_quoting_sqf_v9_0.version.size = 1
 
+-- Parse: Version
+nasdaq_gemxoptions_quoting_sqf_v9_0.version.parse = TvbRange.uint
+
 -- Display: Version
 nasdaq_gemxoptions_quoting_sqf_v9_0.version.display = function(value)
   return "Version: "..value
@@ -3319,7 +3580,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.version.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.version.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.version.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.version, range, value, display)
@@ -3333,6 +3594,9 @@ nasdaq_gemxoptions_quoting_sqf_v9_0.volume = {}
 -- Size: Volume
 nasdaq_gemxoptions_quoting_sqf_v9_0.volume.size = 4
 
+-- Parse: Volume
+nasdaq_gemxoptions_quoting_sqf_v9_0.volume.parse = TvbRange.uint
+
 -- Display: Volume
 nasdaq_gemxoptions_quoting_sqf_v9_0.volume.display = function(value)
   return "Volume: "..value
@@ -3342,7 +3606,7 @@ end
 nasdaq_gemxoptions_quoting_sqf_v9_0.volume.dissect = function(buffer, offset, packet, parent)
   local length = nasdaq_gemxoptions_quoting_sqf_v9_0.volume.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nasdaq_gemxoptions_quoting_sqf_v9_0.volume.parse(range)
   local display = nasdaq_gemxoptions_quoting_sqf_v9_0.volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nasdaq_gemxoptions_quoting_sqf_v9_0.fields.volume, range, value, display)

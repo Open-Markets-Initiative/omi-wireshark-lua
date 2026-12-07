@@ -78,8 +78,8 @@ omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.fields.message_sequence_numbe
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.experts.undecoded = ProtoExpert.new("omi.cboe.titaniumconsolidated.indices.cgif.v1.4.13.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.experts.trailing_bytes = ProtoExpert.new("omi.cboe.titaniumconsolidated.indices.cgif.v1.4.13.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.experts.undecoded = ProtoExpert.new("cboe.titaniumconsolidated.indices.cgif.v1.4.13.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.experts.trailing_bytes = ProtoExpert.new("cboe.titaniumconsolidated.indices.cgif.v1.4.13.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Cboe TitaniumConsolidated Indices Cgif 1.4.13 Formatting
@@ -170,6 +170,9 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.agent_classification = {}
 -- Size: Agent Classification
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.agent_classification.size = 2
 
+-- Parse: Agent Classification
+cboe_titaniumconsolidated_indices_cgif_v1_4_13.agent_classification.parse = TvbRange.string
+
 -- Display: Agent Classification
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.agent_classification.display = function(value)
   if value == "  " then
@@ -198,7 +201,7 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.agent_classification.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_indices_cgif_v1_4_13.agent_classification.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_titaniumconsolidated_indices_cgif_v1_4_13.agent_classification.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_13.agent_classification.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.fields.agent_classification, range, value, display)
@@ -212,6 +215,9 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.byte_length = {}
 -- Size: Byte Length
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.byte_length.size = 1
 
+-- Parse: Byte Length
+cboe_titaniumconsolidated_indices_cgif_v1_4_13.byte_length.parse = TvbRange.int
+
 -- Display: Byte Length
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.byte_length.display = function(value)
   return "Byte Length: "..value
@@ -221,7 +227,7 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.byte_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_indices_cgif_v1_4_13.byte_length.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cboe_titaniumconsolidated_indices_cgif_v1_4_13.byte_length.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_13.byte_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.fields.byte_length, range, value, display)
@@ -254,6 +260,9 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.channel_length = {}
 -- Size: Channel Length
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.channel_length.size = 1
 
+-- Parse: Channel Length
+cboe_titaniumconsolidated_indices_cgif_v1_4_13.channel_length.parse = TvbRange.uint
+
 -- Display: Channel Length
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.channel_length.display = function(value)
   return "Channel Length: "..value
@@ -263,7 +272,7 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.channel_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_indices_cgif_v1_4_13.channel_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_titaniumconsolidated_indices_cgif_v1_4_13.channel_length.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_13.channel_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.fields.channel_length, range, value, display)
@@ -277,6 +286,9 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.current_record_number = {}
 -- Size: Current Record Number
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.current_record_number.size = 4
 
+-- Parse: Current Record Number
+cboe_titaniumconsolidated_indices_cgif_v1_4_13.current_record_number.parse = TvbRange.uint
+
 -- Display: Current Record Number
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.current_record_number.display = function(value)
   return "Current Record Number: "..value
@@ -286,7 +298,7 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.current_record_number.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_indices_cgif_v1_4_13.current_record_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_titaniumconsolidated_indices_cgif_v1_4_13.current_record_number.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_13.current_record_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.fields.current_record_number, range, value, display)
@@ -300,6 +312,9 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.date_chars = {}
 -- Size: Date Chars
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.date_chars.size = 10
 
+-- Parse: Date Chars
+cboe_titaniumconsolidated_indices_cgif_v1_4_13.date_chars.parse = TvbRange.string
+
 -- Display: Date Chars
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.date_chars.display = function(value)
   return "Date Chars: "..value
@@ -309,7 +324,7 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.date_chars.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_indices_cgif_v1_4_13.date_chars.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_titaniumconsolidated_indices_cgif_v1_4_13.date_chars.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_13.date_chars.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.fields.date_chars, range, value, display)
@@ -342,6 +357,9 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.description_length = {}
 -- Size: Description Length
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.description_length.size = 1
 
+-- Parse: Description Length
+cboe_titaniumconsolidated_indices_cgif_v1_4_13.description_length.parse = TvbRange.uint
+
 -- Display: Description Length
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.description_length.display = function(value)
   return "Description Length: "..value
@@ -351,7 +369,7 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.description_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_indices_cgif_v1_4_13.description_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_titaniumconsolidated_indices_cgif_v1_4_13.description_length.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_13.description_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.fields.description_length, range, value, display)
@@ -392,6 +410,9 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.exponent = {}
 -- Size: Exponent
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.exponent.size = 1
 
+-- Parse: Exponent
+cboe_titaniumconsolidated_indices_cgif_v1_4_13.exponent.parse = TvbRange.int
+
 -- Display: Exponent
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.exponent.display = function(value)
   return "Exponent: "..value
@@ -401,7 +422,7 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.exponent.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_indices_cgif_v1_4_13.exponent.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cboe_titaniumconsolidated_indices_cgif_v1_4_13.exponent.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_13.exponent.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.fields.exponent, range, value, display)
@@ -415,6 +436,9 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.first_msg_seq_num = {}
 -- Size: First Msg Seq Num
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.first_msg_seq_num.size = 4
 
+-- Parse: First Msg Seq Num
+cboe_titaniumconsolidated_indices_cgif_v1_4_13.first_msg_seq_num.parse = TvbRange.uint
+
 -- Display: First Msg Seq Num
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.first_msg_seq_num.display = function(value)
   return "First Msg Seq Num: "..value
@@ -424,7 +448,7 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.first_msg_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_indices_cgif_v1_4_13.first_msg_seq_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_titaniumconsolidated_indices_cgif_v1_4_13.first_msg_seq_num.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_13.first_msg_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.fields.first_msg_seq_num, range, value, display)
@@ -437,6 +461,9 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.index_status = {}
 
 -- Size: Index Status
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.index_status.size = 1
+
+-- Parse: Index Status
+cboe_titaniumconsolidated_indices_cgif_v1_4_13.index_status.parse = TvbRange.string
 
 -- Display: Index Status
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.index_status.labels = {
@@ -452,7 +479,7 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.index_status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_indices_cgif_v1_4_13.index_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_titaniumconsolidated_indices_cgif_v1_4_13.index_status.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_13.index_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.fields.index_status, range, value, display)
@@ -466,6 +493,9 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.length = {}
 -- Size: Length
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.length.size = 2
 
+-- Parse: Length
+cboe_titaniumconsolidated_indices_cgif_v1_4_13.length.parse = TvbRange.uint
+
 -- Display: Length
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.length.display = function(value)
   return "Length: "..value
@@ -475,7 +505,7 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_indices_cgif_v1_4_13.length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_titaniumconsolidated_indices_cgif_v1_4_13.length.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_13.length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.fields.length, range, value, display)
@@ -489,6 +519,9 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.mantissa = {}
 -- Size: Mantissa
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.mantissa.size = 4
 
+-- Parse: Mantissa
+cboe_titaniumconsolidated_indices_cgif_v1_4_13.mantissa.parse = TvbRange.int
+
 -- Display: Mantissa
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.mantissa.display = function(value)
   return "Mantissa: "..value
@@ -498,7 +531,7 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.mantissa.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_indices_cgif_v1_4_13.mantissa.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cboe_titaniumconsolidated_indices_cgif_v1_4_13.mantissa.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_13.mantissa.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.fields.mantissa, range, value, display)
@@ -511,6 +544,9 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.md_entry_type = {}
 
 -- Size: Md Entry Type
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.md_entry_type.size = 1
+
+-- Parse: Md Entry Type
+cboe_titaniumconsolidated_indices_cgif_v1_4_13.md_entry_type.parse = TvbRange.string
 
 -- Display: Md Entry Type
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.md_entry_type.labels = {
@@ -529,7 +565,7 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.md_entry_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_indices_cgif_v1_4_13.md_entry_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_titaniumconsolidated_indices_cgif_v1_4_13.md_entry_type.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_13.md_entry_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.fields.md_entry_type, range, value, display)
@@ -543,6 +579,9 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.message_length = {}
 -- Size: Message Length
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.message_length.size = 2
 
+-- Parse: Message Length
+cboe_titaniumconsolidated_indices_cgif_v1_4_13.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.message_length.display = function(value)
   return "Message Length: "..value
@@ -552,7 +591,7 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.message_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_indices_cgif_v1_4_13.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_titaniumconsolidated_indices_cgif_v1_4_13.message_length.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_13.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.fields.message_length, range, value, display)
@@ -565,6 +604,9 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.message_type = {}
 
 -- Size: Message Type
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.message_type.size = 1
+
+-- Parse: Message Type
+cboe_titaniumconsolidated_indices_cgif_v1_4_13.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.message_type.labels = {
@@ -581,7 +623,7 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.message_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_indices_cgif_v1_4_13.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_titaniumconsolidated_indices_cgif_v1_4_13.message_type.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_13.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.fields.message_type, range, value, display)
@@ -595,6 +637,9 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.msg_seq_num = {}
 -- Size: Msg Seq Num
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.msg_seq_num.size = 4
 
+-- Parse: Msg Seq Num
+cboe_titaniumconsolidated_indices_cgif_v1_4_13.msg_seq_num.parse = TvbRange.uint
+
 -- Display: Msg Seq Num
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.msg_seq_num.display = function(value)
   return "Msg Seq Num: "..value
@@ -604,7 +649,7 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.msg_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_indices_cgif_v1_4_13.msg_seq_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_titaniumconsolidated_indices_cgif_v1_4_13.msg_seq_num.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_13.msg_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.fields.msg_seq_num, range, value, display)
@@ -618,6 +663,9 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.no_channels = {}
 -- Size: No Channels
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.no_channels.size = 1
 
+-- Parse: No Channels
+cboe_titaniumconsolidated_indices_cgif_v1_4_13.no_channels.parse = TvbRange.uint
+
 -- Display: No Channels
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.no_channels.display = function(value)
   return "No Channels: "..value
@@ -627,7 +675,7 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.no_channels.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_indices_cgif_v1_4_13.no_channels.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_titaniumconsolidated_indices_cgif_v1_4_13.no_channels.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_13.no_channels.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.fields.no_channels, range, value, display)
@@ -641,6 +689,9 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.no_md_entries = {}
 -- Size: No Md Entries
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.no_md_entries.size = 1
 
+-- Parse: No Md Entries
+cboe_titaniumconsolidated_indices_cgif_v1_4_13.no_md_entries.parse = TvbRange.uint
+
 -- Display: No Md Entries
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.no_md_entries.display = function(value)
   return "No Md Entries: "..value
@@ -650,7 +701,7 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.no_md_entries.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_indices_cgif_v1_4_13.no_md_entries.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_titaniumconsolidated_indices_cgif_v1_4_13.no_md_entries.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_13.no_md_entries.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.fields.no_md_entries, range, value, display)
@@ -664,6 +715,9 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.number_of_messages = {}
 -- Size: Number Of Messages
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.number_of_messages.size = 1
 
+-- Parse: Number Of Messages
+cboe_titaniumconsolidated_indices_cgif_v1_4_13.number_of_messages.parse = TvbRange.uint
+
 -- Display: Number Of Messages
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.number_of_messages.display = function(value)
   return "Number Of Messages: "..value
@@ -673,7 +727,7 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.number_of_messages.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_indices_cgif_v1_4_13.number_of_messages.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_titaniumconsolidated_indices_cgif_v1_4_13.number_of_messages.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_13.number_of_messages.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.fields.number_of_messages, range, value, display)
@@ -687,11 +741,14 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.sending_time = {}
 -- Size: Sending Time
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.sending_time.size = 8
 
+-- Parse: Sending Time
+cboe_titaniumconsolidated_indices_cgif_v1_4_13.sending_time.parse = TvbRange.uint64
+
 -- Dissect: Sending Time
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.sending_time.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_indices_cgif_v1_4_13.sending_time.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = cboe_titaniumconsolidated_indices_cgif_v1_4_13.sending_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.fields.sending_time
@@ -710,6 +767,9 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.status = {}
 -- Size: Status
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.status.size = 1
 
+-- Parse: Status
+cboe_titaniumconsolidated_indices_cgif_v1_4_13.status.parse = TvbRange.uint
+
 -- Display: Status
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.status.labels = {
   [1] = "Status: Active (1)",
@@ -725,7 +785,7 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.status.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_indices_cgif_v1_4_13.status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_titaniumconsolidated_indices_cgif_v1_4_13.status.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_13.status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.fields.status, range, value, display)
@@ -738,6 +798,9 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.summary_type = {}
 
 -- Size: Summary Type
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.summary_type.size = 1
+
+-- Parse: Summary Type
+cboe_titaniumconsolidated_indices_cgif_v1_4_13.summary_type.parse = TvbRange.string
 
 -- Display: Summary Type
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.summary_type.labels = {
@@ -753,7 +816,7 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.summary_type.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_indices_cgif_v1_4_13.summary_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = cboe_titaniumconsolidated_indices_cgif_v1_4_13.summary_type.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_13.summary_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.fields.summary_type, range, value, display)
@@ -786,6 +849,9 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.symbol_length = {}
 -- Size: Symbol Length
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.symbol_length.size = 1
 
+-- Parse: Symbol Length
+cboe_titaniumconsolidated_indices_cgif_v1_4_13.symbol_length.parse = TvbRange.int
+
 -- Display: Symbol Length
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.symbol_length.display = function(value)
   return "Symbol Length: "..value
@@ -795,7 +861,7 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.symbol_length.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_indices_cgif_v1_4_13.symbol_length.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = cboe_titaniumconsolidated_indices_cgif_v1_4_13.symbol_length.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_13.symbol_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.fields.symbol_length, range, value, display)
@@ -808,6 +874,9 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.template_id = {}
 
 -- Size: Template ID
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.template_id.size = 1
+
+-- Parse: Template ID
+cboe_titaniumconsolidated_indices_cgif_v1_4_13.template_id.parse = TvbRange.uint
 
 -- Display: Template ID
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.template_id.display = function(value)
@@ -837,7 +906,7 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.template_id.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_indices_cgif_v1_4_13.template_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_titaniumconsolidated_indices_cgif_v1_4_13.template_id.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_13.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.fields.template_id, range, value, display)
@@ -851,6 +920,9 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.total_number_of_records = {}
 -- Size: Total Number Of Records
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.total_number_of_records.size = 4
 
+-- Parse: Total Number Of Records
+cboe_titaniumconsolidated_indices_cgif_v1_4_13.total_number_of_records.parse = TvbRange.uint
+
 -- Display: Total Number Of Records
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.total_number_of_records.display = function(value)
   return "Total Number Of Records: "..value
@@ -860,7 +932,7 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.total_number_of_records.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_indices_cgif_v1_4_13.total_number_of_records.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_titaniumconsolidated_indices_cgif_v1_4_13.total_number_of_records.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_13.total_number_of_records.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.fields.total_number_of_records, range, value, display)
@@ -874,11 +946,14 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.transact_time = {}
 -- Size: Transact Time
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.transact_time.size = 8
 
+-- Parse: Transact Time
+cboe_titaniumconsolidated_indices_cgif_v1_4_13.transact_time.parse = TvbRange.uint64
+
 -- Dissect: Transact Time
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.transact_time.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_indices_cgif_v1_4_13.transact_time.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = cboe_titaniumconsolidated_indices_cgif_v1_4_13.transact_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.fields.transact_time
@@ -897,6 +972,9 @@ cboe_titaniumconsolidated_indices_cgif_v1_4_13.version = {}
 -- Size: Version
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.version.size = 1
 
+-- Parse: Version
+cboe_titaniumconsolidated_indices_cgif_v1_4_13.version.parse = TvbRange.uint
+
 -- Display: Version
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.version.display = function(value)
   return "Version: "..value
@@ -906,7 +984,7 @@ end
 cboe_titaniumconsolidated_indices_cgif_v1_4_13.version.dissect = function(buffer, offset, packet, parent)
   local length = cboe_titaniumconsolidated_indices_cgif_v1_4_13.version.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = cboe_titaniumconsolidated_indices_cgif_v1_4_13.version.parse(range)
   local display = cboe_titaniumconsolidated_indices_cgif_v1_4_13.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_cboe_titaniumconsolidated_indices_cgif_v1_4_13.fields.version, range, value, display)

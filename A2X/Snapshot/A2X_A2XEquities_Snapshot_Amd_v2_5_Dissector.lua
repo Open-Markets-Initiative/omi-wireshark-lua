@@ -58,8 +58,8 @@ omi_a2x_a2xequities_snapshot_amd_v2_5.fields.message_index = ProtoField.new("Mes
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_a2x_a2xequities_snapshot_amd_v2_5.experts.undecoded = ProtoExpert.new("omi.a2x.a2xequities.snapshot.amd.v2.5.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_a2x_a2xequities_snapshot_amd_v2_5.experts.trailing_bytes = ProtoExpert.new("omi.a2x.a2xequities.snapshot.amd.v2.5.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_a2x_a2xequities_snapshot_amd_v2_5.experts.undecoded = ProtoExpert.new("a2x.a2xequities.snapshot.amd.v2.5.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_a2x_a2xequities_snapshot_amd_v2_5.experts.trailing_bytes = ProtoExpert.new("a2x.a2xequities.snapshot.amd.v2.5.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- A2X A2XEquities Snapshot Amd 2.5 Formatting
@@ -140,6 +140,9 @@ a2x_a2xequities_snapshot_amd_v2_5.closing_buy_qty = {}
 -- Size: Closing Buy Qty
 a2x_a2xequities_snapshot_amd_v2_5.closing_buy_qty.size = 4
 
+-- Parse: Closing Buy Qty
+a2x_a2xequities_snapshot_amd_v2_5.closing_buy_qty.parse = TvbRange.le_uint
+
 -- Display: Closing Buy Qty
 a2x_a2xequities_snapshot_amd_v2_5.closing_buy_qty.display = function(value)
   -- Check if field has value
@@ -154,7 +157,7 @@ end
 a2x_a2xequities_snapshot_amd_v2_5.closing_buy_qty.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_snapshot_amd_v2_5.closing_buy_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_snapshot_amd_v2_5.closing_buy_qty.parse(range)
   local display = a2x_a2xequities_snapshot_amd_v2_5.closing_buy_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.closing_buy_qty, range, value, display)
@@ -167,6 +170,9 @@ a2x_a2xequities_snapshot_amd_v2_5.closing_sell_qty = {}
 
 -- Size: Closing Sell Qty
 a2x_a2xequities_snapshot_amd_v2_5.closing_sell_qty.size = 4
+
+-- Parse: Closing Sell Qty
+a2x_a2xequities_snapshot_amd_v2_5.closing_sell_qty.parse = TvbRange.le_uint
 
 -- Display: Closing Sell Qty
 a2x_a2xequities_snapshot_amd_v2_5.closing_sell_qty.display = function(value)
@@ -182,7 +188,7 @@ end
 a2x_a2xequities_snapshot_amd_v2_5.closing_sell_qty.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_snapshot_amd_v2_5.closing_sell_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_snapshot_amd_v2_5.closing_sell_qty.parse(range)
   local display = a2x_a2xequities_snapshot_amd_v2_5.closing_sell_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.closing_sell_qty, range, value, display)
@@ -196,6 +202,9 @@ a2x_a2xequities_snapshot_amd_v2_5.entries = {}
 -- Size: Entries
 a2x_a2xequities_snapshot_amd_v2_5.entries.size = 2
 
+-- Parse: Entries
+a2x_a2xequities_snapshot_amd_v2_5.entries.parse = TvbRange.le_uint
+
 -- Display: Entries
 a2x_a2xequities_snapshot_amd_v2_5.entries.display = function(value)
   return "Entries: "..value
@@ -205,7 +214,7 @@ end
 a2x_a2xequities_snapshot_amd_v2_5.entries.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_snapshot_amd_v2_5.entries.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_snapshot_amd_v2_5.entries.parse(range)
   local display = a2x_a2xequities_snapshot_amd_v2_5.entries.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.entries, range, value, display)
@@ -218,6 +227,9 @@ a2x_a2xequities_snapshot_amd_v2_5.indicative_price = {}
 
 -- Size: Indicative Price
 a2x_a2xequities_snapshot_amd_v2_5.indicative_price.size = 8
+
+-- Parse: Indicative Price
+a2x_a2xequities_snapshot_amd_v2_5.indicative_price.parse = TvbRange.le_uint64
 
 -- Display: Indicative Price
 a2x_a2xequities_snapshot_amd_v2_5.indicative_price.display = function(value)
@@ -233,7 +245,7 @@ end
 a2x_a2xequities_snapshot_amd_v2_5.indicative_price.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_snapshot_amd_v2_5.indicative_price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = a2x_a2xequities_snapshot_amd_v2_5.indicative_price.parse(range)
   local value = a2x_a2xequities_snapshot_amd_v2_5.indicative_price.translate(raw)
   local display = a2x_a2xequities_snapshot_amd_v2_5.indicative_price.display(value, buffer, offset, packet, parent)
 
@@ -248,6 +260,9 @@ a2x_a2xequities_snapshot_amd_v2_5.message_count = {}
 -- Size: Message Count
 a2x_a2xequities_snapshot_amd_v2_5.message_count.size = 1
 
+-- Parse: Message Count
+a2x_a2xequities_snapshot_amd_v2_5.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 a2x_a2xequities_snapshot_amd_v2_5.message_count.display = function(value)
   return "Message Count: "..value
@@ -257,7 +272,7 @@ end
 a2x_a2xequities_snapshot_amd_v2_5.message_count.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_snapshot_amd_v2_5.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = a2x_a2xequities_snapshot_amd_v2_5.message_count.parse(range)
   local display = a2x_a2xequities_snapshot_amd_v2_5.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.message_count, range, value, display)
@@ -271,6 +286,9 @@ a2x_a2xequities_snapshot_amd_v2_5.msg_length = {}
 -- Size: Msg Length
 a2x_a2xequities_snapshot_amd_v2_5.msg_length.size = 1
 
+-- Parse: Msg Length
+a2x_a2xequities_snapshot_amd_v2_5.msg_length.parse = TvbRange.uint
+
 -- Display: Msg Length
 a2x_a2xequities_snapshot_amd_v2_5.msg_length.display = function(value)
   return "Msg Length: "..value
@@ -280,7 +298,7 @@ end
 a2x_a2xequities_snapshot_amd_v2_5.msg_length.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_snapshot_amd_v2_5.msg_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = a2x_a2xequities_snapshot_amd_v2_5.msg_length.parse(range)
   local display = a2x_a2xequities_snapshot_amd_v2_5.msg_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.msg_length, range, value, display)
@@ -293,6 +311,9 @@ a2x_a2xequities_snapshot_amd_v2_5.msg_type = {}
 
 -- Size: Msg Type
 a2x_a2xequities_snapshot_amd_v2_5.msg_type.size = 1
+
+-- Parse: Msg Type
+a2x_a2xequities_snapshot_amd_v2_5.msg_type.parse = TvbRange.uint
 
 -- Display: Msg Type
 a2x_a2xequities_snapshot_amd_v2_5.msg_type.labels = {
@@ -311,7 +332,7 @@ end
 a2x_a2xequities_snapshot_amd_v2_5.msg_type.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_snapshot_amd_v2_5.msg_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = a2x_a2xequities_snapshot_amd_v2_5.msg_type.parse(range)
   local display = a2x_a2xequities_snapshot_amd_v2_5.msg_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.msg_type, range, value, display)
@@ -325,6 +346,9 @@ a2x_a2xequities_snapshot_amd_v2_5.order_ref = {}
 -- Size: Order Ref
 a2x_a2xequities_snapshot_amd_v2_5.order_ref.size = 4
 
+-- Parse: Order Ref
+a2x_a2xequities_snapshot_amd_v2_5.order_ref.parse = TvbRange.le_uint
+
 -- Display: Order Ref
 a2x_a2xequities_snapshot_amd_v2_5.order_ref.display = function(value)
   return "Order Ref: "..value
@@ -334,7 +358,7 @@ end
 a2x_a2xequities_snapshot_amd_v2_5.order_ref.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_snapshot_amd_v2_5.order_ref.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_snapshot_amd_v2_5.order_ref.parse(range)
   local display = a2x_a2xequities_snapshot_amd_v2_5.order_ref.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.order_ref, range, value, display)
@@ -347,6 +371,9 @@ a2x_a2xequities_snapshot_amd_v2_5.price = {}
 
 -- Size: Price
 a2x_a2xequities_snapshot_amd_v2_5.price.size = 8
+
+-- Parse: Price
+a2x_a2xequities_snapshot_amd_v2_5.price.parse = TvbRange.le_uint64
 
 -- Display: Price
 a2x_a2xequities_snapshot_amd_v2_5.price.display = function(value)
@@ -362,7 +389,7 @@ end
 a2x_a2xequities_snapshot_amd_v2_5.price.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_snapshot_amd_v2_5.price.size
   local range = buffer(offset, length)
-  local raw = range:le_uint64()
+  local raw = a2x_a2xequities_snapshot_amd_v2_5.price.parse(range)
   local value = a2x_a2xequities_snapshot_amd_v2_5.price.translate(raw)
   local display = a2x_a2xequities_snapshot_amd_v2_5.price.display(value, buffer, offset, packet, parent)
 
@@ -377,6 +404,9 @@ a2x_a2xequities_snapshot_amd_v2_5.quantity = {}
 -- Size: Quantity
 a2x_a2xequities_snapshot_amd_v2_5.quantity.size = 4
 
+-- Parse: Quantity
+a2x_a2xequities_snapshot_amd_v2_5.quantity.parse = TvbRange.le_uint
+
 -- Display: Quantity
 a2x_a2xequities_snapshot_amd_v2_5.quantity.display = function(value)
   return "Quantity: "..value
@@ -386,7 +416,7 @@ end
 a2x_a2xequities_snapshot_amd_v2_5.quantity.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_snapshot_amd_v2_5.quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_snapshot_amd_v2_5.quantity.parse(range)
   local display = a2x_a2xequities_snapshot_amd_v2_5.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.quantity, range, value, display)
@@ -400,6 +430,9 @@ a2x_a2xequities_snapshot_amd_v2_5.security_count = {}
 -- Size: Security Count
 a2x_a2xequities_snapshot_amd_v2_5.security_count.size = 2
 
+-- Parse: Security Count
+a2x_a2xequities_snapshot_amd_v2_5.security_count.parse = TvbRange.le_uint
+
 -- Display: Security Count
 a2x_a2xequities_snapshot_amd_v2_5.security_count.display = function(value)
   return "Security Count: "..value
@@ -409,7 +442,7 @@ end
 a2x_a2xequities_snapshot_amd_v2_5.security_count.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_snapshot_amd_v2_5.security_count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_snapshot_amd_v2_5.security_count.parse(range)
   local display = a2x_a2xequities_snapshot_amd_v2_5.security_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.security_count, range, value, display)
@@ -423,6 +456,9 @@ a2x_a2xequities_snapshot_amd_v2_5.security_id = {}
 -- Size: Security Id
 a2x_a2xequities_snapshot_amd_v2_5.security_id.size = 2
 
+-- Parse: Security Id
+a2x_a2xequities_snapshot_amd_v2_5.security_id.parse = TvbRange.le_uint
+
 -- Display: Security Id
 a2x_a2xequities_snapshot_amd_v2_5.security_id.display = function(value)
   return "Security Id: "..value
@@ -432,7 +468,7 @@ end
 a2x_a2xequities_snapshot_amd_v2_5.security_id.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_snapshot_amd_v2_5.security_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_snapshot_amd_v2_5.security_id.parse(range)
   local display = a2x_a2xequities_snapshot_amd_v2_5.security_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.security_id, range, value, display)
@@ -446,6 +482,9 @@ a2x_a2xequities_snapshot_amd_v2_5.seq_no = {}
 -- Size: Seq No
 a2x_a2xequities_snapshot_amd_v2_5.seq_no.size = 4
 
+-- Parse: Seq No
+a2x_a2xequities_snapshot_amd_v2_5.seq_no.parse = TvbRange.le_uint
+
 -- Display: Seq No
 a2x_a2xequities_snapshot_amd_v2_5.seq_no.display = function(value)
   return "Seq No: "..value
@@ -455,7 +494,7 @@ end
 a2x_a2xequities_snapshot_amd_v2_5.seq_no.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_snapshot_amd_v2_5.seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_snapshot_amd_v2_5.seq_no.parse(range)
   local display = a2x_a2xequities_snapshot_amd_v2_5.seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.seq_no, range, value, display)
@@ -468,6 +507,9 @@ a2x_a2xequities_snapshot_amd_v2_5.side = {}
 
 -- Size: Side
 a2x_a2xequities_snapshot_amd_v2_5.side.size = 1
+
+-- Parse: Side
+a2x_a2xequities_snapshot_amd_v2_5.side.parse = TvbRange.uint
 
 -- Display: Side
 a2x_a2xequities_snapshot_amd_v2_5.side.labels = {
@@ -483,7 +525,7 @@ end
 a2x_a2xequities_snapshot_amd_v2_5.side.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_snapshot_amd_v2_5.side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = a2x_a2xequities_snapshot_amd_v2_5.side.parse(range)
   local display = a2x_a2xequities_snapshot_amd_v2_5.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.side, range, value, display)
@@ -497,6 +539,9 @@ a2x_a2xequities_snapshot_amd_v2_5.stream_seq_no = {}
 -- Size: Stream Seq No
 a2x_a2xequities_snapshot_amd_v2_5.stream_seq_no.size = 4
 
+-- Parse: Stream Seq No
+a2x_a2xequities_snapshot_amd_v2_5.stream_seq_no.parse = TvbRange.le_uint
+
 -- Display: Stream Seq No
 a2x_a2xequities_snapshot_amd_v2_5.stream_seq_no.display = function(value)
   return "Stream Seq No: "..value
@@ -506,7 +551,7 @@ end
 a2x_a2xequities_snapshot_amd_v2_5.stream_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_snapshot_amd_v2_5.stream_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_snapshot_amd_v2_5.stream_seq_no.parse(range)
   local display = a2x_a2xequities_snapshot_amd_v2_5.stream_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.stream_seq_no, range, value, display)
@@ -520,11 +565,14 @@ a2x_a2xequities_snapshot_amd_v2_5.timestamp = {}
 -- Size: Timestamp
 a2x_a2xequities_snapshot_amd_v2_5.timestamp.size = 8
 
+-- Parse: Timestamp
+a2x_a2xequities_snapshot_amd_v2_5.timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Timestamp
 a2x_a2xequities_snapshot_amd_v2_5.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_snapshot_amd_v2_5.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = a2x_a2xequities_snapshot_amd_v2_5.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_a2x_a2xequities_snapshot_amd_v2_5.fields.timestamp
@@ -543,6 +591,9 @@ a2x_a2xequities_snapshot_amd_v2_5.trading_status = {}
 -- Size: Trading Status
 a2x_a2xequities_snapshot_amd_v2_5.trading_status.size = 1
 
+-- Parse: Trading Status
+a2x_a2xequities_snapshot_amd_v2_5.trading_status.parse = TvbRange.uint
+
 -- Display: Trading Status
 a2x_a2xequities_snapshot_amd_v2_5.trading_status.labels = {
   [1] = "Trading Status: Active (1)",
@@ -560,7 +611,7 @@ end
 a2x_a2xequities_snapshot_amd_v2_5.trading_status.dissect = function(buffer, offset, packet, parent)
   local length = a2x_a2xequities_snapshot_amd_v2_5.trading_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = a2x_a2xequities_snapshot_amd_v2_5.trading_status.parse(range)
   local display = a2x_a2xequities_snapshot_amd_v2_5.trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.trading_status, range, value, display)
@@ -691,6 +742,9 @@ a2x_a2xequities_snapshot_amd_v2_5.market_flags = {}
 -- Size: Market Flags
 a2x_a2xequities_snapshot_amd_v2_5.market_flags.size = 1
 
+-- Parse: Market Flags
+a2x_a2xequities_snapshot_amd_v2_5.market_flags.parse = TvbRange.le_uint
+
 -- Display: Market Flags
 a2x_a2xequities_snapshot_amd_v2_5.market_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -731,7 +785,7 @@ end
 a2x_a2xequities_snapshot_amd_v2_5.market_flags.dissect = function(buffer, offset, packet, parent)
   local size = a2x_a2xequities_snapshot_amd_v2_5.market_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = a2x_a2xequities_snapshot_amd_v2_5.market_flags.parse(range)
   local display = a2x_a2xequities_snapshot_amd_v2_5.market_flags.display(range, value, packet, parent)
   local element = parent:add(omi_a2x_a2xequities_snapshot_amd_v2_5.fields.market_flags, range, display)
 

@@ -93,10 +93,10 @@ omi_biva_bivaequities_orderentry_ouch_v1_05.fields.sequenced_data_packet_sequenc
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_biva_bivaequities_orderentry_ouch_v1_05.experts.not_a_number = ProtoExpert.new("omi.biva.bivaequities.orderentry.ouch.v1.05.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
-omi_biva_bivaequities_orderentry_ouch_v1_05.experts.undecoded = ProtoExpert.new("omi.biva.bivaequities.orderentry.ouch.v1.05.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_biva_bivaequities_orderentry_ouch_v1_05.experts.trailing_bytes = ProtoExpert.new("omi.biva.bivaequities.orderentry.ouch.v1.05.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_biva_bivaequities_orderentry_ouch_v1_05.experts.packet_length_too_small = ProtoExpert.new("omi.biva.bivaequities.orderentry.ouch.v1.05.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_biva_bivaequities_orderentry_ouch_v1_05.experts.not_a_number = ProtoExpert.new("biva.bivaequities.orderentry.ouch.v1.05.notanumber", "Ascii digits field holding no number", expert.group.PROTOCOL, expert.severity.WARN)
+omi_biva_bivaequities_orderentry_ouch_v1_05.experts.undecoded = ProtoExpert.new("biva.bivaequities.orderentry.ouch.v1.05.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_biva_bivaequities_orderentry_ouch_v1_05.experts.trailing_bytes = ProtoExpert.new("biva.bivaequities.orderentry.ouch.v1.05.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_biva_bivaequities_orderentry_ouch_v1_05.experts.packet_length_too_small = ProtoExpert.new("biva.bivaequities.orderentry.ouch.v1.05.packetlengthtoosmall", "Packet Length too small to reach the end of its Client Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Biva BivaEquities OrderEntry Ouch 1.05 Formatting
@@ -332,6 +332,9 @@ biva_bivaequities_orderentry_ouch_v1_05.account_id = {}
 -- Size: Account Id
 biva_bivaequities_orderentry_ouch_v1_05.account_id.size = 4
 
+-- Parse: Account Id
+biva_bivaequities_orderentry_ouch_v1_05.account_id.parse = TvbRange.uint
+
 -- Display: Account Id
 biva_bivaequities_orderentry_ouch_v1_05.account_id.display = function(value)
   return "Account Id: "..value
@@ -341,7 +344,7 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.account_id.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_orderentry_ouch_v1_05.account_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = biva_bivaequities_orderentry_ouch_v1_05.account_id.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.account_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.account_id, range, value, display)
@@ -354,6 +357,9 @@ biva_bivaequities_orderentry_ouch_v1_05.account_type = {}
 
 -- Size: Account Type
 biva_bivaequities_orderentry_ouch_v1_05.account_type.size = 1
+
+-- Parse: Account Type
+biva_bivaequities_orderentry_ouch_v1_05.account_type.parse = TvbRange.string
 
 -- Display: Account Type
 biva_bivaequities_orderentry_ouch_v1_05.account_type.labels = {
@@ -373,7 +379,7 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.account_type.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_orderentry_ouch_v1_05.account_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = biva_bivaequities_orderentry_ouch_v1_05.account_type.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.account_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.account_type, range, value, display)
@@ -386,6 +392,9 @@ biva_bivaequities_orderentry_ouch_v1_05.broken_trade_reason = {}
 
 -- Size: Broken Trade Reason
 biva_bivaequities_orderentry_ouch_v1_05.broken_trade_reason.size = 1
+
+-- Parse: Broken Trade Reason
+biva_bivaequities_orderentry_ouch_v1_05.broken_trade_reason.parse = TvbRange.string
 
 -- Display: Broken Trade Reason
 biva_bivaequities_orderentry_ouch_v1_05.broken_trade_reason.labels = {
@@ -401,7 +410,7 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.broken_trade_reason.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_orderentry_ouch_v1_05.broken_trade_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = biva_bivaequities_orderentry_ouch_v1_05.broken_trade_reason.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.broken_trade_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.broken_trade_reason, range, value, display)
@@ -414,6 +423,9 @@ biva_bivaequities_orderentry_ouch_v1_05.canceled_reason = {}
 
 -- Size: Canceled Reason
 biva_bivaequities_orderentry_ouch_v1_05.canceled_reason.size = 1
+
+-- Parse: Canceled Reason
+biva_bivaequities_orderentry_ouch_v1_05.canceled_reason.parse = TvbRange.string
 
 -- Display: Canceled Reason
 biva_bivaequities_orderentry_ouch_v1_05.canceled_reason.labels = {
@@ -439,7 +451,7 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.canceled_reason.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_orderentry_ouch_v1_05.canceled_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = biva_bivaequities_orderentry_ouch_v1_05.canceled_reason.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.canceled_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.canceled_reason, range, value, display)
@@ -453,6 +465,9 @@ biva_bivaequities_orderentry_ouch_v1_05.client_id = {}
 -- Size: Client Id
 biva_bivaequities_orderentry_ouch_v1_05.client_id.size = 4
 
+-- Parse: Client Id
+biva_bivaequities_orderentry_ouch_v1_05.client_id.parse = TvbRange.uint
+
 -- Display: Client Id
 biva_bivaequities_orderentry_ouch_v1_05.client_id.display = function(value)
   return "Client Id: "..value
@@ -462,7 +477,7 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.client_id.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_orderentry_ouch_v1_05.client_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = biva_bivaequities_orderentry_ouch_v1_05.client_id.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.client_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.client_id, range, value, display)
@@ -475,6 +490,9 @@ biva_bivaequities_orderentry_ouch_v1_05.client_packet_type = {}
 
 -- Size: Client Packet Type
 biva_bivaequities_orderentry_ouch_v1_05.client_packet_type.size = 1
+
+-- Parse: Client Packet Type
+biva_bivaequities_orderentry_ouch_v1_05.client_packet_type.parse = TvbRange.string
 
 -- Display: Client Packet Type
 biva_bivaequities_orderentry_ouch_v1_05.client_packet_type.labels = {
@@ -493,7 +511,7 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.client_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_orderentry_ouch_v1_05.client_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = biva_bivaequities_orderentry_ouch_v1_05.client_packet_type.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.client_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.client_packet_type, range, value, display)
@@ -507,6 +525,9 @@ biva_bivaequities_orderentry_ouch_v1_05.counter_party_id = {}
 -- Size: Counter Party Id
 biva_bivaequities_orderentry_ouch_v1_05.counter_party_id.size = 4
 
+-- Parse: Counter Party Id
+biva_bivaequities_orderentry_ouch_v1_05.counter_party_id.parse = TvbRange.uint
+
 -- Display: Counter Party Id
 biva_bivaequities_orderentry_ouch_v1_05.counter_party_id.display = function(value)
   return "Counter Party Id: "..value
@@ -516,7 +537,7 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.counter_party_id.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_orderentry_ouch_v1_05.counter_party_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = biva_bivaequities_orderentry_ouch_v1_05.counter_party_id.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.counter_party_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.counter_party_id, range, value, display)
@@ -549,6 +570,9 @@ biva_bivaequities_orderentry_ouch_v1_05.event_code = {}
 -- Size: Event Code
 biva_bivaequities_orderentry_ouch_v1_05.event_code.size = 1
 
+-- Parse: Event Code
+biva_bivaequities_orderentry_ouch_v1_05.event_code.parse = TvbRange.string
+
 -- Display: Event Code
 biva_bivaequities_orderentry_ouch_v1_05.event_code.labels = {
   ["S"] = "Event Code: Start Of Day (S)",
@@ -563,7 +587,7 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.event_code.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_orderentry_ouch_v1_05.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = biva_bivaequities_orderentry_ouch_v1_05.event_code.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.event_code, range, value, display)
@@ -577,6 +601,9 @@ biva_bivaequities_orderentry_ouch_v1_05.executed_price = {}
 -- Size: Executed Price
 biva_bivaequities_orderentry_ouch_v1_05.executed_price.size = 4
 
+-- Parse: Executed Price
+biva_bivaequities_orderentry_ouch_v1_05.executed_price.parse = TvbRange.uint
+
 -- Display: Executed Price
 biva_bivaequities_orderentry_ouch_v1_05.executed_price.display = function(value)
   return "Executed Price: "..value
@@ -586,7 +613,7 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.executed_price.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_orderentry_ouch_v1_05.executed_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = biva_bivaequities_orderentry_ouch_v1_05.executed_price.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.executed_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.executed_price, range, value, display)
@@ -600,6 +627,9 @@ biva_bivaequities_orderentry_ouch_v1_05.executed_quantity = {}
 -- Size: Executed Quantity
 biva_bivaequities_orderentry_ouch_v1_05.executed_quantity.size = 8
 
+-- Parse: Executed Quantity
+biva_bivaequities_orderentry_ouch_v1_05.executed_quantity.parse = TvbRange.uint64
+
 -- Display: Executed Quantity
 biva_bivaequities_orderentry_ouch_v1_05.executed_quantity.display = function(value)
   return "Executed Quantity: "..value
@@ -609,7 +639,7 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.executed_quantity.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_orderentry_ouch_v1_05.executed_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = biva_bivaequities_orderentry_ouch_v1_05.executed_quantity.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.executed_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.executed_quantity, range, value, display)
@@ -623,6 +653,9 @@ biva_bivaequities_orderentry_ouch_v1_05.existing_order_token = {}
 -- Size: Existing Order Token
 biva_bivaequities_orderentry_ouch_v1_05.existing_order_token.size = 4
 
+-- Parse: Existing Order Token
+biva_bivaequities_orderentry_ouch_v1_05.existing_order_token.parse = TvbRange.uint
+
 -- Display: Existing Order Token
 biva_bivaequities_orderentry_ouch_v1_05.existing_order_token.display = function(value)
   return "Existing Order Token: "..value
@@ -632,7 +665,7 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.existing_order_token.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_orderentry_ouch_v1_05.existing_order_token.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = biva_bivaequities_orderentry_ouch_v1_05.existing_order_token.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.existing_order_token.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.existing_order_token, range, value, display)
@@ -645,6 +678,9 @@ biva_bivaequities_orderentry_ouch_v1_05.liquidity_flag = {}
 
 -- Size: Liquidity Flag
 biva_bivaequities_orderentry_ouch_v1_05.liquidity_flag.size = 1
+
+-- Parse: Liquidity Flag
+biva_bivaequities_orderentry_ouch_v1_05.liquidity_flag.parse = TvbRange.string
 
 -- Display: Liquidity Flag
 biva_bivaequities_orderentry_ouch_v1_05.liquidity_flag.labels = {
@@ -661,7 +697,7 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.liquidity_flag.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_orderentry_ouch_v1_05.liquidity_flag.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = biva_bivaequities_orderentry_ouch_v1_05.liquidity_flag.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.liquidity_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.liquidity_flag, range, value, display)
@@ -675,6 +711,9 @@ biva_bivaequities_orderentry_ouch_v1_05.match_number = {}
 -- Size: Match Number
 biva_bivaequities_orderentry_ouch_v1_05.match_number.size = 8
 
+-- Parse: Match Number
+biva_bivaequities_orderentry_ouch_v1_05.match_number.parse = TvbRange.uint64
+
 -- Display: Match Number
 biva_bivaequities_orderentry_ouch_v1_05.match_number.display = function(value)
   return "Match Number: "..value
@@ -684,7 +723,7 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.match_number.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_orderentry_ouch_v1_05.match_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = biva_bivaequities_orderentry_ouch_v1_05.match_number.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.match_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.match_number, range, value, display)
@@ -698,6 +737,9 @@ biva_bivaequities_orderentry_ouch_v1_05.minimum_quantity = {}
 -- Size: Minimum Quantity
 biva_bivaequities_orderentry_ouch_v1_05.minimum_quantity.size = 8
 
+-- Parse: Minimum Quantity
+biva_bivaequities_orderentry_ouch_v1_05.minimum_quantity.parse = TvbRange.uint64
+
 -- Display: Minimum Quantity
 biva_bivaequities_orderentry_ouch_v1_05.minimum_quantity.display = function(value)
   return "Minimum Quantity: "..value
@@ -707,7 +749,7 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.minimum_quantity.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_orderentry_ouch_v1_05.minimum_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = biva_bivaequities_orderentry_ouch_v1_05.minimum_quantity.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.minimum_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.minimum_quantity, range, value, display)
@@ -721,6 +763,9 @@ biva_bivaequities_orderentry_ouch_v1_05.order_reference_number = {}
 -- Size: Order Reference Number
 biva_bivaequities_orderentry_ouch_v1_05.order_reference_number.size = 8
 
+-- Parse: Order Reference Number
+biva_bivaequities_orderentry_ouch_v1_05.order_reference_number.parse = TvbRange.uint64
+
 -- Display: Order Reference Number
 biva_bivaequities_orderentry_ouch_v1_05.order_reference_number.display = function(value)
   return "Order Reference Number: "..value
@@ -730,7 +775,7 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.order_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_orderentry_ouch_v1_05.order_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = biva_bivaequities_orderentry_ouch_v1_05.order_reference_number.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.order_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.order_reference_number, range, value, display)
@@ -743,6 +788,9 @@ biva_bivaequities_orderentry_ouch_v1_05.order_state = {}
 
 -- Size: Order State
 biva_bivaequities_orderentry_ouch_v1_05.order_state.size = 1
+
+-- Parse: Order State
+biva_bivaequities_orderentry_ouch_v1_05.order_state.parse = TvbRange.string
 
 -- Display: Order State
 biva_bivaequities_orderentry_ouch_v1_05.order_state.labels = {
@@ -758,7 +806,7 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.order_state.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_orderentry_ouch_v1_05.order_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = biva_bivaequities_orderentry_ouch_v1_05.order_state.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.order_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.order_state, range, value, display)
@@ -772,6 +820,9 @@ biva_bivaequities_orderentry_ouch_v1_05.order_token = {}
 -- Size: Order Token
 biva_bivaequities_orderentry_ouch_v1_05.order_token.size = 4
 
+-- Parse: Order Token
+biva_bivaequities_orderentry_ouch_v1_05.order_token.parse = TvbRange.uint
+
 -- Display: Order Token
 biva_bivaequities_orderentry_ouch_v1_05.order_token.display = function(value)
   return "Order Token: "..value
@@ -781,7 +832,7 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.order_token.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_orderentry_ouch_v1_05.order_token.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = biva_bivaequities_orderentry_ouch_v1_05.order_token.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.order_token.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.order_token, range, value, display)
@@ -794,6 +845,9 @@ biva_bivaequities_orderentry_ouch_v1_05.order_verb = {}
 
 -- Size: Order Verb
 biva_bivaequities_orderentry_ouch_v1_05.order_verb.size = 1
+
+-- Parse: Order Verb
+biva_bivaequities_orderentry_ouch_v1_05.order_verb.parse = TvbRange.string
 
 -- Display: Order Verb
 biva_bivaequities_orderentry_ouch_v1_05.order_verb.labels = {
@@ -810,7 +864,7 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.order_verb.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_orderentry_ouch_v1_05.order_verb.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = biva_bivaequities_orderentry_ouch_v1_05.order_verb.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.order_verb.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.order_verb, range, value, display)
@@ -824,6 +878,9 @@ biva_bivaequities_orderentry_ouch_v1_05.orderbook = {}
 -- Size: Orderbook
 biva_bivaequities_orderentry_ouch_v1_05.orderbook.size = 4
 
+-- Parse: Orderbook
+biva_bivaequities_orderentry_ouch_v1_05.orderbook.parse = TvbRange.uint
+
 -- Display: Orderbook
 biva_bivaequities_orderentry_ouch_v1_05.orderbook.display = function(value)
   return "Orderbook: "..value
@@ -833,7 +890,7 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.orderbook.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_orderentry_ouch_v1_05.orderbook.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = biva_bivaequities_orderentry_ouch_v1_05.orderbook.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.orderbook.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.orderbook, range, value, display)
@@ -847,6 +904,9 @@ biva_bivaequities_orderentry_ouch_v1_05.packet_length = {}
 -- Size: Packet Length
 biva_bivaequities_orderentry_ouch_v1_05.packet_length.size = 2
 
+-- Parse: Packet Length
+biva_bivaequities_orderentry_ouch_v1_05.packet_length.parse = TvbRange.uint
+
 -- Display: Packet Length
 biva_bivaequities_orderentry_ouch_v1_05.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -856,7 +916,7 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_orderentry_ouch_v1_05.packet_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = biva_bivaequities_orderentry_ouch_v1_05.packet_length.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.packet_length, range, value, display)
@@ -893,6 +953,9 @@ biva_bivaequities_orderentry_ouch_v1_05.previous_order_token = {}
 -- Size: Previous Order Token
 biva_bivaequities_orderentry_ouch_v1_05.previous_order_token.size = 4
 
+-- Parse: Previous Order Token
+biva_bivaequities_orderentry_ouch_v1_05.previous_order_token.parse = TvbRange.uint
+
 -- Display: Previous Order Token
 biva_bivaequities_orderentry_ouch_v1_05.previous_order_token.display = function(value)
   return "Previous Order Token: "..value
@@ -902,7 +965,7 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.previous_order_token.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_orderentry_ouch_v1_05.previous_order_token.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = biva_bivaequities_orderentry_ouch_v1_05.previous_order_token.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.previous_order_token.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.previous_order_token, range, value, display)
@@ -916,6 +979,9 @@ biva_bivaequities_orderentry_ouch_v1_05.price = {}
 -- Size: Price
 biva_bivaequities_orderentry_ouch_v1_05.price.size = 4
 
+-- Parse: Price
+biva_bivaequities_orderentry_ouch_v1_05.price.parse = TvbRange.uint
+
 -- Display: Price
 biva_bivaequities_orderentry_ouch_v1_05.price.display = function(value)
   return "Price: "..value
@@ -925,7 +991,7 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.price.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_orderentry_ouch_v1_05.price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = biva_bivaequities_orderentry_ouch_v1_05.price.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.price, range, value, display)
@@ -939,6 +1005,9 @@ biva_bivaequities_orderentry_ouch_v1_05.quantity = {}
 -- Size: Quantity
 biva_bivaequities_orderentry_ouch_v1_05.quantity.size = 8
 
+-- Parse: Quantity
+biva_bivaequities_orderentry_ouch_v1_05.quantity.parse = TvbRange.uint64
+
 -- Display: Quantity
 biva_bivaequities_orderentry_ouch_v1_05.quantity.display = function(value)
   return "Quantity: "..value
@@ -948,7 +1017,7 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.quantity.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_orderentry_ouch_v1_05.quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = biva_bivaequities_orderentry_ouch_v1_05.quantity.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.quantity, range, value, display)
@@ -961,6 +1030,9 @@ biva_bivaequities_orderentry_ouch_v1_05.reject_reason_code = {}
 
 -- Size: Reject Reason Code
 biva_bivaequities_orderentry_ouch_v1_05.reject_reason_code.size = 1
+
+-- Parse: Reject Reason Code
+biva_bivaequities_orderentry_ouch_v1_05.reject_reason_code.parse = TvbRange.string
 
 -- Display: Reject Reason Code
 biva_bivaequities_orderentry_ouch_v1_05.reject_reason_code.labels = {
@@ -976,7 +1048,7 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.reject_reason_code.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_orderentry_ouch_v1_05.reject_reason_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = biva_bivaequities_orderentry_ouch_v1_05.reject_reason_code.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.reject_reason_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.reject_reason_code, range, value, display)
@@ -989,6 +1061,9 @@ biva_bivaequities_orderentry_ouch_v1_05.rejected_reason = {}
 
 -- Size: Rejected Reason
 biva_bivaequities_orderentry_ouch_v1_05.rejected_reason.size = 1
+
+-- Parse: Rejected Reason
+biva_bivaequities_orderentry_ouch_v1_05.rejected_reason.parse = TvbRange.string
 
 -- Display: Rejected Reason
 biva_bivaequities_orderentry_ouch_v1_05.rejected_reason.labels = {
@@ -1011,7 +1086,7 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.rejected_reason.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_orderentry_ouch_v1_05.rejected_reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = biva_bivaequities_orderentry_ouch_v1_05.rejected_reason.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.rejected_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.rejected_reason, range, value, display)
@@ -1025,6 +1100,9 @@ biva_bivaequities_orderentry_ouch_v1_05.replacement_order_token = {}
 -- Size: Replacement Order Token
 biva_bivaequities_orderentry_ouch_v1_05.replacement_order_token.size = 4
 
+-- Parse: Replacement Order Token
+biva_bivaequities_orderentry_ouch_v1_05.replacement_order_token.parse = TvbRange.uint
+
 -- Display: Replacement Order Token
 biva_bivaequities_orderentry_ouch_v1_05.replacement_order_token.display = function(value)
   return "Replacement Order Token: "..value
@@ -1034,7 +1112,7 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.replacement_order_token.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_orderentry_ouch_v1_05.replacement_order_token.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = biva_bivaequities_orderentry_ouch_v1_05.replacement_order_token.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.replacement_order_token.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.replacement_order_token, range, value, display)
@@ -1109,6 +1187,9 @@ biva_bivaequities_orderentry_ouch_v1_05.sequenced_message_type = {}
 -- Size: Sequenced Message Type
 biva_bivaequities_orderentry_ouch_v1_05.sequenced_message_type.size = 1
 
+-- Parse: Sequenced Message Type
+biva_bivaequities_orderentry_ouch_v1_05.sequenced_message_type.parse = TvbRange.string
+
 -- Display: Sequenced Message Type
 biva_bivaequities_orderentry_ouch_v1_05.sequenced_message_type.labels = {
   ["S"] = "Sequenced Message Type: System Event Message (S)",
@@ -1128,7 +1209,7 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.sequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_orderentry_ouch_v1_05.sequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = biva_bivaequities_orderentry_ouch_v1_05.sequenced_message_type.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.sequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.sequenced_message_type, range, value, display)
@@ -1141,6 +1222,9 @@ biva_bivaequities_orderentry_ouch_v1_05.server_packet_type = {}
 
 -- Size: Server Packet Type
 biva_bivaequities_orderentry_ouch_v1_05.server_packet_type.size = 1
+
+-- Parse: Server Packet Type
+biva_bivaequities_orderentry_ouch_v1_05.server_packet_type.parse = TvbRange.string
 
 -- Display: Server Packet Type
 biva_bivaequities_orderentry_ouch_v1_05.server_packet_type.labels = {
@@ -1160,7 +1244,7 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.server_packet_type.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_orderentry_ouch_v1_05.server_packet_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = biva_bivaequities_orderentry_ouch_v1_05.server_packet_type.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.server_packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.server_packet_type, range, value, display)
@@ -1173,6 +1257,9 @@ biva_bivaequities_orderentry_ouch_v1_05.time_in_force = {}
 
 -- Size: Time In Force
 biva_bivaequities_orderentry_ouch_v1_05.time_in_force.size = 4
+
+-- Parse: Time In Force
+biva_bivaequities_orderentry_ouch_v1_05.time_in_force.parse = TvbRange.uint
 
 -- Display: Time In Force
 biva_bivaequities_orderentry_ouch_v1_05.time_in_force.labels = {
@@ -1189,7 +1276,7 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.time_in_force.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_orderentry_ouch_v1_05.time_in_force.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = biva_bivaequities_orderentry_ouch_v1_05.time_in_force.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.time_in_force.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.time_in_force, range, value, display)
@@ -1202,6 +1289,9 @@ biva_bivaequities_orderentry_ouch_v1_05.timestamp = {}
 
 -- Size: Timestamp
 biva_bivaequities_orderentry_ouch_v1_05.timestamp.size = 8
+
+-- Parse: Timestamp
+biva_bivaequities_orderentry_ouch_v1_05.timestamp.parse = TvbRange.uint64
 
 -- Display: Timestamp
 biva_bivaequities_orderentry_ouch_v1_05.timestamp.display = function(value, buffer, offset, packet, parent)
@@ -1243,7 +1333,7 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_orderentry_ouch_v1_05.timestamp.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = biva_bivaequities_orderentry_ouch_v1_05.timestamp.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.timestamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.timestamp, range, value, display)
@@ -1256,6 +1346,9 @@ biva_bivaequities_orderentry_ouch_v1_05.unsequenced_message_type = {}
 
 -- Size: Unsequenced Message Type
 biva_bivaequities_orderentry_ouch_v1_05.unsequenced_message_type.size = 1
+
+-- Parse: Unsequenced Message Type
+biva_bivaequities_orderentry_ouch_v1_05.unsequenced_message_type.parse = TvbRange.string
 
 -- Display: Unsequenced Message Type
 biva_bivaequities_orderentry_ouch_v1_05.unsequenced_message_type.labels = {
@@ -1272,7 +1365,7 @@ end
 biva_bivaequities_orderentry_ouch_v1_05.unsequenced_message_type.dissect = function(buffer, offset, packet, parent)
   local length = biva_bivaequities_orderentry_ouch_v1_05.unsequenced_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = biva_bivaequities_orderentry_ouch_v1_05.unsequenced_message_type.parse(range)
   local display = biva_bivaequities_orderentry_ouch_v1_05.unsequenced_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_biva_bivaequities_orderentry_ouch_v1_05.fields.unsequenced_message_type, range, value, display)

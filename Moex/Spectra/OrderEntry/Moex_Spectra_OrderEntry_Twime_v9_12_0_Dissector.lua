@@ -157,8 +157,8 @@ omi_moex_spectra_orderentry_twime_v9_12_0.fields.terminate_message = ProtoField.
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_moex_spectra_orderentry_twime_v9_12_0.experts.undecoded = ProtoExpert.new("omi.moex.spectra.orderentry.twime.v9.12.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_moex_spectra_orderentry_twime_v9_12_0.experts.trailing_bytes = ProtoExpert.new("omi.moex.spectra.orderentry.twime.v9.12.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_moex_spectra_orderentry_twime_v9_12_0.experts.undecoded = ProtoExpert.new("moex.spectra.orderentry.twime.v9.12.0.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_moex_spectra_orderentry_twime_v9_12_0.experts.trailing_bytes = ProtoExpert.new("moex.spectra.orderentry.twime.v9.12.0.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Moex Spectra OrderEntry Twime 9.12.0 Formatting
@@ -283,6 +283,9 @@ moex_spectra_orderentry_twime_v9_12_0.block_length = {}
 -- Size: Block Length
 moex_spectra_orderentry_twime_v9_12_0.block_length.size = 2
 
+-- Parse: Block Length
+moex_spectra_orderentry_twime_v9_12_0.block_length.parse = TvbRange.le_uint
+
 -- Display: Block Length
 moex_spectra_orderentry_twime_v9_12_0.block_length.display = function(value)
   return "Block Length: "..value
@@ -292,7 +295,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.block_length.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.block_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_spectra_orderentry_twime_v9_12_0.block_length.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.block_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.block_length, range, value, display)
@@ -305,6 +308,9 @@ moex_spectra_orderentry_twime_v9_12_0.cl_ord_id = {}
 
 -- Size: Cl Ord Id
 moex_spectra_orderentry_twime_v9_12_0.cl_ord_id.size = 8
+
+-- Parse: Cl Ord Id
+moex_spectra_orderentry_twime_v9_12_0.cl_ord_id.parse = TvbRange.le_uint64
 
 -- Display: Cl Ord Id
 moex_spectra_orderentry_twime_v9_12_0.cl_ord_id.display = function(value)
@@ -320,7 +326,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.cl_ord_id.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.cl_ord_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = moex_spectra_orderentry_twime_v9_12_0.cl_ord_id.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.cl_ord_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.cl_ord_id, range, value, display)
@@ -333,6 +339,9 @@ moex_spectra_orderentry_twime_v9_12_0.cl_ord_link_id = {}
 
 -- Size: Cl Ord Link Id
 moex_spectra_orderentry_twime_v9_12_0.cl_ord_link_id.size = 4
+
+-- Parse: Cl Ord Link Id
+moex_spectra_orderentry_twime_v9_12_0.cl_ord_link_id.parse = TvbRange.le_int
 
 -- Display: Cl Ord Link Id
 moex_spectra_orderentry_twime_v9_12_0.cl_ord_link_id.display = function(value)
@@ -348,7 +357,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.cl_ord_link_id.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.cl_ord_link_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = moex_spectra_orderentry_twime_v9_12_0.cl_ord_link_id.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.cl_ord_link_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.cl_ord_link_id, range, value, display)
@@ -417,6 +426,9 @@ moex_spectra_orderentry_twime_v9_12_0.count = {}
 -- Size: Count
 moex_spectra_orderentry_twime_v9_12_0.count.size = 4
 
+-- Parse: Count
+moex_spectra_orderentry_twime_v9_12_0.count.parse = TvbRange.le_uint
+
 -- Display: Count
 moex_spectra_orderentry_twime_v9_12_0.count.display = function(value)
   -- Check if field has value
@@ -431,7 +443,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.count.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.count.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_spectra_orderentry_twime_v9_12_0.count.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.count, range, value, display)
@@ -484,6 +496,9 @@ moex_spectra_orderentry_twime_v9_12_0.display_order_id = {}
 -- Size: Display Order Id
 moex_spectra_orderentry_twime_v9_12_0.display_order_id.size = 8
 
+-- Parse: Display Order Id
+moex_spectra_orderentry_twime_v9_12_0.display_order_id.parse = TvbRange.le_int64
+
 -- Display: Display Order Id
 moex_spectra_orderentry_twime_v9_12_0.display_order_id.display = function(value)
   -- Check if field has value
@@ -498,7 +513,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.display_order_id.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.display_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = moex_spectra_orderentry_twime_v9_12_0.display_order_id.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.display_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.display_order_id, range, value, display)
@@ -511,6 +526,9 @@ moex_spectra_orderentry_twime_v9_12_0.display_qty = {}
 
 -- Size: Display Qty
 moex_spectra_orderentry_twime_v9_12_0.display_qty.size = 4
+
+-- Parse: Display Qty
+moex_spectra_orderentry_twime_v9_12_0.display_qty.parse = TvbRange.le_uint
 
 -- Display: Display Qty
 moex_spectra_orderentry_twime_v9_12_0.display_qty.display = function(value)
@@ -526,7 +544,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.display_qty.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.display_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_spectra_orderentry_twime_v9_12_0.display_qty.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.display_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.display_qty, range, value, display)
@@ -539,6 +557,9 @@ moex_spectra_orderentry_twime_v9_12_0.display_variance_qty = {}
 
 -- Size: Display Variance Qty
 moex_spectra_orderentry_twime_v9_12_0.display_variance_qty.size = 4
+
+-- Parse: Display Variance Qty
+moex_spectra_orderentry_twime_v9_12_0.display_variance_qty.parse = TvbRange.le_uint
 
 -- Display: Display Variance Qty
 moex_spectra_orderentry_twime_v9_12_0.display_variance_qty.display = function(value)
@@ -554,7 +575,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.display_variance_qty.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.display_variance_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_spectra_orderentry_twime_v9_12_0.display_variance_qty.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.display_variance_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.display_variance_qty, range, value, display)
@@ -567,6 +588,9 @@ moex_spectra_orderentry_twime_v9_12_0.establishment_reject_code = {}
 
 -- Size: Establishment Reject Code
 moex_spectra_orderentry_twime_v9_12_0.establishment_reject_code.size = 1
+
+-- Parse: Establishment Reject Code
+moex_spectra_orderentry_twime_v9_12_0.establishment_reject_code.parse = TvbRange.uint
 
 -- Display: Establishment Reject Code
 moex_spectra_orderentry_twime_v9_12_0.establishment_reject_code.labels = {
@@ -587,7 +611,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.establishment_reject_code.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.establishment_reject_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = moex_spectra_orderentry_twime_v9_12_0.establishment_reject_code.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.establishment_reject_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.establishment_reject_code, range, value, display)
@@ -600,6 +624,9 @@ moex_spectra_orderentry_twime_v9_12_0.event_id = {}
 
 -- Size: Event Id
 moex_spectra_orderentry_twime_v9_12_0.event_id.size = 8
+
+-- Parse: Event Id
+moex_spectra_orderentry_twime_v9_12_0.event_id.parse = TvbRange.le_int64
 
 -- Display: Event Id
 moex_spectra_orderentry_twime_v9_12_0.event_id.display = function(value)
@@ -615,7 +642,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.event_id.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.event_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = moex_spectra_orderentry_twime_v9_12_0.event_id.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.event_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.event_id, range, value, display)
@@ -629,11 +656,14 @@ moex_spectra_orderentry_twime_v9_12_0.expire_date = {}
 -- Size: Expire Date
 moex_spectra_orderentry_twime_v9_12_0.expire_date.size = 8
 
+-- Parse: Expire Date
+moex_spectra_orderentry_twime_v9_12_0.expire_date.parse = TvbRange.le_uint64
+
 -- Dissect: Expire Date
 moex_spectra_orderentry_twime_v9_12_0.expire_date.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.expire_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = moex_spectra_orderentry_twime_v9_12_0.expire_date.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_moex_spectra_orderentry_twime_v9_12_0.fields.expire_date
@@ -659,6 +689,9 @@ moex_spectra_orderentry_twime_v9_12_0.from_seq_no = {}
 -- Size: From Seq No
 moex_spectra_orderentry_twime_v9_12_0.from_seq_no.size = 8
 
+-- Parse: From Seq No
+moex_spectra_orderentry_twime_v9_12_0.from_seq_no.parse = TvbRange.le_uint64
+
 -- Display: From Seq No
 moex_spectra_orderentry_twime_v9_12_0.from_seq_no.display = function(value)
   -- Check if field has value
@@ -673,7 +706,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.from_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.from_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = moex_spectra_orderentry_twime_v9_12_0.from_seq_no.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.from_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.from_seq_no, range, value, display)
@@ -687,6 +720,9 @@ moex_spectra_orderentry_twime_v9_12_0.keepalive_interval = {}
 -- Size: Keepalive Interval
 moex_spectra_orderentry_twime_v9_12_0.keepalive_interval.size = 4
 
+-- Parse: Keepalive Interval
+moex_spectra_orderentry_twime_v9_12_0.keepalive_interval.parse = TvbRange.le_uint
+
 -- Display: Keepalive Interval
 moex_spectra_orderentry_twime_v9_12_0.keepalive_interval.display = function(value)
   return "Keepalive Interval: "..value
@@ -696,7 +732,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.keepalive_interval.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.keepalive_interval.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_spectra_orderentry_twime_v9_12_0.keepalive_interval.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.keepalive_interval.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.keepalive_interval, range, value, display)
@@ -709,6 +745,9 @@ moex_spectra_orderentry_twime_v9_12_0.last_px = {}
 
 -- Size: Last Px
 moex_spectra_orderentry_twime_v9_12_0.last_px.size = 8
+
+-- Parse: Last Px
+moex_spectra_orderentry_twime_v9_12_0.last_px.parse = TvbRange.le_int64
 
 -- Display: Last Px
 moex_spectra_orderentry_twime_v9_12_0.last_px.display = function(value)
@@ -724,7 +763,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.last_px.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.last_px.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = moex_spectra_orderentry_twime_v9_12_0.last_px.parse(range)
   local value = moex_spectra_orderentry_twime_v9_12_0.last_px.translate(raw)
   local display = moex_spectra_orderentry_twime_v9_12_0.last_px.display(value, buffer, offset, packet, parent)
 
@@ -738,6 +777,9 @@ moex_spectra_orderentry_twime_v9_12_0.last_qty = {}
 
 -- Size: Last Qty
 moex_spectra_orderentry_twime_v9_12_0.last_qty.size = 4
+
+-- Parse: Last Qty
+moex_spectra_orderentry_twime_v9_12_0.last_qty.parse = TvbRange.le_uint
 
 -- Display: Last Qty
 moex_spectra_orderentry_twime_v9_12_0.last_qty.display = function(value)
@@ -753,7 +795,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.last_qty.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.last_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_spectra_orderentry_twime_v9_12_0.last_qty.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.last_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.last_qty, range, value, display)
@@ -766,6 +808,9 @@ moex_spectra_orderentry_twime_v9_12_0.leg_price = {}
 
 -- Size: Leg Price
 moex_spectra_orderentry_twime_v9_12_0.leg_price.size = 8
+
+-- Parse: Leg Price
+moex_spectra_orderentry_twime_v9_12_0.leg_price.parse = TvbRange.le_int64
 
 -- Display: Leg Price
 moex_spectra_orderentry_twime_v9_12_0.leg_price.display = function(value)
@@ -781,7 +826,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.leg_price.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.leg_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = moex_spectra_orderentry_twime_v9_12_0.leg_price.parse(range)
   local value = moex_spectra_orderentry_twime_v9_12_0.leg_price.translate(raw)
   local display = moex_spectra_orderentry_twime_v9_12_0.leg_price.display(value, buffer, offset, packet, parent)
 
@@ -795,6 +840,9 @@ moex_spectra_orderentry_twime_v9_12_0.mode = {}
 
 -- Size: Mode
 moex_spectra_orderentry_twime_v9_12_0.mode.size = 1
+
+-- Parse: Mode
+moex_spectra_orderentry_twime_v9_12_0.mode.parse = TvbRange.uint
 
 -- Display: Mode
 moex_spectra_orderentry_twime_v9_12_0.mode.labels = {
@@ -812,7 +860,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.mode.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.mode.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = moex_spectra_orderentry_twime_v9_12_0.mode.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.mode.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.mode, range, value, display)
@@ -825,6 +873,9 @@ moex_spectra_orderentry_twime_v9_12_0.next_seq_no = {}
 
 -- Size: Next Seq No
 moex_spectra_orderentry_twime_v9_12_0.next_seq_no.size = 8
+
+-- Parse: Next Seq No
+moex_spectra_orderentry_twime_v9_12_0.next_seq_no.parse = TvbRange.le_uint64
 
 -- Display: Next Seq No
 moex_spectra_orderentry_twime_v9_12_0.next_seq_no.display = function(value)
@@ -840,7 +891,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.next_seq_no.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.next_seq_no.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = moex_spectra_orderentry_twime_v9_12_0.next_seq_no.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.next_seq_no.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.next_seq_no, range, value, display)
@@ -853,6 +904,9 @@ moex_spectra_orderentry_twime_v9_12_0.ord_rej_reason = {}
 
 -- Size: Ord Rej Reason
 moex_spectra_orderentry_twime_v9_12_0.ord_rej_reason.size = 4
+
+-- Parse: Ord Rej Reason
+moex_spectra_orderentry_twime_v9_12_0.ord_rej_reason.parse = TvbRange.le_int
 
 -- Display: Ord Rej Reason
 moex_spectra_orderentry_twime_v9_12_0.ord_rej_reason.display = function(value)
@@ -868,7 +922,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.ord_rej_reason.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.ord_rej_reason.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = moex_spectra_orderentry_twime_v9_12_0.ord_rej_reason.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.ord_rej_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.ord_rej_reason, range, value, display)
@@ -881,6 +935,9 @@ moex_spectra_orderentry_twime_v9_12_0.order_id = {}
 
 -- Size: Order Id
 moex_spectra_orderentry_twime_v9_12_0.order_id.size = 8
+
+-- Parse: Order Id
+moex_spectra_orderentry_twime_v9_12_0.order_id.parse = TvbRange.le_int64
 
 -- Display: Order Id
 moex_spectra_orderentry_twime_v9_12_0.order_id.display = function(value)
@@ -896,7 +953,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.order_id.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = moex_spectra_orderentry_twime_v9_12_0.order_id.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.order_id, range, value, display)
@@ -909,6 +966,9 @@ moex_spectra_orderentry_twime_v9_12_0.order_qty = {}
 
 -- Size: Order Qty
 moex_spectra_orderentry_twime_v9_12_0.order_qty.size = 4
+
+-- Parse: Order Qty
+moex_spectra_orderentry_twime_v9_12_0.order_qty.parse = TvbRange.le_uint
 
 -- Display: Order Qty
 moex_spectra_orderentry_twime_v9_12_0.order_qty.display = function(value)
@@ -924,7 +984,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.order_qty.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.order_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_spectra_orderentry_twime_v9_12_0.order_qty.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.order_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.order_qty, range, value, display)
@@ -937,6 +997,9 @@ moex_spectra_orderentry_twime_v9_12_0.penalty_remain = {}
 
 -- Size: Penalty Remain
 moex_spectra_orderentry_twime_v9_12_0.penalty_remain.size = 4
+
+-- Parse: Penalty Remain
+moex_spectra_orderentry_twime_v9_12_0.penalty_remain.parse = TvbRange.le_uint
 
 -- Display: Penalty Remain
 moex_spectra_orderentry_twime_v9_12_0.penalty_remain.display = function(value)
@@ -952,7 +1015,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.penalty_remain.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.penalty_remain.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_spectra_orderentry_twime_v9_12_0.penalty_remain.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.penalty_remain.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.penalty_remain, range, value, display)
@@ -965,6 +1028,9 @@ moex_spectra_orderentry_twime_v9_12_0.prev_order_id = {}
 
 -- Size: Prev Order Id
 moex_spectra_orderentry_twime_v9_12_0.prev_order_id.size = 8
+
+-- Parse: Prev Order Id
+moex_spectra_orderentry_twime_v9_12_0.prev_order_id.parse = TvbRange.le_int64
 
 -- Display: Prev Order Id
 moex_spectra_orderentry_twime_v9_12_0.prev_order_id.display = function(value)
@@ -980,7 +1046,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.prev_order_id.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.prev_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = moex_spectra_orderentry_twime_v9_12_0.prev_order_id.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.prev_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.prev_order_id, range, value, display)
@@ -993,6 +1059,9 @@ moex_spectra_orderentry_twime_v9_12_0.price = {}
 
 -- Size: Price
 moex_spectra_orderentry_twime_v9_12_0.price.size = 8
+
+-- Parse: Price
+moex_spectra_orderentry_twime_v9_12_0.price.parse = TvbRange.le_int64
 
 -- Display: Price
 moex_spectra_orderentry_twime_v9_12_0.price.display = function(value)
@@ -1008,7 +1077,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.price.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = moex_spectra_orderentry_twime_v9_12_0.price.parse(range)
   local value = moex_spectra_orderentry_twime_v9_12_0.price.translate(raw)
   local display = moex_spectra_orderentry_twime_v9_12_0.price.display(value, buffer, offset, packet, parent)
 
@@ -1022,6 +1091,9 @@ moex_spectra_orderentry_twime_v9_12_0.queue_size = {}
 
 -- Size: Queue Size
 moex_spectra_orderentry_twime_v9_12_0.queue_size.size = 4
+
+-- Parse: Queue Size
+moex_spectra_orderentry_twime_v9_12_0.queue_size.parse = TvbRange.le_uint
 
 -- Display: Queue Size
 moex_spectra_orderentry_twime_v9_12_0.queue_size.display = function(value)
@@ -1037,7 +1109,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.queue_size.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.queue_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_spectra_orderentry_twime_v9_12_0.queue_size.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.queue_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.queue_size, range, value, display)
@@ -1050,6 +1122,9 @@ moex_spectra_orderentry_twime_v9_12_0.ref_tag_id = {}
 
 -- Size: Ref Tag Id
 moex_spectra_orderentry_twime_v9_12_0.ref_tag_id.size = 4
+
+-- Parse: Ref Tag Id
+moex_spectra_orderentry_twime_v9_12_0.ref_tag_id.parse = TvbRange.le_uint
 
 -- Display: Ref Tag Id
 moex_spectra_orderentry_twime_v9_12_0.ref_tag_id.display = function(value)
@@ -1065,7 +1140,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.ref_tag_id.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.ref_tag_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_spectra_orderentry_twime_v9_12_0.ref_tag_id.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.ref_tag_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.ref_tag_id, range, value, display)
@@ -1079,11 +1154,14 @@ moex_spectra_orderentry_twime_v9_12_0.request_timestamp = {}
 -- Size: Request Timestamp
 moex_spectra_orderentry_twime_v9_12_0.request_timestamp.size = 8
 
+-- Parse: Request Timestamp
+moex_spectra_orderentry_twime_v9_12_0.request_timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Request Timestamp
 moex_spectra_orderentry_twime_v9_12_0.request_timestamp.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.request_timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = moex_spectra_orderentry_twime_v9_12_0.request_timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_moex_spectra_orderentry_twime_v9_12_0.fields.request_timestamp
@@ -1109,6 +1187,9 @@ moex_spectra_orderentry_twime_v9_12_0.schema_id = {}
 -- Size: Schema Id
 moex_spectra_orderentry_twime_v9_12_0.schema_id.size = 2
 
+-- Parse: Schema Id
+moex_spectra_orderentry_twime_v9_12_0.schema_id.parse = TvbRange.le_uint
+
 -- Display: Schema Id
 moex_spectra_orderentry_twime_v9_12_0.schema_id.display = function(value)
   if value == 19781 then
@@ -1122,7 +1203,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.schema_id.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.schema_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_spectra_orderentry_twime_v9_12_0.schema_id.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.schema_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.schema_id, range, value, display)
@@ -1175,6 +1256,9 @@ moex_spectra_orderentry_twime_v9_12_0.security_id = {}
 -- Size: Security Id
 moex_spectra_orderentry_twime_v9_12_0.security_id.size = 4
 
+-- Parse: Security Id
+moex_spectra_orderentry_twime_v9_12_0.security_id.parse = TvbRange.le_int
+
 -- Display: Security Id
 moex_spectra_orderentry_twime_v9_12_0.security_id.display = function(value)
   -- Check if field has value
@@ -1189,7 +1273,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.security_id.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.security_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = moex_spectra_orderentry_twime_v9_12_0.security_id.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.security_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.security_id, range, value, display)
@@ -1202,6 +1286,9 @@ moex_spectra_orderentry_twime_v9_12_0.session_reject_reason = {}
 
 -- Size: Session Reject Reason
 moex_spectra_orderentry_twime_v9_12_0.session_reject_reason.size = 1
+
+-- Parse: Session Reject Reason
+moex_spectra_orderentry_twime_v9_12_0.session_reject_reason.parse = TvbRange.uint
 
 -- Display: Session Reject Reason
 moex_spectra_orderentry_twime_v9_12_0.session_reject_reason.labels = {
@@ -1219,7 +1306,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.session_reject_reason.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.session_reject_reason.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = moex_spectra_orderentry_twime_v9_12_0.session_reject_reason.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.session_reject_reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.session_reject_reason, range, value, display)
@@ -1232,6 +1319,9 @@ moex_spectra_orderentry_twime_v9_12_0.side = {}
 
 -- Size: Side
 moex_spectra_orderentry_twime_v9_12_0.side.size = 1
+
+-- Parse: Side
+moex_spectra_orderentry_twime_v9_12_0.side.parse = TvbRange.uint
 
 -- Display: Side
 moex_spectra_orderentry_twime_v9_12_0.side.labels = {
@@ -1248,7 +1338,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.side.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.side.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = moex_spectra_orderentry_twime_v9_12_0.side.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.side, range, value, display)
@@ -1261,6 +1351,9 @@ moex_spectra_orderentry_twime_v9_12_0.template_id = {}
 
 -- Size: Template Id
 moex_spectra_orderentry_twime_v9_12_0.template_id.size = 2
+
+-- Parse: Template Id
+moex_spectra_orderentry_twime_v9_12_0.template_id.parse = TvbRange.le_uint
 
 -- Display: Template Id
 moex_spectra_orderentry_twime_v9_12_0.template_id.labels = {
@@ -1302,7 +1395,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.template_id.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.template_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_spectra_orderentry_twime_v9_12_0.template_id.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.template_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.template_id, range, value, display)
@@ -1315,6 +1408,9 @@ moex_spectra_orderentry_twime_v9_12_0.termination_code = {}
 
 -- Size: Termination Code
 moex_spectra_orderentry_twime_v9_12_0.termination_code.size = 1
+
+-- Parse: Termination Code
+moex_spectra_orderentry_twime_v9_12_0.termination_code.parse = TvbRange.uint
 
 -- Display: Termination Code
 moex_spectra_orderentry_twime_v9_12_0.termination_code.labels = {
@@ -1340,7 +1436,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.termination_code.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.termination_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = moex_spectra_orderentry_twime_v9_12_0.termination_code.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.termination_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.termination_code, range, value, display)
@@ -1353,6 +1449,9 @@ moex_spectra_orderentry_twime_v9_12_0.time_in_force = {}
 
 -- Size: Time In Force
 moex_spectra_orderentry_twime_v9_12_0.time_in_force.size = 1
+
+-- Parse: Time In Force
+moex_spectra_orderentry_twime_v9_12_0.time_in_force.parse = TvbRange.uint
 
 -- Display: Time In Force
 moex_spectra_orderentry_twime_v9_12_0.time_in_force.labels = {
@@ -1371,7 +1470,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.time_in_force.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.time_in_force.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = moex_spectra_orderentry_twime_v9_12_0.time_in_force.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.time_in_force.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.time_in_force, range, value, display)
@@ -1385,11 +1484,14 @@ moex_spectra_orderentry_twime_v9_12_0.timestamp = {}
 -- Size: Timestamp
 moex_spectra_orderentry_twime_v9_12_0.timestamp.size = 8
 
+-- Parse: Timestamp
+moex_spectra_orderentry_twime_v9_12_0.timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Timestamp
 moex_spectra_orderentry_twime_v9_12_0.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = moex_spectra_orderentry_twime_v9_12_0.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_moex_spectra_orderentry_twime_v9_12_0.fields.timestamp
@@ -1415,6 +1517,9 @@ moex_spectra_orderentry_twime_v9_12_0.total_affected_orders = {}
 -- Size: Total Affected Orders
 moex_spectra_orderentry_twime_v9_12_0.total_affected_orders.size = 4
 
+-- Parse: Total Affected Orders
+moex_spectra_orderentry_twime_v9_12_0.total_affected_orders.parse = TvbRange.le_int
+
 -- Display: Total Affected Orders
 moex_spectra_orderentry_twime_v9_12_0.total_affected_orders.display = function(value)
   -- Check if field has value
@@ -1429,7 +1534,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.total_affected_orders.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.total_affected_orders.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = moex_spectra_orderentry_twime_v9_12_0.total_affected_orders.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.total_affected_orders.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.total_affected_orders, range, value, display)
@@ -1442,6 +1547,9 @@ moex_spectra_orderentry_twime_v9_12_0.trad_ses_event = {}
 
 -- Size: Trad Ses Event
 moex_spectra_orderentry_twime_v9_12_0.trad_ses_event.size = 1
+
+-- Parse: Trad Ses Event
+moex_spectra_orderentry_twime_v9_12_0.trad_ses_event.parse = TvbRange.uint
 
 -- Display: Trad Ses Event
 moex_spectra_orderentry_twime_v9_12_0.trad_ses_event.labels = {
@@ -1462,7 +1570,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.trad_ses_event.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.trad_ses_event.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = moex_spectra_orderentry_twime_v9_12_0.trad_ses_event.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.trad_ses_event.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.trad_ses_event, range, value, display)
@@ -1475,6 +1583,9 @@ moex_spectra_orderentry_twime_v9_12_0.trading_session_id = {}
 
 -- Size: Trading Session Id
 moex_spectra_orderentry_twime_v9_12_0.trading_session_id.size = 4
+
+-- Parse: Trading Session Id
+moex_spectra_orderentry_twime_v9_12_0.trading_session_id.parse = TvbRange.le_int
 
 -- Display: Trading Session Id
 moex_spectra_orderentry_twime_v9_12_0.trading_session_id.display = function(value)
@@ -1490,7 +1601,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.trading_session_id.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.trading_session_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = moex_spectra_orderentry_twime_v9_12_0.trading_session_id.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.trading_session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.trading_session_id, range, value, display)
@@ -1503,6 +1614,9 @@ moex_spectra_orderentry_twime_v9_12_0.trd_match_id = {}
 
 -- Size: Trd Match Id
 moex_spectra_orderentry_twime_v9_12_0.trd_match_id.size = 8
+
+-- Parse: Trd Match Id
+moex_spectra_orderentry_twime_v9_12_0.trd_match_id.parse = TvbRange.le_int64
 
 -- Display: Trd Match Id
 moex_spectra_orderentry_twime_v9_12_0.trd_match_id.display = function(value)
@@ -1518,7 +1632,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.trd_match_id.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.trd_match_id.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = moex_spectra_orderentry_twime_v9_12_0.trd_match_id.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.trd_match_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.trd_match_id, range, value, display)
@@ -1531,6 +1645,9 @@ moex_spectra_orderentry_twime_v9_12_0.version = {}
 
 -- Size: Version
 moex_spectra_orderentry_twime_v9_12_0.version.size = 2
+
+-- Parse: Version
+moex_spectra_orderentry_twime_v9_12_0.version.parse = TvbRange.le_uint
 
 -- Display: Version
 moex_spectra_orderentry_twime_v9_12_0.version.display = function(value)
@@ -1545,7 +1662,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.version.dissect = function(buffer, offset, packet, parent)
   local length = moex_spectra_orderentry_twime_v9_12_0.version.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = moex_spectra_orderentry_twime_v9_12_0.version.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.version.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.version, range, value, display)
@@ -1660,6 +1777,9 @@ moex_spectra_orderentry_twime_v9_12_0.flags_2 = {}
 -- Size: Flags 2
 moex_spectra_orderentry_twime_v9_12_0.flags_2.size = 8
 
+-- Parse: Flags 2
+moex_spectra_orderentry_twime_v9_12_0.flags_2.parse = TvbRange.le_uint64
+
 -- Display: Flags 2
 moex_spectra_orderentry_twime_v9_12_0.flags_2.display = function(range, value, packet, parent)
   local flags = {}
@@ -1686,7 +1806,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.flags_2.dissect = function(buffer, offset, packet, parent)
   local size = moex_spectra_orderentry_twime_v9_12_0.flags_2.size
   local range = buffer(offset, size)
-  local value = range:le_uint64()
+  local value = moex_spectra_orderentry_twime_v9_12_0.flags_2.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.flags_2.display(range, value, packet, parent)
   local element = parent:add_le(omi_moex_spectra_orderentry_twime_v9_12_0.fields.flags_2, range, display)
 
@@ -1702,6 +1822,9 @@ moex_spectra_orderentry_twime_v9_12_0.flags = {}
 
 -- Size: Flags
 moex_spectra_orderentry_twime_v9_12_0.flags.size = 8
+
+-- Parse: Flags
+moex_spectra_orderentry_twime_v9_12_0.flags.parse = TvbRange.le_uint64
 
 -- Display: Flags
 moex_spectra_orderentry_twime_v9_12_0.flags.display = function(range, value, packet, parent)
@@ -1954,7 +2077,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.flags.dissect = function(buffer, offset, packet, parent)
   local size = moex_spectra_orderentry_twime_v9_12_0.flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint64()
+  local value = moex_spectra_orderentry_twime_v9_12_0.flags.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.flags.display(range, value, packet, parent)
   local element = parent:add_le(omi_moex_spectra_orderentry_twime_v9_12_0.fields.flags, range, display)
 
@@ -3146,6 +3269,9 @@ moex_spectra_orderentry_twime_v9_12_0.security_type = {}
 -- Size: Security Type
 moex_spectra_orderentry_twime_v9_12_0.security_type.size = 1
 
+-- Parse: Security Type
+moex_spectra_orderentry_twime_v9_12_0.security_type.parse = TvbRange.le_uint
+
 -- Display: Security Type
 moex_spectra_orderentry_twime_v9_12_0.security_type.display = function(range, value, packet, parent)
   local flags = {}
@@ -3186,7 +3312,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.security_type.dissect = function(buffer, offset, packet, parent)
   local size = moex_spectra_orderentry_twime_v9_12_0.security_type.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = moex_spectra_orderentry_twime_v9_12_0.security_type.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.security_type.display(range, value, packet, parent)
   local element = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.security_type, range, display)
 
@@ -3267,6 +3393,9 @@ moex_spectra_orderentry_twime_v9_12_0.client_flags = {}
 -- Size: Client Flags
 moex_spectra_orderentry_twime_v9_12_0.client_flags.size = 1
 
+-- Parse: Client Flags
+moex_spectra_orderentry_twime_v9_12_0.client_flags.parse = TvbRange.le_uint
+
 -- Display: Client Flags
 moex_spectra_orderentry_twime_v9_12_0.client_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -3300,7 +3429,7 @@ end
 moex_spectra_orderentry_twime_v9_12_0.client_flags.dissect = function(buffer, offset, packet, parent)
   local size = moex_spectra_orderentry_twime_v9_12_0.client_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = moex_spectra_orderentry_twime_v9_12_0.client_flags.parse(range)
   local display = moex_spectra_orderentry_twime_v9_12_0.client_flags.display(range, value, packet, parent)
   local element = parent:add(omi_moex_spectra_orderentry_twime_v9_12_0.fields.client_flags, range, display)
 

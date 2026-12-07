@@ -277,6 +277,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_customer_volume = {}
 -- Size: Ask Customer Volume
 nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_customer_volume.size = 4
 
+-- Parse: Ask Customer Volume
+nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_customer_volume.parse = TvbRange.le_uint
+
 -- Display: Ask Customer Volume
 nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_customer_volume.display = function(value)
   return "Ask Customer Volume: "..value
@@ -286,7 +289,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_customer_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_customer_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_customer_volume.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_customer_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.ask_customer_volume, range, value, display)
@@ -300,6 +303,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_price = {}
 -- Size: Ask Price
 nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_price.size = 4
 
+-- Parse: Ask Price
+nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_price.parse = TvbRange.le_int
+
 -- Display: Ask Price
 nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_price.display = function(value)
   return "Ask Price: "..value
@@ -309,7 +315,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_price.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.ask_price, range, value, display)
@@ -323,6 +329,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_volume = {}
 -- Size: Ask Volume
 nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_volume.size = 4
 
+-- Parse: Ask Volume
+nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_volume.parse = TvbRange.le_uint
+
 -- Display: Ask Volume
 nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_volume.display = function(value)
   return "Ask Volume: "..value
@@ -332,7 +341,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_volume.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.ask_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.ask_volume, range, value, display)
@@ -346,6 +355,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.auction_id = {}
 -- Size: Auction Id
 nyse_amexoptions_complexfeed_pillar_v1_0_h.auction_id.size = 8
 
+-- Parse: Auction Id
+nyse_amexoptions_complexfeed_pillar_v1_0_h.auction_id.parse = TvbRange.le_uint64
+
 -- Display: Auction Id
 nyse_amexoptions_complexfeed_pillar_v1_0_h.auction_id.display = function(value)
   return "Auction Id: "..value
@@ -355,7 +367,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.auction_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.auction_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.auction_id.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.auction_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.auction_id, range, value, display)
@@ -369,6 +381,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.begin_seq_num = {}
 -- Size: Begin Seq Num
 nyse_amexoptions_complexfeed_pillar_v1_0_h.begin_seq_num.size = 4
 
+-- Parse: Begin Seq Num
+nyse_amexoptions_complexfeed_pillar_v1_0_h.begin_seq_num.parse = TvbRange.le_uint
+
 -- Display: Begin Seq Num
 nyse_amexoptions_complexfeed_pillar_v1_0_h.begin_seq_num.display = function(value)
   return "Begin Seq Num: "..value
@@ -378,7 +393,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.begin_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.begin_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.begin_seq_num.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.begin_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.begin_seq_num, range, value, display)
@@ -392,6 +407,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_customer_volume = {}
 -- Size: Bid Customer Volume
 nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_customer_volume.size = 4
 
+-- Parse: Bid Customer Volume
+nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_customer_volume.parse = TvbRange.le_uint
+
 -- Display: Bid Customer Volume
 nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_customer_volume.display = function(value)
   return "Bid Customer Volume: "..value
@@ -401,7 +419,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_customer_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_customer_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_customer_volume.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_customer_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.bid_customer_volume, range, value, display)
@@ -415,6 +433,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_price = {}
 -- Size: Bid Price
 nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_price.size = 4
 
+-- Parse: Bid Price
+nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_price.parse = TvbRange.le_int
+
 -- Display: Bid Price
 nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_price.display = function(value)
   return "Bid Price: "..value
@@ -424,7 +445,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_price.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.bid_price, range, value, display)
@@ -438,6 +459,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_volume = {}
 -- Size: Bid Volume
 nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_volume.size = 4
 
+-- Parse: Bid Volume
+nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_volume.parse = TvbRange.le_uint
+
 -- Display: Bid Volume
 nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_volume.display = function(value)
   return "Bid Volume: "..value
@@ -447,7 +471,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_volume.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.bid_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.bid_volume, range, value, display)
@@ -516,6 +540,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.channel_id = {}
 -- Size: Channel Id
 nyse_amexoptions_complexfeed_pillar_v1_0_h.channel_id.size = 1
 
+-- Parse: Channel Id
+nyse_amexoptions_complexfeed_pillar_v1_0_h.channel_id.parse = TvbRange.uint
+
 -- Display: Channel Id
 nyse_amexoptions_complexfeed_pillar_v1_0_h.channel_id.display = function(value)
   return "Channel Id: "..value
@@ -525,7 +552,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.channel_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.channel_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.channel_id.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.channel_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.channel_id, range, value, display)
@@ -582,6 +609,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.contract_multiplier = {}
 -- Size: Contract Multiplier
 nyse_amexoptions_complexfeed_pillar_v1_0_h.contract_multiplier.size = 2
 
+-- Parse: Contract Multiplier
+nyse_amexoptions_complexfeed_pillar_v1_0_h.contract_multiplier.parse = TvbRange.le_uint
+
 -- Display: Contract Multiplier
 nyse_amexoptions_complexfeed_pillar_v1_0_h.contract_multiplier.display = function(value)
   return "Contract Multiplier: "..value
@@ -591,7 +621,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.contract_multiplier.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.contract_multiplier.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.contract_multiplier.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.contract_multiplier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.contract_multiplier, range, value, display)
@@ -605,6 +635,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.current_refresh_pkt = {}
 -- Size: Current Refresh Pkt
 nyse_amexoptions_complexfeed_pillar_v1_0_h.current_refresh_pkt.size = 2
 
+-- Parse: Current Refresh Pkt
+nyse_amexoptions_complexfeed_pillar_v1_0_h.current_refresh_pkt.parse = TvbRange.le_uint
+
 -- Display: Current Refresh Pkt
 nyse_amexoptions_complexfeed_pillar_v1_0_h.current_refresh_pkt.display = function(value)
   return "Current Refresh Pkt: "..value
@@ -614,7 +647,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.current_refresh_pkt.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.current_refresh_pkt.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.current_refresh_pkt.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.current_refresh_pkt.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.current_refresh_pkt, range, value, display)
@@ -627,6 +660,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.delivery_flag = {}
 
 -- Size: Delivery Flag
 nyse_amexoptions_complexfeed_pillar_v1_0_h.delivery_flag.size = 1
+
+-- Parse: Delivery Flag
+nyse_amexoptions_complexfeed_pillar_v1_0_h.delivery_flag.parse = TvbRange.uint
 
 -- Display: Delivery Flag
 nyse_amexoptions_complexfeed_pillar_v1_0_h.delivery_flag.labels = {
@@ -651,7 +687,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.delivery_flag.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.delivery_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.delivery_flag.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.delivery_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.delivery_flag, range, value, display)
@@ -665,6 +701,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.end_seq_num = {}
 -- Size: End Seq Num
 nyse_amexoptions_complexfeed_pillar_v1_0_h.end_seq_num.size = 4
 
+-- Parse: End Seq Num
+nyse_amexoptions_complexfeed_pillar_v1_0_h.end_seq_num.parse = TvbRange.le_uint
+
 -- Display: End Seq Num
 nyse_amexoptions_complexfeed_pillar_v1_0_h.end_seq_num.display = function(value)
   return "End Seq Num: "..value
@@ -674,7 +713,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.end_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.end_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.end_seq_num.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.end_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.end_seq_num, range, value, display)
@@ -687,6 +726,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.eth_eligible = {}
 
 -- Size: Eth Eligible
 nyse_amexoptions_complexfeed_pillar_v1_0_h.eth_eligible.size = 1
+
+-- Parse: Eth Eligible
+nyse_amexoptions_complexfeed_pillar_v1_0_h.eth_eligible.parse = TvbRange.uint
 
 -- Display: Eth Eligible
 nyse_amexoptions_complexfeed_pillar_v1_0_h.eth_eligible.labels = {
@@ -702,7 +744,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.eth_eligible.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.eth_eligible.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.eth_eligible.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.eth_eligible.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.eth_eligible, range, value, display)
@@ -871,6 +913,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.id = {}
 -- Size: Id
 nyse_amexoptions_complexfeed_pillar_v1_0_h.id.size = 4
 
+-- Parse: Id
+nyse_amexoptions_complexfeed_pillar_v1_0_h.id.parse = TvbRange.le_uint
+
 -- Display: Id
 nyse_amexoptions_complexfeed_pillar_v1_0_h.id.display = function(value)
   return "Id: "..value
@@ -880,7 +925,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.id.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.id, range, value, display)
@@ -894,6 +939,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.last_seq_num = {}
 -- Size: Last Seq Num
 nyse_amexoptions_complexfeed_pillar_v1_0_h.last_seq_num.size = 4
 
+-- Parse: Last Seq Num
+nyse_amexoptions_complexfeed_pillar_v1_0_h.last_seq_num.parse = TvbRange.le_uint
+
 -- Display: Last Seq Num
 nyse_amexoptions_complexfeed_pillar_v1_0_h.last_seq_num.display = function(value)
   return "Last Seq Num: "..value
@@ -903,7 +951,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.last_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.last_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.last_seq_num.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.last_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.last_seq_num, range, value, display)
@@ -917,6 +965,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.last_symbol_seq_num = {}
 -- Size: Last Symbol Seq Num
 nyse_amexoptions_complexfeed_pillar_v1_0_h.last_symbol_seq_num.size = 4
 
+-- Parse: Last Symbol Seq Num
+nyse_amexoptions_complexfeed_pillar_v1_0_h.last_symbol_seq_num.parse = TvbRange.le_uint
+
 -- Display: Last Symbol Seq Num
 nyse_amexoptions_complexfeed_pillar_v1_0_h.last_symbol_seq_num.display = function(value)
   return "Last Symbol Seq Num: "..value
@@ -926,7 +977,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.last_symbol_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.last_symbol_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.last_symbol_seq_num.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.last_symbol_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.last_symbol_seq_num, range, value, display)
@@ -939,6 +990,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.late_close_eligible = {}
 
 -- Size: Late Close Eligible
 nyse_amexoptions_complexfeed_pillar_v1_0_h.late_close_eligible.size = 1
+
+-- Parse: Late Close Eligible
+nyse_amexoptions_complexfeed_pillar_v1_0_h.late_close_eligible.parse = TvbRange.uint
 
 -- Display: Late Close Eligible
 nyse_amexoptions_complexfeed_pillar_v1_0_h.late_close_eligible.labels = {
@@ -954,7 +1008,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.late_close_eligible.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.late_close_eligible.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.late_close_eligible.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.late_close_eligible.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.late_close_eligible, range, value, display)
@@ -968,6 +1022,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.leg_ratio_qty = {}
 -- Size: Leg Ratio Qty
 nyse_amexoptions_complexfeed_pillar_v1_0_h.leg_ratio_qty.size = 2
 
+-- Parse: Leg Ratio Qty
+nyse_amexoptions_complexfeed_pillar_v1_0_h.leg_ratio_qty.parse = TvbRange.le_uint
+
 -- Display: Leg Ratio Qty
 nyse_amexoptions_complexfeed_pillar_v1_0_h.leg_ratio_qty.display = function(value)
   return "Leg Ratio Qty: "..value
@@ -977,7 +1034,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.leg_ratio_qty.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.leg_ratio_qty.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.leg_ratio_qty.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.leg_ratio_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.leg_ratio_qty, range, value, display)
@@ -1080,6 +1137,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.lot_size = {}
 -- Size: Lot Size
 nyse_amexoptions_complexfeed_pillar_v1_0_h.lot_size.size = 2
 
+-- Parse: Lot Size
+nyse_amexoptions_complexfeed_pillar_v1_0_h.lot_size.parse = TvbRange.le_uint
+
 -- Display: Lot Size
 nyse_amexoptions_complexfeed_pillar_v1_0_h.lot_size.display = function(value)
   return "Lot Size: "..value
@@ -1089,7 +1149,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.lot_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.lot_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.lot_size.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.lot_size, range, value, display)
@@ -1102,6 +1162,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.market_id = {}
 
 -- Size: Market Id
 nyse_amexoptions_complexfeed_pillar_v1_0_h.market_id.size = 2
+
+-- Parse: Market Id
+nyse_amexoptions_complexfeed_pillar_v1_0_h.market_id.parse = TvbRange.le_uint
 
 -- Display: Market Id
 nyse_amexoptions_complexfeed_pillar_v1_0_h.market_id.labels = {
@@ -1122,7 +1185,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.market_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.market_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.market_id.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.market_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.market_id, range, value, display)
@@ -1188,6 +1251,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.maturity_date = {}
 -- Size: Maturity Date
 nyse_amexoptions_complexfeed_pillar_v1_0_h.maturity_date.size = 6
 
+-- Parse: Maturity Date
+nyse_amexoptions_complexfeed_pillar_v1_0_h.maturity_date.parse = TvbRange.string
+
 -- Display: Maturity Date
 nyse_amexoptions_complexfeed_pillar_v1_0_h.maturity_date.display = function(value)
   if #value < 6 then
@@ -1201,7 +1267,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.maturity_date.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.maturity_date.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.maturity_date.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.maturity_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.maturity_date, range, value, display)
@@ -1215,6 +1281,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.message_size = {}
 -- Size: Message Size
 nyse_amexoptions_complexfeed_pillar_v1_0_h.message_size.size = 2
 
+-- Parse: Message Size
+nyse_amexoptions_complexfeed_pillar_v1_0_h.message_size.parse = TvbRange.le_uint
+
 -- Display: Message Size
 nyse_amexoptions_complexfeed_pillar_v1_0_h.message_size.display = function(value)
   return "Message Size: "..value
@@ -1224,7 +1293,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.message_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.message_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.message_size.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.message_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.message_size, range, value, display)
@@ -1237,6 +1306,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.message_type = {}
 
 -- Size: Message Type
 nyse_amexoptions_complexfeed_pillar_v1_0_h.message_type.size = 2
+
+-- Parse: Message Type
+nyse_amexoptions_complexfeed_pillar_v1_0_h.message_type.parse = TvbRange.le_uint
 
 -- Display: Message Type
 nyse_amexoptions_complexfeed_pillar_v1_0_h.message_type.labels = {
@@ -1268,7 +1340,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.message_type.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.message_type.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.message_type, range, value, display)
@@ -1282,6 +1354,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.mpv = {}
 -- Size: Mpv
 nyse_amexoptions_complexfeed_pillar_v1_0_h.mpv.size = 2
 
+-- Parse: Mpv
+nyse_amexoptions_complexfeed_pillar_v1_0_h.mpv.parse = TvbRange.le_uint
+
 -- Display: Mpv
 nyse_amexoptions_complexfeed_pillar_v1_0_h.mpv.display = function(value)
   return "Mpv: "..value
@@ -1291,7 +1366,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.mpv.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.mpv.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.mpv.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.mpv.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.mpv, range, value, display)
@@ -1305,6 +1380,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.nanoseconds = {}
 -- Size: Nanoseconds
 nyse_amexoptions_complexfeed_pillar_v1_0_h.nanoseconds.size = 4
 
+-- Parse: Nanoseconds
+nyse_amexoptions_complexfeed_pillar_v1_0_h.nanoseconds.parse = TvbRange.le_uint
+
 -- Display: Nanoseconds
 nyse_amexoptions_complexfeed_pillar_v1_0_h.nanoseconds.display = function(value)
   return "Nanoseconds: "..value
@@ -1314,7 +1392,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.nanoseconds.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.nanoseconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.nanoseconds.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.nanoseconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.nanoseconds, range, value, display)
@@ -1328,6 +1406,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.next_source_seq_num = {}
 -- Size: Next Source Seq Num
 nyse_amexoptions_complexfeed_pillar_v1_0_h.next_source_seq_num.size = 4
 
+-- Parse: Next Source Seq Num
+nyse_amexoptions_complexfeed_pillar_v1_0_h.next_source_seq_num.parse = TvbRange.le_uint
+
 -- Display: Next Source Seq Num
 nyse_amexoptions_complexfeed_pillar_v1_0_h.next_source_seq_num.display = function(value)
   return "Next Source Seq Num: "..value
@@ -1337,7 +1418,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.next_source_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.next_source_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.next_source_seq_num.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.next_source_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.next_source_seq_num, range, value, display)
@@ -1351,6 +1432,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.no_of_legs = {}
 -- Size: No Of Legs
 nyse_amexoptions_complexfeed_pillar_v1_0_h.no_of_legs.size = 2
 
+-- Parse: No Of Legs
+nyse_amexoptions_complexfeed_pillar_v1_0_h.no_of_legs.parse = TvbRange.le_uint
+
 -- Display: No Of Legs
 nyse_amexoptions_complexfeed_pillar_v1_0_h.no_of_legs.display = function(value)
   return "No Of Legs: "..value
@@ -1360,7 +1444,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.no_of_legs.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.no_of_legs.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.no_of_legs.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.no_of_legs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.no_of_legs, range, value, display)
@@ -1374,6 +1458,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.number_msgs = {}
 -- Size: Number Msgs
 nyse_amexoptions_complexfeed_pillar_v1_0_h.number_msgs.size = 1
 
+-- Parse: Number Msgs
+nyse_amexoptions_complexfeed_pillar_v1_0_h.number_msgs.parse = TvbRange.uint
+
 -- Display: Number Msgs
 nyse_amexoptions_complexfeed_pillar_v1_0_h.number_msgs.display = function(value)
   return "Number Msgs: "..value
@@ -1383,7 +1470,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.number_msgs.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.number_msgs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.number_msgs.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.number_msgs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.number_msgs, range, value, display)
@@ -1531,6 +1618,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.participant = {}
 -- Size: Participant
 nyse_amexoptions_complexfeed_pillar_v1_0_h.participant.size = 4
 
+-- Parse: Participant
+nyse_amexoptions_complexfeed_pillar_v1_0_h.participant.parse = TvbRange.le_uint
+
 -- Display: Participant
 nyse_amexoptions_complexfeed_pillar_v1_0_h.participant.display = function(value)
   return "Participant: "..value
@@ -1540,7 +1630,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.participant.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.participant.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.participant.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.participant.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.participant, range, value, display)
@@ -1554,6 +1644,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.pkt_size = {}
 -- Size: Pkt Size
 nyse_amexoptions_complexfeed_pillar_v1_0_h.pkt_size.size = 2
 
+-- Parse: Pkt Size
+nyse_amexoptions_complexfeed_pillar_v1_0_h.pkt_size.parse = TvbRange.le_uint
+
 -- Display: Pkt Size
 nyse_amexoptions_complexfeed_pillar_v1_0_h.pkt_size.display = function(value)
   return "Pkt Size: "..value
@@ -1563,7 +1656,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.pkt_size.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.pkt_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.pkt_size.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.pkt_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.pkt_size, range, value, display)
@@ -1577,6 +1670,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.prev_close_price = {}
 -- Size: Prev Close Price
 nyse_amexoptions_complexfeed_pillar_v1_0_h.prev_close_price.size = 4
 
+-- Parse: Prev Close Price
+nyse_amexoptions_complexfeed_pillar_v1_0_h.prev_close_price.parse = TvbRange.le_uint
+
 -- Display: Prev Close Price
 nyse_amexoptions_complexfeed_pillar_v1_0_h.prev_close_price.display = function(value)
   return "Prev Close Price: "..value
@@ -1586,7 +1682,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.prev_close_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.prev_close_price.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.prev_close_price.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.prev_close_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.prev_close_price, range, value, display)
@@ -1600,6 +1696,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.prev_close_volume = {}
 -- Size: Prev Close Volume
 nyse_amexoptions_complexfeed_pillar_v1_0_h.prev_close_volume.size = 4
 
+-- Parse: Prev Close Volume
+nyse_amexoptions_complexfeed_pillar_v1_0_h.prev_close_volume.parse = TvbRange.le_uint
+
 -- Display: Prev Close Volume
 nyse_amexoptions_complexfeed_pillar_v1_0_h.prev_close_volume.display = function(value)
   return "Prev Close Volume: "..value
@@ -1609,7 +1708,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.prev_close_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.prev_close_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.prev_close_volume.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.prev_close_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.prev_close_volume, range, value, display)
@@ -1623,6 +1722,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.price_1 = {}
 -- Size: Price 1
 nyse_amexoptions_complexfeed_pillar_v1_0_h.price_1.size = 4
 
+-- Parse: Price 1
+nyse_amexoptions_complexfeed_pillar_v1_0_h.price_1.parse = TvbRange.le_uint
+
 -- Display: Price 1
 nyse_amexoptions_complexfeed_pillar_v1_0_h.price_1.display = function(value)
   return "Price 1: "..value
@@ -1632,7 +1734,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.price_1.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.price_1.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.price_1.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.price_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.price_1, range, value, display)
@@ -1646,6 +1748,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.price_2 = {}
 -- Size: Price 2
 nyse_amexoptions_complexfeed_pillar_v1_0_h.price_2.size = 4
 
+-- Parse: Price 2
+nyse_amexoptions_complexfeed_pillar_v1_0_h.price_2.parse = TvbRange.le_uint
+
 -- Display: Price 2
 nyse_amexoptions_complexfeed_pillar_v1_0_h.price_2.display = function(value)
   return "Price 2: "..value
@@ -1655,7 +1760,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.price_2.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.price_2.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.price_2.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.price_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.price_2, range, value, display)
@@ -1668,6 +1773,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.price_resolution = {}
 
 -- Size: Price Resolution
 nyse_amexoptions_complexfeed_pillar_v1_0_h.price_resolution.size = 1
+
+-- Parse: Price Resolution
+nyse_amexoptions_complexfeed_pillar_v1_0_h.price_resolution.parse = TvbRange.uint
 
 -- Display: Price Resolution
 nyse_amexoptions_complexfeed_pillar_v1_0_h.price_resolution.labels = {
@@ -1684,7 +1792,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.price_resolution.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.price_resolution.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.price_resolution.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.price_resolution.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.price_resolution, range, value, display)
@@ -1697,6 +1805,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.price_scale_code = {}
 
 -- Size: Price Scale Code
 nyse_amexoptions_complexfeed_pillar_v1_0_h.price_scale_code.size = 1
+
+-- Parse: Price Scale Code
+nyse_amexoptions_complexfeed_pillar_v1_0_h.price_scale_code.parse = TvbRange.uint
 
 -- Display: Price Scale Code
 nyse_amexoptions_complexfeed_pillar_v1_0_h.price_scale_code.labels = {
@@ -1713,7 +1824,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.price_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.price_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.price_scale_code.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.price_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.price_scale_code, range, value, display)
@@ -1727,6 +1838,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.product_id = {}
 -- Size: Product Id
 nyse_amexoptions_complexfeed_pillar_v1_0_h.product_id.size = 1
 
+-- Parse: Product Id
+nyse_amexoptions_complexfeed_pillar_v1_0_h.product_id.parse = TvbRange.uint
+
 -- Display: Product Id
 nyse_amexoptions_complexfeed_pillar_v1_0_h.product_id.display = function(value)
   return "Product Id: "..value
@@ -1736,7 +1850,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.product_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.product_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.product_id.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.product_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.product_id, range, value, display)
@@ -1749,6 +1863,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.put_or_call = {}
 
 -- Size: Put Or Call
 nyse_amexoptions_complexfeed_pillar_v1_0_h.put_or_call.size = 1
+
+-- Parse: Put Or Call
+nyse_amexoptions_complexfeed_pillar_v1_0_h.put_or_call.parse = TvbRange.uint
 
 -- Display: Put Or Call
 nyse_amexoptions_complexfeed_pillar_v1_0_h.put_or_call.labels = {
@@ -1764,7 +1881,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.put_or_call.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.put_or_call.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.put_or_call.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.put_or_call.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.put_or_call, range, value, display)
@@ -1821,6 +1938,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.request_seq_num = {}
 -- Size: Request Seq Num
 nyse_amexoptions_complexfeed_pillar_v1_0_h.request_seq_num.size = 4
 
+-- Parse: Request Seq Num
+nyse_amexoptions_complexfeed_pillar_v1_0_h.request_seq_num.parse = TvbRange.le_uint
+
 -- Display: Request Seq Num
 nyse_amexoptions_complexfeed_pillar_v1_0_h.request_seq_num.display = function(value)
   return "Request Seq Num: "..value
@@ -1830,7 +1950,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.request_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.request_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.request_seq_num.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.request_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.request_seq_num, range, value, display)
@@ -1844,6 +1964,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.reserved_1 = {}
 -- Size: Reserved 1
 nyse_amexoptions_complexfeed_pillar_v1_0_h.reserved_1.size = 1
 
+-- Parse: Reserved 1
+nyse_amexoptions_complexfeed_pillar_v1_0_h.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 nyse_amexoptions_complexfeed_pillar_v1_0_h.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -1853,7 +1976,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.reserved_1.parse(range):tohex(false, " ")
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.reserved_1, range, range:raw(), display)
@@ -1867,6 +1990,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.reserved_4 = {}
 -- Size: Reserved 4
 nyse_amexoptions_complexfeed_pillar_v1_0_h.reserved_4.size = 4
 
+-- Parse: Reserved 4
+nyse_amexoptions_complexfeed_pillar_v1_0_h.reserved_4.parse = TvbRange.bytes
+
 -- Display: Reserved 4
 nyse_amexoptions_complexfeed_pillar_v1_0_h.reserved_4.display = function(value)
   return "Reserved 4: "..value
@@ -1876,7 +2002,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.reserved_4.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.reserved_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.reserved_4.parse(range):tohex(false, " ")
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.reserved_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.reserved_4, range, range:raw(), display)
@@ -1889,6 +2015,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.retransmit_method = {}
 
 -- Size: Retransmit Method
 nyse_amexoptions_complexfeed_pillar_v1_0_h.retransmit_method.size = 1
+
+-- Parse: Retransmit Method
+nyse_amexoptions_complexfeed_pillar_v1_0_h.retransmit_method.parse = TvbRange.uint
 
 -- Display: Retransmit Method
 nyse_amexoptions_complexfeed_pillar_v1_0_h.retransmit_method.labels = {
@@ -1903,7 +2032,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.retransmit_method.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.retransmit_method.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.retransmit_method.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.retransmit_method.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.retransmit_method, range, value, display)
@@ -2003,6 +2132,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.second_reserved_1 = {}
 -- Size: Second Reserved 1
 nyse_amexoptions_complexfeed_pillar_v1_0_h.second_reserved_1.size = 1
 
+-- Parse: Second Reserved 1
+nyse_amexoptions_complexfeed_pillar_v1_0_h.second_reserved_1.parse = TvbRange.bytes
+
 -- Display: Second Reserved 1
 nyse_amexoptions_complexfeed_pillar_v1_0_h.second_reserved_1.display = function(value)
   return "Second Reserved 1: "..value
@@ -2012,7 +2144,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.second_reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.second_reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.second_reserved_1.parse(range):tohex(false, " ")
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.second_reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.second_reserved_1, range, range:raw(), display)
@@ -2026,11 +2158,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.seconds = {}
 -- Size: Seconds
 nyse_amexoptions_complexfeed_pillar_v1_0_h.seconds.size = 4
 
+-- Parse: Seconds
+nyse_amexoptions_complexfeed_pillar_v1_0_h.seconds.parse = TvbRange.le_uint
+
 -- Dissect: Seconds
 nyse_amexoptions_complexfeed_pillar_v1_0_h.seconds.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.seconds.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.seconds.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.seconds
@@ -2216,6 +2351,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.seq_num = {}
 -- Size: Seq Num
 nyse_amexoptions_complexfeed_pillar_v1_0_h.seq_num.size = 4
 
+-- Parse: Seq Num
+nyse_amexoptions_complexfeed_pillar_v1_0_h.seq_num.parse = TvbRange.le_uint
+
 -- Display: Seq Num
 nyse_amexoptions_complexfeed_pillar_v1_0_h.seq_num.display = function(value)
   return "Seq Num: "..value
@@ -2225,7 +2363,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.seq_num.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.seq_num, range, value, display)
@@ -2239,11 +2377,14 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.series_index = {}
 -- Size: Series Index
 nyse_amexoptions_complexfeed_pillar_v1_0_h.series_index.size = 4
 
+-- Parse: Series Index
+nyse_amexoptions_complexfeed_pillar_v1_0_h.series_index.parse = TvbRange.le_uint
+
 -- Lookup: Series Index
 nyse_amexoptions_complexfeed_pillar_v1_0_h.series_index.lookup = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.series_index.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.series_index.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.series_index.display(value, buffer, offset, packet, parent)
 
   if not show.records then
@@ -2289,7 +2430,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.series_index.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.series_index.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.series_index.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.series_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.series_index, range, value, display)
@@ -2303,6 +2444,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.series_seq_num = {}
 -- Size: Series Seq Num
 nyse_amexoptions_complexfeed_pillar_v1_0_h.series_seq_num.size = 4
 
+-- Parse: Series Seq Num
+nyse_amexoptions_complexfeed_pillar_v1_0_h.series_seq_num.parse = TvbRange.le_uint
+
 -- Display: Series Seq Num
 nyse_amexoptions_complexfeed_pillar_v1_0_h.series_seq_num.display = function(value)
   return "Series Seq Num: "..value
@@ -2312,7 +2456,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.series_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.series_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.series_seq_num.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.series_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.series_seq_num, range, value, display)
@@ -2393,6 +2537,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.series_type = {}
 -- Size: Series Type
 nyse_amexoptions_complexfeed_pillar_v1_0_h.series_type.size = 1
 
+-- Parse: Series Type
+nyse_amexoptions_complexfeed_pillar_v1_0_h.series_type.parse = TvbRange.uint
+
 -- Display: Series Type
 nyse_amexoptions_complexfeed_pillar_v1_0_h.series_type.labels = {
   [0] = "Series Type: Standard (0)",
@@ -2409,7 +2556,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.series_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.series_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.series_type.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.series_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.series_type, range, value, display)
@@ -2541,6 +2688,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.source_time = {}
 -- Size: Source Time
 nyse_amexoptions_complexfeed_pillar_v1_0_h.source_time.size = 4
 
+-- Parse: Source Time
+nyse_amexoptions_complexfeed_pillar_v1_0_h.source_time.parse = TvbRange.le_uint
+
 -- Store: Source Time
 nyse_amexoptions_complexfeed_pillar_v1_0_h.source_time.current = nil
 
@@ -2557,7 +2707,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.source_time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.source_time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.source_time.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.source_time
@@ -2576,6 +2726,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.source_time_ns = {}
 -- Size: Source Time Ns
 nyse_amexoptions_complexfeed_pillar_v1_0_h.source_time_ns.size = 4
 
+-- Parse: Source Time Ns
+nyse_amexoptions_complexfeed_pillar_v1_0_h.source_time_ns.parse = TvbRange.le_uint
+
 -- Display: Source Time Ns
 nyse_amexoptions_complexfeed_pillar_v1_0_h.source_time_ns.display = function(value)
   return "Source Time Ns: "..value
@@ -2585,7 +2738,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.source_time_ns.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.source_time_ns.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.source_time_ns.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.source_time_ns.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.source_time_ns, range, value, display)
@@ -2751,6 +2904,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.ssr_triggering_volume = {}
 -- Size: Ssr Triggering Volume
 nyse_amexoptions_complexfeed_pillar_v1_0_h.ssr_triggering_volume.size = 4
 
+-- Parse: Ssr Triggering Volume
+nyse_amexoptions_complexfeed_pillar_v1_0_h.ssr_triggering_volume.parse = TvbRange.le_uint
+
 -- Display: Ssr Triggering Volume
 nyse_amexoptions_complexfeed_pillar_v1_0_h.ssr_triggering_volume.display = function(value)
   return "Ssr Triggering Volume: "..value
@@ -2760,7 +2916,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.ssr_triggering_volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.ssr_triggering_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.ssr_triggering_volume.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.ssr_triggering_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.ssr_triggering_volume, range, value, display)
@@ -2916,6 +3072,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_index = {}
 -- Size: Symbol Index
 nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_index.size = 4
 
+-- Parse: Symbol Index
+nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_index.parse = TvbRange.le_uint
+
 -- Display: Symbol Index
 nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_index.display = function(value)
   return "Symbol Index: "..value
@@ -2925,7 +3084,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_index.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_index.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_index.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.symbol_index, range, value, display)
@@ -2939,6 +3098,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_seq_num = {}
 -- Size: Symbol Seq Num
 nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_seq_num.size = 4
 
+-- Parse: Symbol Seq Num
+nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_seq_num.parse = TvbRange.le_uint
+
 -- Display: Symbol Seq Num
 nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_seq_num.display = function(value)
   return "Symbol Seq Num: "..value
@@ -2948,7 +3110,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_seq_num.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_seq_num.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.symbol_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.symbol_seq_num, range, value, display)
@@ -2962,6 +3124,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.system_id = {}
 -- Size: System Id
 nyse_amexoptions_complexfeed_pillar_v1_0_h.system_id.size = 1
 
+-- Parse: System Id
+nyse_amexoptions_complexfeed_pillar_v1_0_h.system_id.parse = TvbRange.uint
+
 -- Display: System Id
 nyse_amexoptions_complexfeed_pillar_v1_0_h.system_id.display = function(value)
   return "System Id: "..value
@@ -2971,7 +3136,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.system_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.system_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.system_id.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.system_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.system_id, range, value, display)
@@ -2985,6 +3150,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.third_reserved_1 = {}
 -- Size: Third Reserved 1
 nyse_amexoptions_complexfeed_pillar_v1_0_h.third_reserved_1.size = 1
 
+-- Parse: Third Reserved 1
+nyse_amexoptions_complexfeed_pillar_v1_0_h.third_reserved_1.parse = TvbRange.bytes
+
 -- Display: Third Reserved 1
 nyse_amexoptions_complexfeed_pillar_v1_0_h.third_reserved_1.display = function(value)
   return "Third Reserved 1: "..value
@@ -2994,7 +3162,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.third_reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.third_reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.third_reserved_1.parse(range):tohex(false, " ")
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.third_reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.third_reserved_1, range, range:raw(), display)
@@ -3007,6 +3175,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.time = {}
 
 -- Size: Time
 nyse_amexoptions_complexfeed_pillar_v1_0_h.time.size = 4
+
+-- Parse: Time
+nyse_amexoptions_complexfeed_pillar_v1_0_h.time.parse = TvbRange.le_uint
 
 -- Display: Time
 nyse_amexoptions_complexfeed_pillar_v1_0_h.time.display = function(value)
@@ -3027,7 +3198,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.time.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.time.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.time, range, value, display)
@@ -3041,6 +3212,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.total_quantity = {}
 -- Size: Total Quantity
 nyse_amexoptions_complexfeed_pillar_v1_0_h.total_quantity.size = 4
 
+-- Parse: Total Quantity
+nyse_amexoptions_complexfeed_pillar_v1_0_h.total_quantity.parse = TvbRange.le_uint
+
 -- Display: Total Quantity
 nyse_amexoptions_complexfeed_pillar_v1_0_h.total_quantity.display = function(value)
   return "Total Quantity: "..value
@@ -3050,7 +3224,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.total_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.total_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.total_quantity.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.total_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.total_quantity, range, value, display)
@@ -3064,6 +3238,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.total_refresh_pkts = {}
 -- Size: Total Refresh Pkts
 nyse_amexoptions_complexfeed_pillar_v1_0_h.total_refresh_pkts.size = 2
 
+-- Parse: Total Refresh Pkts
+nyse_amexoptions_complexfeed_pillar_v1_0_h.total_refresh_pkts.parse = TvbRange.le_uint
+
 -- Display: Total Refresh Pkts
 nyse_amexoptions_complexfeed_pillar_v1_0_h.total_refresh_pkts.display = function(value)
   return "Total Refresh Pkts: "..value
@@ -3073,7 +3250,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.total_refresh_pkts.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.total_refresh_pkts.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.total_refresh_pkts.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.total_refresh_pkts.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.total_refresh_pkts, range, value, display)
@@ -3166,6 +3343,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.trade_id = {}
 -- Size: Trade Id
 nyse_amexoptions_complexfeed_pillar_v1_0_h.trade_id.size = 4
 
+-- Parse: Trade Id
+nyse_amexoptions_complexfeed_pillar_v1_0_h.trade_id.parse = TvbRange.le_uint
+
 -- Display: Trade Id
 nyse_amexoptions_complexfeed_pillar_v1_0_h.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -3175,7 +3355,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.trade_id.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.trade_id, range, value, display)
@@ -3189,6 +3369,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.trade_price = {}
 -- Size: Trade Price
 nyse_amexoptions_complexfeed_pillar_v1_0_h.trade_price.size = 4
 
+-- Parse: Trade Price
+nyse_amexoptions_complexfeed_pillar_v1_0_h.trade_price.parse = TvbRange.le_int
+
 -- Display: Trade Price
 nyse_amexoptions_complexfeed_pillar_v1_0_h.trade_price.display = function(value)
   return "Trade Price: "..value
@@ -3198,7 +3381,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.trade_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.trade_price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.trade_price.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.trade_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.trade_price, range, value, display)
@@ -3267,6 +3450,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.underlying_index = {}
 -- Size: Underlying Index
 nyse_amexoptions_complexfeed_pillar_v1_0_h.underlying_index.size = 4
 
+-- Parse: Underlying Index
+nyse_amexoptions_complexfeed_pillar_v1_0_h.underlying_index.parse = TvbRange.le_uint
+
 -- Display: Underlying Index
 nyse_amexoptions_complexfeed_pillar_v1_0_h.underlying_index.display = function(value)
   return "Underlying Index: "..value
@@ -3276,7 +3462,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.underlying_index.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.underlying_index.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.underlying_index.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.underlying_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.underlying_index, range, value, display)
@@ -3329,6 +3515,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.unit_of_trade = {}
 -- Size: Unit Of Trade
 nyse_amexoptions_complexfeed_pillar_v1_0_h.unit_of_trade.size = 2
 
+-- Parse: Unit Of Trade
+nyse_amexoptions_complexfeed_pillar_v1_0_h.unit_of_trade.parse = TvbRange.le_uint
+
 -- Display: Unit Of Trade
 nyse_amexoptions_complexfeed_pillar_v1_0_h.unit_of_trade.display = function(value)
   return "Unit Of Trade: "..value
@@ -3338,7 +3527,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.unit_of_trade.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.unit_of_trade.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.unit_of_trade.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.unit_of_trade.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.unit_of_trade, range, value, display)
@@ -3352,6 +3541,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.volume = {}
 -- Size: Volume
 nyse_amexoptions_complexfeed_pillar_v1_0_h.volume.size = 4
 
+-- Parse: Volume
+nyse_amexoptions_complexfeed_pillar_v1_0_h.volume.parse = TvbRange.le_uint
+
 -- Display: Volume
 nyse_amexoptions_complexfeed_pillar_v1_0_h.volume.display = function(value)
   return "Volume: "..value
@@ -3361,7 +3553,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.volume.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.volume.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.volume, range, value, display)
@@ -3375,6 +3567,9 @@ nyse_amexoptions_complexfeed_pillar_v1_0_h.working_price = {}
 -- Size: Working Price
 nyse_amexoptions_complexfeed_pillar_v1_0_h.working_price.size = 4
 
+-- Parse: Working Price
+nyse_amexoptions_complexfeed_pillar_v1_0_h.working_price.parse = TvbRange.le_int
+
 -- Display: Working Price
 nyse_amexoptions_complexfeed_pillar_v1_0_h.working_price.display = function(value)
   return "Working Price: "..value
@@ -3384,7 +3579,7 @@ end
 nyse_amexoptions_complexfeed_pillar_v1_0_h.working_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_amexoptions_complexfeed_pillar_v1_0_h.working_price.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nyse_amexoptions_complexfeed_pillar_v1_0_h.working_price.parse(range)
   local display = nyse_amexoptions_complexfeed_pillar_v1_0_h.working_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_amexoptions_complexfeed_pillar_v1_0_h.fields.working_price, range, value, display)

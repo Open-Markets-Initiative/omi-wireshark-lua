@@ -109,10 +109,10 @@ omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.message_index = ProtoField.new("Mess
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_gpw_wse_pricesandtrades_xdp_v6_8.experts.undecoded = ProtoExpert.new("omi.gpw.wse.pricesandtrades.xdp.v6.8.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_gpw_wse_pricesandtrades_xdp_v6_8.experts.trailing_bytes = ProtoExpert.new("omi.gpw.wse.pricesandtrades.xdp.v6.8.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_gpw_wse_pricesandtrades_xdp_v6_8.experts.message_size_too_small = ProtoExpert.new("omi.gpw.wse.pricesandtrades.xdp.v6.8.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
-omi_gpw_wse_pricesandtrades_xdp_v6_8.experts.uncounted = ProtoExpert.new("omi.gpw.wse.pricesandtrades.xdp.v6.8.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
+omi_gpw_wse_pricesandtrades_xdp_v6_8.experts.undecoded = ProtoExpert.new("gpw.wse.pricesandtrades.xdp.v6.8.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_gpw_wse_pricesandtrades_xdp_v6_8.experts.trailing_bytes = ProtoExpert.new("gpw.wse.pricesandtrades.xdp.v6.8.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_gpw_wse_pricesandtrades_xdp_v6_8.experts.message_size_too_small = ProtoExpert.new("gpw.wse.pricesandtrades.xdp.v6.8.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_gpw_wse_pricesandtrades_xdp_v6_8.experts.uncounted = ProtoExpert.new("gpw.wse.pricesandtrades.xdp.v6.8.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Gpw Wse PricesAndTrades Xdp 6.8 Formatting
@@ -221,6 +221,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.adjusted_closing_price = {}
 -- Size: Adjusted Closing Price
 gpw_wse_pricesandtrades_xdp_v6_8.adjusted_closing_price.size = 4
 
+-- Parse: Adjusted Closing Price
+gpw_wse_pricesandtrades_xdp_v6_8.adjusted_closing_price.parse = TvbRange.uint
+
 -- Display: Adjusted Closing Price
 gpw_wse_pricesandtrades_xdp_v6_8.adjusted_closing_price.display = function(value)
   return "Adjusted Closing Price: "..value
@@ -230,7 +233,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.adjusted_closing_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.adjusted_closing_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.adjusted_closing_price.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.adjusted_closing_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.adjusted_closing_price, range, value, display)
@@ -244,6 +247,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.amount_traded = {}
 -- Size: Amount Traded
 gpw_wse_pricesandtrades_xdp_v6_8.amount_traded.size = 8
 
+-- Parse: Amount Traded
+gpw_wse_pricesandtrades_xdp_v6_8.amount_traded.parse = TvbRange.uint64
+
 -- Display: Amount Traded
 gpw_wse_pricesandtrades_xdp_v6_8.amount_traded.display = function(value)
   return "Amount Traded: "..value
@@ -253,7 +259,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.amount_traded.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.amount_traded.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.amount_traded.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.amount_traded.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.amount_traded, range, value, display)
@@ -267,6 +273,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.closing_price = {}
 -- Size: Closing Price
 gpw_wse_pricesandtrades_xdp_v6_8.closing_price.size = 4
 
+-- Parse: Closing Price
+gpw_wse_pricesandtrades_xdp_v6_8.closing_price.parse = TvbRange.uint
+
 -- Display: Closing Price
 gpw_wse_pricesandtrades_xdp_v6_8.closing_price.display = function(value)
   return "Closing Price: "..value
@@ -276,7 +285,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.closing_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.closing_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.closing_price.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.closing_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.closing_price, range, value, display)
@@ -289,6 +298,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.closing_price_rule = {}
 
 -- Size: Closing Price Rule
 gpw_wse_pricesandtrades_xdp_v6_8.closing_price_rule.size = 2
+
+-- Parse: Closing Price Rule
+gpw_wse_pricesandtrades_xdp_v6_8.closing_price_rule.parse = TvbRange.uint
 
 -- Display: Closing Price Rule
 gpw_wse_pricesandtrades_xdp_v6_8.closing_price_rule.labels = {
@@ -304,7 +316,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.closing_price_rule.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.closing_price_rule.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.closing_price_rule.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.closing_price_rule.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.closing_price_rule, range, value, display)
@@ -318,6 +330,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.cumulative_quantity = {}
 -- Size: Cumulative Quantity
 gpw_wse_pricesandtrades_xdp_v6_8.cumulative_quantity.size = 4
 
+-- Parse: Cumulative Quantity
+gpw_wse_pricesandtrades_xdp_v6_8.cumulative_quantity.parse = TvbRange.uint
+
 -- Display: Cumulative Quantity
 gpw_wse_pricesandtrades_xdp_v6_8.cumulative_quantity.display = function(value)
   return "Cumulative Quantity: "..value
@@ -327,7 +342,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.cumulative_quantity.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.cumulative_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.cumulative_quantity.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.cumulative_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.cumulative_quantity, range, value, display)
@@ -340,6 +355,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.delivery_flag = {}
 
 -- Size: Delivery Flag
 gpw_wse_pricesandtrades_xdp_v6_8.delivery_flag.size = 1
+
+-- Parse: Delivery Flag
+gpw_wse_pricesandtrades_xdp_v6_8.delivery_flag.parse = TvbRange.uint
 
 -- Display: Delivery Flag
 gpw_wse_pricesandtrades_xdp_v6_8.delivery_flag.labels = {
@@ -358,7 +376,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.delivery_flag.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.delivery_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.delivery_flag.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.delivery_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.delivery_flag, range, value, display)
@@ -372,6 +390,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.first_price = {}
 -- Size: First Price
 gpw_wse_pricesandtrades_xdp_v6_8.first_price.size = 4
 
+-- Parse: First Price
+gpw_wse_pricesandtrades_xdp_v6_8.first_price.parse = TvbRange.uint
+
 -- Display: First Price
 gpw_wse_pricesandtrades_xdp_v6_8.first_price.display = function(value)
   return "First Price: "..value
@@ -381,7 +402,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.first_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.first_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.first_price.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.first_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.first_price, range, value, display)
@@ -395,6 +416,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.highest_price = {}
 -- Size: Highest Price
 gpw_wse_pricesandtrades_xdp_v6_8.highest_price.size = 4
 
+-- Parse: Highest Price
+gpw_wse_pricesandtrades_xdp_v6_8.highest_price.parse = TvbRange.uint
+
 -- Display: Highest Price
 gpw_wse_pricesandtrades_xdp_v6_8.highest_price.display = function(value)
   return "Highest Price: "..value
@@ -404,7 +428,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.highest_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.highest_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.highest_price.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.highest_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.highest_price, range, value, display)
@@ -464,6 +488,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.instrument_valuation_price = {}
 -- Size: Instrument Valuation Price
 gpw_wse_pricesandtrades_xdp_v6_8.instrument_valuation_price.size = 1
 
+-- Parse: Instrument Valuation Price
+gpw_wse_pricesandtrades_xdp_v6_8.instrument_valuation_price.parse = TvbRange.string
+
 -- Display: Instrument Valuation Price
 gpw_wse_pricesandtrades_xdp_v6_8.instrument_valuation_price.labels = {
   ["0"] = "Instrument Valuation Price: Not A Valuation Price (0)",
@@ -478,7 +505,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.instrument_valuation_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.instrument_valuation_price.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.instrument_valuation_price.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.instrument_valuation_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.instrument_valuation_price, range, value, display)
@@ -492,6 +519,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.last_price = {}
 -- Size: Last Price
 gpw_wse_pricesandtrades_xdp_v6_8.last_price.size = 4
 
+-- Parse: Last Price
+gpw_wse_pricesandtrades_xdp_v6_8.last_price.parse = TvbRange.uint
+
 -- Display: Last Price
 gpw_wse_pricesandtrades_xdp_v6_8.last_price.display = function(value)
   return "Last Price: "..value
@@ -501,7 +531,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.last_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.last_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.last_price.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.last_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.last_price, range, value, display)
@@ -514,6 +544,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.last_trade_indicator = {}
 
 -- Size: Last Trade Indicator
 gpw_wse_pricesandtrades_xdp_v6_8.last_trade_indicator.size = 1
+
+-- Parse: Last Trade Indicator
+gpw_wse_pricesandtrades_xdp_v6_8.last_trade_indicator.parse = TvbRange.string
 
 -- Display: Last Trade Indicator
 gpw_wse_pricesandtrades_xdp_v6_8.last_trade_indicator.labels = {
@@ -529,7 +562,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.last_trade_indicator.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.last_trade_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.last_trade_indicator.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.last_trade_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.last_trade_indicator, range, value, display)
@@ -543,6 +576,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.lowest_price = {}
 -- Size: Lowest Price
 gpw_wse_pricesandtrades_xdp_v6_8.lowest_price.size = 4
 
+-- Parse: Lowest Price
+gpw_wse_pricesandtrades_xdp_v6_8.lowest_price.parse = TvbRange.uint
+
 -- Display: Lowest Price
 gpw_wse_pricesandtrades_xdp_v6_8.lowest_price.display = function(value)
   return "Lowest Price: "..value
@@ -552,7 +588,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.lowest_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.lowest_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.lowest_price.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.lowest_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.lowest_price, range, value, display)
@@ -566,6 +602,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.message_size = {}
 -- Size: Message Size
 gpw_wse_pricesandtrades_xdp_v6_8.message_size.size = 2
 
+-- Parse: Message Size
+gpw_wse_pricesandtrades_xdp_v6_8.message_size.parse = TvbRange.uint
+
 -- Display: Message Size
 gpw_wse_pricesandtrades_xdp_v6_8.message_size.display = function(value)
   return "Message Size: "..value
@@ -575,7 +614,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.message_size.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.message_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.message_size.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.message_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.message_size, range, value, display)
@@ -588,6 +627,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.message_type = {}
 
 -- Size: Message Type
 gpw_wse_pricesandtrades_xdp_v6_8.message_type.size = 2
+
+-- Parse: Message Type
+gpw_wse_pricesandtrades_xdp_v6_8.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 gpw_wse_pricesandtrades_xdp_v6_8.message_type.labels = {
@@ -606,7 +648,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.message_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.message_type.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.message_type, range, value, display)
@@ -735,6 +777,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.mmt_market_mechanism = {}
 -- Size: Mmt Market Mechanism
 gpw_wse_pricesandtrades_xdp_v6_8.mmt_market_mechanism.size = 1
 
+-- Parse: Mmt Market Mechanism
+gpw_wse_pricesandtrades_xdp_v6_8.mmt_market_mechanism.parse = TvbRange.string
+
 -- Display: Mmt Market Mechanism
 gpw_wse_pricesandtrades_xdp_v6_8.mmt_market_mechanism.display = function(value)
   return "Mmt Market Mechanism: "..value
@@ -744,7 +789,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.mmt_market_mechanism.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.mmt_market_mechanism.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.mmt_market_mechanism.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.mmt_market_mechanism.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.mmt_market_mechanism, range, value, display)
@@ -850,6 +895,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.mmt_trading_mode = {}
 -- Size: Mmt Trading Mode
 gpw_wse_pricesandtrades_xdp_v6_8.mmt_trading_mode.size = 1
 
+-- Parse: Mmt Trading Mode
+gpw_wse_pricesandtrades_xdp_v6_8.mmt_trading_mode.parse = TvbRange.string
+
 -- Display: Mmt Trading Mode
 gpw_wse_pricesandtrades_xdp_v6_8.mmt_trading_mode.display = function(value)
   return "Mmt Trading Mode: "..value
@@ -859,7 +907,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.mmt_trading_mode.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.mmt_trading_mode.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.mmt_trading_mode.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.mmt_trading_mode.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.mmt_trading_mode, range, value, display)
@@ -896,6 +944,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.multiplier_scale_code = {}
 -- Size: Multiplier Scale Code
 gpw_wse_pricesandtrades_xdp_v6_8.multiplier_scale_code.size = 1
 
+-- Parse: Multiplier Scale Code
+gpw_wse_pricesandtrades_xdp_v6_8.multiplier_scale_code.parse = TvbRange.uint
+
 -- Display: Multiplier Scale Code
 gpw_wse_pricesandtrades_xdp_v6_8.multiplier_scale_code.display = function(value)
   return "Multiplier Scale Code: "..value
@@ -905,7 +956,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.multiplier_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.multiplier_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.multiplier_scale_code.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.multiplier_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.multiplier_scale_code, range, value, display)
@@ -919,6 +970,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.nb_trades = {}
 -- Size: Nb Trades
 gpw_wse_pricesandtrades_xdp_v6_8.nb_trades.size = 4
 
+-- Parse: Nb Trades
+gpw_wse_pricesandtrades_xdp_v6_8.nb_trades.parse = TvbRange.uint
+
 -- Display: Nb Trades
 gpw_wse_pricesandtrades_xdp_v6_8.nb_trades.display = function(value)
   return "Nb Trades: "..value
@@ -928,7 +982,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.nb_trades.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.nb_trades.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.nb_trades.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.nb_trades.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.nb_trades, range, value, display)
@@ -988,6 +1042,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.number_msg_entries = {}
 -- Size: Number Msg Entries
 gpw_wse_pricesandtrades_xdp_v6_8.number_msg_entries.size = 1
 
+-- Parse: Number Msg Entries
+gpw_wse_pricesandtrades_xdp_v6_8.number_msg_entries.parse = TvbRange.uint
+
 -- Display: Number Msg Entries
 gpw_wse_pricesandtrades_xdp_v6_8.number_msg_entries.display = function(value)
   return "Number Msg Entries: "..value
@@ -997,7 +1054,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.number_msg_entries.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.number_msg_entries.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.number_msg_entries.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.number_msg_entries.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.number_msg_entries, range, value, display)
@@ -1010,6 +1067,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.opening_trade_indicator = {}
 
 -- Size: Opening Trade Indicator
 gpw_wse_pricesandtrades_xdp_v6_8.opening_trade_indicator.size = 1
+
+-- Parse: Opening Trade Indicator
+gpw_wse_pricesandtrades_xdp_v6_8.opening_trade_indicator.parse = TvbRange.string
 
 -- Display: Opening Trade Indicator
 gpw_wse_pricesandtrades_xdp_v6_8.opening_trade_indicator.display = function(value)
@@ -1030,7 +1090,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.opening_trade_indicator.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.opening_trade_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.opening_trade_indicator.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.opening_trade_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.opening_trade_indicator, range, value, display)
@@ -1044,6 +1104,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.packet_length = {}
 -- Size: Packet Length
 gpw_wse_pricesandtrades_xdp_v6_8.packet_length.size = 2
 
+-- Parse: Packet Length
+gpw_wse_pricesandtrades_xdp_v6_8.packet_length.parse = TvbRange.uint
+
 -- Display: Packet Length
 gpw_wse_pricesandtrades_xdp_v6_8.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -1053,7 +1116,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.packet_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.packet_length.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.packet_length, range, value, display)
@@ -1067,6 +1130,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.packet_sequence_number = {}
 -- Size: Packet Sequence Number
 gpw_wse_pricesandtrades_xdp_v6_8.packet_sequence_number.size = 4
 
+-- Parse: Packet Sequence Number
+gpw_wse_pricesandtrades_xdp_v6_8.packet_sequence_number.parse = TvbRange.uint
+
 -- Display: Packet Sequence Number
 gpw_wse_pricesandtrades_xdp_v6_8.packet_sequence_number.display = function(value)
   return "Packet Sequence Number: "..value
@@ -1076,7 +1142,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.packet_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.packet_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.packet_sequence_number.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.packet_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.packet_sequence_number, range, value, display)
@@ -1089,6 +1155,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.packet_type = {}
 
 -- Size: Packet Type
 gpw_wse_pricesandtrades_xdp_v6_8.packet_type.size = 2
+
+-- Parse: Packet Type
+gpw_wse_pricesandtrades_xdp_v6_8.packet_type.parse = TvbRange.uint
 
 -- Display: Packet Type
 gpw_wse_pricesandtrades_xdp_v6_8.packet_type.labels = {
@@ -1103,7 +1172,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.packet_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.packet_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.packet_type.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.packet_type, range, value, display)
@@ -1117,6 +1186,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.price = {}
 -- Size: Price
 gpw_wse_pricesandtrades_xdp_v6_8.price.size = 4
 
+-- Parse: Price
+gpw_wse_pricesandtrades_xdp_v6_8.price.parse = TvbRange.uint
+
 -- Display: Price
 gpw_wse_pricesandtrades_xdp_v6_8.price.display = function(value)
   return "Price: "..value
@@ -1126,7 +1198,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.price.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.price, range, value, display)
@@ -1163,6 +1235,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.price_multiplier = {}
 -- Size: Price Multiplier
 gpw_wse_pricesandtrades_xdp_v6_8.price_multiplier.size = 4
 
+-- Parse: Price Multiplier
+gpw_wse_pricesandtrades_xdp_v6_8.price_multiplier.parse = TvbRange.uint
+
 -- Display: Price Multiplier
 gpw_wse_pricesandtrades_xdp_v6_8.price_multiplier.display = function(value)
   return "Price Multiplier: "..value
@@ -1172,7 +1247,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.price_multiplier.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.price_multiplier.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.price_multiplier.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.price_multiplier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.price_multiplier, range, value, display)
@@ -1209,6 +1284,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.price_scale_code = {}
 -- Size: Price Scale Code
 gpw_wse_pricesandtrades_xdp_v6_8.price_scale_code.size = 1
 
+-- Parse: Price Scale Code
+gpw_wse_pricesandtrades_xdp_v6_8.price_scale_code.parse = TvbRange.uint
+
 -- Display: Price Scale Code
 gpw_wse_pricesandtrades_xdp_v6_8.price_scale_code.display = function(value)
   return "Price Scale Code: "..value
@@ -1218,7 +1296,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.price_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.price_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.price_scale_code.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.price_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.price_scale_code, range, value, display)
@@ -1255,6 +1333,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.qty_shares = {}
 -- Size: Qty Shares
 gpw_wse_pricesandtrades_xdp_v6_8.qty_shares.size = 4
 
+-- Parse: Qty Shares
+gpw_wse_pricesandtrades_xdp_v6_8.qty_shares.parse = TvbRange.uint
+
 -- Display: Qty Shares
 gpw_wse_pricesandtrades_xdp_v6_8.qty_shares.display = function(value)
   return "Qty Shares: "..value
@@ -1264,7 +1345,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.qty_shares.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.qty_shares.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.qty_shares.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.qty_shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.qty_shares, range, value, display)
@@ -1301,6 +1382,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.reserved_1 = {}
 -- Size: Reserved 1
 gpw_wse_pricesandtrades_xdp_v6_8.reserved_1.size = 1
 
+-- Parse: Reserved 1
+gpw_wse_pricesandtrades_xdp_v6_8.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 gpw_wse_pricesandtrades_xdp_v6_8.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -1310,7 +1394,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.reserved_1.parse(range):tohex(false, " ")
   local display = gpw_wse_pricesandtrades_xdp_v6_8.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.reserved_1, range, range:raw(), display)
@@ -1324,6 +1408,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.reserved_2 = {}
 -- Size: Reserved 2
 gpw_wse_pricesandtrades_xdp_v6_8.reserved_2.size = 2
 
+-- Parse: Reserved 2
+gpw_wse_pricesandtrades_xdp_v6_8.reserved_2.parse = TvbRange.bytes
+
 -- Display: Reserved 2
 gpw_wse_pricesandtrades_xdp_v6_8.reserved_2.display = function(value)
   return "Reserved 2: "..value
@@ -1333,7 +1420,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.reserved_2.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.reserved_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.reserved_2.parse(range):tohex(false, " ")
   local display = gpw_wse_pricesandtrades_xdp_v6_8.reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.reserved_2, range, range:raw(), display)
@@ -1347,6 +1434,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.reserved_5 = {}
 -- Size: Reserved 5
 gpw_wse_pricesandtrades_xdp_v6_8.reserved_5.size = 5
 
+-- Parse: Reserved 5
+gpw_wse_pricesandtrades_xdp_v6_8.reserved_5.parse = TvbRange.bytes
+
 -- Display: Reserved 5
 gpw_wse_pricesandtrades_xdp_v6_8.reserved_5.display = function(value)
   return "Reserved 5: "..value
@@ -1356,7 +1446,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.reserved_5.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.reserved_5.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.reserved_5.parse(range):tohex(false, " ")
   local display = gpw_wse_pricesandtrades_xdp_v6_8.reserved_5.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.reserved_5, range, range:raw(), display)
@@ -1370,6 +1460,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.scale_code = {}
 -- Size: Scale Code
 gpw_wse_pricesandtrades_xdp_v6_8.scale_code.size = 1
 
+-- Parse: Scale Code
+gpw_wse_pricesandtrades_xdp_v6_8.scale_code.parse = TvbRange.uint
+
 -- Display: Scale Code
 gpw_wse_pricesandtrades_xdp_v6_8.scale_code.display = function(value)
   return "Scale Code: "..value
@@ -1379,7 +1472,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.scale_code.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.scale_code, range, value, display)
@@ -1393,6 +1486,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.send_time = {}
 -- Size: Send Time
 gpw_wse_pricesandtrades_xdp_v6_8.send_time.size = 4
 
+-- Parse: Send Time
+gpw_wse_pricesandtrades_xdp_v6_8.send_time.parse = TvbRange.uint
+
 -- Display: Send Time
 gpw_wse_pricesandtrades_xdp_v6_8.send_time.display = function(value)
   return "Send Time: "..value
@@ -1402,7 +1498,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.send_time.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.send_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.send_time.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.send_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.send_time, range, value, display)
@@ -1415,6 +1511,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.sending_indicator = {}
 
 -- Size: Sending Indicator
 gpw_wse_pricesandtrades_xdp_v6_8.sending_indicator.size = 2
+
+-- Parse: Sending Indicator
+gpw_wse_pricesandtrades_xdp_v6_8.sending_indicator.parse = TvbRange.uint
 
 -- Display: Sending Indicator
 gpw_wse_pricesandtrades_xdp_v6_8.sending_indicator.labels = {
@@ -1430,7 +1529,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.sending_indicator.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.sending_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.sending_indicator.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.sending_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.sending_indicator, range, value, display)
@@ -1444,6 +1543,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.service_id = {}
 -- Size: Service Id
 gpw_wse_pricesandtrades_xdp_v6_8.service_id.size = 2
 
+-- Parse: Service Id
+gpw_wse_pricesandtrades_xdp_v6_8.service_id.parse = TvbRange.uint
+
 -- Display: Service Id
 gpw_wse_pricesandtrades_xdp_v6_8.service_id.display = function(value)
   return "Service Id: "..value
@@ -1453,7 +1555,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.service_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.service_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.service_id.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.service_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.service_id, range, value, display)
@@ -1467,6 +1569,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.source_seq_num = {}
 -- Size: Source Seq Num
 gpw_wse_pricesandtrades_xdp_v6_8.source_seq_num.size = 4
 
+-- Parse: Source Seq Num
+gpw_wse_pricesandtrades_xdp_v6_8.source_seq_num.parse = TvbRange.uint
+
 -- Display: Source Seq Num
 gpw_wse_pricesandtrades_xdp_v6_8.source_seq_num.display = function(value)
   return "Source Seq Num: "..value
@@ -1476,7 +1581,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.source_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.source_seq_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.source_seq_num.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.source_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.source_seq_num, range, value, display)
@@ -1489,6 +1594,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.source_time = {}
 
 -- Size: Source Time
 gpw_wse_pricesandtrades_xdp_v6_8.source_time.size = 4
+
+-- Parse: Source Time
+gpw_wse_pricesandtrades_xdp_v6_8.source_time.parse = TvbRange.uint
 
 -- Display: Source Time
 gpw_wse_pricesandtrades_xdp_v6_8.source_time.display = function(value, buffer, offset, packet, parent)
@@ -1523,7 +1631,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.source_time.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.source_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.source_time.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.source_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.source_time, range, value, display)
@@ -1537,6 +1645,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.source_time_micro_secs = {}
 -- Size: Source Time Micro Secs
 gpw_wse_pricesandtrades_xdp_v6_8.source_time_micro_secs.size = 2
 
+-- Parse: Source Time Micro Secs
+gpw_wse_pricesandtrades_xdp_v6_8.source_time_micro_secs.parse = TvbRange.uint
+
 -- Display: Source Time Micro Secs
 gpw_wse_pricesandtrades_xdp_v6_8.source_time_micro_secs.display = function(value)
   return "Source Time Micro Secs: "..value
@@ -1546,7 +1657,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.source_time_micro_secs.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.source_time_micro_secs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.source_time_micro_secs.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.source_time_micro_secs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.source_time_micro_secs, range, value, display)
@@ -1560,6 +1671,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.symbol_index = {}
 -- Size: Symbol Index
 gpw_wse_pricesandtrades_xdp_v6_8.symbol_index.size = 4
 
+-- Parse: Symbol Index
+gpw_wse_pricesandtrades_xdp_v6_8.symbol_index.parse = TvbRange.uint
+
 -- Display: Symbol Index
 gpw_wse_pricesandtrades_xdp_v6_8.symbol_index.display = function(value)
   return "Symbol Index: "..value
@@ -1569,7 +1683,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.symbol_index.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.symbol_index.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.symbol_index.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.symbol_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.symbol_index, range, value, display)
@@ -1582,6 +1696,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.system_id = {}
 
 -- Size: System Id
 gpw_wse_pricesandtrades_xdp_v6_8.system_id.size = 4
+
+-- Parse: System Id
+gpw_wse_pricesandtrades_xdp_v6_8.system_id.parse = TvbRange.uint
 
 -- Display: System Id
 gpw_wse_pricesandtrades_xdp_v6_8.system_id.labels = {
@@ -1598,7 +1715,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.system_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.system_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.system_id.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.system_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.system_id, range, value, display)
@@ -1635,6 +1752,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.tick_direction = {}
 -- Size: Tick Direction
 gpw_wse_pricesandtrades_xdp_v6_8.tick_direction.size = 1
 
+-- Parse: Tick Direction
+gpw_wse_pricesandtrades_xdp_v6_8.tick_direction.parse = TvbRange.string
+
 -- Display: Tick Direction
 gpw_wse_pricesandtrades_xdp_v6_8.tick_direction.labels = {
   ["+"] = "Tick Direction: Positive Rising (+)",
@@ -1650,7 +1770,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.tick_direction.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.tick_direction.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.tick_direction.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.tick_direction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.tick_direction, range, value, display)
@@ -1664,6 +1784,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.trade_id_number = {}
 -- Size: Trade Id Number
 gpw_wse_pricesandtrades_xdp_v6_8.trade_id_number.size = 4
 
+-- Parse: Trade Id Number
+gpw_wse_pricesandtrades_xdp_v6_8.trade_id_number.parse = TvbRange.uint
+
 -- Display: Trade Id Number
 gpw_wse_pricesandtrades_xdp_v6_8.trade_id_number.display = function(value)
   return "Trade Id Number: "..value
@@ -1673,7 +1796,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.trade_id_number.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.trade_id_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.trade_id_number.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.trade_id_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.trade_id_number, range, value, display)
@@ -1686,6 +1809,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.trade_origin = {}
 
 -- Size: Trade Origin
 gpw_wse_pricesandtrades_xdp_v6_8.trade_origin.size = 1
+
+-- Parse: Trade Origin
+gpw_wse_pricesandtrades_xdp_v6_8.trade_origin.parse = TvbRange.string
 
 -- Display: Trade Origin
 gpw_wse_pricesandtrades_xdp_v6_8.trade_origin.labels = {
@@ -1705,7 +1831,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.trade_origin.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.trade_origin.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.trade_origin.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.trade_origin.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.trade_origin, range, value, display)
@@ -1811,6 +1937,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.type_of_last_price = {}
 -- Size: Type Of Last Price
 gpw_wse_pricesandtrades_xdp_v6_8.type_of_last_price.size = 2
 
+-- Parse: Type Of Last Price
+gpw_wse_pricesandtrades_xdp_v6_8.type_of_last_price.parse = TvbRange.uint
+
 -- Display: Type Of Last Price
 gpw_wse_pricesandtrades_xdp_v6_8.type_of_last_price.labels = {
   [4] = "Type Of Last Price: 1st traded price (4)",
@@ -1825,7 +1954,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.type_of_last_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.type_of_last_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.type_of_last_price.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.type_of_last_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.type_of_last_price, range, value, display)
@@ -1838,6 +1967,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.type_of_price = {}
 
 -- Size: Type Of Price
 gpw_wse_pricesandtrades_xdp_v6_8.type_of_price.size = 2
+
+-- Parse: Type Of Price
+gpw_wse_pricesandtrades_xdp_v6_8.type_of_price.parse = TvbRange.uint
 
 -- Display: Type Of Price
 gpw_wse_pricesandtrades_xdp_v6_8.type_of_price.labels = {
@@ -1860,7 +1992,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.type_of_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.type_of_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.type_of_price.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.type_of_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.type_of_price, range, value, display)
@@ -1873,6 +2005,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.type_of_trade = {}
 
 -- Size: Type Of Trade
 gpw_wse_pricesandtrades_xdp_v6_8.type_of_trade.size = 1
+
+-- Parse: Type Of Trade
+gpw_wse_pricesandtrades_xdp_v6_8.type_of_trade.parse = TvbRange.string
 
 -- Display: Type Of Trade
 gpw_wse_pricesandtrades_xdp_v6_8.type_of_trade.labels = {
@@ -1891,7 +2026,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.type_of_trade.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.type_of_trade.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.type_of_trade.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.type_of_trade.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.type_of_trade, range, value, display)
@@ -1905,6 +2040,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.variation = {}
 -- Size: Variation
 gpw_wse_pricesandtrades_xdp_v6_8.variation.size = 4
 
+-- Parse: Variation
+gpw_wse_pricesandtrades_xdp_v6_8.variation.parse = TvbRange.int
+
 -- Display: Variation
 gpw_wse_pricesandtrades_xdp_v6_8.variation.display = function(value)
   return "Variation: "..value
@@ -1914,7 +2052,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.variation.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.variation.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.variation.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.variation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.variation, range, value, display)
@@ -1928,6 +2066,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.variation_last_price = {}
 -- Size: Variation Last Price
 gpw_wse_pricesandtrades_xdp_v6_8.variation_last_price.size = 4
 
+-- Parse: Variation Last Price
+gpw_wse_pricesandtrades_xdp_v6_8.variation_last_price.parse = TvbRange.int
+
 -- Display: Variation Last Price
 gpw_wse_pricesandtrades_xdp_v6_8.variation_last_price.display = function(value)
   return "Variation Last Price: "..value
@@ -1937,7 +2078,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.variation_last_price.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.variation_last_price.size
   local range = buffer(offset, length)
-  local value = range:int()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.variation_last_price.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.variation_last_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.variation_last_price, range, value, display)
@@ -1951,6 +2092,9 @@ gpw_wse_pricesandtrades_xdp_v6_8.variation_scale_code = {}
 -- Size: Variation Scale Code
 gpw_wse_pricesandtrades_xdp_v6_8.variation_scale_code.size = 1
 
+-- Parse: Variation Scale Code
+gpw_wse_pricesandtrades_xdp_v6_8.variation_scale_code.parse = TvbRange.uint
+
 -- Display: Variation Scale Code
 gpw_wse_pricesandtrades_xdp_v6_8.variation_scale_code.display = function(value)
   return "Variation Scale Code: "..value
@@ -1960,7 +2104,7 @@ end
 gpw_wse_pricesandtrades_xdp_v6_8.variation_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_wse_pricesandtrades_xdp_v6_8.variation_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_wse_pricesandtrades_xdp_v6_8.variation_scale_code.parse(range)
   local display = gpw_wse_pricesandtrades_xdp_v6_8.variation_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_wse_pricesandtrades_xdp_v6_8.fields.variation_scale_code, range, value, display)

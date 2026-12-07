@@ -83,8 +83,8 @@ omi_nyse_nysebonds_trades_abp_v1_07_a.fields.scaled_price = ProtoField.new("Scal
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nyse_nysebonds_trades_abp_v1_07_a.experts.undecoded = ProtoExpert.new("omi.nyse.nysebonds.trades.abp.v1.07.a.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nyse_nysebonds_trades_abp_v1_07_a.experts.trailing_bytes = ProtoExpert.new("omi.nyse.nysebonds.trades.abp.v1.07.a.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nyse_nysebonds_trades_abp_v1_07_a.experts.undecoded = ProtoExpert.new("nyse.nysebonds.trades.abp.v1.07.a.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nyse_nysebonds_trades_abp_v1_07_a.experts.trailing_bytes = ProtoExpert.new("nyse.nysebonds.trades.abp.v1.07.a.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Nyse NyseBonds Trades Abp 1.07.a Formatting
@@ -184,6 +184,9 @@ nyse_nysebonds_trades_abp_v1_07_a.arca_edge_subscription = {}
 -- Size: Arca Edge Subscription
 nyse_nysebonds_trades_abp_v1_07_a.arca_edge_subscription.size = 1
 
+-- Parse: Arca Edge Subscription
+nyse_nysebonds_trades_abp_v1_07_a.arca_edge_subscription.parse = TvbRange.string
+
 -- Display: Arca Edge Subscription
 nyse_nysebonds_trades_abp_v1_07_a.arca_edge_subscription.display = function(value)
   return "Arca Edge Subscription: "..value
@@ -193,7 +196,7 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.arca_edge_subscription.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_trades_abp_v1_07_a.arca_edge_subscription.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nyse_nysebonds_trades_abp_v1_07_a.arca_edge_subscription.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.arca_edge_subscription.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.arca_edge_subscription, range, value, display)
@@ -207,6 +210,9 @@ nyse_nysebonds_trades_abp_v1_07_a.bond_subscription = {}
 -- Size: Bond Subscription
 nyse_nysebonds_trades_abp_v1_07_a.bond_subscription.size = 1
 
+-- Parse: Bond Subscription
+nyse_nysebonds_trades_abp_v1_07_a.bond_subscription.parse = TvbRange.string
+
 -- Display: Bond Subscription
 nyse_nysebonds_trades_abp_v1_07_a.bond_subscription.display = function(value)
   return "Bond Subscription: "..value
@@ -216,7 +222,7 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.bond_subscription.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_trades_abp_v1_07_a.bond_subscription.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nyse_nysebonds_trades_abp_v1_07_a.bond_subscription.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.bond_subscription.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.bond_subscription, range, value, display)
@@ -230,6 +236,9 @@ nyse_nysebonds_trades_abp_v1_07_a.client_message_type = {}
 -- Size: Client Message Type
 nyse_nysebonds_trades_abp_v1_07_a.client_message_type.size = 1
 
+-- Parse: Client Message Type
+nyse_nysebonds_trades_abp_v1_07_a.client_message_type.parse = TvbRange.string
+
 -- Display: Client Message Type
 nyse_nysebonds_trades_abp_v1_07_a.client_message_type.display = function(value)
   return "Client Message Type: "..value
@@ -239,7 +248,7 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.client_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_trades_abp_v1_07_a.client_message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nyse_nysebonds_trades_abp_v1_07_a.client_message_type.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.client_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.client_message_type, range, value, display)
@@ -253,6 +262,9 @@ nyse_nysebonds_trades_abp_v1_07_a.client_padding = {}
 -- Size: Client Padding
 nyse_nysebonds_trades_abp_v1_07_a.client_padding.size = 5
 
+-- Parse: Client Padding
+nyse_nysebonds_trades_abp_v1_07_a.client_padding.parse = TvbRange.string
+
 -- Display: Client Padding
 nyse_nysebonds_trades_abp_v1_07_a.client_padding.display = function(value)
   return "Client Padding: "..value
@@ -262,7 +274,7 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.client_padding.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_trades_abp_v1_07_a.client_padding.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nyse_nysebonds_trades_abp_v1_07_a.client_padding.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.client_padding.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.client_padding, range, value, display)
@@ -276,6 +288,9 @@ nyse_nysebonds_trades_abp_v1_07_a.closing_price = {}
 -- Size: Closing Price
 nyse_nysebonds_trades_abp_v1_07_a.closing_price.size = 4
 
+-- Parse: Closing Price
+nyse_nysebonds_trades_abp_v1_07_a.closing_price.parse = TvbRange.uint
+
 -- Display: Closing Price
 nyse_nysebonds_trades_abp_v1_07_a.closing_price.display = function(value)
   return "Closing Price: "..value
@@ -285,7 +300,7 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.closing_price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_trades_abp_v1_07_a.closing_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_trades_abp_v1_07_a.closing_price.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.closing_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.closing_price, range, value, display)
@@ -298,6 +313,9 @@ nyse_nysebonds_trades_abp_v1_07_a.closing_time = {}
 
 -- Size: Closing Time
 nyse_nysebonds_trades_abp_v1_07_a.closing_time.size = 4
+
+-- Parse: Closing Time
+nyse_nysebonds_trades_abp_v1_07_a.closing_time.parse = TvbRange.uint
 
 -- Display: Closing Time
 nyse_nysebonds_trades_abp_v1_07_a.closing_time.display = function(value, buffer, offset, packet, parent)
@@ -332,7 +350,7 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.closing_time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_trades_abp_v1_07_a.closing_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_trades_abp_v1_07_a.closing_time.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.closing_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.closing_time, range, value, display)
@@ -390,6 +408,9 @@ nyse_nysebonds_trades_abp_v1_07_a.etf_subscription = {}
 -- Size: Etf Subscription
 nyse_nysebonds_trades_abp_v1_07_a.etf_subscription.size = 1
 
+-- Parse: Etf Subscription
+nyse_nysebonds_trades_abp_v1_07_a.etf_subscription.parse = TvbRange.string
+
 -- Display: Etf Subscription
 nyse_nysebonds_trades_abp_v1_07_a.etf_subscription.display = function(value)
   return "Etf Subscription: "..value
@@ -399,7 +420,7 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.etf_subscription.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_trades_abp_v1_07_a.etf_subscription.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nyse_nysebonds_trades_abp_v1_07_a.etf_subscription.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.etf_subscription.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.etf_subscription, range, value, display)
@@ -413,6 +434,9 @@ nyse_nysebonds_trades_abp_v1_07_a.etx = {}
 -- Size: Etx
 nyse_nysebonds_trades_abp_v1_07_a.etx.size = 1
 
+-- Parse: Etx
+nyse_nysebonds_trades_abp_v1_07_a.etx.parse = TvbRange.uint
+
 -- Display: Etx
 nyse_nysebonds_trades_abp_v1_07_a.etx.display = function(value)
   return "Etx: "..value
@@ -422,7 +446,7 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.etx.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_trades_abp_v1_07_a.etx.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_trades_abp_v1_07_a.etx.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.etx.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.etx, range, value, display)
@@ -519,6 +543,9 @@ nyse_nysebonds_trades_abp_v1_07_a.last_sale_time = {}
 -- Size: Last Sale Time
 nyse_nysebonds_trades_abp_v1_07_a.last_sale_time.size = 4
 
+-- Parse: Last Sale Time
+nyse_nysebonds_trades_abp_v1_07_a.last_sale_time.parse = TvbRange.uint
+
 -- Display: Last Sale Time
 nyse_nysebonds_trades_abp_v1_07_a.last_sale_time.display = function(value, buffer, offset, packet, parent)
   -- Raw display mode
@@ -552,7 +579,7 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.last_sale_time.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_trades_abp_v1_07_a.last_sale_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_trades_abp_v1_07_a.last_sale_time.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.last_sale_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.last_sale_time, range, value, display)
@@ -566,6 +593,9 @@ nyse_nysebonds_trades_abp_v1_07_a.listed_subscription = {}
 -- Size: Listed Subscription
 nyse_nysebonds_trades_abp_v1_07_a.listed_subscription.size = 1
 
+-- Parse: Listed Subscription
+nyse_nysebonds_trades_abp_v1_07_a.listed_subscription.parse = TvbRange.string
+
 -- Display: Listed Subscription
 nyse_nysebonds_trades_abp_v1_07_a.listed_subscription.display = function(value)
   return "Listed Subscription: "..value
@@ -575,7 +605,7 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.listed_subscription.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_trades_abp_v1_07_a.listed_subscription.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nyse_nysebonds_trades_abp_v1_07_a.listed_subscription.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.listed_subscription.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.listed_subscription, range, value, display)
@@ -589,6 +619,9 @@ nyse_nysebonds_trades_abp_v1_07_a.login_sequence_number = {}
 -- Size: Login Sequence Number
 nyse_nysebonds_trades_abp_v1_07_a.login_sequence_number.size = 10
 
+-- Parse: Login Sequence Number
+nyse_nysebonds_trades_abp_v1_07_a.login_sequence_number.parse = TvbRange.string
+
 -- Display: Login Sequence Number
 nyse_nysebonds_trades_abp_v1_07_a.login_sequence_number.display = function(value)
   return "Login Sequence Number: "..value
@@ -598,7 +631,7 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.login_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_trades_abp_v1_07_a.login_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nyse_nysebonds_trades_abp_v1_07_a.login_sequence_number.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.login_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.login_sequence_number, range, value, display)
@@ -612,6 +645,9 @@ nyse_nysebonds_trades_abp_v1_07_a.message_body_length = {}
 -- Size: Message Body Length
 nyse_nysebonds_trades_abp_v1_07_a.message_body_length.size = 2
 
+-- Parse: Message Body Length
+nyse_nysebonds_trades_abp_v1_07_a.message_body_length.parse = TvbRange.uint
+
 -- Display: Message Body Length
 nyse_nysebonds_trades_abp_v1_07_a.message_body_length.display = function(value)
   return "Message Body Length: "..value
@@ -621,7 +657,7 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.message_body_length.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_trades_abp_v1_07_a.message_body_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_trades_abp_v1_07_a.message_body_length.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.message_body_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.message_body_length, range, value, display)
@@ -634,6 +670,9 @@ nyse_nysebonds_trades_abp_v1_07_a.message_type = {}
 
 -- Size: Message Type
 nyse_nysebonds_trades_abp_v1_07_a.message_type.size = 1
+
+-- Parse: Message Type
+nyse_nysebonds_trades_abp_v1_07_a.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 nyse_nysebonds_trades_abp_v1_07_a.message_type.labels = {
@@ -654,7 +693,7 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.message_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_trades_abp_v1_07_a.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nyse_nysebonds_trades_abp_v1_07_a.message_type.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.message_type, range, value, display)
@@ -707,6 +746,9 @@ nyse_nysebonds_trades_abp_v1_07_a.options_subscription = {}
 -- Size: Options Subscription
 nyse_nysebonds_trades_abp_v1_07_a.options_subscription.size = 1
 
+-- Parse: Options Subscription
+nyse_nysebonds_trades_abp_v1_07_a.options_subscription.parse = TvbRange.string
+
 -- Display: Options Subscription
 nyse_nysebonds_trades_abp_v1_07_a.options_subscription.display = function(value)
   return "Options Subscription: "..value
@@ -716,7 +758,7 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.options_subscription.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_trades_abp_v1_07_a.options_subscription.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nyse_nysebonds_trades_abp_v1_07_a.options_subscription.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.options_subscription.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.options_subscription, range, value, display)
@@ -730,6 +772,9 @@ nyse_nysebonds_trades_abp_v1_07_a.otc_subscription = {}
 -- Size: Otc Subscription
 nyse_nysebonds_trades_abp_v1_07_a.otc_subscription.size = 1
 
+-- Parse: Otc Subscription
+nyse_nysebonds_trades_abp_v1_07_a.otc_subscription.parse = TvbRange.string
+
 -- Display: Otc Subscription
 nyse_nysebonds_trades_abp_v1_07_a.otc_subscription.display = function(value)
   return "Otc Subscription: "..value
@@ -739,7 +784,7 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.otc_subscription.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_trades_abp_v1_07_a.otc_subscription.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nyse_nysebonds_trades_abp_v1_07_a.otc_subscription.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.otc_subscription.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.otc_subscription, range, value, display)
@@ -753,6 +798,9 @@ nyse_nysebonds_trades_abp_v1_07_a.padding = {}
 -- Size: Padding
 nyse_nysebonds_trades_abp_v1_07_a.padding.size = 1
 
+-- Parse: Padding
+nyse_nysebonds_trades_abp_v1_07_a.padding.parse = TvbRange.string
+
 -- Display: Padding
 nyse_nysebonds_trades_abp_v1_07_a.padding.display = function(value)
   return "Padding: "..value
@@ -762,7 +810,7 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.padding.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_trades_abp_v1_07_a.padding.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nyse_nysebonds_trades_abp_v1_07_a.padding.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.padding.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.padding, range, value, display)
@@ -890,6 +938,9 @@ nyse_nysebonds_trades_abp_v1_07_a.password = {}
 -- Size: Password
 nyse_nysebonds_trades_abp_v1_07_a.password.size = 10
 
+-- Parse: Password
+nyse_nysebonds_trades_abp_v1_07_a.password.parse = TvbRange.string
+
 -- Display: Password
 nyse_nysebonds_trades_abp_v1_07_a.password.display = function(value)
   return "Password: "..value
@@ -899,7 +950,7 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.password.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_trades_abp_v1_07_a.password.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nyse_nysebonds_trades_abp_v1_07_a.password.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.password.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.password, range, value, display)
@@ -913,6 +964,9 @@ nyse_nysebonds_trades_abp_v1_07_a.price = {}
 -- Size: Price
 nyse_nysebonds_trades_abp_v1_07_a.price.size = 4
 
+-- Parse: Price
+nyse_nysebonds_trades_abp_v1_07_a.price.parse = TvbRange.uint
+
 -- Display: Price
 nyse_nysebonds_trades_abp_v1_07_a.price.display = function(value)
   return "Price: "..value
@@ -922,7 +976,7 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.price.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_trades_abp_v1_07_a.price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_trades_abp_v1_07_a.price.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.price, range, value, display)
@@ -994,6 +1048,9 @@ nyse_nysebonds_trades_abp_v1_07_a.quantity = {}
 -- Size: Quantity
 nyse_nysebonds_trades_abp_v1_07_a.quantity.size = 4
 
+-- Parse: Quantity
+nyse_nysebonds_trades_abp_v1_07_a.quantity.parse = TvbRange.uint
+
 -- Display: Quantity
 nyse_nysebonds_trades_abp_v1_07_a.quantity.display = function(value)
   return "Quantity: "..value
@@ -1003,7 +1060,7 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.quantity.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_trades_abp_v1_07_a.quantity.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_trades_abp_v1_07_a.quantity.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.quantity, range, value, display)
@@ -1069,6 +1126,9 @@ nyse_nysebonds_trades_abp_v1_07_a.security_type = {}
 -- Size: Security Type
 nyse_nysebonds_trades_abp_v1_07_a.security_type.size = 1
 
+-- Parse: Security Type
+nyse_nysebonds_trades_abp_v1_07_a.security_type.parse = TvbRange.uint
+
 -- Display: Security Type
 nyse_nysebonds_trades_abp_v1_07_a.security_type.labels = {
   [1] = "Security Type: Corporate Bonds (1)",
@@ -1082,7 +1142,7 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.security_type.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_trades_abp_v1_07_a.security_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_trades_abp_v1_07_a.security_type.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.security_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.security_type, range, value, display)
@@ -1096,6 +1156,9 @@ nyse_nysebonds_trades_abp_v1_07_a.sequence_number = {}
 -- Size: Sequence Number
 nyse_nysebonds_trades_abp_v1_07_a.sequence_number.size = 4
 
+-- Parse: Sequence Number
+nyse_nysebonds_trades_abp_v1_07_a.sequence_number.parse = TvbRange.uint
+
 -- Display: Sequence Number
 nyse_nysebonds_trades_abp_v1_07_a.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1105,7 +1168,7 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_trades_abp_v1_07_a.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_trades_abp_v1_07_a.sequence_number.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.sequence_number, range, value, display)
@@ -1198,6 +1261,9 @@ nyse_nysebonds_trades_abp_v1_07_a.test_request_text = {}
 -- Size: Test Request Text
 nyse_nysebonds_trades_abp_v1_07_a.test_request_text.size = 20
 
+-- Parse: Test Request Text
+nyse_nysebonds_trades_abp_v1_07_a.test_request_text.parse = TvbRange.string
+
 -- Display: Test Request Text
 nyse_nysebonds_trades_abp_v1_07_a.test_request_text.display = function(value)
   return "Test Request Text: "..value
@@ -1207,7 +1273,7 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.test_request_text.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_trades_abp_v1_07_a.test_request_text.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nyse_nysebonds_trades_abp_v1_07_a.test_request_text.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.test_request_text.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.test_request_text, range, value, display)
@@ -1221,6 +1287,9 @@ nyse_nysebonds_trades_abp_v1_07_a.trade_condition = {}
 -- Size: Trade Condition
 nyse_nysebonds_trades_abp_v1_07_a.trade_condition.size = 1
 
+-- Parse: Trade Condition
+nyse_nysebonds_trades_abp_v1_07_a.trade_condition.parse = TvbRange.uint
+
 -- Display: Trade Condition
 nyse_nysebonds_trades_abp_v1_07_a.trade_condition.display = function(value)
   return "Trade Condition: "..value
@@ -1230,7 +1299,7 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.trade_condition.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_trades_abp_v1_07_a.trade_condition.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_trades_abp_v1_07_a.trade_condition.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.trade_condition.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.trade_condition, range, value, display)
@@ -1244,6 +1313,9 @@ nyse_nysebonds_trades_abp_v1_07_a.trade_reference_number = {}
 -- Size: Trade Reference Number
 nyse_nysebonds_trades_abp_v1_07_a.trade_reference_number.size = 4
 
+-- Parse: Trade Reference Number
+nyse_nysebonds_trades_abp_v1_07_a.trade_reference_number.parse = TvbRange.uint
+
 -- Display: Trade Reference Number
 nyse_nysebonds_trades_abp_v1_07_a.trade_reference_number.display = function(value)
   return "Trade Reference Number: "..value
@@ -1253,7 +1325,7 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.trade_reference_number.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_trades_abp_v1_07_a.trade_reference_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nyse_nysebonds_trades_abp_v1_07_a.trade_reference_number.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.trade_reference_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.trade_reference_number, range, value, display)
@@ -1267,6 +1339,9 @@ nyse_nysebonds_trades_abp_v1_07_a.username = {}
 -- Size: Username
 nyse_nysebonds_trades_abp_v1_07_a.username.size = 8
 
+-- Parse: Username
+nyse_nysebonds_trades_abp_v1_07_a.username.parse = TvbRange.string
+
 -- Display: Username
 nyse_nysebonds_trades_abp_v1_07_a.username.display = function(value)
   return "Username: "..value
@@ -1276,7 +1351,7 @@ end
 nyse_nysebonds_trades_abp_v1_07_a.username.dissect = function(buffer, offset, packet, parent)
   local length = nyse_nysebonds_trades_abp_v1_07_a.username.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nyse_nysebonds_trades_abp_v1_07_a.username.parse(range)
   local display = nyse_nysebonds_trades_abp_v1_07_a.username.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nyse_nysebonds_trades_abp_v1_07_a.fields.username, range, value, display)

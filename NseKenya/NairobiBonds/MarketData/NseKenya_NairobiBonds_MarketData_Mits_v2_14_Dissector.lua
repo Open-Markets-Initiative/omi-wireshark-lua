@@ -458,13 +458,13 @@ omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.download_data_part = Prot
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.display_data_divided = ProtoExpert.new("omi.nsekenya.nairobibonds.marketdata.mits.v2.14.displaydatadivided", "Display data divided across messages: read once its last part arrives", expert.group.REASSEMBLE, expert.severity.NOTE)
-omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.download_data_divided = ProtoExpert.new("omi.nsekenya.nairobibonds.marketdata.mits.v2.14.downloaddatadivided", "Download Data divided across messages: read once its last part arrives", expert.group.REASSEMBLE, expert.severity.NOTE)
-omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.display_data_too_large = ProtoExpert.new("omi.nsekenya.nairobibonds.marketdata.mits.v2.14.displaydatatoolarge", "Display data joined past the 1048576 bytes it may hold, so it is not read", expert.group.UNDECODED, expert.severity.WARN)
-omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.download_data_too_large = ProtoExpert.new("omi.nsekenya.nairobibonds.marketdata.mits.v2.14.downloaddatatoolarge", "Download Data joined past the 1048576 bytes it may hold, so it is not read", expert.group.UNDECODED, expert.severity.WARN)
-omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.undecoded = ProtoExpert.new("omi.nsekenya.nairobibonds.marketdata.mits.v2.14.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.trailing_bytes = ProtoExpert.new("omi.nsekenya.nairobibonds.marketdata.mits.v2.14.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.data_type_unknown = ProtoExpert.new("omi.nsekenya.nairobibonds.marketdata.mits.v2.14.datatypeunknown", "Data Type names nothing Record dissects", expert.group.UNDECODED, expert.severity.WARN)
+omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.display_data_divided = ProtoExpert.new("nsekenya.nairobibonds.marketdata.mits.v2.14.displaydatadivided", "Display data divided across messages: read once its last part arrives", expert.group.REASSEMBLE, expert.severity.NOTE)
+omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.download_data_divided = ProtoExpert.new("nsekenya.nairobibonds.marketdata.mits.v2.14.downloaddatadivided", "Download Data divided across messages: read once its last part arrives", expert.group.REASSEMBLE, expert.severity.NOTE)
+omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.display_data_too_large = ProtoExpert.new("nsekenya.nairobibonds.marketdata.mits.v2.14.displaydatatoolarge", "Display data joined past the 1048576 bytes it may hold, so it is not read", expert.group.UNDECODED, expert.severity.WARN)
+omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.download_data_too_large = ProtoExpert.new("nsekenya.nairobibonds.marketdata.mits.v2.14.downloaddatatoolarge", "Download Data joined past the 1048576 bytes it may hold, so it is not read", expert.group.UNDECODED, expert.severity.WARN)
+omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.undecoded = ProtoExpert.new("nsekenya.nairobibonds.marketdata.mits.v2.14.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.trailing_bytes = ProtoExpert.new("nsekenya.nairobibonds.marketdata.mits.v2.14.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_nsekenya_nairobibonds_marketdata_mits_v2_14.experts.data_type_unknown = ProtoExpert.new("nsekenya.nairobibonds.marketdata.mits.v2.14.datatypeunknown", "Data Type names nothing Record dissects", expert.group.UNDECODED, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- NseKenya NairobiBonds MarketData Mits 2.14 Formatting
@@ -668,6 +668,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.action = {}
 -- Size: Action
 nsekenya_nairobibonds_marketdata_mits_v2_14.action.size = 4
 
+-- Parse: Action
+nsekenya_nairobibonds_marketdata_mits_v2_14.action.parse = TvbRange.le_int
+
 -- Display: Action
 nsekenya_nairobibonds_marketdata_mits_v2_14.action.labels = {
   [0] = "Action: File Download (0)",
@@ -684,7 +687,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.action.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.action.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.action.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.action.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.action, range, value, display)
@@ -698,6 +701,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.all_or_nothing_allowed = {}
 -- Size: All Or Nothing Allowed
 nsekenya_nairobibonds_marketdata_mits_v2_14.all_or_nothing_allowed.size = 1
 
+-- Parse: All Or Nothing Allowed
+nsekenya_nairobibonds_marketdata_mits_v2_14.all_or_nothing_allowed.parse = TvbRange.uint
+
 -- Display: All Or Nothing Allowed
 nsekenya_nairobibonds_marketdata_mits_v2_14.all_or_nothing_allowed.display = function(value)
   return "All Or Nothing Allowed: "..value
@@ -707,7 +713,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.all_or_nothing_allowed.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.all_or_nothing_allowed.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.all_or_nothing_allowed.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.all_or_nothing_allowed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.all_or_nothing_allowed, range, value, display)
@@ -765,6 +771,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.announcement_length_byte = {}
 -- Size: Announcement Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.announcement_length_byte.size = 1
 
+-- Parse: Announcement Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.announcement_length_byte.parse = TvbRange.uint
+
 -- Display: Announcement Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.announcement_length_byte.display = function(value)
   return "Announcement Length Byte: "..value
@@ -774,7 +783,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.announcement_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.announcement_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.announcement_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.announcement_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.announcement_length_byte, range, value, display)
@@ -788,6 +797,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.announcement_sequence = {}
 -- Size: Announcement Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.announcement_sequence.size = 4
 
+-- Parse: Announcement Sequence
+nsekenya_nairobibonds_marketdata_mits_v2_14.announcement_sequence.parse = TvbRange.le_int
+
 -- Display: Announcement Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.announcement_sequence.display = function(value)
   return "Announcement Sequence: "..value
@@ -797,7 +809,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.announcement_sequence.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.announcement_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.announcement_sequence.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.announcement_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.announcement_sequence, range, value, display)
@@ -811,6 +823,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.another_set_to_come = {}
 -- Size: Another Set To Come
 nsekenya_nairobibonds_marketdata_mits_v2_14.another_set_to_come.size = 1
 
+-- Parse: Another Set To Come
+nsekenya_nairobibonds_marketdata_mits_v2_14.another_set_to_come.parse = TvbRange.uint
+
 -- Display: Another Set To Come
 nsekenya_nairobibonds_marketdata_mits_v2_14.another_set_to_come.display = function(value)
   return "Another Set To Come: "..value
@@ -820,7 +835,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.another_set_to_come.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.another_set_to_come.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.another_set_to_come.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.another_set_to_come.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.another_set_to_come, range, value, display)
@@ -834,6 +849,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.at_best_orders_allowed = {}
 -- Size: At Best Orders Allowed
 nsekenya_nairobibonds_marketdata_mits_v2_14.at_best_orders_allowed.size = 1
 
+-- Parse: At Best Orders Allowed
+nsekenya_nairobibonds_marketdata_mits_v2_14.at_best_orders_allowed.parse = TvbRange.uint
+
 -- Display: At Best Orders Allowed
 nsekenya_nairobibonds_marketdata_mits_v2_14.at_best_orders_allowed.display = function(value)
   return "At Best Orders Allowed: "..value
@@ -843,7 +861,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.at_best_orders_allowed.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.at_best_orders_allowed.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.at_best_orders_allowed.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.at_best_orders_allowed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.at_best_orders_allowed, range, value, display)
@@ -857,6 +875,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.at_close_orders_allowed = {}
 -- Size: At Close Orders Allowed
 nsekenya_nairobibonds_marketdata_mits_v2_14.at_close_orders_allowed.size = 1
 
+-- Parse: At Close Orders Allowed
+nsekenya_nairobibonds_marketdata_mits_v2_14.at_close_orders_allowed.parse = TvbRange.uint
+
 -- Display: At Close Orders Allowed
 nsekenya_nairobibonds_marketdata_mits_v2_14.at_close_orders_allowed.display = function(value)
   return "At Close Orders Allowed: "..value
@@ -866,7 +887,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.at_close_orders_allowed.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.at_close_orders_allowed.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.at_close_orders_allowed.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.at_close_orders_allowed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.at_close_orders_allowed, range, value, display)
@@ -879,6 +900,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.auction = {}
 
 -- Size: Auction
 nsekenya_nairobibonds_marketdata_mits_v2_14.auction.size = 1
+
+-- Parse: Auction
+nsekenya_nairobibonds_marketdata_mits_v2_14.auction.parse = TvbRange.uint
 
 -- Display: Auction
 nsekenya_nairobibonds_marketdata_mits_v2_14.auction.labels = {
@@ -899,7 +923,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.auction.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.auction.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.auction.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.auction.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.auction, range, value, display)
@@ -913,6 +937,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.balance = {}
 -- Size: Balance
 nsekenya_nairobibonds_marketdata_mits_v2_14.balance.size = 8
 
+-- Parse: Balance
+nsekenya_nairobibonds_marketdata_mits_v2_14.balance.parse = TvbRange.le_float
+
 -- Display: Balance
 nsekenya_nairobibonds_marketdata_mits_v2_14.balance.display = function(value)
   return "Balance: "..value
@@ -922,7 +949,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.balance.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.balance.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.balance.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.balance.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.balance, range, value, display)
@@ -936,6 +963,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.big_depth = {}
 -- Size: Big Depth
 nsekenya_nairobibonds_marketdata_mits_v2_14.big_depth.size = 1
 
+-- Parse: Big Depth
+nsekenya_nairobibonds_marketdata_mits_v2_14.big_depth.parse = TvbRange.uint
+
 -- Display: Big Depth
 nsekenya_nairobibonds_marketdata_mits_v2_14.big_depth.display = function(value)
   return "Big Depth: "..value
@@ -945,7 +975,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.big_depth.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.big_depth.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.big_depth.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.big_depth.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.big_depth, range, value, display)
@@ -959,6 +989,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.bond_formula_decimal_places = {}
 -- Size: Bond Formula Decimal Places
 nsekenya_nairobibonds_marketdata_mits_v2_14.bond_formula_decimal_places.size = 4
 
+-- Parse: Bond Formula Decimal Places
+nsekenya_nairobibonds_marketdata_mits_v2_14.bond_formula_decimal_places.parse = TvbRange.le_int
+
 -- Display: Bond Formula Decimal Places
 nsekenya_nairobibonds_marketdata_mits_v2_14.bond_formula_decimal_places.display = function(value)
   return "Bond Formula Decimal Places: "..value
@@ -968,7 +1001,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.bond_formula_decimal_places.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.bond_formula_decimal_places.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.bond_formula_decimal_places.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.bond_formula_decimal_places.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.bond_formula_decimal_places, range, value, display)
@@ -982,6 +1015,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.buy_order_id = {}
 -- Size: Buy Order Id
 nsekenya_nairobibonds_marketdata_mits_v2_14.buy_order_id.size = 4
 
+-- Parse: Buy Order Id
+nsekenya_nairobibonds_marketdata_mits_v2_14.buy_order_id.parse = TvbRange.le_int
+
 -- Display: Buy Order Id
 nsekenya_nairobibonds_marketdata_mits_v2_14.buy_order_id.display = function(value)
   return "Buy Order Id: "..value
@@ -991,7 +1027,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.buy_order_id.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.buy_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.buy_order_id.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.buy_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.buy_order_id, range, value, display)
@@ -1004,6 +1040,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.buy_order_type = {}
 
 -- Size: Buy Order Type
 nsekenya_nairobibonds_marketdata_mits_v2_14.buy_order_type.size = 4
+
+-- Parse: Buy Order Type
+nsekenya_nairobibonds_marketdata_mits_v2_14.buy_order_type.parse = TvbRange.le_int
 
 -- Display: Buy Order Type
 nsekenya_nairobibonds_marketdata_mits_v2_14.buy_order_type.labels = {
@@ -1033,7 +1072,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.buy_order_type.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.buy_order_type.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.buy_order_type.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.buy_order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.buy_order_type, range, value, display)
@@ -1047,6 +1086,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.buy_price = {}
 -- Size: Buy Price
 nsekenya_nairobibonds_marketdata_mits_v2_14.buy_price.size = 8
 
+-- Parse: Buy Price
+nsekenya_nairobibonds_marketdata_mits_v2_14.buy_price.parse = TvbRange.le_float
+
 -- Display: Buy Price
 nsekenya_nairobibonds_marketdata_mits_v2_14.buy_price.display = function(value)
   return "Buy Price: "..value
@@ -1056,7 +1098,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.buy_price.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.buy_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.buy_price.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.buy_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.buy_price, range, value, display)
@@ -1070,6 +1112,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.buy_quantity = {}
 -- Size: Buy Quantity
 nsekenya_nairobibonds_marketdata_mits_v2_14.buy_quantity.size = 4
 
+-- Parse: Buy Quantity
+nsekenya_nairobibonds_marketdata_mits_v2_14.buy_quantity.parse = TvbRange.le_int
+
 -- Display: Buy Quantity
 nsekenya_nairobibonds_marketdata_mits_v2_14.buy_quantity.display = function(value)
   return "Buy Quantity: "..value
@@ -1079,7 +1124,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.buy_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.buy_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.buy_quantity.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.buy_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.buy_quantity, range, value, display)
@@ -1093,6 +1138,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.buy_side_phantom = {}
 -- Size: Buy Side Phantom
 nsekenya_nairobibonds_marketdata_mits_v2_14.buy_side_phantom.size = 1
 
+-- Parse: Buy Side Phantom
+nsekenya_nairobibonds_marketdata_mits_v2_14.buy_side_phantom.parse = TvbRange.uint
+
 -- Display: Buy Side Phantom
 nsekenya_nairobibonds_marketdata_mits_v2_14.buy_side_phantom.display = function(value)
   return "Buy Side Phantom: "..value
@@ -1102,7 +1150,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.buy_side_phantom.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.buy_side_phantom.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.buy_side_phantom.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.buy_side_phantom.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.buy_side_phantom, range, value, display)
@@ -1160,6 +1208,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.buy_who_length_byte = {}
 -- Size: Buy Who Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.buy_who_length_byte.size = 1
 
+-- Parse: Buy Who Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.buy_who_length_byte.parse = TvbRange.uint
+
 -- Display: Buy Who Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.buy_who_length_byte.display = function(value)
   return "Buy Who Length Byte: "..value
@@ -1169,7 +1220,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.buy_who_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.buy_who_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.buy_who_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.buy_who_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.buy_who_length_byte, range, value, display)
@@ -1182,6 +1233,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.call_or_put = {}
 
 -- Size: Call Or Put
 nsekenya_nairobibonds_marketdata_mits_v2_14.call_or_put.size = 1
+
+-- Parse: Call Or Put
+nsekenya_nairobibonds_marketdata_mits_v2_14.call_or_put.parse = TvbRange.string
 
 -- Display: Call Or Put
 nsekenya_nairobibonds_marketdata_mits_v2_14.call_or_put.labels = {
@@ -1197,7 +1251,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.call_or_put.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.call_or_put.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.call_or_put.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.call_or_put.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.call_or_put, range, value, display)
@@ -1211,6 +1265,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.call_put_b_1 = {}
 -- Size: Call Put B 1
 nsekenya_nairobibonds_marketdata_mits_v2_14.call_put_b_1.size = 1
 
+-- Parse: Call Put B 1
+nsekenya_nairobibonds_marketdata_mits_v2_14.call_put_b_1.parse = TvbRange.uint
+
 -- Display: Call Put B 1
 nsekenya_nairobibonds_marketdata_mits_v2_14.call_put_b_1.display = function(value)
   return "Call Put B 1: "..value
@@ -1220,7 +1277,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.call_put_b_1.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.call_put_b_1.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.call_put_b_1.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.call_put_b_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.call_put_b_1, range, value, display)
@@ -1234,6 +1291,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.call_put_c_1 = {}
 -- Size: Call Put C 1
 nsekenya_nairobibonds_marketdata_mits_v2_14.call_put_c_1.size = 1
 
+-- Parse: Call Put C 1
+nsekenya_nairobibonds_marketdata_mits_v2_14.call_put_c_1.parse = TvbRange.string
+
 -- Display: Call Put C 1
 nsekenya_nairobibonds_marketdata_mits_v2_14.call_put_c_1.display = function(value)
   return "Call Put C 1: "..value
@@ -1243,7 +1303,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.call_put_c_1.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.call_put_c_1.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.call_put_c_1.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.call_put_c_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.call_put_c_1, range, value, display)
@@ -1257,6 +1317,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.can_trade_onscreen = {}
 -- Size: Can Trade Onscreen
 nsekenya_nairobibonds_marketdata_mits_v2_14.can_trade_onscreen.size = 1
 
+-- Parse: Can Trade Onscreen
+nsekenya_nairobibonds_marketdata_mits_v2_14.can_trade_onscreen.parse = TvbRange.uint
+
 -- Display: Can Trade Onscreen
 nsekenya_nairobibonds_marketdata_mits_v2_14.can_trade_onscreen.display = function(value)
   return "Can Trade Onscreen: "..value
@@ -1266,7 +1329,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.can_trade_onscreen.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.can_trade_onscreen.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.can_trade_onscreen.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.can_trade_onscreen.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.can_trade_onscreen, range, value, display)
@@ -1280,6 +1343,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.can_trade_options_onscreen = {}
 -- Size: Can Trade Options Onscreen
 nsekenya_nairobibonds_marketdata_mits_v2_14.can_trade_options_onscreen.size = 1
 
+-- Parse: Can Trade Options Onscreen
+nsekenya_nairobibonds_marketdata_mits_v2_14.can_trade_options_onscreen.parse = TvbRange.uint
+
 -- Display: Can Trade Options Onscreen
 nsekenya_nairobibonds_marketdata_mits_v2_14.can_trade_options_onscreen.display = function(value)
   return "Can Trade Options Onscreen: "..value
@@ -1289,7 +1355,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.can_trade_options_onscreen.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.can_trade_options_onscreen.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.can_trade_options_onscreen.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.can_trade_options_onscreen.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.can_trade_options_onscreen, range, value, display)
@@ -1303,6 +1369,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.can_trade_options_report_only = {}
 -- Size: Can Trade Options Report Only
 nsekenya_nairobibonds_marketdata_mits_v2_14.can_trade_options_report_only.size = 1
 
+-- Parse: Can Trade Options Report Only
+nsekenya_nairobibonds_marketdata_mits_v2_14.can_trade_options_report_only.parse = TvbRange.uint
+
 -- Display: Can Trade Options Report Only
 nsekenya_nairobibonds_marketdata_mits_v2_14.can_trade_options_report_only.display = function(value)
   return "Can Trade Options Report Only: "..value
@@ -1312,7 +1381,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.can_trade_options_report_only.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.can_trade_options_report_only.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.can_trade_options_report_only.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.can_trade_options_report_only.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.can_trade_options_report_only, range, value, display)
@@ -1326,6 +1395,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.can_trade_report_only = {}
 -- Size: Can Trade Report Only
 nsekenya_nairobibonds_marketdata_mits_v2_14.can_trade_report_only.size = 1
 
+-- Parse: Can Trade Report Only
+nsekenya_nairobibonds_marketdata_mits_v2_14.can_trade_report_only.parse = TvbRange.uint
+
 -- Display: Can Trade Report Only
 nsekenya_nairobibonds_marketdata_mits_v2_14.can_trade_report_only.display = function(value)
   return "Can Trade Report Only: "..value
@@ -1335,7 +1407,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.can_trade_report_only.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.can_trade_report_only.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.can_trade_report_only.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.can_trade_report_only.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.can_trade_report_only, range, value, display)
@@ -1349,6 +1421,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.challenge = {}
 -- Size: Challenge
 nsekenya_nairobibonds_marketdata_mits_v2_14.challenge.size = 243
 
+-- Parse: Challenge
+nsekenya_nairobibonds_marketdata_mits_v2_14.challenge.parse = TvbRange.bytes
+
 -- Display: Challenge
 nsekenya_nairobibonds_marketdata_mits_v2_14.challenge.display = function(value)
   return "Challenge: "..value
@@ -1358,7 +1433,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.challenge.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.challenge.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.challenge.parse(range):tohex(false, " ")
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.challenge.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.challenge, range, range:raw(), display)
@@ -1372,6 +1447,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.change = {}
 -- Size: Change
 nsekenya_nairobibonds_marketdata_mits_v2_14.change.size = 8
 
+-- Parse: Change
+nsekenya_nairobibonds_marketdata_mits_v2_14.change.parse = TvbRange.le_float
+
 -- Display: Change
 nsekenya_nairobibonds_marketdata_mits_v2_14.change.display = function(value)
   return "Change: "..value
@@ -1381,7 +1459,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.change.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.change.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.change.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.change.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.change, range, value, display)
@@ -1439,6 +1517,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.classification_length_byte = {}
 -- Size: Classification Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.classification_length_byte.size = 1
 
+-- Parse: Classification Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.classification_length_byte.parse = TvbRange.uint
+
 -- Display: Classification Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.classification_length_byte.display = function(value)
   return "Classification Length Byte: "..value
@@ -1448,7 +1529,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.classification_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.classification_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.classification_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.classification_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.classification_length_byte, range, value, display)
@@ -1506,6 +1587,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.clearing_member_code_length_byte = {
 -- Size: Clearing Member Code Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.clearing_member_code_length_byte.size = 1
 
+-- Parse: Clearing Member Code Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.clearing_member_code_length_byte.parse = TvbRange.uint
+
 -- Display: Clearing Member Code Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.clearing_member_code_length_byte.display = function(value)
   return "Clearing Member Code Length Byte: "..value
@@ -1515,7 +1599,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.clearing_member_code_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.clearing_member_code_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.clearing_member_code_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.clearing_member_code_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.clearing_member_code_length_byte, range, value, display)
@@ -1573,6 +1657,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.clearing_member_description_length_b
 -- Size: Clearing Member Description Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.clearing_member_description_length_byte.size = 1
 
+-- Parse: Clearing Member Description Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.clearing_member_description_length_byte.parse = TvbRange.uint
+
 -- Display: Clearing Member Description Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.clearing_member_description_length_byte.display = function(value)
   return "Clearing Member Description Length Byte: "..value
@@ -1582,7 +1669,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.clearing_member_description_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.clearing_member_description_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.clearing_member_description_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.clearing_member_description_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.clearing_member_description_length_byte, range, value, display)
@@ -1596,6 +1683,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.clearing_member_sequence = {}
 -- Size: Clearing Member Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.clearing_member_sequence.size = 4
 
+-- Parse: Clearing Member Sequence
+nsekenya_nairobibonds_marketdata_mits_v2_14.clearing_member_sequence.parse = TvbRange.le_int
+
 -- Display: Clearing Member Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.clearing_member_sequence.display = function(value)
   return "Clearing Member Sequence: "..value
@@ -1605,7 +1695,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.clearing_member_sequence.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.clearing_member_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.clearing_member_sequence.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.clearing_member_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.clearing_member_sequence, range, value, display)
@@ -1618,6 +1708,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.client_message_type = {}
 
 -- Size: Client Message Type
 nsekenya_nairobibonds_marketdata_mits_v2_14.client_message_type.size = 1
+
+-- Parse: Client Message Type
+nsekenya_nairobibonds_marketdata_mits_v2_14.client_message_type.parse = TvbRange.uint
 
 -- Display: Client Message Type
 nsekenya_nairobibonds_marketdata_mits_v2_14.client_message_type.labels = {
@@ -1643,7 +1736,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.client_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.client_message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.client_message_type.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.client_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.client_message_type, range, value, display)
@@ -1657,6 +1750,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.closing_price = {}
 -- Size: Closing Price
 nsekenya_nairobibonds_marketdata_mits_v2_14.closing_price.size = 8
 
+-- Parse: Closing Price
+nsekenya_nairobibonds_marketdata_mits_v2_14.closing_price.parse = TvbRange.le_float
+
 -- Display: Closing Price
 nsekenya_nairobibonds_marketdata_mits_v2_14.closing_price.display = function(value)
   return "Closing Price: "..value
@@ -1666,7 +1762,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.closing_price.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.closing_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.closing_price.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.closing_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.closing_price, range, value, display)
@@ -1680,6 +1776,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.contract_date_sequence = {}
 -- Size: Contract Date Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.contract_date_sequence.size = 4
 
+-- Parse: Contract Date Sequence
+nsekenya_nairobibonds_marketdata_mits_v2_14.contract_date_sequence.parse = TvbRange.le_int
+
 -- Display: Contract Date Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.contract_date_sequence.display = function(value)
   return "Contract Date Sequence: "..value
@@ -1689,7 +1788,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.contract_date_sequence.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.contract_date_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.contract_date_sequence.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.contract_date_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.contract_date_sequence, range, value, display)
@@ -1702,6 +1801,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.contract_status = {}
 
 -- Size: Contract Status
 nsekenya_nairobibonds_marketdata_mits_v2_14.contract_status.size = 1
+
+-- Parse: Contract Status
+nsekenya_nairobibonds_marketdata_mits_v2_14.contract_status.parse = TvbRange.uint
 
 -- Display: Contract Status
 nsekenya_nairobibonds_marketdata_mits_v2_14.contract_status.labels = {
@@ -1723,7 +1825,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.contract_status.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.contract_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.contract_status.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.contract_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.contract_status, range, value, display)
@@ -1781,6 +1883,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.country_code_length_byte = {}
 -- Size: Country Code Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.country_code_length_byte.size = 1
 
+-- Parse: Country Code Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.country_code_length_byte.parse = TvbRange.uint
+
 -- Display: Country Code Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.country_code_length_byte.display = function(value)
   return "Country Code Length Byte: "..value
@@ -1790,7 +1895,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.country_code_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.country_code_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.country_code_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.country_code_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.country_code_length_byte, range, value, display)
@@ -1804,6 +1909,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.coupon_rate = {}
 -- Size: Coupon Rate
 nsekenya_nairobibonds_marketdata_mits_v2_14.coupon_rate.size = 8
 
+-- Parse: Coupon Rate
+nsekenya_nairobibonds_marketdata_mits_v2_14.coupon_rate.parse = TvbRange.le_float
+
 -- Display: Coupon Rate
 nsekenya_nairobibonds_marketdata_mits_v2_14.coupon_rate.display = function(value)
   return "Coupon Rate: "..value
@@ -1813,7 +1921,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.coupon_rate.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.coupon_rate.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.coupon_rate.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.coupon_rate.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.coupon_rate, range, value, display)
@@ -1827,6 +1935,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.coupon_sequence = {}
 -- Size: Coupon Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.coupon_sequence.size = 4
 
+-- Parse: Coupon Sequence
+nsekenya_nairobibonds_marketdata_mits_v2_14.coupon_sequence.parse = TvbRange.le_int
+
 -- Display: Coupon Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.coupon_sequence.display = function(value)
   return "Coupon Sequence: "..value
@@ -1836,7 +1947,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.coupon_sequence.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.coupon_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.coupon_sequence.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.coupon_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.coupon_sequence, range, value, display)
@@ -1850,6 +1961,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.current_value = {}
 -- Size: Current Value
 nsekenya_nairobibonds_marketdata_mits_v2_14.current_value.size = 8
 
+-- Parse: Current Value
+nsekenya_nairobibonds_marketdata_mits_v2_14.current_value.parse = TvbRange.le_float
+
 -- Display: Current Value
 nsekenya_nairobibonds_marketdata_mits_v2_14.current_value.display = function(value)
   return "Current Value: "..value
@@ -1859,7 +1973,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.current_value.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.current_value.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.current_value.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.current_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.current_value, range, value, display)
@@ -1872,6 +1986,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.data_type = {}
 
 -- Size: Data Type
 nsekenya_nairobibonds_marketdata_mits_v2_14.data_type.size = 1
+
+-- Parse: Data Type
+nsekenya_nairobibonds_marketdata_mits_v2_14.data_type.parse = TvbRange.uint
 
 -- Display: Data Type
 nsekenya_nairobibonds_marketdata_mits_v2_14.data_type.labels = {
@@ -1904,7 +2021,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.data_type.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.data_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.data_type.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.data_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.data_type, range, value, display)
@@ -1918,6 +2035,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.date_sequence = {}
 -- Size: Date Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.date_sequence.size = 4
 
+-- Parse: Date Sequence
+nsekenya_nairobibonds_marketdata_mits_v2_14.date_sequence.parse = TvbRange.le_int
+
 -- Display: Date Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.date_sequence.display = function(value)
   return "Date Sequence: "..value
@@ -1927,7 +2047,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.date_sequence.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.date_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.date_sequence.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.date_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.date_sequence, range, value, display)
@@ -1941,6 +2061,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.day = {}
 -- Size: Day
 nsekenya_nairobibonds_marketdata_mits_v2_14.day.size = 4
 
+-- Parse: Day
+nsekenya_nairobibonds_marketdata_mits_v2_14.day.parse = TvbRange.le_int
+
 -- Display: Day
 nsekenya_nairobibonds_marketdata_mits_v2_14.day.display = function(value)
   return "Day: "..value
@@ -1950,7 +2073,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.day.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.day.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.day.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.day.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.day, range, value, display)
@@ -1964,6 +2087,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.day_volume = {}
 -- Size: Day Volume
 nsekenya_nairobibonds_marketdata_mits_v2_14.day_volume.size = 8
 
+-- Parse: Day Volume
+nsekenya_nairobibonds_marketdata_mits_v2_14.day_volume.parse = TvbRange.le_float
+
 -- Display: Day Volume
 nsekenya_nairobibonds_marketdata_mits_v2_14.day_volume.display = function(value)
   return "Day Volume: "..value
@@ -1973,7 +2099,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.day_volume.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.day_volume.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.day_volume.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.day_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.day_volume, range, value, display)
@@ -1987,6 +2113,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.days_closing_price = {}
 -- Size: Days Closing Price
 nsekenya_nairobibonds_marketdata_mits_v2_14.days_closing_price.size = 8
 
+-- Parse: Days Closing Price
+nsekenya_nairobibonds_marketdata_mits_v2_14.days_closing_price.parse = TvbRange.le_float
+
 -- Display: Days Closing Price
 nsekenya_nairobibonds_marketdata_mits_v2_14.days_closing_price.display = function(value)
   return "Days Closing Price: "..value
@@ -1996,7 +2125,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.days_closing_price.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.days_closing_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.days_closing_price.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.days_closing_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.days_closing_price, range, value, display)
@@ -2010,6 +2139,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.days_closing_rate = {}
 -- Size: Days Closing Rate
 nsekenya_nairobibonds_marketdata_mits_v2_14.days_closing_rate.size = 8
 
+-- Parse: Days Closing Rate
+nsekenya_nairobibonds_marketdata_mits_v2_14.days_closing_rate.parse = TvbRange.le_float
+
 -- Display: Days Closing Rate
 nsekenya_nairobibonds_marketdata_mits_v2_14.days_closing_rate.display = function(value)
   return "Days Closing Rate: "..value
@@ -2019,7 +2151,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.days_closing_rate.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.days_closing_rate.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.days_closing_rate.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.days_closing_rate.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.days_closing_rate, range, value, display)
@@ -2033,6 +2165,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.days_volume_d_8 = {}
 -- Size: Days Volume D 8
 nsekenya_nairobibonds_marketdata_mits_v2_14.days_volume_d_8.size = 8
 
+-- Parse: Days Volume D 8
+nsekenya_nairobibonds_marketdata_mits_v2_14.days_volume_d_8.parse = TvbRange.le_float
+
 -- Display: Days Volume D 8
 nsekenya_nairobibonds_marketdata_mits_v2_14.days_volume_d_8.display = function(value)
   return "Days Volume D 8: "..value
@@ -2042,7 +2177,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.days_volume_d_8.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.days_volume_d_8.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.days_volume_d_8.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.days_volume_d_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.days_volume_d_8, range, value, display)
@@ -2056,6 +2191,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.days_volume_i_8 = {}
 -- Size: Days Volume I 8
 nsekenya_nairobibonds_marketdata_mits_v2_14.days_volume_i_8.size = 8
 
+-- Parse: Days Volume I 8
+nsekenya_nairobibonds_marketdata_mits_v2_14.days_volume_i_8.parse = TvbRange.le_int64
+
 -- Display: Days Volume I 8
 nsekenya_nairobibonds_marketdata_mits_v2_14.days_volume_i_8.display = function(value)
   return "Days Volume I 8: "..value
@@ -2065,7 +2203,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.days_volume_i_8.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.days_volume_i_8.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.days_volume_i_8.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.days_volume_i_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.days_volume_i_8, range, value, display)
@@ -2079,6 +2217,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.deal_volume = {}
 -- Size: Deal Volume
 nsekenya_nairobibonds_marketdata_mits_v2_14.deal_volume.size = 8
 
+-- Parse: Deal Volume
+nsekenya_nairobibonds_marketdata_mits_v2_14.deal_volume.parse = TvbRange.le_int64
+
 -- Display: Deal Volume
 nsekenya_nairobibonds_marketdata_mits_v2_14.deal_volume.display = function(value)
   return "Deal Volume: "..value
@@ -2088,7 +2229,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.deal_volume.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.deal_volume.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.deal_volume.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.deal_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.deal_volume, range, value, display)
@@ -2102,6 +2243,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.delivery_fee_sequence = {}
 -- Size: Delivery Fee Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.delivery_fee_sequence.size = 4
 
+-- Parse: Delivery Fee Sequence
+nsekenya_nairobibonds_marketdata_mits_v2_14.delivery_fee_sequence.parse = TvbRange.le_int
+
 -- Display: Delivery Fee Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.delivery_fee_sequence.display = function(value)
   return "Delivery Fee Sequence: "..value
@@ -2111,7 +2255,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.delivery_fee_sequence.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.delivery_fee_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.delivery_fee_sequence.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.delivery_fee_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.delivery_fee_sequence, range, value, display)
@@ -2125,6 +2269,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.deltas = {}
 -- Size: Deltas
 nsekenya_nairobibonds_marketdata_mits_v2_14.deltas.size = 1
 
+-- Parse: Deltas
+nsekenya_nairobibonds_marketdata_mits_v2_14.deltas.parse = TvbRange.uint
+
 -- Display: Deltas
 nsekenya_nairobibonds_marketdata_mits_v2_14.deltas.display = function(value)
   return "Deltas: "..value
@@ -2134,7 +2281,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.deltas.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.deltas.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.deltas.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.deltas.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.deltas, range, value, display)
@@ -2148,6 +2295,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.deltas_allowed = {}
 -- Size: Deltas Allowed
 nsekenya_nairobibonds_marketdata_mits_v2_14.deltas_allowed.size = 1
 
+-- Parse: Deltas Allowed
+nsekenya_nairobibonds_marketdata_mits_v2_14.deltas_allowed.parse = TvbRange.uint
+
 -- Display: Deltas Allowed
 nsekenya_nairobibonds_marketdata_mits_v2_14.deltas_allowed.display = function(value)
   return "Deltas Allowed: "..value
@@ -2157,7 +2307,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.deltas_allowed.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.deltas_allowed.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.deltas_allowed.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.deltas_allowed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.deltas_allowed, range, value, display)
@@ -2215,6 +2365,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.description_p_50_length_byte = {}
 -- Size: Description P 50 Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.description_p_50_length_byte.size = 1
 
+-- Parse: Description P 50 Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.description_p_50_length_byte.parse = TvbRange.uint
+
 -- Display: Description P 50 Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.description_p_50_length_byte.display = function(value)
   return "Description P 50 Length Byte: "..value
@@ -2224,7 +2377,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.description_p_50_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.description_p_50_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.description_p_50_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.description_p_50_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.description_p_50_length_byte, range, value, display)
@@ -2282,6 +2435,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.description_p_62_length_byte = {}
 -- Size: Description P 62 Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.description_p_62_length_byte.size = 1
 
+-- Parse: Description P 62 Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.description_p_62_length_byte.parse = TvbRange.uint
+
 -- Display: Description P 62 Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.description_p_62_length_byte.display = function(value)
   return "Description P 62 Length Byte: "..value
@@ -2291,7 +2447,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.description_p_62_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.description_p_62_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.description_p_62_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.description_p_62_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.description_p_62_length_byte, range, value, display)
@@ -2349,6 +2505,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.display_name_length_byte = {}
 -- Size: Display Name Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.display_name_length_byte.size = 1
 
+-- Parse: Display Name Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.display_name_length_byte.parse = TvbRange.uint
+
 -- Display: Display Name Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.display_name_length_byte.display = function(value)
   return "Display Name Length Byte: "..value
@@ -2358,7 +2517,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.display_name_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.display_name_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.display_name_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.display_name_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.display_name_length_byte, range, value, display)
@@ -2372,6 +2531,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.display_sequence = {}
 -- Size: Display Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.display_sequence.size = 4
 
+-- Parse: Display Sequence
+nsekenya_nairobibonds_marketdata_mits_v2_14.display_sequence.parse = TvbRange.le_int
+
 -- Display: Display Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.display_sequence.display = function(value)
   return "Display Sequence: "..value
@@ -2381,7 +2543,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.display_sequence.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.display_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.display_sequence.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.display_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.display_sequence, range, value, display)
@@ -2395,6 +2557,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.encrypted_password = {}
 -- Size: Encrypted Password
 nsekenya_nairobibonds_marketdata_mits_v2_14.encrypted_password.size = 312
 
+-- Parse: Encrypted Password
+nsekenya_nairobibonds_marketdata_mits_v2_14.encrypted_password.parse = TvbRange.bytes
+
 -- Display: Encrypted Password
 nsekenya_nairobibonds_marketdata_mits_v2_14.encrypted_password.display = function(value)
   return "Encrypted Password: "..value
@@ -2404,7 +2569,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.encrypted_password.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.encrypted_password.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.encrypted_password.parse(range):tohex(false, " ")
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.encrypted_password.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.encrypted_password, range, range:raw(), display)
@@ -2417,6 +2582,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.error_number = {}
 
 -- Size: Error Number
 nsekenya_nairobibonds_marketdata_mits_v2_14.error_number.size = 4
+
+-- Parse: Error Number
+nsekenya_nairobibonds_marketdata_mits_v2_14.error_number.parse = TvbRange.le_int
 
 -- Display: Error Number
 nsekenya_nairobibonds_marketdata_mits_v2_14.error_number.labels = {
@@ -2518,7 +2686,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.error_number.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.error_number.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.error_number.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.error_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.error_number, range, value, display)
@@ -2531,6 +2699,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.failure_notice_identifier = {}
 
 -- Size: Failure Notice Identifier
 nsekenya_nairobibonds_marketdata_mits_v2_14.failure_notice_identifier.size = 4
+
+-- Parse: Failure Notice Identifier
+nsekenya_nairobibonds_marketdata_mits_v2_14.failure_notice_identifier.parse = TvbRange.le_int
 
 -- Display: Failure Notice Identifier
 nsekenya_nairobibonds_marketdata_mits_v2_14.failure_notice_identifier.labels = {
@@ -2546,7 +2717,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.failure_notice_identifier.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.failure_notice_identifier.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.failure_notice_identifier.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.failure_notice_identifier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.failure_notice_identifier, range, value, display)
@@ -2604,6 +2775,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.first_trade_reference_length_byte = 
 -- Size: First Trade Reference Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.first_trade_reference_length_byte.size = 1
 
+-- Parse: First Trade Reference Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.first_trade_reference_length_byte.parse = TvbRange.uint
+
 -- Display: First Trade Reference Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.first_trade_reference_length_byte.display = function(value)
   return "First Trade Reference Length Byte: "..value
@@ -2613,7 +2787,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.first_trade_reference_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.first_trade_reference_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.first_trade_reference_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.first_trade_reference_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.first_trade_reference_length_byte, range, value, display)
@@ -2627,6 +2801,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.from_sequence = {}
 -- Size: From Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.from_sequence.size = 4
 
+-- Parse: From Sequence
+nsekenya_nairobibonds_marketdata_mits_v2_14.from_sequence.parse = TvbRange.le_int
+
 -- Display: From Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.from_sequence.display = function(value)
   return "From Sequence: "..value
@@ -2636,7 +2813,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.from_sequence.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.from_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.from_sequence.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.from_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.from_sequence, range, value, display)
@@ -2650,6 +2827,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.future_anonymous = {}
 -- Size: Future Anonymous
 nsekenya_nairobibonds_marketdata_mits_v2_14.future_anonymous.size = 1
 
+-- Parse: Future Anonymous
+nsekenya_nairobibonds_marketdata_mits_v2_14.future_anonymous.parse = TvbRange.uint
+
 -- Display: Future Anonymous
 nsekenya_nairobibonds_marketdata_mits_v2_14.future_anonymous.display = function(value)
   return "Future Anonymous: "..value
@@ -2659,7 +2839,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.future_anonymous.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.future_anonymous.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.future_anonymous.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.future_anonymous.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.future_anonymous, range, value, display)
@@ -2673,6 +2853,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.future_fee_sequence = {}
 -- Size: Future Fee Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.future_fee_sequence.size = 4
 
+-- Parse: Future Fee Sequence
+nsekenya_nairobibonds_marketdata_mits_v2_14.future_fee_sequence.parse = TvbRange.le_int
+
 -- Display: Future Fee Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.future_fee_sequence.display = function(value)
   return "Future Fee Sequence: "..value
@@ -2682,7 +2865,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.future_fee_sequence.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.future_fee_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.future_fee_sequence.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.future_fee_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.future_fee_sequence, range, value, display)
@@ -2696,6 +2879,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.good_till_cancelled_allowed = {}
 -- Size: Good Till Cancelled Allowed
 nsekenya_nairobibonds_marketdata_mits_v2_14.good_till_cancelled_allowed.size = 1
 
+-- Parse: Good Till Cancelled Allowed
+nsekenya_nairobibonds_marketdata_mits_v2_14.good_till_cancelled_allowed.parse = TvbRange.uint
+
 -- Display: Good Till Cancelled Allowed
 nsekenya_nairobibonds_marketdata_mits_v2_14.good_till_cancelled_allowed.display = function(value)
   return "Good Till Cancelled Allowed: "..value
@@ -2705,7 +2891,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.good_till_cancelled_allowed.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.good_till_cancelled_allowed.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.good_till_cancelled_allowed.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.good_till_cancelled_allowed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.good_till_cancelled_allowed, range, value, display)
@@ -2763,6 +2949,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.group_description_length_byte = {}
 -- Size: Group Description Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.group_description_length_byte.size = 1
 
+-- Parse: Group Description Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.group_description_length_byte.parse = TvbRange.uint
+
 -- Display: Group Description Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.group_description_length_byte.display = function(value)
   return "Group Description Length Byte: "..value
@@ -2772,7 +2961,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.group_description_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.group_description_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.group_description_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.group_description_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.group_description_length_byte, range, value, display)
@@ -2786,6 +2975,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.group_margin = {}
 -- Size: Group Margin
 nsekenya_nairobibonds_marketdata_mits_v2_14.group_margin.size = 8
 
+-- Parse: Group Margin
+nsekenya_nairobibonds_marketdata_mits_v2_14.group_margin.parse = TvbRange.le_float
+
 -- Display: Group Margin
 nsekenya_nairobibonds_marketdata_mits_v2_14.group_margin.display = function(value)
   return "Group Margin: "..value
@@ -2795,7 +2987,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.group_margin.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.group_margin.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.group_margin.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.group_margin.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.group_margin, range, value, display)
@@ -2809,6 +3001,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.high = {}
 -- Size: High
 nsekenya_nairobibonds_marketdata_mits_v2_14.high.size = 8
 
+-- Parse: High
+nsekenya_nairobibonds_marketdata_mits_v2_14.high.parse = TvbRange.le_float
+
 -- Display: High
 nsekenya_nairobibonds_marketdata_mits_v2_14.high.display = function(value)
   return "High: "..value
@@ -2818,7 +3013,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.high.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.high.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.high.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.high.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.high, range, value, display)
@@ -2832,6 +3027,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.high_price = {}
 -- Size: High Price
 nsekenya_nairobibonds_marketdata_mits_v2_14.high_price.size = 8
 
+-- Parse: High Price
+nsekenya_nairobibonds_marketdata_mits_v2_14.high_price.parse = TvbRange.le_float
+
 -- Display: High Price
 nsekenya_nairobibonds_marketdata_mits_v2_14.high_price.display = function(value)
   return "High Price: "..value
@@ -2841,7 +3039,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.high_price.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.high_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.high_price.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.high_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.high_price, range, value, display)
@@ -2855,6 +3053,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.hold_over_orders_allowed = {}
 -- Size: Hold Over Orders Allowed
 nsekenya_nairobibonds_marketdata_mits_v2_14.hold_over_orders_allowed.size = 1
 
+-- Parse: Hold Over Orders Allowed
+nsekenya_nairobibonds_marketdata_mits_v2_14.hold_over_orders_allowed.parse = TvbRange.uint
+
 -- Display: Hold Over Orders Allowed
 nsekenya_nairobibonds_marketdata_mits_v2_14.hold_over_orders_allowed.display = function(value)
   return "Hold Over Orders Allowed: "..value
@@ -2864,7 +3065,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.hold_over_orders_allowed.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.hold_over_orders_allowed.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.hold_over_orders_allowed.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.hold_over_orders_allowed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.hold_over_orders_allowed, range, value, display)
@@ -2878,6 +3079,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.holiday_sequence = {}
 -- Size: Holiday Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.holiday_sequence.size = 4
 
+-- Parse: Holiday Sequence
+nsekenya_nairobibonds_marketdata_mits_v2_14.holiday_sequence.parse = TvbRange.le_int
+
 -- Display: Holiday Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.holiday_sequence.display = function(value)
   return "Holiday Sequence: "..value
@@ -2887,7 +3091,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.holiday_sequence.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.holiday_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.holiday_sequence.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.holiday_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.holiday_sequence, range, value, display)
@@ -2901,6 +3105,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.hours = {}
 -- Size: Hours
 nsekenya_nairobibonds_marketdata_mits_v2_14.hours.size = 1
 
+-- Parse: Hours
+nsekenya_nairobibonds_marketdata_mits_v2_14.hours.parse = TvbRange.uint
+
 -- Display: Hours
 nsekenya_nairobibonds_marketdata_mits_v2_14.hours.display = function(value)
   return "Hours: "..value
@@ -2910,7 +3117,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.hours.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.hours.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.hours.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.hours.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.hours, range, value, display)
@@ -2924,6 +3131,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.ice_berg_orders_allowed = {}
 -- Size: Ice Berg Orders Allowed
 nsekenya_nairobibonds_marketdata_mits_v2_14.ice_berg_orders_allowed.size = 1
 
+-- Parse: Ice Berg Orders Allowed
+nsekenya_nairobibonds_marketdata_mits_v2_14.ice_berg_orders_allowed.parse = TvbRange.uint
+
 -- Display: Ice Berg Orders Allowed
 nsekenya_nairobibonds_marketdata_mits_v2_14.ice_berg_orders_allowed.display = function(value)
   return "Ice Berg Orders Allowed: "..value
@@ -2933,7 +3143,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.ice_berg_orders_allowed.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.ice_berg_orders_allowed.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.ice_berg_orders_allowed.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.ice_berg_orders_allowed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.ice_berg_orders_allowed, range, value, display)
@@ -2947,6 +3157,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.id_market = {}
 -- Size: Id Market
 nsekenya_nairobibonds_marketdata_mits_v2_14.id_market.size = 4
 
+-- Parse: Id Market
+nsekenya_nairobibonds_marketdata_mits_v2_14.id_market.parse = TvbRange.le_int
+
 -- Display: Id Market
 nsekenya_nairobibonds_marketdata_mits_v2_14.id_market.display = function(value)
   return "Id Market: "..value
@@ -2956,7 +3169,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.id_market.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.id_market.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.id_market.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.id_market.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.id_market, range, value, display)
@@ -2970,6 +3183,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.identifier_prefix_b_4 = {}
 -- Size: Identifier Prefix B 4
 nsekenya_nairobibonds_marketdata_mits_v2_14.identifier_prefix_b_4.size = 4
 
+-- Parse: Identifier Prefix B 4
+nsekenya_nairobibonds_marketdata_mits_v2_14.identifier_prefix_b_4.parse = TvbRange.bytes
+
 -- Display: Identifier Prefix B 4
 nsekenya_nairobibonds_marketdata_mits_v2_14.identifier_prefix_b_4.display = function(value)
   return "Identifier Prefix B 4: "..value
@@ -2979,7 +3195,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.identifier_prefix_b_4.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.identifier_prefix_b_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.identifier_prefix_b_4.parse(range):tohex(false, " ")
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.identifier_prefix_b_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.identifier_prefix_b_4, range, range:raw(), display)
@@ -2993,6 +3209,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.identifier_prefix_c_1 = {}
 -- Size: Identifier Prefix C 1
 nsekenya_nairobibonds_marketdata_mits_v2_14.identifier_prefix_c_1.size = 1
 
+-- Parse: Identifier Prefix C 1
+nsekenya_nairobibonds_marketdata_mits_v2_14.identifier_prefix_c_1.parse = TvbRange.string
+
 -- Display: Identifier Prefix C 1
 nsekenya_nairobibonds_marketdata_mits_v2_14.identifier_prefix_c_1.display = function(value)
   return "Identifier Prefix C 1: "..value
@@ -3002,7 +3221,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.identifier_prefix_c_1.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.identifier_prefix_c_1.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.identifier_prefix_c_1.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.identifier_prefix_c_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.identifier_prefix_c_1, range, value, display)
@@ -3016,6 +3235,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.identifier_prefix_i_4 = {}
 -- Size: Identifier Prefix I 4
 nsekenya_nairobibonds_marketdata_mits_v2_14.identifier_prefix_i_4.size = 4
 
+-- Parse: Identifier Prefix I 4
+nsekenya_nairobibonds_marketdata_mits_v2_14.identifier_prefix_i_4.parse = TvbRange.le_int
+
 -- Display: Identifier Prefix I 4
 nsekenya_nairobibonds_marketdata_mits_v2_14.identifier_prefix_i_4.display = function(value)
   return "Identifier Prefix I 4: "..value
@@ -3025,7 +3247,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.identifier_prefix_i_4.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.identifier_prefix_i_4.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.identifier_prefix_i_4.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.identifier_prefix_i_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.identifier_prefix_i_4, range, value, display)
@@ -3039,6 +3261,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.index_data_sequence = {}
 -- Size: Index Data Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.index_data_sequence.size = 4
 
+-- Parse: Index Data Sequence
+nsekenya_nairobibonds_marketdata_mits_v2_14.index_data_sequence.parse = TvbRange.le_int
+
 -- Display: Index Data Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.index_data_sequence.display = function(value)
   return "Index Data Sequence: "..value
@@ -3048,7 +3273,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.index_data_sequence.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.index_data_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.index_data_sequence.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.index_data_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.index_data_sequence, range, value, display)
@@ -3062,6 +3287,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.index_instrument_sequence = {}
 -- Size: Index Instrument Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.index_instrument_sequence.size = 4
 
+-- Parse: Index Instrument Sequence
+nsekenya_nairobibonds_marketdata_mits_v2_14.index_instrument_sequence.parse = TvbRange.le_int
+
 -- Display: Index Instrument Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.index_instrument_sequence.display = function(value)
   return "Index Instrument Sequence: "..value
@@ -3071,7 +3299,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.index_instrument_sequence.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.index_instrument_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.index_instrument_sequence.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.index_instrument_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.index_instrument_sequence, range, value, display)
@@ -3085,6 +3313,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.index_price = {}
 -- Size: Index Price
 nsekenya_nairobibonds_marketdata_mits_v2_14.index_price.size = 8
 
+-- Parse: Index Price
+nsekenya_nairobibonds_marketdata_mits_v2_14.index_price.parse = TvbRange.le_float
+
 -- Display: Index Price
 nsekenya_nairobibonds_marketdata_mits_v2_14.index_price.display = function(value)
   return "Index Price: "..value
@@ -3094,7 +3325,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.index_price.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.index_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.index_price.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.index_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.index_price, range, value, display)
@@ -3152,6 +3383,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.index_sequence_number_length_byte = 
 -- Size: Index Sequence Number Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.index_sequence_number_length_byte.size = 1
 
+-- Parse: Index Sequence Number Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.index_sequence_number_length_byte.parse = TvbRange.uint
+
 -- Display: Index Sequence Number Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.index_sequence_number_length_byte.display = function(value)
   return "Index Sequence Number Length Byte: "..value
@@ -3161,7 +3395,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.index_sequence_number_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.index_sequence_number_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.index_sequence_number_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.index_sequence_number_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.index_sequence_number_length_byte, range, value, display)
@@ -3175,6 +3409,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.index_value = {}
 -- Size: Index Value
 nsekenya_nairobibonds_marketdata_mits_v2_14.index_value.size = 8
 
+-- Parse: Index Value
+nsekenya_nairobibonds_marketdata_mits_v2_14.index_value.parse = TvbRange.le_float
+
 -- Display: Index Value
 nsekenya_nairobibonds_marketdata_mits_v2_14.index_value.display = function(value)
   return "Index Value: "..value
@@ -3184,7 +3421,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.index_value.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.index_value.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.index_value.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.index_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.index_value, range, value, display)
@@ -3242,6 +3479,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.indices_code_length_byte = {}
 -- Size: Indices Code Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.indices_code_length_byte.size = 1
 
+-- Parse: Indices Code Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.indices_code_length_byte.parse = TvbRange.uint
+
 -- Display: Indices Code Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.indices_code_length_byte.display = function(value)
   return "Indices Code Length Byte: "..value
@@ -3251,7 +3491,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.indices_code_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.indices_code_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.indices_code_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.indices_code_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.indices_code_length_byte, range, value, display)
@@ -3309,6 +3549,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.indices_description_length_byte = {}
 -- Size: Indices Description Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.indices_description_length_byte.size = 1
 
+-- Parse: Indices Description Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.indices_description_length_byte.parse = TvbRange.uint
+
 -- Display: Indices Description Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.indices_description_length_byte.display = function(value)
   return "Indices Description Length Byte: "..value
@@ -3318,7 +3561,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.indices_description_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.indices_description_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.indices_description_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.indices_description_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.indices_description_length_byte, range, value, display)
@@ -3332,6 +3575,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.indices_sequence = {}
 -- Size: Indices Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.indices_sequence.size = 4
 
+-- Parse: Indices Sequence
+nsekenya_nairobibonds_marketdata_mits_v2_14.indices_sequence.parse = TvbRange.le_int
+
 -- Display: Indices Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.indices_sequence.display = function(value)
   return "Indices Sequence: "..value
@@ -3341,7 +3587,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.indices_sequence.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.indices_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.indices_sequence.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.indices_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.indices_sequence, range, value, display)
@@ -3354,6 +3600,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.information_or_error_indicator = {}
 
 -- Size: Information Or Error Indicator
 nsekenya_nairobibonds_marketdata_mits_v2_14.information_or_error_indicator.size = 1
+
+-- Parse: Information Or Error Indicator
+nsekenya_nairobibonds_marketdata_mits_v2_14.information_or_error_indicator.parse = TvbRange.uint
 
 -- Display: Information Or Error Indicator
 nsekenya_nairobibonds_marketdata_mits_v2_14.information_or_error_indicator.labels = {
@@ -3369,7 +3618,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.information_or_error_indicator.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.information_or_error_indicator.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.information_or_error_indicator.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.information_or_error_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.information_or_error_indicator, range, value, display)
@@ -3383,6 +3632,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.initial_margin = {}
 -- Size: Initial Margin
 nsekenya_nairobibonds_marketdata_mits_v2_14.initial_margin.size = 8
 
+-- Parse: Initial Margin
+nsekenya_nairobibonds_marketdata_mits_v2_14.initial_margin.parse = TvbRange.le_float
+
 -- Display: Initial Margin
 nsekenya_nairobibonds_marketdata_mits_v2_14.initial_margin.display = function(value)
   return "Initial Margin: "..value
@@ -3392,7 +3644,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.initial_margin.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.initial_margin.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.initial_margin.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.initial_margin.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.initial_margin, range, value, display)
@@ -3406,6 +3658,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_group_sequence = {}
 -- Size: Instrument Group Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_group_sequence.size = 4
 
+-- Parse: Instrument Group Sequence
+nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_group_sequence.parse = TvbRange.le_int
+
 -- Display: Instrument Group Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_group_sequence.display = function(value)
   return "Instrument Group Sequence: "..value
@@ -3415,7 +3670,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_group_sequence.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_group_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_group_sequence.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_group_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.instrument_group_sequence, range, value, display)
@@ -3429,6 +3684,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_name_b_5 = {}
 -- Size: Instrument Name B 5
 nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_name_b_5.size = 5
 
+-- Parse: Instrument Name B 5
+nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_name_b_5.parse = TvbRange.bytes
+
 -- Display: Instrument Name B 5
 nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_name_b_5.display = function(value)
   return "Instrument Name B 5: "..value
@@ -3438,7 +3696,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_name_b_5.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_name_b_5.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_name_b_5.parse(range):tohex(false, " ")
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_name_b_5.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.instrument_name_b_5, range, range:raw(), display)
@@ -3496,6 +3754,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_name_p_5_length_byte = {}
 -- Size: Instrument Name P 5 Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_name_p_5_length_byte.size = 1
 
+-- Parse: Instrument Name P 5 Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_name_p_5_length_byte.parse = TvbRange.uint
+
 -- Display: Instrument Name P 5 Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_name_p_5_length_byte.display = function(value)
   return "Instrument Name P 5 Length Byte: "..value
@@ -3505,7 +3766,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_name_p_5_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_name_p_5_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_name_p_5_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_name_p_5_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.instrument_name_p_5_length_byte, range, value, display)
@@ -3519,6 +3780,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_sequence = {}
 -- Size: Instrument Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_sequence.size = 4
 
+-- Parse: Instrument Sequence
+nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_sequence.parse = TvbRange.le_int
+
 -- Display: Instrument Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_sequence.display = function(value)
   return "Instrument Sequence: "..value
@@ -3528,7 +3792,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_sequence.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_sequence.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.instrument_sequence, range, value, display)
@@ -3586,6 +3850,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_code_length_byte = {
 -- Size: Instrument Type Code Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_code_length_byte.size = 1
 
+-- Parse: Instrument Type Code Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_code_length_byte.parse = TvbRange.uint
+
 -- Display: Instrument Type Code Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_code_length_byte.display = function(value)
   return "Instrument Type Code Length Byte: "..value
@@ -3595,7 +3862,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_code_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_code_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_code_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_code_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.instrument_type_code_length_byte, range, value, display)
@@ -3653,6 +3920,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_name_length_byte = {
 -- Size: Instrument Type Name Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_name_length_byte.size = 1
 
+-- Parse: Instrument Type Name Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_name_length_byte.parse = TvbRange.uint
+
 -- Display: Instrument Type Name Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_name_length_byte.display = function(value)
   return "Instrument Type Name Length Byte: "..value
@@ -3662,7 +3932,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_name_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_name_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_name_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_name_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.instrument_type_name_length_byte, range, value, display)
@@ -3676,6 +3946,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_number_c_1 = {}
 -- Size: Instrument Type Number C 1
 nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_number_c_1.size = 1
 
+-- Parse: Instrument Type Number C 1
+nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_number_c_1.parse = TvbRange.string
+
 -- Display: Instrument Type Number C 1
 nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_number_c_1.display = function(value)
   return "Instrument Type Number C 1: "..value
@@ -3685,7 +3958,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_number_c_1.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_number_c_1.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_number_c_1.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_number_c_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.instrument_type_number_c_1, range, value, display)
@@ -3699,6 +3972,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_number_i_4 = {}
 -- Size: Instrument Type Number I 4
 nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_number_i_4.size = 4
 
+-- Parse: Instrument Type Number I 4
+nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_number_i_4.parse = TvbRange.le_int
+
 -- Display: Instrument Type Number I 4
 nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_number_i_4.display = function(value)
   return "Instrument Type Number I 4: "..value
@@ -3708,7 +3984,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_number_i_4.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_number_i_4.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_number_i_4.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_number_i_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.instrument_type_number_i_4, range, value, display)
@@ -3722,6 +3998,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_sequence = {}
 -- Size: Instrument Type Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_sequence.size = 4
 
+-- Parse: Instrument Type Sequence
+nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_sequence.parse = TvbRange.le_int
+
 -- Display: Instrument Type Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_sequence.display = function(value)
   return "Instrument Type Sequence: "..value
@@ -3731,7 +4010,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_sequence.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_sequence.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.instrument_type_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.instrument_type_sequence, range, value, display)
@@ -3745,6 +4024,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.is_delta_option = {}
 -- Size: Is Delta Option
 nsekenya_nairobibonds_marketdata_mits_v2_14.is_delta_option.size = 1
 
+-- Parse: Is Delta Option
+nsekenya_nairobibonds_marketdata_mits_v2_14.is_delta_option.parse = TvbRange.uint
+
 -- Display: Is Delta Option
 nsekenya_nairobibonds_marketdata_mits_v2_14.is_delta_option.display = function(value)
   return "Is Delta Option: "..value
@@ -3754,7 +4036,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.is_delta_option.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.is_delta_option.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.is_delta_option.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.is_delta_option.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.is_delta_option, range, value, display)
@@ -3768,6 +4050,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.is_early_close = {}
 -- Size: Is Early Close
 nsekenya_nairobibonds_marketdata_mits_v2_14.is_early_close.size = 1
 
+-- Parse: Is Early Close
+nsekenya_nairobibonds_marketdata_mits_v2_14.is_early_close.parse = TvbRange.uint
+
 -- Display: Is Early Close
 nsekenya_nairobibonds_marketdata_mits_v2_14.is_early_close.display = function(value)
   return "Is Early Close: "..value
@@ -3777,7 +4062,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.is_early_close.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.is_early_close.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.is_early_close.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.is_early_close.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.is_early_close, range, value, display)
@@ -3791,6 +4076,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.is_futures_close_out = {}
 -- Size: Is Futures Close Out
 nsekenya_nairobibonds_marketdata_mits_v2_14.is_futures_close_out.size = 1
 
+-- Parse: Is Futures Close Out
+nsekenya_nairobibonds_marketdata_mits_v2_14.is_futures_close_out.parse = TvbRange.uint
+
 -- Display: Is Futures Close Out
 nsekenya_nairobibonds_marketdata_mits_v2_14.is_futures_close_out.display = function(value)
   return "Is Futures Close Out: "..value
@@ -3800,7 +4088,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.is_futures_close_out.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.is_futures_close_out.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.is_futures_close_out.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.is_futures_close_out.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.is_futures_close_out, range, value, display)
@@ -3814,6 +4102,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.is_successful = {}
 -- Size: Is Successful
 nsekenya_nairobibonds_marketdata_mits_v2_14.is_successful.size = 1
 
+-- Parse: Is Successful
+nsekenya_nairobibonds_marketdata_mits_v2_14.is_successful.parse = TvbRange.uint
+
 -- Display: Is Successful
 nsekenya_nairobibonds_marketdata_mits_v2_14.is_successful.display = function(value)
   return "Is Successful: "..value
@@ -3823,7 +4114,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.is_successful.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.is_successful.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.is_successful.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.is_successful.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.is_successful, range, value, display)
@@ -3881,6 +4172,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.isin_code_length_byte = {}
 -- Size: Isin Code Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.isin_code_length_byte.size = 1
 
+-- Parse: Isin Code Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.isin_code_length_byte.parse = TvbRange.uint
+
 -- Display: Isin Code Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.isin_code_length_byte.display = function(value)
   return "Isin Code Length Byte: "..value
@@ -3890,7 +4184,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.isin_code_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.isin_code_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.isin_code_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.isin_code_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.isin_code_length_byte, range, value, display)
@@ -3904,6 +4198,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.last_chunk = {}
 -- Size: Last Chunk
 nsekenya_nairobibonds_marketdata_mits_v2_14.last_chunk.size = 1
 
+-- Parse: Last Chunk
+nsekenya_nairobibonds_marketdata_mits_v2_14.last_chunk.parse = TvbRange.uint
+
 -- Display: Last Chunk
 nsekenya_nairobibonds_marketdata_mits_v2_14.last_chunk.display = function(value)
   return "Last Chunk: "..value
@@ -3913,7 +4210,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.last_chunk.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.last_chunk.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.last_chunk.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.last_chunk.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.last_chunk, range, value, display)
@@ -3927,6 +4224,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.last_dealt_price = {}
 -- Size: Last Dealt Price
 nsekenya_nairobibonds_marketdata_mits_v2_14.last_dealt_price.size = 8
 
+-- Parse: Last Dealt Price
+nsekenya_nairobibonds_marketdata_mits_v2_14.last_dealt_price.parse = TvbRange.le_float
+
 -- Display: Last Dealt Price
 nsekenya_nairobibonds_marketdata_mits_v2_14.last_dealt_price.display = function(value)
   return "Last Dealt Price: "..value
@@ -3936,7 +4236,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.last_dealt_price.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.last_dealt_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.last_dealt_price.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.last_dealt_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.last_dealt_price, range, value, display)
@@ -3950,6 +4250,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.last_order_buy_sell = {}
 -- Size: Last Order Buy Sell
 nsekenya_nairobibonds_marketdata_mits_v2_14.last_order_buy_sell.size = 1
 
+-- Parse: Last Order Buy Sell
+nsekenya_nairobibonds_marketdata_mits_v2_14.last_order_buy_sell.parse = TvbRange.string
+
 -- Display: Last Order Buy Sell
 nsekenya_nairobibonds_marketdata_mits_v2_14.last_order_buy_sell.display = function(value)
   return "Last Order Buy Sell: "..value
@@ -3959,7 +4262,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.last_order_buy_sell.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.last_order_buy_sell.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.last_order_buy_sell.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.last_order_buy_sell.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.last_order_buy_sell, range, value, display)
@@ -3973,6 +4276,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.last_order_price = {}
 -- Size: Last Order Price
 nsekenya_nairobibonds_marketdata_mits_v2_14.last_order_price.size = 8
 
+-- Parse: Last Order Price
+nsekenya_nairobibonds_marketdata_mits_v2_14.last_order_price.parse = TvbRange.le_float
+
 -- Display: Last Order Price
 nsekenya_nairobibonds_marketdata_mits_v2_14.last_order_price.display = function(value)
   return "Last Order Price: "..value
@@ -3982,7 +4288,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.last_order_price.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.last_order_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.last_order_price.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.last_order_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.last_order_price, range, value, display)
@@ -3996,6 +4302,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.last_order_qty = {}
 -- Size: Last Order Qty
 nsekenya_nairobibonds_marketdata_mits_v2_14.last_order_qty.size = 4
 
+-- Parse: Last Order Qty
+nsekenya_nairobibonds_marketdata_mits_v2_14.last_order_qty.parse = TvbRange.le_int
+
 -- Display: Last Order Qty
 nsekenya_nairobibonds_marketdata_mits_v2_14.last_order_qty.display = function(value)
   return "Last Order Qty: "..value
@@ -4005,7 +4314,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.last_order_qty.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.last_order_qty.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.last_order_qty.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.last_order_qty.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.last_order_qty, range, value, display)
@@ -4019,6 +4328,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.last_piece_of_chunk = {}
 -- Size: Last Piece Of Chunk
 nsekenya_nairobibonds_marketdata_mits_v2_14.last_piece_of_chunk.size = 1
 
+-- Parse: Last Piece Of Chunk
+nsekenya_nairobibonds_marketdata_mits_v2_14.last_piece_of_chunk.parse = TvbRange.uint
+
 -- Display: Last Piece Of Chunk
 nsekenya_nairobibonds_marketdata_mits_v2_14.last_piece_of_chunk.display = function(value)
   return "Last Piece Of Chunk: "..value
@@ -4028,7 +4340,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.last_piece_of_chunk.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.last_piece_of_chunk.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.last_piece_of_chunk.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.last_piece_of_chunk.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.last_piece_of_chunk, range, value, display)
@@ -4042,6 +4354,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.last_traded_quantity = {}
 -- Size: Last Traded Quantity
 nsekenya_nairobibonds_marketdata_mits_v2_14.last_traded_quantity.size = 8
 
+-- Parse: Last Traded Quantity
+nsekenya_nairobibonds_marketdata_mits_v2_14.last_traded_quantity.parse = TvbRange.le_int64
+
 -- Display: Last Traded Quantity
 nsekenya_nairobibonds_marketdata_mits_v2_14.last_traded_quantity.display = function(value)
   return "Last Traded Quantity: "..value
@@ -4051,7 +4366,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.last_traded_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.last_traded_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.last_traded_quantity.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.last_traded_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.last_traded_quantity, range, value, display)
@@ -4065,6 +4380,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.length_check = {}
 -- Size: Length Check
 nsekenya_nairobibonds_marketdata_mits_v2_14.length_check.size = 1
 
+-- Parse: Length Check
+nsekenya_nairobibonds_marketdata_mits_v2_14.length_check.parse = TvbRange.uint
+
 -- Display: Length Check
 nsekenya_nairobibonds_marketdata_mits_v2_14.length_check.display = function(value)
   return "Length Check: "..value
@@ -4074,7 +4392,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.length_check.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.length_check.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.length_check.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.length_check.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.length_check, range, value, display)
@@ -4087,6 +4405,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.linked_to_floating_rate = {}
 
 -- Size: Linked To Floating Rate
 nsekenya_nairobibonds_marketdata_mits_v2_14.linked_to_floating_rate.size = 1
+
+-- Parse: Linked To Floating Rate
+nsekenya_nairobibonds_marketdata_mits_v2_14.linked_to_floating_rate.parse = TvbRange.string
 
 -- Display: Linked To Floating Rate
 nsekenya_nairobibonds_marketdata_mits_v2_14.linked_to_floating_rate.labels = {
@@ -4102,7 +4423,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.linked_to_floating_rate.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.linked_to_floating_rate.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.linked_to_floating_rate.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.linked_to_floating_rate.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.linked_to_floating_rate, range, value, display)
@@ -4116,6 +4437,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.lot_size = {}
 -- Size: Lot Size
 nsekenya_nairobibonds_marketdata_mits_v2_14.lot_size.size = 4
 
+-- Parse: Lot Size
+nsekenya_nairobibonds_marketdata_mits_v2_14.lot_size.parse = TvbRange.le_int
+
 -- Display: Lot Size
 nsekenya_nairobibonds_marketdata_mits_v2_14.lot_size.display = function(value)
   return "Lot Size: "..value
@@ -4125,7 +4449,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.lot_size.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.lot_size.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.lot_size.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.lot_size, range, value, display)
@@ -4139,6 +4463,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.low = {}
 -- Size: Low
 nsekenya_nairobibonds_marketdata_mits_v2_14.low.size = 8
 
+-- Parse: Low
+nsekenya_nairobibonds_marketdata_mits_v2_14.low.parse = TvbRange.le_float
+
 -- Display: Low
 nsekenya_nairobibonds_marketdata_mits_v2_14.low.display = function(value)
   return "Low: "..value
@@ -4148,7 +4475,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.low.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.low.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.low.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.low.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.low, range, value, display)
@@ -4162,6 +4489,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.low_price = {}
 -- Size: Low Price
 nsekenya_nairobibonds_marketdata_mits_v2_14.low_price.size = 8
 
+-- Parse: Low Price
+nsekenya_nairobibonds_marketdata_mits_v2_14.low_price.parse = TvbRange.le_float
+
 -- Display: Low Price
 nsekenya_nairobibonds_marketdata_mits_v2_14.low_price.display = function(value)
   return "Low Price: "..value
@@ -4171,7 +4501,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.low_price.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.low_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.low_price.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.low_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.low_price, range, value, display)
@@ -4185,6 +4515,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.market_capitalisation = {}
 -- Size: Market Capitalisation
 nsekenya_nairobibonds_marketdata_mits_v2_14.market_capitalisation.size = 8
 
+-- Parse: Market Capitalisation
+nsekenya_nairobibonds_marketdata_mits_v2_14.market_capitalisation.parse = TvbRange.le_float
+
 -- Display: Market Capitalisation
 nsekenya_nairobibonds_marketdata_mits_v2_14.market_capitalisation.display = function(value)
   return "Market Capitalisation: "..value
@@ -4194,7 +4527,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.market_capitalisation.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.market_capitalisation.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.market_capitalisation.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.market_capitalisation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.market_capitalisation, range, value, display)
@@ -4208,6 +4541,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.market_capitalization = {}
 -- Size: Market Capitalization
 nsekenya_nairobibonds_marketdata_mits_v2_14.market_capitalization.size = 8
 
+-- Parse: Market Capitalization
+nsekenya_nairobibonds_marketdata_mits_v2_14.market_capitalization.parse = TvbRange.le_float
+
 -- Display: Market Capitalization
 nsekenya_nairobibonds_marketdata_mits_v2_14.market_capitalization.display = function(value)
   return "Market Capitalization: "..value
@@ -4217,7 +4553,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.market_capitalization.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.market_capitalization.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.market_capitalization.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.market_capitalization.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.market_capitalization, range, value, display)
@@ -4231,6 +4567,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.market_number_c_1 = {}
 -- Size: Market Number C 1
 nsekenya_nairobibonds_marketdata_mits_v2_14.market_number_c_1.size = 1
 
+-- Parse: Market Number C 1
+nsekenya_nairobibonds_marketdata_mits_v2_14.market_number_c_1.parse = TvbRange.string
+
 -- Display: Market Number C 1
 nsekenya_nairobibonds_marketdata_mits_v2_14.market_number_c_1.display = function(value)
   return "Market Number C 1: "..value
@@ -4240,7 +4579,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.market_number_c_1.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.market_number_c_1.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.market_number_c_1.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.market_number_c_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.market_number_c_1, range, value, display)
@@ -4254,6 +4593,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.market_number_i_4 = {}
 -- Size: Market Number I 4
 nsekenya_nairobibonds_marketdata_mits_v2_14.market_number_i_4.size = 4
 
+-- Parse: Market Number I 4
+nsekenya_nairobibonds_marketdata_mits_v2_14.market_number_i_4.parse = TvbRange.le_int
+
 -- Display: Market Number I 4
 nsekenya_nairobibonds_marketdata_mits_v2_14.market_number_i_4.display = function(value)
   return "Market Number I 4: "..value
@@ -4263,7 +4605,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.market_number_i_4.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.market_number_i_4.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.market_number_i_4.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.market_number_i_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.market_number_i_4, range, value, display)
@@ -4277,6 +4619,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.market_shard_global_sequence_number 
 -- Size: Market Shard Global Sequence Number
 nsekenya_nairobibonds_marketdata_mits_v2_14.market_shard_global_sequence_number.size = 4
 
+-- Parse: Market Shard Global Sequence Number
+nsekenya_nairobibonds_marketdata_mits_v2_14.market_shard_global_sequence_number.parse = TvbRange.le_int
+
 -- Display: Market Shard Global Sequence Number
 nsekenya_nairobibonds_marketdata_mits_v2_14.market_shard_global_sequence_number.display = function(value)
   return "Market Shard Global Sequence Number: "..value
@@ -4286,7 +4631,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.market_shard_global_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.market_shard_global_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.market_shard_global_sequence_number.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.market_shard_global_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.market_shard_global_sequence_number, range, value, display)
@@ -4300,6 +4645,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.market_shard_number_c_1 = {}
 -- Size: Market Shard Number C 1
 nsekenya_nairobibonds_marketdata_mits_v2_14.market_shard_number_c_1.size = 1
 
+-- Parse: Market Shard Number C 1
+nsekenya_nairobibonds_marketdata_mits_v2_14.market_shard_number_c_1.parse = TvbRange.string
+
 -- Display: Market Shard Number C 1
 nsekenya_nairobibonds_marketdata_mits_v2_14.market_shard_number_c_1.display = function(value)
   return "Market Shard Number C 1: "..value
@@ -4309,7 +4657,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.market_shard_number_c_1.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.market_shard_number_c_1.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.market_shard_number_c_1.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.market_shard_number_c_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.market_shard_number_c_1, range, value, display)
@@ -4323,6 +4671,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.market_shard_number_i_4 = {}
 -- Size: Market Shard Number I 4
 nsekenya_nairobibonds_marketdata_mits_v2_14.market_shard_number_i_4.size = 4
 
+-- Parse: Market Shard Number I 4
+nsekenya_nairobibonds_marketdata_mits_v2_14.market_shard_number_i_4.parse = TvbRange.le_int
+
 -- Display: Market Shard Number I 4
 nsekenya_nairobibonds_marketdata_mits_v2_14.market_shard_number_i_4.display = function(value)
   return "Market Shard Number I 4: "..value
@@ -4332,7 +4683,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.market_shard_number_i_4.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.market_shard_number_i_4.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.market_shard_number_i_4.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.market_shard_number_i_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.market_shard_number_i_4, range, value, display)
@@ -4346,6 +4697,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.master_member_sequence = {}
 -- Size: Master Member Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.master_member_sequence.size = 4
 
+-- Parse: Master Member Sequence
+nsekenya_nairobibonds_marketdata_mits_v2_14.master_member_sequence.parse = TvbRange.le_int
+
 -- Display: Master Member Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.master_member_sequence.display = function(value)
   return "Master Member Sequence: "..value
@@ -4355,7 +4709,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.master_member_sequence.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.master_member_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.master_member_sequence.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.master_member_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.master_member_sequence, range, value, display)
@@ -4369,6 +4723,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.max_change = {}
 -- Size: Max Change
 nsekenya_nairobibonds_marketdata_mits_v2_14.max_change.size = 8
 
+-- Parse: Max Change
+nsekenya_nairobibonds_marketdata_mits_v2_14.max_change.parse = TvbRange.le_float
+
 -- Display: Max Change
 nsekenya_nairobibonds_marketdata_mits_v2_14.max_change.display = function(value)
   return "Max Change: "..value
@@ -4378,7 +4735,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.max_change.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.max_change.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.max_change.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.max_change.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.max_change, range, value, display)
@@ -4392,6 +4749,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.max_days_move = {}
 -- Size: Max Days Move
 nsekenya_nairobibonds_marketdata_mits_v2_14.max_days_move.size = 8
 
+-- Parse: Max Days Move
+nsekenya_nairobibonds_marketdata_mits_v2_14.max_days_move.parse = TvbRange.le_float
+
 -- Display: Max Days Move
 nsekenya_nairobibonds_marketdata_mits_v2_14.max_days_move.display = function(value)
   return "Max Days Move: "..value
@@ -4401,7 +4761,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.max_days_move.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.max_days_move.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.max_days_move.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.max_days_move.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.max_days_move, range, value, display)
@@ -4415,6 +4775,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.max_gap = {}
 -- Size: Max Gap
 nsekenya_nairobibonds_marketdata_mits_v2_14.max_gap.size = 8
 
+-- Parse: Max Gap
+nsekenya_nairobibonds_marketdata_mits_v2_14.max_gap.parse = TvbRange.le_float
+
 -- Display: Max Gap
 nsekenya_nairobibonds_marketdata_mits_v2_14.max_gap.display = function(value)
   return "Max Gap: "..value
@@ -4424,7 +4787,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.max_gap.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.max_gap.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.max_gap.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.max_gap.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.max_gap, range, value, display)
@@ -4482,6 +4845,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.member_code_p_5_length_byte = {}
 -- Size: Member Code P 5 Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.member_code_p_5_length_byte.size = 1
 
+-- Parse: Member Code P 5 Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.member_code_p_5_length_byte.parse = TvbRange.uint
+
 -- Display: Member Code P 5 Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.member_code_p_5_length_byte.display = function(value)
   return "Member Code P 5 Length Byte: "..value
@@ -4491,7 +4857,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.member_code_p_5_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.member_code_p_5_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.member_code_p_5_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.member_code_p_5_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.member_code_p_5_length_byte, range, value, display)
@@ -4549,6 +4915,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.member_code_p_6_length_byte = {}
 -- Size: Member Code P 6 Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.member_code_p_6_length_byte.size = 1
 
+-- Parse: Member Code P 6 Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.member_code_p_6_length_byte.parse = TvbRange.uint
+
 -- Display: Member Code P 6 Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.member_code_p_6_length_byte.display = function(value)
   return "Member Code P 6 Length Byte: "..value
@@ -4558,7 +4927,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.member_code_p_6_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.member_code_p_6_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.member_code_p_6_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.member_code_p_6_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.member_code_p_6_length_byte, range, value, display)
@@ -4572,6 +4941,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.member_sequence = {}
 -- Size: Member Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.member_sequence.size = 4
 
+-- Parse: Member Sequence
+nsekenya_nairobibonds_marketdata_mits_v2_14.member_sequence.parse = TvbRange.le_int
+
 -- Display: Member Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.member_sequence.display = function(value)
   return "Member Sequence: "..value
@@ -4581,7 +4953,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.member_sequence.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.member_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.member_sequence.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.member_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.member_sequence, range, value, display)
@@ -4594,6 +4966,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.message_category_type = {}
 
 -- Size: Message Category Type
 nsekenya_nairobibonds_marketdata_mits_v2_14.message_category_type.size = 2
+
+-- Parse: Message Category Type
+nsekenya_nairobibonds_marketdata_mits_v2_14.message_category_type.parse = TvbRange.le_int
 
 -- Display: Message Category Type
 nsekenya_nairobibonds_marketdata_mits_v2_14.message_category_type.labels = {
@@ -4610,7 +4985,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.message_category_type.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.message_category_type.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.message_category_type.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.message_category_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.message_category_type, range, value, display)
@@ -4668,6 +5043,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.message_category_value_length_byte =
 -- Size: Message Category Value Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.message_category_value_length_byte.size = 1
 
+-- Parse: Message Category Value Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.message_category_value_length_byte.parse = TvbRange.uint
+
 -- Display: Message Category Value Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.message_category_value_length_byte.display = function(value)
   return "Message Category Value Length Byte: "..value
@@ -4677,7 +5055,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.message_category_value_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.message_category_value_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.message_category_value_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.message_category_value_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.message_category_value_length_byte, range, value, display)
@@ -4691,6 +5069,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.message_length = {}
 -- Size: Message Length
 nsekenya_nairobibonds_marketdata_mits_v2_14.message_length.size = 2
 
+-- Parse: Message Length
+nsekenya_nairobibonds_marketdata_mits_v2_14.message_length.parse = TvbRange.le_uint
+
 -- Display: Message Length
 nsekenya_nairobibonds_marketdata_mits_v2_14.message_length.display = function(value)
   return "Message Length: "..value
@@ -4700,7 +5081,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.message_length.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.message_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.message_length.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.message_length, range, value, display)
@@ -4758,6 +5139,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.message_p_250_length_byte = {}
 -- Size: Message P 250 Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.message_p_250_length_byte.size = 1
 
+-- Parse: Message P 250 Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.message_p_250_length_byte.parse = TvbRange.uint
+
 -- Display: Message P 250 Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.message_p_250_length_byte.display = function(value)
   return "Message P 250 Length Byte: "..value
@@ -4767,7 +5151,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.message_p_250_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.message_p_250_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.message_p_250_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.message_p_250_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.message_p_250_length_byte, range, value, display)
@@ -4825,6 +5209,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.message_p_255_length_byte = {}
 -- Size: Message P 255 Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.message_p_255_length_byte.size = 1
 
+-- Parse: Message P 255 Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.message_p_255_length_byte.parse = TvbRange.uint
+
 -- Display: Message P 255 Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.message_p_255_length_byte.display = function(value)
   return "Message P 255 Length Byte: "..value
@@ -4834,7 +5221,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.message_p_255_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.message_p_255_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.message_p_255_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.message_p_255_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.message_p_255_length_byte, range, value, display)
@@ -4848,6 +5235,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.mid_price = {}
 -- Size: Mid Price
 nsekenya_nairobibonds_marketdata_mits_v2_14.mid_price.size = 8
 
+-- Parse: Mid Price
+nsekenya_nairobibonds_marketdata_mits_v2_14.mid_price.parse = TvbRange.le_float
+
 -- Display: Mid Price
 nsekenya_nairobibonds_marketdata_mits_v2_14.mid_price.display = function(value)
   return "Mid Price: "..value
@@ -4857,7 +5247,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.mid_price.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.mid_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.mid_price.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.mid_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.mid_price, range, value, display)
@@ -4871,6 +5261,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_all_or_nothing_quantity = {}
 -- Size: Minimum All Or Nothing Quantity
 nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_all_or_nothing_quantity.size = 8
 
+-- Parse: Minimum All Or Nothing Quantity
+nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_all_or_nothing_quantity.parse = TvbRange.le_int64
+
 -- Display: Minimum All Or Nothing Quantity
 nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_all_or_nothing_quantity.display = function(value)
   return "Minimum All Or Nothing Quantity: "..value
@@ -4880,7 +5273,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_all_or_nothing_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_all_or_nothing_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_all_or_nothing_quantity.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_all_or_nothing_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.minimum_all_or_nothing_quantity, range, value, display)
@@ -4894,6 +5287,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_iceberg_quantity = {}
 -- Size: Minimum Iceberg Quantity
 nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_iceberg_quantity.size = 8
 
+-- Parse: Minimum Iceberg Quantity
+nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_iceberg_quantity.parse = TvbRange.le_int64
+
 -- Display: Minimum Iceberg Quantity
 nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_iceberg_quantity.display = function(value)
   return "Minimum Iceberg Quantity: "..value
@@ -4903,7 +5299,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_iceberg_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_iceberg_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_iceberg_quantity.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_iceberg_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.minimum_iceberg_quantity, range, value, display)
@@ -4917,6 +5313,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_initiation_fee = {}
 -- Size: Minimum Initiation Fee
 nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_initiation_fee.size = 8
 
+-- Parse: Minimum Initiation Fee
+nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_initiation_fee.parse = TvbRange.le_float
+
 -- Display: Minimum Initiation Fee
 nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_initiation_fee.display = function(value)
   return "Minimum Initiation Fee: "..value
@@ -4926,7 +5325,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_initiation_fee.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_initiation_fee.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_initiation_fee.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_initiation_fee.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.minimum_initiation_fee, range, value, display)
@@ -4940,6 +5339,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_valid_bid_volume_off_screen 
 -- Size: Minimum Valid Bid Volume Off Screen
 nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_valid_bid_volume_off_screen.size = 4
 
+-- Parse: Minimum Valid Bid Volume Off Screen
+nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_valid_bid_volume_off_screen.parse = TvbRange.le_int
+
 -- Display: Minimum Valid Bid Volume Off Screen
 nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_valid_bid_volume_off_screen.display = function(value)
   return "Minimum Valid Bid Volume Off Screen: "..value
@@ -4949,7 +5351,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_valid_bid_volume_off_screen.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_valid_bid_volume_off_screen.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_valid_bid_volume_off_screen.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_valid_bid_volume_off_screen.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.minimum_valid_bid_volume_off_screen, range, value, display)
@@ -4963,6 +5365,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_valid_bid_volume_off_screen_
 -- Size: Minimum Valid Bid Volume Off Screen Options
 nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_valid_bid_volume_off_screen_options.size = 4
 
+-- Parse: Minimum Valid Bid Volume Off Screen Options
+nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_valid_bid_volume_off_screen_options.parse = TvbRange.le_int
+
 -- Display: Minimum Valid Bid Volume Off Screen Options
 nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_valid_bid_volume_off_screen_options.display = function(value)
   return "Minimum Valid Bid Volume Off Screen Options: "..value
@@ -4972,7 +5377,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_valid_bid_volume_off_screen_options.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_valid_bid_volume_off_screen_options.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_valid_bid_volume_off_screen_options.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_valid_bid_volume_off_screen_options.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.minimum_valid_bid_volume_off_screen_options, range, value, display)
@@ -4986,6 +5391,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_valid_bid_volume_on_screen =
 -- Size: Minimum Valid Bid Volume On Screen
 nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_valid_bid_volume_on_screen.size = 4
 
+-- Parse: Minimum Valid Bid Volume On Screen
+nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_valid_bid_volume_on_screen.parse = TvbRange.le_int
+
 -- Display: Minimum Valid Bid Volume On Screen
 nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_valid_bid_volume_on_screen.display = function(value)
   return "Minimum Valid Bid Volume On Screen: "..value
@@ -4995,7 +5403,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_valid_bid_volume_on_screen.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_valid_bid_volume_on_screen.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_valid_bid_volume_on_screen.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_valid_bid_volume_on_screen.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.minimum_valid_bid_volume_on_screen, range, value, display)
@@ -5009,6 +5417,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_valid_bid_volume_on_screen_o
 -- Size: Minimum Valid Bid Volume On Screen Options
 nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_valid_bid_volume_on_screen_options.size = 4
 
+-- Parse: Minimum Valid Bid Volume On Screen Options
+nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_valid_bid_volume_on_screen_options.parse = TvbRange.le_int
+
 -- Display: Minimum Valid Bid Volume On Screen Options
 nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_valid_bid_volume_on_screen_options.display = function(value)
   return "Minimum Valid Bid Volume On Screen Options: "..value
@@ -5018,7 +5429,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_valid_bid_volume_on_screen_options.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_valid_bid_volume_on_screen_options.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_valid_bid_volume_on_screen_options.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.minimum_valid_bid_volume_on_screen_options.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.minimum_valid_bid_volume_on_screen_options, range, value, display)
@@ -5032,6 +5443,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.minutes = {}
 -- Size: Minutes
 nsekenya_nairobibonds_marketdata_mits_v2_14.minutes.size = 1
 
+-- Parse: Minutes
+nsekenya_nairobibonds_marketdata_mits_v2_14.minutes.parse = TvbRange.uint
+
 -- Display: Minutes
 nsekenya_nairobibonds_marketdata_mits_v2_14.minutes.display = function(value)
   return "Minutes: "..value
@@ -5041,7 +5455,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.minutes.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.minutes.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.minutes.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.minutes.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.minutes, range, value, display)
@@ -5055,6 +5469,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.month = {}
 -- Size: Month
 nsekenya_nairobibonds_marketdata_mits_v2_14.month.size = 4
 
+-- Parse: Month
+nsekenya_nairobibonds_marketdata_mits_v2_14.month.parse = TvbRange.le_int
+
 -- Display: Month
 nsekenya_nairobibonds_marketdata_mits_v2_14.month.display = function(value)
   return "Month: "..value
@@ -5064,7 +5481,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.month.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.month.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.month.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.month.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.month, range, value, display)
@@ -5078,6 +5495,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.new_password = {}
 -- Size: New Password
 nsekenya_nairobibonds_marketdata_mits_v2_14.new_password.size = 312
 
+-- Parse: New Password
+nsekenya_nairobibonds_marketdata_mits_v2_14.new_password.parse = TvbRange.bytes
+
 -- Display: New Password
 nsekenya_nairobibonds_marketdata_mits_v2_14.new_password.display = function(value)
   return "New Password: "..value
@@ -5087,7 +5507,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.new_password.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.new_password.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.new_password.parse(range):tohex(false, " ")
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.new_password.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.new_password, range, range:raw(), display)
@@ -5101,6 +5521,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.news_number = {}
 -- Size: News Number
 nsekenya_nairobibonds_marketdata_mits_v2_14.news_number.size = 2
 
+-- Parse: News Number
+nsekenya_nairobibonds_marketdata_mits_v2_14.news_number.parse = TvbRange.le_int
+
 -- Display: News Number
 nsekenya_nairobibonds_marketdata_mits_v2_14.news_number.display = function(value)
   return "News Number: "..value
@@ -5110,7 +5533,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.news_number.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.news_number.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.news_number.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.news_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.news_number, range, value, display)
@@ -5124,6 +5547,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.nominal = {}
 -- Size: Nominal
 nsekenya_nairobibonds_marketdata_mits_v2_14.nominal.size = 8
 
+-- Parse: Nominal
+nsekenya_nairobibonds_marketdata_mits_v2_14.nominal.parse = TvbRange.le_float
+
 -- Display: Nominal
 nsekenya_nairobibonds_marketdata_mits_v2_14.nominal.display = function(value)
   return "Nominal: "..value
@@ -5133,7 +5559,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.nominal.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.nominal.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.nominal.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.nominal.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.nominal, range, value, display)
@@ -5147,6 +5573,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.nominal_divisor = {}
 -- Size: Nominal Divisor
 nsekenya_nairobibonds_marketdata_mits_v2_14.nominal_divisor.size = 4
 
+-- Parse: Nominal Divisor
+nsekenya_nairobibonds_marketdata_mits_v2_14.nominal_divisor.parse = TvbRange.le_int
+
 -- Display: Nominal Divisor
 nsekenya_nairobibonds_marketdata_mits_v2_14.nominal_divisor.display = function(value)
   return "Nominal Divisor: "..value
@@ -5156,7 +5585,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.nominal_divisor.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.nominal_divisor.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.nominal_divisor.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.nominal_divisor.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.nominal_divisor, range, value, display)
@@ -5170,6 +5599,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.number_of_days_in_a_year = {}
 -- Size: Number Of Days In A Year
 nsekenya_nairobibonds_marketdata_mits_v2_14.number_of_days_in_a_year.size = 4
 
+-- Parse: Number Of Days In A Year
+nsekenya_nairobibonds_marketdata_mits_v2_14.number_of_days_in_a_year.parse = TvbRange.le_int
+
 -- Display: Number Of Days In A Year
 nsekenya_nairobibonds_marketdata_mits_v2_14.number_of_days_in_a_year.display = function(value)
   return "Number Of Days In A Year: "..value
@@ -5179,7 +5611,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.number_of_days_in_a_year.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.number_of_days_in_a_year.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.number_of_days_in_a_year.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.number_of_days_in_a_year.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.number_of_days_in_a_year, range, value, display)
@@ -5193,6 +5625,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.number_of_depth = {}
 -- Size: Number Of Depth
 nsekenya_nairobibonds_marketdata_mits_v2_14.number_of_depth.size = 1
 
+-- Parse: Number Of Depth
+nsekenya_nairobibonds_marketdata_mits_v2_14.number_of_depth.parse = TvbRange.uint
+
 -- Display: Number Of Depth
 nsekenya_nairobibonds_marketdata_mits_v2_14.number_of_depth.display = function(value)
   return "Number Of Depth: "..value
@@ -5202,7 +5637,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.number_of_depth.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.number_of_depth.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.number_of_depth.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.number_of_depth.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.number_of_depth, range, value, display)
@@ -5216,6 +5651,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.number_of_unique_members = {}
 -- Size: Number Of Unique Members
 nsekenya_nairobibonds_marketdata_mits_v2_14.number_of_unique_members.size = 4
 
+-- Parse: Number Of Unique Members
+nsekenya_nairobibonds_marketdata_mits_v2_14.number_of_unique_members.parse = TvbRange.le_int
+
 -- Display: Number Of Unique Members
 nsekenya_nairobibonds_marketdata_mits_v2_14.number_of_unique_members.display = function(value)
   return "Number Of Unique Members: "..value
@@ -5225,7 +5663,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.number_of_unique_members.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.number_of_unique_members.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.number_of_unique_members.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.number_of_unique_members.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.number_of_unique_members, range, value, display)
@@ -5239,6 +5677,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.odd_lot = {}
 -- Size: Odd Lot
 nsekenya_nairobibonds_marketdata_mits_v2_14.odd_lot.size = 1
 
+-- Parse: Odd Lot
+nsekenya_nairobibonds_marketdata_mits_v2_14.odd_lot.parse = TvbRange.uint
+
 -- Display: Odd Lot
 nsekenya_nairobibonds_marketdata_mits_v2_14.odd_lot.display = function(value)
   return "Odd Lot: "..value
@@ -5248,7 +5689,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.odd_lot.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.odd_lot.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.odd_lot.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.odd_lot.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.odd_lot, range, value, display)
@@ -5262,6 +5703,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.on_screen = {}
 -- Size: On Screen
 nsekenya_nairobibonds_marketdata_mits_v2_14.on_screen.size = 1
 
+-- Parse: On Screen
+nsekenya_nairobibonds_marketdata_mits_v2_14.on_screen.parse = TvbRange.uint
+
 -- Display: On Screen
 nsekenya_nairobibonds_marketdata_mits_v2_14.on_screen.display = function(value)
   return "On Screen: "..value
@@ -5271,7 +5715,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.on_screen.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.on_screen.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.on_screen.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.on_screen.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.on_screen, range, value, display)
@@ -5285,6 +5729,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.open_interest = {}
 -- Size: Open Interest
 nsekenya_nairobibonds_marketdata_mits_v2_14.open_interest.size = 8
 
+-- Parse: Open Interest
+nsekenya_nairobibonds_marketdata_mits_v2_14.open_interest.parse = TvbRange.le_float
+
 -- Display: Open Interest
 nsekenya_nairobibonds_marketdata_mits_v2_14.open_interest.display = function(value)
   return "Open Interest: "..value
@@ -5294,7 +5741,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.open_interest.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.open_interest.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.open_interest.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.open_interest.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.open_interest, range, value, display)
@@ -5308,6 +5755,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.open_price = {}
 -- Size: Open Price
 nsekenya_nairobibonds_marketdata_mits_v2_14.open_price.size = 8
 
+-- Parse: Open Price
+nsekenya_nairobibonds_marketdata_mits_v2_14.open_price.parse = TvbRange.le_float
+
 -- Display: Open Price
 nsekenya_nairobibonds_marketdata_mits_v2_14.open_price.display = function(value)
   return "Open Price: "..value
@@ -5317,7 +5767,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.open_price.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.open_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.open_price.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.open_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.open_price, range, value, display)
@@ -5331,6 +5781,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.opening_price = {}
 -- Size: Opening Price
 nsekenya_nairobibonds_marketdata_mits_v2_14.opening_price.size = 8
 
+-- Parse: Opening Price
+nsekenya_nairobibonds_marketdata_mits_v2_14.opening_price.parse = TvbRange.le_float
+
 -- Display: Opening Price
 nsekenya_nairobibonds_marketdata_mits_v2_14.opening_price.display = function(value)
   return "Opening Price: "..value
@@ -5340,7 +5793,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.opening_price.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.opening_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.opening_price.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.opening_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.opening_price, range, value, display)
@@ -5354,6 +5807,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.option_anonymous = {}
 -- Size: Option Anonymous
 nsekenya_nairobibonds_marketdata_mits_v2_14.option_anonymous.size = 1
 
+-- Parse: Option Anonymous
+nsekenya_nairobibonds_marketdata_mits_v2_14.option_anonymous.parse = TvbRange.uint
+
 -- Display: Option Anonymous
 nsekenya_nairobibonds_marketdata_mits_v2_14.option_anonymous.display = function(value)
   return "Option Anonymous: "..value
@@ -5363,7 +5819,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.option_anonymous.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.option_anonymous.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.option_anonymous.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.option_anonymous.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.option_anonymous, range, value, display)
@@ -5377,6 +5833,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.option_fee_sequence = {}
 -- Size: Option Fee Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.option_fee_sequence.size = 4
 
+-- Parse: Option Fee Sequence
+nsekenya_nairobibonds_marketdata_mits_v2_14.option_fee_sequence.parse = TvbRange.le_int
+
 -- Display: Option Fee Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.option_fee_sequence.display = function(value)
   return "Option Fee Sequence: "..value
@@ -5386,7 +5845,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.option_fee_sequence.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.option_fee_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.option_fee_sequence.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.option_fee_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.option_fee_sequence, range, value, display)
@@ -5400,6 +5859,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.option_lot_size = {}
 -- Size: Option Lot Size
 nsekenya_nairobibonds_marketdata_mits_v2_14.option_lot_size.size = 4
 
+-- Parse: Option Lot Size
+nsekenya_nairobibonds_marketdata_mits_v2_14.option_lot_size.parse = TvbRange.le_int
+
 -- Display: Option Lot Size
 nsekenya_nairobibonds_marketdata_mits_v2_14.option_lot_size.display = function(value)
   return "Option Lot Size: "..value
@@ -5409,7 +5871,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.option_lot_size.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.option_lot_size.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.option_lot_size.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.option_lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.option_lot_size, range, value, display)
@@ -5423,6 +5885,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.option_premium_format_decimal_places
 -- Size: Option Premium Format Decimal Places
 nsekenya_nairobibonds_marketdata_mits_v2_14.option_premium_format_decimal_places.size = 4
 
+-- Parse: Option Premium Format Decimal Places
+nsekenya_nairobibonds_marketdata_mits_v2_14.option_premium_format_decimal_places.parse = TvbRange.le_int
+
 -- Display: Option Premium Format Decimal Places
 nsekenya_nairobibonds_marketdata_mits_v2_14.option_premium_format_decimal_places.display = function(value)
   return "Option Premium Format Decimal Places: "..value
@@ -5432,7 +5897,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.option_premium_format_decimal_places.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.option_premium_format_decimal_places.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.option_premium_format_decimal_places.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.option_premium_format_decimal_places.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.option_premium_format_decimal_places, range, value, display)
@@ -5446,6 +5911,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.options_allowed = {}
 -- Size: Options Allowed
 nsekenya_nairobibonds_marketdata_mits_v2_14.options_allowed.size = 1
 
+-- Parse: Options Allowed
+nsekenya_nairobibonds_marketdata_mits_v2_14.options_allowed.parse = TvbRange.uint
+
 -- Display: Options Allowed
 nsekenya_nairobibonds_marketdata_mits_v2_14.options_allowed.display = function(value)
   return "Options Allowed: "..value
@@ -5455,7 +5923,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.options_allowed.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.options_allowed.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.options_allowed.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.options_allowed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.options_allowed, range, value, display)
@@ -5469,6 +5937,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.options_exercise_cost = {}
 -- Size: Options Exercise Cost
 nsekenya_nairobibonds_marketdata_mits_v2_14.options_exercise_cost.size = 8
 
+-- Parse: Options Exercise Cost
+nsekenya_nairobibonds_marketdata_mits_v2_14.options_exercise_cost.parse = TvbRange.le_float
+
 -- Display: Options Exercise Cost
 nsekenya_nairobibonds_marketdata_mits_v2_14.options_exercise_cost.display = function(value)
   return "Options Exercise Cost: "..value
@@ -5478,7 +5949,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.options_exercise_cost.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.options_exercise_cost.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.options_exercise_cost.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.options_exercise_cost.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.options_exercise_cost, range, value, display)
@@ -5492,6 +5963,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.options_exercise_is_percentage = {}
 -- Size: Options Exercise Is Percentage
 nsekenya_nairobibonds_marketdata_mits_v2_14.options_exercise_is_percentage.size = 1
 
+-- Parse: Options Exercise Is Percentage
+nsekenya_nairobibonds_marketdata_mits_v2_14.options_exercise_is_percentage.parse = TvbRange.uint
+
 -- Display: Options Exercise Is Percentage
 nsekenya_nairobibonds_marketdata_mits_v2_14.options_exercise_is_percentage.display = function(value)
   return "Options Exercise Is Percentage: "..value
@@ -5501,7 +5975,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.options_exercise_is_percentage.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.options_exercise_is_percentage.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.options_exercise_is_percentage.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.options_exercise_is_percentage.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.options_exercise_is_percentage, range, value, display)
@@ -5515,6 +5989,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.physical_settlement = {}
 -- Size: Physical Settlement
 nsekenya_nairobibonds_marketdata_mits_v2_14.physical_settlement.size = 1
 
+-- Parse: Physical Settlement
+nsekenya_nairobibonds_marketdata_mits_v2_14.physical_settlement.parse = TvbRange.uint
+
 -- Display: Physical Settlement
 nsekenya_nairobibonds_marketdata_mits_v2_14.physical_settlement.display = function(value)
   return "Physical Settlement: "..value
@@ -5524,7 +6001,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.physical_settlement.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.physical_settlement.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.physical_settlement.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.physical_settlement.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.physical_settlement, range, value, display)
@@ -5538,6 +6015,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.previous_balance = {}
 -- Size: Previous Balance
 nsekenya_nairobibonds_marketdata_mits_v2_14.previous_balance.size = 8
 
+-- Parse: Previous Balance
+nsekenya_nairobibonds_marketdata_mits_v2_14.previous_balance.parse = TvbRange.le_float
+
 -- Display: Previous Balance
 nsekenya_nairobibonds_marketdata_mits_v2_14.previous_balance.display = function(value)
   return "Previous Balance: "..value
@@ -5547,7 +6027,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.previous_balance.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.previous_balance.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.previous_balance.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.previous_balance.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.previous_balance, range, value, display)
@@ -5561,6 +6041,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.previous_close_price = {}
 -- Size: Previous Close Price
 nsekenya_nairobibonds_marketdata_mits_v2_14.previous_close_price.size = 8
 
+-- Parse: Previous Close Price
+nsekenya_nairobibonds_marketdata_mits_v2_14.previous_close_price.parse = TvbRange.le_float
+
 -- Display: Previous Close Price
 nsekenya_nairobibonds_marketdata_mits_v2_14.previous_close_price.display = function(value)
   return "Previous Close Price: "..value
@@ -5570,7 +6053,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.previous_close_price.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.previous_close_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.previous_close_price.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.previous_close_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.previous_close_price, range, value, display)
@@ -5584,6 +6067,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.previous_closing_price = {}
 -- Size: Previous Closing Price
 nsekenya_nairobibonds_marketdata_mits_v2_14.previous_closing_price.size = 8
 
+-- Parse: Previous Closing Price
+nsekenya_nairobibonds_marketdata_mits_v2_14.previous_closing_price.parse = TvbRange.le_float
+
 -- Display: Previous Closing Price
 nsekenya_nairobibonds_marketdata_mits_v2_14.previous_closing_price.display = function(value)
   return "Previous Closing Price: "..value
@@ -5593,7 +6079,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.previous_closing_price.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.previous_closing_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.previous_closing_price.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.previous_closing_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.previous_closing_price, range, value, display)
@@ -5607,6 +6093,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.previous_value = {}
 -- Size: Previous Value
 nsekenya_nairobibonds_marketdata_mits_v2_14.previous_value.size = 8
 
+-- Parse: Previous Value
+nsekenya_nairobibonds_marketdata_mits_v2_14.previous_value.parse = TvbRange.le_float
+
 -- Display: Previous Value
 nsekenya_nairobibonds_marketdata_mits_v2_14.previous_value.display = function(value)
   return "Previous Value: "..value
@@ -5616,7 +6105,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.previous_value.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.previous_value.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.previous_value.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.previous_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.previous_value, range, value, display)
@@ -5630,6 +6119,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.price = {}
 -- Size: Price
 nsekenya_nairobibonds_marketdata_mits_v2_14.price.size = 8
 
+-- Parse: Price
+nsekenya_nairobibonds_marketdata_mits_v2_14.price.parse = TvbRange.le_float
+
 -- Display: Price
 nsekenya_nairobibonds_marketdata_mits_v2_14.price.display = function(value)
   return "Price: "..value
@@ -5639,7 +6131,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.price.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.price.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.price, range, value, display)
@@ -5653,6 +6145,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.price_format_decimal_places = {}
 -- Size: Price Format Decimal Places
 nsekenya_nairobibonds_marketdata_mits_v2_14.price_format_decimal_places.size = 4
 
+-- Parse: Price Format Decimal Places
+nsekenya_nairobibonds_marketdata_mits_v2_14.price_format_decimal_places.parse = TvbRange.le_int
+
 -- Display: Price Format Decimal Places
 nsekenya_nairobibonds_marketdata_mits_v2_14.price_format_decimal_places.display = function(value)
   return "Price Format Decimal Places: "..value
@@ -5662,7 +6157,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.price_format_decimal_places.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.price_format_decimal_places.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.price_format_decimal_places.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.price_format_decimal_places.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.price_format_decimal_places, range, value, display)
@@ -5676,6 +6171,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.price_interval = {}
 -- Size: Price Interval
 nsekenya_nairobibonds_marketdata_mits_v2_14.price_interval.size = 8
 
+-- Parse: Price Interval
+nsekenya_nairobibonds_marketdata_mits_v2_14.price_interval.parse = TvbRange.le_float
+
 -- Display: Price Interval
 nsekenya_nairobibonds_marketdata_mits_v2_14.price_interval.display = function(value)
   return "Price Interval: "..value
@@ -5685,7 +6183,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.price_interval.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.price_interval.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.price_interval.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.price_interval.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.price_interval, range, value, display)
@@ -5699,6 +6197,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.price_multiplier = {}
 -- Size: Price Multiplier
 nsekenya_nairobibonds_marketdata_mits_v2_14.price_multiplier.size = 2
 
+-- Parse: Price Multiplier
+nsekenya_nairobibonds_marketdata_mits_v2_14.price_multiplier.parse = TvbRange.le_int
+
 -- Display: Price Multiplier
 nsekenya_nairobibonds_marketdata_mits_v2_14.price_multiplier.display = function(value)
   return "Price Multiplier: "..value
@@ -5708,7 +6209,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.price_multiplier.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.price_multiplier.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.price_multiplier.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.price_multiplier.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.price_multiplier, range, value, display)
@@ -5721,6 +6222,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.price_rate = {}
 
 -- Size: Price Rate
 nsekenya_nairobibonds_marketdata_mits_v2_14.price_rate.size = 1
+
+-- Parse: Price Rate
+nsekenya_nairobibonds_marketdata_mits_v2_14.price_rate.parse = TvbRange.string
 
 -- Display: Price Rate
 nsekenya_nairobibonds_marketdata_mits_v2_14.price_rate.labels = {
@@ -5736,7 +6240,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.price_rate.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.price_rate.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.price_rate.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.price_rate.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.price_rate, range, value, display)
@@ -5750,6 +6254,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.proprietary_trading_allowed = {}
 -- Size: Proprietary Trading Allowed
 nsekenya_nairobibonds_marketdata_mits_v2_14.proprietary_trading_allowed.size = 1
 
+-- Parse: Proprietary Trading Allowed
+nsekenya_nairobibonds_marketdata_mits_v2_14.proprietary_trading_allowed.parse = TvbRange.uint
+
 -- Display: Proprietary Trading Allowed
 nsekenya_nairobibonds_marketdata_mits_v2_14.proprietary_trading_allowed.display = function(value)
   return "Proprietary Trading Allowed: "..value
@@ -5759,7 +6266,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.proprietary_trading_allowed.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.proprietary_trading_allowed.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.proprietary_trading_allowed.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.proprietary_trading_allowed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.proprietary_trading_allowed, range, value, display)
@@ -5773,6 +6280,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.quantity_d_8 = {}
 -- Size: Quantity D 8
 nsekenya_nairobibonds_marketdata_mits_v2_14.quantity_d_8.size = 8
 
+-- Parse: Quantity D 8
+nsekenya_nairobibonds_marketdata_mits_v2_14.quantity_d_8.parse = TvbRange.le_float
+
 -- Display: Quantity D 8
 nsekenya_nairobibonds_marketdata_mits_v2_14.quantity_d_8.display = function(value)
   return "Quantity D 8: "..value
@@ -5782,7 +6292,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.quantity_d_8.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.quantity_d_8.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.quantity_d_8.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.quantity_d_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.quantity_d_8, range, value, display)
@@ -5796,6 +6306,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.quantity_i_2 = {}
 -- Size: Quantity I 2
 nsekenya_nairobibonds_marketdata_mits_v2_14.quantity_i_2.size = 2
 
+-- Parse: Quantity I 2
+nsekenya_nairobibonds_marketdata_mits_v2_14.quantity_i_2.parse = TvbRange.le_int
+
 -- Display: Quantity I 2
 nsekenya_nairobibonds_marketdata_mits_v2_14.quantity_i_2.display = function(value)
   return "Quantity I 2: "..value
@@ -5805,7 +6318,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.quantity_i_2.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.quantity_i_2.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.quantity_i_2.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.quantity_i_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.quantity_i_2, range, value, display)
@@ -5819,6 +6332,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.quantity_i_8 = {}
 -- Size: Quantity I 8
 nsekenya_nairobibonds_marketdata_mits_v2_14.quantity_i_8.size = 8
 
+-- Parse: Quantity I 8
+nsekenya_nairobibonds_marketdata_mits_v2_14.quantity_i_8.parse = TvbRange.le_int64
+
 -- Display: Quantity I 8
 nsekenya_nairobibonds_marketdata_mits_v2_14.quantity_i_8.display = function(value)
   return "Quantity I 8: "..value
@@ -5828,7 +6344,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.quantity_i_8.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.quantity_i_8.size
   local range = buffer(offset, length)
-  local value = range:le_int64()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.quantity_i_8.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.quantity_i_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.quantity_i_8, range, value, display)
@@ -5842,6 +6358,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.quantity_tick_size = {}
 -- Size: Quantity Tick Size
 nsekenya_nairobibonds_marketdata_mits_v2_14.quantity_tick_size.size = 4
 
+-- Parse: Quantity Tick Size
+nsekenya_nairobibonds_marketdata_mits_v2_14.quantity_tick_size.parse = TvbRange.le_int
+
 -- Display: Quantity Tick Size
 nsekenya_nairobibonds_marketdata_mits_v2_14.quantity_tick_size.display = function(value)
   return "Quantity Tick Size: "..value
@@ -5851,7 +6370,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.quantity_tick_size.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.quantity_tick_size.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.quantity_tick_size.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.quantity_tick_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.quantity_tick_size, range, value, display)
@@ -5865,6 +6384,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.quote_format_decimal_places = {}
 -- Size: Quote Format Decimal Places
 nsekenya_nairobibonds_marketdata_mits_v2_14.quote_format_decimal_places.size = 4
 
+-- Parse: Quote Format Decimal Places
+nsekenya_nairobibonds_marketdata_mits_v2_14.quote_format_decimal_places.parse = TvbRange.le_int
+
 -- Display: Quote Format Decimal Places
 nsekenya_nairobibonds_marketdata_mits_v2_14.quote_format_decimal_places.display = function(value)
   return "Quote Format Decimal Places: "..value
@@ -5874,7 +6396,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.quote_format_decimal_places.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.quote_format_decimal_places.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.quote_format_decimal_places.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.quote_format_decimal_places.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.quote_format_decimal_places, range, value, display)
@@ -5888,6 +6410,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.re_request = {}
 -- Size: Re Request
 nsekenya_nairobibonds_marketdata_mits_v2_14.re_request.size = 1
 
+-- Parse: Re Request
+nsekenya_nairobibonds_marketdata_mits_v2_14.re_request.parse = TvbRange.uint
+
 -- Display: Re Request
 nsekenya_nairobibonds_marketdata_mits_v2_14.re_request.display = function(value)
   return "Re Request: "..value
@@ -5897,7 +6422,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.re_request.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.re_request.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.re_request.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.re_request.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.re_request, range, value, display)
@@ -5911,6 +6436,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.redemption_value = {}
 -- Size: Redemption Value
 nsekenya_nairobibonds_marketdata_mits_v2_14.redemption_value.size = 8
 
+-- Parse: Redemption Value
+nsekenya_nairobibonds_marketdata_mits_v2_14.redemption_value.parse = TvbRange.le_float
+
 -- Display: Redemption Value
 nsekenya_nairobibonds_marketdata_mits_v2_14.redemption_value.display = function(value)
   return "Redemption Value: "..value
@@ -5920,7 +6448,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.redemption_value.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.redemption_value.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.redemption_value.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.redemption_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.redemption_value, range, value, display)
@@ -5934,6 +6462,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.reference_inflation_rate = {}
 -- Size: Reference Inflation Rate
 nsekenya_nairobibonds_marketdata_mits_v2_14.reference_inflation_rate.size = 8
 
+-- Parse: Reference Inflation Rate
+nsekenya_nairobibonds_marketdata_mits_v2_14.reference_inflation_rate.parse = TvbRange.le_float
+
 -- Display: Reference Inflation Rate
 nsekenya_nairobibonds_marketdata_mits_v2_14.reference_inflation_rate.display = function(value)
   return "Reference Inflation Rate: "..value
@@ -5943,7 +6474,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.reference_inflation_rate.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.reference_inflation_rate.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.reference_inflation_rate.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.reference_inflation_rate.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.reference_inflation_rate, range, value, display)
@@ -6001,6 +6532,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.reference_message_type_length_byte =
 -- Size: Reference Message Type Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.reference_message_type_length_byte.size = 1
 
+-- Parse: Reference Message Type Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.reference_message_type_length_byte.parse = TvbRange.uint
+
 -- Display: Reference Message Type Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.reference_message_type_length_byte.display = function(value)
   return "Reference Message Type Length Byte: "..value
@@ -6010,7 +6544,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.reference_message_type_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.reference_message_type_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.reference_message_type_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.reference_message_type_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.reference_message_type_length_byte, range, value, display)
@@ -6024,6 +6558,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.reference_sequence_number = {}
 -- Size: Reference Sequence Number
 nsekenya_nairobibonds_marketdata_mits_v2_14.reference_sequence_number.size = 4
 
+-- Parse: Reference Sequence Number
+nsekenya_nairobibonds_marketdata_mits_v2_14.reference_sequence_number.parse = TvbRange.le_int
+
 -- Display: Reference Sequence Number
 nsekenya_nairobibonds_marketdata_mits_v2_14.reference_sequence_number.display = function(value)
   return "Reference Sequence Number: "..value
@@ -6033,7 +6570,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.reference_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.reference_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.reference_sequence_number.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.reference_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.reference_sequence_number, range, value, display)
@@ -6047,6 +6584,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.reminder_only = {}
 -- Size: Reminder Only
 nsekenya_nairobibonds_marketdata_mits_v2_14.reminder_only.size = 1
 
+-- Parse: Reminder Only
+nsekenya_nairobibonds_marketdata_mits_v2_14.reminder_only.parse = TvbRange.uint
+
 -- Display: Reminder Only
 nsekenya_nairobibonds_marketdata_mits_v2_14.reminder_only.display = function(value)
   return "Reminder Only: "..value
@@ -6056,7 +6596,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.reminder_only.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.reminder_only.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.reminder_only.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.reminder_only.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.reminder_only, range, value, display)
@@ -6070,6 +6610,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.reserved_1 = {}
 -- Size: Reserved 1
 nsekenya_nairobibonds_marketdata_mits_v2_14.reserved_1.size = 1
 
+-- Parse: Reserved 1
+nsekenya_nairobibonds_marketdata_mits_v2_14.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 nsekenya_nairobibonds_marketdata_mits_v2_14.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -6079,7 +6622,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.reserved_1.parse(range):tohex(false, " ")
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.reserved_1, range, range:raw(), display)
@@ -6093,6 +6636,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.rfq_allowed = {}
 -- Size: Rfq Allowed
 nsekenya_nairobibonds_marketdata_mits_v2_14.rfq_allowed.size = 1
 
+-- Parse: Rfq Allowed
+nsekenya_nairobibonds_marketdata_mits_v2_14.rfq_allowed.parse = TvbRange.uint
+
 -- Display: Rfq Allowed
 nsekenya_nairobibonds_marketdata_mits_v2_14.rfq_allowed.display = function(value)
   return "Rfq Allowed: "..value
@@ -6102,7 +6648,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.rfq_allowed.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.rfq_allowed.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.rfq_allowed.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.rfq_allowed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.rfq_allowed, range, value, display)
@@ -6116,6 +6662,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.rpve = {}
 -- Size: Rpve
 nsekenya_nairobibonds_marketdata_mits_v2_14.rpve.size = 8
 
+-- Parse: Rpve
+nsekenya_nairobibonds_marketdata_mits_v2_14.rpve.parse = TvbRange.le_float
+
 -- Display: Rpve
 nsekenya_nairobibonds_marketdata_mits_v2_14.rpve.display = function(value)
   return "Rpve: "..value
@@ -6125,7 +6674,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.rpve.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.rpve.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.rpve.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.rpve.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.rpve, range, value, display)
@@ -6139,6 +6688,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.second_date_sequence = {}
 -- Size: Second Date Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.second_date_sequence.size = 4
 
+-- Parse: Second Date Sequence
+nsekenya_nairobibonds_marketdata_mits_v2_14.second_date_sequence.parse = TvbRange.le_int
+
 -- Display: Second Date Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.second_date_sequence.display = function(value)
   return "Second Date Sequence: "..value
@@ -6148,7 +6700,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.second_date_sequence.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.second_date_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.second_date_sequence.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.second_date_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.second_date_sequence, range, value, display)
@@ -6162,6 +6714,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.second_instrument_sequence = {}
 -- Size: Second Instrument Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.second_instrument_sequence.size = 4
 
+-- Parse: Second Instrument Sequence
+nsekenya_nairobibonds_marketdata_mits_v2_14.second_instrument_sequence.parse = TvbRange.le_int
+
 -- Display: Second Instrument Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.second_instrument_sequence.display = function(value)
   return "Second Instrument Sequence: "..value
@@ -6171,7 +6726,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.second_instrument_sequence.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.second_instrument_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.second_instrument_sequence.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.second_instrument_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.second_instrument_sequence, range, value, display)
@@ -6185,6 +6740,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.second_unused_4 = {}
 -- Size: Second Unused 4
 nsekenya_nairobibonds_marketdata_mits_v2_14.second_unused_4.size = 4
 
+-- Parse: Second Unused 4
+nsekenya_nairobibonds_marketdata_mits_v2_14.second_unused_4.parse = TvbRange.bytes
+
 -- Display: Second Unused 4
 nsekenya_nairobibonds_marketdata_mits_v2_14.second_unused_4.display = function(value)
   return "Second Unused 4: "..value
@@ -6194,7 +6752,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.second_unused_4.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.second_unused_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.second_unused_4.parse(range):tohex(false, " ")
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.second_unused_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.second_unused_4, range, range:raw(), display)
@@ -6208,6 +6766,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.second_unused_8 = {}
 -- Size: Second Unused 8
 nsekenya_nairobibonds_marketdata_mits_v2_14.second_unused_8.size = 8
 
+-- Parse: Second Unused 8
+nsekenya_nairobibonds_marketdata_mits_v2_14.second_unused_8.parse = TvbRange.bytes
+
 -- Display: Second Unused 8
 nsekenya_nairobibonds_marketdata_mits_v2_14.second_unused_8.display = function(value)
   return "Second Unused 8: "..value
@@ -6217,7 +6778,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.second_unused_8.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.second_unused_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.second_unused_8.parse(range):tohex(false, " ")
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.second_unused_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.second_unused_8, range, range:raw(), display)
@@ -6231,6 +6792,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.secondary_contract_date_sequence = {
 -- Size: Secondary Contract Date Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.secondary_contract_date_sequence.size = 4
 
+-- Parse: Secondary Contract Date Sequence
+nsekenya_nairobibonds_marketdata_mits_v2_14.secondary_contract_date_sequence.parse = TvbRange.le_int
+
 -- Display: Secondary Contract Date Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.secondary_contract_date_sequence.display = function(value)
   return "Secondary Contract Date Sequence: "..value
@@ -6240,7 +6804,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.secondary_contract_date_sequence.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.secondary_contract_date_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.secondary_contract_date_sequence.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.secondary_contract_date_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.secondary_contract_date_sequence, range, value, display)
@@ -6254,6 +6818,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.secondary_instrument_name_b_5 = {}
 -- Size: Secondary Instrument Name B 5
 nsekenya_nairobibonds_marketdata_mits_v2_14.secondary_instrument_name_b_5.size = 5
 
+-- Parse: Secondary Instrument Name B 5
+nsekenya_nairobibonds_marketdata_mits_v2_14.secondary_instrument_name_b_5.parse = TvbRange.bytes
+
 -- Display: Secondary Instrument Name B 5
 nsekenya_nairobibonds_marketdata_mits_v2_14.secondary_instrument_name_b_5.display = function(value)
   return "Secondary Instrument Name B 5: "..value
@@ -6263,7 +6830,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.secondary_instrument_name_b_5.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.secondary_instrument_name_b_5.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.secondary_instrument_name_b_5.parse(range):tohex(false, " ")
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.secondary_instrument_name_b_5.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.secondary_instrument_name_b_5, range, range:raw(), display)
@@ -6321,6 +6888,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.secondary_instrument_name_p_5_length
 -- Size: Secondary Instrument Name P 5 Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.secondary_instrument_name_p_5_length_byte.size = 1
 
+-- Parse: Secondary Instrument Name P 5 Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.secondary_instrument_name_p_5_length_byte.parse = TvbRange.uint
+
 -- Display: Secondary Instrument Name P 5 Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.secondary_instrument_name_p_5_length_byte.display = function(value)
   return "Secondary Instrument Name P 5 Length Byte: "..value
@@ -6330,7 +6900,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.secondary_instrument_name_p_5_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.secondary_instrument_name_p_5_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.secondary_instrument_name_p_5_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.secondary_instrument_name_p_5_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.secondary_instrument_name_p_5_length_byte, range, value, display)
@@ -6344,6 +6914,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.seconds = {}
 -- Size: Seconds
 nsekenya_nairobibonds_marketdata_mits_v2_14.seconds.size = 1
 
+-- Parse: Seconds
+nsekenya_nairobibonds_marketdata_mits_v2_14.seconds.parse = TvbRange.uint
+
 -- Display: Seconds
 nsekenya_nairobibonds_marketdata_mits_v2_14.seconds.display = function(value)
   return "Seconds: "..value
@@ -6353,7 +6926,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.seconds.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.seconds.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.seconds.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.seconds.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.seconds, range, value, display)
@@ -6411,6 +6984,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.sector_length_byte = {}
 -- Size: Sector Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.sector_length_byte.size = 1
 
+-- Parse: Sector Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.sector_length_byte.parse = TvbRange.uint
+
 -- Display: Sector Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.sector_length_byte.display = function(value)
   return "Sector Length Byte: "..value
@@ -6420,7 +6996,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.sector_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.sector_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.sector_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.sector_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.sector_length_byte, range, value, display)
@@ -6478,6 +7054,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.security_type_length_byte = {}
 -- Size: Security Type Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.security_type_length_byte.size = 1
 
+-- Parse: Security Type Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.security_type_length_byte.parse = TvbRange.uint
+
 -- Display: Security Type Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.security_type_length_byte.display = function(value)
   return "Security Type Length Byte: "..value
@@ -6487,7 +7066,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.security_type_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.security_type_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.security_type_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.security_type_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.security_type_length_byte, range, value, display)
@@ -6501,6 +7080,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.segment_number = {}
 -- Size: Segment Number
 nsekenya_nairobibonds_marketdata_mits_v2_14.segment_number.size = 2
 
+-- Parse: Segment Number
+nsekenya_nairobibonds_marketdata_mits_v2_14.segment_number.parse = TvbRange.le_int
+
 -- Display: Segment Number
 nsekenya_nairobibonds_marketdata_mits_v2_14.segment_number.display = function(value)
   return "Segment Number: "..value
@@ -6510,7 +7092,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.segment_number.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.segment_number.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.segment_number.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.segment_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.segment_number, range, value, display)
@@ -6524,6 +7106,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.sell_order_id = {}
 -- Size: Sell Order Id
 nsekenya_nairobibonds_marketdata_mits_v2_14.sell_order_id.size = 4
 
+-- Parse: Sell Order Id
+nsekenya_nairobibonds_marketdata_mits_v2_14.sell_order_id.parse = TvbRange.le_int
+
 -- Display: Sell Order Id
 nsekenya_nairobibonds_marketdata_mits_v2_14.sell_order_id.display = function(value)
   return "Sell Order Id: "..value
@@ -6533,7 +7118,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.sell_order_id.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.sell_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.sell_order_id.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.sell_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.sell_order_id, range, value, display)
@@ -6546,6 +7131,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.sell_order_type = {}
 
 -- Size: Sell Order Type
 nsekenya_nairobibonds_marketdata_mits_v2_14.sell_order_type.size = 4
+
+-- Parse: Sell Order Type
+nsekenya_nairobibonds_marketdata_mits_v2_14.sell_order_type.parse = TvbRange.le_int
 
 -- Display: Sell Order Type
 nsekenya_nairobibonds_marketdata_mits_v2_14.sell_order_type.labels = {
@@ -6575,7 +7163,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.sell_order_type.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.sell_order_type.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.sell_order_type.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.sell_order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.sell_order_type, range, value, display)
@@ -6589,6 +7177,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.sell_price = {}
 -- Size: Sell Price
 nsekenya_nairobibonds_marketdata_mits_v2_14.sell_price.size = 8
 
+-- Parse: Sell Price
+nsekenya_nairobibonds_marketdata_mits_v2_14.sell_price.parse = TvbRange.le_float
+
 -- Display: Sell Price
 nsekenya_nairobibonds_marketdata_mits_v2_14.sell_price.display = function(value)
   return "Sell Price: "..value
@@ -6598,7 +7189,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.sell_price.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.sell_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.sell_price.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.sell_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.sell_price, range, value, display)
@@ -6612,6 +7203,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.sell_quantity = {}
 -- Size: Sell Quantity
 nsekenya_nairobibonds_marketdata_mits_v2_14.sell_quantity.size = 4
 
+-- Parse: Sell Quantity
+nsekenya_nairobibonds_marketdata_mits_v2_14.sell_quantity.parse = TvbRange.le_int
+
 -- Display: Sell Quantity
 nsekenya_nairobibonds_marketdata_mits_v2_14.sell_quantity.display = function(value)
   return "Sell Quantity: "..value
@@ -6621,7 +7215,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.sell_quantity.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.sell_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.sell_quantity.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.sell_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.sell_quantity, range, value, display)
@@ -6635,6 +7229,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.sell_side_phantom = {}
 -- Size: Sell Side Phantom
 nsekenya_nairobibonds_marketdata_mits_v2_14.sell_side_phantom.size = 1
 
+-- Parse: Sell Side Phantom
+nsekenya_nairobibonds_marketdata_mits_v2_14.sell_side_phantom.parse = TvbRange.uint
+
 -- Display: Sell Side Phantom
 nsekenya_nairobibonds_marketdata_mits_v2_14.sell_side_phantom.display = function(value)
   return "Sell Side Phantom: "..value
@@ -6644,7 +7241,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.sell_side_phantom.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.sell_side_phantom.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.sell_side_phantom.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.sell_side_phantom.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.sell_side_phantom, range, value, display)
@@ -6702,6 +7299,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.sell_who_length_byte = {}
 -- Size: Sell Who Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.sell_who_length_byte.size = 1
 
+-- Parse: Sell Who Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.sell_who_length_byte.parse = TvbRange.uint
+
 -- Display: Sell Who Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.sell_who_length_byte.display = function(value)
   return "Sell Who Length Byte: "..value
@@ -6711,7 +7311,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.sell_who_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.sell_who_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.sell_who_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.sell_who_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.sell_who_length_byte, range, value, display)
@@ -6725,6 +7325,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.sequence_number = {}
 -- Size: Sequence Number
 nsekenya_nairobibonds_marketdata_mits_v2_14.sequence_number.size = 4
 
+-- Parse: Sequence Number
+nsekenya_nairobibonds_marketdata_mits_v2_14.sequence_number.parse = TvbRange.le_int
+
 -- Display: Sequence Number
 nsekenya_nairobibonds_marketdata_mits_v2_14.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -6734,7 +7337,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.sequence_number.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.sequence_number, range, value, display)
@@ -6747,6 +7350,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.server_message_type = {}
 
 -- Size: Server Message Type
 nsekenya_nairobibonds_marketdata_mits_v2_14.server_message_type.size = 1
+
+-- Parse: Server Message Type
+nsekenya_nairobibonds_marketdata_mits_v2_14.server_message_type.parse = TvbRange.uint
 
 -- Display: Server Message Type
 nsekenya_nairobibonds_marketdata_mits_v2_14.server_message_type.labels = {
@@ -6774,7 +7380,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.server_message_type.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.server_message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.server_message_type.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.server_message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.server_message_type, range, value, display)
@@ -6788,6 +7394,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.settlement_days = {}
 -- Size: Settlement Days
 nsekenya_nairobibonds_marketdata_mits_v2_14.settlement_days.size = 4
 
+-- Parse: Settlement Days
+nsekenya_nairobibonds_marketdata_mits_v2_14.settlement_days.parse = TvbRange.le_int
+
 -- Display: Settlement Days
 nsekenya_nairobibonds_marketdata_mits_v2_14.settlement_days.display = function(value)
   return "Settlement Days: "..value
@@ -6797,7 +7406,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.settlement_days.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.settlement_days.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.settlement_days.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.settlement_days.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.settlement_days, range, value, display)
@@ -6811,6 +7420,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.settlement_margin = {}
 -- Size: Settlement Margin
 nsekenya_nairobibonds_marketdata_mits_v2_14.settlement_margin.size = 8
 
+-- Parse: Settlement Margin
+nsekenya_nairobibonds_marketdata_mits_v2_14.settlement_margin.parse = TvbRange.le_float
+
 -- Display: Settlement Margin
 nsekenya_nairobibonds_marketdata_mits_v2_14.settlement_margin.display = function(value)
   return "Settlement Margin: "..value
@@ -6820,7 +7432,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.settlement_margin.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.settlement_margin.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.settlement_margin.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.settlement_margin.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.settlement_margin, range, value, display)
@@ -6834,6 +7446,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.share_holding_percentage_limit = {}
 -- Size: Share Holding Percentage Limit
 nsekenya_nairobibonds_marketdata_mits_v2_14.share_holding_percentage_limit.size = 8
 
+-- Parse: Share Holding Percentage Limit
+nsekenya_nairobibonds_marketdata_mits_v2_14.share_holding_percentage_limit.parse = TvbRange.le_float
+
 -- Display: Share Holding Percentage Limit
 nsekenya_nairobibonds_marketdata_mits_v2_14.share_holding_percentage_limit.display = function(value)
   return "Share Holding Percentage Limit: "..value
@@ -6843,7 +7458,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.share_holding_percentage_limit.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.share_holding_percentage_limit.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.share_holding_percentage_limit.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.share_holding_percentage_limit.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.share_holding_percentage_limit, range, value, display)
@@ -6857,6 +7472,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.shares_in_issue = {}
 -- Size: Shares In Issue
 nsekenya_nairobibonds_marketdata_mits_v2_14.shares_in_issue.size = 8
 
+-- Parse: Shares In Issue
+nsekenya_nairobibonds_marketdata_mits_v2_14.shares_in_issue.parse = TvbRange.le_float
+
 -- Display: Shares In Issue
 nsekenya_nairobibonds_marketdata_mits_v2_14.shares_in_issue.display = function(value)
   return "Shares In Issue: "..value
@@ -6866,7 +7484,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.shares_in_issue.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.shares_in_issue.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.shares_in_issue.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.shares_in_issue.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.shares_in_issue, range, value, display)
@@ -6880,6 +7498,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.shares_in_issue_sequence = {}
 -- Size: Shares In Issue Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.shares_in_issue_sequence.size = 4
 
+-- Parse: Shares In Issue Sequence
+nsekenya_nairobibonds_marketdata_mits_v2_14.shares_in_issue_sequence.parse = TvbRange.le_int
+
 -- Display: Shares In Issue Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.shares_in_issue_sequence.display = function(value)
   return "Shares In Issue Sequence: "..value
@@ -6889,7 +7510,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.shares_in_issue_sequence.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.shares_in_issue_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.shares_in_issue_sequence.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.shares_in_issue_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.shares_in_issue_sequence, range, value, display)
@@ -6947,6 +7568,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.sor_account_length_byte = {}
 -- Size: Sor Account Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.sor_account_length_byte.size = 1
 
+-- Parse: Sor Account Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.sor_account_length_byte.parse = TvbRange.uint
+
 -- Display: Sor Account Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.sor_account_length_byte.display = function(value)
   return "Sor Account Length Byte: "..value
@@ -6956,7 +7580,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.sor_account_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.sor_account_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.sor_account_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.sor_account_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.sor_account_length_byte, range, value, display)
@@ -6970,6 +7594,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.specific_record = {}
 -- Size: Specific Record
 nsekenya_nairobibonds_marketdata_mits_v2_14.specific_record.size = 4
 
+-- Parse: Specific Record
+nsekenya_nairobibonds_marketdata_mits_v2_14.specific_record.parse = TvbRange.le_int
+
 -- Display: Specific Record
 nsekenya_nairobibonds_marketdata_mits_v2_14.specific_record.display = function(value)
   return "Specific Record: "..value
@@ -6979,7 +7606,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.specific_record.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.specific_record.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.specific_record.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.specific_record.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.specific_record, range, value, display)
@@ -6993,6 +7620,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.spot_price = {}
 -- Size: Spot Price
 nsekenya_nairobibonds_marketdata_mits_v2_14.spot_price.size = 8
 
+-- Parse: Spot Price
+nsekenya_nairobibonds_marketdata_mits_v2_14.spot_price.parse = TvbRange.le_float
+
 -- Display: Spot Price
 nsekenya_nairobibonds_marketdata_mits_v2_14.spot_price.display = function(value)
   return "Spot Price: "..value
@@ -7002,7 +7632,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.spot_price.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.spot_price.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.spot_price.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.spot_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.spot_price, range, value, display)
@@ -7016,6 +7646,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.spread_margin = {}
 -- Size: Spread Margin
 nsekenya_nairobibonds_marketdata_mits_v2_14.spread_margin.size = 8
 
+-- Parse: Spread Margin
+nsekenya_nairobibonds_marketdata_mits_v2_14.spread_margin.parse = TvbRange.le_float
+
 -- Display: Spread Margin
 nsekenya_nairobibonds_marketdata_mits_v2_14.spread_margin.display = function(value)
   return "Spread Margin: "..value
@@ -7025,7 +7658,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.spread_margin.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.spread_margin.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.spread_margin.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.spread_margin.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.spread_margin, range, value, display)
@@ -7039,6 +7672,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.spreads_allowed = {}
 -- Size: Spreads Allowed
 nsekenya_nairobibonds_marketdata_mits_v2_14.spreads_allowed.size = 1
 
+-- Parse: Spreads Allowed
+nsekenya_nairobibonds_marketdata_mits_v2_14.spreads_allowed.parse = TvbRange.uint
+
 -- Display: Spreads Allowed
 nsekenya_nairobibonds_marketdata_mits_v2_14.spreads_allowed.display = function(value)
   return "Spreads Allowed: "..value
@@ -7048,7 +7684,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.spreads_allowed.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.spreads_allowed.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.spreads_allowed.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.spreads_allowed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.spreads_allowed, range, value, display)
@@ -7062,6 +7698,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.stack_sequence_number = {}
 -- Size: Stack Sequence Number
 nsekenya_nairobibonds_marketdata_mits_v2_14.stack_sequence_number.size = 4
 
+-- Parse: Stack Sequence Number
+nsekenya_nairobibonds_marketdata_mits_v2_14.stack_sequence_number.parse = TvbRange.le_int
+
 -- Display: Stack Sequence Number
 nsekenya_nairobibonds_marketdata_mits_v2_14.stack_sequence_number.display = function(value)
   return "Stack Sequence Number: "..value
@@ -7071,7 +7710,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.stack_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.stack_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.stack_sequence_number.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.stack_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.stack_sequence_number, range, value, display)
@@ -7085,6 +7724,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.start_byte = {}
 -- Size: Start Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.start_byte.size = 1
 
+-- Parse: Start Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.start_byte.parse = TvbRange.uint
+
 -- Display: Start Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.start_byte.display = function(value)
   return "Start Byte: "..value
@@ -7094,7 +7736,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.start_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.start_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.start_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.start_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.start_byte, range, value, display)
@@ -7108,6 +7750,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.stop_orders_allowed = {}
 -- Size: Stop Orders Allowed
 nsekenya_nairobibonds_marketdata_mits_v2_14.stop_orders_allowed.size = 1
 
+-- Parse: Stop Orders Allowed
+nsekenya_nairobibonds_marketdata_mits_v2_14.stop_orders_allowed.parse = TvbRange.uint
+
 -- Display: Stop Orders Allowed
 nsekenya_nairobibonds_marketdata_mits_v2_14.stop_orders_allowed.display = function(value)
   return "Stop Orders Allowed: "..value
@@ -7117,7 +7762,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.stop_orders_allowed.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.stop_orders_allowed.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.stop_orders_allowed.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.stop_orders_allowed.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.stop_orders_allowed, range, value, display)
@@ -7131,6 +7776,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.strike = {}
 -- Size: Strike
 nsekenya_nairobibonds_marketdata_mits_v2_14.strike.size = 8
 
+-- Parse: Strike
+nsekenya_nairobibonds_marketdata_mits_v2_14.strike.parse = TvbRange.le_float
+
 -- Display: Strike
 nsekenya_nairobibonds_marketdata_mits_v2_14.strike.display = function(value)
   return "Strike: "..value
@@ -7140,7 +7788,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.strike.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.strike.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.strike.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.strike.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.strike, range, value, display)
@@ -7154,6 +7802,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.strike_interval = {}
 -- Size: Strike Interval
 nsekenya_nairobibonds_marketdata_mits_v2_14.strike_interval.size = 8
 
+-- Parse: Strike Interval
+nsekenya_nairobibonds_marketdata_mits_v2_14.strike_interval.parse = TvbRange.le_float
+
 -- Display: Strike Interval
 nsekenya_nairobibonds_marketdata_mits_v2_14.strike_interval.display = function(value)
   return "Strike Interval: "..value
@@ -7163,7 +7814,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.strike_interval.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.strike_interval.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.strike_interval.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.strike_interval.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.strike_interval, range, value, display)
@@ -7177,6 +7828,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.strike_interval_off_screen = {}
 -- Size: Strike Interval Off Screen
 nsekenya_nairobibonds_marketdata_mits_v2_14.strike_interval_off_screen.size = 8
 
+-- Parse: Strike Interval Off Screen
+nsekenya_nairobibonds_marketdata_mits_v2_14.strike_interval_off_screen.parse = TvbRange.le_float
+
 -- Display: Strike Interval Off Screen
 nsekenya_nairobibonds_marketdata_mits_v2_14.strike_interval_off_screen.display = function(value)
   return "Strike Interval Off Screen: "..value
@@ -7186,7 +7840,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.strike_interval_off_screen.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.strike_interval_off_screen.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.strike_interval_off_screen.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.strike_interval_off_screen.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.strike_interval_off_screen, range, value, display)
@@ -7200,6 +7854,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.strike_sequence = {}
 -- Size: Strike Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.strike_sequence.size = 4
 
+-- Parse: Strike Sequence
+nsekenya_nairobibonds_marketdata_mits_v2_14.strike_sequence.parse = TvbRange.le_int
+
 -- Display: Strike Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.strike_sequence.display = function(value)
   return "Strike Sequence: "..value
@@ -7209,7 +7866,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.strike_sequence.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.strike_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.strike_sequence.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.strike_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.strike_sequence, range, value, display)
@@ -7223,6 +7880,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.strike_sequence_number = {}
 -- Size: Strike Sequence Number
 nsekenya_nairobibonds_marketdata_mits_v2_14.strike_sequence_number.size = 4
 
+-- Parse: Strike Sequence Number
+nsekenya_nairobibonds_marketdata_mits_v2_14.strike_sequence_number.parse = TvbRange.le_int
+
 -- Display: Strike Sequence Number
 nsekenya_nairobibonds_marketdata_mits_v2_14.strike_sequence_number.display = function(value)
   return "Strike Sequence Number: "..value
@@ -7232,7 +7892,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.strike_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.strike_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.strike_sequence_number.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.strike_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.strike_sequence_number, range, value, display)
@@ -7246,6 +7906,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.subscribe = {}
 -- Size: Subscribe
 nsekenya_nairobibonds_marketdata_mits_v2_14.subscribe.size = 1
 
+-- Parse: Subscribe
+nsekenya_nairobibonds_marketdata_mits_v2_14.subscribe.parse = TvbRange.uint
+
 -- Display: Subscribe
 nsekenya_nairobibonds_marketdata_mits_v2_14.subscribe.display = function(value)
   return "Subscribe: "..value
@@ -7255,7 +7918,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.subscribe.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.subscribe.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.subscribe.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.subscribe.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.subscribe, range, value, display)
@@ -7313,6 +7976,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.text_p_250_length_byte = {}
 -- Size: Text P 250 Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.text_p_250_length_byte.size = 1
 
+-- Parse: Text P 250 Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.text_p_250_length_byte.parse = TvbRange.uint
+
 -- Display: Text P 250 Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.text_p_250_length_byte.display = function(value)
   return "Text P 250 Length Byte: "..value
@@ -7322,7 +7988,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.text_p_250_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.text_p_250_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.text_p_250_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.text_p_250_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.text_p_250_length_byte, range, value, display)
@@ -7380,6 +8046,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.text_p_50_length_byte = {}
 -- Size: Text P 50 Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.text_p_50_length_byte.size = 1
 
+-- Parse: Text P 50 Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.text_p_50_length_byte.parse = TvbRange.uint
+
 -- Display: Text P 50 Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.text_p_50_length_byte.display = function(value)
   return "Text P 50 Length Byte: "..value
@@ -7389,7 +8058,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.text_p_50_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.text_p_50_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.text_p_50_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.text_p_50_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.text_p_50_length_byte, range, value, display)
@@ -7403,6 +8072,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.third_unused_4 = {}
 -- Size: Third Unused 4
 nsekenya_nairobibonds_marketdata_mits_v2_14.third_unused_4.size = 4
 
+-- Parse: Third Unused 4
+nsekenya_nairobibonds_marketdata_mits_v2_14.third_unused_4.parse = TvbRange.bytes
+
 -- Display: Third Unused 4
 nsekenya_nairobibonds_marketdata_mits_v2_14.third_unused_4.display = function(value)
   return "Third Unused 4: "..value
@@ -7412,7 +8084,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.third_unused_4.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.third_unused_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.third_unused_4.parse(range):tohex(false, " ")
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.third_unused_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.third_unused_4, range, range:raw(), display)
@@ -7426,6 +8098,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.to_sequence = {}
 -- Size: To Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.to_sequence.size = 4
 
+-- Parse: To Sequence
+nsekenya_nairobibonds_marketdata_mits_v2_14.to_sequence.parse = TvbRange.le_int
+
 -- Display: To Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.to_sequence.display = function(value)
   return "To Sequence: "..value
@@ -7435,7 +8110,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.to_sequence.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.to_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.to_sequence.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.to_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.to_sequence, range, value, display)
@@ -7449,6 +8124,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.total_number_of_segments = {}
 -- Size: Total Number Of Segments
 nsekenya_nairobibonds_marketdata_mits_v2_14.total_number_of_segments.size = 2
 
+-- Parse: Total Number Of Segments
+nsekenya_nairobibonds_marketdata_mits_v2_14.total_number_of_segments.parse = TvbRange.le_int
+
 -- Display: Total Number Of Segments
 nsekenya_nairobibonds_marketdata_mits_v2_14.total_number_of_segments.display = function(value)
   return "Total Number Of Segments: "..value
@@ -7458,7 +8136,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.total_number_of_segments.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.total_number_of_segments.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.total_number_of_segments.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.total_number_of_segments.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.total_number_of_segments, range, value, display)
@@ -7471,6 +8149,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.trade_type = {}
 
 -- Size: Trade Type
 nsekenya_nairobibonds_marketdata_mits_v2_14.trade_type.size = 4
+
+-- Parse: Trade Type
+nsekenya_nairobibonds_marketdata_mits_v2_14.trade_type.parse = TvbRange.le_int
 
 -- Display: Trade Type
 nsekenya_nairobibonds_marketdata_mits_v2_14.trade_type.labels = {
@@ -7486,7 +8167,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.trade_type.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.trade_type.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.trade_type.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.trade_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.trade_type, range, value, display)
@@ -7500,6 +8181,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.trading_anonymous = {}
 -- Size: Trading Anonymous
 nsekenya_nairobibonds_marketdata_mits_v2_14.trading_anonymous.size = 1
 
+-- Parse: Trading Anonymous
+nsekenya_nairobibonds_marketdata_mits_v2_14.trading_anonymous.parse = TvbRange.uint
+
 -- Display: Trading Anonymous
 nsekenya_nairobibonds_marketdata_mits_v2_14.trading_anonymous.display = function(value)
   return "Trading Anonymous: "..value
@@ -7509,7 +8193,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.trading_anonymous.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.trading_anonymous.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.trading_anonymous.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.trading_anonymous.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.trading_anonymous, range, value, display)
@@ -7567,6 +8251,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.trading_session_name_length_byte = {
 -- Size: Trading Session Name Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.trading_session_name_length_byte.size = 1
 
+-- Parse: Trading Session Name Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.trading_session_name_length_byte.parse = TvbRange.uint
+
 -- Display: Trading Session Name Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.trading_session_name_length_byte.display = function(value)
   return "Trading Session Name Length Byte: "..value
@@ -7576,7 +8263,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.trading_session_name_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.trading_session_name_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.trading_session_name_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.trading_session_name_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.trading_session_name_length_byte, range, value, display)
@@ -7590,6 +8277,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.trading_session_sequence = {}
 -- Size: Trading Session Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.trading_session_sequence.size = 4
 
+-- Parse: Trading Session Sequence
+nsekenya_nairobibonds_marketdata_mits_v2_14.trading_session_sequence.parse = TvbRange.le_int
+
 -- Display: Trading Session Sequence
 nsekenya_nairobibonds_marketdata_mits_v2_14.trading_session_sequence.display = function(value)
   return "Trading Session Sequence: "..value
@@ -7599,7 +8289,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.trading_session_sequence.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.trading_session_sequence.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.trading_session_sequence.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.trading_session_sequence.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.trading_session_sequence, range, value, display)
@@ -7613,6 +8303,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.uncompressed_length = {}
 -- Size: Uncompressed Length
 nsekenya_nairobibonds_marketdata_mits_v2_14.uncompressed_length.size = 4
 
+-- Parse: Uncompressed Length
+nsekenya_nairobibonds_marketdata_mits_v2_14.uncompressed_length.parse = TvbRange.le_int
+
 -- Display: Uncompressed Length
 nsekenya_nairobibonds_marketdata_mits_v2_14.uncompressed_length.display = function(value)
   return "Uncompressed Length: "..value
@@ -7622,7 +8315,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.uncompressed_length.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.uncompressed_length.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.uncompressed_length.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.uncompressed_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.uncompressed_length, range, value, display)
@@ -7636,6 +8329,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.underlying = {}
 -- Size: Underlying
 nsekenya_nairobibonds_marketdata_mits_v2_14.underlying.size = 4
 
+-- Parse: Underlying
+nsekenya_nairobibonds_marketdata_mits_v2_14.underlying.parse = TvbRange.le_int
+
 -- Display: Underlying
 nsekenya_nairobibonds_marketdata_mits_v2_14.underlying.display = function(value)
   return "Underlying: "..value
@@ -7645,7 +8341,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.underlying.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.underlying.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.underlying.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.underlying.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.underlying, range, value, display)
@@ -7659,6 +8355,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.unique_member_number = {}
 -- Size: Unique Member Number
 nsekenya_nairobibonds_marketdata_mits_v2_14.unique_member_number.size = 4
 
+-- Parse: Unique Member Number
+nsekenya_nairobibonds_marketdata_mits_v2_14.unique_member_number.parse = TvbRange.le_int
+
 -- Display: Unique Member Number
 nsekenya_nairobibonds_marketdata_mits_v2_14.unique_member_number.display = function(value)
   return "Unique Member Number: "..value
@@ -7668,7 +8367,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.unique_member_number.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.unique_member_number.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.unique_member_number.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.unique_member_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.unique_member_number, range, value, display)
@@ -7682,6 +8381,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.unused_1 = {}
 -- Size: Unused 1
 nsekenya_nairobibonds_marketdata_mits_v2_14.unused_1.size = 1
 
+-- Parse: Unused 1
+nsekenya_nairobibonds_marketdata_mits_v2_14.unused_1.parse = TvbRange.bytes
+
 -- Display: Unused 1
 nsekenya_nairobibonds_marketdata_mits_v2_14.unused_1.display = function(value)
   return "Unused 1: "..value
@@ -7691,7 +8393,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.unused_1.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.unused_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.unused_1.parse(range):tohex(false, " ")
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.unused_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.unused_1, range, range:raw(), display)
@@ -7705,6 +8407,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.unused_12 = {}
 -- Size: Unused 12
 nsekenya_nairobibonds_marketdata_mits_v2_14.unused_12.size = 12
 
+-- Parse: Unused 12
+nsekenya_nairobibonds_marketdata_mits_v2_14.unused_12.parse = TvbRange.bytes
+
 -- Display: Unused 12
 nsekenya_nairobibonds_marketdata_mits_v2_14.unused_12.display = function(value)
   return "Unused 12: "..value
@@ -7714,7 +8419,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.unused_12.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.unused_12.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.unused_12.parse(range):tohex(false, " ")
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.unused_12.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.unused_12, range, range:raw(), display)
@@ -7728,6 +8433,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.unused_17 = {}
 -- Size: Unused 17
 nsekenya_nairobibonds_marketdata_mits_v2_14.unused_17.size = 17
 
+-- Parse: Unused 17
+nsekenya_nairobibonds_marketdata_mits_v2_14.unused_17.parse = TvbRange.bytes
+
 -- Display: Unused 17
 nsekenya_nairobibonds_marketdata_mits_v2_14.unused_17.display = function(value)
   return "Unused 17: "..value
@@ -7737,7 +8445,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.unused_17.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.unused_17.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.unused_17.parse(range):tohex(false, " ")
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.unused_17.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.unused_17, range, range:raw(), display)
@@ -7751,6 +8459,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.unused_21 = {}
 -- Size: Unused 21
 nsekenya_nairobibonds_marketdata_mits_v2_14.unused_21.size = 21
 
+-- Parse: Unused 21
+nsekenya_nairobibonds_marketdata_mits_v2_14.unused_21.parse = TvbRange.bytes
+
 -- Display: Unused 21
 nsekenya_nairobibonds_marketdata_mits_v2_14.unused_21.display = function(value)
   return "Unused 21: "..value
@@ -7760,7 +8471,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.unused_21.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.unused_21.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.unused_21.parse(range):tohex(false, " ")
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.unused_21.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.unused_21, range, range:raw(), display)
@@ -7774,6 +8485,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.unused_4 = {}
 -- Size: Unused 4
 nsekenya_nairobibonds_marketdata_mits_v2_14.unused_4.size = 4
 
+-- Parse: Unused 4
+nsekenya_nairobibonds_marketdata_mits_v2_14.unused_4.parse = TvbRange.bytes
+
 -- Display: Unused 4
 nsekenya_nairobibonds_marketdata_mits_v2_14.unused_4.display = function(value)
   return "Unused 4: "..value
@@ -7783,7 +8497,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.unused_4.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.unused_4.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.unused_4.parse(range):tohex(false, " ")
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.unused_4.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.unused_4, range, range:raw(), display)
@@ -7797,6 +8511,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.unused_5 = {}
 -- Size: Unused 5
 nsekenya_nairobibonds_marketdata_mits_v2_14.unused_5.size = 5
 
+-- Parse: Unused 5
+nsekenya_nairobibonds_marketdata_mits_v2_14.unused_5.parse = TvbRange.bytes
+
 -- Display: Unused 5
 nsekenya_nairobibonds_marketdata_mits_v2_14.unused_5.display = function(value)
   return "Unused 5: "..value
@@ -7806,7 +8523,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.unused_5.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.unused_5.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.unused_5.parse(range):tohex(false, " ")
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.unused_5.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.unused_5, range, range:raw(), display)
@@ -7820,6 +8537,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.unused_8 = {}
 -- Size: Unused 8
 nsekenya_nairobibonds_marketdata_mits_v2_14.unused_8.size = 8
 
+-- Parse: Unused 8
+nsekenya_nairobibonds_marketdata_mits_v2_14.unused_8.parse = TvbRange.bytes
+
 -- Display: Unused 8
 nsekenya_nairobibonds_marketdata_mits_v2_14.unused_8.display = function(value)
   return "Unused 8: "..value
@@ -7829,7 +8549,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.unused_8.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.unused_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.unused_8.parse(range):tohex(false, " ")
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.unused_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.unused_8, range, range:raw(), display)
@@ -7882,6 +8602,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.user_name_length_byte = {}
 -- Size: User Name Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.user_name_length_byte.size = 1
 
+-- Parse: User Name Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.user_name_length_byte.parse = TvbRange.uint
+
 -- Display: User Name Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.user_name_length_byte.display = function(value)
   return "User Name Length Byte: "..value
@@ -7891,7 +8614,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.user_name_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.user_name_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.user_name_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.user_name_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.user_name_length_byte, range, value, display)
@@ -7905,6 +8628,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.user_number = {}
 -- Size: User Number
 nsekenya_nairobibonds_marketdata_mits_v2_14.user_number.size = 4
 
+-- Parse: User Number
+nsekenya_nairobibonds_marketdata_mits_v2_14.user_number.parse = TvbRange.le_int
+
 -- Display: User Number
 nsekenya_nairobibonds_marketdata_mits_v2_14.user_number.display = function(value)
   return "User Number: "..value
@@ -7914,7 +8640,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.user_number.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.user_number.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.user_number.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.user_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.user_number, range, value, display)
@@ -7928,6 +8654,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.validated_at_csd = {}
 -- Size: Validated At Csd
 nsekenya_nairobibonds_marketdata_mits_v2_14.validated_at_csd.size = 1
 
+-- Parse: Validated At Csd
+nsekenya_nairobibonds_marketdata_mits_v2_14.validated_at_csd.parse = TvbRange.uint
+
 -- Display: Validated At Csd
 nsekenya_nairobibonds_marketdata_mits_v2_14.validated_at_csd.display = function(value)
   return "Validated At Csd: "..value
@@ -7937,7 +8666,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.validated_at_csd.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.validated_at_csd.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.validated_at_csd.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.validated_at_csd.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.validated_at_csd, range, value, display)
@@ -7951,6 +8680,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.vat = {}
 -- Size: Vat
 nsekenya_nairobibonds_marketdata_mits_v2_14.vat.size = 1
 
+-- Parse: Vat
+nsekenya_nairobibonds_marketdata_mits_v2_14.vat.parse = TvbRange.uint
+
 -- Display: Vat
 nsekenya_nairobibonds_marketdata_mits_v2_14.vat.display = function(value)
   return "Vat: "..value
@@ -7960,7 +8692,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.vat.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.vat.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.vat.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.vat.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.vat, range, value, display)
@@ -8018,6 +8750,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.vetting_agent_contact_length_byte = 
 -- Size: Vetting Agent Contact Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.vetting_agent_contact_length_byte.size = 1
 
+-- Parse: Vetting Agent Contact Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.vetting_agent_contact_length_byte.parse = TvbRange.uint
+
 -- Display: Vetting Agent Contact Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.vetting_agent_contact_length_byte.display = function(value)
   return "Vetting Agent Contact Length Byte: "..value
@@ -8027,7 +8762,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.vetting_agent_contact_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.vetting_agent_contact_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.vetting_agent_contact_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.vetting_agent_contact_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.vetting_agent_contact_length_byte, range, value, display)
@@ -8085,6 +8820,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.vetting_agent_name_length_byte = {}
 -- Size: Vetting Agent Name Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.vetting_agent_name_length_byte.size = 1
 
+-- Parse: Vetting Agent Name Length Byte
+nsekenya_nairobibonds_marketdata_mits_v2_14.vetting_agent_name_length_byte.parse = TvbRange.uint
+
 -- Display: Vetting Agent Name Length Byte
 nsekenya_nairobibonds_marketdata_mits_v2_14.vetting_agent_name_length_byte.display = function(value)
   return "Vetting Agent Name Length Byte: "..value
@@ -8094,7 +8832,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.vetting_agent_name_length_byte.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.vetting_agent_name_length_byte.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.vetting_agent_name_length_byte.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.vetting_agent_name_length_byte.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.vetting_agent_name_length_byte, range, value, display)
@@ -8108,6 +8846,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.volatility = {}
 -- Size: Volatility
 nsekenya_nairobibonds_marketdata_mits_v2_14.volatility.size = 8
 
+-- Parse: Volatility
+nsekenya_nairobibonds_marketdata_mits_v2_14.volatility.parse = TvbRange.le_float
+
 -- Display: Volatility
 nsekenya_nairobibonds_marketdata_mits_v2_14.volatility.display = function(value)
   return "Volatility: "..value
@@ -8117,7 +8858,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.volatility.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.volatility.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.volatility.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.volatility.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.volatility, range, value, display)
@@ -8131,6 +8872,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.volatility_rounding_places = {}
 -- Size: Volatility Rounding Places
 nsekenya_nairobibonds_marketdata_mits_v2_14.volatility_rounding_places.size = 4
 
+-- Parse: Volatility Rounding Places
+nsekenya_nairobibonds_marketdata_mits_v2_14.volatility_rounding_places.parse = TvbRange.le_int
+
 -- Display: Volatility Rounding Places
 nsekenya_nairobibonds_marketdata_mits_v2_14.volatility_rounding_places.display = function(value)
   return "Volatility Rounding Places: "..value
@@ -8140,7 +8884,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.volatility_rounding_places.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.volatility_rounding_places.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.volatility_rounding_places.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.volatility_rounding_places.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.volatility_rounding_places, range, value, display)
@@ -8154,6 +8898,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.vsr = {}
 -- Size: Vsr
 nsekenya_nairobibonds_marketdata_mits_v2_14.vsr.size = 8
 
+-- Parse: Vsr
+nsekenya_nairobibonds_marketdata_mits_v2_14.vsr.parse = TvbRange.le_float
+
 -- Display: Vsr
 nsekenya_nairobibonds_marketdata_mits_v2_14.vsr.display = function(value)
   return "Vsr: "..value
@@ -8163,7 +8910,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.vsr.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.vsr.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.vsr.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.vsr.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.vsr, range, value, display)
@@ -8177,6 +8924,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.vwap = {}
 -- Size: Vwap
 nsekenya_nairobibonds_marketdata_mits_v2_14.vwap.size = 8
 
+-- Parse: Vwap
+nsekenya_nairobibonds_marketdata_mits_v2_14.vwap.parse = TvbRange.le_float
+
 -- Display: Vwap
 nsekenya_nairobibonds_marketdata_mits_v2_14.vwap.display = function(value)
   return "Vwap: "..value
@@ -8186,7 +8936,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.vwap.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.vwap.size
   local range = buffer(offset, length)
-  local value = range:le_float()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.vwap.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.vwap.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.vwap, range, value, display)
@@ -8200,6 +8950,9 @@ nsekenya_nairobibonds_marketdata_mits_v2_14.year = {}
 -- Size: Year
 nsekenya_nairobibonds_marketdata_mits_v2_14.year.size = 4
 
+-- Parse: Year
+nsekenya_nairobibonds_marketdata_mits_v2_14.year.parse = TvbRange.le_int
+
 -- Display: Year
 nsekenya_nairobibonds_marketdata_mits_v2_14.year.display = function(value)
   return "Year: "..value
@@ -8209,7 +8962,7 @@ end
 nsekenya_nairobibonds_marketdata_mits_v2_14.year.dissect = function(buffer, offset, packet, parent)
   local length = nsekenya_nairobibonds_marketdata_mits_v2_14.year.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = nsekenya_nairobibonds_marketdata_mits_v2_14.year.parse(range)
   local display = nsekenya_nairobibonds_marketdata_mits_v2_14.year.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_nsekenya_nairobibonds_marketdata_mits_v2_14.fields.year, range, value, display)

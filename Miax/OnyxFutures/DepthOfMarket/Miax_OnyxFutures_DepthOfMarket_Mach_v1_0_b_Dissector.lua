@@ -109,9 +109,9 @@ omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.instrument_leg_index = Pro
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.experts.undecoded = ProtoExpert.new("omi.miax.onyxfutures.depthofmarket.mach.v1.0.b.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.experts.trailing_bytes = ProtoExpert.new("omi.miax.onyxfutures.depthofmarket.mach.v1.0.b.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.experts.packet_length_too_small = ProtoExpert.new("omi.miax.onyxfutures.depthofmarket.mach.v1.0.b.packetlengthtoosmall", "Packet Length too small to reach the end of its Mach Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.experts.undecoded = ProtoExpert.new("miax.onyxfutures.depthofmarket.mach.v1.0.b.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.experts.trailing_bytes = ProtoExpert.new("miax.onyxfutures.depthofmarket.mach.v1.0.b.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.experts.packet_length_too_small = ProtoExpert.new("miax.onyxfutures.depthofmarket.mach.v1.0.b.packetlengthtoosmall", "Packet Length too small to reach the end of its Mach Packet Header", expert.group.MALFORMED, expert.severity.ERROR)
 
 -----------------------------------------------------------------------
 -- Miax OnyxFutures DepthOfMarket Mach 1.0.b Formatting
@@ -213,6 +213,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.aggressor_side = {}
 -- Size: Aggressor Side
 miax_onyxfutures_depthofmarket_mach_v1_0_b.aggressor_side.size = 1
 
+-- Parse: Aggressor Side
+miax_onyxfutures_depthofmarket_mach_v1_0_b.aggressor_side.parse = TvbRange.string
+
 -- Display: Aggressor Side
 miax_onyxfutures_depthofmarket_mach_v1_0_b.aggressor_side.labels = {
   ["B"] = "Aggressor Side: Buy (B)",
@@ -228,7 +231,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.aggressor_side.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.aggressor_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.aggressor_side.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.aggressor_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.aggressor_side, range, value, display)
@@ -241,6 +244,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.anticipated_opening_price = {}
 
 -- Size: Anticipated Opening Price
 miax_onyxfutures_depthofmarket_mach_v1_0_b.anticipated_opening_price.size = 8
+
+-- Parse: Anticipated Opening Price
+miax_onyxfutures_depthofmarket_mach_v1_0_b.anticipated_opening_price.parse = TvbRange.le_int64
 
 -- Display: Anticipated Opening Price
 miax_onyxfutures_depthofmarket_mach_v1_0_b.anticipated_opening_price.display = function(raw, value)
@@ -266,7 +272,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.anticipated_opening_price.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.anticipated_opening_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = miax_onyxfutures_depthofmarket_mach_v1_0_b.anticipated_opening_price.parse(range)
   local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.anticipated_opening_price.translate(raw)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.anticipated_opening_price.display(raw, value, buffer, offset, packet, parent)
 
@@ -281,6 +287,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.buy_order_id = {}
 -- Size: Buy Order Id
 miax_onyxfutures_depthofmarket_mach_v1_0_b.buy_order_id.size = 8
 
+-- Parse: Buy Order Id
+miax_onyxfutures_depthofmarket_mach_v1_0_b.buy_order_id.parse = TvbRange.le_uint64
+
 -- Display: Buy Order Id
 miax_onyxfutures_depthofmarket_mach_v1_0_b.buy_order_id.display = function(value)
   return "Buy Order Id: "..value
@@ -290,7 +299,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.buy_order_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.buy_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.buy_order_id.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.buy_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.buy_order_id, range, value, display)
@@ -304,6 +313,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.correction_number = {}
 -- Size: Correction Number
 miax_onyxfutures_depthofmarket_mach_v1_0_b.correction_number.size = 1
 
+-- Parse: Correction Number
+miax_onyxfutures_depthofmarket_mach_v1_0_b.correction_number.parse = TvbRange.uint
+
 -- Display: Correction Number
 miax_onyxfutures_depthofmarket_mach_v1_0_b.correction_number.display = function(value)
   return "Correction Number: "..value
@@ -313,7 +325,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.correction_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.correction_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.correction_number.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.correction_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.correction_number, range, value, display)
@@ -326,6 +338,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.currency = {}
 
 -- Size: Currency
 miax_onyxfutures_depthofmarket_mach_v1_0_b.currency.size = 1
+
+-- Parse: Currency
+miax_onyxfutures_depthofmarket_mach_v1_0_b.currency.parse = TvbRange.string
 
 -- Display: Currency
 miax_onyxfutures_depthofmarket_mach_v1_0_b.currency.labels = {
@@ -340,7 +355,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.currency.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.currency.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.currency.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.currency.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.currency, range, value, display)
@@ -404,6 +419,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.high_limit_price = {}
 -- Size: High Limit Price
 miax_onyxfutures_depthofmarket_mach_v1_0_b.high_limit_price.size = 8
 
+-- Parse: High Limit Price
+miax_onyxfutures_depthofmarket_mach_v1_0_b.high_limit_price.parse = TvbRange.le_int64
+
 -- Display: High Limit Price
 miax_onyxfutures_depthofmarket_mach_v1_0_b.high_limit_price.display = function(value)
   return "High Limit Price: "..value
@@ -418,7 +436,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.high_limit_price.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.high_limit_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = miax_onyxfutures_depthofmarket_mach_v1_0_b.high_limit_price.parse(range)
   local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.high_limit_price.translate(raw)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.high_limit_price.display(value, buffer, offset, packet, parent)
 
@@ -433,6 +451,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.instrument_id = {}
 -- Size: Instrument Id
 miax_onyxfutures_depthofmarket_mach_v1_0_b.instrument_id.size = 4
 
+-- Parse: Instrument Id
+miax_onyxfutures_depthofmarket_mach_v1_0_b.instrument_id.parse = TvbRange.le_uint
+
 -- Display: Instrument Id
 miax_onyxfutures_depthofmarket_mach_v1_0_b.instrument_id.display = function(value)
   return "Instrument Id: "..value
@@ -442,7 +463,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.instrument_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.instrument_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.instrument_id.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.instrument_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.instrument_id, range, value, display)
@@ -455,6 +476,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.instrument_id_source = {}
 
 -- Size: Instrument Id Source
 miax_onyxfutures_depthofmarket_mach_v1_0_b.instrument_id_source.size = 1
+
+-- Parse: Instrument Id Source
+miax_onyxfutures_depthofmarket_mach_v1_0_b.instrument_id_source.parse = TvbRange.string
 
 -- Display: Instrument Id Source
 miax_onyxfutures_depthofmarket_mach_v1_0_b.instrument_id_source.labels = {
@@ -469,7 +493,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.instrument_id_source.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.instrument_id_source.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.instrument_id_source.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.instrument_id_source.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.instrument_id_source, range, value, display)
@@ -482,6 +506,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.instrument_type = {}
 
 -- Size: Instrument Type
 miax_onyxfutures_depthofmarket_mach_v1_0_b.instrument_type.size = 1
+
+-- Parse: Instrument Type
+miax_onyxfutures_depthofmarket_mach_v1_0_b.instrument_type.parse = TvbRange.string
 
 -- Display: Instrument Type
 miax_onyxfutures_depthofmarket_mach_v1_0_b.instrument_type.labels = {
@@ -496,7 +523,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.instrument_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.instrument_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.instrument_type.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.instrument_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.instrument_type, range, value, display)
@@ -510,6 +537,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.leg_ratio = {}
 -- Size: Leg Ratio
 miax_onyxfutures_depthofmarket_mach_v1_0_b.leg_ratio.size = 4
 
+-- Parse: Leg Ratio
+miax_onyxfutures_depthofmarket_mach_v1_0_b.leg_ratio.parse = TvbRange.le_int
+
 -- Display: Leg Ratio
 miax_onyxfutures_depthofmarket_mach_v1_0_b.leg_ratio.display = function(value)
   return "Leg Ratio: "..value
@@ -519,7 +549,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.leg_ratio.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.leg_ratio.size
   local range = buffer(offset, length)
-  local value = range:le_int()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.leg_ratio.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.leg_ratio.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.leg_ratio, range, value, display)
@@ -532,6 +562,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.low_limit_price = {}
 
 -- Size: Low Limit Price
 miax_onyxfutures_depthofmarket_mach_v1_0_b.low_limit_price.size = 8
+
+-- Parse: Low Limit Price
+miax_onyxfutures_depthofmarket_mach_v1_0_b.low_limit_price.parse = TvbRange.le_int64
 
 -- Display: Low Limit Price
 miax_onyxfutures_depthofmarket_mach_v1_0_b.low_limit_price.display = function(value)
@@ -547,7 +580,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.low_limit_price.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.low_limit_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = miax_onyxfutures_depthofmarket_mach_v1_0_b.low_limit_price.parse(range)
   local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.low_limit_price.translate(raw)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.low_limit_price.display(value, buffer, offset, packet, parent)
 
@@ -561,6 +594,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.market_state = {}
 
 -- Size: Market State
 miax_onyxfutures_depthofmarket_mach_v1_0_b.market_state.size = 1
+
+-- Parse: Market State
+miax_onyxfutures_depthofmarket_mach_v1_0_b.market_state.parse = TvbRange.uint
 
 -- Display: Market State
 miax_onyxfutures_depthofmarket_mach_v1_0_b.market_state.labels = {
@@ -578,7 +614,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.market_state.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.market_state.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.market_state.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.market_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.market_state, range, value, display)
@@ -591,6 +627,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.match_algorithm = {}
 
 -- Size: Match Algorithm
 miax_onyxfutures_depthofmarket_mach_v1_0_b.match_algorithm.size = 1
+
+-- Parse: Match Algorithm
+miax_onyxfutures_depthofmarket_mach_v1_0_b.match_algorithm.parse = TvbRange.string
 
 -- Display: Match Algorithm
 miax_onyxfutures_depthofmarket_mach_v1_0_b.match_algorithm.labels = {
@@ -605,7 +644,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.match_algorithm.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.match_algorithm.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.match_algorithm.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.match_algorithm.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.match_algorithm, range, value, display)
@@ -619,6 +658,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.maturity_month_year = {}
 -- Size: Maturity Month Year
 miax_onyxfutures_depthofmarket_mach_v1_0_b.maturity_month_year.size = 4
 
+-- Parse: Maturity Month Year
+miax_onyxfutures_depthofmarket_mach_v1_0_b.maturity_month_year.parse = TvbRange.le_uint
+
 -- Display: Maturity Month Year
 miax_onyxfutures_depthofmarket_mach_v1_0_b.maturity_month_year.display = function(value)
   return "Maturity Month Year: "..value
@@ -628,7 +670,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.maturity_month_year.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.maturity_month_year.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.maturity_month_year.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.maturity_month_year.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.maturity_month_year, range, value, display)
@@ -642,6 +684,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.maximum_size = {}
 -- Size: Maximum Size
 miax_onyxfutures_depthofmarket_mach_v1_0_b.maximum_size.size = 4
 
+-- Parse: Maximum Size
+miax_onyxfutures_depthofmarket_mach_v1_0_b.maximum_size.parse = TvbRange.le_uint
+
 -- Display: Maximum Size
 miax_onyxfutures_depthofmarket_mach_v1_0_b.maximum_size.display = function(value)
   return "Maximum Size: "..value
@@ -651,7 +696,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.maximum_size.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.maximum_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.maximum_size.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.maximum_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.maximum_size, range, value, display)
@@ -664,6 +709,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.message_type = {}
 
 -- Size: Message Type
 miax_onyxfutures_depthofmarket_mach_v1_0_b.message_type.size = 1
+
+-- Parse: Message Type
+miax_onyxfutures_depthofmarket_mach_v1_0_b.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 miax_onyxfutures_depthofmarket_mach_v1_0_b.message_type.labels = {
@@ -691,7 +739,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.message_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.message_type.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.message_type, range, value, display)
@@ -705,6 +753,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.minimum_size = {}
 -- Size: Minimum Size
 miax_onyxfutures_depthofmarket_mach_v1_0_b.minimum_size.size = 4
 
+-- Parse: Minimum Size
+miax_onyxfutures_depthofmarket_mach_v1_0_b.minimum_size.parse = TvbRange.le_uint
+
 -- Display: Minimum Size
 miax_onyxfutures_depthofmarket_mach_v1_0_b.minimum_size.display = function(value)
   return "Minimum Size: "..value
@@ -714,7 +765,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.minimum_size.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.minimum_size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.minimum_size.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.minimum_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.minimum_size, range, value, display)
@@ -728,6 +779,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.number_of_legs = {}
 -- Size: Number Of Legs
 miax_onyxfutures_depthofmarket_mach_v1_0_b.number_of_legs.size = 1
 
+-- Parse: Number Of Legs
+miax_onyxfutures_depthofmarket_mach_v1_0_b.number_of_legs.parse = TvbRange.uint
+
 -- Display: Number Of Legs
 miax_onyxfutures_depthofmarket_mach_v1_0_b.number_of_legs.display = function(value)
   return "Number Of Legs: "..value
@@ -737,7 +791,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.number_of_legs.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.number_of_legs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.number_of_legs.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.number_of_legs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.number_of_legs, range, value, display)
@@ -751,6 +805,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.open_interest_quantity = {}
 -- Size: Open Interest Quantity
 miax_onyxfutures_depthofmarket_mach_v1_0_b.open_interest_quantity.size = 4
 
+-- Parse: Open Interest Quantity
+miax_onyxfutures_depthofmarket_mach_v1_0_b.open_interest_quantity.parse = TvbRange.le_uint
+
 -- Display: Open Interest Quantity
 miax_onyxfutures_depthofmarket_mach_v1_0_b.open_interest_quantity.display = function(value)
   return "Open Interest Quantity: "..value
@@ -760,7 +817,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.open_interest_quantity.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.open_interest_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.open_interest_quantity.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.open_interest_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.open_interest_quantity, range, value, display)
@@ -774,6 +831,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.opening_match_quantity = {}
 -- Size: Opening Match Quantity
 miax_onyxfutures_depthofmarket_mach_v1_0_b.opening_match_quantity.size = 4
 
+-- Parse: Opening Match Quantity
+miax_onyxfutures_depthofmarket_mach_v1_0_b.opening_match_quantity.parse = TvbRange.le_uint
+
 -- Display: Opening Match Quantity
 miax_onyxfutures_depthofmarket_mach_v1_0_b.opening_match_quantity.display = function(value)
   return "Opening Match Quantity: "..value
@@ -783,7 +843,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.opening_match_quantity.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.opening_match_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.opening_match_quantity.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.opening_match_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.opening_match_quantity, range, value, display)
@@ -797,6 +857,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.order_id = {}
 -- Size: Order Id
 miax_onyxfutures_depthofmarket_mach_v1_0_b.order_id.size = 8
 
+-- Parse: Order Id
+miax_onyxfutures_depthofmarket_mach_v1_0_b.order_id.parse = TvbRange.le_uint64
+
 -- Display: Order Id
 miax_onyxfutures_depthofmarket_mach_v1_0_b.order_id.display = function(value)
   return "Order Id: "..value
@@ -806,7 +869,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.order_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.order_id.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.order_id, range, value, display)
@@ -819,6 +882,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.order_side = {}
 
 -- Size: Order Side
 miax_onyxfutures_depthofmarket_mach_v1_0_b.order_side.size = 1
+
+-- Parse: Order Side
+miax_onyxfutures_depthofmarket_mach_v1_0_b.order_side.parse = TvbRange.string
 
 -- Display: Order Side
 miax_onyxfutures_depthofmarket_mach_v1_0_b.order_side.labels = {
@@ -834,7 +900,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.order_side.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.order_side.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.order_side.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.order_side.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.order_side, range, value, display)
@@ -847,6 +913,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.order_type = {}
 
 -- Size: Order Type
 miax_onyxfutures_depthofmarket_mach_v1_0_b.order_type.size = 1
+
+-- Parse: Order Type
+miax_onyxfutures_depthofmarket_mach_v1_0_b.order_type.parse = TvbRange.string
 
 -- Display: Order Type
 miax_onyxfutures_depthofmarket_mach_v1_0_b.order_type.labels = {
@@ -863,7 +932,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.order_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.order_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.order_type.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.order_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.order_type, range, value, display)
@@ -877,6 +946,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.packet_length = {}
 -- Size: Packet Length
 miax_onyxfutures_depthofmarket_mach_v1_0_b.packet_length.size = 2
 
+-- Parse: Packet Length
+miax_onyxfutures_depthofmarket_mach_v1_0_b.packet_length.parse = TvbRange.le_uint
+
 -- Display: Packet Length
 miax_onyxfutures_depthofmarket_mach_v1_0_b.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -886,7 +958,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.packet_length.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.packet_length.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.packet_length, range, value, display)
@@ -899,6 +971,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.packet_type = {}
 
 -- Size: Packet Type
 miax_onyxfutures_depthofmarket_mach_v1_0_b.packet_type.size = 1
+
+-- Parse: Packet Type
+miax_onyxfutures_depthofmarket_mach_v1_0_b.packet_type.parse = TvbRange.uint
 
 -- Display: Packet Type
 miax_onyxfutures_depthofmarket_mach_v1_0_b.packet_type.labels = {
@@ -916,7 +991,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.packet_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.packet_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.packet_type.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.packet_type, range, value, display)
@@ -929,6 +1004,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.price = {}
 
 -- Size: Price
 miax_onyxfutures_depthofmarket_mach_v1_0_b.price.size = 8
+
+-- Parse: Price
+miax_onyxfutures_depthofmarket_mach_v1_0_b.price.parse = TvbRange.le_int64
 
 -- Display: Price
 miax_onyxfutures_depthofmarket_mach_v1_0_b.price.display = function(value)
@@ -944,7 +1022,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.price.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = miax_onyxfutures_depthofmarket_mach_v1_0_b.price.parse(range)
   local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.price.translate(raw)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.price.display(value, buffer, offset, packet, parent)
 
@@ -982,6 +1060,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.reserved_16 = {}
 -- Size: Reserved 16
 miax_onyxfutures_depthofmarket_mach_v1_0_b.reserved_16.size = 16
 
+-- Parse: Reserved 16
+miax_onyxfutures_depthofmarket_mach_v1_0_b.reserved_16.parse = TvbRange.bytes
+
 -- Display: Reserved 16
 miax_onyxfutures_depthofmarket_mach_v1_0_b.reserved_16.display = function(value)
   return "Reserved 16: "..value
@@ -991,7 +1072,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.reserved_16.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.reserved_16.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.reserved_16.parse(range):tohex(false, " ")
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.reserved_16.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.reserved_16, range, range:raw(), display)
@@ -1005,6 +1086,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.reserved_8 = {}
 -- Size: Reserved 8
 miax_onyxfutures_depthofmarket_mach_v1_0_b.reserved_8.size = 8
 
+-- Parse: Reserved 8
+miax_onyxfutures_depthofmarket_mach_v1_0_b.reserved_8.parse = TvbRange.bytes
+
 -- Display: Reserved 8
 miax_onyxfutures_depthofmarket_mach_v1_0_b.reserved_8.display = function(value)
   return "Reserved 8: "..value
@@ -1014,7 +1098,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.reserved_8.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.reserved_8.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.reserved_8.parse(range):tohex(false, " ")
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.reserved_8.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.reserved_8, range, range:raw(), display)
@@ -1028,6 +1112,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.sell_order_id = {}
 -- Size: Sell Order Id
 miax_onyxfutures_depthofmarket_mach_v1_0_b.sell_order_id.size = 8
 
+-- Parse: Sell Order Id
+miax_onyxfutures_depthofmarket_mach_v1_0_b.sell_order_id.parse = TvbRange.le_uint64
+
 -- Display: Sell Order Id
 miax_onyxfutures_depthofmarket_mach_v1_0_b.sell_order_id.display = function(value)
   return "Sell Order Id: "..value
@@ -1037,7 +1124,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.sell_order_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.sell_order_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.sell_order_id.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.sell_order_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.sell_order_id, range, value, display)
@@ -1051,6 +1138,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.sequence_number = {}
 -- Size: Sequence Number
 miax_onyxfutures_depthofmarket_mach_v1_0_b.sequence_number.size = 8
 
+-- Parse: Sequence Number
+miax_onyxfutures_depthofmarket_mach_v1_0_b.sequence_number.parse = TvbRange.le_uint64
+
 -- Display: Sequence Number
 miax_onyxfutures_depthofmarket_mach_v1_0_b.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1060,7 +1150,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.sequence_number.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.sequence_number, range, value, display)
@@ -1074,6 +1164,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.session_id = {}
 -- Size: Session Id
 miax_onyxfutures_depthofmarket_mach_v1_0_b.session_id.size = 1
 
+-- Parse: Session Id
+miax_onyxfutures_depthofmarket_mach_v1_0_b.session_id.parse = TvbRange.uint
+
 -- Display: Session Id
 miax_onyxfutures_depthofmarket_mach_v1_0_b.session_id.display = function(value)
   return "Session Id: "..value
@@ -1083,7 +1176,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.session_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.session_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.session_id.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.session_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.session_id, range, value, display)
@@ -1097,6 +1190,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.session_number = {}
 -- Size: Session Number
 miax_onyxfutures_depthofmarket_mach_v1_0_b.session_number.size = 1
 
+-- Parse: Session Number
+miax_onyxfutures_depthofmarket_mach_v1_0_b.session_number.parse = TvbRange.uint
+
 -- Display: Session Number
 miax_onyxfutures_depthofmarket_mach_v1_0_b.session_number.display = function(value)
   return "Session Number: "..value
@@ -1106,7 +1202,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.session_number.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.session_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.session_number.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.session_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.session_number, range, value, display)
@@ -1119,6 +1215,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_currency = {}
 
 -- Size: Settlement Currency
 miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_currency.size = 1
+
+-- Parse: Settlement Currency
+miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_currency.parse = TvbRange.string
 
 -- Display: Settlement Currency
 miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_currency.labels = {
@@ -1133,7 +1232,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_currency.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_currency.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_currency.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_currency.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.settlement_currency, range, value, display)
@@ -1146,6 +1245,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_price = {}
 
 -- Size: Settlement Price
 miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_price.size = 8
+
+-- Parse: Settlement Price
+miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_price.parse = TvbRange.le_int64
 
 -- Display: Settlement Price
 miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_price.display = function(value)
@@ -1161,7 +1263,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_price.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_price.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_price.parse(range)
   local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_price.translate(raw)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_price.display(value, buffer, offset, packet, parent)
 
@@ -1175,6 +1277,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_price_type = {}
 
 -- Size: Settlement Price Type
 miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_price_type.size = 1
+
+-- Parse: Settlement Price Type
+miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_price_type.parse = TvbRange.string
 
 -- Display: Settlement Price Type
 miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_price_type.labels = {
@@ -1190,7 +1295,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_price_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_price_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_price_type.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_price_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.settlement_price_type, range, value, display)
@@ -1203,6 +1308,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_price_type_calc_method = {
 
 -- Size: Settlement Price Type Calc Method
 miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_price_type_calc_method.size = 1
+
+-- Parse: Settlement Price Type Calc Method
+miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_price_type_calc_method.parse = TvbRange.string
 
 -- Display: Settlement Price Type Calc Method
 miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_price_type_calc_method.labels = {
@@ -1218,7 +1326,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_price_type_calc_method.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_price_type_calc_method.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_price_type_calc_method.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.settlement_price_type_calc_method.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.settlement_price_type_calc_method, range, value, display)
@@ -1232,6 +1340,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.size = {}
 -- Size: Size
 miax_onyxfutures_depthofmarket_mach_v1_0_b.size.size = 4
 
+-- Parse: Size
+miax_onyxfutures_depthofmarket_mach_v1_0_b.size.parse = TvbRange.le_uint
+
 -- Display: Size
 miax_onyxfutures_depthofmarket_mach_v1_0_b.size.display = function(value)
   return "Size: "..value
@@ -1241,7 +1352,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.size.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.size.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.size.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.size, range, value, display)
@@ -1254,6 +1365,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.spread_type = {}
 
 -- Size: Spread Type
 miax_onyxfutures_depthofmarket_mach_v1_0_b.spread_type.size = 1
+
+-- Parse: Spread Type
+miax_onyxfutures_depthofmarket_mach_v1_0_b.spread_type.parse = TvbRange.string
 
 -- Display: Spread Type
 miax_onyxfutures_depthofmarket_mach_v1_0_b.spread_type.labels = {
@@ -1270,7 +1384,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.spread_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.spread_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.spread_type.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.spread_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.spread_type, range, value, display)
@@ -1283,6 +1397,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.system_status = {}
 
 -- Size: System Status
 miax_onyxfutures_depthofmarket_mach_v1_0_b.system_status.size = 1
+
+-- Parse: System Status
+miax_onyxfutures_depthofmarket_mach_v1_0_b.system_status.parse = TvbRange.string
 
 -- Display: System Status
 miax_onyxfutures_depthofmarket_mach_v1_0_b.system_status.labels = {
@@ -1300,7 +1417,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.system_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.system_status.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.system_status.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.system_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.system_status, range, value, display)
@@ -1313,6 +1430,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.tick = {}
 
 -- Size: Tick
 miax_onyxfutures_depthofmarket_mach_v1_0_b.tick.size = 8
+
+-- Parse: Tick
+miax_onyxfutures_depthofmarket_mach_v1_0_b.tick.parse = TvbRange.le_int64
 
 -- Display: Tick
 miax_onyxfutures_depthofmarket_mach_v1_0_b.tick.display = function(value)
@@ -1328,7 +1448,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.tick.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.tick.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = miax_onyxfutures_depthofmarket_mach_v1_0_b.tick.parse(range)
   local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.tick.translate(raw)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.tick.display(value, buffer, offset, packet, parent)
 
@@ -1343,11 +1463,14 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.timestamp = {}
 -- Size: Timestamp
 miax_onyxfutures_depthofmarket_mach_v1_0_b.timestamp.size = 8
 
+-- Parse: Timestamp
+miax_onyxfutures_depthofmarket_mach_v1_0_b.timestamp.parse = TvbRange.le_uint64
+
 -- Dissect: Timestamp
 miax_onyxfutures_depthofmarket_mach_v1_0_b.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.timestamp.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.timestamp.parse(range)
 
   -- The preference picks the field declared in its time base
   local field = omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.timestamp
@@ -1366,6 +1489,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.total_volume = {}
 -- Size: Total Volume
 miax_onyxfutures_depthofmarket_mach_v1_0_b.total_volume.size = 4
 
+-- Parse: Total Volume
+miax_onyxfutures_depthofmarket_mach_v1_0_b.total_volume.parse = TvbRange.le_uint
+
 -- Display: Total Volume
 miax_onyxfutures_depthofmarket_mach_v1_0_b.total_volume.display = function(value)
   return "Total Volume: "..value
@@ -1375,7 +1501,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.total_volume.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.total_volume.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.total_volume.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.total_volume.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.total_volume, range, value, display)
@@ -1389,6 +1515,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.trade_date = {}
 -- Size: Trade Date
 miax_onyxfutures_depthofmarket_mach_v1_0_b.trade_date.size = 2
 
+-- Parse: Trade Date
+miax_onyxfutures_depthofmarket_mach_v1_0_b.trade_date.parse = TvbRange.le_uint
+
 -- Display: Trade Date
 miax_onyxfutures_depthofmarket_mach_v1_0_b.trade_date.display = function(value)
   return string.format("Trade Date: %s", os.date("!%Y-%m-%d", value * 86400))
@@ -1398,7 +1527,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.trade_date.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.trade_date.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.trade_date.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.trade_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.trade_date, range, value, display)
@@ -1412,6 +1541,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.trade_id = {}
 -- Size: Trade Id
 miax_onyxfutures_depthofmarket_mach_v1_0_b.trade_id.size = 8
 
+-- Parse: Trade Id
+miax_onyxfutures_depthofmarket_mach_v1_0_b.trade_id.parse = TvbRange.le_uint64
+
 -- Display: Trade Id
 miax_onyxfutures_depthofmarket_mach_v1_0_b.trade_id.display = function(value)
   return "Trade Id: "..value
@@ -1421,7 +1553,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.trade_id.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.trade_id.size
   local range = buffer(offset, length)
-  local value = range:le_uint64()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.trade_id.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.trade_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.trade_id, range, value, display)
@@ -1434,6 +1566,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.trading_collar_variation = {}
 
 -- Size: Trading Collar Variation
 miax_onyxfutures_depthofmarket_mach_v1_0_b.trading_collar_variation.size = 8
+
+-- Parse: Trading Collar Variation
+miax_onyxfutures_depthofmarket_mach_v1_0_b.trading_collar_variation.parse = TvbRange.le_int64
 
 -- Display: Trading Collar Variation
 miax_onyxfutures_depthofmarket_mach_v1_0_b.trading_collar_variation.display = function(value)
@@ -1449,7 +1584,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.trading_collar_variation.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.trading_collar_variation.size
   local range = buffer(offset, length)
-  local raw = range:le_int64()
+  local raw = miax_onyxfutures_depthofmarket_mach_v1_0_b.trading_collar_variation.parse(range)
   local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.trading_collar_variation.translate(raw)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.trading_collar_variation.display(value, buffer, offset, packet, parent)
 
@@ -1463,6 +1598,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.trading_collar_variation_type = {}
 
 -- Size: Trading Collar Variation Type
 miax_onyxfutures_depthofmarket_mach_v1_0_b.trading_collar_variation_type.size = 1
+
+-- Parse: Trading Collar Variation Type
+miax_onyxfutures_depthofmarket_mach_v1_0_b.trading_collar_variation_type.parse = TvbRange.string
 
 -- Display: Trading Collar Variation Type
 miax_onyxfutures_depthofmarket_mach_v1_0_b.trading_collar_variation_type.labels = {
@@ -1478,7 +1616,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.trading_collar_variation_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.trading_collar_variation_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.trading_collar_variation_type.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.trading_collar_variation_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.trading_collar_variation_type, range, value, display)
@@ -1491,6 +1629,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.trading_status = {}
 
 -- Size: Trading Status
 miax_onyxfutures_depthofmarket_mach_v1_0_b.trading_status.size = 1
+
+-- Parse: Trading Status
+miax_onyxfutures_depthofmarket_mach_v1_0_b.trading_status.parse = TvbRange.uint
 
 -- Display: Trading Status
 miax_onyxfutures_depthofmarket_mach_v1_0_b.trading_status.labels = {
@@ -1510,7 +1651,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.trading_status.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.trading_status.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.trading_status.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.trading_status.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.trading_status, range, value, display)
@@ -1547,6 +1688,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.underlying_asset_type = {}
 -- Size: Underlying Asset Type
 miax_onyxfutures_depthofmarket_mach_v1_0_b.underlying_asset_type.size = 1
 
+-- Parse: Underlying Asset Type
+miax_onyxfutures_depthofmarket_mach_v1_0_b.underlying_asset_type.parse = TvbRange.string
+
 -- Display: Underlying Asset Type
 miax_onyxfutures_depthofmarket_mach_v1_0_b.underlying_asset_type.labels = {
   ["E"] = "Underlying Asset Type: Equity Index (E)",
@@ -1561,7 +1705,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.underlying_asset_type.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.underlying_asset_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.underlying_asset_type.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.underlying_asset_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.underlying_asset_type, range, value, display)
@@ -1603,6 +1747,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.unit_of_measure_quantity = {}
 -- Size: Unit Of Measure Quantity
 miax_onyxfutures_depthofmarket_mach_v1_0_b.unit_of_measure_quantity.size = 4
 
+-- Parse: Unit Of Measure Quantity
+miax_onyxfutures_depthofmarket_mach_v1_0_b.unit_of_measure_quantity.parse = TvbRange.le_uint
+
 -- Display: Unit Of Measure Quantity
 miax_onyxfutures_depthofmarket_mach_v1_0_b.unit_of_measure_quantity.display = function(value)
   return "Unit Of Measure Quantity: "..value
@@ -1612,7 +1759,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.unit_of_measure_quantity.dissect = function(buffer, offset, packet, parent)
   local length = miax_onyxfutures_depthofmarket_mach_v1_0_b.unit_of_measure_quantity.size
   local range = buffer(offset, length)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.unit_of_measure_quantity.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.unit_of_measure_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.unit_of_measure_quantity, range, value, display)
@@ -1870,6 +2017,9 @@ miax_onyxfutures_depthofmarket_mach_v1_0_b.modify_flags = {}
 -- Size: Modify Flags
 miax_onyxfutures_depthofmarket_mach_v1_0_b.modify_flags.size = 1
 
+-- Parse: Modify Flags
+miax_onyxfutures_depthofmarket_mach_v1_0_b.modify_flags.parse = TvbRange.le_uint
+
 -- Display: Modify Flags
 miax_onyxfutures_depthofmarket_mach_v1_0_b.modify_flags.display = function(range, value, packet, parent)
   local flags = {}
@@ -1896,7 +2046,7 @@ end
 miax_onyxfutures_depthofmarket_mach_v1_0_b.modify_flags.dissect = function(buffer, offset, packet, parent)
   local size = miax_onyxfutures_depthofmarket_mach_v1_0_b.modify_flags.size
   local range = buffer(offset, size)
-  local value = range:le_uint()
+  local value = miax_onyxfutures_depthofmarket_mach_v1_0_b.modify_flags.parse(range)
   local display = miax_onyxfutures_depthofmarket_mach_v1_0_b.modify_flags.display(range, value, packet, parent)
   local element = parent:add(omi_miax_onyxfutures_depthofmarket_mach_v1_0_b.fields.modify_flags, range, display)
 

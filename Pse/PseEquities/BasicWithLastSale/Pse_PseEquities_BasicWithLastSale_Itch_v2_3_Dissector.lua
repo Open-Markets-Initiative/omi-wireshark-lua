@@ -230,6 +230,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.best_bid_price = {}
 -- Size: Best Bid Price
 pse_pseequities_basicwithlastsale_itch_v2_3.best_bid_price.size = 4
 
+-- Parse: Best Bid Price
+pse_pseequities_basicwithlastsale_itch_v2_3.best_bid_price.parse = TvbRange.uint
+
 -- Display: Best Bid Price
 pse_pseequities_basicwithlastsale_itch_v2_3.best_bid_price.display = function(value)
   -- Check if field has value
@@ -244,7 +247,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.best_bid_price.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.best_bid_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.best_bid_price.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.best_bid_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.best_bid_price, range, value, display)
@@ -257,6 +260,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.best_bid_size = {}
 
 -- Size: Best Bid Size
 pse_pseequities_basicwithlastsale_itch_v2_3.best_bid_size.size = 8
+
+-- Parse: Best Bid Size
+pse_pseequities_basicwithlastsale_itch_v2_3.best_bid_size.parse = TvbRange.uint64
 
 -- Display: Best Bid Size
 pse_pseequities_basicwithlastsale_itch_v2_3.best_bid_size.display = function(value)
@@ -272,7 +278,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.best_bid_size.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.best_bid_size.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.best_bid_size.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.best_bid_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.best_bid_size, range, value, display)
@@ -285,6 +291,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.best_offer_price = {}
 
 -- Size: Best Offer Price
 pse_pseequities_basicwithlastsale_itch_v2_3.best_offer_price.size = 4
+
+-- Parse: Best Offer Price
+pse_pseequities_basicwithlastsale_itch_v2_3.best_offer_price.parse = TvbRange.uint
 
 -- Display: Best Offer Price
 pse_pseequities_basicwithlastsale_itch_v2_3.best_offer_price.display = function(value)
@@ -300,7 +309,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.best_offer_price.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.best_offer_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.best_offer_price.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.best_offer_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.best_offer_price, range, value, display)
@@ -313,6 +322,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.best_offer_size = {}
 
 -- Size: Best Offer Size
 pse_pseequities_basicwithlastsale_itch_v2_3.best_offer_size.size = 8
+
+-- Parse: Best Offer Size
+pse_pseequities_basicwithlastsale_itch_v2_3.best_offer_size.parse = TvbRange.uint64
 
 -- Display: Best Offer Size
 pse_pseequities_basicwithlastsale_itch_v2_3.best_offer_size.display = function(value)
@@ -328,7 +340,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.best_offer_size.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.best_offer_size.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.best_offer_size.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.best_offer_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.best_offer_size, range, value, display)
@@ -365,6 +377,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.cb_limit_decimals = {}
 -- Size: Cb Limit Decimals
 pse_pseequities_basicwithlastsale_itch_v2_3.cb_limit_decimals.size = 4
 
+-- Parse: Cb Limit Decimals
+pse_pseequities_basicwithlastsale_itch_v2_3.cb_limit_decimals.parse = TvbRange.uint
+
 -- Display: Cb Limit Decimals
 pse_pseequities_basicwithlastsale_itch_v2_3.cb_limit_decimals.labels = {
   [0] = "Cb Limit Decimals: Zero Decimals (0)",
@@ -387,7 +402,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.cb_limit_decimals.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.cb_limit_decimals.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.cb_limit_decimals.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.cb_limit_decimals.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.cb_limit_decimals, range, value, display)
@@ -400,6 +415,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.cb_limit_down = {}
 
 -- Size: Cb Limit Down
 pse_pseequities_basicwithlastsale_itch_v2_3.cb_limit_down.size = 4
+
+-- Parse: Cb Limit Down
+pse_pseequities_basicwithlastsale_itch_v2_3.cb_limit_down.parse = TvbRange.uint
 
 -- Display: Cb Limit Down
 pse_pseequities_basicwithlastsale_itch_v2_3.cb_limit_down.display = function(value)
@@ -415,7 +433,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.cb_limit_down.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.cb_limit_down.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.cb_limit_down.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.cb_limit_down.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.cb_limit_down, range, value, display)
@@ -428,6 +446,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.cb_limit_up = {}
 
 -- Size: Cb Limit Up
 pse_pseequities_basicwithlastsale_itch_v2_3.cb_limit_up.size = 4
+
+-- Parse: Cb Limit Up
+pse_pseequities_basicwithlastsale_itch_v2_3.cb_limit_up.parse = TvbRange.uint
 
 -- Display: Cb Limit Up
 pse_pseequities_basicwithlastsale_itch_v2_3.cb_limit_up.display = function(value)
@@ -443,7 +464,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.cb_limit_up.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.cb_limit_up.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.cb_limit_up.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.cb_limit_up.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.cb_limit_up, range, value, display)
@@ -480,6 +501,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.delisting_date = {}
 -- Size: Delisting Date
 pse_pseequities_basicwithlastsale_itch_v2_3.delisting_date.size = 4
 
+-- Parse: Delisting Date
+pse_pseequities_basicwithlastsale_itch_v2_3.delisting_date.parse = TvbRange.uint
+
 -- Display: Delisting Date
 pse_pseequities_basicwithlastsale_itch_v2_3.delisting_date.display = function(value)
   -- Check if field has value
@@ -497,7 +521,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.delisting_date.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.delisting_date.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.delisting_date.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.delisting_date.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.delisting_date, range, value, display)
@@ -510,6 +534,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.delisting_time = {}
 
 -- Size: Delisting Time
 pse_pseequities_basicwithlastsale_itch_v2_3.delisting_time.size = 4
+
+-- Parse: Delisting Time
+pse_pseequities_basicwithlastsale_itch_v2_3.delisting_time.parse = TvbRange.uint
 
 -- Display: Delisting Time
 pse_pseequities_basicwithlastsale_itch_v2_3.delisting_time.display = function(value)
@@ -524,7 +551,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.delisting_time.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.delisting_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.delisting_time.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.delisting_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.delisting_time, range, value, display)
@@ -537,6 +564,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.event_code = {}
 
 -- Size: Event Code
 pse_pseequities_basicwithlastsale_itch_v2_3.event_code.size = 1
+
+-- Parse: Event Code
+pse_pseequities_basicwithlastsale_itch_v2_3.event_code.parse = TvbRange.string
 
 -- Display: Event Code
 pse_pseequities_basicwithlastsale_itch_v2_3.event_code.labels = {
@@ -562,7 +592,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.event_code.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.event_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.event_code.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.event_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.event_code, range, value, display)
@@ -576,6 +606,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.executed_quantity = {}
 -- Size: Executed Quantity
 pse_pseequities_basicwithlastsale_itch_v2_3.executed_quantity.size = 8
 
+-- Parse: Executed Quantity
+pse_pseequities_basicwithlastsale_itch_v2_3.executed_quantity.parse = TvbRange.uint64
+
 -- Display: Executed Quantity
 pse_pseequities_basicwithlastsale_itch_v2_3.executed_quantity.display = function(value)
   return "Executed Quantity: "..value
@@ -585,7 +618,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.executed_quantity.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.executed_quantity.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.executed_quantity.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.executed_quantity.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.executed_quantity, range, value, display)
@@ -599,6 +632,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.execution_price = {}
 -- Size: Execution Price
 pse_pseequities_basicwithlastsale_itch_v2_3.execution_price.size = 4
 
+-- Parse: Execution Price
+pse_pseequities_basicwithlastsale_itch_v2_3.execution_price.parse = TvbRange.uint
+
 -- Display: Execution Price
 pse_pseequities_basicwithlastsale_itch_v2_3.execution_price.display = function(value)
   return "Execution Price: "..value
@@ -608,7 +644,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.execution_price.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.execution_price.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.execution_price.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.execution_price.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.execution_price, range, value, display)
@@ -651,6 +687,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.high_collar = {}
 -- Size: High Collar
 pse_pseequities_basicwithlastsale_itch_v2_3.high_collar.size = 4
 
+-- Parse: High Collar
+pse_pseequities_basicwithlastsale_itch_v2_3.high_collar.parse = TvbRange.uint
+
 -- Display: High Collar
 pse_pseequities_basicwithlastsale_itch_v2_3.high_collar.display = function(value)
   -- Check if field has value
@@ -665,7 +704,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.high_collar.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.high_collar.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.high_collar.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.high_collar.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.high_collar, range, value, display)
@@ -678,6 +717,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.instrument_type = {}
 
 -- Size: Instrument Type
 pse_pseequities_basicwithlastsale_itch_v2_3.instrument_type.size = 1
+
+-- Parse: Instrument Type
+pse_pseequities_basicwithlastsale_itch_v2_3.instrument_type.parse = TvbRange.string
 
 -- Display: Instrument Type
 pse_pseequities_basicwithlastsale_itch_v2_3.instrument_type.labels = {
@@ -697,7 +739,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.instrument_type.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.instrument_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.instrument_type.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.instrument_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.instrument_type, range, value, display)
@@ -734,6 +776,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.lot_size = {}
 -- Size: Lot Size
 pse_pseequities_basicwithlastsale_itch_v2_3.lot_size.size = 8
 
+-- Parse: Lot Size
+pse_pseequities_basicwithlastsale_itch_v2_3.lot_size.parse = TvbRange.uint64
+
 -- Display: Lot Size
 pse_pseequities_basicwithlastsale_itch_v2_3.lot_size.display = function(value)
   return "Lot Size: "..value
@@ -743,7 +788,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.lot_size.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.lot_size.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.lot_size.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.lot_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.lot_size, range, value, display)
@@ -756,6 +801,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.low_collar = {}
 
 -- Size: Low Collar
 pse_pseequities_basicwithlastsale_itch_v2_3.low_collar.size = 4
+
+-- Parse: Low Collar
+pse_pseequities_basicwithlastsale_itch_v2_3.low_collar.parse = TvbRange.uint
 
 -- Display: Low Collar
 pse_pseequities_basicwithlastsale_itch_v2_3.low_collar.display = function(value)
@@ -771,7 +819,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.low_collar.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.low_collar.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.low_collar.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.low_collar.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.low_collar, range, value, display)
@@ -785,6 +833,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.match_number = {}
 -- Size: Match Number
 pse_pseequities_basicwithlastsale_itch_v2_3.match_number.size = 8
 
+-- Parse: Match Number
+pse_pseequities_basicwithlastsale_itch_v2_3.match_number.parse = TvbRange.uint64
+
 -- Display: Match Number
 pse_pseequities_basicwithlastsale_itch_v2_3.match_number.display = function(value)
   return "Match Number: "..value
@@ -794,7 +845,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.match_number.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.match_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.match_number.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.match_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.match_number, range, value, display)
@@ -808,6 +859,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.message_count = {}
 -- Size: Message Count
 pse_pseequities_basicwithlastsale_itch_v2_3.message_count.size = 2
 
+-- Parse: Message Count
+pse_pseequities_basicwithlastsale_itch_v2_3.message_count.parse = TvbRange.uint
+
 -- Display: Message Count
 pse_pseequities_basicwithlastsale_itch_v2_3.message_count.display = function(value)
   return "Message Count: "..value
@@ -817,7 +871,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.message_count.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.message_count.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.message_count.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.message_count.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.message_count, range, value, display)
@@ -831,6 +885,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.message_length = {}
 -- Size: Message Length
 pse_pseequities_basicwithlastsale_itch_v2_3.message_length.size = 2
 
+-- Parse: Message Length
+pse_pseequities_basicwithlastsale_itch_v2_3.message_length.parse = TvbRange.uint
+
 -- Display: Message Length
 pse_pseequities_basicwithlastsale_itch_v2_3.message_length.display = function(value)
   return "Message Length: "..value
@@ -840,7 +897,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.message_length.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.message_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.message_length.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.message_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.message_length, range, value, display)
@@ -853,6 +910,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.message_type = {}
 
 -- Size: Message Type
 pse_pseequities_basicwithlastsale_itch_v2_3.message_type.size = 1
+
+-- Parse: Message Type
+pse_pseequities_basicwithlastsale_itch_v2_3.message_type.parse = TvbRange.string
 
 -- Display: Message Type
 pse_pseequities_basicwithlastsale_itch_v2_3.message_type.labels = {
@@ -877,7 +937,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.message_type.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.message_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.message_type.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.message_type, range, value, display)
@@ -891,11 +951,14 @@ pse_pseequities_basicwithlastsale_itch_v2_3.orderbook = {}
 -- Size: Orderbook
 pse_pseequities_basicwithlastsale_itch_v2_3.orderbook.size = 4
 
+-- Parse: Orderbook
+pse_pseequities_basicwithlastsale_itch_v2_3.orderbook.parse = TvbRange.uint
+
 -- Lookup: Orderbook
 pse_pseequities_basicwithlastsale_itch_v2_3.orderbook.lookup = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.orderbook.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.orderbook.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.orderbook.display(value, buffer, offset, packet, parent)
 
   if not show.records then
@@ -944,7 +1007,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.orderbook.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.orderbook.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.orderbook.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.orderbook.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.orderbook, range, value, display)
@@ -958,6 +1021,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.price_decimals = {}
 -- Size: Price Decimals
 pse_pseequities_basicwithlastsale_itch_v2_3.price_decimals.size = 4
 
+-- Parse: Price Decimals
+pse_pseequities_basicwithlastsale_itch_v2_3.price_decimals.parse = TvbRange.uint
+
 -- Display: Price Decimals
 pse_pseequities_basicwithlastsale_itch_v2_3.price_decimals.display = function(value)
   return "Price Decimals: "..value
@@ -967,7 +1033,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.price_decimals.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.price_decimals.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.price_decimals.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.price_decimals.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.price_decimals, range, value, display)
@@ -981,6 +1047,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.price_start = {}
 -- Size: Price Start
 pse_pseequities_basicwithlastsale_itch_v2_3.price_start.size = 4
 
+-- Parse: Price Start
+pse_pseequities_basicwithlastsale_itch_v2_3.price_start.parse = TvbRange.uint
+
 -- Display: Price Start
 pse_pseequities_basicwithlastsale_itch_v2_3.price_start.display = function(value)
   return "Price Start: "..value
@@ -990,7 +1059,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.price_start.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.price_start.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.price_start.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.price_start.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.price_start, range, value, display)
@@ -1004,6 +1073,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.price_tick_size = {}
 -- Size: Price Tick Size
 pse_pseequities_basicwithlastsale_itch_v2_3.price_tick_size.size = 4
 
+-- Parse: Price Tick Size
+pse_pseequities_basicwithlastsale_itch_v2_3.price_tick_size.parse = TvbRange.uint
+
 -- Display: Price Tick Size
 pse_pseequities_basicwithlastsale_itch_v2_3.price_tick_size.display = function(value)
   return "Price Tick Size: "..value
@@ -1013,7 +1085,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.price_tick_size.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.price_tick_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.price_tick_size.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.price_tick_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.price_tick_size, range, value, display)
@@ -1027,6 +1099,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.price_tick_size_table_id = {}
 -- Size: Price Tick Size Table Id
 pse_pseequities_basicwithlastsale_itch_v2_3.price_tick_size_table_id.size = 4
 
+-- Parse: Price Tick Size Table Id
+pse_pseequities_basicwithlastsale_itch_v2_3.price_tick_size_table_id.parse = TvbRange.uint
+
 -- Display: Price Tick Size Table Id
 pse_pseequities_basicwithlastsale_itch_v2_3.price_tick_size_table_id.display = function(value)
   return "Price Tick Size Table Id: "..value
@@ -1036,7 +1111,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.price_tick_size_table_id.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.price_tick_size_table_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.price_tick_size_table_id.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.price_tick_size_table_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.price_tick_size_table_id, range, value, display)
@@ -1049,6 +1124,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.price_type = {}
 
 -- Size: Price Type
 pse_pseequities_basicwithlastsale_itch_v2_3.price_type.size = 1
+
+-- Parse: Price Type
+pse_pseequities_basicwithlastsale_itch_v2_3.price_type.parse = TvbRange.string
 
 -- Display: Price Type
 pse_pseequities_basicwithlastsale_itch_v2_3.price_type.labels = {
@@ -1064,7 +1142,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.price_type.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.price_type.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.price_type.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.price_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.price_type, range, value, display)
@@ -1077,6 +1155,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.printable = {}
 
 -- Size: Printable
 pse_pseequities_basicwithlastsale_itch_v2_3.printable.size = 1
+
+-- Parse: Printable
+pse_pseequities_basicwithlastsale_itch_v2_3.printable.parse = TvbRange.string
 
 -- Display: Printable
 pse_pseequities_basicwithlastsale_itch_v2_3.printable.labels = {
@@ -1092,7 +1173,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.printable.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.printable.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.printable.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.printable.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.printable, range, value, display)
@@ -1129,6 +1210,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.quantity_start = {}
 -- Size: Quantity Start
 pse_pseequities_basicwithlastsale_itch_v2_3.quantity_start.size = 8
 
+-- Parse: Quantity Start
+pse_pseequities_basicwithlastsale_itch_v2_3.quantity_start.parse = TvbRange.uint64
+
 -- Display: Quantity Start
 pse_pseequities_basicwithlastsale_itch_v2_3.quantity_start.display = function(value)
   return "Quantity Start: "..value
@@ -1138,7 +1222,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.quantity_start.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.quantity_start.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.quantity_start.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.quantity_start.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.quantity_start, range, value, display)
@@ -1152,6 +1236,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.quantity_tick_size = {}
 -- Size: Quantity Tick Size
 pse_pseequities_basicwithlastsale_itch_v2_3.quantity_tick_size.size = 8
 
+-- Parse: Quantity Tick Size
+pse_pseequities_basicwithlastsale_itch_v2_3.quantity_tick_size.parse = TvbRange.uint64
+
 -- Display: Quantity Tick Size
 pse_pseequities_basicwithlastsale_itch_v2_3.quantity_tick_size.display = function(value)
   return "Quantity Tick Size: "..value
@@ -1161,7 +1248,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.quantity_tick_size.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.quantity_tick_size.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.quantity_tick_size.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.quantity_tick_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.quantity_tick_size, range, value, display)
@@ -1175,6 +1262,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.quantity_tick_size_table_id = {}
 -- Size: Quantity Tick Size Table Id
 pse_pseequities_basicwithlastsale_itch_v2_3.quantity_tick_size_table_id.size = 4
 
+-- Parse: Quantity Tick Size Table Id
+pse_pseequities_basicwithlastsale_itch_v2_3.quantity_tick_size_table_id.parse = TvbRange.uint
+
 -- Display: Quantity Tick Size Table Id
 pse_pseequities_basicwithlastsale_itch_v2_3.quantity_tick_size_table_id.display = function(value)
   return "Quantity Tick Size Table Id: "..value
@@ -1184,7 +1274,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.quantity_tick_size_table_id.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.quantity_tick_size_table_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.quantity_tick_size_table_id.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.quantity_tick_size_table_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.quantity_tick_size_table_id, range, value, display)
@@ -1197,6 +1287,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.reason = {}
 
 -- Size: Reason
 pse_pseequities_basicwithlastsale_itch_v2_3.reason.size = 1
+
+-- Parse: Reason
+pse_pseequities_basicwithlastsale_itch_v2_3.reason.parse = TvbRange.string
 
 -- Display: Reason
 pse_pseequities_basicwithlastsale_itch_v2_3.reason.labels = {
@@ -1214,7 +1307,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.reason.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.reason.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.reason.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.reason.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.reason, range, value, display)
@@ -1228,6 +1321,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.scheduled_time = {}
 -- Size: Scheduled Time
 pse_pseequities_basicwithlastsale_itch_v2_3.scheduled_time.size = 4
 
+-- Parse: Scheduled Time
+pse_pseequities_basicwithlastsale_itch_v2_3.scheduled_time.parse = TvbRange.uint
+
 -- Display: Scheduled Time
 pse_pseequities_basicwithlastsale_itch_v2_3.scheduled_time.display = function(value)
   return "Scheduled Time: "..value
@@ -1237,7 +1333,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.scheduled_time.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.scheduled_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.scheduled_time.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.scheduled_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.scheduled_time, range, value, display)
@@ -1274,6 +1370,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.second = {}
 -- Size: Second
 pse_pseequities_basicwithlastsale_itch_v2_3.second.size = 4
 
+-- Parse: Second
+pse_pseequities_basicwithlastsale_itch_v2_3.second.parse = TvbRange.uint
+
 -- Store: Second
 pse_pseequities_basicwithlastsale_itch_v2_3.second.current = nil
 
@@ -1293,7 +1392,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.second.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.second.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.second.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.second.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.second, range, value, display)
@@ -1330,6 +1429,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.sequence_number = {}
 -- Size: Sequence Number
 pse_pseequities_basicwithlastsale_itch_v2_3.sequence_number.size = 8
 
+-- Parse: Sequence Number
+pse_pseequities_basicwithlastsale_itch_v2_3.sequence_number.parse = TvbRange.uint64
+
 -- Display: Sequence Number
 pse_pseequities_basicwithlastsale_itch_v2_3.sequence_number.display = function(value)
   return "Sequence Number: "..value
@@ -1339,7 +1441,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.sequence_number.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.sequence_number, range, value, display)
@@ -1392,6 +1494,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.shares = {}
 -- Size: Shares
 pse_pseequities_basicwithlastsale_itch_v2_3.shares.size = 8
 
+-- Parse: Shares
+pse_pseequities_basicwithlastsale_itch_v2_3.shares.parse = TvbRange.uint64
+
 -- Display: Shares
 pse_pseequities_basicwithlastsale_itch_v2_3.shares.display = function(value)
   return "Shares: "..value
@@ -1401,7 +1506,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.shares.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.shares.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.shares.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.shares.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.shares, range, value, display)
@@ -1414,6 +1519,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.short_sell_eligible = {}
 
 -- Size: Short Sell Eligible
 pse_pseequities_basicwithlastsale_itch_v2_3.short_sell_eligible.size = 1
+
+-- Parse: Short Sell Eligible
+pse_pseequities_basicwithlastsale_itch_v2_3.short_sell_eligible.parse = TvbRange.string
 
 -- Display: Short Sell Eligible
 pse_pseequities_basicwithlastsale_itch_v2_3.short_sell_eligible.labels = {
@@ -1429,7 +1537,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.short_sell_eligible.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.short_sell_eligible.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.short_sell_eligible.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.short_sell_eligible.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.short_sell_eligible, range, value, display)
@@ -1443,6 +1551,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.tick_size_table_id = {}
 -- Size: Tick Size Table Id
 pse_pseequities_basicwithlastsale_itch_v2_3.tick_size_table_id.size = 4
 
+-- Parse: Tick Size Table Id
+pse_pseequities_basicwithlastsale_itch_v2_3.tick_size_table_id.parse = TvbRange.uint
+
 -- Display: Tick Size Table Id
 pse_pseequities_basicwithlastsale_itch_v2_3.tick_size_table_id.display = function(value)
   return "Tick Size Table Id: "..value
@@ -1452,7 +1563,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.tick_size_table_id.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.tick_size_table_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.tick_size_table_id.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.tick_size_table_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.tick_size_table_id, range, value, display)
@@ -1466,6 +1577,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.timestamp = {}
 -- Size: Timestamp
 pse_pseequities_basicwithlastsale_itch_v2_3.timestamp.size = 4
 
+-- Parse: Timestamp
+pse_pseequities_basicwithlastsale_itch_v2_3.timestamp.parse = TvbRange.uint
+
 -- Display: Timestamp
 pse_pseequities_basicwithlastsale_itch_v2_3.timestamp.display = function(value)
   return "Timestamp: "..value
@@ -1475,7 +1589,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.timestamp.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.timestamp.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.timestamp.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.timestamp.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.timestamp, range, value, display)
@@ -1488,6 +1602,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.trade_indicator = {}
 
 -- Size: Trade Indicator
 pse_pseequities_basicwithlastsale_itch_v2_3.trade_indicator.size = 1
+
+-- Parse: Trade Indicator
+pse_pseequities_basicwithlastsale_itch_v2_3.trade_indicator.parse = TvbRange.string
 
 -- Display: Trade Indicator
 pse_pseequities_basicwithlastsale_itch_v2_3.trade_indicator.display = function(value)
@@ -1511,7 +1628,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.trade_indicator.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.trade_indicator.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.trade_indicator.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.trade_indicator.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.trade_indicator, range, value, display)
@@ -1524,6 +1641,9 @@ pse_pseequities_basicwithlastsale_itch_v2_3.trading_state = {}
 
 -- Size: Trading State
 pse_pseequities_basicwithlastsale_itch_v2_3.trading_state.size = 1
+
+-- Parse: Trading State
+pse_pseequities_basicwithlastsale_itch_v2_3.trading_state.parse = TvbRange.string
 
 -- Display: Trading State
 pse_pseequities_basicwithlastsale_itch_v2_3.trading_state.labels = {
@@ -1539,7 +1659,7 @@ end
 pse_pseequities_basicwithlastsale_itch_v2_3.trading_state.dissect = function(buffer, offset, packet, parent)
   local length = pse_pseequities_basicwithlastsale_itch_v2_3.trading_state.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = pse_pseequities_basicwithlastsale_itch_v2_3.trading_state.parse(range)
   local display = pse_pseequities_basicwithlastsale_itch_v2_3.trading_state.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_pse_pseequities_basicwithlastsale_itch_v2_3.fields.trading_state, range, value, display)

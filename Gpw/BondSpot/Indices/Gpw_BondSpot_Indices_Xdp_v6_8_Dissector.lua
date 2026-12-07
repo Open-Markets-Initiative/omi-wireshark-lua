@@ -117,10 +117,10 @@ omi_gpw_bondspot_indices_xdp_v6_8.fields.message_index = ProtoField.new("Message
 -- Declare Protocol Expert Info
 -----------------------------------------------------------------------
 
-omi_gpw_bondspot_indices_xdp_v6_8.experts.undecoded = ProtoExpert.new("omi.gpw.bondspot.indices.xdp.v6.8.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
-omi_gpw_bondspot_indices_xdp_v6_8.experts.trailing_bytes = ProtoExpert.new("omi.gpw.bondspot.indices.xdp.v6.8.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
-omi_gpw_bondspot_indices_xdp_v6_8.experts.message_size_too_small = ProtoExpert.new("omi.gpw.bondspot.indices.xdp.v6.8.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
-omi_gpw_bondspot_indices_xdp_v6_8.experts.uncounted = ProtoExpert.new("omi.gpw.bondspot.indices.xdp.v6.8.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
+omi_gpw_bondspot_indices_xdp_v6_8.experts.undecoded = ProtoExpert.new("gpw.bondspot.indices.xdp.v6.8.undecoded", "Fields run past the size the wire gives them", expert.group.MALFORMED, expert.severity.ERROR)
+omi_gpw_bondspot_indices_xdp_v6_8.experts.trailing_bytes = ProtoExpert.new("gpw.bondspot.indices.xdp.v6.8.trailingbytes", "Bytes remain past the fields within the size the wire gives them", expert.group.UNDECODED, expert.severity.WARN)
+omi_gpw_bondspot_indices_xdp_v6_8.experts.message_size_too_small = ProtoExpert.new("gpw.bondspot.indices.xdp.v6.8.messagesizetoosmall", "Message Size too small to reach the end of its Message Header", expert.group.MALFORMED, expert.severity.ERROR)
+omi_gpw_bondspot_indices_xdp_v6_8.experts.uncounted = ProtoExpert.new("gpw.bondspot.indices.xdp.v6.8.uncounted", "Bytes remain past the entries the count states", expert.group.PROTOCOL, expert.severity.WARN)
 
 -----------------------------------------------------------------------
 -- Gpw BondSpot Indices Xdp 6.8 Formatting
@@ -234,6 +234,9 @@ gpw_bondspot_indices_xdp_v6_8.capitalisation_portfolio = {}
 -- Size: Capitalisation Portfolio
 gpw_bondspot_indices_xdp_v6_8.capitalisation_portfolio.size = 4
 
+-- Parse: Capitalisation Portfolio
+gpw_bondspot_indices_xdp_v6_8.capitalisation_portfolio.parse = TvbRange.uint
+
 -- Display: Capitalisation Portfolio
 gpw_bondspot_indices_xdp_v6_8.capitalisation_portfolio.display = function(value)
   return "Capitalisation Portfolio: "..value
@@ -243,7 +246,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.capitalisation_portfolio.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.capitalisation_portfolio.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.capitalisation_portfolio.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.capitalisation_portfolio.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.capitalisation_portfolio, range, value, display)
@@ -257,6 +260,9 @@ gpw_bondspot_indices_xdp_v6_8.capitalisation_scale_code = {}
 -- Size: Capitalisation Scale Code
 gpw_bondspot_indices_xdp_v6_8.capitalisation_scale_code.size = 1
 
+-- Parse: Capitalisation Scale Code
+gpw_bondspot_indices_xdp_v6_8.capitalisation_scale_code.parse = TvbRange.uint
+
 -- Display: Capitalisation Scale Code
 gpw_bondspot_indices_xdp_v6_8.capitalisation_scale_code.display = function(value)
   return "Capitalisation Scale Code: "..value
@@ -266,7 +272,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.capitalisation_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.capitalisation_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.capitalisation_scale_code.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.capitalisation_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.capitalisation_scale_code, range, value, display)
@@ -280,6 +286,9 @@ gpw_bondspot_indices_xdp_v6_8.cash_portfolio_scale_code = {}
 -- Size: Cash Portfolio Scale Code
 gpw_bondspot_indices_xdp_v6_8.cash_portfolio_scale_code.size = 1
 
+-- Parse: Cash Portfolio Scale Code
+gpw_bondspot_indices_xdp_v6_8.cash_portfolio_scale_code.parse = TvbRange.uint
+
 -- Display: Cash Portfolio Scale Code
 gpw_bondspot_indices_xdp_v6_8.cash_portfolio_scale_code.display = function(value)
   return "Cash Portfolio Scale Code: "..value
@@ -289,7 +298,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.cash_portfolio_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.cash_portfolio_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.cash_portfolio_scale_code.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.cash_portfolio_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.cash_portfolio_scale_code, range, value, display)
@@ -303,6 +312,9 @@ gpw_bondspot_indices_xdp_v6_8.closing_index_value = {}
 -- Size: Closing Index Value
 gpw_bondspot_indices_xdp_v6_8.closing_index_value.size = 4
 
+-- Parse: Closing Index Value
+gpw_bondspot_indices_xdp_v6_8.closing_index_value.parse = TvbRange.uint
+
 -- Display: Closing Index Value
 gpw_bondspot_indices_xdp_v6_8.closing_index_value.display = function(value)
   return "Closing Index Value: "..value
@@ -312,7 +324,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.closing_index_value.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.closing_index_value.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.closing_index_value.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.closing_index_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.closing_index_value, range, value, display)
@@ -353,6 +365,9 @@ gpw_bondspot_indices_xdp_v6_8.delivery_flag = {}
 -- Size: Delivery Flag
 gpw_bondspot_indices_xdp_v6_8.delivery_flag.size = 1
 
+-- Parse: Delivery Flag
+gpw_bondspot_indices_xdp_v6_8.delivery_flag.parse = TvbRange.uint
+
 -- Display: Delivery Flag
 gpw_bondspot_indices_xdp_v6_8.delivery_flag.labels = {
   [0] = "Delivery Flag: Real Time Message Uncompressed (0)",
@@ -370,7 +385,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.delivery_flag.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.delivery_flag.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.delivery_flag.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.delivery_flag.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.delivery_flag, range, value, display)
@@ -384,6 +399,9 @@ gpw_bondspot_indices_xdp_v6_8.difference_central_spread = {}
 -- Size: Difference Central Spread
 gpw_bondspot_indices_xdp_v6_8.difference_central_spread.size = 4
 
+-- Parse: Difference Central Spread
+gpw_bondspot_indices_xdp_v6_8.difference_central_spread.parse = TvbRange.uint
+
 -- Display: Difference Central Spread
 gpw_bondspot_indices_xdp_v6_8.difference_central_spread.display = function(value)
   return "Difference Central Spread: "..value
@@ -393,7 +411,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.difference_central_spread.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.difference_central_spread.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.difference_central_spread.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.difference_central_spread.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.difference_central_spread, range, value, display)
@@ -406,6 +424,9 @@ gpw_bondspot_indices_xdp_v6_8.dissemination_frequency_marker = {}
 
 -- Size: Dissemination Frequency Marker
 gpw_bondspot_indices_xdp_v6_8.dissemination_frequency_marker.size = 1
+
+-- Parse: Dissemination Frequency Marker
+gpw_bondspot_indices_xdp_v6_8.dissemination_frequency_marker.parse = TvbRange.string
 
 -- Display: Dissemination Frequency Marker
 gpw_bondspot_indices_xdp_v6_8.dissemination_frequency_marker.labels = {
@@ -421,7 +442,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.dissemination_frequency_marker.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.dissemination_frequency_marker.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_bondspot_indices_xdp_v6_8.dissemination_frequency_marker.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.dissemination_frequency_marker.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.dissemination_frequency_marker, range, value, display)
@@ -435,6 +456,9 @@ gpw_bondspot_indices_xdp_v6_8.ind_index_opening_portfolio = {}
 -- Size: Ind Index Opening Portfolio
 gpw_bondspot_indices_xdp_v6_8.ind_index_opening_portfolio.size = 4
 
+-- Parse: Ind Index Opening Portfolio
+gpw_bondspot_indices_xdp_v6_8.ind_index_opening_portfolio.parse = TvbRange.uint
+
 -- Display: Ind Index Opening Portfolio
 gpw_bondspot_indices_xdp_v6_8.ind_index_opening_portfolio.display = function(value)
   return "Ind Index Opening Portfolio: "..value
@@ -444,7 +468,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.ind_index_opening_portfolio.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.ind_index_opening_portfolio.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.ind_index_opening_portfolio.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.ind_index_opening_portfolio.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.ind_index_opening_portfolio, range, value, display)
@@ -458,6 +482,9 @@ gpw_bondspot_indices_xdp_v6_8.ind_opening_portfolio = {}
 -- Size: Ind Opening Portfolio
 gpw_bondspot_indices_xdp_v6_8.ind_opening_portfolio.size = 4
 
+-- Parse: Ind Opening Portfolio
+gpw_bondspot_indices_xdp_v6_8.ind_opening_portfolio.parse = TvbRange.uint
+
 -- Display: Ind Opening Portfolio
 gpw_bondspot_indices_xdp_v6_8.ind_opening_portfolio.display = function(value)
   return "Ind Opening Portfolio: "..value
@@ -467,7 +494,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.ind_opening_portfolio.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.ind_opening_portfolio.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.ind_opening_portfolio.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.ind_opening_portfolio.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.ind_opening_portfolio, range, value, display)
@@ -481,6 +508,9 @@ gpw_bondspot_indices_xdp_v6_8.index_adjustment_coefficient = {}
 -- Size: Index Adjustment Coefficient
 gpw_bondspot_indices_xdp_v6_8.index_adjustment_coefficient.size = 4
 
+-- Parse: Index Adjustment Coefficient
+gpw_bondspot_indices_xdp_v6_8.index_adjustment_coefficient.parse = TvbRange.uint
+
 -- Display: Index Adjustment Coefficient
 gpw_bondspot_indices_xdp_v6_8.index_adjustment_coefficient.display = function(value)
   return "Index Adjustment Coefficient: "..value
@@ -490,7 +520,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.index_adjustment_coefficient.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.index_adjustment_coefficient.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.index_adjustment_coefficient.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.index_adjustment_coefficient.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.index_adjustment_coefficient, range, value, display)
@@ -504,6 +534,9 @@ gpw_bondspot_indices_xdp_v6_8.index_adjustment_scale_code = {}
 -- Size: Index Adjustment Scale Code
 gpw_bondspot_indices_xdp_v6_8.index_adjustment_scale_code.size = 1
 
+-- Parse: Index Adjustment Scale Code
+gpw_bondspot_indices_xdp_v6_8.index_adjustment_scale_code.parse = TvbRange.uint
+
 -- Display: Index Adjustment Scale Code
 gpw_bondspot_indices_xdp_v6_8.index_adjustment_scale_code.display = function(value)
   return "Index Adjustment Scale Code: "..value
@@ -513,7 +546,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.index_adjustment_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.index_adjustment_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.index_adjustment_scale_code.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.index_adjustment_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.index_adjustment_scale_code, range, value, display)
@@ -550,6 +583,9 @@ gpw_bondspot_indices_xdp_v6_8.index_level = {}
 -- Size: Index Level
 gpw_bondspot_indices_xdp_v6_8.index_level.size = 4
 
+-- Parse: Index Level
+gpw_bondspot_indices_xdp_v6_8.index_level.parse = TvbRange.uint
+
 -- Display: Index Level
 gpw_bondspot_indices_xdp_v6_8.index_level.display = function(value)
   return "Index Level: "..value
@@ -559,7 +595,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.index_level.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.index_level.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.index_level.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.index_level.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.index_level, range, value, display)
@@ -572,6 +608,9 @@ gpw_bondspot_indices_xdp_v6_8.index_level_code = {}
 
 -- Size: Index Level Code
 gpw_bondspot_indices_xdp_v6_8.index_level_code.size = 1
+
+-- Parse: Index Level Code
+gpw_bondspot_indices_xdp_v6_8.index_level_code.parse = TvbRange.string
 
 -- Display: Index Level Code
 gpw_bondspot_indices_xdp_v6_8.index_level_code.labels = {
@@ -597,7 +636,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.index_level_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.index_level_code.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_bondspot_indices_xdp_v6_8.index_level_code.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.index_level_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.index_level_code, range, value, display)
@@ -668,6 +707,9 @@ gpw_bondspot_indices_xdp_v6_8.index_value_ask = {}
 -- Size: Index Value Ask
 gpw_bondspot_indices_xdp_v6_8.index_value_ask.size = 4
 
+-- Parse: Index Value Ask
+gpw_bondspot_indices_xdp_v6_8.index_value_ask.parse = TvbRange.uint
+
 -- Display: Index Value Ask
 gpw_bondspot_indices_xdp_v6_8.index_value_ask.display = function(value)
   return "Index Value Ask: "..value
@@ -677,7 +719,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.index_value_ask.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.index_value_ask.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.index_value_ask.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.index_value_ask.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.index_value_ask, range, value, display)
@@ -691,6 +733,9 @@ gpw_bondspot_indices_xdp_v6_8.index_value_bid = {}
 -- Size: Index Value Bid
 gpw_bondspot_indices_xdp_v6_8.index_value_bid.size = 4
 
+-- Parse: Index Value Bid
+gpw_bondspot_indices_xdp_v6_8.index_value_bid.parse = TvbRange.uint
+
 -- Display: Index Value Bid
 gpw_bondspot_indices_xdp_v6_8.index_value_bid.display = function(value)
   return "Index Value Bid: "..value
@@ -700,7 +745,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.index_value_bid.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.index_value_bid.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.index_value_bid.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.index_value_bid.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.index_value_bid, range, value, display)
@@ -783,6 +828,9 @@ gpw_bondspot_indices_xdp_v6_8.level_cash_portfolio = {}
 -- Size: Level Cash Portfolio
 gpw_bondspot_indices_xdp_v6_8.level_cash_portfolio.size = 4
 
+-- Parse: Level Cash Portfolio
+gpw_bondspot_indices_xdp_v6_8.level_cash_portfolio.parse = TvbRange.uint
+
 -- Display: Level Cash Portfolio
 gpw_bondspot_indices_xdp_v6_8.level_cash_portfolio.display = function(value)
   return "Level Cash Portfolio: "..value
@@ -792,7 +840,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.level_cash_portfolio.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.level_cash_portfolio.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.level_cash_portfolio.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.level_cash_portfolio.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.level_cash_portfolio, range, value, display)
@@ -806,6 +854,9 @@ gpw_bondspot_indices_xdp_v6_8.level_scale_code = {}
 -- Size: Level Scale Code
 gpw_bondspot_indices_xdp_v6_8.level_scale_code.size = 1
 
+-- Parse: Level Scale Code
+gpw_bondspot_indices_xdp_v6_8.level_scale_code.parse = TvbRange.uint
+
 -- Display: Level Scale Code
 gpw_bondspot_indices_xdp_v6_8.level_scale_code.display = function(value)
   return "Level Scale Code: "..value
@@ -815,7 +866,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.level_scale_code.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.level_scale_code.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.level_scale_code.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.level_scale_code.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.level_scale_code, range, value, display)
@@ -828,6 +879,9 @@ gpw_bondspot_indices_xdp_v6_8.marker_closing_prev_session = {}
 
 -- Size: Marker Closing Prev Session
 gpw_bondspot_indices_xdp_v6_8.marker_closing_prev_session.size = 1
+
+-- Parse: Marker Closing Prev Session
+gpw_bondspot_indices_xdp_v6_8.marker_closing_prev_session.parse = TvbRange.string
 
 -- Display: Marker Closing Prev Session
 gpw_bondspot_indices_xdp_v6_8.marker_closing_prev_session.display = function(value)
@@ -848,7 +902,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.marker_closing_prev_session.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.marker_closing_prev_session.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_bondspot_indices_xdp_v6_8.marker_closing_prev_session.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.marker_closing_prev_session.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.marker_closing_prev_session, range, value, display)
@@ -861,6 +915,9 @@ gpw_bondspot_indices_xdp_v6_8.marker_closing_prev_year = {}
 
 -- Size: Marker Closing Prev Year
 gpw_bondspot_indices_xdp_v6_8.marker_closing_prev_year.size = 1
+
+-- Parse: Marker Closing Prev Year
+gpw_bondspot_indices_xdp_v6_8.marker_closing_prev_year.parse = TvbRange.string
 
 -- Display: Marker Closing Prev Year
 gpw_bondspot_indices_xdp_v6_8.marker_closing_prev_year.display = function(value)
@@ -881,7 +938,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.marker_closing_prev_year.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.marker_closing_prev_year.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_bondspot_indices_xdp_v6_8.marker_closing_prev_year.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.marker_closing_prev_year.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.marker_closing_prev_year, range, value, display)
@@ -894,6 +951,9 @@ gpw_bondspot_indices_xdp_v6_8.marker_difference_central_spread = {}
 
 -- Size: Marker Difference Central Spread
 gpw_bondspot_indices_xdp_v6_8.marker_difference_central_spread.size = 1
+
+-- Parse: Marker Difference Central Spread
+gpw_bondspot_indices_xdp_v6_8.marker_difference_central_spread.parse = TvbRange.string
 
 -- Display: Marker Difference Central Spread
 gpw_bondspot_indices_xdp_v6_8.marker_difference_central_spread.display = function(value)
@@ -914,7 +974,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.marker_difference_central_spread.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.marker_difference_central_spread.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_bondspot_indices_xdp_v6_8.marker_difference_central_spread.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.marker_difference_central_spread.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.marker_difference_central_spread, range, value, display)
@@ -927,6 +987,9 @@ gpw_bondspot_indices_xdp_v6_8.marker_high = {}
 
 -- Size: Marker High
 gpw_bondspot_indices_xdp_v6_8.marker_high.size = 1
+
+-- Parse: Marker High
+gpw_bondspot_indices_xdp_v6_8.marker_high.parse = TvbRange.string
 
 -- Display: Marker High
 gpw_bondspot_indices_xdp_v6_8.marker_high.display = function(value)
@@ -947,7 +1010,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.marker_high.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.marker_high.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_bondspot_indices_xdp_v6_8.marker_high.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.marker_high.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.marker_high, range, value, display)
@@ -960,6 +1023,9 @@ gpw_bondspot_indices_xdp_v6_8.marker_low = {}
 
 -- Size: Marker Low
 gpw_bondspot_indices_xdp_v6_8.marker_low.size = 1
+
+-- Parse: Marker Low
+gpw_bondspot_indices_xdp_v6_8.marker_low.parse = TvbRange.string
 
 -- Display: Marker Low
 gpw_bondspot_indices_xdp_v6_8.marker_low.display = function(value)
@@ -980,7 +1046,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.marker_low.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.marker_low.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_bondspot_indices_xdp_v6_8.marker_low.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.marker_low.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.marker_low, range, value, display)
@@ -994,6 +1060,9 @@ gpw_bondspot_indices_xdp_v6_8.marker_pct_chg_index_val_prev_sess = {}
 -- Size: Marker Pct Chg Index Val Prev Sess
 gpw_bondspot_indices_xdp_v6_8.marker_pct_chg_index_val_prev_sess.size = 1
 
+-- Parse: Marker Pct Chg Index Val Prev Sess
+gpw_bondspot_indices_xdp_v6_8.marker_pct_chg_index_val_prev_sess.parse = TvbRange.string
+
 -- Display: Marker Pct Chg Index Val Prev Sess
 gpw_bondspot_indices_xdp_v6_8.marker_pct_chg_index_val_prev_sess.display = function(value)
   return "Marker Pct Chg Index Val Prev Sess: "..value
@@ -1003,7 +1072,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.marker_pct_chg_index_val_prev_sess.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.marker_pct_chg_index_val_prev_sess.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_bondspot_indices_xdp_v6_8.marker_pct_chg_index_val_prev_sess.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.marker_pct_chg_index_val_prev_sess.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.marker_pct_chg_index_val_prev_sess, range, value, display)
@@ -1017,6 +1086,9 @@ gpw_bondspot_indices_xdp_v6_8.marker_pct_chg_index_val_prev_year = {}
 -- Size: Marker Pct Chg Index Val Prev Year
 gpw_bondspot_indices_xdp_v6_8.marker_pct_chg_index_val_prev_year.size = 1
 
+-- Parse: Marker Pct Chg Index Val Prev Year
+gpw_bondspot_indices_xdp_v6_8.marker_pct_chg_index_val_prev_year.parse = TvbRange.string
+
 -- Display: Marker Pct Chg Index Val Prev Year
 gpw_bondspot_indices_xdp_v6_8.marker_pct_chg_index_val_prev_year.display = function(value)
   return "Marker Pct Chg Index Val Prev Year: "..value
@@ -1026,7 +1098,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.marker_pct_chg_index_val_prev_year.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.marker_pct_chg_index_val_prev_year.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_bondspot_indices_xdp_v6_8.marker_pct_chg_index_val_prev_year.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.marker_pct_chg_index_val_prev_year.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.marker_pct_chg_index_val_prev_year, range, value, display)
@@ -1039,6 +1111,9 @@ gpw_bondspot_indices_xdp_v6_8.marker_percent_change_toi = {}
 
 -- Size: Marker Percent Change Toi
 gpw_bondspot_indices_xdp_v6_8.marker_percent_change_toi.size = 1
+
+-- Parse: Marker Percent Change Toi
+gpw_bondspot_indices_xdp_v6_8.marker_percent_change_toi.parse = TvbRange.string
 
 -- Display: Marker Percent Change Toi
 gpw_bondspot_indices_xdp_v6_8.marker_percent_change_toi.display = function(value)
@@ -1059,7 +1134,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.marker_percent_change_toi.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.marker_percent_change_toi.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_bondspot_indices_xdp_v6_8.marker_percent_change_toi.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.marker_percent_change_toi.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.marker_percent_change_toi, range, value, display)
@@ -1072,6 +1147,9 @@ gpw_bondspot_indices_xdp_v6_8.marker_point_change = {}
 
 -- Size: Marker Point Change
 gpw_bondspot_indices_xdp_v6_8.marker_point_change.size = 1
+
+-- Parse: Marker Point Change
+gpw_bondspot_indices_xdp_v6_8.marker_point_change.parse = TvbRange.string
 
 -- Display: Marker Point Change
 gpw_bondspot_indices_xdp_v6_8.marker_point_change.display = function(value)
@@ -1092,7 +1170,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.marker_point_change.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.marker_point_change.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_bondspot_indices_xdp_v6_8.marker_point_change.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.marker_point_change.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.marker_point_change, range, value, display)
@@ -1105,6 +1183,9 @@ gpw_bondspot_indices_xdp_v6_8.message_continuation = {}
 
 -- Size: Message Continuation
 gpw_bondspot_indices_xdp_v6_8.message_continuation.size = 1
+
+-- Parse: Message Continuation
+gpw_bondspot_indices_xdp_v6_8.message_continuation.parse = TvbRange.string
 
 -- Display: Message Continuation
 gpw_bondspot_indices_xdp_v6_8.message_continuation.labels = {
@@ -1120,7 +1201,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.message_continuation.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.message_continuation.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_bondspot_indices_xdp_v6_8.message_continuation.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.message_continuation.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.message_continuation, range, value, display)
@@ -1134,6 +1215,9 @@ gpw_bondspot_indices_xdp_v6_8.message_size = {}
 -- Size: Message Size
 gpw_bondspot_indices_xdp_v6_8.message_size.size = 2
 
+-- Parse: Message Size
+gpw_bondspot_indices_xdp_v6_8.message_size.parse = TvbRange.uint
+
 -- Display: Message Size
 gpw_bondspot_indices_xdp_v6_8.message_size.display = function(value)
   return "Message Size: "..value
@@ -1143,7 +1227,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.message_size.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.message_size.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.message_size.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.message_size.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.message_size, range, value, display)
@@ -1156,6 +1240,9 @@ gpw_bondspot_indices_xdp_v6_8.message_type = {}
 
 -- Size: Message Type
 gpw_bondspot_indices_xdp_v6_8.message_type.size = 2
+
+-- Parse: Message Type
+gpw_bondspot_indices_xdp_v6_8.message_type.parse = TvbRange.uint
 
 -- Display: Message Type
 gpw_bondspot_indices_xdp_v6_8.message_type.labels = {
@@ -1172,7 +1259,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.message_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.message_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.message_type.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.message_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.message_type, range, value, display)
@@ -1186,6 +1273,9 @@ gpw_bondspot_indices_xdp_v6_8.mid_spread_index = {}
 -- Size: Mid Spread Index
 gpw_bondspot_indices_xdp_v6_8.mid_spread_index.size = 4
 
+-- Parse: Mid Spread Index
+gpw_bondspot_indices_xdp_v6_8.mid_spread_index.parse = TvbRange.uint
+
 -- Display: Mid Spread Index
 gpw_bondspot_indices_xdp_v6_8.mid_spread_index.display = function(value)
   return "Mid Spread Index: "..value
@@ -1195,7 +1285,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.mid_spread_index.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.mid_spread_index.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.mid_spread_index.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.mid_spread_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.mid_spread_index, range, value, display)
@@ -1208,6 +1298,9 @@ gpw_bondspot_indices_xdp_v6_8.mode_index_dissemination = {}
 
 -- Size: Mode Index Dissemination
 gpw_bondspot_indices_xdp_v6_8.mode_index_dissemination.size = 1
+
+-- Parse: Mode Index Dissemination
+gpw_bondspot_indices_xdp_v6_8.mode_index_dissemination.parse = TvbRange.string
 
 -- Display: Mode Index Dissemination
 gpw_bondspot_indices_xdp_v6_8.mode_index_dissemination.labels = {
@@ -1223,7 +1316,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.mode_index_dissemination.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.mode_index_dissemination.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_bondspot_indices_xdp_v6_8.mode_index_dissemination.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.mode_index_dissemination.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.mode_index_dissemination, range, value, display)
@@ -1237,6 +1330,9 @@ gpw_bondspot_indices_xdp_v6_8.num_of_active_instruments = {}
 -- Size: Num Of Active Instruments
 gpw_bondspot_indices_xdp_v6_8.num_of_active_instruments.size = 2
 
+-- Parse: Num Of Active Instruments
+gpw_bondspot_indices_xdp_v6_8.num_of_active_instruments.parse = TvbRange.uint
+
 -- Display: Num Of Active Instruments
 gpw_bondspot_indices_xdp_v6_8.num_of_active_instruments.display = function(value)
   return "Num Of Active Instruments: "..value
@@ -1246,7 +1342,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.num_of_active_instruments.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.num_of_active_instruments.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.num_of_active_instruments.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.num_of_active_instruments.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.num_of_active_instruments, range, value, display)
@@ -1260,6 +1356,9 @@ gpw_bondspot_indices_xdp_v6_8.num_of_instr_of_decreasing_qt = {}
 -- Size: Num Of Instr Of Decreasing Qt
 gpw_bondspot_indices_xdp_v6_8.num_of_instr_of_decreasing_qt.size = 2
 
+-- Parse: Num Of Instr Of Decreasing Qt
+gpw_bondspot_indices_xdp_v6_8.num_of_instr_of_decreasing_qt.parse = TvbRange.uint
+
 -- Display: Num Of Instr Of Decreasing Qt
 gpw_bondspot_indices_xdp_v6_8.num_of_instr_of_decreasing_qt.display = function(value)
   return "Num Of Instr Of Decreasing Qt: "..value
@@ -1269,7 +1368,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.num_of_instr_of_decreasing_qt.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.num_of_instr_of_decreasing_qt.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.num_of_instr_of_decreasing_qt.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.num_of_instr_of_decreasing_qt.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.num_of_instr_of_decreasing_qt, range, value, display)
@@ -1283,6 +1382,9 @@ gpw_bondspot_indices_xdp_v6_8.num_of_instr_of_increasing_qt = {}
 -- Size: Num Of Instr Of Increasing Qt
 gpw_bondspot_indices_xdp_v6_8.num_of_instr_of_increasing_qt.size = 2
 
+-- Parse: Num Of Instr Of Increasing Qt
+gpw_bondspot_indices_xdp_v6_8.num_of_instr_of_increasing_qt.parse = TvbRange.uint
+
 -- Display: Num Of Instr Of Increasing Qt
 gpw_bondspot_indices_xdp_v6_8.num_of_instr_of_increasing_qt.display = function(value)
   return "Num Of Instr Of Increasing Qt: "..value
@@ -1292,7 +1394,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.num_of_instr_of_increasing_qt.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.num_of_instr_of_increasing_qt.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.num_of_instr_of_increasing_qt.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.num_of_instr_of_increasing_qt.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.num_of_instr_of_increasing_qt, range, value, display)
@@ -1306,6 +1408,9 @@ gpw_bondspot_indices_xdp_v6_8.num_of_instr_of_unchanged_qt = {}
 -- Size: Num Of Instr Of Unchanged Qt
 gpw_bondspot_indices_xdp_v6_8.num_of_instr_of_unchanged_qt.size = 2
 
+-- Parse: Num Of Instr Of Unchanged Qt
+gpw_bondspot_indices_xdp_v6_8.num_of_instr_of_unchanged_qt.parse = TvbRange.uint
+
 -- Display: Num Of Instr Of Unchanged Qt
 gpw_bondspot_indices_xdp_v6_8.num_of_instr_of_unchanged_qt.display = function(value)
   return "Num Of Instr Of Unchanged Qt: "..value
@@ -1315,7 +1420,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.num_of_instr_of_unchanged_qt.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.num_of_instr_of_unchanged_qt.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.num_of_instr_of_unchanged_qt.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.num_of_instr_of_unchanged_qt.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.num_of_instr_of_unchanged_qt, range, value, display)
@@ -1329,6 +1434,9 @@ gpw_bondspot_indices_xdp_v6_8.number_msg_entries = {}
 -- Size: Number Msg Entries
 gpw_bondspot_indices_xdp_v6_8.number_msg_entries.size = 1
 
+-- Parse: Number Msg Entries
+gpw_bondspot_indices_xdp_v6_8.number_msg_entries.parse = TvbRange.uint
+
 -- Display: Number Msg Entries
 gpw_bondspot_indices_xdp_v6_8.number_msg_entries.display = function(value)
   return "Number Msg Entries: "..value
@@ -1338,7 +1446,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.number_msg_entries.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.number_msg_entries.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.number_msg_entries.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.number_msg_entries.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.number_msg_entries, range, value, display)
@@ -1352,6 +1460,9 @@ gpw_bondspot_indices_xdp_v6_8.number_of_components = {}
 -- Size: Number Of Components
 gpw_bondspot_indices_xdp_v6_8.number_of_components.size = 2
 
+-- Parse: Number Of Components
+gpw_bondspot_indices_xdp_v6_8.number_of_components.parse = TvbRange.uint
+
 -- Display: Number Of Components
 gpw_bondspot_indices_xdp_v6_8.number_of_components.display = function(value)
   return "Number Of Components: "..value
@@ -1361,7 +1472,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.number_of_components.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.number_of_components.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.number_of_components.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.number_of_components.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.number_of_components, range, value, display)
@@ -1374,6 +1485,9 @@ gpw_bondspot_indices_xdp_v6_8.opening_calc_formula = {}
 
 -- Size: Opening Calc Formula
 gpw_bondspot_indices_xdp_v6_8.opening_calc_formula.size = 1
+
+-- Parse: Opening Calc Formula
+gpw_bondspot_indices_xdp_v6_8.opening_calc_formula.parse = TvbRange.string
 
 -- Display: Opening Calc Formula
 gpw_bondspot_indices_xdp_v6_8.opening_calc_formula.labels = {
@@ -1389,7 +1503,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.opening_calc_formula.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.opening_calc_formula.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_bondspot_indices_xdp_v6_8.opening_calc_formula.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.opening_calc_formula.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.opening_calc_formula, range, value, display)
@@ -1403,6 +1517,9 @@ gpw_bondspot_indices_xdp_v6_8.opening_index_value = {}
 -- Size: Opening Index Value
 gpw_bondspot_indices_xdp_v6_8.opening_index_value.size = 4
 
+-- Parse: Opening Index Value
+gpw_bondspot_indices_xdp_v6_8.opening_index_value.parse = TvbRange.uint
+
 -- Display: Opening Index Value
 gpw_bondspot_indices_xdp_v6_8.opening_index_value.display = function(value)
   return "Opening Index Value: "..value
@@ -1412,7 +1529,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.opening_index_value.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.opening_index_value.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.opening_index_value.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.opening_index_value.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.opening_index_value, range, value, display)
@@ -1426,6 +1543,9 @@ gpw_bondspot_indices_xdp_v6_8.packet_length = {}
 -- Size: Packet Length
 gpw_bondspot_indices_xdp_v6_8.packet_length.size = 2
 
+-- Parse: Packet Length
+gpw_bondspot_indices_xdp_v6_8.packet_length.parse = TvbRange.uint
+
 -- Display: Packet Length
 gpw_bondspot_indices_xdp_v6_8.packet_length.display = function(value)
   return "Packet Length: "..value
@@ -1435,7 +1555,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.packet_length.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.packet_length.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.packet_length.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.packet_length.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.packet_length, range, value, display)
@@ -1449,6 +1569,9 @@ gpw_bondspot_indices_xdp_v6_8.packet_sequence_number = {}
 -- Size: Packet Sequence Number
 gpw_bondspot_indices_xdp_v6_8.packet_sequence_number.size = 4
 
+-- Parse: Packet Sequence Number
+gpw_bondspot_indices_xdp_v6_8.packet_sequence_number.parse = TvbRange.uint
+
 -- Display: Packet Sequence Number
 gpw_bondspot_indices_xdp_v6_8.packet_sequence_number.display = function(value)
   return "Packet Sequence Number: "..value
@@ -1458,7 +1581,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.packet_sequence_number.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.packet_sequence_number.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.packet_sequence_number.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.packet_sequence_number.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.packet_sequence_number, range, value, display)
@@ -1471,6 +1594,9 @@ gpw_bondspot_indices_xdp_v6_8.packet_type = {}
 
 -- Size: Packet Type
 gpw_bondspot_indices_xdp_v6_8.packet_type.size = 2
+
+-- Parse: Packet Type
+gpw_bondspot_indices_xdp_v6_8.packet_type.parse = TvbRange.uint
 
 -- Display: Packet Type
 gpw_bondspot_indices_xdp_v6_8.packet_type.labels = {
@@ -1485,7 +1611,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.packet_type.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.packet_type.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.packet_type.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.packet_type.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.packet_type, range, value, display)
@@ -1499,6 +1625,9 @@ gpw_bondspot_indices_xdp_v6_8.pct_change_index_val_prev_session = {}
 -- Size: Pct Change Index Val Prev Session
 gpw_bondspot_indices_xdp_v6_8.pct_change_index_val_prev_session.size = 4
 
+-- Parse: Pct Change Index Val Prev Session
+gpw_bondspot_indices_xdp_v6_8.pct_change_index_val_prev_session.parse = TvbRange.uint
+
 -- Display: Pct Change Index Val Prev Session
 gpw_bondspot_indices_xdp_v6_8.pct_change_index_val_prev_session.display = function(value)
   return "Pct Change Index Val Prev Session: "..value
@@ -1508,7 +1637,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.pct_change_index_val_prev_session.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.pct_change_index_val_prev_session.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.pct_change_index_val_prev_session.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.pct_change_index_val_prev_session.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.pct_change_index_val_prev_session, range, value, display)
@@ -1522,6 +1651,9 @@ gpw_bondspot_indices_xdp_v6_8.pct_change_index_val_prev_year = {}
 -- Size: Pct Change Index Val Prev Year
 gpw_bondspot_indices_xdp_v6_8.pct_change_index_val_prev_year.size = 4
 
+-- Parse: Pct Change Index Val Prev Year
+gpw_bondspot_indices_xdp_v6_8.pct_change_index_val_prev_year.parse = TvbRange.uint
+
 -- Display: Pct Change Index Val Prev Year
 gpw_bondspot_indices_xdp_v6_8.pct_change_index_val_prev_year.display = function(value)
   return "Pct Change Index Val Prev Year: "..value
@@ -1531,7 +1663,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.pct_change_index_val_prev_year.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.pct_change_index_val_prev_year.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.pct_change_index_val_prev_year.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.pct_change_index_val_prev_year.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.pct_change_index_val_prev_year, range, value, display)
@@ -1545,6 +1677,9 @@ gpw_bondspot_indices_xdp_v6_8.pct_chg_high_index_val_prev_session = {}
 -- Size: Pct Chg High Index Val Prev Session
 gpw_bondspot_indices_xdp_v6_8.pct_chg_high_index_val_prev_session.size = 4
 
+-- Parse: Pct Chg High Index Val Prev Session
+gpw_bondspot_indices_xdp_v6_8.pct_chg_high_index_val_prev_session.parse = TvbRange.uint
+
 -- Display: Pct Chg High Index Val Prev Session
 gpw_bondspot_indices_xdp_v6_8.pct_chg_high_index_val_prev_session.display = function(value)
   return "Pct Chg High Index Val Prev Session: "..value
@@ -1554,7 +1689,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.pct_chg_high_index_val_prev_session.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.pct_chg_high_index_val_prev_session.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.pct_chg_high_index_val_prev_session.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.pct_chg_high_index_val_prev_session.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.pct_chg_high_index_val_prev_session, range, value, display)
@@ -1568,6 +1703,9 @@ gpw_bondspot_indices_xdp_v6_8.pct_chg_low_index_val_prev_session = {}
 -- Size: Pct Chg Low Index Val Prev Session
 gpw_bondspot_indices_xdp_v6_8.pct_chg_low_index_val_prev_session.size = 4
 
+-- Parse: Pct Chg Low Index Val Prev Session
+gpw_bondspot_indices_xdp_v6_8.pct_chg_low_index_val_prev_session.parse = TvbRange.uint
+
 -- Display: Pct Chg Low Index Val Prev Session
 gpw_bondspot_indices_xdp_v6_8.pct_chg_low_index_val_prev_session.display = function(value)
   return "Pct Chg Low Index Val Prev Session: "..value
@@ -1577,7 +1715,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.pct_chg_low_index_val_prev_session.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.pct_chg_low_index_val_prev_session.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.pct_chg_low_index_val_prev_session.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.pct_chg_low_index_val_prev_session.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.pct_chg_low_index_val_prev_session, range, value, display)
@@ -1591,6 +1729,9 @@ gpw_bondspot_indices_xdp_v6_8.percent_change_toi = {}
 -- Size: Percent Change Toi
 gpw_bondspot_indices_xdp_v6_8.percent_change_toi.size = 4
 
+-- Parse: Percent Change Toi
+gpw_bondspot_indices_xdp_v6_8.percent_change_toi.parse = TvbRange.uint
+
 -- Display: Percent Change Toi
 gpw_bondspot_indices_xdp_v6_8.percent_change_toi.display = function(value)
   return "Percent Change Toi: "..value
@@ -1600,7 +1741,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.percent_change_toi.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.percent_change_toi.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.percent_change_toi.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.percent_change_toi.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.percent_change_toi, range, value, display)
@@ -1614,6 +1755,9 @@ gpw_bondspot_indices_xdp_v6_8.point_change = {}
 -- Size: Point Change
 gpw_bondspot_indices_xdp_v6_8.point_change.size = 4
 
+-- Parse: Point Change
+gpw_bondspot_indices_xdp_v6_8.point_change.parse = TvbRange.uint
+
 -- Display: Point Change
 gpw_bondspot_indices_xdp_v6_8.point_change.display = function(value)
   return "Point Change: "..value
@@ -1623,7 +1767,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.point_change.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.point_change.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.point_change.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.point_change.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.point_change, range, value, display)
@@ -1636,6 +1780,9 @@ gpw_bondspot_indices_xdp_v6_8.product_classification = {}
 
 -- Size: Product Classification
 gpw_bondspot_indices_xdp_v6_8.product_classification.size = 1
+
+-- Parse: Product Classification
+gpw_bondspot_indices_xdp_v6_8.product_classification.parse = TvbRange.string
 
 -- Display: Product Classification
 gpw_bondspot_indices_xdp_v6_8.product_classification.labels = {
@@ -1655,7 +1802,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.product_classification.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.product_classification.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_bondspot_indices_xdp_v6_8.product_classification.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.product_classification.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.product_classification, range, value, display)
@@ -1669,6 +1816,9 @@ gpw_bondspot_indices_xdp_v6_8.reserved_1 = {}
 -- Size: Reserved 1
 gpw_bondspot_indices_xdp_v6_8.reserved_1.size = 1
 
+-- Parse: Reserved 1
+gpw_bondspot_indices_xdp_v6_8.reserved_1.parse = TvbRange.bytes
+
 -- Display: Reserved 1
 gpw_bondspot_indices_xdp_v6_8.reserved_1.display = function(value)
   return "Reserved 1: "..value
@@ -1678,7 +1828,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.reserved_1.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.reserved_1.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = gpw_bondspot_indices_xdp_v6_8.reserved_1.parse(range):tohex(false, " ")
   local display = gpw_bondspot_indices_xdp_v6_8.reserved_1.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.reserved_1, range, range:raw(), display)
@@ -1692,6 +1842,9 @@ gpw_bondspot_indices_xdp_v6_8.reserved_2 = {}
 -- Size: Reserved 2
 gpw_bondspot_indices_xdp_v6_8.reserved_2.size = 2
 
+-- Parse: Reserved 2
+gpw_bondspot_indices_xdp_v6_8.reserved_2.parse = TvbRange.bytes
+
 -- Display: Reserved 2
 gpw_bondspot_indices_xdp_v6_8.reserved_2.display = function(value)
   return "Reserved 2: "..value
@@ -1701,7 +1854,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.reserved_2.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.reserved_2.size
   local range = buffer(offset, length)
-  local value = range:bytes():tohex(false, " ")
+  local value = gpw_bondspot_indices_xdp_v6_8.reserved_2.parse(range):tohex(false, " ")
   local display = gpw_bondspot_indices_xdp_v6_8.reserved_2.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.reserved_2, range, range:raw(), display)
@@ -1715,6 +1868,9 @@ gpw_bondspot_indices_xdp_v6_8.send_time = {}
 -- Size: Send Time
 gpw_bondspot_indices_xdp_v6_8.send_time.size = 4
 
+-- Parse: Send Time
+gpw_bondspot_indices_xdp_v6_8.send_time.parse = TvbRange.uint
+
 -- Display: Send Time
 gpw_bondspot_indices_xdp_v6_8.send_time.display = function(value)
   return "Send Time: "..value
@@ -1724,7 +1880,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.send_time.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.send_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.send_time.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.send_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.send_time, range, value, display)
@@ -1738,6 +1894,9 @@ gpw_bondspot_indices_xdp_v6_8.service_id = {}
 -- Size: Service Id
 gpw_bondspot_indices_xdp_v6_8.service_id.size = 2
 
+-- Parse: Service Id
+gpw_bondspot_indices_xdp_v6_8.service_id.parse = TvbRange.uint
+
 -- Display: Service Id
 gpw_bondspot_indices_xdp_v6_8.service_id.display = function(value)
   return "Service Id: "..value
@@ -1747,7 +1906,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.service_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.service_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.service_id.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.service_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.service_id, range, value, display)
@@ -1761,6 +1920,9 @@ gpw_bondspot_indices_xdp_v6_8.session_high = {}
 -- Size: Session High
 gpw_bondspot_indices_xdp_v6_8.session_high.size = 4
 
+-- Parse: Session High
+gpw_bondspot_indices_xdp_v6_8.session_high.parse = TvbRange.uint
+
 -- Display: Session High
 gpw_bondspot_indices_xdp_v6_8.session_high.display = function(value)
   return "Session High: "..value
@@ -1770,7 +1932,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.session_high.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.session_high.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.session_high.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.session_high.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.session_high, range, value, display)
@@ -1784,6 +1946,9 @@ gpw_bondspot_indices_xdp_v6_8.session_low = {}
 -- Size: Session Low
 gpw_bondspot_indices_xdp_v6_8.session_low.size = 4
 
+-- Parse: Session Low
+gpw_bondspot_indices_xdp_v6_8.session_low.parse = TvbRange.uint
+
 -- Display: Session Low
 gpw_bondspot_indices_xdp_v6_8.session_low.display = function(value)
   return "Session Low: "..value
@@ -1793,7 +1958,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.session_low.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.session_low.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.session_low.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.session_low.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.session_low, range, value, display)
@@ -1807,6 +1972,9 @@ gpw_bondspot_indices_xdp_v6_8.source_seq_num = {}
 -- Size: Source Seq Num
 gpw_bondspot_indices_xdp_v6_8.source_seq_num.size = 4
 
+-- Parse: Source Seq Num
+gpw_bondspot_indices_xdp_v6_8.source_seq_num.parse = TvbRange.uint
+
 -- Display: Source Seq Num
 gpw_bondspot_indices_xdp_v6_8.source_seq_num.display = function(value)
   return "Source Seq Num: "..value
@@ -1816,7 +1984,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.source_seq_num.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.source_seq_num.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.source_seq_num.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.source_seq_num.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.source_seq_num, range, value, display)
@@ -1829,6 +1997,9 @@ gpw_bondspot_indices_xdp_v6_8.source_time = {}
 
 -- Size: Source Time
 gpw_bondspot_indices_xdp_v6_8.source_time.size = 4
+
+-- Parse: Source Time
+gpw_bondspot_indices_xdp_v6_8.source_time.parse = TvbRange.uint
 
 -- Display: Source Time
 gpw_bondspot_indices_xdp_v6_8.source_time.display = function(value, buffer, offset, packet, parent)
@@ -1863,7 +2034,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.source_time.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.source_time.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.source_time.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.source_time.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.source_time, range, value, display)
@@ -1877,6 +2048,9 @@ gpw_bondspot_indices_xdp_v6_8.source_time_micro_secs = {}
 -- Size: Source Time Micro Secs
 gpw_bondspot_indices_xdp_v6_8.source_time_micro_secs.size = 2
 
+-- Parse: Source Time Micro Secs
+gpw_bondspot_indices_xdp_v6_8.source_time_micro_secs.parse = TvbRange.uint
+
 -- Display: Source Time Micro Secs
 gpw_bondspot_indices_xdp_v6_8.source_time_micro_secs.display = function(value)
   return "Source Time Micro Secs: "..value
@@ -1886,7 +2060,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.source_time_micro_secs.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.source_time_micro_secs.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.source_time_micro_secs.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.source_time_micro_secs.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.source_time_micro_secs, range, value, display)
@@ -1899,6 +2073,9 @@ gpw_bondspot_indices_xdp_v6_8.spread_dissemination = {}
 
 -- Size: Spread Dissemination
 gpw_bondspot_indices_xdp_v6_8.spread_dissemination.size = 1
+
+-- Parse: Spread Dissemination
+gpw_bondspot_indices_xdp_v6_8.spread_dissemination.parse = TvbRange.string
 
 -- Display: Spread Dissemination
 gpw_bondspot_indices_xdp_v6_8.spread_dissemination.labels = {
@@ -1914,7 +2091,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.spread_dissemination.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.spread_dissemination.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_bondspot_indices_xdp_v6_8.spread_dissemination.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.spread_dissemination.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.spread_dissemination, range, value, display)
@@ -1928,6 +2105,9 @@ gpw_bondspot_indices_xdp_v6_8.symbol_index = {}
 -- Size: Symbol Index
 gpw_bondspot_indices_xdp_v6_8.symbol_index.size = 4
 
+-- Parse: Symbol Index
+gpw_bondspot_indices_xdp_v6_8.symbol_index.parse = TvbRange.uint
+
 -- Display: Symbol Index
 gpw_bondspot_indices_xdp_v6_8.symbol_index.display = function(value)
   return "Symbol Index: "..value
@@ -1937,7 +2117,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.symbol_index.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.symbol_index.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.symbol_index.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.symbol_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.symbol_index, range, value, display)
@@ -1950,6 +2130,9 @@ gpw_bondspot_indices_xdp_v6_8.system_id = {}
 
 -- Size: System Id
 gpw_bondspot_indices_xdp_v6_8.system_id.size = 4
+
+-- Parse: System Id
+gpw_bondspot_indices_xdp_v6_8.system_id.parse = TvbRange.uint
 
 -- Display: System Id
 gpw_bondspot_indices_xdp_v6_8.system_id.labels = {
@@ -1966,7 +2149,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.system_id.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.system_id.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.system_id.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.system_id.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.system_id, range, value, display)
@@ -2169,6 +2352,9 @@ gpw_bondspot_indices_xdp_v6_8.toi = {}
 -- Size: Toi
 gpw_bondspot_indices_xdp_v6_8.toi.size = 4
 
+-- Parse: Toi
+gpw_bondspot_indices_xdp_v6_8.toi.parse = TvbRange.uint
+
 -- Display: Toi
 gpw_bondspot_indices_xdp_v6_8.toi.display = function(value)
   return "Toi: "..value
@@ -2178,7 +2364,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.toi.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.toi.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.toi.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.toi.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.toi, range, value, display)
@@ -2191,6 +2377,9 @@ gpw_bondspot_indices_xdp_v6_8.toi_dissemination = {}
 
 -- Size: Toi Dissemination
 gpw_bondspot_indices_xdp_v6_8.toi_dissemination.size = 1
+
+-- Parse: Toi Dissemination
+gpw_bondspot_indices_xdp_v6_8.toi_dissemination.parse = TvbRange.string
 
 -- Display: Toi Dissemination
 gpw_bondspot_indices_xdp_v6_8.toi_dissemination.labels = {
@@ -2206,7 +2395,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.toi_dissemination.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.toi_dissemination.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_bondspot_indices_xdp_v6_8.toi_dissemination.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.toi_dissemination.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.toi_dissemination, range, value, display)
@@ -2219,6 +2408,9 @@ gpw_bondspot_indices_xdp_v6_8.trading_value_publication = {}
 
 -- Size: Trading Value Publication
 gpw_bondspot_indices_xdp_v6_8.trading_value_publication.size = 1
+
+-- Parse: Trading Value Publication
+gpw_bondspot_indices_xdp_v6_8.trading_value_publication.parse = TvbRange.string
 
 -- Display: Trading Value Publication
 gpw_bondspot_indices_xdp_v6_8.trading_value_publication.labels = {
@@ -2234,7 +2426,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.trading_value_publication.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.trading_value_publication.size
   local range = buffer(offset, length)
-  local value = range:string()
+  local value = gpw_bondspot_indices_xdp_v6_8.trading_value_publication.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.trading_value_publication.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.trading_value_publication, range, value, display)
@@ -2248,6 +2440,9 @@ gpw_bondspot_indices_xdp_v6_8.value_last_closing_index = {}
 -- Size: Value Last Closing Index
 gpw_bondspot_indices_xdp_v6_8.value_last_closing_index.size = 4
 
+-- Parse: Value Last Closing Index
+gpw_bondspot_indices_xdp_v6_8.value_last_closing_index.parse = TvbRange.uint
+
 -- Display: Value Last Closing Index
 gpw_bondspot_indices_xdp_v6_8.value_last_closing_index.display = function(value)
   return "Value Last Closing Index: "..value
@@ -2257,7 +2452,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.value_last_closing_index.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.value_last_closing_index.size
   local range = buffer(offset, length)
-  local value = range:uint()
+  local value = gpw_bondspot_indices_xdp_v6_8.value_last_closing_index.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.value_last_closing_index.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.value_last_closing_index, range, value, display)
@@ -2271,6 +2466,9 @@ gpw_bondspot_indices_xdp_v6_8.value_trading = {}
 -- Size: Value Trading
 gpw_bondspot_indices_xdp_v6_8.value_trading.size = 8
 
+-- Parse: Value Trading
+gpw_bondspot_indices_xdp_v6_8.value_trading.parse = TvbRange.uint64
+
 -- Display: Value Trading
 gpw_bondspot_indices_xdp_v6_8.value_trading.display = function(value)
   return "Value Trading: "..value
@@ -2280,7 +2478,7 @@ end
 gpw_bondspot_indices_xdp_v6_8.value_trading.dissect = function(buffer, offset, packet, parent)
   local length = gpw_bondspot_indices_xdp_v6_8.value_trading.size
   local range = buffer(offset, length)
-  local value = range:uint64()
+  local value = gpw_bondspot_indices_xdp_v6_8.value_trading.parse(range)
   local display = gpw_bondspot_indices_xdp_v6_8.value_trading.display(value, buffer, offset, packet, parent)
 
   parent:add(omi_gpw_bondspot_indices_xdp_v6_8.fields.value_trading, range, value, display)
